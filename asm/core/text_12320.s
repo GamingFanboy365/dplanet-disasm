@@ -643,7 +643,7 @@ glabel amDmaCallback
     /* 12C4C 8001204C 24050001 */  addiu      $a1, $zero, 0x1
     /* 12C50 80012050 00003025 */  or         $a2, $zero, $zero
     /* 12C54 80012054 AFA30044 */  sw         $v1, 0x44($sp)
-    /* 12C58 80012058 0C01F7F8 */  jal        osEPiStartDma
+    /* 12C58 80012058 0C01F7F8 */  jal        osPiStartDma
     /* 12C5C 8001205C AFA30010 */   sw        $v1, 0x10($sp)
     /* 12C60 80012060 0C01F7A0 */  jal        osVirtualToPhysical
     /* 12C64 80012064 8FA40044 */   lw        $a0, 0x44($sp)

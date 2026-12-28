@@ -110,6 +110,18 @@ def find_mupen():
     return exe, data and data.parent, roots
 
 
+PLUGIN_FOLDERS = ("", "lib/mupen64plus/", "lib/*/mupen64plus/")
+
+
+def find_plugin(roots, name):
+    return find_file([], [(r, f"{p}mupen64plus-{name}.*") for r in roots for p in PLUGIN_FOLDERS])
+
+
+def best_video(roots):
+    """GLideN64 draws this game right. rice, the one in the packages of Ubuntu, does not: see docs/emulator.md."""
+    return "GLideN64" if find_plugin(roots, "video-GLideN64") else "rice"
+
+
 # ---- Playing in a window
 
 def play(args, rom_path, data):
@@ -201,7 +213,7 @@ def test(args, rom_path, data):
     check(command(ROM_OPEN, len(rom), rom), "opening the ROM")
     plugins = []
     for kind, name in ((GFX, f"video-{args.video}"), (INPUT, "input-sdl"), (RSP, "rsp-hle")):
-        path = find_file([], [(r, f"{p}mupen64plus-{name}.*") for r in roots for p in ("", "lib/mupen64plus/", "lib/*/mupen64plus/")])
+        path = find_plugin(roots, name)
         if not path:
             raise SystemExit(f"plugin mupen64plus-{name} not found")
         plugin = ctypes.CDLL(str(path))
@@ -280,7 +292,7 @@ def main():
     global OUT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--rom", type=Path, default=ROOT / "build/dino.z64")
-    p.add_argument("--video", default="rice", help="video plugin: rice, glide64mk2, GLideN64 ... (default: rice)")
+    p.add_argument("--video", help="video plugin: GLideN64, rice, glide64mk2 ... (default: GLideN64 if it is installed, else rice)")
     p.add_argument("--size", default="640x480", help="size of the window")
     p.add_argument("--patch", action="append", default=[], metavar="OFFSET=HEX",
                    help="change bytes of the copy, e.g. 0x3B1A0=00000000; the checksum is corrected")
@@ -307,7 +319,8 @@ def main():
 
     patches = {int(o, 16): d for o, d in (t.split("=") for t in args.patch)}
     rom_path, rom = make_copy(args.rom, patches, not args.original)
-    data_dir = find_mupen()[1]
+    _, data_dir, roots = find_mupen()
+    args.video = args.video or best_video(roots)
     if not data_dir:
         raise SystemExit("mupen64plus.ini not found next to mupen64plus")
     data = write_database(data_dir, rom)

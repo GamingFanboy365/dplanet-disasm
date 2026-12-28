@@ -67,7 +67,7 @@ all three systems. It has not been tested here; open `build/emulator/dino.z64`.
 | Memory | 8 MB (Expansion Pak) | without it the game stops at "N64 EXPANSION PAK NOT INSTALLED". mupen64plus: `DisableExtraMem = False`, the default |
 | Save type | Flash RAM | mupen64plus finds it by the MD5 of the ROM. A changed ROM is "unknown" and gets none, so the tool adds an entry for its copy |
 | Boot chip | CIC-6102 / 7101 | the header checksum must fit after any change to ROM `0x1000`–`0x100FFF`; the tool corrects it |
-| Video plugin | `rice` | see below |
+| Video plugin | `GLideN64` | the tool takes it if it is installed, else `rice`, which [draws some surfaces wrong](#white-surfaces) |
 
 ## Headless test
 
@@ -120,6 +120,23 @@ The three that crash call a DLL that no longer exists
 | 14 s | Rareware logo |
 | 24 s | GAME SELECT |
 
+## White surfaces
+
+Large white areas in the landscape are a fault of simple video plugins, not of the game. `rice` shows them, and `arachnoid` too. `rice` is the plugin in the
+packages of Ubuntu. The same ROM at the same place is right with `GLideN64` and with `softrdp`, which copies the graphics chip of the console.
+
+**What to use:** an emulator with `GLideN64` or `ParaLLEl-RDP`, for example [RMG](https://github.com/Rosalie241/RMG)
+([its plugins](https://emulation.gametechwiki.com/index.php/RMG)). Open `build/emulator/dino.z64` or the [fixed version](fixed_version.md) in it.
+
+**Why it happens:** ground that mixes two textures, such as rock that goes over into grass, is drawn three times by `trackDrawList`: the first texture, the
+second one, and the mist. The mist layer is plain white. Only the last stage of the graphics chip (the blender) puts the colour of the fog in the place of the white, and
+the share of fog in the place of its strength. `rice` does not do either.
+
+The fixed version gives the mist layer its colour from the start. With `softrdp` and `GLideN64` the picture stays the same. In `rice` the hard white is gone, but a
+veil in the colour of the fog remains: `rice` takes the distance itself for the share of fog
+([source](https://github.com/mupen64plus/mupen64plus-video-rice/blob/master/src/RenderBase.cpp), `ReplaceAlphaWithFogFactor`), and a ROM cannot change that. Where the fog is white the veil is
+white too.
+
 ## Known problems
 
 Seen with mupen64plus 2.5.9 and software OpenGL (llvmpipe):
@@ -129,7 +146,7 @@ Seen with mupen64plus 2.5.9 and software OpenGL (llvmpipe):
 | `glide64mk2`, the default video plugin of mupen64plus | black picture. It may work on a real graphics card |
 | `z64` video plugin | garbage |
 | `arachnoid` video plugin | works, but the player disappears in some maps and coloured boxes cover the corner |
-| `rice` video plugin | best of the four. **Large parts of the landscape can be plain white**, for example in Diamond Bay, SwapStone Hollow and Willow Grove (`arachnoid` shows the same in Willow Grove). In the first two `softrdp` shows all textures, so the plugin is at fault, not the game |
+| `rice` video plugin | parts of the landscape are plain white: see [below](#white-surfaces) |
 | `softrdp` video with the `parallel` RSP plugin, as included in RMG | draws like the console's chip; right in Diamond Bay and SwapStone Hollow, but slower than real time on a small machine |
 | Jumping from a menu to a map by hand | the menus run in 640 x 480, where picture and depth buffer share memory, so characters get holes. The game calls `viInit(1)` and `trackSetDepthBuffer(1)` before it starts a map; do the same |
 | No sound device | `make run` took about half a minute to show the first screen; the headless test plays no sound and is not affected |

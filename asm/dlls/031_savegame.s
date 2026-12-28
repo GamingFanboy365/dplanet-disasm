@@ -19,7 +19,7 @@ got_import bzero, 0x24
 got_import osEPiLinkHandle, 0x28
 got_import osEPiWriteIo, 0x2C
 got_import osEPiReadIo, 0x30
-got_import osPiStartDma, 0x34
+got_import osEPiStartDma, 0x34
 dll_gp_relocs
     .word savegame_ctor
     .word savegameRead
@@ -579,7 +579,7 @@ glabel savegameFlashReadId
 /* 07A8 */ nop
 /* 07AC */ lw     $gp, 0x18($sp)
 /* 07B0 */ or     $a2, $zero, $zero
-/* 07B4 */ lw     $t9, GOT_osPiStartDma($gp)
+/* 07B4 */ lw     $t9, GOT_osEPiStartDma($gp)
 /* 07B8 */ lw     $a3, GOT_bss($gp)
 /* 07BC */ lw     $a0, GOT_bss($gp)
 /* 07C0 */ addiu  $a1, $a3, %lo(bss_40)
@@ -747,7 +747,7 @@ glabel savegameFlashWriteBuffer
 /* 0A18 */ sw     $zero, 0xC($s0)
 /* 0A1C */ sw     $t0, 0x10($s0)
 /* 0A20 */ sw     $t9, 0x8($s0)
-/* 0A24 */ lw     $t9, GOT_osPiStartDma($gp)
+/* 0A24 */ lw     $t9, GOT_osEPiStartDma($gp)
 /* 0A28 */ addiu  $a2, $zero, 0x1
 /* 0A2C */ addiu  $a0, $a0, %lo(bss_70)
 /* 0A30 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel savegameFlashRead
 /* 0BF8 */ lw     $t3, 0x38($sp)
 /* 0BFC */ sll    $t4, $t3, 7
 /* 0C00 */ sw     $t4, 0x10($s0)
-/* 0C04 */ lw     $t9, GOT_osPiStartDma($gp)
+/* 0C04 */ lw     $t9, GOT_osEPiStartDma($gp)
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ lw     $gp, 0x18($sp)

@@ -250,7 +250,7 @@ glabel fsReadRom
     /* 37FBC 800373BC 02603825 */  or         $a3, $s3, $zero
     /* 37FC0 800373C0 AFB20010 */  sw         $s2, 0x10($sp)
     /* 37FC4 800373C4 AFB00014 */  sw         $s0, 0x14($sp)
-    /* 37FC8 800373C8 0C01F7F8 */  jal        osEPiStartDma
+    /* 37FC8 800373C8 0C01F7F8 */  jal        osPiStartDma
     /* 37FCC 800373CC AFB40018 */   sw        $s4, 0x18($sp)
     /* 37FD0 800373D0 02802025 */  or         $a0, $s4, $zero
     /* 37FD4 800373D4 02C02825 */  or         $a1, $s6, $zero

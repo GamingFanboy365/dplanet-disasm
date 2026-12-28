@@ -83,11 +83,11 @@ def fixed_version():
     page = ROOT / "docs/fixed_version.md"
     text = page.read_text()
     start, end = "<!-- fixes -->\n", "<!-- /fixes -->"
-    seen = {"game": "in the game", "code": "in the code only"}
+    seen = {"game": "in the game", "code": "in the code only", "accurate": "in an emulator that is as strict as a console (ares)"}
     out = []
     for f in fixes.read_all():
         out.append(f"### {f['Fix']}\n\n* **Where:** {f['Where']}\n* **Bug:** {f['Bug']}\n* **Now:** {f['Now']}\n"
-                   f"* **Tested:** {seen[f['Seen']]}\n")
+                   f"* **Tested:** {', '.join([seen[f['Seen'].split(', ')[0]], *f['Seen'].split(', ')[1:]])}\n")
     a, b = text.index(start) + len(start), text.index(end)
     page.write_text(text[:a] + "\n" + "\n".join(out) + "\n" + text[b:])
 

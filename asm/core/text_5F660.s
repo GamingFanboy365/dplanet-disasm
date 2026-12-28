@@ -238,7 +238,7 @@ glabel osFlashReadId
     /* 5F9A4 8005EDA4 3C05800C */  lui        $a1, %hi(D_800BE120)
     /* 5F9A8 8005EDA8 24A5E120 */  addiu      $a1, $a1, %lo(D_800BE120)
     /* 5F9AC 8005EDAC 00003025 */  or         $a2, $zero, $zero
-    /* 5F9B0 8005EDB0 0C0203DC */  jal        osPiStartDma
+    /* 5F9B0 8005EDB0 0C0203DC */  jal        osEPiStartDma
     /* 5F9B4 8005EDB4 00000000 */   nop
     /* 5F9B8 8005EDB8 3C04800C */  lui        $a0, %hi(D_800BE138)
     /* 5F9BC 8005EDBC 2484E138 */  addiu      $a0, $a0, %lo(D_800BE138)
@@ -506,7 +506,7 @@ glabel osFlashWriteBuffer
     /* 5FD64 8005F164 2484E150 */  addiu      $a0, $a0, %lo(D_800BE150)
     /* 5FD68 8005F168 8FA50020 */  lw         $a1, 0x20($sp)
     /* 5FD6C 8005F16C 24060001 */  addiu      $a2, $zero, 0x1
-    /* 5FD70 8005F170 0C0203DC */  jal        osPiStartDma
+    /* 5FD70 8005F170 0C0203DC */  jal        osEPiStartDma
     /* 5FD74 8005F174 00000000 */   nop
     /* 5FD78 8005F178 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 5FD7C 8005F17C 8FA2001C */  lw         $v0, 0x1C($sp)
@@ -651,7 +651,7 @@ glabel osFlashReadArray
     /* 5FF70 8005F370 2484E150 */  addiu      $a0, $a0, %lo(D_800BE150)
     /* 5FF74 8005F374 8FA50020 */  lw         $a1, 0x20($sp)
     /* 5FF78 8005F378 00003025 */  or         $a2, $zero, $zero
-    /* 5FF7C 8005F37C 0C0203DC */  jal        osPiStartDma
+    /* 5FF7C 8005F37C 0C0203DC */  jal        osEPiStartDma
     /* 5FF80 8005F380 00000000 */   nop
     /* 5FF84 8005F384 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 5FF88 8005F388 8FA2001C */  lw         $v0, 0x1C($sp)

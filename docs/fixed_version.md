@@ -69,6 +69,97 @@ ROM runs, but the scene itself was not played.
 * **Now:** The order is the same, but the heaps that are left are tried too.
 * **Tested:** in the code only
 
+### The mist on two-layer ground is drawn the plain way
+
+* **Where:** core `trackDrawList` 0x800435B0
+* **Bug:** Not a fault on the console. Ground that mixes two textures, such as rock that goes over into grass, gets its mist as a third layer. That layer is plain white, and only the last stage of the graphics chip puts the colour of the fog in its place. Simple video plugins such as `rice` skip that and show large white surfaces.
+* **Now:** The layer has the colour of the fog from the start and is laid over the ground in the usual way.
+* **Tested:** in the game
+
+### A lost sound does not stop the game
+
+* **Where:** core `osSyncPrintf` 0x800815D4
+* **Bug:** The game has 32 places for playing sounds. When all are taken it writes a line to the port of the development board and waits until the board has read it. Without the board that wait never ends.
+* **Now:** The function returns at once; the sound is left out.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### Free memory starts empty
+
+* **Where:** core `mmInit` 0x80016900
+* **Bug:** The loop that fills the free memory at the start compares an address with a size and never runs. Emulators start with zeros there, a console does not.
+* **Now:** The loop runs up to the end of the memory and writes zeros.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### Two loads at the same time
+
+* **Where:** core `fsReadRom` 0x8003734C
+* **Bug:** The main program and the loading thread use the same request block and the same answer queue. When both read from the cartridge at once, one read is lost or answered too early.
+* **Now:** Each call has its own block and queue on its stack.
+* **Tested:** in the code only
+
+### The save chip is recognised
+
+* **Where:** DLL 31 `savegame`, savegameFlashReadId 0x7A0
+* **Bug:** Before it reads the name of the save chip the game writes the buffer back to memory instead of marking it as out of date. The processor can then see old bytes, take the wrong kind of chip and read saves from wrong places.
+* **Now:** The buffer is marked as out of date.
+* **Tested:** in the code only
+
+### No writing to the cartridge
+
+* **Where:** core `mainWriteDevCart` 0x80014598
+* **Bug:** The first thing the game does is to write to an address of the development cartridge.
+* **Now:** It does not.
+* **Tested:** in the game
+
+### Numbers the console cannot calculate with
+
+* **Where:** core exception handler, jump at 0x80080704; the new code lies in `__osRdbSend` 0x800826C0, which only a development board needs
+* **Bug:** The processor of the console stops at some calculations: with a number that is not valid or extremely small, and when a number that is too large is turned into an integer. The game then shows its crash screen. Most emulators go on.
+* **Now:** The bad number is replaced and the calculation is done again: by zero, or for the change to an integer by the smallest integer, which is what emulators on a PC give.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### Magic walls without a sidekick
+
+* **Where:** DLL 398 `CFMagicWall_control` 0xE4 (CloudRunner Fortress)
+* **Bug:** The wall measures its distance to the sidekick also when there is none, and the game crashes.
+* **Now:** Only the player counts then.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### The picture after the last boss
+
+* **Where:** DLL 702 `KT_Rex_logicDead` 0x2E00
+* **Bug:** The game goes back to the start map but does not ask for the start menu, as the game over screen does. The picture stays black for ever.
+* **Now:** The logos and the title follow.
+* **Tested:** in an emulator that is as strict as a console (ares), with a jump instead of the fight
+
+### Two programs share the odd floating point registers
+
+* **Where:** core exception handler 0x80080690 and `__osDispatchThread` 0x80080D9C; the new code lies in `osMotorInit` 0x8007E394, which is never used
+* **Bug:** The game switches the processor to 32 floating point registers (osCreateThread, status 0x0400FF03), and the hand-written functions for matrices, animation and distances use all of them. When a program is interrupted, only the 16 even ones are kept. The loading program and the sound program have a higher priority than the game and also use odd ones, so a joint or a distance the game is just working on can get a wrong value for one picture.
+* **Now:** The odd ones are kept too, below the stack of the interrupted program.
+* **Tested:** in the code only
+
+### Too many collision faces at one place
+
+* **Where:** core `hitTrackInit` 0x80053318, `hitTrackCollect` 0x80053804, end of a face in `hitTrackCollectBlocks` 0x8005464C and `hitTrackCollectModel` 0x80054D6C; the new code lies in `rdbPutString` 0x800813BC, which nothing needs after the fix "A lost sound does not stop the game"
+* **Bug:** The list of the faces near a character has room for 250. The end of the list is stored (0x800BB260) but never looked at. In a test that jumped into Diamond Bay 274 faces were found: they are written over the list of the walls behind it. Characters then meet walls that are not there, or none, and the console stops because the walls have numbers that are not valid.
+* **Now:** Room for 500, and more than that are left out.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### Objects whose own map is empty
+
+* **Where:** core `mapScanRecords` 0x80046010
+* **Bug:** Some objects carry a small map with objects. Two of these maps are empty (91, the flat rock of the boss Drakor, and 95, the column of the Kamerian). For an empty map the length of the list was not set, and the length of the object before it was used: the game read whatever was in memory as a list of objects. The console stops there.
+* **Now:** The length is 0.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
+### The wall crawler ends its leap, the lamps of the ship swing
+
+* **Where:** DLL 219 `WallCrawler_statePounce` 0x1080; DLL 331 `CFTreasureChest_shared_control` 0x1BF8 (object SB_Lamp)
+* **Bug:** These two places calculate with 64-bit numbers and put the upper half into an odd register. The game runs with 32 separate registers, so the number becomes 0: the speed of the leap is compared with 0 and not with 0.25, and the lamps do not turn against the camera by 1.5 times its angle.
+* **Now:** 32-bit numbers.
+* **Tested:** in the code only
+
 ### Pressure plates go back to their place
 
 * **Where:** DLL 287 `WCTemplePressur_seqCallback` 0x7CC; DLL 781 `WCPressureSwitc_seqCallback` 0x780
@@ -183,15 +274,20 @@ ROM runs, but the scene itself was not played.
 
 <!-- /fixes -->
 
-## Not a bug: white surfaces
+## White surfaces
 
-In some emulators large parts of the landscape are plain white, for example in Diamond Bay and SwapStone Hollow. The game is not at fault: with a renderer that copies the
-console's graphics chip exactly, all surfaces in both maps have their textures. The other maps have not been compared yet. See [emulator](emulator.md#known-problems).
+In some emulators large parts of the landscape are plain white. The cause is the video plugin, which leaves out a step of the console's graphics chip, but the fixed
+version also avoids that step now, so that the white is gone or much weaker there. With `GLideN64` the landscape is right with either ROM.
+[Emulator](emulator.md#white-surfaces) explains the cause and names an emulator to use.
 
 ## Real hardware
 
-It has not been tried on a console. What speaks for it: it runs in an emulator that executes the original graphics microcode and draws like the console's
-graphics chip. An Expansion Pak is needed, as for the original.
+It has **not been tried on a console**. It was tested in [ares](https://github.com/ares-emulator/ares), set up to be as strict as a console: maps 2 to 54 were each run for
+10 seconds after a jump to them, without a crash. That was before the change to the mist was added, and it is not a complete playthrough. The fixes marked "as strict as a console" were found this way.
+
+* **Expansion Pak:** needed, as for the original.
+* **Saving:** the game uses Flash RAM of 1 Mbit. The ID of the ROM is still `NDPE`; a flash cartridge that does not know it must be set to *FlashRAM 1 Mbit* by hand.
+* **If it stops:** a screen with "SP CRASHED" or "DP CRASHED" is the game's own report that the graphics chip hangs. A photo of it helps.
 
 ## Adding a fix
 

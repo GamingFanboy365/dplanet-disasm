@@ -6,7 +6,7 @@
 
 .section .text, "ax"
 
-glabel osEPiStartDma
+glabel osPiStartDma
     /* 7EBE0 8007DFE0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 7EBE4 8007DFE4 3C0E8009 */  lui        $t6, %hi(D_80096CA0)
     /* 7EBE8 8007DFE8 8DCE6CA0 */  lw         $t6, %lo(D_80096CA0)($t6)
@@ -80,5 +80,5 @@ glabel osEPiStartDma
     /* 7ECE0 8007E0E0 8FB10018 */  lw         $s1, 0x18($sp)
     /* 7ECE4 8007E0E4 03E00008 */  jr         $ra
     /* 7ECE8 8007E0E8 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel osEPiStartDma
+endlabel osPiStartDma
     /* 7ECEC 8007E0EC 00000000 */  nop

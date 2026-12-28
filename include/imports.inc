@@ -254,7 +254,7 @@
 .set IMPORT_osEPiLinkHandle, 0xFD
 .set IMPORT_osEPiWriteIo, 0xFE
 .set IMPORT_osEPiReadIo, 0xFF
-.set IMPORT_osPiStartDma, 0x100
+.set IMPORT_osEPiStartDma, 0x100
 .set IMPORT_gDLL_objfsa, 0x101
 .set IMPORT_objSetAttack, 0x102
 .set IMPORT_trackFindBlock, 0x103

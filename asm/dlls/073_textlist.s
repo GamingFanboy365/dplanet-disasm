@@ -1,4 +1,4 @@
-# DLL 73 (id 0x49): textlist (menu helper: a list of lines, the chosen one pulses)
+# DLL 73 (id 0x49): textlist (menu helper: a list of lines, the chosen one pulses; not in the menu table, never loaded)
 # text 0x7A0, rodata 0x0, data 0x10, bss 0x10
 .include "dll.inc"
 

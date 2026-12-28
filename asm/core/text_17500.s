@@ -6,7 +6,7 @@
 
 .section .text, "ax"
 
-/* Fill free RAM with -1 and set up the heaps. The layout depends on whether the 8 MB Expansion Pak is present. */
+/* Set up the heaps. Its loop that should fill free RAM with -1 never runs, because it compares an address with a size. The layout depends on whether the 8 MB Expansion Pak is present. */
 glabel mmInit
     /* 17500 80016900 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 17504 80016904 3C058000 */  lui        $a1, %hi(osMemSize)
