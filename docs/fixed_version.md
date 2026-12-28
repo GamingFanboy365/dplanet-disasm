@@ -185,8 +185,8 @@ ROM runs, but the scene itself was not played.
 
 ## Not a bug: white surfaces
 
-In some emulators large parts of the landscape are plain white, for example in Diamond Bay and SwapStone Hollow. In Diamond Bay the game is not at fault: with a renderer that copies the
-console's graphics chip exactly, all surfaces have their textures. See [emulator](emulator.md#known-problems).
+In some emulators large parts of the landscape are plain white, for example in Diamond Bay and SwapStone Hollow. The game is not at fault: with a renderer that copies the
+console's graphics chip exactly, all surfaces in both maps have their textures. The other maps have not been compared yet. See [emulator](emulator.md#known-problems).
 
 ## Real hardware
 

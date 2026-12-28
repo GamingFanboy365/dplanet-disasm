@@ -444,7 +444,7 @@ Files that go back to Rare's racing game of 1997. `out` dates most of them to Ja
 | `TEX.bin` | 2,249,728 | 850 textures. 427 are in the released game, 423 are in no version of it: earlier characters, signs and race display |
 | `TRACKS.bin` | 54,544 | Four level models. Two are those of the released game; the other two were most likely made after it. The last one is a square of 640 units that repeats without a seam. 640 units is the size of a block of *Dinosaur Planet*, so it is probably an early test of its landscape |
 | `PARTICLES.bin` | 1,896 | 79 kinds of particles; the released game has 70 |
-| `TRIGGERS.bin` | 19,200 | 120 kinds of object behaviour; the released game has 75 |
+| `TRIGGERS.bin` | 19,200 | 120 kinds of particle behaviour; the released game has 75 |
 | `WEATHERTEX.bin` | 28 | List of the six pictures for the weather, with other numbers |
 | `LEVELS.bin`, `CAMANIMS.bin`, `OBJFSAS.bin`, `SFXEVENTS.bin` | | Two of them (`CAMANIMS`, `SFXEVENTS`) are from September 1999. No block of them was found in the racing game's ROM |
 
