@@ -1,5 +1,5 @@
 {
-  "overall": 56.41,
+  "overall": 70.19,
   "parts": {
     "Code disassembled": {
       "done": 3214540,
@@ -38,10 +38,10 @@
       "percent": 94.22
     },
     "Asset files documented": {
-      "done": 0,
+      "done": 68,
       "total": 74,
       "unit": "files",
-      "percent": 0.0
+      "percent": 91.89
     }
   }
 }
