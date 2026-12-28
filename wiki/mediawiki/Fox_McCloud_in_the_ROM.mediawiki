@@ -43,11 +43,11 @@ The build shows a model of Fox in Sabre's place ([https://en.wikipedia.org/wiki/
 ! Used by
 |-
 | style="text-align:right" | 7
-| Fox
+| Fox, green vest
 | <code><nowiki>Sabre</nowiki></code>, <code><nowiki>AnimSabre</nowiki></code>, <code><nowiki>SabreBaddie</nowiki></code>, <code><nowiki>WCSabreChase</nowiki></code>
 |-
 | style="text-align:right" | 8
-| Fox
+| Fox, brown vest
 | <code><nowiki>Sabre</nowiki></code>, <code><nowiki>AnimSabre</nowiki></code>
 |-
 | style="text-align:right" | 9

@@ -35,8 +35,8 @@ named after Fox. The player object is still called `Sabre`.
 
 | Model | Shows | Used by |
 |---:|---|---|
-| 7 | Fox | `Sabre`, `AnimSabre`, `SabreBaddie`, `WCSabreChase` |
-| 8 | Fox | `Sabre`, `AnimSabre` |
+| 7 | Fox, green vest | `Sabre`, `AnimSabre`, `SabreBaddie`, `WCSabreChase` |
+| 8 | Fox, brown vest | `Sabre`, `AnimSabre` |
 | 9 | [Sabre](Sabre.md), complete | `Sabre` lists it, third of four |
 | 10 | Sabre, complete | No object |
 | 11 | A shadow | `Sabre` |

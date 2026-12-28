@@ -40,7 +40,7 @@ The SharpClaw he races call him "wolf" (texts 61 to 67).
 
 This build shows a model of Fox McCloud in Sabre's place ([https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]). The object is still called <code><nowiki>Sabre</nowiki></code>, and texts such as 27, 44, 198 and 538 still use the name. See [[Fox McCloud in the ROM]].
 
-Sabre's own models are still there, as numbers 9 and 10: grey fur, dark hair and crossed straps on the chest. They have the same joints as Fox. When only the model numbers are changed, Sabre can be played in [[SwapStone Hollow]]. Model 9 has 523 animations against Fox's 589, and model 10 has one.
+Sabre's own models are still there, as numbers 9 and 10: light brown fur with dark stripes, green eyes, a green tunic with a shoulder strap and a white belt. They have the same joints as Fox. When only the model numbers are changed, Sabre can be played in [[SwapStone Hollow]]. Model 9 has 523 animations against Fox's 589, and model 10 has one.
 
 == Sources ==
 
