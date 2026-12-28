@@ -396,10 +396,10 @@ side is in [dkr64-disasm](https://github.com/GamingFanboy365/dkr64-disasm/blob/m
 
 | What | Amount |
 |---|---|
-| Object models | 22: 585 to 593, 595, 596, 994 and 996 to 1005. 20 have the same corner points, 590 is in another pose, 585 is 10 % larger |
-| Textures with the same pixels | 65 (81 pictures) |
+| Object models | 23: 585 to 596, 994 and 996 to 1005. 20 have the same corner points, 594 is moved up, 590 got joints, 585 is 10 % larger |
+| Textures with the same pixels | 65 (81 pictures), and 24 pictures of smoke that are only turned upside down |
 | Fonts | 2: the font of the debug text, and `SubtitleFont` with all 71 letters |
-| Sample data | 68 instrument samples in `MUSIC.bin` (about 225,000 bytes), 2 in `AMBIENT.bin` (about 13,500 bytes), and the sound effect `crowd_cheer_snd` |
+| Sample data | 70 instrument samples in `MUSIC.bin` (225,276 bytes) and 2 in `AMBIENT.bin` (13,564 bytes). Three sound effects are the same recordings, encoded again |
 | Functions of the core with exactly the same code | 184: mathematics, decompression, scheduler, camera, fonts and more |
 
 The models:
@@ -411,6 +411,7 @@ The models:
 | 591 | Nintendo 64 logo | `N64logo` is placed nowhere, but the model stands in for `WarpPoint` and four other objects |
 | 593 | Rare logo | `Rarelogo` is placed nowhere |
 | 592 | Two palm trees with a "PARTY" banner | No object |
+| 594 | The key of a world, 40 units higher | `PadlockKey`, which is placed nowhere |
 | 595 | White and red pyramid | Stands in for the invisible `EffectBox` |
 | 596 | Wooden frame | No object |
 | 994, 996-999 | Signs "CHECK", "MIDI FADE", "MODE", "EXIT", "BONUS" | 994 and 996 stand in for the invisible `checkpoint4` and `TriggerPlane` |
@@ -419,6 +420,14 @@ The models:
 | 1002-1005 | Blue box, ball, cylinder and cone | 1003 stands in for the triggers |
 
 So the helpers of the older game's level editor moved over with the engine. The sign 995 "CAMERA" is not in the older game.
+
+**Still in use** are mostly things nobody would recognise: the smoke in `TEX0` 0x99, 0xC6 and 0xC7 appears in many particle effects, the mist
+`TEX1` 0x62E is also there with other colours (0x69E, 0x7A0, 0xA68, 0xA69; DarkIce Mines and Diamond Bay), and 75 sounds of the instrument
+bank play samples of the older game under the same instrument number. The two samples in `AMBIENT.bin`, one of them the cheering of a crowd, are used by no ambient sequence. No tune and no
+track of the older game is left.
+
+The three sound effects are samples 123, 141 and 465 of `SFX.bin` (a failing ship, a rocket engine, an explosion). No record of the effects
+table uses 465. Both games may have them from the same sound library.
 
 **Dead code for four players.** These core functions split the screen or share out the controllers. *Diddy Kong Racing* uses
 them; here nothing calls them: `camUpdateUserViews`, `camEnableUserView`, `camSetUserView`, `camSetViewportProperties`,

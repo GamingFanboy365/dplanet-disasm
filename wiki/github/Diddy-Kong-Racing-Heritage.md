@@ -30,13 +30,14 @@ share out the controllers are still there, but nothing calls them.
 
 ## In the data
 
-* 22 models come from the older game. Among them are five wooden doors with golden
-  balloons, two palm trees with a "PARTY" banner, the head of a yellow dinosaur, the
-  Nintendo 64 logo and the Rare logo. None of them is seen in the game.
+* 23 models come from the older game. Among them are five wooden doors with golden
+  balloons, two palm trees with a "PARTY" banner, the head of a yellow dinosaur, a key,
+  the Nintendo 64 logo and the Rare logo. None of them is seen in the game.
 * The signs, the arrow and the blue shapes that stand in for invisible objects such as
   triggers and cameras come from it too.
-* 65 textures and two fonts are identical.
-* 68 instrument samples, two ambient samples and the cheering of a crowd are identical.
+* 65 textures and two fonts are identical. The smoke in many effects is the smoke of the
+  older game, turned upside down.
+* 70 instrument samples and two ambient samples are identical. No tune and no track is left.
 
 The list with all numbers is in [unused content](../../docs/unused_content.md#diddy-kong-racing).
 

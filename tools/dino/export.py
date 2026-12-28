@@ -328,6 +328,23 @@ def standing_pose(a, i, joints):
     return [{kind: [v[0] for v in axes] for kind, axes in first[t].items()} if t < len(first) else {} for t in tracks]
 
 
+def vertex_joints(d):
+    """{vertex: joint} from the lighting data, which lists the vertices of each normal by joint."""
+    at, out = struct.unpack_from(">I", d, 0x18)[0], {}
+    while at and struct.unpack_from(">H", d, at)[0]:
+        count, joint = struct.unpack_from(">HB", d, at)
+        at += 3
+        for _ in range(count):
+            vertices = (d[at + 6] >> 5) + 1
+            bits = 3 + 12 * vertices
+            size = (bits + 7) // 8
+            word = int.from_bytes(d[at + 6:at + 6 + size], "big") >> (size * 8 - bits)
+            for k in range(vertices):
+                out[word >> 12 * k & 0xFFF] = joint
+            at += 6 + size
+    return out
+
+
 def model_triangles(d, pose=None):
     """Follows the display list: yields (shape, 3 x (x, y, z, s, t, r, g, b)). Shapes that are never drawn, only
     used for collision, come after the end of the list, so the order is not that of the shapes."""
@@ -336,15 +353,20 @@ def model_triangles(d, pose=None):
     matrix = place_joints(joints, pose)
     still = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 0)]
     slots, at, shape, ended = [None] * 256, still, 0, False
+    commands = [struct.unpack_from(">II", d, o[3] + 8 * c) for c in range(struct.unpack_from(">h", d, 0x6C)[0])]
+    # ten models have several joints, but their list loads one matrix only
+    own = vertex_joints(d) if len(joints) > 1 and len({b for a, b in commands if a >> 24 == 0xDA}) == 1 else {}
 
     def load(first, count, slot, at):
         for k in range(count):
+            joint = own.get((first - o[1]) // 16 + k)
+            if joint is not None and joint < len(joints):
+                at = matrix[joints[joint][1] & 0x7F]
             x, y, z, _, s, t, r, g, b, _ = VERTEX.unpack_from(d, first + 16 * k)
             slots[slot + k] = (*(x * at[0][j] + y * at[1][j] + z * at[2][j] + at[3][j] for j in range(3)), s, t, r, g, b)
 
     starts = {command: k for k, (_, command, _) in enumerate(shapes)}
-    for c in range(struct.unpack_from(">h", d, 0x6C)[0]):
-        a, b = struct.unpack_from(">II", d, o[3] + 8 * c)
+    for c, (a, b) in enumerate(commands):
         op, shape = a >> 24, starts.get(c, shape)
         if ended and c in starts:                        # these count from the first vertex of their shape
             record = o[2] + 16 * shape

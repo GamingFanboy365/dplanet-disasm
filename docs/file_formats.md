@@ -536,7 +536,8 @@ list draws exactly the number of triangles in the header and never loads a verte
 that does not exist, the shapes cover every triangle once, and no vertex appears twice in
 the lighting data. The triangles of the 21 shapes that are never
 drawn (in 17 models) stand behind the end of the list. They have no command that loads their vertices; their numbers count
-from the first vertex of the shape.
+from the first vertex of the shape. Model 590, a head on a neck, loads only one matrix although it has three joints; the joints of its vertices are
+in the lighting data.
 
 ### `MODELIND.bin`
 
