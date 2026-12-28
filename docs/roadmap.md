@@ -30,13 +30,19 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   at least 817 KB of the main heap free, in three runs of 30 to 70 seconds with both heroes. An earlier version of this page said that this map crashes. That was
   **wrong**: the test had jumped there from the game select screen without freeing its 614 KB of pictures. Diamond Bay does have a crash, but
   for another reason: a list of collision faces is too short when a saved game with Tricky is loaded there. It was seen in an emulator that is as strict as a console
-  and is [fixed](fixed_version.md#too-many-collision-faces-at-one-place). Left to do: the cause, a missing call in `Tricky_setup`.
+  and is [fixed](fixed_version.md#too-many-collision-faces-at-one-place). The cause,
+  a missing call in `Tricky_setup`, is [fixed](fixed_version.md#tricky-starts-where-he-stands) as well. Left to do: the setup of seven other objects has the same gap (DLLs 280
+  `SidekickBall`, 358, 369, 381, 505, 615 and 793). The longer list protects them, and no crash with them has been seen.
 * **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
 * **From start to end.** The ROM has unfinished places where the story stops. First comes a list of every step
   of the story and where it breaks. Then each gap is closed, with unused content of the ROM where there is some. What has to be newly
   invented is marked as ours.
 * One candidate for later: the
   [finished cave of Diamond Bay](kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format) on the demo disc has the ROM's vertex format.
+* **With the newer files of the demo disc (planned).** An option that puts the newer Nintendo 64 files of the *Star Fox Adventures* demo of E3 2002 into the fixed
+  version, so that both improvements are in one ROM. The [disc files alone](kiosk_rom.md) already work with the unfixed ROM. Sounds, speech and texts come first. The newer code
+  modules need care, because the fixes were made for the modules of the ROM. Sabre stays the hero. Users build it from their own ROM and disc, so it cannot
+  be part of the patch.
 * **Real hardware.** The patch has to avoid what only works in emulators. It cannot be tried on a console here, so it is checked by reading and
   in an emulator that runs the original microcode.
 * **It must start anywhere.** The original wipes its memory without a certain
@@ -80,5 +86,5 @@ and it waits until the stages before it are complete. It can then be tested on a
 * It becomes a repository of its own; this one stays a byte-matching
   disassembly.
 * No game data is distributed. Users supply their own ROM.
-* *Star Fox Adventures* code and files are for comparison only and do not go
-  into the port.
+* The newer files of the demo disc can be an option here as well, from the user's own disc, once that works on the Nintendo 64. No code or files of
+  *Star Fox Adventures* go into the repository.

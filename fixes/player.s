@@ -37,3 +37,22 @@
 # Seen: code
 @dll 211 1BF4-1BF8
     lh     $a0, 0x2A($sp)
+
+# Fix: Tricky starts where he stands
+# Where: DLL 211 `Tricky_setup` 0x330
+# Bug: The setup of Tricky does not call `objcollideReset`, as that of the other animals does. The old places of his feet and
+#   body stay at 0, 0, 0, so his first step goes from the origin of the world to where he stands. Every face on the way is
+#   collected, too many for the list in Diamond Bay (see "Too many collision faces at one place").
+# Now: The call is there, and the old places are where he stands.
+# Seen: accurate
+@dll 211 330-334
+    lw     $gp, 0x38($sp)
+    lw     $t2, GOT_gDLL_objcollide($gp)
+    lw     $a0, 0x70($sp)
+    or     $a1, $s0, $zero
+    lw     $t2, 0x0($t2)
+    lw     $t3, 0x0($t2)
+    lw     $t9, 0x20($t3)
+    jalr   $t9
+    nop
+    lw     $gp, 0x38($sp)

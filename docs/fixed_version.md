@@ -272,6 +272,13 @@ ROM runs, but the scene itself was not played.
 * **Now:** The count goes back to the bag it came from.
 * **Tested:** in the code only
 
+### Tricky starts where he stands
+
+* **Where:** DLL 211 `Tricky_setup` 0x330
+* **Bug:** The setup of Tricky does not call `objcollideReset`, as that of the other animals does. The old places of his feet and body stay at 0, 0, 0, so his first step goes from the origin of the world to where he stands. Every face on the way is collected, too many for the list in Diamond Bay (see "Too many collision faces at one place").
+* **Now:** The call is there, and the old places are where he stands.
+* **Tested:** in an emulator that is as strict as a console (ares)
+
 <!-- /fixes -->
 
 ## White surfaces
