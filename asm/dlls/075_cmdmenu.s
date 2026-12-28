@@ -11,7 +11,7 @@ dll_export cmdmenuCreateChoice  # 2
 dll_export cmdmenuFree  # 3
 dll_export cmdmenuUpdate  # 4
 dll_export cmdmenuDraw  # 5
-dll_export cmdmenu_func_77C  # 6
+dll_export cmdmenuIsSelected  # 6
 dll_export cmdmenuSetSelected  # 7
 dll_export cmdmenuGetValue  # 8
 dll_export cmdmenuSetValue  # 9
@@ -590,8 +590,9 @@ glabel cmdmenuDraw
 /* 0774 */ jr     $ra
 /* 0778 */ nop
 
+# is this the element that takes the stick?
 # export 6
-glabel cmdmenu_func_77C
+glabel cmdmenuIsSelected
 /* 077C */ lbu    $v0, 0x4($a0)
 /* 0780 */ andi   $t6, $v0, 0x1
 /* 0784 */ or     $v0, $t6, $zero

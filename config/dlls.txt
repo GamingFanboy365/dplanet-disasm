@@ -33,23 +33,23 @@
  31 0x001F savegame  # flash saves: "flashLoadGame", "flashSaveGame"
  32 0x0020 partpoints  # particle effects around enemies; also holds unused strings that would dump float arrays as C source
  33 0x0021 baddiecontrol  # shared enemy behaviour, on top of objfsa
- 34 0x0022 partfx_1500  # particle effects 1500-1600
+ 34 0x0022 partfx_1500  # particle effects 1500-1600, 900-948
  35 0x0023 partfx_600  # particle effects 600-699
  36 0x0024 partfx_500  # particle effects 500-599
  37 0x0025 partfx_400  # particle effects 400-499
  38 0x0026 partfx_200  # particle effects 200-299
  39 0x0027 partfx_1050  # particle effects 1050-1099
- 40 0x0028 partfx_1850  # particle effects 1850-1899
- 41 0x0029 partfx_138  # particle effects 138-199
+ 40 0x0028 partfx_138  # particle effects 132, 133, 138-199
+ 41 0x0029 partfx_850  # particle effects 850-899
  42 0x002A partfx_950  # particle effects 950-989
- 43 0x002B partfx_850  # particle effects 850-899
- 44 0x002C partfx_810  # particle effects 810-848
- 45 0x002D partfx_300  # particle effects 300-399
- 46 0x002E partfx_1150  # particle effects 1150-1199
+ 43 0x002B partfx_810  # particle effects 810-848
+ 44 0x002C partfx_300  # particle effects 300-399
+ 45 0x002D partfx_1150  # particle effects 1150-1199
+ 46 0x002E partfx_1100  # particle effects 1100-1149
  47 0x002F partfx_1200  # particle effects 1200-1249
  48 0x0030 partfx_1000  # particle effects 1000-1049
- 49 0x0031 partfx_1100  # particle effects 1100-1149
- 50 0x0032 partfx_1751  # particle effects 1751-1799
+ 49 0x0031 partfx_1751  # particle effects 1751-1799
+ 50 0x0032 partfx_1850  # particle effects 1850-1899
  51 0x0033 partfx_1800  # particle effects 1800-1849
  52 0x0034 partfx_1900  # particle effects 1900-1949
  53 0x0035 movelib  # "MOVELIB LOADED"

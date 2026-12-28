@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx05_ctor
 dll_dtor   modgfx05_dtor
-dll_export modgfx05_func_18  # 0
+dll_export modgfx05_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx05_func_18
+    .word modgfx05_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx05_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# as modgfx04 (rising tube of blue lightning texture), but fainter
 # export 0
-glabel modgfx05_func_18
+glabel modgfx05_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

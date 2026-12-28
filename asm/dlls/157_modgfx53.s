@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx53_ctor
 dll_dtor   modgfx53_dtor
-dll_export modgfx53_func_18  # 0
+dll_export modgfx53_start  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_modgfx, 0x14
 dll_gp_relocs
-    .word modgfx53_func_18
+    .word modgfx53_start
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel modgfx53_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# fireball tail: cone of blue lightning; variants 1 fire, 2 yellow flame with particles; gives light
 # export 0
-glabel modgfx53_func_18
+glabel modgfx53_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

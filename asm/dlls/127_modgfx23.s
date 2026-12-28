@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx23_ctor
 dll_dtor   modgfx23_dtor
-dll_export modgfx23_func_18  # 0
+dll_export modgfx23_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx23_func_18
+    .word modgfx23_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx23_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# flat yellow-red fire burst, 60 wide, 96 ticks, with sparks, light, sound; only 20 of its 30 steps run
 # export 0
-glabel modgfx23_func_18
+glabel modgfx23_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

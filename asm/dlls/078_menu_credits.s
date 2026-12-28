@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_credits_ctor
 dll_dtor   menu_credits_dtor
 dll_export menuCreditsUpdate  # 0
-dll_export menu_credits_func_568  # 1
+dll_export menuCreditsEmptyExport1  # 1
 dll_export menuCreditsDraw  # 2
 dll_header_end
 
@@ -415,8 +415,9 @@ glabel menuCreditsUpdate
 /* 0560 */ jr     $ra
 /* 0564 */ addiu  $sp, $sp, 0x20
 
+# does nothing
 # export 1
-glabel menu_credits_func_568
+glabel menuCreditsEmptyExport1
 /* 0568 */ jr     $ra
 /* 056C */ nop
 

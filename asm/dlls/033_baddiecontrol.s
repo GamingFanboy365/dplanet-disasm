@@ -11,15 +11,15 @@ dll_export baddiecontrolBlockPassage  # 2
 dll_export baddiecontrolTurnAndSpeed  # 3
 dll_export baddiecontrolGetTargetAngle  # 4
 dll_export baddiecontrolCheckSides  # 5
-dll_export baddiecontrol_func_264  # 6
-dll_export baddiecontrol_func_884  # 7
-dll_export baddiecontrol_func_8A4  # 8
+dll_export baddiecontrolReturnZeroExport6  # 6
+dll_export baddiecontrolGetPlacementValue34  # 7
+dll_export baddiecontrolGetAimHeight  # 8
 dll_export baddiecontrolSetState  # 9
 dll_export baddiecontrolStop  # 10
 dll_export baddiecontrolCanRun  # 11
 dll_export baddiecontrolSequenceApproach  # 12
 dll_export baddiecontrolMoveTo  # 13
-dll_export baddiecontrol_func_1FAC  # 14
+dll_export baddiecontrolIgnoreLockOn  # 14
 dll_export baddiecontrolFree  # 15
 dll_export baddiecontrolIsTargetLost  # 16
 dll_export baddiecontrolFindTarget  # 17
@@ -89,7 +89,7 @@ dll_gp_relocs
     .word baddiecontrolDropItem
     .word baddiecontrolHandleHit
     .word baddiecontrolHandleMessages
-    .word baddiecontrol_func_1FAC
+    .word baddiecontrolIgnoreLockOn
     .word baddiecontrolSetup
     .word baddiecontrolFree
     .word baddiecontrolUpdateHeldObject
@@ -268,8 +268,9 @@ glabel baddiecontrolCheckSides
 /* 025C */ jr     $ra
 /* 0260 */ addiu  $sp, $sp, 0xF8
 
+# returns 0
 # export 6
-glabel baddiecontrol_func_264
+glabel baddiecontrolReturnZeroExport6
 /* 0264 */ sw     $a0, 0x0($sp)
 /* 0268 */ sw     $a1, 0x4($sp)
 /* 026C */ or     $v0, $zero, $zero
@@ -700,8 +701,9 @@ glabel baddiecontrolTurnAndSpeed
 /* 087C */ jr     $ra
 /* 0880 */ nop
 
+# number at 0x34 of the enemy's placement, or 0xD2 without one; never called
 # export 7
-glabel baddiecontrol_func_884
+glabel baddiecontrolGetPlacementValue34
 /* 0884 */ lw     $v1, 0x4C($a0)
 /* 0888 */ addiu  $v0, $zero, 0xD2
 /* 088C */ beqz   $v1, .L89C
@@ -712,8 +714,9 @@ glabel baddiecontrol_func_884
 /* 089C */ jr     $ra
 /* 08A0 */ nop
 
+# last argument of baddiecontrolSetup; the target camera uses it as a height when above 20
 # export 8
-glabel baddiecontrol_func_8A4
+glabel baddiecontrolGetAimHeight
 /* 08A4 */ lw     $v0, 0xB8($a0)
 /* 08A8 */ lwc1   $f0, 0x3E4($v0)
 /* 08AC */ jr     $ra
@@ -2331,8 +2334,9 @@ glabel baddiecontrolHandleMessages
 /* 1FA4 */ jr     $ra
 /* 1FA8 */ addiu  $sp, $sp, 0x68
 
+# asks which object is locked on and does nothing with it; 20 enemies call it each frame
 # export 14
-glabel baddiecontrol_func_1FAC
+glabel baddiecontrolIgnoreLockOn
 /* 1FAC */ lui    $gp, 0x0
 /* 1FB0 */ ori    $gp, $gp, 0x0
 /* 1FB4 */ nop

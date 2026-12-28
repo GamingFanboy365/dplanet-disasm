@@ -1698,7 +1698,7 @@
 573:text:1520 SB_Cloudrunner_getBallEffect # export 8; returns the effect DLL 0x1021, which the CloudBall starts
 573:text:1530 SB_Cloudrunner_getField56 # export 9; returns 0x56 (0x7FFF at the start), an angle that the CloudBall compares
 573:text:1540 SB_Cloudrunner_getSpeed # export 10; gives 0x5C and 0x60, by which the balls are shifted
-573:text:155C SB_Cloudrunner_callShipExport8 # export 11; calls export 8 of the Galleon (number of hits) and drops the result
+573:text:155C SB_Cloudrunner_callShipExport8 # export 11; calls export 8 of the Galleon and returns the number of hits
 578:text:408 SB_FireBall_trail # starts one particle 0x9D and three 0xA1 each frame
 581:text:87C SB_KyteCage_seqCallback # sequence callback; events 1 and 2 set the state in field 4
 582:text:FC SB_SeqDoor_seqCallback # sequence callback; leaves bit 0 of the flags to itself, does nothing else
@@ -3122,3 +3122,311 @@
 384:text:26C CFPrisonCage_seqCallback # opens with item 0x44 (or message 0xA0005) and stays open by its bit
 385:text:110 dll385_seqCallback # only resets two fields of the sequence data
 386:text:38C CFWindSwitch_seqCallback # command 1 turns the bit of the switch over
+1:text:F24 hudGetOpenPage # returns the number of the page the C button menu shows (0 closed, 2-4 first level, 5-7 second level)
+1:text:F40 hudGetParentItem # returns the item whose own page of choices is open; users compare it with 0x387 or a food bag
+1:text:130C hudForceInfoText # sets text number and position that hudControl shows in the info box instead of the target's text
+1:text:70A0 hudSetFlag88 # sets a byte that nothing in the DLL reads; the food bag sets it to 0 and back to 1 around its check
+2:text:1548 camcontrolForceTargetMode # sets or clears flag 2: target camera starts without Z and cannot be left; used by DIM_Boss
+2:text:25D4 camcontrolGetTargetText # returns the text number that camcontrolDrawMarker took from the marked object, for the info box
+3:text:8878 animseqIsCameraAllowed # always 1; animseqUpdateCamera moves the camera only if it is not 0
+3:text:8884 animseqGetUnused2C # returns a value that only the setter next to it writes
+3:text:88A0 animseqSetUnused2C # sets that value; nobody calls it
+3:text:88BC animseqReturnZeroExport11 # returns 0, ignores its argument
+3:text:88CC animseqReturnZeroExport15 # returns 0, ignores its four arguments
+3:text:88E8 animseqEmptyExport16 # does nothing
+3:text:9458 animseqGetFlag28 # returns the value that conditions 16 and 17 of a sequence test
+3:text:9474 animseqSetFlag28 # sets the value that conditions 16 and 17 of a sequence test
+3:text:949C animseqGetCounter1 # returns the counter that conditions 9 and 10 test for being above 0; Cannon counts it down
+3:text:94B8 animseqSetCounter1 # sets the counter that conditions 9 and 10 of a sequence test
+3:text:94E0 animseqGetCounter2 # returns the counter that conditions 11 and 12 test for being above 0; Cannon counts it down
+3:text:94FC animseqSetCounter2 # sets the counter that conditions 11 and 12 of a sequence test
+3:text:9E58 animseqSetNextObject # object number that takes the place of the stand-in 0x443 in the next sequence, and the object to play it
+3:text:9E88 animseqSetNextOffset # offset for the place of the camera actor (object 0x1E) in the next sequence
+3:text:9F90 animseqSetUsePlacedPosition # 0: next sequence uses the object's own values at 0x18, not those relative to its carrier; 1: undo
+4:text:15B4 raceReturnOneExport6 # returns 1, ignores its four arguments
+5:text:1090 amSeqReturnZeroExport10 # returns 0
+5:text:109C amSeqEmptyExport11 # does nothing
+5:text:1150 amSeqReturnZeroExport14 # returns 0
+5:text:1160 amSeqEmptyExport15 # does nothing
+5:text:1170 amSeqEmptyExport16 # does nothing
+5:text:345C amSeqEmptyExport17 # does nothing
+5:text:1244 amSeqEmptyExport19 # does nothing
+5:text:1250 amSeqEmptyExport20 # does nothing
+5:text:125C amSeqEmptyExport21 # does nothing
+5:text:1268 amSeqEmptyExport22 # does nothing
+5:text:1274 amSeqEmptyExport23 # does nothing
+5:text:1284 amSeqEmptyExport24 # does nothing
+5:text:1294 amSeqEmptyExport25 # does nothing
+5:text:12A4 amSeqReturnZeroExport26 # returns 0
+5:text:12B4 amSeqEmptyExport27 # does nothing
+5:text:12C4 amSeqEmptyExport28 # does nothing
+5:text:12D4 amSeqEmptyExport29 # does nothing
+5:text:12E4 amSeqReturnZeroExport30 # returns 0, two arguments
+5:text:12F8 amSeqReturnFullExport31 # returns 0x7F, the full volume, two arguments
+5:text:130C amSeqEmptyExport32 # does nothing, three arguments
+5:text:1320 amSeqReturnZeroExport33 # returns 0, two arguments
+5:text:1334 amSeqEmptyExport34 # does nothing, three arguments
+5:text:1348 amSeqEmptyExport35 # does nothing, three arguments
+6:text:480 amSfxEmptyExport1 # does nothing; still called by animseqDoAction
+6:text:DCC amSfxClearResultsExport10 # sets the two results to 0 and returns 0
+7:text:DAC newdayGetMoonDay # gives the counter that goes up by 1 each morning; newdayDrawSunMoon fetches it, never uses it
+7:text:F24 newdayIsLightBlending # returns 1 from newdayStart until the light has faded over to the current sky record, then 0
+7:text:FFC newdayIsCold # value 0x56 of the sky record; while it is set the player breathes out particle effect 0xC9
+8:text:139C newfogReturnZeroExport4 # returns 0
+8:text:18C0 newfogEmptyExport9 # does nothing
+9:text:1418 newcloudsIsType4Active # returns 1 if newcloudsUpdate found a cloud of kind 4 (the one with lightning)
+9:text:44AC newcloudsSetFollowCamera # sets the flag that keeps the first cloud 100 in front of the camera; DIMSnowHorn1 uses it
+12:text:3710 minicSetLayerAngle # yaw angle for the models of both layers in minicDraw; ship and cloud runner turn the sky with it
+12:text:3744 minicSetRingAngle # yaw angle added for the ring around the camera in minicDraw
+13:text:1048 expgfxFreeObjectExport5 # only calls expgfxFreeObject; the one that about 100 objects use when they are freed
+13:text:1F0C expgfxFreeObjectExport9 # only calls expgfxFreeObject, the same as export 5
+13:text:1EEC expgfxEmptyExport7 # does nothing
+13:text:1EF4 expgfxEmptyExport8 # does nothing, four arguments
+14:text:4910 modgfxCountGroup # adds 1 to a number that modgfxCreate stores in each new effect; nothing reads it
+15:text:2BE4 projgfxEmptyExport3 # does nothing
+15:text:3654 projgfxSetValue118 # sets value 0x118 of all effects with an id; returns the id or -1; no other code reads the value
+15:text:3748 projgfxCopyPoint # copies a position and returns 0; projgfx01 takes its end point through it
+16:text:18 partfxOldEmptyExport0 # does nothing
+16:text:20 partfxOldEmptyExport1 # does nothing; the player's draw function still calls it
+16:text:2C partfxOldSetUnusedByte # stores a byte that nothing reads; called by Trigger and DIM_Boss
+17:text:398 partfxEmptyExport0 # does nothing
+18:text:75C objfsaSetSnapPoint # place the object is put on exactly if the next objfsaUpdate brings it nearer than 1 unit
+18:text:13E4 objfsaEmptyExport22 # does nothing; objfsaFollowCurve calls it
+18:text:1600 objfsaSetWalkAnims # sets the forward and backward animation for objfsaWalkAnim
+19:text:A0 instrumentsDraw # writes a number if a debug switch is on, then calls hudDraw
+21:text:160 gametextGetLanguageCount # returns the first number of GAMETEXT.tab, the number of languages
+21:text:17C gametextGetTextCount # returns the second number of GAMETEXT.tab; the tables of a language are this long
+22:text:2F4 subtitlesIsVisible # is a text open and its opacity not 0?
+22:text:C64 subtitlesAnimatePictures # frame of the pictures inside the lines goes 0-3 and back, one step in 10 ticks
+22:text:214C subtitlesGetObjectText # text number for one of three objects (0x438, 0x416, 0x459) from a table, else 0xCD
+22:text:21C0 subtitlesSetObjectText # changes the text number of one of these three objects
+22:text:2248 subtitlesSetShaking # 1: every word is drawn a second time, shifted and faded by chance
+23:text:24 dll23EmptyExport0 # does nothing
+23:text:30 dll23EmptyExport1 # does nothing
+23:text:18 dll23EmptyExport2 # does nothing
+23:text:3C dll23ReturnZeroExport3 # returns 0
+23:text:4C dll23EmptyExport4 # does nothing; SB_Cloudrunner and SB_ShipShadow still call it with (0, 100, 10) and (0, 30, 80)
+23:text:60 dll23EmptyExport5 # does nothing
+23:text:6C dll23SetUnusedValue # sets a variable to 3 that nothing reads
+23:text:8C dll23EmptyExport7 # does nothing
+24:text:1C88 waterfxSetRingSize # start size of new rings: 0.01 or the given number
+26:text:14C8 curvesGetNearestPair # gives the two points between which curvesNearestPlace found the nearest place
+29:text:94C gameplayEmptyExport5 # does nothing
+29:text:1B78 gameplayIsCinemaFound # bit n of the options field after found and active cheats; probably the CINEMA page; never called
+29:text:1BC4 gameplaySetCinemaFound # sets bit n of the same field; probably for the CINEMA page; never called
+31:text:638 savegameEmptyUnused # does nothing and is neither exported nor called
+32:text:2C8 partpointsEmptyExport0 # does nothing
+32:text:2D0 partpointsEmptyExport1 # does nothing
+33:text:264 baddiecontrolReturnZeroExport6 # returns 0
+33:text:884 baddiecontrolGetPlacementValue34 # number at 0x34 of the enemy's placement, or 0xD2 without one; never called
+33:text:8A4 baddiecontrolGetAimHeight # last argument of baddiecontrolSetup; the target camera uses it as a height when above 20
+33:text:1FAC baddiecontrolIgnoreLockOn # asks which object is locked on and does nothing with it; 20 enemies call it each frame
+53:text:B84 movelibSetLookTarget # object that movelibLookAround looks at instead of the nearest of group 9
+53:text:B90 movelibSetLookTimes # longest and shortest time that movelibLookAround keeps looking at one object
+54:text:6A0 carryableGetState # 0 lying, not 0 picked up or carried
+54:text:6AC carryableWasPickedUp # was the object picked up in this frame?
+54:text:6C0 carryableGetGroundType # highest ground type below the lying object, from the track
+54:text:704 carryableSetCannotDrop # while set the A button only plays the refusal sound 0x912
+54:text:73C carryableCannotDrop # reads this flag
+54:text:760 carryableSetNoSavePosition # while set the place where the object is put down is not stored in the map state; barrels set it
+58:text:14D4 lightrampEmptyExport3 # does nothing
+58:text:14E0 lightrampEmptyExport4 # does nothing
+60:text:4FC menuStartupEmptyExport1 # does nothing
+60:text:D0C menuStartupEmptyUnused # does nothing and is neither exported nor called
+61:text:2D0 menu61EmptyExport1 # does nothing
+62:text:764 menuStartpageEmptyExport1 # does nothing
+63:text:5A0 menuGameselectEmptyExport1 # does nothing
+64:text:42C menuCharselectEmptyExport1 # does nothing
+65:text:B84 menuOptionsEmptyExport1 # does nothing
+65:text:3404 menuOptionsCinemaChanged # answer on page 6, between CHEATS (5) and layout (7): empty, so CINEMA was never finished
+66:text:524 menuPauseEmptyExport1 # does nothing
+67:text:868 menuGameoverEmptyExport1 # does nothing
+68:text:C4 menu68EmptyUpdate # export 0, called per frame: returns 0
+68:text:D0 menu68EmptyExport1 # does nothing
+68:text:D8 menu68Draw # full-screen picture 2 with text 5 through a DLL that is missing, blinking window; then asks for menu 13
+69:text:18 menu69EmptyUpdate # export 0, called per frame: returns 0
+69:text:24 menu69EmptyExport1 # does nothing
+69:text:2C menu69EmptyDraw # draws nothing: the whole menu is empty
+70:text:18 menuLevelselectEmptyUpdate # export 0, called per frame: returns 0; the draw function does the work
+70:text:24 menuLevelselectEmptyExport1 # does nothing
+71:text:34 menu71EmptyUpdate # export 0, called per frame: returns 0; the draw function does the work
+71:text:40 menu71EmptyExport1 # does nothing
+72:text:100 menu72EmptyUpdate # export 0, called per frame: returns 0
+72:text:10C menu72EmptyExport1 # does nothing
+72:text:114 menu72Draw # draws the list of textures from 0x1EE on as one picture at 160,160
+73:text:540 textlistSetBackResult # value that textlistUpdate returns for the B button; -1 (nothing) at the start of a list
+73:text:764 textlistSetButtonsOn # with 0 the next textlistUpdate ignores the buttons once
+74:text:1104 picmenuGetChoice # number of the item that is shown at the place of an item: the choice left or right
+74:text:1134 picmenuSetChoice # sets this number
+74:text:11C0 picmenuGetPulse # opacity of the glowing chosen item, for other texts that pulse with it
+75:text:77C cmdmenuIsSelected # is this the element that takes the stick?
+77:text:84 menu77EmptyUpdate # export 0, called per frame: returns 0
+77:text:90 menu77EmptyExport1 # does nothing
+78:text:568 menuCreditsEmptyExport1 # does nothing
+79:text:230 menuWarpEmptyExport1 # does nothing
+80:text:18 menu80EmptyUpdate # export 0, called per frame: returns 0
+80:text:24 menu80EmptyExport1 # does nothing
+80:text:2C menu80EmptyDraw # draws nothing: the whole menu is empty
+81:text:18 trigger81SetBit351 # run by Trigger command 0x19: game bit 0x351 on when entered, off when left
+81:text:A4 trigger81StartEnvironment # entered: environment effect 0x142, music action 5, bit 0x178; left: effect 0x60 and music of day or night
+81:text:224 trigger81StartMusic12 # entered: music action 12, bit 0x177; left: two music actions for day or night
+81:text:3C8 trigger81StartMusic9 # entered: music action 9; left: music action 4 at night, 1 by day
+81:text:4DC trigger81EmptyExport4 # does nothing
+82:text:18 trigger82EmptyExport0 # does nothing; its messages "in cave" and "out of cave" are still in the DLL
+82:text:30 trigger82UnusedText # not code: the texts "in cave" and "out of cave", which no instruction uses
+83:text:18 trigger83SetBit3EB # run by Trigger command 0x19: game bit 0x3EB on when entered, off when left
+83:text:A4 trigger83SetBit3EA # run by Trigger command 0x19: game bit 0x3EA on when entered, off when left
+84:text:24F0 camNormalReturnZero # returns 0; camNormalAvoidWalls asks it
+85:text:B04 camAttentionEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+86:text:A64 camLookEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+87:text:40C cam87EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+88:text:380 camOrbitEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+89:text:E30 camPathEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+90:text:5C4 camStaticEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+91:text:BB0 camTargetEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+92:text:50C cam92EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+93:text:62C cam93EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+94:text:64 camCopyEmptyUpdate # export 1, per frame: does nothing, the sequence player writes the camera record itself
+94:text:70 camCopyEmptyEnd # export 2: does nothing
+94:text:7C camCopyEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+95:text:584 camTalkEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+96:text:990 cam96RequestReturn # export 3: values of size 1 that hold a 1 set the flag that cam96Update waits for
+97:text:290 cam97EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+98:text:1E8 cam98EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+99:text:1CC cam99EmptyEnd # export 2: does nothing
+99:text:1D8 cam99EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+100:text:2C8 cam100EmptyEnd # export 2: does nothing
+100:text:2D4 cam100EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+101:text:304 camFrontEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+102:text:65C cam102EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+103:text:1E4 cam103EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+34:text:18 partfx_1500_emptyExport0 # export 0: empty
+34:text:20 partfx_1500_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+34:text:194 partfx_1500_start # export 1: fills the settings of effects 900-935 and 1501-1532 for expgfxAdd; else -1
+35:text:18 partfx_600_emptyExport0 # export 0: empty
+35:text:20 partfx_600_update # export 2, every frame: two rising 0-1 values and two sines; only effect 654 reads one of them
+35:text:194 partfx_600_start # export 1: fills the settings of effects 600-663, 669-687 for expgfxAdd; else -1
+36:text:18 partfx_500_emptyExport0 # export 0: empty
+36:text:20 partfx_500_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+36:text:2C partfx_500_start # export 1: fills the settings of effects 500-518, 520-525 for expgfxAdd; else -1
+37:text:18 partfx_400_emptyExport0 # export 0: empty
+37:text:20 partfx_400_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+37:text:194 partfx_400_start # export 1: fills the settings of effects 400-458 for expgfxAdd; else -1
+38:text:18 partfx_200_emptyExport0 # export 0: empty
+38:text:20 partfx_200_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+38:text:194 partfx_200_start # export 1: fills the settings of effects 200-215 for expgfxAdd; else -1
+39:text:18 partfx_1050_emptyExport0 # export 0: empty
+39:text:20 partfx_1050_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+39:text:194 partfx_1050_start # export 1: fills the settings of effects 1050-1063, 1067-1069 for expgfxAdd; else -1
+40:text:18 partfx_138_emptyExport0 # export 0: empty
+40:text:20 partfx_138_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+40:text:194 partfx_138_start # export 1: fills the settings of effects 132-133, 138-143, 154-161, 163-175 (not 1850) for expgfxAdd; else -1
+41:text:18 partfx_850_emptyExport0 # export 0: empty
+41:text:20 partfx_850_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+41:text:194 partfx_850_start # export 1: fills the settings of effects 850-871 (not 138) for expgfxAdd; else -1
+42:text:18 partfx_950_emptyExport0 # export 0: empty
+42:text:20 partfx_950_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+42:text:194 partfx_950_start # export 1: fills the settings of effects 949-972 for expgfxAdd; else -1
+43:text:18 partfx_810_emptyExport0 # export 0: empty
+43:text:20 partfx_810_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+43:text:194 partfx_810_start # export 1: fills the settings of effects 810-846 (not 850) for expgfxAdd; else -1
+44:text:18 partfx_300_emptyExport0 # export 0: empty
+44:text:20 partfx_300_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+44:text:2C partfx_300_start # export 1: fills the settings of effects 300-312 (not 810) for expgfxAdd; else -1
+45:text:18 partfx_1150_emptyExport0 # export 0: empty
+45:text:20 partfx_1150_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+45:text:2C partfx_1150_start # export 1: fills the settings of effects 1150, 1155-1164 (not 300) for expgfxAdd; else -1
+46:text:18 partfx_1100_emptyExport0 # export 0: empty
+46:text:20 partfx_1100_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+46:text:2C partfx_1100_start # export 1: fills the settings of effects 1100-1105 (not 1150) for expgfxAdd; else -1
+47:text:18 partfx_1200_emptyExport0 # export 0: empty
+47:text:20 partfx_1200_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+47:text:2C partfx_1200_start # export 1: fills the settings of effects 1200-1224 for expgfxAdd; else -1
+48:text:18 partfx_1000_emptyExport0 # export 0: empty
+48:text:20 partfx_1000_emptyUpdate # export 2, called every frame by partfxUpdate: empty here
+48:text:2C partfx_1000_start # export 1: fills the settings of effects 1000-1017 for expgfxAdd; else -1
+49:text:18 partfx_1751_emptyExport0 # export 0: empty
+49:text:20 partfx_1751_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+49:text:194 partfx_1751_start # export 1: fills the settings of effects 1751-1761 (not 1100) for expgfxAdd; else -1
+50:text:18 partfx_1850_emptyExport0 # export 0: empty
+50:text:20 partfx_1850_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+50:text:194 partfx_1850_start # export 1: fills the settings of effects 1850-1860 (not 1751) for expgfxAdd; else -1
+51:text:18 partfx_1800_emptyExport0 # export 0: empty
+51:text:20 partfx_1800_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+51:text:194 partfx_1800_start # export 1: fills the settings of effects 1800-1828 for expgfxAdd; else -1
+52:text:18 partfx_1900_emptyExport0 # export 0: empty
+52:text:20 partfx_1900_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
+52:text:194 partfx_1900_start # export 1: fills the settings of effects 1900 only for expgfxAdd; else -1
+104:text:18 modgfx00_emptyStart # the only export: returns 0, starts no effect
+105:text:18 modgfx01_start # star of 8 flame spikes that grows and spins for 90 ticks, then fades; throws off shards (modgfx02)
+106:text:18 modgfx02_start # throws N flat coloured shards 400 units in random directions (80 ticks); variant 1: four-sided ones
+107:text:18 modgfx03_start # object breaks up: 5-20 pieces with a texture of its own model, plus particles by variant (0-20)
+108:text:18 modgfx04_start # tube of blue lightning texture, 78 high, widens from 0.7 to 8 units and fades (140 ticks)
+109:text:18 modgfx05_start # as modgfx04 (rising tube of blue lightning texture), but fainter
+110:text:18 modgfx06_start # turning yellow-brown ring of cloud texture around the object, with particles 1504 (220 ticks)
+111:text:18 modgfx07_start # six-sided column of smoke texture, 60 high, 190 ticks; its 13 steps never run (step count stored as 0)
+112:text:18 modgfx08_start # pale blue bow wave (two arms) that grows 25-fold over 450 ticks, with sound and particles 83, 84
+113:text:18 modgfx09_start # spinning yellow ring disc flying 200 units forward in 80 ticks; hits things, own light, sound
+114:text:18 modgfx10_start # flame of a fire: turning tube of fire texture, 24 high, with sparks, until modgfxFinish; variants 1, 2
+115:text:18 modgfx11_start # faint grey smoke column, 77 high and wider at the top, over a fire, until modgfxFinish
+116:text:18 modgfx12_start # inner flame of a fire: turning cone of fire texture, 18 high, until modgfxFinish
+117:text:18 modgfx13_start # faint grey smoke column, 40 high and narrower at the top, over a fire, until modgfxFinish
+118:text:18 modgfx14_start # plain light-blue beam, 120 high, that opens, turns and closes (300 ticks); lights nearby objects
+119:text:18 modgfx15_start # tube of purple streaks, 120 high, fades in and out in 200 ticks
+120:text:18 modgfx16_start # turning pale energy column, 120 high, with a spreading foot (200 ticks)
+121:text:18 modgfx17_start # wall torch flame: two crossed planes with fire texture; variant 2 blue; until modgfxFinish
+122:text:18 modgfx18_start # shrine: blue pillar that flattens into a wide low spiked ring, turns until modgfxFinish, then shrinks
+123:text:18 modgfx19_start # grey ripple ring lying flat that spreads to 400 units and fades in 80 ticks, with a sound
+125:text:18 modgfx21_start # smoke cone pointing forward from the object, its texture streams off, fades in 40 ticks
+126:text:18 modgfx22_start # as modgfx19 (spreading ripple ring), but green
+127:text:18 modgfx23_start # flat yellow-red fire burst, 60 wide, 96 ticks, with sparks, light, sound; only 20 of its 30 steps run
+128:text:18 modgfx24_start # ring of fire 70 wide: flames rise from the ground, flicker for a while, spread and die; sounds, light
+129:text:18 modgfx25_start # transporter: tube of light-blue streaks, 156 high, opens over 150 ticks, stays 250, closes; sound
+130:text:18 modgfx26_start # transporter: wider tube (26 units) of light-blue streaks, opens over 150 ticks, stays 300, fades
+131:text:18 modgfx27_start # tube of yellow energy bands, 270 high, opens, turns blue-white to yellow, closes (250 ticks); sound
+132:text:18 modgfx28_start # energy tube that spreads into a wide cone and fades (230 ticks): blue, variant 1 yellow and taller
+133:text:18 modgfx29_start # no mesh: only a light moving over the object's surroundings; 9 variants of colour and time
+134:text:18 modgfx30_start # no mesh: light (sky records 83, 84) that rises, stays until modgfxFinish and sinks again
+135:text:18 modgfx31_start # no mesh: as modgfx30 with light records 85, 86
+136:text:18 modgfx32_start # smoke puff: funnel sinks to the ground and spreads as a flat ring (60 ticks); particles 200, sound
+137:text:18 modgfx33_start # shot of a cannon: cone of blue lightning shrinking into the muzzle; variants 1 embers, 2 flames
+138:text:18 modgfx34_start # glowing lightning cone flying off 500-1500 units with a trail of particles 156; variant 1 flames
+139:text:18 modgfx35_start # flame hanging on one side of the object (burning ship); variant 1 burns for 4400 ticks with light
+140:text:18 modgfx36_start # thin rings of blue energy rising 80 units around the object, sound; variants set place and size
+141:text:18 modgfx37_start # short backward jet of glowing embers behind the object that widens and fades (60 ticks)
+142:text:18 modgfx38_start # bow wave: fan of white streaks on one side of the object (50 ticks); variant 1 on the other side
+143:text:18 modgfx39_start # cone of blue lightning that grows threefold and fades (90 ticks), lights surroundings; 2 other variants
+144:text:18 modgfx40_start # short flash: cone of blue lightning, 15 ticks
+145:text:18 modgfx41_start # laser beam 180 long made of energy bands, grows from its source; variants: yellow, red, blue, orange
+146:text:18 modgfx42_start # object appears: wall of energy rings, 48 high, that widens (80-150 ticks); 0-2 blue, 3-4 yellow
+147:text:18 modgfx43_start # shrine: turning bowl of blue cloud texture that closes in around the object, 940 ticks
+148:text:18 modgfx44_start # shrine: turning grey mist ring, smaller than modgfx43, 940 ticks
+149:text:18 modgfx45_start # spirit: light-blue star flare that swings round facing the camera and stretches away (105 ticks)
+150:text:18 modgfx46_start # no mesh: a light with particles 101 crossing 800-1200 units past the object; 4 colours
+151:text:18 modgfx47_start # flat disc of green mist, 640 wide, that fades in and out over 380 ticks
+152:text:18 modgfx48_start # force field hit: blue bubble that swells and fades in 140 ticks, with sound
+153:text:18 modgfx49_start # copy of modgfx47 (green mist disc) with scale 0, so nothing is visible; nothing starts it by number
+154:text:18 modgfx50_start # box of green cloud texture, 5 units, for 10 ticks
+155:text:18 modgfx51_start # two very long nested yellow energy beams shot forward; variants 0-3 start 30 units up/down/left/right
+156:text:18 modgfx52_start # flame of a fireball: turning fire tube, size and spin from the given record, about 300 ticks
+157:text:18 modgfx53_start # fireball tail: cone of blue lightning; variants 1 fire, 2 yellow flame with particles; gives light
+158:text:18 modgfx54_start # light rays: a faint thin triangle in a random direction that turns, stretches and fades (280 ticks)
+159:text:18 modgfx55_start # blue energy ring: spreads flat to 36 units, then draws in to a tall pillar and fades (200 ticks)
+160:text:18 modgfx56_start # fire ring as modgfx24 but twice as wide and much taller; dies out without the closing sound
+161:text:18 modgfx57_start # flower-shaped ring of flames, blue to pink, that opens, flickers and spreads (about 150 ticks)
+162:text:18 modgfx58_start # flat fan of white streaks shooting forward and spreading (52 ticks); size from the caller
+163:text:18 modgfx59_start # column of glowing embers, 750 high, fades in and out in 100 ticks
+164:text:18 modgfx60_start # as modgfx58 (fan of white streaks), but drawn without depth test (flag 0x10)
+165:text:18 modgfx61_start # square of flames that sinks 80 units while it spreads, 800 ticks (tent burning down)
+166:text:18 modgfx62_start # ember column 2520 high of random width; not started once game bit 0x63C is set
+168:text:18 modgfx64_start # small glowing ring sliding 14 units along the sword and fading; colour by variant, other way with arg5
+170:text:18 modgfx66_start # thin spark triangle (blue star texture) that swings about and fades in 150 ticks
+171:text:18 modgfx67_start # very thin beam of blue lightning, 156 high, that stays 1100 ticks, with looped sound
+172:text:18 modgfx68_start # tall tube of light-blue streaks, 580 high, for 1300 ticks; variant 1 collapses to the ground in 70
+173:text:18 modgfx69_start # big tube (200 units) of lightning lines that moves up and down 1200 units, 750 ticks
+174:text:18 modgfx70_start # lightning tube 7200 high that rises, turns orange with sound 0x794 and fades (450 ticks)
+175:text:18 modgfx71_start # upright ring of lightning lines that slides 900 units forward and back (600 ticks)
+176:text:18 modgfx72_start # spell burst: blue tube that widens to a cone and fades (76 ticks); variant 0 downward, others upward
+177:text:18 modgfx73_start # long purple beam that pulses until modgfxFinish, with particles 1757 and 1758 (boss Drakor)
+178:text:18 modgfx74_start # short breath of flame streaks pointing forward, 76 ticks (Tricky, Kyte)
+179:text:18 modgfx75_start # copy of modgfx10 (camp fire flame), but the count of its sparks is 0

@@ -1,13 +1,13 @@
-# DLL 41 (id 0x29): partfx_138 (particle effects 138-199)
+# DLL 41 (id 0x29): partfx_850 (particle effects 850-899)
 # text 0x1730, rodata 0x160, data 0x60, bss 0x20
 .include "dll.inc"
 
 dll_header 3, 1, 1
-dll_ctor   partfx_138_ctor
-dll_dtor   partfx_138_dtor
-dll_export partfx_138_func_18  # 0
-dll_export partfx_138_func_194  # 1
-dll_export partfx_138_func_20  # 2
+dll_ctor   partfx_850_ctor
+dll_dtor   partfx_850_dtor
+dll_export partfx_850_emptyExport0  # 0
+dll_export partfx_850_start  # 1
+dll_export partfx_850_update  # 2
 dll_header_end
 
 dll_got
@@ -17,30 +17,32 @@ got_import sinCosF_A, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
-    .word partfx_138_func_20
-    .word partfx_138_func_194
+    .word partfx_850_update
+    .word partfx_850_start
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel partfx_138_ctor
+glabel partfx_850_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel partfx_138_dtor
+glabel partfx_850_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_138_func_18
+glabel partfx_850_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
 # export 2
-glabel partfx_138_func_20
+glabel partfx_850_update
 /* 0020 */ lui    $gp, 0x0
 /* 0024 */ ori    $gp, $gp, 0x0
 /* 0028 */ nop
@@ -139,8 +141,9 @@ glabel partfx_138_func_20
 /* 018C */ jr     $ra
 /* 0190 */ addiu  $sp, $sp, 0x20
 
+# export 1: fills the settings of effects 850-871 (not 138) for expgfxAdd; else -1
 # export 1
-glabel partfx_138_func_194
+glabel partfx_850_start
 /* 0194 */ lui    $gp, 0x0
 /* 0198 */ ori    $gp, $gp, 0x0
 /* 019C */ nop

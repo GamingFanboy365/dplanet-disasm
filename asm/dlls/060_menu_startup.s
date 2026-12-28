@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_startup_ctor
 dll_dtor   menu_startup_dtor
 dll_export menuStartupUpdate  # 0
-dll_export menu_startup_func_4FC  # 1
+dll_export menuStartupEmptyExport1  # 1
 dll_export menuStartupDraw  # 2
 dll_header_end
 
@@ -387,8 +387,9 @@ glabel menuStartupUpdate
 /* 04F4 */ jr     $ra
 /* 04F8 */ nop
 
+# does nothing
 # export 1
-glabel menu_startup_func_4FC
+glabel menuStartupEmptyExport1
 /* 04FC */ jr     $ra
 /* 0500 */ nop
 
@@ -931,7 +932,8 @@ glabel menuStartupDraw
 /* 0D04 */ jr     $ra
 /* 0D08 */ nop
 
-glabel menu_startup_func_D0C
+# does nothing and is neither exported nor called
+glabel menuStartupEmptyUnused
 /* 0D0C */ jr     $ra
 /* 0D10 */ nop
 /* 0D14 */ nop

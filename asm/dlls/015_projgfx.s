@@ -8,11 +8,11 @@ dll_dtor   projgfx_dtor
 dll_export projgfxReset  # 0
 dll_export projgfxCreate  # 1
 dll_export projgfxUpdate  # 2
-dll_export projgfx_func_2BE4  # 3
+dll_export projgfxEmptyExport3  # 3
 dll_export projgfxFreeObject  # 4
 dll_export projgfxDraw  # 5
-dll_export projgfx_func_3654  # 6
-dll_export projgfx_func_3748  # 7
+dll_export projgfxSetValue118  # 6
+dll_export projgfxCopyPoint  # 7
 dll_header_end
 
 dll_got
@@ -51,7 +51,7 @@ dll_gp_relocs
     .word projgfxFreeObject
     .word projgfxDraw
     .word projgfxFree
-    .word projgfx_func_3654
+    .word projgfxSetValue118
     .word projgfxUpdateLight
     .word projgfxFindFree
     .word projgfxStraightLine
@@ -3144,8 +3144,9 @@ glabel projgfxUpdate
 /* 2BDC */ jr     $ra
 /* 2BE0 */ addiu  $sp, $sp, 0xC8
 
+# does nothing
 # export 3
-glabel projgfx_func_2BE4
+glabel projgfxEmptyExport3
 /* 2BE4 */ jr     $ra
 /* 2BE8 */ nop
 
@@ -3859,8 +3860,9 @@ glabel projgfxFree
 /* 364C */ jr     $ra
 /* 3650 */ addiu  $sp, $sp, 0x70
 
+# sets value 0x118 of all effects with an id; returns the id or -1; no other code reads the value
 # export 6
-glabel projgfx_func_3654
+glabel projgfxSetValue118
 /* 3654 */ lui    $gp, 0x0
 /* 3658 */ ori    $gp, $gp, 0x0
 /* 365C */ nop
@@ -3930,8 +3932,9 @@ glabel projgfx_func_3654
 /* 3740 */ jr     $ra
 /* 3744 */ nop
 
+# copies a position and returns 0; projgfx01 takes its end point through it
 # export 7
-glabel projgfx_func_3748
+glabel projgfxCopyPoint
 /* 3748 */ sw     $a0, 0x0($sp)
 /* 374C */ sw     $a3, 0xC($sp)
 /* 3750 */ lwc1   $f4, 0x0($a1)

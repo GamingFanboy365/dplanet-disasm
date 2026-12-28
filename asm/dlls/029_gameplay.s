@@ -10,7 +10,7 @@ dll_export gameplayNewGame  # 1
 dll_export gameplayLoadSlot  # 2
 dll_export gameplayCopySlot  # 3
 dll_export gameplaySave  # 4
-dll_export gameplay_func_94C  # 5
+dll_export gameplayEmptyExport5  # 5
 dll_export gameplaySavePoint  # 6
 dll_export gameplayGoToSavePoint  # 7
 dll_export gameplaySetRestartPoint  # 8
@@ -52,8 +52,8 @@ dll_export gameplayIsCheatFound  # 43
 dll_export gameplaySetCheatFound  # 44
 dll_export gameplayIsCheatOn  # 45
 dll_export gameplaySetCheat  # 46
-dll_export gameplay_func_1B78  # 47
-dll_export gameplay_func_1BC4  # 48
+dll_export gameplayIsCinemaFound  # 47
+dll_export gameplaySetCinemaFound  # 48
 dll_header_end
 
 dll_got
@@ -129,8 +129,8 @@ dll_gp_relocs
     .word gameplaySetCheatFound
     .word gameplayIsCheatOn
     .word gameplaySetCheat
-    .word gameplay_func_1B78
-    .word gameplay_func_1BC4
+    .word gameplayIsCinemaFound
+    .word gameplaySetCinemaFound
 dll_data_relocs
 dll_got_end
 
@@ -788,8 +788,9 @@ glabel gameplayGetOptions
 /* 0944 */ jr     $ra
 /* 0948 */ nop
 
+# does nothing
 # export 5
-glabel gameplay_func_94C
+glabel gameplayEmptyExport5
 /* 094C */ sw     $a0, 0x0($sp)
 /* 0950 */ jr     $ra
 /* 0954 */ nop
@@ -2181,8 +2182,9 @@ glabel gameplaySetCheat
 /* 1B70 */ jr     $ra
 /* 1B74 */ nop
 
+# bit n of the options field after found and active cheats; probably the CINEMA page; never called
 # export 47
-glabel gameplay_func_1B78
+glabel gameplayIsCinemaFound
 /* 1B78 */ lui    $gp, 0x0
 /* 1B7C */ ori    $gp, $gp, 0x0
 /* 1B80 */ nop
@@ -2204,8 +2206,9 @@ glabel gameplay_func_1B78
 /* 1BBC */ jr     $ra
 /* 1BC0 */ nop
 
+# sets bit n of the same field; probably for the CINEMA page; never called
 # export 48
-glabel gameplay_func_1BC4
+glabel gameplaySetCinemaFound
 /* 1BC4 */ lui    $gp, 0x0
 /* 1BC8 */ ori    $gp, $gp, 0x0
 /* 1BCC */ nop

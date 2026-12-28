@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx55_ctor
 dll_dtor   modgfx55_dtor
-dll_export modgfx55_func_18  # 0
+dll_export modgfx55_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx55_func_18
+    .word modgfx55_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx55_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# blue energy ring: spreads flat to 36 units, then draws in to a tall pillar and fades (200 ticks)
 # export 0
-glabel modgfx55_func_18
+glabel modgfx55_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

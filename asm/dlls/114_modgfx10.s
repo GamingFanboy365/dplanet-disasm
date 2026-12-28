@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx10_ctor
 dll_dtor   modgfx10_dtor
-dll_export modgfx10_func_18  # 0
+dll_export modgfx10_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx10_func_18
+    .word modgfx10_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx10_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# flame of a fire: turning tube of fire texture, 24 high, with sparks, until modgfxFinish; variants 1, 2
 # export 0
-glabel modgfx10_func_18
+glabel modgfx10_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

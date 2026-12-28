@@ -10,11 +10,11 @@ dll_export expgfxAdd  # 1
 dll_export expgfxUpdateAll  # 2
 dll_export expgfxClear  # 3
 dll_export expgfxFreeObject  # 4
-dll_export expgfx_func_1048  # 5
+dll_export expgfxFreeObjectExport5  # 5
 dll_export expgfxDraw  # 6
-dll_export expgfx_func_1EEC  # 7
-dll_export expgfx_func_1EF4  # 8
-dll_export expgfx_func_1F0C  # 9
+dll_export expgfxEmptyExport7  # 7
+dll_export expgfxEmptyExport8  # 8
+dll_export expgfxFreeObjectExport9  # 9
 dll_export expgfxObjectOrder  # 10
 dll_header_end
 
@@ -59,9 +59,9 @@ dll_gp_relocs
     .word expgfxUpdateAll
     .word expgfxClear
     .word expgfxFreeObject
-    .word expgfx_func_1048
+    .word expgfxFreeObjectExport5
     .word expgfxDraw
-    .word expgfx_func_1F0C
+    .word expgfxFreeObjectExport9
     .word expgfxObjectOrder
     .word expgfxFindSource
     .word expgfxFreeSource
@@ -1198,8 +1198,9 @@ glabel expgfxFreeObject
 /* 1040 */ jr     $ra
 /* 1044 */ addiu  $sp, $sp, 0x60
 
+# only calls expgfxFreeObject; the one that about 100 objects use when they are freed
 # export 5
-glabel expgfx_func_1048
+glabel expgfxFreeObjectExport5
 /* 1048 */ lui    $gp, 0x0
 /* 104C */ ori    $gp, $gp, 0x0
 /* 1050 */ nop
@@ -2223,13 +2224,15 @@ glabel expgfxDraw
 /* 1EE4 */ jr     $ra
 /* 1EE8 */ addiu  $sp, $sp, 0x138
 
+# does nothing
 # export 7
-glabel expgfx_func_1EEC
+glabel expgfxEmptyExport7
 /* 1EEC */ jr     $ra
 /* 1EF0 */ nop
 
+# does nothing, four arguments
 # export 8
-glabel expgfx_func_1EF4
+glabel expgfxEmptyExport8
 /* 1EF4 */ sw     $a0, 0x0($sp)
 /* 1EF8 */ sw     $a1, 0x4($sp)
 /* 1EFC */ sw     $a2, 0x8($sp)
@@ -2237,8 +2240,9 @@ glabel expgfx_func_1EF4
 /* 1F04 */ jr     $ra
 /* 1F08 */ nop
 
+# only calls expgfxFreeObject, the same as export 5
 # export 9
-glabel expgfx_func_1F0C
+glabel expgfxFreeObjectExport9
 /* 1F0C */ lui    $gp, 0x0
 /* 1F10 */ ori    $gp, $gp, 0x0
 /* 1F14 */ nop

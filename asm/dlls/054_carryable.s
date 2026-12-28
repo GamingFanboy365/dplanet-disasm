@@ -9,13 +9,13 @@ dll_export carryableInit  # 0
 dll_export carryableUpdate  # 1
 dll_export carryableIsDrawn  # 2
 dll_export carryableFree  # 3
-dll_export carryable_func_6A0  # 4
-dll_export carryable_func_6AC  # 5
-dll_export carryable_func_6C0  # 6
+dll_export carryableGetState  # 4
+dll_export carryableWasPickedUp  # 5
+dll_export carryableGetGroundType  # 6
 dll_export carryableSetFalls  # 7
-dll_export carryable_func_704  # 8
-dll_export carryable_func_73C  # 9
-dll_export carryable_func_760  # 10
+dll_export carryableSetCannotDrop  # 8
+dll_export carryableCannotDrop  # 9
+dll_export carryableSetNoSavePosition  # 10
 dll_export carryableDrop  # 11
 dll_header_end
 
@@ -520,22 +520,25 @@ glabel carryableFree
 /* 0698 */ jr     $ra
 /* 069C */ nop
 
+# 0 lying, not 0 picked up or carried
 # export 4
-glabel carryable_func_6A0
+glabel carryableGetState
 /* 06A0 */ lb     $v0, 0x5($a0)
 /* 06A4 */ jr     $ra
 /* 06A8 */ nop
 
+# was the object picked up in this frame?
 # export 5
-glabel carryable_func_6AC
+glabel carryableWasPickedUp
 /* 06AC */ lbu    $v0, 0x7($a0)
 /* 06B0 */ andi   $t6, $v0, 0x1
 /* 06B4 */ or     $v0, $t6, $zero
 /* 06B8 */ jr     $ra
 /* 06BC */ nop
 
+# highest ground type below the lying object, from the track
 # export 6
-glabel carryable_func_6C0
+glabel carryableGetGroundType
 /* 06C0 */ lbu    $v0, 0x8($a0)
 /* 06C4 */ jr     $ra
 /* 06C8 */ nop
@@ -559,8 +562,9 @@ glabel carryableSetFalls
 /* 06FC */ jr     $ra
 /* 0700 */ nop
 
+# while set the A button only plays the refusal sound 0x912
 # export 8
-glabel carryable_func_704
+glabel carryableSetCannotDrop
 /* 0704 */ sw     $a1, 0x4($sp)
 /* 0708 */ andi   $t6, $a1, 0xFF
 /* 070C */ or     $a1, $t6, $zero
@@ -577,8 +581,9 @@ glabel carryable_func_704
 /* 0734 */ jr     $ra
 /* 0738 */ nop
 
+# reads this flag
 # export 9
-glabel carryable_func_73C
+glabel carryableCannotDrop
 /* 073C */ lbu    $t6, 0x7($a0)
 /* 0740 */ or     $v0, $zero, $zero
 /* 0744 */ andi   $t7, $t6, 0x4
@@ -590,8 +595,9 @@ glabel carryable_func_73C
 /* 0758 */ jr     $ra
 /* 075C */ nop
 
+# while set the place where the object is put down is not stored in the map state; barrels set it
 # export 10
-glabel carryable_func_760
+glabel carryableSetNoSavePosition
 /* 0760 */ sw     $a1, 0x4($sp)
 /* 0764 */ andi   $t6, $a1, 0xFF
 /* 0768 */ or     $a1, $t6, $zero

@@ -5,8 +5,8 @@
 dll_header 6, 1, 1
 dll_ctor   partpoints_ctor
 dll_dtor   partpoints_dtor
-dll_export partpoints_func_2C8  # 0
-dll_export partpoints_func_2D0  # 1
+dll_export partpointsEmptyExport0  # 0
+dll_export partpointsEmptyExport1  # 1
 dll_export partpointsPartfxAtJoints  # 2
 dll_export partpointsPartfxAtHeight  # 3
 dll_export partpointsDrawJointSheets  # 4
@@ -345,13 +345,15 @@ glabel partpoints_dtor
 /* 02C0 */ jr     $ra
 /* 02C4 */ addiu  $sp, $sp, 0x28
 
+# does nothing
 # export 0
-glabel partpoints_func_2C8
+glabel partpointsEmptyExport0
 /* 02C8 */ jr     $ra
 /* 02CC */ nop
 
+# does nothing
 # export 1
-glabel partpoints_func_2D0
+glabel partpointsEmptyExport1
 /* 02D0 */ sw     $a0, 0x0($sp)
 /* 02D4 */ jr     $ra
 /* 02D8 */ nop

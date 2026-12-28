@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx60_ctor
 dll_dtor   modgfx60_dtor
-dll_export modgfx60_func_18  # 0
+dll_export modgfx60_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx60_func_18
+    .word modgfx60_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx60_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# as modgfx58 (fan of white streaks), but drawn without depth test (flag 0x10)
 # export 0
-glabel modgfx60_func_18
+glabel modgfx60_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

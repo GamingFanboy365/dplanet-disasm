@@ -14,10 +14,10 @@ dll_export hudFindTargets  # 5
 dll_export hudIsItemChosen  # 6
 dll_export hudWasItemUsed  # 7
 dll_export hudWasOneOfUsed  # 8
-dll_export hud_func_F24  # 9
-dll_export hud_func_F40  # 10
-dll_export hud_func_70A0  # 11
-dll_export hud_func_130C  # 12
+dll_export hudGetOpenPage  # 9
+dll_export hudGetParentItem  # 10
+dll_export hudSetFlag88  # 11
+dll_export hudForceInfoText  # 12
 dll_export hudShowMessage  # 13
 dll_export hudHideMessage  # 14
 dll_export hudBlockButtons  # 15
@@ -89,12 +89,12 @@ dll_gp_relocs
     .word hudIsItemChosen
     .word hudWasItemUsed
     .word hudWasOneOfUsed
-    .word hud_func_F24
-    .word hud_func_F40
+    .word hudGetOpenPage
+    .word hudGetParentItem
     .word hudFindTargets
     .word hudResetMenu
     .word hudResetStatus
-    .word hud_func_130C
+    .word hudForceInfoText
     .word hudShowMessage
     .word hudHideMessage
     .word hudUpdateMessage
@@ -126,7 +126,7 @@ dll_gp_relocs
     .word hudShowItemIcon
     .word hudShowTextureIcon
     .word hudDrawPickupIcon
-    .word hud_func_70A0
+    .word hudSetFlag88
     .word hudBarCreate
     .word hudBarSetValue
     .word hudBarDraw
@@ -1217,8 +1217,9 @@ glabel hudWasOneOfUsed
 /* 0F1C */ jr     $ra
 /* 0F20 */ nop
 
+# returns the number of the page the C button menu shows (0 closed, 2-4 first level, 5-7 second level)
 # export 9
-glabel hud_func_F24
+glabel hudGetOpenPage
 /* 0F24 */ lui    $gp, 0x0
 /* 0F28 */ ori    $gp, $gp, 0x0
 /* 0F2C */ nop
@@ -1227,8 +1228,9 @@ glabel hud_func_F24
 /* 0F38 */ jr     $ra
 /* 0F3C */ nop
 
+# returns the item whose own page of choices is open; users compare it with 0x387 or a food bag
 # export 10
-glabel hud_func_F40
+glabel hudGetParentItem
 /* 0F40 */ lui    $gp, 0x0
 /* 0F44 */ ori    $gp, $gp, 0x0
 /* 0F48 */ nop
@@ -1504,8 +1506,9 @@ glabel hudResetStatus
 /* 1304 */ jr     $ra
 /* 1308 */ nop
 
+# sets text number and position that hudControl shows in the info box instead of the target's text
 # export 12
-glabel hud_func_130C
+glabel hudForceInfoText
 /* 130C */ lui    $gp, 0x0
 /* 1310 */ ori    $gp, $gp, 0x0
 /* 1314 */ nop
@@ -7939,8 +7942,9 @@ glabel hudDrawPickupIcon
 /* 7098 */ jr     $ra
 /* 709C */ addiu  $sp, $sp, 0x38
 
+# sets a byte that nothing in the DLL reads; the food bag sets it to 0 and back to 1 around its check
 # export 11
-glabel hud_func_70A0
+glabel hudSetFlag88
 /* 70A0 */ lui    $gp, 0x0
 /* 70A4 */ ori    $gp, $gp, 0x0
 /* 70A8 */ nop

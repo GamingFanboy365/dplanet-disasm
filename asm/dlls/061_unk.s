@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   dll61_ctor
 dll_dtor   dll61_dtor
 dll_export menu61Update  # 0
-dll_export dll61_func_2D0  # 1
+dll_export menu61EmptyExport1  # 1
 dll_export menu61Draw  # 2
 dll_header_end
 
@@ -228,8 +228,9 @@ glabel menu61Update
 /* 02C8 */ jr     $ra
 /* 02CC */ nop
 
+# does nothing
 # export 1
-glabel dll61_func_2D0
+glabel menu61EmptyExport1
 /* 02D0 */ jr     $ra
 /* 02D4 */ nop
 

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx70_ctor
 dll_dtor   modgfx70_dtor
-dll_export modgfx70_func_18  # 0
+dll_export modgfx70_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx70_func_18
+    .word modgfx70_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx70_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# lightning tube 7200 high that rises, turns orange with sound 0x794 and fades (450 ticks)
 # export 0
-glabel modgfx70_func_18
+glabel modgfx70_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

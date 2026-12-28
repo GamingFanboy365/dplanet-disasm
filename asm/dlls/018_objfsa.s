@@ -8,7 +8,7 @@ dll_dtor   objfsa_dtor
 dll_export objfsaInit  # 0
 dll_export objfsaUpdate  # 1
 dll_export objfsaRerun  # 2
-dll_export objfsa_func_75C  # 3
+dll_export objfsaSetSnapPoint  # 3
 dll_export objfsaSetState  # 4
 dll_export objfsaStickToPoint  # 5
 dll_export objfsaStickToPointRange  # 6
@@ -23,11 +23,11 @@ dll_export objfsaFindCurve  # 14
 dll_export objfsaFollowCurve  # 15
 dll_export objfsaStickToSpeed  # 16
 dll_export objfsaClearSpeed  # 17
-dll_export objfsa_func_1600  # 18
+dll_export objfsaSetWalkAnims  # 18
 dll_export objfsaWalkAnim  # 19
 dll_export objfsaPlayModgfx  # 20
 dll_export objfsaPlayPartfx  # 21
-dll_export objfsa_func_13E4  # 22
+dll_export objfsaEmptyExport22  # 22
 dll_header_end
 
 dll_got
@@ -43,7 +43,7 @@ got_import arctan2f, 0x30
 got_import gDLL_amsfx, 0x34
 got_import gDLL_curves, 0x38
 got_func   objfsaStickToPoint, 0x3C
-got_func   objfsa_func_13E4, 0x40
+got_func   objfsaEmptyExport22, 0x40
 got_import objSetAnim, 0x44
 got_import objCalcAnimSpeed, 0x48
 got_import objSetBlendAnim, 0x4C
@@ -57,7 +57,7 @@ dll_gp_relocs
     .word objfsaInit
     .word objfsaUpdate
     .word objfsaRerun
-    .word objfsa_func_75C
+    .word objfsaSetSnapPoint
     .word objfsaSetState
     .word objfsaRunMoveStates
     .word objfsaRunLogicStates
@@ -72,7 +72,7 @@ dll_gp_relocs
     .word objfsaFollowCurve
     .word objfsaStickToSpeed
     .word objfsaClearSpeed
-    .word objfsa_func_1600
+    .word objfsaSetWalkAnims
     .word objfsaWalkAnim
     .word objfsaPlayModgfx
     .word objfsaPlayPartfx
@@ -594,8 +594,9 @@ glabel objfsaRerun
 /* 0754 */ jr     $ra
 /* 0758 */ nop
 
+# place the object is put on exactly if the next objfsaUpdate brings it nearer than 1 unit
 # export 3
-glabel objfsa_func_75C
+glabel objfsaSetSnapPoint
 /* 075C */ lui    $gp, 0x0
 /* 0760 */ ori    $gp, $gp, 0x0
 /* 0764 */ nop
@@ -1486,7 +1487,7 @@ glabel objfsaFollowCurve
 /* 13AC */ nop
 /* 13B0 */ bc1fl  .L13D4
 /* 13B4 */ lw     $ra, 0x24($sp)
-/* 13B8 */ lw     $t9, GOT_objfsa_func_13E4($gp)
+/* 13B8 */ lw     $t9, GOT_objfsaEmptyExport22($gp)
 /* 13BC */ or     $a0, $s0, $zero
 /* 13C0 */ or     $a1, $zero, $zero
 /* 13C4 */ jalr   $t9
@@ -1500,8 +1501,9 @@ glabel objfsaFollowCurve
 /* 13DC */ jr     $ra
 /* 13E0 */ nop
 
+# does nothing; objfsaFollowCurve calls it
 # export 22
-glabel objfsa_func_13E4
+glabel objfsaEmptyExport22
 /* 13E4 */ sw     $a0, 0x0($sp)
 /* 13E8 */ sw     $a1, 0x4($sp)
 /* 13EC */ jr     $ra
@@ -1650,8 +1652,9 @@ glabel objfsaClearSpeed
 /* 15F8 */ jr     $ra
 /* 15FC */ nop
 
+# sets the forward and backward animation for objfsaWalkAnim
 # export 18
-glabel objfsa_func_1600
+glabel objfsaSetWalkAnims
 /* 1600 */ lui    $gp, 0x0
 /* 1604 */ ori    $gp, $gp, 0x0
 /* 1608 */ nop

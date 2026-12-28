@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx66_ctor
 dll_dtor   modgfx66_dtor
-dll_export modgfx66_func_18  # 0
+dll_export modgfx66_start  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_modgfx, 0x14
 dll_gp_relocs
-    .word modgfx66_func_18
+    .word modgfx66_start
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel modgfx66_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# thin spark triangle (blue star texture) that swings about and fades in 150 ticks
 # export 0
-glabel modgfx66_func_18
+glabel modgfx66_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

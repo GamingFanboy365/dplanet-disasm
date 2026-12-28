@@ -5,14 +5,14 @@
 dll_header 3, 1, 1
 dll_ctor   partfx_old_ctor
 dll_dtor   partfx_old_dtor
-dll_export partfx_old_func_18  # 0
-dll_export partfx_old_func_20  # 1
-dll_export partfx_old_func_2C  # 2
+dll_export partfxOldEmptyExport0  # 0
+dll_export partfxOldEmptyExport1  # 1
+dll_export partfxOldSetUnusedByte  # 2
 dll_header_end
 
 dll_got
 dll_gp_relocs
-    .word partfx_old_func_2C
+    .word partfxOldSetUnusedByte
 dll_data_relocs
     .word data_C30
     .word data_C34
@@ -132,19 +132,22 @@ glabel partfx_old_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# does nothing
 # export 0
-glabel partfx_old_func_18
+glabel partfxOldEmptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# does nothing; the player's draw function still calls it
 # export 1
-glabel partfx_old_func_20
+glabel partfxOldEmptyExport1
 /* 0020 */ sw     $a0, 0x0($sp)
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 
+# stores a byte that nothing reads; called by Trigger and DIM_Boss
 # export 2
-glabel partfx_old_func_2C
+glabel partfxOldSetUnusedByte
 /* 002C */ lui    $gp, 0x0
 /* 0030 */ ori    $gp, $gp, 0x0
 /* 0034 */ nop

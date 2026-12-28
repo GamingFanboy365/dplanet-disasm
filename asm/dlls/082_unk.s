@@ -5,7 +5,7 @@
 dll_header 1, 0, 0
 dll_ctor   dll82_ctor
 dll_dtor   dll82_dtor
-dll_export dll82_func_18  # 0
+dll_export trigger82EmptyExport0  # 0
 dll_header_end
 
 dll_text
@@ -20,8 +20,9 @@ glabel dll82_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# does nothing; its messages "in cave" and "out of cave" are still in the DLL
 # export 0
-glabel dll82_func_18
+glabel trigger82EmptyExport0
 /* 0018 */ sw     $a0, 0x0($sp)
 /* 001C */ sw     $a1, 0x4($sp)
 /* 0020 */ sw     $a2, 0x8($sp)
@@ -29,7 +30,8 @@ glabel dll82_func_18
 /* 0028 */ jr     $ra
 /* 002C */ nop
 
-glabel dll82_func_30
+# not code: the texts "in cave" and "out of cave", which no instruction uses
+glabel trigger82UnusedText
 /* 0030 */ ldl    $t6, 0x2063($t3)
 /* 0034 */ daddi  $s6, $t3, 0x650A
 /* 0038 */ nop

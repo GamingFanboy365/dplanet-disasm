@@ -8,7 +8,7 @@ dll_dtor   cam_attention_dtor
 dll_export camAttentionStart  # 0
 dll_export camAttentionUpdate  # 1
 dll_export camAttentionEnd  # 2
-dll_export cam_attention_func_B04  # 3
+dll_export camAttentionEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -798,8 +798,9 @@ glabel camAttentionEnd
 /* 0AFC */ jr     $ra
 /* 0B00 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel cam_attention_func_B04
+glabel camAttentionEmptySetValues
 /* 0B04 */ sw     $a0, 0x0($sp)
 /* 0B08 */ sw     $a1, 0x4($sp)
 /* 0B0C */ jr     $ra

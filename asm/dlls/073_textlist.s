@@ -9,10 +9,10 @@ dll_export textlistBegin  # 0
 dll_export textlistBeginNarrow  # 1
 dll_export textlistAddPulsing  # 2
 dll_export textlistAdd  # 3
-dll_export textlist_func_540  # 4
+dll_export textlistSetBackResult  # 4
 dll_export textlistUpdate  # 5
 dll_export textlistSetFont  # 6
-dll_export textlist_func_764  # 7
+dll_export textlistSetButtonsOn  # 7
 dll_export textlistGetCount  # 8
 dll_header_end
 
@@ -34,10 +34,10 @@ dll_gp_relocs
     .word textlistBeginNarrow
     .word textlistAddPulsing
     .word textlistAdd
-    .word textlist_func_540
+    .word textlistSetBackResult
     .word textlistUpdate
     .word textlistSetFont
-    .word textlist_func_764
+    .word textlistSetButtonsOn
     .word textlistGetCount
 dll_data_relocs
 dll_got_end
@@ -405,8 +405,9 @@ glabel textlistAdd
 /* 0538 */ jr     $ra
 /* 053C */ addiu  $sp, $sp, 0x28
 
+# value that textlistUpdate returns for the B button; -1 (nothing) at the start of a list
 # export 4
-glabel textlist_func_540
+glabel textlistSetBackResult
 /* 0540 */ lui    $gp, 0x0
 /* 0544 */ ori    $gp, $gp, 0x0
 /* 0548 */ nop
@@ -564,8 +565,9 @@ glabel textlistSetFont
 /* 075C */ jr     $ra
 /* 0760 */ nop
 
+# with 0 the next textlistUpdate ignores the buttons once
 # export 7
-glabel textlist_func_764
+glabel textlistSetButtonsOn
 /* 0764 */ lui    $gp, 0x0
 /* 0768 */ ori    $gp, $gp, 0x0
 /* 076C */ nop

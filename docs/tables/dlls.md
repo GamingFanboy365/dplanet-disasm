@@ -39,23 +39,23 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 31 | `savegame` | flash saves: "flashLoadGame", "flashSaveGame" |
 | 32 | `partpoints` | particle effects around enemies; also holds unused strings that would dump float arrays as C source |
 | 33 | `baddiecontrol` | shared enemy behaviour, on top of objfsa |
-| 34 | `partfx_1500` | particle effects 1500-1600 |
+| 34 | `partfx_1500` | particle effects 1500-1600, 900-948 |
 | 35 | `partfx_600` | particle effects 600-699 |
 | 36 | `partfx_500` | particle effects 500-599 |
 | 37 | `partfx_400` | particle effects 400-499 |
 | 38 | `partfx_200` | particle effects 200-299 |
 | 39 | `partfx_1050` | particle effects 1050-1099 |
-| 40 | `partfx_1850` | particle effects 1850-1899 |
-| 41 | `partfx_138` | particle effects 138-199 |
+| 40 | `partfx_138` | particle effects 132, 133, 138-199 |
+| 41 | `partfx_850` | particle effects 850-899 |
 | 42 | `partfx_950` | particle effects 950-989 |
-| 43 | `partfx_850` | particle effects 850-899 |
-| 44 | `partfx_810` | particle effects 810-848 |
-| 45 | `partfx_300` | particle effects 300-399 |
-| 46 | `partfx_1150` | particle effects 1150-1199 |
+| 43 | `partfx_810` | particle effects 810-848 |
+| 44 | `partfx_300` | particle effects 300-399 |
+| 45 | `partfx_1150` | particle effects 1150-1199 |
+| 46 | `partfx_1100` | particle effects 1100-1149 |
 | 47 | `partfx_1200` | particle effects 1200-1249 |
 | 48 | `partfx_1000` | particle effects 1000-1049 |
-| 49 | `partfx_1100` | particle effects 1100-1149 |
-| 50 | `partfx_1751` | particle effects 1751-1799 |
+| 49 | `partfx_1751` | particle effects 1751-1799 |
+| 50 | `partfx_1850` | particle effects 1850-1899 |
 | 51 | `partfx_1800` | particle effects 1800-1849 |
 | 52 | `partfx_1900` | particle effects 1900-1949 |
 | 53 | `movelib` | "MOVELIB LOADED" |

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx56_ctor
 dll_dtor   modgfx56_dtor
-dll_export modgfx56_func_18  # 0
+dll_export modgfx56_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx56_func_18
+    .word modgfx56_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx56_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# fire ring as modgfx24 but twice as wide and much taller; dies out without the closing sound
 # export 0
-glabel modgfx56_func_18
+glabel modgfx56_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

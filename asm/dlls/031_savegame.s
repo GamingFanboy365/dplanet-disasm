@@ -476,7 +476,8 @@ glabel savegameFlashInit
 /* 0630 */ jr     $ra
 /* 0634 */ nop
 
-glabel savegame_func_638
+# does nothing and is neither exported nor called
+glabel savegameEmptyUnused
 /* 0638 */ jr     $ra
 /* 063C */ nop
 

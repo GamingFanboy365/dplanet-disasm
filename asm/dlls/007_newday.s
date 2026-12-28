@@ -12,12 +12,12 @@ dll_export newdayDrawSun  # 3
 dll_export newdayGetTime  # 4
 dll_export newdayGetSpeed  # 5
 dll_export newdaySetSpeed  # 6
-dll_export newday_func_DAC  # 7
+dll_export newdayGetMoonDay  # 7
 dll_export newdayIsNight  # 8
 dll_export newdaySetTime  # 9
-dll_export newday_func_F24  # 10
+dll_export newdayIsLightBlending  # 10
 dll_export newdaySplitTime  # 11
-dll_export newday_func_FFC  # 12
+dll_export newdayIsCold  # 12
 dll_export newdayDrawSky  # 13
 dll_export newdayGetSkyColour  # 14
 dll_export newdayGetSkyColours  # 15
@@ -97,11 +97,11 @@ dll_gp_relocs
     .word newdayGetTime
     .word newdayGetSpeed
     .word newdaySetSpeed
-    .word newday_func_DAC
+    .word newdayGetMoonDay
     .word newdayIsNight
     .word newdaySetTime
-    .word newday_func_F24
-    .word newday_func_FFC
+    .word newdayIsLightBlending
+    .word newdayIsCold
     .word newdayDrawSky
     .word newdayGetSkyColour
     .word newdayGetSkyColours
@@ -1087,8 +1087,9 @@ glabel newdaySetSpeed
 /* 0DA4 */ jr     $ra
 /* 0DA8 */ nop
 
+# gives the counter that goes up by 1 each morning; newdayDrawSunMoon fetches it, never uses it
 # export 7
-glabel newday_func_DAC
+glabel newdayGetMoonDay
 /* 0DAC */ lui    $gp, 0x0
 /* 0DB0 */ ori    $gp, $gp, 0x0
 /* 0DB4 */ nop
@@ -1200,8 +1201,9 @@ glabel newdaySetTime
 /* 0F1C */ jr     $ra
 /* 0F20 */ nop
 
+# returns 1 from newdayStart until the light has faded over to the current sky record, then 0
 # export 10
-glabel newday_func_F24
+glabel newdayIsLightBlending
 /* 0F24 */ lui    $gp, 0x0
 /* 0F28 */ ori    $gp, $gp, 0x0
 /* 0F2C */ nop
@@ -1265,8 +1267,9 @@ glabel newdaySplitTime
 /* 0FF4 */ jr     $ra
 /* 0FF8 */ nop
 
+# value 0x56 of the sky record; while it is set the player breathes out particle effect 0xC9
 # export 12
-glabel newday_func_FFC
+glabel newdayIsCold
 /* 0FFC */ lui    $gp, 0x0
 /* 1000 */ ori    $gp, $gp, 0x0
 /* 1004 */ nop

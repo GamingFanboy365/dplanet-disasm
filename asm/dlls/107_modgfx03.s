@@ -5,7 +5,7 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx03_ctor
 dll_dtor   modgfx03_dtor
-dll_export modgfx03_func_18  # 0
+dll_export modgfx03_start  # 0
 dll_header_end
 
 dll_got
@@ -14,7 +14,7 @@ got_import vec3fRotate, 0x14
 got_import gDLL_modgfx, 0x18
 got_import gDLL_partfx, 0x1C
 dll_gp_relocs
-    .word modgfx03_func_18
+    .word modgfx03_start
 dll_data_relocs
 dll_got_end
 
@@ -30,8 +30,9 @@ glabel modgfx03_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# object breaks up: 5-20 pieces with a texture of its own model, plus particles by variant (0-20)
 # export 0
-glabel modgfx03_func_18
+glabel modgfx03_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

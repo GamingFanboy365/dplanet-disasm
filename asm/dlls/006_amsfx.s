@@ -6,7 +6,7 @@ dll_header 21, 1, 1
 dll_ctor   amsfx_ctor
 dll_dtor   amsfx_dtor
 dll_export amSfxUpdate  # 0
-dll_export amsfx_func_480  # 1
+dll_export amSfxEmptyExport1  # 1
 dll_export amSfxPlay  # 2
 dll_export amSfxSetGroupVolume  # 3
 dll_export amSfxSetVolume  # 4
@@ -15,7 +15,7 @@ dll_export amSfxStop  # 6
 dll_export amSfxStopObject  # 7
 dll_export amSfxIsPlaying  # 8
 dll_export amSfxFindObjects  # 9
-dll_export amsfx_func_DCC  # 10
+dll_export amSfxClearResultsExport10  # 10
 dll_export amSfxGetDef  # 11
 dll_export amSfxFlushCache  # 12
 dll_export amSfxPlayRaw  # 13
@@ -410,8 +410,9 @@ glabel amSfxUpdate
 /* 0478 */ jr     $ra
 /* 047C */ addiu  $sp, $sp, 0x38
 
+# does nothing; still called by animseqDoAction
 # export 1
-glabel amsfx_func_480
+glabel amSfxEmptyExport1
 /* 0480 */ sw     $a0, 0x0($sp)
 /* 0484 */ jr     $ra
 /* 0488 */ nop
@@ -1078,8 +1079,9 @@ glabel amSfxFindObjects
 /* 0DC4 */ jr     $ra
 /* 0DC8 */ addiu  $sp, $sp, 0x88
 
+# sets the two results to 0 and returns 0
 # export 10
-glabel amsfx_func_DCC
+glabel amSfxClearResultsExport10
 /* 0DCC */ sw     $a0, 0x0($sp)
 /* 0DD0 */ sw     $a1, 0x4($sp)
 /* 0DD4 */ sw     $zero, 0x0($a2)

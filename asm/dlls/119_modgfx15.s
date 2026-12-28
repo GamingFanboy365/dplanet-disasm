@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx15_ctor
 dll_dtor   modgfx15_dtor
-dll_export modgfx15_func_18  # 0
+dll_export modgfx15_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx15_func_18
+    .word modgfx15_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx15_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# tube of purple streaks, 120 high, fades in and out in 200 ticks
 # export 0
-glabel modgfx15_func_18
+glabel modgfx15_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

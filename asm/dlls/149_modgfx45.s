@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx45_ctor
 dll_dtor   modgfx45_dtor
-dll_export modgfx45_func_18  # 0
+dll_export modgfx45_start  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_modgfx, 0x14
 dll_gp_relocs
-    .word modgfx45_func_18
+    .word modgfx45_start
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel modgfx45_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# spirit: light-blue star flare that swings round facing the camera and stretches away (105 ticks)
 # export 0
-glabel modgfx45_func_18
+glabel modgfx45_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

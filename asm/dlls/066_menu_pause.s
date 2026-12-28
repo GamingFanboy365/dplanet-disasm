@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_pause_ctor
 dll_dtor   menu_pause_dtor
 dll_export menuPauseUpdate  # 0
-dll_export menu_pause_func_524  # 1
+dll_export menuPauseEmptyExport1  # 1
 dll_export menuPauseDraw  # 2
 dll_header_end
 
@@ -396,8 +396,9 @@ glabel menuPauseUpdate
 /* 051C */ jr     $ra
 /* 0520 */ nop
 
+# does nothing
 # export 1
-glabel menu_pause_func_524
+glabel menuPauseEmptyExport1
 /* 0524 */ jr     $ra
 /* 0528 */ nop
 

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx39_ctor
 dll_dtor   modgfx39_dtor
-dll_export modgfx39_func_18  # 0
+dll_export modgfx39_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx39_func_18
+    .word modgfx39_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx39_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# cone of blue lightning that grows threefold and fades (90 ticks), lights surroundings; 2 other variants
 # export 0
-glabel modgfx39_func_18
+glabel modgfx39_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -12,8 +12,8 @@ dll_export minicDraw  # 3
 dll_export minicFree  # 4
 dll_export minicSetSun  # 5
 dll_export minicSetActive  # 6
-dll_export minic_func_3710  # 7
-dll_export minic_func_3744  # 8
+dll_export minicSetLayerAngle  # 7
+dll_export minicSetRingAngle  # 8
 dll_export minicSetWind  # 9
 dll_header_end
 
@@ -49,8 +49,8 @@ dll_gp_relocs
     .word minicFree
     .word minicSetActive
     .word minicSetSun
-    .word minic_func_3710
-    .word minic_func_3744
+    .word minicSetLayerAngle
+    .word minicSetRingAngle
     .word minicSetWind
     .word minicLoadSet1
     .word minicLoadSet2
@@ -3794,8 +3794,9 @@ glabel minicSetSun
 /* 3708 */ jr     $ra
 /* 370C */ nop
 
+# yaw angle for the models of both layers in minicDraw; ship and cloud runner turn the sky with it
 # export 7
-glabel minic_func_3710
+glabel minicSetLayerAngle
 /* 3710 */ lui    $gp, 0x0
 /* 3714 */ ori    $gp, $gp, 0x0
 /* 3718 */ nop
@@ -3811,8 +3812,9 @@ glabel minic_func_3710
 /* 373C */ jr     $ra
 /* 3740 */ nop
 
+# yaw angle added for the ring around the camera in minicDraw
 # export 8
-glabel minic_func_3744
+glabel minicSetRingAngle
 /* 3744 */ lui    $gp, 0x0
 /* 3748 */ ori    $gp, $gp, 0x0
 /* 374C */ nop

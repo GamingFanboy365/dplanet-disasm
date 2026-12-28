@@ -5,8 +5,8 @@
 dll_header 3, 1, 0
 dll_ctor   menu_71_ctor
 dll_dtor   menu_71_dtor
-dll_export menu_71_func_34  # 0
-dll_export menu_71_func_40  # 1
+dll_export menu71EmptyUpdate  # 0
+dll_export menu71EmptyExport1  # 1
 dll_export menu71Draw  # 2
 dll_header_end
 
@@ -46,14 +46,16 @@ glabel menu_71_dtor
 /* 002C */ jr     $ra
 /* 0030 */ nop
 
+# export 0, called per frame: returns 0; the draw function does the work
 # export 0
-glabel menu_71_func_34
+glabel menu71EmptyUpdate
 /* 0034 */ or     $v0, $zero, $zero
 /* 0038 */ jr     $ra
 /* 003C */ nop
 
+# does nothing
 # export 1
-glabel menu_71_func_40
+glabel menu71EmptyExport1
 /* 0040 */ jr     $ra
 /* 0044 */ nop
 

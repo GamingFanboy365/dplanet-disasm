@@ -6,11 +6,11 @@ dll_header 13, 1, 1
 dll_ctor   movelib_ctor
 dll_dtor   movelib_dtor
 dll_export movelibLookAround  # 0
-dll_export movelib_func_B84  # 1
+dll_export movelibSetLookTarget  # 1
 dll_export movelibLookInit  # 2
 dll_export movelibLookUpdatePlace  # 3
 dll_export movelibSequenceTurnToPlayer  # 4
-dll_export movelib_func_B90  # 5
+dll_export movelibSetLookTimes  # 5
 dll_export movelibSetJointLimits  # 6
 dll_export movelibPlaceAtTag  # 7
 dll_export movelibGetTagDistance  # 8
@@ -896,14 +896,16 @@ glabel movelibLookAround
 /* 0B7C */ jr     $ra
 /* 0B80 */ nop
 
+# object that movelibLookAround looks at instead of the nearest of group 9
 # export 1
-glabel movelib_func_B84
+glabel movelibSetLookTarget
 /* 0B84 */ sw     $a1, 0x4A0($a0)
 /* 0B88 */ jr     $ra
 /* 0B8C */ nop
 
+# longest and shortest time that movelibLookAround keeps looking at one object
 # export 5
-glabel movelib_func_B90
+glabel movelibSetLookTimes
 /* 0B90 */ sw     $a1, 0x4AC($a0)
 /* 0B94 */ sw     $a2, 0x4B0($a0)
 /* 0B98 */ sw     $a1, 0x4B4($a0)

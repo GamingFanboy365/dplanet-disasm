@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   dll72_ctor
 dll_dtor   dll72_dtor
-dll_export dll72_func_100  # 0
-dll_export dll72_func_10C  # 1
-dll_export dll72_func_114  # 2
+dll_export menu72EmptyUpdate  # 0
+dll_export menu72EmptyExport1  # 1
+dll_export menu72Draw  # 2
 dll_header_end
 
 dll_got
@@ -17,7 +17,7 @@ got_import texDrawRects, 0x18
 dll_gp_relocs
     .word dll72_ctor
     .word dll72_dtor
-    .word dll72_func_114
+    .word menu72Draw
 dll_data_relocs
 dll_got_end
 
@@ -95,19 +95,22 @@ glabel dll72_dtor
 /* 00F8 */ jr     $ra
 /* 00FC */ addiu  $sp, $sp, 0x28
 
+# export 0, called per frame: returns 0
 # export 0
-glabel dll72_func_100
+glabel menu72EmptyUpdate
 /* 0100 */ or     $v0, $zero, $zero
 /* 0104 */ jr     $ra
 /* 0108 */ nop
 
+# does nothing
 # export 1
-glabel dll72_func_10C
+glabel menu72EmptyExport1
 /* 010C */ jr     $ra
 /* 0110 */ nop
 
+# draws the list of textures from 0x1EE on as one picture at 160,160
 # export 2
-glabel dll72_func_114
+glabel menu72Draw
 /* 0114 */ lui    $gp, 0x0
 /* 0118 */ ori    $gp, $gp, 0x0
 /* 011C */ nop

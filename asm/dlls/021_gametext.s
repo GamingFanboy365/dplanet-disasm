@@ -5,8 +5,8 @@
 dll_header 6, 1, 1
 dll_ctor   gametext_ctor
 dll_dtor   gametext_dtor
-dll_export gametext_func_160  # 0
-dll_export gametext_func_17C  # 1
+dll_export gametextGetLanguageCount  # 0
+dll_export gametextGetTextCount  # 1
 dll_export gametextSetLanguage  # 2
 dll_export gametextGetLanguage  # 3
 dll_export gametextLoad  # 4
@@ -23,8 +23,8 @@ got_import bcopy, 0x24
 dll_gp_relocs
     .word gametext_ctor
     .word gametext_dtor
-    .word gametext_func_160
-    .word gametext_func_17C
+    .word gametextGetLanguageCount
+    .word gametextGetTextCount
     .word gametextSetLanguage
     .word gametextGetLanguage
     .word gametextLoad
@@ -126,8 +126,9 @@ glabel gametext_dtor
 /* 0158 */ jr     $ra
 /* 015C */ nop
 
+# returns the first number of GAMETEXT.tab, the number of languages
 # export 0
-glabel gametext_func_160
+glabel gametextGetLanguageCount
 /* 0160 */ lui    $gp, 0x0
 /* 0164 */ ori    $gp, $gp, 0x0
 /* 0168 */ nop
@@ -136,8 +137,9 @@ glabel gametext_func_160
 /* 0174 */ jr     $ra
 /* 0178 */ nop
 
+# returns the second number of GAMETEXT.tab; the tables of a language are this long
 # export 1
-glabel gametext_func_17C
+glabel gametextGetTextCount
 /* 017C */ lui    $gp, 0x0
 /* 0180 */ ori    $gp, $gp, 0x0
 /* 0184 */ nop

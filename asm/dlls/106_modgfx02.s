@@ -5,7 +5,7 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx02_ctor
 dll_dtor   modgfx02_dtor
-dll_export modgfx02_func_18  # 0
+dll_export modgfx02_start  # 0
 dll_header_end
 
 dll_got
@@ -13,7 +13,7 @@ got_import mathRnd, 0x10
 got_import vec3fRotate, 0x14
 got_import gDLL_modgfx, 0x18
 dll_gp_relocs
-    .word modgfx02_func_18
+    .word modgfx02_start
 dll_data_relocs
 dll_got_end
 
@@ -29,8 +29,9 @@ glabel modgfx02_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# throws N flat coloured shards 400 units in random directions (80 ticks); variant 1: four-sided ones
 # export 0
-glabel modgfx02_func_18
+glabel modgfx02_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -16,28 +16,28 @@ dll_export animseqIndexCurves  # 7
 dll_export animseqFreeActor  # 8
 dll_export animseqUpdateAll  # 9
 dll_export animseqAttachObject  # 10
-dll_export animseq_func_88BC  # 11
-dll_export animseq_func_8878  # 12
-dll_export animseq_func_8884  # 13
-dll_export animseq_func_88A0  # 14
-dll_export animseq_func_88CC  # 15
-dll_export animseq_func_88E8  # 16
+dll_export animseqReturnZeroExport11  # 11
+dll_export animseqIsCameraAllowed  # 12
+dll_export animseqGetUnused2C  # 13
+dll_export animseqSetUnused2C  # 14
+dll_export animseqReturnZeroExport15  # 15
+dll_export animseqEmptyExport16  # 16
 dll_export animseqPlay  # 17
 dll_export animseqStop  # 18
 dll_export animseqSetCamera  # 19
 dll_export animseqSetReplacement  # 20
 dll_export animseqJumpTo  # 21
-dll_export animseq_func_9458  # 22
-dll_export animseq_func_9474  # 23
-dll_export animseq_func_949C  # 24
-dll_export animseq_func_94B8  # 25
-dll_export animseq_func_94E0  # 26
-dll_export animseq_func_94FC  # 27
+dll_export animseqGetFlag28  # 22
+dll_export animseqSetFlag28  # 23
+dll_export animseqGetCounter1  # 24
+dll_export animseqSetCounter1  # 25
+dll_export animseqGetCounter2  # 26
+dll_export animseqSetCounter2  # 27
 dll_export animseqSetTime  # 28
 dll_export animseqTurnToPlayer  # 29
-dll_export animseq_func_9E58  # 30
-dll_export animseq_func_9E88  # 31
-dll_export animseq_func_9F90  # 32
+dll_export animseqSetNextObject  # 30
+dll_export animseqSetNextOffset  # 31
+dll_export animseqSetUsePlacedPosition  # 32
 dll_header_end
 
 dll_got
@@ -100,7 +100,7 @@ got_import camSetShake, 0xEC
 got_import timerStart, 0xF0
 got_import timerPlaySound, 0xF4
 got_import D_8008C950, 0xF8
-got_func   animseq_func_8878, 0xFC
+got_func   animseqIsCameraAllowed, 0xFC
 got_import queueReadFilePart, 0x100
 got_func   animseqIndexCurves, 0x104
 got_import objGetList, 0x108
@@ -159,18 +159,18 @@ dll_gp_relocs
     .word animseqUpdateAll
     .word animseqFindObject
     .word animseqAttachObject
-    .word animseq_func_8884
-    .word animseq_func_88A0
+    .word animseqGetUnused2C
+    .word animseqSetUnused2C
     .word animseqPlay
     .word animseqStop
     .word animseqSetReplacement
     .word animseqTakeReplacement
-    .word animseq_func_9458
-    .word animseq_func_9474
-    .word animseq_func_949C
-    .word animseq_func_94B8
-    .word animseq_func_94E0
-    .word animseq_func_94FC
+    .word animseqGetFlag28
+    .word animseqSetFlag28
+    .word animseqGetCounter1
+    .word animseqSetCounter1
+    .word animseqGetCounter2
+    .word animseqSetCounter2
     .word animseqTurnToPlayer
     .word animseqResetHead
     .word animseqClearObjects
@@ -178,10 +178,10 @@ dll_gp_relocs
     .word animseqAddObject
     .word animseqStartTalkCamera
     .word animseqEndTalkCamera
-    .word animseq_func_9E58
-    .word animseq_func_9E88
+    .word animseqSetNextObject
+    .word animseqSetNextOffset
     .word animseqTurnSpine
-    .word animseq_func_9F90
+    .word animseqSetUsePlacedPosition
 dll_data_relocs
 dll_got_end
 
@@ -8231,7 +8231,7 @@ glabel animseqUpdateCamera
 /* 7328 */ lw     $t6, %lo(bss_6FC)($t6)
 /* 732C */ beqz   $t6, .L7550
 /* 7330 */ nop
-/* 7334 */ lw     $t9, GOT_animseq_func_8878($gp)
+/* 7334 */ lw     $t9, GOT_animseqIsCameraAllowed($gp)
 /* 7338 */ jalr   $t9
 /* 733C */ nop
 /* 7340 */ beqz   $v0, .L7958
@@ -9722,14 +9722,16 @@ glabel animseqAttachObject
 /* 8870 */ jr     $ra
 /* 8874 */ addiu  $sp, $sp, 0x78
 
+# always 1; animseqUpdateCamera moves the camera only if it is not 0
 # export 12
-glabel animseq_func_8878
+glabel animseqIsCameraAllowed
 /* 8878 */ addiu  $v0, $zero, 0x1
 /* 887C */ jr     $ra
 /* 8880 */ nop
 
+# returns a value that only the setter next to it writes
 # export 13
-glabel animseq_func_8884
+glabel animseqGetUnused2C
 /* 8884 */ lui    $gp, 0x0
 /* 8888 */ ori    $gp, $gp, 0x0
 /* 888C */ nop
@@ -9738,8 +9740,9 @@ glabel animseq_func_8884
 /* 8898 */ jr     $ra
 /* 889C */ nop
 
+# sets that value; nobody calls it
 # export 14
-glabel animseq_func_88A0
+glabel animseqSetUnused2C
 /* 88A0 */ lui    $gp, 0x0
 /* 88A4 */ ori    $gp, $gp, 0x0
 /* 88A8 */ nop
@@ -9748,15 +9751,17 @@ glabel animseq_func_88A0
 /* 88B4 */ jr     $ra
 /* 88B8 */ nop
 
+# returns 0, ignores its argument
 # export 11
-glabel animseq_func_88BC
+glabel animseqReturnZeroExport11
 /* 88BC */ sw     $a0, 0x0($sp)
 /* 88C0 */ or     $v0, $zero, $zero
 /* 88C4 */ jr     $ra
 /* 88C8 */ nop
 
+# returns 0, ignores its four arguments
 # export 15
-glabel animseq_func_88CC
+glabel animseqReturnZeroExport15
 /* 88CC */ sw     $a0, 0x0($sp)
 /* 88D0 */ sw     $a1, 0x4($sp)
 /* 88D4 */ sw     $a2, 0x8($sp)
@@ -9765,8 +9770,9 @@ glabel animseq_func_88CC
 /* 88E0 */ jr     $ra
 /* 88E4 */ nop
 
+# does nothing
 # export 16
-glabel animseq_func_88E8
+glabel animseqEmptyExport16
 /* 88E8 */ sw     $a0, 0x0($sp)
 /* 88EC */ sw     $a1, 0x4($sp)
 /* 88F0 */ sw     $a2, 0x8($sp)
@@ -10587,8 +10593,9 @@ glabel animseqJumpTo
 /* 9450 */ jr     $ra
 /* 9454 */ nop
 
+# returns the value that conditions 16 and 17 of a sequence test
 # export 22
-glabel animseq_func_9458
+glabel animseqGetFlag28
 /* 9458 */ lui    $gp, 0x0
 /* 945C */ ori    $gp, $gp, 0x0
 /* 9460 */ nop
@@ -10597,8 +10604,9 @@ glabel animseq_func_9458
 /* 946C */ jr     $ra
 /* 9470 */ nop
 
+# sets the value that conditions 16 and 17 of a sequence test
 # export 23
-glabel animseq_func_9474
+glabel animseqSetFlag28
 /* 9474 */ lui    $gp, 0x0
 /* 9478 */ ori    $gp, $gp, 0x0
 /* 947C */ nop
@@ -10610,8 +10618,9 @@ glabel animseq_func_9474
 /* 9494 */ jr     $ra
 /* 9498 */ nop
 
+# returns the counter that conditions 9 and 10 test for being above 0; Cannon counts it down
 # export 24
-glabel animseq_func_949C
+glabel animseqGetCounter1
 /* 949C */ lui    $gp, 0x0
 /* 94A0 */ ori    $gp, $gp, 0x0
 /* 94A4 */ nop
@@ -10620,8 +10629,9 @@ glabel animseq_func_949C
 /* 94B0 */ jr     $ra
 /* 94B4 */ nop
 
+# sets the counter that conditions 9 and 10 of a sequence test
 # export 25
-glabel animseq_func_94B8
+glabel animseqSetCounter1
 /* 94B8 */ lui    $gp, 0x0
 /* 94BC */ ori    $gp, $gp, 0x0
 /* 94C0 */ nop
@@ -10633,8 +10643,9 @@ glabel animseq_func_94B8
 /* 94D8 */ jr     $ra
 /* 94DC */ nop
 
+# returns the counter that conditions 11 and 12 test for being above 0; Cannon counts it down
 # export 26
-glabel animseq_func_94E0
+glabel animseqGetCounter2
 /* 94E0 */ lui    $gp, 0x0
 /* 94E4 */ ori    $gp, $gp, 0x0
 /* 94E8 */ nop
@@ -10643,8 +10654,9 @@ glabel animseq_func_94E0
 /* 94F4 */ jr     $ra
 /* 94F8 */ nop
 
+# sets the counter that conditions 11 and 12 of a sequence test
 # export 27
-glabel animseq_func_94FC
+glabel animseqSetCounter2
 /* 94FC */ lui    $gp, 0x0
 /* 9500 */ ori    $gp, $gp, 0x0
 /* 9504 */ nop
@@ -11306,8 +11318,9 @@ glabel animseqEndTalkCamera
 /* 9E50 */ jr     $ra
 /* 9E54 */ nop
 
+# object number that takes the place of the stand-in 0x443 in the next sequence, and the object to play it
 # export 30
-glabel animseq_func_9E58
+glabel animseqSetNextObject
 /* 9E58 */ lui    $gp, 0x0
 /* 9E5C */ ori    $gp, $gp, 0x0
 /* 9E60 */ nop
@@ -11321,8 +11334,9 @@ glabel animseq_func_9E58
 /* 9E80 */ jr     $ra
 /* 9E84 */ nop
 
+# offset for the place of the camera actor (object 0x1E) in the next sequence
 # export 31
-glabel animseq_func_9E88
+glabel animseqSetNextOffset
 /* 9E88 */ lui    $gp, 0x0
 /* 9E8C */ ori    $gp, $gp, 0x0
 /* 9E90 */ nop
@@ -11397,8 +11411,9 @@ glabel animseqTurnSpine
 /* 9F88 */ jr     $ra
 /* 9F8C */ addiu  $sp, $sp, 0x30
 
+# 0: next sequence uses the object's own values at 0x18, not those relative to its carrier; 1: undo
 # export 32
-glabel animseq_func_9F90
+glabel animseqSetUsePlacedPosition
 /* 9F90 */ lui    $gp, 0x0
 /* 9F94 */ ori    $gp, $gp, 0x0
 /* 9F98 */ nop

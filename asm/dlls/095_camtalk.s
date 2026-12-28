@@ -8,7 +8,7 @@ dll_dtor   camtalk_dtor
 dll_export camTalkStart  # 0
 dll_export camTalkUpdate  # 1
 dll_export camTalkEnd  # 2
-dll_export camtalk_func_584  # 3
+dll_export camTalkEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -417,8 +417,9 @@ glabel camTalkEnd
 /* 057C */ jr     $ra
 /* 0580 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camtalk_func_584
+glabel camTalkEmptySetValues
 /* 0584 */ sw     $a0, 0x0($sp)
 /* 0588 */ sw     $a1, 0x4($sp)
 /* 058C */ jr     $ra

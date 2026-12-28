@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_charselect_ctor
 dll_dtor   menu_charselect_dtor
 dll_export menuCharselectUpdate  # 0
-dll_export menu_charselect_func_42C  # 1
+dll_export menuCharselectEmptyExport1  # 1
 dll_export menuCharselectDraw  # 2
 dll_header_end
 
@@ -329,8 +329,9 @@ glabel menuCharselectUpdate
 /* 0424 */ jr     $ra
 /* 0428 */ nop
 
+# does nothing
 # export 1
-glabel menu_charselect_func_42C
+glabel menuCharselectEmptyExport1
 /* 042C */ jr     $ra
 /* 0430 */ nop
 

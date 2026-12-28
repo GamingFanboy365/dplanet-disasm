@@ -5,8 +5,8 @@
 dll_header 3, 1, 1
 dll_ctor   menu_levelselect_ctor
 dll_dtor   menu_levelselect_dtor
-dll_export menu_levelselect_func_18  # 0
-dll_export menu_levelselect_func_24  # 1
+dll_export menuLevelselectEmptyUpdate  # 0
+dll_export menuLevelselectEmptyExport1  # 1
 dll_export menuLevelselectDraw  # 2
 dll_header_end
 
@@ -36,14 +36,16 @@ glabel menu_levelselect_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0, called per frame: returns 0; the draw function does the work
 # export 0
-glabel menu_levelselect_func_18
+glabel menuLevelselectEmptyUpdate
 /* 0018 */ or     $v0, $zero, $zero
 /* 001C */ jr     $ra
 /* 0020 */ nop
 
+# does nothing
 # export 1
-glabel menu_levelselect_func_24
+glabel menuLevelselectEmptyExport1
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 

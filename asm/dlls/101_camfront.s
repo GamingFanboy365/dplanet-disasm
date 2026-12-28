@@ -8,7 +8,7 @@ dll_dtor   camfront_dtor
 dll_export camFrontStart  # 0
 dll_export camFrontUpdate  # 1
 dll_export camFrontEnd  # 2
-dll_export camfront_func_304  # 3
+dll_export camFrontEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -241,8 +241,9 @@ glabel camFrontEnd
 /* 02FC */ jr     $ra
 /* 0300 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camfront_func_304
+glabel camFrontEmptySetValues
 /* 0304 */ sw     $a0, 0x0($sp)
 /* 0308 */ sw     $a1, 0x4($sp)
 /* 030C */ jr     $ra

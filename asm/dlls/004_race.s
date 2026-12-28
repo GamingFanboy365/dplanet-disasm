@@ -11,7 +11,7 @@ dll_export raceRemovePoint  # 2
 dll_export raceFindSection  # 3
 dll_export raceUpdateProgress  # 4
 dll_export raceMoveAlong  # 5
-dll_export race_func_15B4  # 6
+dll_export raceReturnOneExport6  # 6
 dll_export raceChooseNext  # 7
 dll_export raceFindPoint  # 8
 dll_export raceCountPoints  # 9
@@ -1590,8 +1590,9 @@ glabel raceMoveAlong
 /* 15AC */ jr     $ra
 /* 15B0 */ addiu  $sp, $sp, 0x108
 
+# returns 1, ignores its four arguments
 # export 6
-glabel race_func_15B4
+glabel raceReturnOneExport6
 /* 15B4 */ sw     $a0, 0x0($sp)
 /* 15B8 */ sw     $a1, 0x4($sp)
 /* 15BC */ sw     $a2, 0x8($sp)

@@ -21,14 +21,14 @@ dll_export camcontrolStartSpeedCurve  # 12
 dll_export camcontrolGetOffset  # 13
 dll_export camcontrolGetLocked  # 14
 dll_export camcontrolGetTarget  # 15
-dll_export camcontrol_func_1548  # 16
+dll_export camcontrolForceTargetMode  # 16
 dll_export camcontrolSetTarget  # 17
 dll_export camcontrolIsBlending  # 18
 dll_export camcontrolUpdateTarget  # 19
 dll_export camcontrolDrawTarget  # 20
 dll_export camcontrolSetBars  # 21
 dll_export camcontrolCallExport3  # 22
-dll_export camcontrol_func_25D4  # 23
+dll_export camcontrolGetTargetText  # 23
 dll_export camcontrolAddFlags  # 24
 dll_export camcontrolSetTargetButton  # 25
 dll_export camcontrolRestoreMode  # 26
@@ -101,7 +101,7 @@ dll_gp_relocs
     .word camcontrolDrawTarget
     .word camcontrolSetBars
     .word camcontrolAddFlags
-    .word camcontrol_func_1548
+    .word camcontrolForceTargetMode
     .word camcontrolSetTargetButton
     .word camcontrolFindMode
     .word camcontrolFreeMode
@@ -114,7 +114,7 @@ dll_gp_relocs
     .word camcontrolChooseTarget
     .word camcontrolCreateMarker
     .word camcontrolDrawMarker
-    .word camcontrol_func_25D4
+    .word camcontrolGetTargetText
 dll_data_relocs
 dll_got_end
 
@@ -1658,8 +1658,9 @@ glabel camcontrolAddFlags
 /* 1540 */ jr     $ra
 /* 1544 */ nop
 
+# sets or clears flag 2: target camera starts without Z and cannot be left; used by DIM_Boss
 # export 16
-glabel camcontrol_func_1548
+glabel camcontrolForceTargetMode
 /* 1548 */ lui    $gp, 0x0
 /* 154C */ ori    $gp, $gp, 0x0
 /* 1550 */ nop
@@ -2809,8 +2810,9 @@ glabel camcontrolDrawMarker
 /* 25CC */ jr     $ra
 /* 25D0 */ addiu  $sp, $sp, 0x38
 
+# returns the text number that camcontrolDrawMarker took from the marked object, for the info box
 # export 23
-glabel camcontrol_func_25D4
+glabel camcontrolGetTargetText
 /* 25D4 */ lui    $gp, 0x0
 /* 25D8 */ ori    $gp, $gp, 0x0
 /* 25DC */ nop

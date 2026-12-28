@@ -9,12 +9,12 @@ dll_export newfogStart  # 0
 dll_export newfogReset  # 1
 dll_export newfogUpdate  # 2
 dll_export newfogSetForSnow  # 3
-dll_export newfog_func_139C  # 4
+dll_export newfogReturnZeroExport4  # 4
 dll_export newfogSetSkyColour  # 5
 dll_export newfogTintLight  # 6
 dll_export newfogGetColour  # 7
 dll_export newfogGetRange  # 8
-dll_export newfog_func_18C0  # 9
+dll_export newfogEmptyExport9  # 9
 dll_export newfogSetMain  # 10
 dll_export newfogSetSecond  # 11
 dll_export newfogGetSkyOpacity  # 12
@@ -1413,8 +1413,9 @@ glabel newfogSetForSnow
 /* 1394 */ jr     $ra
 /* 1398 */ nop
 
+# returns 0
 # export 4
-glabel newfog_func_139C
+glabel newfogReturnZeroExport4
 /* 139C */ sw     $a0, 0x0($sp)
 /* 13A0 */ or     $v0, $zero, $zero
 /* 13A4 */ jr     $ra
@@ -1781,8 +1782,9 @@ glabel newfogTintLight
 /* 18B8 */ jr     $ra
 /* 18BC */ nop
 
+# does nothing
 # export 9
-glabel newfog_func_18C0
+glabel newfogEmptyExport9
 /* 18C0 */ jr     $ra
 /* 18C4 */ nop
 

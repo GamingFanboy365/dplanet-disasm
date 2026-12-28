@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx57_ctor
 dll_dtor   modgfx57_dtor
-dll_export modgfx57_func_18  # 0
+dll_export modgfx57_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx57_func_18
+    .word modgfx57_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx57_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# flower-shaped ring of flames, blue to pink, that opens, flickers and spreads (about 150 ticks)
 # export 0
-glabel modgfx57_func_18
+glabel modgfx57_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

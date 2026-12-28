@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_startpage_ctor
 dll_dtor   menu_startpage_dtor
 dll_export menuStartpageUpdate  # 0
-dll_export menu_startpage_func_764  # 1
+dll_export menuStartpageEmptyExport1  # 1
 dll_export menuStartpageDraw  # 2
 dll_header_end
 
@@ -544,8 +544,9 @@ glabel menuStartpageUpdate
 /* 075C */ jr     $ra
 /* 0760 */ nop
 
+# does nothing
 # export 1
-glabel menu_startpage_func_764
+glabel menuStartpageEmptyExport1
 /* 0764 */ jr     $ra
 /* 0768 */ nop
 

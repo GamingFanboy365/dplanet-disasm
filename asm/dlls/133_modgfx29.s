@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx29_ctor
 dll_dtor   modgfx29_dtor
-dll_export modgfx29_func_18  # 0
+dll_export modgfx29_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx29_func_18
+    .word modgfx29_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx29_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# no mesh: only a light moving over the object's surroundings; 9 variants of colour and time
 # export 0
-glabel modgfx29_func_18
+glabel modgfx29_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

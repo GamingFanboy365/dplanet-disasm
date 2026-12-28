@@ -8,7 +8,7 @@ dll_dtor   camlook_dtor
 dll_export camLookStart  # 0
 dll_export camLookUpdate  # 1
 dll_export camLookEnd  # 2
-dll_export camlook_func_A64  # 3
+dll_export camLookEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -754,8 +754,9 @@ glabel camLookEnd
 /* 0A5C */ jr     $ra
 /* 0A60 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camlook_func_A64
+glabel camLookEmptySetValues
 /* 0A64 */ sw     $a0, 0x0($sp)
 /* 0A68 */ sw     $a1, 0x4($sp)
 /* 0A6C */ jr     $ra

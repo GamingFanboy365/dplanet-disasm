@@ -15,7 +15,7 @@ dll_export curvesFind  # 6
 dll_export curvesNearestPlace  # 7
 dll_export curvesObjectDistance  # 8
 dll_export curvesGroundDistance  # 9
-dll_export curves_func_14C8  # 10
+dll_export curvesGetNearestPair  # 10
 dll_export curvesIsStart  # 11
 dll_export curvesIsEnd  # 12
 dll_export curvesGetLinkOfType  # 13
@@ -92,7 +92,7 @@ dll_gp_relocs
     .word curvesCountPoints
     .word curvesMakeSpline
     .word curvesFindIndex
-    .word curves_func_14C8
+    .word curvesGetNearestPair
     .word curvesNearestPlace
     .word curvesObjectDistance
     .word curvesGroundDistance
@@ -1622,8 +1622,9 @@ glabel curvesFindIndex
 /* 14C0 */ jr     $ra
 /* 14C4 */ nop
 
+# gives the two points between which curvesNearestPlace found the nearest place
 # export 10
-glabel curves_func_14C8
+glabel curvesGetNearestPair
 /* 14C8 */ lui    $gp, 0x0
 /* 14CC */ ori    $gp, $gp, 0x0
 /* 14D0 */ nop

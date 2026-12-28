@@ -8,7 +8,7 @@ dll_dtor   cam_path_dtor
 dll_export camPathStart  # 0
 dll_export camPathUpdate  # 1
 dll_export camPathEnd  # 2
-dll_export cam_path_func_E30  # 3
+dll_export camPathEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -1002,8 +1002,9 @@ glabel camPathEnd
 /* 0E28 */ jr     $ra
 /* 0E2C */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel cam_path_func_E30
+glabel camPathEmptySetValues
 /* 0E30 */ sw     $a0, 0x0($sp)
 /* 0E34 */ sw     $a1, 0x4($sp)
 /* 0E38 */ jr     $ra

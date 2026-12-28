@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx52_ctor
 dll_dtor   modgfx52_dtor
-dll_export modgfx52_func_18  # 0
+dll_export modgfx52_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx52_func_18
+    .word modgfx52_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx52_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# flame of a fireball: turning fire tube, size and spin from the given record, about 300 ticks
 # export 0
-glabel modgfx52_func_18
+glabel modgfx52_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

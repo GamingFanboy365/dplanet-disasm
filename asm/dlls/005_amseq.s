@@ -15,32 +15,32 @@ dll_export amSeqStop  # 6
 dll_export amSeqGetSong  # 7
 dll_export amSeqGetVolume  # 8
 dll_export amSeqSetVolume  # 9
-dll_export amseq_func_1090  # 10
-dll_export amseq_func_109C  # 11
+dll_export amSeqReturnZeroExport10  # 10
+dll_export amSeqEmptyExport11  # 11
 dll_export amSeqGetPlayerVolume  # 12
 dll_export amSeqFadeTo  # 13
-dll_export amseq_func_1150  # 14
-dll_export amseq_func_1160  # 15
-dll_export amseq_func_1170  # 16
-dll_export amseq_func_345C  # 17
+dll_export amSeqReturnZeroExport14  # 14
+dll_export amSeqEmptyExport15  # 15
+dll_export amSeqEmptyExport16  # 16
+dll_export amSeqEmptyExport17  # 17
 dll_export amSeqControl  # 18
-dll_export amseq_func_1244  # 19
-dll_export amseq_func_1250  # 20
-dll_export amseq_func_125C  # 21
-dll_export amseq_func_1268  # 22
-dll_export amseq_func_1274  # 23
-dll_export amseq_func_1284  # 24
-dll_export amseq_func_1294  # 25
-dll_export amseq_func_12A4  # 26
-dll_export amseq_func_12B4  # 27
-dll_export amseq_func_12C4  # 28
-dll_export amseq_func_12D4  # 29
-dll_export amseq_func_12E4  # 30
-dll_export amseq_func_12F8  # 31
-dll_export amseq_func_130C  # 32
-dll_export amseq_func_1320  # 33
-dll_export amseq_func_1334  # 34
-dll_export amseq_func_1348  # 35
+dll_export amSeqEmptyExport19  # 19
+dll_export amSeqEmptyExport20  # 20
+dll_export amSeqEmptyExport21  # 21
+dll_export amSeqEmptyExport22  # 22
+dll_export amSeqEmptyExport23  # 23
+dll_export amSeqEmptyExport24  # 24
+dll_export amSeqEmptyExport25  # 25
+dll_export amSeqReturnZeroExport26  # 26
+dll_export amSeqEmptyExport27  # 27
+dll_export amSeqEmptyExport28  # 28
+dll_export amSeqEmptyExport29  # 29
+dll_export amSeqReturnZeroExport30  # 30
+dll_export amSeqReturnFullExport31  # 31
+dll_export amSeqEmptyExport32  # 32
+dll_export amSeqReturnZeroExport33  # 33
+dll_export amSeqEmptyExport34  # 34
+dll_export amSeqEmptyExport35  # 35
 dll_header_end
 
 dll_got
@@ -1251,14 +1251,16 @@ glabel amSeqSetVolume
 /* 1088 */ jr     $ra
 /* 108C */ nop
 
+# returns 0
 # export 10
-glabel amseq_func_1090
+glabel amSeqReturnZeroExport10
 /* 1090 */ or     $v0, $zero, $zero
 /* 1094 */ jr     $ra
 /* 1098 */ nop
 
+# does nothing
 # export 11
-glabel amseq_func_109C
+glabel amSeqEmptyExport11
 /* 109C */ sw     $a0, 0x0($sp)
 /* 10A0 */ jr     $ra
 /* 10A4 */ nop
@@ -1315,22 +1317,25 @@ glabel amSeqFadeTo
 /* 1148 */ jr     $ra
 /* 114C */ nop
 
+# returns 0
 # export 14
-glabel amseq_func_1150
+glabel amSeqReturnZeroExport14
 /* 1150 */ sw     $a0, 0x0($sp)
 /* 1154 */ or     $v0, $zero, $zero
 /* 1158 */ jr     $ra
 /* 115C */ nop
 
+# does nothing
 # export 15
-glabel amseq_func_1160
+glabel amSeqEmptyExport15
 /* 1160 */ sw     $a0, 0x0($sp)
 /* 1164 */ sw     $a1, 0x4($sp)
 /* 1168 */ jr     $ra
 /* 116C */ nop
 
+# does nothing
 # export 16
-glabel amseq_func_1170
+glabel amSeqEmptyExport16
 /* 1170 */ sw     $a0, 0x0($sp)
 /* 1174 */ sw     $a1, 0x4($sp)
 /* 1178 */ jr     $ra
@@ -1395,121 +1400,138 @@ glabel amSeqSetListener
 /* 123C */ jr     $ra
 /* 1240 */ nop
 
+# does nothing
 # export 19
-glabel amseq_func_1244
+glabel amSeqEmptyExport19
 /* 1244 */ sw     $a0, 0x0($sp)
 /* 1248 */ jr     $ra
 /* 124C */ nop
 
+# does nothing
 # export 20
-glabel amseq_func_1250
+glabel amSeqEmptyExport20
 /* 1250 */ sw     $a0, 0x0($sp)
 /* 1254 */ jr     $ra
 /* 1258 */ nop
 
+# does nothing
 # export 21
-glabel amseq_func_125C
+glabel amSeqEmptyExport21
 /* 125C */ sw     $a0, 0x0($sp)
 /* 1260 */ jr     $ra
 /* 1264 */ nop
 
+# does nothing
 # export 22
-glabel amseq_func_1268
+glabel amSeqEmptyExport22
 /* 1268 */ sw     $a0, 0x0($sp)
 /* 126C */ jr     $ra
 /* 1270 */ nop
 
+# does nothing
 # export 23
-glabel amseq_func_1274
+glabel amSeqEmptyExport23
 /* 1274 */ sw     $a0, 0x0($sp)
 /* 1278 */ sw     $a1, 0x4($sp)
 /* 127C */ jr     $ra
 /* 1280 */ nop
 
+# does nothing
 # export 24
-glabel amseq_func_1284
+glabel amSeqEmptyExport24
 /* 1284 */ sw     $a0, 0x0($sp)
 /* 1288 */ sw     $a1, 0x4($sp)
 /* 128C */ jr     $ra
 /* 1290 */ nop
 
+# does nothing
 # export 25
-glabel amseq_func_1294
+glabel amSeqEmptyExport25
 /* 1294 */ sw     $a0, 0x0($sp)
 /* 1298 */ sw     $a1, 0x4($sp)
 /* 129C */ jr     $ra
 /* 12A0 */ nop
 
+# returns 0
 # export 26
-glabel amseq_func_12A4
+glabel amSeqReturnZeroExport26
 /* 12A4 */ sw     $a0, 0x0($sp)
 /* 12A8 */ or     $v0, $zero, $zero
 /* 12AC */ jr     $ra
 /* 12B0 */ nop
 
+# does nothing
 # export 27
-glabel amseq_func_12B4
+glabel amSeqEmptyExport27
 /* 12B4 */ sw     $a0, 0x0($sp)
 /* 12B8 */ sw     $a1, 0x4($sp)
 /* 12BC */ jr     $ra
 /* 12C0 */ nop
 
+# does nothing
 # export 28
-glabel amseq_func_12C4
+glabel amSeqEmptyExport28
 /* 12C4 */ sw     $a0, 0x0($sp)
 /* 12C8 */ sw     $a1, 0x4($sp)
 /* 12CC */ jr     $ra
 /* 12D0 */ nop
 
+# does nothing
 # export 29
-glabel amseq_func_12D4
+glabel amSeqEmptyExport29
 /* 12D4 */ sw     $a0, 0x0($sp)
 /* 12D8 */ sw     $a1, 0x4($sp)
 /* 12DC */ jr     $ra
 /* 12E0 */ nop
 
+# returns 0, two arguments
 # export 30
-glabel amseq_func_12E4
+glabel amSeqReturnZeroExport30
 /* 12E4 */ sw     $a0, 0x0($sp)
 /* 12E8 */ sw     $a1, 0x4($sp)
 /* 12EC */ or     $v0, $zero, $zero
 /* 12F0 */ jr     $ra
 /* 12F4 */ nop
 
+# returns 0x7F, the full volume, two arguments
 # export 31
-glabel amseq_func_12F8
+glabel amSeqReturnFullExport31
 /* 12F8 */ sw     $a0, 0x0($sp)
 /* 12FC */ sw     $a1, 0x4($sp)
 /* 1300 */ addiu  $v0, $zero, 0x7F
 /* 1304 */ jr     $ra
 /* 1308 */ nop
 
+# does nothing, three arguments
 # export 32
-glabel amseq_func_130C
+glabel amSeqEmptyExport32
 /* 130C */ sw     $a0, 0x0($sp)
 /* 1310 */ sw     $a1, 0x4($sp)
 /* 1314 */ sw     $a2, 0x8($sp)
 /* 1318 */ jr     $ra
 /* 131C */ nop
 
+# returns 0, two arguments
 # export 33
-glabel amseq_func_1320
+glabel amSeqReturnZeroExport33
 /* 1320 */ sw     $a0, 0x0($sp)
 /* 1324 */ sw     $a1, 0x4($sp)
 /* 1328 */ or     $v0, $zero, $zero
 /* 132C */ jr     $ra
 /* 1330 */ nop
 
+# does nothing, three arguments
 # export 34
-glabel amseq_func_1334
+glabel amSeqEmptyExport34
 /* 1334 */ sw     $a0, 0x0($sp)
 /* 1338 */ sw     $a1, 0x4($sp)
 /* 133C */ sw     $a2, 0x8($sp)
 /* 1340 */ jr     $ra
 /* 1344 */ nop
 
+# does nothing, three arguments
 # export 35
-glabel amseq_func_1348
+glabel amSeqEmptyExport35
 /* 1348 */ sw     $a0, 0x0($sp)
 /* 134C */ sw     $a1, 0x4($sp)
 /* 1350 */ sw     $a2, 0x8($sp)
@@ -3830,8 +3852,9 @@ glabel amSeqStopOscillator
 /* 3454 */ jr     $ra
 /* 3458 */ nop
 
+# does nothing
 # export 17
-glabel amseq_func_345C
+glabel amSeqEmptyExport17
 /* 345C */ sw     $a0, 0x0($sp)
 /* 3460 */ jr     $ra
 /* 3464 */ nop

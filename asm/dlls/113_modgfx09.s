@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx09_ctor
 dll_dtor   modgfx09_dtor
-dll_export modgfx09_func_18  # 0
+dll_export modgfx09_start  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_modgfx, 0x14
 dll_gp_relocs
-    .word modgfx09_func_18
+    .word modgfx09_start
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel modgfx09_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# spinning yellow ring disc flying 200 units forward in 80 ticks; hits things, own light, sound
 # export 0
-glabel modgfx09_func_18
+glabel modgfx09_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

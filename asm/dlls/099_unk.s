@@ -7,8 +7,8 @@ dll_ctor   dll99_ctor
 dll_dtor   dll99_dtor
 dll_export cam99Start  # 0
 dll_export cam99Update  # 1
-dll_export dll99_func_1CC  # 2
-dll_export dll99_func_1D8  # 3
+dll_export cam99EmptyEnd  # 2
+dll_export cam99EmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -153,14 +153,16 @@ glabel cam99Update
 /* 01C4 */ jr     $ra
 /* 01C8 */ nop
 
+# export 2: does nothing
 # export 2
-glabel dll99_func_1CC
+glabel cam99EmptyEnd
 /* 01CC */ sw     $a0, 0x0($sp)
 /* 01D0 */ jr     $ra
 /* 01D4 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel dll99_func_1D8
+glabel cam99EmptySetValues
 /* 01D8 */ sw     $a0, 0x0($sp)
 /* 01DC */ sw     $a1, 0x4($sp)
 /* 01E0 */ jr     $ra

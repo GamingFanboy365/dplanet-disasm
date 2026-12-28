@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx18_ctor
 dll_dtor   modgfx18_dtor
-dll_export modgfx18_func_18  # 0
+dll_export modgfx18_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx18_func_18
+    .word modgfx18_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx18_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# shrine: blue pillar that flattens into a wide low spiked ring, turns until modgfxFinish, then shrinks
 # export 0
-glabel modgfx18_func_18
+glabel modgfx18_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

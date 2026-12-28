@@ -5,9 +5,9 @@
 dll_header 3, 0, 0
 dll_ctor   dll80_ctor
 dll_dtor   dll80_dtor
-dll_export dll80_func_18  # 0
-dll_export dll80_func_24  # 1
-dll_export dll80_func_2C  # 2
+dll_export menu80EmptyUpdate  # 0
+dll_export menu80EmptyExport1  # 1
+dll_export menu80EmptyDraw  # 2
 dll_header_end
 
 dll_text
@@ -22,19 +22,22 @@ glabel dll80_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0, called per frame: returns 0
 # export 0
-glabel dll80_func_18
+glabel menu80EmptyUpdate
 /* 0018 */ or     $v0, $zero, $zero
 /* 001C */ jr     $ra
 /* 0020 */ nop
 
+# does nothing
 # export 1
-glabel dll80_func_24
+glabel menu80EmptyExport1
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 
+# draws nothing: the whole menu is empty
 # export 2
-glabel dll80_func_2C
+glabel menu80EmptyDraw
 /* 002C */ sw     $a0, 0x0($sp)
 /* 0030 */ sw     $a1, 0x4($sp)
 /* 0034 */ sw     $a2, 0x8($sp)

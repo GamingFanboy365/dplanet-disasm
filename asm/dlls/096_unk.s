@@ -8,7 +8,7 @@ dll_dtor   dll96_dtor
 dll_export cam96Start  # 0
 dll_export cam96Update  # 1
 dll_export cam96End  # 2
-dll_export dll96_func_990  # 3
+dll_export cam96RequestReturn  # 3
 dll_header_end
 
 dll_got
@@ -34,7 +34,7 @@ dll_gp_relocs
     .word cam96Start
     .word cam96Update
     .word cam96End
-    .word dll96_func_990
+    .word cam96RequestReturn
     .word cam96FlyIn
     .word cam96Turn
     .word cam96StartReturn
@@ -699,8 +699,9 @@ glabel cam96End
 /* 0988 */ jr     $ra
 /* 098C */ nop
 
+# export 3: values of size 1 that hold a 1 set the flag that cam96Update waits for
 # export 3
-glabel dll96_func_990
+glabel cam96RequestReturn
 /* 0990 */ lui    $gp, 0x0
 /* 0994 */ ori    $gp, $gp, 0x0
 /* 0998 */ nop

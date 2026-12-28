@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx68_ctor
 dll_dtor   modgfx68_dtor
-dll_export modgfx68_func_18  # 0
+dll_export modgfx68_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx68_func_18
+    .word modgfx68_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx68_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# tall tube of light-blue streaks, 580 high, for 1300 ticks; variant 1 collapses to the ground in 70
 # export 0
-glabel modgfx68_func_18
+glabel modgfx68_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

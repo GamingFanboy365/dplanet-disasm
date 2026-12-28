@@ -5,8 +5,8 @@
 dll_header 3, 1, 0
 dll_ctor   dll77_ctor
 dll_dtor   dll77_dtor
-dll_export dll77_func_84  # 0
-dll_export dll77_func_90  # 1
+dll_export menu77EmptyUpdate  # 0
+dll_export menu77EmptyExport1  # 1
 dll_export menu77Draw  # 2
 dll_header_end
 
@@ -72,14 +72,16 @@ glabel dll77_dtor
 /* 007C */ jr     $ra
 /* 0080 */ nop
 
+# export 0, called per frame: returns 0
 # export 0
-glabel dll77_func_84
+glabel menu77EmptyUpdate
 /* 0084 */ or     $v0, $zero, $zero
 /* 0088 */ jr     $ra
 /* 008C */ nop
 
+# does nothing
 # export 1
-glabel dll77_func_90
+glabel menu77EmptyExport1
 /* 0090 */ jr     $ra
 /* 0094 */ nop
 

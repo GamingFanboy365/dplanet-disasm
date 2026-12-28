@@ -2345,7 +2345,7 @@ glabel camNormalAvoidWalls
 /* 2120 */ lw     $t9, GOT_text($gp)
 /* 2124 */ lw     $t1, 0x6C($sp)
 /* 2128 */ lw     $a0, 0x68($sp)
-/* 212C */ addiu  $t9, $t9, %lo(cam_normal_func_24F0)
+/* 212C */ addiu  $t9, $t9, %lo(camNormalReturnZero)
 /* 2130 */ addiu  $a1, $sp, 0x5C
 /* 2134 */ addiu  $a2, $sp, 0x54
 /* 2138 */ jalr   $t9
@@ -2375,7 +2375,7 @@ glabel camNormalAvoidWalls
 /* 2194 */ lw     $t9, GOT_text($gp)
 /* 2198 */ lw     $t4, 0x6C($sp)
 /* 219C */ lw     $a0, 0x68($sp)
-/* 21A0 */ addiu  $t9, $t9, %lo(cam_normal_func_24F0)
+/* 21A0 */ addiu  $t9, $t9, %lo(camNormalReturnZero)
 /* 21A4 */ addiu  $a1, $sp, 0x5C
 /* 21A8 */ addiu  $a2, $sp, 0x54
 /* 21AC */ jalr   $t9
@@ -2608,7 +2608,8 @@ glabel camNormalTurnAside
 /* 24E8 */ jr     $ra
 /* 24EC */ nop
 
-glabel cam_normal_func_24F0
+# returns 0; camNormalAvoidWalls asks it
+glabel camNormalReturnZero
 /* 24F0 */ sw     $a0, 0x0($sp)
 /* 24F4 */ sw     $a1, 0x4($sp)
 /* 24F8 */ sw     $a2, 0x8($sp)

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx73_ctor
 dll_dtor   modgfx73_dtor
-dll_export modgfx73_func_18  # 0
+dll_export modgfx73_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx73_func_18
+    .word modgfx73_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx73_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# long purple beam that pulses until modgfxFinish, with particles 1757 and 1758 (boss Drakor)
 # export 0
-glabel modgfx73_func_18
+glabel modgfx73_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -6,7 +6,7 @@ dll_header 4, 1, 1
 dll_ctor   menu_warp_ctor
 dll_dtor   menu_warp_dtor
 dll_export menuWarpUpdate  # 0
-dll_export menu_warp_func_230  # 1
+dll_export menuWarpEmptyExport1  # 1
 dll_export menuWarpDraw  # 2
 dll_export menuWarpSetPage  # 3
 dll_header_end
@@ -189,8 +189,9 @@ glabel menuWarpUpdate
 /* 0228 */ jr     $ra
 /* 022C */ nop
 
+# does nothing
 # export 1
-glabel menu_warp_func_230
+glabel menuWarpEmptyExport1
 /* 0230 */ jr     $ra
 /* 0234 */ nop
 

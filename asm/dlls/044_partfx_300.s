@@ -1,13 +1,13 @@
-# DLL 44 (id 0x2C): partfx_810 (particle effects 810-848)
+# DLL 44 (id 0x2C): partfx_300 (particle effects 300-399)
 # text 0xE40, rodata 0xE0, data 0x0, bss 0x20
 .include "dll.inc"
 
 dll_header 3, 1, 0
-dll_ctor   partfx_810_ctor
-dll_dtor   partfx_810_dtor
-dll_export partfx_810_func_18  # 0
-dll_export partfx_810_func_2C  # 1
-dll_export partfx_810_func_20  # 2
+dll_ctor   partfx_300_ctor
+dll_dtor   partfx_300_dtor
+dll_export partfx_300_emptyExport0  # 0
+dll_export partfx_300_start  # 1
+dll_export partfx_300_emptyUpdate  # 2
 dll_header_end
 
 dll_got
@@ -15,35 +15,38 @@ got_import mathRnd, 0x10
 got_import vec3fRotate, 0x14
 got_import gDLL_expgfx, 0x18
 dll_gp_relocs
-    .word partfx_810_func_2C
+    .word partfx_300_start
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel partfx_810_ctor
+glabel partfx_300_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel partfx_810_dtor
+glabel partfx_300_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_810_func_18
+glabel partfx_300_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, called every frame by partfxUpdate: empty here
 # export 2
-glabel partfx_810_func_20
+glabel partfx_300_emptyUpdate
 /* 0020 */ sw     $a0, 0x0($sp)
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 
+# export 1: fills the settings of effects 300-312 (not 810) for expgfxAdd; else -1
 # export 1
-glabel partfx_810_func_2C
+glabel partfx_300_start
 /* 002C */ lui    $gp, 0x0
 /* 0030 */ ori    $gp, $gp, 0x0
 /* 0034 */ nop

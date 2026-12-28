@@ -8,7 +8,7 @@ dll_dtor   camtarget_dtor
 dll_export camTargetStart  # 0
 dll_export camTargetUpdate  # 1
 dll_export camTargetEnd  # 2
-dll_export camtarget_func_BB0  # 3
+dll_export camTargetEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -851,8 +851,9 @@ glabel camTargetEnd
 /* 0BA8 */ jr     $ra
 /* 0BAC */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camtarget_func_BB0
+glabel camTargetEmptySetValues
 /* 0BB0 */ sw     $a0, 0x0($sp)
 /* 0BB4 */ sw     $a1, 0x4($sp)
 /* 0BB8 */ jr     $ra

@@ -8,7 +8,7 @@ dll_dtor   camorbit_dtor
 dll_export camOrbitStart  # 0
 dll_export camOrbitUpdate  # 1
 dll_export camOrbitEnd  # 2
-dll_export camorbit_func_380  # 3
+dll_export camOrbitEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -279,8 +279,9 @@ glabel camOrbitEnd
 /* 0378 */ jr     $ra
 /* 037C */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camorbit_func_380
+glabel camOrbitEmptySetValues
 /* 0380 */ sw     $a0, 0x0($sp)
 /* 0384 */ sw     $a1, 0x4($sp)
 /* 0388 */ jr     $ra

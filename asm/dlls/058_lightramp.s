@@ -8,8 +8,8 @@ dll_dtor   lightramp_dtor
 dll_export lightrampInit  # 0
 dll_export lightrampStart  # 1
 dll_export lightrampUpdate  # 2
-dll_export lightramp_func_14D4  # 3
-dll_export lightramp_func_14E0  # 4
+dll_export lightrampEmptyExport3  # 3
+dll_export lightrampEmptyExport4  # 4
 dll_header_end
 
 dll_got
@@ -1457,14 +1457,16 @@ glabel lightrampUpdate
 /* 14CC */ jr     $ra
 /* 14D0 */ addiu  $sp, $sp, 0x60
 
+# does nothing
 # export 3
-glabel lightramp_func_14D4
+glabel lightrampEmptyExport3
 /* 14D4 */ sw     $a0, 0x0($sp)
 /* 14D8 */ jr     $ra
 /* 14DC */ nop
 
+# does nothing
 # export 4
-glabel lightramp_func_14E0
+glabel lightrampEmptyExport4
 /* 14E0 */ sw     $a0, 0x0($sp)
 /* 14E4 */ sw     $a1, 0x4($sp)
 /* 14E8 */ sw     $a2, 0x8($sp)

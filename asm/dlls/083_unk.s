@@ -5,15 +5,15 @@
 dll_header 2, 1, 0
 dll_ctor   dll83_ctor
 dll_dtor   dll83_dtor
-dll_export dll83_func_18  # 0
-dll_export dll83_func_A4  # 1
+dll_export trigger83SetBit3EB  # 0
+dll_export trigger83SetBit3EA  # 1
 dll_header_end
 
 dll_got
 got_import bitTableSet, 0x10
 dll_gp_relocs
-    .word dll83_func_18
-    .word dll83_func_A4
+    .word trigger83SetBit3EB
+    .word trigger83SetBit3EA
 dll_data_relocs
 dll_got_end
 
@@ -29,8 +29,9 @@ glabel dll83_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# run by Trigger command 0x19: game bit 0x3EB on when entered, off when left
 # export 0
-glabel dll83_func_18
+glabel trigger83SetBit3EB
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -70,8 +71,9 @@ glabel dll83_func_18
 /* 009C */ jr     $ra
 /* 00A0 */ nop
 
+# run by Trigger command 0x19: game bit 0x3EA on when entered, off when left
 # export 1
-glabel dll83_func_A4
+glabel trigger83SetBit3EA
 /* 00A4 */ lui    $gp, 0x0
 /* 00A8 */ ori    $gp, $gp, 0x0
 /* 00AC */ nop

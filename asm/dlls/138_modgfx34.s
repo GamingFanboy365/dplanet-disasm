@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx34_ctor
 dll_dtor   modgfx34_dtor
-dll_export modgfx34_func_18  # 0
+dll_export modgfx34_start  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_modgfx, 0x14
 dll_gp_relocs
-    .word modgfx34_func_18
+    .word modgfx34_start
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel modgfx34_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# glowing lightning cone flying off 500-1500 units with a trail of particles 156; variant 1 flames
 # export 0
-glabel modgfx34_func_18
+glabel modgfx34_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

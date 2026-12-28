@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx01_ctor
 dll_dtor   modgfx01_dtor
-dll_export modgfx01_func_18  # 0
+dll_export modgfx01_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx01_func_18
+    .word modgfx01_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx01_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# star of 8 flame spikes that grows and spins for 90 ticks, then fades; throws off shards (modgfx02)
 # export 0
-glabel modgfx01_func_18
+glabel modgfx01_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

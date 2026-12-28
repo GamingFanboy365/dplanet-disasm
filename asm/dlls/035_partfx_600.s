@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   partfx_600_ctor
 dll_dtor   partfx_600_dtor
-dll_export partfx_600_func_18  # 0
-dll_export partfx_600_func_194  # 1
-dll_export partfx_600_func_20  # 2
+dll_export partfx_600_emptyExport0  # 0
+dll_export partfx_600_start  # 1
+dll_export partfx_600_update  # 2
 dll_header_end
 
 dll_got
@@ -17,8 +17,8 @@ got_import sinCosF_A, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
-    .word partfx_600_func_20
-    .word partfx_600_func_194
+    .word partfx_600_update
+    .word partfx_600_start
 dll_data_relocs
 dll_got_end
 
@@ -34,13 +34,15 @@ glabel partfx_600_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_600_func_18
+glabel partfx_600_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, every frame: two rising 0-1 values and two sines; only effect 654 reads one of them
 # export 2
-glabel partfx_600_func_20
+glabel partfx_600_update
 /* 0020 */ lui    $gp, 0x0
 /* 0024 */ ori    $gp, $gp, 0x0
 /* 0028 */ nop
@@ -139,8 +141,9 @@ glabel partfx_600_func_20
 /* 018C */ jr     $ra
 /* 0190 */ addiu  $sp, $sp, 0x20
 
+# export 1: fills the settings of effects 600-663, 669-687 for expgfxAdd; else -1
 # export 1
-glabel partfx_600_func_194
+glabel partfx_600_start
 /* 0194 */ lui    $gp, 0x0
 /* 0198 */ ori    $gp, $gp, 0x0
 /* 019C */ nop

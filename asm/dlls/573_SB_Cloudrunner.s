@@ -1544,7 +1544,7 @@ glabel SB_Cloudrunner_getSpeed
 /* 1554 */ jr     $ra
 /* 1558 */ nop
 
-# export 11; calls export 8 of the Galleon (number of hits) and drops the result
+# export 11; calls export 8 of the Galleon and returns the number of hits
 # export 11
 glabel SB_Cloudrunner_callShipExport8
 /* 155C */ lui    $gp, 0x0

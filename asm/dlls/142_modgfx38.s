@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx38_ctor
 dll_dtor   modgfx38_dtor
-dll_export modgfx38_func_18  # 0
+dll_export modgfx38_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx38_func_18
+    .word modgfx38_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx38_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# bow wave: fan of white streaks on one side of the object (50 ticks); variant 1 on the other side
 # export 0
-glabel modgfx38_func_18
+glabel modgfx38_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -10,9 +10,9 @@ dll_export newcloudsReset  # 1
 dll_export newcloudsStop  # 2
 dll_export newcloudsUpdate  # 3
 dll_export newcloudsDraw  # 4
-dll_export newclouds_func_1418  # 5
+dll_export newcloudsIsType4Active  # 5
 dll_export newcloudsFlash  # 6
-dll_export newclouds_func_44AC  # 7
+dll_export newcloudsSetFollowCamera  # 7
 dll_header_end
 
 dll_got
@@ -66,13 +66,13 @@ dll_gp_relocs
     .word newcloudsStop
     .word newcloudsUpdate
     .word newcloudsDraw
-    .word newclouds_func_1418
+    .word newcloudsIsType4Active
     .word newcloudsFlash
     .word newcloudsCreate
     .word newcloudsWindAt
     .word newcloudsUpdateOne
     .word newcloudsDrawOne
-    .word newclouds_func_44AC
+    .word newcloudsSetFollowCamera
     .word newcloudsFree
     .word newcloudsMakePlaces
     .word newcloudsMakeBox
@@ -1465,8 +1465,9 @@ glabel newcloudsDraw
 /* 1410 */ jr     $ra
 /* 1414 */ addiu  $sp, $sp, 0x28
 
+# returns 1 if newcloudsUpdate found a cloud of kind 4 (the one with lightning)
 # export 5
-glabel newclouds_func_1418
+glabel newcloudsIsType4Active
 /* 1418 */ lui    $gp, 0x0
 /* 141C */ ori    $gp, $gp, 0x0
 /* 1420 */ nop
@@ -4745,8 +4746,9 @@ glabel newcloudsDrawOne
 /* 44A4 */ jr     $ra
 /* 44A8 */ addiu  $sp, $sp, 0x198
 
+# sets the flag that keeps the first cloud 100 in front of the camera; DIMSnowHorn1 uses it
 # export 7
-glabel newclouds_func_44AC
+glabel newcloudsSetFollowCamera
 /* 44AC */ lui    $gp, 0x0
 /* 44B0 */ ori    $gp, $gp, 0x0
 /* 44B4 */ nop

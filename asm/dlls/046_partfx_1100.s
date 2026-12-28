@@ -1,13 +1,13 @@
-# DLL 46 (id 0x2E): partfx_1150 (particle effects 1150-1199)
+# DLL 46 (id 0x2E): partfx_1100 (particle effects 1100-1149)
 # text 0x5D0, rodata 0x50, data 0x0, bss 0x20
 .include "dll.inc"
 
 dll_header 3, 1, 0
-dll_ctor   partfx_1150_ctor
-dll_dtor   partfx_1150_dtor
-dll_export partfx_1150_func_18  # 0
-dll_export partfx_1150_func_2C  # 1
-dll_export partfx_1150_func_20  # 2
+dll_ctor   partfx_1100_ctor
+dll_dtor   partfx_1100_dtor
+dll_export partfx_1100_emptyExport0  # 0
+dll_export partfx_1100_start  # 1
+dll_export partfx_1100_emptyUpdate  # 2
 dll_header_end
 
 dll_got
@@ -16,35 +16,38 @@ got_import gDLL_waterfx, 0x14
 got_import gDLL_amsfx, 0x18
 got_import gDLL_expgfx, 0x1C
 dll_gp_relocs
-    .word partfx_1150_func_2C
+    .word partfx_1100_start
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel partfx_1150_ctor
+glabel partfx_1100_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel partfx_1150_dtor
+glabel partfx_1100_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_1150_func_18
+glabel partfx_1100_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, called every frame by partfxUpdate: empty here
 # export 2
-glabel partfx_1150_func_20
+glabel partfx_1100_emptyUpdate
 /* 0020 */ sw     $a0, 0x0($sp)
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 
+# export 1: fills the settings of effects 1100-1105 (not 1150) for expgfxAdd; else -1
 # export 1
-glabel partfx_1150_func_2C
+glabel partfx_1100_start
 /* 002C */ lui    $gp, 0x0
 /* 0030 */ ori    $gp, $gp, 0x0
 /* 0034 */ nop

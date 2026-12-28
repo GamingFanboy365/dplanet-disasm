@@ -8,7 +8,7 @@ dll_dtor   dll103_dtor
 dll_export cam103Start  # 0
 dll_export cam103Update  # 1
 dll_export cam103End  # 2
-dll_export dll103_func_1E4  # 3
+dll_export cam103EmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -164,8 +164,9 @@ glabel cam103End
 /* 01DC */ jr     $ra
 /* 01E0 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel dll103_func_1E4
+glabel cam103EmptySetValues
 /* 01E4 */ sw     $a0, 0x0($sp)
 /* 01E8 */ sw     $a1, 0x4($sp)
 /* 01EC */ jr     $ra

@@ -6,9 +6,9 @@ dll_header 4, 0, 0
 dll_ctor   camcopy_ctor
 dll_dtor   camcopy_dtor
 dll_export camCopyStart  # 0
-dll_export camcopy_func_64  # 1
-dll_export camcopy_func_70  # 2
-dll_export camcopy_func_7C  # 3
+dll_export camCopyEmptyUpdate  # 1
+dll_export camCopyEmptyEnd  # 2
+dll_export camCopyEmptySetValues  # 3
 dll_header_end
 
 dll_text
@@ -47,20 +47,23 @@ glabel camCopyStart
 /* 005C */ jr     $ra
 /* 0060 */ nop
 
+# export 1, per frame: does nothing, the sequence player writes the camera record itself
 # export 1
-glabel camcopy_func_64
+glabel camCopyEmptyUpdate
 /* 0064 */ sw     $a0, 0x0($sp)
 /* 0068 */ jr     $ra
 /* 006C */ nop
 
+# export 2: does nothing
 # export 2
-glabel camcopy_func_70
+glabel camCopyEmptyEnd
 /* 0070 */ sw     $a0, 0x0($sp)
 /* 0074 */ jr     $ra
 /* 0078 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camcopy_func_7C
+glabel camCopyEmptySetValues
 /* 007C */ sw     $a0, 0x0($sp)
 /* 0080 */ sw     $a1, 0x4($sp)
 /* 0084 */ jr     $ra

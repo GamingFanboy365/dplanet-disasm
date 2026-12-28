@@ -1,5 +1,5 @@
 {
-  "overall": 94.81,
+  "overall": 97.48,
   "parts": {
     "Code disassembled": {
       "done": 3214540,
@@ -8,16 +8,16 @@
       "percent": 100.0
     },
     "Functions named": {
-      "done": 10186,
+      "done": 10494,
       "total": 10978,
       "unit": "functions",
-      "percent": 92.79
+      "percent": 95.59
     },
     "Functions named (by size)": {
-      "done": 2943720,
+      "done": 3157960,
       "total": 3214540,
       "unit": "bytes",
-      "percent": 91.58
+      "percent": 98.24
     },
     "Core functions named": {
       "done": 1361,
@@ -26,10 +26,10 @@
       "percent": 79.36
     },
     "DLL functions named": {
-      "done": 8825,
+      "done": 9133,
       "total": 9263,
       "unit": "functions",
-      "percent": 95.27
+      "percent": 98.6
     },
     "DLLs identified": {
       "done": 764,

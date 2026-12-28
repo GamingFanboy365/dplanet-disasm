@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   dll68_ctor
 dll_dtor   dll68_dtor
-dll_export dll68_func_C4  # 0
-dll_export dll68_func_D0  # 1
-dll_export dll68_func_D8  # 2
+dll_export menu68EmptyUpdate  # 0
+dll_export menu68EmptyExport1  # 1
+dll_export menu68Draw  # 2
 dll_header_end
 
 dll_got
@@ -24,7 +24,7 @@ got_import fontDrawWindow, 0x34
 dll_gp_relocs
     .word dll68_ctor
     .word dll68_dtor
-    .word dll68_func_D8
+    .word menu68Draw
 dll_data_relocs
 dll_got_end
 
@@ -83,19 +83,22 @@ glabel dll68_dtor
 /* 00BC */ jr     $ra
 /* 00C0 */ nop
 
+# export 0, called per frame: returns 0
 # export 0
-glabel dll68_func_C4
+glabel menu68EmptyUpdate
 /* 00C4 */ or     $v0, $zero, $zero
 /* 00C8 */ jr     $ra
 /* 00CC */ nop
 
+# does nothing
 # export 1
-glabel dll68_func_D0
+glabel menu68EmptyExport1
 /* 00D0 */ jr     $ra
 /* 00D4 */ nop
 
+# full-screen picture 2 with text 5 through a DLL that is missing, blinking window; then asks for menu 13
 # export 2
-glabel dll68_func_D8
+glabel menu68Draw
 /* 00D8 */ lui    $gp, 0x0
 /* 00DC */ ori    $gp, $gp, 0x0
 /* 00E0 */ nop

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx51_ctor
 dll_dtor   modgfx51_dtor
-dll_export modgfx51_func_18  # 0
+dll_export modgfx51_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx51_func_18
+    .word modgfx51_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx51_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# two very long nested yellow energy beams shot forward; variants 0-3 start 30 units up/down/left/right
 # export 0
-glabel modgfx51_func_18
+glabel modgfx51_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

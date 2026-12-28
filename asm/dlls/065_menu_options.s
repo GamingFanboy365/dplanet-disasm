@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_options_ctor
 dll_dtor   menu_options_dtor
 dll_export menuOptionsUpdate  # 0
-dll_export menu_options_func_B84  # 1
+dll_export menuOptionsEmptyExport1  # 1
 dll_export menuOptionsDraw  # 2
 dll_header_end
 
@@ -612,7 +612,7 @@ glabel menuOptionsUpdate
 /* 0794 */ lw     $t9, GOT_text($gp)
 /* 0798 */ or     $a0, $s0, $zero
 /* 079C */ lw     $a1, 0x58($sp)
-/* 07A0 */ addiu  $t9, $t9, %lo(menu_options_func_3404)
+/* 07A0 */ addiu  $t9, $t9, %lo(menuOptionsCinemaChanged)
 /* 07A4 */ jalr   $t9
 /* 07A8 */ nop
 /* 07AC */ bnez   $s0, .L7C8
@@ -882,8 +882,9 @@ glabel menuOptionsUpdate
 /* 0B7C */ jr     $ra
 /* 0B80 */ addiu  $sp, $sp, 0x60
 
+# does nothing
 # export 1
-glabel menu_options_func_B84
+glabel menuOptionsEmptyExport1
 /* 0B84 */ jr     $ra
 /* 0B88 */ nop
 
@@ -3606,7 +3607,8 @@ glabel menuOptionsAudioChanged
 /* 33FC */ jr     $ra
 /* 3400 */ nop
 
-glabel menu_options_func_3404
+# answer on page 6, between CHEATS (5) and layout (7): empty, so CINEMA was never finished
+glabel menuOptionsCinemaChanged
 /* 3404 */ sw     $a0, 0x0($sp)
 /* 3408 */ sw     $a1, 0x4($sp)
 /* 340C */ jr     $ra

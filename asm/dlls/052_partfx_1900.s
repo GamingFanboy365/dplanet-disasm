@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   partfx_1900_ctor
 dll_dtor   partfx_1900_dtor
-dll_export partfx_1900_func_18  # 0
-dll_export partfx_1900_func_194  # 1
-dll_export partfx_1900_func_20  # 2
+dll_export partfx_1900_emptyExport0  # 0
+dll_export partfx_1900_start  # 1
+dll_export partfx_1900_update  # 2
 dll_header_end
 
 dll_got
@@ -17,8 +17,8 @@ got_import sinCosF_A, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
-    .word partfx_1900_func_20
-    .word partfx_1900_func_194
+    .word partfx_1900_update
+    .word partfx_1900_start
 dll_data_relocs
 dll_got_end
 
@@ -34,13 +34,15 @@ glabel partfx_1900_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_1900_func_18
+glabel partfx_1900_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
 # export 2
-glabel partfx_1900_func_20
+glabel partfx_1900_update
 /* 0020 */ lui    $gp, 0x0
 /* 0024 */ ori    $gp, $gp, 0x0
 /* 0028 */ nop
@@ -139,8 +141,9 @@ glabel partfx_1900_func_20
 /* 018C */ jr     $ra
 /* 0190 */ addiu  $sp, $sp, 0x20
 
+# export 1: fills the settings of effects 1900 only for expgfxAdd; else -1
 # export 1
-glabel partfx_1900_func_194
+glabel partfx_1900_start
 /* 0194 */ lui    $gp, 0x0
 /* 0198 */ ori    $gp, $gp, 0x0
 /* 019C */ nop

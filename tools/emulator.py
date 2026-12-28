@@ -257,8 +257,10 @@ def test(args, rom_path, data):
                 rgb += bytes(((pixel >> shift) & 31) << 3 for shift in (11, 6, 1))
         path = OUT / f"{args.name}_crash.png"
         write_png(path, width, height, rgb)
+        words = struct.unpack("<2097152I", ram)  # RAM is kept as 32-bit words of this machine
+        path.with_suffix(".ram").write_bytes(struct.pack(">2097152I", *words))
         print(f"no new picture for {HANG} s after frame {seen[0]} ({seen[0] / RATE:.1f} s): the game crashed or hung.\n"
-              f"What it left on the screen: {path}", flush=True)
+              f"What it left on the screen: {path}\nIts memory: {path.with_suffix('.ram')}", flush=True)
         os._exit(1)
 
     command(FRAME_CALLBACK, 0, on_frame)

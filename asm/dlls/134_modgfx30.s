@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx30_ctor
 dll_dtor   modgfx30_dtor
-dll_export modgfx30_func_18  # 0
+dll_export modgfx30_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx30_func_18
+    .word modgfx30_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx30_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# no mesh: light (sky records 83, 84) that rises, stays until modgfxFinish and sinks again
 # export 0
-glabel modgfx30_func_18
+glabel modgfx30_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx14_ctor
 dll_dtor   modgfx14_dtor
-dll_export modgfx14_func_18  # 0
+dll_export modgfx14_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx14_func_18
+    .word modgfx14_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx14_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# plain light-blue beam, 120 high, that opens, turns and closes (300 ticks); lights nearby objects
 # export 0
-glabel modgfx14_func_18
+glabel modgfx14_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

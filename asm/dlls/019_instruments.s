@@ -7,7 +7,7 @@ dll_ctor   instruments_ctor
 dll_dtor   instruments_dtor
 dll_export instrumentsUpdate  # 0
 dll_export instrumentsControl  # 1
-dll_export instruments_func_A0  # 2
+dll_export instrumentsDraw  # 2
 dll_header_end
 
 dll_got
@@ -17,7 +17,7 @@ got_import fontFormatNumber, 0x18
 dll_gp_relocs
     .word instrumentsUpdate
     .word instrumentsControl
-    .word instruments_func_A0
+    .word instrumentsDraw
 dll_data_relocs
 dll_got_end
 
@@ -75,8 +75,9 @@ glabel instrumentsControl
 /* 0098 */ jr     $ra
 /* 009C */ nop
 
+# writes a number if a debug switch is on, then calls hudDraw
 # export 2
-glabel instruments_func_A0
+glabel instrumentsDraw
 /* 00A0 */ lui    $gp, 0x0
 /* 00A4 */ ori    $gp, $gp, 0x0
 /* 00A8 */ nop

@@ -13,7 +13,7 @@ dll_export modgfxFreeObject  # 4
 dll_export modgfxReleaseObject  # 5
 dll_export modgfxDraw  # 6
 dll_export modgfxFinish  # 7
-dll_export modgfx_func_4910  # 8
+dll_export modgfxCountGroup  # 8
 dll_export modgfxSetObjectValue  # 9
 dll_export modgfxFinishObject  # 10
 dll_export modgfxCheckObjects  # 11
@@ -86,7 +86,7 @@ dll_gp_relocs
     .word modgfxReleaseObject
     .word modgfxDraw
     .word modgfxFinish
-    .word modgfx_func_4910
+    .word modgfxCountGroup
     .word modgfxSetObjectValue
     .word modgfxFinishObject
     .word modgfxCheckObjects
@@ -5090,8 +5090,9 @@ glabel modgfxFinish
 /* 4908 */ jr     $ra
 /* 490C */ nop
 
+# adds 1 to a number that modgfxCreate stores in each new effect; nothing reads it
 # export 8
-glabel modgfx_func_4910
+glabel modgfxCountGroup
 /* 4910 */ lui    $gp, 0x0
 /* 4914 */ ori    $gp, $gp, 0x0
 /* 4918 */ nop

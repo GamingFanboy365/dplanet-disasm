@@ -5,7 +5,7 @@
 dll_header 1, 0, 0
 dll_ctor   modgfx00_ctor
 dll_dtor   modgfx00_dtor
-dll_export modgfx00_func_18  # 0
+dll_export modgfx00_emptyStart  # 0
 dll_header_end
 
 dll_text
@@ -20,8 +20,9 @@ glabel modgfx00_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# the only export: returns 0, starts no effect
 # export 0
-glabel modgfx00_func_18
+glabel modgfx00_emptyStart
 /* 0018 */ sw     $a0, 0x0($sp)
 /* 001C */ sw     $a1, 0x4($sp)
 /* 0020 */ sw     $a2, 0x8($sp)

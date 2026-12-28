@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx25_ctor
 dll_dtor   modgfx25_dtor
-dll_export modgfx25_func_18  # 0
+dll_export modgfx25_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx25_func_18
+    .word modgfx25_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx25_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# transporter: tube of light-blue streaks, 156 high, opens over 150 ticks, stays 250, closes; sound
 # export 0
-glabel modgfx25_func_18
+glabel modgfx25_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

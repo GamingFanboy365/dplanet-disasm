@@ -12,7 +12,7 @@ dll_export waterfxAddSplash  # 3
 dll_export waterfxAddRing  # 4
 dll_export waterfxAddWake  # 5
 dll_export waterfxInit  # 6
-dll_export waterfx_func_1C88  # 7
+dll_export waterfxSetRingSize  # 7
 dll_header_end
 
 dll_got
@@ -46,7 +46,7 @@ dll_gp_relocs
     .word waterfxAddDrops
     .word waterfxAddSplash
     .word waterfxAddWake
-    .word waterfx_func_1C88
+    .word waterfxSetRingSize
     .word waterfxAddRing
 dll_data_relocs
 dll_got_end
@@ -1981,8 +1981,9 @@ glabel waterfxAddWake
 /* 1C80 */ jr     $ra
 /* 1C84 */ nop
 
+# start size of new rings: 0.01 or the given number
 # export 7
-glabel waterfx_func_1C88
+glabel waterfxSetRingSize
 /* 1C88 */ lui    $gp, 0x0
 /* 1C8C */ ori    $gp, $gp, 0x0
 /* 1C90 */ nop

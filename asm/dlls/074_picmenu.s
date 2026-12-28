@@ -11,10 +11,10 @@ dll_export picmenuUpdate  # 2
 dll_export picmenuDraw  # 3
 dll_export picmenuGetSelected  # 4
 dll_export picmenuSetSelected  # 5
-dll_export picmenu_func_1104  # 6
-dll_export picmenu_func_1134  # 7
+dll_export picmenuGetChoice  # 6
+dll_export picmenuSetChoice  # 7
 dll_export picmenuSetTexts  # 8
-dll_export picmenu_func_11C0  # 9
+dll_export picmenuGetPulse  # 9
 dll_export picmenuSetFlags  # 10
 dll_export picmenuSetOpacity  # 11
 dll_export picmenuRedraw  # 12
@@ -48,10 +48,10 @@ dll_gp_relocs
     .word picmenuGetSelected
     .word picmenuSetSelected
     .word picmenuSetOpacity
-    .word picmenu_func_1104
-    .word picmenu_func_1134
+    .word picmenuGetChoice
+    .word picmenuSetChoice
     .word picmenuSetTexts
-    .word picmenu_func_11C0
+    .word picmenuGetPulse
     .word picmenuSetFlags
     .word picmenuRedraw
     .word picmenuGrowBounds
@@ -1256,8 +1256,9 @@ glabel picmenuSetOpacity
 /* 10FC */ jr     $ra
 /* 1100 */ nop
 
+# number of the item that is shown at the place of an item: the choice left or right
 # export 6
-glabel picmenu_func_1104
+glabel picmenuGetChoice
 /* 1104 */ lui    $gp, 0x0
 /* 1108 */ ori    $gp, $gp, 0x0
 /* 110C */ nop
@@ -1271,8 +1272,9 @@ glabel picmenu_func_1104
 /* 112C */ jr     $ra
 /* 1130 */ nop
 
+# sets this number
 # export 7
-glabel picmenu_func_1134
+glabel picmenuSetChoice
 /* 1134 */ lui    $gp, 0x0
 /* 1138 */ ori    $gp, $gp, 0x0
 /* 113C */ nop
@@ -1315,8 +1317,9 @@ glabel picmenuSetTexts
 /* 11B8 */ jr     $ra
 /* 11BC */ nop
 
+# opacity of the glowing chosen item, for other texts that pulse with it
 # export 9
-glabel picmenu_func_11C0
+glabel picmenuGetPulse
 /* 11C0 */ lui    $gp, 0x0
 /* 11C4 */ ori    $gp, $gp, 0x0
 /* 11C8 */ nop

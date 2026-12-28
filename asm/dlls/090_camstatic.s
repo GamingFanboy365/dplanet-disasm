@@ -8,7 +8,7 @@ dll_dtor   camstatic_dtor
 dll_export camStaticStart  # 0
 dll_export camStaticUpdate  # 1
 dll_export camStaticEnd  # 2
-dll_export camstatic_func_5C4  # 3
+dll_export camStaticEmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -444,8 +444,9 @@ glabel camStaticEnd
 /* 05BC */ jr     $ra
 /* 05C0 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel camstatic_func_5C4
+glabel camStaticEmptySetValues
 /* 05C4 */ sw     $a0, 0x0($sp)
 /* 05C8 */ sw     $a1, 0x4($sp)
 /* 05CC */ jr     $ra

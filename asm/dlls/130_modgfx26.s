@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx26_ctor
 dll_dtor   modgfx26_dtor
-dll_export modgfx26_func_18  # 0
+dll_export modgfx26_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx26_func_18
+    .word modgfx26_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx26_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# transporter: wider tube (26 units) of light-blue streaks, opens over 150 ticks, stays 300, fades
 # export 0
-glabel modgfx26_func_18
+glabel modgfx26_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

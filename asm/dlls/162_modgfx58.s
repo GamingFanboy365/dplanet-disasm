@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx58_ctor
 dll_dtor   modgfx58_dtor
-dll_export modgfx58_func_18  # 0
+dll_export modgfx58_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx58_func_18
+    .word modgfx58_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx58_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# flat fan of white streaks shooting forward and spreading (52 ticks); size from the caller
 # export 0
-glabel modgfx58_func_18
+glabel modgfx58_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

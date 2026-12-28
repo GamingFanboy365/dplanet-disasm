@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_gameselect_ctor
 dll_dtor   menu_gameselect_dtor
 dll_export menuGameselectUpdate  # 0
-dll_export menu_gameselect_func_5A0  # 1
+dll_export menuGameselectEmptyExport1  # 1
 dll_export menuGameselectDraw  # 2
 dll_header_end
 
@@ -489,8 +489,9 @@ glabel menuGameselectUpdate
 /* 0598 */ jr     $ra
 /* 059C */ nop
 
+# does nothing
 # export 1
-glabel menu_gameselect_func_5A0
+glabel menuGameselectEmptyExport1
 /* 05A0 */ jr     $ra
 /* 05A4 */ nop
 

@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx19_ctor
 dll_dtor   modgfx19_dtor
-dll_export modgfx19_func_18  # 0
+dll_export modgfx19_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx19_func_18
+    .word modgfx19_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx19_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# grey ripple ring lying flat that spreads to 400 units and fades in 80 ticks, with a sound
 # export 0
-glabel modgfx19_func_18
+glabel modgfx19_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

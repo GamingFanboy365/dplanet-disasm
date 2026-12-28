@@ -6,7 +6,7 @@ dll_header 3, 1, 1
 dll_ctor   menu_gameover_ctor
 dll_dtor   menu_gameover_dtor
 dll_export menuGameoverUpdate  # 0
-dll_export menu_gameover_func_868  # 1
+dll_export menuGameoverEmptyExport1  # 1
 dll_export menuGameoverDraw  # 2
 dll_header_end
 
@@ -619,8 +619,9 @@ glabel menuGameoverUpdate
 /* 0860 */ jr     $ra
 /* 0864 */ nop
 
+# does nothing
 # export 1
-glabel menu_gameover_func_868
+glabel menuGameoverEmptyExport1
 /* 0868 */ jr     $ra
 /* 086C */ nop
 

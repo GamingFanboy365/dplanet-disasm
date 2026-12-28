@@ -1,13 +1,13 @@
-# DLL 34 (id 0x22): partfx_1500 (particle effects 1500-1600)
+# DLL 34 (id 0x22): partfx_1500 (particle effects 1500-1600, 900-948)
 # text 0x3710, rodata 0x3F0, data 0x60, bss 0x20
 .include "dll.inc"
 
 dll_header 3, 1, 1
 dll_ctor   partfx_1500_ctor
 dll_dtor   partfx_1500_dtor
-dll_export partfx_1500_func_18  # 0
-dll_export partfx_1500_func_194  # 1
-dll_export partfx_1500_func_20  # 2
+dll_export partfx_1500_emptyExport0  # 0
+dll_export partfx_1500_start  # 1
+dll_export partfx_1500_update  # 2
 dll_header_end
 
 dll_got
@@ -18,8 +18,8 @@ got_import mathRnd, 0x1C
 got_import vec3fRotate, 0x20
 got_import gDLL_expgfx, 0x24
 dll_gp_relocs
-    .word partfx_1500_func_20
-    .word partfx_1500_func_194
+    .word partfx_1500_update
+    .word partfx_1500_start
 dll_data_relocs
 dll_got_end
 
@@ -35,13 +35,15 @@ glabel partfx_1500_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# export 0: empty
 # export 0
-glabel partfx_1500_func_18
+glabel partfx_1500_emptyExport0
 /* 0018 */ jr     $ra
 /* 001C */ nop
 
+# export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
 # export 2
-glabel partfx_1500_func_20
+glabel partfx_1500_update
 /* 0020 */ lui    $gp, 0x0
 /* 0024 */ ori    $gp, $gp, 0x0
 /* 0028 */ nop
@@ -140,8 +142,9 @@ glabel partfx_1500_func_20
 /* 018C */ jr     $ra
 /* 0190 */ addiu  $sp, $sp, 0x20
 
+# export 1: fills the settings of effects 900-935 and 1501-1532 for expgfxAdd; else -1
 # export 1
-glabel partfx_1500_func_194
+glabel partfx_1500_start
 /* 0194 */ lui    $gp, 0x0
 /* 0198 */ ori    $gp, $gp, 0x0
 /* 019C */ nop

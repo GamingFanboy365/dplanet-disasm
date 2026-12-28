@@ -5,11 +5,11 @@
 dll_header 5, 1, 0
 dll_ctor   dll81_ctor
 dll_dtor   dll81_dtor
-dll_export dll81_func_18  # 0
-dll_export dll81_func_A4  # 1
-dll_export dll81_func_224  # 2
-dll_export dll81_func_3C8  # 3
-dll_export dll81_func_4DC  # 4
+dll_export trigger81SetBit351  # 0
+dll_export trigger81StartEnvironment  # 1
+dll_export trigger81StartMusic12  # 2
+dll_export trigger81StartMusic9  # 3
+dll_export trigger81EmptyExport4  # 4
 dll_header_end
 
 dll_got
@@ -18,10 +18,10 @@ got_import gDLL_newday, 0x14
 got_import envFxActionStart, 0x18
 got_import gDLL_amseq2, 0x1C
 dll_gp_relocs
-    .word dll81_func_18
-    .word dll81_func_A4
-    .word dll81_func_224
-    .word dll81_func_3C8
+    .word trigger81SetBit351
+    .word trigger81StartEnvironment
+    .word trigger81StartMusic12
+    .word trigger81StartMusic9
 dll_data_relocs
 dll_got_end
 
@@ -37,8 +37,9 @@ glabel dll81_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# run by Trigger command 0x19: game bit 0x351 on when entered, off when left
 # export 0
-glabel dll81_func_18
+glabel trigger81SetBit351
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -78,8 +79,9 @@ glabel dll81_func_18
 /* 009C */ jr     $ra
 /* 00A0 */ nop
 
+# entered: environment effect 0x142, music action 5, bit 0x178; left: effect 0x60 and music of day or night
 # export 1
-glabel dll81_func_A4
+glabel trigger81StartEnvironment
 /* 00A4 */ lui    $gp, 0x0
 /* 00A8 */ ori    $gp, $gp, 0x0
 /* 00AC */ nop
@@ -182,8 +184,9 @@ glabel dll81_func_A4
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
+# entered: music action 12, bit 0x177; left: two music actions for day or night
 # export 2
-glabel dll81_func_224
+glabel trigger81StartMusic12
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop
@@ -295,8 +298,9 @@ glabel dll81_func_224
 /* 03C0 */ jr     $ra
 /* 03C4 */ nop
 
+# entered: music action 9; left: music action 4 at night, 1 by day
 # export 3
-glabel dll81_func_3C8
+glabel trigger81StartMusic9
 /* 03C8 */ lui    $gp, 0x0
 /* 03CC */ ori    $gp, $gp, 0x0
 /* 03D0 */ nop
@@ -371,8 +375,9 @@ glabel dll81_func_3C8
 /* 04D4 */ jr     $ra
 /* 04D8 */ nop
 
+# does nothing
 # export 4
-glabel dll81_func_4DC
+glabel trigger81EmptyExport4
 /* 04DC */ sw     $a0, 0x0($sp)
 /* 04E0 */ sw     $a1, 0x4($sp)
 /* 04E4 */ sw     $a2, 0x8($sp)

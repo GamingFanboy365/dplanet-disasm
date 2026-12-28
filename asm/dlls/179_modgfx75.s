@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx75_ctor
 dll_dtor   modgfx75_dtor
-dll_export modgfx75_func_18  # 0
+dll_export modgfx75_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx75_func_18
+    .word modgfx75_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx75_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# copy of modgfx10 (camp fire flame), but the count of its sparks is 0
 # export 0
-glabel modgfx75_func_18
+glabel modgfx75_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

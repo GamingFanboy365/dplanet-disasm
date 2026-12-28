@@ -8,7 +8,7 @@ dll_dtor   dll98_dtor
 dll_export cam98Start  # 0
 dll_export cam98Update  # 1
 dll_export cam98End  # 2
-dll_export dll98_func_1E8  # 3
+dll_export cam98EmptySetValues  # 3
 dll_header_end
 
 dll_got
@@ -169,8 +169,9 @@ glabel cam98End
 /* 01E0 */ jr     $ra
 /* 01E4 */ nop
 
+# export 3 (values from camcontrolCallExport3): does nothing
 # export 3
-glabel dll98_func_1E8
+glabel cam98EmptySetValues
 /* 01E8 */ sw     $a0, 0x0($sp)
 /* 01EC */ sw     $a1, 0x4($sp)
 /* 01F0 */ jr     $ra

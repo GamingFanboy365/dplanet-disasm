@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx41_ctor
 dll_dtor   modgfx41_dtor
-dll_export modgfx41_func_18  # 0
+dll_export modgfx41_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx41_func_18
+    .word modgfx41_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx41_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# laser beam 180 long made of energy bands, grows from its source; variants: yellow, red, blue, orange
 # export 0
-glabel modgfx41_func_18
+glabel modgfx41_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

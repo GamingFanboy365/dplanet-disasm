@@ -6,15 +6,15 @@ dll_header 10, 1, 1
 dll_ctor   subtitles_ctor
 dll_dtor   subtitles_dtor
 dll_export subtitlesSetOn  # 0
-dll_export subtitles_func_2F4  # 1
+dll_export subtitlesIsVisible  # 1
 dll_export subtitlesSetPosition  # 2
 dll_export subtitlesStart  # 3
 dll_export subtitlesStop  # 4
 dll_export subtitlesUpdate  # 5
 dll_export subtitlesDraw  # 6
-dll_export subtitles_func_214C  # 7
-dll_export subtitles_func_21C0  # 8
-dll_export subtitles_func_2248  # 9
+dll_export subtitlesGetObjectText  # 7
+dll_export subtitlesSetObjectText  # 8
+dll_export subtitlesSetShaking  # 9
 dll_header_end
 
 dll_got
@@ -44,7 +44,7 @@ dll_gp_relocs
     .word subtitles_ctor
     .word subtitles_dtor
     .word subtitlesSetOn
-    .word subtitles_func_2F4
+    .word subtitlesIsVisible
     .word subtitlesSetPosition
     .word subtitlesStart
     .word subtitlesStop
@@ -53,7 +53,7 @@ dll_gp_relocs
     .word subtitlesCalcPosition
     .word subtitlesFadeStart
     .word subtitlesFadeChange
-    .word subtitles_func_C64
+    .word subtitlesAnimatePictures
     .word subtitlesDrawWindow
     .word subtitlesDrawPart
     .word subtitlesDrawLine
@@ -62,9 +62,9 @@ dll_gp_relocs
     .word subtitlesAddWord
     .word subtitlesDecodeColour
     .word subtitlesGetFrameTime
-    .word subtitles_func_214C
-    .word subtitles_func_21C0
-    .word subtitles_func_2248
+    .word subtitlesGetObjectText
+    .word subtitlesSetObjectText
+    .word subtitlesSetShaking
 dll_data_relocs
 dll_got_end
 
@@ -273,8 +273,9 @@ glabel subtitlesSetOn
 /* 02EC */ jr     $ra
 /* 02F0 */ nop
 
+# is a text open and its opacity not 0?
 # export 1
-glabel subtitles_func_2F4
+glabel subtitlesIsVisible
 /* 02F4 */ lui    $gp, 0x0
 /* 02F8 */ ori    $gp, $gp, 0x0
 /* 02FC */ nop
@@ -682,7 +683,7 @@ glabel subtitlesDraw
 /* 08B4 */ lw     $gp, 0x18($sp)
 .L8B8:
 /* 08B8 */ lw     $t9, GOT_text($gp)
-/* 08BC */ addiu  $t9, $t9, %lo(subtitles_func_C64)
+/* 08BC */ addiu  $t9, $t9, %lo(subtitlesAnimatePictures)
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $gp, 0x18($sp)
@@ -938,7 +939,8 @@ glabel subtitlesFadeChange
 /* 0C5C */ jr     $ra
 /* 0C60 */ nop
 
-glabel subtitles_func_C64
+# frame of the pictures inside the lines goes 0-3 and back, one step in 10 ticks
+glabel subtitlesAnimatePictures
 /* 0C64 */ lui    $gp, 0x0
 /* 0C68 */ ori    $gp, $gp, 0x0
 /* 0C6C */ nop
@@ -2373,8 +2375,9 @@ glabel subtitlesGetFrameTime
 /* 2144 */ jr     $ra
 /* 2148 */ nop
 
+# text number for one of three objects (0x438, 0x416, 0x459) from a table, else 0xCD
 # export 7
-glabel subtitles_func_214C
+glabel subtitlesGetObjectText
 /* 214C */ lui    $gp, 0x0
 /* 2150 */ ori    $gp, $gp, 0x0
 /* 2154 */ nop
@@ -2408,8 +2411,9 @@ glabel subtitles_func_214C
 /* 21B8 */ jr     $ra
 /* 21BC */ nop
 
+# changes the text number of one of these three objects
 # export 8
-glabel subtitles_func_21C0
+glabel subtitlesSetObjectText
 /* 21C0 */ lui    $gp, 0x0
 /* 21C4 */ ori    $gp, $gp, 0x0
 /* 21C8 */ nop
@@ -2448,8 +2452,9 @@ glabel subtitles_func_21C0
 /* 2240 */ jr     $ra
 /* 2244 */ nop
 
+# 1: every word is drawn a second time, shifted and faded by chance
 # export 9
-glabel subtitles_func_2248
+glabel subtitlesSetShaking
 /* 2248 */ lui    $gp, 0x0
 /* 224C */ ori    $gp, $gp, 0x0
 /* 2250 */ nop

@@ -5,7 +5,7 @@
 dll_header 3, 1, 1
 dll_ctor   partfx_ctor
 dll_dtor   partfx_dtor
-dll_export partfx_func_398  # 0
+dll_export partfxEmptyExport0  # 0
 dll_export partfxStart  # 1
 dll_export partfxUpdate  # 2
 dll_header_end
@@ -286,8 +286,9 @@ glabel partfx_dtor
 /* 0390 */ jr     $ra
 /* 0394 */ addiu  $sp, $sp, 0x20
 
+# does nothing
 # export 0
-glabel partfx_func_398
+glabel partfxEmptyExport0
 /* 0398 */ jr     $ra
 /* 039C */ nop
 

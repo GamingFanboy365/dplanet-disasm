@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx28_ctor
 dll_dtor   modgfx28_dtor
-dll_export modgfx28_func_18  # 0
+dll_export modgfx28_start  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx28_func_18
+    .word modgfx28_start
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx28_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# energy tube that spreads into a wide cone and fades (230 ticks): blue, variant 1 yellow and taller
 # export 0
-glabel modgfx28_func_18
+glabel modgfx28_start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
