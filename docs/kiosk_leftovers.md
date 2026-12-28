@@ -77,6 +77,10 @@ The DLLs can still be found by their own headers.
 * The three enemies that are [placed nowhere in the ROM](unused_content.md#2-not-placed-in-any-map), `PinPonBaddie`, `PirahnaBaddie` and `TurtleBaddie`, are copies of
   one another there. Here each has code of its own: piranha and turtle swim along a curve, come for the player and go back.
 * The thief worm of Diamond Bay (`DBstealerworm`) grew from 3,072 to 4,980 instructions: it can throw and catch things and walks to a partner.
+* **Bugs that Rare repaired in that time:** `CFSlideDoor1` looked for the player before he existed, `CFMagicWall` measured the distance to a sidekick that may not be there, and
+  `GP_LevelControl` marked the second SpellStone as placed (bit 0x5F3) whenever the player entered Golden Plains. The same module now also starts the scene at the
+  three shrine pillars there (bit 0x7D0, with the new bits 0x92B to 0x92D), which nothing in the ROM does. The check for a development cartridge is gone from `animseq` and the player.
+* **A new bug:** `CFPrisonKey`, the code of nearly all key items, no longer reads the number of the item's bit, but still passes it on to the player.
 
 Four DLLs are new (counted from 0 in the file):
 

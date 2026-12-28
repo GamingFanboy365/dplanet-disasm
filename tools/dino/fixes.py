@@ -8,6 +8,13 @@ A fix file is assembly with a few directives:
     @core 800145AC-800145FC the same for the core, by address; the length may not change
     @dll 235 append         new code at the end of the text of a DLL
 
+For the version with the newer files of the E3 2002 disc (tools/fix_rom.py --disc) the @dll parts are carried over
+by themselves. Where Rare changed the place, these stand for all @dll parts the fix has in that DLL:
+
+    @disc 235 1520-1538     the same as @dll, for the disc's version of the DLL
+    @disc 235 none          the disc's version does not need it (say why in a comment)
+    @disc 235 rom           the DLL of the ROM is used, with its fixes, not the disc's
+
 Places are the offsets and addresses in the comments of asm/, so names may change freely.
 """
 import re
@@ -21,10 +28,10 @@ FIELDS = ("Fix", "Where", "Bug", "Now", "Seen")
 
 
 class Fix(dict):
-    """The fields of the header, and .parts = [(target, start, end, lines)]"""
+    """The fields of the header, .parts = [(target, start, end, lines)] and .disc, the same for @disc"""
     def __init__(self, name, path):
         super().__init__(Fix=name)
-        self.parts, self.path = [], path
+        self.parts, self.disc, self.path = [], [], path
 
 
 def read(path):
@@ -41,7 +48,8 @@ def read(path):
             fixes[-1][field] += " " + line[4:].strip()
         elif line.startswith("@"):
             kind, *rest = line[1:].split()
-            if kind == "dll":
+            into = fixes[-1].disc if kind == "disc" else fixes[-1].parts
+            if kind in ("dll", "disc"):
                 number_of_dll, place = rest
                 target = int(number_of_dll)
             elif kind == "core":
@@ -49,9 +57,10 @@ def read(path):
             else:
                 raise SystemExit(f"{path}:{number}: unknown directive {line}")
             a, _, b = place.partition("-")
-            fixes[-1].parts.append((target, *((None, None) if a == "append" else (int(a, 16), int(b, 16))), []))
+            into.append((target, *((None, None) if a == "append" else (a, a) if a in ("none", "rom") else (int(a, 16), int(b, 16))), []))
+            last = into[-1]
         elif fixes and fixes[-1].parts and line.strip() and not line.startswith("#"):
-            fixes[-1].parts[-1][3].append(line)
+            last[3].append(line)
     return fixes
 
 

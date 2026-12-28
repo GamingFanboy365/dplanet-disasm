@@ -313,7 +313,8 @@ class DllDisassembler:
         if slot < 4:
             return "GOT_" + SECTIONS[slot]
         if g >> 31:
-            return "GOT_" + import_name(g & 0x7FFFFFFF, self.imports, self.core_syms)
+            again = f"_{slot}" if g in self.d.got[4:slot] else ""     # only in modules of the E3 2002 disc
+            return "GOT_" + import_name(g & 0x7FFFFFFF, self.imports, self.core_syms) + again
         if is_page(g):
             return f"GOT_page{g >> 16:X}"
         if g in self.func_starts:
@@ -348,7 +349,9 @@ class DllDisassembler:
                 if name in seen:
                     raise ValueError(f"dll {d.num}: duplicate GOT entry {name}")
                 seen[name] = slot
-                if g >> 31:
+                if g >> 31 and g in d.got[4:slot]:
+                    o.append(f".set {name}, 0x{4 * slot:X}\n    .word 0x{g:08X}")
+                elif g >> 31:
                     o.append(f"got_import {name[4:]}, 0x{4 * slot:X}")
                 elif is_page(g):
                     o.append(f"got_page   {g >> 16}, 0x{4 * slot:X}")

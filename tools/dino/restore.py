@@ -115,23 +115,26 @@ def shut_mouths(files):
     files["ANIMCURVES.bin"] = bytes(curves)
 
 
-def sabre_voices(files, inner):
-    """No recording that the game can play calls the hero Fox or tells of Star Fox any more."""
+def sabre_voices(files, inner, place=lambda i: i):
+    """No recording that the game can play calls the hero Fox or tells of Star Fox any more.
+
+    place: where a recording of the ROM stands in the files."""
     data, tab = files["MPEG.bin"], u32s(files["MPEG.tab"])
     clips = [data[a:b] for a, b in zip(tab, tab[1:])]
+    voices = {place(i): [(None if x is None else place(x), a, b) for x, a, b in some] for i, some in SABRE_VOICES.items()}
     out, places, moves = bytearray(), [], []
     for i, clip in enumerate(clips):
         places.append(len(out))
-        if i in SABRE_VOICES:
+        if i in voices:
             old, header, rate, end = speech.read(clip)
             new = []
-            for source, a, b in SABRE_VOICES[i]:
+            for source, a, b in voices[i]:
                 new += [speech.QUIET] * (b - a) if source is None else speech.read(clips[source])[0][a:b]
             if len(new) != len(old):
                 raise SystemExit(f"recording {i}: {len(new)} frames instead of {len(old)}")
             clip = speech.write(new, header, rate, end)
             size, at = speech.frame_size(clip), len(out)
-            for source, a, b in SABRE_VOICES[i]:
+            for source, a, b in voices[i]:
                 if source is not None and speech.frame_size(clips[source]) == size:
                     moves.append((at, at + size * (b - a), tab[source] + size * a))
                 at += size * (b - a)

@@ -22,7 +22,7 @@ python3 tools/kiosk_rom.py disc.iso --check
 | Files from the disc, wholly or partly | 11 of 74 | 24 of 74, 10 of them the same in both |
 | Code modules | the ROM's 796 | the disc's 800: 712 the same, 84 newer, 4 new |
 | Bytes from the disc | 24.4 of 62.2 million (39 %) | 35.7 of 62.2 million (57 %) |
-| Use it | to play | to see how the project went on |
+| Use it | to try the new data | to see how the project went on |
 
 A third build, `converted`, is [a trial](#trial-landscapes-back-from-the-gamecube-form).
 
@@ -39,6 +39,8 @@ A third build, `converted`, is [a trial](#trial-landscapes-back-from-the-gamecub
 
 The tool works out the header checksum again. Emulators do not know the changed ROM; the game needs 8 MB of memory and
 Flash RAM for its savegames ([settings](emulator.md#settings-that-matter)).
+
+The bugs of the ROM are still in all three. The [fixed version](fixed_version.md#with-the-newer-files-of-the-e3-2002-disc) can be built with these files too; that one is the best to play.
 
 ## What is new in both builds
 

@@ -230,6 +230,8 @@
     lw     $gp, 0x18($sp)
     beqz   $v0, .L160
     lwc1   $f2, 0x28($sp)
+# Rare's newer wall asks whether there is a sidekick
+@disc 398 none
 
 # Fix: Two programs share the odd floating point registers
 # Where: core exception handler 0x80080690 and `__osDispatchThread` 0x80080D9C; the new code lies in `osMotorInit`

@@ -11,10 +11,13 @@
     ori    $v0, $zero, 0x4C53
 @dll 3 6468-646C
     ori    $t0, $zero, 0x4653
+# Rare's newer animseq and player do not look at the cartridge any more
+@disc 3 none
 @dll 210 A674-A678
     ori    $v0, $zero, 0x4C53
 @dll 210 A67C-A680
     ori    $t5, $zero, 0x4653
+@disc 210 none
 
 # Fix: Memory: every heap is tried
 # Where: core `mmAlloc` 0x80016AA8

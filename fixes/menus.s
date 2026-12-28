@@ -139,6 +139,36 @@
     lui    $t0, 0x4F50
     ori    $t0, $t0, 0x5431
     sw     $t0, 0x7C($a0)
+@disc 29 7F4-848
+    beqz   $v0, .Lopt_none
+    lw     $t0, 0x24($sp)
+    lw     $t1, 0x0($s0)
+    lw     $t1, 0x7C($t1)
+    lui    $t2, 0x4F50
+    ori    $t2, $t2, 0x5431
+    beq    $t1, $t2, .L848
+    nop
+.Lopt_none:
+    lw     $t9, GOT_bzero($gp)
+    lw     $a0, 0x0($s0)
+    jalr   $t9
+    addiu  $a1, $zero, 0x80
+    lw     $gp, 0x18($sp)
+    or     $t0, $zero, $zero
+    lw     $t8, 0x0($s0)
+    addiu  $t1, $zero, 0x1
+    sb     $t1, 0x1($t8)
+    sb     $t1, 0x7($t8)
+    addiu  $t1, $zero, 0xFF
+    sb     $t1, 0x8($t8)
+    addiu  $t1, $zero, 0x7F
+    sb     $t1, 0x9($t8)
+    sb     $t1, 0xA($t8)
+@disc 29 918-91C
+    lw     $a0, %lo(bss_8)($a0)
+    lui    $t0, 0x4F50
+    ori    $t0, $t0, 0x5431
+    sw     $t0, 0x7C($a0)
 
 # Fix: Saving takes a third of the time, and a failed try is repeated
 # Where: DLL 31 `savegameWrite` 0x2C0

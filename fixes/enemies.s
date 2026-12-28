@@ -41,6 +41,8 @@
     lw     $t3, 0x24($sp)
     beqz   $v0, .LF8
     sb     $zero, 0x0($t3)
+# Rare's newer door does not look for the player while the map is loaded
+@disc 393 none
 @dll 223 120-128
     lw     $a0, 0x20($sp)
     beqz   $a0, .L148

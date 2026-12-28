@@ -16,6 +16,9 @@ Sandy plains between [SwapStone Circle](SwapStone-Circle.md) and the
   plains have shrine pillars. The `Transporter` of the plains points to an unused
   entry of `WARPTAB.bin`, so the link was not finished. No task sends the player
   there.
+* The three shrine pillars have a last scene that waits for bit 0x7D0. Nothing in
+  this ROM sets it. A [version of the code that is about a month newer](../../docs/kiosk_leftovers.md)
+  does, once all three pillars are done.
 
 ## Objects
 

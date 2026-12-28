@@ -38,10 +38,11 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   do: a real playthrough, because each step was only tried by itself.
 * One candidate for later: the
   [finished cave of Diamond Bay](kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format) on the demo disc has the ROM's vertex format.
-* **With the newer files of the demo disc (planned).** An option that puts the newer Nintendo 64 files of the *Star Fox Adventures* demo of E3 2002 into the fixed
-  version, so that both improvements are in one ROM. The [disc files alone](kiosk_rom.md) already work with the unfixed ROM. Sounds, speech and texts come first. The newer code
-  modules need care, because the fixes were made for the modules of the ROM. Sabre stays the hero. Users build it from their own ROM and disc, so it cannot
-  be part of the patch.
+* **With the newer files of the demo disc.** Done as a [second version](fixed_version.md#with-the-newer-files-of-the-e3-2002-disc): all fixes, Sabre, and
+  the newer sounds, speech, texts and code modules that Rare left on the *Star Fox Adventures* demo of E3 2002. Users build it from their own ROM and disc. Its
+  patch holds Rare's newer code and sounds, so it is not in this repository.
+* One more candidate from the disc: the ROM never starts the last scene at the three shrine pillars of Golden Plains, and the disc's newer level control does
+  (bit 0x7D0). It could be a fix for the first version too.
 * **Real hardware.** The patch has to avoid what only works in emulators. It cannot be tried on a console here, so it is checked by reading and
   in an emulator that runs the original microcode.
 * **It must start anywhere.** The original wipes its memory without a certain
@@ -85,5 +86,5 @@ and it waits until the stages before it are complete. It can then be tested on a
 * It becomes a repository of its own; this one stays a byte-matching
   disassembly.
 * No game data is distributed. Users supply their own ROM.
-* The newer files of the demo disc can be an option here as well, from the user's own disc, once that works on the Nintendo 64. No code or files of
+* The newer files of the demo disc can be an option here as well, from the user's own disc, as on the Nintendo 64. No code or files of
   *Star Fox Adventures* go into the repository.

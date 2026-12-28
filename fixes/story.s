@@ -285,6 +285,8 @@ glabel Trigger_hasLayer
     or     $a1, $zero, $zero
     lw     $t3, 0x0($t3)
 .LpickScene:
+# Rare's newer key item is the same but for one line that is lost: the number of its bit for the player is never set
+@disc 272 rom
 
 # Fix: The SwapStone takes the third and fourth spirit to their places
 # Where: DLL 515 `SHswapstone_seqCallback` 0x082C, 0x0890

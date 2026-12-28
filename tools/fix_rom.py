@@ -4,24 +4,29 @@
     python3 tools/fix_rom.py                 all fixes, and Sabre in place of Fox
     python3 tools/fix_rom.py --only TEXT     only fixes with TEXT in their name (for tests)
     python3 tools/fix_rom.py --list
+    python3 tools/fix_rom.py --disc DISC     with the newer files of the E3 2002 disc on top (docs/kiosk_rom.md):
+                                             build/fixed_disc/dino.z64 and build/fixed_disc/dinosaur_planet_fixed_e3.bps
 
 Needs a finished 'make'. Code fixes are in fixes/*.s, changes to data in tools/dino/restore.py."""
 import argparse
 import struct
 import subprocess
 import sys
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bps  # noqa: E402
 import build_dlls  # noqa: E402
 import build_rom  # noqa: E402
-from dino import elf, fixes, restore  # noqa: E402
-from dino.rom import CORE_ROM, FS_BASE, FST_ROM, ROM_SIZE, ROOT, file_names, load_baserom  # noqa: E402
+from dino import e3, elf, fixes, restore  # noqa: E402
+from dino.rom import CORE_ROM, FS_BASE, FST_ROM, ROM_SIZE, ROOT, FileSystem, file_names, load_baserom  # noqa: E402
 from emulator import header_crc  # noqa: E402
+from kiosk_rom import Disc  # noqa: E402
 
 OUT = ROOT / "build/fixed"
 PATCH = ROOT / "patches/dinosaur_planet_fixed.bps"
+OUT_DISC = ROOT / "build/fixed_disc"        # not in patches/: this patch holds newer code and data of Rare's
 
 
 def run(*cmd):
@@ -67,8 +72,8 @@ def core(parts):
     return data
 
 
-def dlls(parts):
-    """DLLS.bin and DLLS.tab; returns the places of the unchanged DLLs too."""
+def dlls(parts, more=None):
+    """DLLS.bin and DLLS.tab; returns the places of the unchanged DLLs too. more(result) may exchange modules."""
     by_dll = {}
     for part in parts:
         by_dll.setdefault(part[0], []).append(part)
@@ -84,7 +89,9 @@ def dlls(parts):
         if blob is None:
             raise SystemExit(f"{new}\n{error[:3000]}")
         result[number - 1] = src, blob, bss, None
-    data, tab = build_dlls.pack(result, 0x1900, build_dlls.BANKS)
+    if more:
+        more(result)
+    data, tab = build_dlls.pack(result, 0x1920 if more else 0x1900, build_dlls.BANKS)
     moves, a, b = [], 0, 0
     for (_, blob, _, _), size in zip(result, old):
         moves.append((b, b + len(blob), a))
@@ -97,8 +104,10 @@ def main():
     p.add_argument("--only", help="use only the fixes whose name contains this text")
     p.add_argument("--list", action="store_true", help="show the names of all fixes")
     p.add_argument("--no-patch", action="store_true", help="do not write the BPS file")
-    p.add_argument("--out", type=Path, default=OUT / "dino.z64")
+    p.add_argument("--disc", type=Path, help="image of the E3 2002 disc (.iso or .gcm)")
+    p.add_argument("--out", type=Path)
     args = p.parse_args()
+    args.out = args.out or (OUT_DISC if args.disc else OUT) / "dino.z64"
     code = fixes.read_all()
     data = restore.ALL
     if args.list:
@@ -112,7 +121,13 @@ def main():
     source = load_baserom()
     parts = [part for f in code for part in f.parts]
     new_core = core([x for x in parts if x[0] == "core"])
-    new_dlls, new_tab, moves = dlls([x for x in parts if x[0] != "core"])
+    disc = Disc(args.disc) if args.disc else None
+
+    def newer(result):
+        used, fixed, _ = e3.modules(source, disc, code, result, build_dlls.build, OUT_DISC / "dlls")
+        print(f"disc: {len(used)} newer or new code modules, fixes carried over to {len(fixed)} of them")
+
+    new_dlls, new_tab, moves = dlls([x for x in parts if x[0] != "core"], newer if disc else None)
     names = [n for n, _ in file_names()]
     files = {n: (ROOT / "bin/assets" / n).read_bytes() for n in names if (ROOT / "bin/assets" / n).exists()}
     old_dlls = (ROOT / "build/DLLS.bin").read_bytes()
@@ -120,6 +135,11 @@ def main():
                          "DLLSIMPORTTAB.bin": build_rom.import_table()})
     files = dict(old, **{"DLLS.bin": new_dlls, "DLLS.tab": new_tab})
     inner = {"DLLS.bin": moves}
+    if disc:
+        from_disc, texts = e3.data_files(FileSystem(source), disc)
+        files.update(from_disc)
+        print(f"disc: {len(from_disc) - 1} newer data files, {texts} corrected texts")
+        data = {k: partial(v, place=e3.clip) if v is restore.sabre_voices else v for k, v in data.items()}
     for change in data.values():
         change(files, inner)
 
@@ -134,6 +154,8 @@ def main():
             hints.append((FS_BASE + start + x, FS_BASE + start + y, FS_BASE + a + was))
         a += len(old[n])
         offsets.append(len(body))
+    if FS_BASE + len(body) > ROM_SIZE:
+        raise SystemExit("the files do not fit into the ROM")
     rom[FST_ROM + 4:FST_ROM + 4 + 4 * len(offsets)] = struct.pack(f">{len(offsets)}I", *offsets)
     rom[FS_BASE:FS_BASE + len(body)] = body
     assert len(rom) == ROM_SIZE
@@ -142,12 +164,15 @@ def main():
     args.out.write_bytes(rom)
     print(f"{args.out}: {len(code)} fixes in code, {len(data)} changes to data")
     if args.only is None and not args.no_patch:
+        path = PATCH
+        if disc:
+            path, hints = OUT_DISC / "dinosaur_planet_fixed_e3.bps", e3.moved(source, bytes(rom))
         patch = bps.create(source, bytes(rom), hints, periods=[78])     # a frame of speech
         if bps.apply(source, patch) != rom:
             raise SystemExit("the patch does not give the same ROM")
-        PATCH.parent.mkdir(exist_ok=True)
-        PATCH.write_bytes(patch)
-        print(f"{PATCH.relative_to(ROOT)}: {len(patch)} bytes")
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(patch)
+        print(f"{path.relative_to(ROOT)}: {len(patch)} bytes")
 
 
 if __name__ == "__main__":

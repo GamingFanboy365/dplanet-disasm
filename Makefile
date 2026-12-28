@@ -5,6 +5,7 @@
 #   make fixed   the version with bug fixes and Sabre: build/fixed/dino.z64 and its BPS patch (docs/fixed_version.md)
 #   make run     play it in an emulator (docs/emulator.md)
 #   make kiosk-rom DISC=image.iso   mix in the newer data of the E3 2002 disc (docs/kiosk_rom.md)
+#   make fixed-disc DISC=image.iso  the same with all fixes, as a ROM and a patch (docs/fixed_version.md)
 #   make progress / make docs / make check / make test-boot / make clean
 CROSS  ?= mips-linux-gnu-
 PYTHON ?= python3
@@ -61,6 +62,10 @@ fixed: build/dino.z64
 run: build/dino.z64
 	$(PYTHON) tools/emulator.py
 
+# The fixed version with the newer files of the E3 2002 disc (docs/fixed_version.md): make fixed-disc DISC=image.iso
+fixed-disc: build/dino.z64
+	$(PYTHON) tools/fix_rom.py --disc "$(DISC)"
+
 run-fixed: fixed
 	$(PYTHON) tools/emulator.py --rom build/fixed/dino.z64 --original
 
@@ -75,7 +80,7 @@ kiosk-rom:
 clean:
 	rm -rf build
 
-.PHONY: all setup extract assets split progress docs fixed run run-fixed test-boot kiosk-rom clean
+.PHONY: all setup extract assets split progress docs fixed fixed-disc run run-fixed test-boot kiosk-rom clean
 .SECONDARY:
 
 check:

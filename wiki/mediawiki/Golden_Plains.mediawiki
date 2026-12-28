@@ -24,6 +24,7 @@ Sandy plains between [[SwapStone Circle]] and the [[Desert Force Point]].
 * "The sands lead the way" (text 313).
 * In the rocky outcrops Krystal finds the Portal Spell, called Portable Hole Spell in text 314. The pickup <code><nowiki>PortalSpell</nowiki></code> is placed here and nowhere else.
 * The Test of Knowledge should belong here: its map is called <code><nowiki>GPShrine</nowiki></code>, and the plains have shrine pillars. The <code><nowiki>Transporter</nowiki></code> of the plains points to an unused entry of <code><nowiki>WARPTAB.bin</nowiki></code>, so the link was not finished. No task sends the player there.
+* The three shrine pillars have a last scene that waits for bit 0x7D0. Nothing in this ROM sets it. A [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/kiosk_leftovers.md version of the code that is about a month newer] does, once all three pillars are done.
 
 == Objects ==
 

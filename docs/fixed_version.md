@@ -26,6 +26,48 @@ make fixed
 
 `make run-fixed` starts it. `python3 tools/fix_rom.py --only TEXT` builds with only the fixes whose name contains the text, for tests.
 
+## With the newer files of the E3 2002 disc
+
+There is a second version, with everything above **and** the [newer Nintendo 64 files](kiosk_rom.md) that Rare left on the *Star Fox Adventures* demo disc of
+E3 2002. You need your own image of that disc (game id `GSAJ01`):
+
+```bash
+make fixed-disc DISC=disc.iso
+```
+
+This writes `build/fixed_disc/dino.z64` and a patch of its own, `build/fixed_disc/dinosaur_planet_fixed_e3.bps`, for the same unmodified ROM. The patch is **not in
+this repository**, because it holds code and sounds of Rare's that are not in the ROM. The two patches cannot be put on top of each other: use one or the other.
+
+| From the disc | |
+|---|---|
+| Code modules | 87: 83 newer ones and 4 new ones. The other 713 are the ROM's, with the fixes |
+| Sounds and speech | All, with four new recordings |
+| Texts | 34 corrections |
+| Actions for music, camera and environment | All |
+
+What stays as it is in the first version:
+
+* **Sabre.** Nine changed texts of the disc are left out: they are not corrections but new names for *Star Fox Adventures* ("ThornTail", "Krazoa Palace", a staff in place of the
+  sword), or have a new mistake. The changes to texts and recordings that call him Fox are made in the disc's files too.
+* **The story.** Placements, bits and models are the ROM's.
+* **Scenes.** The disc's movements are older drafts (21 November 2000), so they are not taken.
+
+**The fixes in Rare's newer code.** Fifteen fixes touch modules that Rare had changed. `tools/dino/e3.py` compares both versions of a module, finds the place of each
+fix in the newer one and stops if the code there is different. What had to be decided by hand is in `fixes/*.s` as `@disc`:
+
+* **Rare had repaired two of the bugs too**: the [sliding door](#no-crash-without-a-sidekick-or-before-the-player-is-there) no longer looks for the player while the map is loaded, and the
+  [magic wall](#magic-walls-without-a-sidekick) asks whether there is a sidekick. The [check for a development cartridge](#starts-on-any-cartridge) is gone from two modules.
+* **One newer module has a new bug.** `CFPrisonKey` (272) lost the line that reads the number of the item's bit, so the player would get whatever lay in memory for every
+  key item. The rest of it is the same, so the ROM's module with its fix is used.
+* The [settings](#settings-are-loaded-when-the-game-starts) needed a version of their own.
+
+**What Rare repaired besides**, seen while comparing: the ROM counts the second SpellStone as placed as soon as the player enters Golden Plains, probably a leftover of testing; the
+newer `GP_LevelControl` does not. It also starts the scene at the three shrine pillars there, which the ROM never starts.
+
+**Tested** like the first version: the nine places where the original crashes or used to, maps 2 to 54 for 10 seconds each in the emulator that is as strict as a console, the
+four of these and map 9 with Sabre too, the gold nugget of Cape Claw, and the end of the game from the dragon to GAME SELECT, with both fights marked as won by hand. No crash. The newer recordings were
+checked for the name Fox. **Not tested:** a playthrough, the newer modules in the places where they matter (such as the thief worms of Diamond Bay), and a real console.
+
 ## Sabre is back
 
 * **Model.** `Sabre` and `AnimSabre` use models 7 and 8, which show Fox. Both now contain the shape of model 10, Rare's own complete Sabre, which no object
