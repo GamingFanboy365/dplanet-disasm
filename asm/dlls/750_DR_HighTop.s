@@ -24,8 +24,8 @@ got_import sqrtf, 0x20
 got_import curveMoveAdvance, 0x24
 got_import gDLL_curves, 0x28
 got_import arctan2f, 0x2C
-got_import sinCosF_A, 0x30
-got_import sinCosF_B, 0x34
+got_import mathSinF, 0x30
+got_import mathCosF, 0x34
 got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
 got_import hitAddExtraObject, 0x40
@@ -55,7 +55,7 @@ got_import objGetPlayer, 0x9C
 got_import sinTable, 0xA0
 got_import cosTable, 0xA4
 got_import objNewPlacement, 0xA8
-got_import objCreate, 0xAC
+got_import objSetupObject, 0xAC
 dll_gp_relocs
     .word DR_HighTop_fillStateTable
     .word DR_HighTop_ctor
@@ -457,7 +457,7 @@ glabel DR_HighTop_control
 /* 0588 */ lw     $gp, 0x28($sp)
 /* 058C */ negu   $a0, $v0
 /* 0590 */ sll    $t4, $a0, 16
-/* 0594 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0594 */ lw     $t9, GOT_mathSinF($gp)
 /* 0598 */ sh     $v0, 0x4E($sp)
 /* 059C */ sra    $a0, $t4, 16
 /* 05A0 */ jalr   $t9
@@ -468,7 +468,7 @@ glabel DR_HighTop_control
 /* 05B4 */ mul.s  $f8, $f4, $f6
 /* 05B8 */ swc1   $f8, 0x288($s0)
 /* 05BC */ lh     $a0, 0x4E($sp)
-/* 05C0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 05C0 */ lw     $t9, GOT_mathCosF($gp)
 /* 05C4 */ negu   $a0, $a0
 /* 05C8 */ sll    $t6, $a0, 16
 /* 05CC */ jalr   $t9
@@ -1382,7 +1382,7 @@ glabel DR_HighTop_stateWalk
 /* 12E4 */ lh     $a0, 0x2($t4)
 /* 12E8 */ blez   $a0, .L1328
 /* 12EC */ nop
-/* 12F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 12F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 12F4 */ sw     $a3, 0x24($sp)
 /* 12F8 */ swc1   $f12, 0x38($sp)
 /* 12FC */ jalr   $t9
@@ -1397,7 +1397,7 @@ glabel DR_HighTop_stateWalk
 /* 1320 */ b      .L135C
 /* 1324 */ sub.s  $f12, $f12, $f10
 .L1328:
-/* 1328 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1328 */ lw     $t9, GOT_mathSinF($gp)
 /* 132C */ sw     $a3, 0x24($sp)
 /* 1330 */ swc1   $f12, 0x38($sp)
 /* 1334 */ jalr   $t9
@@ -2419,7 +2419,7 @@ glabel DR_HighTop_createHelperD4
 /* 219C */ lw     $t9, 0x30($s0)
 /* 21A0 */ lb     $a2, 0xAC($s0)
 /* 21A4 */ sw     $t9, 0x10($sp)
-/* 21A8 */ lw     $t9, GOT_objCreate($gp)
+/* 21A8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 21AC */ jalr   $t9
 /* 21B0 */ nop
 /* 21B4 */ lw     $gp, 0x20($sp)

@@ -3325,7 +3325,7 @@ glabel hitPushApart
     /* 297A0 80028BA0 AFA5007C */  sw         $a1, 0x7C($sp)
     /* 297A4 80028BA4 AFA60058 */  sw         $a2, 0x58($sp)
     /* 297A8 80028BA8 AFA80064 */  sw         $t0, 0x64($sp)
-    /* 297AC 80028BAC 0C005851 */  jal        sinCosF_B
+    /* 297AC 80028BAC 0C005851 */  jal        mathCosF
     /* 297B0 80028BB0 AFA90060 */   sw        $t1, 0x60($sp)
     /* 297B4 80028BB4 8FA80064 */  lw         $t0, 0x64($sp)
     /* 297B8 80028BB8 46000302 */  mul.s      $f12, $f0, $f0
@@ -3357,7 +3357,7 @@ glabel hitPushApart
     /* 29818 80028C18 00045C03 */  sra        $t3, $a0, 16
     /* 2981C 80028C1C 01602025 */  or         $a0, $t3, $zero
     /* 29820 80028C20 46085100 */  add.s      $f4, $f10, $f8
-    /* 29824 80028C24 0C005851 */  jal        sinCosF_B
+    /* 29824 80028C24 0C005851 */  jal        mathCosF
     /* 29828 80028C28 E7A40074 */   swc1      $f4, 0x74($sp)
     /* 2982C 80028C2C 8FA90060 */  lw         $t1, 0x60($sp)
     /* 29830 80028C30 46000302 */  mul.s      $f12, $f0, $f0

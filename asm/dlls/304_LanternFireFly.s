@@ -18,26 +18,26 @@ dll_export LanternFireFly_setCentre  # 9
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import mathRnd, 0x14
 got_import objGetPlayer, 0x18
 got_import curveEvalBSpline, 0x1C
 got_import vec3fDistance, 0x20
 got_import D_8008C958, 0x24
 got_import objNewPlacement, 0x28
-got_import objCreate, 0x2C
+got_import objSetupObject, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_amsfx, 0x34
 got_import diPrintf, 0x38
 got_import gDLL_partfx, 0x3C
 got_import D_8008C950, 0x40
 got_import bitTableDecrement, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_func   LanternFireFly_setCentre, 0x4C
-got_import sinCosF_A, 0x50
+got_import mathSinF, 0x50
 got_import gDLL_newlfx, 0x54
 got_import objDrawModel, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import gDLL_expgfx, 0x60
 got_import vec3fRotate, 0x64
 got_import objSetCarrier, 0x68
@@ -77,7 +77,7 @@ glabel LanternFireFly_setup
 /* 0030 */ sw     $s0, 0x14($sp)
 /* 0034 */ sw     $a1, 0x34($sp)
 /* 0038 */ sw     $a2, 0x38($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $s0, 0xB8($a0)
 /* 0044 */ addiu  $a1, $zero, 0x32
 /* 0048 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel LanternFireFly_control
 /* 042C */ lb     $a2, 0xAC($s2)
 /* 0430 */ or     $a0, $s0, $zero
 /* 0434 */ sw     $t9, 0x10($sp)
-/* 0438 */ lw     $t9, GOT_objCreate($gp)
+/* 0438 */ lw     $t9, GOT_objSetupObject($gp)
 /* 043C */ addiu  $a1, $zero, 0x5
 /* 0440 */ addiu  $a3, $zero, -0x1
 /* 0444 */ jalr   $t9
@@ -562,7 +562,7 @@ glabel LanternFireFly_control
 /* 0764 */ nop
 /* 0768 */ lw     $gp, 0x30($sp)
 /* 076C */ or     $a0, $s2, $zero
-/* 0770 */ lw     $t9, GOT_objDelete($gp)
+/* 0770 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
 /* 077C */ lw     $gp, 0x30($sp)
@@ -587,7 +587,7 @@ glabel LanternFireFly_control
 /* 07C4 */ slti   $at, $v1, 0xB4
 /* 07C8 */ beqz   $at, .L830
 /* 07CC */ or     $a0, $v1, $zero
-/* 07D0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 07D0 */ lw     $t9, GOT_mathSinF($gp)
 /* 07D4 */ sll    $t2, $a0, 27
 /* 07D8 */ lw     $s0, 0xB8($v0)
 /* 07DC */ jalr   $t9
@@ -667,7 +667,7 @@ glabel LanternFireFly_free
 /* 08D4 */ lw     $a0, 0x0($v0)
 /* 08D8 */ beqz   $a0, .L918
 /* 08DC */ nop
-/* 08E0 */ lw     $t9, GOT_objDelete($gp)
+/* 08E0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08E4 */ sw     $v0, 0x24($sp)
 /* 08E8 */ jalr   $t9
 /* 08EC */ nop
@@ -682,7 +682,7 @@ glabel LanternFireFly_free
 /* 0910 */ lw     $at, GOT_data($gp)
 /* 0914 */ sb     $zero, %lo(data_4)($at)
 .L918:
-/* 0918 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0918 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 091C */ lw     $a0, 0x28($sp)
 /* 0920 */ addiu  $a1, $zero, 0x32
 /* 0924 */ jalr   $t9

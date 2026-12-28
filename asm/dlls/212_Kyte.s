@@ -35,14 +35,14 @@ dll_export Kyte_getCommand  # 26
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import routeAlloc, 0x14
 got_import gDLL_gameplay, 0x18
 got_import bitTableSet, 0x1C
 got_import objGetPlayer, 0x20
 got_import bitTableGet, 0x24
 got_import gDLL_hud, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_walkgroups, 0x38
@@ -50,7 +50,7 @@ got_import objDrawModel, 0x3C
 got_import objGetAttachPoint, 0x40
 got_import arctan2f, 0x44
 got_import sqrtf, 0x48
-got_import objRemoveFromGroup, 0x4C
+got_import objFreeObjectType, 0x4C
 got_import routeFree, 0x50
 got_import objHitsOff, 0x54
 got_import objFindJoint, 0x58
@@ -82,11 +82,11 @@ got_import joyMaskButtons, 0xBC
 got_import gDLL_animseq, 0xC0
 got_import dllLoad, 0xC4
 got_import objNewPlacement, 0xC8
-got_import objCreate, 0xCC
+got_import objSetupObject, 0xCC
 got_import gDLL_partfx, 0xD0
 got_import gDLL_amsfx, 0xD4
 got_import dllFree, 0xD8
-got_import objDelete, 0xDC
+got_import objFreeObject, 0xDC
 got_import diPrintf, 0xE0
 dll_gp_relocs
     .word Kyte_setup
@@ -157,7 +157,7 @@ glabel Kyte_setup
 /* 004C */ or     $a0, $a2, $zero
 /* 0050 */ addiu  $t6, $t6, %lo(Kyte_seqCallback)
 /* 0054 */ sw     $t6, 0xBC($a2)
-/* 0058 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0058 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 005C */ sw     $a2, 0x20($sp)
 /* 0060 */ addiu  $a1, $zero, 0x1
 /* 0064 */ jalr   $t9
@@ -306,7 +306,7 @@ glabel Kyte_control
 /* 0280 */ swc1   $f6, 0x5C($sp)
 /* 0284 */ addiu  $s0, $s0, %lo(data_E8)
 .L288:
-/* 0288 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0288 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 028C */ lw     $a0, 0x0($s0)
 /* 0290 */ or     $a1, $s2, $zero
 /* 0294 */ jalr   $t9
@@ -563,7 +563,7 @@ glabel Kyte_control
 /* 0640 */ lw     $s0, GOT_data($gp)
 /* 0644 */ addiu  $s0, $s0, %lo(data_E8)
 .L648:
-/* 0648 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0648 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 064C */ lw     $a0, 0x0($s0)
 /* 0650 */ or     $a1, $s2, $zero
 /* 0654 */ jalr   $t9
@@ -719,7 +719,7 @@ glabel Kyte_free
 /* 0878 */ sw     $ra, 0x1C($sp)
 /* 087C */ sw     $gp, 0x18($sp)
 /* 0880 */ sw     $a1, 0x2C($sp)
-/* 0884 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0884 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0888 */ lw     $t6, 0xB8($a0)
 /* 088C */ addiu  $a1, $zero, 0x1
 /* 0890 */ jalr   $t9
@@ -3614,7 +3614,7 @@ glabel Kyte_turnHead
 /* 310C */ b      .L3130
 /* 3110 */ or     $a1, $v0, $zero
 .L3114:
-/* 3114 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 3114 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 3118 */ or     $a0, $v0, $zero
 /* 311C */ or     $a1, $s0, $zero
 /* 3120 */ jalr   $t9
@@ -4188,7 +4188,7 @@ glabel Kyte_updateSpotAction
 /* 3938 */ sll    $t8, $t7, 9
 /* 393C */ bgezl  $t8, .L3A18
 /* 3940 */ lw     $v0, 0x28($sp)
-/* 3944 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 3944 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 3948 */ addiu  $a0, $zero, 0x32
 /* 394C */ or     $a1, $a3, $zero
 /* 3950 */ jalr   $t9
@@ -4328,7 +4328,7 @@ glabel Kyte_startFlame
 /* 3B48 */ sb     $s4, 0x5($v0)
 /* 3B4C */ sh     $s0, 0x1A($v0)
 /* 3B50 */ swc1   $f8, 0x10($v0)
-/* 3B54 */ lw     $t9, GOT_objCreate($gp)
+/* 3B54 */ lw     $t9, GOT_objSetupObject($gp)
 /* 3B58 */ lw     $t6, 0x30($s2)
 /* 3B5C */ lb     $a2, 0xAC($s2)
 /* 3B60 */ jalr   $t9
@@ -4373,7 +4373,7 @@ glabel Kyte_startFlame
 /* 3BFC */ lb     $a2, 0xAC($s2)
 /* 3C00 */ or     $a0, $v0, $zero
 /* 3C04 */ sw     $t9, 0x10($sp)
-/* 3C08 */ lw     $t9, GOT_objCreate($gp)
+/* 3C08 */ lw     $t9, GOT_objSetupObject($gp)
 /* 3C0C */ addiu  $a1, $zero, 0x5
 /* 3C10 */ jalr   $t9
 /* 3C14 */ nop
@@ -4621,7 +4621,7 @@ glabel Kyte_endFlame
 /* 3F94 */ nop
 /* 3F98 */ lw     $gp, 0x20($sp)
 /* 3F9C */ lw     $a0, 0x10($s2)
-/* 3FA0 */ lw     $t9, GOT_objDelete($gp)
+/* 3FA0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 3FA4 */ jalr   $t9
 /* 3FA8 */ nop
 /* 3FAC */ or     $s1, $s2, $zero
@@ -4629,7 +4629,7 @@ glabel Kyte_endFlame
 /* 3FB4 */ addiu  $s2, $zero, 0xC
 /* 3FB8 */ or     $s0, $zero, $zero
 .L3FBC:
-/* 3FBC */ lw     $t9, GOT_objDelete($gp)
+/* 3FBC */ lw     $t9, GOT_objFreeObject($gp)
 /* 3FC0 */ lw     $a0, 0x4($s1)
 /* 3FC4 */ jalr   $t9
 /* 3FC8 */ nop

@@ -18,8 +18,8 @@ got_import vec3fRotate, 0x1C
 got_import mathRnd, 0x20
 got_import gDLL_newday, 0x24
 got_import camGetView, 0x28
-got_import sinCosF_B, 0x2C
-got_import sinCosF_A, 0x30
+got_import mathCosF, 0x2C
+got_import mathSinF, 0x30
 got_import D_80092A70, 0x34
 got_import D_80092A74, 0x38
 got_import camGetProjectionMtx, 0x3C
@@ -852,7 +852,7 @@ glabel newstarsDraw
 /* 0C10 */ swc1   $f0, -0x4($v1)
 /* 0C14 */ lui    $at, 0x3F80
 /* 0C18 */ mtc1   $at, $f2
-/* 0C1C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C1C */ lw     $t9, GOT_mathCosF($gp)
 /* 0C20 */ sra    $s0, $t5, 16
 /* 0C24 */ sll    $a0, $s0, 16
 /* 0C28 */ sra    $t8, $a0, 16
@@ -864,14 +864,14 @@ glabel newstarsDraw
 /* 0C40 */ sll    $a0, $s0, 16
 /* 0C44 */ sra    $t9, $a0, 16
 /* 0C48 */ or     $a0, $t9, $zero
-/* 0C4C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C4C */ lw     $t9, GOT_mathSinF($gp)
 /* 0C50 */ swc1   $f0, 0xD0($sp)
 /* 0C54 */ jalr   $t9
 /* 0C58 */ nop
 /* 0C5C */ lw     $gp, 0x44($sp)
 /* 0C60 */ sll    $a0, $s0, 16
 /* 0C64 */ sra    $t3, $a0, 16
-/* 0C68 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C68 */ lw     $t9, GOT_mathSinF($gp)
 /* 0C6C */ swc1   $f0, 0xD8($sp)
 /* 0C70 */ or     $a0, $t3, $zero
 /* 0C74 */ jalr   $t9
@@ -879,7 +879,7 @@ glabel newstarsDraw
 /* 0C7C */ lw     $gp, 0x44($sp)
 /* 0C80 */ sll    $a0, $s0, 16
 /* 0C84 */ neg.s  $f16, $f0
-/* 0C88 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C88 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C8C */ sra    $t2, $a0, 16
 /* 0C90 */ swc1   $f16, 0xF0($sp)
 /* 0C94 */ jalr   $t9

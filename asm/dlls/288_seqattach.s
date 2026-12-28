@@ -15,7 +15,7 @@ dll_export seqattach_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objFindNearestInGroup, 0x10
+got_import objGetNearestType, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import mathRnd, 0x1C
@@ -73,7 +73,7 @@ glabel seqattach_control
 /* 0078 */ lw     $v0, 0x4($v1)
 /* 007C */ bnel   $v0, $zero, .L104
 /* 0080 */ lwc1   $f6, 0xC($v0)
-/* 0084 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0084 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0088 */ lbu    $a0, 0x1C($t0)
 /* 008C */ sw     $t0, 0x30($sp)
 /* 0090 */ sw     $a3, 0x38($sp)

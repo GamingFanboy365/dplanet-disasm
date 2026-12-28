@@ -15,13 +15,13 @@ dll_export TrickyWarp_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import objGetPlayer, 0x18
 got_import objGetSidekick, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 dll_gp_relocs
     .word TrickyWarp_setup
     .word TrickyWarp_control
@@ -57,7 +57,7 @@ glabel TrickyWarp_setup
 /* 0040 */ addiu  $a1, $zero, 0x33
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a0)
-/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 004C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -174,7 +174,7 @@ glabel TrickyWarp_free
 /* 01D4 */ sw     $ra, 0x1C($sp)
 /* 01D8 */ sw     $gp, 0x18($sp)
 /* 01DC */ sw     $a1, 0x24($sp)
-/* 01E0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01E0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01E4 */ addiu  $a1, $zero, 0x33
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop

@@ -15,9 +15,9 @@ dll_export DFriverflow_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
-got_import objRemoveFromGroup, 0x18
+got_import objFreeObjectType, 0x18
 dll_gp_relocs
     .word DFriverflow_setup
     .word DFriverflow_control
@@ -51,7 +51,7 @@ glabel DFriverflow_setup
 /* 003C */ lh     $t6, 0x1C($a2)
 /* 0040 */ bgtz   $t6, .L74
 /* 0044 */ nop
-/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0048 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 004C */ addiu  $a1, $zero, 0x16
 /* 0050 */ sw     $a0, 0x20($sp)
 /* 0054 */ jalr   $t9
@@ -130,7 +130,7 @@ glabel DFriverflow_control
 /* 015C */ beql   $t6, $zero, .L1B4
 /* 0160 */ lw     $ra, 0x1C($sp)
 /* 0164 */ sb     $zero, 0x0($v1)
-/* 0168 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0168 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 016C */ or     $a0, $a2, $zero
 /* 0170 */ addiu  $a1, $zero, 0x16
 /* 0174 */ jalr   $t9
@@ -143,7 +143,7 @@ glabel DFriverflow_control
 /* 018C */ bnel   $t7, $zero, .L1B4
 /* 0190 */ lw     $ra, 0x1C($sp)
 /* 0194 */ sb     $t8, 0x0($v1)
-/* 0198 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0198 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 019C */ or     $a0, $a2, $zero
 /* 01A0 */ addiu  $a1, $zero, 0x16
 /* 01A4 */ jalr   $t9
@@ -184,7 +184,7 @@ glabel DFriverflow_free
 /* 0204 */ lbu    $t6, 0x0($v0)
 /* 0208 */ beql   $t6, $zero, .L228
 /* 020C */ lw     $ra, 0x1C($sp)
-/* 0210 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0210 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0214 */ addiu  $a1, $zero, 0x16
 /* 0218 */ jalr   $t9
 /* 021C */ nop

@@ -23,11 +23,11 @@ got_import vec3fDistance, 0x20
 got_import objGetHit, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objHitsOff, 0x2C
-got_import objFindNearestInGroup, 0x30
+got_import objGetNearestType, 0x30
 got_import gDLL_animseq, 0x34
-got_import sinCosF_A, 0x38
+got_import mathSinF, 0x38
 got_import mathRnd, 0x3C
-got_import sinCosF_B, 0x40
+got_import mathCosF, 0x40
 got_import D_8008C950, 0x44
 got_import objCalcOpacity, 0x48
 got_import objDrawModel, 0x4C
@@ -404,7 +404,7 @@ glabel CRSnowClaw_update
 /* 04FC */ addiu  $at, $zero, 0x389
 /* 0500 */ bne    $t7, $at, .L544
 /* 0504 */ nop
-/* 0508 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0508 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 050C */ addiu  $a0, $zero, 0x20
 /* 0510 */ or     $a1, $s1, $zero
 /* 0514 */ jalr   $t9
@@ -431,7 +431,7 @@ glabel CRSnowClaw_update
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x38($sp)
 /* 056C */ lh     $a0, 0x0($s1)
-/* 0570 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0570 */ lw     $t9, GOT_mathSinF($gp)
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x38($sp)
@@ -451,7 +451,7 @@ glabel CRSnowClaw_update
 /* 05B4 */ lwc1   $f18, %lo(ro_64)($at)
 /* 05B8 */ mul.s  $f4, $f16, $f18
 /* 05BC */ swc1   $f4, 0x28($s0)
-/* 05C0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 05C0 */ lw     $t9, GOT_mathCosF($gp)
 /* 05C4 */ lh     $a0, 0x0($s1)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
@@ -599,7 +599,7 @@ glabel CRSnowClaw_print
 /* 07D4 */ lh     $a0, 0x0($t2)
 /* 07D8 */ beqz   $v0, .L850
 /* 07DC */ lw     $gp, 0x38($sp)
-/* 07E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 07E0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 07E4 */ addiu  $a0, $zero, 0x20
 /* 07E8 */ or     $a1, $s0, $zero
 /* 07EC */ jalr   $t9
@@ -813,7 +813,7 @@ glabel CRSnowClaw_seqCallback
 /* 0AD4 */ b      .LB58
 /* 0AD8 */ lw     $gp, 0x30($sp)
 .LADC:
-/* 0ADC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0ADC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0AE0 */ addiu  $a0, $zero, 0x20
 /* 0AE4 */ or     $a1, $s4, $zero
 /* 0AE8 */ jalr   $t9
@@ -830,7 +830,7 @@ glabel CRSnowClaw_seqCallback
 /* 0B14 */ b      .LB58
 /* 0B18 */ lw     $gp, 0x30($sp)
 .LB1C:
-/* 0B1C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0B1C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0B20 */ addiu  $a0, $zero, 0x20
 /* 0B24 */ or     $a1, $s4, $zero
 /* 0B28 */ jalr   $t9

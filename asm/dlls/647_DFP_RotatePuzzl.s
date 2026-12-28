@@ -20,9 +20,9 @@ got_import gDLL_amsfx, 0x14
 got_import bitTableSet, 0x18
 got_import D_8008C958, 0x1C
 got_import vec3fRotate, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import objNewPlacement, 0x28
-got_import objCreate, 0x2C
+got_import objSetupObject, 0x2C
 dll_gp_relocs
     .word DFP_RotatePuzzl_setup
     .word DFP_RotatePuzzl_control
@@ -520,7 +520,7 @@ glabel DFP_RotatePuzzl_free
 /* 06E0 */ addiu  $s0, $s0, 0x1
 /* 06E4 */ bnel   $s2, $zero, .L700
 /* 06E8 */ addiu  $s0, $s0, 0x1
-/* 06EC */ lw     $t9, GOT_objDelete($gp)
+/* 06EC */ lw     $t9, GOT_objFreeObject($gp)
 /* 06F0 */ jalr   $t9
 /* 06F4 */ nop
 /* 06F8 */ lw     $gp, 0x20($sp)
@@ -625,7 +625,7 @@ glabel DFP_RotatePuzzl_createEmitter
 /* 084C */ sh     $t2, 0x1C($v0)
 /* 0850 */ sb     $v1, 0x29($v0)
 /* 0854 */ swc1   $f8, 0x10($v0)
-/* 0858 */ lw     $t9, GOT_objCreate($gp)
+/* 0858 */ lw     $t9, GOT_objSetupObject($gp)
 /* 085C */ lw     $t8, 0x30($s0)
 /* 0860 */ lb     $a2, 0xAC($s0)
 /* 0864 */ addiu  $a1, $zero, 0x5
@@ -672,7 +672,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 08FC */ slti   $at, $v0, 0x5DC1
 /* 0900 */ bnel   $at, $zero, .L970
 /* 0904 */ lw     $a0, 0xC($v1)
-/* 0908 */ lw     $t9, GOT_objDelete($gp)
+/* 0908 */ lw     $t9, GOT_objFreeObject($gp)
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x30($sp)
@@ -708,7 +708,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0984 */ slti   $at, $v0, -0x1B58
 /* 0988 */ beql   $at, $zero, .L9F8
 /* 098C */ lw     $a0, 0x8($v1)
-/* 0990 */ lw     $t9, GOT_objDelete($gp)
+/* 0990 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0994 */ jalr   $t9
 /* 0998 */ nop
 /* 099C */ lw     $gp, 0x30($sp)
@@ -744,7 +744,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0A0C */ slti   $at, $v0, 0x1771
 /* 0A10 */ bnel   $at, $zero, .LA80
 /* 0A14 */ lw     $a0, 0x0($v1)
-/* 0A18 */ lw     $t9, GOT_objDelete($gp)
+/* 0A18 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
 /* 0A24 */ lw     $gp, 0x30($sp)
@@ -780,7 +780,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0A94 */ slti   $at, $v0, -0x5DC0
 /* 0A98 */ beql   $at, $zero, .L1168
 /* 0A9C */ addiu  $v0, $zero, 0x1
-/* 0AA0 */ lw     $t9, GOT_objDelete($gp)
+/* 0AA0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x30($sp)
@@ -820,7 +820,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0B30 */ slti   $at, $v0, 0x5DC1
 /* 0B34 */ bnel   $at, $zero, .LBA4
 /* 0B38 */ lw     $a0, 0x0($v1)
-/* 0B3C */ lw     $t9, GOT_objDelete($gp)
+/* 0B3C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B40 */ jalr   $t9
 /* 0B44 */ nop
 /* 0B48 */ lw     $gp, 0x30($sp)
@@ -856,7 +856,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0BB8 */ slti   $at, $v0, -0x1B58
 /* 0BBC */ beql   $at, $zero, .LC2C
 /* 0BC0 */ lw     $a0, 0xC($v1)
-/* 0BC4 */ lw     $t9, GOT_objDelete($gp)
+/* 0BC4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ nop
 /* 0BD0 */ lw     $gp, 0x30($sp)
@@ -892,7 +892,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0C40 */ slti   $at, $v0, 0x1771
 /* 0C44 */ bnel   $at, $zero, .LCB4
 /* 0C48 */ lw     $a0, 0x4($v1)
-/* 0C4C */ lw     $t9, GOT_objDelete($gp)
+/* 0C4C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ nop
 /* 0C58 */ lw     $gp, 0x30($sp)
@@ -928,7 +928,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0CC8 */ slti   $at, $v0, -0x5DC0
 /* 0CCC */ beql   $at, $zero, .L1168
 /* 0CD0 */ addiu  $v0, $zero, 0x1
-/* 0CD4 */ lw     $t9, GOT_objDelete($gp)
+/* 0CD4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
 /* 0CE0 */ lw     $gp, 0x30($sp)
@@ -968,7 +968,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0D64 */ slti   $at, $v0, 0x5DC1
 /* 0D68 */ bnel   $at, $zero, .LDD8
 /* 0D6C */ lw     $a0, 0x4($v1)
-/* 0D70 */ lw     $t9, GOT_objDelete($gp)
+/* 0D70 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0D74 */ jalr   $t9
 /* 0D78 */ nop
 /* 0D7C */ lw     $gp, 0x30($sp)
@@ -1004,7 +1004,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0DEC */ slti   $at, $v0, -0x1B58
 /* 0DF0 */ beql   $at, $zero, .LE60
 /* 0DF4 */ lw     $a0, 0x0($v1)
-/* 0DF8 */ lw     $t9, GOT_objDelete($gp)
+/* 0DF8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0DFC */ jalr   $t9
 /* 0E00 */ nop
 /* 0E04 */ lw     $gp, 0x30($sp)
@@ -1040,7 +1040,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0E74 */ slti   $at, $v0, 0x1771
 /* 0E78 */ bnel   $at, $zero, .LEB0
 /* 0E7C */ lw     $a0, 0x8($v1)
-/* 0E80 */ lw     $t9, GOT_objDelete($gp)
+/* 0E80 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0E84 */ jalr   $t9
 /* 0E88 */ nop
 /* 0E8C */ lw     $gp, 0x30($sp)
@@ -1062,7 +1062,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0EC4 */ slti   $at, $v0, -0x5DC0
 /* 0EC8 */ beql   $at, $zero, .L1168
 /* 0ECC */ addiu  $v0, $zero, 0x1
-/* 0ED0 */ lw     $t9, GOT_objDelete($gp)
+/* 0ED0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0ED4 */ jalr   $t9
 /* 0ED8 */ nop
 /* 0EDC */ lw     $gp, 0x30($sp)
@@ -1102,7 +1102,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0F60 */ slti   $at, $v0, 0x5DC1
 /* 0F64 */ bnel   $at, $zero, .LFD4
 /* 0F68 */ lw     $a0, 0x8($v1)
-/* 0F6C */ lw     $t9, GOT_objDelete($gp)
+/* 0F6C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0F70 */ jalr   $t9
 /* 0F74 */ nop
 /* 0F78 */ lw     $gp, 0x30($sp)
@@ -1138,7 +1138,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 0FE8 */ slti   $at, $v0, -0x1B58
 /* 0FEC */ beql   $at, $zero, .L105C
 /* 0FF0 */ lw     $a0, 0x4($v1)
-/* 0FF4 */ lw     $t9, GOT_objDelete($gp)
+/* 0FF4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0FF8 */ jalr   $t9
 /* 0FFC */ nop
 /* 1000 */ lw     $gp, 0x30($sp)
@@ -1174,7 +1174,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 1070 */ slti   $at, $v0, 0x1771
 /* 1074 */ bnel   $at, $zero, .L10E4
 /* 1078 */ lw     $a0, 0xC($v1)
-/* 107C */ lw     $t9, GOT_objDelete($gp)
+/* 107C */ lw     $t9, GOT_objFreeObject($gp)
 /* 1080 */ jalr   $t9
 /* 1084 */ nop
 /* 1088 */ lw     $gp, 0x30($sp)
@@ -1210,7 +1210,7 @@ glabel DFP_RotatePuzzl_checkBeam
 /* 10F8 */ slti   $at, $v0, -0x5DC0
 /* 10FC */ beql   $at, $zero, .L1168
 /* 1100 */ addiu  $v0, $zero, 0x1
-/* 1104 */ lw     $t9, GOT_objDelete($gp)
+/* 1104 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1108 */ jalr   $t9
 /* 110C */ nop
 /* 1110 */ lw     $gp, 0x30($sp)

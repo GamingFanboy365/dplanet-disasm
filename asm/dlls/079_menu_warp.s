@@ -14,7 +14,7 @@ dll_header_end
 dll_got
 got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
-got_import texFree, 0x18
+got_import texFreeTexture, 0x18
 got_import mmFree, 0x1C
 got_import D_8008C958, 0x20
 got_import viGetSize, 0x24
@@ -108,17 +108,17 @@ glabel menu_warp_dtor
 /* 0108 */ sw     $ra, 0x1C($sp)
 /* 010C */ sw     $gp, 0x18($sp)
 /* 0110 */ sw     $a0, 0x20($sp)
-/* 0114 */ lw     $t9, GOT_texFree($gp)
+/* 0114 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0118 */ lw     $a0, GOT_bss($gp)
 /* 011C */ jalr   $t9
 /* 0120 */ lw     $a0, %lo(bss_4)($a0)
 /* 0124 */ lw     $gp, 0x18($sp)
-/* 0128 */ lw     $t9, GOT_texFree($gp)
+/* 0128 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 012C */ lw     $a0, GOT_bss($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ lw     $a0, %lo(bss_8)($a0)
 /* 0138 */ lw     $gp, 0x18($sp)
-/* 013C */ lw     $t9, GOT_texFree($gp)
+/* 013C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0140 */ lw     $a0, GOT_bss($gp)
 /* 0144 */ jalr   $t9
 /* 0148 */ lw     $a0, %lo(bss_C)($a0)

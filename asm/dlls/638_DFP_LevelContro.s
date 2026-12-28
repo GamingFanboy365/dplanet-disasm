@@ -16,7 +16,7 @@ dll_export DFP_LevelContro_getCode  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import texLoad, 0x14
 got_import gDLL_gameplay, 0x18
 got_import envFxActionStart, 0x1C
@@ -26,8 +26,8 @@ got_import trackGetMapAt, 0x28
 got_import D_8008C958, 0x2C
 got_import envLightFxStart, 0x30
 got_import gDLL_amsfx, 0x34
-got_import objRemoveFromGroup, 0x38
-got_import texFree, 0x3C
+got_import objFreeObjectType, 0x38
+got_import texFreeTexture, 0x3C
 got_import mathRnd, 0x40
 got_import bitTableGet, 0x44
 got_import objSendMessage, 0x48
@@ -67,7 +67,7 @@ glabel DFP_LevelContro_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0xA
 /* 004C */ jalr   $t9
@@ -420,7 +420,7 @@ glabel DFP_LevelContro_free
 /* 0550 */ sw     $ra, 0x1C($sp)
 /* 0554 */ sw     $gp, 0x18($sp)
 /* 0558 */ sw     $a1, 0x24($sp)
-/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 055C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0560 */ addiu  $a1, $zero, 0xA
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
@@ -435,7 +435,7 @@ glabel DFP_LevelContro_free
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ lw     $gp, 0x18($sp)
-/* 0598 */ lw     $t9, GOT_texFree($gp)
+/* 0598 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 059C */ lw     $a0, GOT_data($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ lw     $a0, %lo(data_0)($a0)

@@ -71,7 +71,7 @@ got_import atan2s, 0x90
 got_import voxWorldToCell, 0x94
 got_import voxLineOfSight, 0x98
 got_import objNewPlacement, 0x9C
-got_import objCreate, 0xA0
+got_import objSetupObject, 0xA0
 got_import carrierFromWorld, 0xA4
 got_import objDrawModel, 0xA8
 dll_gp_relocs
@@ -2658,7 +2658,7 @@ glabel camcontrolCreateMarker
 /* 2398 */ lw     $gp, 0x20($sp)
 /* 239C */ or     $a0, $v0, $zero
 /* 23A0 */ or     $a1, $zero, $zero
-/* 23A4 */ lw     $t9, GOT_objCreate($gp)
+/* 23A4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 23A8 */ addiu  $a2, $zero, -0x1
 /* 23AC */ addiu  $a3, $zero, -0x1
 /* 23B0 */ jalr   $t9

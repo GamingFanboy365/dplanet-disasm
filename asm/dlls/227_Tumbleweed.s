@@ -25,7 +25,7 @@ got_import mathRnd, 0x10
 got_import gDLL_objcollide, 0x14
 got_import objGetList, 0x18
 got_import bitTableGet, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import objHitsOff, 0x24
 got_import gDLL_partfx, 0x28
 got_import gDLL_amsfx, 0x2C
@@ -36,18 +36,18 @@ got_import sqrtf, 0x3C
 got_import objHitsOn, 0x40
 got_import objGetHit, 0x44
 got_import bitTableSet, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 got_import objGetSidekick, 0x50
 got_import vec3fDistanceSquaredXZ, 0x54
 got_import objMove, 0x58
 got_import objDrawModel, 0x5C
-got_import objRemoveFromGroup, 0x60
+got_import objFreeObjectType, 0x60
 got_import hitTrackGetHeights, 0x64
 got_import joyGetPressed, 0x68
 got_import joyMaskButtons, 0x6C
 got_import objSendMessage, 0x70
 got_import objNewPlacement, 0x74
-got_import objCreate, 0x78
+got_import objSetupObject, 0x78
 dll_gp_relocs
     .word Tumbleweed_setup
     .word Tumbleweed_control
@@ -272,7 +272,7 @@ glabel Tumbleweed_setup
 /* 02EC */ bnez   $at, .L28C
 /* 02F0 */ sw     $v1, 0x40($sp)
 .L2F4:
-/* 02F4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 02F4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 02F8 */ or     $a0, $s3, $zero
 /* 02FC */ addiu  $a1, $zero, 0x4
 /* 0300 */ jalr   $t9
@@ -280,7 +280,7 @@ glabel Tumbleweed_setup
 /* 0308 */ lw     $gp, 0x30($sp)
 /* 030C */ or     $a0, $s3, $zero
 /* 0310 */ addiu  $a1, $zero, 0x33
-/* 0314 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0314 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
@@ -883,7 +883,7 @@ glabel Tumbleweed_updateChaser
 /* 0BBC */ nop
 /* 0BC0 */ bc1f   .LBE0
 /* 0BC4 */ nop
-/* 0BC8 */ lw     $t9, GOT_objDelete($gp)
+/* 0BC8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0BCC */ or     $a0, $s0, $zero
 /* 0BD0 */ jalr   $t9
 /* 0BD4 */ nop
@@ -1481,7 +1481,7 @@ glabel Tumbleweed_updateRoller
 /* 147C */ nop
 /* 1480 */ bc1fl  .L14A0
 /* 1484 */ lw     $t5, 0x290($s1)
-/* 1488 */ lw     $t9, GOT_objDelete($gp)
+/* 1488 */ lw     $t9, GOT_objFreeObject($gp)
 /* 148C */ or     $a0, $s0, $zero
 /* 1490 */ jalr   $t9
 /* 1494 */ nop
@@ -1504,7 +1504,7 @@ glabel Tumbleweed_updateRoller
 /* 14D0 */ nop
 /* 14D4 */ bc1f   .L14F4
 /* 14D8 */ nop
-/* 14DC */ lw     $t9, GOT_objDelete($gp)
+/* 14DC */ lw     $t9, GOT_objFreeObject($gp)
 /* 14E0 */ or     $a0, $s0, $zero
 /* 14E4 */ jalr   $t9
 /* 14E8 */ nop
@@ -1641,7 +1641,7 @@ glabel Tumbleweed_free
 /* 16A8 */ lw     $gp, 0x20($sp)
 /* 16AC */ sw     $zero, 0x27C($t6)
 .L16B0:
-/* 16B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 16B0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 16B4 */ or     $a0, $s2, $zero
 /* 16B8 */ addiu  $a1, $zero, 0x4
 /* 16BC */ jalr   $t9
@@ -1649,7 +1649,7 @@ glabel Tumbleweed_free
 /* 16C4 */ lw     $gp, 0x20($sp)
 /* 16C8 */ or     $a0, $s2, $zero
 /* 16CC */ addiu  $a1, $zero, 0x33
-/* 16D0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 16D0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 16D4 */ jalr   $t9
 /* 16D8 */ nop
 /* 16DC */ lw     $gp, 0x20($sp)
@@ -2395,7 +2395,7 @@ glabel Tumbleweed_createTwig
 /* 2130 */ sb     $zero, 0x1B($a0)
 /* 2134 */ swc1   $f10, 0x1C($a0)
 /* 2138 */ sb     $t1, 0x1A($a0)
-/* 213C */ lw     $t9, GOT_objCreate($gp)
+/* 213C */ lw     $t9, GOT_objSetupObject($gp)
 /* 2140 */ lw     $t2, 0x30($s0)
 /* 2144 */ lb     $a2, 0xAC($s0)
 /* 2148 */ jalr   $t9

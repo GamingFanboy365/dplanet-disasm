@@ -26,8 +26,8 @@ got_import gDLL_animseq, 0x24
 got_import gDLL_newday, 0x28
 got_import objDrawModel, 0x2C
 got_import objGetAttachPoint, 0x30
-got_import objRemoveFromGroup, 0x34
-got_import objDelete, 0x38
+got_import objFreeObjectType, 0x34
+got_import objFreeObject, 0x38
 got_import objGetPlayer, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
@@ -35,7 +35,7 @@ got_import arctan2f, 0x48
 got_import D_8008C958, 0x4C
 got_import gDLL_objfsa, 0x50
 got_import objNewPlacement, 0x54
-got_import objCreate, 0x58
+got_import objSetupObject, 0x58
 got_import cosTable, 0x5C
 got_import sinTable, 0x60
 got_import objGetList, 0x64
@@ -442,7 +442,7 @@ glabel Caictua_free
 /* 0520 */ sw     $gp, 0x18($sp)
 /* 0524 */ sw     $a1, 0x2C($sp)
 /* 0528 */ or     $a3, $a0, $zero
-/* 052C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 052C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0530 */ lw     $t6, 0xB8($a3)
 /* 0534 */ sw     $a3, 0x28($sp)
 /* 0538 */ or     $a0, $a3, $zero
@@ -454,7 +454,7 @@ glabel Caictua_free
 /* 0550 */ lw     $a0, 0xC8($a3)
 /* 0554 */ beqz   $a0, .L578
 /* 0558 */ nop
-/* 055C */ lw     $t9, GOT_objDelete($gp)
+/* 055C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0560 */ sw     $a3, 0x28($sp)
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
@@ -1302,7 +1302,7 @@ glabel Caictua_shootSpines
 /* 1174 */ swc1   $f26, 0x8($v0)
 /* 1178 */ swc1   $f14, 0xC($v0)
 /* 117C */ swc1   $f28, 0x10($v0)
-/* 1180 */ lw     $t9, GOT_objCreate($gp)
+/* 1180 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1184 */ lui    $at, 0x41C8
 /* 1188 */ mtc1   $at, $f6
 /* 118C */ sw     $zero, 0x10($sp)
@@ -1992,7 +1992,7 @@ glabel Caictua_stateDie
 /* 1B70 */ lw     $t9, 0x4C($a2)
 /* 1B74 */ bnez   $t9, .L1B90
 /* 1B78 */ nop
-/* 1B7C */ lw     $t9, GOT_objDelete($gp)
+/* 1B7C */ lw     $t9, GOT_objFreeObject($gp)
 /* 1B80 */ or     $a0, $a2, $zero
 /* 1B84 */ jalr   $t9
 /* 1B88 */ nop

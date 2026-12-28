@@ -23,7 +23,7 @@ got_import dllFree, 0x20
 got_import gDLL_gameplay, 0x24
 got_import objGetPlayer, 0x28
 got_import D_8008C950, 0x2C
-got_import objFindNearestInGroup, 0x30
+got_import objGetNearestType, 0x30
 got_import vec3fDistance, 0x34
 got_import gDLL_animseq, 0x38
 got_import gDLL_modgfx, 0x3C
@@ -337,7 +337,7 @@ glabel DBSH_Shrine_control
 /* 0438 */ b      .LBF8
 /* 043C */ sb     $t1, 0x12($s0)
 .L440:
-/* 0440 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0440 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0444 */ addiu  $a0, $zero, 0x10
 /* 0448 */ lw     $a1, 0x48($sp)
 /* 044C */ jalr   $t9

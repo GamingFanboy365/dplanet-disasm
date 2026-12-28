@@ -30,11 +30,11 @@ got_import objGetHit, 0x3C
 got_import mathRnd, 0x40
 got_import objHitsOff, 0x44
 got_import gDLL_newlfx, 0x48
-got_import objAddToGroup, 0x4C
-got_import objDelete, 0x50
+got_import objAddObjectType, 0x4C
+got_import objFreeObject, 0x50
 got_import objDrawModel, 0x54
 got_import objGetGroup, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import mmFree, 0x60
 got_import dllFree, 0x64
 got_import gDLL_amsfx, 0x68
@@ -509,7 +509,7 @@ glabel MMP_barrel_control
 /* 06C4 */ nop
 /* 06C8 */ bc1fl  .L764
 /* 06CC */ lw     $ra, 0x2C($sp)
-/* 06D0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 06D0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 06D4 */ or     $a0, $s1, $zero
 /* 06D8 */ addiu  $a1, $zero, 0x31
 /* 06DC */ jalr   $t9
@@ -541,7 +541,7 @@ glabel MMP_barrel_control
 /* 0740 */ nop
 /* 0744 */ bc1fl  .L764
 /* 0748 */ lw     $ra, 0x2C($sp)
-/* 074C */ lw     $t9, GOT_objDelete($gp)
+/* 074C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0750 */ or     $a0, $s1, $zero
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
@@ -616,7 +616,7 @@ glabel MMP_barrel_free
 /* 0838 */ lw     $t8, 0x40($sp)
 /* 083C */ bnel   $s0, $t7, .L864
 /* 0840 */ addiu  $v1, $v1, 0x1
-/* 0844 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0844 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0848 */ or     $a0, $s0, $zero
 /* 084C */ addiu  $a1, $zero, 0x31
 /* 0850 */ jalr   $t9

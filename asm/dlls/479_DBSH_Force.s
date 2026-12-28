@@ -22,7 +22,7 @@ got_import arctan2f, 0x1C
 got_import vec3fDistance, 0x20
 got_import diPrintf, 0x24
 got_import objNewPlacement, 0x28
-got_import objCreate, 0x2C
+got_import objSetupObject, 0x2C
 got_import objDrawModel, 0x30
 got_import dllFree, 0x34
 dll_gp_relocs
@@ -216,7 +216,7 @@ glabel DBSH_Force_control
 /* 0294 */ lwc1   $f16, 0x14($s0)
 /* 0298 */ add.s  $f18, $f16, $f12
 /* 029C */ swc1   $f18, 0x10($v0)
-/* 02A0 */ lw     $t9, GOT_objCreate($gp)
+/* 02A0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 02A4 */ sw     $zero, 0x10($sp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop

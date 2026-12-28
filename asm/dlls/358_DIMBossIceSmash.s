@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import gDLL_objcollide, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import bitTableSet, 0x1C
 got_import D_8008C950, 0x20
 got_import D_8008C958, 0x24
@@ -261,7 +261,7 @@ glabel DIMBossIceSmash_control
 /* 0318 */ andi   $t8, $t7, 0x2000
 /* 031C */ beqz   $t8, .L338
 /* 0320 */ nop
-/* 0324 */ lw     $t9, GOT_objDelete($gp)
+/* 0324 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0328 */ or     $a0, $s1, $zero
 /* 032C */ jalr   $t9
 /* 0330 */ nop

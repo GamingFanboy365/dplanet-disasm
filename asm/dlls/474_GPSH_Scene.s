@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import bitTableGet, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import bitTableSet, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import gDLL_partfx, 0x28
 dll_gp_relocs
     .word GPSH_Scene_control
@@ -96,7 +96,7 @@ glabel GPSH_Scene_control
 /* 00DC */ lw     $gp, 0x38($sp)
 /* 00E0 */ or     $s0, $v0, $zero
 /* 00E4 */ addiu  $a0, $zero, 0x12
-/* 00E8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 00E8 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 00EC */ or     $a1, $s3, $zero
 /* 00F0 */ addiu  $a2, $sp, 0x50
 /* 00F4 */ jalr   $t9
@@ -154,7 +154,7 @@ glabel GPSH_Scene_control
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x38($sp)
 /* 01C8 */ or     $a0, $s2, $zero
-/* 01CC */ lw     $t9, GOT_objDelete($gp)
+/* 01CC */ lw     $t9, GOT_objFreeObject($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x38($sp)

@@ -15,7 +15,7 @@ dll_export VFP_LevelContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_gameplay, 0x14
 got_import envFxActionStart, 0x18
 got_import envLightFxStart, 0x1C
@@ -24,7 +24,7 @@ got_import trackGetMapAt, 0x24
 got_import diPrintf, 0x28
 got_import D_8008C958, 0x2C
 got_import bitTableSet, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 got_import bitTableGet, 0x38
 dll_gp_relocs
     .word VFP_LevelContro_setup
@@ -60,7 +60,7 @@ glabel VFP_LevelContro_setup
 /* 0034 */ sw     $gp, 0x20($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0xA
 /* 004C */ jalr   $t9
@@ -621,7 +621,7 @@ glabel VFP_LevelContro_free
 /* 0898 */ sw     $ra, 0x1C($sp)
 /* 089C */ sw     $gp, 0x18($sp)
 /* 08A0 */ sw     $a1, 0x24($sp)
-/* 08A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 08A4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 08A8 */ addiu  $a1, $zero, 0xA
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop

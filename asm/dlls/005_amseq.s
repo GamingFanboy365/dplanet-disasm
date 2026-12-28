@@ -79,7 +79,7 @@ got_import D_800967A0, 0x8C
 got_import D_8009699C, 0x90
 got_import amDepthToCents, 0x94
 got_import alCents2Ratio, 0x98
-got_import sinCosF_A, 0x9C
+got_import mathSinF, 0x9C
 dll_gp_relocs
     .word amseq_ctor
     .word amseq_dtor
@@ -3703,7 +3703,7 @@ glabel amSeqUpdateOscillator
 .L323C:
 /* 323C */ lui    $at, 0x4780
 /* 3240 */ mtc1   $at, $f4
-/* 3244 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3244 */ lw     $t9, GOT_mathSinF($gp)
 /* 3248 */ sw     $a2, 0x30($sp)
 /* 324C */ mul.s  $f6, $f2, $f4
 /* 3250 */ swc1   $f12, 0x2C($sp)
@@ -3786,7 +3786,7 @@ glabel amSeqUpdateOscillator
 /* 3368 */ lui    $at, 0x4780
 /* 336C */ mtc1   $at, $f18
 /* 3370 */ lwc1   $f10, 0x10($a2)
-/* 3374 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3374 */ lw     $t9, GOT_mathSinF($gp)
 /* 3378 */ mul.s  $f4, $f14, $f18
 /* 337C */ add.s  $f6, $f10, $f2
 /* 3380 */ swc1   $f12, 0x2C($sp)

@@ -19,7 +19,7 @@ got_import gDLL_animseq, 0x10
 got_import camGetView, 0x14
 got_import mathRnd, 0x18
 got_import sqrtf, 0x1C
-got_import objFindNearestInGroup, 0x20
+got_import objGetNearestType, 0x20
 got_import envLightFxStart, 0x24
 got_import gDLL_partfx, 0x28
 got_import D_80092A70, 0x2C
@@ -31,7 +31,7 @@ got_import camGetDirectionFrom, 0x40
 got_import viIsOnScreen, 0x44
 got_import objDrawModel, 0x48
 got_import gDLL_expgfx, 0x4C
-got_import objDelete, 0x50
+got_import objFreeObject, 0x50
 dll_gp_relocs
     .word CF_Lamp_setup
     .word CF_Lamp_control
@@ -200,7 +200,7 @@ glabel CF_Lamp_seqCallback
 /* 0220 */ lw     $gp, 0x20($sp)
 /* 0224 */ swc1   $f0, 0x60($sp)
 .L228:
-/* 0228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0228 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 022C */ addiu  $a0, $zero, 0x38
 /* 0230 */ or     $a1, $s0, $zero
 /* 0234 */ jalr   $t9
@@ -450,7 +450,7 @@ glabel CF_Lamp_free
 /* 05D0 */ lw     $a0, 0x4($v0)
 /* 05D4 */ beql   $a0, $zero, .L5F8
 /* 05D8 */ lbu    $t8, 0x33($v0)
-/* 05DC */ lw     $t9, GOT_objDelete($gp)
+/* 05DC */ lw     $t9, GOT_objFreeObject($gp)
 /* 05E0 */ sw     $v0, 0x2C($sp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop

@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objFindTexture, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableGet, 0x18
 got_import objHitsOn, 0x1C
 got_import objGetHit, 0x20
@@ -26,7 +26,7 @@ got_import objGetPlayer, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import D_8008C950, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 dll_gp_relocs
     .word DB_FlameSwitch_setup
     .word DB_FlameSwitch_control
@@ -77,7 +77,7 @@ glabel DB_FlameSwitch_setup
 /* 0074 */ lb     $t8, 0x18($t7)
 /* 0078 */ sll    $t9, $t8, 8
 /* 007C */ sh     $t9, 0x0($s0)
-/* 0080 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0080 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $t0, 0x30($sp)
@@ -333,7 +333,7 @@ glabel DB_FlameSwitch_free
 /* 0414 */ sw     $ra, 0x1C($sp)
 /* 0418 */ sw     $gp, 0x18($sp)
 /* 041C */ sw     $a1, 0x24($sp)
-/* 0420 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0420 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0424 */ addiu  $a1, $zero, 0x33
 /* 0428 */ jalr   $t9
 /* 042C */ nop

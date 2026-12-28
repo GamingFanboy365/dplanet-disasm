@@ -17,7 +17,7 @@ dll_export CRSpellstone_isNotState2  # 8
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import objListRemove, 0x1C
@@ -25,7 +25,7 @@ got_import objGetPlayer, 0x20
 got_import vec3fDistance, 0x24
 got_import gDLL_animseq, 0x28
 got_import objDrawModel, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 dll_gp_relocs
     .word CRSpellstone_setup
     .word CRSpellstone_control
@@ -57,7 +57,7 @@ glabel CRSpellstone_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ lw     $t6, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ addiu  $a1, $zero, 0x20
@@ -230,7 +230,7 @@ glabel CRSpellstone_free
 /* 0298 */ sw     $ra, 0x1C($sp)
 /* 029C */ sw     $gp, 0x18($sp)
 /* 02A0 */ sw     $a1, 0x24($sp)
-/* 02A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 02A4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 02A8 */ addiu  $a1, $zero, 0x20
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop

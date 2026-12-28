@@ -12,11 +12,11 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import D_800A7D94, 0x18
 got_import fontFormatNumber, 0x1C
 got_import objGetPlayer, 0x20
-got_import objFindNearestInGroup, 0x24
+got_import objGetNearestType, 0x24
 got_import texDrawRectWhole, 0x28
 got_import sprintf, 0x2C
 got_import viGetSize, 0x30
@@ -62,7 +62,7 @@ glabel menu_scarabs_dtor
 /* 0054 */ sw     $ra, 0x1C($sp)
 /* 0058 */ sw     $gp, 0x18($sp)
 /* 005C */ sw     $a0, 0x20($sp)
-/* 0060 */ lw     $t9, GOT_texFree($gp)
+/* 0060 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0064 */ lw     $a0, GOT_bss($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ lw     $a0, %lo(bss_0)($a0)
@@ -118,7 +118,7 @@ glabel menuScarabsDraw
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ addiu  $a0, $zero, 0xA
 /* 0108 */ or     $a1, $v0, $zero
-/* 010C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 010C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0110 */ addiu  $a2, $sp, 0x48
 /* 0114 */ jalr   $t9
 /* 0118 */ nop

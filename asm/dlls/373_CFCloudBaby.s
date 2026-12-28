@@ -19,11 +19,11 @@ dll_header_end
 dll_got
 got_import objHitsOn, 0x10
 got_import objAllocMessages, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import bitTableGet, 0x1C
 got_import objHitsOff, 0x20
 got_import objListRemove, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import objGetPlayer, 0x2C
 got_import objGetSidekick, 0x30
 got_import D_8008C950, 0x34
@@ -47,7 +47,7 @@ got_import sqrtf, 0x78
 got_import objStartDefaultJawSound, 0x7C
 got_import objUpdateJawSound, 0x80
 got_import objDrawModel, 0x84
-got_import objDelete, 0x88
+got_import objFreeObject, 0x88
 got_import objTurnHeadTo3d, 0x8C
 got_import objTurnHeadTo, 0x90
 got_import gDLL_curves, 0x94
@@ -120,13 +120,13 @@ glabel CFCloudBaby_setup
 /* 0084 */ lbu    $t8, 0x1D($t7)
 /* 0088 */ sll    $t9, $t8, 8
 /* 008C */ sh     $t9, 0x0($s0)
-/* 0090 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0090 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x18($sp)
 /* 00A0 */ or     $a0, $s0, $zero
 /* 00A4 */ addiu  $a1, $zero, 0x4
-/* 00A8 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00A8 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ lw     $v1, 0xB8($s0)
@@ -173,13 +173,13 @@ glabel CFCloudBaby_setup
 /* 0158 */ lw     $gp, 0x18($sp)
 /* 015C */ or     $a0, $s0, $zero
 /* 0160 */ addiu  $a1, $zero, 0x22
-/* 0164 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0164 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ lw     $gp, 0x18($sp)
 /* 0174 */ or     $a0, $s0, $zero
 /* 0178 */ addiu  $a1, $zero, 0x4
-/* 017C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 017C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x18($sp)
@@ -281,13 +281,13 @@ glabel CFCloudBaby_control
 /* 02EC */ lw     $gp, 0x30($sp)
 /* 02F0 */ or     $a0, $s1, $zero
 /* 02F4 */ addiu  $a1, $zero, 0x22
-/* 02F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 02F8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lw     $gp, 0x30($sp)
 /* 0308 */ or     $a0, $s1, $zero
 /* 030C */ addiu  $a1, $zero, 0x4
-/* 0310 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0310 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x30($sp)
@@ -1053,7 +1053,7 @@ glabel CFCloudBaby_free
 /* 0E2C */ sw     $gp, 0x18($sp)
 /* 0E30 */ sw     $a0, 0x20($sp)
 /* 0E34 */ sw     $a1, 0x24($sp)
-/* 0E38 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0E38 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0E3C */ lw     $a0, 0x20($sp)
 /* 0E40 */ addiu  $a1, $zero, 0x22
 /* 0E44 */ jalr   $t9
@@ -1061,7 +1061,7 @@ glabel CFCloudBaby_free
 /* 0E4C */ lw     $gp, 0x18($sp)
 /* 0E50 */ lw     $a0, 0x20($sp)
 /* 0E54 */ addiu  $a1, $zero, 0x4
-/* 0E58 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0E58 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0E5C */ jalr   $t9
 /* 0E60 */ nop
 /* 0E64 */ lw     $gp, 0x18($sp)
@@ -1207,7 +1207,7 @@ glabel CFCloudBaby_seqCallback
 /* 105C */ nop
 /* 1060 */ lw     $gp, 0x30($sp)
 /* 1064 */ lw     $a0, 0xFC($s0)
-/* 1068 */ lw     $t9, GOT_objDelete($gp)
+/* 1068 */ lw     $t9, GOT_objFreeObject($gp)
 /* 106C */ jalr   $t9
 /* 1070 */ nop
 /* 1074 */ lw     $gp, 0x30($sp)
@@ -1265,7 +1265,7 @@ glabel CFCloudBaby_seqCallback
 /* 113C */ nop
 /* 1140 */ lw     $gp, 0x30($sp)
 /* 1144 */ lw     $a0, 0xFC($s0)
-/* 1148 */ lw     $t9, GOT_objDelete($gp)
+/* 1148 */ lw     $t9, GOT_objFreeObject($gp)
 /* 114C */ jalr   $t9
 /* 1150 */ nop
 /* 1154 */ lw     $gp, 0x30($sp)

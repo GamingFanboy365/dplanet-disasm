@@ -21,12 +21,12 @@ got_import bitTableGet, 0x10
 got_import mmAlloc, 0x14
 got_import queueReadFilePart, 0x18
 got_import objNewPlacement, 0x1C
-got_import objCreate, 0x20
+got_import objSetupObject, 0x20
 got_import D_8008C950, 0x24
 got_import objDrawModel, 0x28
 got_import gDLL_newlfx, 0x2C
 got_import mmFree, 0x30
-got_import objDelete, 0x34
+got_import objFreeObject, 0x34
 dll_gp_relocs
     .word DIMLavaBallGene_setup
     .word DIMLavaBallGene_control
@@ -221,7 +221,7 @@ glabel DIMLavaBallGene_control
 /* 028C */ sh     $t9, 0x1C($v0)
 /* 0290 */ lw     $t0, 0x14($s1)
 /* 0294 */ sw     $t0, 0x14($v0)
-/* 0298 */ lw     $t9, GOT_objCreate($gp)
+/* 0298 */ lw     $t9, GOT_objSetupObject($gp)
 /* 029C */ lb     $a2, 0xAC($v1)
 /* 02A0 */ sw     $zero, 0x10($sp)
 /* 02A4 */ jalr   $t9
@@ -375,7 +375,7 @@ glabel DIMLavaBallGene_free
 /* 04AC */ lw     $a0, 0x8($v0)
 /* 04B0 */ beql   $a0, $zero, .L4CC
 /* 04B4 */ lw     $ra, 0x24($sp)
-/* 04B8 */ lw     $t9, GOT_objDelete($gp)
+/* 04B8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
 /* 04C4 */ lw     $gp, 0x20($sp)

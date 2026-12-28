@@ -60,8 +60,8 @@ got_import gDLL_projgfx, 0x4C
 got_import objSetAnim, 0x50
 got_import objGetWorldPosition, 0x54
 got_import gDLL_amsfx, 0x58
-got_import sinCosF_A, 0x5C
-got_import sinCosF_B, 0x60
+got_import mathSinF, 0x5C
+got_import mathCosF, 0x60
 got_import objGetPlayer, 0x64
 got_import gDLL_newday, 0x68
 got_import objFindJoint, 0x6C
@@ -109,9 +109,9 @@ got_import objFindByPlacementId, 0x110
 got_import objGetSidekick, 0x114
 got_func   animseqStop, 0x118
 got_import objNewPlacement, 0x11C
-got_import objCreate, 0x120
+got_import objSetupObject, 0x120
 got_func   animseqQueueStart, 0x124
-got_import objDelete, 0x128
+got_import objFreeObject, 0x128
 got_import objGetAngleTo, 0x12C
 got_import objGetSpineJoints, 0x130
 dll_gp_relocs
@@ -2391,13 +2391,13 @@ glabel animseqApplyCurves
 /* 1FF0 */ mfc1   $t2, $f18
 /* 1FF4 */ nop
 /* 1FF8 */ sh     $t2, 0x2($s0)
-/* 1FFC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1FFC */ lw     $t9, GOT_mathSinF($gp)
 /* 2000 */ jalr   $t9
 /* 2004 */ nop
 /* 2008 */ lw     $gp, 0x20($sp)
 /* 200C */ swc1   $f0, 0x58($sp)
 /* 2010 */ lh     $a0, 0x0($s0)
-/* 2014 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2014 */ lw     $t9, GOT_mathCosF($gp)
 /* 2018 */ addiu  $a0, $a0, -0x4000
 /* 201C */ sll    $t5, $a0, 16
 /* 2020 */ jalr   $t9
@@ -2405,13 +2405,13 @@ glabel animseqApplyCurves
 /* 2028 */ lw     $gp, 0x20($sp)
 /* 202C */ swc1   $f0, 0x50($sp)
 /* 2030 */ lh     $a0, 0x2($s0)
-/* 2034 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2034 */ lw     $t9, GOT_mathCosF($gp)
 /* 2038 */ jalr   $t9
 /* 203C */ nop
 /* 2040 */ lw     $gp, 0x20($sp)
 /* 2044 */ swc1   $f0, 0x54($sp)
 /* 2048 */ lh     $a0, 0x2($s0)
-/* 204C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 204C */ lw     $t9, GOT_mathSinF($gp)
 /* 2050 */ jalr   $t9
 /* 2054 */ nop
 /* 2058 */ lw     $gp, 0x20($sp)
@@ -5758,7 +5758,7 @@ glabel animseqFollowPath
 /* 5008 */ bgez   $a0, .L5088
 /* 500C */ nop
 /* 5010 */ lwc1   $f18, 0xC($s0)
-/* 5014 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5014 */ lw     $t9, GOT_mathSinF($gp)
 /* 5018 */ lwc1   $f16, 0x8($s1)
 /* 501C */ lwc1   $f14, 0x14($s0)
 /* 5020 */ lwc1   $f12, 0x10($s1)
@@ -5769,7 +5769,7 @@ glabel animseqFollowPath
 /* 5034 */ lw     $gp, 0x38($sp)
 /* 5038 */ lh     $a0, 0x1A($s2)
 /* 503C */ swc1   $f0, 0x68($sp)
-/* 5040 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5040 */ lw     $t9, GOT_mathCosF($gp)
 /* 5044 */ jalr   $t9
 /* 5048 */ nop
 /* 504C */ mul.s  $f18, $f0, $f20
@@ -5844,14 +5844,14 @@ glabel animseqFollowPath
 /* 5158 */ b      .L51C0
 /* 515C */ swc1   $f16, 0x14($s0)
 .L5160:
-/* 5160 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5160 */ lw     $t9, GOT_mathSinF($gp)
 /* 5164 */ lh     $a0, 0x1A($s2)
 /* 5168 */ jalr   $t9
 /* 516C */ nop
 /* 5170 */ lw     $gp, 0x38($sp)
 /* 5174 */ lh     $a0, 0x1A($s2)
 /* 5178 */ swc1   $f0, 0x68($sp)
-/* 517C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 517C */ lw     $t9, GOT_mathCosF($gp)
 /* 5180 */ jalr   $t9
 /* 5184 */ nop
 /* 5188 */ mul.s  $f4, $f0, $f20
@@ -5981,7 +5981,7 @@ glabel animseqPathPosition
 /* 5354 */ add.s  $f14, $f14, $f8
 .L5358:
 /* 5358 */ add.s  $f18, $f14, $f14
-/* 535C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 535C */ lw     $t9, GOT_mathSinF($gp)
 /* 5360 */ swc1   $f18, 0x38($sp)
 /* 5364 */ lwc1   $f6, 0x8($s1)
 /* 5368 */ swc1   $f6, 0x6C($sp)
@@ -6001,13 +6001,13 @@ glabel animseqPathPosition
 /* 53A0 */ lb     $t1, 0x2C($s0)
 /* 53A4 */ sll    $t9, $t1, 24
 /* 53A8 */ sra    $a0, $t9, 16
-/* 53AC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 53AC */ lw     $t9, GOT_mathSinF($gp)
 /* 53B0 */ jalr   $t9
 /* 53B4 */ nop
 /* 53B8 */ lwc1   $f18, 0x38($sp)
 /* 53BC */ lw     $gp, 0x20($sp)
 /* 53C0 */ mul.s  $f6, $f0, $f18
-/* 53C4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 53C4 */ lw     $t9, GOT_mathSinF($gp)
 /* 53C8 */ swc1   $f6, 0x78($sp)
 /* 53CC */ lwc1   $f10, 0xC($s1)
 /* 53D0 */ swc1   $f10, 0x5C($sp)
@@ -6018,7 +6018,7 @@ glabel animseqPathPosition
 /* 53E4 */ lwc1   $f4, 0x3C($sp)
 /* 53E8 */ lw     $gp, 0x20($sp)
 /* 53EC */ mul.s  $f8, $f0, $f4
-/* 53F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 53F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 53F4 */ swc1   $f8, 0x64($sp)
 /* 53F8 */ lwc1   $f18, 0xC($s0)
 /* 53FC */ swc1   $f18, 0x60($sp)
@@ -6029,7 +6029,7 @@ glabel animseqPathPosition
 /* 5410 */ lwc1   $f6, 0x38($sp)
 /* 5414 */ lw     $gp, 0x20($sp)
 /* 5418 */ mul.s  $f10, $f0, $f6
-/* 541C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 541C */ lw     $t9, GOT_mathCosF($gp)
 /* 5420 */ swc1   $f10, 0x68($sp)
 /* 5424 */ lwc1   $f4, 0x10($s1)
 /* 5428 */ swc1   $f4, 0x4C($sp)
@@ -6040,7 +6040,7 @@ glabel animseqPathPosition
 /* 543C */ lwc1   $f8, 0x3C($sp)
 /* 5440 */ lw     $gp, 0x20($sp)
 /* 5444 */ mul.s  $f18, $f0, $f8
-/* 5448 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5448 */ lw     $t9, GOT_mathCosF($gp)
 /* 544C */ swc1   $f18, 0x54($sp)
 /* 5450 */ lwc1   $f6, 0x10($s0)
 /* 5454 */ swc1   $f6, 0x50($sp)
@@ -6153,7 +6153,7 @@ glabel animseqPathPosition
 /* 55F0 */ lwc1   $f4, 0x10($s1)
 /* 55F4 */ swc1   $f4, 0x8($s2)
 /* 55F8 */ lb     $t3, 0x2C($s1)
-/* 55FC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 55FC */ lw     $t9, GOT_mathCosF($gp)
 /* 5600 */ sll    $t4, $t3, 24
 /* 5604 */ jalr   $t9
 /* 5608 */ sra    $a0, $t4, 16
@@ -6165,7 +6165,7 @@ glabel animseqPathPosition
 /* 5620 */ add.s  $f10, $f18, $f8
 /* 5624 */ swc1   $f10, 0x0($s2)
 /* 5628 */ lb     $t7, 0x2C($s1)
-/* 562C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 562C */ lw     $t9, GOT_mathSinF($gp)
 /* 5630 */ sll    $t8, $t7, 24
 /* 5634 */ jalr   $t9
 /* 5638 */ sra    $a0, $t8, 16
@@ -6499,13 +6499,13 @@ glabel animseqPathMeasure
 /* 5AE4 */ lb     $t8, 0x2C($s0)
 /* 5AE8 */ sll    $t9, $t8, 24
 /* 5AEC */ sra    $a0, $t9, 16
-/* 5AF0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5AF0 */ lw     $t9, GOT_mathSinF($gp)
 /* 5AF4 */ jalr   $t9
 /* 5AF8 */ nop
 /* 5AFC */ lwc1   $f6, 0x104($sp)
 /* 5B00 */ lw     $gp, 0x48($sp)
 /* 5B04 */ mul.s  $f8, $f0, $f6
-/* 5B08 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5B08 */ lw     $t9, GOT_mathSinF($gp)
 /* 5B0C */ swc1   $f8, 0xF8($sp)
 /* 5B10 */ lwc1   $f10, 0x8($s1)
 /* 5B14 */ swc1   $f10, 0xF4($sp)
@@ -6516,7 +6516,7 @@ glabel animseqPathMeasure
 /* 5B28 */ lwc1   $f16, 0x100($sp)
 /* 5B2C */ lw     $gp, 0x48($sp)
 /* 5B30 */ mul.s  $f18, $f0, $f16
-/* 5B34 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5B34 */ lw     $t9, GOT_mathSinF($gp)
 /* 5B38 */ swc1   $f18, 0xFC($sp)
 /* 5B3C */ lwc1   $f4, 0xC($s0)
 /* 5B40 */ swc1   $f4, 0xE0($sp)
@@ -6527,7 +6527,7 @@ glabel animseqPathMeasure
 /* 5B54 */ lwc1   $f6, 0x104($sp)
 /* 5B58 */ lw     $gp, 0x48($sp)
 /* 5B5C */ mul.s  $f8, $f0, $f6
-/* 5B60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5B60 */ lw     $t9, GOT_mathSinF($gp)
 /* 5B64 */ swc1   $f8, 0xE8($sp)
 /* 5B68 */ lwc1   $f10, 0xC($s1)
 /* 5B6C */ swc1   $f10, 0xE4($sp)
@@ -6538,7 +6538,7 @@ glabel animseqPathMeasure
 /* 5B80 */ lwc1   $f16, 0x100($sp)
 /* 5B84 */ lw     $gp, 0x48($sp)
 /* 5B88 */ mul.s  $f18, $f0, $f16
-/* 5B8C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5B8C */ lw     $t9, GOT_mathCosF($gp)
 /* 5B90 */ swc1   $f18, 0xEC($sp)
 /* 5B94 */ lwc1   $f4, 0x10($s0)
 /* 5B98 */ swc1   $f4, 0xD0($sp)
@@ -6549,7 +6549,7 @@ glabel animseqPathMeasure
 /* 5BAC */ lwc1   $f6, 0x104($sp)
 /* 5BB0 */ lw     $gp, 0x48($sp)
 /* 5BB4 */ mul.s  $f8, $f0, $f6
-/* 5BB8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5BB8 */ lw     $t9, GOT_mathCosF($gp)
 /* 5BBC */ swc1   $f8, 0xD8($sp)
 /* 5BC0 */ lwc1   $f10, 0x10($s1)
 /* 5BC4 */ swc1   $f10, 0xD4($sp)
@@ -9921,7 +9921,7 @@ glabel animseqPlay
 /* 8AF4 */ sh     $a0, 0x52($sp)
 /* 8AF8 */ beqz   $t5, .L8B54
 /* 8AFC */ nop
-/* 8B00 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 8B00 */ lw     $t9, GOT_mathSinF($gp)
 /* 8B04 */ swc1   $f2, 0x5C($sp)
 /* 8B08 */ swc1   $f12, 0x54($sp)
 /* 8B0C */ jalr   $t9
@@ -9930,7 +9930,7 @@ glabel animseqPlay
 /* 8B18 */ lw     $gp, 0x30($sp)
 /* 8B1C */ lwc1   $f2, 0x5C($sp)
 /* 8B20 */ mul.s  $f6, $f0, $f4
-/* 8B24 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 8B24 */ lw     $t9, GOT_mathCosF($gp)
 /* 8B28 */ lh     $a0, 0x0($s2)
 /* 8B2C */ sub.s  $f2, $f2, $f6
 /* 8B30 */ jalr   $t9
@@ -10113,7 +10113,7 @@ glabel animseqPlay
 /* 8DBC */ nop
 /* 8DC0 */ sh     $v1, 0x0($v0)
 .L8DC4:
-/* 8DC4 */ lw     $t9, GOT_objCreate($gp)
+/* 8DC4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 8DC8 */ lw     $t6, 0x68($sp)
 /* 8DCC */ swc1   $f2, 0x5C($sp)
 /* 8DD0 */ swc1   $f12, 0x54($sp)
@@ -10483,7 +10483,7 @@ glabel animseqStop
 /* 92E4 */ blez   $a1, .L9318
 /* 92E8 */ addiu  $s0, $sp, 0x48
 .L92EC:
-/* 92EC */ lw     $t9, GOT_objDelete($gp)
+/* 92EC */ lw     $t9, GOT_objFreeObject($gp)
 /* 92F0 */ lw     $a0, 0x0($s0)
 /* 92F4 */ sw     $a2, 0x84($sp)
 /* 92F8 */ jalr   $t9

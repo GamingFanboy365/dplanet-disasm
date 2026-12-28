@@ -11,7 +11,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import gDLL_hud, 0x18
 got_import objGetPlayer, 0x1C
 got_import objGetSidekick, 0x20
@@ -97,17 +97,17 @@ glabel minimap_dtor
 /* 007C */ lw     $a0, %lo(data_C)($a0)
 /* 0080 */ beqz   $a0, .L98
 /* 0084 */ nop
-/* 0088 */ lw     $t9, GOT_texFree($gp)
+/* 0088 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
 .L98:
-/* 0098 */ lw     $t9, GOT_texFree($gp)
+/* 0098 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 009C */ lw     $a0, GOT_data($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ lw     $a0, %lo(data_10)($a0)
 /* 00A8 */ lw     $gp, 0x18($sp)
-/* 00AC */ lw     $t9, GOT_texFree($gp)
+/* 00AC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00B0 */ lw     $a0, GOT_data($gp)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ lw     $a0, %lo(data_14)($a0)
@@ -511,7 +511,7 @@ glabel minimapDraw
 /* 065C */ bnel   $t7, $zero, .L68C
 /* 0660 */ lw     $t8, 0x5C($sp)
 .L664:
-/* 0664 */ lw     $t9, GOT_texFree($gp)
+/* 0664 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0668 */ or     $a0, $a1, $zero
 /* 066C */ jalr   $t9
 /* 0670 */ nop

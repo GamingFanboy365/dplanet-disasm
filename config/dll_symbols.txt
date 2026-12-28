@@ -146,10 +146,10 @@
 4:text:200 raceFindSection # Finds between which race points an object is.
 4:text:9B0 raceUpdateProgress # Moves an object's progress over the next race points and counts it.
 4:text:EA4 raceAddRacer # Adds a racer to the list of this frame.
-4:text:EF0 raceCountPoints # Counts the race points up to the end and resets the position.
+4:text:EF0 raceInitProgress # Follows the race points back to the start, counts those already behind the racer and resets the position.
 4:text:FB4 raceGetRacers # List and number of racers of the last frame.
 4:text:FDC raceSwapLists # Swaps the two lists of racers.
-4:text:1028 raceGetLeader # Racer that has a given place.
+4:text:1028 raceGetRacerAt # Racer that has a given place.
 4:text:1100 raceGetPosition # Place of a racer in the race.
 4:text:119C raceMoveAlong # Moves a racer a distance along the points.
 4:text:15D0 raceChooseNext # Random side offset and next point for a racer.

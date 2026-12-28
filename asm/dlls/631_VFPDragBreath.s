@@ -26,11 +26,11 @@ got_import mathRnd, 0x2C
 got_import gDLL_partfx, 0x30
 got_import objNewPlacement, 0x34
 got_import gDLL_amsfx, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 got_import vec3fRotate, 0x40
 got_import objGetHit, 0x44
 got_import bitTableSet, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 dll_gp_relocs
     .word VFPDragBreath_setup
     .word VFPDragBreath_control
@@ -376,7 +376,7 @@ glabel VFPDragBreath_controlHead
 /* 0490 */ lw     $gp, 0x28($sp)
 /* 0494 */ lw     $t3, 0x30($s0)
 /* 0498 */ lb     $a2, 0xAC($s0)
-/* 049C */ lw     $t9, GOT_objCreate($gp)
+/* 049C */ lw     $t9, GOT_objSetupObject($gp)
 /* 04A0 */ lw     $a0, 0x58($sp)
 /* 04A4 */ addiu  $a1, $zero, 0x5
 /* 04A8 */ addiu  $a3, $zero, -0x1
@@ -599,7 +599,7 @@ glabel VFPDragBreath_controlShot
 /* 07E0 */ lh     $t2, 0x6($v0)
 /* 07E4 */ bgtzl  $t2, .L800
 /* 07E8 */ lw     $ra, 0x1C($sp)
-/* 07EC */ lw     $t9, GOT_objDelete($gp)
+/* 07EC */ lw     $t9, GOT_objFreeObject($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $gp, 0x18($sp)
@@ -730,7 +730,7 @@ glabel VFPDragBreath_controlHeadPattern
 /* 09D8 */ lw     $gp, 0x28($sp)
 /* 09DC */ lw     $t3, 0x30($s0)
 /* 09E0 */ lb     $a2, 0xAC($s0)
-/* 09E4 */ lw     $t9, GOT_objCreate($gp)
+/* 09E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 09E8 */ lw     $a0, 0x60($sp)
 /* 09EC */ addiu  $a1, $zero, 0x5
 /* 09F0 */ addiu  $a3, $zero, -0x1

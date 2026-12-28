@@ -23,7 +23,7 @@ glabel objClearGroups
 endlabel objClearGroups
 
 /* Adds an object to one of 65 groups. */
-glabel objAddToGroup
+glabel objAddObjectType
     /* 31AF0 80030EF0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 31AF4 80030EF4 AFB00004 */  sw         $s0, 0x4($sp)
     /* 31AF8 80030EF8 00808025 */  or         $s0, $a0, $zero
@@ -135,10 +135,10 @@ glabel objAddToGroup
   .L80031078:
     /* 31C78 80031078 03E00008 */  jr         $ra
     /* 31C7C 8003107C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel objAddToGroup
+endlabel objAddObjectType
 
 /* Takes an object out of a group. */
-glabel objRemoveFromGroup
+glabel objFreeObjectType
     /* 31C80 80031080 00803025 */  or         $a2, $a0, $zero
     /* 31C84 80031084 04A00055 */  bltz       $a1, .L800311DC
     /* 31C88 80031088 28A10041 */   slti      $at, $a1, 0x41
@@ -237,7 +237,7 @@ glabel objRemoveFromGroup
   .L800311DC:
     /* 31DDC 800311DC 03E00008 */  jr         $ra
     /* 31DE0 800311E0 00000000 */   nop
-endlabel objRemoveFromGroup
+endlabel objFreeObjectType
 
 /* List and number of the objects in a group. */
 glabel objGetGroup
@@ -267,7 +267,7 @@ glabel objGetGroup
 endlabel objGetGroup
 
 /* The object of a group that is nearest to another object. */
-glabel objFindNearestInGroup
+glabel objGetNearestType
     /* 31E38 80031238 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31E3C 8003123C AFBF0034 */  sw         $ra, 0x34($sp)
     /* 31E40 80031240 AFB40030 */  sw         $s4, 0x30($sp)
@@ -347,9 +347,9 @@ glabel objFindNearestInGroup
     /* 31F44 80031344 8FB40030 */  lw         $s4, 0x30($sp)
     /* 31F48 80031348 03E00008 */  jr         $ra
     /* 31F4C 8003134C 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel objFindNearestInGroup
+endlabel objGetNearestType
 
-/* Same as objFindNearestInGroup, leaving out the asking object. */
+/* Same as objGetNearestType, leaving out the asking object. */
 glabel objFindNearestOtherInGroup
     /* 31F50 80031350 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31F54 80031354 AFB10024 */  sw         $s1, 0x24($sp)

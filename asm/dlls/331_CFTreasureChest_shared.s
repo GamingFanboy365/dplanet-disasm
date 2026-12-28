@@ -24,7 +24,7 @@ got_import gDLL_partfx, 0x24
 got_import vec3fDistance, 0x28
 got_import diPrintf, 0x2C
 got_import objSendMessage, 0x30
-got_import objDelete, 0x34
+got_import objFreeObject, 0x34
 got_import gDLL_animseq, 0x38
 got_import D_8008C950, 0x3C
 got_import dllLoad, 0x40
@@ -747,7 +747,7 @@ glabel CFTreasureChest_shared_control
 /* 0A24 */ addiu  $a3, $zero, 0x1
 /* 0A28 */ lw     $gp, 0x28($sp)
 /* 0A2C */ or     $a0, $s0, $zero
-/* 0A30 */ lw     $t9, GOT_objDelete($gp)
+/* 0A30 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ lw     $gp, 0x28($sp)
@@ -755,7 +755,7 @@ glabel CFTreasureChest_shared_control
 .LA44:
 /* 0A44 */ bgtzl  $t8, .L1D18
 /* 0A48 */ lw     $ra, 0x2C($sp)
-/* 0A4C */ lw     $t9, GOT_objDelete($gp)
+/* 0A4C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A50 */ or     $a0, $s0, $zero
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -831,7 +831,7 @@ glabel CFTreasureChest_shared_control
 /* 0B6C */ addiu  $a3, $zero, 0x1
 /* 0B70 */ lw     $gp, 0x28($sp)
 /* 0B74 */ or     $a0, $s0, $zero
-/* 0B78 */ lw     $t9, GOT_objDelete($gp)
+/* 0B78 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lw     $gp, 0x28($sp)
@@ -839,7 +839,7 @@ glabel CFTreasureChest_shared_control
 .LB8C:
 /* 0B8C */ bgtzl  $t7, .L1D18
 /* 0B90 */ lw     $ra, 0x2C($sp)
-/* 0B94 */ lw     $t9, GOT_objDelete($gp)
+/* 0B94 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B98 */ or     $a0, $s0, $zero
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
@@ -1260,7 +1260,7 @@ glabel CFTreasureChest_shared_control
 /* 11C4 */ lb     $t5, 0x41($t0)
 /* 11C8 */ bgez   $t5, .L11EC
 /* 11CC */ nop
-/* 11D0 */ lw     $t9, GOT_objDelete($gp)
+/* 11D0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 11D4 */ or     $a0, $s0, $zero
 /* 11D8 */ sw     $t0, 0x38($sp)
 /* 11DC */ jalr   $t9
@@ -1316,7 +1316,7 @@ glabel CFTreasureChest_shared_control
 /* 129C */ addiu  $a1, $zero, 0x1
 /* 12A0 */ lw     $gp, 0x28($sp)
 /* 12A4 */ or     $a0, $s0, $zero
-/* 12A8 */ lw     $t9, GOT_objDelete($gp)
+/* 12A8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 12AC */ jalr   $t9
 /* 12B0 */ nop
 /* 12B4 */ lw     $gp, 0x28($sp)
@@ -1579,7 +1579,7 @@ glabel CFTreasureChest_shared_control
 .L169C:
 /* 169C */ bgtzl  $t1, .L1D18
 /* 16A0 */ lw     $ra, 0x2C($sp)
-/* 16A4 */ lw     $t9, GOT_objDelete($gp)
+/* 16A4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 16A8 */ or     $a0, $s0, $zero
 /* 16AC */ jalr   $t9
 /* 16B0 */ nop

@@ -31,8 +31,8 @@ got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import gDLL_objfsa, 0x48
 got_import objDrawModel, 0x4C
-got_import objRemoveFromGroup, 0x50
-got_import objDelete, 0x54
+got_import objFreeObjectType, 0x50
+got_import objFreeObject, 0x54
 got_import objFindNearestById, 0x58
 got_import arctan2Table, 0x5C
 got_import sinTable, 0x60
@@ -748,7 +748,7 @@ glabel Nurse_free
 /* 0A08 */ sw     $gp, 0x18($sp)
 /* 0A0C */ sw     $a1, 0x2C($sp)
 /* 0A10 */ or     $a3, $a0, $zero
-/* 0A14 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A14 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A18 */ lw     $t6, 0xB8($a3)
 /* 0A1C */ sw     $a3, 0x28($sp)
 /* 0A20 */ or     $a0, $a3, $zero
@@ -760,7 +760,7 @@ glabel Nurse_free
 /* 0A38 */ lw     $a0, 0xC8($a3)
 /* 0A3C */ beqz   $a0, .LA60
 /* 0A40 */ nop
-/* 0A44 */ lw     $t9, GOT_objDelete($gp)
+/* 0A44 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A48 */ sw     $a3, 0x28($sp)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop

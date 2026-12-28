@@ -15,17 +15,17 @@ dll_export DFbarrel_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_carryable, 0x14
 got_import trackFindBlock, 0x18
 got_import objHitsOff, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import objGetGroup, 0x2C
 got_import sqrtf, 0x30
-got_import sinCosF_A, 0x34
-got_import sinCosF_B, 0x38
+got_import mathSinF, 0x34
+got_import mathCosF, 0x38
 got_import D_8008C958, 0x3C
 got_import hitTrackGetHeights, 0x40
 got_import objMove, 0x44
@@ -35,9 +35,9 @@ got_import gDLL_amsfx, 0x50
 got_import objSetHitRadius, 0x54
 got_import objSetAttack, 0x58
 got_import objNewPlacement, 0x5C
-got_import objCreate, 0x60
+got_import objSetupObject, 0x60
 got_import gDLL_partfx, 0x64
-got_import objFindNearestInGroup, 0x68
+got_import objGetNearestType, 0x68
 got_import bitTableSet, 0x6C
 dll_gp_relocs
     .word DFbarrel_setup
@@ -71,7 +71,7 @@ glabel DFbarrel_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ addiu  $a1, $zero, 0x1B
 /* 0040 */ sw     $a0, 0x20($sp)
 /* 0044 */ jalr   $t9
@@ -169,7 +169,7 @@ glabel DFbarrel_control
 /* 01A0 */ sb     $t1, 0xB($a1)
 /* 01A4 */ sb     $t2, 0xB($a1)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_objDelete($gp)
+/* 01A8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 01AC */ or     $a0, $s0, $zero
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
@@ -241,7 +241,7 @@ glabel DFbarrel_free
 /* 028C */ sw     $gp, 0x18($sp)
 /* 0290 */ sw     $a0, 0x20($sp)
 /* 0294 */ sw     $a1, 0x24($sp)
-/* 0298 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0298 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 029C */ lw     $a0, 0x20($sp)
 /* 02A0 */ addiu  $a1, $zero, 0x1B
 /* 02A4 */ jalr   $t9
@@ -359,7 +359,7 @@ glabel DFbarrel_updateFloating
 /* 0438 */ mtc1   $at, $f10
 /* 043C */ lwc1   $f4, 0x8($s0)
 /* 0440 */ div.s  $f20, $f8, $f2
-/* 0444 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0444 */ lw     $t9, GOT_mathSinF($gp)
 /* 0448 */ lh     $a0, 0x0($s0)
 /* 044C */ mul.s  $f6, $f4, $f10
 /* 0450 */ nop
@@ -371,7 +371,7 @@ glabel DFbarrel_updateFloating
 /* 0468 */ lw     $gp, 0x48($sp)
 /* 046C */ add.s  $f10, $f8, $f4
 /* 0470 */ swc1   $f10, 0x10($s4)
-/* 0474 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0474 */ lw     $t9, GOT_mathCosF($gp)
 /* 0478 */ lh     $a0, 0x0($s0)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
@@ -783,7 +783,7 @@ glabel DFbarrel_checkHits
 /* 0A64 */ swc1   $f6, 0xC($v0)
 /* 0A68 */ lwc1   $f8, 0x14($s0)
 /* 0A6C */ swc1   $f8, 0x10($v0)
-/* 0A70 */ lw     $t9, GOT_objCreate($gp)
+/* 0A70 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0A74 */ lw     $t4, 0x30($s0)
 /* 0A78 */ lb     $a2, 0xAC($s0)
 /* 0A7C */ jalr   $t9
@@ -819,7 +819,7 @@ glabel DFbarrel_checkHits
 /* 0AF4 */ lw     $gp, 0x28($sp)
 /* 0AF8 */ lui    $at, 0x42DC
 /* 0AFC */ mtc1   $at, $f10
-/* 0B00 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0B00 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0B04 */ addiu  $a0, $zero, 0x23
 /* 0B08 */ or     $a1, $s0, $zero
 /* 0B0C */ addiu  $a2, $sp, 0x3C
@@ -838,7 +838,7 @@ glabel DFbarrel_checkHits
 /* 0B40 */ nop
 /* 0B44 */ lw     $gp, 0x28($sp)
 .LB48:
-/* 0B48 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0B48 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0B4C */ addiu  $a0, $zero, 0x1C
 /* 0B50 */ or     $a1, $s0, $zero
 /* 0B54 */ jalr   $t9

@@ -12,7 +12,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import texDrawRects, 0x18
 dll_gp_relocs
     .word menu_picstrip_ctor
@@ -79,7 +79,7 @@ glabel menu_picstrip_dtor
 /* 00C0 */ lw     $s0, GOT_data($gp)
 /* 00C4 */ addiu  $s0, $s0, %lo(data_0)
 .LC8:
-/* 00C8 */ lw     $t9, GOT_texFree($gp)
+/* 00C8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00CC */ lw     $a0, 0x0($s0)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop

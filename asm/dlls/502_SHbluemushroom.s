@@ -22,7 +22,7 @@ got_import objAdvanceAnim, 0x1C
 got_import objAllocMessages, 0x20
 got_import gDLL_curves, 0x24
 got_import vec3fDistance, 0x28
-got_import objAddToGroup, 0x2C
+got_import objAddObjectType, 0x2C
 got_import objSelectTargetPicture, 0x30
 got_import objGetSidekick, 0x34
 got_import objPopMessage, 0x38
@@ -34,10 +34,10 @@ got_import gDLL_amsfx, 0x4C
 got_import objHitsOff, 0x50
 got_import hitTrackGetHeights, 0x54
 got_import hitLinesMove, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import arctan2f, 0x60
-got_import sinCosF_A, 0x64
-got_import sinCosF_B, 0x68
+got_import mathSinF, 0x64
+got_import mathCosF, 0x68
 got_import curveMoveAdvance, 0x6C
 got_import D_8008C958, 0x70
 got_import mathRnd, 0x74
@@ -284,7 +284,7 @@ glabel SHbluemushroom_setup
 /* 033C */ swc1   $f0, 0x108($s0)
 /* 0340 */ swc1   $f0, 0x10C($s0)
 .L344:
-/* 0344 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0344 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0348 */ or     $a0, $s1, $zero
 /* 034C */ addiu  $a1, $zero, 0x33
 /* 0350 */ jalr   $t9
@@ -653,7 +653,7 @@ glabel SHbluemushroom_free
 /* 087C */ sw     $ra, 0x1C($sp)
 /* 0880 */ sw     $gp, 0x18($sp)
 /* 0884 */ sw     $a1, 0x2C($sp)
-/* 0888 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0888 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 088C */ lw     $t6, 0xB8($a0)
 /* 0890 */ addiu  $a1, $zero, 0x33
 /* 0894 */ jalr   $t9
@@ -728,7 +728,7 @@ glabel SHbluemushroom_findFleeAngle
 /* 0980 */ lw     $gp, 0x58($sp)
 /* 0984 */ sll    $a0, $v0, 16
 /* 0988 */ sra    $t6, $a0, 16
-/* 098C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 098C */ lw     $t9, GOT_mathSinF($gp)
 /* 0990 */ sh     $v0, 0xB6($sp)
 /* 0994 */ or     $a0, $t6, $zero
 /* 0998 */ jalr   $t9
@@ -736,7 +736,7 @@ glabel SHbluemushroom_findFleeAngle
 /* 09A0 */ lw     $gp, 0x58($sp)
 /* 09A4 */ lh     $a0, 0xB6($sp)
 /* 09A8 */ swc1   $f0, 0xA4($sp)
-/* 09AC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 09AC */ lw     $t9, GOT_mathCosF($gp)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
 /* 09B8 */ lwc1   $f2, 0xA4($sp)
@@ -775,7 +775,7 @@ glabel SHbluemushroom_findFleeAngle
 /* 0A3C */ beqz   $v0, .LC3C
 /* 0A40 */ lwc1   $f2, 0xA4($sp)
 /* 0A44 */ lh     $v0, 0xB6($sp)
-/* 0A48 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A48 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A4C */ mov.s  $f0, $f2
 /* 0A50 */ sll    $s3, $v0, 16
 /* 0A54 */ sll    $s4, $v0, 16
@@ -790,13 +790,13 @@ glabel SHbluemushroom_findFleeAngle
 /* 0A78 */ lw     $gp, 0x58($sp)
 /* 0A7C */ swc1   $f0, 0x88($sp)
 /* 0A80 */ addiu  $a0, $zero, -0xE38
-/* 0A84 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A84 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop
 /* 0A90 */ lw     $gp, 0x58($sp)
 /* 0A94 */ lwc1   $f2, 0xA0($sp)
 /* 0A98 */ swc1   $f0, 0x8C($sp)
-/* 0A9C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0A9C */ lw     $t9, GOT_mathCosF($gp)
 /* 0AA0 */ addiu  $a0, $zero, 0xE38
 /* 0AA4 */ swc1   $f2, 0x90($sp)
 /* 0AA8 */ jalr   $t9
@@ -804,7 +804,7 @@ glabel SHbluemushroom_findFleeAngle
 /* 0AB0 */ lw     $gp, 0x58($sp)
 /* 0AB4 */ swc1   $f0, 0x80($sp)
 /* 0AB8 */ addiu  $a0, $zero, -0xE38
-/* 0ABC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0ABC */ lw     $t9, GOT_mathCosF($gp)
 /* 0AC0 */ jalr   $t9
 /* 0AC4 */ nop
 /* 0AC8 */ lw     $gp, 0x58($sp)
@@ -1661,7 +1661,7 @@ glabel SHbluemushroom_updateState
 .L1724:
 /* 1724 */ nop
 .L1728:
-/* 1728 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1728 */ lw     $t9, GOT_mathSinF($gp)
 /* 172C */ lh     $a0, 0x130($s0)
 /* 1730 */ swc1   $f16, 0x84($sp)
 /* 1734 */ jalr   $t9
@@ -1670,7 +1670,7 @@ glabel SHbluemushroom_updateState
 /* 1740 */ lw     $gp, 0x30($sp)
 /* 1744 */ mul.s  $f18, $f0, $f16
 /* 1748 */ swc1   $f18, 0x24($s1)
-/* 174C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 174C */ lw     $t9, GOT_mathCosF($gp)
 /* 1750 */ lh     $a0, 0x130($s0)
 /* 1754 */ jalr   $t9
 /* 1758 */ nop

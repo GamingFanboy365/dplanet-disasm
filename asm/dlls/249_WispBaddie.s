@@ -28,9 +28,9 @@ got_import objGetPlayer, 0x34
 got_import sqrtf, 0x38
 got_import D_8008C958, 0x3C
 got_import mathRnd, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 got_import mmFree, 0x48
-got_import sinCosF_A, 0x4C
+got_import mathSinF, 0x4C
 got_import curveMoveAdvance, 0x50
 got_import objMove, 0x54
 dll_gp_relocs
@@ -555,7 +555,7 @@ glabel WispBaddie_free
 /* 0770 */ sw     $ra, 0x1C($sp)
 /* 0774 */ sw     $gp, 0x18($sp)
 /* 0778 */ sw     $a1, 0x2C($sp)
-/* 077C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 077C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0780 */ lw     $v0, 0xB8($a0)
 /* 0784 */ addiu  $a1, $zero, 0x4
 /* 0788 */ jalr   $t9
@@ -655,7 +655,7 @@ glabel WispBaddie_move
 /* 08D0 */ nop
 /* 08D4 */ addu   $t7, $t6, $t5
 /* 08D8 */ sh     $t7, 0x34($s1)
-/* 08DC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 08DC */ lw     $t9, GOT_mathSinF($gp)
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
 /* 08E8 */ lui    $at, 0x3F80
@@ -723,7 +723,7 @@ glabel WispBaddie_move
 /* 09D4 */ mul.s  $f16, $f10, $f8
 /* 09D8 */ add.s  $f4, $f18, $f16
 /* 09DC */ swc1   $f4, 0x24($s0)
-/* 09E0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 09E0 */ lw     $t9, GOT_mathSinF($gp)
 /* 09E4 */ lh     $a0, 0x34($s1)
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
@@ -764,7 +764,7 @@ glabel WispBaddie_move
 /* 0A74 */ mul.s  $f18, $f10, $f2
 /* 0A78 */ add.s  $f16, $f8, $f18
 /* 0A7C */ swc1   $f16, 0x24($s0)
-/* 0A80 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A80 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A84 */ lh     $a0, 0x34($s1)
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop

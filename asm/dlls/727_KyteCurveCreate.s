@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import objExists, 0x10
-got_import objDelete, 0x14
+got_import objFreeObject, 0x14
 got_import joyGetPressed, 0x18
 got_import objDrawModel, 0x1C
 got_import objNewPlacement, 0x20
 got_import dllMissingImport_508, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import dllMissingImport_509, 0x2C
 got_import dllMissingImport_510, 0x30
 got_import mtxfFromTransform, 0x34
@@ -248,7 +248,7 @@ glabel KyteCurveCreate_control
 /* 02E0 */ nop
 /* 02E4 */ beqz   $v0, .L304
 /* 02E8 */ lw     $gp, 0x30($sp)
-/* 02EC */ lw     $t9, GOT_objDelete($gp)
+/* 02EC */ lw     $t9, GOT_objFreeObject($gp)
 /* 02F0 */ lw     $a0, 0x0($s0)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
@@ -321,7 +321,7 @@ glabel KyteCurveCreate_control
 /* 03F0 */ andi   $t7, $v0, 0x4000
 /* 03F4 */ beqz   $t7, .L410
 /* 03F8 */ lw     $gp, 0x30($sp)
-/* 03FC */ lw     $t9, GOT_objDelete($gp)
+/* 03FC */ lw     $t9, GOT_objFreeObject($gp)
 /* 0400 */ lw     $a0, 0x48($sp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
@@ -454,7 +454,7 @@ glabel KyteCurveCreate_setPointCount
 /* 05B0 */ lw     $gp, 0x44($sp)
 /* 05B4 */ sw     $v0, 0x14($s4)
 /* 05B8 */ lb     $a2, 0xAC($s5)
-/* 05BC */ lw     $t9, GOT_objCreate($gp)
+/* 05BC */ lw     $t9, GOT_objSetupObject($gp)
 /* 05C0 */ lw     $a0, 0x0($s0)
 /* 05C4 */ sw     $zero, 0x10($sp)
 /* 05C8 */ addiu  $a1, $zero, 0x5

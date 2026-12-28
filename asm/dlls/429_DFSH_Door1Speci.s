@@ -20,7 +20,7 @@ got_import objFindTexture, 0x14
 got_import gDLL_animseq, 0x18
 got_import objDrawModel, 0x1C
 got_import D_8008C950, 0x20
-got_import sinCosF_B, 0x24
+got_import mathCosF, 0x24
 got_import bitTableSet, 0x28
 dll_gp_relocs
     .word DFSH_Door1Speci_setup
@@ -351,7 +351,7 @@ glabel DFSH_Door1Speci_seqCallback
 /* 0444 */ sll    $t3, $t3, 5
 /* 0448 */ addu   $t4, $t1, $t3
 /* 044C */ sh     $t4, 0x0($s2)
-/* 0450 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0450 */ lw     $t9, GOT_mathCosF($gp)
 /* 0454 */ lh     $a0, 0x0($s2)
 /* 0458 */ jalr   $t9
 /* 045C */ nop

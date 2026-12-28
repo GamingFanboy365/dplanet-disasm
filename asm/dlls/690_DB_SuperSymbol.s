@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import gDLL_animseq, 0x18
 got_import objUpdateDefPoints, 0x1C
 got_import objDrawModel, 0x20
 got_import mtxfFromTransform, 0x24
 got_import mtxfTransformPoint, 0x28
-got_import objDelete, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObject, 0x2C
+got_import objFreeObjectType, 0x30
 got_import gDLL_hud, 0x34
 got_import joyMaskButtons, 0x38
 got_import bitTableIncrement, 0x3C
@@ -31,7 +31,7 @@ got_import objFindJoint, 0x40
 got_import objFindTexture, 0x44
 got_import D_8008C950, 0x48
 got_import objNewPlacement, 0x4C
-got_import objCreate, 0x50
+got_import objSetupObject, 0x50
 dll_gp_relocs
     .word DB_SuperSymbol_setup
     .word DB_SuperSymbol_control
@@ -135,7 +135,7 @@ glabel DB_SuperSymbol_setup
 /* 0138 */ nop
 .L13C:
 /* 013C */ sw     $zero, 0xDC($s2)
-/* 0140 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0140 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0144 */ or     $a0, $s2, $zero
 /* 0148 */ addiu  $a1, $zero, 0x11
 /* 014C */ jalr   $t9
@@ -438,7 +438,7 @@ glabel DB_SuperSymbol_free
 /* 0584 */ lw     $a0, 0x0($s0)
 /* 0588 */ beql   $a0, $zero, .L5AC
 /* 058C */ addiu  $s1, $s1, 0x1
-/* 0590 */ lw     $t9, GOT_objDelete($gp)
+/* 0590 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ lw     $gp, 0x20($sp)
@@ -453,12 +453,12 @@ glabel DB_SuperSymbol_free
 .L5BC:
 /* 05BC */ beqz   $a0, .L5D4
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_objDelete($gp)
+/* 05C4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x20($sp)
 .L5D4:
-/* 05D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05D4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05D8 */ lw     $a0, 0x28($sp)
 /* 05DC */ addiu  $a1, $zero, 0x11
 /* 05E0 */ jalr   $t9
@@ -726,7 +726,7 @@ glabel DB_SuperSymbol_createDiamond
 /* 098C */ sb     $t6, 0x4($v0)
 /* 0990 */ sb     $t7, 0x5($v0)
 /* 0994 */ swc1   $f8, 0x10($v0)
-/* 0998 */ lw     $t9, GOT_objCreate($gp)
+/* 0998 */ lw     $t9, GOT_objSetupObject($gp)
 /* 099C */ lw     $t8, 0x30($s0)
 /* 09A0 */ lb     $a2, 0xAC($s0)
 /* 09A4 */ addiu  $a1, $zero, 0x5

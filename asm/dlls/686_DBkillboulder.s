@@ -20,7 +20,7 @@ dll_export DBkillboulder_getPushPoint  # 11
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetPlayer, 0x14
 got_import gDLL_amsfx, 0x18
 got_import objMove, 0x1C
@@ -28,11 +28,11 @@ got_import D_8008C958, 0x20
 got_import mathRnd, 0x24
 got_import objGetGroup, 0x28
 got_import hitTrackHeightNearest, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import objSetModelNo, 0x34
 got_import D_8008C950, 0x38
 got_import objDrawModel, 0x3C
-got_import objRemoveFromGroup, 0x40
+got_import objFreeObjectType, 0x40
 got_import vec3fDistanceXZ, 0x44
 got_import guNormalize, 0x48
 dll_gp_relocs
@@ -68,7 +68,7 @@ glabel DBkillboulder_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $v1, 0xB8($a0)
 /* 0044 */ sw     $a2, 0x2C($sp)
 /* 0048 */ sw     $a0, 0x28($sp)
@@ -470,7 +470,7 @@ glabel DBkillboulder_control
 /* 0628 */ andi   $t6, $t5, 0x1
 /* 062C */ beql   $t6, $zero, .L64C
 /* 0630 */ addiu  $t7, $zero, 0x5
-/* 0634 */ lw     $t9, GOT_objDelete($gp)
+/* 0634 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0638 */ or     $a0, $s2, $zero
 /* 063C */ jalr   $t9
 /* 0640 */ nop
@@ -700,7 +700,7 @@ glabel DBkillboulder_free
 /* 0968 */ lw     $gp, 0x18($sp)
 /* 096C */ lw     $a2, 0x20($sp)
 .L970:
-/* 0970 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0970 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0974 */ or     $a0, $a2, $zero
 /* 0978 */ addiu  $a1, $zero, 0x2D
 /* 097C */ jalr   $t9

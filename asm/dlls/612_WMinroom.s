@@ -21,7 +21,7 @@ got_import bitTableSet, 0x18
 got_import dllLoad, 0x1C
 got_import mathRnd, 0x20
 got_import mmAlloc, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import objFindTexture, 0x2C
 got_import D_8008C958, 0x30
 got_import D_8008C950, 0x34
@@ -37,7 +37,7 @@ got_import mmFree, 0x58
 got_import camGetView, 0x5C
 got_import vec3fRotate, 0x60
 got_import sqrtf, 0x64
-got_import sinCosF_A, 0x68
+got_import mathSinF, 0x68
 got_import lightDarkenSky, 0x6C
 dll_gp_relocs
     .word WMinroom_setup
@@ -388,7 +388,7 @@ glabel WMinroom_control
 /* 04D8 */ nop
 /* 04DC */ beqz   $v0, .L4F8
 /* 04E0 */ lw     $gp, 0x30($sp)
-/* 04E4 */ lw     $t9, GOT_objDelete($gp)
+/* 04E4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 04E8 */ or     $a0, $s1, $zero
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -569,7 +569,7 @@ glabel WMinroom_control
 /* 077C */ lbu    $t6, 0x11($v0)
 /* 0780 */ bnel   $t6, $zero, .L15F4
 /* 0784 */ lw     $ra, 0x34($sp)
-/* 0788 */ lw     $t9, GOT_objDelete($gp)
+/* 0788 */ lw     $t9, GOT_objFreeObject($gp)
 /* 078C */ or     $a0, $s1, $zero
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
@@ -1914,7 +1914,7 @@ glabel WMinroom_updateSunGlow
 /* 1B30 */ swc1   $f10, 0x48($sp)
 /* 1B34 */ mul.s  $f4, $f6, $f0
 /* 1B38 */ lwc1   $f10, %lo(ro_24)($at)
-/* 1B3C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1B3C */ lw     $t9, GOT_mathSinF($gp)
 /* 1B40 */ swc1   $f8, 0x44($sp)
 /* 1B44 */ sub.s  $f8, $f12, $f2
 /* 1B48 */ swc1   $f4, 0x4C($sp)

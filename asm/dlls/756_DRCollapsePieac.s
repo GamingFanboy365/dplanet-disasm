@@ -18,7 +18,7 @@ dll_got
 got_import bitTableGet, 0x10
 got_import objHitsOff, 0x14
 got_import objHitsOn, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import objClearAttack, 0x20
 got_import objSetAttack, 0x24
 got_import bitTableSet, 0x28
@@ -180,7 +180,7 @@ glabel DRCollapsePieac_control
 /* 01C4 */ andi   $t4, $t3, 0x2000
 /* 01C8 */ beqz   $t4, .L284
 /* 01CC */ nop
-/* 01D0 */ lw     $t9, GOT_objDelete($gp)
+/* 01D0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 01D4 */ or     $a0, $s0, $zero
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop

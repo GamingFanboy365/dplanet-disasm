@@ -25,7 +25,7 @@ got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objHitsOff, 0x20
 got_import objDrawModel, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import sqrtf, 0x2C
 got_import arctan2f, 0x30
 got_import objHitsOn, 0x34
@@ -34,7 +34,7 @@ got_import voxLineOfSight, 0x3C
 got_import voxCellToWorld, 0x40
 got_import gDLL_partfx, 0x44
 got_import objNewPlacement, 0x48
-got_import objCreate, 0x4C
+got_import objSetupObject, 0x4C
 got_import objFindTexture, 0x50
 dll_gp_relocs
     .word DBbullet_setup
@@ -303,7 +303,7 @@ glabel DBbullet_free
 /* 0378 */ lw     $a0, 0x0($v0)
 /* 037C */ beql   $a0, $zero, .L398
 /* 0380 */ lw     $ra, 0x1C($sp)
-/* 0384 */ lw     $t9, GOT_objDelete($gp)
+/* 0384 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lw     $gp, 0x18($sp)
@@ -521,7 +521,7 @@ glabel DBbullet_fire
 /* 0694 */ lw     $a0, 0x0($s1)
 /* 0698 */ beqz   $a0, .L6B4
 /* 069C */ nop
-/* 06A0 */ lw     $t9, GOT_objDelete($gp)
+/* 06A0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x28($sp)
@@ -571,7 +571,7 @@ glabel DBbullet_release
 /* 0744 */ ori    $t7, $t6, 0x1
 /* 0748 */ bnez   $t8, .L760
 /* 074C */ sb     $t7, 0x9($v0)
-/* 0750 */ lw     $t9, GOT_objDelete($gp)
+/* 0750 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
 /* 075C */ lw     $gp, 0x18($sp)
@@ -699,7 +699,7 @@ glabel DBbullet_explode
 .L910:
 /* 0910 */ beql   $a0, $zero, .L930
 /* 0914 */ sb     $zero, 0x36($s3)
-/* 0918 */ lw     $t9, GOT_objDelete($gp)
+/* 0918 */ lw     $t9, GOT_objFreeObject($gp)
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $gp, 0x30($sp)
@@ -752,7 +752,7 @@ glabel DBbullet_createLight
 /* 09CC */ lw     $t9, 0x30($s0)
 /* 09D0 */ lb     $a2, 0xAC($s0)
 /* 09D4 */ sw     $t9, 0x10($sp)
-/* 09D8 */ lw     $t9, GOT_objCreate($gp)
+/* 09D8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ lw     $gp, 0x20($sp)

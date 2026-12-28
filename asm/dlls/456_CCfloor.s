@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import gDLL_camcontrol, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 dll_gp_relocs
     .word CCfloor_setup
     .word CCfloor_print
@@ -95,7 +95,7 @@ glabel CCfloor_print
 /* 00CC */ negu   $t0, $t8
 /* 00D0 */ addu   $t1, $t0, $at
 /* 00D4 */ sh     $t1, 0x0($s0)
-/* 00D8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00D8 */ lw     $t9, GOT_mathSinF($gp)
 /* 00DC */ lw     $a1, 0x4C($s0)
 /* 00E0 */ lh     $a0, 0x0($v0)
 /* 00E4 */ sw     $v0, 0x24($sp)
@@ -125,7 +125,7 @@ glabel CCfloor_print
 .L144:
 /* 0144 */ sub.s  $f10, $f18, $f8
 /* 0148 */ swc1   $f10, 0x10($s0)
-/* 014C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 014C */ lw     $t9, GOT_mathCosF($gp)
 /* 0150 */ lh     $a0, 0x0($v1)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop

@@ -8,7 +8,10 @@
 | Later | A wolf, [Sabre](Sabre.md), replaces Timber, and [Krystal](Krystal.md) joins as a second playable character. | [VGC](https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/) |
 | May 2000 | The game is shown at E3. | [VGC](https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/), [Nintendo World Report](https://www.nintendoworldreport.com/feature/53685/a-look-back-at-e3-2000-nintendo-world-reports-first-e3) |
 | 2000 | Nintendo proposes to join the game with *Star Fox*. Both agree on a Nintendo 64 game called *Star Fox Adventures: Dinosaur Planet*. | [Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures) |
+| August 2000 | The project folder has an empty file for speech and about 18 full-screen pictures; this ROM has 1,033 speech clips and 2 pictures. | [File list on a later disc](../../docs/kiosk_leftovers.md) |
+| 21 November 2000 | A draft of the cutscenes. Several scenes with Randorn, the SwapStone Circle and the Volcano Force Point are still empty; they were made in the ten days up to this ROM. | [Later disc](../../docs/kiosk_leftovers.md#a-draft-of-the-cutscenes) |
 | 1 December 2000 | Date of the build described here. | The ROM |
+| 3 January 2001 | Another complete build. The landscapes are converted to the GameCube with few changes. | [Later disc](../../docs/kiosk_leftovers.md#dates) |
 | Later | Development moves to the GameCube. | [Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures) |
 | September 2002 | *Star Fox Adventures* comes out in North America and Japan, in November in Europe. | [Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures) |
 | 20 February 2021 | The build is released to the public. | [Engadget](https://www.engadget.com/rare-unreleased-n64-game-dinosaur-planet-leak-144513777.html) |

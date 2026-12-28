@@ -21,7 +21,7 @@ got_import gDLL_amsfx, 0x18
 got_import objSetHitRadius, 0x1C
 got_import objSetAttack, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import gDLL_partfx, 0x2C
 got_import objClearAttack, 0x30
 got_import objHitsOff, 0x34
@@ -187,7 +187,7 @@ glabel barrel_control
 /* 021C */ swc1   $f6, 0xC($v0)
 /* 0220 */ lwc1   $f8, 0x14($s0)
 /* 0224 */ swc1   $f8, 0x10($v0)
-/* 0228 */ lw     $t9, GOT_objCreate($gp)
+/* 0228 */ lw     $t9, GOT_objSetupObject($gp)
 /* 022C */ lw     $t3, 0x30($s0)
 /* 0230 */ lb     $a2, 0xAC($s0)
 /* 0234 */ jalr   $t9

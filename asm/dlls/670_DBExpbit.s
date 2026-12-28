@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import objSetModelNo, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObjectType, 0x1C
 dll_gp_relocs
     .word DBExpbit_setup
     .word DBExpbit_print
@@ -64,7 +64,7 @@ glabel DBExpbit_setup
 /* 006C */ swc1   $f6, 0x10($a0)
 /* 0070 */ lwc1   $f8, 0x10($a3)
 /* 0074 */ swc1   $f8, 0x14($a0)
-/* 0078 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0078 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x18($sp)
@@ -130,7 +130,7 @@ glabel DBExpbit_free
 /* 013C */ sw     $ra, 0x1C($sp)
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a1, 0x24($sp)
-/* 0148 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0148 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 014C */ addiu  $a1, $zero, 0x29
 /* 0150 */ jalr   $t9
 /* 0154 */ nop

@@ -23,7 +23,7 @@ has decoders for most of them. "Unknown" and "probably" mean what they say.
   list ends with the end of the data and then -1, so the number of entries is
   the number of values minus 2.
 * **Compression.** u32 unpacked size, *little*-endian; byte 0x09; a raw deflate
-  stream. `rzipReadFileSize` reads the size from the ROM and `rzipUnpack`
+  stream. `rzipReadFileSize` reads the size from the ROM and `rzipUncompress`
   unpacks. Files are unpacked in place: the packed data is read to the end of
   the buffer and unpacked to its start.
 * **Loading.** Files are read with these core functions. A file number is a
@@ -478,7 +478,7 @@ all of them (39 models), s16 0. Loaded by `modelLoadActual`.
 | 0x2C | offset | Three unit vectors per triangle, as in blocks (288 models) |
 | 0x34 | offset | Bounding box per shape: s16 highest and lowest x, y, z. Room for one per triangle |
 | 0x38 | offset | Changes to the display list for fading, 0x18 bytes each |
-| 0x3C | offset | List of shapes, 12 bytes each: u32 0, s16 -1 or a number near a display list command, u16 0, u32 shape number. Probably shapes whose vertices or texture coordinates change while the game runs: `modelCreateInstance` copies the vertices when there are any |
+| 0x3C | offset | List of shapes, 12 bytes each: u32 0, s16 -1 or a number near a display list command, u16 0, u32 shape number. Probably shapes whose vertices or texture coordinates change while the game runs: `createModelInstance` copies the vertices when there are any |
 | 0x50, 0x54 | offset | Two blocks with 4 bytes per joint each (30 models), probably sizes for collision |
 | 0x58 | u32 | Size of the model |
 | 0x60 | s16 | Unknown |
@@ -554,7 +554,7 @@ models have animations.
 
 ### `ANIM.bin` and `ANIM.tab`
 
-2,295 animations, not compressed. Loaded by `animLoadActual`, decoded by `animDecodeFrame`.
+2,295 animations, not compressed. Loaded by `modLoadAnimActual`, decoded by `animDecodeFrame`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -591,7 +591,7 @@ bits of all channels, rounded up, give the size of a frame.
 
 Which track of an animation moves which joint. The table has one u32 offset per model. An
 entry has one row per animation of the model: one byte per joint, the number of the track,
-padded to 8 bytes. Loaded by `modelLoadAnimTable` and `animLoadActual`. Checked: for all models the
+padded to 8 bytes. Loaded by `modelLoadAnimTable` and `modLoadAnimActual`. Checked: for all models the
 size is animations × padded joints, and all 5,440 rows name tracks that exist.
 
 ## Cutscenes

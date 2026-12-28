@@ -18,8 +18,8 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObjectType, 0x1C
+got_import objFreeObject, 0x20
 got_import sqrtf, 0x24
 got_import objGetPlayer, 0x28
 got_import vec3fDistance, 0x2C
@@ -324,7 +324,7 @@ glabel DFmole_free
 /* 0398 */ sw     $gp, 0x18($sp)
 /* 039C */ sw     $a1, 0x2C($sp)
 /* 03A0 */ or     $a3, $a0, $zero
-/* 03A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03A4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03A8 */ lw     $t6, 0xB8($a3)
 /* 03AC */ sw     $a3, 0x28($sp)
 /* 03B0 */ or     $a0, $a3, $zero
@@ -336,7 +336,7 @@ glabel DFmole_free
 /* 03C8 */ lw     $a0, 0xC8($a3)
 /* 03CC */ beqz   $a0, .L3F0
 /* 03D0 */ nop
-/* 03D4 */ lw     $t9, GOT_objDelete($gp)
+/* 03D4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03D8 */ sw     $a3, 0x28($sp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
@@ -1120,7 +1120,7 @@ glabel DFmole_stateEat
 /* 0EEC */ lw     $t4, 0x3C($sp)
 /* 0EF0 */ addiu  $t1, $zero, 0x1
 /* 0EF4 */ sb     $t1, 0x1($t2)
-/* 0EF8 */ lw     $t9, GOT_objDelete($gp)
+/* 0EF8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0EFC */ or     $a0, $s0, $zero
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop

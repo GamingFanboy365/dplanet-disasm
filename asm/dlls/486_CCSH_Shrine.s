@@ -22,12 +22,12 @@ got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import objGetPlayer, 0x24
 got_import D_8008C950, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import bitTableGet, 0x30
 got_import vec3fDistance, 0x34
 got_import gDLL_animseq, 0x38
 got_import gDLL_modgfx, 0x3C
-got_import objDelete, 0x40
+got_import objFreeObject, 0x40
 got_import gDLL_gameplay, 0x44
 got_import objDrawModel, 0x48
 got_import envFxActionStart, 0x4C
@@ -314,7 +314,7 @@ glabel CCSH_Shrine_control
 /* 03DC */ b      .LC68
 /* 03E0 */ sb     $t6, 0x12($s0)
 .L3E4:
-/* 03E4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 03E4 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 03E8 */ addiu  $a0, $zero, 0x10
 /* 03EC */ lw     $a1, 0x48($sp)
 /* 03F0 */ jalr   $t9
@@ -660,7 +660,7 @@ glabel CCSH_Shrine_control
 /* 0908 */ addiu  $a0, $zero, 0x4
 /* 090C */ lw     $a1, 0x50($sp)
 /* 0910 */ lw     $at, GOT_ro($gp)
-/* 0914 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0914 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0918 */ addiu  $a2, $sp, 0x38
 /* 091C */ lwc1   $f0, %lo(ro_24)($at)
 /* 0920 */ jalr   $t9
@@ -668,7 +668,7 @@ glabel CCSH_Shrine_control
 /* 0928 */ lw     $gp, 0x20($sp)
 /* 092C */ beqz   $v0, .L944
 /* 0930 */ or     $a0, $v0, $zero
-/* 0934 */ lw     $t9, GOT_objDelete($gp)
+/* 0934 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0938 */ jalr   $t9
 /* 093C */ nop
 /* 0940 */ lw     $gp, 0x20($sp)
@@ -741,7 +741,7 @@ glabel CCSH_Shrine_control
 /* 0A48 */ sb     $zero, 0x10($s0)
 .LA4C:
 /* 0A4C */ lw     $at, GOT_ro($gp)
-/* 0A50 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0A50 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0A54 */ addiu  $a0, $zero, 0x4
 /* 0A58 */ lwc1   $f0, %lo(ro_28)($at)
 /* 0A5C */ lw     $a1, 0x50($sp)
@@ -751,7 +751,7 @@ glabel CCSH_Shrine_control
 /* 0A6C */ lw     $gp, 0x20($sp)
 /* 0A70 */ beqz   $v0, .LA88
 /* 0A74 */ or     $a0, $v0, $zero
-/* 0A78 */ lw     $t9, GOT_objDelete($gp)
+/* 0A78 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A7C */ jalr   $t9
 /* 0A80 */ nop
 /* 0A84 */ lw     $gp, 0x20($sp)

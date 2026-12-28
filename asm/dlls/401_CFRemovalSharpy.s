@@ -34,12 +34,12 @@ got_import objDrawModel, 0x4C
 got_import D_80092A74, 0x50
 got_import D_80092A70, 0x54
 got_import gDLL_partpoints, 0x58
-got_import objFindNearestInGroup, 0x5C
+got_import objGetNearestType, 0x5C
 got_import objCalcAnimSpeed, 0x60
 got_import arctan2f, 0x64
 got_import vec3fDistanceXZ, 0x68
-got_import sinCosF_A, 0x6C
-got_import sinCosF_B, 0x70
+got_import mathSinF, 0x6C
+got_import mathCosF, 0x70
 got_import sqrtf, 0x74
 got_import gDLL_curves, 0x78
 got_import curveMoveAdvance, 0x7C
@@ -699,7 +699,7 @@ glabel CFRemovalSharpy_walkToBarrel
 /* 0900 */ sw     $gp, 0x18($sp)
 /* 0904 */ sw     $a1, 0x34($sp)
 /* 0908 */ sw     $a2, 0x38($sp)
-/* 090C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 090C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0910 */ lw     $v1, 0xB8($s0)
 /* 0914 */ sw     $zero, 0x24($sp)
 /* 0918 */ addiu  $a0, $zero, 0x24
@@ -784,7 +784,7 @@ glabel CFRemovalSharpy_throwBarrel
 /* 0A3C */ addiu  $at, $zero, 0x302
 /* 0A40 */ beql   $t7, $at, .LA9C
 /* 0A44 */ lh     $v0, 0xA0($s1)
-/* 0A48 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0A48 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0A4C */ addiu  $a0, $zero, 0x24
 /* 0A50 */ or     $a1, $s1, $zero
 /* 0A54 */ jalr   $t9
@@ -953,7 +953,7 @@ glabel CFRemovalSharpy_throwBarrel
 /* 0CB0 */ swc1   $f0, 0x50($sp)
 /* 0CB4 */ lw     $gp, 0x20($sp)
 /* 0CB8 */ lwc1   $f6, 0xC($s1)
-/* 0CBC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CBC */ lw     $t9, GOT_mathSinF($gp)
 /* 0CC0 */ swc1   $f6, 0x58($sp)
 /* 0CC4 */ lwc1   $f14, 0x14($s1)
 /* 0CC8 */ lh     $a0, 0x138($s0)
@@ -966,7 +966,7 @@ glabel CFRemovalSharpy_throwBarrel
 /* 0CE4 */ lwc1   $f16, 0xC($t5)
 /* 0CE8 */ add.s  $f18, $f10, $f16
 /* 0CEC */ swc1   $f18, 0xC($s1)
-/* 0CF0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0CF0 */ lw     $t9, GOT_mathCosF($gp)
 /* 0CF4 */ lh     $a0, 0x138($s0)
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ nop

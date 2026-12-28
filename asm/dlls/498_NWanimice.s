@@ -15,8 +15,8 @@ dll_export NWanimice_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
-got_import objRemoveFromGroup, 0x14
+got_import objAddObjectType, 0x10
+got_import objFreeObjectType, 0x14
 dll_gp_relocs
     .word NWanimice_setup
     .word NWanimice_free
@@ -52,7 +52,7 @@ glabel NWanimice_setup
 /* 0048 */ ori    $t8, $t7, 0x6000
 /* 004C */ sw     $t6, 0xBC($a0)
 /* 0050 */ sh     $t8, 0xB0($a0)
-/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0054 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -91,7 +91,7 @@ glabel NWanimice_free
 /* 00B4 */ sw     $ra, 0x1C($sp)
 /* 00B8 */ sw     $gp, 0x18($sp)
 /* 00BC */ sw     $a1, 0x24($sp)
-/* 00C0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 00C0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 00C4 */ addiu  $a1, $zero, 0x3E
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop

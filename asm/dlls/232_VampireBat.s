@@ -28,8 +28,8 @@ got_import hitTrackHeightBelow, 0x34
 got_import gDLL_partfx, 0x38
 got_import gDLL_objfsa, 0x3C
 got_import objDrawModel, 0x40
-got_import objRemoveFromGroup, 0x44
-got_import objDelete, 0x48
+got_import objFreeObjectType, 0x44
+got_import objFreeObject, 0x48
 got_import mathRnd, 0x4C
 got_import arctan2Table, 0x50
 got_import objMove, 0x54
@@ -653,7 +653,7 @@ glabel VampireBat_free
 /* 08A8 */ sw     $gp, 0x18($sp)
 /* 08AC */ sw     $a1, 0x2C($sp)
 /* 08B0 */ or     $a3, $a0, $zero
-/* 08B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 08B4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 08B8 */ lw     $t6, 0xB8($a3)
 /* 08BC */ sw     $a3, 0x28($sp)
 /* 08C0 */ or     $a0, $a3, $zero
@@ -665,7 +665,7 @@ glabel VampireBat_free
 /* 08D8 */ lw     $a0, 0xC8($a3)
 /* 08DC */ beqz   $a0, .L900
 /* 08E0 */ nop
-/* 08E4 */ lw     $t9, GOT_objDelete($gp)
+/* 08E4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08E8 */ sw     $a3, 0x28($sp)
 /* 08EC */ jalr   $t9
 /* 08F0 */ nop
@@ -1157,7 +1157,7 @@ glabel VampireBat_stateFall
 /* 0FD4 */ sw     $s0, 0x10($sp)
 /* 0FD8 */ lw     $gp, 0x20($sp)
 /* 0FDC */ or     $a0, $s0, $zero
-/* 0FE0 */ lw     $t9, GOT_objDelete($gp)
+/* 0FE0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0FE4 */ jalr   $t9
 /* 0FE8 */ nop
 /* 0FEC */ lw     $gp, 0x20($sp)

@@ -17,12 +17,12 @@ dll_export DR_CloudPerch_land  # 8
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import objAddObjectType, 0x10
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import bitTableGet, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 got_import bitTableSet, 0x28
 got_import gDLL_animseq, 0x2C
 dll_gp_relocs
@@ -57,7 +57,7 @@ glabel DR_CloudPerch_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x15
 /* 004C */ jalr   $t9
@@ -65,7 +65,7 @@ glabel DR_CloudPerch_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ or     $a0, $s0, $zero
 /* 005C */ addiu  $a1, $zero, 0x3B
-/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0060 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $t6, 0x2C($sp)
@@ -74,7 +74,7 @@ glabel DR_CloudPerch_setup
 /* 0078 */ lb     $t7, 0x18($t6)
 /* 007C */ sll    $t8, $t7, 8
 /* 0080 */ sh     $t8, 0x0($s0)
-/* 0084 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0084 */ lw     $t9, GOT_mathSinF($gp)
 /* 0088 */ lh     $a0, 0x0($s0)
 /* 008C */ sw     $v0, 0x24($sp)
 /* 0090 */ jalr   $t9
@@ -84,7 +84,7 @@ glabel DR_CloudPerch_setup
 /* 00A0 */ mtc1   $zero, $f4
 /* 00A4 */ swc1   $f0, 0x0($v0)
 /* 00A8 */ swc1   $f4, 0x4($v0)
-/* 00AC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 00AC */ lw     $t9, GOT_mathCosF($gp)
 /* 00B0 */ lh     $a0, 0x0($s0)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
@@ -163,7 +163,7 @@ glabel DR_CloudPerch_free
 /* 01A8 */ sw     $gp, 0x18($sp)
 /* 01AC */ sw     $a0, 0x20($sp)
 /* 01B0 */ sw     $a1, 0x24($sp)
-/* 01B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01B4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01B8 */ lw     $a0, 0x20($sp)
 /* 01BC */ addiu  $a1, $zero, 0x15
 /* 01C0 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel DR_CloudPerch_free
 /* 01C8 */ lw     $gp, 0x18($sp)
 /* 01CC */ lw     $a0, 0x20($sp)
 /* 01D0 */ addiu  $a1, $zero, 0x3B
-/* 01D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01D4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)

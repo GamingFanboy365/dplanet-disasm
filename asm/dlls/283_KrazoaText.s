@@ -27,7 +27,7 @@ got_import gDLL_amsfx, 0x2C
 got_import objDrawModel, 0x30
 got_import texDrawRects, 0x34
 got_import texLoad, 0x38
-got_import texFree, 0x3C
+got_import texFreeTexture, 0x3C
 dll_gp_relocs
     .word KrazoaText_setup
     .word KrazoaText_control
@@ -513,7 +513,7 @@ glabel KrazoaText_freeLetters
 /* 0664 */ lw     $a0, 0x44($s0)
 /* 0668 */ beql   $a0, $zero, .L684
 /* 066C */ addiu  $s1, $s1, 0x1
-/* 0670 */ lw     $t9, GOT_texFree($gp)
+/* 0670 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $gp, 0x20($sp)

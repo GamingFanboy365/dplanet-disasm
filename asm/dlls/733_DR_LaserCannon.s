@@ -19,7 +19,7 @@ got_import objHitsOn, 0x10
 got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
 got_import objHitsOff, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import objSetAnim, 0x24
 got_import vec3fDistanceXZ, 0x28
 got_import D_8008C950, 0x2C
@@ -37,13 +37,13 @@ got_import dllLoad, 0x58
 got_import dllFree, 0x5C
 got_import objDrawModel, 0x60
 got_import objGetAttachPoint, 0x64
-got_import objRemoveFromGroup, 0x68
+got_import objFreeObjectType, 0x68
 got_import objGetPlayer, 0x6C
 got_import objFindJoint, 0x70
 got_import sqrtf, 0x74
 got_import arctan2f, 0x78
 got_import objNewPlacement, 0x7C
-got_import objCreate, 0x80
+got_import objSetupObject, 0x80
 got_import objFindTexture, 0x84
 dll_gp_relocs
     .word DR_LaserCannon_setup
@@ -116,7 +116,7 @@ glabel DR_LaserCannon_setup
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x28($sp)
 .LC0:
-/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00C0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C4 */ or     $a0, $s2, $zero
 /* 00C8 */ addiu  $a1, $zero, 0x4
 /* 00CC */ jalr   $t9
@@ -684,7 +684,7 @@ glabel DR_LaserCannon_free
 /* 090C */ sw     $gp, 0x20($sp)
 /* 0910 */ sw     $s2, 0x1C($sp)
 /* 0914 */ sw     $s1, 0x18($sp)
-/* 0918 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0918 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 091C */ lw     $s2, 0xB8($a0)
 /* 0920 */ addiu  $a1, $zero, 0x4
 /* 0924 */ jalr   $t9
@@ -1117,7 +1117,7 @@ glabel DR_LaserCannon_createBullet
 /* 0F24 */ swc1   $f10, 0xC($v0)
 /* 0F28 */ lwc1   $f16, 0x14($v1)
 /* 0F2C */ swc1   $f16, 0x10($v0)
-/* 0F30 */ lw     $t9, GOT_objCreate($gp)
+/* 0F30 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0F34 */ sw     $zero, 0x10($sp)
 /* 0F38 */ jalr   $t9
 /* 0F3C */ nop

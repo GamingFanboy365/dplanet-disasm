@@ -19,7 +19,7 @@ dll_export MMP_mseedrecept_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_amsfx, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_newday, 0x1C
@@ -30,11 +30,11 @@ got_import objGetSidekick, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
-got_import sinCosF_A, 0x3C
+got_import mathSinF, 0x3C
 got_import vec3fDistanceSquaredXZ, 0x40
 got_import objSetNextTint, 0x44
 got_import objDrawModel, 0x48
-got_import objRemoveFromGroup, 0x4C
+got_import objFreeObjectType, 0x4C
 got_import gDLL_walkgroups, 0x50
 dll_gp_relocs
     .word MMP_mseedrecept_setup
@@ -78,7 +78,7 @@ glabel MMP_mseedrecept_setup
 /* 0054 */ sll    $t9, $t8, 8
 /* 0058 */ sh     $t9, 0x0($a0)
 /* 005C */ sb     $zero, 0x0($v0)
-/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0060 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0064 */ sw     $v0, 0x24($sp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -415,7 +415,7 @@ glabel MMP_mseedrecept_control
 /* 0548 */ lwc1   $f10, 0x10($s2)
 /* 054C */ lw     $gp, 0x38($sp)
 /* 0550 */ cvt.s.w $f8, $f6
-/* 0554 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0554 */ lw     $t9, GOT_mathSinF($gp)
 /* 0558 */ add.s  $f16, $f8, $f10
 /* 055C */ swc1   $f16, 0x68($sp)
 /* 0560 */ jalr   $t9
@@ -732,7 +732,7 @@ glabel MMP_mseedrecept_print
 /* 09FC */ lh     $t0, 0xC($v0)
 /* 0A00 */ addiu  $t1, $t0, 0x1000
 /* 0A04 */ sh     $t1, 0xC($v0)
-/* 0A08 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A08 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A0C */ lh     $a0, 0xC($v0)
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
@@ -846,7 +846,7 @@ glabel MMP_mseedrecept_free
 /* 0B98 */ sw     $ra, 0x1C($sp)
 /* 0B9C */ sw     $gp, 0x18($sp)
 /* 0BA0 */ sw     $a1, 0x24($sp)
-/* 0BA4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0BA4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0BA8 */ addiu  $a1, $zero, 0x30
 /* 0BAC */ jalr   $t9
 /* 0BB0 */ nop

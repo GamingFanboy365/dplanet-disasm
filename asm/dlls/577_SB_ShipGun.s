@@ -29,11 +29,11 @@ got_import sqrtf, 0x38
 got_import objGetWorldPosition, 0x3C
 got_import vec3fRotate, 0x40
 got_import objNewPlacement, 0x44
-got_import objCreate, 0x48
+got_import objSetupObject, 0x48
 got_import camEnableShakeOffset, 0x4C
 got_import camSetShake, 0x50
 got_import bitTableSet, 0x54
-got_import objDelete, 0x58
+got_import objFreeObject, 0x58
 got_import objSetNextTint, 0x5C
 got_import objDrawModel, 0x60
 got_import gDLL_expgfx, 0x64
@@ -565,7 +565,7 @@ glabel SB_ShipGun_control
 /* 0768 */ sb     $t6, 0x6($v0)
 /* 076C */ sb     $t7, 0x7($v0)
 /* 0770 */ swc1   $f10, 0x10($v0)
-/* 0774 */ lw     $t9, GOT_objCreate($gp)
+/* 0774 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0778 */ sw     $zero, 0x10($sp)
 /* 077C */ jalr   $t9
 /* 0780 */ nop
@@ -724,7 +724,7 @@ glabel SB_ShipGun_control
 /* 09D8 */ sb     $v1, 0x6($v0)
 /* 09DC */ sb     $v1, 0x7($v0)
 /* 09E0 */ swc1   $f8, 0x10($v0)
-/* 09E4 */ lw     $t9, GOT_objCreate($gp)
+/* 09E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 09E8 */ sw     $zero, 0x10($sp)
 /* 09EC */ addiu  $a3, $zero, -0x1
 /* 09F0 */ jalr   $t9
@@ -805,7 +805,7 @@ glabel SB_ShipGun_control
 /* 0B0C */ b      .LB28
 /* 0B10 */ sb     $zero, 0xC($s1)
 .LB14:
-/* 0B14 */ lw     $t9, GOT_objDelete($gp)
+/* 0B14 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B18 */ or     $a0, $s2, $zero
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop

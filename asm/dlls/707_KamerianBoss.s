@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objNewPlacement, 0x10
-got_import objCreate, 0x14
+got_import objSetupObject, 0x14
 got_import cosTable, 0x18
 got_import sinTable, 0x1C
 got_import objSetAnim, 0x20
@@ -31,7 +31,7 @@ got_import D_8008C950, 0x40
 got_import mathRnd, 0x44
 got_import objFindTexture, 0x48
 got_import objGetPlayer, 0x4C
-got_import objDelete, 0x50
+got_import objFreeObject, 0x50
 got_import D_8008C958, 0x54
 got_import objAdvanceAnim, 0x58
 got_import objFindJoint, 0x5C
@@ -42,7 +42,7 @@ got_import D_8008CA24, 0x6C
 got_import objDrawModel, 0x70
 got_import texDrawRectsScaled, 0x74
 got_import objGetAttachPoint, 0x78
-got_import objRemoveFromGroup, 0x7C
+got_import objFreeObjectType, 0x7C
 dll_gp_relocs
     .word KamerianBoss_enableHitSphere
     .word KamerianBoss_disableHitSphere
@@ -171,7 +171,7 @@ glabel KamerianBoss_createEmitter
 /* 016C */ sh     $t8, 0x1C($v0)
 /* 0170 */ sb     $zero, 0x29($v0)
 /* 0174 */ sh     $t7, 0x1A($v0)
-/* 0178 */ lw     $t9, GOT_objCreate($gp)
+/* 0178 */ lw     $t9, GOT_objSetupObject($gp)
 /* 017C */ sw     $zero, 0x10($sp)
 /* 0180 */ addiu  $a1, $zero, 0x5
 /* 0184 */ jalr   $t9
@@ -220,7 +220,7 @@ glabel KamerianBoss_shoot
 /* 0220 */ sb     $t0, 0x6($v0)
 /* 0224 */ sb     $t0, 0x7($v0)
 /* 0228 */ swc1   $f8, 0x10($v0)
-/* 022C */ lw     $t9, GOT_objCreate($gp)
+/* 022C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0230 */ sw     $zero, 0x10($sp)
 /* 0234 */ addiu  $a1, $zero, 0x5
 /* 0238 */ addiu  $a2, $zero, -0x1
@@ -1251,7 +1251,7 @@ glabel KamerianBoss_control
 .L1130:
 /* 1130 */ sh     $zero, 0x36($s4)
 .L1134:
-/* 1134 */ lw     $t9, GOT_objDelete($gp)
+/* 1134 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1138 */ lw     $a0, 0x10($s0)
 /* 113C */ jalr   $t9
 /* 1140 */ nop
@@ -1318,7 +1318,7 @@ glabel KamerianBoss_control
 .L1220:
 /* 1220 */ sh     $zero, 0x38($s4)
 .L1224:
-/* 1224 */ lw     $t9, GOT_objDelete($gp)
+/* 1224 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1228 */ lw     $a0, 0x10($s0)
 /* 122C */ jalr   $t9
 /* 1230 */ nop
@@ -1716,7 +1716,7 @@ glabel KamerianBoss_control
 /* 17F0 */ sh     $t6, 0x2C($s4)
 /* 17F4 */ sb     $t0, 0x1($s4)
 /* 17F8 */ swc1   $f16, 0x28($s4)
-/* 17FC */ lw     $t9, GOT_objDelete($gp)
+/* 17FC */ lw     $t9, GOT_objFreeObject($gp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
 /* 1808 */ lw     $t1, 0x0($s6)
@@ -1817,7 +1817,7 @@ glabel KamerianBoss_control
 /* 1974 */ sh     $t1, 0x2E($s4)
 /* 1978 */ sb     $t3, 0x1($s4)
 /* 197C */ swc1   $f4, 0x28($s4)
-/* 1980 */ lw     $t9, GOT_objDelete($gp)
+/* 1980 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1984 */ jalr   $t9
 /* 1988 */ nop
 /* 198C */ lw     $t5, 0x0($s6)
@@ -2296,7 +2296,7 @@ glabel KamerianBoss_free
 /* 207C */ sw     $gp, 0x18($sp)
 /* 2080 */ sw     $a0, 0x20($sp)
 /* 2084 */ sw     $a1, 0x24($sp)
-/* 2088 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 2088 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 208C */ lw     $a0, 0x20($sp)
 /* 2090 */ addiu  $a1, $zero, 0x4
 /* 2094 */ jalr   $t9
@@ -2306,7 +2306,7 @@ glabel KamerianBoss_free
 /* 20A4 */ lw     $a0, 0xC8($t6)
 /* 20A8 */ beql   $a0, $zero, .L20CC
 /* 20AC */ lw     $ra, 0x1C($sp)
-/* 20B0 */ lw     $t9, GOT_objDelete($gp)
+/* 20B0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 20B4 */ jalr   $t9
 /* 20B8 */ nop
 /* 20BC */ lw     $t7, 0x20($sp)

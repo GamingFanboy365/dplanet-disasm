@@ -34,7 +34,7 @@ got_import mathRnd, 0x14
 got_import bzero, 0x18
 got_import gDLL_objcollide, 0x1C
 got_import objSetAnim, 0x20
-got_import objAddToGroup, 0x24
+got_import objAddObjectType, 0x24
 got_import texLoad, 0x28
 got_import bitTableGet, 0x2C
 got_import objGetPlayer, 0x30
@@ -60,8 +60,8 @@ got_import D_8008C960, 0x7C
 got_import gDLL_expgfx, 0x80
 got_import objDrawModel, 0x84
 got_import objGetAttachPoint, 0x88
-got_import objRemoveFromGroup, 0x8C
-got_import texFree, 0x90
+got_import objFreeObjectType, 0x8C
+got_import texFreeTexture, 0x90
 got_import joyGetPressed, 0x94
 got_import trackFindRecord, 0x98
 got_import dlSetPrimColour, 0x9C
@@ -299,7 +299,7 @@ glabel CRSnow_setup
 /* 02C8 */ swc1   $f6, 0x10($s0)
 /* 02CC */ lwc1   $f8, 0x14($s1)
 /* 02D0 */ swc1   $f8, 0x14($s0)
-/* 02D4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 02D4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
@@ -1746,7 +1746,7 @@ glabel CRSnow_free
 /* 183C */ lw     $gp, 0x18($sp)
 /* 1840 */ sw     $zero, 0x2F8($s0)
 .L1844:
-/* 1844 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1844 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1848 */ lw     $a0, 0x20($sp)
 /* 184C */ addiu  $a1, $zero, 0xB
 /* 1850 */ jalr   $t9
@@ -1764,17 +1764,17 @@ glabel CRSnow_free
 /* 1880 */ nop
 /* 1884 */ lw     $gp, 0x18($sp)
 .L1888:
-/* 1888 */ lw     $t9, GOT_texFree($gp)
+/* 1888 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 188C */ lw     $a0, GOT_bss($gp)
 /* 1890 */ jalr   $t9
 /* 1894 */ lw     $a0, %lo(bss_0)($a0)
 /* 1898 */ lw     $gp, 0x18($sp)
-/* 189C */ lw     $t9, GOT_texFree($gp)
+/* 189C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 18A0 */ lw     $a0, GOT_bss($gp)
 /* 18A4 */ jalr   $t9
 /* 18A8 */ lw     $a0, %lo(bss_4)($a0)
 /* 18AC */ lw     $gp, 0x18($sp)
-/* 18B0 */ lw     $t9, GOT_texFree($gp)
+/* 18B0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 18B4 */ lw     $a0, GOT_bss($gp)
 /* 18B8 */ jalr   $t9
 /* 18BC */ lw     $a0, %lo(bss_8)($a0)

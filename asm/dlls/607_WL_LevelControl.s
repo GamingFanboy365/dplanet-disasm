@@ -15,20 +15,20 @@ dll_export WL_LevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_gameplay, 0x14
 got_import envFxActionStart, 0x18
 got_import bitTableSet, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 got_import bitTableGet, 0x28
 got_import objGetGroup, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import objGetPlayer, 0x34
 got_import envLightFxStart, 0x38
 got_import hitLinesEnable, 0x3C
-got_import objFindNearestInGroup, 0x40
-got_import objDelete, 0x44
+got_import objGetNearestType, 0x40
+got_import objFreeObject, 0x44
 got_import mapWarp, 0x48
 got_import D_8008C950, 0x4C
 got_import mathRnd, 0x50
@@ -73,7 +73,7 @@ glabel WL_LevelControl_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0xA
 /* 004C */ jalr   $t9
@@ -345,7 +345,7 @@ glabel WL_LevelControl_free
 /* 0408 */ sw     $gp, 0x18($sp)
 /* 040C */ sw     $a0, 0x20($sp)
 /* 0410 */ sw     $a1, 0x24($sp)
-/* 0414 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0414 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0418 */ lw     $a0, 0x20($sp)
 /* 041C */ addiu  $a1, $zero, 0xA
 /* 0420 */ jalr   $t9
@@ -1349,14 +1349,14 @@ glabel WL_LevelControl_controlAct5
 /* 12A8 */ lw     $gp, 0x18($sp)
 /* 12AC */ addiu  $a0, $zero, 0x4
 /* 12B0 */ lw     $a1, 0x48($sp)
-/* 12B4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 12B4 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 12B8 */ addiu  $a2, $sp, 0x40
 /* 12BC */ jalr   $t9
 /* 12C0 */ nop
 /* 12C4 */ lw     $gp, 0x18($sp)
 /* 12C8 */ beqz   $v0, .L12E0
 /* 12CC */ or     $a0, $v0, $zero
-/* 12D0 */ lw     $t9, GOT_objDelete($gp)
+/* 12D0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 12D4 */ jalr   $t9
 /* 12D8 */ nop
 /* 12DC */ lw     $gp, 0x18($sp)
@@ -1393,7 +1393,7 @@ glabel WL_LevelControl_controlAct5
 /* 134C */ bnel   $v1, $at, .L1378
 /* 1350 */ lw     $t1, 0x34($sp)
 .L1354:
-/* 1354 */ lw     $t9, GOT_objDelete($gp)
+/* 1354 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1358 */ sh     $a1, 0x32($sp)
 /* 135C */ sw     $a2, 0x38($sp)
 /* 1360 */ jalr   $t9

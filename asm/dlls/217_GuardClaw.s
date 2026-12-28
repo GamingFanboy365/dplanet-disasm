@@ -28,8 +28,8 @@ got_import gDLL_hud, 0x24
 got_import bitTableSet, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_partpoints, 0x30
-got_import objRemoveFromGroup, 0x34
-got_import objDelete, 0x38
+got_import objFreeObjectType, 0x34
+got_import objFreeObject, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objcollide, 0x40
 got_import objGetSidekick, 0x44
@@ -40,8 +40,8 @@ got_import gDLL_amseq2, 0x54
 got_import objLookUpdate, 0x58
 got_import objBlinkEyes, 0x5C
 got_import gDLL_amsfx, 0x60
-got_import sinCosF_A, 0x64
-got_import sinCosF_B, 0x68
+got_import mathSinF, 0x64
+got_import mathCosF, 0x68
 got_import objSetAnim, 0x6C
 got_import hitAddExtraObject, 0x70
 got_import mathRnd, 0x74
@@ -580,7 +580,7 @@ glabel GuardClaw_free
 /* 071C */ sw     $gp, 0x18($sp)
 /* 0720 */ sw     $a1, 0x2C($sp)
 /* 0724 */ or     $a3, $a0, $zero
-/* 0728 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0728 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 072C */ lw     $t6, 0xB8($a3)
 /* 0730 */ sw     $a3, 0x28($sp)
 /* 0734 */ or     $a0, $a3, $zero
@@ -592,7 +592,7 @@ glabel GuardClaw_free
 /* 074C */ lw     $a0, 0xC8($a3)
 /* 0750 */ beqz   $a0, .L774
 /* 0754 */ nop
-/* 0758 */ lw     $t9, GOT_objDelete($gp)
+/* 0758 */ lw     $t9, GOT_objFreeObject($gp)
 /* 075C */ sw     $a3, 0x28($sp)
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
@@ -1418,7 +1418,7 @@ glabel GuardClaw_updateGuard
 .L1304:
 /* 1304 */ beqz   $t3, .L1380
 /* 1308 */ nop
-/* 130C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 130C */ lw     $t9, GOT_mathSinF($gp)
 /* 1310 */ lh     $a0, 0x0($s0)
 /* 1314 */ jalr   $t9
 /* 1318 */ nop
@@ -1427,7 +1427,7 @@ glabel GuardClaw_updateGuard
 /* 1324 */ lw     $gp, 0x38($sp)
 /* 1328 */ lb     $t6, 0xC($t5)
 /* 132C */ lwc1   $f4, 0x8($t4)
-/* 1330 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1330 */ lw     $t9, GOT_mathCosF($gp)
 /* 1334 */ mtc1   $t6, $f6
 /* 1338 */ nop
 /* 133C */ cvt.s.w $f8, $f6
@@ -1448,7 +1448,7 @@ glabel GuardClaw_updateGuard
 /* 1378 */ b      .L13E8
 /* 137C */ sub.s  $f2, $f18, $f4
 .L1380:
-/* 1380 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1380 */ lw     $t9, GOT_mathSinF($gp)
 /* 1384 */ lh     $a0, 0x0($s0)
 /* 1388 */ jalr   $t9
 /* 138C */ nop
@@ -1456,7 +1456,7 @@ glabel GuardClaw_updateGuard
 /* 1394 */ lwc1   $f10, 0xC($s0)
 /* 1398 */ lw     $gp, 0x38($sp)
 /* 139C */ lb     $t1, 0xC($t0)
-/* 13A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 13A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 13A4 */ mtc1   $t1, $f16
 /* 13A8 */ nop
 /* 13AC */ cvt.s.w $f6, $f16
@@ -1643,7 +1643,7 @@ glabel GuardClaw_updateIdle
 /* 1660 */ lw     $gp, 0x38($sp)
 /* 1664 */ lh     $a0, 0x0($s0)
 .L1668:
-/* 1668 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1668 */ lw     $t9, GOT_mathSinF($gp)
 /* 166C */ addiu  $a0, $a0, 0x4000
 /* 1670 */ sll    $t0, $a0, 16
 /* 1674 */ jalr   $t9
@@ -1651,7 +1651,7 @@ glabel GuardClaw_updateIdle
 /* 167C */ lw     $gp, 0x38($sp)
 /* 1680 */ lh     $a0, 0x0($s0)
 /* 1684 */ swc1   $f0, 0x50($sp)
-/* 1688 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1688 */ lw     $t9, GOT_mathCosF($gp)
 /* 168C */ addiu  $a0, $a0, 0x4000
 /* 1690 */ sll    $t2, $a0, 16
 /* 1694 */ jalr   $t9
@@ -2451,7 +2451,7 @@ glabel GuardClaw_moveStateStepAside
 /* 2230 */ andi   $t1, $t0, 0x1
 /* 2234 */ beqz   $t1, .L22B0
 /* 2238 */ nop
-/* 223C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 223C */ lw     $t9, GOT_mathSinF($gp)
 /* 2240 */ lh     $a0, 0x0($s0)
 /* 2244 */ jalr   $t9
 /* 2248 */ nop
@@ -2460,7 +2460,7 @@ glabel GuardClaw_moveStateStepAside
 /* 2254 */ lw     $gp, 0x28($sp)
 /* 2258 */ lb     $t4, 0xC($t3)
 /* 225C */ lwc1   $f4, 0x8($t2)
-/* 2260 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2260 */ lw     $t9, GOT_mathCosF($gp)
 /* 2264 */ mtc1   $t4, $f6
 /* 2268 */ nop
 /* 226C */ cvt.s.w $f8, $f6
@@ -2481,7 +2481,7 @@ glabel GuardClaw_moveStateStepAside
 /* 22A8 */ b      .L2314
 /* 22AC */ sub.s  $f2, $f18, $f4
 .L22B0:
-/* 22B0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 22B0 */ lw     $t9, GOT_mathSinF($gp)
 /* 22B4 */ lh     $a0, 0x0($s0)
 /* 22B8 */ jalr   $t9
 /* 22BC */ nop
@@ -2490,7 +2490,7 @@ glabel GuardClaw_moveStateStepAside
 /* 22C8 */ lw     $gp, 0x28($sp)
 /* 22CC */ lb     $t9, 0xC($t8)
 /* 22D0 */ mtc1   $t9, $f16
-/* 22D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 22D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 22D8 */ cvt.s.w $f6, $f16
 /* 22DC */ mul.s  $f8, $f0, $f6
 /* 22E0 */ sub.s  $f18, $f10, $f8

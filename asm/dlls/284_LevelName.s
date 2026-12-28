@@ -22,7 +22,7 @@ got_import objGetPlayer, 0x1C
 got_import vec3fDistance, 0x20
 got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
-got_import sinCosF_A, 0x2C
+got_import mathSinF, 0x2C
 got_import fontSetWindowCoords, 0x30
 got_import fontSetWindowFont, 0x34
 got_import fontClearWindow, 0x38
@@ -218,7 +218,7 @@ glabel LevelName_control
 /* 0274 */ sb     $t9, 0x14($v1)
 /* 0278 */ lh     $v0, 0x10($v1)
 .L27C:
-/* 027C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 027C */ lw     $t9, GOT_mathSinF($gp)
 /* 0280 */ sll    $a0, $v0, 2
 /* 0284 */ addu   $a0, $a0, $v0
 /* 0288 */ sll    $t1, $a0, 24

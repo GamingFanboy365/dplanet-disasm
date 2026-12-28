@@ -26,6 +26,12 @@ Not everything is used. The functions that split the screen for up to four playe
 
 The list with all numbers is in [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/unused_content.md#diddy-kong-racing unused content].
 
+== Could the racing game be rebuilt from this one? ==
+
+No, only its foundations are here. Of the 1,627 functions of ''Diddy Kong Racing'' itself about 143 can be recognised, 6 % of the code: start-up, memory, unpacking, fonts, matrices, camera and sound. The code for driving, items, bosses, computer racers, race display and menus is not here, and neither is any course. Together with the files on a later [[Star Fox Adventures Connection|''Star Fox Adventures'' disc]], 16 % of its 3D textures and 29 % of its 2D textures can be found.
+
+The [https://github.com/GamingFanboy365/dkr64-disasm/blob/main/docs/dinosaur_planet.md disassembly of ''Diddy Kong Racing''] has the full table, and a tool that puts the older pictures from both games into one's own ROM of the racing game.
+
 == In the game ==
 
 * A [[Ice Mountain|race]] is part of the story in two places, and more were begun. See [[CloudRunner Fortress]] and [[Golden Plains]].

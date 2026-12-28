@@ -140,7 +140,7 @@ glabel modelLoadActual
     /* 189F0 80017DF0 00000000 */   nop
     /* 189F4 80017DF4 8C500004 */  lw         $s0, 0x4($v0)
     /* 189F8 80017DF8 00003025 */  or         $a2, $zero, $zero
-    /* 189FC 80017DFC 0C0060C5 */  jal        modelCreateInstance
+    /* 189FC 80017DFC 0C0060C5 */  jal        createModelInstance
     /* 18A00 80017E00 02002025 */   or        $a0, $s0, $zero
     /* 18A04 80017E04 1040000E */  beqz       $v0, .L80017E40
     /* 18A08 80017E08 00402025 */   or        $a0, $v0, $zero
@@ -281,7 +281,7 @@ glabel modelLoadActual
     /* 18BFC 80017FFC 8FA40024 */  lw         $a0, 0x24($sp)
     /* 18C00 80018000 02002825 */  or         $a1, $s0, $zero
     /* 18C04 80018004 8FA60028 */  lw         $a2, 0x28($sp)
-    /* 18C08 80018008 0C00E92D */  jal        rzipUnpack
+    /* 18C08 80018008 0C00E92D */  jal        rzipUncompress
     /* 18C0C 8001800C 24840008 */   addiu     $a0, $a0, 0x8
     /* 18C10 80018010 8E0C0000 */  lw         $t4, 0x0($s0)
     /* 18C14 80018014 8E0D0004 */  lw         $t5, 0x4($s0)
@@ -435,7 +435,7 @@ glabel modelLoadActual
     /* 18E28 80018228 14400022 */  bnez       $v0, .L800182B4
     /* 18E2C 8001822C 02002025 */   or        $a0, $s0, $zero
     /* 18E30 80018230 8FA5005C */  lw         $a1, 0x5C($sp)
-    /* 18E34 80018234 0C0060C5 */  jal        modelCreateInstance
+    /* 18E34 80018234 0C0060C5 */  jal        createModelInstance
     /* 18E38 80018238 24060001 */   addiu     $a2, $zero, 0x1
     /* 18E3C 8001823C 1040001D */  beqz       $v0, .L800182B4
     /* 18E40 80018240 00402025 */   or        $a0, $v0, $zero
@@ -500,7 +500,7 @@ glabel modelLoadActual
 endlabel modelLoadActual
 
 /* Allocates what one object needs of a model: matrices, vertex copies, animation states. */
-glabel modelCreateInstance
+glabel createModelInstance
     /* 18F14 80018314 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 18F18 80018318 AFB20020 */  sw         $s2, 0x20($sp)
     /* 18F1C 8001831C 00809025 */  or         $s2, $a0, $zero
@@ -755,7 +755,7 @@ glabel modelCreateInstance
     /* 192C0 800186C0 8FB20020 */  lw         $s2, 0x20($sp)
     /* 192C4 800186C4 03E00008 */  jr         $ra
     /* 192C8 800186C8 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel modelCreateInstance
+endlabel createModelInstance
 
 /* Turns the texture numbers in a model's display list into addresses. */
 glabel modelLinkTextures
@@ -840,7 +840,7 @@ glabel modelLinkTextures
     /* 193E0 800187E0 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel modelLinkTextures
 
-/* Works out the bytes modelCreateInstance needs. */
+/* Works out the bytes createModelInstance needs. */
 glabel modelGetInstanceSize
     /* 193E4 800187E4 848E0066 */  lh         $t6, 0x66($a0)
     /* 193E8 800187E8 24190080 */  addiu      $t9, $zero, 0x80
@@ -1003,7 +1003,7 @@ glabel modelUseFadedCommands
 endlabel modelUseFadedCommands
 
 /* Frees an instance and drops a reference to the model. */
-glabel modelFreeInstance
+glabel ModFreeModel
     /* 19600 80018A00 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 19604 80018A04 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 19608 80018A08 00803025 */  or         $a2, $a0, $zero
@@ -1079,7 +1079,7 @@ glabel modelFreeInstance
     /* 19708 80018B08 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1970C 80018B0C 03E00008 */  jr         $ra
     /* 19710 80018B10 00000000 */   nop
-endlabel modelFreeInstance
+endlabel ModFreeModel
 
 /* Frees the textures and animations of a model and the model itself. */
 glabel modelFree
@@ -1100,7 +1100,7 @@ glabel modelFree
     /* 19748 80018B48 8DE40000 */  lw         $a0, 0x0($t7)
     /* 1974C 80018B4C 50800005 */  beql       $a0, $zero, .L80018B64
     /* 19750 80018B50 26100001 */   addiu     $s0, $s0, 0x1
-    /* 19754 80018B54 0C00F690 */  jal        texFree
+    /* 19754 80018B54 0C00F690 */  jal        texFreeTexture
     /* 19758 80018B58 00000000 */   nop
     /* 1975C 80018B5C 92420073 */  lbu        $v0, 0x73($s2)
     /* 19760 80018B60 26100001 */  addiu      $s0, $s0, 0x1
@@ -1351,7 +1351,7 @@ glabel modelLoadAnimTable
     /* 19AC0 80018EC0 00003025 */  or         $a2, $zero, $zero
     /* 19AC4 80018EC4 1104001D */  beq        $t0, $a0, .L80018F3C
     /* 19AC8 80018EC8 02403825 */   or        $a3, $s2, $zero
-    /* 19ACC 80018ECC 0C006459 */  jal        animLoadActual
+    /* 19ACC 80018ECC 0C006459 */  jal        modLoadAnimActual
     /* 19AD0 80018ED0 AFA30028 */   sw        $v1, 0x28($sp)
     /* 19AD4 80018ED4 8FA30028 */  lw         $v1, 0x28($sp)
     /* 19AD8 80018ED8 8E590010 */  lw         $t9, 0x10($s2)
@@ -1433,25 +1433,25 @@ glabel modelInitAnimState
     /* 19BE0 80018FE0 960F0044 */   lhu       $t7, 0x44($s0)
     /* 19BE4 80018FE4 8E390030 */  lw         $t9, 0x30($s1)
     /* 19BE8 80018FE8 8E06001C */  lw         $a2, 0x1C($s0)
-    /* 19BEC 80018FEC 0C006459 */  jal        animLoadActual
+    /* 19BEC 80018FEC 0C006459 */  jal        modLoadAnimActual
     /* 19BF0 80018FF0 87240000 */   lh        $a0, 0x0($t9)
     /* 19BF4 80018FF4 8E280030 */  lw         $t0, 0x30($s1)
     /* 19BF8 80018FF8 00002825 */  or         $a1, $zero, $zero
     /* 19BFC 80018FFC 8E060020 */  lw         $a2, 0x20($s0)
     /* 19C00 80019000 02203825 */  or         $a3, $s1, $zero
-    /* 19C04 80019004 0C006459 */  jal        animLoadActual
+    /* 19C04 80019004 0C006459 */  jal        modLoadAnimActual
     /* 19C08 80019008 85040000 */   lh        $a0, 0x0($t0)
     /* 19C0C 8001900C 8E290030 */  lw         $t1, 0x30($s1)
     /* 19C10 80019010 00002825 */  or         $a1, $zero, $zero
     /* 19C14 80019014 8E060024 */  lw         $a2, 0x24($s0)
     /* 19C18 80019018 02203825 */  or         $a3, $s1, $zero
-    /* 19C1C 8001901C 0C006459 */  jal        animLoadActual
+    /* 19C1C 8001901C 0C006459 */  jal        modLoadAnimActual
     /* 19C20 80019020 85240000 */   lh        $a0, 0x0($t1)
     /* 19C24 80019024 8E2A0030 */  lw         $t2, 0x30($s1)
     /* 19C28 80019028 00002825 */  or         $a1, $zero, $zero
     /* 19C2C 8001902C 8E060028 */  lw         $a2, 0x28($s0)
     /* 19C30 80019030 02203825 */  or         $a3, $s1, $zero
-    /* 19C34 80019034 0C006459 */  jal        animLoadActual
+    /* 19C34 80019034 0C006459 */  jal        modLoadAnimActual
     /* 19C38 80019038 85440000 */   lh        $a0, 0x0($t2)
     /* 19C3C 8001903C 300BFFFF */  andi       $t3, $zero, 0xFFFF
     /* 19C40 80019040 000B6080 */  sll        $t4, $t3, 2
@@ -1539,7 +1539,7 @@ glabel animLoad
 endlabel animLoad
 
 /* Finds an animation in the cache or loads it from ANIM.bin (files 0x33, 0x34) with its AMAP part. */
-glabel animLoadActual
+glabel modLoadAnimActual
     /* 19D64 80019164 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 19D68 80019168 AFB00014 */  sw         $s0, 0x14($sp)
     /* 19D6C 8001916C 00048400 */  sll        $s0, $a0, 16
@@ -1687,7 +1687,7 @@ glabel animLoadActual
     /* 19F7C 8001937C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 19F80 80019380 03E00008 */  jr         $ra
     /* 19F84 80019384 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel animLoadActual
+endlabel modLoadAnimActual
 
 /* Drops a reference to an animation; the last one frees it. */
 glabel animFree

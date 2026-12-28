@@ -15,14 +15,14 @@ dll_export DFpulley_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
 got_import objFindByPlacementId, 0x1C
 got_import vec3fDistance, 0x20
 got_import D_8008C958, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 dll_gp_relocs
     .word DFpulley_setup
     .word DFpulley_control
@@ -60,7 +60,7 @@ glabel DFpulley_setup
 /* 0048 */ lw     $v1, 0xB8($a2)
 /* 004C */ bne    $t6, $at, .L7C
 /* 0050 */ or     $a0, $a2, $zero
-/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0054 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0058 */ addiu  $a1, $zero, 0x1A
 /* 005C */ sw     $v1, 0x24($sp)
 /* 0060 */ sw     $a2, 0x28($sp)
@@ -407,7 +407,7 @@ glabel DFpulley_free
 /* 0534 */ lw     $v0, 0xB8($a0)
 /* 0538 */ bnel   $t6, $at, .L560
 /* 053C */ lw     $a0, 0x0($v0)
-/* 0540 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0540 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0544 */ addiu  $a1, $zero, 0x1A
 /* 0548 */ sw     $v0, 0x24($sp)
 /* 054C */ jalr   $t9

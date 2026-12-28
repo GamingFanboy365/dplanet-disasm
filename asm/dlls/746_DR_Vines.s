@@ -15,7 +15,7 @@ dll_export DR_Vines_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objHitsOn, 0x14
 got_import bitTableGet, 0x18
 got_import objListRemove, 0x1C
@@ -26,7 +26,7 @@ got_import objGetPlayer, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_amsfx, 0x38
-got_import objDelete, 0x3C
+got_import objFreeObject, 0x3C
 got_import objGetHit, 0x40
 got_import bitTableSet, 0x44
 got_import objSetAttack, 0x48
@@ -34,10 +34,10 @@ got_import objDrawModel, 0x4C
 got_import D_8008CA24, 0x50
 got_import gDLL_partfx, 0x54
 got_import mathRnd, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import menuUnset, 0x60
 got_import objNewPlacement, 0x64
-got_import objCreate, 0x68
+got_import objSetupObject, 0x68
 dll_gp_relocs
     .word DR_Vines_setup
     .word DR_Vines_control
@@ -72,7 +72,7 @@ glabel DR_Vines_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ addiu  $a1, $zero, 0x33
@@ -215,7 +215,7 @@ glabel DR_Vines_control
 /* 0258 */ lw     $a0, 0x0($t7)
 /* 025C */ beql   $a0, $zero, .L280
 /* 0260 */ lw     $ra, 0x1C($sp)
-/* 0264 */ lw     $t9, GOT_objDelete($gp)
+/* 0264 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ b      .L27C
@@ -458,7 +458,7 @@ glabel DR_Vines_free
 /* 05E0 */ nop
 /* 05E4 */ lw     $gp, 0x18($sp)
 .L5E8:
-/* 05E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05E8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05EC */ lw     $a0, 0x28($sp)
 /* 05F0 */ addiu  $a1, $zero, 0x33
 /* 05F4 */ jalr   $t9
@@ -524,7 +524,7 @@ glabel DR_Vines_createLight
 /* 06C0 */ lw     $t9, 0x30($s0)
 /* 06C4 */ lb     $a2, 0xAC($s0)
 /* 06C8 */ sw     $t9, 0x10($sp)
-/* 06CC */ lw     $t9, GOT_objCreate($gp)
+/* 06CC */ lw     $t9, GOT_objSetupObject($gp)
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lw     $gp, 0x20($sp)

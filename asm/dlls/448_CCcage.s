@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import gDLL_animseq, 0x18
 got_import D_8008C958, 0x1C
 got_import objGetHit, 0x20
@@ -124,7 +124,7 @@ glabel CCcage_control
 /* 011C */ lw     $t7, 0x14($s2)
 /* 0120 */ bnel   $t7, $zero, .L17C
 /* 0124 */ lw     $t8, 0x18($s2)
-/* 0128 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0128 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 012C */ addiu  $a0, $zero, 0x28
 /* 0130 */ or     $a1, $s1, $zero
 /* 0134 */ jalr   $t9
@@ -148,7 +148,7 @@ glabel CCcage_control
 .L17C:
 /* 017C */ bnel   $t8, $zero, .L1D8
 /* 0180 */ lbu    $v0, 0x1($s2)
-/* 0184 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0184 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0188 */ addiu  $a0, $zero, 0x5
 /* 018C */ or     $a1, $s1, $zero
 /* 0190 */ jalr   $t9

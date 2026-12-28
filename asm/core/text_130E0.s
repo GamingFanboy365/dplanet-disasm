@@ -758,7 +758,7 @@ glabel assetRunAsync
     /* 13B24 80012F24 8FA60038 */  lw         $a2, 0x38($sp)
     /* 13B28 80012F28 8FA7003C */  lw         $a3, 0x3C($sp)
     /* 13B2C 80012F2C AFB90010 */  sw         $t9, 0x10($sp)
-    /* 13B30 80012F30 0C008514 */  jal        objCreateActual
+    /* 13B30 80012F30 0C008514 */  jal        objSetupObjectActual
     /* 13B34 80012F34 AFA80014 */   sw        $t0, 0x14($sp)
     /* 13B38 80012F38 24040005 */  addiu      $a0, $zero, 0x5
     /* 13B3C 80012F3C 00402825 */  or         $a1, $v0, $zero
@@ -875,7 +875,7 @@ glabel assetRunSync
     /* 13CBC 800130BC 8E070020 */  lw         $a3, 0x20($s0)
     /* 13CC0 800130C0 AFB80010 */  sw         $t8, 0x10($sp)
     /* 13CC4 800130C4 8E190028 */  lw         $t9, 0x28($s0)
-    /* 13CC8 800130C8 0C008514 */  jal        objCreateActual
+    /* 13CC8 800130C8 0C008514 */  jal        objSetupObjectActual
     /* 13CCC 800130CC AFB90014 */   sw        $t9, 0x14($sp)
     /* 13CD0 800130D0 8E080008 */  lw         $t0, 0x8($s0)
     /* 13CD4 800130D4 1000001B */  b          .L80013144
@@ -906,7 +906,7 @@ glabel assetRunSync
     /* 13D28 80013128 86040006 */  lh         $a0, 0x6($s0)
     /* 13D2C 8001312C 8605000E */  lh         $a1, 0xE($s0)
     /* 13D30 80013130 8E060020 */  lw         $a2, 0x20($s0)
-    /* 13D34 80013134 0C006459 */  jal        animLoadActual
+    /* 13D34 80013134 0C006459 */  jal        modLoadAnimActual
     /* 13D38 80013138 8E070024 */   lw        $a3, 0x24($s0)
     /* 13D3C 8001313C 8E0C0008 */  lw         $t4, 0x8($s0)
     /* 13D40 80013140 AD820000 */  sw         $v0, 0x0($t4)

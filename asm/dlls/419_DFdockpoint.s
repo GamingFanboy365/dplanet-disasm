@@ -15,12 +15,12 @@ dll_export DFdockpoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetGroup, 0x14
 got_import objNewPlacement, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 dll_gp_relocs
     .word DFdockpoint_setup
     .word DFdockpoint_control
@@ -52,7 +52,7 @@ glabel DFdockpoint_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x17
 /* 0048 */ jalr   $t9
@@ -120,7 +120,7 @@ glabel DFdockpoint_control
 /* 0134 */ swc1   $f8, 0x10($v0)
 /* 0138 */ lb     $t3, 0x18($v1)
 /* 013C */ sb     $t3, 0x18($v0)
-/* 0140 */ lw     $t9, GOT_objCreate($gp)
+/* 0140 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0144 */ lw     $t4, 0x30($s0)
 /* 0148 */ lb     $a2, 0xAC($s0)
 /* 014C */ jalr   $t9
@@ -173,7 +173,7 @@ glabel DFdockpoint_free
 /* 01DC */ sw     $ra, 0x1C($sp)
 /* 01E0 */ sw     $gp, 0x18($sp)
 /* 01E4 */ sw     $a1, 0x24($sp)
-/* 01E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01E8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01EC */ addiu  $a1, $zero, 0x17
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop

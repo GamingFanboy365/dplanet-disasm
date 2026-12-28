@@ -19,14 +19,14 @@ dll_export SC_flamegamefla_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetSidekick, 0x14
 got_import bitTableGet, 0x18
 got_import vec3fDistanceSquaredXZ, 0x1C
 got_import gDLL_hud, 0x20
 got_import bitTableSet, 0x24
-got_import objDelete, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObject, 0x28
+got_import objFreeObjectType, 0x2C
 dll_gp_relocs
     .word SC_flamegamefla_setup
     .word SC_flamegamefla_control
@@ -61,7 +61,7 @@ glabel SC_flamegamefla_setup
 /* 0040 */ addiu  $a1, $zero, 0x30
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a0)
-/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 004C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0050 */ sw     $a3, 0x2C($sp)
 /* 0054 */ sw     $a2, 0x24($sp)
 /* 0058 */ jalr   $t9
@@ -210,7 +210,7 @@ glabel SC_flamegamefla_control
 /* 0270 */ lw     $gp, 0x20($sp)
 /* 0274 */ andi   $t6, $t5, 0xFFF7
 /* 0278 */ sb     $t6, 0x8($s0)
-/* 027C */ lw     $t9, GOT_objDelete($gp)
+/* 027C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0280 */ lw     $a0, 0x30($sp)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
@@ -257,7 +257,7 @@ glabel SC_flamegamefla_free
 /* 0300 */ sw     $ra, 0x1C($sp)
 /* 0304 */ sw     $gp, 0x18($sp)
 /* 0308 */ sw     $a1, 0x24($sp)
-/* 030C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 030C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0310 */ addiu  $a1, $zero, 0x30
 /* 0314 */ jalr   $t9
 /* 0318 */ nop

@@ -17,11 +17,11 @@ dll_header_end
 dll_got
 got_import objGetPlayer, 0x10
 got_import bitTableGet, 0x14
-got_import objDelete, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObject, 0x18
+got_import objFreeObjectType, 0x1C
 got_import bitTableSet, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 dll_gp_relocs
     .word FireFlyLantern_setup
     .word FireFlyLantern_control
@@ -134,7 +134,7 @@ glabel FireFlyLantern_control
 /* 0154 */ blez   $t9, .L184
 /* 0158 */ nop
 .L15C:
-/* 015C */ lw     $t9, GOT_objDelete($gp)
+/* 015C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0160 */ lw     $a0, 0x0($s1)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
@@ -145,7 +145,7 @@ glabel FireFlyLantern_control
 /* 017C */ bnez   $at, .L15C
 /* 0180 */ lw     $gp, 0x20($sp)
 .L184:
-/* 0184 */ lw     $t9, GOT_objDelete($gp)
+/* 0184 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0188 */ lw     $a0, 0x28($sp)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -182,7 +182,7 @@ glabel FireFlyLantern_free
 /* 01E4 */ sw     $ra, 0x1C($sp)
 /* 01E8 */ sw     $gp, 0x18($sp)
 /* 01EC */ sw     $a1, 0x24($sp)
-/* 01F0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01F0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01F4 */ addiu  $a1, $zero, 0x11
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
@@ -352,7 +352,7 @@ glabel FireFlyLantern_createFireFly
 /* 0440 */ sh     $t4, 0x1C($v0)
 /* 0444 */ sb     $t5, 0x18($v0)
 /* 0448 */ swc1   $f16, 0x10($v0)
-/* 044C */ lw     $t9, GOT_objCreate($gp)
+/* 044C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0450 */ lw     $t6, 0x30($v1)
 /* 0454 */ addiu  $a1, $zero, 0x5
 /* 0458 */ addiu  $a2, $zero, -0x1

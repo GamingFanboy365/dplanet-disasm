@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objFindNearestById, 0x10
 got_import objFindJoint, 0x14
-got_import sinCosF_A, 0x18
+got_import mathSinF, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C950, 0x20
 got_import objGetHit, 0x24
@@ -134,7 +134,7 @@ glabel DR_Bell_control
 /* 0164 */ beqz   $v0, .L1BC
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ lh     $t6, 0x0($s0)
-/* 0170 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0170 */ lw     $t9, GOT_mathSinF($gp)
 /* 0174 */ sw     $v0, 0x44($sp)
 /* 0178 */ sll    $t7, $t6, 25
 /* 017C */ jalr   $t9

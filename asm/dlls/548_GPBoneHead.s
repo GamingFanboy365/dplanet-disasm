@@ -22,7 +22,7 @@ got_import objGetAttachPoint, 0x1C
 got_import gDLL_waterfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import menuUnset, 0x30
 got_import objGetPlayer, 0x34
 got_import gDLL_newday, 0x38
@@ -41,7 +41,7 @@ got_import objStartJawSoundFrom, 0x68
 got_import objUpdateJawSound, 0x6C
 got_import objBlinkEyes, 0x70
 got_import objNewPlacement, 0x74
-got_import objCreate, 0x78
+got_import objSetupObject, 0x78
 got_import vec3fRotate, 0x7C
 dll_gp_relocs
     .word GPBoneHead_setup
@@ -318,7 +318,7 @@ glabel GPBoneHead_free
 /* 03A4 */ lw     $a0, 0x50C($s1)
 /* 03A8 */ beql   $a0, $zero, .L3C4
 /* 03AC */ addiu  $s0, $s0, 0x4
-/* 03B0 */ lw     $t9, GOT_objDelete($gp)
+/* 03B0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $gp, 0x20($sp)
@@ -1217,7 +1217,7 @@ glabel GPBoneHead_spawnBoneDust
 /* 10A0 */ lw     $t1, 0x0($s0)
 /* 10A4 */ lbu    $t3, 0x2($s1)
 /* 10A8 */ sb     $t3, 0x2A($t1)
-/* 10AC */ lw     $t9, GOT_objCreate($gp)
+/* 10AC */ lw     $t9, GOT_objSetupObject($gp)
 /* 10B0 */ lb     $a2, 0xAC($s4)
 /* 10B4 */ lw     $a0, 0x0($s0)
 /* 10B8 */ jalr   $t9

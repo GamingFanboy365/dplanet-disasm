@@ -22,7 +22,7 @@ got_import mathRnd, 0x1C
 got_import objDrawModel, 0x20
 got_import objGetAttachPoint, 0x24
 got_import gDLL_partfx, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 got_import gDLL_expgfx, 0x30
 got_import objGetPlayer, 0x34
 got_import objBlinkEyes, 0x38
@@ -31,11 +31,11 @@ got_import gDLL_objfsa, 0x40
 got_import gDLL_amsfx, 0x44
 got_import objAddHit, 0x48
 got_import objNewPlacement, 0x4C
-got_import objCreate, 0x50
+got_import objSetupObject, 0x50
 got_import osTvType, 0x54
 got_import objTurnHeadTo, 0x58
 got_import objSetAnim, 0x5C
-got_import objDelete, 0x60
+got_import objFreeObject, 0x60
 got_import bitTableSet, 0x64
 got_import joyMaskButtons, 0x68
 got_import gDLL_animseq, 0x6C
@@ -391,7 +391,7 @@ glabel SC_lightfoot_free
 /* 0494 */ sw     $ra, 0x1C($sp)
 /* 0498 */ sw     $gp, 0x18($sp)
 /* 049C */ sw     $a1, 0x2C($sp)
-/* 04A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 04A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 04A4 */ lw     $t6, 0xB8($a0)
 /* 04A8 */ sw     $a0, 0x28($sp)
 /* 04AC */ addiu  $a1, $zero, 0x4
@@ -836,7 +836,7 @@ glabel SC_lightfoot_throwObject
 /* 0B10 */ swc1   $f10, 0xC($v0)
 /* 0B14 */ lwc1   $f16, 0x14($s0)
 /* 0B18 */ swc1   $f16, 0x10($v0)
-/* 0B1C */ lw     $t9, GOT_objCreate($gp)
+/* 0B1C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0B20 */ lw     $t0, 0x30($s0)
 /* 0B24 */ lb     $a2, 0xAC($s0)
 /* 0B28 */ jalr   $t9
@@ -1197,7 +1197,7 @@ glabel SC_lightfoot_stateFlee
 /* 104C */ nop
 /* 1050 */ bc1f   .L1078
 /* 1054 */ nop
-/* 1058 */ lw     $t9, GOT_objDelete($gp)
+/* 1058 */ lw     $t9, GOT_objFreeObject($gp)
 /* 105C */ or     $a0, $s0, $zero
 /* 1060 */ sw     $t0, 0x30($sp)
 /* 1064 */ jalr   $t9

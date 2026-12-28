@@ -13,8 +13,8 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import camGetActive, 0x1C
 got_import arctan2f, 0x20
 got_import D_8008C950, 0x24
@@ -77,7 +77,7 @@ glabel camcurvewalkUpdate
 /* 008C */ lw     $s0, 0xA0($s1)
 /* 0090 */ beql   $s0, $zero, .L198
 /* 0094 */ lw     $ra, 0x24($sp)
-/* 0098 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0098 */ lw     $t9, GOT_mathSinF($gp)
 /* 009C */ lh     $a0, 0x0($s0)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -88,7 +88,7 @@ glabel camcurvewalkUpdate
 /* 00B8 */ mul.s  $f6, $f0, $f4
 /* 00BC */ add.s  $f10, $f6, $f8
 /* 00C0 */ swc1   $f10, 0xC($s1)
-/* 00C4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 00C4 */ lw     $t9, GOT_mathCosF($gp)
 /* 00C8 */ lh     $a0, 0x0($s0)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop

@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objHitsOff, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import dllLoad, 0x18
 got_import mathRnd, 0x1C
 got_import bitTableGet, 0x20
@@ -42,7 +42,7 @@ got_import geomBoxOfSpheres, 0x6C
 got_import hitTrackCollect, 0x70
 got_import hitTrackMoveSpheres, 0x74
 got_import objNewPlacement, 0x78
-got_import objCreate, 0x7C
+got_import objSetupObject, 0x7C
 got_import sqrtf, 0x80
 got_import arctan2f, 0x84
 got_import objGetHit, 0x88
@@ -97,7 +97,7 @@ glabel SmallBasket_setup
 /* 0070 */ lw     $gp, 0x20($sp)
 /* 0074 */ or     $a0, $s1, $zero
 /* 0078 */ addiu  $a1, $zero, 0x12
-/* 007C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 007C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lh     $v0, 0x1C($s2)
@@ -1462,7 +1462,7 @@ glabel SmallBasket_dropContents
 /* 146C */ lw     $t9, 0x30($s1)
 /* 1470 */ lb     $a2, 0xAC($s1)
 /* 1474 */ sw     $t9, 0x10($sp)
-/* 1478 */ lw     $t9, GOT_objCreate($gp)
+/* 1478 */ lw     $t9, GOT_objSetupObject($gp)
 /* 147C */ jalr   $t9
 /* 1480 */ nop
 /* 1484 */ b      .L1FCC
@@ -1485,7 +1485,7 @@ glabel SmallBasket_dropContents
 /* 14C4 */ sh     $t2, 0x1A($v0)
 /* 14C8 */ addiu  $a3, $zero, -0x1
 /* 14CC */ swc1   $f8, 0x10($v0)
-/* 14D0 */ lw     $t9, GOT_objCreate($gp)
+/* 14D0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 14D4 */ lw     $t3, 0x30($s1)
 /* 14D8 */ lb     $a2, 0xAC($s1)
 /* 14DC */ jalr   $t9
@@ -1629,7 +1629,7 @@ glabel SmallBasket_dropContents
 /* 16EC */ lwc1   $f16, 0x14($s1)
 /* 16F0 */ sh     $t8, 0x1A($s0)
 /* 16F4 */ swc1   $f16, 0x10($s0)
-/* 16F8 */ lw     $t9, GOT_objCreate($gp)
+/* 16F8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 16FC */ lw     $t0, 0x30($s1)
 /* 1700 */ lb     $a2, 0xAC($s1)
 /* 1704 */ jalr   $t9
@@ -1774,7 +1774,7 @@ glabel SmallBasket_dropContents
 /* 1918 */ lwc1   $f8, 0x14($s1)
 /* 191C */ sh     $t5, 0x1A($s0)
 /* 1920 */ swc1   $f8, 0x10($s0)
-/* 1924 */ lw     $t9, GOT_objCreate($gp)
+/* 1924 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1928 */ lw     $t6, 0x30($s1)
 /* 192C */ lb     $a2, 0xAC($s1)
 /* 1930 */ jalr   $t9
@@ -1918,7 +1918,7 @@ glabel SmallBasket_dropContents
 /* 1B40 */ lwc1   $f16, 0x14($s1)
 /* 1B44 */ sh     $t9, 0x1A($s0)
 /* 1B48 */ swc1   $f16, 0x10($s0)
-/* 1B4C */ lw     $t9, GOT_objCreate($gp)
+/* 1B4C */ lw     $t9, GOT_objSetupObject($gp)
 /* 1B50 */ lw     $t2, 0x30($s1)
 /* 1B54 */ lb     $a2, 0xAC($s1)
 /* 1B58 */ jalr   $t9
@@ -2109,7 +2109,7 @@ glabel SmallBasket_dropContents
 .L1E18:
 /* 1E18 */ addiu  $t2, $zero, -0x1
 /* 1E1C */ sh     $t2, 0x24($s0)
-/* 1E20 */ lw     $t9, GOT_objCreate($gp)
+/* 1E20 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1E24 */ lw     $t3, 0x30($s1)
 /* 1E28 */ lb     $a2, 0xAC($s1)
 /* 1E2C */ or     $a0, $s0, $zero

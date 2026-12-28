@@ -18,7 +18,7 @@ dll_got
 got_import mathRnd, 0x10
 got_import objHitsOff, 0x14
 got_import objNewPlacement, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import D_8008C958, 0x20
 got_import objMove, 0x24
 got_import objSetAttack, 0x28
@@ -30,7 +30,7 @@ got_import camEnableShakeOffset, 0x3C
 got_import camSetShake, 0x40
 got_import gDLL_amsfx, 0x44
 got_import gDLL_partfx, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 got_import objDrawModel, 0x50
 got_import camDisableShakeOffset, 0x54
 dll_gp_relocs
@@ -172,7 +172,7 @@ glabel Pollen_burst
 /* 01C4 */ sb     $s4, 0x6($v0)
 /* 01C8 */ sb     $s4, 0x7($v0)
 /* 01CC */ swc1   $f8, 0x10($v0)
-/* 01D0 */ lw     $t9, GOT_objCreate($gp)
+/* 01D0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ addiu  $a3, $zero, -0x1
 /* 01DC */ jalr   $t9
@@ -424,7 +424,7 @@ glabel Pollen_control
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x38($sp)
 /* 0590 */ or     $a0, $s3, $zero
-/* 0594 */ lw     $t9, GOT_objDelete($gp)
+/* 0594 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0598 */ jalr   $t9
 /* 059C */ nop
 /* 05A0 */ lw     $gp, 0x38($sp)

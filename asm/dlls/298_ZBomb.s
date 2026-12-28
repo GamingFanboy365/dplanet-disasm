@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objHitsOff, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import dllLoad, 0x18
 got_import gDLL_newday, 0x1C
 got_import objGetPlayer, 0x20
@@ -92,7 +92,7 @@ glabel ZBomb_setup
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x12
-/* 0084 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0084 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $a2, 0x2C($sp)

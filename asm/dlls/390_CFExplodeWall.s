@@ -15,18 +15,18 @@ dll_export CFExplodeWall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
 got_import bitTableSet, 0x1C
-got_import objDelete, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObject, 0x20
+got_import objFreeObjectType, 0x24
 got_import vec3fRotate, 0x28
 got_import sqrtf, 0x2C
 got_import guNormalize, 0x30
 got_import mathRnd, 0x34
 got_import objNewPlacement, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 dll_gp_relocs
     .word CFExplodeWall_setup
     .word CFExplodeWall_control
@@ -61,7 +61,7 @@ glabel CFExplodeWall_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $a2, $zero
 /* 0048 */ addiu  $a1, $zero, 0x23
 /* 004C */ sw     $a2, 0x28($sp)
@@ -203,7 +203,7 @@ glabel CFExplodeWall_control
 /* 0244 */ nop
 /* 0248 */ lw     $gp, 0x44($sp)
 /* 024C */ lw     $a0, 0x690($s1)
-/* 0250 */ lw     $t9, GOT_objDelete($gp)
+/* 0250 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x44($sp)
@@ -283,7 +283,7 @@ glabel CFExplodeWall_free
 /* 034C */ sw     $ra, 0x24($sp)
 /* 0350 */ sw     $gp, 0x20($sp)
 /* 0354 */ sw     $s1, 0x1C($sp)
-/* 0358 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0358 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 035C */ lw     $t6, 0xB8($a0)
 /* 0360 */ addiu  $a1, $zero, 0x23
 /* 0364 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel CFExplodeWall_free
 /* 0384 */ lw     $a0, 0x690($s1)
 /* 0388 */ beql   $a0, $zero, .L3A4
 /* 038C */ addiu  $s0, $s0, 0x4
-/* 0390 */ lw     $t9, GOT_objDelete($gp)
+/* 0390 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x20($sp)
@@ -1070,7 +1070,7 @@ glabel CFExplodeWall_spawnPiece
 /* 0EBC */ mfc1   $t2, $f4
 /* 0EC0 */ nop
 /* 0EC4 */ sh     $t2, 0x3A($a0)
-/* 0EC8 */ lw     $t9, GOT_objCreate($gp)
+/* 0EC8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0ECC */ sw     $zero, 0x10($sp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop

@@ -21,8 +21,8 @@ got_import D_8008C950, 0x24
 got_import gDLL_baddiecontrol, 0x28
 got_import arctan2f, 0x2C
 got_import D_8008C958, 0x30
-got_import sinCosF_A, 0x34
-got_import sinCosF_B, 0x38
+got_import mathSinF, 0x34
+got_import mathCosF, 0x38
 got_import mmFree, 0x3C
 got_import gDLL_camcontrol, 0x40
 got_import geomBoxOfSpheres, 0x44
@@ -646,14 +646,14 @@ glabel camTargetUpdate
 /* 08AC */ mul.s  $f4, $f8, $f6
 /* 08B0 */ add.s  $f10, $f2, $f4
 /* 08B4 */ swc1   $f10, 0x8($v0)
-/* 08B8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 08B8 */ lw     $t9, GOT_mathSinF($gp)
 /* 08BC */ lh     $a0, 0x0($s0)
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $gp, 0x20($sp)
 /* 08CC */ swc1   $f0, 0x6C($sp)
 /* 08D0 */ lh     $a0, 0x0($s0)
-/* 08D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 08D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 08D8 */ jalr   $t9
 /* 08DC */ nop
 /* 08E0 */ lw     $gp, 0x20($sp)

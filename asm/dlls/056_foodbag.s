@@ -20,9 +20,9 @@ dll_header_end
 dll_got
 got_func   foodbagKindIndex, 0x10
 got_import objGetPlayer, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import objNewPlacement, 0x1C
-got_import objCreate, 0x20
+got_import objSetupObject, 0x20
 got_import hitLinesMove, 0x24
 got_import vec3fDistanceSquared, 0x28
 got_import D_8008C958, 0x2C
@@ -101,7 +101,7 @@ glabel foodbagThrow
 /* 00B8 */ or     $v1, $v0, $zero
 /* 00BC */ beql   $a0, $zero, .LE0
 /* 00C0 */ lw     $t7, 0x28($sp)
-/* 00C4 */ lw     $t9, GOT_objDelete($gp)
+/* 00C4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 00C8 */ sw     $v0, 0x2C($sp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
@@ -141,7 +141,7 @@ glabel foodbagThrow
 /* 0154 */ sb     $zero, 0x18($v0)
 /* 0158 */ sb     $t2, 0x1A($v0)
 /* 015C */ lw     $t3, 0x38($sp)
-/* 0160 */ lw     $t9, GOT_objCreate($gp)
+/* 0160 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0164 */ lw     $t4, 0x30($t3)
 /* 0168 */ jalr   $t9
 /* 016C */ sw     $t4, 0x10($sp)
@@ -336,7 +336,7 @@ glabel foodbagRemoveThrown
 /* 0414 */ lw     $t6, 0x4($a2)
 /* 0418 */ bnel   $a0, $t6, .L460
 /* 041C */ addiu  $v1, $v1, 0x1
-/* 0420 */ lw     $t9, GOT_objDelete($gp)
+/* 0420 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0424 */ sw     $v1, 0x24($sp)
 /* 0428 */ sw     $a1, 0x2C($sp)
 /* 042C */ jalr   $t9

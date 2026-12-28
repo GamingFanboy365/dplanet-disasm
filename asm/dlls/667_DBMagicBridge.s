@@ -22,7 +22,7 @@ got_import bitTableSet, 0x1C
 got_import objDrawModel, 0x20
 got_import D_8008C950, 0x24
 got_import objFindTexture, 0x28
-got_import sinCosF_A, 0x2C
+got_import mathSinF, 0x2C
 dll_gp_relocs
     .word DBMagicBridge_setup
     .word DBMagicBridge_control
@@ -687,7 +687,7 @@ glabel DBMagicBridge_updateVertices
 /* 08E4 */ addu   $v0, $t9, $t0
 /* 08E8 */ blez   $t3, .L938
 /* 08EC */ nop
-/* 08F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 08F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 08F4 */ sll    $a0, $v0, 16
 /* 08F8 */ sra    $t4, $a0, 16
 /* 08FC */ jalr   $t9
@@ -706,7 +706,7 @@ glabel DBMagicBridge_updateVertices
 /* 0930 */ b      .L980
 /* 0934 */ sh     $t9, 0x0($s0)
 .L938:
-/* 0938 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0938 */ lw     $t9, GOT_mathSinF($gp)
 /* 093C */ sll    $a0, $v0, 16
 /* 0940 */ sra    $t0, $a0, 16
 /* 0944 */ jalr   $t9

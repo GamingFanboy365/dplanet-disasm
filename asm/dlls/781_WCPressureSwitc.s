@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import diPrintf, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import bitTableSet, 0x24
 got_import objFindTexture, 0x28
 got_import objDrawModel, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 dll_gp_relocs
     .word WCPressureSwitc_setup
     .word WCPressureSwitc_control
@@ -101,7 +101,7 @@ glabel WCPressureSwitc_setup
 /* 00DC */ sb     $t5, 0x4($a3)
 /* 00E0 */ sb     $t6, 0x5($a3)
 .LE4:
-/* 00E4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00E4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00E8 */ or     $a0, $a2, $zero
 /* 00EC */ addiu  $a1, $zero, 0x33
 /* 00F0 */ sw     $a2, 0x28($sp)
@@ -422,7 +422,7 @@ glabel WCPressureSwitc_free
 /* 0564 */ lw     $gp, 0x18($sp)
 /* 0568 */ lw     $a2, 0x20($sp)
 .L56C:
-/* 056C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 056C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0570 */ or     $a0, $a2, $zero
 /* 0574 */ addiu  $a1, $zero, 0x33
 /* 0578 */ jalr   $t9

@@ -15,7 +15,7 @@ dll_export NWmammothhelp_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_objcollide, 0x14
 got_import objGetPlayer, 0x18
 got_import vec3fDistanceSquaredXZ, 0x1C
@@ -45,8 +45,8 @@ got_import bitTableDecrement, 0x78
 got_import vec3fRotate, 0x7C
 got_import objFindJoint, 0x80
 got_import arctan2f, 0x84
-got_import sinCosF_A, 0x88
-got_import sinCosF_B, 0x8C
+got_import mathSinF, 0x88
+got_import mathCosF, 0x8C
 got_import gDLL_curves, 0x90
 got_import hitsFindZone, 0x94
 got_import curveMoveAdvance, 0x98
@@ -55,7 +55,7 @@ got_import D_8008C960, 0xA0
 got_import objCalcAnimSpeed, 0xA4
 got_import gDLL_subtitles, 0xA8
 got_import objIsActivated, 0xAC
-got_import objFindNearestInGroup, 0xB0
+got_import objGetNearestType, 0xB0
 got_import diPrintf, 0xB4
 dll_gp_relocs
     .word NWmammothhelp_setup
@@ -110,7 +110,7 @@ glabel NWmammothhelp_setup
 /* 0060 */ sll    $t8, $t7, 8
 /* 0064 */ bnez   $a2, .L238
 /* 0068 */ sh     $t8, 0x0($s1)
-/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 006C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0070 */ or     $a0, $s1, $zero
 /* 0074 */ addiu  $a1, $zero, 0xC
 /* 0078 */ jalr   $t9
@@ -1668,7 +1668,7 @@ glabel NWmammothhelp_updateTurning
 .L16C0:
 /* 16C0 */ lh     $t9, 0x2($t8)
 /* 16C4 */ addu   $v0, $t7, $t9
-/* 16C8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 16C8 */ lw     $t9, GOT_mathSinF($gp)
 /* 16CC */ sll    $a0, $v0, 16
 /* 16D0 */ sra    $t2, $a0, 16
 /* 16D4 */ or     $a0, $t2, $zero
@@ -1684,7 +1684,7 @@ glabel NWmammothhelp_updateTurning
 /* 16FC */ swc1   $f6, 0x38($s1)
 /* 1700 */ lwc1   $f16, 0x10($s0)
 /* 1704 */ swc1   $f16, 0x3C($s1)
-/* 1708 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1708 */ lw     $t9, GOT_mathCosF($gp)
 /* 170C */ jalr   $t9
 /* 1710 */ nop
 /* 1714 */ lui    $at, 0x437A
@@ -2244,7 +2244,7 @@ glabel NWmammothhelp_updateWeedEater
 /* 1F08 */ nop
 /* 1F0C */ lw     $gp, 0x28($sp)
 .L1F10:
-/* 1F10 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1F10 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1F14 */ addiu  $a0, $zero, 0x4
 /* 1F18 */ lw     $a1, 0x38($sp)
 /* 1F1C */ jalr   $t9

@@ -22,13 +22,13 @@ got_import vec3fDistance, 0x1C
 got_import objCalcOpacity, 0x20
 got_import objDrawModel, 0x24
 got_import objGetAttachPoint, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import objSetAnim, 0x30
 got_import objSetBlendAnim, 0x34
 got_import D_8008C950, 0x38
 got_import objAdvanceAnim, 0x3C
 got_import objNewPlacement, 0x40
-got_import objCreate, 0x44
+got_import objSetupObject, 0x44
 dll_gp_relocs
     .word GPSharpClaw_setup
     .word GPSharpClaw_control
@@ -473,7 +473,7 @@ glabel GPSharpClaw_free
 /* 05F4 */ lw     $a1, 0xC8($a0)
 /* 05F8 */ beql   $a1, $zero, .L618
 /* 05FC */ lw     $ra, 0x1C($sp)
-/* 0600 */ lw     $t9, GOT_objDelete($gp)
+/* 0600 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0604 */ or     $a0, $a1, $zero
 /* 0608 */ jalr   $t9
 /* 060C */ nop
@@ -839,7 +839,7 @@ glabel GPSharpClaw_updateHeldObject
 /* 0B2C */ lw     $a0, 0xC8($t2)
 /* 0B30 */ beqz   $a0, .LB54
 /* 0B34 */ nop
-/* 0B38 */ lw     $t9, GOT_objDelete($gp)
+/* 0B38 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B3C */ jalr   $t9
 /* 0B40 */ nop
 /* 0B44 */ lw     $t3, 0x40($sp)
@@ -859,7 +859,7 @@ glabel GPSharpClaw_updateHeldObject
 /* 0B78 */ lw     $gp, 0x20($sp)
 /* 0B7C */ lw     $t8, 0x40($sp)
 /* 0B80 */ or     $a0, $v0, $zero
-/* 0B84 */ lw     $t9, GOT_objCreate($gp)
+/* 0B84 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0B88 */ lw     $t6, 0x30($t8)
 /* 0B8C */ addiu  $a1, $zero, 0x4
 /* 0B90 */ addiu  $a2, $zero, -0x1

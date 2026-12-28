@@ -20,7 +20,7 @@ got_import vec3fRotate, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import texBlockModes, 0x28
 got_import objDrawModel, 0x2C
 got_import texAllowModes, 0x30
@@ -274,7 +274,7 @@ glabel SB_Debris_control
 /* 038C */ subu   $t7, $t5, $t9
 /* 0390 */ bgez   $t7, .L3AC
 /* 0394 */ sw     $t7, 0xDC($s0)
-/* 0398 */ lw     $t9, GOT_objDelete($gp)
+/* 0398 */ lw     $t9, GOT_objFreeObject($gp)
 /* 039C */ or     $a0, $s0, $zero
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop

@@ -21,7 +21,7 @@ got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word GPSH_ObjCreator_control
@@ -278,7 +278,7 @@ glabel GPSH_ObjCreator_control
 /* 0394 */ addu   $t6, $t4, $t5
 /* 0398 */ lh     $t7, 0x0($t6)
 /* 039C */ sh     $t7, 0x1A($v0)
-/* 03A0 */ lw     $t9, GOT_objCreate($gp)
+/* 03A0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 03A4 */ lw     $t8, 0x30($s0)
 /* 03A8 */ lb     $a2, 0xAC($s0)
 /* 03AC */ jalr   $t9
@@ -326,7 +326,7 @@ glabel GPSH_ObjCreator_control
 /* 0450 */ lbu    $t6, 0x7($v1)
 /* 0454 */ sh     $t7, 0x1A($v0)
 /* 0458 */ sb     $t6, 0x7($v0)
-/* 045C */ lw     $t9, GOT_objCreate($gp)
+/* 045C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0460 */ lw     $t8, 0x30($s0)
 /* 0464 */ lb     $a2, 0xAC($s0)
 /* 0468 */ jalr   $t9

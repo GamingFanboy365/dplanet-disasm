@@ -21,7 +21,7 @@ got_import D_8008C950, 0x18
 got_import objGetList, 0x1C
 got_import gDLL_partfx, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import gDLL_amseq2, 0x34
@@ -286,7 +286,7 @@ glabel DFbarrelanim_control
 /* 0384 */ swc1   $f16, 0xC($v0)
 /* 0388 */ lwc1   $f18, 0x14($s0)
 /* 038C */ swc1   $f18, 0x10($v0)
-/* 0390 */ lw     $t9, GOT_objCreate($gp)
+/* 0390 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0394 */ lw     $t1, 0x30($s0)
 /* 0398 */ lb     $a2, 0xAC($s0)
 /* 039C */ jalr   $t9

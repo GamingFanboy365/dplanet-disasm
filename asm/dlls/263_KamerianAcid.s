@@ -19,7 +19,7 @@ got_import objHitsOff, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
 got_import objMove, 0x2C
@@ -133,7 +133,7 @@ glabel KamerianAcid_control
 /* 0130 */ nop
 .L134:
 /* 0134 */ sb     $zero, 0x36($s2)
-/* 0138 */ lw     $t9, GOT_objDelete($gp)
+/* 0138 */ lw     $t9, GOT_objFreeObject($gp)
 /* 013C */ or     $a0, $s2, $zero
 /* 0140 */ jalr   $t9
 /* 0144 */ nop

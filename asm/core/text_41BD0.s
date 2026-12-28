@@ -4404,10 +4404,10 @@ glabel trackSetViewPlanes
     /* 4596C 80044D6C 00000000 */  nop
     /* 45970 80044D70 0004CC00 */  sll        $t9, $a0, 16
     /* 45974 80044D74 00192403 */  sra        $a0, $t9, 16
-    /* 45978 80044D78 0C005851 */  jal        sinCosF_B
+    /* 45978 80044D78 0C005851 */  jal        mathCosF
     /* 4597C 80044D7C AFA40048 */   sw        $a0, 0x48($sp)
     /* 45980 80044D80 8FA40048 */  lw         $a0, 0x48($sp)
-    /* 45984 80044D84 0C005844 */  jal        sinCosF_A
+    /* 45984 80044D84 0C005844 */  jal        mathSinF
     /* 45988 80044D88 E7A00078 */   swc1      $f0, 0x78($sp)
     /* 4598C 80044D8C C7AA0078 */  lwc1       $f10, 0x78($sp)
     /* 45990 80044D90 3C014320 */  lui        $at, (0x43200000 >> 16)
@@ -4420,10 +4420,10 @@ glabel trackSetViewPlanes
     /* 459AC 80044DAC 00022400 */  sll        $a0, $v0, 16
     /* 459B0 80044DB0 00046C03 */  sra        $t5, $a0, 16
     /* 459B4 80044DB4 A7A2006E */  sh         $v0, 0x6E($sp)
-    /* 459B8 80044DB8 0C005844 */  jal        sinCosF_A
+    /* 459B8 80044DB8 0C005844 */  jal        mathSinF
     /* 459BC 80044DBC 01A02025 */   or        $a0, $t5, $zero
     /* 459C0 80044DC0 E7A0007C */  swc1       $f0, 0x7C($sp)
-    /* 459C4 80044DC4 0C005851 */  jal        sinCosF_B
+    /* 459C4 80044DC4 0C005851 */  jal        mathCosF
     /* 459C8 80044DC8 87A4006E */   lh        $a0, 0x6E($sp)
     /* 459CC 80044DCC C7A2007C */  lwc1       $f2, 0x7C($sp)
     /* 459D0 80044DD0 46000487 */  neg.s      $f18, $f0
@@ -8545,7 +8545,7 @@ glabel blockLoad
     /* 493F8 800487F8 8FA4002C */  lw         $a0, 0x2C($sp)
     /* 493FC 800487FC 02202825 */  or         $a1, $s1, $zero
     /* 49400 80048800 8FA60058 */  lw         $a2, 0x58($sp)
-    /* 49404 80048804 0C00E92D */  jal        rzipUnpack
+    /* 49404 80048804 0C00E92D */  jal        rzipUncompress
     /* 49408 80048808 24840004 */   addiu     $a0, $a0, 0x4
     /* 4940C 8004880C 8E390004 */  lw         $t9, 0x4($s1)
     /* 49410 80048810 8E2C0008 */  lw         $t4, 0x8($s1)
@@ -9669,7 +9669,7 @@ glabel blockFree
     /* 4A3E4 800497E4 8E4D0000 */  lw         $t5, 0x0($s2)
   .L800497E8:
     /* 4A3E8 800497E8 01B17021 */  addu       $t6, $t5, $s1
-    /* 4A3EC 800497EC 0C00F690 */  jal        texFree
+    /* 4A3EC 800497EC 0C00F690 */  jal        texFreeTexture
     /* 4A3F0 800497F0 8DC40000 */   lw        $a0, 0x0($t6)
     /* 4A3F4 800497F4 924C004A */  lbu        $t4, 0x4A($s2)
     /* 4A3F8 800497F8 26100001 */  addiu      $s0, $s0, 0x1
@@ -11031,7 +11031,7 @@ glabel mapUpdateObjects
     /* 4B62C 8004AA2C 00E02825 */  or         $a1, $a3, $zero
     /* 4B630 8004AA30 04820004 */  bltzl      $a0, .L8004AA44
     /* 4B634 8004AA34 86190046 */   lh        $t9, 0x46($s0)
-    /* 4B638 8004AA38 0C012DC4 */  jal        mapSetCreated
+    /* 4B638 8004AA38 0C012DC4 */  jal        trackSetLoaded
     /* 4B63C 8004AA3C 00003025 */   or        $a2, $zero, $zero
     /* 4B640 8004AA40 86190046 */  lh         $t9, 0x46($s0)
   .L8004AA44:
@@ -11043,7 +11043,7 @@ glabel mapUpdateObjects
     /* 4B658 8004AA58 0C012BBF */  jal        inShortList
     /* 4B65C 8004AA5C 01403025 */   or        $a2, $t2, $zero
   .L8004AA60:
-    /* 4B660 8004AA60 0C0088CE */  jal        objDelete
+    /* 4B660 8004AA60 0C0088CE */  jal        objFreeObject
     /* 4B664 8004AA64 02002025 */   or        $a0, $s0, $zero
     /* 4B668 8004AA68 8FAC00B8 */  lw         $t4, 0xB8($sp)
     /* 4B66C 8004AA6C 8FAB009C */  lw         $t3, 0x9C($sp)
@@ -11143,7 +11143,7 @@ glabel mapUpdateObjects
     /* 4B7C4 8004ABC4 000FC840 */   sll       $t9, $t7, 1
     /* 4B7C8 8004ABC8 02B9C021 */  addu       $t8, $s5, $t9
     /* 4B7CC 8004ABCC 87050000 */  lh         $a1, 0x0($t8)
-    /* 4B7D0 8004ABD0 0C012DDE */  jal        mapObjectIsLoaded
+    /* 4B7D0 8004ABD0 0C012DDE */  jal        trackGetLoaded
     /* 4B7D4 8004ABD4 02602025 */   or        $a0, $s3, $zero
     /* 4B7D8 8004ABD8 14400037 */  bnez       $v0, .L8004ACB8
     /* 4B7DC 8004ABDC 8FAC00B8 */   lw        $t4, 0xB8($sp)
@@ -11159,7 +11159,7 @@ glabel mapUpdateObjects
     /* 4B804 8004AC04 02AE7821 */  addu       $t7, $s5, $t6
     /* 4B808 8004AC08 85E50000 */  lh         $a1, 0x0($t7)
     /* 4B80C 8004AC0C 02602025 */  or         $a0, $s3, $zero
-    /* 4B810 8004AC10 0C012DC4 */  jal        mapSetCreated
+    /* 4B810 8004AC10 0C012DC4 */  jal        trackSetLoaded
     /* 4B814 8004AC14 24060001 */   addiu     $a2, $zero, 0x1
     /* 4B818 8004AC18 8FB900C0 */  lw         $t9, 0xC0($sp)
     /* 4B81C 8004AC1C 8FB800B8 */  lw         $t8, 0xB8($sp)
@@ -11170,7 +11170,7 @@ glabel mapUpdateObjects
     /* 4B830 8004AC30 85460000 */  lh         $a2, 0x0($t2)
     /* 4B834 8004AC34 AFA00010 */  sw         $zero, 0x10($sp)
     /* 4B838 8004AC38 24050001 */  addiu      $a1, $zero, 0x1
-    /* 4B83C 8004AC3C 0C0084FB */  jal        objCreate
+    /* 4B83C 8004AC3C 0C0084FB */  jal        objSetupObject
     /* 4B840 8004AC40 02603825 */   or        $a3, $s3, $zero
     /* 4B844 8004AC44 1000001D */  b          .L8004ACBC
     /* 4B848 8004AC48 924A0002 */   lbu       $t2, 0x2($s2)
@@ -11201,7 +11201,7 @@ glabel mapUpdateObjects
     /* 4B8A4 8004ACA4 0019C040 */  sll        $t8, $t9, 1
     /* 4B8A8 8004ACA8 02B86021 */  addu       $t4, $s5, $t8
     /* 4B8AC 8004ACAC 85860000 */  lh         $a2, 0x0($t4)
-    /* 4B8B0 8004ACB0 0C0084FB */  jal        objCreate
+    /* 4B8B0 8004ACB0 0C0084FB */  jal        objSetupObject
     /* 4B8B4 8004ACB4 AFA00010 */   sw        $zero, 0x10($sp)
   .L8004ACB8:
     /* 4B8B8 8004ACB8 924A0002 */  lbu        $t2, 0x2($s2)
@@ -11289,7 +11289,7 @@ glabel mapUpdateObjects
     /* 4B9E0 8004ADE0 02209025 */   or        $s2, $s1, $zero
   .L8004ADE4:
     /* 4B9E4 8004ADE4 02602025 */  or         $a0, $s3, $zero
-    /* 4B9E8 8004ADE8 0C012DDE */  jal        mapObjectIsLoaded
+    /* 4B9E8 8004ADE8 0C012DDE */  jal        trackGetLoaded
     /* 4B9EC 8004ADEC 02802825 */   or        $a1, $s4, $zero
     /* 4B9F0 8004ADF0 14400029 */  bnez       $v0, .L8004AE98
     /* 4B9F4 8004ADF4 02202025 */   or        $a0, $s1, $zero
@@ -11301,7 +11301,7 @@ glabel mapUpdateObjects
     /* 4BA0C 8004AE0C 10400022 */  beqz       $v0, .L8004AE98
     /* 4BA10 8004AE10 02602025 */   or        $a0, $s3, $zero
     /* 4BA14 8004AE14 02802825 */  or         $a1, $s4, $zero
-    /* 4BA18 8004AE18 0C012DC4 */  jal        mapSetCreated
+    /* 4BA18 8004AE18 0C012DC4 */  jal        trackSetLoaded
     /* 4BA1C 8004AE1C 24060001 */   addiu     $a2, $zero, 0x1
     /* 4BA20 8004AE20 8FAF00C0 */  lw         $t7, 0xC0($sp)
     /* 4BA24 8004AE24 02202025 */  or         $a0, $s1, $zero
@@ -11309,7 +11309,7 @@ glabel mapUpdateObjects
     /* 4BA2C 8004AE2C 11E00006 */  beqz       $t7, .L8004AE48
     /* 4BA30 8004AE30 02803025 */   or        $a2, $s4, $zero
     /* 4BA34 8004AE34 02603825 */  or         $a3, $s3, $zero
-    /* 4BA38 8004AE38 0C0084FB */  jal        objCreate
+    /* 4BA38 8004AE38 0C0084FB */  jal        objSetupObject
     /* 4BA3C 8004AE3C AFB50010 */   sw        $s5, 0x10($sp)
     /* 4BA40 8004AE40 10000016 */  b          .L8004AE9C
     /* 4BA44 8004AE44 92580002 */   lbu       $t8, 0x2($s2)
@@ -11333,7 +11333,7 @@ glabel mapUpdateObjects
     /* 4BA84 8004AE84 24050001 */  addiu      $a1, $zero, 0x1
     /* 4BA88 8004AE88 02803025 */  or         $a2, $s4, $zero
     /* 4BA8C 8004AE8C 02603825 */  or         $a3, $s3, $zero
-    /* 4BA90 8004AE90 0C0084FB */  jal        objCreate
+    /* 4BA90 8004AE90 0C0084FB */  jal        objSetupObject
     /* 4BA94 8004AE94 AFB50010 */   sw        $s5, 0x10($sp)
   .L8004AE98:
     /* 4BA98 8004AE98 92580002 */  lbu        $t8, 0x2($s2)
@@ -11905,7 +11905,7 @@ glabel mapCreateGroup
     /* 4C248 8004B648 02009825 */   or        $s3, $s0, $zero
   .L8004B64C:
     /* 4C24C 8004B64C 02202025 */  or         $a0, $s1, $zero
-    /* 4C250 8004B650 0C012DDE */  jal        mapObjectIsLoaded
+    /* 4C250 8004B650 0C012DDE */  jal        trackGetLoaded
     /* 4C254 8004B654 02402825 */   or        $a1, $s2, $zero
     /* 4C258 8004B658 1440001C */  bnez       $v0, .L8004B6CC
     /* 4C25C 8004B65C 02002025 */   or        $a0, $s0, $zero
@@ -11914,7 +11914,7 @@ glabel mapCreateGroup
     /* 4C268 8004B668 10400018 */  beqz       $v0, .L8004B6CC
     /* 4C26C 8004B66C 02202025 */   or        $a0, $s1, $zero
     /* 4C270 8004B670 02402825 */  or         $a1, $s2, $zero
-    /* 4C274 8004B674 0C012DC4 */  jal        mapSetCreated
+    /* 4C274 8004B674 0C012DC4 */  jal        trackSetLoaded
     /* 4C278 8004B678 24060001 */   addiu     $a2, $zero, 0x1
     /* 4C27C 8004B67C 0C004A71 */  jal        assetGetAsyncObjects
     /* 4C280 8004B680 00000000 */   nop
@@ -11935,7 +11935,7 @@ glabel mapCreateGroup
     /* 4C2B8 8004B6B8 24050001 */  addiu      $a1, $zero, 0x1
     /* 4C2BC 8004B6BC 02403025 */  or         $a2, $s2, $zero
     /* 4C2C0 8004B6C0 02203825 */  or         $a3, $s1, $zero
-    /* 4C2C4 8004B6C4 0C0084FB */  jal        objCreate
+    /* 4C2C4 8004B6C4 0C0084FB */  jal        objSetupObject
     /* 4C2C8 8004B6C8 AFB50010 */   sw        $s5, 0x10($sp)
   .L8004B6CC:
     /* 4C2CC 8004B6CC 92790002 */  lbu        $t9, 0x2($s3)
@@ -11961,7 +11961,7 @@ glabel mapCreateGroup
 endlabel mapCreateGroup
 
 /* Sets the bit that says whether a record has its object. */
-glabel mapSetCreated
+glabel trackSetLoaded
     /* 4C310 8004B710 AFA60008 */  sw         $a2, 0x8($sp)
     /* 4C314 8004B714 04800016 */  bltz       $a0, .L8004B770
     /* 4C318 8004B718 00057080 */   sll       $t6, $a1, 2
@@ -11989,10 +11989,10 @@ glabel mapSetCreated
   .L8004B770:
     /* 4C370 8004B770 03E00008 */  jr         $ra
     /* 4C374 8004B774 00000000 */   nop
-endlabel mapSetCreated
+endlabel trackSetLoaded
 
 /* Bit N of the loaded-object bits of a map. */
-glabel mapObjectIsLoaded
+glabel trackGetLoaded
     /* 4C378 8004B778 04810003 */  bgez       $a0, .L8004B788
     /* 4C37C 8004B77C 00057080 */   sll       $t6, $a1, 2
     /* 4C380 8004B780 03E00008 */  jr         $ra
@@ -12017,7 +12017,7 @@ glabel mapObjectIsLoaded
   .L8004B7C8:
     /* 4C3C8 8004B7C8 03E00008 */  jr         $ra
     /* 4C3CC 8004B7CC 00000000 */   nop
-endlabel mapObjectIsLoaded
+endlabel trackGetLoaded
 
 /* Finds a record of type 0x6E (curve point) by its id. */
 glabel mapFindCurveRecord
@@ -18607,13 +18607,13 @@ glabel shadowBoxToCamera
     /* 52308 80051708 00022023 */  negu       $a0, $v0
     /* 5230C 8005170C 00047C00 */  sll        $t7, $a0, 16
     /* 52310 80051710 A7A2002A */  sh         $v0, 0x2A($sp)
-    /* 52314 80051714 0C005844 */  jal        sinCosF_A
+    /* 52314 80051714 0C005844 */  jal        mathSinF
     /* 52318 80051718 000F2403 */   sra       $a0, $t7, 16
     /* 5231C 8005171C 87A4002A */  lh         $a0, 0x2A($sp)
     /* 52320 80051720 E7A00030 */  swc1       $f0, 0x30($sp)
     /* 52324 80051724 00042023 */  negu       $a0, $a0
     /* 52328 80051728 0004CC00 */  sll        $t9, $a0, 16
-    /* 5232C 8005172C 0C005851 */  jal        sinCosF_B
+    /* 5232C 8005172C 0C005851 */  jal        mathCosF
     /* 52330 80051730 00192403 */   sra       $a0, $t9, 16
     /* 52334 80051734 8FA90058 */  lw         $t1, 0x58($sp)
     /* 52338 80051738 3C01800A */  lui        $at, %hi(D_8009AA28)

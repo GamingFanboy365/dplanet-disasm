@@ -19,7 +19,7 @@ dll_export FlameObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import bitTableGet, 0x18
 got_import objGetSidekick, 0x1C
@@ -32,7 +32,7 @@ got_import mathRnd, 0x34
 got_import D_8008C958, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import objDrawModel, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 dll_gp_relocs
     .word FlameObject_setup
     .word FlameObject_control
@@ -72,7 +72,7 @@ glabel FlameObject_setup
 /* 004C */ sh     $t7, 0x0($a0)
 /* 0050 */ sb     $zero, 0x0($v0)
 /* 0054 */ swc1   $f4, 0xC($v0)
-/* 0058 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0058 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 005C */ addiu  $a1, $zero, 0x30
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -385,7 +385,7 @@ glabel FlameObject_free
 /* 04C0 */ sw     $ra, 0x1C($sp)
 /* 04C4 */ sw     $gp, 0x18($sp)
 /* 04C8 */ sw     $a1, 0x24($sp)
-/* 04CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 04CC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 04D0 */ addiu  $a1, $zero, 0x30
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop

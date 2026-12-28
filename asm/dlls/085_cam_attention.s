@@ -15,8 +15,8 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_camcontrol, 0x18
-got_import sinCosF_A, 0x1C
-got_import sinCosF_B, 0x20
+got_import mathSinF, 0x1C
+got_import mathCosF, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
 got_import voxWorldToCell, 0x2C
@@ -117,14 +117,14 @@ glabel camAttentionStart
 /* 00E4 */ lw     $t3, 0x0($s1)
 /* 00E8 */ lw     $gp, 0x40($sp)
 /* 00EC */ sb     $zero, 0x1B8($t3)
-/* 00F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 00F4 */ lh     $a0, 0x0($s3)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x40($sp)
 /* 0104 */ swc1   $f0, 0x130($sp)
 /* 0108 */ lh     $a0, 0x0($s3)
-/* 010C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 010C */ lw     $t9, GOT_mathCosF($gp)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ lw     $gp, 0x40($sp)
@@ -451,7 +451,7 @@ glabel camAttentionStart
 .L5E8:
 /* 05E8 */ beql   $a0, $zero, .L61C
 /* 05EC */ mtc1   $zero, $f16
-/* 05F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 05F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 05F4 */ sh     $a1, 0x14C($sp)
 /* 05F8 */ swc1   $f16, 0x13C($sp)
 /* 05FC */ jalr   $t9
@@ -1395,14 +1395,14 @@ glabel camAttentionPlaceBehind
 /* 138C */ sw     $ra, 0x24($sp)
 /* 1390 */ sw     $gp, 0x20($sp)
 /* 1394 */ sw     $a0, 0xD8($sp)
-/* 1398 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1398 */ lw     $t9, GOT_mathSinF($gp)
 /* 139C */ lh     $a0, 0x0($s0)
 /* 13A0 */ jalr   $t9
 /* 13A4 */ nop
 /* 13A8 */ lw     $gp, 0x20($sp)
 /* 13AC */ swc1   $f0, 0xD0($sp)
 /* 13B0 */ lh     $a0, 0x0($s0)
-/* 13B4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 13B4 */ lw     $t9, GOT_mathCosF($gp)
 /* 13B8 */ jalr   $t9
 /* 13BC */ nop
 /* 13C0 */ lw     $gp, 0x20($sp)

@@ -19,7 +19,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objSetAnim, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import objGetPlayer, 0x1C
 got_import mathRnd, 0x20
 got_import gDLL_amsfx, 0x24
@@ -32,14 +32,14 @@ got_import joyGetPressed, 0x3C
 got_import objHitsOff, 0x40
 got_import dllLoad, 0x44
 got_import dllFree, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 got_import bitTableSet, 0x50
 got_import objDrawModel, 0x54
-got_import objRemoveFromGroup, 0x58
-got_import sinCosF_B, 0x5C
-got_import sinCosF_A, 0x60
+got_import objFreeObjectType, 0x58
+got_import mathCosF, 0x5C
+got_import mathSinF, 0x60
 got_import objNewPlacement, 0x64
-got_import objCreate, 0x68
+got_import objSetupObject, 0x68
 got_import objFindTexture, 0x6C
 dll_gp_relocs
     .word DBshooterball_setup
@@ -142,7 +142,7 @@ glabel DBshooterball_setup
 /* 0118 */ lw     $gp, 0x28($sp)
 /* 011C */ or     $a0, $s3, $zero
 /* 0120 */ addiu  $a1, $zero, 0x2B
-/* 0124 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0124 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x28($sp)
@@ -566,7 +566,7 @@ glabel DBshooterball_update
 /* 075C */ lw     $gp, 0x30($sp)
 /* 0760 */ beqz   $a0, .L77C
 /* 0764 */ nop
-/* 0768 */ lw     $t9, GOT_objDelete($gp)
+/* 0768 */ lw     $t9, GOT_objFreeObject($gp)
 /* 076C */ jalr   $t9
 /* 0770 */ nop
 /* 0774 */ lw     $gp, 0x30($sp)
@@ -643,7 +643,7 @@ glabel DBshooterball_free
 /* 086C */ sw     $gp, 0x20($sp)
 /* 0870 */ sw     $s2, 0x1C($sp)
 /* 0874 */ sw     $s1, 0x18($sp)
-/* 0878 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0878 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 087C */ lw     $s2, 0xB8($a0)
 /* 0880 */ addiu  $a1, $zero, 0x2B
 /* 0884 */ jalr   $t9
@@ -676,7 +676,7 @@ glabel DBshooterball_free
 /* 08E8 */ lw     $a0, 0x10($s2)
 /* 08EC */ beqz   $a0, .L908
 /* 08F0 */ nop
-/* 08F4 */ lw     $t9, GOT_objDelete($gp)
+/* 08F4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08F8 */ jalr   $t9
 /* 08FC */ nop
 /* 0900 */ lw     $gp, 0x20($sp)
@@ -794,7 +794,7 @@ glabel DBshooterball_shoot
 .LA64:
 /* 0A64 */ addu   $t4, $s1, $t3
 /* 0A68 */ lw     $t5, 0x0($t4)
-/* 0A6C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0A6C */ lw     $t9, GOT_mathCosF($gp)
 /* 0A70 */ sw     $t5, 0x60($sp)
 /* 0A74 */ jalr   $t9
 /* 0A78 */ lh     $a0, 0x0($s2)
@@ -804,7 +804,7 @@ glabel DBshooterball_shoot
 /* 0A88 */ lw     $gp, 0x20($sp)
 /* 0A8C */ mul.s  $f6, $f0, $f4
 /* 0A90 */ lw     $s0, 0x60($sp)
-/* 0A94 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A94 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A98 */ add.s  $f10, $f6, $f8
 /* 0A9C */ swc1   $f10, 0x54($sp)
 /* 0AA0 */ lwc1   $f16, 0x10($s2)
@@ -883,7 +883,7 @@ glabel DBshooterball_createShield
 /* 0BB4 */ swc1   $f10, 0xC($v0)
 /* 0BB8 */ lwc1   $f16, 0x14($v1)
 /* 0BBC */ swc1   $f16, 0x10($v0)
-/* 0BC0 */ lw     $t9, GOT_objCreate($gp)
+/* 0BC0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0BC4 */ sw     $zero, 0x10($sp)
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ nop
@@ -1060,7 +1060,7 @@ glabel DBshooterball_createLight
 /* 0E28 */ sh     $t7, 0x1E($v0)
 /* 0E2C */ lw     $t9, 0x30($sp)
 /* 0E30 */ sh     $t9, 0x20($v0)
-/* 0E34 */ lw     $t9, GOT_objCreate($gp)
+/* 0E34 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0E38 */ lw     $t0, 0x30($s0)
 /* 0E3C */ lb     $a2, 0xAC($s0)
 /* 0E40 */ jalr   $t9

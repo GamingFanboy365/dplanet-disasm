@@ -24,9 +24,9 @@ got_import D_8008C958, 0x24
 got_import objDrawModel, 0x28
 got_import gDLL_animseq, 0x2C
 got_import objNewPlacement, 0x30
-got_import sinCosF_A, 0x34
-got_import sinCosF_B, 0x38
-got_import objCreate, 0x3C
+got_import mathSinF, 0x34
+got_import mathCosF, 0x38
+got_import objSetupObject, 0x3C
 got_import objHitsOff, 0x40
 got_import trackGetLayer, 0x44
 got_import gDLL_gameplay, 0x48
@@ -453,7 +453,7 @@ glabel SC_totembond_spawnTargets
 /* 057C */ lw     $gp, 0x44($sp)
 /* 0580 */ lh     $t6, 0x0($s3)
 /* 0584 */ sll    $s4, $s7, 14
-/* 0588 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0588 */ lw     $t9, GOT_mathSinF($gp)
 /* 058C */ addu   $a0, $t6, $s4
 /* 0590 */ sll    $t7, $a0, 16
 /* 0594 */ or     $s1, $v0, $zero
@@ -468,7 +468,7 @@ glabel SC_totembond_spawnTargets
 /* 05B8 */ swc1   $f10, 0xC($s1)
 /* 05BC */ lh     $t9, 0x0($s3)
 /* 05C0 */ addu   $a0, $t9, $s4
-/* 05C4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 05C4 */ lw     $t9, GOT_mathCosF($gp)
 /* 05C8 */ sll    $t0, $a0, 16
 /* 05CC */ sra    $a0, $t0, 16
 /* 05D0 */ jalr   $t9
@@ -517,7 +517,7 @@ glabel SC_totembond_spawnTargets
 /* 067C */ lw     $gp, 0x44($sp)
 /* 0680 */ or     $s0, $v0, $zero
 /* 0684 */ addu   $a0, $t9, $s4
-/* 0688 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0688 */ lw     $t9, GOT_mathSinF($gp)
 /* 068C */ sll    $t0, $a0, 16
 /* 0690 */ sra    $a0, $t0, 16
 /* 0694 */ jalr   $t9
@@ -530,7 +530,7 @@ glabel SC_totembond_spawnTargets
 /* 06B0 */ lwc1   $f16, 0x10($s3)
 /* 06B4 */ swc1   $f16, 0xC($s0)
 /* 06B8 */ lh     $t2, 0x0($s3)
-/* 06BC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 06BC */ lw     $t9, GOT_mathCosF($gp)
 /* 06C0 */ addu   $a0, $t2, $s4
 /* 06C4 */ sll    $t3, $a0, 16
 /* 06C8 */ jalr   $t9
@@ -570,14 +570,14 @@ glabel SC_totembond_spawnTargets
 /* 0750 */ addu   $t6, $t5, $fp
 /* 0754 */ sra    $t7, $t6, 8
 /* 0758 */ sb     $t7, 0x1F($s0)
-/* 075C */ lw     $t9, GOT_objCreate($gp)
+/* 075C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0760 */ sw     $zero, 0x10($sp)
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ lw     $gp, 0x44($sp)
 /* 0770 */ or     $a0, $s0, $zero
 /* 0774 */ addiu  $a1, $zero, 0x5
-/* 0778 */ lw     $t9, GOT_objCreate($gp)
+/* 0778 */ lw     $t9, GOT_objSetupObject($gp)
 /* 077C */ addiu  $a2, $zero, -0x1
 /* 0780 */ addiu  $a3, $zero, -0x1
 /* 0784 */ jalr   $t9

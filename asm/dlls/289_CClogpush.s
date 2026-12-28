@@ -15,7 +15,7 @@ dll_export CClogpush_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objFindNearestInGroup, 0x10
+got_import objGetNearestType, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
 got_import gDLL_hud, 0x1C
@@ -74,7 +74,7 @@ glabel CClogpush_control
 /* 007C */ lw     $v0, 0x4($s0)
 /* 0080 */ bnel   $v0, $zero, .L128
 /* 0084 */ lwc1   $f6, 0xC($v0)
-/* 0088 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0088 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 008C */ lbu    $a0, 0x21($t0)
 /* 0090 */ sw     $t0, 0x30($sp)
 /* 0094 */ jalr   $t9

@@ -15,7 +15,7 @@ dll_export Tentacle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import texFree, 0x10
+got_import texFreeTexture, 0x10
 got_import texLoad, 0x14
 got_import gDLL_baddiecontrol, 0x18
 got_import bzero, 0x1C
@@ -49,8 +49,8 @@ got_import camGetProjectionMtx, 0x88
 got_import camGetDepth, 0x8C
 got_import texSetup, 0x90
 got_import objDrawModel, 0x94
-got_import objRemoveFromGroup, 0x98
-got_import objDelete, 0x9C
+got_import objFreeObjectType, 0x98
+got_import objFreeObject, 0x9C
 got_import objHitsOn, 0xA0
 got_import objSetAttack, 0xA4
 got_import hitAddExtraObject, 0xA8
@@ -132,7 +132,7 @@ glabel Tentacle_dtor
 /* 00B0 */ lw     $a0, %lo(data_10)($a0)
 /* 00B4 */ beql   $a0, $zero, .LD0
 /* 00B8 */ lw     $ra, 0x1C($sp)
-/* 00BC */ lw     $t9, GOT_texFree($gp)
+/* 00BC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -2678,7 +2678,7 @@ glabel Tentacle_free
 /* 2670 */ sw     $gp, 0x18($sp)
 /* 2674 */ sw     $a1, 0x2C($sp)
 /* 2678 */ or     $a3, $a0, $zero
-/* 267C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 267C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 2680 */ lw     $t6, 0xB8($a3)
 /* 2684 */ sw     $a3, 0x28($sp)
 /* 2688 */ or     $a0, $a3, $zero
@@ -2690,7 +2690,7 @@ glabel Tentacle_free
 /* 26A0 */ lw     $a0, 0xC8($a3)
 /* 26A4 */ beqz   $a0, .L26C8
 /* 26A8 */ nop
-/* 26AC */ lw     $t9, GOT_objDelete($gp)
+/* 26AC */ lw     $t9, GOT_objFreeObject($gp)
 /* 26B0 */ sw     $a3, 0x28($sp)
 /* 26B4 */ jalr   $t9
 /* 26B8 */ nop

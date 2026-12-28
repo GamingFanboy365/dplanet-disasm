@@ -13,7 +13,7 @@ dll_header_end
 dll_got
 got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
-got_import texFree, 0x18
+got_import texFreeTexture, 0x18
 got_import mmFree, 0x1C
 got_import D_8008C958, 0x20
 got_import viGetSize, 0x24
@@ -77,7 +77,7 @@ glabel menu_credits_dtor
 /* 0090 */ sw     $ra, 0x1C($sp)
 /* 0094 */ sw     $gp, 0x18($sp)
 /* 0098 */ sw     $a0, 0x20($sp)
-/* 009C */ lw     $t9, GOT_texFree($gp)
+/* 009C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00A0 */ lw     $a0, GOT_bss($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ lw     $a0, %lo(bss_0)($a0)

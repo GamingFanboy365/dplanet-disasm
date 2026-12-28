@@ -18,22 +18,22 @@ dll_export DBlgtbeam_hasNumber  # 9
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objSetModelNo, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objHitsOn, 0x20
 got_import bitTableSet, 0x24
-got_import sinCosF_B, 0x28
+got_import mathCosF, 0x28
 got_import objHitsOff, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import objFindTexture, 0x40
 got_import bcopy, 0x44
 got_import objGetPlayer, 0x48
-got_import sinCosF_A, 0x4C
+got_import mathSinF, 0x4C
 dll_gp_relocs
     .word DBlgtbeam_setup
     .word DBlgtbeam_control
@@ -73,7 +73,7 @@ glabel DBlgtbeam_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a2, 0x50($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x2A
 /* 004C */ jalr   $t9
@@ -446,7 +446,7 @@ glabel DBlgtbeam_control
 /* 05C0 */ lh     $t1, 0x28($s0)
 /* 05C4 */ addiu  $t2, $t1, 0x400
 /* 05C8 */ sh     $t2, 0x28($s0)
-/* 05CC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 05CC */ lw     $t9, GOT_mathCosF($gp)
 /* 05D0 */ lh     $a0, 0x28($s0)
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
@@ -632,7 +632,7 @@ glabel DBlgtbeam_free
 /* 0860 */ sw     $ra, 0x1C($sp)
 /* 0864 */ sw     $gp, 0x18($sp)
 /* 0868 */ sw     $a1, 0x24($sp)
-/* 086C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 086C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0870 */ addiu  $a1, $zero, 0x2A
 /* 0874 */ jalr   $t9
 /* 0878 */ nop
@@ -1306,7 +1306,7 @@ glabel DBlgtbeam_isPlayerInBeam
 .L11C0:
 /* 11C0 */ neg.s  $f14, $f14
 .L11C4:
-/* 11C4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 11C4 */ lw     $t9, GOT_mathCosF($gp)
 /* 11C8 */ lh     $a0, 0x0($s0)
 /* 11CC */ swc1   $f14, 0x24($sp)
 /* 11D0 */ jalr   $t9
@@ -1327,7 +1327,7 @@ glabel DBlgtbeam_isPlayerInBeam
 .L120C:
 /* 120C */ neg.s  $f14, $f14
 .L1210:
-/* 1210 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1210 */ lw     $t9, GOT_mathSinF($gp)
 /* 1214 */ lh     $a0, 0x0($s0)
 /* 1218 */ swc1   $f18, 0x30($sp)
 /* 121C */ swc1   $f14, 0x24($sp)

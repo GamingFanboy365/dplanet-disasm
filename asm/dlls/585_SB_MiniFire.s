@@ -21,7 +21,7 @@ got_import dllFree, 0x18
 got_import D_8008C958, 0x1C
 got_import gDLL_partfx, 0x20
 got_import D_8008C950, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import texBlockModes, 0x2C
 got_import objDrawModel, 0x30
 got_import texAllowModes, 0x34
@@ -285,7 +285,7 @@ glabel SB_MiniFire_control
 /* 03A8 */ subu   $t2, $t0, $t9
 /* 03AC */ bgez   $t2, .L3C8
 /* 03B0 */ sw     $t2, 0xDC($s0)
-/* 03B4 */ lw     $t9, GOT_objDelete($gp)
+/* 03B4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03B8 */ or     $a0, $s0, $zero
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop

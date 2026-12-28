@@ -23,8 +23,8 @@ got_import joyGetPressed, 0x20
 got_import gDLL_partfx, 0x24
 got_import objDrawModel, 0x28
 got_import mathRnd, 0x2C
-got_import sinCosF_B, 0x30
-got_import sinCosF_A, 0x34
+got_import mathCosF, 0x30
+got_import mathSinF, 0x34
 dll_gp_relocs
     .word DBWaterCurve_setup
     .word DBWaterCurve_control
@@ -810,7 +810,7 @@ glabel DBWaterCurve_updateJet
 /* 0B04 */ nop
 .LB08:
 /* 0B08 */ sll    $t2, $s0, 16
-/* 0B0C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0B0C */ lw     $t9, GOT_mathCosF($gp)
 /* 0B10 */ sra    $a0, $t2, 16
 /* 0B14 */ or     $s0, $a0, $zero
 /* 0B18 */ sll    $t4, $a0, 17
@@ -836,7 +836,7 @@ glabel DBWaterCurve_updateJet
 /* 0B68 */ mfc1   $t0, $f18
 /* 0B6C */ nop
 /* 0B70 */ sh     $t0, 0x2($s1)
-/* 0B74 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B74 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ lw     $t2, 0x4($s5)

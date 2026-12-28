@@ -27,21 +27,21 @@ got_import gDLL_amsfx, 0x28
 got_import objSetNextColour, 0x2C
 got_import objDrawModel, 0x30
 got_import gDLL_partpoints, 0x34
-got_import objRemoveFromGroup, 0x38
+got_import objFreeObjectType, 0x38
 got_import objGetPlayer, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
 got_import objGetSidekick, 0x4C
 got_import objFindTexture, 0x50
-got_import sinCosF_A, 0x54
+got_import mathSinF, 0x54
 got_import objNewPlacement, 0x58
-got_import objCreate, 0x5C
+got_import objSetupObject, 0x5C
 got_import bitTableSet, 0x60
 got_import objHitsOn, 0x64
 got_import objSetAttack, 0x68
 got_import hitAddExtraObject, 0x6C
-got_import objDelete, 0x70
+got_import objFreeObject, 0x70
 dll_gp_relocs
     .word Lunaimar_initStates
     .word Lunaimar_ctor
@@ -513,7 +513,7 @@ glabel Lunaimar_free
 /* 0654 */ sw     $ra, 0x1C($sp)
 /* 0658 */ sw     $gp, 0x18($sp)
 /* 065C */ sw     $a1, 0x2C($sp)
-/* 0660 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0660 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0664 */ lw     $t6, 0xB8($a0)
 /* 0668 */ sw     $a0, 0x28($sp)
 /* 066C */ addiu  $a1, $zero, 0x4
@@ -955,7 +955,7 @@ glabel Lunaimar_updateActive
 /* 0CB4 */ lh     $t6, 0x12($v1)
 /* 0CB8 */ addiu  $t7, $t6, 0x1000
 /* 0CBC */ sh     $t7, 0x12($v1)
-/* 0CC0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CC0 */ lw     $t9, GOT_mathSinF($gp)
 /* 0CC4 */ lh     $a0, 0x12($v1)
 /* 0CC8 */ jalr   $t9
 /* 0CCC */ nop
@@ -1516,7 +1516,7 @@ glabel Lunaimar_spit
 /* 1504 */ sb     $t1, 0x6($v0)
 /* 1508 */ sb     $t1, 0x7($v0)
 /* 150C */ swc1   $f16, 0x10($v0)
-/* 1510 */ lw     $t9, GOT_objCreate($gp)
+/* 1510 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1514 */ sw     $zero, 0x10($sp)
 /* 1518 */ addiu  $a3, $zero, -0x1
 /* 151C */ jalr   $t9
@@ -1664,7 +1664,7 @@ glabel Lunaimar_showShield
 /* 173C */ sb     $t7, 0x6($v0)
 /* 1740 */ lbu    $t8, 0x7($s0)
 /* 1744 */ sb     $t8, 0x7($v0)
-/* 1748 */ lw     $t9, GOT_objCreate($gp)
+/* 1748 */ lw     $t9, GOT_objSetupObject($gp)
 /* 174C */ sw     $zero, 0x10($sp)
 /* 1750 */ jalr   $t9
 /* 1754 */ nop
@@ -2318,7 +2318,7 @@ glabel Lunaimar_logicDying
 /* 20B4 */ lw     $t3, 0x4C($a0)
 /* 20B8 */ bnez   $t3, .L20D0
 /* 20BC */ nop
-/* 20C0 */ lw     $t9, GOT_objDelete($gp)
+/* 20C0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 20C4 */ jalr   $t9
 /* 20C8 */ nop
 /* 20CC */ lw     $gp, 0x18($sp)

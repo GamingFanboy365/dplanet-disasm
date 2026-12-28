@@ -15,12 +15,12 @@ dll_export IMMultiSeq_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 dll_gp_relocs
     .word IMMultiSeq_setup
     .word IMMultiSeq_control
@@ -77,7 +77,7 @@ glabel IMMultiSeq_setup
 /* 0090 */ nop
 /* 0094 */ sb     $zero, 0xAD($a0)
 .L98:
-/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0098 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 009C */ addiu  $a1, $zero, 0x11
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -267,7 +267,7 @@ glabel IMMultiSeq_free
 /* 0328 */ sw     $ra, 0x1C($sp)
 /* 032C */ sw     $gp, 0x18($sp)
 /* 0330 */ sw     $a1, 0x24($sp)
-/* 0334 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0334 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0338 */ addiu  $a1, $zero, 0x11
 /* 033C */ jalr   $t9
 /* 0340 */ nop

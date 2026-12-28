@@ -33,7 +33,7 @@ got_import camGetDirectionFrom, 0x48
 got_import viIsOnScreen, 0x4C
 got_import objDrawModel, 0x50
 got_import gDLL_expgfx, 0x54
-got_import objDelete, 0x58
+got_import objFreeObject, 0x58
 got_import dllFree, 0x5C
 dll_gp_relocs
     .word SB_Lamp_setup
@@ -499,7 +499,7 @@ glabel SB_Lamp_free
 /* 067C */ lw     $a0, 0x4($t0)
 /* 0680 */ beql   $a0, $zero, .L69C
 /* 0684 */ lw     $t1, 0x24($sp)
-/* 0688 */ lw     $t9, GOT_objDelete($gp)
+/* 0688 */ lw     $t9, GOT_objFreeObject($gp)
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ lw     $gp, 0x18($sp)

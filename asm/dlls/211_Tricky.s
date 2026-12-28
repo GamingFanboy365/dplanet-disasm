@@ -37,7 +37,7 @@ dll_header_end
 dll_got
 got_import bitTableSet, 0x10
 got_import bitTableGet, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import routeAlloc, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import objGetPlayer, 0x24
@@ -49,9 +49,9 @@ got_page   1, 0x38
 got_import gDLL_hud, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_amsfx, 0x44
-got_import objFindNearestInGroup, 0x48
+got_import objGetNearestType, 0x48
 got_import objNewPlacement, 0x4C
-got_import objCreate, 0x50
+got_import objSetupObject, 0x50
 got_import D_8008C958, 0x54
 got_import objAdvanceAnim, 0x58
 got_import objLookUpdate, 0x5C
@@ -59,7 +59,7 @@ got_import objBlinkEyes, 0x60
 got_import objUpdateJawSound, 0x64
 got_import objDrawModel, 0x68
 got_import routeFree, 0x6C
-got_import objRemoveFromGroup, 0x70
+got_import objFreeObjectType, 0x70
 got_import gDLL_expgfx, 0x74
 got_import gDLL_modgfx, 0x78
 got_import gDLL_animseq, 0x7C
@@ -71,8 +71,8 @@ got_import vec3fDistanceXZ, 0x90
 got_import curveMoveAdvance, 0x94
 got_import trackFindRecord, 0x98
 got_import objGetGroup, 0x9C
-got_import sinCosF_A, 0xA0
-got_import sinCosF_B, 0xA4
+got_import mathSinF, 0xA0
+got_import mathCosF, 0xA4
 got_import arctan2Table, 0xA8
 got_import sinTable, 0xAC
 got_import cosTable, 0xB0
@@ -100,7 +100,7 @@ got_import objHitsOff, 0x104
 got_import objGetHit, 0x108
 got_import dllLoad, 0x10C
 got_import dllFree, 0x110
-got_import objDelete, 0x114
+got_import objFreeObject, 0x114
 got_import gDLL_baddiecontrol, 0x118
 got_import objIsInGroup, 0x11C
 got_import vec3fDistanceSquared, 0x120
@@ -289,7 +289,7 @@ glabel Tricky_setup
 /* 0198 */ addiu  $a1, $zero, 0x1
 /* 019C */ addiu  $t8, $t8, %lo(Tricky_seqCallback)
 /* 01A0 */ sw     $t8, 0xBC($a0)
-/* 01A4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 01A4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x38($sp)
@@ -711,7 +711,7 @@ glabel Tricky_control
 /* 07C0 */ lw     $at, GOT_ro($gp)
 /* 07C4 */ addiu  $t9, $zero, 0x2
 /* 07C8 */ sb     $t9, 0x1D($s0)
-/* 07CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 07CC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 07D0 */ lwc1   $f8, %lo(ro_948)($at)
 /* 07D4 */ addiu  $a0, $zero, 0x4
 /* 07D8 */ or     $a1, $s1, $zero
@@ -721,7 +721,7 @@ glabel Tricky_control
 /* 07E8 */ lw     $gp, 0x30($sp)
 /* 07EC */ sw     $v0, 0x4C($sp)
 /* 07F0 */ addiu  $a0, $zero, 0x28
-/* 07F4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 07F4 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 07F8 */ or     $a1, $s1, $zero
 /* 07FC */ addiu  $a2, $sp, 0x84
 /* 0800 */ jalr   $t9
@@ -859,7 +859,7 @@ glabel Tricky_control
 /* 09DC */ swc1   $f16, 0xC($v0)
 /* 09E0 */ lwc1   $f18, 0x20($s1)
 /* 09E4 */ swc1   $f18, 0x10($v0)
-/* 09E8 */ lw     $t9, GOT_objCreate($gp)
+/* 09E8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 09EC */ lw     $t2, 0x30($s1)
 /* 09F0 */ jalr   $t9
 /* 09F4 */ sw     $t2, 0x10($sp)
@@ -1258,7 +1258,7 @@ glabel Tricky_free
 /* 0FA8 */ lw     $gp, 0x20($sp)
 /* 0FAC */ or     $a0, $s1, $zero
 /* 0FB0 */ addiu  $a1, $zero, 0x1
-/* 0FB4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0FB4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0FB8 */ jalr   $t9
 /* 0FBC */ nop
 /* 0FC0 */ lw     $gp, 0x20($sp)
@@ -4452,7 +4452,7 @@ glabel Tricky_stateGuard
 /* 3D1C */ lw     $gp, 0x18($sp)
 /* 3D20 */ sw     $v0, 0x608($s0)
 /* 3D24 */ lw     $t0, 0x28($s0)
-/* 3D28 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3D28 */ lw     $t9, GOT_mathSinF($gp)
 /* 3D2C */ lh     $a0, 0x0($t0)
 /* 3D30 */ jalr   $t9
 /* 3D34 */ nop
@@ -4466,7 +4466,7 @@ glabel Tricky_stateGuard
 /* 3D54 */ swc1   $f10, 0x5F4($s0)
 /* 3D58 */ lwc1   $f16, 0x1C($v0)
 /* 3D5C */ swc1   $f16, 0x5F8($s0)
-/* 3D60 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3D60 */ lw     $t9, GOT_mathCosF($gp)
 /* 3D64 */ lh     $a0, 0x0($v0)
 /* 3D68 */ jalr   $t9
 /* 3D6C */ nop
@@ -5080,14 +5080,14 @@ glabel Tricky_stateFetchBall
 /* 465C */ lwc1   $f8, 0x10($s0)
 /* 4660 */ add.s  $f16, $f8, $f10
 /* 4664 */ swc1   $f16, 0x10($s0)
-/* 4668 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4668 */ lw     $t9, GOT_mathSinF($gp)
 /* 466C */ lh     $a0, 0x0($s2)
 /* 4670 */ jalr   $t9
 /* 4674 */ nop
 /* 4678 */ lw     $gp, 0x28($sp)
 /* 467C */ swc1   $f0, 0x30($sp)
 /* 4680 */ lh     $a0, 0x0($s2)
-/* 4684 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4684 */ lw     $t9, GOT_mathCosF($gp)
 /* 4688 */ jalr   $t9
 /* 468C */ nop
 /* 4690 */ lw     $s0, 0x5E4($s1)
@@ -10134,7 +10134,7 @@ glabel Tricky_takeCommandTarget
 /* 8F28 */ sw     $ra, 0x1C($sp)
 /* 8F2C */ sw     $gp, 0x18($sp)
 /* 8F30 */ sw     $a0, 0x20($sp)
-/* 8F34 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 8F34 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 8F38 */ lw     $t6, 0x20($sp)
 /* 8F3C */ addiu  $a0, $zero, 0x33
 /* 8F40 */ or     $a2, $zero, $zero
@@ -10265,7 +10265,7 @@ glabel Tricky_startFlame
 /* 9104 */ sb     $s4, 0x5($v0)
 /* 9108 */ sh     $s0, 0x1A($v0)
 /* 910C */ swc1   $f8, 0x10($v0)
-/* 9110 */ lw     $t9, GOT_objCreate($gp)
+/* 9110 */ lw     $t9, GOT_objSetupObject($gp)
 /* 9114 */ lw     $t8, 0x30($s1)
 /* 9118 */ lb     $a2, 0xAC($s1)
 /* 911C */ jalr   $t9
@@ -10306,7 +10306,7 @@ glabel Tricky_startFlame
 /* 91A8 */ sh     $t0, 0x1A($v0)
 /* 91AC */ sh     $t1, 0x1C($v0)
 /* 91B0 */ swc1   $f18, 0x10($v0)
-/* 91B4 */ lw     $t9, GOT_objCreate($gp)
+/* 91B4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 91B8 */ lw     $t2, 0x30($s1)
 /* 91BC */ lb     $a2, 0xAC($s1)
 /* 91C0 */ or     $a0, $v0, $zero
@@ -10490,7 +10490,7 @@ glabel Tricky_endFlame
 /* 945C */ nop
 /* 9460 */ lw     $gp, 0x20($sp)
 /* 9464 */ lw     $a0, 0x5F0($s2)
-/* 9468 */ lw     $t9, GOT_objDelete($gp)
+/* 9468 */ lw     $t9, GOT_objFreeObject($gp)
 /* 946C */ jalr   $t9
 /* 9470 */ nop
 /* 9474 */ or     $s1, $s2, $zero
@@ -10498,7 +10498,7 @@ glabel Tricky_endFlame
 /* 947C */ addiu  $s2, $zero, 0xC
 /* 9480 */ or     $s0, $zero, $zero
 .L9484:
-/* 9484 */ lw     $t9, GOT_objDelete($gp)
+/* 9484 */ lw     $t9, GOT_objFreeObject($gp)
 /* 9488 */ lw     $a0, 0x5E4($s1)
 /* 948C */ jalr   $t9
 /* 9490 */ nop

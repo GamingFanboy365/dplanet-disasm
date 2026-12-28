@@ -16,13 +16,13 @@ dll_header_end
 
 dll_got
 got_import objHitsOff, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import objGetPlayer, 0x24
 got_import objGetSidekick, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import gDLL_animseq, 0x30
 got_import objHitsOn, 0x34
 got_import objSetAttack, 0x38
@@ -44,9 +44,9 @@ got_import gDLL_partfx, 0x74
 got_import objSetNextColour, 0x78
 got_import objDrawModel, 0x7C
 got_import objGetAttachPoint, 0x80
-got_import sinCosF_A, 0x84
-got_import sinCosF_B, 0x88
-got_import objRemoveFromGroup, 0x8C
+got_import mathSinF, 0x84
+got_import mathCosF, 0x88
+got_import objFreeObjectType, 0x8C
 dll_gp_relocs
     .word CCsandwormBoss_setup
     .word CCsandwormBoss_control
@@ -108,7 +108,7 @@ glabel CCsandwormBoss_setup
 /* 007C */ lw     $t1, GOT_text($gp)
 /* 0080 */ addiu  $t1, $t1, %lo(CCsandwormBoss_seqCallback)
 /* 0084 */ sw     $t1, 0xBC($s0)
-/* 0088 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0088 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -323,7 +323,7 @@ glabel CCsandwormBoss_updateIntro
 .L398:
 /* 0398 */ bnel   $t8, $zero, .L3C0
 /* 039C */ lbu    $v0, 0x0($s0)
-/* 03A0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 03A0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 03A4 */ addiu  $a0, $zero, 0x11
 /* 03A8 */ lw     $a1, 0x20($sp)
 /* 03AC */ jalr   $t9
@@ -500,7 +500,7 @@ glabel CCsandwormBoss_updateFight
 /* 0628 */ add.s  $f8, $f4, $f6
 /* 062C */ addiu  $a2, $sp, 0x48
 /* 0630 */ swc1   $f8, 0x18($s0)
-/* 0634 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0634 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0638 */ lwc1   $f10, %lo(ro_178)($at)
 /* 063C */ jalr   $t9
 /* 0640 */ swc1   $f10, 0x48($sp)
@@ -972,7 +972,7 @@ glabel CCsandwormBoss_updateFight
 /* 0D40 */ b      .LFE0
 /* 0D44 */ sb     $t5, 0x1($s0)
 .LD48:
-/* 0D48 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0D48 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0D4C */ mtc1   $at, $f16
 /* 0D50 */ addiu  $a2, $sp, 0x48
 /* 0D54 */ jalr   $t9
@@ -1751,7 +1751,7 @@ glabel CCsandwormBoss_print
 /* 188C */ lui    $at, 0x4170
 /* 1890 */ mtc1   $at, $f6
 /* 1894 */ lwc1   $f4, 0x10($s1)
-/* 1898 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1898 */ lw     $t9, GOT_mathSinF($gp)
 /* 189C */ add.s  $f10, $f4, $f6
 /* 18A0 */ swc1   $f10, 0x48($sp)
 /* 18A4 */ jalr   $t9
@@ -1761,7 +1761,7 @@ glabel CCsandwormBoss_print
 /* 18B4 */ lwc1   $f8, 0x44($sp)
 /* 18B8 */ lw     $gp, 0x28($sp)
 /* 18BC */ mul.s  $f18, $f0, $f16
-/* 18C0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 18C0 */ lw     $t9, GOT_mathCosF($gp)
 /* 18C4 */ sub.s  $f4, $f8, $f18
 /* 18C8 */ swc1   $f4, 0x44($sp)
 /* 18CC */ jalr   $t9
@@ -1885,7 +1885,7 @@ glabel CCsandwormBoss_free
 /* 1A94 */ lw     $gp, 0x18($sp)
 /* 1A98 */ lw     $a0, 0x20($sp)
 /* 1A9C */ addiu  $a1, $zero, 0x4
-/* 1AA0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1AA0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1AA4 */ jalr   $t9
 /* 1AA8 */ nop
 /* 1AAC */ lw     $gp, 0x18($sp)

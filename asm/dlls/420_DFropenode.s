@@ -26,7 +26,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objGetList, 0x18
 got_import sqrtf, 0x1C
 got_import arctan2f, 0x20
@@ -35,12 +35,12 @@ got_import texSetup, 0x28
 got_import lightGetAmbient, 0x2C
 got_import dlSetPrimColour, 0x30
 got_import bcopy, 0x34
-got_import sinCosF_B, 0x38
-got_import sinCosF_A, 0x3C
+got_import mathCosF, 0x38
+got_import mathSinF, 0x3C
 got_import dlTriangles, 0x40
 got_import lightSetPrimColour, 0x44
-got_import texFree, 0x48
-got_import objRemoveFromGroup, 0x4C
+got_import texFreeTexture, 0x48
+got_import objFreeObjectType, 0x4C
 got_import objGetGroup, 0x50
 got_import mmAlloc, 0x54
 got_import mmFree, 0x58
@@ -100,7 +100,7 @@ glabel DFropenode_setup
 /* 0068 */ sw     $v0, %lo(data_0)($at)
 /* 006C */ lbu    $v1, %lo(data_4)($v1)
 .L70:
-/* 0070 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0070 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0074 */ lw     $at, GOT_data($gp)
 /* 0078 */ addiu  $t6, $v1, 0x1
 /* 007C */ lw     $a0, 0x20($sp)
@@ -590,7 +590,7 @@ glabel DFropenode_print
 .L7BC:
 /* 07BC */ addu   $s0, $s2, $t9
 /* 07C0 */ lh     $t0, 0x0($s0)
-/* 07C4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 07C4 */ lw     $t9, GOT_mathCosF($gp)
 /* 07C8 */ lh     $a0, 0x18($s3)
 /* 07CC */ mtc1   $t0, $f6
 /* 07D0 */ jalr   $t9
@@ -601,7 +601,7 @@ glabel DFropenode_print
 /* 07E4 */ mfc1   $t2, $f10
 /* 07E8 */ nop
 /* 07EC */ sh     $t2, 0x0($s0)
-/* 07F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 07F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 07F4 */ lh     $a0, 0x18($s3)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
@@ -729,13 +729,13 @@ glabel DFropenode_free
 /* 09C8 */ andi   $t8, $t7, 0xFF
 /* 09CC */ bnez   $t8, .L9E8
 /* 09D0 */ sb     $t7, 0x0($v0)
-/* 09D4 */ lw     $t9, GOT_texFree($gp)
+/* 09D4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 09D8 */ lw     $a0, GOT_data($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ lw     $a0, %lo(data_0)($a0)
 /* 09E4 */ lw     $gp, 0x20($sp)
 .L9E8:
-/* 09E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 09E8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 09EC */ or     $a0, $s0, $zero
 /* 09F0 */ addiu  $a1, $zero, 0x19
 /* 09F4 */ jalr   $t9

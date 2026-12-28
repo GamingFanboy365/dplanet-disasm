@@ -29,14 +29,14 @@ got_import gDLL_newday, 0x30
 got_import objSetNextColour, 0x34
 got_import objDrawModel, 0x38
 got_import gDLL_partpoints, 0x3C
-got_import objRemoveFromGroup, 0x40
-got_import objDelete, 0x44
+got_import objFreeObjectType, 0x40
+got_import objFreeObject, 0x44
 got_import objGetPlayer, 0x48
 got_import sqrtf, 0x4C
 got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
 got_import objNewPlacement, 0x58
-got_import objCreate, 0x5C
+got_import objSetupObject, 0x5C
 got_import osTvType, 0x60
 got_import objGetList, 0x64
 got_import bitTableSet, 0x68
@@ -565,7 +565,7 @@ glabel SnowWormSmall_free
 /* 06FC */ sw     $gp, 0x18($sp)
 /* 0700 */ sw     $a1, 0x2C($sp)
 /* 0704 */ or     $a3, $a0, $zero
-/* 0708 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0708 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 070C */ lw     $t6, 0xB8($a3)
 /* 0710 */ sw     $a3, 0x28($sp)
 /* 0714 */ or     $a0, $a3, $zero
@@ -577,7 +577,7 @@ glabel SnowWormSmall_free
 /* 072C */ lw     $a0, 0xC8($a3)
 /* 0730 */ beqz   $a0, .L754
 /* 0734 */ nop
-/* 0738 */ lw     $t9, GOT_objDelete($gp)
+/* 0738 */ lw     $t9, GOT_objFreeObject($gp)
 /* 073C */ sw     $a3, 0x28($sp)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
@@ -1249,7 +1249,7 @@ glabel SnowWormSmall_createSpit
 /* 10E8 */ sb     $t0, 0x6($v0)
 /* 10EC */ sb     $t0, 0x7($v0)
 /* 10F0 */ swc1   $f16, 0x10($v0)
-/* 10F4 */ lw     $t9, GOT_objCreate($gp)
+/* 10F4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 10F8 */ sw     $zero, 0x10($sp)
 /* 10FC */ addiu  $a3, $zero, -0x1
 /* 1100 */ jalr   $t9
@@ -2440,7 +2440,7 @@ glabel SnowWormSmall_stateDie
 /* 223C */ lw     $gp, 0x20($sp)
 /* 2240 */ bnez   $t3, .L225C
 /* 2244 */ nop
-/* 2248 */ lw     $t9, GOT_objDelete($gp)
+/* 2248 */ lw     $t9, GOT_objFreeObject($gp)
 /* 224C */ or     $a0, $s0, $zero
 /* 2250 */ jalr   $t9
 /* 2254 */ nop

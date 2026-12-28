@@ -18,7 +18,7 @@ dll_got
 got_import dllLoad, 0x10
 got_import objGetPlayer, 0x14
 got_import D_8008C958, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
 got_import diPrintf, 0x28
@@ -122,7 +122,7 @@ glabel DFP_BomBot_control
 /* 0118 */ slti   $at, $t1, 0x2
 /* 011C */ beql   $at, $zero, .L4C8
 /* 0120 */ lw     $ra, 0x34($sp)
-/* 0124 */ lw     $t9, GOT_objDelete($gp)
+/* 0124 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0128 */ or     $a0, $s0, $zero
 /* 012C */ jalr   $t9
 /* 0130 */ nop

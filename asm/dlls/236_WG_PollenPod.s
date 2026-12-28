@@ -27,12 +27,12 @@ got_import sqrtf, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_objfsa, 0x38
 got_import objDrawModel, 0x3C
-got_import objRemoveFromGroup, 0x40
-got_import objDelete, 0x44
+got_import objFreeObjectType, 0x40
+got_import objFreeObject, 0x44
 got_import objNewPlacement, 0x48
 got_import sinTable, 0x4C
 got_import cosTable, 0x50
-got_import objCreate, 0x54
+got_import objSetupObject, 0x54
 got_import mathRnd, 0x58
 got_import objHitsOn, 0x5C
 got_import objSetAttack, 0x60
@@ -559,7 +559,7 @@ glabel WG_PollenPod_free
 /* 0744 */ sw     $gp, 0x18($sp)
 /* 0748 */ sw     $a1, 0x2C($sp)
 /* 074C */ or     $a3, $a0, $zero
-/* 0750 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0750 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0754 */ lw     $t6, 0xB8($a3)
 /* 0758 */ sw     $a3, 0x28($sp)
 /* 075C */ or     $a0, $a3, $zero
@@ -571,7 +571,7 @@ glabel WG_PollenPod_free
 /* 0774 */ lw     $a0, 0xC8($a3)
 /* 0778 */ beqz   $a0, .L79C
 /* 077C */ nop
-/* 0780 */ lw     $t9, GOT_objDelete($gp)
+/* 0780 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0784 */ sw     $a3, 0x28($sp)
 /* 0788 */ jalr   $t9
 /* 078C */ nop
@@ -671,7 +671,7 @@ glabel WG_PollenPod_shootPollen
 /* 08D8 */ addiu  $a1, $zero, 0x5
 /* 08DC */ addiu  $a2, $zero, -0x1
 /* 08E0 */ swc1   $f4, 0x10($s0)
-/* 08E4 */ lw     $t9, GOT_objCreate($gp)
+/* 08E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 08E8 */ sw     $zero, 0x10($sp)
 /* 08EC */ addiu  $a3, $zero, -0x1
 /* 08F0 */ jalr   $t9
@@ -1049,7 +1049,7 @@ glabel WG_PollenPod_moveStateDead
 /* 0E68 */ lbu    $t7, 0x36($s0)
 /* 0E6C */ bnel   $t7, $zero, .LE8C
 /* 0E70 */ or     $v0, $zero, $zero
-/* 0E74 */ lw     $t9, GOT_objDelete($gp)
+/* 0E74 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0E78 */ or     $a0, $s0, $zero
 /* 0E7C */ jalr   $t9
 /* 0E80 */ nop

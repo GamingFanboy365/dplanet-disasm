@@ -24,7 +24,7 @@ got_import D_8008C950, 0x24
 got_import objDrawModel, 0x28
 got_func   MMP_Bridge_control, 0x2C
 got_import objFindTexture, 0x30
-got_import sinCosF_A, 0x34
+got_import mathSinF, 0x34
 dll_gp_relocs
     .word MMP_Bridge_setup
     .word MMP_Bridge_control
@@ -817,7 +817,7 @@ glabel MMP_Bridge_waveVertices
 /* 0AC0 */ addu   $v0, $t9, $t0
 /* 0AC4 */ blez   $t3, .LB14
 /* 0AC8 */ nop
-/* 0ACC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0ACC */ lw     $t9, GOT_mathSinF($gp)
 /* 0AD0 */ sll    $a0, $v0, 16
 /* 0AD4 */ sra    $t4, $a0, 16
 /* 0AD8 */ jalr   $t9
@@ -836,7 +836,7 @@ glabel MMP_Bridge_waveVertices
 /* 0B0C */ b      .LB5C
 /* 0B10 */ sh     $t9, 0x0($s0)
 .LB14:
-/* 0B14 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B14 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B18 */ sll    $a0, $v0, 16
 /* 0B1C */ sra    $t0, $a0, 16
 /* 0B20 */ jalr   $t9

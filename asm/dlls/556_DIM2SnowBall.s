@@ -22,7 +22,7 @@ got_import curveCoefHermite, 0x1C
 got_import curveMoveInit, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_partfx, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import D_8008C958, 0x30
 got_import objMove, 0x34
 got_import hitLinesMove, 0x38
@@ -274,7 +274,7 @@ glabel DIM2SnowBall_control
 /* 033C */ lw     $gp, 0x38($sp)
 /* 0340 */ bnez   $t6, .L35C
 /* 0344 */ nop
-/* 0348 */ lw     $t9, GOT_objDelete($gp)
+/* 0348 */ lw     $t9, GOT_objFreeObject($gp)
 /* 034C */ or     $a0, $s0, $zero
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
@@ -416,7 +416,7 @@ glabel DIM2SnowBall_control
 /* 0568 */ lw     $t4, 0x80($sp)
 /* 056C */ beql   $t4, $zero, .L58C
 /* 0570 */ lw     $t9, 0x10($s1)
-/* 0574 */ lw     $t9, GOT_objDelete($gp)
+/* 0574 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0578 */ or     $a0, $s0, $zero
 /* 057C */ jalr   $t9
 /* 0580 */ nop

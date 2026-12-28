@@ -17,7 +17,7 @@ dll_export SC_golden_nugge_setPosition  # 8
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objAllocMessages, 0x14
 got_import bitTableGet, 0x18
 got_import D_8008C950, 0x1C
@@ -31,7 +31,7 @@ got_import gDLL_amsfx, 0x38
 got_import objDrawModel, 0x3C
 got_import mathRnd, 0x40
 got_import D_8008C958, 0x44
-got_import objRemoveFromGroup, 0x48
+got_import objFreeObjectType, 0x48
 got_import hitTrackGetHeights, 0x4C
 got_import sqrtf, 0x50
 got_import objMove, 0x54
@@ -72,7 +72,7 @@ glabel SC_golden_nugge_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s1, 0x1C($sp)
 /* 0044 */ sw     $a1, 0x2C($sp)
-/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0048 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 004C */ lw     $s1, 0xB8($s0)
 /* 0050 */ sw     $a2, 0x2C($sp)
 /* 0054 */ or     $a0, $s0, $zero
@@ -515,7 +515,7 @@ glabel SC_golden_nugge_free
 /* 0694 */ sw     $ra, 0x1C($sp)
 /* 0698 */ sw     $gp, 0x18($sp)
 /* 069C */ sw     $a1, 0x24($sp)
-/* 06A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 06A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 06A4 */ addiu  $a1, $zero, 0x5
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop

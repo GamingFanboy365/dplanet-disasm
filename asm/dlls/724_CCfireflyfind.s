@@ -21,13 +21,13 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import bitTableSet, 0x1C
 got_import objGetSidekick, 0x20
 got_import gDLL_hud, 0x24
 got_import objGetHit, 0x28
 got_import gDLL_animseq, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 dll_gp_relocs
     .word CCfireflyfind_setup
     .word CCfireflyfind_control
@@ -82,7 +82,7 @@ glabel CCfireflyfind_setup
 /* 008C */ lw     $gp, 0x18($sp)
 /* 0090 */ addiu  $a1, $zero, 0x30
 /* 0094 */ sw     $v0, 0x4($t2)
-/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0098 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 009C */ lw     $a0, 0x28($sp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -268,7 +268,7 @@ glabel CCfireflyfind_free
 /* 0308 */ sw     $ra, 0x1C($sp)
 /* 030C */ sw     $gp, 0x18($sp)
 /* 0310 */ sw     $a1, 0x24($sp)
-/* 0314 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0314 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0318 */ addiu  $a1, $zero, 0x30
 /* 031C */ jalr   $t9
 /* 0320 */ nop

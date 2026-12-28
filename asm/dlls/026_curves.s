@@ -55,8 +55,8 @@ got_import mathRnd, 0x14
 got_func   curvesFind, 0x18
 got_func   curvesIsEnd, 0x1C
 got_func   curvesGetNext, 0x20
-got_import sinCosF_A, 0x24
-got_import sinCosF_B, 0x28
+got_import mathSinF, 0x24
+got_import mathCosF, 0x28
 got_func   curvesIsStart, 0x2C
 got_func   curvesGetPrevious, 0x30
 got_import objGetList, 0x34
@@ -1255,7 +1255,7 @@ glabel curvesMakeSpline
 /* 0F74 */ lwc1   $f18, 0x10($v0)
 /* 0F78 */ swc1   $f18, -0x4($s1)
 /* 0F7C */ lb     $t0, 0x2C($s4)
-/* 0F80 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F80 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F84 */ sll    $t1, $t0, 24
 /* 0F88 */ jalr   $t9
 /* 0F8C */ sra    $a0, $t1, 16
@@ -1273,7 +1273,7 @@ glabel curvesMakeSpline
 /* 0FB8 */ add.s  $f10, $f20, $f20
 /* 0FBC */ swc1   $f10, 0x0($s0)
 /* 0FC0 */ lb     $t4, 0x2D($s4)
-/* 0FC4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0FC4 */ lw     $t9, GOT_mathSinF($gp)
 /* 0FC8 */ sll    $t5, $t4, 24
 /* 0FCC */ jalr   $t9
 /* 0FD0 */ sra    $a0, $t5, 16
@@ -1293,7 +1293,7 @@ glabel curvesMakeSpline
 /* 1004 */ lb     $t7, 0x2C($s4)
 /* 1008 */ sll    $t9, $t7, 24
 /* 100C */ sra    $a0, $t9, 16
-/* 1010 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1010 */ lw     $t9, GOT_mathCosF($gp)
 /* 1014 */ jalr   $t9
 /* 1018 */ nop
 /* 101C */ lbu    $t1, 0x2E($s4)
@@ -1314,7 +1314,7 @@ glabel curvesMakeSpline
 /* 1054 */ add.s  $f4, $f20, $f20
 /* 1058 */ swc1   $f4, -0x4($s1)
 /* 105C */ lb     $t2, 0x2C($s3)
-/* 1060 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1060 */ lw     $t9, GOT_mathSinF($gp)
 /* 1064 */ sll    $t3, $t2, 24
 /* 1068 */ jalr   $t9
 /* 106C */ sra    $a0, $t3, 16
@@ -1332,7 +1332,7 @@ glabel curvesMakeSpline
 /* 1098 */ add.s  $f16, $f20, $f20
 /* 109C */ swc1   $f16, 0x0($s0)
 /* 10A0 */ lb     $t6, 0x2D($s3)
-/* 10A4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 10A4 */ lw     $t9, GOT_mathSinF($gp)
 /* 10A8 */ sll    $t8, $t6, 24
 /* 10AC */ jalr   $t9
 /* 10B0 */ sra    $a0, $t8, 16
@@ -1350,7 +1350,7 @@ glabel curvesMakeSpline
 /* 10DC */ add.s  $f6, $f20, $f20
 /* 10E0 */ swc1   $f6, 0x0($s2)
 /* 10E4 */ lb     $t0, 0x2C($s3)
-/* 10E8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 10E8 */ lw     $t9, GOT_mathCosF($gp)
 /* 10EC */ sll    $t1, $t0, 24
 /* 10F0 */ jalr   $t9
 /* 10F4 */ sra    $a0, $t1, 16
@@ -1433,7 +1433,7 @@ glabel curvesMakeSpline
 /* 1214 */ lb     $t7, 0x2C($s4)
 /* 1218 */ sll    $t9, $t7, 24
 /* 121C */ sra    $a0, $t9, 16
-/* 1220 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1220 */ lw     $t9, GOT_mathSinF($gp)
 /* 1224 */ jalr   $t9
 /* 1228 */ nop
 /* 122C */ lbu    $t1, 0x2E($s4)
@@ -1450,7 +1450,7 @@ glabel curvesMakeSpline
 /* 1254 */ add.s  $f10, $f20, $f20
 /* 1258 */ swc1   $f10, 0x0($s0)
 /* 125C */ lb     $t2, 0x2D($s4)
-/* 1260 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1260 */ lw     $t9, GOT_mathSinF($gp)
 /* 1264 */ sll    $t3, $t2, 24
 /* 1268 */ jalr   $t9
 /* 126C */ sra    $a0, $t3, 16
@@ -1468,7 +1468,7 @@ glabel curvesMakeSpline
 /* 1298 */ add.s  $f8, $f20, $f20
 /* 129C */ swc1   $f8, 0x0($s2)
 /* 12A0 */ lb     $t5, 0x2C($s4)
-/* 12A4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 12A4 */ lw     $t9, GOT_mathCosF($gp)
 /* 12A8 */ sll    $t8, $t5, 24
 /* 12AC */ jalr   $t9
 /* 12B0 */ sra    $a0, $t8, 16
@@ -1490,7 +1490,7 @@ glabel curvesMakeSpline
 /* 12EC */ add.s  $f4, $f20, $f20
 /* 12F0 */ swc1   $f4, -0x4($s1)
 /* 12F4 */ lb     $t0, 0x2C($s3)
-/* 12F8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 12F8 */ lw     $t9, GOT_mathSinF($gp)
 /* 12FC */ sll    $t1, $t0, 24
 /* 1300 */ jalr   $t9
 /* 1304 */ sra    $a0, $t1, 16
@@ -1508,7 +1508,7 @@ glabel curvesMakeSpline
 /* 1330 */ add.s  $f16, $f20, $f20
 /* 1334 */ swc1   $f16, 0x0($s0)
 /* 1338 */ lb     $t4, 0x2D($s3)
-/* 133C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 133C */ lw     $t9, GOT_mathSinF($gp)
 /* 1340 */ sll    $t6, $t4, 24
 /* 1344 */ jalr   $t9
 /* 1348 */ sra    $a0, $t6, 16
@@ -1528,7 +1528,7 @@ glabel curvesMakeSpline
 /* 137C */ lb     $t7, 0x2C($s3)
 /* 1380 */ sll    $t9, $t7, 24
 /* 1384 */ sra    $a0, $t9, 16
-/* 1388 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1388 */ lw     $t9, GOT_mathCosF($gp)
 /* 138C */ jalr   $t9
 /* 1390 */ nop
 /* 1394 */ lbu    $t1, 0x2E($s3)
@@ -4993,7 +4993,7 @@ glabel curvesMoveStart
 /* 4494 */ lwc1   $f4, 0x8($t0)
 /* 4498 */ swc1   $f4, 0xBC($s0)
 /* 449C */ lb     $t1, 0x2C($v0)
-/* 44A0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 44A0 */ lw     $t9, GOT_mathSinF($gp)
 /* 44A4 */ sll    $t2, $t1, 24
 /* 44A8 */ jalr   $t9
 /* 44AC */ sra    $a0, $t2, 16
@@ -5013,7 +5013,7 @@ glabel curvesMoveStart
 /* 44E0 */ add.s  $f16, $f2, $f2
 /* 44E4 */ swc1   $f16, 0xC0($s0)
 /* 44E8 */ lb     $t7, 0x2C($t6)
-/* 44EC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 44EC */ lw     $t9, GOT_mathSinF($gp)
 /* 44F0 */ sll    $t8, $t7, 24
 /* 44F4 */ jalr   $t9
 /* 44F8 */ sra    $a0, $t8, 16
@@ -5037,7 +5037,7 @@ glabel curvesMoveStart
 /* 453C */ lwc1   $f16, 0xC($v1)
 /* 4540 */ swc1   $f16, 0xDC($s0)
 /* 4544 */ lb     $t1, 0x2D($v0)
-/* 4548 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4548 */ lw     $t9, GOT_mathSinF($gp)
 /* 454C */ sll    $t2, $t1, 24
 /* 4550 */ jalr   $t9
 /* 4554 */ sra    $a0, $t2, 16
@@ -5057,7 +5057,7 @@ glabel curvesMoveStart
 /* 4588 */ add.s  $f10, $f2, $f2
 /* 458C */ swc1   $f10, 0xE0($s0)
 /* 4590 */ lb     $t7, 0x2D($t6)
-/* 4594 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4594 */ lw     $t9, GOT_mathSinF($gp)
 /* 4598 */ sll    $t8, $t7, 24
 /* 459C */ jalr   $t9
 /* 45A0 */ sra    $a0, $t8, 16
@@ -5081,7 +5081,7 @@ glabel curvesMoveStart
 /* 45E4 */ lwc1   $f10, 0x10($v1)
 /* 45E8 */ swc1   $f10, 0xFC($s0)
 /* 45EC */ lb     $t1, 0x2C($v0)
-/* 45F0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 45F0 */ lw     $t9, GOT_mathCosF($gp)
 /* 45F4 */ sll    $t2, $t1, 24
 /* 45F8 */ jalr   $t9
 /* 45FC */ sra    $a0, $t2, 16
@@ -5101,7 +5101,7 @@ glabel curvesMoveStart
 /* 4630 */ add.s  $f4, $f2, $f2
 /* 4634 */ swc1   $f4, 0x100($s0)
 /* 4638 */ lb     $t7, 0x2C($t6)
-/* 463C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 463C */ lw     $t9, GOT_mathCosF($gp)
 /* 4640 */ sll    $t8, $t7, 24
 /* 4644 */ jalr   $t9
 /* 4648 */ sra    $a0, $t8, 16
@@ -5244,7 +5244,7 @@ glabel curvesMoveNext
 /* 4838 */ swc1   $f6, 0xBC($s0)
 /* 483C */ lb     $t9, 0x2C($v0)
 /* 4840 */ sll    $t0, $t9, 24
-/* 4844 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4844 */ lw     $t9, GOT_mathSinF($gp)
 /* 4848 */ sra    $a0, $t0, 16
 /* 484C */ jalr   $t9
 /* 4850 */ nop
@@ -5264,7 +5264,7 @@ glabel curvesMoveNext
 /* 4884 */ add.s  $f18, $f2, $f2
 /* 4888 */ swc1   $f18, 0xC0($s0)
 /* 488C */ lb     $t5, 0x2C($t4)
-/* 4890 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4890 */ lw     $t9, GOT_mathSinF($gp)
 /* 4894 */ sll    $t6, $t5, 24
 /* 4898 */ jalr   $t9
 /* 489C */ sra    $a0, $t6, 16
@@ -5289,7 +5289,7 @@ glabel curvesMoveNext
 /* 48E4 */ swc1   $f18, 0xDC($s0)
 /* 48E8 */ lb     $t9, 0x2D($v0)
 /* 48EC */ sll    $t0, $t9, 24
-/* 48F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 48F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 48F4 */ sra    $a0, $t0, 16
 /* 48F8 */ jalr   $t9
 /* 48FC */ nop
@@ -5309,7 +5309,7 @@ glabel curvesMoveNext
 /* 4930 */ add.s  $f16, $f2, $f2
 /* 4934 */ swc1   $f16, 0xE0($s0)
 /* 4938 */ lb     $t5, 0x2D($t4)
-/* 493C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 493C */ lw     $t9, GOT_mathSinF($gp)
 /* 4940 */ sll    $t6, $t5, 24
 /* 4944 */ jalr   $t9
 /* 4948 */ sra    $a0, $t6, 16
@@ -5334,7 +5334,7 @@ glabel curvesMoveNext
 /* 4990 */ swc1   $f16, 0xFC($s0)
 /* 4994 */ lb     $t9, 0x2C($v0)
 /* 4998 */ sll    $t0, $t9, 24
-/* 499C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 499C */ lw     $t9, GOT_mathCosF($gp)
 /* 49A0 */ sra    $a0, $t0, 16
 /* 49A4 */ jalr   $t9
 /* 49A8 */ nop
@@ -5354,7 +5354,7 @@ glabel curvesMoveNext
 /* 49DC */ add.s  $f6, $f2, $f2
 /* 49E0 */ swc1   $f6, 0x100($s0)
 /* 49E4 */ lb     $t5, 0x2C($t4)
-/* 49E8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 49E8 */ lw     $t9, GOT_mathCosF($gp)
 /* 49EC */ sll    $t6, $t5, 24
 /* 49F0 */ jalr   $t9
 /* 49F4 */ sra    $a0, $t6, 16
@@ -5381,7 +5381,7 @@ glabel curvesMoveNext
 /* 4A40 */ lwc1   $f6, 0x8($t0)
 /* 4A44 */ swc1   $f6, 0xBC($s0)
 /* 4A48 */ lb     $t1, 0x2C($v0)
-/* 4A4C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4A4C */ lw     $t9, GOT_mathSinF($gp)
 /* 4A50 */ sll    $t2, $t1, 24
 /* 4A54 */ jalr   $t9
 /* 4A58 */ sra    $a0, $t2, 16
@@ -5401,7 +5401,7 @@ glabel curvesMoveNext
 /* 4A8C */ add.s  $f18, $f2, $f2
 /* 4A90 */ swc1   $f18, 0xC0($s0)
 /* 4A94 */ lb     $t7, 0x2C($t6)
-/* 4A98 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4A98 */ lw     $t9, GOT_mathSinF($gp)
 /* 4A9C */ sll    $t8, $t7, 24
 /* 4AA0 */ jalr   $t9
 /* 4AA4 */ sra    $a0, $t8, 16
@@ -5425,7 +5425,7 @@ glabel curvesMoveNext
 /* 4AE8 */ lwc1   $f18, 0xC($v1)
 /* 4AEC */ swc1   $f18, 0xDC($s0)
 /* 4AF0 */ lb     $t1, 0x2D($v0)
-/* 4AF4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4AF4 */ lw     $t9, GOT_mathSinF($gp)
 /* 4AF8 */ sll    $t2, $t1, 24
 /* 4AFC */ jalr   $t9
 /* 4B00 */ sra    $a0, $t2, 16
@@ -5445,7 +5445,7 @@ glabel curvesMoveNext
 /* 4B34 */ add.s  $f16, $f2, $f2
 /* 4B38 */ swc1   $f16, 0xE0($s0)
 /* 4B3C */ lb     $t7, 0x2D($t6)
-/* 4B40 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4B40 */ lw     $t9, GOT_mathSinF($gp)
 /* 4B44 */ sll    $t8, $t7, 24
 /* 4B48 */ jalr   $t9
 /* 4B4C */ sra    $a0, $t8, 16
@@ -5469,7 +5469,7 @@ glabel curvesMoveNext
 /* 4B90 */ lwc1   $f16, 0x10($v1)
 /* 4B94 */ swc1   $f16, 0xFC($s0)
 /* 4B98 */ lb     $t1, 0x2C($v0)
-/* 4B9C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4B9C */ lw     $t9, GOT_mathCosF($gp)
 /* 4BA0 */ sll    $t2, $t1, 24
 /* 4BA4 */ jalr   $t9
 /* 4BA8 */ sra    $a0, $t2, 16
@@ -5489,7 +5489,7 @@ glabel curvesMoveNext
 /* 4BDC */ add.s  $f6, $f2, $f2
 /* 4BE0 */ swc1   $f6, 0x100($s0)
 /* 4BE4 */ lb     $t7, 0x2C($t6)
-/* 4BE8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4BE8 */ lw     $t9, GOT_mathCosF($gp)
 /* 4BEC */ sll    $t8, $t7, 24
 /* 4BF0 */ jalr   $t9
 /* 4BF4 */ sra    $a0, $t8, 16
@@ -5588,7 +5588,7 @@ glabel curvesMoveTurn
 /* 4D34 */ lb     $t8, 0x2C($v0)
 /* 4D38 */ sll    $t9, $t8, 24
 /* 4D3C */ sra    $a0, $t9, 16
-/* 4D40 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4D40 */ lw     $t9, GOT_mathSinF($gp)
 /* 4D44 */ jalr   $t9
 /* 4D48 */ nop
 /* 4D4C */ lw     $t1, 0xA0($s0)
@@ -5607,7 +5607,7 @@ glabel curvesMoveTurn
 /* 4D7C */ add.s  $f4, $f2, $f2
 /* 4D80 */ swc1   $f4, 0xC0($s0)
 /* 4D84 */ lb     $t4, 0x2C($t3)
-/* 4D88 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4D88 */ lw     $t9, GOT_mathSinF($gp)
 /* 4D8C */ sll    $t5, $t4, 24
 /* 4D90 */ jalr   $t9
 /* 4D94 */ sra    $a0, $t5, 16
@@ -5633,7 +5633,7 @@ glabel curvesMoveTurn
 /* 4DE0 */ lb     $t8, 0x2D($v0)
 /* 4DE4 */ sll    $t9, $t8, 24
 /* 4DE8 */ sra    $a0, $t9, 16
-/* 4DEC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4DEC */ lw     $t9, GOT_mathSinF($gp)
 /* 4DF0 */ jalr   $t9
 /* 4DF4 */ nop
 /* 4DF8 */ lw     $t1, 0xA0($s0)
@@ -5652,7 +5652,7 @@ glabel curvesMoveTurn
 /* 4E28 */ add.s  $f18, $f2, $f2
 /* 4E2C */ swc1   $f18, 0xE0($s0)
 /* 4E30 */ lb     $t4, 0x2D($t3)
-/* 4E34 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4E34 */ lw     $t9, GOT_mathSinF($gp)
 /* 4E38 */ sll    $t5, $t4, 24
 /* 4E3C */ jalr   $t9
 /* 4E40 */ sra    $a0, $t5, 16
@@ -5678,7 +5678,7 @@ glabel curvesMoveTurn
 /* 4E8C */ lb     $t8, 0x2C($v0)
 /* 4E90 */ sll    $t9, $t8, 24
 /* 4E94 */ sra    $a0, $t9, 16
-/* 4E98 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4E98 */ lw     $t9, GOT_mathCosF($gp)
 /* 4E9C */ jalr   $t9
 /* 4EA0 */ nop
 /* 4EA4 */ lw     $t1, 0xA0($s0)
@@ -5697,7 +5697,7 @@ glabel curvesMoveTurn
 /* 4ED4 */ add.s  $f8, $f2, $f2
 /* 4ED8 */ swc1   $f8, 0x100($s0)
 /* 4EDC */ lb     $t4, 0x2C($t3)
-/* 4EE0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4EE0 */ lw     $t9, GOT_mathCosF($gp)
 /* 4EE4 */ sll    $t5, $t4, 24
 /* 4EE8 */ jalr   $t9
 /* 4EEC */ sra    $a0, $t5, 16
@@ -5771,7 +5771,7 @@ glabel curvesMoveSetNext
 /* 4FE0 */ lwc1   $f4, 0x8($a1)
 /* 4FE4 */ swc1   $f4, 0xBC($s0)
 /* 4FE8 */ lb     $t7, 0x2C($a1)
-/* 4FEC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4FEC */ lw     $t9, GOT_mathSinF($gp)
 /* 4FF0 */ sll    $t8, $t7, 24
 /* 4FF4 */ jalr   $t9
 /* 4FF8 */ sra    $a0, $t8, 16
@@ -5792,7 +5792,7 @@ glabel curvesMoveSetNext
 /* 5030 */ lwc1   $f18, 0xC($v0)
 /* 5034 */ swc1   $f18, 0xDC($s0)
 /* 5038 */ lb     $t1, 0x2D($v0)
-/* 503C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 503C */ lw     $t9, GOT_mathSinF($gp)
 /* 5040 */ sll    $t2, $t1, 24
 /* 5044 */ jalr   $t9
 /* 5048 */ sra    $a0, $t2, 16
@@ -5813,7 +5813,7 @@ glabel curvesMoveSetNext
 /* 5080 */ lwc1   $f16, 0x10($v0)
 /* 5084 */ swc1   $f16, 0xFC($s0)
 /* 5088 */ lb     $t5, 0x2C($v0)
-/* 508C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 508C */ lw     $t9, GOT_mathCosF($gp)
 /* 5090 */ sll    $t6, $t5, 24
 /* 5094 */ jalr   $t9
 /* 5098 */ sra    $a0, $t6, 16
@@ -5927,7 +5927,7 @@ glabel curvesMoveNextChoice
 /* 521C */ swc1   $f6, 0xBC($s0)
 /* 5220 */ lb     $t9, 0x2C($v0)
 /* 5224 */ sll    $t0, $t9, 24
-/* 5228 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5228 */ lw     $t9, GOT_mathSinF($gp)
 /* 522C */ sra    $a0, $t0, 16
 /* 5230 */ jalr   $t9
 /* 5234 */ nop
@@ -5947,7 +5947,7 @@ glabel curvesMoveNextChoice
 /* 5268 */ add.s  $f18, $f2, $f2
 /* 526C */ swc1   $f18, 0xC0($s0)
 /* 5270 */ lb     $t5, 0x2C($t4)
-/* 5274 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5274 */ lw     $t9, GOT_mathSinF($gp)
 /* 5278 */ sll    $t6, $t5, 24
 /* 527C */ jalr   $t9
 /* 5280 */ sra    $a0, $t6, 16
@@ -5972,7 +5972,7 @@ glabel curvesMoveNextChoice
 /* 52C8 */ swc1   $f18, 0xDC($s0)
 /* 52CC */ lb     $t9, 0x2D($v0)
 /* 52D0 */ sll    $t0, $t9, 24
-/* 52D4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 52D4 */ lw     $t9, GOT_mathSinF($gp)
 /* 52D8 */ sra    $a0, $t0, 16
 /* 52DC */ jalr   $t9
 /* 52E0 */ nop
@@ -5992,7 +5992,7 @@ glabel curvesMoveNextChoice
 /* 5314 */ add.s  $f16, $f2, $f2
 /* 5318 */ swc1   $f16, 0xE0($s0)
 /* 531C */ lb     $t5, 0x2D($t4)
-/* 5320 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5320 */ lw     $t9, GOT_mathSinF($gp)
 /* 5324 */ sll    $t6, $t5, 24
 /* 5328 */ jalr   $t9
 /* 532C */ sra    $a0, $t6, 16
@@ -6017,7 +6017,7 @@ glabel curvesMoveNextChoice
 /* 5374 */ swc1   $f16, 0xFC($s0)
 /* 5378 */ lb     $t9, 0x2C($v0)
 /* 537C */ sll    $t0, $t9, 24
-/* 5380 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5380 */ lw     $t9, GOT_mathCosF($gp)
 /* 5384 */ sra    $a0, $t0, 16
 /* 5388 */ jalr   $t9
 /* 538C */ nop
@@ -6037,7 +6037,7 @@ glabel curvesMoveNextChoice
 /* 53C0 */ add.s  $f6, $f2, $f2
 /* 53C4 */ swc1   $f6, 0x100($s0)
 /* 53C8 */ lb     $t5, 0x2C($t4)
-/* 53CC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 53CC */ lw     $t9, GOT_mathCosF($gp)
 /* 53D0 */ sll    $t6, $t5, 24
 /* 53D4 */ jalr   $t9
 /* 53D8 */ sra    $a0, $t6, 16
@@ -6064,7 +6064,7 @@ glabel curvesMoveNextChoice
 /* 5424 */ lwc1   $f6, 0x8($t0)
 /* 5428 */ swc1   $f6, 0xBC($s0)
 /* 542C */ lb     $t1, 0x2C($v0)
-/* 5430 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5430 */ lw     $t9, GOT_mathSinF($gp)
 /* 5434 */ sll    $t2, $t1, 24
 /* 5438 */ jalr   $t9
 /* 543C */ sra    $a0, $t2, 16
@@ -6084,7 +6084,7 @@ glabel curvesMoveNextChoice
 /* 5470 */ add.s  $f18, $f2, $f2
 /* 5474 */ swc1   $f18, 0xC0($s0)
 /* 5478 */ lb     $t7, 0x2C($t6)
-/* 547C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 547C */ lw     $t9, GOT_mathSinF($gp)
 /* 5480 */ sll    $t8, $t7, 24
 /* 5484 */ jalr   $t9
 /* 5488 */ sra    $a0, $t8, 16
@@ -6108,7 +6108,7 @@ glabel curvesMoveNextChoice
 /* 54CC */ lwc1   $f18, 0xC($v1)
 /* 54D0 */ swc1   $f18, 0xDC($s0)
 /* 54D4 */ lb     $t1, 0x2D($v0)
-/* 54D8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 54D8 */ lw     $t9, GOT_mathSinF($gp)
 /* 54DC */ sll    $t2, $t1, 24
 /* 54E0 */ jalr   $t9
 /* 54E4 */ sra    $a0, $t2, 16
@@ -6128,7 +6128,7 @@ glabel curvesMoveNextChoice
 /* 5518 */ add.s  $f16, $f2, $f2
 /* 551C */ swc1   $f16, 0xE0($s0)
 /* 5520 */ lb     $t7, 0x2D($t6)
-/* 5524 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5524 */ lw     $t9, GOT_mathSinF($gp)
 /* 5528 */ sll    $t8, $t7, 24
 /* 552C */ jalr   $t9
 /* 5530 */ sra    $a0, $t8, 16
@@ -6152,7 +6152,7 @@ glabel curvesMoveNextChoice
 /* 5574 */ lwc1   $f16, 0x10($v1)
 /* 5578 */ swc1   $f16, 0xFC($s0)
 /* 557C */ lb     $t1, 0x2C($v0)
-/* 5580 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5580 */ lw     $t9, GOT_mathCosF($gp)
 /* 5584 */ sll    $t2, $t1, 24
 /* 5588 */ jalr   $t9
 /* 558C */ sra    $a0, $t2, 16
@@ -6172,7 +6172,7 @@ glabel curvesMoveNextChoice
 /* 55C0 */ add.s  $f6, $f2, $f2
 /* 55C4 */ swc1   $f6, 0x100($s0)
 /* 55C8 */ lb     $t7, 0x2C($t6)
-/* 55CC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 55CC */ lw     $t9, GOT_mathCosF($gp)
 /* 55D0 */ sll    $t8, $t7, 24
 /* 55D4 */ jalr   $t9
 /* 55D8 */ sra    $a0, $t8, 16
@@ -6459,7 +6459,7 @@ glabel curvesMoveStartAt
 /* 59A8 */ swc1   $f6, 0xBC($s0)
 /* 59AC */ lb     $t9, 0x2C($v0)
 /* 59B0 */ sll    $t0, $t9, 24
-/* 59B4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 59B4 */ lw     $t9, GOT_mathSinF($gp)
 /* 59B8 */ sra    $a0, $t0, 16
 /* 59BC */ jalr   $t9
 /* 59C0 */ nop
@@ -6479,7 +6479,7 @@ glabel curvesMoveStartAt
 /* 59F4 */ add.s  $f18, $f2, $f2
 /* 59F8 */ swc1   $f18, 0xC0($s0)
 /* 59FC */ lb     $t5, 0x2C($t4)
-/* 5A00 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5A00 */ lw     $t9, GOT_mathSinF($gp)
 /* 5A04 */ sll    $t6, $t5, 24
 /* 5A08 */ jalr   $t9
 /* 5A0C */ sra    $a0, $t6, 16
@@ -6504,7 +6504,7 @@ glabel curvesMoveStartAt
 /* 5A54 */ swc1   $f18, 0xDC($s0)
 /* 5A58 */ lb     $t9, 0x2D($v0)
 /* 5A5C */ sll    $t0, $t9, 24
-/* 5A60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5A60 */ lw     $t9, GOT_mathSinF($gp)
 /* 5A64 */ sra    $a0, $t0, 16
 /* 5A68 */ jalr   $t9
 /* 5A6C */ nop
@@ -6524,7 +6524,7 @@ glabel curvesMoveStartAt
 /* 5AA0 */ add.s  $f16, $f2, $f2
 /* 5AA4 */ swc1   $f16, 0xE0($s0)
 /* 5AA8 */ lb     $t5, 0x2D($t4)
-/* 5AAC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 5AAC */ lw     $t9, GOT_mathSinF($gp)
 /* 5AB0 */ sll    $t6, $t5, 24
 /* 5AB4 */ jalr   $t9
 /* 5AB8 */ sra    $a0, $t6, 16
@@ -6549,7 +6549,7 @@ glabel curvesMoveStartAt
 /* 5B00 */ swc1   $f16, 0xFC($s0)
 /* 5B04 */ lb     $t9, 0x2C($v0)
 /* 5B08 */ sll    $t0, $t9, 24
-/* 5B0C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5B0C */ lw     $t9, GOT_mathCosF($gp)
 /* 5B10 */ sra    $a0, $t0, 16
 /* 5B14 */ jalr   $t9
 /* 5B18 */ nop
@@ -6569,7 +6569,7 @@ glabel curvesMoveStartAt
 /* 5B4C */ add.s  $f6, $f2, $f2
 /* 5B50 */ swc1   $f6, 0x100($s0)
 /* 5B54 */ lb     $t5, 0x2C($t4)
-/* 5B58 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 5B58 */ lw     $t9, GOT_mathCosF($gp)
 /* 5B5C */ sll    $t6, $t5, 24
 /* 5B60 */ jalr   $t9
 /* 5B64 */ sra    $a0, $t6, 16

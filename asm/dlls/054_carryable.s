@@ -20,7 +20,7 @@ dll_export carryableDrop  # 11
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetPlayer, 0x14
 got_import objHitsClearFlag40, 0x18
 got_import D_8008C958, 0x1C
@@ -31,7 +31,7 @@ got_import joyMaskButtons, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import mapSaveObjectPosition, 0x34
 got_import objSendMessage, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 dll_gp_relocs
     .word carryableInit
     .word carryableUpdate
@@ -64,7 +64,7 @@ glabel carryableInit
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ addiu  $a1, $zero, 0x12
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -510,7 +510,7 @@ glabel carryableFree
 /* 0670 */ addiu  $sp, $sp, -0x20
 /* 0674 */ sw     $ra, 0x1C($sp)
 /* 0678 */ sw     $gp, 0x18($sp)
-/* 067C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 067C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0680 */ addiu  $a1, $zero, 0x12
 /* 0684 */ jalr   $t9
 /* 0688 */ nop

@@ -29,7 +29,7 @@ got_import camGetDirectionFrom, 0x38
 got_import D_8008C950, 0x3C
 got_import viIsOnScreen, 0x40
 got_import gDLL_partfx, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_import gDLL_modgfx, 0x4C
 got_import gDLL_expgfx, 0x50
 dll_gp_relocs
@@ -470,7 +470,7 @@ glabel WL_Torch_free
 /* 0620 */ lw     $a0, 0x0($v0)
 /* 0624 */ beqz   $a0, .L63C
 /* 0628 */ nop
-/* 062C */ lw     $t9, GOT_objDelete($gp)
+/* 062C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ lw     $gp, 0x18($sp)

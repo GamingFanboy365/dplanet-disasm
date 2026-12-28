@@ -22,7 +22,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import bcopy, 0x18
 got_import joyGetStickSteps, 0x1C
 got_import gDLL_amsfx, 0x20
@@ -110,7 +110,7 @@ glabel picmenu_dtor
 /* 00A0 */ addiu  $s0, $s0, %lo(data_C)
 /* 00A4 */ addiu  $s1, $s1, %lo(data_3C)
 .LA8:
-/* 00A8 */ lw     $t9, GOT_texFree($gp)
+/* 00A8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00AC */ lw     $a0, 0x0($s0)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
@@ -319,7 +319,7 @@ glabel picmenuClose
 /* 0390 */ lw     $a0, 0x10($s0)
 /* 0394 */ beql   $a0, $zero, .L3B8
 /* 0398 */ addiu  $s1, $s1, 0x1
-/* 039C */ lw     $t9, GOT_texFree($gp)
+/* 039C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lw     $gp, 0x20($sp)

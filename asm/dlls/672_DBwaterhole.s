@@ -23,8 +23,8 @@ got_import D_8008C958, 0x20
 got_import objDrawModel, 0x24
 got_import objFindTexture, 0x28
 got_import mathRnd, 0x2C
-got_import sinCosF_B, 0x30
-got_import sinCosF_A, 0x34
+got_import mathCosF, 0x30
+got_import mathSinF, 0x34
 dll_gp_relocs
     .word DBwaterhole_setup
     .word DBwaterhole_control
@@ -898,7 +898,7 @@ glabel DBwaterhole_updateSpout
 /* 0C40 */ nop
 .LC44:
 /* 0C44 */ sll    $t2, $s0, 16
-/* 0C48 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C48 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C4C */ sra    $a0, $t2, 16
 /* 0C50 */ or     $s0, $a0, $zero
 /* 0C54 */ sll    $t4, $a0, 17
@@ -924,7 +924,7 @@ glabel DBwaterhole_updateSpout
 /* 0CA4 */ mfc1   $t0, $f6
 /* 0CA8 */ nop
 /* 0CAC */ sh     $t0, 0x2($s1)
-/* 0CB0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CB0 */ lw     $t9, GOT_mathSinF($gp)
 /* 0CB4 */ jalr   $t9
 /* 0CB8 */ nop
 /* 0CBC */ lw     $t2, 0x4($s3)

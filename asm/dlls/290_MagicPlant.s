@@ -15,7 +15,7 @@ dll_export MagicPlant_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_gameplay, 0x14
 got_import objSetAnimProgress, 0x18
 got_import bitTableGet, 0x1C
@@ -32,9 +32,9 @@ got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
 got_import objSetNextMatrix, 0x4C
 got_import gDLL_amsfx, 0x50
-got_import objRemoveFromGroup, 0x54
+got_import objFreeObjectType, 0x54
 got_import objNewPlacement, 0x58
-got_import objCreate, 0x5C
+got_import objSetupObject, 0x5C
 got_import mathRnd, 0x60
 got_import objSetAnim, 0x64
 got_import objGetPlayer, 0x68
@@ -45,8 +45,8 @@ got_import dllFree, 0x78
 got_import D_8008C950, 0x7C
 got_import vec3fDistance, 0x80
 got_import arctan2f, 0x84
-got_import sinCosF_A, 0x88
-got_import sinCosF_B, 0x8C
+got_import mathSinF, 0x88
+got_import mathCosF, 0x8C
 dll_gp_relocs
     .word MagicPlant_setup
     .word MagicPlant_control
@@ -87,7 +87,7 @@ glabel MagicPlant_setup
 /* 0038 */ sw     $s1, 0x1C($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -95,7 +95,7 @@ glabel MagicPlant_setup
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ or     $a0, $s0, $zero
 /* 0060 */ addiu  $a1, $zero, 0x3F
-/* 0064 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0064 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x20($sp)
@@ -452,7 +452,7 @@ glabel MagicPlant_free
 /* 0584 */ lw     $gp, 0x18($sp)
 /* 0588 */ sw     $zero, 0xC($v0)
 .L58C:
-/* 058C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 058C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0590 */ lw     $a0, 0x28($sp)
 /* 0594 */ addiu  $a1, $zero, 0x36
 /* 0598 */ jalr   $t9
@@ -460,7 +460,7 @@ glabel MagicPlant_free
 /* 05A0 */ lw     $gp, 0x18($sp)
 /* 05A4 */ lw     $a0, 0x28($sp)
 /* 05A8 */ addiu  $a1, $zero, 0x3F
-/* 05AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05AC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x18($sp)
@@ -528,7 +528,7 @@ glabel MagicPlant_createDust
 /* 068C */ lbu    $t2, 0x7($v1)
 /* 0690 */ addiu  $t3, $t2, -0xF
 /* 0694 */ sb     $t3, 0x7($v0)
-/* 0698 */ lw     $t9, GOT_objCreate($gp)
+/* 0698 */ lw     $t9, GOT_objSetupObject($gp)
 /* 069C */ lw     $t4, 0x30($s0)
 /* 06A0 */ lb     $a2, 0xAC($s0)
 /* 06A4 */ jalr   $t9
@@ -971,14 +971,14 @@ glabel MagicPlant_updateRelease
 /* 0D1C */ nop
 /* 0D20 */ lw     $gp, 0x30($sp)
 /* 0D24 */ lh     $a0, 0x0($s1)
-/* 0D28 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D28 */ lw     $t9, GOT_mathSinF($gp)
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
 /* 0D34 */ lwc1   $f16, 0x3C($sp)
 /* 0D38 */ lw     $gp, 0x30($sp)
 /* 0D3C */ mul.s  $f18, $f0, $f16
 /* 0D40 */ swc1   $f18, 0x24($s0)
-/* 0D44 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0D44 */ lw     $t9, GOT_mathCosF($gp)
 /* 0D48 */ lh     $a0, 0x0($s1)
 /* 0D4C */ jalr   $t9
 /* 0D50 */ nop

@@ -32,8 +32,8 @@ got_import objAdvanceAnim, 0x44
 got_import bitTableSet, 0x48
 got_import mathRnd, 0x4C
 got_import objNewPlacement, 0x50
-got_import objCreate, 0x54
-got_import objFindNearestInGroup, 0x58
+got_import objSetupObject, 0x54
+got_import objGetNearestType, 0x58
 got_import objInitHitState, 0x5C
 got_import objGetPlayer, 0x60
 got_import vec3fDistanceSquared, 0x64
@@ -956,7 +956,7 @@ glabel SHrocketmushroo_spawnSpore
 /* 0CC4 */ sh     $t7, 0x1A($s0)
 /* 0CC8 */ lh     $t8, 0x0($s1)
 /* 0CCC */ sh     $t8, 0x1C($s0)
-/* 0CD0 */ lw     $t9, GOT_objCreate($gp)
+/* 0CD0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0CD4 */ sw     $zero, 0x10($sp)
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
@@ -1138,7 +1138,7 @@ glabel SHrocketmushroo_spawnBits
 /* 0F8C */ sb     $t9, 0x3C($s0)
 /* 0F90 */ sh     $s3, 0x3E($s0)
 /* 0F94 */ sh     $s3, 0x40($s0)
-/* 0F98 */ lw     $t9, GOT_objCreate($gp)
+/* 0F98 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0F9C */ sw     $zero, 0x10($sp)
 /* 0FA0 */ or     $a0, $s0, $zero
 /* 0FA4 */ addiu  $a1, $zero, 0x5
@@ -1156,7 +1156,7 @@ glabel SHrocketmushroo_spawnBits
 /* 0FD4 */ addiu  $a2, $sp, 0x8C
 /* 0FD8 */ ori    $t6, $t5, 0x40
 /* 0FDC */ sh     $t6, 0x58($v0)
-/* 0FE0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0FE0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0FE4 */ jalr   $t9
 /* 0FE8 */ nop
 /* 0FEC */ beqz   $v0, .L1018

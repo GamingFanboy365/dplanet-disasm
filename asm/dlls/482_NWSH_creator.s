@@ -20,7 +20,7 @@ got_import gDLL_amsfx, 0x14
 got_import gDLL_partfx, 0x18
 got_import mathRnd, 0x1C
 got_import objNewPlacement, 0x20
-got_import objCreate, 0x24
+got_import objSetupObject, 0x24
 dll_gp_relocs
     .word NWSH_creator_setup
     .word NWSH_creator_control
@@ -213,7 +213,7 @@ glabel NWSH_creator_control
 /* 02A4 */ lw     $t9, 0x30($s1)
 /* 02A8 */ lb     $a2, 0xAC($s1)
 /* 02AC */ sw     $t9, 0x10($sp)
-/* 02B0 */ lw     $t9, GOT_objCreate($gp)
+/* 02B0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ addiu  $fp, $fp, 0x1
@@ -316,7 +316,7 @@ glabel NWSH_creator_control
 /* 042C */ lh     $t6, 0x0($s1)
 /* 0430 */ sra    $t9, $t6, 8
 /* 0434 */ sb     $t9, 0x18($v0)
-/* 0438 */ lw     $t9, GOT_objCreate($gp)
+/* 0438 */ lw     $t9, GOT_objSetupObject($gp)
 /* 043C */ lw     $t7, 0x30($s1)
 /* 0440 */ lb     $a2, 0xAC($s1)
 /* 0444 */ jalr   $t9

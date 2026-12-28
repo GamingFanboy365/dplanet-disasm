@@ -13,8 +13,8 @@ dll_header_end
 
 dll_got
 got_import D_8008C950, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import geomBoxOfSpheres, 0x1C
 got_import hitTrackCollect, 0x20
 got_import hitTrackMoveSpheres, 0x24
@@ -174,13 +174,13 @@ glabel camaimUpdate
 /* 0200 */ sra    $t1, $t8, 3
 /* 0204 */ addu   $t5, $t6, $t1
 /* 0208 */ sh     $t5, 0x2($s0)
-/* 020C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 020C */ lw     $t9, GOT_mathSinF($gp)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x18($sp)
 /* 021C */ swc1   $f0, 0x3C($sp)
 /* 0220 */ lh     $a0, 0x0($s0)
-/* 0224 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0224 */ lw     $t9, GOT_mathCosF($gp)
 /* 0228 */ addiu  $a0, $a0, -0x4000
 /* 022C */ sll    $t4, $a0, 16
 /* 0230 */ jalr   $t9
@@ -188,13 +188,13 @@ glabel camaimUpdate
 /* 0238 */ lw     $gp, 0x18($sp)
 /* 023C */ swc1   $f0, 0x38($sp)
 /* 0240 */ lh     $a0, 0x2($s0)
-/* 0244 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0244 */ lw     $t9, GOT_mathCosF($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x18($sp)
 /* 0254 */ swc1   $f0, 0x34($sp)
 /* 0258 */ lh     $a0, 0x2($s0)
-/* 025C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 025C */ lw     $t9, GOT_mathSinF($gp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x18($sp)
@@ -249,14 +249,14 @@ glabel camaimMeasureDistance
 /* 0300 */ sw     $gp, 0x20($sp)
 /* 0304 */ sw     $a0, 0xD8($sp)
 /* 0308 */ sw     $a2, 0xE0($sp)
-/* 030C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 030C */ lw     $t9, GOT_mathSinF($gp)
 /* 0310 */ lh     $a0, 0x0($s0)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x20($sp)
 /* 0320 */ swc1   $f0, 0xD4($sp)
 /* 0324 */ lh     $a0, 0x0($s0)
-/* 0328 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0328 */ lw     $t9, GOT_mathCosF($gp)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lui    $at, 0x4270

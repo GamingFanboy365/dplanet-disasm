@@ -18,16 +18,16 @@ dll_got
 got_import bitTableGet, 0x10
 got_import gDLL_amseq2, 0x14
 got_import objGetHit, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import gDLL_expgfx, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_partfx, 0x28
 got_import bitTableSet, 0x2C
 got_import bitTableIncrement, 0x30
-got_import objFindNearestInGroup, 0x34
+got_import objGetNearestType, 0x34
 got_import objNewPlacement, 0x38
 got_import mathRnd, 0x3C
-got_import objCreate, 0x40
+got_import objSetupObject, 0x40
 dll_gp_relocs
     .word DRLavaControl_setup
     .word DRLavaControl_control
@@ -202,7 +202,7 @@ glabel DRLavaControl_free
 /* 0218 */ nop
 /* 021C */ bnez   $a1, .L240
 /* 0220 */ nop
-/* 0224 */ lw     $t9, GOT_objDelete($gp)
+/* 0224 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0228 */ or     $a0, $a2, $zero
 /* 022C */ sw     $a3, 0x20($sp)
 /* 0230 */ jalr   $t9
@@ -402,7 +402,7 @@ glabel DRLavaControl_updateLevel
 /* 04F8 */ cvt.s.w $f10, $f8
 /* 04FC */ div.s  $f0, $f6, $f10
 .L500:
-/* 0500 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0500 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0504 */ swc1   $f16, 0x34($sp)
 /* 0508 */ lw     $a1, 0x38($sp)
 /* 050C */ jalr   $t9
@@ -445,7 +445,7 @@ glabel DRLavaControl_updateLevel
 /* 059C */ lw     $a0, 0x0($s0)
 /* 05A0 */ beqz   $a0, .L5BC
 /* 05A4 */ nop
-/* 05A8 */ lw     $t9, GOT_objDelete($gp)
+/* 05A8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x18($sp)
@@ -531,7 +531,7 @@ glabel DRLavaControl_createEffect
 /* 06DC */ addiu  $t1, $zero, 0x32
 /* 06E0 */ sb     $t0, 0x24($s0)
 /* 06E4 */ sb     $t1, 0x25($s0)
-/* 06E8 */ lw     $t9, GOT_objCreate($gp)
+/* 06E8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 06EC */ lw     $t2, 0x30($s1)
 /* 06F0 */ lb     $a2, 0xAC($s1)
 /* 06F4 */ or     $a0, $s0, $zero

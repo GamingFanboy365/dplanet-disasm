@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objSetOrder, 0x10
 got_import bitTableGet, 0x14
-got_import objFindNearestInGroup, 0x18
+got_import objGetNearestType, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
 got_import objGetAttachPoint, 0x24
@@ -110,7 +110,7 @@ glabel NWtree_control
 /* 0104 */ lbu    $t6, 0x7($v1)
 /* 0108 */ beql   $t6, $zero, .L150
 /* 010C */ lbu    $t9, 0x6($v1)
-/* 0110 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0110 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0114 */ or     $a1, $a3, $zero
 /* 0118 */ addiu  $a2, $sp, 0x28
 /* 011C */ jalr   $t9

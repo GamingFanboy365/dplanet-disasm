@@ -20,7 +20,7 @@ got_import objSetNextTint, 0x14
 got_import objDrawModel, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import sinCosF_A, 0x24
+got_import mathSinF, 0x24
 got_import gDLL_partfx, 0x28
 got_import objFindTexture, 0x2C
 dll_gp_relocs
@@ -288,7 +288,7 @@ glabel VFP_lavapool_updateBubble
 /* 036C */ lwc1   $f2, 0xC($s0)
 /* 0370 */ trunc.w.s $f8, $f2
 .L374:
-/* 0374 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0374 */ lw     $t9, GOT_mathSinF($gp)
 /* 0378 */ mfc1   $a0, $f8
 /* 037C */ nop
 /* 0380 */ sll    $t4, $a0, 16

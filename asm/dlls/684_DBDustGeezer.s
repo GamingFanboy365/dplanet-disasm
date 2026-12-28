@@ -19,7 +19,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objSetAnim, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_amsfx, 0x20
@@ -32,10 +32,10 @@ got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
 got_import objAdvanceAnim, 0x40
 got_import objDrawModel, 0x44
-got_import objRemoveFromGroup, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObjectType, 0x48
+got_import objFreeObject, 0x4C
 got_import objNewPlacement, 0x50
-got_import objCreate, 0x54
+got_import objSetupObject, 0x54
 got_import objFindTexture, 0x58
 dll_gp_relocs
     .word DBDustGeezer_setup
@@ -107,7 +107,7 @@ glabel DBDustGeezer_setup
 /* 00B0 */ bne    $s0, $s2, .L8C
 /* 00B4 */ sw     $v0, -0x4($s1)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00B8 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00BC */ or     $a0, $s3, $zero
 /* 00C0 */ addiu  $a1, $zero, 0x2C
 /* 00C4 */ jalr   $t9
@@ -115,7 +115,7 @@ glabel DBDustGeezer_setup
 /* 00CC */ lw     $gp, 0x28($sp)
 /* 00D0 */ or     $a0, $s3, $zero
 /* 00D4 */ addiu  $a1, $zero, 0x33
-/* 00D8 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00D8 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x28($sp)
@@ -502,7 +502,7 @@ glabel DBDustGeezer_free
 /* 067C */ sw     $gp, 0x20($sp)
 /* 0680 */ sw     $s2, 0x1C($sp)
 /* 0684 */ sw     $s1, 0x18($sp)
-/* 0688 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0688 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 068C */ lw     $s2, 0xB8($a0)
 /* 0690 */ sw     $a0, 0x28($sp)
 /* 0694 */ jalr   $t9
@@ -535,7 +535,7 @@ glabel DBDustGeezer_free
 /* 06F8 */ or     $s0, $zero, $zero
 /* 06FC */ addiu  $s2, $zero, 0x20
 .L700:
-/* 0700 */ lw     $t9, GOT_objDelete($gp)
+/* 0700 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0704 */ lw     $a0, 0x0($s1)
 /* 0708 */ jalr   $t9
 /* 070C */ nop
@@ -544,7 +544,7 @@ glabel DBDustGeezer_free
 /* 0718 */ bne    $s0, $s2, .L700
 /* 071C */ lw     $gp, 0x20($sp)
 .L720:
-/* 0720 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0720 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0724 */ lw     $a0, 0x28($sp)
 /* 0728 */ addiu  $a1, $zero, 0x33
 /* 072C */ jalr   $t9
@@ -890,7 +890,7 @@ glabel DBDustGeezer_createDust
 /* 0C08 */ sb     $t0, 0x6($v0)
 /* 0C0C */ sb     $t0, 0x7($v0)
 /* 0C10 */ swc1   $f16, 0x10($v0)
-/* 0C14 */ lw     $t9, GOT_objCreate($gp)
+/* 0C14 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0C18 */ lw     $t8, 0x30($s0)
 /* 0C1C */ lb     $a2, 0xAC($s0)
 /* 0C20 */ jalr   $t9

@@ -21,8 +21,8 @@ got_import objGetPlayer, 0x18
 got_import vec3fDistance, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
-got_import objDelete, 0x2C
+got_import objSetupObject, 0x28
+got_import objFreeObject, 0x2C
 got_import objGetHit, 0x30
 got_import gDLL_partfx, 0x34
 got_import bitTableGet, 0x38
@@ -277,7 +277,7 @@ glabel WL_WallTorch_control
 /* 0338 */ sh     $t7, 0x1E($v0)
 /* 033C */ sh     $t8, 0x22($v0)
 /* 0340 */ swc1   $f18, 0x10($v0)
-/* 0344 */ lw     $t9, GOT_objCreate($gp)
+/* 0344 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0348 */ lw     $t0, 0x30($s0)
 /* 034C */ lb     $a2, 0xAC($s0)
 /* 0350 */ addiu  $a3, $zero, -0x1
@@ -296,7 +296,7 @@ glabel WL_WallTorch_control
 /* 0380 */ lw     $a0, 0x0($s1)
 /* 0384 */ beql   $a0, $zero, .L6AC
 /* 0388 */ lw     $ra, 0x34($sp)
-/* 038C */ lw     $t9, GOT_objDelete($gp)
+/* 038C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x30($sp)
@@ -442,7 +442,7 @@ glabel WL_WallTorch_control
 /* 05B0 */ sh     $t0, 0x1E($v0)
 /* 05B4 */ sh     $t1, 0x22($v0)
 /* 05B8 */ swc1   $f16, 0x10($v0)
-/* 05BC */ lw     $t9, GOT_objCreate($gp)
+/* 05BC */ lw     $t9, GOT_objSetupObject($gp)
 /* 05C0 */ lw     $t2, 0x30($s0)
 /* 05C4 */ lb     $a2, 0xAC($s0)
 /* 05C8 */ addiu  $a3, $zero, -0x1
@@ -500,7 +500,7 @@ glabel WL_WallTorch_control
 .L68C:
 /* 068C */ beql   $a0, $zero, .L6AC
 /* 0690 */ lw     $ra, 0x34($sp)
-/* 0694 */ lw     $t9, GOT_objDelete($gp)
+/* 0694 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lw     $gp, 0x30($sp)
@@ -721,7 +721,7 @@ glabel WL_WallTorch_free
 /* 09B8 */ lw     $a0, 0x0($v0)
 /* 09BC */ beql   $a0, $zero, .L9E0
 /* 09C0 */ lbu    $t1, 0xA($v0)
-/* 09C4 */ lw     $t9, GOT_objDelete($gp)
+/* 09C4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 09C8 */ sw     $v0, 0x24($sp)
 /* 09CC */ jalr   $t9
 /* 09D0 */ nop

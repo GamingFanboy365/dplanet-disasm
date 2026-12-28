@@ -33,8 +33,8 @@ dll_header_end
 
 dll_got
 got_import voxWorldToCell, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import voxLineOfSight, 0x1C
 got_import hitLinesMove, 0x20
 got_import arctan2f, 0x24
@@ -50,8 +50,8 @@ got_import objGetPlayer, 0x48
 got_import objSetAnim, 0x4C
 got_import gDLL_objcollide, 0x50
 got_import objNewPlacement, 0x54
-got_import objFindNearestInGroup, 0x58
-got_import objCreate, 0x5C
+got_import objGetNearestType, 0x58
+got_import objSetupObject, 0x5C
 got_import gDLL_gameplay, 0x60
 got_import objGetHitAt, 0x64
 got_import D_80092A70, 0x68
@@ -61,7 +61,7 @@ got_import objSendMessage, 0x74
 got_import objPopMessage, 0x78
 got_func   baddiecontrolSetState, 0x7C
 got_import gDLL_camcontrol, 0x80
-got_import objAddToGroup, 0x84
+got_import objAddObjectType, 0x84
 got_import objAllocMessages, 0x88
 got_import bitTableGet, 0x8C
 got_import objHitsOff, 0x90
@@ -73,7 +73,7 @@ got_import gDLL_curves, 0xA4
 got_import gDLL_amseq2, 0xA8
 got_import voxPathFree, 0xAC
 got_import mmFree, 0xB0
-got_import objDelete, 0xB4
+got_import objFreeObject, 0xB4
 dll_gp_relocs
     .word baddiecontrolCheckSides
     .word baddiecontrolGetTargetAngle
@@ -172,7 +172,7 @@ glabel baddiecontrolCheckSides
 .LEC:
 /* 00EC */ lh     $v0, 0xD0($sp)
 /* 00F0 */ sll    $t1, $s2, 14
-/* 00F4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00F4 */ lw     $t9, GOT_mathSinF($gp)
 /* 00F8 */ addu   $s0, $v0, $t1
 /* 00FC */ sll    $t2, $s0, 16
 /* 0100 */ sra    $s0, $t2, 16
@@ -185,7 +185,7 @@ glabel baddiecontrolCheckSides
 /* 011C */ lw     $gp, 0x64($sp)
 /* 0120 */ sll    $a0, $s0, 16
 /* 0124 */ sra    $t5, $a0, 16
-/* 0128 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0128 */ lw     $t9, GOT_mathCosF($gp)
 /* 012C */ or     $a0, $t5, $zero
 /* 0130 */ sub.s  $f4, $f16, $f18
 /* 0134 */ swc1   $f4, 0xD8($sp)
@@ -490,14 +490,14 @@ glabel baddiecontrolBlockPassage
 /* 0560 */ nop
 /* 0564 */ bc1fl  .L6A8
 /* 0568 */ lwc1   $f6, 0x40($sp)
-/* 056C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 056C */ lw     $t9, GOT_mathSinF($gp)
 /* 0570 */ lh     $a0, 0x0($s1)
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x30($sp)
 /* 0580 */ lh     $a0, 0x0($s1)
 /* 0584 */ swc1   $f0, 0x5C($sp)
-/* 0588 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0588 */ lw     $t9, GOT_mathCosF($gp)
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ swc1   $f0, 0x58($sp)
@@ -590,13 +590,13 @@ glabel baddiecontrolBlockPassage
 /* 06DC */ addiu  $a0, $a0, 0x4000
 /* 06E0 */ sll    $t9, $a0, 16
 /* 06E4 */ sra    $a0, $t9, 16
-/* 06E8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 06E8 */ lw     $t9, GOT_mathSinF($gp)
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ lw     $gp, 0x30($sp)
 /* 06F8 */ lh     $a0, 0x0($s1)
 /* 06FC */ swc1   $f0, 0x5C($sp)
-/* 0700 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0700 */ lw     $t9, GOT_mathCosF($gp)
 /* 0704 */ addiu  $a0, $a0, 0x4000
 /* 0708 */ sll    $t1, $a0, 16
 /* 070C */ jalr   $t9
@@ -1724,7 +1724,7 @@ glabel baddiecontrolDropItem
 /* 16F0 */ swc1   $f8, 0x20($s0)
 .L16F4:
 /* 16F4 */ lw     $at, GOT_ro($gp)
-/* 16F8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 16F8 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 16FC */ addiu  $a0, $zero, 0x5
 /* 1700 */ lwc1   $f10, %lo(ro_2C)($at)
 /* 1704 */ or     $a1, $s0, $zero
@@ -1844,7 +1844,7 @@ glabel baddiecontrolDropItem
 /* 18AC */ lw     $t9, 0x30($s0)
 /* 18B0 */ lb     $a2, 0xAC($s0)
 /* 18B4 */ sw     $t9, 0x10($sp)
-/* 18B8 */ lw     $t9, GOT_objCreate($gp)
+/* 18B8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 18BC */ jalr   $t9
 /* 18C0 */ nop
 /* 18C4 */ lw     $gp, 0x20($sp)
@@ -2391,7 +2391,7 @@ glabel baddiecontrolSetup
 /* 2068 */ andi   $t1, $t9, 0x20
 /* 206C */ bnez   $t1, .L20A4
 /* 2070 */ nop
-/* 2074 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 2074 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 2078 */ or     $a0, $s2, $zero
 /* 207C */ addiu  $a1, $zero, 0x4
 /* 2080 */ jalr   $t9
@@ -2816,7 +2816,7 @@ glabel baddiecontrolUpdateHeldObject
 /* 268C */ lw     $a0, 0xC8($s0)
 /* 2690 */ beqz   $a0, .L26B0
 /* 2694 */ nop
-/* 2698 */ lw     $t9, GOT_objDelete($gp)
+/* 2698 */ lw     $t9, GOT_objFreeObject($gp)
 /* 269C */ jalr   $t9
 /* 26A0 */ nop
 /* 26A4 */ lw     $gp, 0x28($sp)
@@ -2835,7 +2835,7 @@ glabel baddiecontrolUpdateHeldObject
 /* 26D4 */ lw     $gp, 0x28($sp)
 /* 26D8 */ or     $a0, $v0, $zero
 /* 26DC */ sw     $t9, 0x10($sp)
-/* 26E0 */ lw     $t9, GOT_objCreate($gp)
+/* 26E0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 26E4 */ addiu  $a1, $zero, 0x4
 /* 26E8 */ addiu  $a2, $zero, -0x1
 /* 26EC */ jalr   $t9

@@ -19,7 +19,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import dllLoad, 0x18
 got_import dllFree, 0x1C
 got_import objGetPlayer, 0x20
@@ -28,14 +28,14 @@ got_import gDLL_animseq, 0x28
 got_import trackFindBlock, 0x2C
 got_import blockCountVertices, 0x30
 got_import mmAlloc, 0x34
-got_import objFindNearestInGroup, 0x38
+got_import objGetNearestType, 0x38
 got_import trackGetBlockByIndex, 0x3C
 got_import bitTableSet, 0x40
 got_import gDLL_amsfx, 0x44
 got_import objGetSidekick, 0x48
 got_import vec3fDistanceSquared, 0x4C
 got_import mmFree, 0x50
-got_import objRemoveFromGroup, 0x54
+got_import objFreeObjectType, 0x54
 got_import gDLL_modgfx, 0x58
 got_import D_80092A70, 0x5C
 got_import mathFloor, 0x60
@@ -137,7 +137,7 @@ glabel GroundAnimator_setup
 /* 0128 */ ori    $t9, $v0, 0x20
 /* 012C */ sb     $t9, 0x26($v1)
 .L130:
-/* 0130 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0130 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0134 */ or     $a0, $a3, $zero
 /* 0138 */ addiu  $a1, $zero, 0x33
 /* 013C */ jalr   $t9
@@ -333,7 +333,7 @@ glabel GroundAnimator_control
 /* 0408 */ lw     $a0, 0x4($s0)
 /* 040C */ bnel   $a0, $zero, .L4A8
 /* 0410 */ lhu    $t7, 0xB0($a0)
-/* 0414 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0414 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0418 */ addiu  $a0, $zero, 0x5
 /* 041C */ lw     $a1, 0xA0($sp)
 /* 0420 */ jalr   $t9
@@ -731,7 +731,7 @@ glabel GroundAnimator_free
 /* 09B4 */ nop
 /* 09B8 */ lw     $gp, 0x18($sp)
 .L9BC:
-/* 09BC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 09BC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 09C0 */ lw     $a0, 0x20($sp)
 /* 09C4 */ addiu  $a1, $zero, 0x33
 /* 09C8 */ jalr   $t9

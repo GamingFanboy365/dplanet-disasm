@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import objGetPlayer, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_partfx, 0x20
@@ -109,7 +109,7 @@ glabel ECSH_Cup_setup
 /* 0100 */ lw     $t8, %lo(data_0)($t8)
 /* 0104 */ bnel   $t8, $zero, .L130
 /* 0108 */ lw     $ra, 0x1C($sp)
-/* 010C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 010C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0110 */ addiu  $a0, $zero, 0xD
 /* 0114 */ or     $a1, $a3, $zero
 /* 0118 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel ECSH_Cup_control
 /* 01C0 */ lw     $v1, 0x0($t2)
 /* 01C4 */ bnez   $v1, .L1F8
 /* 01C8 */ nop
-/* 01CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 01CC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 01D0 */ or     $a1, $s0, $zero
 /* 01D4 */ addiu  $a2, $sp, 0x3C
 /* 01D8 */ jalr   $t9

@@ -14,19 +14,19 @@ dll_export raceMoveAlong  # 5
 dll_export raceReturnOneExport6  # 6
 dll_export raceChooseNext  # 7
 dll_export raceFindPoint  # 8
-dll_export raceCountPoints  # 9
+dll_export raceInitProgress  # 9
 dll_export raceAddRacer  # 10
 dll_export raceGetRacers  # 11
 dll_export raceGetPosition  # 12
-dll_export raceGetLeader  # 13
+dll_export raceGetRacerAt  # 13
 dll_export raceSwapLists  # 14
 dll_header_end
 
 dll_got
 got_func   raceClear, 0x10
 got_func   raceFindPoint, 0x14
-got_import sinCosF_A, 0x18
-got_import sinCosF_B, 0x1C
+got_import mathSinF, 0x18
+got_import mathCosF, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
 got_import curveEvalHermite, 0x28
@@ -39,10 +39,10 @@ dll_gp_relocs
     .word raceFindSection
     .word raceUpdateProgress
     .word raceAddRacer
-    .word raceCountPoints
+    .word raceInitProgress
     .word raceGetRacers
     .word raceSwapLists
-    .word raceGetLeader
+    .word raceGetRacerAt
     .word raceGetPosition
     .word raceMoveAlong
     .word raceChooseNext
@@ -383,14 +383,14 @@ glabel raceFindSection
 /* 046C */ beqz   $v0, .L888
 /* 0470 */ or     $s1, $v0, $zero
 /* 0474 */ lbu    $t7, 0x29($s0)
-/* 0478 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0478 */ lw     $t9, GOT_mathSinF($gp)
 /* 047C */ sll    $t8, $t7, 24
 /* 0480 */ jalr   $t9
 /* 0484 */ sra    $a0, $t8, 16
 /* 0488 */ lw     $gp, 0x64($sp)
 /* 048C */ lbu    $t0, 0x29($s0)
 /* 0490 */ mov.s  $f26, $f0
-/* 0494 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0494 */ lw     $t9, GOT_mathCosF($gp)
 /* 0498 */ sll    $t1, $t0, 24
 /* 049C */ sra    $a0, $t1, 16
 /* 04A0 */ jalr   $t9
@@ -401,7 +401,7 @@ glabel raceFindSection
 /* 04B4 */ lw     $gp, 0x64($sp)
 /* 04B8 */ mul.s  $f10, $f4, $f26
 /* 04BC */ lbu    $t3, 0x29($s1)
-/* 04C0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 04C0 */ lw     $t9, GOT_mathSinF($gp)
 /* 04C4 */ mul.s  $f8, $f6, $f0
 /* 04C8 */ sll    $t4, $t3, 24
 /* 04CC */ sra    $a0, $t4, 16
@@ -411,7 +411,7 @@ glabel raceFindSection
 /* 04DC */ lw     $gp, 0x64($sp)
 /* 04E0 */ lbu    $t6, 0x29($s1)
 /* 04E4 */ mov.s  $f28, $f0
-/* 04E8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 04E8 */ lw     $t9, GOT_mathCosF($gp)
 /* 04EC */ sll    $t7, $t6, 24
 /* 04F0 */ sra    $a0, $t7, 16
 /* 04F4 */ jalr   $t9
@@ -778,7 +778,7 @@ glabel raceUpdateProgress
 /* 0A30 */ or     $v0, $zero, $zero
 .LA34:
 /* 0A34 */ lbu    $t7, 0x29($v1)
-/* 0A38 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A38 */ lw     $t9, GOT_mathSinF($gp)
 /* 0A3C */ sw     $a3, 0x8C($sp)
 /* 0A40 */ sll    $t8, $t7, 24
 /* 0A44 */ sra    $a0, $t8, 16
@@ -788,7 +788,7 @@ glabel raceUpdateProgress
 /* 0A54 */ lw     $gp, 0x18($sp)
 /* 0A58 */ swc1   $f0, 0x4C($sp)
 /* 0A5C */ lbu    $t0, 0x29($v1)
-/* 0A60 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0A60 */ lw     $t9, GOT_mathCosF($gp)
 /* 0A64 */ sll    $t1, $t0, 24
 /* 0A68 */ jalr   $t9
 /* 0A6C */ sra    $a0, $t1, 16
@@ -855,7 +855,7 @@ glabel raceUpdateProgress
 /* 0B54 */ lw     $t6, 0x58($sp)
 /* 0B58 */ lw     $gp, 0x18($sp)
 /* 0B5C */ lbu    $t7, 0x29($t6)
-/* 0B60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B60 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B64 */ sh     $v0, 0x36($sp)
 /* 0B68 */ sll    $t8, $t7, 24
 /* 0B6C */ jalr   $t9
@@ -864,7 +864,7 @@ glabel raceUpdateProgress
 /* 0B78 */ lw     $gp, 0x18($sp)
 /* 0B7C */ swc1   $f0, 0x40($sp)
 /* 0B80 */ lbu    $t0, 0x29($v0)
-/* 0B84 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0B84 */ lw     $t9, GOT_mathCosF($gp)
 /* 0B88 */ sll    $t1, $t0, 24
 /* 0B8C */ jalr   $t9
 /* 0B90 */ sra    $a0, $t1, 16
@@ -1100,9 +1100,9 @@ glabel raceAddRacer
 /* 0EE8 */ jr     $ra
 /* 0EEC */ nop
 
-# Counts the race points up to the end and resets the position.
+# Follows the race points back to the start, counts those already behind the racer and resets the position.
 # export 9
-glabel raceCountPoints
+glabel raceInitProgress
 /* 0EF0 */ lui    $gp, 0x0
 /* 0EF4 */ ori    $gp, $gp, 0x0
 /* 0EF8 */ nop
@@ -1196,7 +1196,7 @@ glabel raceSwapLists
 
 # Racer that has a given place.
 # export 13
-glabel raceGetLeader
+glabel raceGetRacerAt
 /* 1028 */ lui    $gp, 0x0
 /* 102C */ ori    $gp, $gp, 0x0
 /* 1030 */ nop
@@ -1772,7 +1772,7 @@ glabel raceEvalSection
 /* 1834 */ or     $v0, $zero, $zero
 .L1838:
 /* 1838 */ lbu    $t1, 0x29($s5)
-/* 183C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 183C */ lw     $t9, GOT_mathSinF($gp)
 /* 1840 */ lw     $s6, 0xB0($sp)
 /* 1844 */ sll    $t2, $t1, 24
 /* 1848 */ jalr   $t9
@@ -1781,14 +1781,14 @@ glabel raceEvalSection
 /* 1854 */ lw     $gp, 0x64($sp)
 /* 1858 */ swc1   $f4, 0xA8($sp)
 /* 185C */ lbu    $t4, 0x29($s5)
-/* 1860 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1860 */ lw     $t9, GOT_mathCosF($gp)
 /* 1864 */ sll    $t5, $t4, 24
 /* 1868 */ jalr   $t9
 /* 186C */ sra    $a0, $t5, 16
 /* 1870 */ lw     $gp, 0x64($sp)
 /* 1874 */ lbu    $t7, 0x29($s6)
 /* 1878 */ lwc1   $f30, 0xA8($sp)
-/* 187C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 187C */ lw     $t9, GOT_mathSinF($gp)
 /* 1880 */ sll    $t8, $t7, 24
 /* 1884 */ neg.s  $f20, $f0
 /* 1888 */ jalr   $t9
@@ -1797,7 +1797,7 @@ glabel raceEvalSection
 /* 1894 */ lw     $gp, 0x64($sp)
 /* 1898 */ swc1   $f6, 0xA0($sp)
 /* 189C */ lbu    $t0, 0x29($s6)
-/* 18A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 18A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 18A4 */ sll    $t1, $t0, 24
 /* 18A8 */ jalr   $t9
 /* 18AC */ sra    $a0, $t1, 16
@@ -1866,7 +1866,7 @@ glabel raceEvalSection
 /* 199C */ add.s  $f8, $f18, $f16
 /* 19A0 */ swc1   $f8, 0x4($s0)
 /* 19A4 */ lbu    $t7, 0x3E($s5)
-/* 19A8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 19A8 */ lw     $t9, GOT_mathSinF($gp)
 /* 19AC */ sll    $t8, $t7, 24
 /* 19B0 */ jalr   $t9
 /* 19B4 */ sra    $a0, $t8, 16
@@ -1884,7 +1884,7 @@ glabel raceEvalSection
 /* 19E0 */ add.s  $f18, $f2, $f2
 /* 19E4 */ swc1   $f18, 0x8($s0)
 /* 19E8 */ lbu    $t1, 0x3E($s6)
-/* 19EC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 19EC */ lw     $t9, GOT_mathSinF($gp)
 /* 19F0 */ sll    $t2, $t1, 24
 /* 19F4 */ jalr   $t9
 /* 19F8 */ sra    $a0, $t2, 16
@@ -1937,7 +1937,7 @@ glabel raceEvalSection
 /* 1AB0 */ swc1   $f16, 0x4($s2)
 /* 1AB4 */ lbu    $t9, 0x3E($s5)
 /* 1AB8 */ sll    $t0, $t9, 24
-/* 1ABC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1ABC */ lw     $t9, GOT_mathCosF($gp)
 /* 1AC0 */ sra    $a0, $t0, 16
 /* 1AC4 */ jalr   $t9
 /* 1AC8 */ nop
@@ -1955,7 +1955,7 @@ glabel raceEvalSection
 /* 1AF4 */ add.s  $f10, $f2, $f2
 /* 1AF8 */ swc1   $f10, 0x8($s2)
 /* 1AFC */ lbu    $t3, 0x3E($s6)
-/* 1B00 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1B00 */ lw     $t9, GOT_mathCosF($gp)
 /* 1B04 */ sll    $t4, $t3, 24
 /* 1B08 */ jalr   $t9
 /* 1B0C */ sra    $a0, $t4, 16
@@ -1995,7 +1995,7 @@ glabel raceEvalSection
 /* 1B8C */ add.s  $f8, $f16, $f10
 /* 1B90 */ swc1   $f8, 0x4($s4)
 /* 1B94 */ lbu    $t7, 0x3E($s5)
-/* 1B98 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1B98 */ lw     $t9, GOT_mathSinF($gp)
 /* 1B9C */ sll    $t8, $t7, 24
 /* 1BA0 */ jalr   $t9
 /* 1BA4 */ sra    $a0, $t8, 16
@@ -2013,7 +2013,7 @@ glabel raceEvalSection
 /* 1BD0 */ add.s  $f16, $f2, $f2
 /* 1BD4 */ swc1   $f16, 0x8($s4)
 /* 1BD8 */ lbu    $t1, 0x3E($s6)
-/* 1BDC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1BDC */ lw     $t9, GOT_mathSinF($gp)
 /* 1BE0 */ sll    $t2, $t1, 24
 /* 1BE4 */ jalr   $t9
 /* 1BE8 */ sra    $a0, $t2, 16
@@ -2056,7 +2056,7 @@ glabel raceEvalSection
 /* 1C78 */ add.s  $f18, $f6, $f4
 /* 1C7C */ swc1   $f18, 0x4($s3)
 /* 1C80 */ lbu    $t5, 0x3E($s5)
-/* 1C84 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1C84 */ lw     $t9, GOT_mathCosF($gp)
 /* 1C88 */ sll    $t6, $t5, 24
 /* 1C8C */ jalr   $t9
 /* 1C90 */ sra    $a0, $t6, 16
@@ -2075,7 +2075,7 @@ glabel raceEvalSection
 /* 1CC0 */ swc1   $f6, 0x8($s3)
 /* 1CC4 */ lbu    $t9, 0x3E($s6)
 /* 1CC8 */ sll    $t0, $t9, 24
-/* 1CCC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1CCC */ lw     $t9, GOT_mathCosF($gp)
 /* 1CD0 */ sra    $a0, $t0, 16
 /* 1CD4 */ jalr   $t9
 /* 1CD8 */ nop
@@ -2113,7 +2113,7 @@ glabel raceEvalSection
 /* 1D50 */ add.s  $f10, $f8, $f18
 /* 1D54 */ swc1   $f10, 0x4($s4)
 /* 1D58 */ lbu    $t7, 0x3E($s5)
-/* 1D5C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1D5C */ lw     $t9, GOT_mathSinF($gp)
 /* 1D60 */ sll    $t8, $t7, 24
 /* 1D64 */ jalr   $t9
 /* 1D68 */ sra    $a0, $t8, 16
@@ -2131,7 +2131,7 @@ glabel raceEvalSection
 /* 1D94 */ add.s  $f8, $f2, $f2
 /* 1D98 */ swc1   $f8, 0x8($s4)
 /* 1D9C */ lbu    $t1, 0x3E($s6)
-/* 1DA0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1DA0 */ lw     $t9, GOT_mathSinF($gp)
 /* 1DA4 */ sll    $t2, $t1, 24
 /* 1DA8 */ jalr   $t9
 /* 1DAC */ sra    $a0, $t2, 16
@@ -2192,7 +2192,7 @@ glabel raceEvalSection
 /* 1E84 */ swc1   $f6, 0x4($s3)
 /* 1E88 */ lbu    $t9, 0x3E($s5)
 /* 1E8C */ sll    $t0, $t9, 24
-/* 1E90 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1E90 */ lw     $t9, GOT_mathCosF($gp)
 /* 1E94 */ sra    $a0, $t0, 16
 /* 1E98 */ jalr   $t9
 /* 1E9C */ nop
@@ -2210,7 +2210,7 @@ glabel raceEvalSection
 /* 1EC8 */ add.s  $f16, $f2, $f2
 /* 1ECC */ swc1   $f16, 0x8($s3)
 /* 1ED0 */ lbu    $t3, 0x3E($s6)
-/* 1ED4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1ED4 */ lw     $t9, GOT_mathCosF($gp)
 /* 1ED8 */ sll    $t4, $t3, 24
 /* 1EDC */ jalr   $t9
 /* 1EE0 */ sra    $a0, $t4, 16

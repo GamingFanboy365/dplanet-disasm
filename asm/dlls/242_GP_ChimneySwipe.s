@@ -26,8 +26,8 @@ got_import objPopMessage, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_objfsa, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
-got_import objDelete, 0x40
+got_import objFreeObjectType, 0x3C
+got_import objFreeObject, 0x40
 got_import objGetPlayer, 0x44
 got_import objSendMessage, 0x48
 dll_gp_relocs
@@ -474,7 +474,7 @@ glabel GP_ChimneySwipe_free
 /* 05F0 */ sw     $gp, 0x18($sp)
 /* 05F4 */ sw     $a1, 0x2C($sp)
 /* 05F8 */ or     $a3, $a0, $zero
-/* 05FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05FC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0600 */ lw     $t6, 0xB8($a3)
 /* 0604 */ sw     $a3, 0x28($sp)
 /* 0608 */ or     $a0, $a3, $zero
@@ -486,7 +486,7 @@ glabel GP_ChimneySwipe_free
 /* 0620 */ lw     $a0, 0xC8($a3)
 /* 0624 */ beqz   $a0, .L648
 /* 0628 */ nop
-/* 062C */ lw     $t9, GOT_objDelete($gp)
+/* 062C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0630 */ sw     $a3, 0x28($sp)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop

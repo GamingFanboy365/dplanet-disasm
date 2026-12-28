@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import gDLL_animseq, 0x18
 got_import joyMaskButtons, 0x1C
 got_import D_8008C958, 0x20
@@ -99,7 +99,7 @@ glabel SPFruit_control
 /* 00D0 */ lw     $t7, 0x0($s0)
 /* 00D4 */ bnel   $t7, $zero, .L1A0
 /* 00D8 */ lbu    $t4, 0xAF($s1)
-/* 00DC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 00DC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 00E0 */ addiu  $a0, $zero, 0xA
 /* 00E4 */ or     $a1, $s1, $zero
 /* 00E8 */ jalr   $t9

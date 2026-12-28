@@ -15,12 +15,12 @@ dll_export NWMultiSeq_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 dll_gp_relocs
     .word NWMultiSeq_setup
     .word NWMultiSeq_control
@@ -67,7 +67,7 @@ glabel NWMultiSeq_setup
 /* 0068 */ sh     $t8, 0x0($a0)
 /* 006C */ sw     $t9, 0xBC($a0)
 /* 0070 */ sh     $t1, 0xB0($a0)
-/* 0074 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0074 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0078 */ lw     $s4, 0xB8($a0)
 /* 007C */ addiu  $a1, $zero, 0x11
 /* 0080 */ jalr   $t9
@@ -303,7 +303,7 @@ glabel NWMultiSeq_free
 /* 03A8 */ sw     $ra, 0x1C($sp)
 /* 03AC */ sw     $gp, 0x18($sp)
 /* 03B0 */ sw     $a1, 0x24($sp)
-/* 03B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03B4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03B8 */ addiu  $a1, $zero, 0x11
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop

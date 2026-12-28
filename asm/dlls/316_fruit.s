@@ -42,7 +42,7 @@ got_import bitTableSet, 0x60
 got_import objHitsOff, 0x64
 got_import gDLL_amsfx, 0x68
 got_import D_8008C950, 0x6C
-got_import objDelete, 0x70
+got_import objFreeObject, 0x70
 got_import gDLL_partfx, 0x74
 dll_gp_relocs
     .word fruit_setup
@@ -1827,7 +1827,7 @@ glabel fruit_remove
 /* 18E8 */ andi   $t7, $t6, 0x2000
 /* 18EC */ beqz   $t7, .L1908
 /* 18F0 */ nop
-/* 18F4 */ lw     $t9, GOT_objDelete($gp)
+/* 18F4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 18F8 */ jalr   $t9
 /* 18FC */ nop
 /* 1900 */ b      .L192C

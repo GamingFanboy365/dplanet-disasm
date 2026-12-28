@@ -22,7 +22,7 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import mmFree, 0x18
-got_import texFree, 0x1C
+got_import texFreeTexture, 0x1C
 got_import osGetCount, 0x20
 got_import objGetPlayer, 0x24
 got_import envFxOffFlag, 0x28
@@ -212,7 +212,7 @@ glabel expgfxReset
 /* 01E0 */ lw     $a0, 0x0($s0)
 /* 01E4 */ beql   $a0, $zero, .L200
 /* 01E8 */ addiu  $s0, $s0, 0x10
-/* 01EC */ lw     $t9, GOT_texFree($gp)
+/* 01EC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x20($sp)
@@ -1071,7 +1071,7 @@ glabel expgfxClear
 /* 0E70 */ lw     $a0, 0x0($s0)
 /* 0E74 */ beql   $a0, $zero, .LE90
 /* 0E78 */ addiu  $s0, $s0, 0x10
-/* 0E7C */ lw     $t9, GOT_texFree($gp)
+/* 0E7C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0E80 */ jalr   $t9
 /* 0E84 */ nop
 /* 0E88 */ lw     $gp, 0x34($sp)
@@ -5677,7 +5677,7 @@ glabel expgfxFindTexture
 /* 5144 */ lw     $a0, 0x0($a1)
 /* 5148 */ beql   $v0, $zero, .L516C
 /* 514C */ sw     $zero, 0x0($a1)
-/* 5150 */ lw     $t9, GOT_texFree($gp)
+/* 5150 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 5154 */ sw     $a1, 0x20($sp)
 /* 5158 */ jalr   $t9
 /* 515C */ nop
@@ -5735,7 +5735,7 @@ glabel expgfxFindTexture
 /* 5210 */ lw     $a0, 0x0($v1)
 /* 5214 */ beql   $a0, $zero, .L5240
 /* 5218 */ sw     $zero, 0x0($v1)
-/* 521C */ lw     $t9, GOT_texFree($gp)
+/* 521C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 5220 */ sw     $v1, 0x20($sp)
 /* 5224 */ sw     $a3, 0x28($sp)
 /* 5228 */ jalr   $t9
@@ -5806,7 +5806,7 @@ glabel expgfxAgeTextures
 /* 5310 */ sw     $zero, 0x8($s0)
 /* 5314 */ sw     $zero, 0x4($s0)
 /* 5318 */ sw     $zero, 0xC($s0)
-/* 531C */ lw     $t9, GOT_texFree($gp)
+/* 531C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 5320 */ lw     $a0, 0x0($s0)
 /* 5324 */ jalr   $t9
 /* 5328 */ nop

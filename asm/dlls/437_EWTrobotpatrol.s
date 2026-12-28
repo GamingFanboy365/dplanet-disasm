@@ -17,14 +17,14 @@ dll_export EWTrobotpatrol_setCurvePoint  # 8
 dll_header_end
 
 dll_got
-got_import texFree, 0x10
+got_import texFreeTexture, 0x10
 got_import texLoad, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import bzero, 0x1C
 got_import voxPathAlloc, 0x20
 got_import mtxfFromTransform, 0x24
 got_import mtxfTransformPoint, 0x28
-got_import sinCosF_A, 0x2C
+got_import mathSinF, 0x2C
 got_import D_8008C950, 0x30
 got_import mathRnd, 0x34
 got_import D_8008C958, 0x38
@@ -39,7 +39,7 @@ got_import D_80092A74, 0x58
 got_import objGetWorldPosition, 0x5C
 got_import objCalcOpacity, 0x60
 got_import sqrtf, 0x64
-got_import objRemoveFromGroup, 0x68
+got_import objFreeObjectType, 0x68
 got_import voxPathFree, 0x6C
 got_import gDLL_expgfx, 0x70
 got_import objGetPlayer, 0x74
@@ -49,7 +49,7 @@ got_import bcopy, 0x80
 got_import gDLL_amsfx, 0x84
 got_import arctan2f, 0x88
 got_import vec3fRotateYpr, 0x8C
-got_import sinCosF_B, 0x90
+got_import mathCosF, 0x90
 got_import gDLL_partfx, 0x94
 got_import objFindTexture, 0x98
 got_import objAdvanceAnim, 0x9C
@@ -66,10 +66,10 @@ got_import hitCheckLine, 0xC4
 got_import voxCellToWorld, 0xC8
 got_import objFindJoint, 0xCC
 got_import objNewPlacement, 0xD0
-got_import objCreate, 0xD4
+got_import objSetupObject, 0xD4
 got_import vec3fRotate, 0xD8
 got_import gDLL_newlfx, 0xDC
-got_import objDelete, 0xE0
+got_import objFreeObject, 0xE0
 got_import joyClampStickX, 0xE4
 got_import joyClampStickY, 0xE8
 got_import joyGetButtons, 0xEC
@@ -131,7 +131,7 @@ glabel EWTrobotpatrol_dtor
 /* 002C */ lw     $a0, %lo(bss_0)($a0)
 /* 0030 */ beqz   $a0, .L50
 /* 0034 */ nop
-/* 0038 */ lw     $t9, GOT_texFree($gp)
+/* 0038 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ nop
 /* 0044 */ lw     $gp, 0x18($sp)
@@ -142,7 +142,7 @@ glabel EWTrobotpatrol_dtor
 /* 0054 */ lw     $a0, %lo(bss_4)($a0)
 /* 0058 */ beql   $a0, $zero, .L7C
 /* 005C */ lw     $ra, 0x1C($sp)
-/* 0060 */ lw     $t9, GOT_texFree($gp)
+/* 0060 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
@@ -191,7 +191,7 @@ glabel EWTrobotpatrol_setup
 /* 0104 */ lw     $gp, 0x20($sp)
 /* 0108 */ sw     $v0, 0x0($s0)
 .L10C:
-/* 010C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 010C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0110 */ or     $a0, $s1, $zero
 /* 0114 */ addiu  $a1, $zero, 0x4
 /* 0118 */ jalr   $t9
@@ -337,7 +337,7 @@ glabel EWTrobotpatrol_control
 /* 033C */ addiu  $a2, $zero, 0x0
 /* 0340 */ lw     $gp, 0x30($sp)
 /* 0344 */ lh     $a0, 0x8C($s1)
-/* 0348 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0348 */ lw     $t9, GOT_mathSinF($gp)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lwc1   $f6, 0x88($s1)
@@ -930,7 +930,7 @@ glabel EWTrobotpatrol_free
 /* 0C08 */ sw     $gp, 0x18($sp)
 /* 0C0C */ sw     $a0, 0x28($sp)
 /* 0C10 */ sw     $a1, 0x2C($sp)
-/* 0C14 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0C14 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0C18 */ lw     $a0, 0x28($sp)
 /* 0C1C */ addiu  $a1, $zero, 0x4
 /* 0C20 */ jalr   $t9
@@ -1798,7 +1798,7 @@ glabel EWTrobotpatrol_brake
 /* 18B8 */ lw     $gp, 0x18($sp)
 /* 18BC */ sll    $a0, $v0, 16
 /* 18C0 */ sra    $t6, $a0, 16
-/* 18C4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 18C4 */ lw     $t9, GOT_mathSinF($gp)
 /* 18C8 */ sw     $v0, 0x24($sp)
 /* 18CC */ or     $a0, $t6, $zero
 /* 18D0 */ jalr   $t9
@@ -1807,7 +1807,7 @@ glabel EWTrobotpatrol_brake
 /* 18DC */ lw     $gp, 0x18($sp)
 /* 18E0 */ mul.s  $f6, $f0, $f2
 /* 18E4 */ swc1   $f6, 0x0($s0)
-/* 18E8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 18E8 */ lw     $t9, GOT_mathCosF($gp)
 /* 18EC */ lh     $a0, 0x26($sp)
 /* 18F0 */ jalr   $t9
 /* 18F4 */ nop
@@ -1996,14 +1996,14 @@ glabel EWTrobotpatrol_steerTo
 /* 1B94 */ sll    $a0, $v0, 16
 /* 1B98 */ sra    $t9, $a0, 16
 /* 1B9C */ or     $a0, $t9, $zero
-/* 1BA0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1BA0 */ lw     $t9, GOT_mathSinF($gp)
 /* 1BA4 */ sw     $v0, 0x30($sp)
 /* 1BA8 */ jalr   $t9
 /* 1BAC */ nop
 /* 1BB0 */ mul.s  $f4, $f0, $f20
 /* 1BB4 */ lw     $gp, 0x20($sp)
 /* 1BB8 */ swc1   $f4, 0x0($s0)
-/* 1BBC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1BBC */ lw     $t9, GOT_mathCosF($gp)
 /* 1BC0 */ lh     $a0, 0x32($sp)
 /* 1BC4 */ jalr   $t9
 /* 1BC8 */ nop
@@ -2989,7 +2989,7 @@ glabel EWTrobotpatrol_drawLaser
 /* 2A50 */ lw     $gp, 0x28($sp)
 /* 2A54 */ swc1   $f0, 0xC0($sp)
 /* 2A58 */ lh     $a0, 0xCE($sp)
-/* 2A5C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2A5C */ lw     $t9, GOT_mathCosF($gp)
 /* 2A60 */ jalr   $t9
 /* 2A64 */ nop
 /* 2A68 */ mtc1   $zero, $f12
@@ -3538,7 +3538,7 @@ glabel EWTrobotpatrol_createSearchlight
 /* 3258 */ sb     $v1, 0x7($v0)
 /* 325C */ sb     $t8, 0x2($v0)
 /* 3260 */ sh     $t9, 0x0($v0)
-/* 3264 */ lw     $t9, GOT_objCreate($gp)
+/* 3264 */ lw     $t9, GOT_objSetupObject($gp)
 /* 3268 */ lw     $t0, 0x30($s1)
 /* 326C */ or     $a0, $v0, $zero
 /* 3270 */ addiu  $a1, $zero, 0x5
@@ -3956,7 +3956,7 @@ glabel EWTrobotpatrol_freeSearchlight
 /* 3890 */ lw     $a0, 0x4($t2)
 /* 3894 */ beql   $a0, $zero, .L38B8
 /* 3898 */ lw     $ra, 0x24($sp)
-/* 389C */ lw     $t9, GOT_objDelete($gp)
+/* 389C */ lw     $t9, GOT_objFreeObject($gp)
 /* 38A0 */ jalr   $t9
 /* 38A4 */ nop
 /* 38A8 */ lw     $t3, 0x60($sp)
@@ -4365,7 +4365,7 @@ glabel EWTrobotpatrol_updateSparks
 /* 3E54 */ lw     $gp, 0x54($sp)
 /* 3E58 */ div    $zero, $fp, $t4
 /* 3E5C */ mflo   $t5
-/* 3E60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3E60 */ lw     $t9, GOT_mathSinF($gp)
 /* 3E64 */ bnez   $t4, .L3E70
 /* 3E68 */ nop
 /* 3E6C */ break  7
@@ -4408,7 +4408,7 @@ glabel EWTrobotpatrol_updateSparks
 /* 3EF8 */ nop
 /* 3EFC */ sll    $t9, $s3, 16
 /* 3F00 */ sra    $s3, $t9, 16
-/* 3F04 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3F04 */ lw     $t9, GOT_mathCosF($gp)
 /* 3F08 */ jalr   $t9
 /* 3F0C */ nop
 /* 3F10 */ lw     $gp, 0x54($sp)
@@ -4531,14 +4531,14 @@ glabel EWTrobotpatrol_anglesToVector
 /* 40BC */ sw     $a1, 0x2C($sp)
 /* 40C0 */ sw     $a2, 0x30($sp)
 /* 40C4 */ sw     $a3, 0x34($sp)
-/* 40C8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 40C8 */ lw     $t9, GOT_mathSinF($gp)
 /* 40CC */ lh     $a0, 0x2E($sp)
 /* 40D0 */ jalr   $t9
 /* 40D4 */ nop
 /* 40D8 */ lw     $gp, 0x18($sp)
 /* 40DC */ swc1   $f0, 0x24($sp)
 /* 40E0 */ lh     $a0, 0x2A($sp)
-/* 40E4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 40E4 */ lw     $t9, GOT_mathCosF($gp)
 /* 40E8 */ jalr   $t9
 /* 40EC */ nop
 /* 40F0 */ lwc1   $f4, 0x24($sp)
@@ -4548,7 +4548,7 @@ glabel EWTrobotpatrol_anglesToVector
 /* 4100 */ lw     $gp, 0x18($sp)
 /* 4104 */ mul.s  $f10, $f6, $f8
 /* 4108 */ swc1   $f10, 0x0($t6)
-/* 410C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 410C */ lw     $t9, GOT_mathCosF($gp)
 /* 4110 */ lh     $a0, 0x2E($sp)
 /* 4114 */ jalr   $t9
 /* 4118 */ nop
@@ -4560,14 +4560,14 @@ glabel EWTrobotpatrol_anglesToVector
 /* 4130 */ lw     $gp, 0x18($sp)
 /* 4134 */ add.s  $f6, $f18, $f4
 /* 4138 */ swc1   $f6, 0x4($t7)
-/* 413C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 413C */ lw     $t9, GOT_mathSinF($gp)
 /* 4140 */ lh     $a0, 0x2E($sp)
 /* 4144 */ jalr   $t9
 /* 4148 */ nop
 /* 414C */ lw     $gp, 0x18($sp)
 /* 4150 */ swc1   $f0, 0x24($sp)
 /* 4154 */ lh     $a0, 0x2A($sp)
-/* 4158 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 4158 */ lw     $t9, GOT_mathSinF($gp)
 /* 415C */ jalr   $t9
 /* 4160 */ nop
 /* 4164 */ lwc1   $f8, 0x24($sp)

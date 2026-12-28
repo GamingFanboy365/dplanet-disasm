@@ -19,7 +19,7 @@ dll_export FindKyteObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
@@ -29,7 +29,7 @@ got_import vec3fDistanceSquaredXZ, 0x28
 got_import vec3fDistanceSquared, 0x2C
 got_import gDLL_hud, 0x30
 got_import D_8008C958, 0x34
-got_import objRemoveFromGroup, 0x38
+got_import objFreeObjectType, 0x38
 dll_gp_relocs
     .word FindKyteObject_setup
     .word FindKyteObject_control
@@ -62,7 +62,7 @@ glabel FindKyteObject_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x8($v0)
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -339,7 +339,7 @@ glabel FindKyteObject_free
 /* 040C */ sw     $ra, 0x1C($sp)
 /* 0410 */ sw     $gp, 0x18($sp)
 /* 0414 */ sw     $a1, 0x24($sp)
-/* 0418 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0418 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 041C */ addiu  $a1, $zero, 0x30
 /* 0420 */ jalr   $t9
 /* 0424 */ nop

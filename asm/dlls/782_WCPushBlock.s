@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import objFindTexture, 0x18
 got_import gDLL_newday, 0x1C
 got_import bitTableGet, 0x20
@@ -91,7 +91,7 @@ glabel WCPushBlock_control
 /* 00A0 */ lw     $t6, 0x260($s0)
 /* 00A4 */ bnez   $t6, .LD0
 /* 00A8 */ nop
-/* 00AC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 00AC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 00B0 */ addiu  $a0, $zero, 0xA
 /* 00B4 */ or     $a1, $s1, $zero
 /* 00B8 */ jalr   $t9

@@ -17,8 +17,8 @@ dll_export DIMLavaBall_isAtRest  # 8
 dll_header_end
 
 dll_got
-got_import sinCosF_A, 0x10
-got_import sinCosF_B, 0x14
+got_import mathSinF, 0x10
+got_import mathCosF, 0x14
 got_import objFindByPlacementId, 0x18
 got_import objHitsOff, 0x1C
 got_import D_8008C958, 0x20
@@ -30,10 +30,10 @@ got_import objDrawModel, 0x34
 got_import gDLL_expgfx, 0x38
 got_import objHitsOn, 0x3C
 got_import objNewPlacement, 0x40
-got_import objCreate, 0x44
+got_import objSetupObject, 0x44
 got_import mathRnd, 0x48
 got_import vec3fRotate, 0x4C
-got_import objDelete, 0x50
+got_import objFreeObject, 0x50
 dll_gp_relocs
     .word DIMLavaBall_setup
     .word DIMLavaBall_control
@@ -106,7 +106,7 @@ glabel DIMLavaBall_setup
 /* 00C0 */ lw     $t1, 0x14($a1)
 /* 00C4 */ sw     $t1, 0x8($s1)
 /* 00C8 */ sw     $t2, 0x14($a1)
-/* 00CC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00CC */ lw     $t9, GOT_mathSinF($gp)
 /* 00D0 */ lh     $a0, 0x0($s0)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
@@ -118,7 +118,7 @@ glabel DIMLavaBall_setup
 /* 00F0 */ swc1   $f10, 0x24($s0)
 /* 00F4 */ lwc1   $f16, 0x2C($sp)
 /* 00F8 */ swc1   $f16, 0x28($s0)
-/* 00FC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 00FC */ lw     $t9, GOT_mathCosF($gp)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ lwc1   $f4, 0x28($sp)
@@ -573,7 +573,7 @@ glabel DIMLavaBall_launch
 /* 074C */ lb     $t9, 0x18($v1)
 /* 0750 */ sll    $t0, $t9, 8
 /* 0754 */ sh     $t0, 0x0($a3)
-/* 0758 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0758 */ lw     $t9, GOT_mathSinF($gp)
 /* 075C */ lh     $a0, 0x0($a3)
 /* 0760 */ sw     $a3, 0x30($sp)
 /* 0764 */ jalr   $t9
@@ -593,7 +593,7 @@ glabel DIMLavaBall_launch
 /* 079C */ cvt.s.w $f8, $f6
 /* 07A0 */ mul.s  $f16, $f8, $f10
 /* 07A4 */ swc1   $f16, 0x28($a3)
-/* 07A8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 07A8 */ lw     $t9, GOT_mathCosF($gp)
 /* 07AC */ jalr   $t9
 /* 07B0 */ nop
 /* 07B4 */ lwc1   $f4, 0x28($sp)
@@ -654,7 +654,7 @@ glabel DIMLavaBall_spawnDebris
 /* 0880 */ sb     $s2, 0x6($v0)
 /* 0884 */ sb     $s2, 0x7($v0)
 /* 0888 */ swc1   $f8, 0x10($v0)
-/* 088C */ lw     $t9, GOT_objCreate($gp)
+/* 088C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0890 */ lb     $a2, 0xAC($s0)
 /* 0894 */ sw     $zero, 0x10($sp)
 /* 0898 */ jalr   $t9
@@ -808,7 +808,7 @@ glabel DIMLavaBall_updateDebris
 /* 0AD0 */ subu   $t1, $t8, $t9
 /* 0AD4 */ bgez   $t1, .LAEC
 /* 0AD8 */ sw     $t1, 0xDC($a0)
-/* 0ADC */ lw     $t9, GOT_objDelete($gp)
+/* 0ADC */ lw     $t9, GOT_objFreeObject($gp)
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ nop
 /* 0AE8 */ lw     $gp, 0x20($sp)

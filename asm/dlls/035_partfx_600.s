@@ -13,7 +13,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import D_8008C950, 0x14
-got_import sinCosF_A, 0x18
+got_import mathSinF, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
@@ -103,7 +103,7 @@ glabel partfx_600_update
 /* 00FC */ sw     $zero, 0x0($v1)
 /* 0100 */ or     $v0, $zero, $zero
 .L104:
-/* 0104 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0104 */ lw     $t9, GOT_mathSinF($gp)
 /* 0108 */ sll    $a0, $v0, 16
 /* 010C */ sra    $t0, $a0, 16
 /* 0110 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel partfx_600_update
 /* 0160 */ sw     $zero, 0x0($v1)
 /* 0164 */ or     $v0, $zero, $zero
 .L168:
-/* 0168 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0168 */ lw     $t9, GOT_mathSinF($gp)
 /* 016C */ sll    $a0, $v0, 16
 /* 0170 */ sra    $t5, $a0, 16
 /* 0174 */ jalr   $t9

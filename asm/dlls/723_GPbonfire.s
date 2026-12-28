@@ -19,7 +19,7 @@ dll_export GPbonfire_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetPlayer, 0x14
 got_import vec3fDistanceSquaredXZ, 0x18
 got_import bitTableSet, 0x1C
@@ -34,14 +34,14 @@ got_import gDLL_partfx, 0x3C
 got_import envLightFxStart, 0x40
 got_import objGetGroup, 0x44
 got_import vec3fDistance, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 got_import gDLL_expgfx, 0x50
 got_import timerStart, 0x54
 got_import timerPlaySound, 0x58
 got_import D_8008C950, 0x5C
 got_import gDLL_amsfx, 0x60
 got_import objDrawModel, 0x64
-got_import objRemoveFromGroup, 0x68
+got_import objFreeObjectType, 0x68
 got_import gDLL_walkgroups, 0x6C
 dll_gp_relocs
     .word GPbonfire_setup
@@ -88,7 +88,7 @@ glabel GPbonfire_setup
 /* 0060 */ sb     $zero, 0x1($v0)
 /* 0064 */ sw     $zero, 0x18($v0)
 /* 0068 */ sw     $zero, 0x1C($v0)
-/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 006C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0070 */ sw     $v0, 0x24($sp)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
@@ -441,7 +441,7 @@ glabel GPbonfire_control
 /* 05A4 */ nop
 /* 05A8 */ bc1fl  .L680
 /* 05AC */ mtc1   $at, $f6
-/* 05B0 */ lw     $t9, GOT_objDelete($gp)
+/* 05B0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 05B4 */ lw     $a0, 0x0($s0)
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
@@ -660,7 +660,7 @@ glabel GPbonfire_free
 /* 08C0 */ lw     $gp, 0x18($sp)
 /* 08C4 */ lw     $a0, 0x20($sp)
 /* 08C8 */ addiu  $a1, $zero, 0x30
-/* 08CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 08CC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
 /* 08D8 */ lw     $gp, 0x18($sp)

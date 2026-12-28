@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import D_8008C950, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import objSetAttack, 0x1C
 got_import gDLL_partfx, 0x20
 got_import gDLL_amsfx, 0x24
@@ -114,7 +114,7 @@ glabel CannonBall_control
 /* 0108 */ subu   $t2, $t0, $t1
 /* 010C */ bgez   $t2, .L128
 /* 0110 */ sw     $t2, 0xDC($s0)
-/* 0114 */ lw     $t9, GOT_objDelete($gp)
+/* 0114 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ jalr   $t9
 /* 0120 */ nop
@@ -170,7 +170,7 @@ glabel CannonBall_control
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x28($sp)
 /* 01E8 */ or     $a0, $s0, $zero
-/* 01EC */ lw     $t9, GOT_objDelete($gp)
+/* 01EC */ lw     $t9, GOT_objFreeObject($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $t4, 0xE0($s0)

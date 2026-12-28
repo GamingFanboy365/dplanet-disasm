@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableSet, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObjectType, 0x1C
 got_import gDLL_partfx, 0x20
 got_import mathRnd, 0x24
 dll_gp_relocs
@@ -66,7 +66,7 @@ glabel ExplodeAnimator_setup
 .L68:
 /* 0068 */ sb     $zero, 0x2($v1)
 .L6C:
-/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 006C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0070 */ lw     $a0, 0x28($sp)
 /* 0074 */ addiu  $a1, $zero, 0x1C
 /* 0078 */ jalr   $t9
@@ -149,7 +149,7 @@ glabel ExplodeAnimator_free
 /* 0174 */ sw     $ra, 0x1C($sp)
 /* 0178 */ sw     $gp, 0x18($sp)
 /* 017C */ sw     $a1, 0x24($sp)
-/* 0180 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0180 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0184 */ addiu  $a1, $zero, 0x1C
 /* 0188 */ jalr   $t9
 /* 018C */ nop

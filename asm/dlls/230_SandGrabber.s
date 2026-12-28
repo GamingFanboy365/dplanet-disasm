@@ -19,7 +19,7 @@ got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
 got_import objHitsOff, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import objSendMessage, 0x24
 got_import gDLL_amsfx, 0x28
 got_import gDLL_animseq, 0x2C
@@ -31,9 +31,9 @@ got_import gDLL_partfx, 0x40
 got_import objGetSidekick, 0x44
 got_import vec3fDistanceSquared, 0x48
 got_import gDLL_objfsa, 0x4C
-got_import objRemoveFromGroup, 0x50
+got_import objFreeObjectType, 0x50
 got_import objDrawModel, 0x54
-got_import objDelete, 0x58
+got_import objFreeObject, 0x58
 got_import objSetAttack, 0x5C
 got_import hitAddExtraObject, 0x60
 got_import objFindNearestById, 0x64
@@ -166,7 +166,7 @@ glabel SandGrabber_setup
 /* 0188 */ lw     $gp, 0x30($sp)
 /* 018C */ or     $a0, $s2, $zero
 /* 0190 */ addiu  $a1, $zero, 0x33
-/* 0194 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0194 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x30($sp)
@@ -596,7 +596,7 @@ glabel SandGrabber_control
 /* 07F4 */ ori    $t6, $t3, 0x80
 /* 07F8 */ sb     $t6, 0x6($t5)
 .L7FC:
-/* 07FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 07FC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0800 */ or     $a0, $s2, $zero
 /* 0804 */ addiu  $a1, $zero, 0x33
 /* 0808 */ jalr   $t9
@@ -604,7 +604,7 @@ glabel SandGrabber_control
 /* 0810 */ lw     $gp, 0x40($sp)
 /* 0814 */ or     $a0, $s2, $zero
 /* 0818 */ addiu  $a1, $zero, 0x4
-/* 081C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 081C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x40($sp)
@@ -700,7 +700,7 @@ glabel SandGrabber_free
 /* 095C */ sw     $ra, 0x1C($sp)
 /* 0960 */ sw     $gp, 0x18($sp)
 /* 0964 */ sw     $a1, 0x2C($sp)
-/* 0968 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0968 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 096C */ lw     $t6, 0xB8($s0)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ addiu  $a1, $zero, 0x4
@@ -709,14 +709,14 @@ glabel SandGrabber_free
 /* 0980 */ lw     $gp, 0x18($sp)
 /* 0984 */ or     $a0, $s0, $zero
 /* 0988 */ addiu  $a1, $zero, 0x33
-/* 098C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 098C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ lw     $a0, 0xC8($s0)
 /* 099C */ lw     $gp, 0x18($sp)
 /* 09A0 */ beqz   $a0, .L9BC
 /* 09A4 */ nop
-/* 09A8 */ lw     $t9, GOT_objDelete($gp)
+/* 09A8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 09AC */ jalr   $t9
 /* 09B0 */ nop
 /* 09B4 */ lw     $gp, 0x18($sp)
@@ -1206,7 +1206,7 @@ glabel SandGrabber_moveStateFadeOut
 /* 10BC */ lbu    $t1, 0x36($s0)
 /* 10C0 */ bnel   $t1, $zero, .L10E0
 /* 10C4 */ or     $v0, $zero, $zero
-/* 10C8 */ lw     $t9, GOT_objDelete($gp)
+/* 10C8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 10CC */ or     $a0, $s0, $zero
 /* 10D0 */ jalr   $t9
 /* 10D4 */ nop

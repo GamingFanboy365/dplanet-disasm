@@ -15,15 +15,15 @@ dll_export EffectBox_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import effectBoxAdd, 0x10
+got_import objAddEffectBox, 0x10
 got_import bitTableGet, 0x14
-got_import sinCosF_B, 0x18
-got_import sinCosF_A, 0x1C
+got_import mathCosF, 0x18
+got_import mathSinF, 0x1C
 got_import objGetPlayer, 0x20
 got_import objGetSidekick, 0x24
 got_import objGetGroup, 0x28
 got_import objDrawModel, 0x2C
-got_import effectBoxRemove, 0x30
+got_import objFreeEffectBox, 0x30
 dll_gp_relocs
     .word EffectBox_setup
     .word EffectBox_control
@@ -57,7 +57,7 @@ glabel EffectBox_setup
 /* 0038 */ lw     $t6, 0xDC($a0)
 /* 003C */ bnel   $t6, $zero, .L60
 /* 0040 */ addiu  $t7, $zero, 0x1
-/* 0044 */ lw     $t9, GOT_effectBoxAdd($gp)
+/* 0044 */ lw     $t9, GOT_objAddEffectBox($gp)
 /* 0048 */ sw     $a0, 0x20($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -116,7 +116,7 @@ glabel EffectBox_control
 /* 010C */ lw     $ra, 0x5C($sp)
 /* 0110 */ lbu    $a0, 0x18($s2)
 .L114:
-/* 0114 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0114 */ lw     $t9, GOT_mathCosF($gp)
 /* 0118 */ sll    $t7, $a0, 8
 /* 011C */ negu   $a0, $t7
 /* 0120 */ sll    $t8, $a0, 16
@@ -125,7 +125,7 @@ glabel EffectBox_control
 /* 012C */ lw     $gp, 0x58($sp)
 /* 0130 */ lbu    $a0, 0x18($s2)
 /* 0134 */ mov.s  $f28, $f0
-/* 0138 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0138 */ lw     $t9, GOT_mathSinF($gp)
 /* 013C */ sll    $t0, $a0, 8
 /* 0140 */ negu   $a0, $t0
 /* 0144 */ sll    $t1, $a0, 16
@@ -134,7 +134,7 @@ glabel EffectBox_control
 /* 0150 */ lw     $gp, 0x58($sp)
 /* 0154 */ lbu    $a0, 0x19($s2)
 /* 0158 */ mov.s  $f20, $f0
-/* 015C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 015C */ lw     $t9, GOT_mathCosF($gp)
 /* 0160 */ sll    $t3, $a0, 8
 /* 0164 */ negu   $a0, $t3
 /* 0168 */ sll    $t4, $a0, 16
@@ -143,7 +143,7 @@ glabel EffectBox_control
 /* 0174 */ lw     $gp, 0x58($sp)
 /* 0178 */ lbu    $a0, 0x19($s2)
 /* 017C */ mov.s  $f22, $f0
-/* 0180 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0180 */ lw     $t9, GOT_mathSinF($gp)
 /* 0184 */ sll    $t6, $a0, 8
 /* 0188 */ negu   $a0, $t6
 /* 018C */ sll    $t7, $a0, 16
@@ -382,7 +382,7 @@ glabel EffectBox_free
 /* 04CC */ sw     $ra, 0x1C($sp)
 /* 04D0 */ sw     $gp, 0x18($sp)
 /* 04D4 */ sw     $a1, 0x24($sp)
-/* 04D8 */ lw     $t9, GOT_effectBoxRemove($gp)
+/* 04D8 */ lw     $t9, GOT_objFreeEffectBox($gp)
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x18($sp)

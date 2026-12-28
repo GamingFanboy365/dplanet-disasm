@@ -22,7 +22,7 @@ got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import objGetPlayer, 0x24
 got_import D_8008C950, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import camSetShake, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_amsfx, 0x38
@@ -328,7 +328,7 @@ glabel NWSH_Shrine_control
 /* 040C */ b      .LAF4
 /* 0410 */ sb     $t1, 0x16($s0)
 .L414:
-/* 0414 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0414 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0418 */ addiu  $a0, $zero, 0x10
 /* 041C */ lw     $a1, 0x48($sp)
 /* 0420 */ jalr   $t9

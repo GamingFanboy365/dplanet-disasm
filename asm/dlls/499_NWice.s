@@ -15,12 +15,12 @@ dll_export NWice_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objFindNearestOtherInGroup, 0x14
 got_import objHitsOff, 0x18
 got_import objHitsOn, 0x1C
 got_import objGetGroup, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 dll_gp_relocs
     .word NWice_setup
     .word NWice_control
@@ -57,7 +57,7 @@ glabel NWice_setup
 /* 0048 */ ori    $t9, $t8, 0x2000
 /* 004C */ sh     $t7, 0x6($a0)
 /* 0050 */ sh     $t9, 0xB0($a0)
-/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0054 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -207,7 +207,7 @@ glabel NWice_free
 /* 0250 */ sw     $ra, 0x1C($sp)
 /* 0254 */ sw     $gp, 0x18($sp)
 /* 0258 */ sw     $a1, 0x24($sp)
-/* 025C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 025C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0260 */ addiu  $a1, $zero, 0x3D
 /* 0264 */ jalr   $t9
 /* 0268 */ nop

@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import dllFree, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import vec3fRotate, 0x20
@@ -45,8 +45,8 @@ got_import guNormalize, 0x74
 got_import mathRndSetSeed, 0x78
 got_func   newcloudsFlash, 0x7C
 got_import envLightFxStart, 0x80
-got_import sinCosF_B, 0x84
-got_import sinCosF_A, 0x88
+got_import mathCosF, 0x84
+got_import mathSinF, 0x88
 got_import mtxfFromScale, 0x8C
 got_import bzero, 0x90
 got_import D_80092A70, 0x94
@@ -130,7 +130,7 @@ glabel newclouds_dtor
 /* 00AC */ lw     $a0, %lo(bss_C8)($a0)
 /* 00B0 */ beqz   $a0, .LD0
 /* 00B4 */ nop
-/* 00B8 */ lw     $t9, GOT_texFree($gp)
+/* 00B8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x18($sp)
@@ -141,7 +141,7 @@ glabel newclouds_dtor
 /* 00D4 */ lw     $a0, %lo(bss_D0)($a0)
 /* 00D8 */ beqz   $a0, .LF8
 /* 00DC */ nop
-/* 00E0 */ lw     $t9, GOT_texFree($gp)
+/* 00E0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x18($sp)
@@ -152,7 +152,7 @@ glabel newclouds_dtor
 /* 00FC */ lw     $a0, %lo(bss_D4)($a0)
 /* 0100 */ beqz   $a0, .L120
 /* 0104 */ nop
-/* 0108 */ lw     $t9, GOT_texFree($gp)
+/* 0108 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x18($sp)
@@ -163,7 +163,7 @@ glabel newclouds_dtor
 /* 0124 */ lw     $a0, %lo(bss_CC)($a0)
 /* 0128 */ beqz   $a0, .L148
 /* 012C */ nop
-/* 0130 */ lw     $t9, GOT_texFree($gp)
+/* 0130 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x18($sp)
@@ -3568,7 +3568,7 @@ glabel newcloudsUpdateOne
 /* 334C */ lw     $t9, 0x9C($sp)
 /* 3350 */ ori    $t3, $zero, 0xFFFF
 /* 3354 */ lh     $t2, 0x0($t9)
-/* 3358 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3358 */ lw     $t9, GOT_mathCosF($gp)
 /* 335C */ subu   $a0, $t3, $t2
 /* 3360 */ sll    $t4, $a0, 16
 /* 3364 */ jalr   $t9
@@ -3591,7 +3591,7 @@ glabel newcloudsUpdateOne
 /* 33A8 */ swc1   $f12, 0x4C($sp)
 /* 33AC */ swc1   $f2, 0x50($sp)
 /* 33B0 */ subu   $a0, $t9, $t1
-/* 33B4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 33B4 */ lw     $t9, GOT_mathSinF($gp)
 /* 33B8 */ sll    $t3, $a0, 16
 /* 33BC */ sra    $a0, $t3, 16
 /* 33C0 */ jalr   $t9
@@ -3611,7 +3611,7 @@ glabel newcloudsUpdateOne
 /* 33F8 */ subu   $a0, $t0, $t7
 /* 33FC */ sll    $t9, $a0, 16
 /* 3400 */ sra    $a0, $t9, 16
-/* 3404 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3404 */ lw     $t9, GOT_mathCosF($gp)
 /* 3408 */ jalr   $t9
 /* 340C */ nop
 /* 3410 */ lwc1   $f4, 0x4C($sp)
@@ -3624,7 +3624,7 @@ glabel newcloudsUpdateOne
 /* 342C */ nop
 /* 3430 */ sh     $t2, 0x10($t4)
 /* 3434 */ lw     $t5, 0x9C($sp)
-/* 3438 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3438 */ lw     $t9, GOT_mathSinF($gp)
 /* 343C */ lh     $t8, 0x0($t5)
 /* 3440 */ subu   $a0, $t6, $t8
 /* 3444 */ sll    $t0, $a0, 16
@@ -3652,7 +3652,7 @@ glabel newcloudsUpdateOne
 /* 3498 */ lw     $t0, 0x709C($v1)
 .L349C:
 /* 349C */ lh     $t6, 0x0($t5)
-/* 34A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 34A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 34A4 */ ori    $t8, $zero, 0xFFFF
 /* 34A8 */ subu   $a0, $t8, $t6
 /* 34AC */ sll    $t0, $a0, 16
@@ -3669,7 +3669,7 @@ glabel newcloudsUpdateOne
 /* 34D8 */ nop
 /* 34DC */ sh     $t1, 0xC($t3)
 /* 34E0 */ lw     $t2, 0x9C($sp)
-/* 34E4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 34E4 */ lw     $t9, GOT_mathSinF($gp)
 /* 34E8 */ lh     $t4, 0x0($t2)
 /* 34EC */ subu   $a0, $t5, $t4
 /* 34F0 */ sll    $t8, $a0, 16
@@ -3687,7 +3687,7 @@ glabel newcloudsUpdateOne
 /* 3520 */ nop
 /* 3524 */ sh     $t7, 0xE($t9)
 /* 3528 */ lw     $t1, 0x9C($sp)
-/* 352C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 352C */ lw     $t9, GOT_mathCosF($gp)
 /* 3530 */ lh     $t3, 0x0($t1)
 /* 3534 */ subu   $a0, $t2, $t3
 /* 3538 */ sll    $t5, $a0, 16
@@ -3706,7 +3706,7 @@ glabel newcloudsUpdateOne
 /* 356C */ lw     $t7, 0x9C($sp)
 /* 3570 */ lh     $t9, 0x0($t7)
 /* 3574 */ subu   $a0, $t1, $t9
-/* 3578 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3578 */ lw     $t9, GOT_mathSinF($gp)
 /* 357C */ sll    $t2, $a0, 16
 /* 3580 */ sra    $a0, $t2, 16
 /* 3584 */ jalr   $t9
@@ -4042,26 +4042,26 @@ glabel newcloudsDrawOne
 /* 3A40 */ lbu    $t7, 0x70FD($s0)
 /* 3A44 */ beql   $t7, $zero, .L3AC0
 /* 3A48 */ lw     $t9, 0x7094($s0)
-/* 3A4C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3A4C */ lw     $t9, GOT_mathCosF($gp)
 /* 3A50 */ lw     $a0, GOT_data($gp)
 /* 3A54 */ sw     $t0, 0x44($sp)
 /* 3A58 */ jalr   $t9
 /* 3A5C */ lh     $a0, %lo(data_100+2)($a0)
 /* 3A60 */ lw     $gp, 0x30($sp)
 /* 3A64 */ swc1   $f0, 0xA4($sp)
-/* 3A68 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3A68 */ lw     $t9, GOT_mathSinF($gp)
 /* 3A6C */ lw     $a0, GOT_data($gp)
 /* 3A70 */ jalr   $t9
 /* 3A74 */ lh     $a0, %lo(data_100+2)($a0)
 /* 3A78 */ lw     $gp, 0x30($sp)
 /* 3A7C */ swc1   $f0, 0xAC($sp)
-/* 3A80 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3A80 */ lw     $t9, GOT_mathSinF($gp)
 /* 3A84 */ lw     $a0, GOT_data($gp)
 /* 3A88 */ jalr   $t9
 /* 3A8C */ lh     $a0, %lo(data_100+2)($a0)
 /* 3A90 */ lw     $gp, 0x30($sp)
 /* 3A94 */ neg.s  $f6, $f0
-/* 3A98 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3A98 */ lw     $t9, GOT_mathCosF($gp)
 /* 3A9C */ lw     $a0, GOT_data($gp)
 /* 3AA0 */ swc1   $f6, 0xC4($sp)
 /* 3AA4 */ jalr   $t9
@@ -4079,7 +4079,7 @@ glabel newcloudsDrawOne
 /* 3AD0 */ andi   $t6, $t8, 0x80
 /* 3AD4 */ beqz   $t6, .L3B48
 /* 3AD8 */ nop
-/* 3ADC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3ADC */ lw     $t9, GOT_mathCosF($gp)
 /* 3AE0 */ addiu  $a0, $zero, -0x1770
 /* 3AE4 */ sw     $t0, 0x44($sp)
 /* 3AE8 */ jalr   $t9
@@ -4087,20 +4087,20 @@ glabel newcloudsDrawOne
 /* 3AF0 */ lw     $gp, 0x30($sp)
 /* 3AF4 */ swc1   $f0, 0xA4($sp)
 /* 3AF8 */ addiu  $a0, $zero, -0x1770
-/* 3AFC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3AFC */ lw     $t9, GOT_mathSinF($gp)
 /* 3B00 */ jalr   $t9
 /* 3B04 */ nop
 /* 3B08 */ lw     $gp, 0x30($sp)
 /* 3B0C */ neg.s  $f8, $f0
 /* 3B10 */ addiu  $a0, $zero, -0x1770
-/* 3B14 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3B14 */ lw     $t9, GOT_mathSinF($gp)
 /* 3B18 */ swc1   $f8, 0xA8($sp)
 /* 3B1C */ jalr   $t9
 /* 3B20 */ nop
 /* 3B24 */ lw     $gp, 0x30($sp)
 /* 3B28 */ swc1   $f0, 0xB4($sp)
 /* 3B2C */ addiu  $a0, $zero, -0x1770
-/* 3B30 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3B30 */ lw     $t9, GOT_mathCosF($gp)
 /* 3B34 */ jalr   $t9
 /* 3B38 */ nop
 /* 3B3C */ lw     $gp, 0x30($sp)
@@ -4964,13 +4964,13 @@ glabel newcloudsMakePlaces
 /* 47B4 */ lw     $at, GOT_data($gp)
 /* 47B8 */ swc1   $f22, %lo(data_108)($at)
 .L47BC:
-/* 47BC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 47BC */ lw     $t9, GOT_mathSinF($gp)
 /* 47C0 */ lw     $at, GOT_data($gp)
 /* 47C4 */ jalr   $t9
 /* 47C8 */ sh     $a0, %lo(data_104)($at)
 /* 47CC */ lw     $gp, 0x68($sp)
 /* 47D0 */ mov.s  $f20, $f0
-/* 47D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 47D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 47D8 */ lw     $a0, GOT_data($gp)
 /* 47DC */ jalr   $t9
 /* 47E0 */ lh     $a0, %lo(data_104)($a0)

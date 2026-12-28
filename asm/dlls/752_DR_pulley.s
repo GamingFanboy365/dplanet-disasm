@@ -15,14 +15,14 @@ dll_export DR_pulley_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import objFindNearestInGroup, 0x1C
+got_import objGetNearestType, 0x1C
 got_import vec3fDistance, 0x20
 got_import D_8008C958, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 dll_gp_relocs
     .word DR_pulley_setup
     .word DR_pulley_control
@@ -55,7 +55,7 @@ glabel DR_pulley_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sw     $a3, 0x2C($sp)
 /* 004C */ sw     $a2, 0x28($sp)
@@ -162,7 +162,7 @@ glabel DR_pulley_control
 /* 01C0 */ andi   $t1, $t0, 0x2
 /* 01C4 */ bnel   $t1, $zero, .L470
 /* 01C8 */ lw     $ra, 0x2C($sp)
-/* 01CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 01CC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 01D0 */ or     $a1, $s0, $zero
 /* 01D4 */ addiu  $a2, $sp, 0x44
 /* 01D8 */ jalr   $t9
@@ -388,7 +388,7 @@ glabel DR_pulley_free
 /* 04F0 */ sw     $ra, 0x1C($sp)
 /* 04F4 */ sw     $gp, 0x18($sp)
 /* 04F8 */ sw     $a1, 0x2C($sp)
-/* 04FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 04FC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0500 */ lw     $t6, 0xB8($a0)
 /* 0504 */ addiu  $a1, $zero, 0x1A
 /* 0508 */ jalr   $t9

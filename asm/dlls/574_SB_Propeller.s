@@ -20,7 +20,7 @@ got_import D_8008C950, 0x14
 got_import objGetHit, 0x18
 got_import objGetPlayer, 0x1C
 got_import gDLL_partfx, 0x20
-got_import sinCosF_A, 0x24
+got_import mathSinF, 0x24
 got_import objSetNextTint, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
@@ -402,7 +402,7 @@ glabel SB_Propeller_print
 /* 0534 */ nop
 /* 0538 */ beqz   $v0, .L674
 /* 053C */ nop
-/* 0540 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0540 */ lw     $t9, GOT_mathSinF($gp)
 /* 0544 */ lh     $a0, 0xC($v1)
 /* 0548 */ sw     $v0, 0x30($sp)
 /* 054C */ jalr   $t9

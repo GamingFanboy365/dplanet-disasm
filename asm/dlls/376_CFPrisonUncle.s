@@ -36,7 +36,7 @@ got_import objDrawModel, 0x54
 got_import D_80092A70, 0x58
 got_import D_80092A74, 0x5C
 got_import objNewPlacement, 0x60
-got_import objCreate, 0x64
+got_import objSetupObject, 0x64
 got_import objTurnHeadTo3d, 0x68
 dll_gp_relocs
     .word CFPrisonUncle_setup
@@ -731,7 +731,7 @@ glabel CFPrisonUncle_seqCallback
 /* 09BC */ sb     $t2, 0x7($v0)
 /* 09C0 */ sb     $zero, 0x27($v0)
 /* 09C4 */ swc1   $f16, 0x10($v0)
-/* 09C8 */ lw     $t9, GOT_objCreate($gp)
+/* 09C8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 09CC */ lb     $a2, 0xAC($s0)
 /* 09D0 */ sw     $zero, 0x10($sp)
 /* 09D4 */ jalr   $t9

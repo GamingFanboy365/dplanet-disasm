@@ -41,6 +41,16 @@ share out the controllers are still there, but nothing calls them.
 
 The list with all numbers is in [unused content](../../docs/unused_content.md#diddy-kong-racing).
 
+## Could the racing game be rebuilt from this one?
+
+No, only its foundations are here. Of the 1,627 functions of *Diddy Kong Racing* itself about 143 can be recognised, 6 % of the
+code: start-up, memory, unpacking, fonts, matrices, camera and sound. The code for driving, items, bosses, computer racers, race display and menus is not
+here, and neither is any course. Together with the files on a later
+[*Star Fox Adventures* disc](Star-Fox-Adventures-Connection.md), 16 % of its 3D textures and 29 % of its 2D textures can be found.
+
+The [disassembly of *Diddy Kong Racing*](https://github.com/GamingFanboy365/dkr64-disasm/blob/main/docs/dinosaur_planet.md) has the full table, and a
+tool that puts the older pictures from both games into one's own ROM of the racing game.
+
 ## In the game
 
 * A [race](Ice-Mountain.md) is part of the story in two places, and more were begun.

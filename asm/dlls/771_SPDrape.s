@@ -15,8 +15,8 @@ dll_export SPDrape_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import sinCosF_A, 0x10
-got_import sinCosF_B, 0x14
+got_import mathSinF, 0x10
+got_import mathCosF, 0x14
 got_import mathRnd, 0x18
 got_import objGetPlayer, 0x1C
 got_import D_8008C950, 0x20
@@ -73,7 +73,7 @@ glabel SPDrape_setup
 /* 0064 */ sh     $t1, 0x0($a2)
 /* 0068 */ lwc1   $f4, %lo(ro_0)($at)
 /* 006C */ swc1   $f4, 0x0($s0)
-/* 0070 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0070 */ lw     $t9, GOT_mathSinF($gp)
 /* 0074 */ lh     $a0, 0x0($a2)
 /* 0078 */ sw     $a2, 0x20($sp)
 /* 007C */ jalr   $t9
@@ -81,7 +81,7 @@ glabel SPDrape_setup
 /* 0084 */ lw     $gp, 0x18($sp)
 /* 0088 */ lw     $a2, 0x20($sp)
 /* 008C */ swc1   $f0, 0x4($s0)
-/* 0090 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0090 */ lw     $t9, GOT_mathCosF($gp)
 /* 0094 */ lh     $a0, 0x0($a2)
 /* 0098 */ jalr   $t9
 /* 009C */ nop

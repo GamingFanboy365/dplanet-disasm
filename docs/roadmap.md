@@ -35,7 +35,8 @@ of it, published as a patch in the BPS format.
   same joints. A test with only the model numbers changed runs in SwapStone Hollow. Still
   to do: model 9 lacks 61 animations that model 7 has and 10 has almost none, so they need the full
   list; the texts that name Fox need Sabre's name.
-* Other cut content is not completed or brought back in this patch.
+* Other cut content is not completed or brought back in this patch. One candidate for later: the
+  [finished cave of Diamond Bay](kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format) on the demo disc has the ROM's vertex format.
 * **It must start anywhere.** The original wipes its memory without a certain
   cartridge ([why](emulator.md#the-byte-identical-rom-does-not-boot)); the fixed version does not.
 * **Fixes are source code** in this repository, built with an option of its own. The

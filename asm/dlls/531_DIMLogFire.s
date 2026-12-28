@@ -16,7 +16,7 @@ dll_export DIMLogFire_melt  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import objHitsOff, 0x18
 got_import bitTableSet, 0x1C
@@ -29,8 +29,8 @@ got_import dllFree, 0x34
 got_import objDrawModel, 0x38
 got_import gDLL_expgfx, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import objDelete, 0x44
-got_import objRemoveFromGroup, 0x48
+got_import objFreeObject, 0x44
+got_import objFreeObjectType, 0x48
 got_import gDLL_partfx, 0x4C
 got_import vec3fDistance, 0x50
 dll_gp_relocs
@@ -72,7 +72,7 @@ glabel DIMLogFire_setup
 /* 0048 */ addiu  $a1, $zero, 0x33
 /* 004C */ addiu  $t6, $t6, %lo(DIMLogFire_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($a2)
-/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0054 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0058 */ sw     $a3, 0x2C($sp)
 /* 005C */ sw     $a2, 0x28($sp)
 /* 0060 */ jalr   $t9
@@ -426,12 +426,12 @@ glabel DIMLogFire_free
 /* 0570 */ nop
 /* 0574 */ bnez   $t0, .L58C
 /* 0578 */ nop
-/* 057C */ lw     $t9, GOT_objDelete($gp)
+/* 057C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x18($sp)
 .L58C:
-/* 058C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 058C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0590 */ lw     $a0, 0x28($sp)
 /* 0594 */ addiu  $a1, $zero, 0x33
 /* 0598 */ jalr   $t9

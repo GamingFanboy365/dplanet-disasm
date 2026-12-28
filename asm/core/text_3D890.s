@@ -259,7 +259,7 @@ glabel texLoadActual
     /* 3DC00 8003D000 03283021 */   addu      $a2, $t9, $t0
     /* 3DC04 8003D004 02602025 */  or         $a0, $s3, $zero
     /* 3DC08 8003D008 02002825 */  or         $a1, $s0, $zero
-    /* 3DC0C 8003D00C 0C00E92D */  jal        rzipUnpack
+    /* 3DC0C 8003D00C 0C00E92D */  jal        rzipUncompress
     /* 3DC10 8003D010 02803025 */   or        $a2, $s4, $zero
     /* 3DC14 8003D014 AE000014 */  sw         $zero, 0x14($s0)
     /* 3DC18 8003D018 8FA90040 */  lw         $t1, 0x40($sp)
@@ -963,7 +963,7 @@ glabel texWriteLoadCommands
 endlabel texWriteLoadCommands
 
 /* Counts a texture's users down and frees it with all its frames. */
-glabel texFree
+glabel texFreeTexture
     /* 3E640 8003DA40 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 3E644 8003DA44 AFB50028 */  sw         $s5, 0x28($sp)
     /* 3E648 8003DA48 0080A825 */  or         $s5, $a0, $zero
@@ -1044,7 +1044,7 @@ glabel texFree
     /* 3E750 8003DB50 8FB50028 */  lw         $s5, 0x28($sp)
     /* 3E754 8003DB54 03E00008 */  jr         $ra
     /* 3E758 8003DB58 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel texFree
+endlabel texFreeTexture
 
 /* forgets which texture and modes were set last */
 glabel texResetState

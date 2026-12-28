@@ -21,7 +21,7 @@ got_import hitReturnZeroB5A4, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import gDLL_amsfx, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import D_8008C950, 0x2C
 got_import gDLL_partfx, 0x30
 got_import gDLL_modgfx, 0x34
@@ -228,7 +228,7 @@ glabel DR_FireBall_control
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x40($sp)
 /* 02C8 */ or     $a0, $s0, $zero
-/* 02CC */ lw     $t9, GOT_objDelete($gp)
+/* 02CC */ lw     $t9, GOT_objFreeObject($gp)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x40($sp)
@@ -333,7 +333,7 @@ glabel DR_FireBall_update
 /* 0450 */ addiu  $s0, $s0, -0x1
 /* 0454 */ bnez   $s0, .L420
 /* 0458 */ lw     $gp, 0x30($sp)
-/* 045C */ lw     $t9, GOT_objDelete($gp)
+/* 045C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0460 */ or     $a0, $s1, $zero
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
@@ -389,7 +389,7 @@ glabel DR_FireBall_free
 /* 0514 */ lw     $a0, 0x4($t3)
 /* 0518 */ beql   $a0, $zero, .L53C
 /* 051C */ lw     $ra, 0x1C($sp)
-/* 0520 */ lw     $t9, GOT_objDelete($gp)
+/* 0520 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ lw     $t4, 0x24($sp)

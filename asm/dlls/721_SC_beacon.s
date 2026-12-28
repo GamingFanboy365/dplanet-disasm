@@ -19,7 +19,7 @@ dll_export SC_beacon_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objGetPlayer, 0x14
 got_import vec3fDistanceSquaredXZ, 0x18
 got_import bitTableSet, 0x1C
@@ -32,7 +32,7 @@ got_import envLightFxStart, 0x34
 got_import objDrawModel, 0x38
 got_import gDLL_modgfx, 0x3C
 got_import gDLL_expgfx, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 got_import gDLL_gameplay, 0x48
 got_import mapWarp, 0x4C
 got_import gDLL_amsfx, 0x50
@@ -82,7 +82,7 @@ glabel SC_beacon_setup
 /* 0054 */ sll    $t9, $t8, 8
 /* 0058 */ sh     $t9, 0x0($a0)
 /* 005C */ sb     $zero, 0x0($v0)
-/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0060 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0064 */ sw     $v0, 0x24($sp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -455,7 +455,7 @@ glabel SC_beacon_free
 /* 05AC */ lw     $gp, 0x18($sp)
 /* 05B0 */ lw     $a0, 0x20($sp)
 /* 05B4 */ addiu  $a1, $zero, 0x30
-/* 05B8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05B8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ lw     $gp, 0x18($sp)

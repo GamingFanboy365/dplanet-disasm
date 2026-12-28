@@ -18,7 +18,7 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bzero, 0x18
 got_import mathRnd, 0x1C
 got_import objSetAnim, 0x20
@@ -29,24 +29,24 @@ got_import gDLL_animseq, 0x30
 got_import gDLL_newday, 0x34
 got_import objDrawModel, 0x38
 got_import objGetAttachPoint, 0x3C
-got_import objRemoveFromGroup, 0x40
-got_import objDelete, 0x44
+got_import objFreeObjectType, 0x40
+got_import objFreeObject, 0x44
 got_import objGetPlayer, 0x48
 got_import sqrtf, 0x4C
 got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
-got_import objFindNearestInGroup, 0x58
+got_import objGetNearestType, 0x58
 got_import gDLL_amsfx, 0x5C
 got_import objNewPlacement, 0x60
-got_import objCreate, 0x64
+got_import objSetupObject, 0x64
 got_import osTvType, 0x68
 got_import objGetSpineJoints, 0x6C
 got_import objFindJoint, 0x70
 got_import objGetAngleTo, 0x74
 got_import objFindNearestOtherInGroup, 0x78
 got_import diPrintf, 0x7C
-got_import sinCosF_A, 0x80
-got_import sinCosF_B, 0x84
+got_import mathSinF, 0x80
+got_import mathCosF, 0x84
 got_import bitTableSet, 0x88
 got_import objSetAttack, 0x8C
 got_import hitAddExtraObject, 0x90
@@ -220,7 +220,7 @@ glabel DBstealerworm_setup
 /* 01C0 */ lw     $gp, 0x30($sp)
 /* 01C4 */ or     $a0, $s0, $zero
 /* 01C8 */ addiu  $a1, $zero, 0x4
-/* 01CC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 01CC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x30($sp)
@@ -522,7 +522,7 @@ glabel DBstealerworm_free
 /* 0628 */ sw     $gp, 0x18($sp)
 /* 062C */ sw     $a1, 0x2C($sp)
 /* 0630 */ or     $a3, $a0, $zero
-/* 0634 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0634 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0638 */ lw     $t6, 0xB8($a3)
 /* 063C */ sw     $a3, 0x28($sp)
 /* 0640 */ or     $a0, $a3, $zero
@@ -534,7 +534,7 @@ glabel DBstealerworm_free
 /* 0658 */ lw     $a0, 0xC8($a3)
 /* 065C */ beqz   $a0, .L680
 /* 0660 */ nop
-/* 0664 */ lw     $t9, GOT_objDelete($gp)
+/* 0664 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0668 */ sw     $a3, 0x28($sp)
 /* 066C */ jalr   $t9
 /* 0670 */ nop
@@ -941,7 +941,7 @@ glabel DBstealerworm_updateBuried
 /* 0C34 */ lw     $v1, 0x4C($sp)
 /* 0C38 */ bnez   $v0, .LC64
 /* 0C3C */ or     $t0, $v0, $zero
-/* 0C40 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0C40 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0C44 */ addiu  $a0, $zero, 0x26
 /* 0C48 */ or     $a1, $s1, $zero
 /* 0C4C */ addiu  $a2, $sp, 0x54
@@ -1253,7 +1253,7 @@ glabel DBstealerworm_createSpit
 /* 10C4 */ sb     $t0, 0x6($v0)
 /* 10C8 */ sb     $t0, 0x7($v0)
 /* 10CC */ swc1   $f16, 0x10($v0)
-/* 10D0 */ lw     $t9, GOT_objCreate($gp)
+/* 10D0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 10D4 */ sw     $zero, 0x10($sp)
 /* 10D8 */ addiu  $a3, $zero, -0x1
 /* 10DC */ jalr   $t9
@@ -1571,7 +1571,7 @@ glabel DBstealerworm_avoidObjects
 /* 1560 */ bne    $s2, $s6, .L1450
 /* 1564 */ addiu  $s4, $s4, 0x4
 .L1568:
-/* 1568 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1568 */ lw     $t9, GOT_mathSinF($gp)
 /* 156C */ lwc1   $f28, 0xC8($sp)
 /* 1570 */ lh     $a0, 0x0($s1)
 /* 1574 */ jalr   $t9
@@ -1579,7 +1579,7 @@ glabel DBstealerworm_avoidObjects
 /* 157C */ lw     $gp, 0x64($sp)
 /* 1580 */ mov.s  $f20, $f0
 /* 1584 */ lh     $a0, 0x0($s1)
-/* 1588 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1588 */ lw     $t9, GOT_mathCosF($gp)
 /* 158C */ jalr   $t9
 /* 1590 */ nop
 /* 1594 */ mul.s  $f10, $f24, $f0
@@ -1677,7 +1677,7 @@ glabel DBstealerworm_findNearestInGroups
 /* 16DC */ sll    $s0, $a2, 2
 /* 16E0 */ addu   $s1, $a1, $s0
 .L16E4:
-/* 16E4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 16E4 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 16E8 */ lw     $a0, 0x0($s1)
 /* 16EC */ or     $a1, $s3, $zero
 /* 16F0 */ jalr   $t9
@@ -2349,7 +2349,7 @@ glabel DBstealerworm_stateHit
 /* 20A4 */ lw     $gp, 0x28($sp)
 /* 20A8 */ lw     $v1, 0x34($sp)
 /* 20AC */ addiu  $a1, $zero, 0x26
-/* 20B0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 20B0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 20B4 */ lw     $a0, 0x14($v1)
 /* 20B8 */ jalr   $t9
 /* 20BC */ nop
@@ -2963,7 +2963,7 @@ glabel DBstealerworm_statePickUpEgg
 /* 29A4 */ lw     $gp, 0x20($sp)
 /* 29A8 */ lw     $a0, 0x14($s0)
 /* 29AC */ addiu  $a1, $zero, 0x26
-/* 29B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 29B0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 29B4 */ jalr   $t9
 /* 29B8 */ nop
 /* 29BC */ mtc1   $zero, $f0
@@ -3034,7 +3034,7 @@ glabel DBstealerworm_stateThrowEgg
 /* 2AA8 */ lw     $gp, 0x20($sp)
 /* 2AAC */ lw     $a0, 0x14($s0)
 /* 2AB0 */ addiu  $a1, $zero, 0x26
-/* 2AB4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 2AB4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 2AB8 */ jalr   $t9
 /* 2ABC */ nop
 /* 2AC0 */ lw     $gp, 0x20($sp)
@@ -3177,7 +3177,7 @@ glabel DBstealerworm_logicDie
 /* 2CA0 */ lw     $gp, 0x20($sp)
 /* 2CA4 */ bnez   $t0, .L2CC0
 /* 2CA8 */ nop
-/* 2CAC */ lw     $t9, GOT_objDelete($gp)
+/* 2CAC */ lw     $t9, GOT_objFreeObject($gp)
 /* 2CB0 */ or     $a0, $s0, $zero
 /* 2CB4 */ jalr   $t9
 /* 2CB8 */ nop
@@ -3309,7 +3309,7 @@ glabel DBstealerworm_logicStealEgg
 /* 2E70 */ lh     $a0, 0x0($t5)
 /* 2E74 */ beql   $a0, $zero, .L2EA4
 /* 2E78 */ lw     $t6, 0x2C8($s1)
-/* 2E7C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 2E7C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 2E80 */ or     $a1, $s0, $zero
 /* 2E84 */ addiu  $a2, $sp, 0x38
 /* 2E88 */ jalr   $t9

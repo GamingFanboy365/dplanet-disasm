@@ -1,6 +1,6 @@
 # DLLSIMPORTTAB.bin: index of each core symbol that DLLs can import.
 .set IMPORT_texLoad, 0x1
-.set IMPORT_texFree, 0x2
+.set IMPORT_texFreeTexture, 0x2
 .set IMPORT_objGetPlayer, 0x3
 .set IMPORT_objGetSidekick, 0x4
 .set IMPORT_joyGetPressed, 0x5
@@ -66,7 +66,7 @@
 .set IMPORT_voxWorldToCell, 0x41
 .set IMPORT_voxLineOfSight, 0x42
 .set IMPORT_objNewPlacement, 0x43
-.set IMPORT_objCreate, 0x44
+.set IMPORT_objSetupObject, 0x44
 .set IMPORT_carrierFromWorld, 0x45
 .set IMPORT_objDrawModel, 0x46
 .set IMPORT_mapWarp, 0x47
@@ -79,8 +79,8 @@
 .set IMPORT_modelTickMorphs, 0x4E
 .set IMPORT_gDLL_projgfx, 0x4F
 .set IMPORT_objSetAnim, 0x50
-.set IMPORT_sinCosF_A, 0x51
-.set IMPORT_sinCosF_B, 0x52
+.set IMPORT_mathSinF, 0x51
+.set IMPORT_mathCosF, 0x52
 .set IMPORT_gDLL_newday, 0x53
 .set IMPORT_objFindJoint, 0x54
 .set IMPORT_objFindTexture, 0x55
@@ -106,7 +106,7 @@
 .set IMPORT_timerStart, 0x69
 .set IMPORT_timerPlaySound, 0x6A
 .set IMPORT_objFindByPlacementId, 0x6B
-.set IMPORT_objDelete, 0x6C
+.set IMPORT_objFreeObject, 0x6C
 .set IMPORT_objGetAngleTo, 0x6D
 .set IMPORT_objGetSpineJoints, 0x6E
 .set IMPORT_queueLoadFile, 0x6F
@@ -258,10 +258,10 @@
 .set IMPORT_gDLL_objfsa, 0x101
 .set IMPORT_objSetAttack, 0x102
 .set IMPORT_trackFindBlock, 0x103
-.set IMPORT_objFindNearestInGroup, 0x104
+.set IMPORT_objGetNearestType, 0x104
 .set IMPORT_objGetHitAt, 0x105
 .set IMPORT_objPopMessage, 0x106
-.set IMPORT_objAddToGroup, 0x107
+.set IMPORT_objAddObjectType, 0x107
 .set IMPORT_objAllocMessages, 0x108
 .set IMPORT_objHitsOff, 0x109
 .set IMPORT_objHitsOn, 0x10A
@@ -282,7 +282,7 @@
 .set IMPORT_objHitsClearFlag40, 0x119
 .set IMPORT_objHitsSetFlag40, 0x11A
 .set IMPORT_mapSaveObjectPosition, 0x11B
-.set IMPORT_objRemoveFromGroup, 0x11C
+.set IMPORT_objFreeObjectType, 0x11C
 .set IMPORT_osMemSize, 0x11D
 .set IMPORT_loadMenuDlls, 0x11E
 .set IMPORT_mainStartMap, 0x11F
@@ -430,8 +430,8 @@
 .set IMPORT_shadowGetStrength, 0x1AD
 .set IMPORT_bitTableIncrement, 0x1AE
 .set IMPORT_hitsFindZone, 0x1AF
-.set IMPORT_effectBoxAdd, 0x1B0
-.set IMPORT_effectBoxRemove, 0x1B1
+.set IMPORT_objAddEffectBox, 0x1B0
+.set IMPORT_objFreeEffectBox, 0x1B1
 .set IMPORT_objUpdateCarrierMatrix, 0x1B2
 .set IMPORT_D_800B4A5E, 0x1B3
 .set IMPORT_D_80092A78, 0x1B4
@@ -446,7 +446,7 @@
 .set IMPORT_hitLinesArePending, 0x1BD
 .set IMPORT_hitLinesEnable, 0x1BE
 .set IMPORT_mainReturnOne, 0x1BF
-.set IMPORT_modelFreeInstance, 0x1C0
+.set IMPORT_ModFreeModel, 0x1C0
 .set IMPORT_trackSetFlag20, 0x1C1
 .set IMPORT_trackSetStars, 0x1C2
 .set IMPORT_footprintSetEnabled, 0x1C3

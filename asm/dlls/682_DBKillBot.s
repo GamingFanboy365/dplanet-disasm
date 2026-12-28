@@ -19,8 +19,8 @@ got_import bitTableGet, 0x10
 got_import diPrintf, 0x14
 got_import objGetGroup, 0x18
 got_import gDLL_curves, 0x1C
-got_import sinCosF_A, 0x20
-got_import sinCosF_B, 0x24
+got_import mathSinF, 0x20
+got_import mathCosF, 0x24
 got_import mtxfFromTransform, 0x28
 got_import mtxfTransformPoint, 0x2C
 got_import gDLL_amsfx, 0x30
@@ -187,7 +187,7 @@ glabel DBKillBot_control
 /* 01FC */ b      .L790
 /* 0200 */ sb     $t1, 0x1D4($s2)
 .L204:
-/* 0204 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0204 */ lw     $t9, GOT_mathSinF($gp)
 /* 0208 */ lh     $a0, 0x1BE($s2)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
@@ -233,7 +233,7 @@ glabel DBKillBot_control
 /* 02A8 */ mtc1   $at, $f6
 /* 02AC */ lw     $at, GOT_ro($gp)
 /* 02B0 */ subu   $t2, $t3, $v0
-/* 02B4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 02B4 */ lw     $t9, GOT_mathCosF($gp)
 /* 02B8 */ lwc1   $f4, %lo(ro_4C)($at)
 /* 02BC */ mul.s  $f16, $f6, $f8
 /* 02C0 */ mtc1   $t2, $f8
@@ -792,7 +792,7 @@ glabel DBKillBot_placeShields
 /* 0A90 */ sll    $a0, $s0, 16
 /* 0A94 */ sra    $t1, $a0, 16
 /* 0A98 */ sw     $t0, 0x0($s1)
-/* 0A9C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0A9C */ lw     $t9, GOT_mathSinF($gp)
 /* 0AA0 */ or     $s3, $s2, $zero
 /* 0AA4 */ or     $a0, $t1, $zero
 /* 0AA8 */ jalr   $t9
@@ -803,7 +803,7 @@ glabel DBKillBot_placeShields
 /* 0ABC */ sra    $t2, $a0, 16
 /* 0AC0 */ or     $a0, $t2, $zero
 /* 0AC4 */ swc1   $f6, 0xC($s2)
-/* 0AC8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0AC8 */ lw     $t9, GOT_mathCosF($gp)
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
 /* 0AD4 */ mul.s  $f8, $f0, $f20

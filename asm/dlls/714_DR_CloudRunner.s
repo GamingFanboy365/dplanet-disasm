@@ -29,7 +29,7 @@ dll_export DR_CloudRunner_emptyExport20  # 20
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
@@ -63,12 +63,12 @@ got_import objDrawModel, 0x88
 got_import objGetAttachPoint, 0x8C
 got_import gDLL_amsfx, 0x90
 got_import bitTableSet, 0x94
-got_import objRemoveFromGroup, 0x98
-got_import texFree, 0x9C
+got_import objFreeObjectType, 0x98
+got_import texFreeTexture, 0x9C
 got_import menuUnset, 0xA0
 got_import vec3fDistance, 0xA4
 got_import joyGetPressed, 0xA8
-got_import objFindNearestInGroup, 0xAC
+got_import objGetNearestType, 0xAC
 got_import mtxfFromTransform, 0xB0
 got_import mtxfTransformPoint, 0xB4
 got_import objGetAttachMatrix, 0xB8
@@ -85,7 +85,7 @@ got_import vec3fNormalise, 0xE0
 got_import arctan2f, 0xE4
 got_import objMove, 0xE8
 got_import objNewPlacement, 0xEC
-got_import objCreate, 0xF0
+got_import objSetupObject, 0xF0
 got_import gDLL_partfx, 0xF4
 got_import voxWorldToCell, 0xF8
 got_import voxLineOfSight, 0xFC
@@ -209,7 +209,7 @@ glabel DR_CloudRunner_setup
 /* 0118 */ sw     $t9, 0xBC($s0)
 /* 011C */ sll    $t8, $t7, 8
 /* 0120 */ sh     $t8, 0x0($s0)
-/* 0124 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0124 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0128 */ addiu  $a1, $zero, 0xB
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -1142,7 +1142,7 @@ glabel DR_CloudRunner_free
 /* 0ED0 */ lw     $gp, 0x18($sp)
 /* 0ED4 */ lw     $a0, 0x28($sp)
 /* 0ED8 */ addiu  $a1, $zero, 0xB
-/* 0EDC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0EDC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0EE0 */ jalr   $t9
 /* 0EE4 */ nop
 /* 0EE8 */ lw     $gp, 0x18($sp)
@@ -1150,7 +1150,7 @@ glabel DR_CloudRunner_free
 /* 0EF0 */ lw     $a0, %lo(data_18)($a0)
 /* 0EF4 */ beqz   $a0, .LF0C
 /* 0EF8 */ nop
-/* 0EFC */ lw     $t9, GOT_texFree($gp)
+/* 0EFC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
 /* 0F08 */ lw     $gp, 0x18($sp)
@@ -1159,7 +1159,7 @@ glabel DR_CloudRunner_free
 /* 0F10 */ lw     $a0, %lo(data_1C)($a0)
 /* 0F14 */ beqz   $a0, .LF2C
 /* 0F18 */ nop
-/* 0F1C */ lw     $t9, GOT_texFree($gp)
+/* 0F1C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F20 */ jalr   $t9
 /* 0F24 */ nop
 /* 0F28 */ lw     $gp, 0x18($sp)
@@ -1389,7 +1389,7 @@ glabel DR_CloudRunner_checkDismount
 /* 121C */ andi   $t8, $v0, 0x4000
 /* 1220 */ beqz   $t8, .L12F8
 /* 1224 */ lw     $gp, 0x20($sp)
-/* 1228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1228 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 122C */ lui    $at, 0x437A
 /* 1230 */ mtc1   $at, $f4
 /* 1234 */ addiu  $a0, $zero, 0x15
@@ -3397,7 +3397,7 @@ glabel DR_CloudRunner_stateShoot
 /* 2F34 */ swc1   $f8, 0xC($v0)
 /* 2F38 */ lwc1   $f10, 0x854($s0)
 /* 2F3C */ swc1   $f10, 0x10($v0)
-/* 2F40 */ lw     $t9, GOT_objCreate($gp)
+/* 2F40 */ lw     $t9, GOT_objSetupObject($gp)
 /* 2F44 */ sw     $zero, 0x10($sp)
 /* 2F48 */ jalr   $t9
 /* 2F4C */ nop
@@ -3672,7 +3672,7 @@ glabel DR_CloudRunner_fireShot
 /* 3330 */ swc1   $f6, 0xC($v0)
 /* 3334 */ lwc1   $f8, 0x854($s0)
 /* 3338 */ swc1   $f8, 0x10($v0)
-/* 333C */ lw     $t9, GOT_objCreate($gp)
+/* 333C */ lw     $t9, GOT_objSetupObject($gp)
 /* 3340 */ sw     $zero, 0x10($sp)
 /* 3344 */ jalr   $t9
 /* 3348 */ nop
@@ -4024,7 +4024,7 @@ glabel DR_CloudRunner_createHelperD4
 /* 3870 */ lw     $t9, 0x30($s0)
 /* 3874 */ lb     $a2, 0xAC($s0)
 /* 3878 */ sw     $t9, 0x10($sp)
-/* 387C */ lw     $t9, GOT_objCreate($gp)
+/* 387C */ lw     $t9, GOT_objSetupObject($gp)
 /* 3880 */ jalr   $t9
 /* 3884 */ nop
 /* 3888 */ lw     $gp, 0x20($sp)

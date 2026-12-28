@@ -32,7 +32,7 @@ got_import objGetAttachPoint, 0x44
 got_import bitTableSet, 0x48
 got_import D_8008C950, 0x4C
 got_import objNewPlacement, 0x50
-got_import objCreate, 0x54
+got_import objSetupObject, 0x54
 dll_gp_relocs
     .word SHBirchTree_setup
     .word SHBirchTree_control
@@ -1198,7 +1198,7 @@ glabel SHBirchTree_spawnFruit
 /* 10B0 */ sw     $zero, 0x18($s0)
 /* 10B4 */ sb     $v1, 0x28($s0)
 /* 10B8 */ lw     $t2, 0x30($sp)
-/* 10BC */ lw     $t9, GOT_objCreate($gp)
+/* 10BC */ lw     $t9, GOT_objSetupObject($gp)
 /* 10C0 */ or     $a0, $s0, $zero
 /* 10C4 */ lw     $t3, 0x30($t2)
 /* 10C8 */ addiu  $a1, $zero, 0x5

@@ -24,12 +24,12 @@ got_import objGetPlayer, 0x24
 got_import bitTableGet, 0x28
 got_import diPrintf, 0x2C
 got_import D_8008C950, 0x30
-got_import objFindNearestInGroup, 0x34
+got_import objGetNearestType, 0x34
 got_import vec3fDistance, 0x38
 got_import gDLL_animseq, 0x3C
 got_import gDLL_modgfx, 0x40
 got_import objGetGroup, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_import gDLL_gameplay, 0x4C
 got_import objDrawModel, 0x50
 got_import envFxActionStart, 0x54
@@ -473,7 +473,7 @@ glabel GPSH_Shrine_control
 /* 063C */ b      .LEFC
 /* 0640 */ sb     $t3, 0x19($s0)
 .L644:
-/* 0644 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0644 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0648 */ addiu  $a0, $zero, 0x10
 /* 064C */ lw     $a1, 0x50($sp)
 /* 0650 */ jalr   $t9
@@ -810,7 +810,7 @@ glabel GPSH_Shrine_control
 .LB3C:
 /* 0B3C */ lw     $t4, 0x34($sp)
 /* 0B40 */ lw     $v1, 0x4C($sp)
-/* 0B44 */ lw     $t9, GOT_objDelete($gp)
+/* 0B44 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0B48 */ sll    $t5, $t4, 2
 /* 0B4C */ addu   $t6, $v1, $t5
 /* 0B50 */ jalr   $t9

@@ -20,7 +20,7 @@ got_import gDLL_objfsa, 0x14
 got_import gDLL_gameplay, 0x18
 got_import objDrawModel, 0x1C
 got_import gDLL_partpoints, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 got_import objGetPlayer, 0x28
 got_import objGetGroup, 0x2C
 got_import mathRnd, 0x30
@@ -31,7 +31,7 @@ got_import objSetAnim, 0x40
 got_import hitAddExtraObject, 0x44
 got_import D_8008C958, 0x48
 got_import objHitsOff, 0x4C
-got_import objDelete, 0x50
+got_import objFreeObject, 0x50
 got_import bitTableSet, 0x54
 dll_gp_relocs
     .word RopeBaddie_initStates
@@ -493,7 +493,7 @@ glabel RopeBaddie_free
 /* 0610 */ sw     $ra, 0x1C($sp)
 /* 0614 */ sw     $gp, 0x18($sp)
 /* 0618 */ sw     $a1, 0x2C($sp)
-/* 061C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 061C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0620 */ lw     $t6, 0xB8($a0)
 /* 0624 */ sw     $a0, 0x28($sp)
 /* 0628 */ addiu  $a1, $zero, 0x4
@@ -2455,7 +2455,7 @@ glabel RopeBaddie_stateDie
 /* 2230 */ lw     $t3, 0x4C($a0)
 /* 2234 */ bnez   $t3, .L224C
 /* 2238 */ nop
-/* 223C */ lw     $t9, GOT_objDelete($gp)
+/* 223C */ lw     $t9, GOT_objFreeObject($gp)
 /* 2240 */ jalr   $t9
 /* 2244 */ nop
 /* 2248 */ lw     $gp, 0x18($sp)

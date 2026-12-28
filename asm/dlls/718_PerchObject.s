@@ -19,7 +19,7 @@ dll_export PerchObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
@@ -28,7 +28,7 @@ got_import vec3fDistanceSquaredXZ, 0x24
 got_import gDLL_hud, 0x28
 got_import bitTableSet, 0x2C
 got_import objDrawModel, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 got_import bitTableGet, 0x38
 dll_gp_relocs
     .word PerchObject_setup
@@ -66,7 +66,7 @@ glabel PerchObject_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x0($v0)
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ sw     $a0, 0x20($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -252,7 +252,7 @@ glabel PerchObject_free
 /* 02CC */ sw     $ra, 0x1C($sp)
 /* 02D0 */ sw     $gp, 0x18($sp)
 /* 02D4 */ sw     $a1, 0x24($sp)
-/* 02D8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 02D8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 02DC */ addiu  $a1, $zero, 0x30
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop

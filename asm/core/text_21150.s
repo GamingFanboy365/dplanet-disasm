@@ -482,7 +482,7 @@ glabel objFreeQueued
   .L80020BF4:
     /* 217F4 80020BF4 00002825 */  or         $a1, $zero, $zero
     /* 217F8 80020BF8 01F0C021 */  addu       $t8, $t7, $s0
-    /* 217FC 80020BFC 0C008BE5 */  jal        objFreeObject
+    /* 217FC 80020BFC 0C008BE5 */  jal        objRunFree
     /* 21800 80020C00 8F040000 */   lw        $a0, 0x0($t8)
     /* 21804 80020C04 8E590000 */  lw         $t9, 0x0($s2)
     /* 21808 80020C08 26310001 */  addiu      $s1, $s1, 0x1
@@ -526,7 +526,7 @@ glabel objFreeAll
   .L80020C8C:
     /* 2188C 80020C8C 0010C080 */  sll        $t8, $s0, 2
     /* 21890 80020C90 01F8C821 */  addu       $t9, $t7, $t8
-    /* 21894 80020C94 0C0088CE */  jal        objDelete
+    /* 21894 80020C94 0C0088CE */  jal        objFreeObject
     /* 21898 80020C98 8F240000 */   lw        $a0, 0x0($t9)
     /* 2189C 80020C9C 8E420000 */  lw         $v0, 0x0($s2)
     /* 218A0 80020CA0 26100001 */  addiu      $s0, $s0, 0x1
@@ -1019,7 +1019,7 @@ glabel objReturnZero
 endlabel objReturnZero
 
 /* the n-th sequence number of an object id, or -1; no caller */
-glabel objIdGetSequence
+glabel objGetSequence
     /* 21EF4 800212F4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 21EF8 800212F8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 21EFC 800212FC 3C0E800B */  lui        $t6, %hi(D_800B190C)
@@ -1057,7 +1057,7 @@ glabel objIdGetSequence
     /* 21F78 80021378 00000000 */   nop
     /* 21F7C 8002137C 85460000 */  lh         $a2, 0x0($t2)
   .L80021380:
-    /* 21F80 80021380 0C008B1A */  jal        objDefFree
+    /* 21F80 80021380 0C008B1A */  jal        objFreeObjdef
     /* 21F84 80021384 AFA60018 */   sw        $a2, 0x18($sp)
     /* 21F88 80021388 8FA60018 */  lw         $a2, 0x18($sp)
   .L8002138C:
@@ -1067,7 +1067,7 @@ glabel objIdGetSequence
     /* 21F94 80021394 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 21F98 80021398 03E00008 */  jr         $ra
     /* 21F9C 8002139C 00000000 */   nop
-endlabel objIdGetSequence
+endlabel objGetSequence
 
 /* Address of table n of TABLES.bin, found through TABLES.tab. */
 glabel tablesGet
@@ -1095,7 +1095,7 @@ glabel tablesGet
 endlabel tablesGet
 
 /* Creates an object from a placement record and runs its set-up. */
-glabel objCreate
+glabel objSetupObject
     /* 21FEC 800213EC 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 21FF0 800213F0 AFA50034 */  sw         $a1, 0x34($sp)
     /* 21FF4 800213F4 AFA7003C */  sw         $a3, 0x3C($sp)
@@ -1121,10 +1121,10 @@ glabel objCreate
     /* 22044 80021444 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 22048 80021448 03E00008 */  jr         $ra
     /* 2204C 8002144C 00000000 */   nop
-endlabel objCreate
+endlabel objSetupObject
 
 /* Loads the definition, DLL and models of an object and lays out its memory. */
-glabel objCreateActual
+glabel objSetupObjectActual
     /* 22050 80021450 27BDFEB0 */  addiu      $sp, $sp, -0x150
     /* 22054 80021454 AFB10024 */  sw         $s1, 0x24($sp)
     /* 22058 80021458 AFB00020 */  sw         $s0, 0x20($sp)
@@ -1283,7 +1283,7 @@ glabel objCreateActual
     /* 22284 80021684 00003025 */   or        $a2, $zero, $zero
     /* 22288 80021688 14400005 */  bnez       $v0, .L800216A0
     /* 2228C 8002168C 00408825 */   or        $s1, $v0, $zero
-    /* 22290 80021690 0C008B1A */  jal        objDefFree
+    /* 22290 80021690 0C008B1A */  jal        objFreeObjdef
     /* 22294 80021694 8FA40134 */   lw        $a0, 0x134($sp)
     /* 22298 80021698 100000F4 */  b          .L80021A6C
     /* 2229C 8002169C 00001025 */   or        $v0, $zero, $zero
@@ -1377,7 +1377,7 @@ glabel objCreateActual
     /* 223DC 800217DC 8FA50148 */  lw         $a1, 0x148($sp)
     /* 223E0 800217E0 0C008880 */  jal        objFreeModels
     /* 223E4 800217E4 8FA60130 */   lw        $a2, 0x130($sp)
-    /* 223E8 800217E8 0C008B1A */  jal        objDefFree
+    /* 223E8 800217E8 0C008B1A */  jal        objFreeObjdef
     /* 223EC 800217EC 8FA40134 */   lw        $a0, 0x134($sp)
     /* 223F0 800217F0 1000009E */  b          .L80021A6C
     /* 223F4 800217F4 00001025 */   or        $v0, $zero, $zero
@@ -1557,9 +1557,9 @@ glabel objCreateActual
     /* 22678 80021A78 8FB20028 */  lw         $s2, 0x28($sp)
     /* 2267C 80021A7C 03E00008 */  jr         $ra
     /* 22680 80021A80 27BD0150 */   addiu     $sp, $sp, 0x150
-endlabel objCreateActual
+endlabel objSetupObjectActual
 
-/* Second half of objCreate: runs the object's setup and adds it to the lists. */
+/* Second half of objSetupObject: runs the object's setup and adds it to the lists. */
 glabel objFinishCreate
     /* 22684 80021A84 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 22688 80021A88 AFB00028 */  sw         $s0, 0x28($sp)
@@ -1641,7 +1641,7 @@ glabel objFinishCreate
     /* 227A8 80021BA8 31AE0040 */  andi       $t6, $t5, 0x40
     /* 227AC 80021BAC 51C0000D */  beql       $t6, $zero, .L80021BE4
     /* 227B0 80021BB0 821800AE */   lb        $t8, 0xAE($s0)
-    /* 227B4 80021BB4 0C00C3BC */  jal        objAddToGroup
+    /* 227B4 80021BB4 0C00C3BC */  jal        objAddObjectType
     /* 227B8 80021BB8 24050007 */   addiu     $a1, $zero, 0x7
     /* 227BC 80021BBC 820F00AE */  lb         $t7, 0xAE($s0)
     /* 227C0 80021BC0 2401005A */  addiu      $at, $zero, 0x5A
@@ -1686,7 +1686,7 @@ glabel objFinishCreate
     /* 22850 80021C50 8059005E */  lb         $t9, 0x5E($v0)
     /* 22854 80021C54 5B200005 */  blezl      $t9, .L80021C6C
     /* 22858 80021C58 8C430044 */   lw        $v1, 0x44($v0)
-    /* 2285C 80021C5C 0C00C3BC */  jal        objAddToGroup
+    /* 2285C 80021C5C 0C00C3BC */  jal        objAddObjectType
     /* 22860 80021C60 24050009 */   addiu     $a1, $zero, 0x9
     /* 22864 80021C64 8E020050 */  lw         $v0, 0x50($s0)
     /* 22868 80021C68 8C430044 */  lw         $v1, 0x44($v0)
@@ -1702,7 +1702,7 @@ glabel objFinishCreate
   .L80021C8C:
     /* 2288C 80021C8C 11400003 */  beqz       $t2, .L80021C9C
     /* 22890 80021C90 02002025 */   or        $a0, $s0, $zero
-    /* 22894 80021C94 0C00C3BC */  jal        objAddToGroup
+    /* 22894 80021C94 0C00C3BC */  jal        objAddObjectType
     /* 22898 80021C98 24050038 */   addiu     $a1, $zero, 0x38
   .L80021C9C:
     /* 2289C 80021C9C 3C04800A */  lui        $a0, %hi(D_80099600)
@@ -2106,7 +2106,7 @@ glabel objFreeModels
     /* 22E38 80022238 8DE20000 */  lw         $v0, 0x0($t7)
     /* 22E3C 8002223C 50400004 */  beql       $v0, $zero, .L80022250
     /* 22E40 80022240 26310001 */   addiu     $s1, $s1, 0x1
-    /* 22E44 80022244 0C006280 */  jal        modelFreeInstance
+    /* 22E44 80022244 0C006280 */  jal        ModFreeModel
     /* 22E48 80022248 00402025 */   or        $a0, $v0, $zero
     /* 22E4C 8002224C 26310001 */  addiu      $s1, $s1, 0x1
   .L80022250:
@@ -2184,7 +2184,7 @@ glabel objListInsert
 endlabel objListInsert
 
 /* Takes an object out of the lists and queues it to be freed. */
-glabel objDelete
+glabel objFreeObject
     /* 22F38 80022338 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 22F3C 8002233C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 22F40 80022340 00803025 */  or         $a2, $a0, $zero
@@ -2326,7 +2326,7 @@ glabel objDelete
     /* 2312C 8002252C ACB90000 */   sw        $t9, 0x0($a1)
   .L80022530:
     /* 23130 80022530 00C02025 */  or         $a0, $a2, $zero
-    /* 23134 80022534 0C008BE5 */  jal        objFreeObject
+    /* 23134 80022534 0C008BE5 */  jal        objRunFree
     /* 23138 80022538 2C450001 */   sltiu     $a1, $v0, 0x1
   .L8002253C:
     /* 2313C 8002253C 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -2334,7 +2334,7 @@ glabel objDelete
     /* 23140 80022540 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 23144 80022544 03E00008 */  jr         $ra
     /* 23148 80022548 00000000 */   nop
-endlabel objDelete
+endlabel objFreeObject
 
 /* Object DLL export 0. */
 glabel objRunSetup
@@ -2870,7 +2870,7 @@ glabel objDefLoad
 endlabel objDefLoad
 
 /* Drops a reference to an object definition. */
-glabel objDefFree
+glabel objFreeObjdef
     /* 23868 80022C68 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 2386C 80022C6C 3C05800B */  lui        $a1, %hi(D_800B1904)
     /* 23870 80022C70 24A51904 */  addiu      $a1, $a1, %lo(D_800B1904)
@@ -2913,7 +2913,7 @@ glabel objDefFree
     /* 238F4 80022CF4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 238F8 80022CF8 03E00008 */  jr         $ra
     /* 238FC 80022CFC 00000000 */   nop
-endlabel objDefFree
+endlabel objFreeObjdef
 
 /* Reads the lines of a model from MODLINES.bin (files 0x3B, 0x3C), 20 bytes each. */
 glabel modLinesLoad
@@ -3117,7 +3117,7 @@ glabel objIdGetKind
 endlabel objIdGetKind
 
 /* Object DLL export 4, then drop the DLL. */
-glabel objFreeObject
+glabel objRunFree
     /* 23B94 80022F94 27BDFEF0 */  addiu      $sp, $sp, -0x110
     /* 23B98 80022F98 AFB00020 */  sw         $s0, 0x20($sp)
     /* 23B9C 80022F9C 00808025 */  or         $s0, $a0, $zero
@@ -3170,7 +3170,7 @@ glabel objFreeObject
     /* 23C54 80023054 330A0010 */  andi       $t2, $t8, 0x10
     /* 23C58 80023058 51400005 */  beql       $t2, $zero, .L80023070
     /* 23C5C 8002305C 8C4B0044 */   lw        $t3, 0x44($v0)
-    /* 23C60 80023060 0C00C420 */  jal        objRemoveFromGroup
+    /* 23C60 80023060 0C00C420 */  jal        objFreeObjectType
     /* 23C64 80023064 24050038 */   addiu     $a1, $zero, 0x38
     /* 23C68 80023068 8E020050 */  lw         $v0, 0x50($s0)
     /* 23C6C 8002306C 8C4B0044 */  lw         $t3, 0x44($v0)
@@ -3178,7 +3178,7 @@ glabel objFreeObject
     /* 23C70 80023070 316C0040 */  andi       $t4, $t3, 0x40
     /* 23C74 80023074 11800033 */  beqz       $t4, .L80023144
     /* 23C78 80023078 02002025 */   or        $a0, $s0, $zero
-    /* 23C7C 8002307C 0C00C420 */  jal        objRemoveFromGroup
+    /* 23C7C 8002307C 0C00C420 */  jal        objFreeObjectType
     /* 23C80 80023080 24050007 */   addiu     $a1, $zero, 0x7
     /* 23C84 80023084 8FAD0114 */  lw         $t5, 0x114($sp)
     /* 23C88 80023088 3C08800B */  lui        $t0, %hi(D_800B1924)
@@ -3223,7 +3223,7 @@ glabel objFreeObject
     /* 23D10 80023110 8C440000 */  lw         $a0, 0x0($v0)
     /* 23D14 80023114 AFA60030 */  sw         $a2, 0x30($sp)
     /* 23D18 80023118 AFA50034 */  sw         $a1, 0x34($sp)
-    /* 23D1C 8002311C 0C0088CE */  jal        objDelete
+    /* 23D1C 8002311C 0C0088CE */  jal        objFreeObject
     /* 23D20 80023120 AFA2002C */   sw        $v0, 0x2C($sp)
     /* 23D24 80023124 8FA50034 */  lw         $a1, 0x34($sp)
     /* 23D28 80023128 8FA60030 */  lw         $a2, 0x30($sp)
@@ -3302,7 +3302,7 @@ glabel objFreeObject
     /* 23E28 80023228 804F005E */  lb         $t7, 0x5E($v0)
     /* 23E2C 8002322C 59E00006 */  blezl      $t7, .L80023248
     /* 23E30 80023230 90590087 */   lbu       $t9, 0x87($v0)
-    /* 23E34 80023234 0C00C420 */  jal        objRemoveFromGroup
+    /* 23E34 80023234 0C00C420 */  jal        objFreeObjectType
     /* 23E38 80023238 AFA8003C */   sw        $t0, 0x3C($sp)
     /* 23E3C 8002323C 8FA8003C */  lw         $t0, 0x3C($sp)
     /* 23E40 80023240 8E020050 */  lw         $v0, 0x50($s0)
@@ -3349,7 +3349,7 @@ glabel objFreeObject
   .L800232DC:
     /* 23EDC 800232DC 50800006 */  beql       $a0, $zero, .L800232F8
     /* 23EE0 800232E0 8C440008 */   lw        $a0, 0x8($v0)
-    /* 23EE4 800232E4 0C00F690 */  jal        texFree
+    /* 23EE4 800232E4 0C00F690 */  jal        texFreeTexture
     /* 23EE8 800232E8 AFA8003C */   sw        $t0, 0x3C($sp)
     /* 23EEC 800232EC 8FA8003C */  lw         $t0, 0x3C($sp)
     /* 23EF0 800232F0 8E020064 */  lw         $v0, 0x64($s0)
@@ -3357,7 +3357,7 @@ glabel objFreeObject
   .L800232F8:
     /* 23EF8 800232F8 50800005 */  beql       $a0, $zero, .L80023310
     /* 23EFC 800232FC 8E0400CC */   lw        $a0, 0xCC($s0)
-    /* 23F00 80023300 0C00F690 */  jal        texFree
+    /* 23F00 80023300 0C00F690 */  jal        texFreeTexture
     /* 23F04 80023304 AFA8003C */   sw        $t0, 0x3C($sp)
     /* 23F08 80023308 8FA8003C */  lw         $t0, 0x3C($sp)
     /* 23F0C 8002330C 8E0400CC */  lw         $a0, 0xCC($s0)
@@ -3382,7 +3382,7 @@ glabel objFreeObject
     /* 23F4C 8002334C 00402025 */   or        $a0, $v0, $zero
     /* 23F50 80023350 AFA30038 */  sw         $v1, 0x38($sp)
     /* 23F54 80023354 AFA50028 */  sw         $a1, 0x28($sp)
-    /* 23F58 80023358 0C006280 */  jal        modelFreeInstance
+    /* 23F58 80023358 0C006280 */  jal        ModFreeModel
     /* 23F5C 8002335C AFA8003C */   sw        $t0, 0x3C($sp)
     /* 23F60 80023360 8FA30038 */  lw         $v1, 0x38($sp)
     /* 23F64 80023364 8FA50028 */  lw         $a1, 0x28($sp)
@@ -3392,7 +3392,7 @@ glabel objFreeObject
     /* 23F70 80023370 1503FFF2 */  bne        $t0, $v1, .L8002333C
     /* 23F74 80023374 24A50004 */   addiu     $a1, $a1, 0x4
   .L80023378:
-    /* 23F78 80023378 0C008B1A */  jal        objDefFree
+    /* 23F78 80023378 0C008B1A */  jal        objFreeObjdef
     /* 23F7C 8002337C 86040048 */   lh        $a0, 0x48($s0)
     /* 23F80 80023380 860400B4 */  lh         $a0, 0xB4($s0)
     /* 23F84 80023384 8FAC0114 */  lw         $t4, 0x114($sp)
@@ -3426,9 +3426,9 @@ glabel objFreeObject
     /* 23FE8 800233E8 27BD0110 */  addiu      $sp, $sp, 0x110
     /* 23FEC 800233EC 03E00008 */  jr         $ra
     /* 23FF0 800233F0 00000000 */   nop
-endlabel objFreeObject
+endlabel objRunFree
 
-/* Allocates and fills in an empty placement record for objCreate. */
+/* Allocates and fills in an empty placement record for objSetupObject. */
 glabel objNewPlacement
     /* 23FF4 800233F4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 23FF8 800233F8 AFBF0014 */  sw         $ra, 0x14($sp)
@@ -3487,7 +3487,7 @@ glabel objSwitchPlayer
     /* 240BC 800234BC 00000000 */   nop
     /* 240C0 800234C0 52000008 */  beql       $s0, $zero, .L800234E4
     /* 240C4 800234C4 44807000 */   mtc1      $zero, $f14
-    /* 240C8 800234C8 0C0088CE */  jal        objDelete
+    /* 240C8 800234C8 0C0088CE */  jal        objFreeObject
     /* 240CC 800234CC 02002025 */   or        $a0, $s0, $zero
     /* 240D0 800234D0 C602000C */  lwc1       $f2, 0xC($s0)
     /* 240D4 800234D4 C60C0010 */  lwc1       $f12, 0x10($s0)
@@ -3538,7 +3538,7 @@ glabel objSwitchPlayer
     /* 24180 80023580 E7A20040 */  swc1       $f2, 0x40($sp)
     /* 24184 80023584 E7AC0044 */  swc1       $f12, 0x44($sp)
     /* 24188 80023588 E7AE0048 */  swc1       $f14, 0x48($sp)
-    /* 2418C 8002358C 0C0084FB */  jal        objCreate
+    /* 2418C 8002358C 0C0084FB */  jal        objSetupObject
     /* 24190 80023590 A7A80038 */   sh        $t0, 0x38($sp)
     /* 24194 80023594 C7A20034 */  lwc1       $f2, 0x34($sp)
     /* 24198 80023598 C7AC0030 */  lwc1       $f12, 0x30($sp)
@@ -3652,14 +3652,14 @@ glabel objSpawnPlayer
     /* 24328 80023728 E7AA0048 */  swc1       $f10, 0x48($sp)
     /* 2432C 8002372C A7A80040 */  sh         $t0, 0x40($sp)
     /* 24330 80023730 E7B0004C */  swc1       $f16, 0x4C($sp)
-    /* 24334 80023734 0C0084FB */  jal        objCreate
+    /* 24334 80023734 0C0084FB */  jal        objSetupObject
     /* 24338 80023738 E7B20050 */   swc1      $f18, 0x50($sp)
     /* 2433C 8002373C AFA2005C */  sw         $v0, 0x5C($sp)
   .L80023740:
     /* 24340 80023740 8FA9003C */  lw         $t1, 0x3C($sp)
     /* 24344 80023744 812A000C */  lb         $t2, 0xC($t1)
     /* 24348 80023748 000A5E00 */  sll        $t3, $t2, 24
-    /* 2434C 8002374C 0C005844 */  jal        sinCosF_A
+    /* 2434C 8002374C 0C005844 */  jal        mathSinF
     /* 24350 80023750 000B2403 */   sra       $a0, $t3, 16
     /* 24354 80023754 3C014270 */  lui        $at, (0x42700000 >> 16)
     /* 24358 80023758 44812000 */  mtc1       $at, $f4
@@ -3677,7 +3677,7 @@ glabel objSpawnPlayer
     /* 24388 80023788 E44A0008 */  swc1       $f10, 0x8($v0)
     /* 2438C 8002378C 81AE000C */  lb         $t6, 0xC($t5)
     /* 24390 80023790 000E7E00 */  sll        $t7, $t6, 24
-    /* 24394 80023794 0C005851 */  jal        sinCosF_B
+    /* 24394 80023794 0C005851 */  jal        mathCosF
     /* 24398 80023798 000F2403 */   sra       $a0, $t7, 16
     /* 2439C 8002379C 3C014270 */  lui        $at, (0x42700000 >> 16)
     /* 243A0 800237A0 44813000 */  mtc1       $at, $f6
@@ -3772,7 +3772,7 @@ glabel objCreateSidekick
     /* 244F0 800238F0 A0890018 */  sb         $t1, 0x18($a0)
     /* 244F4 800238F4 904A0019 */  lbu        $t2, 0x19($v0)
     /* 244F8 800238F8 AFA00010 */  sw         $zero, 0x10($sp)
-    /* 244FC 800238FC 0C0084FB */  jal        objCreate
+    /* 244FC 800238FC 0C0084FB */  jal        objSetupObject
     /* 24500 80023900 A08A0019 */   sb        $t2, 0x19($a0)
     /* 24504 80023904 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 24508 80023908 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -3957,7 +3957,7 @@ glabel objApplyModelNo
 endlabel objApplyModelNo
 
 /* Adds an object to the list of effect boxes. */
-glabel effectBoxAdd
+glabel objAddEffectBox
     /* 24734 80023B34 3C03800B */  lui        $v1, %hi(D_800B1930)
     /* 24738 80023B38 24631930 */  addiu      $v1, $v1, %lo(D_800B1930)
     /* 2473C 80023B3C 80620000 */  lb         $v0, 0x0($v1)
@@ -3969,10 +3969,10 @@ glabel effectBoxAdd
     /* 24754 80023B54 A06F0000 */  sb         $t7, 0x0($v1)
     /* 24758 80023B58 03E00008 */  jr         $ra
     /* 2475C 80023B5C 00000000 */   nop
-endlabel effectBoxAdd
+endlabel objAddEffectBox
 
 /* Takes an object out of the list of effect boxes. */
-glabel effectBoxRemove
+glabel objFreeEffectBox
     /* 24760 80023B60 3C06800B */  lui        $a2, %hi(D_800B1930)
     /* 24764 80023B64 24C61930 */  addiu      $a2, $a2, %lo(D_800B1930)
     /* 24768 80023B68 80C30000 */  lb         $v1, 0x0($a2)
@@ -4016,7 +4016,7 @@ glabel effectBoxRemove
   .L80023BF0:
     /* 247F0 80023BF0 03E00008 */  jr         $ra
     /* 247F4 80023BF4 00000000 */   nop
-endlabel effectBoxRemove
+endlabel objFreeEffectBox
 
 /* Changes size and settings of the current target area of an object. */
 glabel objSetTargetArea

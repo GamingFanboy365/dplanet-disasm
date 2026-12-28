@@ -33,10 +33,10 @@ got_import gDLL_amsfx, 0x48
 got_import gDLL_partfx, 0x4C
 got_import gDLL_objfsa, 0x50
 got_import objDrawModel, 0x54
-got_import objRemoveFromGroup, 0x58
-got_import objDelete, 0x5C
+got_import objFreeObjectType, 0x58
+got_import objFreeObject, 0x5C
 got_import objNewPlacement, 0x60
-got_import objCreate, 0x64
+got_import objSetupObject, 0x64
 got_import objHitsOn, 0x68
 got_import objSetAttack, 0x6C
 got_import hitAddExtraObject, 0x70
@@ -983,7 +983,7 @@ glabel WG_PollenCannon_free
 /* 0D74 */ sw     $gp, 0x18($sp)
 /* 0D78 */ sw     $a1, 0x2C($sp)
 /* 0D7C */ or     $a3, $a0, $zero
-/* 0D80 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0D80 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0D84 */ lw     $t6, 0xB8($a3)
 /* 0D88 */ sw     $a3, 0x28($sp)
 /* 0D8C */ or     $a0, $a3, $zero
@@ -995,7 +995,7 @@ glabel WG_PollenCannon_free
 /* 0DA4 */ lw     $a0, 0xC8($a3)
 /* 0DA8 */ beqz   $a0, .LDCC
 /* 0DAC */ nop
-/* 0DB0 */ lw     $t9, GOT_objDelete($gp)
+/* 0DB0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0DB4 */ sw     $a3, 0x28($sp)
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
@@ -1124,7 +1124,7 @@ glabel WG_PollenCannon_firePollen
 /* 0F7C */ addiu  $a3, $zero, -0x1
 /* 0F80 */ add.s  $f16, $f8, $f10
 /* 0F84 */ swc1   $f16, 0x10($s0)
-/* 0F88 */ lw     $t9, GOT_objCreate($gp)
+/* 0F88 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0F8C */ sw     $zero, 0x10($sp)
 /* 0F90 */ jalr   $t9
 /* 0F94 */ nop
@@ -1713,7 +1713,7 @@ glabel WG_PollenCannon_stateDead
 /* 183C */ lbu    $t4, 0x36($s0)
 /* 1840 */ bnel   $t4, $zero, .L1860
 /* 1844 */ or     $v0, $zero, $zero
-/* 1848 */ lw     $t9, GOT_objDelete($gp)
+/* 1848 */ lw     $t9, GOT_objFreeObject($gp)
 /* 184C */ or     $a0, $s0, $zero
 /* 1850 */ jalr   $t9
 /* 1854 */ nop

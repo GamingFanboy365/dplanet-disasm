@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objHitsOff, 0x10
 got_import D_8008C958, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import objMove, 0x1C
 got_import objSetAttack, 0x20
 got_import objSetHitRadius, 0x24
@@ -114,7 +114,7 @@ glabel IceBall_control
 /* 00E4 */ nop
 /* 00E8 */ bgez   $t9, .L108
 /* 00EC */ sw     $t9, 0xDC($s0)
-/* 00F0 */ lw     $t9, GOT_objDelete($gp)
+/* 00F0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 00F4 */ or     $a0, $s0, $zero
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop

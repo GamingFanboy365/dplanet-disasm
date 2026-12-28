@@ -19,13 +19,13 @@ got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
 got_import gDLL_curves, 0x18
 got_import gDLL_objfsa, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import objGetPlayer, 0x24
 got_import vec3fDistanceXZ, 0x28
 got_import D_8008C958, 0x2C
 got_import objBlinkEyes, 0x30
 got_import objDrawModel, 0x34
-got_import objRemoveFromGroup, 0x38
+got_import objFreeObjectType, 0x38
 got_import mtxfFromTransform, 0x3C
 got_import mtxfTransformPoint, 0x40
 got_import shadowSetPosition, 0x44
@@ -211,7 +211,7 @@ glabel WCTrex_setup
 /* 0240 */ lw     $gp, 0x28($sp)
 /* 0244 */ or     $a0, $s1, $zero
 /* 0248 */ addiu  $a1, $zero, 0x4
-/* 024C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 024C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x28($sp)
@@ -359,7 +359,7 @@ glabel WCTrex_free
 /* 0454 */ sw     $ra, 0x1C($sp)
 /* 0458 */ sw     $gp, 0x18($sp)
 /* 045C */ sw     $a1, 0x24($sp)
-/* 0460 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0460 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0464 */ addiu  $a1, $zero, 0x4
 /* 0468 */ jalr   $t9
 /* 046C */ nop

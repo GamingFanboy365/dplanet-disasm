@@ -14,8 +14,8 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import arctan2f, 0x14
-got_import sinCosF_A, 0x18
-got_import sinCosF_B, 0x1C
+got_import mathSinF, 0x18
+got_import mathCosF, 0x1C
 got_import sqrtf, 0x20
 got_import mmFree, 0x24
 dll_gp_relocs
@@ -149,7 +149,7 @@ glabel camFrontUpdate
 /* 01A0 */ lw     $v0, 0xA0($s0)
 /* 01A4 */ beql   $v0, $zero, .L2B4
 /* 01A8 */ lw     $ra, 0x24($sp)
-/* 01AC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 01AC */ lw     $t9, GOT_mathSinF($gp)
 /* 01B0 */ lh     $a0, 0x0($v0)
 /* 01B4 */ sw     $v0, 0x28($sp)
 /* 01B8 */ jalr   $t9
@@ -157,7 +157,7 @@ glabel camFrontUpdate
 /* 01C0 */ lw     $gp, 0x20($sp)
 /* 01C4 */ lw     $v0, 0x28($sp)
 /* 01C8 */ mov.s  $f20, $f0
-/* 01CC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 01CC */ lw     $t9, GOT_mathCosF($gp)
 /* 01D0 */ lh     $a0, 0x0($v0)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop

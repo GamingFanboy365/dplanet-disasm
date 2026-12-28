@@ -15,17 +15,17 @@ dll_export RobotAnimPatrol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import texFree, 0x10
+got_import texFreeTexture, 0x10
 got_import bitTableGet, 0x14
 got_import objAllocMessages, 0x18
 got_import texLoad, 0x1C
 got_import objNewPlacement, 0x20
-got_import objCreate, 0x24
+got_import objSetupObject, 0x24
 got_import objGetWorldPosition, 0x28
 got_import mathRnd, 0x2C
 got_import objSetAnim, 0x30
 got_import gDLL_objcollide, 0x34
-got_import objAddToGroup, 0x38
+got_import objAddObjectType, 0x38
 got_import objHitsOn, 0x3C
 got_import diPrintf, 0x40
 got_import D_8008C950, 0x44
@@ -39,11 +39,11 @@ got_import D_80092A70, 0x60
 got_import D_80092A74, 0x64
 got_import objCalcOpacity, 0x68
 got_import vec3fRotate, 0x6C
-got_import objDelete, 0x70
-got_import objRemoveFromGroup, 0x74
+got_import objFreeObject, 0x70
+got_import objFreeObjectType, 0x74
 got_import objFindNearestById, 0x78
 got_import arctan2f, 0x7C
-got_import sinCosF_A, 0x80
+got_import mathSinF, 0x80
 got_import D_8008C958, 0x84
 got_import sqrtf, 0x88
 got_import vec3fRotateYpr, 0x8C
@@ -61,7 +61,7 @@ got_import dlSetPrimColour, 0xB8
 got_import camPushTransform, 0xBC
 got_import bcopy, 0xC0
 got_import dlTriangles, 0xC4
-got_import sinCosF_B, 0xC8
+got_import mathCosF, 0xC8
 got_import hitCheckLine, 0xCC
 got_import objPopMessage, 0xD0
 got_import bitTableSet, 0xD4
@@ -111,7 +111,7 @@ glabel RobotAnimPatrol_dtor
 /* 002C */ lw     $a0, %lo(bss_0)($a0)
 /* 0030 */ beqz   $a0, .L50
 /* 0034 */ nop
-/* 0038 */ lw     $t9, GOT_texFree($gp)
+/* 0038 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ nop
 /* 0044 */ lw     $gp, 0x18($sp)
@@ -122,7 +122,7 @@ glabel RobotAnimPatrol_dtor
 /* 0054 */ lw     $a0, %lo(bss_4)($a0)
 /* 0058 */ beqz   $a0, .L78
 /* 005C */ nop
-/* 0060 */ lw     $t9, GOT_texFree($gp)
+/* 0060 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
@@ -133,7 +133,7 @@ glabel RobotAnimPatrol_dtor
 /* 007C */ lw     $a0, %lo(bss_8)($a0)
 /* 0080 */ beql   $a0, $zero, .LA4
 /* 0084 */ lw     $ra, 0x1C($sp)
-/* 0088 */ lw     $t9, GOT_texFree($gp)
+/* 0088 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -250,7 +250,7 @@ glabel RobotAnimPatrol_setup
 /* 022C */ sb     $t8, 0x5($v0)
 /* 0230 */ sb     $t9, 0x7($v0)
 /* 0234 */ swc1   $f8, 0x10($v0)
-/* 0238 */ lw     $t9, GOT_objCreate($gp)
+/* 0238 */ lw     $t9, GOT_objSetupObject($gp)
 /* 023C */ lw     $t0, 0x30($s1)
 /* 0240 */ or     $a0, $v0, $zero
 /* 0244 */ or     $a1, $zero, $zero
@@ -373,13 +373,13 @@ glabel RobotAnimPatrol_setup
 /* 0410 */ lw     $gp, 0x28($sp)
 /* 0414 */ or     $a0, $s1, $zero
 /* 0418 */ addiu  $a1, $zero, 0x18
-/* 041C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 041C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $gp, 0x28($sp)
 /* 042C */ or     $a0, $s1, $zero
 /* 0430 */ addiu  $a1, $zero, 0x4
-/* 0434 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0434 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
 /* 0440 */ lw     $gp, 0x28($sp)
@@ -824,7 +824,7 @@ glabel RobotAnimPatrol_free
 /* 0A9C */ lw     $a0, 0x0($v0)
 /* 0AA0 */ beql   $a0, $zero, .LAC4
 /* 0AA4 */ lw     $a0, 0x8($v0)
-/* 0AA8 */ lw     $t9, GOT_objDelete($gp)
+/* 0AA8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0AAC */ sw     $v0, 0x24($sp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
@@ -834,7 +834,7 @@ glabel RobotAnimPatrol_free
 .LAC4:
 /* 0AC4 */ beql   $a0, $zero, .LAE8
 /* 0AC8 */ lw     $a0, 0xC($v0)
-/* 0ACC */ lw     $t9, GOT_objDelete($gp)
+/* 0ACC */ lw     $t9, GOT_objFreeObject($gp)
 /* 0AD0 */ sw     $v0, 0x24($sp)
 /* 0AD4 */ jalr   $t9
 /* 0AD8 */ nop
@@ -844,7 +844,7 @@ glabel RobotAnimPatrol_free
 .LAE8:
 /* 0AE8 */ beql   $a0, $zero, .LB0C
 /* 0AEC */ lw     $a0, 0x48($v0)
-/* 0AF0 */ lw     $t9, GOT_objDelete($gp)
+/* 0AF0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0AF4 */ sw     $v0, 0x24($sp)
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
@@ -876,7 +876,7 @@ glabel RobotAnimPatrol_free
 /* 0B58 */ nop
 /* 0B5C */ lw     $gp, 0x18($sp)
 .LB60:
-/* 0B60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0B60 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0B64 */ lw     $a0, 0x28($sp)
 /* 0B68 */ addiu  $a1, $zero, 0x18
 /* 0B6C */ jalr   $t9
@@ -884,7 +884,7 @@ glabel RobotAnimPatrol_free
 /* 0B74 */ lw     $gp, 0x18($sp)
 /* 0B78 */ lw     $a0, 0x28($sp)
 /* 0B7C */ addiu  $a1, $zero, 0x4
-/* 0B80 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0B80 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ lw     $gp, 0x18($sp)
@@ -1064,7 +1064,7 @@ glabel RobotAnimPatrol_seqCallback
 /* 0E08 */ jr     $t6
 /* 0E0C */ nop
 .LE10:
-/* 0E10 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0E10 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0E14 */ or     $a0, $s3, $zero
 /* 0E18 */ addiu  $a1, $zero, 0x18
 /* 0E1C */ jalr   $t9
@@ -1076,7 +1076,7 @@ glabel RobotAnimPatrol_seqCallback
 /* 0E34 */ b      .LED4
 /* 0E38 */ lbu    $v1, 0x98($s4)
 .LE3C:
-/* 0E3C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0E3C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0E40 */ or     $a0, $s3, $zero
 /* 0E44 */ addiu  $a1, $zero, 0x18
 /* 0E48 */ jalr   $t9
@@ -1326,7 +1326,7 @@ glabel RobotAnimPatrol_seqCallback
 /* 11C4 */ nop
 /* 11C8 */ bc1f   .L1258
 /* 11CC */ nop
-/* 11D0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 11D0 */ lw     $t9, GOT_mathSinF($gp)
 /* 11D4 */ lh     $a0, 0xA4($s2)
 /* 11D8 */ jalr   $t9
 /* 11DC */ nop
@@ -2486,7 +2486,7 @@ glabel RobotAnimPatrol_drawBeam
 /* 2310 */ lw     $gp, 0x30($sp)
 /* 2314 */ swc1   $f0, 0x7C($sp)
 /* 2318 */ lh     $a0, 0x86($sp)
-/* 231C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 231C */ lw     $t9, GOT_mathCosF($gp)
 /* 2320 */ jalr   $t9
 /* 2324 */ nop
 /* 2328 */ lwc1   $f18, 0x7C($sp)
@@ -2929,7 +2929,7 @@ glabel RobotAnimPatrol_crash
 /* 29A4 */ lwc1   $f6, 0x14($s1)
 /* 29A8 */ add.s  $f8, $f0, $f6
 /* 29AC */ swc1   $f8, 0xB0($s0)
-/* 29B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 29B0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 29B4 */ jalr   $t9
 /* 29B8 */ nop
 /* 29BC */ b      .L2E88
@@ -3471,7 +3471,7 @@ glabel RobotAnimPatrol_updateSparks
 /* 3198 */ lw     $gp, 0x54($sp)
 /* 319C */ div    $zero, $fp, $t4
 /* 31A0 */ mflo   $t5
-/* 31A4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 31A4 */ lw     $t9, GOT_mathSinF($gp)
 /* 31A8 */ bnez   $t4, .L31B4
 /* 31AC */ nop
 /* 31B0 */ break  7
@@ -3514,7 +3514,7 @@ glabel RobotAnimPatrol_updateSparks
 /* 323C */ nop
 /* 3240 */ sll    $t9, $s3, 16
 /* 3244 */ sra    $s3, $t9, 16
-/* 3248 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3248 */ lw     $t9, GOT_mathCosF($gp)
 /* 324C */ jalr   $t9
 /* 3250 */ nop
 /* 3254 */ lw     $gp, 0x54($sp)
@@ -3637,14 +3637,14 @@ glabel RobotAnimPatrol_vectorFromAngles
 /* 3404 */ sw     $a1, 0x2C($sp)
 /* 3408 */ sw     $a2, 0x30($sp)
 /* 340C */ sw     $a3, 0x34($sp)
-/* 3410 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3410 */ lw     $t9, GOT_mathSinF($gp)
 /* 3414 */ lh     $a0, 0x2E($sp)
 /* 3418 */ jalr   $t9
 /* 341C */ nop
 /* 3420 */ lw     $gp, 0x18($sp)
 /* 3424 */ swc1   $f0, 0x24($sp)
 /* 3428 */ lh     $a0, 0x2A($sp)
-/* 342C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 342C */ lw     $t9, GOT_mathCosF($gp)
 /* 3430 */ jalr   $t9
 /* 3434 */ nop
 /* 3438 */ lwc1   $f4, 0x24($sp)
@@ -3654,7 +3654,7 @@ glabel RobotAnimPatrol_vectorFromAngles
 /* 3448 */ lw     $gp, 0x18($sp)
 /* 344C */ mul.s  $f10, $f6, $f8
 /* 3450 */ swc1   $f10, 0x0($t6)
-/* 3454 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3454 */ lw     $t9, GOT_mathCosF($gp)
 /* 3458 */ lh     $a0, 0x2E($sp)
 /* 345C */ jalr   $t9
 /* 3460 */ nop
@@ -3666,14 +3666,14 @@ glabel RobotAnimPatrol_vectorFromAngles
 /* 3478 */ lw     $gp, 0x18($sp)
 /* 347C */ add.s  $f6, $f18, $f4
 /* 3480 */ swc1   $f6, 0x4($t7)
-/* 3484 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3484 */ lw     $t9, GOT_mathSinF($gp)
 /* 3488 */ lh     $a0, 0x2E($sp)
 /* 348C */ jalr   $t9
 /* 3490 */ nop
 /* 3494 */ lw     $gp, 0x18($sp)
 /* 3498 */ swc1   $f0, 0x24($sp)
 /* 349C */ lh     $a0, 0x2A($sp)
-/* 34A0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 34A0 */ lw     $t9, GOT_mathSinF($gp)
 /* 34A4 */ jalr   $t9
 /* 34A8 */ nop
 /* 34AC */ lwc1   $f8, 0x24($sp)
@@ -3727,7 +3727,7 @@ glabel RobotAnimPatrol_createLight
 /* 3560 */ sh     $t0, 0x22($v0)
 /* 3564 */ addiu  $a1, $zero, 0x1
 /* 3568 */ sh     $t9, 0x1E($v0)
-/* 356C */ lw     $t9, GOT_objCreate($gp)
+/* 356C */ lw     $t9, GOT_objSetupObject($gp)
 /* 3570 */ lw     $t1, 0x30($s0)
 /* 3574 */ lb     $a2, 0xAC($s0)
 /* 3578 */ addiu  $a3, $zero, -0x1

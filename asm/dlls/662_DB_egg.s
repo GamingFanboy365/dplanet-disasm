@@ -37,12 +37,12 @@ got_import vec3fNormalise, 0x58
 got_import objGetHit, 0x5C
 got_import hitLinesMove, 0x60
 got_import objDrawModel, 0x64
-got_import objRemoveFromGroup, 0x68
+got_import objFreeObjectType, 0x68
 got_import objGetGroup, 0x6C
-got_import sinCosF_A, 0x70
-got_import sinCosF_B, 0x74
+got_import mathSinF, 0x70
+got_import mathCosF, 0x74
 got_import hitTrackGetHeights, 0x78
-got_import objAddToGroup, 0x7C
+got_import objAddObjectType, 0x7C
 got_import objPopMessage, 0x80
 dll_gp_relocs
     .word DB_egg_setup
@@ -1114,7 +1114,7 @@ glabel DB_egg_free
 /* 0F54 */ sw     $ra, 0x1C($sp)
 /* 0F58 */ sw     $gp, 0x18($sp)
 /* 0F5C */ sw     $a1, 0x24($sp)
-/* 0F60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0F60 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0F64 */ addiu  $a1, $zero, 0x26
 /* 0F68 */ jalr   $t9
 /* 0F6C */ nop
@@ -1225,7 +1225,7 @@ glabel DB_egg_addCurrents
 /* 10E4 */ mtc1   $at, $f8
 /* 10E8 */ lwc1   $f4, 0x8($s0)
 /* 10EC */ div.s  $f20, $f10, $f2
-/* 10F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 10F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 10F4 */ lh     $a0, 0x0($s0)
 /* 10F8 */ mul.s  $f6, $f4, $f8
 /* 10FC */ nop
@@ -1235,7 +1235,7 @@ glabel DB_egg_addCurrents
 /* 110C */ mul.s  $f10, $f0, $f20
 /* 1110 */ lw     $gp, 0x58($sp)
 /* 1114 */ lh     $a0, 0x0($s0)
-/* 1118 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1118 */ lw     $t9, GOT_mathCosF($gp)
 /* 111C */ jalr   $t9
 /* 1120 */ add.s  $f22, $f22, $f10
 /* 1124 */ mul.s  $f4, $f0, $f20
@@ -1635,7 +1635,7 @@ glabel DB_egg_collect
 /* 16A0 */ lw     $gp, 0x18($sp)
 /* 16A4 */ lw     $t6, 0xB8($s0)
 /* 16A8 */ or     $a0, $s0, $zero
-/* 16AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 16AC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 16B0 */ sw     $t6, 0x28($sp)
 /* 16B4 */ lw     $t7, 0x4C($s0)
 /* 16B8 */ addiu  $a1, $zero, 0x26
@@ -1786,7 +1786,7 @@ glabel DB_egg_reset
 /* 18D8 */ andi   $t8, $t7, 0xFFFE
 /* 18DC */ sb     $t8, 0x10D($s1)
 .L18E0:
-/* 18E0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 18E0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 18E4 */ or     $a0, $s0, $zero
 /* 18E8 */ addiu  $a1, $zero, 0x26
 /* 18EC */ jalr   $t9
@@ -1872,7 +1872,7 @@ glabel DB_egg_handleMessages
 /* 1A14 */ b      .L1AEC
 /* 1A18 */ sb     $s5, 0x10C($s2)
 .L1A1C:
-/* 1A1C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1A1C */ lw     $t9, GOT_mathSinF($gp)
 /* 1A20 */ lw     $t7, 0x58($sp)
 /* 1A24 */ jalr   $t9
 /* 1A28 */ lh     $a0, 0x0($t7)
@@ -1891,7 +1891,7 @@ glabel DB_egg_handleMessages
 /* 1A5C */ nop
 /* 1A60 */ mul.s  $f16, $f10, $f22
 /* 1A64 */ swc1   $f16, 0x24($s0)
-/* 1A68 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1A68 */ lw     $t9, GOT_mathCosF($gp)
 /* 1A6C */ lw     $t8, 0x58($sp)
 /* 1A70 */ jalr   $t9
 /* 1A74 */ lh     $a0, 0x0($t8)

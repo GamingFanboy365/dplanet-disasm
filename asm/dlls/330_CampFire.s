@@ -23,10 +23,10 @@ got_import gDLL_modgfx, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
 got_import vec3fDistance, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import objNewPlacement, 0x34
 got_import mathRnd, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 got_import objDrawModel, 0x40
 got_import gDLL_expgfx, 0x44
 dll_gp_relocs
@@ -327,7 +327,7 @@ glabel CampFire_control
 /* 0430 */ nop
 /* 0434 */ bc1fl  .L570
 /* 0438 */ lw     $ra, 0x2C($sp)
-/* 043C */ lw     $t9, GOT_objDelete($gp)
+/* 043C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
 /* 0448 */ lw     $t4, 0x54($sp)
@@ -398,7 +398,7 @@ glabel CampFire_control
 /* 0540 */ sh     $v0, 0x18($s0)
 /* 0544 */ sh     $v0, 0x1A($s0)
 /* 0548 */ sh     $t4, 0x1C($s0)
-/* 054C */ lw     $t9, GOT_objCreate($gp)
+/* 054C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0550 */ lw     $t5, 0x30($s1)
 /* 0554 */ lb     $a2, 0xAC($s1)
 /* 0558 */ jalr   $t9

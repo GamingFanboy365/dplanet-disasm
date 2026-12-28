@@ -23,7 +23,7 @@ got_import objDrawModel, 0x1C
 got_func   BossDrakorLevel_control, 0x20
 got_import vec3fRotate, 0x24
 got_import objNewPlacement, 0x28
-got_import objCreate, 0x2C
+got_import objSetupObject, 0x2C
 got_import vec3fCross, 0x30
 got_import sqrtf, 0x34
 got_import objSetHitRadius, 0x38
@@ -449,7 +449,7 @@ glabel BossDrakorLevel_createNebula
 /* 0580 */ sb     $v1, 0x6($v0)
 /* 0584 */ sb     $v1, 0x7($v0)
 /* 0588 */ swc1   $f8, 0x10($v0)
-/* 058C */ lw     $t9, GOT_objCreate($gp)
+/* 058C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0590 */ sw     $zero, 0x10($sp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
@@ -549,7 +549,7 @@ glabel BossDrakorLevel_createAsteroid
 /* 0700 */ sb     $v1, 0x6($v0)
 /* 0704 */ sb     $v1, 0x7($v0)
 /* 0708 */ swc1   $f8, 0x10($v0)
-/* 070C */ lw     $t9, GOT_objCreate($gp)
+/* 070C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0710 */ sw     $zero, 0x10($sp)
 /* 0714 */ jalr   $t9
 /* 0718 */ nop

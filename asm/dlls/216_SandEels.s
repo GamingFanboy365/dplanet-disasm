@@ -27,8 +27,8 @@ got_import objSetNextColour, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_partpoints, 0x30
 got_import camDisableShakeOffset, 0x34
-got_import objRemoveFromGroup, 0x38
-got_import objDelete, 0x3C
+got_import objFreeObjectType, 0x38
+got_import objFreeObject, 0x3C
 got_import objGetPlayer, 0x40
 got_import sqrtf, 0x44
 got_import D_8008C958, 0x48
@@ -38,13 +38,13 @@ got_import mathRnd, 0x54
 got_import objGetAttachMatrix, 0x58
 got_import memcpy, 0x5C
 got_import objGetAttachPoint, 0x60
-got_import sinCosF_A, 0x64
-got_import sinCosF_B, 0x68
+got_import mathSinF, 0x64
+got_import mathCosF, 0x68
 got_import mtxfTransformPoint, 0x6C
 got_import camEnableShakeOffset, 0x70
 got_import camSetShake, 0x74
 got_import objNewPlacement, 0x78
-got_import objCreate, 0x7C
+got_import objSetupObject, 0x7C
 got_import hitAddExtraObject, 0x80
 got_import bitTableSet, 0x84
 got_import objHitsOff, 0x88
@@ -640,14 +640,14 @@ glabel SandEels_free
 /* 07E0 */ lw     $gp, 0x18($sp)
 /* 07E4 */ or     $a0, $s0, $zero
 /* 07E8 */ addiu  $a1, $zero, 0x4
-/* 07EC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 07EC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $a0, 0xC8($s0)
 /* 07FC */ lw     $gp, 0x18($sp)
 /* 0800 */ beqz   $a0, .L81C
 /* 0804 */ nop
-/* 0808 */ lw     $t9, GOT_objDelete($gp)
+/* 0808 */ lw     $t9, GOT_objFreeObject($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x18($sp)
@@ -1339,7 +1339,7 @@ glabel SandEels_updateHeadPoints
 /* 11F8 */ lwc1   $f6, 0x10($s1)
 /* 11FC */ add.s  $f10, $f6, $f8
 /* 1200 */ swc1   $f10, 0x30($s0)
-/* 1204 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1204 */ lw     $t9, GOT_mathSinF($gp)
 /* 1208 */ lh     $a0, 0x0($s1)
 /* 120C */ jalr   $t9
 /* 1210 */ nop
@@ -1352,7 +1352,7 @@ glabel SandEels_updateHeadPoints
 /* 122C */ mul.s  $f6, $f18, $f4
 /* 1230 */ sub.s  $f10, $f8, $f6
 /* 1234 */ swc1   $f10, 0x2C($s0)
-/* 1238 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1238 */ lw     $t9, GOT_mathCosF($gp)
 /* 123C */ lh     $a0, 0x0($s1)
 /* 1240 */ jalr   $t9
 /* 1244 */ nop
@@ -1693,7 +1693,7 @@ glabel SandEels_createSpit
 /* 1730 */ sh     $a3, 0x1E($v0)
 /* 1734 */ sh     $a3, 0x20($v0)
 /* 1738 */ swc1   $f8, 0x10($v0)
-/* 173C */ lw     $t9, GOT_objCreate($gp)
+/* 173C */ lw     $t9, GOT_objSetupObject($gp)
 /* 1740 */ sw     $zero, 0x10($sp)
 /* 1744 */ or     $a2, $a3, $zero
 /* 1748 */ or     $a0, $v0, $zero
@@ -3694,7 +3694,7 @@ glabel SandEels_stateDie
 /* 3460 */ lw     $gp, 0x20($sp)
 /* 3464 */ bnez   $t3, .L3480
 /* 3468 */ nop
-/* 346C */ lw     $t9, GOT_objDelete($gp)
+/* 346C */ lw     $t9, GOT_objFreeObject($gp)
 /* 3470 */ or     $a0, $s0, $zero
 /* 3474 */ jalr   $t9
 /* 3478 */ nop

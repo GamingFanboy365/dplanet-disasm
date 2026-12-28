@@ -21,7 +21,7 @@ got_import objGetHit, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objSetModelNo, 0x20
 got_import bitTableSet, 0x24
-got_import objFindNearestInGroup, 0x28
+got_import objGetNearestType, 0x28
 got_import objSetNextTint, 0x2C
 got_import objDrawModel, 0x30
 got_import dllFree, 0x34
@@ -253,7 +253,7 @@ glabel Crate2_control
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x28($sp)
 .L328:
-/* 0328 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0328 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 032C */ lui    $at, 0x4248
 /* 0330 */ mtc1   $at, $f4
 /* 0334 */ addiu  $a0, $zero, 0x5

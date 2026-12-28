@@ -28,8 +28,8 @@ got_import gDLL_partfx, 0x34
 got_import gDLL_amsfx, 0x38
 got_import gDLL_objfsa, 0x3C
 got_import objDrawModel, 0x40
-got_import objRemoveFromGroup, 0x44
-got_import objDelete, 0x48
+got_import objFreeObjectType, 0x44
+got_import objFreeObject, 0x48
 got_import objHitsOn, 0x4C
 got_import objSetAttack, 0x50
 got_import hitAddExtraObject, 0x54
@@ -568,7 +568,7 @@ glabel WG_Tentacle_free
 /* 077C */ sw     $gp, 0x18($sp)
 /* 0780 */ sw     $a1, 0x2C($sp)
 /* 0784 */ or     $a3, $a0, $zero
-/* 0788 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0788 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 078C */ lw     $t6, 0xB8($a3)
 /* 0790 */ sw     $a3, 0x28($sp)
 /* 0794 */ or     $a0, $a3, $zero
@@ -580,7 +580,7 @@ glabel WG_Tentacle_free
 /* 07AC */ lw     $a0, 0xC8($a3)
 /* 07B0 */ beqz   $a0, .L7D4
 /* 07B4 */ nop
-/* 07B8 */ lw     $t9, GOT_objDelete($gp)
+/* 07B8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 07BC */ sw     $a3, 0x28($sp)
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
@@ -939,7 +939,7 @@ glabel WG_Tentacle_stateDead
 /* 0CD8 */ lbu    $t7, 0x36($s0)
 /* 0CDC */ bnel   $t7, $zero, .LCFC
 /* 0CE0 */ or     $v0, $zero, $zero
-/* 0CE4 */ lw     $t9, GOT_objDelete($gp)
+/* 0CE4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0CE8 */ or     $a0, $s0, $zero
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop

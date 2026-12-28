@@ -28,9 +28,21 @@
 | Nintendo proposes to join the game with ''Star Fox''. Both agree on a Nintendo 64 game called ''Star Fox Adventures: Dinosaur Planet''.
 | [https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]
 |-
+| August 2000
+| The project folder has an empty file for speech and about 18 full-screen pictures; this ROM has 1,033 speech clips and 2 pictures.
+| [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/kiosk_leftovers.md File list on a later disc]
+|-
+| 21 November 2000
+| A draft of the cutscenes. Several scenes with Randorn, the SwapStone Circle and the Volcano Force Point are still empty; they were made in the ten days up to this ROM.
+| [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/kiosk_leftovers.md#a-draft-of-the-cutscenes Later disc]
+|-
 | 1 December 2000
 | Date of the build described here.
 | The ROM
+|-
+| 3 January 2001
+| Another complete build. The landscapes are converted to the GameCube with few changes.
+| [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/kiosk_leftovers.md#dates Later disc]
 |-
 | Later
 | Development moves to the GameCube.

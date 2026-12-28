@@ -20,7 +20,7 @@ got_import envLightFxStart, 0x14
 got_import gDLL_amsfx, 0x18
 got_import gDLL_partfx, 0x1C
 got_import objClearAttack, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
 got_import gDLL_expgfx, 0x30
@@ -243,7 +243,7 @@ glabel WGSH_projball_control
 /* 02F8 */ lh     $t2, 0x32($s1)
 /* 02FC */ bgtzl  $t2, .L538
 /* 0300 */ lw     $ra, 0x34($sp)
-/* 0304 */ lw     $t9, GOT_objDelete($gp)
+/* 0304 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0308 */ or     $a0, $s0, $zero
 /* 030C */ jalr   $t9
 /* 0310 */ nop
@@ -380,7 +380,7 @@ glabel WGSH_projball_control
 /* 0514 */ subu   $t7, $t4, $t6
 /* 0518 */ bgez   $t7, .L534
 /* 051C */ sw     $t7, 0xDC($s0)
-/* 0520 */ lw     $t9, GOT_objDelete($gp)
+/* 0520 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0524 */ or     $a0, $s0, $zero
 /* 0528 */ jalr   $t9
 /* 052C */ nop

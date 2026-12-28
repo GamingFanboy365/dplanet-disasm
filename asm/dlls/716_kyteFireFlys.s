@@ -19,18 +19,18 @@ dll_export kyteFireFlys_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import gDLL_hud, 0x24
 got_import bitTableSet, 0x28
-got_import objDelete, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObject, 0x2C
+got_import objFreeObjectType, 0x30
 got_import objNewPlacement, 0x34
 got_import mathRnd, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 dll_gp_relocs
     .word kyteFireFlys_setup
     .word kyteFireFlys_control
@@ -92,7 +92,7 @@ glabel kyteFireFlys_setup
 /* 009C */ sb     $v1, 0x34($s4)
 /* 00A0 */ sb     $v1, 0x35($s4)
 /* 00A4 */ sb     $zero, 0x36($s4)
-/* 00A8 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00A8 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00AC */ or     $a0, $s3, $zero
 /* 00B0 */ addiu  $a1, $zero, 0x30
 /* 00B4 */ jalr   $t9
@@ -248,7 +248,7 @@ glabel kyteFireFlys_free
 /* 02D0 */ blez   $t7, .L300
 /* 02D4 */ nop
 .L2D8:
-/* 02D8 */ lw     $t9, GOT_objDelete($gp)
+/* 02D8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 02DC */ lw     $a0, 0x0($s1)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
@@ -259,7 +259,7 @@ glabel kyteFireFlys_free
 /* 02F8 */ bnez   $at, .L2D8
 /* 02FC */ lw     $gp, 0x20($sp)
 .L300:
-/* 0300 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0300 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0304 */ lw     $a0, 0x28($sp)
 /* 0308 */ addiu  $a1, $zero, 0x30
 /* 030C */ jalr   $t9
@@ -362,7 +362,7 @@ glabel kyteFireFlys_kyteCommand
 /* 045C */ bnel   $t6, $at, .L48C
 /* 0460 */ or     $v0, $a3, $zero
 /* 0464 */ lbu    $t7, 0x34($v1)
-/* 0468 */ lw     $t9, GOT_objDelete($gp)
+/* 0468 */ lw     $t9, GOT_objFreeObject($gp)
 /* 046C */ sll    $t8, $t7, 2
 /* 0470 */ addu   $t0, $v1, $t8
 /* 0474 */ lw     $a0, 0x0($t0)
@@ -471,7 +471,7 @@ glabel kyteFireFlys_createFirefly
 /* 05D0 */ sh     $s1, 0x1C($s0)
 /* 05D4 */ sb     $s1, 0x18($s0)
 /* 05D8 */ sh     $t2, 0x1A($s0)
-/* 05DC */ lw     $t9, GOT_objCreate($gp)
+/* 05DC */ lw     $t9, GOT_objSetupObject($gp)
 /* 05E0 */ sw     $zero, 0x10($sp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop

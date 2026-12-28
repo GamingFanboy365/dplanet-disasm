@@ -33,7 +33,7 @@ got_import bzero, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_objcollide, 0x18
 got_import objSetAnim, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import texLoad, 0x24
 got_import bitTableGet, 0x28
 got_import objMoverReset, 0x2C
@@ -54,8 +54,8 @@ got_import D_8008C960, 0x64
 got_import gDLL_expgfx, 0x68
 got_import objDrawModel, 0x6C
 got_import objGetAttachPoint, 0x70
-got_import objRemoveFromGroup, 0x74
-got_import texFree, 0x78
+got_import objFreeObjectType, 0x74
+got_import texFreeTexture, 0x78
 got_import joyGetPressed, 0x7C
 got_import bitTableSet, 0x80
 got_import sqrtf, 0x84
@@ -65,8 +65,8 @@ got_import gDLL_partfx, 0x90
 got_import mathRnd, 0x94
 got_import mtxfFromTransform, 0x98
 got_import objMove, 0x9C
-got_import sinCosF_A, 0xA0
-got_import sinCosF_B, 0xA4
+got_import mathSinF, 0xA0
+got_import mathCosF, 0xA4
 got_import joyGetStickXAt, 0xA8
 got_import joyGetStickYAt, 0xAC
 got_import objGetHit, 0xB0
@@ -244,7 +244,7 @@ glabel IMSnow_setup
 /* 020C */ swc1   $f6, 0x10($s0)
 /* 0210 */ lwc1   $f8, 0x14($s1)
 /* 0214 */ swc1   $f8, 0x14($s0)
-/* 0218 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0218 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
@@ -1480,18 +1480,18 @@ glabel IMSnow_free
 /* 1458 */ nop
 /* 145C */ lw     $gp, 0x18($sp)
 .L1460:
-/* 1460 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1460 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1464 */ lw     $a0, 0x28($sp)
 /* 1468 */ addiu  $a1, $zero, 0xB
 /* 146C */ jalr   $t9
 /* 1470 */ nop
 /* 1474 */ lw     $gp, 0x18($sp)
-/* 1478 */ lw     $t9, GOT_texFree($gp)
+/* 1478 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 147C */ lw     $a0, GOT_bss($gp)
 /* 1480 */ jalr   $t9
 /* 1484 */ lw     $a0, %lo(bss_0)($a0)
 /* 1488 */ lw     $gp, 0x18($sp)
-/* 148C */ lw     $t9, GOT_texFree($gp)
+/* 148C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1490 */ lw     $a0, GOT_bss($gp)
 /* 1494 */ jalr   $t9
 /* 1498 */ lw     $a0, %lo(bss_4)($a0)
@@ -3028,26 +3028,26 @@ glabel IMSnow_movePlayerBike
 /* 2A48 */ subu   $t2, $t1, $t8
 /* 2A4C */ beqz   $t4, .L2B8C
 /* 2A50 */ sh     $t2, 0x3CC($s1)
-/* 2A54 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2A54 */ lw     $t9, GOT_mathSinF($gp)
 /* 2A58 */ lh     $a0, 0x3C6($s1)
 /* 2A5C */ jalr   $t9
 /* 2A60 */ nop
 /* 2A64 */ lw     $gp, 0x30($sp)
 /* 2A68 */ lh     $a0, 0x3C6($s1)
 /* 2A6C */ swc1   $f0, 0x4C($sp)
-/* 2A70 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2A70 */ lw     $t9, GOT_mathCosF($gp)
 /* 2A74 */ jalr   $t9
 /* 2A78 */ nop
 /* 2A7C */ lw     $gp, 0x30($sp)
 /* 2A80 */ lh     $a0, 0x3CC($s1)
 /* 2A84 */ swc1   $f0, 0x48($sp)
-/* 2A88 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2A88 */ lw     $t9, GOT_mathSinF($gp)
 /* 2A8C */ jalr   $t9
 /* 2A90 */ nop
 /* 2A94 */ lw     $gp, 0x30($sp)
 /* 2A98 */ lh     $a0, 0x3CC($s1)
 /* 2A9C */ swc1   $f0, 0x54($sp)
-/* 2AA0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2AA0 */ lw     $t9, GOT_mathCosF($gp)
 /* 2AA4 */ jalr   $t9
 /* 2AA8 */ nop
 /* 2AAC */ lwc1   $f2, 0x54($sp)

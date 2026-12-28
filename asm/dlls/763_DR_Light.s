@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import gDLL_amsfx, 0x18
 got_import objDrawModel, 0x1C
 got_import D_80092A70, 0x20
@@ -29,7 +29,7 @@ got_import D_8008C950, 0x38
 got_import viIsOnScreen, 0x3C
 got_import gDLL_partfx, 0x40
 got_import mathRnd, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_import gDLL_expgfx, 0x4C
 dll_gp_relocs
     .word DR_Light_setup
@@ -146,7 +146,7 @@ glabel DR_Light_control
 /* 0164 */ lw     $v1, 0x4C($sp)
 /* 0168 */ lw     $t8, 0x44($sp)
 .L16C:
-/* 016C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 016C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0170 */ addiu  $a0, $zero, 0x38
 /* 0174 */ lwc1   $f4, 0x8($t8)
 /* 0178 */ sw     $v1, 0x4C($sp)
@@ -444,7 +444,7 @@ glabel DR_Light_free
 /* 05B8 */ lw     $a0, 0x0($v0)
 /* 05BC */ beqz   $a0, .L5D4
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_objDelete($gp)
+/* 05C4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x18($sp)

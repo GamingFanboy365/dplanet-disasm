@@ -32,10 +32,10 @@ got_import objGetPlayer, 0x44
 got_import sqrtf, 0x48
 got_import objDrawModel, 0x4C
 got_import gDLL_partpoints, 0x50
-got_import objRemoveFromGroup, 0x54
+got_import objFreeObjectType, 0x54
 got_import mmFree, 0x58
 got_import curveMoveAdvance, 0x5C
-got_import sinCosF_A, 0x60
+got_import mathSinF, 0x60
 got_import objMove, 0x64
 got_import objAdvanceAnim, 0x68
 got_import arctan2f, 0x6C
@@ -714,7 +714,7 @@ glabel PinPonBaddie_free
 /* 09AC */ sw     $ra, 0x1C($sp)
 /* 09B0 */ sw     $gp, 0x18($sp)
 /* 09B4 */ sw     $a1, 0x2C($sp)
-/* 09B8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 09B8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 09BC */ lw     $v0, 0xB8($a0)
 /* 09C0 */ addiu  $a1, $zero, 0x4
 /* 09C4 */ jalr   $t9
@@ -950,13 +950,13 @@ glabel PinPonBaddie_move
 /* 0D00 */ lh     $a0, 0x28($s1)
 /* 0D04 */ addu   $t1, $t8, $t7
 /* 0D08 */ sh     $t1, 0x2C($s1)
-/* 0D0C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D0C */ lw     $t9, GOT_mathSinF($gp)
 /* 0D10 */ jalr   $t9
 /* 0D14 */ nop
 /* 0D18 */ lw     $gp, 0x28($sp)
 /* 0D1C */ swc1   $f0, 0x3C($sp)
 /* 0D20 */ lh     $a0, 0x2A($s1)
-/* 0D24 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D24 */ lw     $t9, GOT_mathSinF($gp)
 /* 0D28 */ jalr   $t9
 /* 0D2C */ nop
 /* 0D30 */ lwc1   $f4, 0x3C($sp)
@@ -969,14 +969,14 @@ glabel PinPonBaddie_move
 /* 0D4C */ mfc1   $t9, $f16
 /* 0D50 */ nop
 /* 0D54 */ sh     $t9, 0x4($s0)
-/* 0D58 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D58 */ lw     $t9, GOT_mathSinF($gp)
 /* 0D5C */ lh     $a0, 0x28($s1)
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x28($sp)
 /* 0D6C */ swc1   $f0, 0x3C($sp)
 /* 0D70 */ lh     $a0, 0x2C($s1)
-/* 0D74 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D74 */ lw     $t9, GOT_mathSinF($gp)
 /* 0D78 */ jalr   $t9
 /* 0D7C */ nop
 /* 0D80 */ lwc1   $f18, 0x3C($sp)
@@ -1061,14 +1061,14 @@ glabel PinPonBaddie_move
 /* 0EB4 */ mul.s  $f16, $f6, $f2
 /* 0EB8 */ add.s  $f18, $f10, $f16
 /* 0EBC */ swc1   $f18, 0x24($s0)
-/* 0EC0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0EC0 */ lw     $t9, GOT_mathSinF($gp)
 /* 0EC4 */ lh     $a0, 0x2A($s1)
 /* 0EC8 */ jalr   $t9
 /* 0ECC */ nop
 /* 0ED0 */ lw     $gp, 0x28($sp)
 /* 0ED4 */ swc1   $f0, 0x38($sp)
 /* 0ED8 */ lh     $a0, 0x28($s1)
-/* 0EDC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0EDC */ lw     $t9, GOT_mathSinF($gp)
 /* 0EE0 */ jalr   $t9
 /* 0EE4 */ nop
 /* 0EE8 */ lw     $gp, 0x28($sp)

@@ -21,7 +21,7 @@ got_import gDLL_gameplay, 0x18
 got_import objHitsOff, 0x1C
 got_import bitTableSet, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import joyMaskButtons, 0x2C
 got_import objGetPlayer, 0x30
 got_import gDLL_animseq, 0x34
@@ -324,7 +324,7 @@ glabel SC_chieflightfo_free
 /* 03A0 */ sw     $ra, 0x1C($sp)
 /* 03A4 */ sw     $gp, 0x18($sp)
 /* 03A8 */ sw     $a1, 0x2C($sp)
-/* 03AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03AC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03B0 */ lw     $t6, 0xB8($a0)
 /* 03B4 */ sw     $a0, 0x28($sp)
 /* 03B8 */ addiu  $a1, $zero, 0x4

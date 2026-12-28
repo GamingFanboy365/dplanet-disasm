@@ -15,7 +15,7 @@ dll_export SHvines_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
 got_import objHitsOff, 0x1C
@@ -30,7 +30,7 @@ got_import objDrawModel, 0x3C
 got_import D_8008CA24, 0x40
 got_import gDLL_partfx, 0x44
 got_import mathRnd, 0x48
-got_import objRemoveFromGroup, 0x4C
+got_import objFreeObjectType, 0x4C
 got_import menuUnset, 0x50
 dll_gp_relocs
     .word SHvines_setup
@@ -65,7 +65,7 @@ glabel SHvines_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ addiu  $a1, $zero, 0x33
@@ -362,7 +362,7 @@ glabel SHvines_free
 /* 0480 */ sw     $ra, 0x1C($sp)
 /* 0484 */ sw     $gp, 0x18($sp)
 /* 0488 */ sw     $a1, 0x24($sp)
-/* 048C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 048C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0490 */ addiu  $a1, $zero, 0x33
 /* 0494 */ jalr   $t9
 /* 0498 */ nop

@@ -20,7 +20,7 @@ got_import camSetNear, 0x10
 got_import camSetNearDefault, 0x14
 got_import gDLL_amsfx, 0x18
 got_import objGetPlayer, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import D_8008C950, 0x24
 got_import diPrintf, 0x28
 got_import camGetActive, 0x2C
@@ -213,7 +213,7 @@ glabel SpellOverlay_print
 /* 0248 */ bgezl  $v1, .L288
 /* 024C */ addiu  $at, $zero, 0xFF
 /* 0250 */ sh     $zero, 0x4($t0)
-/* 0254 */ lw     $t9, GOT_objDelete($gp)
+/* 0254 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0258 */ sw     $t0, 0x30($sp)
 /* 025C */ sw     $a2, 0x2C($sp)
 /* 0260 */ sh     $t6, 0x36($sp)

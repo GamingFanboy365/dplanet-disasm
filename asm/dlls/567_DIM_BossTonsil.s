@@ -27,8 +27,8 @@ got_import objDrawModel, 0x28
 got_import objGetAttachPoint, 0x2C
 got_import gDLL_partfx, 0x30
 got_import shadowSetPosition, 0x34
-got_import objRemoveFromGroup, 0x38
-got_import objDelete, 0x3C
+got_import objFreeObjectType, 0x38
+got_import objFreeObject, 0x3C
 got_import gDLL_gameplay, 0x40
 got_import envLightFxStart, 0x44
 got_import gDLL_amsfx, 0x48
@@ -486,7 +486,7 @@ glabel DIM_BossTonsil_free
 /* 0618 */ sw     $gp, 0x18($sp)
 /* 061C */ sw     $a1, 0x2C($sp)
 /* 0620 */ or     $a3, $a0, $zero
-/* 0624 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0624 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0628 */ lw     $t6, 0xB8($a3)
 /* 062C */ sw     $a3, 0x28($sp)
 /* 0630 */ or     $a0, $a3, $zero
@@ -498,7 +498,7 @@ glabel DIM_BossTonsil_free
 /* 0648 */ lw     $a0, 0xC8($a3)
 /* 064C */ beqz   $a0, .L670
 /* 0650 */ nop
-/* 0654 */ lw     $t9, GOT_objDelete($gp)
+/* 0654 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0658 */ sw     $a3, 0x28($sp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop

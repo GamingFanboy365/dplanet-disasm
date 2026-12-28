@@ -20,7 +20,7 @@ got_import mmAlloc, 0x10
 got_import texLoad, 0x14
 got_func   waterfxInit, 0x18
 got_import mmFree, 0x1C
-got_import texFree, 0x20
+got_import texFreeTexture, 0x20
 got_func   waterfxAddSplash, 0x24
 got_func   waterfxAddRing, 0x28
 got_func   waterfxAddWake, 0x2C
@@ -34,8 +34,8 @@ got_import camPushTransform, 0x48
 got_import dlTriangles, 0x4C
 got_import texResetState, 0x50
 got_import mathRnd, 0x54
-got_import sinCosF_A, 0x58
-got_import sinCosF_B, 0x5C
+got_import mathSinF, 0x58
+got_import mathCosF, 0x5C
 dll_gp_relocs
     .word waterfx_ctor
     .word waterfx_dtor
@@ -165,7 +165,7 @@ glabel waterfx_dtor
 /* 01A0 */ lw     $a0, %lo(bss_40)($a0)
 /* 01A4 */ beqz   $a0, .L1C4
 /* 01A8 */ nop
-/* 01AC */ lw     $t9, GOT_texFree($gp)
+/* 01AC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x18($sp)
@@ -176,7 +176,7 @@ glabel waterfx_dtor
 /* 01C8 */ lw     $a0, %lo(bss_44)($a0)
 /* 01CC */ beqz   $a0, .L1EC
 /* 01D0 */ nop
-/* 01D4 */ lw     $t9, GOT_texFree($gp)
+/* 01D4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
@@ -187,7 +187,7 @@ glabel waterfx_dtor
 /* 01F0 */ lw     $a0, %lo(bss_48)($a0)
 /* 01F4 */ beqz   $a0, .L214
 /* 01F8 */ nop
-/* 01FC */ lw     $t9, GOT_texFree($gp)
+/* 01FC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x18($sp)
@@ -198,7 +198,7 @@ glabel waterfx_dtor
 /* 0218 */ lw     $a0, %lo(bss_4C)($a0)
 /* 021C */ beql   $a0, $zero, .L240
 /* 0220 */ lw     $ra, 0x1C($sp)
-/* 0224 */ lw     $t9, GOT_texFree($gp)
+/* 0224 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x18($sp)
@@ -1477,7 +1477,7 @@ glabel waterfxAddDrops
 /* 1500 */ sll    $s4, $v0, 16
 /* 1504 */ sra    $t9, $s4, 16
 /* 1508 */ or     $s4, $t9, $zero
-/* 150C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 150C */ lw     $t9, GOT_mathSinF($gp)
 /* 1510 */ addu   $a0, $s5, $v0
 /* 1514 */ sll    $t2, $a0, 16
 /* 1518 */ jalr   $t9
@@ -1485,7 +1485,7 @@ glabel waterfxAddDrops
 /* 1520 */ lw     $gp, 0x64($sp)
 /* 1524 */ addu   $a0, $s5, $s4
 /* 1528 */ sll    $t5, $a0, 16
-/* 152C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 152C */ lw     $t9, GOT_mathCosF($gp)
 /* 1530 */ mov.s  $f20, $f0
 /* 1534 */ sra    $a0, $t5, 16
 /* 1538 */ jalr   $t9
@@ -1748,7 +1748,7 @@ glabel waterfxAddSplash
 /* 1908 */ sw     $a1, 0x74($sp)
 /* 190C */ sw     $a2, 0x7C($sp)
 .L1910:
-/* 1910 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1910 */ lw     $t9, GOT_mathCosF($gp)
 /* 1914 */ sll    $a0, $s4, 16
 /* 1918 */ sra    $t5, $a0, 16
 /* 191C */ jalr   $t9
@@ -1756,7 +1756,7 @@ glabel waterfxAddSplash
 /* 1924 */ lw     $gp, 0x64($sp)
 /* 1928 */ sll    $a0, $s4, 16
 /* 192C */ sra    $t6, $a0, 16
-/* 1930 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1930 */ lw     $t9, GOT_mathSinF($gp)
 /* 1934 */ mov.s  $f20, $f0
 /* 1938 */ or     $a0, $t6, $zero
 /* 193C */ jalr   $t9
