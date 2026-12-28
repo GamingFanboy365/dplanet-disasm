@@ -3,6 +3,7 @@
 #   make         rebuild the ROM and check it against the original
 #   make assets  export models, textures, sound, maps, texts to extracted/ (docs/extracting.md)
 #   make run     play it in an emulator (docs/emulator.md)
+#   make kiosk-rom DISC=image.iso   mix in the newer data of the E3 2002 disc (docs/kiosk_rom.md)
 #   make progress / make docs / make check / make test-boot / make clean
 CROSS  ?= mips-linux-gnu-
 PYTHON ?= python3
@@ -60,10 +61,14 @@ run: build/dino.z64
 test-boot: build/dino.z64
 	$(PYTHON) tools/emulator.py --test
 
+# BUILD=disc takes the code modules of the disc too
+kiosk-rom:
+	$(PYTHON) tools/kiosk_rom.py "$(DISC)" --build $(or $(BUILD),update)
+
 clean:
 	rm -rf build
 
-.PHONY: all setup extract assets split progress docs run test-boot clean
+.PHONY: all setup extract assets split progress docs run test-boot kiosk-rom clean
 .SECONDARY:
 
 check:
