@@ -142,7 +142,7 @@ ROM runs, but the scene itself was not played.
 ### Too many collision faces at one place
 
 * **Where:** core `hitTrackInit` 0x80053318, `hitTrackCollect` 0x80053804, end of a face in `hitTrackCollectBlocks` 0x8005464C and `hitTrackCollectModel` 0x80054D6C; the new code lies in `rdbPutString` 0x800813BC, which nothing needs after the fix "A lost sound does not stop the game"
-* **Bug:** The list of the faces near a character has room for 250. The end of the list is stored (0x800BB260) but never looked at. In a test that jumped into Diamond Bay 274 faces were found: they are written over the list of the walls behind it. Characters then meet walls that are not there, or none, and the console stops because the walls have numbers that are not valid.
+* **Bug:** The list of the faces near a character has room for 250. The end of the list is stored (0x800BB260) but never looked at. Loading a saved game in Diamond Bay with Tricky stops the console: `Tricky_setup` does not call `objcollideReset`, so in his first frame he is moved from the origin of the world to his place, and 274 faces are found on the way. They are written over the list of the walls behind it, whose numbers are then not valid. Most emulators do not notice that. Coming from another map through a warp without Tricky did not stop it.
 * **Now:** Room for 500, and more than that are left out.
 * **Tested:** in an emulator that is as strict as a console (ares)
 
@@ -283,7 +283,7 @@ version also avoids that step now, so that the white is gone or much weaker ther
 ## Real hardware
 
 It has **not been tried on a console**. It was tested in [ares](https://github.com/ares-emulator/ares), set up to be as strict as a console: maps 2 to 54 were each run for
-10 seconds after a jump to them, without a crash. That was before the change to the mist was added, and it is not a complete playthrough. The fixes marked "as strict as a console" were found this way.
+10 seconds after a jump to them, without a crash. Maps 7, 35 and 37 were run again after the change to the mist was added. None of this is a complete playthrough. The fixes marked "as strict as a console" were found this way.
 
 * **Expansion Pak:** needed, as for the original.
 * **Saving:** the game uses Flash RAM of 1 Mbit. The ID of the ROM is still `NDPE`; a flash cartridge that does not know it must be set to *FlashRAM 1 Mbit* by hand.

@@ -28,7 +28,9 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
 * **Memory.** A request for memory could fail while another heap had room. Now every heap is tried. Left to do: requests that
   fail are often not checked. No map tested so far runs out of memory. In Diamond Bay (map 35), one of the fullest, the unchanged game kept
   at least 817 KB of the main heap free, in three runs of 30 to 70 seconds with both heroes. An earlier version of this page said that this map crashes. That was
-  **wrong**: the test had jumped there from the game select screen without freeing its 614 KB of pictures.
+  **wrong**: the test had jumped there from the game select screen without freeing its 614 KB of pictures. Diamond Bay does have a crash, but
+  for another reason: a list of collision faces is too short when a saved game with Tricky is loaded there. It was seen in an emulator that is as strict as a console
+  and is [fixed](fixed_version.md#too-many-collision-faces-at-one-place). Left to do: the cause, a missing call in `Tricky_setup`.
 * **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
 * **From start to end.** The ROM has unfinished places where the story stops. First comes a list of every step
   of the story and where it breaks. Then each gap is closed, with unused content of the ROM where there is some. What has to be newly
