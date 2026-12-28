@@ -56,6 +56,16 @@ make -j8
 
 The last line should say that `build/dino.z64` matches the original ROM.
 
+## Playing it
+
+```bash
+make run
+```
+
+This starts the rebuilt game in the mupen64plus emulator; `make test-boot` checks
+without a screen that it still boots. See [emulator](docs/emulator.md) for what to
+install, and for why the byte-identical ROM needs a small change in a copy first.
+
 ## Layout
 
 | Path | Contents |
@@ -78,6 +88,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [DLL format and loader](docs/dll_format.md)
 * [Objects](docs/objects.md)
 * [File formats](docs/file_formats.md)
+* [Emulator](docs/emulator.md)
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game

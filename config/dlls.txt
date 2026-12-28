@@ -31,7 +31,7 @@
  29 0x001D gameplay  # game state, options, cheats, cinema flags: "gameplay.c"
  30 0x001E tasktext  # names and clues of the current tasks: texts 245 and up
  31 0x001F savegame  # flash saves: "flashLoadGame", "flashSaveGame"
- 32 0x0020 scaledump  # prints float arrays as C source ("static float scal[]={"); a developer tool
+ 32 0x0020 scaledump  # particle effects around enemies; also holds unused strings that would dump float arrays as C source
  33 0x0021 baddiecontrol  # shared enemy behaviour, on top of objfsa
  34 0x0022 partfx_1500  # particle effects 1500-1600
  35 0x0023 partfx_600  # particle effects 600-699

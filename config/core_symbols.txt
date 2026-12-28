@@ -27,7 +27,7 @@ gDllImportTab = 0x800A7D20;
 // ---- start-up, memory, files
 gameInit = 0x80013204; // desc:One-time set-up of every subsystem, then load the permanent engine DLLs.
 loadMenuDlls = 0x80014B1C;
-menuSet = 0x800149F0; // desc:Load the menu DLL with this number and make it current. Skips it if already current.
+menuSet = 0x800149F0; // desc:Loads a menu DLL into one of three spare slots, for objects such as shops. Does not switch menus.
 mmInit = 0x80016900; // desc:Fill free RAM with -1 and set up the heaps. The layout depends on whether the 8 MB Expansion Pak is present.
 mmAlloc = 0x80016AA8; // desc:mmAlloc(size, tag, name)
 mmFree = 0x800172E8;

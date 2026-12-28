@@ -65,7 +65,7 @@ them by 1-based index. Loaded by `dllInit`.
 | Offset | Type | Meaning |
 |---|---|---|
 | 0x04 | f32 | Scale |
-| 0x08 | offset | u32[]: model ids, looked up in `MODELIND.bin` |
+| 0x08 | offset | u32[]: models, numbers in `MODELS.bin` |
 | 0x0C | offset | Textures the code moves, such as eyes: per entry u8 number the code asks for, u8 unknown (probably which texture) |
 | 0x10 | offset | Joints the code turns, such as the head: per entry u8 number the code asks for, then the joint in each model (0xFF = none) |
 | 0x18 | offset | Unknown (57 objects) |
@@ -534,13 +534,15 @@ addresses in. Vertices are addressed through segment 5, matrices through segment
 Checked in all 1,028 models: every part has the size its count asks for, the display
 list draws exactly the number of triangles in the header and never loads a vertex or matrix
 that does not exist, the shapes cover every triangle once, and no vertex appears twice in
-the lighting data. Two models (588 `ScorpionRobot`, 915 `DBSHcol`) have triangles, 11 in all, with
+the lighting data. Two models (588, a *Diddy Kong Racing* door no object uses, and 915, `DIM2Crystal`) have triangles, 11 in all, with
 vertex slots that nothing was loaded into.
 
 ### `MODELIND.bin`
 
-1,418 u16 and 0xFFFF: model id in an object definition → number in `MODELS.bin`. All 1,028
-models are listed. 391 entries are 0. Read by `func_80017D5C`.
+1,418 u16 and 0xFFFF: model id → number in `MODELS.bin`. All 1,028 models are listed. 391
+entries are 0. `func_80017D5C` uses it for ids from 0 up; a negative id is a `MODELS.bin`
+number with the sign changed. Objects are loaded that second way (0x8002171C, 0x80021784),
+so only DLL 325, which asks for a model by id, needs this table.
 
 ### `MODANIM.bin` and `MODANIM.tab`
 

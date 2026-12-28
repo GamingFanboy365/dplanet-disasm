@@ -44,7 +44,16 @@ unused.
 | `CFGuardian` | 16, 43 | 1, 1 | Bonehead |
 | `CRFuelTank`, `CRSpellstone` | 43 | 13, 1 | Fuel for the bike and the prize |
 
-The debug text of the bike's DLL knows the case "RAN OUT OF FUEL".
+The bike's DLL has the debug text "RAN OUT OF FUEL". It is never shown: the function
+that would print it is switched off in this build.
+
+## Storyboards
+
+92 drawings of the fortress's story from March 1999 survive on a later *Star Fox
+Adventures* demo disc. In them the CloudRunner Queen, Kyte's mother, dies, Kyte's
+uncle sides with General Scales and is sorry in the end, and the way to the
+SpellStone leads through the trap rooms. The scenes are listed in
+[Star Fox Adventures leftovers](../../docs/kiosk_leftovers.md#storyboards).
 
 ## Sources
 

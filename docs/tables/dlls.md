@@ -37,7 +37,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 29 | `gameplay` | game state, options, cheats, cinema flags: "gameplay.c" |
 | 30 | `tasktext` | names and clues of the current tasks: texts 245 and up |
 | 31 | `savegame` | flash saves: "flashLoadGame", "flashSaveGame" |
-| 32 | `scaledump` | prints float arrays as C source ("static float scal[]={"); a developer tool |
+| 32 | `scaledump` | particle effects around enemies; also holds unused strings that would dump float arrays as C source |
 | 33 | `baddiecontrol` | shared enemy behaviour, on top of objfsa |
 | 34 | `partfx_1500` | particle effects 1500-1600 |
 | 35 | `partfx_600` | particle effects 600-699 |

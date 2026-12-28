@@ -59,7 +59,7 @@ last file:
 |---|---|
 | 0x3B1ECF4 | The last 0x16F88 bytes of an older `DLLS.bin` |
 | 0x3B35C7C | Its `DLLS.tab`: the same 796 DLLs, but 0x3044B0 bytes of them against 0x2D3410 now |
-| 0x3B3757C | Its `DLLSIMPORTTAB.bin`: 592 entries against 518 now |
+| 0x3B3757C | Its `DLLSIMPORTTAB.bin`: 593 entries against 518 now |
 | 0x3B37EC0 | `ENVFXACT.bin`, the same as today's |
 
 See [unused content](unused_content.md) for what the difference shows.

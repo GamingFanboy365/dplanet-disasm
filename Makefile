@@ -1,7 +1,8 @@
 # Dinosaur Planet disassembly
 #   make setup   split baserom.z64 (assets always; asm/ from config/)
 #   make         rebuild the ROM and check it against the original
-#   make progress / make docs / make clean
+#   make run     play it in an emulator (docs/emulator.md)
+#   make progress / make docs / make check / make test-boot / make clean
 CROSS  ?= mips-linux-gnu-
 PYTHON ?= python3
 export CROSS
@@ -47,10 +48,17 @@ docs:
 	$(PYTHON) tools/gen_docs.py
 	$(PYTHON) tools/md2mediawiki.py
 
+run: build/dino.z64
+	$(PYTHON) tools/emulator.py
+
+# Boots the game without a screen and fails if it crashes or stays blank
+test-boot: build/dino.z64
+	$(PYTHON) tools/emulator.py --test
+
 clean:
 	rm -rf build
 
-.PHONY: all setup extract split progress docs clean
+.PHONY: all setup extract split progress docs run test-boot clean
 .SECONDARY:
 
 check:
