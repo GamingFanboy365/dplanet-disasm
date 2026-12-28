@@ -1,0 +1,65 @@
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 1
+| <code><nowiki>Front End2</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| none
+|-
+| style="text-align:right" | 5
+| <code><nowiki>Rolling Demo</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 22
+| style="text-align:right" | 22
+| style="text-align:right" | 49
+| 17, -16, 0
+|-
+| style="text-align:right" | 26
+| <code><nowiki>Animtest</nowiki></code>
+| 8 x 7
+| style="text-align:right" | 22
+| style="text-align:right" | 21
+| style="text-align:right" | 16
+| 2, -27, 0
+|-
+| style="text-align:right" | 49
+| <code><nowiki>MikesLava</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| none
+|-
+| style="text-align:right" | 54
+| <code><nowiki>Magic Cave - Small</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+| style="text-align:right" | 6
+| -3, -27, 0
+|}
+
+* '''Front End2''' (1) holds one object, a cutscene camera. It has no place in the world.
+* '''Rolling Demo''' (5) is a stage for a scene that plays by itself: two T. rex, a running log, General Scales, two CloudRunners, a HighTop and 4 SharpClaw. A creature named <code><nowiki>Nutter</nowiki></code> is placed only here.
+* '''Animtest''' (26) has one of many things: crates, a basket, magic plants, a SharpClaw, a boulder, a barrel. The name says that it was for testing. It has a place in the world grid, far from the land. The level select sends DARKICE MINES TWO here.
+* '''MikesLava''' (49) has three blocks and no objects but the start point. It is not in the world.
+* '''Magic Cave - Small''' (54) is one block with a magic plant. Its exit leads to warp 95, a point in the [[Northern Wastes]]. It is the only magic cave in the ROM.
+
+The empty map <code><nowiki>CloudRunner - TrapRooms</nowiki></code> is described in [[CloudRunner Fortress]], <code><nowiki>WMinsert</nowiki></code> in [[Warlock Mountain]].
+
+== Sources ==
+
+* The ROM: map data; <code><nowiki>WARPTAB.bin</nowiki></code>; DLL 70. See also [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/unused_content.md Unused content].
+
+[[Category:Places]]
+[[Category:Unused]]

@@ -1,0 +1,85 @@
+Waterfalls and rope bridges with a hidden [[Krazoa Shrines|Krazoa shrine]]. Randorn sends Krystal here to find answers about the history of the planet (text 609).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 6
+| <code><nowiki>Discovery Falls</nowiki></code>
+| 6 x 6
+| style="text-align:right" | 26
+| style="text-align:right" | 26
+| style="text-align:right" | 946
+| -5, 28, 0
+|}
+
+By objects it is the fullest map of the ROM. It borders on [[SwapStone Circle]], [[Moon Mountain Pass]] and [[BlackWater Canyon]].
+
+== In the story ==
+
+* The way in is a tunnel in a drained pool (text 265).
+* A cave above holds the key to the shrine (texts 266 and 581).
+* The highest fall leads to the shrine (text 267), where the Test of Combat gives the first spirit (text 268).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>DFriverflow</nowiki></code>
+| style="text-align:right" | 23
+| Currents
+|-
+| <code><nowiki>DFropenode</nowiki></code>, <code><nowiki>DFpulley</nowiki></code>, <code><nowiki>DFcradle</nowiki></code>
+| style="text-align:right" | 12, 4, 1
+| Ropes, pulleys and a cradle
+|-
+| <code><nowiki>DFpodium</nowiki></code>, <code><nowiki>DFpodiumswitch</nowiki></code>
+| style="text-align:right" | 4, 4
+| Podiums with switches
+|-
+| <code><nowiki>DFbarrelcreator</nowiki></code>, <code><nowiki>DFdebris3</nowiki></code>
+| style="text-align:right" | 3, 10
+| Barrels and things to blow up
+|-
+| <code><nowiki>DFturbine</nowiki></code>, <code><nowiki>DFwhirlpool</nowiki></code>
+| style="text-align:right" | 1, 1
+|
+|-
+| <code><nowiki>DF_Lantern</nowiki></code>
+| style="text-align:right" | 43
+| Lanterns
+|-
+| <code><nowiki>DFmole</nowiki></code>
+| style="text-align:right" | 1
+| A mole
+|-
+| <code><nowiki>FindKyteObject</nowiki></code>
+| style="text-align:right" | 5
+| Spots for Kyte's FIND command
+|-
+| <code><nowiki>foodbagLarge</nowiki></code>
+| style="text-align:right" | 1
+| The large food bag
+|-
+| <code><nowiki>WaterBaddie</nowiki></code>, <code><nowiki>RopeBaddie</nowiki></code>, <code><nowiki>ClubSharpClaw</nowiki></code>
+| style="text-align:right" | 12, 2, 6
+| Enemies
+|}
+
+On a later ''Star Fox Adventures'' disc the map is labelled as not used.
+
+== Sources ==
+
+* The ROM: texts 59, 265 to 268, 555, 569, 581, 609; map data.
+
+[[Category:Places]]

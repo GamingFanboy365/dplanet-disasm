@@ -1,0 +1,99 @@
+Warlock Mountain is the home of the [[Krazoa|Krazoa spirits]] and the refuge of the wizard [[Randorn]]. Its magic keeps him alive (text 609).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 11
+| <code><nowiki>Warlock Mountain</nowiki></code>
+| 12 x 13
+| style="text-align:right" | 83
+| style="text-align:right" | 57
+| style="text-align:right" | 720
+| 19, -1, 0
+|-
+| style="text-align:right" | 45
+| <code><nowiki>WMinsert</nowiki></code>
+| 3 x 3
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| none
+|}
+
+On the world grid it stands alone, east of the main land. The ways in that the texts name are the [[SwapStones and Warpstones|SwapStones]] and, at the start, the [[General Scales Galleon|galleon]]. <code><nowiki>WMinsert</nowiki></code> is a small extra piece without a place in the world.
+
+== In the story ==
+
+* Krystal lands here with the galleon (text 121), finds Randorn and gets the Projectile Spell and a Warp Crystal (texts 247 and 248). Placed above the dock, the crystal takes her to the SwapStone (texts 249 and 250).
+* Both heroes return with each spirit: texts 269 and 270, 297 and 298, 340 and 341, 348 and 349.
+* When all spirits stand in line, the mountain will focus them. Drakor says that this makes a weapon, the heroes hope for peace (texts 519 to 521).
+
+The level select splits the mountain into six acts, WARLOCK ACT ONE to SIX. So it was probably to change during the story.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>WM_Wizard</nowiki></code>
+| style="text-align:right" | 4
+| Randorn
+|-
+| <code><nowiki>WL_seqpoint</nowiki></code>
+| style="text-align:right" | 27
+| Start points of scenes; the DLL still has their dialogue as debug text
+|-
+| <code><nowiki>WL_spiritplace</nowiki></code>
+| style="text-align:right" | 12
+| Places for spirits
+|-
+| <code><nowiki>WM_WarpPoint</nowiki></code>
+| style="text-align:right" | 17
+| Warps inside the mountain
+|-
+| <code><nowiki>WM_Planets</nowiki></code>
+| style="text-align:right" | 15
+| Planets of a model of the sky
+|-
+| <code><nowiki>WL_LaserBeam</nowiki></code>, <code><nowiki>WL_LaserTarget</nowiki></code>
+| style="text-align:right" | 16, 8
+| Beam puzzle
+|-
+| <code><nowiki>WM_WallCrawler</nowiki></code>
+| style="text-align:right" | 29
+| Skeetlas, killed by torch light (text 57)
+|-
+| <code><nowiki>ClubSharpClaw</nowiki></code>, <code><nowiki>GuardClaw</nowiki></code>
+| style="text-align:right" | 9, 3
+| Guards
+|-
+| <code><nowiki>VampireBat</nowiki></code>
+| style="text-align:right" | 9
+|
+|-
+| <code><nowiki>WL_deaddino</nowiki></code>
+| style="text-align:right" | 2
+| Dead dinosaurs. In text 118 a wounded one says that they had been sent to protect the wizard
+|-
+| <code><nowiki>WM_MoonSeedMoun</nowiki></code>
+| style="text-align:right" | 2
+| Mounds for moon seeds
+|}
+
+On a later ''Star Fox Adventures'' disc this map is called Krazoa Palace.
+
+== Sources ==
+
+* The ROM: texts 57, 118, 121, 247 to 250, 269, 270, 297, 298, 340, 341, 348, 349, 519 to 521, 558, 609; map data; DLLs 70 and 611.
+
+[[Category:Places]]

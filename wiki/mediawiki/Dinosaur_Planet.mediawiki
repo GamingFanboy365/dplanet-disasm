@@ -1,0 +1,76 @@
+''Dinosaur Planet'' is an action adventure for the Nintendo 64 by Rare. It was shown at E3 2000 and never released on that console. The project moved to the GameCube and came out in 2002 as ''Star Fox Adventures'' ([https://en.wikipedia.org/wiki/Star_Fox_Adventures source]).
+
+The player guides two heroes, [[Sabre]] and [[Krystal]], who take turns. Each has a young dinosaur as a sidekick: [[Tricky]] and [[Kyte]]. The planet is threatened by [[General Scales]] and his [[SharpClaw]]. The heroes collect [[SpellStones]] for the Force Point Temples and [[Krazoa|Krazoa spirits]] for Warlock Mountain. See [[Story and Quest]].
+
+== The build ==
+
+These articles describe one ROM, the only one the disassembly covers.
+
+{| class="wikitable"
+|-
+! 
+! 
+|-
+| Date in the ROM
+| 1 December 2000, 09:19
+|-
+| Size
+| 64 MB
+|-
+| Internal name
+| <code><nowiki>DINO PLANET</nowiki></code>
+|-
+| SHA-1
+| <code><nowiki>cb9760b49198f7b754593a01c8ed642211caacde</nowiki></code>
+|-
+| Needs
+| N64 Expansion Pak (text 243 is the message shown without it)
+|-
+| Copyright line
+| "Copyright Rare 2000" (text 242)
+|-
+| Languages
+| English; menus also in French, German, Spanish and Italian
+|}
+
+Forest of Illusion bought a disc with the build from a collector in Sweden and released it on 20 February 2021 ([https://www.engadget.com/rare-unreleased-n64-game-dinosaur-planet-leak-144513777.html Engadget], [https://www.nintendolife.com/news/2021/02/rares_cancelled_n64_project_dinosaur_planet_has_been_leaked_online Nintendo Life]).
+
+It is not a finished game. The task list stops after four of the eight Krazoa spirits, seven of the names in the level select lead nowhere, and [[Fox McCloud in the ROM|Fox McCloud]] already takes Sabre's place in some lines while others still say Sabre.
+
+== What is in the ROM ==
+
+{| class="wikitable"
+|-
+! Kind
+! style="text-align:right" | Number
+|-
+| Files
+| style="text-align:right" | 74
+|-
+| Maps
+| style="text-align:right" | 98: 55 places and 43 moving parts (see [[Maps]])
+|-
+| Object definitions
+| style="text-align:right" | 1,269
+|-
+| Code overlays ("DLLs")
+| style="text-align:right" | 796 (see [[Engine and DLLs]])
+|-
+| English texts
+| style="text-align:right" | 610
+|}
+
+== Articles ==
+
+* '''Game''': [[Story and Quest]], [[Items and Magic]], [[Enemies]], [[Bosses]], [[SpellStones]], [[Krazoa]], [[SwapStones and Warpstones]], [[Menus and Cheats]]
+* '''Characters''': [[Sabre]], [[Krystal]], [[Tricky]], [[Kyte]], [[Randorn]], [[General Scales]], [[Fox McCloud in the ROM]]
+* '''Tribes''': [[Tribes]], [[SharpClaw]], [[EarthWalker]], [[CloudRunner]], [[SnowHorn]], [[LightFoot]], [[ThornTail]], [[HighTop]]
+* '''Places''': the list is in [[Maps]]
+* '''Making of''': [[Development History]], [[Star Fox Adventures Connection]], [[Diddy Kong Racing Heritage]], [[Engine and DLLs]], [[Unused Content]]
+
+== Sources ==
+
+* The ROM: the build date is in the main executable, the counts are from its file tables. See [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/rom_layout.md ROM layout].
+* Web pages linked above.
+
+[[Category:Dinosaur Planet]]

@@ -1,0 +1,140 @@
+A mine in the ice, run by the [[SharpClaw]] with enslaved [[SnowHorn]]. The first [[SpellStones|SpellStone]] is at the bottom.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 19
+| <code><nowiki>DarkIce Mines Level 1</nowiki></code>
+| 7 x 11
+| style="text-align:right" | 38
+| style="text-align:right" | 38
+| style="text-align:right" | 643
+| -12, 8, 0
+|-
+| style="text-align:right" | 27
+| <code><nowiki>DarkIce Mines Level 2</nowiki></code>
+| 6 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 780
+| -12, 11, -1
+|-
+| style="text-align:right" | 28
+| <code><nowiki>BOSS Galdon DIM3</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 67
+| -11, 12, -2
+|-
+| style="text-align:right" | 46
+| <code><nowiki>DarkIce Mines - Caves</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| -11, 6, -1
+|-
+| style="text-align:right" | 47
+| <code><nowiki>DarkIce Mines - Lava</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| -10, 4, -1
+|}
+
+The parts lie one below the other: the first level on layer 0, the second on layer -1, the boss on layer -2. Maps 46 and 47 are small and nearly empty. The entrance is in the [[Northern Wastes]].
+
+== In the story ==
+
+* A broken bridge leads in (text 274). A SnowHorn in chains is freed with a key and carries Sabre through the main gate (texts 275 and 276).
+* The Horn of Truth lies across a ravine that only a believer can cross: "step into the void" (texts 198 and 278). <code><nowiki>DIMMagicBridge</nowiki></code> is the likely object.
+* With the horn Sabre calls a SnowHorn and rides through a blizzard, then takes a bike into the mine (texts 279 and 280).
+* On the second level he finds Belina Te in a cell (texts 202 and 281) and reaches the bottom (text 282).
+* Tricky digs the tunnel to the boss (text 283). See [[Bosses]].
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Map
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>DIMSnowHorn1</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 4
+| SnowHorn to ride
+|-
+| <code><nowiki>DIMAlpineRoot</nowiki></code>, <code><nowiki>DIMAlpineRoot2</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 2, 9
+| Their food
+|-
+| <code><nowiki>DIMTent</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 12
+| SharpClaw camp
+|-
+| <code><nowiki>DIMCannon</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 1
+| A cannon on a moving map part (<code><nowiki>dimcannon</nowiki></code>, map 72)
+|-
+| <code><nowiki>DIMBridgeCogMai</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 2
+| Cog machine of the bridges
+|-
+| <code><nowiki>DIMTruthHornPli</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 1
+| Plinth for the horn
+|-
+| <code><nowiki>IMSnowBike</nowiki></code>
+| style="text-align:right" | 19
+| style="text-align:right" | 2
+| Bikes
+|-
+| <code><nowiki>DIM2PrisonMammo</nowiki></code>
+| style="text-align:right" | 27
+| style="text-align:right" | 2
+| Prisoners
+|-
+| <code><nowiki>DIM2Conveyor</nowiki></code>, <code><nowiki>DIM2FlameBurst</nowiki></code>
+| style="text-align:right" | 27
+| style="text-align:right" | 1, 4
+| Machines and traps
+|-
+| <code><nowiki>DIM2PuzzleRock</nowiki></code>, <code><nowiki>DIM2PuzzlePad</nowiki></code>, <code><nowiki>DIM2PuzzleDoor</nowiki></code>
+| style="text-align:right" | 27
+| style="text-align:right" | 1, 1, 2
+| A puzzle
+|-
+| <code><nowiki>DIM_Boss</nowiki></code>
+| style="text-align:right" | 28
+| style="text-align:right" | 1
+| Galadon
+|-
+| <code><nowiki>Spellstone</nowiki></code>
+| style="text-align:right" | 28
+| style="text-align:right" | 1
+| The first SpellStone
+|}
+
+In the level select, DARKICE MINES TWO asks for map 26, the animation test map, and not for map 27. The number was probably never updated.
+
+== Sources ==
+
+* The ROM: texts 3, 175, 186, 198 to 203, 274 to 284, 565; map data; DLL 70.
+
+[[Category:Places]]

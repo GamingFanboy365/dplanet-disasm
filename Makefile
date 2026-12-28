@@ -45,6 +45,7 @@ progress:
 
 docs:
 	$(PYTHON) tools/gen_docs.py
+	$(PYTHON) tools/md2mediawiki.py
 
 clean:
 	rm -rf build
@@ -54,6 +55,8 @@ clean:
 
 check:
 	$(PYTHON) tools/check_repo.py
+	$(PYTHON) tools/md2mediawiki.py --check
+	$(PYTHON) tools/progress.py --check
 
 hooks:
 	printf '#!/bin/sh\nexec python3 tools/check_repo.py\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push

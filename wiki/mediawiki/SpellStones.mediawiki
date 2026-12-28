@@ -1,0 +1,52 @@
+SpellStones were made to stop the energy flow of the Force Point Temples in time of danger. The temples draw magic energy from deep inside the planet and send it around the world (texts 146 and 148). [[General Scales]] wants the stones for himself.
+
+== How many? ==
+
+The texts do not agree. The queen of the EarthWalkers speaks of "the 6 SpellStones" (text 148). Garunda Te says that the Kamerian Dragon chose five dinosaurs from different tribes as guardians and gave each a stone (text 194).
+
+== Guardians ==
+
+A guardian keeps the secret and passes the duty on to the next generation (text 195). A stone is useless until its guardian activates it (texts 96, 197, 312).
+
+== The stones in the task list ==
+
+{| class="wikitable"
+|-
+! style="text-align:right" | No.
+! Found
+! Guardian
+! Placed in
+! Texts
+|-
+| style="text-align:right" | 1
+| Boss of the [[DarkIce Mines]]
+| Garunda Te ([[SnowHorn]])
+| [[Volcano Force Point]]
+| 284, 286, 294
+|-
+| style="text-align:right" | 2
+| Race in [[CloudRunner Fortress]]
+| Bonehead ([[CloudRunner]])
+| [[Desert Force Point]]
+| 311, 312, 317
+|-
+| style="text-align:right" | 3
+| RedEye boss in the [[Walled City]]
+| The king ([[EarthWalker]])
+| [[Volcano Force Point]]
+| 326, 327, 334
+|}
+
+Later stones are only known from dialogue: "The Last SpellStone" (text 510) and "The final SpellStone" (text 548). The volcano map has 2 places for a stone (<code><nowiki>VFP_SpellPlace</nowiki></code>), the desert map 3 (<code><nowiki>DFP_SpellPlace</nowiki></code>).
+
+== Rules ==
+
+* No swap while carrying a SpellStone (texts 36 and 37).
+* The map reveals a magic diamond to the hero who carries a stone (text 81). Placed in a hidden chamber, the diamond opens the way to the volcano temple (text 82).
+
+== Sources ==
+
+* The ROM: the texts named above; object placement.
+
+[[Category:Story]]
+[[Category:Items]]

@@ -1,0 +1,66 @@
+The Krazoa are an old race. They ruled this world and much of the universe before the dinosaurs, until a great battle destroyed them (text 608).
+
+== Spirits ==
+
+Each [[Krazoa Shrines|shrine]] holds a spirit. The spirit that Krystal finds at Discovery Falls calls itself Quan Ata Lachu, "First spirit born, one star of eight" (text 59). It says that it is not a Krazoa: the Krazoa worship the spirits, and their thoughts stay in the shrines and set the tests.
+
+* There are eight spirits. When the first is placed, seven are left (text 600).
+* A hero who carries a spirit must take it to [[Warlock Mountain]] and cannot swap before that (text 38).
+* The task list covers four spirits:
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Spirit
+! Test
+! Place
+! Hero
+! Texts
+|-
+| style="text-align:right" | 1
+| Combat
+| [[Discovery Falls]]
+| Krystal
+| 266 to 270
+|-
+| style="text-align:right" | 2
+| Strength
+| [[Diamond Bay]]
+| Sabre
+| 295 to 298
+|-
+| style="text-align:right" | 3
+| Fear
+| [[Moon Mountain Pass]]
+| Krystal
+| 338 to 341
+|-
+| style="text-align:right" | 4
+| Skill
+| [[Walled City]]
+| Sabre
+| 346 to 349
+|}
+
+The other four tests are Character, Knowledge, Sacrifice and Magic.
+
+== Good or evil? ==
+
+The ROM tells two stories.
+
+* The spirits talk of peace in the universe (texts 59 and 519).
+* Drakor says that the Kamerians did not start the Great War, that the spirits are "pure evil", and that eight together are the deadliest weapon in the universe, aimed through Warlock Mountain (texts 518 and 520). The heroes answer that the Krazoa only fought to stop Drakor (text 521).
+
+Which is true is not settled in the texts.
+
+== In the ROM ==
+
+* <code><nowiki>Krazoa</nowiki></code> (120), <code><nowiki>WMKrazoa1</nowiki></code>, <code><nowiki>WMKrazoa2</nowiki></code>, <code><nowiki>KP_AnimKrazoa</nowiki></code>, <code><nowiki>KP_RedKrazoa</nowiki></code> and <code><nowiki>MMP_Krazoa</nowiki></code> are cutscene actors.
+* <code><nowiki>KrazoaText</nowiki></code> (1244, DLL 283) is for Krazoa writing. It is not placed in a map.
+* Cape Claw has Krazoa tablets and receptacles; see [[Cape Claw]].
+* The map [[Krazoa Palace]] is almost empty.
+
+== Sources ==
+
+* The ROM: texts 36 to 42, 59, 266 to 270, 295 to 298, 338 to 349, 518 to 521, 600, 608; object list.
+
+[[Category:Story]]

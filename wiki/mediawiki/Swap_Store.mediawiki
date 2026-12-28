@@ -1,0 +1,68 @@
+A shop that stands by itself, outside the main land. It is reached through a [[SwapStones and Warpstones|SwapStone]]: the menu there offers WARP, SWAP and SHOP (text 511).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 51
+| <code><nowiki>Swap Store</nowiki></code>
+| 3 x 3
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 112
+| -1, -1, 0
+|}
+
+== The shopkeeper ==
+
+The shopkeeper haggles. The texts refuse a price as too low, accept one, call the player a cheapskate and throw the player out (texts 218 to 222). Without enough scarabs nobody may enter (text 226).
+
+There is also a bet: the shopkeeper throws scarabs into a cave, and the player keeps what can be collected in time (texts 227 and 228).
+
+== Goods ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+|-
+| <code><nowiki>SPMap</nowiki></code>
+| style="text-align:right" | 5
+|-
+| <code><nowiki>SPFoodContainer</nowiki></code>
+| style="text-align:right" | 3
+|-
+| <code><nowiki>SPReplayDisk</nowiki></code>
+| style="text-align:right" | 2
+|-
+| <code><nowiki>SPMagicChest</nowiki></code>
+| style="text-align:right" | 2
+|-
+| <code><nowiki>SPMagic</nowiki></code>
+| style="text-align:right" | 2
+|-
+| <code><nowiki>SPSideFood</nowiki></code>
+| style="text-align:right" | 2
+|-
+| <code><nowiki>SPFruit</nowiki></code>, <code><nowiki>SPMeat</nowiki></code>, <code><nowiki>SPRedMushroom</nowiki></code>, <code><nowiki>SPRedMaggot</nowiki></code>
+| style="text-align:right" | 1, 1, 1, 1
+|-
+| <code><nowiki>SPFishingNet</nowiki></code>, <code><nowiki>SPLantern</nowiki></code>
+| style="text-align:right" | 1, 1
+|}
+
+Lines 63 to 85 of text 3 name the goods: fruit, meat, green and blue magic, fishing net, firefly lantern, translator, food bags and magic chests in several sizes, maps, and replay disks for Warlock Mountain and Ice Mountain. The translator has an object, <code><nowiki>SPTranslator</nowiki></code>, but it is not placed in the shop.
+
+On a later ''Star Fox Adventures'' disc the map is simply called Shop.
+
+== Sources ==
+
+* The ROM: texts 3, 217 to 229, 511 and 550; map data; DLLs 767 to 772.
+
+[[Category:Places]]

@@ -1,0 +1,46 @@
+The LightFoot live at [[SwapStone Circle]]. They hold [[Krystal]] for a thief when she first meets them.
+
+== In the story ==
+
+* Krystal frees a LightFoot at [[Cape Claw]] and gets a page with the Forcefield Spell from it (text 260). Its object is <code><nowiki>CClightfoot</nowiki></code>.
+* While she looks at a baby that seems lost, she is struck down. The chief says that she took their spell page (texts 184 and 185).
+* She must pass trials. The object names show a totem pole puzzle and two contests, "bond" and "strength"; tasks 263 and 264 ask for good timing with Kyte's FLAME command and for three beacons to be lit.
+* Whoever beats their strongest warrior becomes a member of the tribe (text 230).
+* Later the chief gives Krystal the key to [[Moon Mountain Pass]] (text 300).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! What
+! Placed in
+|-
+| <code><nowiki>SC_chieflightfo</nowiki></code>
+| The chief
+| SwapStone Circle (3)
+|-
+| <code><nowiki>SC_babylightfoo</nowiki></code>
+| The baby
+| SwapStone Circle (1)
+|-
+| <code><nowiki>SC_lightfoot</nowiki></code>
+| Members of the tribe
+| CloudRunner Fortress (1), SwapStone Circle (2)
+|-
+| <code><nowiki>SC_musclelightf</nowiki></code>
+| Actor for cutscenes, by its name the strong one
+| not placed in a map
+|-
+| <code><nowiki>CClightfoot</nowiki></code>
+| The prisoner of Cape Claw
+| Cape Claw (1)
+|}
+
+The <code><nowiki>SC_lightfoot</nowiki></code> in CloudRunner Fortress stands outside the grid of that map and looks like a leftover.
+
+== Sources ==
+
+* The ROM: texts 184, 185, 230, 260, 263, 264, 300; object placement.
+
+[[Category:Tribes]]

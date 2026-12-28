@@ -1,0 +1,47 @@
+Krystal is one of the two heroes. She fights with a staff. The game begins with her.
+
+== In the story ==
+
+* She is looking for Princess [[Kyte]] when she meets [[General Scales]] on his [[General Scales Galleon|galleon]]. He calls her "animal girl" (text 107).
+* [[Randorn]] sent her. He found her after he had lost a son (text 58) and taught her (text 116). Wikipedia calls him her [https://en.wikipedia.org/wiki/Star_Fox_Adventures adoptive father]. The ROM does not use that word.
+* She and [[Sabre]] came to this planet after Randorn (text 71). Text 172 calls Sabre her friend.
+* Before the race in [[CloudRunner Fortress]] she tells Scales that she has been given powers. He thought she had died in a fall from the galleon (text 49).
+* Her half of the quest covers [[Warlock Mountain]], [[Cape Claw]], [[SwapStone Circle]], [[Discovery Falls]], [[Moon Mountain Pass]], [[CloudRunner Fortress]], [[Golden Plains]] and the [[Desert Force Point]]. See [[Story and Quest]].
+
+== In the ROM ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Number
+! Notes
+|-
+| <code><nowiki>Krystal</nowiki></code>
+| style="text-align:right" | 2
+| The player. DLL 210; four models
+|-
+| <code><nowiki>AnimKrystal</nowiki></code>
+| style="text-align:right" | 1065
+| Actor for cutscenes
+|-
+| <code><nowiki>staff</nowiki></code>
+| style="text-align:right" | 8
+| DLL 251, shared with the sword
+|-
+| <code><nowiki>DBSH_Krystal</nowiki></code>
+| style="text-align:right" | 884
+| Actor in the Test of Strength, not placed in a map
+|}
+
+DLL 210 runs both heroes. An error message in it names the source file <code><nowiki>krystal.c</nowiki></code>.
+
+== Later ==
+
+Of the two, only Krystal stayed. In ''Star Fox Adventures'' she has a new design ([https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]).
+
+== Sources ==
+
+* The ROM: texts 49, 58, 71, 107, 116, 172, 245; object list; DLL 210.
+* Web pages linked above.
+
+[[Category:Characters]]

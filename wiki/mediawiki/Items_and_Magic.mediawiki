@@ -1,0 +1,198 @@
+Text 3 of the ROM holds the names for the item menus, 108 lines in all. The number in the tables is the line, counted from 0.
+
+== Spells ==
+
+Spells use magic gems. They are cast from the menu on the left C button; a quick way is to hold Z (text 589).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Line
+! Name
+! Text 3 says
+! Notes
+|-
+| style="text-align:right" | 13
+| Projectile Spell
+| Shoot stuff
+| The first spell (texts 247 and 589)
+|-
+| style="text-align:right" | 14
+| Illusion Spell
+| Makes SharpClaw think you are one too
+| Used in [[CloudRunner Fortress]] (text 305)
+|-
+| style="text-align:right" | 20
+| Shield
+| Protect yourself
+|
+|-
+| style="text-align:right" | 21
+| Fire Spell
+|
+|
+|-
+| style="text-align:right" | 29
+| Forcefield Spell
+| Cape Claw
+| From the freed LightFoot (text 260)
+|-
+| style="text-align:right" | 59
+| Portal Spell
+| Opens spatial walkways
+| [[Golden Plains]]; text 314 calls it the Portable Hole Spell
+|-
+| style="text-align:right" | 60
+| Ice Blast Spell
+| Fires a column of ice
+|
+|-
+| style="text-align:right" | 62
+| Mindread Spell
+| Reads only small minds
+| Texts 205 to 209 are thoughts to be read
+|}
+
+<code><nowiki>PortalSpellDoor</nowiki></code> marks where the Portal Spell works: Dragon Rock, top (1), Golden Plains (2), Walled City (2), Cape Claw (1). There is also an object <code><nowiki>EarthQuakSpell</nowiki></code>, a pickup for a spell that has no name in the texts.
+
+Randorn's spell book lost its pages to the storm; a page and enough magic are needed for each spell (texts 606 and 608).
+
+== Energy and magic ==
+
+{| class="wikitable"
+|-
+! Item
+! Use
+! style="text-align:right" | Text
+|-
+| Magic gem
+| Refills magic; comes in several sizes
+| style="text-align:right" | 584
+|-
+| Magic plant
+| Chop it down for magic; 120 are placed in the maps
+| style="text-align:right" | 597
+|-
+| Magic holder
+| Room for more magic. Only found by sidekicks, underground
+| style="text-align:right" | 593
+|-
+| Energy egg
+| Energy, from crates and baskets
+| style="text-align:right" | 585
+|-
+| Dino fruit
+| Energy, from trees
+| style="text-align:right" | 586
+|-
+| Energy holder
+| Room for more energy; the first raises it to four units
+| style="text-align:right" | 590
+|-
+| Duster
+| Brings the hero back to life once
+| style="text-align:right" | 592
+|}
+
+== Scarabs ==
+
+Scarabs are the money (texts 568, 587 and 588). They run away unless the hero has a bag; the first bag holds 20. ThornTails, the [[Swap Store]] and a bribable guard take them.
+
+== Food ==
+
+{| class="wikitable"
+|-
+! For
+! Food (text 3)
+|-
+| Not said
+| Green, red and brown apple; green, red, brown and blue bean; fish, smoked fish; Dino Egg; moldy meat
+|-
+| [[Tricky]], [[EarthWalker]]
+| Blue mushroom, old mushroom; white mushroom as medicine; red mushroom as "Flame Fuel"
+|-
+| [[Kyte]], [[CloudRunner]]
+| Blue, red and old grub
+|-
+| [[SnowHorn]]
+| Alpine root
+|}
+
+Food goes into bags: a food bag for the hero, a grub bag and a mushroom bag for the sidekicks, each in three sizes. A SharpClaw explains the food bag, which holds ten pieces and keeps them fresh (texts 181 and 182). The player can choose to eat at once or later.
+
+== Keys and quest items ==
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Line
+! Name
+! Place named in text 3
+|-
+| style="text-align:right" | 7, 8, 9
+| Prison Key, Power Room Key, Power Crystal
+| CloudRunner Fortress
+|-
+| style="text-align:right" | 10, 19
+| Gate Key, Mine Key
+| Northern Wastes
+|-
+| style="text-align:right" | 16
+| Warp Activator (text 591: Warp Crystal)
+|
+|-
+| style="text-align:right" | 17
+| Snowbike Key
+| Ice Mountain
+|-
+| style="text-align:right" | 25
+| Cell Key
+| DarkIce Mines 2
+|-
+| style="text-align:right" | 26
+| Horn of Truth
+|
+|-
+| style="text-align:right" | 27, 28
+| Sun Stone, Moon Stone
+| Walled City
+|-
+| style="text-align:right" | 30
+| Cell Door Key
+| Cape Claw
+|-
+| style="text-align:right" | 61
+| Firefly Lantern
+|
+|-
+| style="text-align:right" | 91
+| Krazoa Tablet
+| Cape Claw
+|-
+| style="text-align:right" | 92, 93
+| Silver and Gold T. rex Tooth
+| Walled City
+|-
+| style="text-align:right" | 94
+| PointBack Egg
+|
+|-
+| style="text-align:right" | 95
+| Bay Diamond
+| Diamond Bay
+|-
+| style="text-align:right" | 96, 97
+| SpellStone, plain and activated
+| DarkIce Mines
+|-
+| style="text-align:right" | 98
+| Moon Seeds
+|
+|}
+
+Text 568 adds a Fire Crystal and a Shiney Nugget for Cape Claw. Lines 69 to 85 are goods of the [[Swap Store]]: net, lantern, translator, bags, maps and replay disks.
+
+== Sources ==
+
+* The ROM: the texts named above; object placement.
+
+[[Category:Items]]
+[[Category:Gameplay]]

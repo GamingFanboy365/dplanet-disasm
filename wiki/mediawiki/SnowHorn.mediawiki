@@ -1,0 +1,39 @@
+The SnowHorn live in the cold north. Their objects are called "mammoth" in the [[Northern Wastes]] and "SnowHorn" in the [[DarkIce Mines]].
+
+== Members ==
+
+* '''Garunda Te''', a guardian of the [[SpellStones]] (text 193). He hid his stone. Scales threatened the whole tribe for it (text 195). Sabre frees him with frost weeds (texts 191 and 273). He activates the first SpellStone (text 286). Probably the object <code><nowiki>NWmammothguardi</nowiki></code>.
+* '''Belina Te''', his daughter. To save the tribe she told Scales that she knew where the stone was. Scales enslaved the tribe, and her father felt dishonoured (text 196). Sabre finds her in the mine (texts 202 and 281). Father and daughter make peace in text 526. Object <code><nowiki>NWguardiandaugh</nowiki></code>.
+* '''Others''' want food in return for help: one gives a map of the Snowhorn Wastes for alpine roots (texts 111 to 114), and one in the mine carries Sabre through the main gate (texts 175 and 276).
+
+== Notes ==
+
+* Their food is the alpine root (text 3).
+* The Horn of Truth is their "most sacred treasure" (text 198). It summons help (text 200), a SnowHorn according to text 3.
+* Two SnowHorn stand near the way into SwapStone Hollow (text 254).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Placed in
+|-
+| <code><nowiki>NWmammothguardi</nowiki></code>, <code><nowiki>NWmammothhelp</nowiki></code>, <code><nowiki>NWmammothwalk</nowiki></code>, <code><nowiki>NWmammothsquirt</nowiki></code>
+| Northern Wastes (6)
+|-
+| <code><nowiki>NWguardiandaugh</nowiki></code>
+| Northern Wastes (1)
+|-
+| <code><nowiki>DIMSnowHorn1</nowiki></code>
+| DarkIce Mines 1 (4)
+|-
+| <code><nowiki>DIM2PrisonMammo</nowiki></code>
+| DarkIce Mines 2 (2)
+|}
+
+== Sources ==
+
+* The ROM: texts 3, 111 to 114, 175, 191 to 202, 254, 272 to 286, 526; object placement.
+
+[[Category:Tribes]]

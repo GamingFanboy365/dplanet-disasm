@@ -1,0 +1,85 @@
+A coast held by the [[SharpClaw]], with ruins of the [[Krazoa]]. By number of cells in use it is the biggest map of the game.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 29
+| <code><nowiki>CapeClaw</nowiki></code>
+| 10 x 10
+| style="text-align:right" | 96
+| style="text-align:right" | 62
+| style="text-align:right" | 873
+| 2, 26, 0
+|}
+
+It borders on [[SwapStone Circle]] and [[BlackWater Canyon]], and on the world grid also on [[Krazoa Palace]].
+
+== In the story ==
+
+* A GuardClaw lets nobody in unless he gets something shiny (texts 72 to 75 and 259).
+* Krystal frees a caged [[LightFoot]] and gets the Forcefield Spell (text 260). The clue is to aim above the cage.
+* She rescues Princess [[Kyte]], whose FLAME command opens the way out of the courtyard (texts 261 and 262).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>CCguardgiving</nowiki></code>
+| style="text-align:right" | 1
+| The guard to bribe
+|-
+| <code><nowiki>CClightfoot</nowiki></code>, <code><nowiki>CCcage</nowiki></code>, <code><nowiki>CCspellpage</nowiki></code>
+| style="text-align:right" | 1, 1, 1
+| The prisoner, the cage and the spell page
+|-
+| <code><nowiki>CChightop</nowiki></code>
+| style="text-align:right" | 1
+| A [[HighTop]]
+|-
+| <code><nowiki>CCkrazoaTablet</nowiki></code>, <code><nowiki>CCkrazoaRecepta</nowiki></code>
+| style="text-align:right" | 3, 3
+| Krazoa tablets and their receptacles
+|-
+| <code><nowiki>CCfirecrystal</nowiki></code>, <code><nowiki>CCbeacon</nowiki></code>
+| style="text-align:right" | 6, 3
+| Fire crystals and beacons
+|-
+| <code><nowiki>CCgasvent</nowiki></code>
+| style="text-align:right" | 4
+| Gas vents
+|-
+| <code><nowiki>CCgrubBlue</nowiki></code>, <code><nowiki>CCgrubRed</nowiki></code>
+| style="text-align:right" | 2, 3
+| Food for Kyte
+|-
+| <code><nowiki>CCsandwormBoss</nowiki></code>
+| style="text-align:right" | 1
+| A sand worm; see [[Bosses]]
+|-
+| <code><nowiki>ClubSharpClaw</nowiki></code>, <code><nowiki>GuardClaw</nowiki></code>
+| style="text-align:right" | 11, 2
+|
+|-
+| <code><nowiki>VampireBat</nowiki></code>, <code><nowiki>SandEels</nowiki></code>, <code><nowiki>ScorpionRobot</nowiki></code>
+| style="text-align:right" | 5, 5, 2
+| Other enemies
+|}
+
+The task list visits Cape Claw only once, but the map also has a <code><nowiki>PortalSpellDoor</nowiki></code>, which needs a later spell. The Krazoa tablets are named in the item list (text 3), not in a task.
+
+== Sources ==
+
+* The ROM: texts 3, 72 to 75, 259 to 262, 564, 568; map data.
+
+[[Category:Places]]

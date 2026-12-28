@@ -1,0 +1,87 @@
+An old city of temples, now the home of the RedEyes. The [[SharpClaw]] hold the King [[EarthWalker]] here.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 13
+| <code><nowiki>Walled City</nowiki></code>
+| 9 x 13
+| style="text-align:right" | 52
+| style="text-align:right" | 52
+| style="text-align:right" | 614
+| -14, -4, 0
+|-
+| style="text-align:right" | 48
+| <code><nowiki>BOSS TRex</nowiki></code>
+| 4 x 5
+| style="text-align:right" | 16
+| style="text-align:right" | 16
+| style="text-align:right" | 175
+| -22, -13, 0
+|}
+
+It borders on [[SwapStone Hollow]] and [[Diamond Bay]]. Map 48 is the arena of the RedEye leader; warps join the two maps.
+
+== In the story ==
+
+* Tricky's mother opens the way (texts 319 and 538).
+* Tricky's FLAME makes a RedEye angry and starts a chase (text 321). Ten teeth open the city (text 322).
+* The king is found outside the temple (text 323). He says that the RedEye leader has the [[SpellStones|SpellStone]] (text 517).
+* Sun and moon beacons are lit (text 324), teeth open the boss door (text 325). See [[Bosses]].
+* On the second visit Sabre collects the sun stone and the moon stone. The moon stone only shows at night (texts 344 and 345). Both open the shrine of the Test of Skill (texts 346 and 347).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>WCKingEarthWalk</nowiki></code>
+| style="text-align:right" | 1
+| The king
+|-
+| <code><nowiki>WCTrex</nowiki></code>
+| style="text-align:right" | 2
+| RedEyes
+|-
+| <code><nowiki>WCTrexTooth</nowiki></code>, <code><nowiki>WCTrexStatue</nowiki></code>
+| style="text-align:right" | 2, 2
+| Silver and gold teeth and two statues
+|-
+| <code><nowiki>WCSunStone</nowiki></code>, <code><nowiki>WCMoonStone</nowiki></code>, <code><nowiki>WCBeacon</nowiki></code>
+| style="text-align:right" | 2, 2, 2
+| Stones and beacons
+|-
+| <code><nowiki>WCPushBlock</nowiki></code>, <code><nowiki>WCTile</nowiki></code>
+| style="text-align:right" | 8, 8
+| Sun and moon block puzzles, checked by DLL 779
+|-
+| <code><nowiki>WCFloorTile</nowiki></code>, <code><nowiki>WCSunTempleLase</nowiki></code>
+| style="text-align:right" | 24, 10
+| Floor tiles and laser beams
+|-
+| <code><nowiki>WCTempleBridge</nowiki></code>, <code><nowiki>WCTempleDial</nowiki></code>
+| style="text-align:right" | 2, 2
+|
+|-
+| <code><nowiki>VampireBat</nowiki></code>, <code><nowiki>SHkillermushroo</nowiki></code>
+| style="text-align:right" | 8, 4
+| Enemies
+|}
+
+Many of the same temple objects stand in the unused map [[EarthWalker Temple]]. The transporter to the Test of Skill is in that map too, not in the Walled City. So the temple was probably moved here from there.
+
+== Sources ==
+
+* The ROM: texts 3, 319 to 327, 343 to 347, 517, 538; map data; DLL 779.
+
+[[Category:Places]]

@@ -1,0 +1,58 @@
+This is a short overview. Details and proofs are in [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/unused_content.md docs/unused_content.md].
+
+Two warnings:
+
+* An object that is placed in no map is not always unused. Code and cutscenes create many objects.
+* This is an unfinished game. "Not used" can also mean "not used yet".
+
+{| class="wikitable"
+|-
+! What
+! Where to read more
+|-
+| Maps outside the world: 1, 17, 20, 22, 36, 45, 49
+| [[Maps]]
+|-
+| Trap rooms of CloudRunner Fortress: scenery without objects
+| [[CloudRunner Fortress]]
+|-
+| The EarthWalker Temple with objects whose definitions are gone
+| [[EarthWalker Temple]]
+|-
+| A Krazoa Palace without characters
+| [[Krazoa Palace]]
+|-
+| Test maps
+| [[Small and Test Maps]]
+|-
+| 130 blocks of scenery that no map uses
+| [[Maps]]
+|-
+| Placeholder tasks 55 and 107 to 255 (texts 299 and 351 to 499)
+| [[Story and Quest]]
+|-
+| Developer texts: 4, 14, 15, 93
+| [[Menus and Cheats]]
+|-
+| Five blank cheats
+| [[Menus and Cheats]]
+|-
+| Level select with entries for bosses that have no map
+| [[Menus and Cheats]]
+|-
+| 12 object DLLs that no object names
+| [[Engine and DLLs]]
+|-
+| Texts 505 to 508: "BridgeCode" downloaded and uploaded
+| below
+|}
+
+== Game Boy link ==
+
+Texts 505 to 508 report that "BridgeCode1" or "BridgeCode2" was downloaded or uploaded. A list of names on a later ''Star Fox Adventures'' disc has an entry for Game Boy texts, so they probably belong to a link with a Game Boy. No other text mentions it.
+
+== Sources ==
+
+* The ROM; see the linked pages.
+
+[[Category:Unused]]

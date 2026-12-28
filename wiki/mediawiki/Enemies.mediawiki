@@ -1,0 +1,166 @@
+The table lists the enemy objects and how often each is placed in a map. Code can create more, so "not placed in a map" does not mean unused. The [[SharpClaw]] and the [[Bosses]] have their own articles.
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | DLL
+! Placed in
+|-
+| <code><nowiki>BalloonBaddie</nowiki></code>
+| style="text-align:right" | 245
+| Warlock Mountain (1)
+|-
+| <code><nowiki>BassaltWeavel</nowiki></code>
+| style="text-align:right" | 229
+| not placed in a map
+|-
+| <code><nowiki>BigScorpionRobo</nowiki></code>
+| style="text-align:right" | 233
+| Volcano Force Point (5)
+|-
+| <code><nowiki>Caictua</nowiki></code>
+| style="text-align:right" | 228
+| Golden Plains (6)
+|-
+| <code><nowiki>Chuka</nowiki></code>
+| style="text-align:right" | 220
+| Northern Wastes (7), DarkIce Mines 1 (1)
+|-
+| <code><nowiki>DBKillBot</nowiki></code>
+| style="text-align:right" | 682
+| Diamond Bay (1)
+|-
+| <code><nowiki>DBstealerworm</nowiki></code>
+| style="text-align:right" | 688
+| Diamond Bay (2)
+|-
+| <code><nowiki>DR_BigSkeetla</nowiki></code>, <code><nowiki>DR_SmallSkeetla</nowiki></code>
+| style="text-align:right" | 615
+| Dragon Rock, bottom (4)
+|-
+| <code><nowiki>EWTrobotpatrolB</nowiki></code>
+| style="text-align:right" | 439
+| CloudRunner Fortress (1), EarthWalker Temple (8)
+|-
+| <code><nowiki>GP_ChimneySwipe</nowiki></code>
+| style="text-align:right" | 242
+| Golden Plains (1)
+|-
+| <code><nowiki>Lunaimar</nowiki></code>
+| style="text-align:right" | 243
+| Moon Mountain Pass (13)
+|-
+| <code><nowiki>PinPonBaddie</nowiki></code>
+| style="text-align:right" | 247
+| not placed in a map
+|-
+| <code><nowiki>PirahnaBaddie</nowiki></code>
+| style="text-align:right" | 248
+| not placed in a map
+|-
+| <code><nowiki>RobotAnimPatrol</nowiki></code>, <code><nowiki>RobotAnimPatro2</nowiki></code>
+| style="text-align:right" | 381
+| CloudRunner Fortress (9)
+|-
+| <code><nowiki>RopeBaddie</nowiki></code>
+| style="text-align:right" | 224
+| Discovery Falls (2)
+|-
+| <code><nowiki>SabreBaddie</nowiki></code>
+| style="text-align:right" | 225
+| not placed in a map
+|-
+| <code><nowiki>SandEels</nowiki></code>, <code><nowiki>SandSnakes</nowiki></code>
+| style="text-align:right" | 216
+| Cape Claw (5), Diamond Bay (1)
+|-
+| <code><nowiki>SandGrabber</nowiki></code>
+| style="text-align:right" | 230
+| Diamond Bay (5)
+|-
+| <code><nowiki>ScorpionRobot</nowiki></code>
+| style="text-align:right" | 234
+| Volcano Force Point (2), Cape Claw (2), Desert Force Point, upper part (2)
+|-
+| <code><nowiki>SHkillermushroo</nowiki></code>
+| style="text-align:right" | 503
+| Krazoa Palace (1), SwapStone Hollow 2 (13), Walled City (4), DarkIce Mines 1 (4), DarkIce Mines 2 (7), Diamond Bay (3), BlackWater Canyon (2)
+|-
+| <code><nowiki>Skeetla</nowiki></code>
+| style="text-align:right" | 240
+| not placed in a map
+|-
+| <code><nowiki>SkeetlaWall</nowiki></code>
+| style="text-align:right" | 241
+| Warlock Mountain (1)
+|-
+| <code><nowiki>SnowWormSmall</nowiki></code>
+| style="text-align:right" | 222
+| Northern Wastes (4), DarkIce Mines 1 (6), Ice Mountain 1 (4), DarkIce Mines 2 (6)
+|-
+| <code><nowiki>SnowWormMed</nowiki></code>, <code><nowiki>SnowWormLarge</nowiki></code>
+| style="text-align:right" | 216
+| Northern Wastes (1), DarkIce Mines 1 (3), DarkIce Mines 2 (7)
+|-
+| <code><nowiki>SwarmBaddie</nowiki></code>
+| style="text-align:right" | 246
+| not placed in a map
+|-
+| <code><nowiki>Swoop</nowiki></code>
+| style="text-align:right" | 235
+| not placed in a map
+|-
+| <code><nowiki>Tentacle</nowiki></code>
+| style="text-align:right" | 231
+| Diamond Bay (1)
+|-
+| <code><nowiki>TurtleBaddie</nowiki></code>
+| style="text-align:right" | 250
+| not placed in a map
+|-
+| <code><nowiki>VampireBat</nowiki></code>
+| style="text-align:right" | 232
+| Discovery Falls (1), Warlock Mountain (9), Walled City (8), SwapStone Circle (3), DarkIce Mines 1 (1), DarkIce Mines 2 (2), Cape Claw (5), BlackWater Canyon (4)
+|-
+| <code><nowiki>WallCrawler</nowiki></code>
+| style="text-align:right" | 219
+| not placed in a map
+|-
+| <code><nowiki>WaterBaddie</nowiki></code>
+| style="text-align:right" | 218
+| Discovery Falls (12), SwapStone Circle (2), Diamond Bay (2)
+|-
+| <code><nowiki>WG_PollenCannon</nowiki></code>, <code><nowiki>WG_PollenPod</nowiki></code>
+| style="text-align:right" | 237, 236
+| Walled City (3), Diamond Bay (3), Willow Grove (2)
+|-
+| <code><nowiki>WG_Tentacle</nowiki></code>, <code><nowiki>WG_Triffid</nowiki></code>
+| style="text-align:right" | 239, 238
+| Diamond Bay (3)
+|-
+| <code><nowiki>WispBaddie</nowiki></code>
+| style="text-align:right" | 249
+| not placed in a map
+|-
+| <code><nowiki>WL_Worm</nowiki></code>
+| style="text-align:right" | 605
+| Warlock Mountain (1)
+|-
+| <code><nowiki>WM_WallCrawler</nowiki></code>
+| style="text-align:right" | 615
+| Warlock Mountain (29)
+|}
+
+== Notes ==
+
+* '''Skeetlas''' are killed by light. Text 57 advises to stay near a lit torch. <code><nowiki>WM_WallCrawler</nowiki></code>, <code><nowiki>DR_BigSkeetla</nowiki></code> and <code><nowiki>DR_SmallSkeetla</nowiki></code> share one DLL.
+* '''RedEyes''' in the [[Walled City]] are the object <code><nowiki>WCTrex</nowiki></code>; 2 are placed there. They are of use only when they are angry (text 321).
+* '''Worms''': the DLL of <code><nowiki>DBstealerworm</nowiki></code> calls itself a snow worm in an error message and names its moves: pop out of the ground, burst into the ground, bite, stand and spit.
+* Enemies run on two shared libraries: DLL 18, a state machine, and DLL 33, common enemy behaviour.
+* Defeated enemies can leave magic gems (text 584).
+
+== Sources ==
+
+* The ROM: texts 57, 321, 584; object list and placement; DLLs 18, 33, 611, 615 and 688.
+
+[[Category:Enemies]]

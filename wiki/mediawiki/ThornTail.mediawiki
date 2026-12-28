@@ -1,0 +1,14 @@
+"Inhabitants Of SwapHollow", says the item list (text 3). The ThornTails live in [[SwapStone Hollow]]; 3 are placed there (object <code><nowiki>SHthorntail</nowiki></code>, DLL 508).
+
+== In the story ==
+
+* One of them sells [[Sabre]] a log, twice. He rides it down the river to [[Diamond Bay]] (texts 287, 288 and 328).
+* Several short lines fit their life in the Hollow: the SharpClaw drained the river (text 138), thorns block the burrows (text 140), somebody digs in them (text 160), pushing logs makes hungry (text 158). The texts do not name the speakers.
+
+The cutscene actors <code><nowiki>SHthorntailanim</nowiki></code> and two of Warlock Mountain (<code><nowiki>WMthorntailanim</nowiki></code>) belong to the same tribe by name.
+
+== Sources ==
+
+* The ROM: texts 3, 138, 140, 158, 160, 287, 288, 328; object placement.
+
+[[Category:Tribes]]

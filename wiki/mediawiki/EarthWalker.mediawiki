@@ -1,0 +1,36 @@
+The EarthWalkers are the tribe of [[Tricky]], its prince. The SharpClaw drove them away and took the sacred stones from their room (text 538).
+
+== Members ==
+
+* '''The king''' is called Albada in text 524. He found the sacred place that started the story (text 609) and called for help through a chamber under one of the temples (texts 71 and 517). Scales holds him in the [[Walled City]]. He is a guardian of the [[SpellStones]] and activates the third stone (text 327).
+* '''The queen''' is ill when Sabre and Tricky find her in [[SwapStone Hollow]], and gets well with ten white mushrooms (texts 94, 95 and 256). She explains the [[Volcano Force Point|Force Point Temples]] (texts 146 and 148) and later opens the way to the Walled City (texts 320 and 538).
+* '''[[Tricky]]''', their son.
+* '''Soldiers''': text 3 has the entry "Soldier of Earthwalker tribe". In text 118 somebody badly hurt says that "our king" had sent them to protect the wizard [[Randorn]]. A prisoner whom Sabre frees from chains lets him climb on his back to stop "the dragon" (texts 231 and 233). That is probably the <code><nowiki>DR_EarthWarrior</nowiki></code> of [[Dragon Rock]].
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Placed in
+|-
+| <code><nowiki>SHqueenearthwal</nowiki></code>
+| SwapStone Hollow (1)
+|-
+| <code><nowiki>WCQueenEarthWal</nowiki></code>
+| not placed in a map
+|-
+| <code><nowiki>WCKingEarthWalk</nowiki></code>
+| Walled City (1)
+|-
+| <code><nowiki>DR_EarthWarrior</nowiki></code>
+| Dragon Rock, top (3), Dragon Rock, bottom (1)
+|}
+
+Their food is the blue mushroom, their medicine the white one (text 3). The map [[EarthWalker Temple]] is not joined to the world.
+
+== Sources ==
+
+* The ROM: texts 3, 71, 94, 95, 118, 146, 148, 233, 256, 320, 327, 517, 524, 538, 609; object placement.
+
+[[Category:Tribes]]

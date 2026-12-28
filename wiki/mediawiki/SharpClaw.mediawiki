@@ -1,0 +1,73 @@
+The SharpClaw are the tribe and army of [[General Scales]] and the most common enemies in the game. Their speech is broken: "Me like Shiney things" (text 73).
+
+== Kinds ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | DLL
+! Placed in
+|-
+| <code><nowiki>ClubSharpClaw</nowiki></code>
+| style="text-align:right" | 215
+| Volcano Force Point (2), Rolling Demo (4), Discovery Falls (6), SwapStone Hollow 2 (1), Golden Plains (2), Northern Wastes (1), Warlock Mountain (9), CloudRunner Fortress (3), Walled City (2), Moon Mountain Pass (3), Krazoa Shrine (1), Desert Force Point, lower part (1), Animtest (1), Cape Claw (11), Test of Combat (1), Test of Fear (1), Diamond Bay (1), Test of Sacrifice (1), Test of Character (1), CloudRunner race (1), galleon deck (1)
+|-
+| <code><nowiki>SnowClaw</nowiki></code>
+| style="text-align:right" | 215
+| Northern Wastes (3), DarkIce Mines 1 (1), DarkIce Mines 2 (2)
+|-
+| <code><nowiki>GuardClaw</nowiki></code>
+| style="text-align:right" | 217
+| Northern Wastes (1), Warlock Mountain (3), CloudRunner Fortress (1), CloudRunner treasure caves (1), DarkIce Mines 1 (1), Cape Claw (2), Test of Fear (1)
+|-
+| <code><nowiki>SCguardclaw</nowiki></code>
+| style="text-align:right" | 217
+| not placed in a map
+|-
+| <code><nowiki>CannonClaw</nowiki></code>
+| style="text-align:right" | 223
+| mine cannon (1)
+|-
+| <code><nowiki>IMSnowClaw</nowiki></code>, <code><nowiki>IMSnowClaw2</nowiki></code>
+| style="text-align:right" | 411
+| Ice Mountain 1 (2), on bikes in the race
+|-
+| <code><nowiki>CRSnowClaw</nowiki></code>, <code><nowiki>CRSnowClaw2</nowiki></code>, <code><nowiki>CRSnowClaw3</nowiki></code>
+| style="text-align:right" | 728
+| Golden Plains (5), CloudRunner race (2), on bikes
+|-
+| <code><nowiki>CFPrisonGuard</nowiki></code>
+| style="text-align:right" | 375
+| CloudRunner dungeon (1)
+|-
+| <code><nowiki>CFRemovalSharpy</nowiki></code>
+| style="text-align:right" | 401
+| CloudRunner Fortress (1), Inside Galleon (1)
+|-
+| <code><nowiki>DR_NiceSharpy</nowiki></code>
+| style="text-align:right" | 739
+| Dragon Rock, bottom (1)
+|-
+| <code><nowiki>DR_SupGuardClaw</nowiki></code>
+| style="text-align:right" | 739
+| Dragon Rock, top (1)
+|}
+
+The number in brackets is the number of placements. Code can create more. Several DLLs create objects while the game runs, so "not placed in a map" does not prove that something is unused.
+
+== Facts ==
+
+* Hit them with the sword and dodge with B (text 583).
+* '''GuardClaws''' block the way. They cannot resist Tricky's DISTRACT command (text 3).
+* The '''Illusion Spell''' makes them take the player for one of their own (texts 3 and 305).
+* Some can be bribed: a guard at [[Cape Claw]] wants something shiny and asks Krystal not to tell the boss (texts 72 to 75 and 259).
+* One buys his freedom with a food bag. He adds that SharpClaw have no friends (text 181).
+* <code><nowiki>DR_NiceSharpy</nowiki></code> in [[Dragon Rock]] checks which food it is given, according to the debug messages of DLL 739.
+* They race Sabre in [[Ice Mountain]] (texts 61 to 67) and Krystal in [[CloudRunner Fortress]].
+
+== Sources ==
+
+* The ROM: texts 3, 61 to 75, 181, 259, 305, 583; object placement; DLL 739.
+
+[[Category:Tribes]]
+[[Category:Enemies]]

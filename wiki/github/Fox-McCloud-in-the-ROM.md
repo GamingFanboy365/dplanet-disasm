@@ -1,0 +1,43 @@
+# Fox McCloud in the ROM
+
+This Nintendo 64 build already contains the hero of *Star Fox*. Work on joining
+the two games had begun before the move to the GameCube
+([Kotaku](https://kotaku.com/a-fully-playable-build-of-rares-unreleased-n64-game-din-1846315648),
+[Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures)).
+
+## Lines
+
+| Text | What it shows |
+|---:|---|
+| 56 | "I am Fox Mcloud, Royal Knight of the Lylat System." He has come for the prince. |
+| 143 | Tricky's mother thanks Fox. |
+| 145 to 150 | She asks for his help. Randorn has warned her what he would be like. |
+| 202 | He gives his name to the SnowHorn Belina Te. |
+| 517 | The King EarthWalker greets Fox and says that he had contacted General Pepper. |
+| 595 | Tutorial: "Fox will grab the block". |
+
+The rewrite was not finished:
+
+* In text 150 the queen still says "Your father" has been wounded by Scales, and
+  in text 517 Fox asks the king about "my Father". So Fox had taken over
+  [Sabre's](Sabre.md) place as the son of [Randorn](Randorn.md), at least in
+  these scenes.
+* Texts 193 to 200 (Garunda Te), 538 and 539 (the queen) and 524 (the king)
+  still speak to Sabre.
+* Text 56 makes Fox a royal knight. The word Arwing does not occur in any
+  text.
+
+## Model and objects
+
+The build shows a model of Fox in Sabre's place
+([Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures)). No object is
+named after Fox. The player object is still called `Sabre`.
+
+## Sources
+
+* The ROM: the texts named above; object list.
+* Web pages linked above.
+
+See also [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md).
+
+<!-- categories: Characters, Star Fox -->

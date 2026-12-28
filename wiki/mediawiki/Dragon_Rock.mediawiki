@@ -1,0 +1,114 @@
+A stronghold with cannons, mine carts and prisoners. It is not part of the task list, which ends before it. The [[Bosses|Kamerian Dragon]] waits there.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 2
+| <code><nowiki>Dragon Rock - Top</nowiki></code>
+| 11 x 8
+| style="text-align:right" | 49
+| style="text-align:right" | 49
+| style="text-align:right" | 480
+| -6, -10, 0
+|-
+| style="text-align:right" | 52
+| <code><nowiki>Dragon Rock - Bottom</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 23
+| style="text-align:right" | 23
+| style="text-align:right" | 340
+| 2, -8, -1
+|-
+| style="text-align:right" | 53
+| <code><nowiki>BOSS Kamerian Dragon</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| style="text-align:right" | 23
+| 2, -8, 0
+|}
+
+The bottom part lies under the top part, and the boss map meets both. The top part borders on [[Willow Grove]].
+
+== In the story ==
+
+The texts do not name the place in dialogue. These lines fit it:
+
+* Text 504: somebody knows a way into "the rock" and must be protected on the way across the plain.
+* Text 231: a prisoner would help if the chains were off. Text 233: the freed prisoner takes Sabre on his back "to stop the dragon".
+* Text 510: Sabre and Tricky find "the last SpellStone" and take it to the guardian.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Map
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>DR_EarthWarrior</nowiki></code>
+| style="text-align:right" | 2, 52
+| style="text-align:right" | 3, 1
+| An [[EarthWalker]] to ride; the DLL counts his energy
+|-
+| <code><nowiki>DR_CloudRunner</nowiki></code>
+| style="text-align:right" | 2
+| style="text-align:right" | 1
+| A [[CloudRunner]]
+|-
+| <code><nowiki>DR_HighTop</nowiki></code>
+| style="text-align:right" | 2
+| style="text-align:right" | 1
+| A [[HighTop]]
+|-
+| <code><nowiki>DR_EarthCallPad</nowiki></code>, <code><nowiki>DR_CloudCallPad</nowiki></code>
+| style="text-align:right" | 2
+| style="text-align:right" | 2, 4
+| Pads that call one of them
+|-
+| <code><nowiki>DR_Shackle</nowiki></code>, <code><nowiki>DR_BigShackle</nowiki></code>, <code><nowiki>DR_Cage</nowiki></code>
+| style="text-align:right" | 52, 2, 2
+| style="text-align:right" | 2, 2, 1
+| Chains and a cage
+|-
+| <code><nowiki>DR_LaserCannon</nowiki></code>, <code><nowiki>DR_IonCannon</nowiki></code>
+| style="text-align:right" | 2
+| style="text-align:right" | 3, 3
+| Cannons
+|-
+| <code><nowiki>DR_PushCart</nowiki></code>, <code><nowiki>DR_TrackLever</nowiki></code>
+| style="text-align:right" | 2, 52
+| style="text-align:right" | 1, 3
+| A mine cart and levers for its track
+|-
+| <code><nowiki>DR_NiceSharpy</nowiki></code>
+| style="text-align:right" | 52
+| style="text-align:right" | 1
+| A SharpClaw who takes food
+|-
+| <code><nowiki>DR_BigSkeetla</nowiki></code>
+| style="text-align:right" | 52
+| style="text-align:right" | 4
+|
+|-
+| <code><nowiki>KamerianBoss</nowiki></code>, <code><nowiki>Nurse</nowiki></code>
+| style="text-align:right" | 53
+| style="text-align:right" | 2, 1
+| The boss map
+|}
+
+DRAGON ROCK is in the level select but cannot be chosen.
+
+== Sources ==
+
+* The ROM: texts 231, 233, 504, 510, 553; map data; DLLs 70, 713, 734 and 739.
+
+[[Category:Places]]

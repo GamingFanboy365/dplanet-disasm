@@ -1,0 +1,36 @@
+A large building of 59 blocks with little in it: no characters, no scenes.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 3
+| <code><nowiki>Krazoa Palace</nowiki></code>
+| 14 x 9
+| style="text-align:right" | 59
+| style="text-align:right" | 59
+| style="text-align:right" | 415
+| 10, 35, 0
+|}
+
+* Two <code><nowiki>KP_Transporter</nowiki></code> objects lead to each other.
+* The object list also has consoles and text blocks for fire, earth, water and magic (<code><nowiki>KP_console_fire</nowiki></code>, <code><nowiki>KP_textblock_fi</nowiki></code> and so on) and a red Krazoa (<code><nowiki>KP_RedKrazoa</nowiki></code>). None of these is placed.
+* On the world grid it touches [[Cape Claw]].
+* KRAZOA PALACE is in the level select but cannot be chosen.
+
+No task and no text names the palace. What it was for in the story is unknown.
+
+On a later ''Star Fox Adventures'' disc this map is labelled as not used, and the name Krazoa Palace belongs to the map that is [[Warlock Mountain]] here.
+
+== Sources ==
+
+* The ROM: map data; object list; DLL 70.
+
+[[Category:Places]]
+[[Category:Unused]]

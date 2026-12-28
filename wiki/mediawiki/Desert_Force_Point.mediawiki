@@ -1,0 +1,91 @@
+The Force Point Temple in the desert, on [[Krystal|Krystal's]] side. It is entered from the [[Golden Plains]].
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 50
+| <code><nowiki>Desert Force Point Top</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 89
+| 1, 17, 0
+|-
+| style="text-align:right" | 21
+| <code><nowiki>Desert Force Point Bottom</nowiki></code>
+| 5 x 5
+| style="text-align:right" | 14
+| style="text-align:right" | 14
+| style="text-align:right" | 475
+| 1, 16, -1
+|}
+
+The two maps lie one above the other.
+
+== In the story ==
+
+* A new spell is needed to get in: "New spells are always used first" (text 315).
+* Krystal shuts down the power flow with a sliding block and enters the power ducts (texts 316 and 317).
+* She places the second [[SpellStones|SpellStone]] (text 317). Then a mirage tells her what comes next (texts 318 and 337).
+
+Texts 570 and 571 are lines for this kind of place: somebody shows Krystal a SpellStone holder and notes that a power beam is off.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Map
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>DFP_SpellPlace</nowiki></code>
+| style="text-align:right" | 21
+| style="text-align:right" | 3
+| Places for a SpellStone
+|-
+| <code><nowiki>DFP_blockwall</nowiki></code>, <code><nowiki>DFP_TargetBlock</nowiki></code>
+| style="text-align:right" | 21
+| style="text-align:right" | 12, 4
+| Block puzzle
+|-
+| <code><nowiki>DFP_RotatePuzzl</nowiki></code>, <code><nowiki>DFP_dish</nowiki></code>, <code><nowiki>DFP_LaserBeam</nowiki></code>
+| style="text-align:right" | 21
+| style="text-align:right" | 1, 1, 4
+| Beam puzzle
+|-
+| <code><nowiki>DFP_Textblock</nowiki></code>
+| style="text-align:right" | 21
+| style="text-align:right" | 4
+| Blocks with writing
+|-
+| <code><nowiki>DFP_PerchSwitch</nowiki></code>, <code><nowiki>PerchObject</nowiki></code>
+| style="text-align:right" | 21
+| style="text-align:right" | 1, 1
+| A switch for Kyte
+|-
+| <code><nowiki>DFP_floorbar</nowiki></code>, <code><nowiki>DFP_wallbar</nowiki></code>
+| style="text-align:right" | 50
+| style="text-align:right" | 9, 9
+| Bars
+|-
+| <code><nowiki>ScorpionRobot</nowiki></code>
+| style="text-align:right" | 50
+| style="text-align:right" | 2
+|
+|}
+
+On a later ''Star Fox Adventures'' disc it is called Ocean Force Point.
+
+== Sources ==
+
+* The ROM: texts 315 to 318, 337, 557, 570, 571; map data.
+
+[[Category:Places]]

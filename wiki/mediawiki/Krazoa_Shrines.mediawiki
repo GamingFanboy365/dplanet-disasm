@@ -1,0 +1,164 @@
+Each of the eight shrines tests the hero and gives a [[Krazoa|Krazoa spirit]]. The map names only have the letters of a place. The level select in DLL 70 lists the tests by name together with the map numbers, so the pairs in this table are certain.
+
+{| class="wikitable"
+|-
+! Test
+! style="text-align:right" | Map
+! Name in the ROM
+! Place
+|-
+| Combat
+| style="text-align:right" | 31
+| <code><nowiki>DFShrine</nowiki></code>
+| [[Discovery Falls]]
+|-
+| Strength
+| style="text-align:right" | 39
+| <code><nowiki>DBShrine</nowiki></code>
+| [[Diamond Bay]]
+|-
+| Fear
+| style="text-align:right" | 32
+| <code><nowiki>MMShrine</nowiki></code>
+| [[Moon Mountain Pass]]
+|-
+| Skill
+| style="text-align:right" | 33
+| <code><nowiki>ECShrine</nowiki></code>
+| [[Walled City]] by the task list; transporter in the [[EarthWalker Temple]] map
+|-
+| Knowledge
+| style="text-align:right" | 34
+| <code><nowiki>GPShrine</nowiki></code>
+| probably [[Golden Plains]]
+|-
+| Character
+| style="text-align:right" | 41
+| <code><nowiki>CCShrine</nowiki></code>
+| probably [[Cape Claw]]
+|-
+| Sacrifice
+| style="text-align:right" | 40
+| <code><nowiki>NWShrine</nowiki></code>
+| probably [[Northern Wastes]]
+|-
+| Magic
+| style="text-align:right" | 42
+| <code><nowiki>WGShrine</nowiki></code>
+| probably [[Willow Grove]]
+|}
+
+"Probably" means that only the letters of the map name point to the place. For the first four, the transporters and the tasks confirm it. The transporters of the others lead to unused entries of <code><nowiki>WARPTAB.bin</nowiki></code>.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 31
+| <code><nowiki>DFShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 67
+| 24, -27, 0
+|-
+| style="text-align:right" | 32
+| <code><nowiki>MMShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 57
+| 21, -27, 0
+|-
+| style="text-align:right" | 33
+| <code><nowiki>ECShrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 62
+| 21, -21, 0
+|-
+| style="text-align:right" | 34
+| <code><nowiki>GPShrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 95
+| 24, -21, 0
+|-
+| style="text-align:right" | 39
+| <code><nowiki>DBShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 66
+| 18, -27, 0
+|-
+| style="text-align:right" | 40
+| <code><nowiki>NWShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 62
+| 18, -21, 0
+|-
+| style="text-align:right" | 41
+| <code><nowiki>CCShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 59
+| 15, -27, 0
+|-
+| style="text-align:right" | 42
+| <code><nowiki>WGShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 58
+| 15, -21, 0
+|-
+| style="text-align:right" | 20
+| <code><nowiki>Krazoa Shrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 46
+| none
+|-
+| style="text-align:right" | 22
+| <code><nowiki>krazchamber</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| none
+|}
+
+All shrines have the same ground plan of six blocks and stand in a group at the edge of the world grid. <code><nowiki>Krazoa Shrine</nowiki></code> (map 20) and <code><nowiki>krazchamber</nowiki></code> (map 22) have no place in the world and look like earlier versions; map 22 is empty except for a start point.
+
+== The tests ==
+
+* '''Combat''': fighting skill is rewarded (text 268).
+* '''Strength''': press the A button fast (text 296).
+* '''Fear''': "Never run from your fears" (text 339). <code><nowiki>MMSH_Scales</nowiki></code>, a figure of [[General Scales]], belongs to it.
+* '''Skill''': watch closely (text 347). There are 6 cups, and one object is called <code><nowiki>ECSH_SpiritCup</nowiki></code>: the spirit hides in one of them.
+* '''Knowledge''': 6 scenes and six things to choose from. Debug text in DLL 474 tells where to put the root, nugget, egg, gem, barrel and plant. Each belongs to an event of the story.
+* '''Sacrifice''': <code><nowiki>NWSH_Sacrifice</nowiki></code> and a cutscene actor <code><nowiki>NWSH_Tricky</nowiki></code>. What has to be done is not in the texts.
+* '''Character''': things to move and a laser beam. The texts say nothing more.
+* '''Magic''': torches and flying enemies (<code><nowiki>WGSH_Torch</nowiki></code>, <code><nowiki>WGSH_flybaddie</nowiki></code>).
+
+Texts 530 to 536 are short sayings that may belong to the shrines, such as "Fighting isn't always the answer".
+
+== Sources ==
+
+* The ROM: texts 268, 296, 339, 347, 530 to 536; map data; DLLs 70, 434 to 436 and 466 to 492.
+
+[[Category:Places]]
+[[Category:Story]]

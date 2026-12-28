@@ -1,0 +1,57 @@
+A small jungle between [[SwapStone Hollow]] and [[Dragon Rock]]. "Nobody should enter Willow Grove", warns text 162.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 37
+| <code><nowiki>Willow Grove</nowiki></code>
+| 4 x 5
+| style="text-align:right" | 13
+| style="text-align:right" | 13
+| style="text-align:right" | 174
+| -8, -4, 0
+|}
+
+No task name mentions it. Text 516 gives its purpose: the mutant of Willow Grove may be able to help with the Kamerian Belt that General Scales has lost.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>WGmutant</nowiki></code>
+| style="text-align:right" | 1
+| The mutant
+|-
+| <code><nowiki>WGsunDial</nowiki></code>, <code><nowiki>WGsunDialVane</nowiki></code>
+| style="text-align:right" | 1, 1
+| A sundial
+|-
+| <code><nowiki>WGbouncyVine</nowiki></code>, <code><nowiki>WGboulder</nowiki></code>
+| style="text-align:right" | 2, 1
+|
+|-
+| <code><nowiki>WG_PollenCannon</nowiki></code>
+| style="text-align:right" | 2
+| Plant enemy that shoots pollen
+|}
+
+<code><nowiki>WGkameriaBelt</nowiki></code>, the belt, is a cutscene object. It is not placed in the map. There is no name sign in the map and no sign text for it. A [[Krazoa Shrines|shrine]] belongs to it, the Test of Magic.
+
+On a later ''Star Fox Adventures'' disc the map is labelled as not used.
+
+== Sources ==
+
+* The ROM: texts 162 and 516; map data.
+
+[[Category:Places]]

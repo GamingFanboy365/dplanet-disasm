@@ -1,0 +1,64 @@
+The peoples of the planet, as far as the ROM names them. "Objects" are examples of names in the object list.
+
+{| class="wikitable"
+|-
+! Tribe
+! Where
+! Who
+! Objects
+|-
+| [[EarthWalker]]
+| SwapStone Hollow, Walled City
+| King, queen, [[Tricky]], soldiers
+| <code><nowiki>SHqueenearthwal</nowiki></code>, <code><nowiki>WCKingEarthWalk</nowiki></code>, <code><nowiki>DR_EarthWarrior</nowiki></code>
+|-
+| [[CloudRunner]]
+| CloudRunner Fortress
+| Queen, [[Kyte]], five brothers, Bonehead
+| <code><nowiki>CFCloudBaby</nowiki></code>, <code><nowiki>CFGuardian</nowiki></code>, <code><nowiki>DR_CloudRunner</nowiki></code>
+|-
+| [[SnowHorn]]
+| Northern Wastes, DarkIce Mines
+| Garunda Te, Belina Te
+| <code><nowiki>NWmammothguardi</nowiki></code>, <code><nowiki>DIMSnowHorn1</nowiki></code>
+|-
+| [[LightFoot]]
+| SwapStone Circle
+| Chief, a baby, warriors
+| <code><nowiki>SC_chieflightfo</nowiki></code>, <code><nowiki>SC_babylightfoo</nowiki></code>
+|-
+| [[ThornTail]]
+| SwapStone Hollow
+| Villagers
+| <code><nowiki>SHthorntail</nowiki></code>
+|-
+| [[HighTop]]
+| Cape Claw, Dragon Rock
+| Diggers
+| <code><nowiki>CChightop</nowiki></code>, <code><nowiki>DR_HighTop</nowiki></code>
+|-
+| [[SharpClaw]]
+| Everywhere
+| [[General Scales]] and his army
+| <code><nowiki>ClubSharpClaw</nowiki></code>, <code><nowiki>GuardClaw</nowiki></code>
+|-
+| RedEye
+| [[Walled City]]
+| Their leader has a SpellStone (text 517)
+| <code><nowiki>WCTrex</nowiki></code>, <code><nowiki>KT_Rex</nowiki></code>
+|}
+
+== Others ==
+
+* '''PointBack''': a dinosaur in [[Diamond Bay]] who has lost her eggs to the water (texts 76, 124 to 128, 289, 290 and 527). The object is <code><nowiki>DBPointMum</nowiki></code>.
+* '''HookClaw''': named once, together with the RedEyes, as a danger of the Walled City (text 538). No object has this name.
+* '''"The mutant"''' of [[Willow Grove]] (text 516; object <code><nowiki>WGmutant</nowiki></code>). The ROM does not say what it is.
+* The cutscene actors <code><nowiki>steggy</nowiki></code> and <code><nowiki>Bronto</nowiki></code> have no name in the texts.
+
+Five dinosaurs from different tribes are guardians of the [[SpellStones]] (text 194). The tribes also give maps away, says a SnowHorn (text 114).
+
+== Sources ==
+
+* The ROM: the texts named above; object list and placement.
+
+[[Category:Tribes]]

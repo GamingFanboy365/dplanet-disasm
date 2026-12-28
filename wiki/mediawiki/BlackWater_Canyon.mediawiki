@@ -1,0 +1,34 @@
+A canyon with a river between [[SwapStone Circle]], [[Cape Claw]] and [[Discovery Falls]].
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 38
+| <code><nowiki>BlackWater Canyon</nowiki></code>
+| 10 x 7
+| style="text-align:right" | 50
+| style="text-align:right" | 50
+| style="text-align:right" | 534
+| 0, 32, 0
+|}
+
+No task and no other text mentions it. It has 16 river currents, a log to ride (<code><nowiki>BWLog</nowiki></code>), 10 small crates and 10 magic plants, but no characters. In SwapStone Circle a door named <code><nowiki>SC_BWC_door</nowiki></code> should lead here.
+
+The level select has BLACKWATER CANYON and BLACKWATER BOSS. Neither can be chosen. Which boss that was is unknown.
+
+DLL 793 handles the log and prints "Water too high" in one error case. DLL 794 animates transparency (its error message names the file <code><nowiki>BWalphaanim.c</nowiki></code>), and DLL 795 runs the level.
+
+On a later ''Star Fox Adventures'' disc the map slot is used for a different level, an Arwing flight.
+
+== Sources ==
+
+* The ROM: map data; DLLs 70, 793, 794 and 795.
+
+[[Category:Places]]

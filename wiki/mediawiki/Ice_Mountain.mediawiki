@@ -1,0 +1,96 @@
+Three maps, one above the other, where [[Sabre]] races a SharpClaw on bikes. The map names are <code><nowiki>NewIceMt1</nowiki></code> to <code><nowiki>NewIceMt3</nowiki></code>.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 23
+| <code><nowiki>NewIceMt1</nowiki></code>
+| 5 x 6
+| style="text-align:right" | 14
+| style="text-align:right" | 14
+| style="text-align:right" | 64
+| -2, 3, 2
+|-
+| style="text-align:right" | 24
+| <code><nowiki>NewIceMt2</nowiki></code>
+| 6 x 5
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 49
+| 2, 8, 1
+|-
+| style="text-align:right" | 25
+| <code><nowiki>NewIceMt3</nowiki></code>
+| 4 x 9
+| style="text-align:right" | 20
+| style="text-align:right" | 20
+| style="text-align:right" | 79
+| -4, 8, 0
+|}
+
+The bottom of the mountain meets the [[Northern Wastes]].
+
+== In the story ==
+
+* Prince [[Tricky]] is held here. The switch is above the prison door (text 251).
+* A SharpClaw calls Sabre slow and wants to race "first to bottom" (texts 61 to 63). To win the race of the task list, Sabre has to overtake the second SharpClaw (text 252).
+* There were to be more challenges: a harder race and one in which all crates must be smashed (texts 64 to 66). The prize of text 67 is not named.
+* Tricky then digs a tunnel out of the area (text 253).
+
+Text 596 explains the jet bike: push forward to go faster, pull back to slow down, dodge left and right.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>checkpoint4</nowiki></code>
+| style="text-align:right" | 82
+| Checkpoints of the race, on all three maps
+|-
+| <code><nowiki>IMSnowBike</nowiki></code>
+| style="text-align:right" | 1
+| Sabre's bike
+|-
+| <code><nowiki>IMSnowClaw</nowiki></code>, <code><nowiki>IMSnowClaw2</nowiki></code>
+| style="text-align:right" | 1, 1
+| The two rivals
+|-
+| <code><nowiki>IMSnowClawBike</nowiki></code>, <code><nowiki>IMSnowClawBike2</nowiki></code>
+| style="text-align:right" | 1, 1
+| Their bikes
+|-
+| <code><nowiki>IMPrisonGate</nowiki></code>
+| style="text-align:right" | 1
+| Tricky's prison
+|-
+| <code><nowiki>IMAnimSpaceCraf</nowiki></code>
+| style="text-align:right" | 1
+| A space craft, with rings and thrusters as separate objects
+|-
+| <code><nowiki>IMIcicle</nowiki></code>
+| style="text-align:right" | 13
+| Icicles
+|-
+| <code><nowiki>SnowWormSmall</nowiki></code>
+| style="text-align:right" | 4
+|
+|}
+
+DLL 4 works out the positions in the race from the checkpoints. The same library serves the race in [[CloudRunner Fortress]].
+
+== Sources ==
+
+* The ROM: texts 61 to 67, 251 to 253, 596; map data; DLL 4.
+
+[[Category:Places]]

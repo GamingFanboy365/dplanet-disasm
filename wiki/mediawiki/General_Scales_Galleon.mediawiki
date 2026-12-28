@@ -1,0 +1,103 @@
+The flying ship of [[General Scales]], where the game begins.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 0
+| <code><nowiki>Front End</nowiki></code>
+| 12 x 7
+| style="text-align:right" | 84
+| style="text-align:right" | 1
+| style="text-align:right" | 5
+| -23, -24, 0
+|-
+| style="text-align:right" | 30
+| <code><nowiki>InsideGalleon</nowiki></code>
+| 1 x 3
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 58
+| -7, -28, 0
+|-
+| style="text-align:right" | 60
+| <code><nowiki>galleonship</nowiki></code>
+| 5 x 8
+| style="text-align:right" | 39
+| style="text-align:right" | 1
+| style="text-align:right" | 36
+| none
+|-
+| style="text-align:right" | 61
+| <code><nowiki>cfgalleon</nowiki></code>
+| 3 x 3
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+| none
+|}
+
+The fight takes place in map 0, an open space in which the same block is repeated in all 84 cells. It holds the objects <code><nowiki>SB_Galleon</nowiki></code> and <code><nowiki>SB_Cloudrunner</nowiki></code>. The deck itself is a moving map part (60) that the engine carries around as an object. <code><nowiki>cfgalleon</nowiki></code> (61) is another moving part for a ship at CloudRunner Fortress.
+
+== In the story ==
+
+* [[Krystal]] flies a CloudRunner and shoots at the cannons and the propeller (texts 7, 101 and 245). The clue for the ship's head is in text 105.
+* On board she finds Princess [[Kyte]] in a cage (text 246) and meets Scales (texts 107 to 109).
+* The ship comes to rest at [[Warlock Mountain]] (texts 119 to 122), where Krystal looks for the wizard to open the cage.
+* In text 49 Scales is surprised that she survived "the fall from the galleon".
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Map
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>SB_Propeller</nowiki></code>, <code><nowiki>SB_ShipHead</nowiki></code>
+| style="text-align:right" | 60
+| style="text-align:right" | 1, 1
+| Targets
+|-
+| <code><nowiki>SB_ShipGun</nowiki></code>, <code><nowiki>SB_ShipGunBroke</nowiki></code>
+| style="text-align:right" | 60
+| style="text-align:right" | 2, 2
+| Cannons, whole and broken
+|-
+| <code><nowiki>SB_KyteCage</nowiki></code>, <code><nowiki>SB_CageKyte</nowiki></code>
+| style="text-align:right" | 60
+| style="text-align:right" | 1, 1
+| The cage and Kyte
+|-
+| <code><nowiki>WM_GeneralScale</nowiki></code>
+| style="text-align:right" | 60
+| style="text-align:right" | 1
+| Scales
+|-
+| <code><nowiki>generalscales</nowiki></code>
+| style="text-align:right" | 30
+| style="text-align:right" | 1
+| Scales inside the ship
+|-
+| <code><nowiki>CFRemovalSharpy</nowiki></code>
+| style="text-align:right" | 30
+| style="text-align:right" | 1
+| A SharpClaw moving the CloudRunners' gold
+|}
+
+Map 30, <code><nowiki>InsideGalleon</nowiki></code>, is joined by warps to [[CloudRunner Fortress]], not to the opening fight. It belongs to the scene in which the gold is loaded (texts 25 and 309).
+
+On a later ''Star Fox Adventures'' disc map 0 is called Ship Battle.
+
+== Sources ==
+
+* The ROM: texts 7, 25, 49, 101, 105, 107 to 109, 119 to 122, 245, 246, 309; map data; <code><nowiki>WARPTAB.bin</nowiki></code>.
+
+[[Category:Places]]

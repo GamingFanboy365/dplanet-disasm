@@ -1,0 +1,91 @@
+Snow country of the [[SnowHorn]]. The map and some texts say Northern Wastes. The sign the player sees says SNOWHORN WASTES (text 559), and so does text 114.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 10
+| <code><nowiki>Northern Wastes</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 34
+| style="text-align:right" | 34
+| style="text-align:right" | 534
+| -12, -2, 0
+|}
+
+It borders on [[SwapStone Hollow]], [[Ice Mountain]] and the [[DarkIce Mines]].
+
+== In the story ==
+
+* A hungry SnowHorn gives a map for alpine roots and explains how to leave the clearing: push the boulder from the geyser (texts 111 to 114).
+* A SnowHorn guardian, Garunda Te, is a prisoner. Tricky distracts the GuardClaw (text 272) and herded frost weeds give the SnowHorn strength (texts 191 and 273).
+* He tells of the [[SpellStones]] and opens the mine (texts 193 to 197). Later he activates the first stone (text 286).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>NWmammothguardi</nowiki></code>
+| style="text-align:right" | 2
+| The guardian, by its name
+|-
+| <code><nowiki>NWguardiandaugh</nowiki></code>
+| style="text-align:right" | 1
+| His daughter
+|-
+| <code><nowiki>NWmammothhelp</nowiki></code>, <code><nowiki>NWmammothwalk</nowiki></code>, <code><nowiki>NWmammothsquirt</nowiki></code>
+| style="text-align:right" | 1, 2, 1
+| Other SnowHorn
+|-
+| <code><nowiki>NWtricky</nowiki></code>, <code><nowiki>NWtrickyball</nowiki></code>
+| style="text-align:right" | 1, 1
+| Tricky and his ball
+|-
+| <code><nowiki>NWalpineroot</nowiki></code>
+| style="text-align:right" | 2
+| Food for the SnowHorn
+|-
+| <code><nowiki>TumbleWeedBush2</nowiki></code>
+| style="text-align:right" | 3
+|
+|-
+| <code><nowiki>NWgeyser</nowiki></code>, <code><nowiki>NWboulder</nowiki></code>
+| style="text-align:right" | 1, 1
+| The geyser and the boulder
+|-
+| <code><nowiki>NWtreebridge</nowiki></code>, <code><nowiki>NWtreebridge2</nowiki></code>
+| style="text-align:right" | 1, 1
+| Trees that become bridges
+|-
+| <code><nowiki>NWminedoor</nowiki></code>
+| style="text-align:right" | 1
+| Door to the mine
+|-
+| <code><nowiki>Chuka</nowiki></code>
+| style="text-align:right" | 7
+| Enemy that throws ice (<code><nowiki>ChukaChuck</nowiki></code> shares the ice ball's DLL)
+|-
+| <code><nowiki>SnowWormSmall</nowiki></code>, <code><nowiki>SnowWormMed</nowiki></code>
+| style="text-align:right" | 4, 1
+|
+|-
+| <code><nowiki>SnowClaw</nowiki></code>, <code><nowiki>GuardClaw</nowiki></code>
+| style="text-align:right" | 3, 1
+|
+|}
+
+== Sources ==
+
+* The ROM: texts 3, 111 to 114, 191 to 197, 272, 273, 286, 559; map data.
+
+[[Category:Places]]

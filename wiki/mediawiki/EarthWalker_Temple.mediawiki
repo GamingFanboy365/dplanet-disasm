@@ -1,0 +1,37 @@
+A temple map that is not joined to the world. It has a name and 283 objects, but no place on the world grid, so the player cannot walk there.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 36
+| <code><nowiki>EarthWalker Temple</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 36
+| style="text-align:right" | 36
+| style="text-align:right" | 283
+| none
+|}
+
+* 38 of its objects use definitions that no longer exist. They are gaps from an older state of the game.
+* It shares many objects with the [[Walled City]]: a sun stone, a moon stone, aperture, dial, bridge, laser beams.
+* 8 patrol robots (<code><nowiki>EWTrobotpatrolB</nowiki></code>) guard it.
+* It holds the only placed fishing net (<code><nowiki>fishingnetColle</nowiki></code>), an item the texts call Fishing Net.
+* Its <code><nowiki>Transporter</nowiki></code> leads to warp 40, the Test of Skill. See [[Krazoa Shrines]].
+
+The level select still knows it: EARTHWALKER TEMPLE and ENERGY DEMO both ask for this map, the second with a different start value.
+
+In the story, Randorn arrived in a chamber under an EarthWalker temple (text 71), and the king used one to call for help (text 517).
+
+== Sources ==
+
+* The ROM: texts 3, 71 and 517; map data; DLL 70.
+
+[[Category:Places]]
+[[Category:Unused]]

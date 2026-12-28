@@ -1,0 +1,793 @@
+The ROM has 98 maps. Maps 0 to 54 are places. Maps 55 to 97 are small moving parts, such as lifts, blocks and a ship's deck, which the engine carries around as objects.
+
+A map is a grid of cells, each 640 units wide. A cell holds one block of scenery or nothing. One block can be used in several cells. "Objects" counts every entry of the object list, including triggers, paths and lights that the player never sees.
+
+"World position" is the place of the map's origin on the world grid: x, z and layer. Layer 0 is the main level, higher numbers are above it. "None" means that the map is not in the world.
+
+== Places ==
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+! Article
+|-
+| style="text-align:right" | 0
+| <code><nowiki>Front End</nowiki></code>
+| 12 x 7
+| style="text-align:right" | 84
+| style="text-align:right" | 1
+| style="text-align:right" | 5
+| -23, -24, 0
+| [[General Scales Galleon]]
+|-
+| style="text-align:right" | 1
+| <code><nowiki>Front End2</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| none
+| [[Small and Test Maps]]
+|-
+| style="text-align:right" | 2
+| <code><nowiki>Dragon Rock - Top</nowiki></code>
+| 11 x 8
+| style="text-align:right" | 49
+| style="text-align:right" | 49
+| style="text-align:right" | 480
+| -6, -10, 0
+| [[Dragon Rock]]
+|-
+| style="text-align:right" | 3
+| <code><nowiki>Krazoa Palace</nowiki></code>
+| 14 x 9
+| style="text-align:right" | 59
+| style="text-align:right" | 59
+| style="text-align:right" | 415
+| 10, 35, 0
+| [[Krazoa Palace]]
+|-
+| style="text-align:right" | 4
+| <code><nowiki>Volcano Force Point</nowiki></code>
+| 7 x 10
+| style="text-align:right" | 33
+| style="text-align:right" | 33
+| style="text-align:right" | 648
+| -25, -5, 0
+| [[Volcano Force Point]]
+|-
+| style="text-align:right" | 5
+| <code><nowiki>Rolling Demo</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 22
+| style="text-align:right" | 22
+| style="text-align:right" | 49
+| 17, -16, 0
+| [[Small and Test Maps]]
+|-
+| style="text-align:right" | 6
+| <code><nowiki>Discovery Falls</nowiki></code>
+| 6 x 6
+| style="text-align:right" | 26
+| style="text-align:right" | 26
+| style="text-align:right" | 946
+| -5, 28, 0
+| [[Discovery Falls]]
+|-
+| style="text-align:right" | 7
+| <code><nowiki>SwapStone Hollow</nowiki></code>
+| 7 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 479
+| -14, -5, 0
+| [[SwapStone Hollow]]
+|-
+| style="text-align:right" | 8
+| <code><nowiki>SwapStone Hollow 2</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 7
+| style="text-align:right" | 7
+| style="text-align:right" | 57
+| -13, -4, -1
+| [[SwapStone Hollow]]
+|-
+| style="text-align:right" | 9
+| <code><nowiki>Golden Plains</nowiki></code>
+| 6 x 7
+| style="text-align:right" | 30
+| style="text-align:right" | 30
+| style="text-align:right" | 425
+| -6, 19, 0
+| [[Golden Plains]]
+|-
+| style="text-align:right" | 10
+| <code><nowiki>Northern Wastes</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 34
+| style="text-align:right" | 34
+| style="text-align:right" | 534
+| -12, -2, 0
+| [[Northern Wastes]]
+|-
+| style="text-align:right" | 11
+| <code><nowiki>Warlock Mountain</nowiki></code>
+| 12 x 13
+| style="text-align:right" | 83
+| style="text-align:right" | 57
+| style="text-align:right" | 720
+| 19, -1, 0
+| [[Warlock Mountain]]
+|-
+| style="text-align:right" | 12
+| <code><nowiki>CloudRunner Fortress</nowiki></code>
+| 10 x 6
+| style="text-align:right" | 30
+| style="text-align:right" | 30
+| style="text-align:right" | 910
+| -15, 29, 0
+| [[CloudRunner Fortress]]
+|-
+| style="text-align:right" | 13
+| <code><nowiki>Walled City</nowiki></code>
+| 9 x 13
+| style="text-align:right" | 52
+| style="text-align:right" | 52
+| style="text-align:right" | 614
+| -14, -4, 0
+| [[Walled City]]
+|-
+| style="text-align:right" | 14
+| <code><nowiki>SwapStone Circle</nowiki></code>
+| 6 x 5
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 445
+| -3, 24, 0
+| [[SwapStone Circle]]
+|-
+| style="text-align:right" | 15
+| <code><nowiki>CloudRunner - Treasure</nowiki></code>
+| 5 x 4
+| style="text-align:right" | 7
+| style="text-align:right" | 6
+| style="text-align:right" | 130
+| -20, 28, -1
+| [[CloudRunner Fortress]]
+|-
+| style="text-align:right" | 16
+| <code><nowiki>CloudRunner - Dungeon</nowiki></code>
+| 2 x 2
+| style="text-align:right" | 2
+| style="text-align:right" | 2
+| style="text-align:right" | 137
+| -18, 31, 0
+| [[CloudRunner Fortress]]
+|-
+| style="text-align:right" | 17
+| <code><nowiki>CloudRunner - TrapRooms</nowiki></code>
+| 6 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 0
+| none
+| [[CloudRunner Fortress]]
+|-
+| style="text-align:right" | 18
+| <code><nowiki>Moon Mountain Pass</nowiki></code>
+| 9 x 8
+| style="text-align:right" | 22
+| style="text-align:right" | 22
+| style="text-align:right" | 555
+| -9, 29, 0
+| [[Moon Mountain Pass]]
+|-
+| style="text-align:right" | 19
+| <code><nowiki>DarkIce Mines Level 1</nowiki></code>
+| 7 x 11
+| style="text-align:right" | 38
+| style="text-align:right" | 38
+| style="text-align:right" | 643
+| -12, 8, 0
+| [[DarkIce Mines]]
+|-
+| style="text-align:right" | 20
+| <code><nowiki>Krazoa Shrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 46
+| none
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 21
+| <code><nowiki>Desert Force Point Bottom</nowiki></code>
+| 5 x 5
+| style="text-align:right" | 14
+| style="text-align:right" | 14
+| style="text-align:right" | 475
+| 1, 16, -1
+| [[Desert Force Point]]
+|-
+| style="text-align:right" | 22
+| <code><nowiki>krazchamber</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| none
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 23
+| <code><nowiki>NewIceMt1</nowiki></code>
+| 5 x 6
+| style="text-align:right" | 14
+| style="text-align:right" | 14
+| style="text-align:right" | 64
+| -2, 3, 2
+| [[Ice Mountain]]
+|-
+| style="text-align:right" | 24
+| <code><nowiki>NewIceMt2</nowiki></code>
+| 6 x 5
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 49
+| 2, 8, 1
+| [[Ice Mountain]]
+|-
+| style="text-align:right" | 25
+| <code><nowiki>NewIceMt3</nowiki></code>
+| 4 x 9
+| style="text-align:right" | 20
+| style="text-align:right" | 20
+| style="text-align:right" | 79
+| -4, 8, 0
+| [[Ice Mountain]]
+|-
+| style="text-align:right" | 26
+| <code><nowiki>Animtest</nowiki></code>
+| 8 x 7
+| style="text-align:right" | 22
+| style="text-align:right" | 21
+| style="text-align:right" | 16
+| 2, -27, 0
+| [[Small and Test Maps]]
+|-
+| style="text-align:right" | 27
+| <code><nowiki>DarkIce Mines Level 2</nowiki></code>
+| 6 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 780
+| -12, 11, -1
+| [[DarkIce Mines]]
+|-
+| style="text-align:right" | 28
+| <code><nowiki>BOSS Galdon DIM3</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 67
+| -11, 12, -2
+| [[DarkIce Mines]]
+|-
+| style="text-align:right" | 29
+| <code><nowiki>CapeClaw</nowiki></code>
+| 10 x 10
+| style="text-align:right" | 96
+| style="text-align:right" | 62
+| style="text-align:right" | 873
+| 2, 26, 0
+| [[Cape Claw]]
+|-
+| style="text-align:right" | 30
+| <code><nowiki>InsideGalleon</nowiki></code>
+| 1 x 3
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 58
+| -7, -28, 0
+| [[General Scales Galleon]]
+|-
+| style="text-align:right" | 31
+| <code><nowiki>DFShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 67
+| 24, -27, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 32
+| <code><nowiki>MMShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 57
+| 21, -27, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 33
+| <code><nowiki>ECShrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 62
+| 21, -21, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 34
+| <code><nowiki>GPShrine</nowiki></code>
+| 2 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 95
+| 24, -21, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 35
+| <code><nowiki>Diamond Bay</nowiki></code>
+| 6 x 9
+| style="text-align:right" | 31
+| style="text-align:right" | 31
+| style="text-align:right" | 651
+| -15, -1, 0
+| [[Diamond Bay]]
+|-
+| style="text-align:right" | 36
+| <code><nowiki>EarthWalker Temple</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 36
+| style="text-align:right" | 36
+| style="text-align:right" | 283
+| none
+| [[EarthWalker Temple]]
+|-
+| style="text-align:right" | 37
+| <code><nowiki>Willow Grove</nowiki></code>
+| 4 x 5
+| style="text-align:right" | 13
+| style="text-align:right" | 13
+| style="text-align:right" | 174
+| -8, -4, 0
+| [[Willow Grove]]
+|-
+| style="text-align:right" | 38
+| <code><nowiki>BlackWater Canyon</nowiki></code>
+| 10 x 7
+| style="text-align:right" | 50
+| style="text-align:right" | 50
+| style="text-align:right" | 534
+| 0, 32, 0
+| [[BlackWater Canyon]]
+|-
+| style="text-align:right" | 39
+| <code><nowiki>DBShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 66
+| 18, -27, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 40
+| <code><nowiki>NWShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 62
+| 18, -21, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 41
+| <code><nowiki>CCShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 59
+| 15, -27, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 42
+| <code><nowiki>WGShrine</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 58
+| 15, -21, 0
+| [[Krazoa Shrines]]
+|-
+| style="text-align:right" | 43
+| <code><nowiki>CloudRunner - Race</nowiki></code>
+| 10 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 137
+| -20, 29, -2
+| [[CloudRunner Fortress]]
+|-
+| style="text-align:right" | 44
+| <code><nowiki>BOSS Drakor</nowiki></code>
+| 5 x 4
+| style="text-align:right" | 9
+| style="text-align:right" | 9
+| style="text-align:right" | 14
+| 7, 8, 0
+| [[Bosses]]
+|-
+| style="text-align:right" | 45
+| <code><nowiki>WMinsert</nowiki></code>
+| 3 x 3
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| none
+| [[Warlock Mountain]]
+|-
+| style="text-align:right" | 46
+| <code><nowiki>DarkIce Mines - Caves</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| -11, 6, -1
+| [[DarkIce Mines]]
+|-
+| style="text-align:right" | 47
+| <code><nowiki>DarkIce Mines - Lava</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| -10, 4, -1
+| [[DarkIce Mines]]
+|-
+| style="text-align:right" | 48
+| <code><nowiki>BOSS TRex</nowiki></code>
+| 4 x 5
+| style="text-align:right" | 16
+| style="text-align:right" | 16
+| style="text-align:right" | 175
+| -22, -13, 0
+| [[Walled City]]
+|-
+| style="text-align:right" | 49
+| <code><nowiki>MikesLava</nowiki></code>
+| 3 x 2
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| none
+| [[Small and Test Maps]]
+|-
+| style="text-align:right" | 50
+| <code><nowiki>Desert Force Point Top</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 89
+| 1, 17, 0
+| [[Desert Force Point]]
+|-
+| style="text-align:right" | 51
+| <code><nowiki>Swap Store</nowiki></code>
+| 3 x 3
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 112
+| -1, -1, 0
+| [[Swap Store]]
+|-
+| style="text-align:right" | 52
+| <code><nowiki>Dragon Rock - Bottom</nowiki></code>
+| 8 x 8
+| style="text-align:right" | 23
+| style="text-align:right" | 23
+| style="text-align:right" | 340
+| 2, -8, -1
+| [[Dragon Rock]]
+|-
+| style="text-align:right" | 53
+| <code><nowiki>BOSS Kamerian Dragon</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+| style="text-align:right" | 23
+| 2, -8, 0
+| [[Dragon Rock]]
+|-
+| style="text-align:right" | 54
+| <code><nowiki>Magic Cave - Small</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+| style="text-align:right" | 6
+| -3, -27, 0
+| [[Small and Test Maps]]
+|}
+
+Notes:
+
+* Not on the world grid: 1, 17, 20, 22, 36, 45 and 49.
+* The player sees other names in a few places: SNOWHORN WASTES for map 10 (text 559), and VOLCANO FORCE POINT TEMPLE for map 4 (text 554). Texts 551 to 567 are the signs. 13 maps have a <code><nowiki>LevelName</nowiki></code> object that shows one. There is a sign text for the Desert Force Point, Warlock Mountain and Golden Plains too, but no <code><nowiki>LevelName</nowiki></code> object in those maps.
+* 130 of the 1,102 blocks are not used by any map.
+
+== How the places are joined ==
+
+Neighbours on the same layer of the world grid:
+
+{| class="wikitable"
+|-
+! Place
+! Borders on
+|-
+| [[SwapStone Hollow]]
+| Northern Wastes, Walled City, Diamond Bay, Willow Grove
+|-
+| [[Northern Wastes]]
+| SwapStone Hollow, DarkIce Mines, Ice Mountain
+|-
+| [[Diamond Bay]]
+| SwapStone Hollow, Walled City, Volcano Force Point
+|-
+| [[Willow Grove]]
+| SwapStone Hollow, Dragon Rock
+|-
+| [[SwapStone Circle]]
+| Discovery Falls, Golden Plains, Cape Claw, BlackWater Canyon
+|-
+| [[Discovery Falls]]
+| SwapStone Circle, Moon Mountain Pass, BlackWater Canyon
+|-
+| [[Moon Mountain Pass]]
+| Discovery Falls, CloudRunner Fortress
+|-
+| [[Golden Plains]]
+| SwapStone Circle, Desert Force Point
+|-
+| [[Cape Claw]]
+| SwapStone Circle, BlackWater Canyon, Krazoa Palace
+|}
+
+So the world has two halves that do not touch: Sabre's around SwapStone Hollow and Krystal's around SwapStone Circle. [[Warlock Mountain]] and the [[SwapStones and Warpstones|SwapStones]] join them.
+
+== Moving parts ==
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+|-
+| style="text-align:right" | 55
+| <code><nowiki>dfpodium</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 56
+| <code><nowiki>dfcradle</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 57
+| <code><nowiki>dfcavehatch1</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 58
+| <code><nowiki>dfcavehatch2</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 59
+| <code><nowiki>scstatue</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 60
+| <code><nowiki>galleonship</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 36
+|-
+| style="text-align:right" | 61
+| <code><nowiki>cfgalleon</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 62
+| <code><nowiki>cfgangplank</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 63
+| <code><nowiki>nwtreebridge</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 64
+| <code><nowiki>cfdungeonblock</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 65
+| <code><nowiki>cloudrunnermap</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 66
+| <code><nowiki>cfledge</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 67
+| <code><nowiki>cfcolumn</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 68
+| <code><nowiki>nwboulder</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 69
+| <code><nowiki>cfprisondoor</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 70
+| <code><nowiki>cfprisoncage</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 71
+| <code><nowiki>nwtreebridge2</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 72
+| <code><nowiki>dimcannon</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 73
+| <code><nowiki>dimpushblock</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 74
+| <code><nowiki>dimcannonbase</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 75
+| <code><nowiki>dimhornplinth</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 76
+| <code><nowiki>nwshcolpush</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 77
+| <code><nowiki>dim2lift</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 78
+| <code><nowiki>dim2icefloe</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 79
+| <code><nowiki>dim2icefloe1</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 80
+| <code><nowiki>dim2icefloe2</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 81
+| <code><nowiki>cfliftplat</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 82
+| <code><nowiki>imspacecraft</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 8
+|-
+| style="text-align:right" | 83
+| <code><nowiki>dimbossgut</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 84
+| <code><nowiki>shlily</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 85
+| <code><nowiki>vfpslide1</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 86
+| <code><nowiki>vfpslide2</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 87
+| <code><nowiki>drpushcart</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 7
+|-
+| style="text-align:right" | 88
+| <code><nowiki>drliftplat</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 5
+|-
+| style="text-align:right" | 89
+| <code><nowiki>drhighplat</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 90
+| <code><nowiki>dim2stonepillar</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 91
+| <code><nowiki>bossdrakorrock</nowiki></code>
+| style="text-align:right" | 3
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 92
+| <code><nowiki>wcbouncycrate</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 93
+| <code><nowiki>wcpushblock</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 94
+| <code><nowiki>wctemplelift</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 95
+| <code><nowiki>kameriancolumn</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 96
+| <code><nowiki>dbstepstone</nowiki></code>
+| style="text-align:right" | 0
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 97
+| <code><nowiki>vfppushblock</nowiki></code>
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|}
+
+Four of them have odd data: 83, 91 and 95 have no objects, and 96 has no block.
+
+== Sources ==
+
+* The ROM: <code><nowiki>MAPINFO.bin</nowiki></code>, <code><nowiki>MAPS.bin</nowiki></code>, <code><nowiki>globalma.bin</nowiki></code>, <code><nowiki>WARPTAB.bin</nowiki></code>. The formats are in [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/file_formats.md File formats].
+
+[[Category:Places]]
+[[Category:Technical]]

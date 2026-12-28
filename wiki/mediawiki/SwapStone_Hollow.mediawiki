@@ -1,0 +1,87 @@
+A green valley with a river, home of the [[ThornTail|ThornTails]] and of [[SwapStones and Warpstones|Rocky the SwapStone]]. It is the centre of Sabre's half of the game.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 7
+| <code><nowiki>SwapStone Hollow</nowiki></code>
+| 7 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 479
+| -14, -5, 0
+|-
+| style="text-align:right" | 8
+| <code><nowiki>SwapStone Hollow 2</nowiki></code>
+| 2 x 5
+| style="text-align:right" | 7
+| style="text-align:right" | 7
+| style="text-align:right" | 57
+| -13, -4, -1
+|}
+
+Map 8 is an underground part below the Hollow. The Hollow borders on the [[Northern Wastes]], the [[Walled City]], [[Diamond Bay]] and [[Willow Grove]].
+
+== In the story ==
+
+* Sabre and Tricky dig a tunnel into the Hollow (text 254) and find Tricky's mother ill. The SharpClaw had been here (texts 94 and 255).
+* Ten white mushrooms cure her (texts 95 and 256).
+* Purple mushrooms, planted in the ground, open the path to the SwapStone (texts 152 and 257).
+* A ThornTail sells Sabre a log, on which he rides downstream (texts 287, 288 and 328).
+* The queen later opens the "Jungle Door" to the Walled City (texts 319 and 538).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>SHswapstone</nowiki></code>, <code><nowiki>SHswaplift</nowiki></code>
+| style="text-align:right" | 1, 1
+| The SwapStone and its lift
+|-
+| <code><nowiki>SHqueenearthwal</nowiki></code>
+| style="text-align:right" | 1
+| Tricky's mother
+|-
+| <code><nowiki>SHthorntail</nowiki></code>
+| style="text-align:right" | 3
+| ThornTails
+|-
+| <code><nowiki>SHbluemushroom</nowiki></code>
+| style="text-align:right" | 10
+| Tricky's food. They run and must be stunned (text 599)
+|-
+| <code><nowiki>SHrocketmushroo</nowiki></code>
+| style="text-align:right" | 7
+|
+|-
+| <code><nowiki>SHkillermushroo</nowiki></code>
+| style="text-align:right" | 13
+| In the underground part
+|-
+| <code><nowiki>SHwaterlily</nowiki></code>
+| style="text-align:right" | 6
+| Water lilies
+|-
+| <code><nowiki>SHVineDoor</nowiki></code>, <code><nowiki>SHvines</nowiki></code>
+| style="text-align:right" | 5, 4
+| Thorny barriers
+|}
+
+On a later ''Star Fox Adventures'' disc it is called ThornTail Hollow.
+
+== Sources ==
+
+* The ROM: texts 94, 95, 152, 254 to 258, 287, 288, 319, 328, 538, 561, 599; map data.
+
+[[Category:Places]]

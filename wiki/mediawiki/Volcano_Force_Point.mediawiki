@@ -1,0 +1,66 @@
+One of the Force Point Temples, in a volcano next to [[Diamond Bay]]. The temples draw magic energy from inside the planet. [[SpellStones]] stop the flow (texts 146 and 148).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 4
+| <code><nowiki>Volcano Force Point</nowiki></code>
+| 7 x 10
+| style="text-align:right" | 33
+| style="text-align:right" | 33
+| style="text-align:right" | 648
+| -25, -5, 0
+|}
+
+== In the story ==
+
+* The gateway lies beyond Diamond Bay. The PointBack's gift opens it (texts 291 and 546).
+* Each SpellStone opens its own path through the temple. Sabre places the first stone on the first visit (texts 292 to 294) and the third on the second (texts 332 to 334).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>VFP_SpellPlace</nowiki></code>
+| style="text-align:right" | 2
+| Places for a SpellStone
+|-
+| <code><nowiki>VFP_statuea</nowiki></code>, <code><nowiki>VFP_statueb</nowiki></code>, <code><nowiki>VFP_statueball</nowiki></code>
+| style="text-align:right" | 6, 4, 2
+| Statues; the clue of text 292 is to look at them closely
+|-
+| <code><nowiki>VFPDragHead</nowiki></code>
+| style="text-align:right" | 12
+| Dragon heads that breathe fire (<code><nowiki>VFPDragBreath</nowiki></code>)
+|-
+| <code><nowiki>VFP_lavapool</nowiki></code>, <code><nowiki>VFP_flamepoint</nowiki></code>
+| style="text-align:right" | 14, 4
+|
+|-
+| <code><nowiki>VFPLift1</nowiki></code>, <code><nowiki>VFPLift2</nowiki></code>, <code><nowiki>VFPLift3</nowiki></code>
+| style="text-align:right" | 1, 2, 1
+| Lifts
+|-
+| <code><nowiki>BigScorpionRobo</nowiki></code>, <code><nowiki>ScorpionRobot</nowiki></code>
+| style="text-align:right" | 5, 2
+| Robots
+|}
+
+Object number 699, <code><nowiki>VFP_ObjCreator</nowiki></code>, makes more objects during play.
+
+== Sources ==
+
+* The ROM: texts 146, 148, 291 to 294, 332 to 334, 546, 554; map data.
+
+[[Category:Places]]

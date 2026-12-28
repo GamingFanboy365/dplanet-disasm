@@ -1,0 +1,179 @@
+The game is split in two. A core of about 560,000 bytes of code stays in memory: the engine, libultra and the loader. Everything else sits in 796 overlays, which the strings in the ROM call DLLs. They are loaded when needed and can be placed at any address.
+
+{| class="wikitable"
+|-
+! DLLs
+! style="text-align:right" | Number
+! What
+|-
+| 1 to 103
+| style="text-align:right" | 103
+| Engine modules, menus, cameras
+|-
+| 104 to 185
+| style="text-align:right" | 82
+| Effect scripts for <code><nowiki>modgfx</nowiki></code>
+|-
+| 186 to 208
+| style="text-align:right" | 23
+| Effect scripts for <code><nowiki>projgfx</nowiki></code>
+|-
+| 209 to 796
+| style="text-align:right" | 588
+| Behaviour of objects
+|}
+
+== Main modules ==
+
+{| class="wikitable"
+|-
+! style="text-align:right" | DLL
+! Name
+! Job
+|-
+| style="text-align:right" | 1
+| hud
+| Displays during play
+|-
+| style="text-align:right" | 2
+| camcontrol
+| Picks the camera (DLLs 84 to 103)
+|-
+| style="text-align:right" | 3
+| animseq
+| Plays cutscenes
+|-
+| style="text-align:right" | 4
+| race
+| Checkpoints and positions
+|-
+| style="text-align:right" | 5, 6
+| amseq, amsfx
+| Music and sound effects
+|-
+| style="text-align:right" | 7 to 11
+| newday, newfog, newclouds, newstars, newlfx
+| Day and night, fog, clouds, stars, light effects
+|-
+| style="text-align:right" | 13 to 17
+| expgfx, modgfx, projgfx, partfx
+| Particles and effects
+|-
+| style="text-align:right" | 18, 33
+| objfsa, baddiecontrol
+| State machines, enemies
+|-
+| style="text-align:right" | 21, 22
+| gametext, subtitles
+| Texts
+|-
+| style="text-align:right" | 26
+| curves
+| Paths
+|-
+| style="text-align:right" | 29, 31
+| gameplay, savegame
+| Game state, saves
+|-
+| style="text-align:right" | 30
+| tasktext
+| Names and clues of the tasks
+|}
+
+The names of the modules come from strings in the ROM and from a list on a later ''Star Fox Adventures'' disc.
+
+== Objects ==
+
+Everything placed in a map is an object: characters, doors, triggers, lamps. There are 1,269 definitions, and 1,238 of them name a DLL. The maps hold 13,870 placements. Object names are at most 15 letters long, so many are cut off, such as <code><nowiki>SHqueenearthwal</nowiki></code>. Most start with a short code for the place:
+
+{| class="wikitable"
+|-
+! Code
+! Place
+! Code
+! Place
+|-
+| <code><nowiki>BW</nowiki></code>
+| BlackWater Canyon
+| <code><nowiki>KT</nowiki></code>
+| RedEye boss
+|-
+| <code><nowiki>CC</nowiki></code>
+| Cape Claw
+| <code><nowiki>MMP</nowiki></code>
+| Moon Mountain Pass
+|-
+| <code><nowiki>CF</nowiki></code>
+| CloudRunner Fortress
+| <code><nowiki>NW</nowiki></code>
+| Northern Wastes
+|-
+| <code><nowiki>CR</nowiki></code>
+| CloudRunner race
+| <code><nowiki>RD</nowiki></code>
+| Rolling Demo
+|-
+| <code><nowiki>DB</nowiki></code>
+| Diamond Bay
+| <code><nowiki>SB</nowiki></code>
+| Galleon
+|-
+| <code><nowiki>DF</nowiki></code>
+| Discovery Falls
+| <code><nowiki>SC</nowiki></code>
+| SwapStone Circle
+|-
+| <code><nowiki>DFP</nowiki></code>
+| Desert Force Point
+| <code><nowiki>SH</nowiki></code>
+| SwapStone Hollow
+|-
+| <code><nowiki>DIM</nowiki></code>, <code><nowiki>DIM2</nowiki></code>
+| DarkIce Mines
+| <code><nowiki>SP</nowiki></code>
+| Swap Store
+|-
+| <code><nowiki>DR</nowiki></code>
+| Dragon Rock
+| <code><nowiki>VFP</nowiki></code>
+| Volcano Force Point
+|-
+| <code><nowiki>GP</nowiki></code>
+| Golden Plains
+| <code><nowiki>WC</nowiki></code>
+| Walled City
+|-
+| <code><nowiki>IM</nowiki></code>
+| Ice Mountain
+| <code><nowiki>WG</nowiki></code>
+| Willow Grove
+|-
+| <code><nowiki>KP</nowiki></code>
+| Krazoa Palace
+| <code><nowiki>WL</nowiki></code>, <code><nowiki>WM</nowiki></code>
+| Warlock Mountain
+|}
+
+<code><nowiki>SH</nowiki></code> after a code (<code><nowiki>DFSH</nowiki></code>, <code><nowiki>MMSH</nowiki></code> and so on) stands for the [[Krazoa Shrines|shrine]] of that place.
+
+== Texts and speech ==
+
+<code><nowiki>GAMETEXT.bin</nowiki></code> holds 610 texts in six languages. Only English is complete. In subtitles each line has a time in milliseconds or a command, as text 4 explains. Speech is stored as MPEG audio. The ROM credits the Miles Sound System for it (text 242).
+
+== Debug text ==
+
+Many DLLs still hold messages for the developers, though the code that printed them is mostly gone. They tell what the DLL does and sometimes name the source file, for example <code><nowiki>gameplay.c</nowiki></code>, <code><nowiki>curves.c</nowiki></code> and <code><nowiki>krystal.c</nowiki></code>.
+
+== More ==
+
+* [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/rom_layout.md ROM layout]
+* [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/dll_format.md DLL format and loader]
+* [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/objects.md Objects] and [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/file_formats.md File formats]
+* [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/emulator.md Emulator]
+* [[Diddy Kong Racing Heritage]]
+
+== Sources ==
+
+* The ROM: core, DLLs, object list; text 242.
+
+[[Category:Technical]]

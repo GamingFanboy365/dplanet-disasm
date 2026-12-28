@@ -1,0 +1,82 @@
+The home of the [[LightFoot]] and of [[SwapStones and Warpstones|Rubble the SwapStone]]. It is the centre of Krystal's half of the game.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 14
+| <code><nowiki>SwapStone Circle</nowiki></code>
+| 6 x 5
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 445
+| -3, 24, 0
+|}
+
+It borders on [[Cape Claw]], [[Discovery Falls]], [[Golden Plains]] and [[BlackWater Canyon]].
+
+== In the story ==
+
+* Krystal looks for scarabs here to bribe the guard of Cape Claw (text 259).
+* She meets the tribe as a supposed thief and passes their trials (texts 185, 230, 263 and 264).
+* The chief gives her the key to Moon Mountain Pass (text 300).
+* After the desert temple she sees a mirage and swaps to Sabre here (text 318).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>SHswapstone</nowiki></code>, <code><nowiki>SHswaplift</nowiki></code>
+| style="text-align:right" | 1, 1
+| The SwapStone and its lift
+|-
+| <code><nowiki>SC_chieflightfo</nowiki></code>, <code><nowiki>SC_lightfoot</nowiki></code>, <code><nowiki>SC_babylightfoo</nowiki></code>
+| style="text-align:right" | 3, 2, 1
+| LightFoot
+|-
+| <code><nowiki>SC_beacon</nowiki></code>
+| style="text-align:right" | 3
+| Beacons to light with Kyte's flame; tumbleweed is the firewood (text 264)
+|-
+| <code><nowiki>SC_totempole</nowiki></code>, <code><nowiki>SC_totempuzzle</nowiki></code>
+| style="text-align:right" | 4, 6
+| Totem poles
+|-
+| <code><nowiki>SC_totembond</nowiki></code>, <code><nowiki>SC_totemstrengt</nowiki></code>
+| style="text-align:right" | 1, 1
+| Trials
+|-
+| <code><nowiki>SC_MusicTree</nowiki></code>
+| style="text-align:right" | 3
+| Trees with sound
+|-
+| <code><nowiki>SC_golden_nugge</nowiki></code>
+| style="text-align:right" | 2
+| Golden nuggets
+|-
+| <code><nowiki>SC_BWC_door</nowiki></code>
+| style="text-align:right" | 1
+| Door, by its name to BlackWater Canyon
+|-
+| <code><nowiki>TumbleWeedBush1</nowiki></code>
+| style="text-align:right" | 3
+|
+|}
+
+On a later ''Star Fox Adventures'' disc it is called LightFoot Village.
+
+== Sources ==
+
+* The ROM: texts 185, 230, 259, 263, 264, 300, 318, 560; map data.
+
+[[Category:Places]]

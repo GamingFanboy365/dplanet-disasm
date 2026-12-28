@@ -1,0 +1,48 @@
+Sabre is one of the two heroes, a wolf who fights with a sword. Kev Bayliss, the art lead, calls him the project's second main character after Timber ([https://www.videogameschronicle.com/features/opinion/dinosaur-planet-leak/ VGC]).
+
+== In the story ==
+
+* Sabre is the son of [[Randorn]] (text 3 calls the wizard "Sabre's father"). A brother of Sabre has died. Randorn blamed himself and left (text 58).
+* He came from another planet, together with [[Krystal]] (text 71).
+* His partner is Prince [[Tricky]], whom he frees from the [[SharpClaw]] at the start (text 251).
+* His half of the quest covers [[Ice Mountain]], [[SwapStone Hollow]], the [[DarkIce Mines]], [[Diamond Bay]], the [[Volcano Force Point]] and the [[Walled City]]. See [[Story and Quest]].
+
+The SharpClaw he races call him "wolf" (texts 61 to 67).
+
+== In the ROM ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Number
+! Notes
+|-
+| <code><nowiki>Sabre</nowiki></code>
+| style="text-align:right" | 1
+| The player. DLL 210, the same code as Krystal; four models
+|-
+| <code><nowiki>AnimSabre</nowiki></code>
+| style="text-align:right" | 1064
+| Actor for cutscenes
+|-
+| <code><nowiki>sword</nowiki></code>
+| style="text-align:right" | 7
+| DLL 251, shared with the staff and the SharpClaw club
+|-
+| <code><nowiki>SabreBaddie</nowiki></code>
+| style="text-align:right" | 25
+| DLL 225, an enemy with this name; not placed in a map
+|-
+| <code><nowiki>WCSabreChase</nowiki></code>
+| style="text-align:right" | 254
+| DLL 778, for the RedEye chase in the Walled City
+|}
+
+This build shows a model of Fox McCloud in Sabre's place ([https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]). The object is still called <code><nowiki>Sabre</nowiki></code>, and texts such as 27, 44, 198 and 538 still use the name. See [[Fox McCloud in the ROM]].
+
+== Sources ==
+
+* The ROM: texts 3, 27, 44, 58, 61 to 67, 71, 198, 251, 538; object list.
+* Web pages linked above.
+
+[[Category:Characters]]

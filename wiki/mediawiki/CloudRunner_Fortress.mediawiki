@@ -1,0 +1,130 @@
+The seat of the [[CloudRunner]] queen, high above [[Moon Mountain Pass]]. The [[SharpClaw]] have taken it when [[Krystal]] arrives.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 12
+| <code><nowiki>CloudRunner Fortress</nowiki></code>
+| 10 x 6
+| style="text-align:right" | 30
+| style="text-align:right" | 30
+| style="text-align:right" | 910
+| -15, 29, 0
+|-
+| style="text-align:right" | 15
+| <code><nowiki>CloudRunner - Treasure</nowiki></code>
+| 5 x 4
+| style="text-align:right" | 7
+| style="text-align:right" | 6
+| style="text-align:right" | 130
+| -20, 28, -1
+|-
+| style="text-align:right" | 16
+| <code><nowiki>CloudRunner - Dungeon</nowiki></code>
+| 2 x 2
+| style="text-align:right" | 2
+| style="text-align:right" | 2
+| style="text-align:right" | 137
+| -18, 31, 0
+|-
+| style="text-align:right" | 17
+| <code><nowiki>CloudRunner - TrapRooms</nowiki></code>
+| 6 x 4
+| style="text-align:right" | 6
+| style="text-align:right" | 6
+| style="text-align:right" | 0
+| none
+|-
+| style="text-align:right" | 43
+| <code><nowiki>CloudRunner - Race</nowiki></code>
+| 10 x 6
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 137
+| -20, 29, -2
+|}
+
+The treasure caves and the race lie below the fortress. Map 17, the trap rooms, has six blocks of scenery and no objects, and it has no place in the world. It is unused.
+
+== In the story ==
+
+* [[General Scales]] asks the queen for the SpellStone and kills her (texts 16 to 20 and 304).
+* Krystal is locked up, meets the guardian Bonehead and escapes with the Illusion Spell (text 305).
+* She restores the power with crystals (text 306), rescues [[Kyte]] from the royal chambers (text 307) and five babies (text 308).
+* She stops the SharpClaw who are carrying off the gold (text 309).
+* Through a drained pool she reaches the treasure caves (text 310). Scales has waited for her to do the work and takes the stone (text 49). She wins it back in a jet bike race (text 311), and Bonehead activates it (text 312).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Map
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>CFWindLift</nowiki></code>, <code><nowiki>CFWindSwitch</nowiki></code>
+| style="text-align:right" | 12
+| style="text-align:right" | 3, 11
+| Lifts on wind
+|-
+| <code><nowiki>CFPowerBase</nowiki></code>
+| style="text-align:right" | 12
+| style="text-align:right" | 3
+| Bases for the three power crystals
+|-
+| <code><nowiki>CFCloudBaby</nowiki></code>
+| style="text-align:right" | 12, 15
+| style="text-align:right" | 3, 1
+| Babies. The fifth is in the galleon (map 30)
+|-
+| <code><nowiki>CFGoldenPerch</nowiki></code>, <code><nowiki>CFKyteGoldPerch</nowiki></code>
+| style="text-align:right" | 12
+| style="text-align:right" | 5, 1
+| Golden perches
+|-
+| <code><nowiki>RobotAnimPatrol</nowiki></code>, <code><nowiki>RobotAnimPatro2</nowiki></code>
+| style="text-align:right" | 12
+| style="text-align:right" | 6, 3
+| Patrol robots with a beam
+|-
+| <code><nowiki>InfoPoint</nowiki></code>
+| style="text-align:right" | 12, 16
+| style="text-align:right" | 6, 2
+| Signs (texts 573 to 580)
+|-
+| <code><nowiki>CFSupTreasureCh</nowiki></code>, <code><nowiki>CFTreasureChest</nowiki></code>
+| style="text-align:right" | 15
+| style="text-align:right" | 5, 1
+| Treasure chests
+|-
+| <code><nowiki>CFPrisonCage</nowiki></code>, <code><nowiki>CFPrisonGuard</nowiki></code>, <code><nowiki>CFPrisonUncle</nowiki></code>
+| style="text-align:right" | 16
+| style="text-align:right" | 4, 1, 1
+| Cages, a guard and "uncle"
+|-
+| <code><nowiki>CFGuardian</nowiki></code>
+| style="text-align:right" | 16, 43
+| style="text-align:right" | 1, 1
+| Bonehead
+|-
+| <code><nowiki>CRFuelTank</nowiki></code>, <code><nowiki>CRSpellstone</nowiki></code>
+| style="text-align:right" | 43
+| style="text-align:right" | 13, 1
+| Fuel for the bike and the prize
+|}
+
+The debug text of the bike's DLL knows the case "RAN OUT OF FUEL".
+
+== Sources ==
+
+* The ROM: texts 3, 16 to 26, 49, 241, 303 to 312, 552, 573 to 580; map data; DLL 732.
+
+[[Category:Places]]

@@ -1,0 +1,167 @@
+Each menu is a DLL (code overlay). The words come from the game texts.
+
+{| class="wikitable"
+|-
+! style="text-align:right" | DLL
+! Menu
+! Texts
+|-
+| style="text-align:right" | 60
+| First screen: Expansion Pak check, sound credits
+| 242, 243
+|-
+| style="text-align:right" | 62
+| Language list and PRESS START
+| 238
+|-
+| style="text-align:right" | 63
+| Game select: new, copy, erase, play time
+| 236
+|-
+| style="text-align:right" | 64
+| Name entry: A to Z, <code><nowiki>.</nowiki></code>, <code><nowiki>!</nowiki></code> and END
+| 237
+|-
+| style="text-align:right" | 65
+| Options
+| 239, 501 to 503
+|-
+| style="text-align:right" | 66
+| Pause
+| 0
+|-
+| style="text-align:right" | 67
+| Game over: continue, save, use a Duster
+| 512
+|-
+| style="text-align:right" | 70
+| Level select
+| own text
+|-
+| style="text-align:right" | 71
+| Small menu: CONTINUE, SWAP, TO WARLOCK
+| own text
+|-
+| style="text-align:right" | 75
+| The menu on the C buttons during play
+| 3
+|-
+| style="text-align:right" | 78
+| Credits
+| 509
+|-
+| style="text-align:right" | 79
+| SwapStone menu: WARP, SWAP, SHOP
+| 511
+|}
+
+The language list has English, French, German, Spanish, Italian and Japanese. In the data, texts 236 to 239 are translated into the four other European languages, and text 501 only into German. Japanese is empty.
+
+== Options ==
+
+Text 239 lists them: DISPLAY, CONTROL, CHEATS, VIDEO, AUDIO, CINEMA, SUBTITLES and INSTRUMENTS.
+
+* '''Video''': screen size full, wide or cinema; ratio normal or 16:9; screen position; brightness.
+* '''Audio''': stereo, surround, mono or headphones; levels for music, effects and speech.
+* '''Control''': which button, tap or hold for the lock, and a view of the layout.
+* '''Instruments''' is a developer option: DLL 19 prints numbers on the screen.
+
+== Controls ==
+
+Text 501 names the functions for the layout screen: action, select, attack, cancel, jump and avoid while locked, camera, magic spells, sidekick, objects, head cam, lock, pause and an info display. From the tutorial texts:
+
+{| class="wikitable"
+|-
+! Button
+! Use
+! style="text-align:right" | Text
+|-
+| Left C
+| Spell menu
+| style="text-align:right" | 589
+|-
+| Right C
+| Object menu
+| style="text-align:right" | 591
+|-
+| Z
+| Tap or hold to lock the camera; ready spell
+| style="text-align:right" | 583, 589
+|-
+| A
+| Attack, speak, use, grab
+| style="text-align:right" | 583, 594, 595
+|-
+| B
+| Dodge while locked; cancel a spell
+| style="text-align:right" | 583, 589
+|}
+
+== Cheats and cinema ==
+
+Text 502 has seven cheat names. Two are real: BIG HEAD and GIANT HEAD. The others are BLANK 1 to BLANK 5. Text 503 has CINEMA 1 to CINEMA 5. The game state DLL (29) keeps a flag for each cheat and cinema and prints "CHEAT OUT OF RANGE" for a wrong number. How they were to be unlocked is not known. The replay disks of the [[Swap Store]] sound like a way to unlock scenes, but this is a guess.
+
+== Level select ==
+
+DLL 70 is a menu for the developers with 44 entries. Each entry asks the engine for a map, so it is good evidence for what the maps are.
+
+{| class="wikitable"
+|-
+! Entries
+! Map
+|-
+| SWAPSTONE HOLLOW, SWAPSTONE CIRCLE
+| 7, 14
+|-
+| DARKICE MINES, DARKICE MINES TWO
+| 19, 26 (the animation test map)
+|-
+| CLOUDRUNNER FORTRESS, CLOUDRUNNER RACE
+| 12, 43
+|-
+| NORTHERN WASTES, EARTHWALKER TEMPLE, WILLOW GROVE
+| 10, 36, 37
+|-
+| DIAMOND BAY, DISCOVERY FALLS, MOON MOUNTAIN PASS
+| 35, 6, 18
+|-
+| CAPE CLAW, GOLDEN PLAINS, ICE MOUNTAIN
+| 29, 9, 23
+|-
+| DESERT FORCE POINT, VOLCANO FORCE POINT
+| 21, 4
+|-
+| TEST OF COMBAT, STRENGTH, FEAR, CHARACTER
+| 31, 39, 32, 41
+|-
+| TEST OF KNOWLEDGE, SACRIFICE, SKILL, MAGIC
+| 34, 40, 33, 42
+|-
+| DARKICE BOSS, DRAKOR FINAL BOSS
+| 28, 44
+|-
+| ENERGY DEMO
+| 36
+|-
+| WALLED CITY, DRAGON ROCK, KRAZOA PALACE, BLACKWATER CANYON, GENERAL SCALES BOSS, BLACKWATER BOSS, KAMERIA DRAGON BOSS
+| message "LEVEL NOT AVAILABLE"
+|-
+| EARTHWALKER ACT TWO, WARLOCK ACT ONE to SIX
+| saved game states 8 and 10 to 15
+|-
+| NEW GAME, LOAD GAME
+|
+|}
+
+The menu draws its text through a library that is no longer in the ROM: its import 321 points to a stub that writes to address 0. So it most likely cannot run as it is. See [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/dll_format.md DLL format].
+
+== Test pages ==
+
+Several texts are for the developers: 4 explains the subtitle commands, 14 shows colours, 15 the character set, and 93 scolds whoever forgot to update the text file. See [[Unused Content]].
+
+== Sources ==
+
+* The ROM: the texts and DLLs named above.
+
+[[Category:Gameplay]]
+[[Category:Technical]]

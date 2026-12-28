@@ -1,0 +1,76 @@
+A coast with a tide, a [[Krazoa Shrines|Krazoa shrine]] and the way to the [[Volcano Force Point]]. The river from [[SwapStone Hollow]] ends here (text 139).
+
+{| class="wikitable"
+|-
+! style="text-align:right" | Map
+! Name in the ROM
+! Grid
+! style="text-align:right" | Cells in use
+! style="text-align:right" | Blocks
+! style="text-align:right" | Objects
+! World position
+|-
+| style="text-align:right" | 35
+| <code><nowiki>Diamond Bay</nowiki></code>
+| 6 x 9
+| style="text-align:right" | 31
+| style="text-align:right" | 31
+| style="text-align:right" | 651
+| -15, -1, 0
+|}
+
+It borders on SwapStone Hollow, the [[Walled City]] and the Volcano Force Point.
+
+== In the story ==
+
+* Sabre arrives on a log (text 288).
+* A PointBack dinosaur has lost her eggs to rising water and thieves (texts 76 and 124 to 128). For an egg she helps the hero into the temple; she asks again at every visit with a [[SpellStones|SpellStone]] (texts 290, 330, 331 and 546).
+* The map shows the place of a magic diamond, which opens the route to the volcano (texts 81 and 82).
+* The shrine opens when some enemies are beaten (text 295). It holds the Test of Strength (text 296).
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align:right" | Count
+! What
+|-
+| <code><nowiki>DBPointMum</nowiki></code>, <code><nowiki>DB_egg</nowiki></code>, <code><nowiki>DBbignest</nowiki></code>
+| style="text-align:right" | 1, 9, 1
+| The PointBack, her eggs and the nest
+|-
+| <code><nowiki>DBstealerworm</nowiki></code>
+| style="text-align:right" | 2
+| By its name, an egg thief
+|-
+| <code><nowiki>DBDiamond</nowiki></code>
+| style="text-align:right" | 4
+| Diamonds
+|-
+| <code><nowiki>DBlgtbeam</nowiki></code>, <code><nowiki>DBScaleTile</nowiki></code>, <code><nowiki>DBSpike</nowiki></code>
+| style="text-align:right" | 4, 6, 10
+| Traps and puzzles
+|-
+| <code><nowiki>DBKillBot</nowiki></code>, <code><nowiki>DBNatShield</nowiki></code>, <code><nowiki>DBshooterball</nowiki></code>
+| style="text-align:right" | 1, 3, 3
+| A robot, shields and turrets
+|-
+| <code><nowiki>SandGrabber</nowiki></code>, <code><nowiki>WG_Tentacle</nowiki></code>, <code><nowiki>WG_PollenCannon</nowiki></code>
+| style="text-align:right" | 5, 3, 3
+| Enemies
+|-
+| <code><nowiki>ZBomb</nowiki></code>
+| style="text-align:right" | 6
+| Bombs
+|}
+
+Debug messages in DLL 663 print a flood level and the case that no eggs are left. DLL 662 prints when an egg is stolen.
+
+On a later ''Star Fox Adventures'' disc the map is labelled as not used.
+
+== Sources ==
+
+* The ROM: texts 76 to 82, 124 to 128, 139, 288 to 296, 328 to 332, 527, 546, 551; map data; DLLs 658, 662 and 663.
+
+[[Category:Places]]
