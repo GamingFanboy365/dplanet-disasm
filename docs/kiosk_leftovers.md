@@ -382,7 +382,7 @@ The newer texts in the folder `gametext` no longer name Sabre, Kyte or Randorn.
   | Sequence 234, the end of the snow bike race | 204, 430 to 433 | `IM/winrace`, mixed the same way |
 
   They were found by comparing the sound waves; nobody has listened to them for this check. Nearly all pairs agree by 0.7 to 0.99, where 1 is identical; the weakest are
-  430 (0.53) and 358 (0.62), and clips that do not return reach 0.49 at most. So Fox probably still speaks with Sabre's recordings in places. The
+  423 (0.51, a laugh under music), 430 (0.53) and 358 (0.62), and clips that do not return reach 0.49 at most. So Fox probably still speaks with Sabre's recordings in places. The
   file names run in the order of the ROM's clips (`sh06a` to `sh06k` are 711 to 721), and the last two letters give the speaker, so they can name many of the ROM's clips.
 * The table of streams on the disc still uses the numbers of the ROM's sequences for the same scenes: 99 `IM/landing`, 105 `GB/Intro`, 131 `GB/Meeting`, 234 `IM/winrace`, 626 `SW/mamroot2`.
 * **`MUSIC.bin`, `AMBIENT.bin`**: the same as in the ROM.
