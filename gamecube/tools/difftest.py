@@ -106,6 +106,7 @@ class Mips(Machine):
         uc.ctl_set_cpu_model(M.UC_CPU_MIPS64_R4000)
         uc.mem_map(0, SIZE)
         uc.mem_map(0x1F000000, 0x1000)
+        uc.mem_map(0x04500000, 0x1000)          # registers of the audio output, for amHandleFrame: always 0
         uc.mem_write(0, dump)
         uc.reg_write(M.UC_MIPS_REG_CP0_STATUS, uc.reg_read(M.UC_MIPS_REG_CP0_STATUS) | 0x200000E0)
         at = {s.name: a for a, s in core_symbols().items()}
@@ -152,6 +153,7 @@ class Gekko(Machine):
         self.uc = uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 | UC_MODE_BIG_ENDIAN)
         uc.mem_map(RAM, SIZE)
         uc.mem_map(PROGRAM, 0x1000000)
+        uc.mem_map(0xA4500000, 0x1000)
         uc.mem_write(RAM, dump)
         uc.mem_write(PROGRAM, program)
         uc.reg_write(P.UC_PPC_REG_MSR, uc.reg_read(P.UC_PPC_REG_MSR) | 1 << 13)
@@ -226,8 +228,9 @@ def main():
     p.add_argument("--build", action="store_true")
     p.add_argument("--call", default="mainRunFrame")
     p.add_argument("--arg", action="append", default=[], type=lambda x: int(x, 16))
+    p.add_argument("--first", action="append", default=[], metavar="NAME:HEX", help="a call before the first frame, with one argument")
     p.add_argument("--frames", type=int, default=1)
-    p.add_argument("--sync", action="store_true", help="after a frame with up to 8 different words, go on with those of the original "
+    p.add_argument("--sync", type=int, nargs="?", const=8, default=0, metavar="N", help="after a frame with up to N (8) different words, go on with those of the original "
                    "(the game stores variables it never set in some places)")
     p.add_argument("--find", action="store_true", help="find the first call at which the memory differs (build with DINO_GC_TRACE=1)")
     p.add_argument("--trace", action="store_true", help="find the first call that differs")
@@ -257,11 +260,13 @@ def main():
             bisect(make, start, args.call, args.arg, tables, sizes, names)
             continue
         total = 0
-        for frame in range(args.frames):
+        first = [(n, [int(x, 16)] if x else []) for n, _, x in (f.partition(":") for f in args.first)]
+        for frame in range(-len(first), args.frames):
+            name, arg = (args.call, args.arg) if frame >= 0 else first[frame]
             res = []
-            for m, at in ((a, start), (b, addresses["g_" + args.call])):
+            for m, at in ((a, a.functions[name]), (b, addresses["g_" + name])):
                 try:
-                    res.append(m.call(at, args.arg, STACK))
+                    res.append(m.call(at, arg, STACK))
                 except UcError as e:
                     pc = m.uc.reg_read(M.UC_MIPS_REG_PC) & 0xFFFFFFFF if m is a else m.uc.reg_read(P.UC_PPC_REG_PC)
                     if m is a and pc < RAM:
@@ -269,14 +274,14 @@ def main():
                     res.append(f"stopped at {where(pc, m, tables, sizes, addresses)}: {e}")
             x, y = a.read(RAM, SIZE), b.read(RAM, SIZE)
             diff = compare(x, y, tables, sizes)
-            print(f"{path.stem} frame {frame}: {args.call} -> {res[0] if isinstance(res[0], str) else hex(res[0])} / "
+            print(f"{path.stem} frame {frame}: {name} -> {res[0] if isinstance(res[0], str) else hex(res[0])} / "
                   f"{res[1] if isinstance(res[1], str) else hex(res[1])}, {a.dma}/{b.dma} reads, {len(diff)} words differ")
             for d in diff[:12]:
                 n = max((k for k in names if k <= d), default=0)
                 print(f"   {d:08X} {names.get(n)}+{d - n:X}: {x[d - RAM:d - RAM + 4].hex()} / {y[d - RAM:d - RAM + 4].hex()}")
             if args.trace:
                 first_difference(a, b)
-            if args.sync and 0 < len(diff) <= 8 and not isinstance(res[0], str) and not isinstance(res[1], str):
+            if args.sync and 0 < len(diff) <= args.sync and not isinstance(res[0], str) and not isinstance(res[1], str):
                 for d in diff:
                     b.write(d, x[d - RAM:d - RAM + 4])
                 total += len(diff)

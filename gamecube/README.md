@@ -57,5 +57,10 @@ frame of the game the two memories have to be the same.
 
 Result so far: **the same, byte for byte, in all 53 maps that were tried** (maps 2 to 54, three
 to twenty frames each, some as Krystal and some as Sabre). This covers game logic, collision, animation and the display lists.
-In a few maps one to eight words differ because the original stores variables it never set, which hold whatever was on the
-stack before. Not covered: the operating system, graphics and sound, which are new code here.
+In a few maps one to eight words per frame differ because the original stores variables it never set, which hold whatever
+was on the stack before.
+
+The music player and the speech decoder were compared the same way for 60 sound frames, once with music alone and twice
+with a line of speech. All that differs is unused bytes of the player's events, again leftovers from the stack.
+
+Not covered: the replaced parts, which are the operating system, the drawing and the work of the signal processor.
