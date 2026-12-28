@@ -33,10 +33,10 @@ dll_gp_relocs
     .word DRLavaControl_control
     .word DRLavaControl_update
     .word DRLavaControl_free
-    .word DRLavaControl_func_294
-    .word DRLavaControl_func_47C
-    .word DRLavaControl_func_604
-    .word DRLavaControl_func_720
+    .word DRLavaControl_takeHit
+    .word DRLavaControl_updateLevel
+    .word DRLavaControl_createEffect
+    .word DRLavaControl_emitParticles
 dll_data_relocs
 dll_got_end
 
@@ -98,7 +98,7 @@ glabel DRLavaControl_setup
 /* 00B4 */ lw     $t9, GOT_text($gp)
 /* 00B8 */ lw     $a0, 0x30($sp)
 /* 00BC */ or     $a1, $a3, $zero
-/* 00C0 */ addiu  $t9, $t9, %lo(DRLavaControl_func_47C)
+/* 00C0 */ addiu  $t9, $t9, %lo(DRLavaControl_updateLevel)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ or     $a2, $zero, $zero
 /* 00CC */ b      .L120
@@ -107,7 +107,7 @@ glabel DRLavaControl_setup
 /* 00D4 */ lw     $t9, GOT_text($gp)
 /* 00D8 */ lw     $a0, 0x30($sp)
 /* 00DC */ or     $a1, $a3, $zero
-/* 00E0 */ addiu  $t9, $t9, %lo(DRLavaControl_func_47C)
+/* 00E0 */ addiu  $t9, $t9, %lo(DRLavaControl_updateLevel)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ addiu  $a2, $zero, 0x3
 /* 00EC */ lw     $gp, 0x20($sp)
@@ -139,7 +139,7 @@ glabel DRLavaControl_control
 /* 0144 */ sw     $gp, 0x18($sp)
 /* 0148 */ lw     $t9, GOT_text($gp)
 /* 014C */ lw     $v0, 0xB8($a0)
-/* 0150 */ addiu  $t9, $t9, %lo(DRLavaControl_func_720)
+/* 0150 */ addiu  $t9, $t9, %lo(DRLavaControl_emitParticles)
 /* 0154 */ jalr   $t9
 /* 0158 */ lb     $a1, 0x9($v0)
 /* 015C */ lw     $gp, 0x18($sp)
@@ -168,7 +168,7 @@ glabel DRLavaControl_update
 /* 01AC */ lw     $gp, 0x18($sp)
 /* 01B0 */ lw     $t9, GOT_text($gp)
 /* 01B4 */ lw     $a0, 0x20($sp)
-/* 01B8 */ addiu  $t9, $t9, %lo(DRLavaControl_func_294)
+/* 01B8 */ addiu  $t9, $t9, %lo(DRLavaControl_takeHit)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x18($sp)
@@ -238,7 +238,8 @@ glabel DRLavaControl_getStateSize
 /* 028C */ jr     $ra
 /* 0290 */ nop
 
-glabel DRLavaControl_func_294
+# hit 25: one strength less with particles; at 0 sets its bit and counts bit 0x789 up
+glabel DRLavaControl_takeHit
 /* 0294 */ lui    $gp, 0x0
 /* 0298 */ ori    $gp, $gp, 0x0
 /* 029C */ nop
@@ -353,7 +354,7 @@ glabel DRLavaControl_func_294
 /* 044C */ lw     $t9, GOT_text($gp)
 /* 0450 */ mflo   $a2
 /* 0454 */ or     $a0, $s1, $zero
-/* 0458 */ addiu  $t9, $t9, %lo(DRLavaControl_func_47C)
+/* 0458 */ addiu  $t9, $t9, %lo(DRLavaControl_updateLevel)
 /* 045C */ jalr   $t9
 /* 0460 */ or     $a1, $s0, $zero
 /* 0464 */ lw     $gp, 0x30($sp)
@@ -364,7 +365,8 @@ glabel DRLavaControl_func_294
 /* 0474 */ jr     $ra
 /* 0478 */ addiu  $sp, $sp, 0x40
 
-glabel DRLavaControl_func_47C
+# brightness of the nearest light and size of the effect by the strength left
+glabel DRLavaControl_updateLevel
 /* 047C */ lui    $gp, 0x0
 /* 0480 */ ori    $gp, $gp, 0x0
 /* 0484 */ nop
@@ -455,7 +457,7 @@ glabel DRLavaControl_func_47C
 /* 05C8 */ lw     $t9, GOT_text($gp)
 /* 05CC */ lw     $a0, 0x38($sp)
 /* 05D0 */ subu   $a1, $t0, $v0
-/* 05D4 */ addiu  $t9, $t9, %lo(DRLavaControl_func_604)
+/* 05D4 */ addiu  $t9, $t9, %lo(DRLavaControl_createEffect)
 /* 05D8 */ jalr   $t9
 /* 05DC */ addiu  $a1, $a1, 0x3
 /* 05E0 */ lw     $gp, 0x18($sp)
@@ -470,7 +472,8 @@ glabel DRLavaControl_func_47C
 /* 05FC */ jr     $ra
 /* 0600 */ nop
 
-glabel DRLavaControl_func_604
+# creates effect object 0x263 for the level, 30 above
+glabel DRLavaControl_createEffect
 /* 0604 */ lui    $gp, 0x0
 /* 0608 */ ori    $gp, $gp, 0x0
 /* 060C */ nop
@@ -543,7 +546,8 @@ glabel DRLavaControl_func_604
 /* 0718 */ jr     $ra
 /* 071C */ addiu  $sp, $sp, 0x30
 
-glabel DRLavaControl_func_720
+# particles 0x683 and 0x684, how often depends on the level
+glabel DRLavaControl_emitParticles
 /* 0720 */ lui    $gp, 0x0
 /* 0724 */ ori    $gp, $gp, 0x0
 /* 0728 */ nop

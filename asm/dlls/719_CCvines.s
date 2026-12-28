@@ -13,9 +13,9 @@ dll_export CCvines_free  # 4
 dll_export CCvines_getModelFlags  # 5
 dll_export CCvines_getStateSize  # 6
 dll_export CCvines_func_438  # 7
-dll_export CCvines_func_4E4  # 8
-dll_export CCvines_func_4FC  # 9
-dll_export CCvines_func_514  # 10
+dll_export CCvines_emptyExport8  # 8
+dll_export CCvines_kyteQuery  # 9
+dll_export CCvines_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -399,8 +399,9 @@ glabel CCvines_func_438
 /* 04DC */ jr     $ra
 /* 04E0 */ nop
 
+# returns 0
 # export 8
-glabel CCvines_func_4E4
+glabel CCvines_emptyExport8
 /* 04E4 */ sw     $a0, 0x0($sp)
 /* 04E8 */ sw     $a1, 0x4($sp)
 /* 04EC */ sw     $a2, 0x8($sp)
@@ -408,8 +409,9 @@ glabel CCvines_func_4E4
 /* 04F4 */ jr     $ra
 /* 04F8 */ nop
 
+# always 0
 # export 9
-glabel CCvines_func_4FC
+glabel CCvines_kyteQuery
 /* 04FC */ sw     $a0, 0x0($sp)
 /* 0500 */ sw     $a1, 0x4($sp)
 /* 0504 */ sw     $a2, 0x8($sp)
@@ -417,8 +419,9 @@ glabel CCvines_func_4FC
 /* 050C */ jr     $ra
 /* 0510 */ nop
 
+# 2: target for flaming
 # export 10
-glabel CCvines_func_514
+glabel CCvines_getKyteTargetType
 /* 0514 */ sw     $a0, 0x0($sp)
 /* 0518 */ addiu  $v0, $zero, 0x2
 /* 051C */ jr     $ra

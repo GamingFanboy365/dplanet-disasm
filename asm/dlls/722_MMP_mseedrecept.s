@@ -12,10 +12,10 @@ dll_export MMP_mseedrecept_print  # 3
 dll_export MMP_mseedrecept_free  # 4
 dll_export MMP_mseedrecept_getModelFlags  # 5
 dll_export MMP_mseedrecept_getStateSize  # 6
-dll_export MMP_mseedrecept_func_BEC  # 7
-dll_export MMP_mseedrecept_func_D00  # 8
-dll_export MMP_mseedrecept_func_D18  # 9
-dll_export MMP_mseedrecept_func_D30  # 10
+dll_export MMP_mseedrecept_kyteCommand  # 7
+dll_export MMP_mseedrecept_emptyExport8  # 8
+dll_export MMP_mseedrecept_kyteQuery  # 9
+dll_export MMP_mseedrecept_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -41,8 +41,8 @@ dll_gp_relocs
     .word MMP_mseedrecept_control
     .word MMP_mseedrecept_print
     .word MMP_mseedrecept_free
-    .word MMP_mseedrecept_func_BEC
-    .word MMP_mseedrecept_func_D40
+    .word MMP_mseedrecept_kyteCommand
+    .word MMP_mseedrecept_finish
 dll_data_relocs
 dll_got_end
 
@@ -71,7 +71,7 @@ glabel MMP_mseedrecept_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ lw     $v0, 0xB8($a0)
 /* 0040 */ addiu  $a1, $zero, 0x30
-/* 0044 */ addiu  $t6, $t6, %lo(MMP_mseedrecept_func_E5C)
+/* 0044 */ addiu  $t6, $t6, %lo(MMP_mseedrecept_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a0)
 /* 004C */ lw     $t7, 0x2C($sp)
 /* 0050 */ lbu    $t8, 0x1F($t7)
@@ -243,7 +243,7 @@ glabel MMP_mseedrecept_control
 /* 02AC */ lw     $gp, 0x38($sp)
 /* 02B0 */ lw     $t9, GOT_text($gp)
 /* 02B4 */ or     $a0, $s3, $zero
-/* 02B8 */ addiu  $t9, $t9, %lo(MMP_mseedrecept_func_D40)
+/* 02B8 */ addiu  $t9, $t9, %lo(MMP_mseedrecept_finish)
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ b      .L97C
@@ -871,8 +871,9 @@ glabel MMP_mseedrecept_getStateSize
 /* 0BE4 */ jr     $ra
 /* 0BE8 */ nop
 
+# 0: Kyte starts to flame, 1: opens if a seed was planted
 # export 7
-glabel MMP_mseedrecept_func_BEC
+glabel MMP_mseedrecept_kyteCommand
 /* 0BEC */ lui    $gp, 0x0
 /* 0BF0 */ ori    $gp, $gp, 0x0
 /* 0BF4 */ nop
@@ -920,7 +921,7 @@ glabel MMP_mseedrecept_func_BEC
 /* 0C94 */ lw     $gp, 0x28($sp)
 /* 0C98 */ lw     $t9, GOT_text($gp)
 /* 0C9C */ lw     $a0, 0x38($sp)
-/* 0CA0 */ addiu  $t9, $t9, %lo(MMP_mseedrecept_func_D40)
+/* 0CA0 */ addiu  $t9, $t9, %lo(MMP_mseedrecept_finish)
 /* 0CA4 */ jalr   $t9
 /* 0CA8 */ nop
 /* 0CAC */ b      .LCEC
@@ -948,8 +949,9 @@ glabel MMP_mseedrecept_func_BEC
 /* 0CF8 */ jr     $ra
 /* 0CFC */ nop
 
+# returns 0
 # export 8
-glabel MMP_mseedrecept_func_D00
+glabel MMP_mseedrecept_emptyExport8
 /* 0D00 */ sw     $a0, 0x0($sp)
 /* 0D04 */ sw     $a1, 0x4($sp)
 /* 0D08 */ sw     $a2, 0x8($sp)
@@ -957,8 +959,9 @@ glabel MMP_mseedrecept_func_D00
 /* 0D10 */ jr     $ra
 /* 0D14 */ nop
 
+# always 0
 # export 9
-glabel MMP_mseedrecept_func_D18
+glabel MMP_mseedrecept_kyteQuery
 /* 0D18 */ sw     $a0, 0x0($sp)
 /* 0D1C */ sw     $a1, 0x4($sp)
 /* 0D20 */ sw     $a2, 0x8($sp)
@@ -966,14 +969,16 @@ glabel MMP_mseedrecept_func_D18
 /* 0D28 */ jr     $ra
 /* 0D2C */ nop
 
+# 2: target for flaming
 # export 10
-glabel MMP_mseedrecept_func_D30
+glabel MMP_mseedrecept_getKyteTargetType
 /* 0D30 */ sw     $a0, 0x0($sp)
 /* 0D34 */ addiu  $v0, $zero, 0x2
 /* 0D38 */ jr     $ra
 /* 0D3C */ nop
 
-glabel MMP_mseedrecept_func_D40
+# sound 0x798, sets its done bit and that of the spot, state 4
+glabel MMP_mseedrecept_finish
 /* 0D40 */ lui    $gp, 0x0
 /* 0D44 */ ori    $gp, $gp, 0x0
 /* 0D48 */ nop
@@ -1048,7 +1053,8 @@ glabel MMP_mseedrecept_func_D40
 /* 0E54 */ jr     $ra
 /* 0E58 */ addiu  $sp, $sp, 0x40
 
-glabel MMP_mseedrecept_func_E5C
+# sequence callback: only sets flag 1
+glabel MMP_mseedrecept_seqCallback
 /* 0E5C */ sw     $a1, 0x4($sp)
 /* 0E60 */ sw     $a2, 0x8($sp)
 /* 0E64 */ sw     $a3, 0xC($sp)

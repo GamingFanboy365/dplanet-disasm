@@ -12,10 +12,10 @@ dll_export SC_flamegamefla_print  # 3
 dll_export SC_flamegamefla_free  # 4
 dll_export SC_flamegamefla_getModelFlags  # 5
 dll_export SC_flamegamefla_getStateSize  # 6
-dll_export SC_flamegamefla_func_354  # 7
-dll_export SC_flamegamefla_func_3A4  # 8
-dll_export SC_flamegamefla_func_3BC  # 9
-dll_export SC_flamegamefla_func_3D4  # 10
+dll_export SC_flamegamefla_kyteCommand  # 7
+dll_export SC_flamegamefla_emptyExport8  # 8
+dll_export SC_flamegamefla_kyteQuery  # 9
+dll_export SC_flamegamefla_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -282,8 +282,9 @@ glabel SC_flamegamefla_getStateSize
 /* 034C */ jr     $ra
 /* 0350 */ nop
 
+# 0: Kyte starts to flame it, 1: Kyte stops
 # export 7
-glabel SC_flamegamefla_func_354
+glabel SC_flamegamefla_kyteCommand
 /* 0354 */ lw     $v0, 0xB8($a0)
 /* 0358 */ bnez   $a1, .L37C
 /* 035C */ or     $v1, $zero, $zero
@@ -307,8 +308,9 @@ glabel SC_flamegamefla_func_354
 /* 039C */ jr     $ra
 /* 03A0 */ nop
 
+# returns 0
 # export 8
-glabel SC_flamegamefla_func_3A4
+glabel SC_flamegamefla_emptyExport8
 /* 03A4 */ sw     $a0, 0x0($sp)
 /* 03A8 */ sw     $a1, 0x4($sp)
 /* 03AC */ sw     $a2, 0x8($sp)
@@ -316,8 +318,9 @@ glabel SC_flamegamefla_func_3A4
 /* 03B4 */ jr     $ra
 /* 03B8 */ nop
 
+# always 0
 # export 9
-glabel SC_flamegamefla_func_3BC
+glabel SC_flamegamefla_kyteQuery
 /* 03BC */ sw     $a0, 0x0($sp)
 /* 03C0 */ sw     $a1, 0x4($sp)
 /* 03C4 */ sw     $a2, 0x8($sp)
@@ -325,8 +328,9 @@ glabel SC_flamegamefla_func_3BC
 /* 03CC */ jr     $ra
 /* 03D0 */ nop
 
+# 2 (flaming) only while flag 4 is set, else no target
 # export 10
-glabel SC_flamegamefla_func_3D4
+glabel SC_flamegamefla_getKyteTargetType
 /* 03D4 */ lw     $v0, 0xB8($a0)
 /* 03D8 */ lbu    $t6, 0x8($v0)
 /* 03DC */ or     $v0, $zero, $zero

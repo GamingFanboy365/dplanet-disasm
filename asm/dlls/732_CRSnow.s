@@ -12,19 +12,19 @@ dll_export CRSnow_print  # 3
 dll_export CRSnow_free  # 4
 dll_export CRSnow_getModelFlags  # 5
 dll_export CRSnow_getStateSize  # 6
-dll_export CRSnow_func_18FC  # 7
-dll_export CRSnow_func_1980  # 8
-dll_export CRSnow_func_1990  # 9
-dll_export CRSnow_func_19B4  # 10
-dll_export CRSnow_func_1A24  # 11
-dll_export CRSnow_func_1A34  # 12
-dll_export CRSnow_func_1A58  # 13
-dll_export CRSnow_func_1A68  # 14
-dll_export CRSnow_func_1B10  # 15
+dll_export CRSnow_tryMount  # 7
+dll_export CRSnow_getMountSide  # 8
+dll_export CRSnow_getSeatPos  # 9
+dll_export CRSnow_checkDismount  # 10
+dll_export CRSnow_getDismountSide  # 11
+dll_export CRSnow_getCameraFocus  # 12
+dll_export CRSnow_getRideState  # 13
+dll_export CRSnow_setRideState  # 14
+dll_export CRSnow_getSteerLean  # 15
 dll_export CRSnow_func_1B9C  # 16
-dll_export CRSnow_func_1C28  # 17
-dll_export CRSnow_func_1C38  # 18
-dll_export CRSnow_func_1DB8  # 19
+dll_export CRSnow_getRacePlace  # 17
+dll_export CRSnow_placeOnTrackStart  # 18
+dll_export CRSnow_emptyExport19  # 19
 dll_export CRSnow_func_4B30  # 20
 dll_header_end
 
@@ -42,7 +42,7 @@ got_import vec3fDistance, 0x34
 got_import mtxfTransformPoint, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
-got_func   CRSnow_func_1C38, 0x44
+got_func   CRSnow_placeOnTrackStart, 0x44
 got_import trackFindBlock, 0x48
 got_import D_8008C958, 0x4C
 got_import arctan2f, 0x50
@@ -75,36 +75,37 @@ got_import hitLinesMove, 0xB8
 got_import bcopy, 0xBC
 got_import dllLoad, 0xC0
 dll_gp_relocs
-    .word CRSnow_func_0
+    .word CRSnow_moveAlongTrack
     .word CRSnow_setup
     .word CRSnow_control
     .word CRSnow_update
     .word CRSnow_print
     .word CRSnow_free
-    .word CRSnow_func_18FC
-    .word CRSnow_func_19B4
-    .word CRSnow_func_1A68
-    .word CRSnow_func_1B10
+    .word CRSnow_tryMount
+    .word CRSnow_checkDismount
+    .word CRSnow_setRideState
+    .word CRSnow_getSteerLean
     .word CRSnow_func_1B9C
-    .word CRSnow_func_1C38
-    .word CRSnow_func_1DC8
+    .word CRSnow_placeOnTrackStart
+    .word CRSnow_driveFx
     .word CRSnow_func_22BC
-    .word CRSnow_func_2340
-    .word CRSnow_func_2E64
+    .word CRSnow_movePlayerBike
+    .word CRSnow_moveRivalBike
     .word CRSnow_func_3618
-    .word CRSnow_func_3694
-    .word CRSnow_func_3748
-    .word CRSnow_func_3860
-    .word CRSnow_func_3AF8
-    .word CRSnow_func_3DAC
-    .word CRSnow_func_3FE0
-    .word CRSnow_func_40FC
+    .word CRSnow_buildMatrix
+    .word CRSnow_checkHits
+    .word CRSnow_seqCallback
+    .word CRSnow_collideWalls
+    .word CRSnow_steerAlongTrack
+    .word CRSnow_resetCollision
+    .word CRSnow_updateSounds
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel CRSnow_func_0
+# advances the race position by a distance; random branch where the track forks
+glabel CRSnow_moveAlongTrack
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -207,7 +208,7 @@ glabel CRSnow_setup
 /* 016C */ lh     $t1, 0x3E0($s0)
 /* 0170 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0174 */ sw     $zero, 0x2F8($s0)
-/* 0178 */ addiu  $t2, $t2, %lo(CRSnow_func_3860)
+/* 0178 */ addiu  $t2, $t2, %lo(CRSnow_seqCallback)
 /* 017C */ sw     $t2, 0xBC($s1)
 /* 0180 */ sh     $t1, 0x0($s1)
 /* 0184 */ lw     $t3, 0x0($t3)
@@ -249,7 +250,7 @@ glabel CRSnow_setup
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s1, $zero
 /* 0214 */ or     $a1, $s0, $zero
-/* 0218 */ addiu  $t9, $t9, %lo(CRSnow_func_3FE0)
+/* 0218 */ addiu  $t9, $t9, %lo(CRSnow_resetCollision)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
@@ -420,7 +421,7 @@ glabel CRSnow_control
 /* 0498 */ or     $a0, $s2, $zero
 /* 049C */ sh     $t6, 0x3E0($s1)
 /* 04A0 */ lh     $t7, 0x2($s2)
-/* 04A4 */ addiu  $t9, $t9, %lo(CRSnow_func_3FE0)
+/* 04A4 */ addiu  $t9, $t9, %lo(CRSnow_resetCollision)
 /* 04A8 */ or     $a1, $s1, $zero
 /* 04AC */ sh     $t7, 0x3E2($s1)
 /* 04B0 */ lh     $t8, 0x4($s2)
@@ -493,7 +494,7 @@ glabel CRSnow_control
 /* 05A8 */ sb     $t2, 0x3ED($s1)
 /* 05AC */ addiu  $t3, $zero, 0x1
 /* 05B0 */ addiu  $t4, $zero, 0x1
-/* 05B4 */ addiu  $t9, $t9, %lo(CRSnow_func_3694)
+/* 05B4 */ addiu  $t9, $t9, %lo(CRSnow_buildMatrix)
 /* 05B8 */ sw     $t4, 0x14($sp)
 /* 05BC */ jalr   $t9
 /* 05C0 */ sw     $t3, 0x10($sp)
@@ -660,7 +661,7 @@ glabel CRSnow_control
 /* 0818 */ andi   $t9, $v1, 0x20
 /* 081C */ beqz   $t9, .L840
 /* 0820 */ nop
-/* 0824 */ lw     $t9, GOT_CRSnow_func_1C38($gp)
+/* 0824 */ lw     $t9, GOT_CRSnow_placeOnTrackStart($gp)
 /* 0828 */ or     $a0, $s2, $zero
 /* 082C */ jalr   $t9
 /* 0830 */ nop
@@ -704,7 +705,7 @@ glabel CRSnow_control
 /* 08B8 */ lw     $t9, GOT_text($gp)
 /* 08BC */ or     $a0, $s2, $zero
 /* 08C0 */ or     $a1, $s1, $zero
-/* 08C4 */ addiu  $t9, $t9, %lo(CRSnow_func_3748)
+/* 08C4 */ addiu  $t9, $t9, %lo(CRSnow_checkHits)
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lbu    $v1, 0x3EF($s1)
@@ -731,7 +732,7 @@ glabel CRSnow_control
 /* 0924 */ or     $a0, $s2, $zero
 /* 0928 */ lwc1   $f16, %lo(ro_B8)($at)
 /* 092C */ lw     $at, GOT_D_8008C958($gp)
-/* 0930 */ addiu  $t9, $t9, %lo(CRSnow_func_0)
+/* 0930 */ addiu  $t9, $t9, %lo(CRSnow_moveAlongTrack)
 /* 0934 */ or     $a1, $s1, $zero
 /* 0938 */ lwc1   $f18, 0x0($at)
 /* 093C */ addiu  $s0, $s1, 0x18
@@ -786,7 +787,7 @@ glabel CRSnow_control
 /* 0A00 */ or     $a0, $s2, $zero
 /* 0A04 */ swc1   $f6, 0x14($s2)
 /* 0A08 */ lw     $t7, 0x44($sp)
-/* 0A0C */ addiu  $t9, $t9, %lo(CRSnow_func_3FE0)
+/* 0A0C */ addiu  $t9, $t9, %lo(CRSnow_resetCollision)
 /* 0A10 */ or     $a1, $s1, $zero
 /* 0A14 */ swc1   $f8, 0xC($t7)
 /* 0A18 */ swc1   $f10, 0x10($t7)
@@ -826,7 +827,7 @@ glabel CRSnow_control
 /* 0A9C */ lw     $t9, GOT_text($gp)
 /* 0AA0 */ or     $a1, $s1, $zero
 /* 0AA4 */ or     $a2, $s1, $zero
-/* 0AA8 */ addiu  $t9, $t9, %lo(CRSnow_func_3DAC)
+/* 0AA8 */ addiu  $t9, $t9, %lo(CRSnow_steerAlongTrack)
 /* 0AAC */ jalr   $t9
 /* 0AB0 */ addiu  $a3, $s1, 0x2E0
 /* 0AB4 */ beqz   $v0, .LBB4
@@ -839,7 +840,7 @@ glabel CRSnow_control
 /* 0ACC */ or     $a0, $s2, $zero
 /* 0AD0 */ lwc1   $f8, %lo(ro_BC)($at)
 /* 0AD4 */ lw     $at, GOT_D_8008C958($gp)
-/* 0AD8 */ addiu  $t9, $t9, %lo(CRSnow_func_0)
+/* 0AD8 */ addiu  $t9, $t9, %lo(CRSnow_moveAlongTrack)
 /* 0ADC */ or     $a1, $s1, $zero
 /* 0AE0 */ lwc1   $f10, 0x0($at)
 /* 0AE4 */ addiu  $s0, $s1, 0x18
@@ -954,7 +955,7 @@ glabel CRSnow_control
 /* 0C88 */ lw     $t9, GOT_text($gp)
 /* 0C8C */ lw     $a3, GOT_D_8008C958($gp)
 /* 0C90 */ lbu    $t8, 0x0($t8)
-/* 0C94 */ addiu  $t9, $t9, %lo(CRSnow_func_2340)
+/* 0C94 */ addiu  $t9, $t9, %lo(CRSnow_movePlayerBike)
 /* 0C98 */ or     $a1, $s1, $zero
 /* 0C9C */ xor    $t1, $t7, $t8
 /* 0CA0 */ sltiu  $t1, $t1, 0x1
@@ -1156,7 +1157,7 @@ glabel CRSnow_control
 /* 0F94 */ lw     $a3, GOT_D_8008C958($gp)
 /* 0F98 */ xor    $t5, $t4, $t0
 /* 0F9C */ sltiu  $t5, $t5, 0x1
-/* 0FA0 */ addiu  $t9, $t9, %lo(CRSnow_func_2E64)
+/* 0FA0 */ addiu  $t9, $t9, %lo(CRSnow_moveRivalBike)
 /* 0FA4 */ lw     $a2, 0x44($sp)
 /* 0FA8 */ sw     $t5, 0x10($sp)
 /* 0FAC */ or     $a0, $s2, $zero
@@ -1226,7 +1227,7 @@ glabel CRSnow_control
 /* 10A8 */ lw     $t9, GOT_text($gp)
 /* 10AC */ addiu  $t3, $zero, 0x7
 /* 10B0 */ sw     $t3, 0x14($sp)
-/* 10B4 */ addiu  $t9, $t9, %lo(CRSnow_func_40FC)
+/* 10B4 */ addiu  $t9, $t9, %lo(CRSnow_updateSounds)
 /* 10B8 */ or     $a0, $s2, $zero
 /* 10BC */ jalr   $t9
 /* 10C0 */ or     $a1, $s1, $zero
@@ -1504,7 +1505,7 @@ glabel CRSnow_update
 /* 14BC */ lw     $t9, GOT_text($gp)
 /* 14C0 */ or     $a0, $s1, $zero
 /* 14C4 */ or     $a1, $s3, $zero
-/* 14C8 */ addiu  $t9, $t9, %lo(CRSnow_func_3694)
+/* 14C8 */ addiu  $t9, $t9, %lo(CRSnow_buildMatrix)
 /* 14CC */ or     $a3, $zero, $zero
 /* 14D0 */ sw     $zero, 0x10($sp)
 /* 14D4 */ jalr   $t9
@@ -1573,7 +1574,7 @@ glabel CRSnow_print
 /* 15C0 */ lw     $t9, GOT_text($gp)
 /* 15C4 */ lw     $t2, 0x4C($sp)
 /* 15C8 */ lw     $t3, 0x50($sp)
-/* 15CC */ addiu  $t9, $t9, %lo(CRSnow_func_1DC8)
+/* 15CC */ addiu  $t9, $t9, %lo(CRSnow_driveFx)
 /* 15D0 */ lw     $a2, 0x44($sp)
 /* 15D4 */ lw     $a3, 0x48($sp)
 /* 15D8 */ sw     $t2, 0x10($sp)
@@ -1799,8 +1800,9 @@ glabel CRSnow_getStateSize
 /* 18F4 */ jr     $ra
 /* 18F8 */ nop
 
+# gives the mounting side if its bit is set and it is no rival's bike
 # export 7
-glabel CRSnow_func_18FC
+glabel CRSnow_tryMount
 /* 18FC */ lui    $gp, 0x0
 /* 1900 */ ori    $gp, $gp, 0x0
 /* 1904 */ nop
@@ -1838,15 +1840,17 @@ glabel CRSnow_func_18FC
 /* 1978 */ jr     $ra
 /* 197C */ nop
 
+# field 0x3ED
 # export 8
-glabel CRSnow_func_1980
+glabel CRSnow_getMountSide
 /* 1980 */ lw     $v1, 0xB8($a0)
 /* 1984 */ lbu    $v0, 0x3ED($v1)
 /* 1988 */ jr     $ra
 /* 198C */ nop
 
+# returns the saved seat point
 # export 9
-glabel CRSnow_func_1990
+glabel CRSnow_getSeatPos
 /* 1990 */ lw     $v0, 0xB8($a0)
 /* 1994 */ lwc1   $f4, 0x388($v0)
 /* 1998 */ swc1   $f4, 0x0($a1)
@@ -1857,8 +1861,9 @@ glabel CRSnow_func_1990
 /* 19AC */ jr     $ra
 /* 19B0 */ nop
 
+# 2 when B is pressed and flag 8 is off
 # export 10
-glabel CRSnow_func_19B4
+glabel CRSnow_checkDismount
 /* 19B4 */ lui    $gp, 0x0
 /* 19B8 */ ori    $gp, $gp, 0x0
 /* 19BC */ nop
@@ -1891,15 +1896,17 @@ glabel CRSnow_func_19B4
 /* 1A1C */ jr     $ra
 /* 1A20 */ nop
 
+# always 2
 # export 11
-glabel CRSnow_func_1A24
+glabel CRSnow_getDismountSide
 /* 1A24 */ sw     $a0, 0x0($sp)
 /* 1A28 */ addiu  $v0, $zero, 0x2
 /* 1A2C */ jr     $ra
 /* 1A30 */ nop
 
+# returns the saved focus point for the camera
 # export 12
-glabel CRSnow_func_1A34
+glabel CRSnow_getCameraFocus
 /* 1A34 */ lw     $v0, 0xB8($a0)
 /* 1A38 */ lwc1   $f4, 0x3AC($v0)
 /* 1A3C */ swc1   $f4, 0x0($a1)
@@ -1910,15 +1917,17 @@ glabel CRSnow_func_1A34
 /* 1A50 */ jr     $ra
 /* 1A54 */ nop
 
+# ride state the rider set last
 # export 13
-glabel CRSnow_func_1A58
+glabel CRSnow_getRideState
 /* 1A58 */ lw     $v1, 0xB8($a0)
 /* 1A5C */ lb     $v0, 0x3F0($v1)
 /* 1A60 */ jr     $ra
 /* 1A64 */ nop
 
+# stores ride state; 2 gives the player full energy, top speeds and the energy bar
 # export 14
-glabel CRSnow_func_1A68
+glabel CRSnow_setRideState
 /* 1A68 */ lui    $gp, 0x0
 /* 1A6C */ ori    $gp, $gp, 0x0
 /* 1A70 */ nop
@@ -1964,8 +1973,9 @@ glabel CRSnow_func_1A68
 /* 1B08 */ jr     $ra
 /* 1B0C */ nop
 
+# steering angle / 2500 limited to 1, and its side
 # export 15
-glabel CRSnow_func_1B10
+glabel CRSnow_getSteerLean
 /* 1B10 */ lui    $gp, 0x0
 /* 1B14 */ ori    $gp, $gp, 0x0
 /* 1B18 */ nop
@@ -2044,15 +2054,17 @@ glabel CRSnow_func_1B9C
 /* 1C20 */ jr     $ra
 /* 1C24 */ addiu  $sp, $sp, 0x20
 
+# field 0x3F1; map control compares it with 1 at the end of the race
 # export 17
-glabel CRSnow_func_1C28
+glabel CRSnow_getRacePlace
 /* 1C28 */ lw     $v1, 0xB8($a0)
 /* 1C2C */ lb     $v0, 0x3F1($v1)
 /* 1C30 */ jr     $ra
 /* 1C34 */ nop
 
+# puts the bike on the start point of its track and resets it
 # export 18
-glabel CRSnow_func_1C38
+glabel CRSnow_placeOnTrackStart
 /* 1C38 */ lui    $gp, 0x0
 /* 1C3C */ ori    $gp, $gp, 0x0
 /* 1C40 */ nop
@@ -2125,7 +2137,7 @@ glabel CRSnow_func_1C38
 /* 1D3C */ lw     $t9, GOT_text($gp)
 /* 1D40 */ sh     $t1, 0x0($s0)
 /* 1D44 */ sw     $t0, 0x30($sp)
-/* 1D48 */ addiu  $t9, $t9, %lo(CRSnow_func_3FE0)
+/* 1D48 */ addiu  $t9, $t9, %lo(CRSnow_resetCollision)
 /* 1D4C */ jalr   $t9
 /* 1D50 */ nop
 /* 1D54 */ lw     $gp, 0x28($sp)
@@ -2155,14 +2167,16 @@ glabel CRSnow_func_1C38
 /* 1DB0 */ jr     $ra
 /* 1DB4 */ addiu  $sp, $sp, 0x40
 
+# does nothing
 # export 19
-glabel CRSnow_func_1DB8
+glabel CRSnow_emptyExport19
 /* 1DB8 */ sw     $a0, 0x0($sp)
 /* 1DBC */ sw     $a1, 0x4($sp)
 /* 1DC0 */ jr     $ra
 /* 1DC4 */ nop
 
-glabel CRSnow_func_1DC8
+# called by print: exhaust and snow particles by speed, wall scraping sound
+glabel CRSnow_driveFx
 /* 1DC8 */ lui    $gp, 0x0
 /* 1DCC */ ori    $gp, $gp, 0x0
 /* 1DD0 */ nop
@@ -2528,7 +2542,8 @@ glabel CRSnow_func_22BC
 /* 2338 */ jr     $ra
 /* 233C */ nop
 
-glabel CRSnow_func_2340
+# player bike: acceleration, drag, slope and wall handling of one step
+glabel CRSnow_movePlayerBike
 /* 2340 */ lui    $gp, 0x0
 /* 2344 */ ori    $gp, $gp, 0x0
 /* 2348 */ nop
@@ -2990,7 +3005,7 @@ glabel CRSnow_func_2340
 /* 29D0 */ lw     $t9, GOT_text($gp)
 /* 29D4 */ lw     $a0, 0x170($sp)
 /* 29D8 */ div.s  $f4, $f8, $f10
-/* 29DC */ addiu  $t9, $t9, %lo(CRSnow_func_3AF8)
+/* 29DC */ addiu  $t9, $t9, %lo(CRSnow_collideWalls)
 /* 29E0 */ or     $a1, $s1, $zero
 /* 29E4 */ or     $a2, $t2, $zero
 /* 29E8 */ jalr   $t9
@@ -3296,7 +3311,8 @@ glabel CRSnow_func_2340
 /* 2E5C */ jr     $ra
 /* 2E60 */ addiu  $sp, $sp, 0x170
 
-glabel CRSnow_func_2E64
+# rival bike: shorter version of the same step, no wall test, fixed speed limits
+glabel CRSnow_moveRivalBike
 /* 2E64 */ lui    $gp, 0x0
 /* 2E68 */ ori    $gp, $gp, 0x0
 /* 2E6C */ nop
@@ -3853,7 +3869,8 @@ glabel CRSnow_func_3618
 /* 368C */ jr     $ra
 /* 3690 */ addiu  $sp, $sp, 0x28
 
-glabel CRSnow_func_3694
+# matrix from own angles and position, optional pitch, roll and steering
+glabel CRSnow_buildMatrix
 /* 3694 */ lui    $gp, 0x0
 /* 3698 */ ori    $gp, $gp, 0x0
 /* 369C */ nop
@@ -3904,7 +3921,8 @@ glabel CRSnow_func_3694
 /* 3740 */ jr     $ra
 /* 3744 */ nop
 
-glabel CRSnow_func_3748
+# hits 13 and 20 slow it down for a while, hit 29 gives energy
+glabel CRSnow_checkHits
 /* 3748 */ lui    $gp, 0x0
 /* 374C */ ori    $gp, $gp, 0x0
 /* 3750 */ nop
@@ -3981,7 +3999,8 @@ glabel CRSnow_func_3748
 /* 3858 */ jr     $ra
 /* 385C */ nop
 
-glabel CRSnow_func_3860
+# commands 2 (bit 0x499) and 3 (frees the bar); keeps speed and engine sound going
+glabel CRSnow_seqCallback
 /* 3860 */ lui    $gp, 0x0
 /* 3864 */ ori    $gp, $gp, 0x0
 /* 3868 */ nop
@@ -4127,7 +4146,7 @@ glabel CRSnow_func_3860
 /* 3A80 */ lw     $t9, GOT_text($gp)
 /* 3A84 */ lw     $a2, 0x14($s0)
 /* 3A88 */ sw     $t5, 0x14($sp)
-/* 3A8C */ addiu  $t9, $t9, %lo(CRSnow_func_40FC)
+/* 3A8C */ addiu  $t9, $t9, %lo(CRSnow_updateSounds)
 /* 3A90 */ jalr   $t9
 /* 3A94 */ sw     $t4, 0x10($sp)
 /* 3A98 */ lw     $gp, 0x40($sp)
@@ -4156,7 +4175,8 @@ glabel CRSnow_func_3860
 /* 3AF0 */ jr     $ra
 /* 3AF4 */ addiu  $sp, $sp, 0xD0
 
-glabel CRSnow_func_3AF8
+# tests the corner points against walls and pushes the bike back
+glabel CRSnow_collideWalls
 /* 3AF8 */ lui    $gp, 0x0
 /* 3AFC */ ori    $gp, $gp, 0x0
 /* 3B00 */ nop
@@ -4212,7 +4232,7 @@ glabel CRSnow_func_3AF8
 /* 3BC0 */ lw     $t9, GOT_text($gp)
 /* 3BC4 */ addiu  $t7, $zero, 0x1
 /* 3BC8 */ lw     $a1, 0x124($sp)
-/* 3BCC */ addiu  $t9, $t9, %lo(CRSnow_func_3694)
+/* 3BCC */ addiu  $t9, $t9, %lo(CRSnow_buildMatrix)
 /* 3BD0 */ sw     $t7, 0x10($sp)
 /* 3BD4 */ or     $a0, $s4, $zero
 /* 3BD8 */ addiu  $a2, $sp, 0xDC
@@ -4338,7 +4358,8 @@ glabel CRSnow_func_3AF8
 /* 3DA4 */ jr     $ra
 /* 3DA8 */ addiu  $sp, $sp, 0x120
 
-glabel CRSnow_func_3DAC
+# rival driver: angle to the next track point gives stick values (" YJOY %i ")
+glabel CRSnow_steerAlongTrack
 /* 3DAC */ lui    $gp, 0x0
 /* 3DB0 */ ori    $gp, $gp, 0x0
 /* 3DB4 */ nop
@@ -4378,7 +4399,7 @@ glabel CRSnow_func_3DAC
 /* 3E38 */ lw     $t9, GOT_text($gp)
 /* 3E3C */ mfc1   $a2, $f2
 /* 3E40 */ or     $a0, $s0, $zero
-/* 3E44 */ addiu  $t9, $t9, %lo(CRSnow_func_0)
+/* 3E44 */ addiu  $t9, $t9, %lo(CRSnow_moveAlongTrack)
 /* 3E48 */ jalr   $t9
 /* 3E4C */ or     $a1, $s1, $zero
 /* 3E50 */ lw     $gp, 0x20($sp)
@@ -4491,7 +4512,8 @@ glabel CRSnow_func_3DAC
 /* 3FD8 */ jr     $ra
 /* 3FDC */ addiu  $sp, $sp, 0x48
 
-glabel CRSnow_func_3FE0
+# takes the corner points anew after a jump to another place
+glabel CRSnow_resetCollision
 /* 3FE0 */ lui    $gp, 0x0
 /* 3FE4 */ ori    $gp, $gp, 0x0
 /* 3FE8 */ nop
@@ -4521,7 +4543,7 @@ glabel CRSnow_func_3FE0
 /* 4048 */ lw     $t9, GOT_text($gp)
 /* 404C */ or     $a0, $s0, $zero
 /* 4050 */ or     $a1, $s6, $zero
-/* 4054 */ addiu  $t9, $t9, %lo(CRSnow_func_3694)
+/* 4054 */ addiu  $t9, $t9, %lo(CRSnow_buildMatrix)
 /* 4058 */ or     $a3, $zero, $zero
 /* 405C */ sw     $zero, 0x10($sp)
 /* 4060 */ jalr   $t9
@@ -4566,7 +4588,8 @@ glabel CRSnow_func_3FE0
 /* 40F4 */ jr     $ra
 /* 40F8 */ addiu  $sp, $sp, 0xA0
 
-glabel CRSnow_func_40FC
+# engine, skid and wind sounds by speed, and snow spray effects
+glabel CRSnow_updateSounds
 /* 40FC */ lui    $gp, 0x0
 /* 4100 */ ori    $gp, $gp, 0x0
 /* 4104 */ nop

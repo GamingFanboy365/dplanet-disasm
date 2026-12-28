@@ -12,10 +12,10 @@ dll_export CCfireflyfind_print  # 3
 dll_export CCfireflyfind_free  # 4
 dll_export CCfireflyfind_getModelFlags  # 5
 dll_export CCfireflyfind_getStateSize  # 6
-dll_export CCfireflyfind_func_2CC  # 7
-dll_export CCfireflyfind_func_2E0  # 8
-dll_export CCfireflyfind_func_35C  # 9
-dll_export CCfireflyfind_func_374  # 10
+dll_export CCfireflyfind_kyteCommand  # 7
+dll_export CCfireflyfind_emptyExport8  # 8
+dll_export CCfireflyfind_kyteQuery  # 9
+dll_export CCfireflyfind_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -240,16 +240,18 @@ glabel CCfireflyfind_print
 /* 02C4 */ jr     $ra
 /* 02C8 */ nop
 
+# always 0
 # export 7
-glabel CCfireflyfind_func_2CC
+glabel CCfireflyfind_kyteCommand
 /* 02CC */ sw     $a0, 0x0($sp)
 /* 02D0 */ sw     $a1, 0x4($sp)
 /* 02D4 */ or     $v0, $zero, $zero
 /* 02D8 */ jr     $ra
 /* 02DC */ nop
 
+# returns 0
 # export 8
-glabel CCfireflyfind_func_2E0
+glabel CCfireflyfind_emptyExport8
 /* 02E0 */ sw     $a0, 0x0($sp)
 /* 02E4 */ sw     $a1, 0x4($sp)
 /* 02E8 */ sw     $a2, 0x8($sp)
@@ -291,8 +293,9 @@ glabel CCfireflyfind_getStateSize
 /* 0354 */ jr     $ra
 /* 0358 */ nop
 
+# always 0
 # export 9
-glabel CCfireflyfind_func_35C
+glabel CCfireflyfind_kyteQuery
 /* 035C */ sw     $a0, 0x0($sp)
 /* 0360 */ sw     $a1, 0x4($sp)
 /* 0364 */ sw     $a2, 0x8($sp)
@@ -300,8 +303,9 @@ glabel CCfireflyfind_func_35C
 /* 036C */ jr     $ra
 /* 0370 */ nop
 
+# 1: target for the find command
 # export 10
-glabel CCfireflyfind_func_374
+glabel CCfireflyfind_getKyteTargetType
 /* 0374 */ sw     $a0, 0x0($sp)
 /* 0378 */ addiu  $v0, $zero, 0x1
 /* 037C */ jr     $ra

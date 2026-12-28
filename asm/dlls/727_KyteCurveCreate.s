@@ -31,8 +31,8 @@ dll_gp_relocs
     .word KyteCurveCreate_setup
     .word KyteCurveCreate_control
     .word KyteCurveCreate_print
-    .word KyteCurveCreate_func_4BC
-    .word KyteCurveCreate_func_6B0
+    .word KyteCurveCreate_setPointCount
+    .word KyteCurveCreate_placePoints
 dll_data_relocs
     .word data_4F0
     .word data_4F8
@@ -152,7 +152,7 @@ glabel KyteCurveCreate_setup
 /* 0178 */ lw     $t9, GOT_text($gp)
 /* 017C */ lhu    $t4, 0x20($s1)
 /* 0180 */ lw     $t5, 0x4($v1)
-/* 0184 */ addiu  $t9, $t9, %lo(KyteCurveCreate_func_6B0)
+/* 0184 */ addiu  $t9, $t9, %lo(KyteCurveCreate_placePoints)
 /* 0188 */ sw     $t1, 0x4C($sp)
 /* 018C */ sw     $t0, 0x14($sp)
 /* 0190 */ or     $a0, $s2, $zero
@@ -200,7 +200,7 @@ glabel KyteCurveCreate_setup
 /* 0234 */ lw     $t9, GOT_text($gp)
 /* 0238 */ lw     $t3, 0x0($t2)
 /* 023C */ or     $a3, $s0, $zero
-/* 0240 */ addiu  $t9, $t9, %lo(KyteCurveCreate_func_4BC)
+/* 0240 */ addiu  $t9, $t9, %lo(KyteCurveCreate_setPointCount)
 /* 0244 */ jalr   $t9
 /* 0248 */ sw     $t3, 0x10($sp)
 /* 024C */ lw     $gp, 0x30($sp)
@@ -291,7 +291,7 @@ glabel KyteCurveCreate_control
 /* 0380 */ lw     $t9, GOT_text($gp)
 /* 0384 */ addiu  $a2, $s2, 0x50
 /* 0388 */ or     $a3, $s2, $zero
-/* 038C */ addiu  $t9, $t9, %lo(KyteCurveCreate_func_4BC)
+/* 038C */ addiu  $t9, $t9, %lo(KyteCurveCreate_setPointCount)
 /* 0390 */ jalr   $t9
 /* 0394 */ sw     $v1, 0x10($sp)
 /* 0398 */ lw     $gp, 0x30($sp)
@@ -304,7 +304,7 @@ glabel KyteCurveCreate_control
 /* 03B0 */ lw     $t5, 0x0($s0)
 /* 03B4 */ lw     $t6, 0x4($s0)
 /* 03B8 */ lhu    $t4, 0x20($t3)
-/* 03BC */ addiu  $t9, $t9, %lo(KyteCurveCreate_func_6B0)
+/* 03BC */ addiu  $t9, $t9, %lo(KyteCurveCreate_placePoints)
 /* 03C0 */ addiu  $a1, $s2, 0x50
 /* 03C4 */ or     $a2, $s2, $zero
 /* 03C8 */ addiu  $a3, $s2, 0xA0
@@ -387,7 +387,8 @@ glabel KyteCurveCreate_getStateSize
 /* 04B4 */ jr     $ra
 /* 04B8 */ nop
 
-glabel KyteCurveCreate_func_4BC
+# creates or deletes curve point objects 0x6E up to the wanted number
+glabel KyteCurveCreate_setPointCount
 /* 04BC */ lui    $gp, 0x0
 /* 04C0 */ ori    $gp, $gp, 0x0
 /* 04C4 */ nop
@@ -519,7 +520,8 @@ glabel KyteCurveCreate_func_4BC
 /* 06A8 */ jr     $ra
 /* 06AC */ addiu  $sp, $sp, 0x50
 
-glabel KyteCurveCreate_func_6B0
+# puts the curve points around the object and links them to a path
+glabel KyteCurveCreate_placePoints
 /* 06B0 */ lui    $gp, 0x0
 /* 06B4 */ ori    $gp, $gp, 0x0
 /* 06B8 */ nop

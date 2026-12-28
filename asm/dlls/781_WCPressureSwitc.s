@@ -29,7 +29,7 @@ dll_gp_relocs
     .word WCPressureSwitc_control
     .word WCPressureSwitc_print
     .word WCPressureSwitc_free
-    .word WCPressureSwitc_func_6CC
+    .word WCPressureSwitc_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -124,7 +124,7 @@ glabel WCPressureSwitc_setup
 /* 0130 */ bne    $v1, $a0, .L11C
 /* 0134 */ addiu  $v0, $v0, 0x10
 /* 0138 */ lw     $t7, GOT_text($gp)
-/* 013C */ addiu  $t7, $t7, %lo(WCPressureSwitc_func_6CC)
+/* 013C */ addiu  $t7, $t7, %lo(WCPressureSwitc_seqCallback)
 /* 0140 */ sw     $t7, 0xBC($a2)
 /* 0144 */ lw     $ra, 0x1C($sp)
 /* 0148 */ jr     $ra
@@ -527,7 +527,8 @@ glabel WCPressureSwitc_func_648
 /* 06C4 */ jr     $ra
 /* 06C8 */ nop
 
-glabel WCPressureSwitc_func_6CC
+# command 1 stores the places of the objects on it, 2 puts it back and clears its bit
+glabel WCPressureSwitc_seqCallback
 /* 06CC */ lui    $gp, 0x0
 /* 06D0 */ ori    $gp, $gp, 0x0
 /* 06D4 */ nop

@@ -27,9 +27,9 @@ dll_gp_relocs
     .word WCTempleBridge_setup
     .word WCTempleBridge_control
     .word WCTempleBridge_print
-    .word WCTempleBridge_func_500
+    .word WCTempleBridge_seqCallback
     .word WCTempleBridge_func_644
-    .word WCTempleBridge_func_7A4
+    .word WCTempleBridge_waveVertices
 dll_data_relocs
 dll_got_end
 
@@ -77,7 +77,7 @@ glabel WCTempleBridge_setup
 /* 0080 */ lw     $t6, GOT_text($gp)
 /* 0084 */ lw     $t7, 0x7C($s1)
 /* 0088 */ sll    $t8, $v0, 2
-/* 008C */ addiu  $t6, $t6, %lo(WCTempleBridge_func_500)
+/* 008C */ addiu  $t6, $t6, %lo(WCTempleBridge_seqCallback)
 /* 0090 */ sw     $t6, 0xBC($s1)
 /* 0094 */ addu   $t9, $t7, $t8
 /* 0098 */ lw     $v1, 0x0($t9)
@@ -333,7 +333,7 @@ glabel WCTempleBridge_control
 /* 0408 */ lw     $t9, GOT_text($gp)
 /* 040C */ or     $a0, $s1, $zero
 /* 0410 */ or     $a1, $s0, $zero
-/* 0414 */ addiu  $t9, $t9, %lo(WCTempleBridge_func_7A4)
+/* 0414 */ addiu  $t9, $t9, %lo(WCTempleBridge_waveVertices)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lw     $gp, 0x20($sp)
@@ -410,7 +410,8 @@ glabel WCTempleBridge_getStateSize
 /* 04F8 */ jr     $ra
 /* 04FC */ nop
 
-glabel WCTempleBridge_func_500
+# command 1 makes the bridge appear, piece by piece more opaque
+glabel WCTempleBridge_seqCallback
 /* 0500 */ lui    $gp, 0x0
 /* 0504 */ ori    $gp, $gp, 0x0
 /* 0508 */ nop
@@ -488,7 +489,7 @@ glabel WCTempleBridge_func_500
 /* 0614 */ lw     $t9, GOT_text($gp)
 /* 0618 */ lw     $a0, 0x30($sp)
 /* 061C */ or     $a1, $a3, $zero
-/* 0620 */ addiu  $t9, $t9, %lo(WCTempleBridge_func_7A4)
+/* 0620 */ addiu  $t9, $t9, %lo(WCTempleBridge_waveVertices)
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lw     $gp, 0x18($sp)
@@ -595,7 +596,8 @@ glabel WCTempleBridge_func_644
 /* 079C */ jr     $ra
 /* 07A0 */ addiu  $sp, $sp, 0x28
 
-glabel WCTempleBridge_func_7A4
+# moves its points in a sine wave and sets their opacity
+glabel WCTempleBridge_waveVertices
 /* 07A4 */ lui    $gp, 0x0
 /* 07A8 */ ori    $gp, $gp, 0x0
 /* 07AC */ nop

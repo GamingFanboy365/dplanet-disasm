@@ -30,7 +30,7 @@ dll_gp_relocs
     .word WCInvUseObj_control
     .word WCInvUseObj_update
     .word WCInvUseObj_print
-    .word WCInvUseObj_func_634
+    .word WCInvUseObj_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -62,7 +62,7 @@ glabel WCInvUseObj_setup
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a3)
 /* 004C */ lbu    $t8, 0x19($a1)
-/* 0050 */ addiu  $t2, $t2, %lo(WCInvUseObj_func_634)
+/* 0050 */ addiu  $t2, $t2, %lo(WCInvUseObj_seqCallback)
 /* 0054 */ sll    $t9, $t8, 8
 /* 0058 */ sh     $t9, 0x2($a3)
 /* 005C */ lbu    $t0, 0x1A($a1)
@@ -489,7 +489,8 @@ glabel WCInvUseObj_getStateSize
 /* 062C */ jr     $ra
 /* 0630 */ nop
 
-glabel WCInvUseObj_func_634
+# 1 sets its bit and texture, 2 jumps in the sequence, 3 sets the restart point
+glabel WCInvUseObj_seqCallback
 /* 0634 */ lui    $gp, 0x0
 /* 0638 */ ori    $gp, $gp, 0x0
 /* 063C */ nop

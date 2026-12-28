@@ -42,12 +42,12 @@ dll_gp_relocs
     .word DR_CaveIn_setup
     .word DR_CaveIn_control
     .word DR_CaveIn_print
-    .word DR_CaveIn_func_468
-    .word DR_CaveIn_func_528
-    .word DR_CaveIn_func_598
-    .word DR_CaveIn_func_68C
-    .word DR_CaveIn_func_828
-    .word DR_CaveIn_func_970
+    .word DR_CaveIn_scrollTextures
+    .word DR_CaveIn_scrollTexture
+    .word DR_CaveIn_shakeCamera
+    .word DR_CaveIn_emitDust
+    .word DR_CaveIn_seqCallback
+    .word DR_CaveIn_collapse
 dll_data_relocs
 dll_got_end
 
@@ -80,7 +80,7 @@ glabel DR_CaveIn_setup
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ addiu  $t6, $zero, 0x1
 /* 0050 */ sw     $t6, 0x30($sp)
-/* 0054 */ addiu  $t7, $t7, %lo(DR_CaveIn_func_828)
+/* 0054 */ addiu  $t7, $t7, %lo(DR_CaveIn_seqCallback)
 /* 0058 */ sw     $t7, 0xBC($s0)
 /* 005C */ lw     $t8, 0x3C($sp)
 /* 0060 */ lw     $t2, GOT_gDLL_curves($gp)
@@ -275,7 +275,7 @@ glabel DR_CaveIn_control
 .L330:
 /* 0330 */ lw     $t9, GOT_text($gp)
 /* 0334 */ or     $a0, $s0, $zero
-/* 0338 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_970)
+/* 0338 */ addiu  $t9, $t9, %lo(DR_CaveIn_collapse)
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ lw     $gp, 0x30($sp)
@@ -283,7 +283,7 @@ glabel DR_CaveIn_control
 /* 0348 */ lw     $t9, GOT_text($gp)
 /* 034C */ or     $a0, $s0, $zero
 /* 0350 */ lw     $a1, 0x108($s1)
-/* 0354 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_468)
+/* 0354 */ addiu  $t9, $t9, %lo(DR_CaveIn_scrollTextures)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x30($sp)
@@ -291,13 +291,13 @@ glabel DR_CaveIn_control
 /* 0368 */ addiu  $a1, $s1, 0x68
 /* 036C */ lw     $t9, GOT_text($gp)
 /* 0370 */ or     $a2, $zero, $zero
-/* 0374 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_68C)
+/* 0374 */ addiu  $t9, $t9, %lo(DR_CaveIn_emitDust)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x30($sp)
 /* 0384 */ or     $a0, $s0, $zero
 /* 0388 */ lw     $t9, GOT_text($gp)
-/* 038C */ addiu  $t9, $t9, %lo(DR_CaveIn_func_598)
+/* 038C */ addiu  $t9, $t9, %lo(DR_CaveIn_shakeCamera)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x30($sp)
@@ -371,7 +371,8 @@ glabel DR_CaveIn_getStateSize
 /* 0460 */ jr     $ra
 /* 0464 */ nop
 
-glabel DR_CaveIn_func_468
+# moves all its textures at their own speed times a factor
+glabel DR_CaveIn_scrollTextures
 /* 0468 */ lui    $gp, 0x0
 /* 046C */ ori    $gp, $gp, 0x0
 /* 0470 */ nop
@@ -405,7 +406,7 @@ glabel DR_CaveIn_func_468
 .L4DC:
 /* 04DC */ mul.s  $f10, $f6, $f20
 /* 04E0 */ lw     $t9, GOT_text($gp)
-/* 04E4 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_528)
+/* 04E4 */ addiu  $t9, $t9, %lo(DR_CaveIn_scrollTexture)
 /* 04E8 */ trunc.w.s $f16, $f10
 /* 04EC */ mfc1   $a2, $f16
 /* 04F0 */ jalr   $t9
@@ -423,7 +424,8 @@ glabel DR_CaveIn_func_468
 /* 0520 */ jr     $ra
 /* 0524 */ addiu  $sp, $sp, 0x38
 
-glabel DR_CaveIn_func_528
+# moves one texture, wraps at 2048
+glabel DR_CaveIn_scrollTexture
 /* 0528 */ lui    $gp, 0x0
 /* 052C */ ori    $gp, $gp, 0x0
 /* 0530 */ nop
@@ -455,7 +457,8 @@ glabel DR_CaveIn_func_528
 /* 0590 */ jr     $ra
 /* 0594 */ nop
 
-glabel DR_CaveIn_func_598
+# now and then shakes the camera, less when the player is far
+glabel DR_CaveIn_shakeCamera
 /* 0598 */ lui    $gp, 0x0
 /* 059C */ ori    $gp, $gp, 0x0
 /* 05A0 */ nop
@@ -521,7 +524,8 @@ glabel DR_CaveIn_func_598
 /* 0684 */ jr     $ra
 /* 0688 */ nop
 
-glabel DR_CaveIn_func_68C
+# dust particles on the way from it to a point
+glabel DR_CaveIn_emitDust
 /* 068C */ lui    $gp, 0x0
 /* 0690 */ ori    $gp, $gp, 0x0
 /* 0694 */ nop
@@ -629,7 +633,8 @@ glabel DR_CaveIn_func_68C
 /* 0820 */ jr     $ra
 /* 0824 */ nop
 
-glabel DR_CaveIn_func_828
+# speed from its opacity value (" CaveIn Speed : "); command 1 makes it collapse
+glabel DR_CaveIn_seqCallback
 /* 0828 */ lui    $gp, 0x0
 /* 082C */ ori    $gp, $gp, 0x0
 /* 0830 */ nop
@@ -672,7 +677,7 @@ glabel DR_CaveIn_func_828
 /* 08C0 */ or     $a0, $s3, $zero
 /* 08C4 */ mul.s  $f6, $f4, $f8
 /* 08C8 */ lw     $t9, GOT_text($gp)
-/* 08CC */ addiu  $t9, $t9, %lo(DR_CaveIn_func_468)
+/* 08CC */ addiu  $t9, $t9, %lo(DR_CaveIn_scrollTextures)
 /* 08D0 */ mfc1   $a1, $f6
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
@@ -691,7 +696,7 @@ glabel DR_CaveIn_func_828
 /* 0908 */ or     $v0, $s1, $zero
 /* 090C */ lw     $t9, GOT_text($gp)
 /* 0910 */ or     $a0, $s3, $zero
-/* 0914 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_970)
+/* 0914 */ addiu  $t9, $t9, %lo(DR_CaveIn_collapse)
 /* 0918 */ jalr   $t9
 /* 091C */ nop
 /* 0920 */ lw     $gp, 0x28($sp)
@@ -717,7 +722,8 @@ glabel DR_CaveIn_func_828
 /* 0968 */ jr     $ra
 /* 096C */ addiu  $sp, $sp, 0x50
 
-glabel DR_CaveIn_func_970
+# sets its bit, second model, no more hits, stops the sounds
+glabel DR_CaveIn_collapse
 /* 0970 */ lui    $gp, 0x0
 /* 0974 */ ori    $gp, $gp, 0x0
 /* 0978 */ nop
@@ -739,7 +745,7 @@ glabel DR_CaveIn_func_970
 /* 09B8 */ lw     $t9, GOT_text($gp)
 /* 09BC */ or     $a0, $s0, $zero
 /* 09C0 */ addiu  $a2, $zero, 0x1
-/* 09C4 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_68C)
+/* 09C4 */ addiu  $t9, $t9, %lo(DR_CaveIn_emitDust)
 /* 09C8 */ jalr   $t9
 /* 09CC */ nop
 /* 09D0 */ lw     $gp, 0x20($sp)
@@ -747,7 +753,7 @@ glabel DR_CaveIn_func_970
 /* 09D8 */ lw     $a1, 0x28($sp)
 /* 09DC */ lw     $t9, GOT_text($gp)
 /* 09E0 */ addiu  $a2, $zero, 0x1
-/* 09E4 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_68C)
+/* 09E4 */ addiu  $t9, $t9, %lo(DR_CaveIn_emitDust)
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $gp, 0x20($sp)
@@ -755,7 +761,7 @@ glabel DR_CaveIn_func_970
 /* 09F8 */ lw     $a1, 0x28($sp)
 /* 09FC */ lw     $t9, GOT_text($gp)
 /* 0A00 */ addiu  $a2, $zero, 0x1
-/* 0A04 */ addiu  $t9, $t9, %lo(DR_CaveIn_func_68C)
+/* 0A04 */ addiu  $t9, $t9, %lo(DR_CaveIn_emitDust)
 /* 0A08 */ jalr   $t9
 /* 0A0C */ nop
 /* 0A10 */ lw     $gp, 0x20($sp)

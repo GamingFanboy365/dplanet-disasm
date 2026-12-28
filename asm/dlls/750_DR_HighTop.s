@@ -12,7 +12,7 @@ dll_export DR_HighTop_print  # 3
 dll_export DR_HighTop_free  # 4
 dll_export DR_HighTop_getModelFlags  # 5
 dll_export DR_HighTop_getStateSize  # 6
-dll_export DR_HighTop_func_2064  # 7
+dll_export DR_HighTop_getHeadPoint  # 7
 dll_header_end
 
 dll_got
@@ -57,32 +57,33 @@ got_import func_800162F4, 0xA4
 got_import objNewPlacement, 0xA8
 got_import objCreate, 0xAC
 dll_gp_relocs
-    .word DR_HighTop_func_0
+    .word DR_HighTop_fillStateTable
     .word DR_HighTop_ctor
     .word DR_HighTop_setup
     .word DR_HighTop_control
     .word DR_HighTop_print
     .word DR_HighTop_free
-    .word DR_HighTop_func_C44
-    .word DR_HighTop_func_EA4
+    .word DR_HighTop_footSteps
+    .word DR_HighTop_seqCallback
     .word DR_HighTop_func_F94
-    .word DR_HighTop_func_FE0
-    .word DR_HighTop_func_10F4
-    .word DR_HighTop_func_14D0
-    .word DR_HighTop_func_16BC
-    .word DR_HighTop_func_1798
-    .word DR_HighTop_func_1984
-    .word DR_HighTop_func_1CCC
-    .word DR_HighTop_func_1D8C
-    .word DR_HighTop_func_1E94
-    .word DR_HighTop_func_2064
-    .word DR_HighTop_func_2120
+    .word DR_HighTop_stateStand
+    .word DR_HighTop_stateWalk
+    .word DR_HighTop_stateHurt
+    .word DR_HighTop_turnHead
+    .word DR_HighTop_pathCommand
+    .word DR_HighTop_stateCaptive
+    .word DR_HighTop_stateWaitFreed
+    .word DR_HighTop_stateStartPath
+    .word DR_HighTop_stateRest
+    .word DR_HighTop_getHeadPoint
+    .word DR_HighTop_createHelperD4
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DR_HighTop_func_0
+# called by ctor: writes the 9 state functions into the table
+glabel DR_HighTop_fillStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -99,15 +100,15 @@ glabel DR_HighTop_func_0
 /* 0034 */ lw     $t4, GOT_text($gp)
 /* 0038 */ lw     $t5, GOT_text($gp)
 /* 003C */ lw     $at, GOT_bss($gp)
-/* 0040 */ addiu  $t6, $t6, %lo(DR_HighTop_func_FC8)
-/* 0044 */ addiu  $t7, $t7, %lo(DR_HighTop_func_FE0)
-/* 0048 */ addiu  $t8, $t8, %lo(DR_HighTop_func_10F4)
-/* 004C */ addiu  $t9, $t9, %lo(DR_HighTop_func_14D0)
-/* 0050 */ addiu  $t0, $t0, %lo(DR_HighTop_func_1984)
-/* 0054 */ addiu  $t1, $t1, %lo(DR_HighTop_func_1CCC)
-/* 0058 */ addiu  $t2, $t2, %lo(DR_HighTop_func_1D8C)
-/* 005C */ addiu  $t3, $t3, %lo(DR_HighTop_func_1E60)
-/* 0060 */ addiu  $t4, $t4, %lo(DR_HighTop_func_1E94)
+/* 0040 */ addiu  $t6, $t6, %lo(DR_HighTop_stateStart)
+/* 0044 */ addiu  $t7, $t7, %lo(DR_HighTop_stateStand)
+/* 0048 */ addiu  $t8, $t8, %lo(DR_HighTop_stateWalk)
+/* 004C */ addiu  $t9, $t9, %lo(DR_HighTop_stateHurt)
+/* 0050 */ addiu  $t0, $t0, %lo(DR_HighTop_stateCaptive)
+/* 0054 */ addiu  $t1, $t1, %lo(DR_HighTop_stateWaitFreed)
+/* 0058 */ addiu  $t2, $t2, %lo(DR_HighTop_stateStartPath)
+/* 005C */ addiu  $t3, $t3, %lo(DR_HighTop_stateWaitTalk)
+/* 0060 */ addiu  $t4, $t4, %lo(DR_HighTop_stateRest)
 /* 0064 */ sw     $t6, 0x0($v0)
 /* 0068 */ sw     $t7, 0x4($v0)
 /* 006C */ sw     $t8, 0x8($v0)
@@ -117,7 +118,7 @@ glabel DR_HighTop_func_0
 /* 007C */ sw     $t2, 0x18($v0)
 /* 0080 */ sw     $t3, 0x1C($v0)
 /* 0084 */ sw     $t4, 0x20($v0)
-/* 0088 */ addiu  $t5, $t5, %lo(DR_HighTop_func_16A4)
+/* 0088 */ addiu  $t5, $t5, %lo(DR_HighTop_emptyState)
 /* 008C */ sw     $t5, %lo(bss_24)($at)
 /* 0090 */ jr     $ra
 /* 0094 */ nop
@@ -131,7 +132,7 @@ glabel DR_HighTop_ctor
 /* 00AC */ sw     $gp, 0x18($sp)
 /* 00B0 */ sw     $a0, 0x20($sp)
 /* 00B4 */ lw     $t9, GOT_text($gp)
-/* 00B8 */ addiu  $t9, $t9, %lo(DR_HighTop_func_0)
+/* 00B8 */ addiu  $t9, $t9, %lo(DR_HighTop_fillStateTable)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x18($sp)
@@ -190,7 +191,7 @@ glabel DR_HighTop_setup
 /* 0184 */ lw     $t7, GOT_text($gp)
 /* 0188 */ sh     $at, 0x10($t2)
 /* 018C */ lb     $t0, 0x18($a1)
-/* 0190 */ addiu  $t7, $t7, %lo(DR_HighTop_func_EA4)
+/* 0190 */ addiu  $t7, $t7, %lo(DR_HighTop_seqCallback)
 /* 0194 */ sw     $t7, 0xBC($s2)
 /* 0198 */ sll    $t9, $t0, 8
 /* 019C */ sh     $t9, 0x0($s2)
@@ -425,7 +426,7 @@ glabel DR_HighTop_control
 /* 0518 */ lw     $t9, GOT_text($gp)
 /* 051C */ or     $a0, $s1, $zero
 /* 0520 */ lbu    $a1, 0x18($t2)
-/* 0524 */ addiu  $t9, $t9, %lo(DR_HighTop_func_1798)
+/* 0524 */ addiu  $t9, $t9, %lo(DR_HighTop_pathCommand)
 /* 0528 */ jalr   $t9
 /* 052C */ sw     $a2, 0x38($sp)
 /* 0530 */ lw     $gp, 0x28($sp)
@@ -526,7 +527,7 @@ glabel DR_HighTop_control
 /* 0694 */ or     $a1, $s0, $zero
 /* 0698 */ lw     $t9, GOT_text($gp)
 /* 069C */ or     $a2, $s0, $zero
-/* 06A0 */ addiu  $t9, $t9, %lo(DR_HighTop_func_C44)
+/* 06A0 */ addiu  $t9, $t9, %lo(DR_HighTop_footSteps)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x28($sp)
@@ -914,7 +915,8 @@ glabel DR_HighTop_getStateSize
 /* 0C3C */ jr     $ra
 /* 0C40 */ nop
 
-glabel DR_HighTop_func_C44
+# footstep bits of 0x308: step sounds and dust
+glabel DR_HighTop_footSteps
 /* 0C44 */ lui    $gp, 0x0
 /* 0C48 */ ori    $gp, $gp, 0x0
 /* 0C4C */ nop
@@ -1079,7 +1081,8 @@ glabel DR_HighTop_func_C44
 /* 0E9C */ jr     $ra
 /* 0EA0 */ addiu  $sp, $sp, 0x80
 
-glabel DR_HighTop_func_EA4
+# sequence callback: copies the neck joint's angles to five more joints
+glabel DR_HighTop_seqCallback
 /* 0EA4 */ lui    $gp, 0x0
 /* 0EA8 */ ori    $gp, $gp, 0x0
 /* 0EAC */ nop
@@ -1158,7 +1161,8 @@ glabel DR_HighTop_func_F94
 /* 0FC0 */ jr     $ra
 /* 0FC4 */ nop
 
-glabel DR_HighTop_func_FC8
+# state 0: goes to state 4
+glabel DR_HighTop_stateStart
 /* 0FC8 */ sw     $a0, 0x0($sp)
 /* 0FCC */ sw     $a1, 0x4($sp)
 /* 0FD0 */ sw     $a2, 0x8($sp)
@@ -1166,7 +1170,8 @@ glabel DR_HighTop_func_FC8
 /* 0FD8 */ jr     $ra
 /* 0FDC */ nop
 
-glabel DR_HighTop_func_FE0
+# state 1: stands, walks (2) when there is input
+glabel DR_HighTop_stateStand
 /* 0FE0 */ lui    $gp, 0x0
 /* 0FE4 */ ori    $gp, $gp, 0x0
 /* 0FE8 */ nop
@@ -1240,7 +1245,8 @@ glabel DR_HighTop_func_FE0
 /* 10EC */ jr     $ra
 /* 10F0 */ addiu  $sp, $sp, 0x20
 
-glabel DR_HighTop_func_10F4
+# state 2: walks, animation chosen by speed
+glabel DR_HighTop_stateWalk
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop
@@ -1324,7 +1330,7 @@ glabel DR_HighTop_func_10F4
 /* 1224 */ lw     $t9, GOT_text($gp)
 /* 1228 */ cvt.s.w $f6, $f4
 /* 122C */ sw     $a3, 0x24($sp)
-/* 1230 */ addiu  $t9, $t9, %lo(DR_HighTop_func_16BC)
+/* 1230 */ addiu  $t9, $t9, %lo(DR_HighTop_turnHead)
 /* 1234 */ sw     $a0, 0x48($sp)
 /* 1238 */ or     $a2, $zero, $zero
 /* 123C */ mul.s  $f18, $f6, $f12
@@ -1508,7 +1514,8 @@ glabel DR_HighTop_func_10F4
 /* 14C8 */ jr     $ra
 /* 14CC */ nop
 
-glabel DR_HighTop_func_14D0
+# state 3: hurt, sequence 3 at 3 energy left, sequence 6 at 0, then back to the old state
+glabel DR_HighTop_stateHurt
 /* 14D0 */ lui    $gp, 0x0
 /* 14D4 */ ori    $gp, $gp, 0x0
 /* 14D8 */ nop
@@ -1596,7 +1603,7 @@ glabel DR_HighTop_func_14D0
 /* 1614 */ or     $a0, $s0, $zero
 /* 1618 */ addiu  $a1, $zero, 0x675
 /* 161C */ lw     $t9, GOT_text($gp)
-/* 1620 */ addiu  $t9, $t9, %lo(DR_HighTop_func_2120)
+/* 1620 */ addiu  $t9, $t9, %lo(DR_HighTop_createHelperD4)
 /* 1624 */ jalr   $t9
 /* 1628 */ nop
 /* 162C */ lw     $gp, 0x20($sp)
@@ -1632,7 +1639,8 @@ glabel DR_HighTop_func_14D0
 /* 169C */ jr     $ra
 /* 16A0 */ addiu  $sp, $sp, 0x28
 
-glabel DR_HighTop_func_16A4
+# the only entry of the second table; returns 0
+glabel DR_HighTop_emptyState
 /* 16A4 */ sw     $a0, 0x0($sp)
 /* 16A8 */ sw     $a1, 0x4($sp)
 /* 16AC */ sw     $a2, 0x8($sp)
@@ -1640,7 +1648,8 @@ glabel DR_HighTop_func_16A4
 /* 16B4 */ jr     $ra
 /* 16B8 */ nop
 
-glabel DR_HighTop_func_16BC
+# eases joint 9 towards the given angles, limit 0x1555
+glabel DR_HighTop_turnHead
 /* 16BC */ lui    $gp, 0x0
 /* 16C0 */ ori    $gp, $gp, 0x0
 /* 16C4 */ nop
@@ -1703,7 +1712,8 @@ glabel DR_HighTop_func_16BC
 /* 1790 */ jr     $ra
 /* 1794 */ nop
 
-glabel DR_HighTop_func_1798
+# command stored in a path point: light effects, sequences, states 7 and 8, bits
+glabel DR_HighTop_pathCommand
 /* 1798 */ lui    $gp, 0x0
 /* 179C */ ori    $gp, $gp, 0x0
 /* 17A0 */ nop
@@ -1836,7 +1846,8 @@ glabel DR_HighTop_func_1798
 /* 197C */ jr     $ra
 /* 1980 */ nop
 
-glabel DR_HighTop_func_1984
+# state 4: moans and calls until bit 0x62B is set
+glabel DR_HighTop_stateCaptive
 /* 1984 */ lui    $gp, 0x0
 /* 1988 */ ori    $gp, $gp, 0x0
 /* 198C */ nop
@@ -2061,7 +2072,8 @@ glabel DR_HighTop_func_1984
 /* 1CC4 */ jr     $ra
 /* 1CC8 */ addiu  $sp, $sp, 0x40
 
-glabel DR_HighTop_func_1CCC
+# state 5: stands still until bit 0x630 is set
+glabel DR_HighTop_stateWaitFreed
 /* 1CCC */ lui    $gp, 0x0
 /* 1CD0 */ ori    $gp, $gp, 0x0
 /* 1CD4 */ nop
@@ -2116,7 +2128,8 @@ glabel DR_HighTop_func_1CCC
 /* 1D84 */ jr     $ra
 /* 1D88 */ nop
 
-glabel DR_HighTop_func_1D8C
+# state 6: sets out along the path from point 0x3463A
+glabel DR_HighTop_stateStartPath
 /* 1D8C */ lui    $gp, 0x0
 /* 1D90 */ ori    $gp, $gp, 0x0
 /* 1D94 */ nop
@@ -2174,7 +2187,8 @@ glabel DR_HighTop_func_1D8C
 /* 1E58 */ jr     $ra
 /* 1E5C */ nop
 
-glabel DR_HighTop_func_1E60
+# state 7: does nothing but be ready to talk (sequence 5)
+glabel DR_HighTop_stateWaitTalk
 /* 1E60 */ sw     $a2, 0x8($sp)
 /* 1E64 */ lb     $t6, 0x272($a1)
 /* 1E68 */ lw     $v0, 0xB8($a0)
@@ -2190,7 +2204,8 @@ glabel DR_HighTop_func_1E60
 /* 1E8C */ jr     $ra
 /* 1E90 */ nop
 
-glabel DR_HighTop_func_1E94
+# state 8: lowers itself for 400 ticks and gets up again
+glabel DR_HighTop_stateRest
 /* 1E94 */ lui    $gp, 0x0
 /* 1E98 */ ori    $gp, $gp, 0x0
 /* 1E9C */ nop
@@ -2316,8 +2331,9 @@ glabel DR_HighTop_func_1E94
 /* 205C */ jr     $ra
 /* 2060 */ addiu  $sp, $sp, 0x30
 
+# point 260 in front of it and 205 up
 # export 7
-glabel DR_HighTop_func_2064
+glabel DR_HighTop_getHeadPoint
 /* 2064 */ lui    $gp, 0x0
 /* 2068 */ ori    $gp, $gp, 0x0
 /* 206C */ nop
@@ -2366,7 +2382,8 @@ glabel DR_HighTop_func_2064
 /* 2118 */ jr     $ra
 /* 211C */ nop
 
-glabel DR_HighTop_func_2120
+# creates object 0xD4 at its place with the given number
+glabel DR_HighTop_createHelperD4
 /* 2120 */ lui    $gp, 0x0
 /* 2124 */ ori    $gp, $gp, 0x0
 /* 2128 */ nop

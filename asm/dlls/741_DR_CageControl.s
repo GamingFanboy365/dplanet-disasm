@@ -23,7 +23,7 @@ dll_gp_relocs
     .word DR_CageControl_setup
     .word DR_CageControl_control
     .word DR_CageControl_print
-    .word DR_CageControl_func_1D8
+    .word DR_CageControl_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -52,7 +52,7 @@ glabel DR_CageControl_setup
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $v1, 0xB8($a2)
-/* 0044 */ addiu  $t6, $t6, %lo(DR_CageControl_func_1D8)
+/* 0044 */ addiu  $t6, $t6, %lo(DR_CageControl_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a2)
 /* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lh     $a0, 0x1E($a1)
@@ -177,7 +177,8 @@ glabel DR_CageControl_getStateSize
 /* 01D0 */ jr     $ra
 /* 01D4 */ nop
 
-glabel DR_CageControl_func_1D8
+# sequence callback: winch sounds while its bit is on, 4 ends when the cage is done
+glabel DR_CageControl_seqCallback
 /* 01D8 */ lui    $gp, 0x0
 /* 01DC */ ori    $gp, $gp, 0x0
 /* 01E0 */ nop

@@ -12,20 +12,20 @@ dll_export DR_CloudRunner_print  # 3
 dll_export DR_CloudRunner_free  # 4
 dll_export DR_CloudRunner_getModelFlags  # 5
 dll_export DR_CloudRunner_getStateSize  # 6
-dll_export DR_CloudRunner_func_F74  # 7
-dll_export DR_CloudRunner_func_10BC  # 8
-dll_export DR_CloudRunner_func_10E4  # 9
-dll_export DR_CloudRunner_func_1108  # 10
-dll_export DR_CloudRunner_func_1318  # 11
-dll_export DR_CloudRunner_func_1340  # 12
-dll_export DR_CloudRunner_func_1404  # 13
-dll_export DR_CloudRunner_func_1414  # 14
+dll_export DR_CloudRunner_tryMount  # 7
+dll_export DR_CloudRunner_getMountSide  # 8
+dll_export DR_CloudRunner_getSeatPos  # 9
+dll_export DR_CloudRunner_checkDismount  # 10
+dll_export DR_CloudRunner_getDismountSide  # 11
+dll_export DR_CloudRunner_getCameraFocus  # 12
+dll_export DR_CloudRunner_getRideState  # 13
+dll_export DR_CloudRunner_setRideState  # 14
 dll_export DR_CloudRunner_func_1488  # 15
 dll_export DR_CloudRunner_func_14B0  # 16
-dll_export DR_CloudRunner_func_14D8  # 17
-dll_export DR_CloudRunner_func_14E8  # 18
+dll_export DR_CloudRunner_getRacePlace  # 17
+dll_export DR_CloudRunner_emptyExport18  # 18
 dll_export DR_CloudRunner_func_14F4  # 19
-dll_export DR_CloudRunner_func_3560  # 20
+dll_export DR_CloudRunner_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -91,43 +91,44 @@ got_import voxWorldToCell, 0xF8
 got_import voxLineOfSight, 0xFC
 got_import voxCellToWorld, 0x100
 dll_gp_relocs
-    .word DR_CloudRunner_func_0
+    .word DR_CloudRunner_fillStateTable
     .word DR_CloudRunner_ctor
     .word DR_CloudRunner_setup
     .word DR_CloudRunner_control
-    .word DR_CloudRunner_func_85C
+    .word DR_CloudRunner_unloadFarFromPlayer
     .word DR_CloudRunner_func_8F8
-    .word DR_CloudRunner_func_984
+    .word DR_CloudRunner_runStates
     .word DR_CloudRunner_update
     .word DR_CloudRunner_print
     .word DR_CloudRunner_free
-    .word DR_CloudRunner_func_F74
-    .word DR_CloudRunner_func_1108
-    .word DR_CloudRunner_func_1340
-    .word DR_CloudRunner_func_1414
+    .word DR_CloudRunner_tryMount
+    .word DR_CloudRunner_checkDismount
+    .word DR_CloudRunner_getCameraFocus
+    .word DR_CloudRunner_setRideState
     .word DR_CloudRunner_func_1488
     .word DR_CloudRunner_func_14B0
     .word DR_CloudRunner_func_14F4
-    .word DR_CloudRunner_func_15E8
+    .word DR_CloudRunner_seqCallback
     .word DR_CloudRunner_func_18AC
-    .word DR_CloudRunner_func_18E0
-    .word DR_CloudRunner_func_1968
-    .word DR_CloudRunner_func_1B20
-    .word DR_CloudRunner_func_1C6C
-    .word DR_CloudRunner_func_1DE0
-    .word DR_CloudRunner_func_2E0C
-    .word DR_CloudRunner_func_303C
-    .word DR_CloudRunner_func_31CC
-    .word DR_CloudRunner_func_3280
-    .word DR_CloudRunner_func_3574
-    .word DR_CloudRunner_func_37F4
-    .word DR_CloudRunner_func_38A0
+    .word DR_CloudRunner_stateStart
+    .word DR_CloudRunner_stateCaged
+    .word DR_CloudRunner_stateStand
+    .word DR_CloudRunner_stateExhausted
+    .word DR_CloudRunner_stateFly
+    .word DR_CloudRunner_stateShoot
+    .word DR_CloudRunner_stateHurt
+    .word DR_CloudRunner_stateDead
+    .word DR_CloudRunner_fireShot
+    .word DR_CloudRunner_setCollisionShape
+    .word DR_CloudRunner_createHelperD4
+    .word DR_CloudRunner_animEvents
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DR_CloudRunner_func_0
+# called by ctor: writes the 8 state functions into the table
+glabel DR_CloudRunner_fillStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -143,14 +144,14 @@ glabel DR_CloudRunner_func_0
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $t4, GOT_text($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
-/* 003C */ addiu  $t6, $t6, %lo(DR_CloudRunner_func_18E0)
-/* 0040 */ addiu  $t7, $t7, %lo(DR_CloudRunner_func_1968)
-/* 0044 */ addiu  $t8, $t8, %lo(DR_CloudRunner_func_1B20)
-/* 0048 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_1C6C)
-/* 004C */ addiu  $t0, $t0, %lo(DR_CloudRunner_func_1DE0)
-/* 0050 */ addiu  $t1, $t1, %lo(DR_CloudRunner_func_2E0C)
-/* 0054 */ addiu  $t2, $t2, %lo(DR_CloudRunner_func_303C)
-/* 0058 */ addiu  $t3, $t3, %lo(DR_CloudRunner_func_31CC)
+/* 003C */ addiu  $t6, $t6, %lo(DR_CloudRunner_stateStart)
+/* 0040 */ addiu  $t7, $t7, %lo(DR_CloudRunner_stateCaged)
+/* 0044 */ addiu  $t8, $t8, %lo(DR_CloudRunner_stateStand)
+/* 0048 */ addiu  $t9, $t9, %lo(DR_CloudRunner_stateExhausted)
+/* 004C */ addiu  $t0, $t0, %lo(DR_CloudRunner_stateFly)
+/* 0050 */ addiu  $t1, $t1, %lo(DR_CloudRunner_stateShoot)
+/* 0054 */ addiu  $t2, $t2, %lo(DR_CloudRunner_stateHurt)
+/* 0058 */ addiu  $t3, $t3, %lo(DR_CloudRunner_stateDead)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -159,7 +160,7 @@ glabel DR_CloudRunner_func_0
 /* 0070 */ sw     $t1, 0x14($v0)
 /* 0074 */ sw     $t2, 0x18($v0)
 /* 0078 */ sw     $t3, 0x1C($v0)
-/* 007C */ addiu  $t4, $t4, %lo(DR_CloudRunner_func_3268)
+/* 007C */ addiu  $t4, $t4, %lo(DR_CloudRunner_emptyState)
 /* 0080 */ sw     $t4, %lo(bss_20)($at)
 /* 0084 */ jr     $ra
 /* 0088 */ nop
@@ -173,7 +174,7 @@ glabel DR_CloudRunner_ctor
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ sw     $a0, 0x20($sp)
 /* 00A8 */ lw     $t9, GOT_text($gp)
-/* 00AC */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_0)
+/* 00AC */ addiu  $t9, $t9, %lo(DR_CloudRunner_fillStateTable)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -204,7 +205,7 @@ glabel DR_CloudRunner_setup
 /* 0108 */ lw     $t9, GOT_text($gp)
 /* 010C */ or     $a0, $s0, $zero
 /* 0110 */ lb     $t7, 0x18($t6)
-/* 0114 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_15E8)
+/* 0114 */ addiu  $t9, $t9, %lo(DR_CloudRunner_seqCallback)
 /* 0118 */ sw     $t9, 0xBC($s0)
 /* 011C */ sll    $t8, $t7, 8
 /* 0120 */ sh     $t8, 0x0($s0)
@@ -287,7 +288,7 @@ glabel DR_CloudRunner_setup
 /* 024C */ sll    $t2, $a2, 2
 /* 0250 */ lwc1   $f4, %lo(ro_4)($at)
 /* 0254 */ srl    $t3, $t2, 31
-/* 0258 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_3574)
+/* 0258 */ addiu  $t9, $t9, %lo(DR_CloudRunner_setCollisionShape)
 /* 025C */ andi   $a2, $t3, 0xFF
 /* 0260 */ or     $a1, $s1, $zero
 /* 0264 */ jalr   $t9
@@ -380,7 +381,7 @@ glabel DR_CloudRunner_control
 /* 03B0 */ lw     $t9, GOT_text($gp)
 /* 03B4 */ or     $a0, $s1, $zero
 /* 03B8 */ addiu  $a1, $zero, 0x1
-/* 03BC */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_984)
+/* 03BC */ addiu  $t9, $t9, %lo(DR_CloudRunner_runStates)
 /* 03C0 */ jalr   $t9
 /* 03C4 */ or     $a2, $s0, $zero
 /* 03C8 */ lw     $gp, 0x28($sp)
@@ -397,7 +398,7 @@ glabel DR_CloudRunner_control
 /* 03F0 */ lw     $t9, GOT_text($gp)
 /* 03F4 */ lw     $a1, GOT_D_8008C950($gp)
 /* 03F8 */ sb     $zero, 0x25B($t7)
-/* 03FC */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_984)
+/* 03FC */ addiu  $t9, $t9, %lo(DR_CloudRunner_runStates)
 /* 0400 */ or     $a0, $s1, $zero
 /* 0404 */ addiu  $a2, $zero, -0x1
 /* 0408 */ jalr   $t9
@@ -678,7 +679,7 @@ glabel DR_CloudRunner_control
 /* 0828 */ lw     $gp, 0x28($sp)
 /* 082C */ lw     $t9, GOT_text($gp)
 /* 0830 */ or     $a0, $s1, $zero
-/* 0834 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_85C)
+/* 0834 */ addiu  $t9, $t9, %lo(DR_CloudRunner_unloadFarFromPlayer)
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ lw     $gp, 0x28($sp)
@@ -690,7 +691,8 @@ glabel DR_CloudRunner_control
 /* 0854 */ jr     $ra
 /* 0858 */ addiu  $sp, $sp, 0x60
 
-glabel DR_CloudRunner_func_85C
+# player farther than 600: switches object group 12 off
+glabel DR_CloudRunner_unloadFarFromPlayer
 /* 085C */ lui    $gp, 0x0
 /* 0860 */ ori    $gp, $gp, 0x0
 /* 0864 */ nop
@@ -770,7 +772,8 @@ glabel DR_CloudRunner_func_8F8
 /* 097C */ jr     $ra
 /* 0980 */ nop
 
-glabel DR_CloudRunner_func_984
+# input from the pad when ridden, else none, then runs objfsa
+glabel DR_CloudRunner_runStates
 /* 0984 */ lui    $gp, 0x0
 /* 0988 */ ori    $gp, $gp, 0x0
 /* 098C */ nop
@@ -890,7 +893,7 @@ glabel DR_CloudRunner_func_984
 /* 0B40 */ or     $a1, $s0, $zero
 /* 0B44 */ lw     $t9, GOT_text($gp)
 /* 0B48 */ or     $a2, $s0, $zero
-/* 0B4C */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_38A0)
+/* 0B4C */ addiu  $t9, $t9, %lo(DR_CloudRunner_animEvents)
 /* 0B50 */ jalr   $t9
 /* 0B54 */ nop
 /* 0B58 */ lw     $gp, 0x28($sp)
@@ -1185,8 +1188,9 @@ glabel DR_CloudRunner_getStateSize
 /* 0F6C */ jr     $ra
 /* 0F70 */ nop
 
+# true when standing (state 2) and player nearer than 80; finds out the side
 # export 7
-glabel DR_CloudRunner_func_F74
+glabel DR_CloudRunner_tryMount
 /* 0F74 */ lui    $gp, 0x0
 /* 0F78 */ ori    $gp, $gp, 0x0
 /* 0F7C */ nop
@@ -1278,8 +1282,9 @@ glabel DR_CloudRunner_func_F74
 /* 10B4 */ jr     $ra
 /* 10B8 */ nop
 
+# 1 or 2 from field 0x918
 # export 8
-glabel DR_CloudRunner_func_10BC
+glabel DR_CloudRunner_getMountSide
 /* 10BC */ lw     $v0, 0xB8($a0)
 /* 10C0 */ addiu  $v1, $zero, 0x2
 /* 10C4 */ lbu    $t6, 0x918($v0)
@@ -1292,8 +1297,9 @@ glabel DR_CloudRunner_func_10BC
 /* 10DC */ jr     $ra
 /* 10E0 */ nop
 
+# returns the saved attach point of the rider
 # export 9
-glabel DR_CloudRunner_func_10E4
+glabel DR_CloudRunner_getSeatPos
 /* 10E4 */ lw     $v0, 0xB8($a0)
 /* 10E8 */ lwc1   $f4, 0x86C($v0)
 /* 10EC */ swc1   $f4, 0x0($a1)
@@ -1304,8 +1310,9 @@ glabel DR_CloudRunner_func_10E4
 /* 1100 */ jr     $ra
 /* 1104 */ nop
 
+# B on the ground, or energy 0; B in the air near a perch lands there instead
 # export 10
-glabel DR_CloudRunner_func_1108
+glabel DR_CloudRunner_checkDismount
 /* 1108 */ lui    $gp, 0x0
 /* 110C */ ori    $gp, $gp, 0x0
 /* 1110 */ nop
@@ -1447,8 +1454,9 @@ glabel DR_CloudRunner_func_1108
 /* 1310 */ jr     $ra
 /* 1314 */ nop
 
+# 1 or 2 from field 0x917
 # export 11
-glabel DR_CloudRunner_func_1318
+glabel DR_CloudRunner_getDismountSide
 /* 1318 */ lw     $v0, 0xB8($a0)
 /* 131C */ addiu  $v1, $zero, 0x1
 /* 1320 */ lbu    $t6, 0x917($v0)
@@ -1461,8 +1469,9 @@ glabel DR_CloudRunner_func_1318
 /* 1338 */ jr     $ra
 /* 133C */ nop
 
+# point (0, 16, -16) in the animal's space for the camera
 # export 12
-glabel DR_CloudRunner_func_1340
+glabel DR_CloudRunner_getCameraFocus
 /* 1340 */ lui    $gp, 0x0
 /* 1344 */ ori    $gp, $gp, 0x0
 /* 1348 */ nop
@@ -1513,15 +1522,17 @@ glabel DR_CloudRunner_func_1340
 /* 13FC */ jr     $ra
 /* 1400 */ nop
 
+# always 0
 # export 13
-glabel DR_CloudRunner_func_1404
+glabel DR_CloudRunner_getRideState
 /* 1404 */ sw     $a0, 0x0($sp)
 /* 1408 */ or     $v0, $zero, $zero
 /* 140C */ jr     $ra
 /* 1410 */ nop
 
+# stores ride state in 0x912; mounting stops its sequence
 # export 14
-glabel DR_CloudRunner_func_1414
+glabel DR_CloudRunner_setRideState
 /* 1414 */ lui    $gp, 0x0
 /* 1418 */ ori    $gp, $gp, 0x0
 /* 141C */ nop
@@ -1581,15 +1592,17 @@ glabel DR_CloudRunner_func_14B0
 /* 14D0 */ jr     $ra
 /* 14D4 */ nop
 
+# always 0
 # export 17
-glabel DR_CloudRunner_func_14D8
+glabel DR_CloudRunner_getRacePlace
 /* 14D8 */ sw     $a0, 0x0($sp)
 /* 14DC */ or     $v0, $zero, $zero
 /* 14E0 */ jr     $ra
 /* 14E4 */ nop
 
+# does nothing
 # export 18
-glabel DR_CloudRunner_func_14E8
+glabel DR_CloudRunner_emptyExport18
 /* 14E8 */ sw     $a0, 0x0($sp)
 /* 14EC */ jr     $ra
 /* 14F0 */ nop
@@ -1658,7 +1671,8 @@ glabel DR_CloudRunner_func_14F4
 /* 15E0 */ jr     $ra
 /* 15E4 */ nop
 
-glabel DR_CloudRunner_func_15E8
+# sequence callback; command 1 lets it fall to the ground, 2 ends the fall
+glabel DR_CloudRunner_seqCallback
 /* 15E8 */ lui    $gp, 0x0
 /* 15EC */ ori    $gp, $gp, 0x0
 /* 15F0 */ nop
@@ -1712,7 +1726,7 @@ glabel DR_CloudRunner_func_15E8
 /* 16A8 */ or     $a1, $s4, $zero
 /* 16AC */ lw     $t9, GOT_text($gp)
 /* 16B0 */ addiu  $a2, $zero, 0x2
-/* 16B4 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_3574)
+/* 16B4 */ addiu  $t9, $t9, %lo(DR_CloudRunner_setCollisionShape)
 /* 16B8 */ jalr   $t9
 /* 16BC */ nop
 /* 16C0 */ lw     $gp, 0x44($sp)
@@ -1859,7 +1873,8 @@ glabel DR_CloudRunner_func_18AC
 /* 18D8 */ jr     $ra
 /* 18DC */ nop
 
-glabel DR_CloudRunner_func_18E0
+# state 0: goes to state 1 (variant 0) or 2
+glabel DR_CloudRunner_stateStart
 /* 18E0 */ lui    $gp, 0x0
 /* 18E4 */ ori    $gp, $gp, 0x0
 /* 18E8 */ nop
@@ -1897,7 +1912,8 @@ glabel DR_CloudRunner_func_18E0
 /* 1960 */ jr     $ra
 /* 1964 */ nop
 
-glabel DR_CloudRunner_func_1968
+# state 1: random sequences while hanging on object 0x472, until its placement bit is set
+glabel DR_CloudRunner_stateCaged
 /* 1968 */ lui    $gp, 0x0
 /* 196C */ ori    $gp, $gp, 0x0
 /* 1970 */ nop
@@ -2014,7 +2030,8 @@ glabel DR_CloudRunner_func_1968
 /* 1B18 */ jr     $ra
 /* 1B1C */ nop
 
-glabel DR_CloudRunner_func_1B20
+# state 2: stands still on the ground
+glabel DR_CloudRunner_stateStand
 /* 1B20 */ lui    $gp, 0x0
 /* 1B24 */ ori    $gp, $gp, 0x0
 /* 1B28 */ nop
@@ -2103,7 +2120,8 @@ glabel DR_CloudRunner_func_1B20
 /* 1C64 */ jr     $ra
 /* 1C68 */ nop
 
-glabel DR_CloudRunner_func_1C6C
+# state 3: lies until energy is not 0, then gets up
+glabel DR_CloudRunner_stateExhausted
 /* 1C6C */ lui    $gp, 0x0
 /* 1C70 */ ori    $gp, $gp, 0x0
 /* 1C74 */ nop
@@ -2133,7 +2151,7 @@ glabel DR_CloudRunner_func_1C6C
 /* 1CD4 */ andi   $t3, $t2, 0xFFDF
 /* 1CD8 */ sb     $t3, 0x920($s0)
 /* 1CDC */ lw     $a2, 0x920($s0)
-/* 1CE0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_3574)
+/* 1CE0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_setCollisionShape)
 /* 1CE4 */ sw     $a0, 0x28($sp)
 /* 1CE8 */ sll    $t4, $a2, 2
 /* 1CEC */ srl    $t5, $t4, 31
@@ -2205,7 +2223,8 @@ glabel DR_CloudRunner_func_1C6C
 /* 1DD8 */ jr     $ra
 /* 1DDC */ addiu  $sp, $sp, 0x28
 
-glabel DR_CloudRunner_func_1DE0
+# state 4: whole flight: wing beats, gliding, steering, walls
+glabel DR_CloudRunner_stateFly
 /* 1DE0 */ lui    $gp, 0x0
 /* 1DE4 */ ori    $gp, $gp, 0x0
 /* 1DE8 */ nop
@@ -2282,7 +2301,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 1F00 */ ori    $t8, $t7, 0x20
 /* 1F04 */ sb     $t8, 0x920($s1)
 /* 1F08 */ lw     $a2, 0x920($s1)
-/* 1F0C */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_3574)
+/* 1F0C */ addiu  $t9, $t9, %lo(DR_CloudRunner_setCollisionShape)
 /* 1F10 */ or     $a1, $s2, $zero
 /* 1F14 */ sll    $t6, $a2, 2
 /* 1F18 */ srl    $t5, $t6, 31
@@ -3294,7 +3313,8 @@ glabel DR_CloudRunner_func_1DE0
 /* 2E04 */ jr     $ra
 /* 2E08 */ addiu  $sp, $sp, 0xD8
 
-glabel DR_CloudRunner_func_2E0C
+# state 5: shoots fireball object 0x42A forwards
+glabel DR_CloudRunner_stateShoot
 /* 2E0C */ lui    $gp, 0x0
 /* 2E10 */ ori    $gp, $gp, 0x0
 /* 2E14 */ nop
@@ -3437,7 +3457,8 @@ glabel DR_CloudRunner_func_2E0C
 /* 3034 */ jr     $ra
 /* 3038 */ addiu  $sp, $sp, 0x78
 
-glabel DR_CloudRunner_func_303C
+# state 6: hurt, energy minus one; at 0 sequence 7 and state 7
+glabel DR_CloudRunner_stateHurt
 /* 303C */ lui    $gp, 0x0
 /* 3040 */ ori    $gp, $gp, 0x0
 /* 3044 */ nop
@@ -3516,7 +3537,7 @@ glabel DR_CloudRunner_func_303C
 /* 315C */ lw     $t9, GOT_text($gp)
 /* 3160 */ or     $a0, $s0, $zero
 /* 3164 */ addiu  $a1, $zero, 0x675
-/* 3168 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_37F4)
+/* 3168 */ addiu  $t9, $t9, %lo(DR_CloudRunner_createHelperD4)
 /* 316C */ jalr   $t9
 /* 3170 */ nop
 /* 3174 */ lw     $gp, 0x30($sp)
@@ -3544,7 +3565,8 @@ glabel DR_CloudRunner_func_303C
 /* 31C4 */ jr     $ra
 /* 31C8 */ addiu  $sp, $sp, 0x38
 
-glabel DR_CloudRunner_func_31CC
+# state 7: without energy, counts down and switches object group 12 off
+glabel DR_CloudRunner_stateDead
 /* 31CC */ lui    $gp, 0x0
 /* 31D0 */ ori    $gp, $gp, 0x0
 /* 31D4 */ nop
@@ -3587,7 +3609,8 @@ glabel DR_CloudRunner_func_31CC
 /* 3260 */ jr     $ra
 /* 3264 */ nop
 
-glabel DR_CloudRunner_func_3268
+# the only entry of the second table; returns 0
+glabel DR_CloudRunner_emptyState
 /* 3268 */ sw     $a0, 0x0($sp)
 /* 326C */ sw     $a1, 0x4($sp)
 /* 3270 */ sw     $a2, 0x8($sp)
@@ -3595,7 +3618,8 @@ glabel DR_CloudRunner_func_3268
 /* 3278 */ jr     $ra
 /* 327C */ nop
 
-glabel DR_CloudRunner_func_3280
+# creates fireball 0x42A and sets its range by a line of sight test 300 ahead
+glabel DR_CloudRunner_fireShot
 /* 3280 */ lui    $gp, 0x0
 /* 3284 */ ori    $gp, $gp, 0x0
 /* 3288 */ nop
@@ -3784,15 +3808,17 @@ glabel DR_CloudRunner_func_3280
 /* 3558 */ jr     $ra
 /* 355C */ addiu  $sp, $sp, 0xA0
 
+# does nothing
 # export 20
-glabel DR_CloudRunner_func_3560
+glabel DR_CloudRunner_emptyExport20
 /* 3560 */ sw     $a0, 0x0($sp)
 /* 3564 */ sw     $a1, 0x4($sp)
 /* 3568 */ sw     $a2, 0x8($sp)
 /* 356C */ jr     $ra
 /* 3570 */ nop
 
-glabel DR_CloudRunner_func_3574
+# mode 0 ground, 1 flying, 2 falling: different line points and sphere
+glabel DR_CloudRunner_setCollisionShape
 /* 3574 */ lui    $gp, 0x0
 /* 3578 */ ori    $gp, $gp, 0x0
 /* 357C */ nop
@@ -3957,7 +3983,8 @@ glabel DR_CloudRunner_func_3574
 /* 37EC */ jr     $ra
 /* 37F0 */ addiu  $sp, $sp, 0x40
 
-glabel DR_CloudRunner_func_37F4
+# creates object 0xD4 at its place with the given number
+glabel DR_CloudRunner_createHelperD4
 /* 37F4 */ lui    $gp, 0x0
 /* 37F8 */ ori    $gp, $gp, 0x0
 /* 37FC */ nop
@@ -4002,7 +4029,8 @@ glabel DR_CloudRunner_func_37F4
 /* 3898 */ jr     $ra
 /* 389C */ nop
 
-glabel DR_CloudRunner_func_38A0
+# animation event bit 1: fires a shot
+glabel DR_CloudRunner_animEvents
 /* 38A0 */ lui    $gp, 0x0
 /* 38A4 */ ori    $gp, $gp, 0x0
 /* 38A8 */ nop
@@ -4015,7 +4043,7 @@ glabel DR_CloudRunner_func_38A0
 /* 38C4 */ beql   $t7, $zero, .L38E4
 /* 38C8 */ lw     $ra, 0x1C($sp)
 /* 38CC */ lw     $t9, GOT_text($gp)
-/* 38D0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_3280)
+/* 38D0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_fireShot)
 /* 38D4 */ jalr   $t9
 /* 38D8 */ nop
 /* 38DC */ lw     $gp, 0x18($sp)

@@ -27,8 +27,8 @@ dll_gp_relocs
     .word SPFruit_setup
     .word SPFruit_control
     .word SPFruit_print
-    .word SPFruit_func_47C
-    .word SPFruit_func_4AC
+    .word SPFruit_seqCallback
+    .word SPFruit_seqEnd
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel SPFruit_setup
 /* 002C */ lw     $t8, GOT_text($gp)
 /* 0030 */ lw     $t5, 0x50($a0)
 /* 0034 */ ori    $t7, $t6, 0x2000
-/* 0038 */ addiu  $t8, $t8, %lo(SPFruit_func_47C)
+/* 0038 */ addiu  $t8, $t8, %lo(SPFruit_seqCallback)
 /* 003C */ sh     $t7, 0xB0($a0)
 /* 0040 */ sw     $t8, 0xBC($a0)
 /* 0044 */ lbu    $t9, 0x18($a1)
@@ -359,7 +359,8 @@ glabel SPFruit_getStateSize
 /* 0474 */ jr     $ra
 /* 0478 */ nop
 
-glabel SPFruit_func_47C
+# only sets the function for the end of the sequence
+glabel SPFruit_seqCallback
 /* 047C */ lui    $gp, 0x0
 /* 0480 */ ori    $gp, $gp, 0x0
 /* 0484 */ nop
@@ -368,12 +369,13 @@ glabel SPFruit_func_47C
 /* 0490 */ sw     $a3, 0xC($sp)
 /* 0494 */ lw     $t6, GOT_text($gp)
 /* 0498 */ or     $v0, $zero, $zero
-/* 049C */ addiu  $t6, $t6, %lo(SPFruit_func_4AC)
+/* 049C */ addiu  $t6, $t6, %lo(SPFruit_seqEnd)
 /* 04A0 */ sw     $t6, 0xF4($a2)
 /* 04A4 */ jr     $ra
 /* 04A8 */ nop
 
-glabel SPFruit_func_4AC
+# hides the item if it is sold now and clears the shop's current item
+glabel SPFruit_seqEnd
 /* 04AC */ lui    $gp, 0x0
 /* 04B0 */ ori    $gp, $gp, 0x0
 /* 04B4 */ nop

@@ -38,11 +38,11 @@ got_import hitTrackHeightBelow, 0x5C
 dll_gp_relocs
     .word DRCollapsePieac_setup
     .word DRCollapsePieac_control
-    .word DRCollapsePieac_func_310
-    .word DRCollapsePieac_func_3AC
+    .word DRCollapsePieac_fadeOut
+    .word DRCollapsePieac_fall
     .word DRCollapsePieac_print
     .word DRCollapsePieac_free
-    .word DRCollapsePieac_func_840
+    .word DRCollapsePieac_startFall
 dll_data_relocs
 dll_got_end
 
@@ -72,7 +72,7 @@ glabel DRCollapsePieac_setup
 /* 003C */ lw     $t9, GOT_text($gp)
 /* 0040 */ lw     $a1, 0xB8($a3)
 /* 0044 */ sw     $a3, 0x28($sp)
-/* 0048 */ addiu  $t9, $t9, %lo(DRCollapsePieac_func_840)
+/* 0048 */ addiu  $t9, $t9, %lo(DRCollapsePieac_startFall)
 /* 004C */ or     $a0, $a3, $zero
 /* 0050 */ lw     $a2, 0x2C($sp)
 /* 0054 */ jalr   $t9
@@ -203,7 +203,7 @@ glabel DRCollapsePieac_control
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ or     $a1, $s1, $zero
 /* 0220 */ lw     $t9, GOT_text($gp)
-/* 0224 */ addiu  $t9, $t9, %lo(DRCollapsePieac_func_3AC)
+/* 0224 */ addiu  $t9, $t9, %lo(DRCollapsePieac_fall)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ beqz   $v0, .L284
@@ -232,7 +232,7 @@ glabel DRCollapsePieac_control
 /* 0284 */ lw     $t9, GOT_text($gp)
 /* 0288 */ or     $a0, $s0, $zero
 /* 028C */ or     $a1, $s1, $zero
-/* 0290 */ addiu  $t9, $t9, %lo(DRCollapsePieac_func_310)
+/* 0290 */ addiu  $t9, $t9, %lo(DRCollapsePieac_fadeOut)
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ beqz   $v0, .L2B8
@@ -246,7 +246,7 @@ glabel DRCollapsePieac_control
 /* 02B8 */ lw     $t9, GOT_text($gp)
 /* 02BC */ or     $a0, $s0, $zero
 /* 02C0 */ lw     $a1, 0xC($s1)
-/* 02C4 */ addiu  $t9, $t9, %lo(DRCollapsePieac_func_2E8)
+/* 02C4 */ addiu  $t9, $t9, %lo(DRCollapsePieac_placeShadow)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x20($sp)
@@ -256,7 +256,8 @@ glabel DRCollapsePieac_control
 /* 02E0 */ jr     $ra
 /* 02E4 */ addiu  $sp, $sp, 0x30
 
-glabel DRCollapsePieac_func_2E8
+# puts its shadow at the given height
+glabel DRCollapsePieac_placeShadow
 /* 02E8 */ mtc1   $a1, $f12
 /* 02EC */ nop
 /* 02F0 */ lw     $v0, 0x64($a0)
@@ -268,7 +269,8 @@ glabel DRCollapsePieac_func_2E8
 /* 0308 */ jr     $ra
 /* 030C */ nop
 
-glabel DRCollapsePieac_func_310
+# counts its time, fades in the last 127 ticks; true at the end
+glabel DRCollapsePieac_fadeOut
 /* 0310 */ lui    $gp, 0x0
 /* 0314 */ ori    $gp, $gp, 0x0
 /* 0318 */ nop
@@ -312,7 +314,8 @@ glabel DRCollapsePieac_func_310
 /* 03A4 */ jr     $ra
 /* 03A8 */ nop
 
-glabel DRCollapsePieac_func_3AC
+# gravity, bounce with camera shake and sound; true when it lies still
+glabel DRCollapsePieac_fall
 /* 03AC */ lui    $gp, 0x0
 /* 03B0 */ ori    $gp, $gp, 0x0
 /* 03B4 */ nop
@@ -632,7 +635,8 @@ glabel DRCollapsePieac_getStateSize
 /* 0838 */ jr     $ra
 /* 083C */ nop
 
-glabel DRCollapsePieac_func_840
+# puts it back on its placement with random spin and life time
+glabel DRCollapsePieac_startFall
 /* 0840 */ lui    $gp, 0x0
 /* 0844 */ ori    $gp, $gp, 0x0
 /* 0848 */ nop

@@ -12,10 +12,10 @@ dll_export GPbonfire_print  # 3
 dll_export GPbonfire_free  # 4
 dll_export GPbonfire_getModelFlags  # 5
 dll_export GPbonfire_getStateSize  # 6
-dll_export GPbonfire_func_910  # 7
-dll_export GPbonfire_func_A08  # 8
-dll_export GPbonfire_func_A20  # 9
-dll_export GPbonfire_func_A38  # 10
+dll_export GPbonfire_kyteCommand  # 7
+dll_export GPbonfire_emptyExport8  # 8
+dll_export GPbonfire_kyteQuery  # 9
+dll_export GPbonfire_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -48,8 +48,8 @@ dll_gp_relocs
     .word GPbonfire_control
     .word GPbonfire_print
     .word GPbonfire_free
-    .word GPbonfire_func_910
-    .word GPbonfire_func_A44
+    .word GPbonfire_kyteCommand
+    .word GPbonfire_light
 dll_data_relocs
 dll_got_end
 
@@ -79,7 +79,7 @@ glabel GPbonfire_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $v0, 0xB8($a0)
 /* 0044 */ addiu  $a1, $zero, 0x30
-/* 0048 */ addiu  $t6, $t6, %lo(GPbonfire_func_C24)
+/* 0048 */ addiu  $t6, $t6, %lo(GPbonfire_seqCallback)
 /* 004C */ sw     $t6, 0xBC($a0)
 /* 0050 */ lbu    $t7, 0x1F($a2)
 /* 0054 */ sll    $t8, $t7, 8
@@ -256,7 +256,7 @@ glabel GPbonfire_control
 /* 02E0 */ lw     $t9, GOT_text($gp)
 /* 02E4 */ addiu  $t7, $zero, 0x7D0
 /* 02E8 */ sh     $t7, 0x20($s2)
-/* 02EC */ addiu  $t9, $t9, %lo(GPbonfire_func_A44)
+/* 02EC */ addiu  $t9, $t9, %lo(GPbonfire_light)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ or     $a0, $s3, $zero
 /* 02F8 */ b      .L7D0
@@ -684,8 +684,9 @@ glabel GPbonfire_getStateSize
 /* 0908 */ jr     $ra
 /* 090C */ nop
 
+# 0: Kyte starts to flame, 1: lit if there is wood
 # export 7
-glabel GPbonfire_func_910
+glabel GPbonfire_kyteCommand
 /* 0910 */ lui    $gp, 0x0
 /* 0914 */ ori    $gp, $gp, 0x0
 /* 0918 */ nop
@@ -736,7 +737,7 @@ glabel GPbonfire_func_910
 /* 09C4 */ lw     $t9, GOT_text($gp)
 /* 09C8 */ addiu  $t1, $zero, 0x7D0
 /* 09CC */ sh     $t1, 0x20($v1)
-/* 09D0 */ addiu  $t9, $t9, %lo(GPbonfire_func_A44)
+/* 09D0 */ addiu  $t9, $t9, %lo(GPbonfire_light)
 /* 09D4 */ sw     $a2, 0x20($sp)
 /* 09D8 */ jalr   $t9
 /* 09DC */ or     $a0, $a3, $zero
@@ -754,8 +755,9 @@ glabel GPbonfire_func_910
 /* 0A00 */ jr     $ra
 /* 0A04 */ nop
 
+# returns 0
 # export 8
-glabel GPbonfire_func_A08
+glabel GPbonfire_emptyExport8
 /* 0A08 */ sw     $a0, 0x0($sp)
 /* 0A0C */ sw     $a1, 0x4($sp)
 /* 0A10 */ sw     $a2, 0x8($sp)
@@ -763,8 +765,9 @@ glabel GPbonfire_func_A08
 /* 0A18 */ jr     $ra
 /* 0A1C */ nop
 
+# always 0
 # export 9
-glabel GPbonfire_func_A20
+glabel GPbonfire_kyteQuery
 /* 0A20 */ sw     $a0, 0x0($sp)
 /* 0A24 */ sw     $a1, 0x4($sp)
 /* 0A28 */ sw     $a2, 0x8($sp)
@@ -772,13 +775,15 @@ glabel GPbonfire_func_A20
 /* 0A30 */ jr     $ra
 /* 0A34 */ nop
 
+# 2: target for flaming
 # export 10
-glabel GPbonfire_func_A38
+glabel GPbonfire_getKyteTargetType
 /* 0A38 */ addiu  $v0, $zero, 0x2
 /* 0A3C */ jr     $ra
 /* 0A40 */ nop
 
-glabel GPbonfire_func_A44
+# fire sounds and effect 0x104B, sets its lit bit, state 4
+glabel GPbonfire_light
 /* 0A44 */ lui    $gp, 0x0
 /* 0A48 */ ori    $gp, $gp, 0x0
 /* 0A4C */ nop
@@ -902,7 +907,8 @@ glabel GPbonfire_func_A44
 /* 0C1C */ jr     $ra
 /* 0C20 */ addiu  $sp, $sp, 0x48
 
-glabel GPbonfire_func_C24
+# sequence callback; command 1 shows its second model
+glabel GPbonfire_seqCallback
 /* 0C24 */ sw     $a1, 0x4($sp)
 /* 0C28 */ sw     $a3, 0xC($sp)
 /* 0C2C */ lw     $v1, 0xB8($a0)

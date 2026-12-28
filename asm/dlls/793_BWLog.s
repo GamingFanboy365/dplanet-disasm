@@ -12,20 +12,20 @@ dll_export BWLog_print  # 3
 dll_export BWLog_free  # 4
 dll_export BWLog_getModelFlags  # 5
 dll_export BWLog_getStateSize  # 6
-dll_export BWLog_func_950  # 7
+dll_export BWLog_tryMount  # 7
 dll_export BWLog_func_9E0  # 8
 dll_export BWLog_func_B28  # 9
-dll_export BWLog_func_B48  # 10
-dll_export BWLog_func_C3C  # 11
-dll_export BWLog_func_C4C  # 12
-dll_export BWLog_func_D08  # 13
-dll_export BWLog_func_D18  # 14
-dll_export BWLog_func_E2C  # 15
-dll_export BWLog_func_E48  # 16
-dll_export BWLog_func_E70  # 17
-dll_export BWLog_func_E80  # 18
-dll_export BWLog_func_E8C  # 19
-dll_export BWLog_func_E9C  # 20
+dll_export BWLog_checkDismount  # 10
+dll_export BWLog_getDismountSide  # 11
+dll_export BWLog_getCameraFocus  # 12
+dll_export BWLog_getRideState  # 13
+dll_export BWLog_setRideState  # 14
+dll_export BWLog_getSteerLean  # 15
+dll_export BWLog_getRiderAnimSpeed  # 16
+dll_export BWLog_getRacePlace  # 17
+dll_export BWLog_emptyExport18  # 18
+dll_export BWLog_emptyExport19  # 19
+dll_export BWLog_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -61,20 +61,20 @@ dll_gp_relocs
     .word BWLog_control
     .word BWLog_print
     .word BWLog_free
-    .word BWLog_func_950
+    .word BWLog_tryMount
     .word BWLog_func_9E0
-    .word BWLog_func_B48
-    .word BWLog_func_C4C
-    .word BWLog_func_D18
-    .word BWLog_func_E48
-    .word BWLog_func_EB0
-    .word BWLog_func_1600
-    .word BWLog_func_178C
-    .word BWLog_func_1858
-    .word BWLog_func_1A5C
-    .word BWLog_func_1C18
-    .word BWLog_func_2020
-    .word BWLog_func_2444
+    .word BWLog_checkDismount
+    .word BWLog_getCameraFocus
+    .word BWLog_setRideState
+    .word BWLog_getRiderAnimSpeed
+    .word BWLog_floatEnd
+    .word BWLog_readPad
+    .word BWLog_startRoll
+    .word BWLog_updateRoll
+    .word BWLog_updateSteering
+    .word BWLog_sampleCurrents
+    .word BWLog_updateSounds
+    .word BWLog_waterFx
 dll_data_relocs
 dll_got_end
 
@@ -274,7 +274,7 @@ glabel BWLog_control
 /* 02BC */ lw     $t9, GOT_text($gp)
 /* 02C0 */ lw     $a0, 0x198($sp)
 /* 02C4 */ or     $a1, $a2, $zero
-/* 02C8 */ addiu  $t9, $t9, %lo(BWLog_func_1C18)
+/* 02C8 */ addiu  $t9, $t9, %lo(BWLog_sampleCurrents)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $t9, 0x194($sp)
@@ -285,7 +285,7 @@ glabel BWLog_control
 /* 02E8 */ or     $a1, $t9, $zero
 /* 02EC */ lw     $t9, GOT_text($gp)
 /* 02F0 */ lw     $a0, 0x198($sp)
-/* 02F4 */ addiu  $t9, $t9, %lo(BWLog_func_1600)
+/* 02F4 */ addiu  $t9, $t9, %lo(BWLog_readPad)
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $a1, 0x194($sp)
@@ -305,7 +305,7 @@ glabel BWLog_control
 .L338:
 /* 0338 */ lw     $t9, GOT_text($gp)
 /* 033C */ lw     $a0, 0x198($sp)
-/* 0340 */ addiu  $t9, $t9, %lo(BWLog_func_1858)
+/* 0340 */ addiu  $t9, $t9, %lo(BWLog_updateRoll)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ b      .L388
@@ -313,7 +313,7 @@ glabel BWLog_control
 .L354:
 /* 0354 */ lw     $t9, GOT_text($gp)
 /* 0358 */ lw     $a0, 0x198($sp)
-/* 035C */ addiu  $t9, $t9, %lo(BWLog_func_1A4C)
+/* 035C */ addiu  $t9, $t9, %lo(BWLog_emptyMove)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ b      .L388
@@ -321,7 +321,7 @@ glabel BWLog_control
 .L370:
 /* 0370 */ lw     $t9, GOT_text($gp)
 /* 0374 */ lw     $a0, 0x198($sp)
-/* 0378 */ addiu  $t9, $t9, %lo(BWLog_func_1A5C)
+/* 0378 */ addiu  $t9, $t9, %lo(BWLog_updateSteering)
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x54($sp)
@@ -423,7 +423,7 @@ glabel BWLog_control
 /* 04F8 */ lw     $a1, 0x194($sp)
 /* 04FC */ lw     $t9, GOT_text($gp)
 /* 0500 */ or     $a2, $s2, $zero
-/* 0504 */ addiu  $t9, $t9, %lo(BWLog_func_EB0)
+/* 0504 */ addiu  $t9, $t9, %lo(BWLog_floatEnd)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ lw     $gp, 0x54($sp)
@@ -613,14 +613,14 @@ glabel BWLog_control
 /* 07EC */ lw     $a0, 0x198($sp)
 /* 07F0 */ lw     $a1, 0x194($sp)
 /* 07F4 */ lw     $t9, GOT_text($gp)
-/* 07F8 */ addiu  $t9, $t9, %lo(BWLog_func_2020)
+/* 07F8 */ addiu  $t9, $t9, %lo(BWLog_updateSounds)
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
 /* 0804 */ lw     $gp, 0x54($sp)
 /* 0808 */ lw     $a0, 0x198($sp)
 /* 080C */ lw     $a1, 0x194($sp)
 /* 0810 */ lw     $t9, GOT_text($gp)
-/* 0814 */ addiu  $t9, $t9, %lo(BWLog_func_2444)
+/* 0814 */ addiu  $t9, $t9, %lo(BWLog_waterFx)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ lw     $gp, 0x54($sp)
@@ -717,8 +717,9 @@ glabel BWLog_getStateSize
 /* 0948 */ jr     $ra
 /* 094C */ nop
 
+# true if free, near a place of group 0x17 and player nearer than 50
 # export 7
-glabel BWLog_func_950
+glabel BWLog_tryMount
 /* 0950 */ lui    $gp, 0x0
 /* 0954 */ ori    $gp, $gp, 0x0
 /* 0958 */ nop
@@ -856,8 +857,9 @@ glabel BWLog_func_B28
 /* 0B40 */ jr     $ra
 /* 0B44 */ nop
 
+# true for B near a landing place when the log is slow (under 2)
 # export 10
-glabel BWLog_func_B48
+glabel BWLog_checkDismount
 /* 0B48 */ lui    $gp, 0x0
 /* 0B4C */ ori    $gp, $gp, 0x0
 /* 0B50 */ nop
@@ -924,15 +926,17 @@ glabel BWLog_func_B48
 /* 0C34 */ jr     $ra
 /* 0C38 */ addiu  $sp, $sp, 0x30
 
+# always 0
 # export 11
-glabel BWLog_func_C3C
+glabel BWLog_getDismountSide
 /* 0C3C */ sw     $a0, 0x0($sp)
 /* 0C40 */ or     $v0, $zero, $zero
 /* 0C44 */ jr     $ra
 /* 0C48 */ nop
 
+# point (0, 0, -10) in the log's space for the camera
 # export 12
-glabel BWLog_func_C4C
+glabel BWLog_getCameraFocus
 /* 0C4C */ lui    $gp, 0x0
 /* 0C50 */ ori    $gp, $gp, 0x0
 /* 0C54 */ nop
@@ -981,15 +985,17 @@ glabel BWLog_func_C4C
 /* 0D00 */ jr     $ra
 /* 0D04 */ nop
 
+# ride state in 0x32E
 # export 13
-glabel BWLog_func_D08
+glabel BWLog_getRideState
 /* 0D08 */ lw     $v1, 0xB8($a0)
 /* 0D0C */ lbu    $v0, 0x32E($v1)
 /* 0D10 */ jr     $ra
 /* 0D14 */ nop
 
+# stores ride state, tells the player and switches the camera to action 0x2B or back
 # export 14
-glabel BWLog_func_D18
+glabel BWLog_setRideState
 /* 0D18 */ lui    $gp, 0x0
 /* 0D1C */ ori    $gp, $gp, 0x0
 /* 0D20 */ nop
@@ -1062,8 +1068,9 @@ glabel BWLog_func_D18
 /* 0E24 */ jr     $ra
 /* 0E28 */ addiu  $sp, $sp, 0x28
 
+# progress of the roll and which side, for the rider's animation
 # export 15
-glabel BWLog_func_E2C
+glabel BWLog_getSteerLean
 /* 0E2C */ lw     $v0, 0xB8($a0)
 /* 0E30 */ lwc1   $f4, 0x2CC($v0)
 /* 0E34 */ swc1   $f4, 0x0($a1)
@@ -1072,8 +1079,9 @@ glabel BWLog_func_E2C
 /* 0E40 */ jr     $ra
 /* 0E44 */ nop
 
+# always -0.006
 # export 16
-glabel BWLog_func_E48
+glabel BWLog_getRiderAnimSpeed
 /* 0E48 */ lui    $gp, 0x0
 /* 0E4C */ ori    $gp, $gp, 0x0
 /* 0E50 */ nop
@@ -1085,35 +1093,40 @@ glabel BWLog_func_E48
 /* 0E68 */ jr     $ra
 /* 0E6C */ nop
 
+# always 0
 # export 17
-glabel BWLog_func_E70
+glabel BWLog_getRacePlace
 /* 0E70 */ sw     $a0, 0x0($sp)
 /* 0E74 */ or     $v0, $zero, $zero
 /* 0E78 */ jr     $ra
 /* 0E7C */ nop
 
+# does nothing
 # export 18
-glabel BWLog_func_E80
+glabel BWLog_emptyExport18
 /* 0E80 */ sw     $a0, 0x0($sp)
 /* 0E84 */ jr     $ra
 /* 0E88 */ nop
 
+# does nothing
 # export 19
-glabel BWLog_func_E8C
+glabel BWLog_emptyExport19
 /* 0E8C */ sw     $a0, 0x0($sp)
 /* 0E90 */ sw     $a1, 0x4($sp)
 /* 0E94 */ jr     $ra
 /* 0E98 */ nop
 
+# does nothing
 # export 20
-glabel BWLog_func_E9C
+glabel BWLog_emptyExport20
 /* 0E9C */ sw     $a0, 0x0($sp)
 /* 0EA0 */ sw     $a1, 0x4($sp)
 /* 0EA4 */ sw     $a2, 0x8($sp)
 /* 0EA8 */ jr     $ra
 /* 0EAC */ nop
 
-glabel BWLog_func_EB0
+# buoyancy, drag and splash sounds of one end of the log ("Water too high")
+glabel BWLog_floatEnd
 /* 0EB0 */ lui    $gp, 0x0
 /* 0EB4 */ ori    $gp, $gp, 0x0
 /* 0EB8 */ nop
@@ -1614,7 +1627,8 @@ glabel BWLog_func_EB0
 /* 15F8 */ jr     $ra
 /* 15FC */ addiu  $sp, $sp, 0x70
 
-glabel BWLog_func_1600
+# A twice within 15 ticks with the stick aside starts a roll, A alone pushes
+glabel BWLog_readPad
 /* 1600 */ lui    $gp, 0x0
 /* 1604 */ ori    $gp, $gp, 0x0
 /* 1608 */ nop
@@ -1684,7 +1698,7 @@ glabel BWLog_func_1600
 /* 16FC */ lw     $t9, GOT_text($gp)
 /* 1700 */ lw     $a0, 0x20($sp)
 /* 1704 */ or     $a1, $s0, $zero
-/* 1708 */ addiu  $t9, $t9, %lo(BWLog_func_178C)
+/* 1708 */ addiu  $t9, $t9, %lo(BWLog_startRoll)
 /* 170C */ jalr   $t9
 /* 1710 */ or     $a2, $zero, $zero
 /* 1714 */ lw     $gp, 0x18($sp)
@@ -1698,7 +1712,7 @@ glabel BWLog_func_1600
 /* 1730 */ lw     $t9, GOT_text($gp)
 /* 1734 */ lw     $a0, 0x20($sp)
 /* 1738 */ or     $a1, $s0, $zero
-/* 173C */ addiu  $t9, $t9, %lo(BWLog_func_178C)
+/* 173C */ addiu  $t9, $t9, %lo(BWLog_startRoll)
 /* 1740 */ jalr   $t9
 /* 1744 */ addiu  $a2, $zero, 0x1
 /* 1748 */ lw     $gp, 0x18($sp)
@@ -1722,7 +1736,8 @@ glabel BWLog_func_1600
 /* 1784 */ jr     $ra
 /* 1788 */ nop
 
-glabel BWLog_func_178C
+# sets speed and curve for a full turn to the left or right
+glabel BWLog_startRoll
 /* 178C */ lui    $gp, 0x0
 /* 1790 */ ori    $gp, $gp, 0x0
 /* 1794 */ nop
@@ -1777,7 +1792,8 @@ glabel BWLog_func_178C
 /* 1850 */ jr     $ra
 /* 1854 */ nop
 
-glabel BWLog_func_1858
+# turns the log about its long axis by a Hermite curve until a full turn is done
+glabel BWLog_updateRoll
 /* 1858 */ lui    $gp, 0x0
 /* 185C */ ori    $gp, $gp, 0x0
 /* 1860 */ nop
@@ -1914,13 +1930,15 @@ glabel BWLog_func_1858
 /* 1A44 */ jr     $ra
 /* 1A48 */ addiu  $sp, $sp, 0x20
 
-glabel BWLog_func_1A4C
+# called for moves 3 and 4, does nothing
+glabel BWLog_emptyMove
 /* 1A4C */ sw     $a0, 0x0($sp)
 /* 1A50 */ sw     $a1, 0x4($sp)
 /* 1A54 */ jr     $ra
 /* 1A58 */ nop
 
-glabel BWLog_func_1A5C
+# normal ride: leans, turns with the stick, A pushes forward for 30 ticks
+glabel BWLog_updateSteering
 /* 1A5C */ lui    $gp, 0x0
 /* 1A60 */ ori    $gp, $gp, 0x0
 /* 1A64 */ nop
@@ -2038,7 +2056,8 @@ glabel BWLog_func_1A5C
 /* 1C10 */ jr     $ra
 /* 1C14 */ nop
 
-glabel BWLog_func_1C18
+# averages the water current objects (group 0x16) near both ends of the log
+glabel BWLog_sampleCurrents
 /* 1C18 */ lui    $gp, 0x0
 /* 1C1C */ ori    $gp, $gp, 0x0
 /* 1C20 */ nop
@@ -2307,7 +2326,8 @@ glabel BWLog_func_1C18
 /* 2018 */ jr     $ra
 /* 201C */ addiu  $sp, $sp, 0x130
 
-glabel BWLog_func_2020
+# water sound by speed and depth, bump sound 0x76D on new wall contact
+glabel BWLog_updateSounds
 /* 2020 */ lui    $gp, 0x0
 /* 2024 */ ori    $gp, $gp, 0x0
 /* 2028 */ nop
@@ -2588,7 +2608,8 @@ glabel BWLog_func_2020
 /* 243C */ jr     $ra
 /* 2440 */ addiu  $sp, $sp, 0x40
 
-glabel BWLog_func_2444
+# particles 0x76C, more of them the more the current outruns the log
+glabel BWLog_waterFx
 /* 2444 */ lui    $gp, 0x0
 /* 2448 */ ori    $gp, $gp, 0x0
 /* 244C */ nop

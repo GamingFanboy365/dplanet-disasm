@@ -12,10 +12,10 @@ dll_export FlameObject_print  # 3
 dll_export FlameObject_free  # 4
 dll_export FlameObject_getModelFlags  # 5
 dll_export FlameObject_getStateSize  # 6
-dll_export FlameObject_func_514  # 7
-dll_export FlameObject_func_5C0  # 8
-dll_export FlameObject_func_5D8  # 9
-dll_export FlameObject_func_5F0  # 10
+dll_export FlameObject_kyteCommand  # 7
+dll_export FlameObject_emptyExport8  # 8
+dll_export FlameObject_kyteQuery  # 9
+dll_export FlameObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -38,7 +38,7 @@ dll_gp_relocs
     .word FlameObject_control
     .word FlameObject_print
     .word FlameObject_free
-    .word FlameObject_func_514
+    .word FlameObject_kyteCommand
 dll_data_relocs
 dll_got_end
 
@@ -410,8 +410,9 @@ glabel FlameObject_getStateSize
 /* 050C */ jr     $ra
 /* 0510 */ nop
 
+# 0: Kyte starts to flame it (sound 0x591), 1: Kyte stops
 # export 7
-glabel FlameObject_func_514
+glabel FlameObject_kyteCommand
 /* 0514 */ lui    $gp, 0x0
 /* 0518 */ ori    $gp, $gp, 0x0
 /* 051C */ nop
@@ -459,8 +460,9 @@ glabel FlameObject_func_514
 /* 05B8 */ jr     $ra
 /* 05BC */ nop
 
+# returns 0
 # export 8
-glabel FlameObject_func_5C0
+glabel FlameObject_emptyExport8
 /* 05C0 */ sw     $a0, 0x0($sp)
 /* 05C4 */ sw     $a1, 0x4($sp)
 /* 05C8 */ sw     $a2, 0x8($sp)
@@ -468,8 +470,9 @@ glabel FlameObject_func_5C0
 /* 05D0 */ jr     $ra
 /* 05D4 */ nop
 
+# always 0
 # export 9
-glabel FlameObject_func_5D8
+glabel FlameObject_kyteQuery
 /* 05D8 */ sw     $a0, 0x0($sp)
 /* 05DC */ sw     $a1, 0x4($sp)
 /* 05E0 */ sw     $a2, 0x8($sp)
@@ -477,8 +480,9 @@ glabel FlameObject_func_5D8
 /* 05E8 */ jr     $ra
 /* 05EC */ nop
 
+# 2: target for flaming
 # export 10
-glabel FlameObject_func_5F0
+glabel FlameObject_getKyteTargetType
 /* 05F0 */ sw     $a0, 0x0($sp)
 /* 05F4 */ addiu  $v0, $zero, 0x2
 /* 05F8 */ jr     $ra

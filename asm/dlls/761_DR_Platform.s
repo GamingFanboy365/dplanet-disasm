@@ -26,8 +26,8 @@ dll_gp_relocs
     .word DR_Platform_setup
     .word DR_Platform_control
     .word DR_Platform_print
-    .word DR_Platform_func_2F0
-    .word DR_Platform_func_590
+    .word DR_Platform_seqCallback
+    .word DR_Platform_toggleSideBit
 dll_data_relocs
 dll_got_end
 
@@ -60,7 +60,7 @@ glabel DR_Platform_setup
 /* 0048 */ sb     $t6, 0xD($v1)
 /* 004C */ lbu    $t7, 0x1F($a1)
 /* 0050 */ lhu    $t0, 0xB0($s0)
-/* 0054 */ addiu  $t9, $t9, %lo(DR_Platform_func_2F0)
+/* 0054 */ addiu  $t9, $t9, %lo(DR_Platform_seqCallback)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ ori    $t1, $t0, 0x6000
 /* 0060 */ sh     $t8, 0x0($s0)
@@ -253,7 +253,8 @@ glabel DR_Platform_getStateSize
 /* 02E8 */ jr     $ra
 /* 02EC */ nop
 
-glabel DR_Platform_func_2F0
+# moves up or down by its bits; breaks down with bit 0x656
+glabel DR_Platform_seqCallback
 /* 02F0 */ lui    $gp, 0x0
 /* 02F4 */ ori    $gp, $gp, 0x0
 /* 02F8 */ nop
@@ -321,7 +322,7 @@ glabel DR_Platform_func_2F0
 /* 03E0 */ lw     $t9, GOT_text($gp)
 /* 03E4 */ or     $a0, $s2, $zero
 /* 03E8 */ or     $a1, $s3, $zero
-/* 03EC */ addiu  $t9, $t9, %lo(DR_Platform_func_590)
+/* 03EC */ addiu  $t9, $t9, %lo(DR_Platform_toggleSideBit)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x30($sp)
@@ -397,7 +398,7 @@ glabel DR_Platform_func_2F0
 /* 04F0 */ lw     $t9, GOT_text($gp)
 /* 04F4 */ or     $a0, $s2, $zero
 /* 04F8 */ or     $a1, $s3, $zero
-/* 04FC */ addiu  $t9, $t9, %lo(DR_Platform_func_590)
+/* 04FC */ addiu  $t9, $t9, %lo(DR_Platform_toggleSideBit)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x30($sp)
@@ -440,7 +441,8 @@ glabel DR_Platform_func_2F0
 /* 0588 */ jr     $ra
 /* 058C */ addiu  $sp, $sp, 0x38
 
-glabel DR_Platform_func_590
+# flips one of two bits by the side of a plane the camera is on
+glabel DR_Platform_toggleSideBit
 /* 0590 */ lui    $gp, 0x0
 /* 0594 */ ori    $gp, $gp, 0x0
 /* 0598 */ nop

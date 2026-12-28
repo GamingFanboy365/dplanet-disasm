@@ -32,7 +32,7 @@ got_import objDrawModel, 0x44
 dll_gp_relocs
     .word WCPushBlock_control
     .word WCPushBlock_print
-    .word WCPushBlock_func_FF0
+    .word WCPushBlock_canReappear
 dll_data_relocs
 dll_got_end
 
@@ -953,7 +953,7 @@ glabel WCPushBlock_control
 /* 0D58 */ or     $a1, $s0, $zero
 /* 0D5C */ lw     $t9, GOT_text($gp)
 /* 0D60 */ or     $a2, $v0, $zero
-/* 0D64 */ addiu  $t9, $t9, %lo(WCPushBlock_func_FF0)
+/* 0D64 */ addiu  $t9, $t9, %lo(WCPushBlock_canReappear)
 /* 0D68 */ jalr   $t9
 /* 0D6C */ nop
 /* 0D70 */ beqz   $v0, .LF24
@@ -1143,7 +1143,8 @@ glabel WCPushBlock_getStateSize
 /* 0FE8 */ jr     $ra
 /* 0FEC */ nop
 
-glabel WCPushBlock_func_FF0
+# true at its time of day if the player is more than 56 away from its start tile
+glabel WCPushBlock_canReappear
 /* 0FF0 */ lui    $gp, 0x0
 /* 0FF4 */ ori    $gp, $gp, 0x0
 /* 0FF8 */ nop

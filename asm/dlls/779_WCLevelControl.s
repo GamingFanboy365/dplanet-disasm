@@ -12,20 +12,20 @@ dll_export WCLevelControl_print  # 3
 dll_export WCLevelControl_free  # 4
 dll_export WCLevelControl_getModelFlags  # 5
 dll_export WCLevelControl_getStateSize  # 6
-dll_export WCLevelControl_func_464  # 7
-dll_export WCLevelControl_func_534  # 8
-dll_export WCLevelControl_func_64C  # 9
-dll_export WCLevelControl_func_6C0  # 10
-dll_export WCLevelControl_func_730  # 11
-dll_export WCLevelControl_func_7FC  # 12
-dll_export WCLevelControl_func_8C8  # 13
-dll_export WCLevelControl_func_BA8  # 14
-dll_export WCLevelControl_func_C78  # 15
-dll_export WCLevelControl_func_D90  # 16
-dll_export WCLevelControl_func_E04  # 17
-dll_export WCLevelControl_func_E74  # 18
-dll_export WCLevelControl_func_F40  # 19
-dll_export WCLevelControl_func_100C  # 20
+dll_export WCLevelControl_sunTileToWorld  # 7
+dll_export WCLevelControl_sunWorldToTile  # 8
+dll_export WCLevelControl_sunSetTile  # 9
+dll_export WCLevelControl_sunGetTile  # 10
+dll_export WCLevelControl_sunFindStart  # 11
+dll_export WCLevelControl_sunFindSolved  # 12
+dll_export WCLevelControl_sunFindSlideEnd  # 13
+dll_export WCLevelControl_moonTileToWorld  # 14
+dll_export WCLevelControl_moonWorldToTile  # 15
+dll_export WCLevelControl_moonSetTile  # 16
+dll_export WCLevelControl_moonGetTile  # 17
+dll_export WCLevelControl_moonFindStart  # 18
+dll_export WCLevelControl_moonFindSolved  # 19
+dll_export WCLevelControl_moonFindSlideEnd  # 20
 dll_header_end
 
 dll_got
@@ -39,8 +39,8 @@ got_import gDLL_newday, 0x28
 got_import objDrawModel, 0x2C
 got_import objRemoveFromGroup, 0x30
 got_import trackGetBlockCorner, 0x34
-got_func   WCLevelControl_func_464, 0x38
-got_func   WCLevelControl_func_BA8, 0x3C
+got_func   WCLevelControl_sunTileToWorld, 0x38
+got_func   WCLevelControl_moonTileToWorld, 0x3C
 got_import D_8008C958, 0x40
 got_import gDLL_amseq2, 0x44
 got_import timerStart, 0x48
@@ -54,25 +54,25 @@ dll_gp_relocs
     .word WCLevelControl_control
     .word WCLevelControl_print
     .word WCLevelControl_free
-    .word WCLevelControl_func_464
-    .word WCLevelControl_func_534
-    .word WCLevelControl_func_64C
-    .word WCLevelControl_func_6C0
-    .word WCLevelControl_func_730
-    .word WCLevelControl_func_7FC
-    .word WCLevelControl_func_8C8
-    .word WCLevelControl_func_BA8
-    .word WCLevelControl_func_C78
-    .word WCLevelControl_func_D90
-    .word WCLevelControl_func_E04
-    .word WCLevelControl_func_E74
-    .word WCLevelControl_func_F40
-    .word WCLevelControl_func_100C
-    .word WCLevelControl_func_12EC
-    .word WCLevelControl_func_1444
-    .word WCLevelControl_func_1928
-    .word WCLevelControl_func_1CF4
-    .word WCLevelControl_func_1D54
+    .word WCLevelControl_sunTileToWorld
+    .word WCLevelControl_sunWorldToTile
+    .word WCLevelControl_sunSetTile
+    .word WCLevelControl_sunGetTile
+    .word WCLevelControl_sunFindStart
+    .word WCLevelControl_sunFindSolved
+    .word WCLevelControl_sunFindSlideEnd
+    .word WCLevelControl_moonTileToWorld
+    .word WCLevelControl_moonWorldToTile
+    .word WCLevelControl_moonSetTile
+    .word WCLevelControl_moonGetTile
+    .word WCLevelControl_moonFindStart
+    .word WCLevelControl_moonFindSolved
+    .word WCLevelControl_moonFindSlideEnd
+    .word WCLevelControl_seqCallback
+    .word WCLevelControl_controlAct1
+    .word WCLevelControl_controlAct2
+    .word WCLevelControl_resetSunPuzzle
+    .word WCLevelControl_resetMoonPuzzle
 dll_data_relocs
 dll_got_end
 
@@ -102,14 +102,14 @@ glabel WCLevelControl_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $t9, GOT_text($gp)
 /* 0044 */ lw     $s0, 0xB8($a0)
-/* 0048 */ addiu  $t6, $t6, %lo(WCLevelControl_func_12EC)
+/* 0048 */ addiu  $t6, $t6, %lo(WCLevelControl_seqCallback)
 /* 004C */ sw     $t6, 0xBC($a0)
-/* 0050 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1CF4)
+/* 0050 */ addiu  $t9, $t9, %lo(WCLevelControl_resetSunPuzzle)
 /* 0054 */ jalr   $t9
 /* 0058 */ sw     $a0, 0x20($sp)
 /* 005C */ lw     $gp, 0x18($sp)
 /* 0060 */ lw     $t9, GOT_text($gp)
-/* 0064 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1D54)
+/* 0064 */ addiu  $t9, $t9, %lo(WCLevelControl_resetMoonPuzzle)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x18($sp)
@@ -275,7 +275,7 @@ glabel WCLevelControl_control
 /* 02C8 */ lw     $t9, GOT_text($gp)
 /* 02CC */ or     $a0, $s0, $zero
 /* 02D0 */ lw     $a1, 0x34($sp)
-/* 02D4 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1444)
+/* 02D4 */ addiu  $t9, $t9, %lo(WCLevelControl_controlAct1)
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ b      .L304
@@ -284,7 +284,7 @@ glabel WCLevelControl_control
 /* 02E8 */ lw     $t9, GOT_text($gp)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ lw     $a1, 0x34($sp)
-/* 02F4 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1928)
+/* 02F4 */ addiu  $t9, $t9, %lo(WCLevelControl_controlAct2)
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x20($sp)
@@ -396,8 +396,9 @@ glabel WCLevelControl_getStateSize
 /* 045C */ jr     $ra
 /* 0460 */ nop
 
+# centre of tile (x, z) of the day puzzle: 48 wide, from the map block's corner
 # export 7
-glabel WCLevelControl_func_464
+glabel WCLevelControl_sunTileToWorld
 /* 0464 */ lui    $gp, 0x0
 /* 0468 */ ori    $gp, $gp, 0x0
 /* 046C */ nop
@@ -451,8 +452,9 @@ glabel WCLevelControl_func_464
 /* 052C */ jr     $ra
 /* 0530 */ addiu  $sp, $sp, 0x30
 
+# tile (x, z) of a place in the day puzzle
 # export 8
-glabel WCLevelControl_func_534
+glabel WCLevelControl_sunWorldToTile
 /* 0534 */ lui    $gp, 0x0
 /* 0538 */ ori    $gp, $gp, 0x0
 /* 053C */ nop
@@ -528,8 +530,9 @@ glabel WCLevelControl_func_534
 /* 0644 */ jr     $ra
 /* 0648 */ addiu  $sp, $sp, 0x30
 
+# writes one tile of the 8 x 8 day puzzle
 # export 9
-glabel WCLevelControl_func_64C
+glabel WCLevelControl_sunSetTile
 /* 064C */ lui    $gp, 0x0
 /* 0650 */ ori    $gp, $gp, 0x0
 /* 0654 */ nop
@@ -561,8 +564,9 @@ glabel WCLevelControl_func_64C
 /* 06B8 */ jr     $ra
 /* 06BC */ nop
 
+# reads one tile of the 8 x 8 day puzzle
 # export 10
-glabel WCLevelControl_func_6C0
+glabel WCLevelControl_sunGetTile
 /* 06C0 */ lui    $gp, 0x0
 /* 06C4 */ ori    $gp, $gp, 0x0
 /* 06C8 */ nop
@@ -594,8 +598,9 @@ glabel WCLevelControl_func_6C0
 /* 0728 */ jr     $ra
 /* 072C */ nop
 
+# tile of the start layout that holds the given block number
 # export 11
-glabel WCLevelControl_func_730
+glabel WCLevelControl_sunFindStart
 /* 0730 */ lui    $gp, 0x0
 /* 0734 */ ori    $gp, $gp, 0x0
 /* 0738 */ nop
@@ -655,8 +660,9 @@ glabel WCLevelControl_func_730
 /* 07F4 */ jr     $ra
 /* 07F8 */ addiu  $sp, $sp, 0x8
 
+# tile of the finished layout that holds the given block number
 # export 12
-glabel WCLevelControl_func_7FC
+glabel WCLevelControl_sunFindSolved
 /* 07FC */ lui    $gp, 0x0
 /* 0800 */ ori    $gp, $gp, 0x0
 /* 0804 */ nop
@@ -716,8 +722,9 @@ glabel WCLevelControl_func_7FC
 /* 08C0 */ jr     $ra
 /* 08C4 */ addiu  $sp, $sp, 0x8
 
+# where a pushed block stops: 1 at a block, 2 on a goal (tile 5 or more), 4 outside
 # export 13
-glabel WCLevelControl_func_8C8
+glabel WCLevelControl_sunFindSlideEnd
 /* 08C8 */ lui    $gp, 0x0
 /* 08CC */ ori    $gp, $gp, 0x0
 /* 08D0 */ nop
@@ -745,7 +752,7 @@ glabel WCLevelControl_func_8C8
 /* 0928 */ sll    $a2, $s0, 16
 /* 092C */ sra    $t8, $a2, 16
 /* 0930 */ sw     $t9, 0x10($sp)
-/* 0934 */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0934 */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0938 */ or     $a2, $t8, $zero
 /* 093C */ lw     $a0, 0x48($sp)
 /* 0940 */ addiu  $a1, $zero, 0x7
@@ -759,7 +766,7 @@ glabel WCLevelControl_func_8C8
 /* 0960 */ b      .L9A4
 /* 0964 */ addiu  $a1, $zero, 0x8
 .L968:
-/* 0968 */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0968 */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 096C */ lw     $t3, 0x58($sp)
 /* 0970 */ sll    $a2, $s0, 16
 /* 0974 */ sra    $t2, $a2, 16
@@ -794,7 +801,7 @@ glabel WCLevelControl_func_8C8
 /* 09E0 */ sll    $a1, $v0, 16
 /* 09E4 */ sra    $t9, $a1, 16
 /* 09E8 */ or     $a1, $t9, $zero
-/* 09EC */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 09EC */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 09F0 */ sll    $a2, $s0, 16
 /* 09F4 */ sra    $t0, $a2, 16
 /* 09F8 */ addiu  $t1, $sp, 0x38
@@ -806,7 +813,7 @@ glabel WCLevelControl_func_8C8
 /* 0A10 */ b      .LB90
 /* 0A14 */ addiu  $v0, $zero, 0x1
 .LA18:
-/* 0A18 */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0A18 */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0A1C */ sll    $a1, $v0, 16
 /* 0A20 */ sra    $t2, $a1, 16
 /* 0A24 */ addiu  $t4, $sp, 0x38
@@ -829,7 +836,7 @@ glabel WCLevelControl_func_8C8
 /* 0A60 */ lw     $a0, 0x48($sp)
 /* 0A64 */ bne    $s1, $at, .LAA8
 /* 0A68 */ sll    $a1, $s2, 16
-/* 0A6C */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0A6C */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0A70 */ lw     $t6, 0x58($sp)
 /* 0A74 */ sll    $a1, $s2, 16
 /* 0A78 */ sra    $t5, $a1, 16
@@ -847,7 +854,7 @@ glabel WCLevelControl_func_8C8
 .LAA8:
 /* 0AA8 */ sra    $t9, $a1, 16
 /* 0AAC */ or     $a1, $t9, $zero
-/* 0AB0 */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0AB0 */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0AB4 */ lw     $t0, 0x58($sp)
 /* 0AB8 */ or     $a2, $zero, $zero
 /* 0ABC */ jalr   $t9
@@ -872,7 +879,7 @@ glabel WCLevelControl_func_8C8
 /* 0B00 */ slti   $at, $v1, 0x5
 /* 0B04 */ beqz   $at, .LB4C
 /* 0B08 */ lw     $a0, 0x48($sp)
-/* 0B0C */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0B0C */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0B10 */ addu   $v0, $v0, $s1
 /* 0B14 */ lw     $t8, 0x58($sp)
 /* 0B18 */ sll    $a2, $v0, 16
@@ -892,7 +899,7 @@ glabel WCLevelControl_func_8C8
 /* 0B4C */ sll    $a1, $s2, 16
 /* 0B50 */ sra    $t9, $a1, 16
 /* 0B54 */ or     $a1, $t9, $zero
-/* 0B58 */ lw     $t9, GOT_WCLevelControl_func_464($gp)
+/* 0B58 */ lw     $t9, GOT_WCLevelControl_sunTileToWorld($gp)
 /* 0B5C */ lw     $t1, 0x58($sp)
 /* 0B60 */ sll    $a2, $v0, 16
 /* 0B64 */ sra    $t0, $a2, 16
@@ -916,8 +923,9 @@ glabel WCLevelControl_func_8C8
 /* 0BA0 */ jr     $ra
 /* 0BA4 */ addiu  $sp, $sp, 0x48
 
+# centre of tile (x, z) of the night puzzle
 # export 14
-glabel WCLevelControl_func_BA8
+glabel WCLevelControl_moonTileToWorld
 /* 0BA8 */ lui    $gp, 0x0
 /* 0BAC */ ori    $gp, $gp, 0x0
 /* 0BB0 */ nop
@@ -971,8 +979,9 @@ glabel WCLevelControl_func_BA8
 /* 0C70 */ jr     $ra
 /* 0C74 */ addiu  $sp, $sp, 0x30
 
+# tile (x, z) of a place in the night puzzle
 # export 15
-glabel WCLevelControl_func_C78
+glabel WCLevelControl_moonWorldToTile
 /* 0C78 */ lui    $gp, 0x0
 /* 0C7C */ ori    $gp, $gp, 0x0
 /* 0C80 */ nop
@@ -1048,8 +1057,9 @@ glabel WCLevelControl_func_C78
 /* 0D88 */ jr     $ra
 /* 0D8C */ addiu  $sp, $sp, 0x30
 
+# writes one tile of the 8 x 8 night puzzle
 # export 16
-glabel WCLevelControl_func_D90
+glabel WCLevelControl_moonSetTile
 /* 0D90 */ lui    $gp, 0x0
 /* 0D94 */ ori    $gp, $gp, 0x0
 /* 0D98 */ nop
@@ -1081,8 +1091,9 @@ glabel WCLevelControl_func_D90
 /* 0DFC */ jr     $ra
 /* 0E00 */ nop
 
+# reads one tile of the 8 x 8 night puzzle
 # export 17
-glabel WCLevelControl_func_E04
+glabel WCLevelControl_moonGetTile
 /* 0E04 */ lui    $gp, 0x0
 /* 0E08 */ ori    $gp, $gp, 0x0
 /* 0E0C */ nop
@@ -1114,8 +1125,9 @@ glabel WCLevelControl_func_E04
 /* 0E6C */ jr     $ra
 /* 0E70 */ nop
 
+# as sunFindStart for the night puzzle
 # export 18
-glabel WCLevelControl_func_E74
+glabel WCLevelControl_moonFindStart
 /* 0E74 */ lui    $gp, 0x0
 /* 0E78 */ ori    $gp, $gp, 0x0
 /* 0E7C */ nop
@@ -1175,8 +1187,9 @@ glabel WCLevelControl_func_E74
 /* 0F38 */ jr     $ra
 /* 0F3C */ addiu  $sp, $sp, 0x8
 
+# as sunFindSolved for the night puzzle
 # export 19
-glabel WCLevelControl_func_F40
+glabel WCLevelControl_moonFindSolved
 /* 0F40 */ lui    $gp, 0x0
 /* 0F44 */ ori    $gp, $gp, 0x0
 /* 0F48 */ nop
@@ -1236,8 +1249,9 @@ glabel WCLevelControl_func_F40
 /* 1004 */ jr     $ra
 /* 1008 */ addiu  $sp, $sp, 0x8
 
+# as sunFindSlideEnd for the night puzzle
 # export 20
-glabel WCLevelControl_func_100C
+glabel WCLevelControl_moonFindSlideEnd
 /* 100C */ lui    $gp, 0x0
 /* 1010 */ ori    $gp, $gp, 0x0
 /* 1014 */ nop
@@ -1265,7 +1279,7 @@ glabel WCLevelControl_func_100C
 /* 106C */ sll    $a2, $s0, 16
 /* 1070 */ sra    $t8, $a2, 16
 /* 1074 */ sw     $t9, 0x10($sp)
-/* 1078 */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 1078 */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 107C */ or     $a2, $t8, $zero
 /* 1080 */ lw     $a0, 0x48($sp)
 /* 1084 */ addiu  $a1, $zero, 0x7
@@ -1279,7 +1293,7 @@ glabel WCLevelControl_func_100C
 /* 10A4 */ b      .L10E8
 /* 10A8 */ addiu  $a1, $zero, 0x8
 .L10AC:
-/* 10AC */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 10AC */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 10B0 */ lw     $t3, 0x58($sp)
 /* 10B4 */ sll    $a2, $s0, 16
 /* 10B8 */ sra    $t2, $a2, 16
@@ -1314,7 +1328,7 @@ glabel WCLevelControl_func_100C
 /* 1124 */ sll    $a1, $v0, 16
 /* 1128 */ sra    $t9, $a1, 16
 /* 112C */ or     $a1, $t9, $zero
-/* 1130 */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 1130 */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 1134 */ sll    $a2, $s0, 16
 /* 1138 */ sra    $t0, $a2, 16
 /* 113C */ addiu  $t1, $sp, 0x38
@@ -1326,7 +1340,7 @@ glabel WCLevelControl_func_100C
 /* 1154 */ b      .L12D4
 /* 1158 */ addiu  $v0, $zero, 0x1
 .L115C:
-/* 115C */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 115C */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 1160 */ sll    $a1, $v0, 16
 /* 1164 */ sra    $t2, $a1, 16
 /* 1168 */ addiu  $t4, $sp, 0x38
@@ -1349,7 +1363,7 @@ glabel WCLevelControl_func_100C
 /* 11A4 */ lw     $a0, 0x48($sp)
 /* 11A8 */ bne    $s1, $at, .L11EC
 /* 11AC */ sll    $a1, $s2, 16
-/* 11B0 */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 11B0 */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 11B4 */ lw     $t6, 0x58($sp)
 /* 11B8 */ sll    $a1, $s2, 16
 /* 11BC */ sra    $t5, $a1, 16
@@ -1367,7 +1381,7 @@ glabel WCLevelControl_func_100C
 .L11EC:
 /* 11EC */ sra    $t9, $a1, 16
 /* 11F0 */ or     $a1, $t9, $zero
-/* 11F4 */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 11F4 */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 11F8 */ lw     $t0, 0x58($sp)
 /* 11FC */ or     $a2, $zero, $zero
 /* 1200 */ jalr   $t9
@@ -1392,7 +1406,7 @@ glabel WCLevelControl_func_100C
 /* 1244 */ slti   $at, $v1, 0x5
 /* 1248 */ beqz   $at, .L1290
 /* 124C */ lw     $a0, 0x48($sp)
-/* 1250 */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 1250 */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 1254 */ addu   $v0, $v0, $s1
 /* 1258 */ lw     $t8, 0x58($sp)
 /* 125C */ sll    $a2, $v0, 16
@@ -1412,7 +1426,7 @@ glabel WCLevelControl_func_100C
 /* 1290 */ sll    $a1, $s2, 16
 /* 1294 */ sra    $t9, $a1, 16
 /* 1298 */ or     $a1, $t9, $zero
-/* 129C */ lw     $t9, GOT_WCLevelControl_func_BA8($gp)
+/* 129C */ lw     $t9, GOT_WCLevelControl_moonTileToWorld($gp)
 /* 12A0 */ lw     $t1, 0x58($sp)
 /* 12A4 */ sll    $a2, $v0, 16
 /* 12A8 */ sra    $t0, $a2, 16
@@ -1436,7 +1450,8 @@ glabel WCLevelControl_func_100C
 /* 12E4 */ jr     $ra
 /* 12E8 */ addiu  $sp, $sp, 0x48
 
-glabel WCLevelControl_func_12EC
+# sequence callback: delayed bit 0x7F7 or 0x802; command 1 starts the timed part of act 2
+glabel WCLevelControl_seqCallback
 /* 12EC */ lui    $gp, 0x0
 /* 12F0 */ ori    $gp, $gp, 0x0
 /* 12F4 */ nop
@@ -1530,7 +1545,8 @@ glabel WCLevelControl_func_12EC
 /* 143C */ jr     $ra
 /* 1440 */ nop
 
-glabel WCLevelControl_func_1444
+# two runs with a 60 s timer and own music, sequence 0 when both are done
+glabel WCLevelControl_controlAct1
 /* 1444 */ lui    $gp, 0x0
 /* 1448 */ ori    $gp, $gp, 0x0
 /* 144C */ nop
@@ -1862,7 +1878,8 @@ glabel WCLevelControl_func_1444
 /* 1920 */ jr     $ra
 /* 1924 */ nop
 
-glabel WCLevelControl_func_1928
+# 60 s timer with doors, and both block puzzles, reset when day or night comes
+glabel WCLevelControl_controlAct2
 /* 1928 */ lui    $gp, 0x0
 /* 192C */ ori    $gp, $gp, 0x0
 /* 1930 */ nop
@@ -2068,7 +2085,7 @@ glabel WCLevelControl_func_1928
 /* 1C30 */ lw     $gp, 0x20($sp)
 .L1C34:
 /* 1C34 */ lw     $t9, GOT_text($gp)
-/* 1C38 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1CF4)
+/* 1C38 */ addiu  $t9, $t9, %lo(WCLevelControl_resetSunPuzzle)
 /* 1C3C */ jalr   $t9
 /* 1C40 */ nop
 /* 1C44 */ lw     $gp, 0x20($sp)
@@ -2108,7 +2125,7 @@ glabel WCLevelControl_func_1928
 /* 1CC0 */ lw     $gp, 0x20($sp)
 .L1CC4:
 /* 1CC4 */ lw     $t9, GOT_text($gp)
-/* 1CC8 */ addiu  $t9, $t9, %lo(WCLevelControl_func_1D54)
+/* 1CC8 */ addiu  $t9, $t9, %lo(WCLevelControl_resetMoonPuzzle)
 /* 1CCC */ jalr   $t9
 /* 1CD0 */ nop
 /* 1CD4 */ lw     $gp, 0x20($sp)
@@ -2122,7 +2139,8 @@ glabel WCLevelControl_func_1928
 /* 1CEC */ jr     $ra
 /* 1CF0 */ addiu  $sp, $sp, 0x38
 
-glabel WCLevelControl_func_1CF4
+# copies the start layout of the day puzzle back, count bit 0x810 to 0
+glabel WCLevelControl_resetSunPuzzle
 /* 1CF4 */ lui    $gp, 0x0
 /* 1CF8 */ ori    $gp, $gp, 0x0
 /* 1CFC */ nop
@@ -2148,7 +2166,8 @@ glabel WCLevelControl_func_1CF4
 /* 1D4C */ jr     $ra
 /* 1D50 */ nop
 
-glabel WCLevelControl_func_1D54
+# copies the start layout of the night puzzle back, count bit 0x811 to 0
+glabel WCLevelControl_resetMoonPuzzle
 /* 1D54 */ lui    $gp, 0x0
 /* 1D58 */ ori    $gp, $gp, 0x0
 /* 1D5C */ nop

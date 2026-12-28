@@ -12,8 +12,8 @@ dll_export CRSpellstone_print  # 3
 dll_export CRSpellstone_free  # 4
 dll_export CRSpellstone_getModelFlags  # 5
 dll_export CRSpellstone_getStateSize  # 6
-dll_export CRSpellstone_func_2EC  # 7
-dll_export CRSpellstone_func_334  # 8
+dll_export CRSpellstone_setState  # 7
+dll_export CRSpellstone_isNotState2  # 8
 dll_header_end
 
 dll_got
@@ -31,7 +31,7 @@ dll_gp_relocs
     .word CRSpellstone_control
     .word CRSpellstone_print
     .word CRSpellstone_free
-    .word CRSpellstone_func_2EC
+    .word CRSpellstone_setState
 dll_data_relocs
 dll_got_end
 
@@ -255,8 +255,9 @@ glabel CRSpellstone_getStateSize
 /* 02E4 */ jr     $ra
 /* 02E8 */ nop
 
+# stores a new state, 2 lifts it by 4; tells whether the old one was 1
 # export 7
-glabel CRSpellstone_func_2EC
+glabel CRSpellstone_setState
 /* 02EC */ lui    $gp, 0x0
 /* 02F0 */ ori    $gp, $gp, 0x0
 /* 02F4 */ nop
@@ -277,8 +278,9 @@ glabel CRSpellstone_func_2EC
 /* 032C */ jr     $ra
 /* 0330 */ nop
 
+# true unless state is 2
 # export 8
-glabel CRSpellstone_func_334
+glabel CRSpellstone_isNotState2
 /* 0334 */ lw     $v1, 0xB8($a0)
 /* 0338 */ lbu    $v0, 0x0($v1)
 /* 033C */ xori   $t6, $v0, 0x2

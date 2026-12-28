@@ -12,8 +12,8 @@ dll_export DR_Shackle_print  # 3
 dll_export DR_Shackle_free  # 4
 dll_export DR_Shackle_getModelFlags  # 5
 dll_export DR_Shackle_getStateSize  # 6
-dll_export DR_Shackle_func_580  # 7
-dll_export DR_Shackle_func_7D4  # 8
+dll_export DR_Shackle_drawOnJoint  # 7
+dll_export DR_Shackle_getSlot  # 8
 dll_header_end
 
 dll_got
@@ -34,7 +34,7 @@ dll_gp_relocs
     .word DR_Shackle_update
     .word DR_Shackle_print
     .word DR_Shackle_free
-    .word DR_Shackle_func_580
+    .word DR_Shackle_drawOnJoint
 dll_data_relocs
 dll_got_end
 
@@ -94,7 +94,7 @@ glabel DR_Shackle_setup
 .LB4:
 /* 00B4 */ sb     $t5, 0x1F($v1)
 /* 00B8 */ lw     $t7, 0x28($sp)
-/* 00BC */ addiu  $t6, $t6, %lo(DR_Shackle_func_7E4)
+/* 00BC */ addiu  $t6, $t6, %lo(DR_Shackle_seqCallback)
 /* 00C0 */ sw     $t6, 0xBC($t7)
 /* 00C4 */ lh     $t8, 0x1C($a1)
 /* 00C8 */ bnel   $a0, $t8, .LEC
@@ -437,8 +437,9 @@ glabel DR_Shackle_getStateSize
 /* 0578 */ jr     $ra
 /* 057C */ nop
 
+# hangs itself between two joints of the given model, draws itself and moves its chain
 # export 7
-glabel DR_Shackle_func_580
+glabel DR_Shackle_drawOnJoint
 /* 0580 */ lui    $gp, 0x0
 /* 0584 */ ori    $gp, $gp, 0x0
 /* 0588 */ nop
@@ -594,14 +595,16 @@ glabel DR_Shackle_func_580
 /* 07CC */ jr     $ra
 /* 07D0 */ addiu  $sp, $sp, 0x58
 
+# number of the attach place from the placement
 # export 8
-glabel DR_Shackle_func_7D4
+glabel DR_Shackle_getSlot
 /* 07D4 */ lw     $v1, 0x4C($a0)
 /* 07D8 */ lb     $v0, 0x19($v1)
 /* 07DC */ jr     $ra
 /* 07E0 */ nop
 
-glabel DR_Shackle_func_7E4
+# sequence callback; command 2 detaches it, 1 attaches it again
+glabel DR_Shackle_seqCallback
 /* 07E4 */ sw     $a1, 0x4($sp)
 /* 07E8 */ lw     $v0, 0xB8($a0)
 /* 07EC */ or     $a1, $a2, $zero

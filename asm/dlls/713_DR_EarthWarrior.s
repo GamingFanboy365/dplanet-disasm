@@ -12,20 +12,20 @@ dll_export DR_EarthWarrior_print  # 3
 dll_export DR_EarthWarrior_free  # 4
 dll_export DR_EarthWarrior_getModelFlags  # 5
 dll_export DR_EarthWarrior_getStateSize  # 6
-dll_export DR_EarthWarrior_func_197C  # 7
-dll_export DR_EarthWarrior_func_1990  # 8
-dll_export DR_EarthWarrior_func_19B8  # 9
-dll_export DR_EarthWarrior_func_19DC  # 10
-dll_export DR_EarthWarrior_func_1BB8  # 11
-dll_export DR_EarthWarrior_func_1BE0  # 12
-dll_export DR_EarthWarrior_func_1CA4  # 13
-dll_export DR_EarthWarrior_func_1CB4  # 14
+dll_export DR_EarthWarrior_tryMount  # 7
+dll_export DR_EarthWarrior_getMountSide  # 8
+dll_export DR_EarthWarrior_getSeatPos  # 9
+dll_export DR_EarthWarrior_checkDismount  # 10
+dll_export DR_EarthWarrior_getDismountSide  # 11
+dll_export DR_EarthWarrior_getCameraFocus  # 12
+dll_export DR_EarthWarrior_getRideState  # 13
+dll_export DR_EarthWarrior_setRideState  # 14
 dll_export DR_EarthWarrior_func_1D5C  # 15
-dll_export DR_EarthWarrior_func_1D84  # 16
-dll_export DR_EarthWarrior_func_1DAC  # 17
-dll_export DR_EarthWarrior_func_1DBC  # 18
-dll_export DR_EarthWarrior_func_1DC8  # 19
-dll_export DR_EarthWarrior_func_3420  # 20
+dll_export DR_EarthWarrior_getRiderAnimSpeed  # 16
+dll_export DR_EarthWarrior_getRacePlace  # 17
+dll_export DR_EarthWarrior_emptyExport18  # 18
+dll_export DR_EarthWarrior_applyRiderMatrix  # 19
+dll_export DR_EarthWarrior_addEnergy  # 20
 dll_header_end
 
 dll_got
@@ -90,40 +90,41 @@ got_import objFindJoint, 0xF4
 got_import gDLL_subtitles, 0xF8
 got_import envLightFxStart, 0xFC
 dll_gp_relocs
-    .word DR_EarthWarrior_func_0
+    .word DR_EarthWarrior_fillStateTable
     .word DR_EarthWarrior_ctor
     .word DR_EarthWarrior_setup
     .word DR_EarthWarrior_control
-    .word DR_EarthWarrior_func_ABC
-    .word DR_EarthWarrior_func_B54
+    .word DR_EarthWarrior_unloadFarFromPlayer
+    .word DR_EarthWarrior_runStates
     .word DR_EarthWarrior_update
     .word DR_EarthWarrior_print
     .word DR_EarthWarrior_free
-    .word DR_EarthWarrior_func_1684
-    .word DR_EarthWarrior_func_19DC
-    .word DR_EarthWarrior_func_1BE0
-    .word DR_EarthWarrior_func_1CB4
+    .word DR_EarthWarrior_footSteps
+    .word DR_EarthWarrior_checkDismount
+    .word DR_EarthWarrior_getCameraFocus
+    .word DR_EarthWarrior_setRideState
     .word DR_EarthWarrior_func_1D5C
-    .word DR_EarthWarrior_func_1D84
-    .word DR_EarthWarrior_func_1DC8
-    .word DR_EarthWarrior_func_1EBC
+    .word DR_EarthWarrior_getRiderAnimSpeed
+    .word DR_EarthWarrior_applyRiderMatrix
+    .word DR_EarthWarrior_seqCallback
     .word DR_EarthWarrior_func_2174
-    .word DR_EarthWarrior_func_21DC
-    .word DR_EarthWarrior_func_2454
-    .word DR_EarthWarrior_func_2704
-    .word DR_EarthWarrior_func_2860
-    .word DR_EarthWarrior_func_2D80
-    .word DR_EarthWarrior_func_2F90
-    .word DR_EarthWarrior_func_311C
-    .word DR_EarthWarrior_func_3210
-    .word DR_EarthWarrior_func_32EC
-    .word DR_EarthWarrior_func_3420
+    .word DR_EarthWarrior_stateStand
+    .word DR_EarthWarrior_stateCollapsed
+    .word DR_EarthWarrior_stateTurn
+    .word DR_EarthWarrior_stateWalk
+    .word DR_EarthWarrior_stateAttack
+    .word DR_EarthWarrior_stateHurt
+    .word DR_EarthWarrior_stateWaitAtPathEnd
+    .word DR_EarthWarrior_turnHead
+    .word DR_EarthWarrior_pathCommand
+    .word DR_EarthWarrior_addEnergy
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DR_EarthWarrior_func_0
+# called by ctor: writes the 8 state functions into the table
+glabel DR_EarthWarrior_fillStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -139,14 +140,14 @@ glabel DR_EarthWarrior_func_0
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $t4, GOT_text($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
-/* 003C */ addiu  $t6, $t6, %lo(DR_EarthWarrior_func_21A8)
-/* 0040 */ addiu  $t7, $t7, %lo(DR_EarthWarrior_func_21DC)
-/* 0044 */ addiu  $t8, $t8, %lo(DR_EarthWarrior_func_2454)
-/* 0048 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_2704)
-/* 004C */ addiu  $t0, $t0, %lo(DR_EarthWarrior_func_2860)
-/* 0050 */ addiu  $t1, $t1, %lo(DR_EarthWarrior_func_2D80)
-/* 0054 */ addiu  $t2, $t2, %lo(DR_EarthWarrior_func_2F90)
-/* 0058 */ addiu  $t3, $t3, %lo(DR_EarthWarrior_func_311C)
+/* 003C */ addiu  $t6, $t6, %lo(DR_EarthWarrior_stateStart)
+/* 0040 */ addiu  $t7, $t7, %lo(DR_EarthWarrior_stateStand)
+/* 0044 */ addiu  $t8, $t8, %lo(DR_EarthWarrior_stateCollapsed)
+/* 0048 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_stateTurn)
+/* 004C */ addiu  $t0, $t0, %lo(DR_EarthWarrior_stateWalk)
+/* 0050 */ addiu  $t1, $t1, %lo(DR_EarthWarrior_stateAttack)
+/* 0054 */ addiu  $t2, $t2, %lo(DR_EarthWarrior_stateHurt)
+/* 0058 */ addiu  $t3, $t3, %lo(DR_EarthWarrior_stateWaitAtPathEnd)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -155,7 +156,7 @@ glabel DR_EarthWarrior_func_0
 /* 0070 */ sw     $t1, 0x14($v0)
 /* 0074 */ sw     $t2, 0x18($v0)
 /* 0078 */ sw     $t3, 0x1C($v0)
-/* 007C */ addiu  $t4, $t4, %lo(DR_EarthWarrior_func_31F8)
+/* 007C */ addiu  $t4, $t4, %lo(DR_EarthWarrior_emptyState)
 /* 0080 */ sw     $t4, %lo(bss_20)($at)
 /* 0084 */ jr     $ra
 /* 0088 */ nop
@@ -169,7 +170,7 @@ glabel DR_EarthWarrior_ctor
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ sw     $a0, 0x20($sp)
 /* 00A8 */ lw     $t9, GOT_text($gp)
-/* 00AC */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_0)
+/* 00AC */ addiu  $t9, $t9, %lo(DR_EarthWarrior_fillStateTable)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -218,7 +219,7 @@ glabel DR_EarthWarrior_setup
 /* 0150 */ sw     $at, 0x0($t2)
 /* 0154 */ lhu    $at, 0x8($t3)
 /* 0158 */ sw     $t6, 0x4($t2)
-/* 015C */ addiu  $t8, $t8, %lo(DR_EarthWarrior_func_1EBC)
+/* 015C */ addiu  $t8, $t8, %lo(DR_EarthWarrior_seqCallback)
 /* 0160 */ sh     $at, 0x8($t2)
 /* 0164 */ lw     $t0, 0x64($sp)
 /* 0168 */ or     $a0, $s1, $zero
@@ -447,7 +448,7 @@ glabel DR_EarthWarrior_control
 /* 04C8 */ lw     $t9, GOT_text($gp)
 /* 04CC */ or     $a0, $s1, $zero
 /* 04D0 */ addiu  $a1, $zero, 0x1
-/* 04D4 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_B54)
+/* 04D4 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_runStates)
 /* 04D8 */ jalr   $t9
 /* 04DC */ sw     $a2, 0x44($sp)
 /* 04E0 */ lw     $gp, 0x28($sp)
@@ -525,7 +526,7 @@ glabel DR_EarthWarrior_control
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ lw     $a1, GOT_D_8008C950($gp)
 /* 05FC */ sb     $zero, 0x5C($t1)
-/* 0600 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_B54)
+/* 0600 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_runStates)
 /* 0604 */ addiu  $a2, $zero, -0x1
 /* 0608 */ jalr   $t9
 /* 060C */ lbu    $a1, 0x0($a1)
@@ -823,7 +824,7 @@ glabel DR_EarthWarrior_control
 /* 0A60 */ lw     $gp, 0x28($sp)
 /* 0A64 */ lw     $t9, GOT_text($gp)
 /* 0A68 */ or     $a0, $s1, $zero
-/* 0A6C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_ABC)
+/* 0A6C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_unloadFarFromPlayer)
 /* 0A70 */ jalr   $t9
 /* 0A74 */ nop
 /* 0A78 */ lw     $gp, 0x28($sp)
@@ -847,7 +848,8 @@ glabel DR_EarthWarrior_control
 /* 0AB4 */ jr     $ra
 /* 0AB8 */ addiu  $sp, $sp, 0x58
 
-glabel DR_EarthWarrior_func_ABC
+# player farther than 600: switches object group 2 of map 0x34 off
+glabel DR_EarthWarrior_unloadFarFromPlayer
 /* 0ABC */ lui    $gp, 0x0
 /* 0AC0 */ ori    $gp, $gp, 0x0
 /* 0AC4 */ nop
@@ -888,7 +890,8 @@ glabel DR_EarthWarrior_func_ABC
 /* 0B4C */ jr     $ra
 /* 0B50 */ nop
 
-glabel DR_EarthWarrior_func_B54
+# input from the pad (ridden) or along its curve path, then runs objfsa
+glabel DR_EarthWarrior_runStates
 /* 0B54 */ lui    $gp, 0x0
 /* 0B58 */ ori    $gp, $gp, 0x0
 /* 0B5C */ nop
@@ -1094,7 +1097,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0E60 */ lw     $t9, GOT_text($gp)
 /* 0E64 */ lw     $a0, 0x60($sp)
 /* 0E68 */ lw     $t5, 0xA0($t4)
-/* 0E6C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_32EC)
+/* 0E6C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_pathCommand)
 /* 0E70 */ jalr   $t9
 /* 0E74 */ lbu    $a1, 0x18($t5)
 /* 0E78 */ beqz   $v0, .LEE8
@@ -1225,7 +1228,7 @@ glabel DR_EarthWarrior_func_B54
 /* 104C */ or     $a1, $s0, $zero
 /* 1050 */ lw     $t9, GOT_text($gp)
 /* 1054 */ or     $a2, $s0, $zero
-/* 1058 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_1684)
+/* 1058 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_footSteps)
 /* 105C */ jalr   $t9
 /* 1060 */ nop
 /* 1064 */ lw     $gp, 0x20($sp)
@@ -1651,7 +1654,8 @@ glabel DR_EarthWarrior_getStateSize
 /* 167C */ jr     $ra
 /* 1680 */ nop
 
-glabel DR_EarthWarrior_func_1684
+# footstep bits of 0x308: step sounds and dust, louder kind when fast
+glabel DR_EarthWarrior_footSteps
 /* 1684 */ lui    $gp, 0x0
 /* 1688 */ ori    $gp, $gp, 0x0
 /* 168C */ nop
@@ -1857,16 +1861,18 @@ glabel DR_EarthWarrior_func_1684
 /* 1974 */ jr     $ra
 /* 1978 */ addiu  $sp, $sp, 0x98
 
+# always 0: mounting is started by its own sequences 5 and 6
 # export 7
-glabel DR_EarthWarrior_func_197C
+glabel DR_EarthWarrior_tryMount
 /* 197C */ sw     $a0, 0x0($sp)
 /* 1980 */ sw     $a1, 0x4($sp)
 /* 1984 */ or     $v0, $zero, $zero
 /* 1988 */ jr     $ra
 /* 198C */ nop
 
+# 1 or 2 from field 0xA5F
 # export 8
-glabel DR_EarthWarrior_func_1990
+glabel DR_EarthWarrior_getMountSide
 /* 1990 */ lw     $v0, 0xB8($a0)
 /* 1994 */ addiu  $v1, $zero, 0x2
 /* 1998 */ lbu    $t6, 0xA5F($v0)
@@ -1879,8 +1885,9 @@ glabel DR_EarthWarrior_func_1990
 /* 19B0 */ jr     $ra
 /* 19B4 */ nop
 
+# returns the saved attach point of the rider
 # export 9
-glabel DR_EarthWarrior_func_19B8
+glabel DR_EarthWarrior_getSeatPos
 /* 19B8 */ lw     $v0, 0xB8($a0)
 /* 19BC */ lwc1   $f4, 0x9B4($v0)
 /* 19C0 */ swc1   $f4, 0x0($a1)
@@ -1891,8 +1898,9 @@ glabel DR_EarthWarrior_func_19B8
 /* 19D4 */ jr     $ra
 /* 19D8 */ nop
 
+# B: picks the side free of walls and plays sequence 7 or 8; true when energy is 0
 # export 10
-glabel DR_EarthWarrior_func_19DC
+glabel DR_EarthWarrior_checkDismount
 /* 19DC */ lui    $gp, 0x0
 /* 19E0 */ ori    $gp, $gp, 0x0
 /* 19E4 */ nop
@@ -2018,8 +2026,9 @@ glabel DR_EarthWarrior_func_19DC
 /* 1BB0 */ jr     $ra
 /* 1BB4 */ addiu  $sp, $sp, 0x58
 
+# 1 or 2 from field 0xA5E
 # export 11
-glabel DR_EarthWarrior_func_1BB8
+glabel DR_EarthWarrior_getDismountSide
 /* 1BB8 */ lw     $v0, 0xB8($a0)
 /* 1BBC */ addiu  $v1, $zero, 0x1
 /* 1BC0 */ lbu    $t6, 0xA5E($v0)
@@ -2032,8 +2041,9 @@ glabel DR_EarthWarrior_func_1BB8
 /* 1BD8 */ jr     $ra
 /* 1BDC */ nop
 
+# point (0, 50, -35) in the animal's space for the camera
 # export 12
-glabel DR_EarthWarrior_func_1BE0
+glabel DR_EarthWarrior_getCameraFocus
 /* 1BE0 */ lui    $gp, 0x0
 /* 1BE4 */ ori    $gp, $gp, 0x0
 /* 1BE8 */ nop
@@ -2084,15 +2094,17 @@ glabel DR_EarthWarrior_func_1BE0
 /* 1C9C */ jr     $ra
 /* 1CA0 */ nop
 
+# always 0
 # export 13
-glabel DR_EarthWarrior_func_1CA4
+glabel DR_EarthWarrior_getRideState
 /* 1CA4 */ sw     $a0, 0x0($sp)
 /* 1CA8 */ or     $v0, $zero, $zero
 /* 1CAC */ jr     $ra
 /* 1CB0 */ nop
 
+# stores ride state in 0xA5A and sets bits 0x7BC / 0x7D4
 # export 14
-glabel DR_EarthWarrior_func_1CB4
+glabel DR_EarthWarrior_setRideState
 /* 1CB4 */ lui    $gp, 0x0
 /* 1CB8 */ ori    $gp, $gp, 0x0
 /* 1CBC */ nop
@@ -2151,8 +2163,9 @@ glabel DR_EarthWarrior_func_1D5C
 /* 1D7C */ jr     $ra
 /* 1D80 */ nop
 
+# returns 5.0 and 0: rider copies the animal's animation progress
 # export 16
-glabel DR_EarthWarrior_func_1D84
+glabel DR_EarthWarrior_getRiderAnimSpeed
 /* 1D84 */ lui    $gp, 0x0
 /* 1D88 */ ori    $gp, $gp, 0x0
 /* 1D8C */ nop
@@ -2164,21 +2177,24 @@ glabel DR_EarthWarrior_func_1D84
 /* 1DA4 */ jr     $ra
 /* 1DA8 */ nop
 
+# always 0
 # export 17
-glabel DR_EarthWarrior_func_1DAC
+glabel DR_EarthWarrior_getRacePlace
 /* 1DAC */ sw     $a0, 0x0($sp)
 /* 1DB0 */ or     $v0, $zero, $zero
 /* 1DB4 */ jr     $ra
 /* 1DB8 */ nop
 
+# does nothing
 # export 18
-glabel DR_EarthWarrior_func_1DBC
+glabel DR_EarthWarrior_emptyExport18
 /* 1DBC */ sw     $a0, 0x0($sp)
 /* 1DC0 */ jr     $ra
 /* 1DC4 */ nop
 
+# matrix of attach point 2 at the given scale made current for the rider
 # export 19
-glabel DR_EarthWarrior_func_1DC8
+glabel DR_EarthWarrior_applyRiderMatrix
 /* 1DC8 */ lui    $gp, 0x0
 /* 1DCC */ ori    $gp, $gp, 0x0
 /* 1DD0 */ nop
@@ -2241,7 +2257,8 @@ glabel DR_EarthWarrior_func_1DC8
 /* 1EB4 */ jr     $ra
 /* 1EB8 */ nop
 
-glabel DR_EarthWarrior_func_1EBC
+# sequence callback; command 14 bursts with particles and sounds
+glabel DR_EarthWarrior_seqCallback
 /* 1EBC */ lui    $gp, 0x0
 /* 1EC0 */ ori    $gp, $gp, 0x0
 /* 1EC4 */ nop
@@ -2444,7 +2461,8 @@ glabel DR_EarthWarrior_func_2174
 /* 21A0 */ jr     $ra
 /* 21A4 */ nop
 
-glabel DR_EarthWarrior_func_21A8
+# state 0: sets flag 0x20 unless variant 1, goes to state 1
+glabel DR_EarthWarrior_stateStart
 /* 21A8 */ sw     $a1, 0x4($sp)
 /* 21AC */ sw     $a2, 0x8($sp)
 /* 21B0 */ lw     $v0, 0xB8($a0)
@@ -2460,7 +2478,8 @@ glabel DR_EarthWarrior_func_21A8
 /* 21D4 */ jr     $ra
 /* 21D8 */ nop
 
-glabel DR_EarthWarrior_func_21DC
+# state 1: stands with idle animations; walk (4), attack (5), collapse (2) without energy
+glabel DR_EarthWarrior_stateStand
 /* 21DC */ lui    $gp, 0x0
 /* 21E0 */ ori    $gp, $gp, 0x0
 /* 21E4 */ nop
@@ -2630,7 +2649,8 @@ glabel DR_EarthWarrior_func_21DC
 /* 244C */ jr     $ra
 /* 2450 */ nop
 
-glabel DR_EarthWarrior_func_2454
+# state 2: lies down exhausted, gets up again when energy is 5 or more
+glabel DR_EarthWarrior_stateCollapsed
 /* 2454 */ lui    $gp, 0x0
 /* 2458 */ ori    $gp, $gp, 0x0
 /* 245C */ nop
@@ -2816,7 +2836,8 @@ glabel DR_EarthWarrior_func_2454
 /* 26FC */ jr     $ra
 /* 2700 */ nop
 
-glabel DR_EarthWarrior_func_2704
+# state 3: turns on the spot until the angle is small
+glabel DR_EarthWarrior_stateTurn
 /* 2704 */ lui    $gp, 0x0
 /* 2708 */ ori    $gp, $gp, 0x0
 /* 270C */ nop
@@ -2888,7 +2909,7 @@ glabel DR_EarthWarrior_func_2704
 /* 2804 */ addu   $t8, $t7, $t9
 /* 2808 */ lw     $t9, GOT_text($gp)
 /* 280C */ sh     $t8, 0x0($a0)
-/* 2810 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_3210)
+/* 2810 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_turnHead)
 /* 2814 */ jalr   $t9
 /* 2818 */ nop
 /* 281C */ lw     $gp, 0x18($sp)
@@ -2910,7 +2931,8 @@ glabel DR_EarthWarrior_func_2704
 /* 2858 */ jr     $ra
 /* 285C */ nop
 
-glabel DR_EarthWarrior_func_2860
+# state 4: walks and runs, animation chosen by speed
+glabel DR_EarthWarrior_stateWalk
 /* 2860 */ lui    $gp, 0x0
 /* 2864 */ ori    $gp, $gp, 0x0
 /* 2868 */ nop
@@ -3011,7 +3033,7 @@ glabel DR_EarthWarrior_func_2860
 /* 29C4 */ lw     $t9, GOT_text($gp)
 /* 29C8 */ mtc1   $t4, $f4
 /* 29CC */ lwc1   $f8, %lo(ro_90)($at)
-/* 29D0 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_3210)
+/* 29D0 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_turnHead)
 /* 29D4 */ cvt.s.w $f6, $f4
 /* 29D8 */ swc1   $f12, 0x50($sp)
 /* 29DC */ sw     $t1, 0x20($sp)
@@ -3264,7 +3286,8 @@ glabel DR_EarthWarrior_func_2860
 /* 2D78 */ jr     $ra
 /* 2D7C */ nop
 
-glabel DR_EarthWarrior_func_2D80
+# state 5: attack type 5, strength 1 standing, 2 or 3 when running
+glabel DR_EarthWarrior_stateAttack
 /* 2D80 */ lui    $gp, 0x0
 /* 2D84 */ ori    $gp, $gp, 0x0
 /* 2D88 */ nop
@@ -3405,7 +3428,8 @@ glabel DR_EarthWarrior_func_2D80
 /* 2F88 */ jr     $ra
 /* 2F8C */ nop
 
-glabel DR_EarthWarrior_func_2F90
+# state 6: hurt animation, energy minus one, collapses at 0
+glabel DR_EarthWarrior_stateHurt
 /* 2F90 */ lui    $gp, 0x0
 /* 2F94 */ ori    $gp, $gp, 0x0
 /* 2F98 */ nop
@@ -3514,7 +3538,8 @@ glabel DR_EarthWarrior_func_2F90
 /* 3114 */ jr     $ra
 /* 3118 */ addiu  $sp, $sp, 0x28
 
-glabel DR_EarthWarrior_func_311C
+# state 7: set at the end of its path; waits for bit 0x5CD, then sets 0x656 and lies down
+glabel DR_EarthWarrior_stateWaitAtPathEnd
 /* 311C */ lui    $gp, 0x0
 /* 3120 */ ori    $gp, $gp, 0x0
 /* 3124 */ nop
@@ -3574,7 +3599,8 @@ glabel DR_EarthWarrior_func_311C
 /* 31F0 */ jr     $ra
 /* 31F4 */ nop
 
-glabel DR_EarthWarrior_func_31F8
+# the only entry of the second table; returns 0
+glabel DR_EarthWarrior_emptyState
 /* 31F8 */ sw     $a0, 0x0($sp)
 /* 31FC */ sw     $a1, 0x4($sp)
 /* 3200 */ sw     $a2, 0x8($sp)
@@ -3582,7 +3608,8 @@ glabel DR_EarthWarrior_func_31F8
 /* 3208 */ jr     $ra
 /* 320C */ nop
 
-glabel DR_EarthWarrior_func_3210
+# eases joint 9 towards the given angles, limit 0x1555
+glabel DR_EarthWarrior_turnHead
 /* 3210 */ lui    $gp, 0x0
 /* 3214 */ ori    $gp, $gp, 0x0
 /* 3218 */ nop
@@ -3645,7 +3672,8 @@ glabel DR_EarthWarrior_func_3210
 /* 32E4 */ jr     $ra
 /* 32E8 */ nop
 
-glabel DR_EarthWarrior_func_32EC
+# command stored in a path point: 1, 2 or 5 change light effect, subtitle and next talk
+glabel DR_EarthWarrior_pathCommand
 /* 32EC */ lui    $gp, 0x0
 /* 32F0 */ ori    $gp, $gp, 0x0
 /* 32F4 */ nop
@@ -3728,8 +3756,9 @@ glabel DR_EarthWarrior_func_32EC
 /* 3418 */ jr     $ra
 /* 341C */ nop
 
+# command 1 adds 12 energy and plays a mouth sound
 # export 20
-glabel DR_EarthWarrior_func_3420
+glabel DR_EarthWarrior_addEnergy
 /* 3420 */ lui    $gp, 0x0
 /* 3424 */ ori    $gp, $gp, 0x0
 /* 3428 */ nop

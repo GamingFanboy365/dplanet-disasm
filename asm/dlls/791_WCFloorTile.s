@@ -27,7 +27,7 @@ got_import hitLinesEnable, 0x30
 dll_gp_relocs
     .word WCFloorTile_control
     .word WCFloorTile_print
-    .word WCFloorTile_func_544
+    .word WCFloorTile_updateHitLine
 dll_data_relocs
 dll_got_end
 
@@ -354,7 +354,7 @@ glabel WCFloorTile_control
 /* 0480 */ lw     $t9, GOT_text($gp)
 /* 0484 */ or     $a0, $s0, $zero
 /* 0488 */ or     $a1, $s1, $zero
-/* 048C */ addiu  $t9, $t9, %lo(WCFloorTile_func_544)
+/* 048C */ addiu  $t9, $t9, %lo(WCFloorTile_updateHitLine)
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
 /* 0498 */ lw     $gp, 0x30($sp)
@@ -417,7 +417,8 @@ glabel WCFloorTile_getStateSize
 /* 053C */ jr     $ra
 /* 0540 */ nop
 
-glabel WCFloorTile_func_544
+# switches the hit line of the hole on or off by flag 1
+glabel WCFloorTile_updateHitLine
 /* 0544 */ lui    $gp, 0x0
 /* 0548 */ ori    $gp, $gp, 0x0
 /* 054C */ nop

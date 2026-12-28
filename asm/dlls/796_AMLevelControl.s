@@ -51,7 +51,7 @@ glabel AMLevelControl_setup
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
 /* 0038 */ lw     $t6, GOT_text($gp)
-/* 003C */ addiu  $t6, $t6, %lo(AMLevelControl_func_1E8)
+/* 003C */ addiu  $t6, $t6, %lo(AMLevelControl_seqCallback)
 /* 0040 */ sw     $t6, 0xBC($a0)
 /* 0044 */ lw     $t9, GOT_func_80014C50($gp)
 /* 0048 */ jalr   $t9
@@ -179,7 +179,8 @@ glabel AMLevelControl_getStateSize
 /* 01E0 */ jr     $ra
 /* 01E4 */ nop
 
-glabel AMLevelControl_func_1E8
+# sequence callback: only sets field 0xDC
+glabel AMLevelControl_seqCallback
 /* 01E8 */ sw     $a1, 0x4($sp)
 /* 01EC */ sw     $a2, 0x8($sp)
 /* 01F0 */ sw     $a3, 0xC($sp)

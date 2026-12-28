@@ -29,10 +29,10 @@ dll_gp_relocs
     .word DR_tube_setup
     .word DR_tube_control
     .word DR_tube_print
-    .word DR_tube_func_3F8
-    .word DR_tube_func_4B8
-    .word DR_tube_func_548
-    .word DR_tube_func_58C
+    .word DR_tube_animateTextures
+    .word DR_tube_scrollTexture
+    .word DR_tube_resetTexture
+    .word DR_tube_readBits
 dll_data_relocs
 dll_got_end
 
@@ -78,7 +78,7 @@ glabel DR_tube_setup
 /* 007C */ subu   $t5, $t5, $t4
 /* 0080 */ sll    $t5, $t5, 1
 /* 0084 */ addu   $a0, $t5, $t6
-/* 0088 */ addiu  $t9, $t9, %lo(DR_tube_func_58C)
+/* 0088 */ addiu  $t9, $t9, %lo(DR_tube_readBits)
 /* 008C */ sb     $t2, 0x9($s3)
 /* 0090 */ jalr   $t9
 /* 0094 */ sw     $a0, 0x0($s3)
@@ -174,7 +174,7 @@ glabel DR_tube_control
 /* 01E0 */ or     $a0, $s1, $zero
 /* 01E4 */ addiu  $a1, $zero, 0x7
 /* 01E8 */ lw     $t9, GOT_text($gp)
-/* 01EC */ addiu  $t9, $t9, %lo(DR_tube_func_3F8)
+/* 01EC */ addiu  $t9, $t9, %lo(DR_tube_animateTextures)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ b      .L288
@@ -203,7 +203,7 @@ glabel DR_tube_control
 .L250:
 /* 0250 */ lw     $t9, GOT_text($gp)
 /* 0254 */ lw     $a0, 0x0($s0)
-/* 0258 */ addiu  $t9, $t9, %lo(DR_tube_func_58C)
+/* 0258 */ addiu  $t9, $t9, %lo(DR_tube_readBits)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x30($sp)
@@ -211,7 +211,7 @@ glabel DR_tube_control
 /* 026C */ or     $a0, $s1, $zero
 /* 0270 */ lw     $t9, GOT_text($gp)
 /* 0274 */ andi   $a1, $v0, 0xFF
-/* 0278 */ addiu  $t9, $t9, %lo(DR_tube_func_3F8)
+/* 0278 */ addiu  $t9, $t9, %lo(DR_tube_animateTextures)
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lw     $gp, 0x30($sp)
@@ -226,7 +226,7 @@ glabel DR_tube_control
 /* 02A4 */ lw     $ra, 0x34($sp)
 /* 02A8 */ lw     $t9, GOT_text($gp)
 /* 02AC */ lw     $a0, GOT_data($gp)
-/* 02B0 */ addiu  $t9, $t9, %lo(DR_tube_func_58C)
+/* 02B0 */ addiu  $t9, $t9, %lo(DR_tube_readBits)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ addiu  $a0, $a0, %lo(data_14)
 /* 02BC */ slti   $at, $v0, 0x7
@@ -328,7 +328,8 @@ glabel DR_tube_getStateSize
 /* 03F0 */ jr     $ra
 /* 03F4 */ nop
 
-glabel DR_tube_func_3F8
+# for each of three bits: moves its texture on or resets it
+glabel DR_tube_animateTextures
 /* 03F8 */ lui    $gp, 0x0
 /* 03FC */ ori    $gp, $gp, 0x0
 /* 0400 */ nop
@@ -356,7 +357,7 @@ glabel DR_tube_func_3F8
 /* 0454 */ lw     $t9, GOT_text($gp)
 /* 0458 */ or     $a0, $s1, $zero
 /* 045C */ or     $a1, $s0, $zero
-/* 0460 */ addiu  $t9, $t9, %lo(DR_tube_func_4B8)
+/* 0460 */ addiu  $t9, $t9, %lo(DR_tube_scrollTexture)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ b      .L490
@@ -365,7 +366,7 @@ glabel DR_tube_func_3F8
 /* 0474 */ lw     $t9, GOT_text($gp)
 /* 0478 */ or     $a0, $s1, $zero
 /* 047C */ or     $a1, $s0, $zero
-/* 0480 */ addiu  $t9, $t9, %lo(DR_tube_func_548)
+/* 0480 */ addiu  $t9, $t9, %lo(DR_tube_resetTexture)
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x28($sp)
@@ -382,7 +383,8 @@ glabel DR_tube_func_3F8
 /* 04B0 */ jr     $ra
 /* 04B4 */ addiu  $sp, $sp, 0x30
 
-glabel DR_tube_func_4B8
+# texture frame plus 16 per tick, wraps
+glabel DR_tube_scrollTexture
 /* 04B8 */ lui    $gp, 0x0
 /* 04BC */ ori    $gp, $gp, 0x0
 /* 04C0 */ nop
@@ -421,7 +423,8 @@ glabel DR_tube_func_4B8
 /* 0540 */ jr     $ra
 /* 0544 */ nop
 
-glabel DR_tube_func_548
+# texture frame to 0
+glabel DR_tube_resetTexture
 /* 0548 */ lui    $gp, 0x0
 /* 054C */ ori    $gp, $gp, 0x0
 /* 0550 */ nop
@@ -441,7 +444,8 @@ glabel DR_tube_func_548
 /* 0584 */ jr     $ra
 /* 0588 */ nop
 
-glabel DR_tube_func_58C
+# packs three game bits into one mask
+glabel DR_tube_readBits
 /* 058C */ lui    $gp, 0x0
 /* 0590 */ ori    $gp, $gp, 0x0
 /* 0594 */ nop

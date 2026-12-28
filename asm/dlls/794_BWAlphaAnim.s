@@ -23,7 +23,7 @@ got_import D_8008C950, 0x20
 got_import mathRnd, 0x24
 dll_gp_relocs
     .word BWAlphaAnim_control
-    .word BWAlphaAnim_func_178
+    .word BWAlphaAnim_flickerAlpha
 dll_data_relocs
 dll_got_end
 
@@ -126,7 +126,7 @@ glabel BWAlphaAnim_control
 /* 0144 */ lw     $t9, GOT_text($gp)
 /* 0148 */ lb     $t7, 0x23($s0)
 /* 014C */ lw     $a3, 0x34($sp)
-/* 0150 */ addiu  $t9, $t9, %lo(BWAlphaAnim_func_178)
+/* 0150 */ addiu  $t9, $t9, %lo(BWAlphaAnim_flickerAlpha)
 /* 0154 */ jalr   $t9
 /* 0158 */ sw     $t7, 0x10($sp)
 /* 015C */ lw     $gp, 0x28($sp)
@@ -139,7 +139,8 @@ glabel BWAlphaAnim_control
 /* 0170 */ jr     $ra
 /* 0174 */ addiu  $sp, $sp, 0x40
 
-glabel BWAlphaAnim_func_178
+# lets the opacity of the tagged points swing between 180 and 255
+glabel BWAlphaAnim_flickerAlpha
 /* 0178 */ lui    $gp, 0x0
 /* 017C */ ori    $gp, $gp, 0x0
 /* 0180 */ nop

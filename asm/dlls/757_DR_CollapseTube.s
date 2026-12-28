@@ -28,8 +28,8 @@ got_import camSetShake, 0x34
 dll_gp_relocs
     .word DR_CollapseTube_setup
     .word DR_CollapseTube_control
-    .word DR_CollapseTube_func_27C
-    .word DR_CollapseTube_func_33C
+    .word DR_CollapseTube_animateTexture
+    .word DR_CollapseTube_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -82,7 +82,7 @@ glabel DR_CollapseTube_setup
 /* 0090 */ lhu    $t0, 0xB0($a2)
 /* 0094 */ lw     $t2, GOT_text($gp)
 /* 0098 */ ori    $t1, $t0, 0x6000
-/* 009C */ addiu  $t2, $t2, %lo(DR_CollapseTube_func_33C)
+/* 009C */ addiu  $t2, $t2, %lo(DR_CollapseTube_seqCallback)
 /* 00A0 */ sh     $t1, 0xB0($a2)
 /* 00A4 */ sw     $t2, 0xBC($a2)
 /* 00A8 */ lw     $ra, 0x1C($sp)
@@ -117,7 +117,7 @@ glabel DR_CollapseTube_control
 /* 010C */ lw     $t9, GOT_text($gp)
 /* 0110 */ or     $a0, $s0, $zero
 /* 0114 */ addiu  $a1, $zero, 0x1
-/* 0118 */ addiu  $t9, $t9, %lo(DR_CollapseTube_func_27C)
+/* 0118 */ addiu  $t9, $t9, %lo(DR_CollapseTube_animateTexture)
 /* 011C */ jalr   $t9
 /* 0120 */ or     $a2, $zero, $zero
 /* 0124 */ lw     $gp, 0x20($sp)
@@ -226,7 +226,8 @@ glabel DR_CollapseTube_getStateSize
 /* 0274 */ jr     $ra
 /* 0278 */ nop
 
-glabel DR_CollapseTube_func_27C
+# moves the texture on, or lets it flicker at random
+glabel DR_CollapseTube_animateTexture
 /* 027C */ lui    $gp, 0x0
 /* 0280 */ ori    $gp, $gp, 0x0
 /* 0284 */ nop
@@ -280,7 +281,8 @@ glabel DR_CollapseTube_func_27C
 /* 0334 */ jr     $ra
 /* 0338 */ nop
 
-glabel DR_CollapseTube_func_33C
+# sequence callback: attack on, command 1 shakes the camera
+glabel DR_CollapseTube_seqCallback
 /* 033C */ lui    $gp, 0x0
 /* 0340 */ ori    $gp, $gp, 0x0
 /* 0344 */ nop
@@ -345,7 +347,7 @@ glabel DR_CollapseTube_func_33C
 /* 0424 */ lw     $t9, GOT_text($gp)
 /* 0428 */ or     $a0, $s4, $zero
 /* 042C */ addiu  $a1, $zero, 0x1
-/* 0430 */ addiu  $t9, $t9, %lo(DR_CollapseTube_func_27C)
+/* 0430 */ addiu  $t9, $t9, %lo(DR_CollapseTube_animateTexture)
 /* 0434 */ jalr   $t9
 /* 0438 */ addiu  $a2, $zero, 0x1
 /* 043C */ lw     $gp, 0x30($sp)

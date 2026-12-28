@@ -12,10 +12,10 @@ dll_export FindKyteObject_print  # 3
 dll_export FindKyteObject_free  # 4
 dll_export FindKyteObject_getModelFlags  # 5
 dll_export FindKyteObject_getStateSize  # 6
-dll_export FindKyteObject_func_3D0  # 7
-dll_export FindKyteObject_func_3E4  # 8
-dll_export FindKyteObject_func_460  # 9
-dll_export FindKyteObject_func_478  # 10
+dll_export FindKyteObject_kyteCommand  # 7
+dll_export FindKyteObject_emptyExport8  # 8
+dll_export FindKyteObject_kyteQuery  # 9
+dll_export FindKyteObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -311,16 +311,18 @@ glabel FindKyteObject_print
 /* 03C8 */ jr     $ra
 /* 03CC */ nop
 
+# always 0
 # export 7
-glabel FindKyteObject_func_3D0
+glabel FindKyteObject_kyteCommand
 /* 03D0 */ sw     $a0, 0x0($sp)
 /* 03D4 */ sw     $a1, 0x4($sp)
 /* 03D8 */ or     $v0, $zero, $zero
 /* 03DC */ jr     $ra
 /* 03E0 */ nop
 
+# returns 0
 # export 8
-glabel FindKyteObject_func_3E4
+glabel FindKyteObject_emptyExport8
 /* 03E4 */ sw     $a0, 0x0($sp)
 /* 03E8 */ sw     $a1, 0x4($sp)
 /* 03EC */ sw     $a2, 0x8($sp)
@@ -362,8 +364,9 @@ glabel FindKyteObject_getStateSize
 /* 0458 */ jr     $ra
 /* 045C */ nop
 
+# always 0
 # export 9
-glabel FindKyteObject_func_460
+glabel FindKyteObject_kyteQuery
 /* 0460 */ sw     $a0, 0x0($sp)
 /* 0464 */ sw     $a1, 0x4($sp)
 /* 0468 */ sw     $a2, 0x8($sp)
@@ -371,8 +374,9 @@ glabel FindKyteObject_func_460
 /* 0470 */ jr     $ra
 /* 0474 */ nop
 
+# 1: target for the find command
 # export 10
-glabel FindKyteObject_func_478
+glabel FindKyteObject_getKyteTargetType
 /* 0478 */ sw     $a0, 0x0($sp)
 /* 047C */ addiu  $v0, $zero, 0x1
 /* 0480 */ jr     $ra

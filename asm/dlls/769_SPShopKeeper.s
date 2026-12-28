@@ -61,34 +61,35 @@ got_import timerIsFinished, 0xB8
 got_import timerStop, 0xBC
 got_import gDLL_curves, 0xC0
 dll_gp_relocs
-    .word SPShopKeeper_func_0
+    .word SPShopKeeper_fillStateTable
     .word SPShopKeeper_ctor
     .word SPShopKeeper_setup
     .word SPShopKeeper_control
     .word SPShopKeeper_print
     .word SPShopKeeper_free
-    .word SPShopKeeper_func_494
-    .word SPShopKeeper_func_4F4
-    .word SPShopKeeper_func_570
-    .word SPShopKeeper_func_7E4
-    .word SPShopKeeper_func_954
-    .word SPShopKeeper_func_A1C
-    .word SPShopKeeper_func_E80
-    .word SPShopKeeper_func_FC8
-    .word SPShopKeeper_func_1294
-    .word SPShopKeeper_func_13BC
-    .word SPShopKeeper_func_14A0
-    .word SPShopKeeper_func_1918
-    .word SPShopKeeper_func_1A74
-    .word SPShopKeeper_func_1C00
-    .word SPShopKeeper_func_1C58
-    .word SPShopKeeper_func_1E78
+    .word SPShopKeeper_pushState
+    .word SPShopKeeper_popState
+    .word SPShopKeeper_createScarabs
+    .word SPShopKeeper_faceTarget
+    .word SPShopKeeper_hover
+    .word SPShopKeeper_seqCallback
+    .word SPShopKeeper_seqEnd
+    .word SPShopKeeper_seqCondition
+    .word SPShopKeeper_showNumber
+    .word SPShopKeeper_stateStart
+    .word SPShopKeeper_stateCounter
+    .word SPShopKeeper_stateOfferGame
+    .word SPShopKeeper_stateScarabGame
+    .word SPShopKeeper_stateGone
+    .word SPShopKeeper_stateAppear
+    .word SPShopKeeper_stateVanish
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SPShopKeeper_func_0
+# called by ctor: writes the 8 state functions into the table
+glabel SPShopKeeper_fillStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -104,14 +105,14 @@ glabel SPShopKeeper_func_0
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $t4, GOT_text($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
-/* 003C */ addiu  $t6, $t6, %lo(SPShopKeeper_func_13BC)
-/* 0040 */ addiu  $t7, $t7, %lo(SPShopKeeper_func_14A0)
-/* 0044 */ addiu  $t8, $t8, %lo(SPShopKeeper_func_1918)
-/* 0048 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_1A74)
-/* 004C */ addiu  $t0, $t0, %lo(SPShopKeeper_func_1C00)
-/* 0050 */ addiu  $t1, $t1, %lo(SPShopKeeper_func_1C58)
-/* 0054 */ addiu  $t2, $t2, %lo(SPShopKeeper_func_1E78)
-/* 0058 */ addiu  $t3, $t3, %lo(SPShopKeeper_func_1F04)
+/* 003C */ addiu  $t6, $t6, %lo(SPShopKeeper_stateStart)
+/* 0040 */ addiu  $t7, $t7, %lo(SPShopKeeper_stateCounter)
+/* 0044 */ addiu  $t8, $t8, %lo(SPShopKeeper_stateOfferGame)
+/* 0048 */ addiu  $t9, $t9, %lo(SPShopKeeper_stateScarabGame)
+/* 004C */ addiu  $t0, $t0, %lo(SPShopKeeper_stateGone)
+/* 0050 */ addiu  $t1, $t1, %lo(SPShopKeeper_stateAppear)
+/* 0054 */ addiu  $t2, $t2, %lo(SPShopKeeper_stateVanish)
+/* 0058 */ addiu  $t3, $t3, %lo(SPShopKeeper_emptyState7)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -134,7 +135,7 @@ glabel SPShopKeeper_ctor
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ sw     $a0, 0x20($sp)
 /* 00A8 */ lw     $t9, GOT_text($gp)
-/* 00AC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_0)
+/* 00AC */ addiu  $t9, $t9, %lo(SPShopKeeper_fillStateTable)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -171,7 +172,7 @@ glabel SPShopKeeper_setup
 /* 0120 */ sh     $t7, 0x34($sp)
 /* 0124 */ lhu    $t8, 0xB0($s1)
 /* 0128 */ lw     $v0, 0x64($s1)
-/* 012C */ addiu  $t0, $t0, %lo(SPShopKeeper_func_A1C)
+/* 012C */ addiu  $t0, $t0, %lo(SPShopKeeper_seqCallback)
 /* 0130 */ ori    $t9, $t8, 0x2000
 /* 0134 */ sh     $t9, 0xB0($s1)
 /* 0138 */ sw     $t0, 0xBC($s1)
@@ -254,7 +255,7 @@ glabel SPShopKeeper_control
 /* 0260 */ lw     $t9, GOT_text($gp)
 /* 0264 */ or     $a1, $v0, $zero
 /* 0268 */ addiu  $a2, $zero, 0x1
-/* 026C */ addiu  $t9, $t9, %lo(SPShopKeeper_func_7E4)
+/* 026C */ addiu  $t9, $t9, %lo(SPShopKeeper_faceTarget)
 /* 0270 */ jalr   $t9
 /* 0274 */ sw     $v0, 0x3C($sp)
 /* 0278 */ lw     $gp, 0x28($sp)
@@ -411,7 +412,8 @@ glabel SPShopKeeper_getStateSize
 /* 048C */ jr     $ra
 /* 0490 */ nop
 
-glabel SPShopKeeper_func_494
+# puts a state on the state stack unless it is full
+glabel SPShopKeeper_pushState
 /* 0494 */ lui    $gp, 0x0
 /* 0498 */ ori    $gp, $gp, 0x0
 /* 049C */ nop
@@ -438,7 +440,8 @@ glabel SPShopKeeper_func_494
 /* 04EC */ jr     $ra
 /* 04F0 */ nop
 
-glabel SPShopKeeper_func_4F4
+# takes the state from the top of the stack, 0 if empty
+glabel SPShopKeeper_popState
 /* 04F4 */ lui    $gp, 0x0
 /* 04F8 */ ori    $gp, $gp, 0x0
 /* 04FC */ nop
@@ -466,17 +469,20 @@ glabel SPShopKeeper_func_4F4
 /* 0550 */ jr     $ra
 /* 0554 */ nop
 
-glabel SPShopKeeper_func_558
+# always 0; a removed test when the player comes in
+glabel SPShopKeeper_emptyCheck1
 /* 0558 */ or     $v0, $zero, $zero
 /* 055C */ jr     $ra
 /* 0560 */ nop
 
-glabel SPShopKeeper_func_564
+# always 0; second removed test when the player comes in
+glabel SPShopKeeper_emptyCheck2
 /* 0564 */ or     $v0, $zero, $zero
 /* 0568 */ jr     $ra
 /* 056C */ nop
 
-glabel SPShopKeeper_func_570
+# creates n scarabs and three quarters of n of the second kind
+glabel SPShopKeeper_createScarabs
 /* 0570 */ lui    $gp, 0x0
 /* 0574 */ ori    $gp, $gp, 0x0
 /* 0578 */ nop
@@ -639,7 +645,8 @@ glabel SPShopKeeper_func_570
 /* 07DC */ jr     $ra
 /* 07E0 */ addiu  $sp, $sp, 0x58
 
-glabel SPShopKeeper_func_7E4
+# turns to an object, at once or slowly; returns the distance
+glabel SPShopKeeper_faceTarget
 /* 07E4 */ lui    $gp, 0x0
 /* 07E8 */ ori    $gp, $gp, 0x0
 /* 07EC */ nop
@@ -741,7 +748,8 @@ glabel SPShopKeeper_func_7E4
 /* 094C */ jr     $ra
 /* 0950 */ nop
 
-glabel SPShopKeeper_func_954
+# moves up and down on a sine, new height each round
+glabel SPShopKeeper_hover
 /* 0954 */ lui    $gp, 0x0
 /* 0958 */ ori    $gp, $gp, 0x0
 /* 095C */ nop
@@ -794,7 +802,8 @@ glabel SPShopKeeper_func_954
 /* 0A14 */ jr     $ra
 /* 0A18 */ nop
 
-glabel SPShopKeeper_func_A1C
+# starts haggling with the current item, commands for scarabs, warps, menu and camera
+glabel SPShopKeeper_seqCallback
 /* 0A1C */ lui    $gp, 0x0
 /* 0A20 */ ori    $gp, $gp, 0x0
 /* 0A24 */ nop
@@ -845,7 +854,7 @@ glabel SPShopKeeper_func_A1C
 /* 0AD4 */ lw     $t0, GOT_text($gp)
 /* 0AD8 */ lh     $t1, 0x7A($s0)
 /* 0ADC */ mtc1   $zero, $f0
-/* 0AE0 */ addiu  $t0, $t0, %lo(SPShopKeeper_func_E80)
+/* 0AE0 */ addiu  $t0, $t0, %lo(SPShopKeeper_seqEnd)
 /* 0AE4 */ andi   $t2, $t1, 0xFFDF
 /* 0AE8 */ sw     $t0, 0xF4($s0)
 /* 0AEC */ sh     $t2, 0x7A($s0)
@@ -901,7 +910,7 @@ glabel SPShopKeeper_func_A1C
 /* 0BB0 */ lw     $t9, GOT_text($gp)
 /* 0BB4 */ sb     $zero, 0x846($s1)
 /* 0BB8 */ or     $a0, $s4, $zero
-/* 0BBC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_1294)
+/* 0BBC */ addiu  $t9, $t9, %lo(SPShopKeeper_showNumber)
 /* 0BC0 */ jalr   $t9
 /* 0BC4 */ sh     $a1, 0x844($s1)
 /* 0BC8 */ b      .LBF0
@@ -910,7 +919,7 @@ glabel SPShopKeeper_func_A1C
 /* 0BD0 */ lw     $t9, GOT_text($gp)
 /* 0BD4 */ addiu  $t4, $zero, 0x5
 /* 0BD8 */ sb     $t4, 0x849($s1)
-/* 0BDC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_1294)
+/* 0BDC */ addiu  $t9, $t9, %lo(SPShopKeeper_showNumber)
 /* 0BE0 */ andi   $a1, $t4, 0xFF
 /* 0BE4 */ jalr   $t9
 /* 0BE8 */ or     $a0, $s4, $zero
@@ -918,7 +927,7 @@ glabel SPShopKeeper_func_A1C
 .LBF0:
 /* 0BF0 */ lw     $t5, GOT_text($gp)
 /* 0BF4 */ sb     $zero, 0x62($s0)
-/* 0BF8 */ addiu  $t5, $t5, %lo(SPShopKeeper_func_FC8)
+/* 0BF8 */ addiu  $t5, $t5, %lo(SPShopKeeper_seqCondition)
 /* 0BFC */ sw     $t5, 0xF8($s0)
 /* 0C00 */ lbu    $v0, 0x98($s0)
 .LC04:
@@ -945,7 +954,7 @@ glabel SPShopKeeper_func_A1C
 /* 0C4C */ lw     $t9, GOT_text($gp)
 /* 0C50 */ or     $a0, $s4, $zero
 /* 0C54 */ or     $a1, $s1, $zero
-/* 0C58 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_570)
+/* 0C58 */ addiu  $t9, $t9, %lo(SPShopKeeper_createScarabs)
 /* 0C5C */ jalr   $t9
 /* 0C60 */ lbu    $a2, 0x849($s1)
 /* 0C64 */ lbu    $t8, 0x848($s1)
@@ -1098,7 +1107,8 @@ glabel SPShopKeeper_func_A1C
 /* 0E78 */ jr     $ra
 /* 0E7C */ addiu  $sp, $sp, 0x58
 
-glabel SPShopKeeper_func_E80
+# after the bet: starts the 30 s timer, music and the number of scarabs to catch
+glabel SPShopKeeper_seqEnd
 /* 0E80 */ lui    $gp, 0x0
 /* 0E84 */ ori    $gp, $gp, 0x0
 /* 0E88 */ nop
@@ -1185,7 +1195,8 @@ glabel SPShopKeeper_func_E80
 /* 0FC0 */ jr     $ra
 /* 0FC4 */ nop
 
-glabel SPShopKeeper_func_FC8
+# tests of the sequence: enter offer (20) or bet (23), accepted (21), refused for good (22)
+glabel SPShopKeeper_seqCondition
 /* 0FC8 */ lui    $gp, 0x0
 /* 0FCC */ ori    $gp, $gp, 0x0
 /* 0FD0 */ nop
@@ -1251,7 +1262,7 @@ glabel SPShopKeeper_func_FC8
 /* 10A8 */ lw     $t9, GOT_text($gp)
 /* 10AC */ or     $a0, $a3, $zero
 /* 10B0 */ sw     $v1, 0x30($sp)
-/* 10B4 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_1294)
+/* 10B4 */ addiu  $t9, $t9, %lo(SPShopKeeper_showNumber)
 /* 10B8 */ jalr   $t9
 /* 10BC */ nop
 /* 10C0 */ lw     $gp, 0x18($sp)
@@ -1309,7 +1320,7 @@ glabel SPShopKeeper_func_FC8
 /* 1174 */ lw     $t9, GOT_text($gp)
 /* 1178 */ or     $a0, $a3, $zero
 /* 117C */ sw     $v1, 0x30($sp)
-/* 1180 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_1294)
+/* 1180 */ addiu  $t9, $t9, %lo(SPShopKeeper_showNumber)
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
 /* 118C */ lw     $gp, 0x18($sp)
@@ -1389,7 +1400,8 @@ glabel SPShopKeeper_func_FC8
 /* 128C */ jr     $ra
 /* 1290 */ nop
 
-glabel SPShopKeeper_func_1294
+# puts three digits on textures 6 to 8
+glabel SPShopKeeper_showNumber
 /* 1294 */ lui    $gp, 0x0
 /* 1298 */ ori    $gp, $gp, 0x0
 /* 129C */ nop
@@ -1470,7 +1482,8 @@ glabel SPShopKeeper_func_1294
 /* 13B4 */ jr     $ra
 /* 13B8 */ addiu  $sp, $sp, 0x30
 
-glabel SPShopKeeper_func_13BC
+# state 0: tells the shop which greeting to play (both tests always 0); goes to state 1
+glabel SPShopKeeper_stateStart
 /* 13BC */ lui    $gp, 0x0
 /* 13C0 */ ori    $gp, $gp, 0x0
 /* 13C4 */ nop
@@ -1484,7 +1497,7 @@ glabel SPShopKeeper_func_13BC
 /* 13E4 */ addiu  $t8, $zero, 0x1
 /* 13E8 */ sw     $t6, 0x24($sp)
 /* 13EC */ lw     $t7, 0x4C($a0)
-/* 13F0 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_558)
+/* 13F0 */ addiu  $t9, $t9, %lo(SPShopKeeper_emptyCheck1)
 /* 13F4 */ sb     $t8, 0x2F($sp)
 /* 13F8 */ jalr   $t9
 /* 13FC */ sw     $t7, 0x20($sp)
@@ -1505,7 +1518,7 @@ glabel SPShopKeeper_func_13BC
 /* 1434 */ sb     $zero, 0x2F($sp)
 .L1438:
 /* 1438 */ lw     $t9, GOT_text($gp)
-/* 143C */ addiu  $t9, $t9, %lo(SPShopKeeper_func_564)
+/* 143C */ addiu  $t9, $t9, %lo(SPShopKeeper_emptyCheck2)
 /* 1440 */ jalr   $t9
 /* 1444 */ nop
 /* 1448 */ beqz   $v0, .L1458
@@ -1534,7 +1547,8 @@ glabel SPShopKeeper_func_13BC
 /* 1498 */ jr     $ra
 /* 149C */ addiu  $sp, $sp, 0x30
 
-glabel SPShopKeeper_func_14A0
+# state 1: hovers with idle animations, A plays one of three sequences; leaves when bit 0x617 is off
+glabel SPShopKeeper_stateCounter
 /* 14A0 */ lui    $gp, 0x0
 /* 14A4 */ ori    $gp, $gp, 0x0
 /* 14A8 */ nop
@@ -1711,7 +1725,7 @@ glabel SPShopKeeper_func_14A0
 /* 1734 */ lw     $t9, GOT_text($gp)
 /* 1738 */ lw     $a0, 0x828($s0)
 /* 173C */ addiu  $a1, $zero, 0x4
-/* 1740 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_494)
+/* 1740 */ addiu  $t9, $t9, %lo(SPShopKeeper_pushState)
 /* 1744 */ jalr   $t9
 /* 1748 */ nop
 /* 174C */ lw     $gp, 0x30($sp)
@@ -1721,7 +1735,7 @@ glabel SPShopKeeper_func_14A0
 /* 1758 */ lw     $t9, GOT_text($gp)
 /* 175C */ or     $a0, $s1, $zero
 /* 1760 */ lw     $a1, 0x5C($sp)
-/* 1764 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_7E4)
+/* 1764 */ addiu  $t9, $t9, %lo(SPShopKeeper_faceTarget)
 /* 1768 */ jalr   $t9
 /* 176C */ or     $a2, $zero, $zero
 /* 1770 */ lui    $at, 0x42A0
@@ -1800,7 +1814,7 @@ glabel SPShopKeeper_func_14A0
 /* 187C */ lw     $t9, GOT_text($gp)
 /* 1880 */ or     $a0, $s1, $zero
 /* 1884 */ or     $a1, $s0, $zero
-/* 1888 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_954)
+/* 1888 */ addiu  $t9, $t9, %lo(SPShopKeeper_hover)
 /* 188C */ jalr   $t9
 /* 1890 */ nop
 /* 1894 */ lbu    $t7, 0xAF($s1)
@@ -1838,7 +1852,8 @@ glabel SPShopKeeper_func_14A0
 /* 1910 */ jr     $ra
 /* 1914 */ addiu  $sp, $sp, 0x68
 
-glabel SPShopKeeper_func_1918
+# state 2: hovers, A sets bit 0x61D; leaves when bit 0x617 is off
+glabel SPShopKeeper_stateOfferGame
 /* 1918 */ lui    $gp, 0x0
 /* 191C */ ori    $gp, $gp, 0x0
 /* 1920 */ nop
@@ -1885,7 +1900,7 @@ glabel SPShopKeeper_func_1918
 /* 19C0 */ lw     $t9, GOT_text($gp)
 /* 19C4 */ lw     $t3, 0x20($sp)
 /* 19C8 */ addiu  $a1, $zero, 0x1
-/* 19CC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_494)
+/* 19CC */ addiu  $t9, $t9, %lo(SPShopKeeper_pushState)
 /* 19D0 */ jalr   $t9
 /* 19D4 */ lw     $a0, 0x828($t3)
 /* 19D8 */ lw     $gp, 0x18($sp)
@@ -1895,14 +1910,14 @@ glabel SPShopKeeper_func_1918
 /* 19E4 */ lw     $t9, GOT_text($gp)
 /* 19E8 */ or     $a0, $s0, $zero
 /* 19EC */ lw     $a1, 0x24($sp)
-/* 19F0 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_7E4)
+/* 19F0 */ addiu  $t9, $t9, %lo(SPShopKeeper_faceTarget)
 /* 19F4 */ jalr   $t9
 /* 19F8 */ or     $a2, $zero, $zero
 /* 19FC */ lw     $gp, 0x18($sp)
 /* 1A00 */ or     $a0, $s0, $zero
 /* 1A04 */ lw     $a1, 0x20($sp)
 /* 1A08 */ lw     $t9, GOT_text($gp)
-/* 1A0C */ addiu  $t9, $t9, %lo(SPShopKeeper_func_954)
+/* 1A0C */ addiu  $t9, $t9, %lo(SPShopKeeper_hover)
 /* 1A10 */ jalr   $t9
 /* 1A14 */ nop
 /* 1A18 */ lbu    $t4, 0xAF($s0)
@@ -1930,7 +1945,8 @@ glabel SPShopKeeper_func_1918
 /* 1A6C */ jr     $ra
 /* 1A70 */ nop
 
-glabel SPShopKeeper_func_1A74
+# state 3: invisible; ends when time is up or the goal is reached, bit 0x624 won, 0x625 lost
+glabel SPShopKeeper_stateScarabGame
 /* 1A74 */ lui    $gp, 0x0
 /* 1A78 */ ori    $gp, $gp, 0x0
 /* 1A7C */ nop
@@ -2035,7 +2051,8 @@ glabel SPShopKeeper_func_1A74
 /* 1BF8 */ jr     $ra
 /* 1BFC */ nop
 
-glabel SPShopKeeper_func_1C00
+# state 4: waits for bit 0x617, then appears
+glabel SPShopKeeper_stateGone
 /* 1C00 */ lui    $gp, 0x0
 /* 1C04 */ ori    $gp, $gp, 0x0
 /* 1C08 */ nop
@@ -2061,7 +2078,8 @@ glabel SPShopKeeper_func_1C00
 /* 1C50 */ jr     $ra
 /* 1C54 */ nop
 
-glabel SPShopKeeper_func_1C58
+# state 5: jumps to the spot nearest the player and fades in, then takes the state from the stack
+glabel SPShopKeeper_stateAppear
 /* 1C58 */ lui    $gp, 0x0
 /* 1C5C */ ori    $gp, $gp, 0x0
 /* 1C60 */ nop
@@ -2156,7 +2174,7 @@ glabel SPShopKeeper_func_1C58
 /* 1DC0 */ lw     $t9, GOT_text($gp)
 /* 1DC4 */ lw     $a0, 0x828($s0)
 /* 1DC8 */ sw     $t0, 0x30($sp)
-/* 1DCC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_494)
+/* 1DCC */ addiu  $t9, $t9, %lo(SPShopKeeper_pushState)
 /* 1DD0 */ jalr   $t9
 /* 1DD4 */ addiu  $a1, $zero, 0x1
 /* 1DD8 */ lw     $gp, 0x20($sp)
@@ -2166,7 +2184,7 @@ glabel SPShopKeeper_func_1C58
 /* 1DE4 */ lw     $t9, GOT_text($gp)
 /* 1DE8 */ lw     $a0, 0x828($s0)
 /* 1DEC */ sw     $t0, 0x30($sp)
-/* 1DF0 */ addiu  $t9, $t9, %lo(SPShopKeeper_func_494)
+/* 1DF0 */ addiu  $t9, $t9, %lo(SPShopKeeper_pushState)
 /* 1DF4 */ jalr   $t9
 /* 1DF8 */ addiu  $a1, $zero, 0x2
 /* 1DFC */ lw     $gp, 0x20($sp)
@@ -2192,7 +2210,7 @@ glabel SPShopKeeper_func_1C58
 /* 1E40 */ sb     $t0, 0x84A($s0)
 /* 1E44 */ lw     $t9, GOT_text($gp)
 /* 1E48 */ lw     $a0, 0x828($s0)
-/* 1E4C */ addiu  $t9, $t9, %lo(SPShopKeeper_func_4F4)
+/* 1E4C */ addiu  $t9, $t9, %lo(SPShopKeeper_popState)
 /* 1E50 */ jalr   $t9
 /* 1E54 */ nop
 /* 1E58 */ lw     $gp, 0x20($sp)
@@ -2205,7 +2223,8 @@ glabel SPShopKeeper_func_1C58
 /* 1E70 */ jr     $ra
 /* 1E74 */ nop
 
-glabel SPShopKeeper_func_1E78
+# state 6: fades out, then takes the state from the stack
+glabel SPShopKeeper_stateVanish
 /* 1E78 */ lui    $gp, 0x0
 /* 1E7C */ ori    $gp, $gp, 0x0
 /* 1E80 */ nop
@@ -2232,7 +2251,7 @@ glabel SPShopKeeper_func_1E78
 /* 1ED0 */ nop
 /* 1ED4 */ lw     $t9, GOT_text($gp)
 /* 1ED8 */ lw     $a0, 0x828($v1)
-/* 1EDC */ addiu  $t9, $t9, %lo(SPShopKeeper_func_4F4)
+/* 1EDC */ addiu  $t9, $t9, %lo(SPShopKeeper_popState)
 /* 1EE0 */ jalr   $t9
 /* 1EE4 */ nop
 /* 1EE8 */ lw     $gp, 0x18($sp)
@@ -2244,7 +2263,8 @@ glabel SPShopKeeper_func_1E78
 /* 1EFC */ jr     $ra
 /* 1F00 */ nop
 
-glabel SPShopKeeper_func_1F04
+# state 7: returns 0
+glabel SPShopKeeper_emptyState7
 /* 1F04 */ sw     $a0, 0x0($sp)
 /* 1F08 */ sw     $a1, 0x4($sp)
 /* 1F0C */ sw     $a2, 0x8($sp)

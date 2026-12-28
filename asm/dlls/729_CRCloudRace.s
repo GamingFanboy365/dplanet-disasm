@@ -27,8 +27,8 @@ dll_gp_relocs
     .word CRCloudRace_setup
     .word CRCloudRace_control
     .word CRCloudRace_print
-    .word CRCloudRace_func_178
-    .word CRCloudRace_func_308
+    .word CRCloudRace_runStates
+    .word CRCloudRace_stateRacing
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel CRCloudRace_setup
 /* 002C */ lw     $t6, GOT_text($gp)
 /* 0030 */ lw     $v0, 0xB8($a0)
 /* 0034 */ addiu  $t7, $zero, 0x2
-/* 0038 */ addiu  $t6, $t6, %lo(CRCloudRace_func_150)
+/* 0038 */ addiu  $t6, $t6, %lo(CRCloudRace_seqCallback)
 /* 003C */ sw     $t6, 0xBC($a0)
 /* 0040 */ sb     $t7, 0x4($v0)
 /* 0044 */ jr     $ra
@@ -78,7 +78,7 @@ glabel CRCloudRace_control
 /* 0080 */ lw     $gp, 0x18($sp)
 /* 0084 */ lw     $a0, 0x28($sp)
 /* 0088 */ lw     $t9, GOT_text($gp)
-/* 008C */ addiu  $t9, $t9, %lo(CRCloudRace_func_178)
+/* 008C */ addiu  $t9, $t9, %lo(CRCloudRace_runStates)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $v0, 0x24($sp)
@@ -144,7 +144,8 @@ glabel CRCloudRace_getStateSize
 /* 0148 */ jr     $ra
 /* 014C */ nop
 
-glabel CRCloudRace_func_150
+# sequence callback: only sets flag 1
+glabel CRCloudRace_seqCallback
 /* 0150 */ sw     $a1, 0x4($sp)
 /* 0154 */ sw     $a2, 0x8($sp)
 /* 0158 */ sw     $a3, 0xC($sp)
@@ -156,7 +157,8 @@ glabel CRCloudRace_func_150
 /* 0170 */ jr     $ra
 /* 0174 */ nop
 
-glabel CRCloudRace_func_178
+# race state: 2 waits until the player rides, 3 running, 4 finished, 5 back to 2
+glabel CRCloudRace_runStates
 /* 0178 */ lui    $gp, 0x0
 /* 017C */ ori    $gp, $gp, 0x0
 /* 0180 */ nop
@@ -224,7 +226,7 @@ glabel CRCloudRace_func_178
 .L270:
 /* 0270 */ lw     $t9, GOT_text($gp)
 /* 0274 */ lw     $a0, 0x30($sp)
-/* 0278 */ addiu  $t9, $t9, %lo(CRCloudRace_func_308)
+/* 0278 */ addiu  $t9, $t9, %lo(CRCloudRace_stateRacing)
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ b      .L2F8
@@ -266,7 +268,8 @@ glabel CRCloudRace_func_178
 /* 0300 */ jr     $ra
 /* 0304 */ nop
 
-glabel CRCloudRace_func_308
+# bit 0x2E8 ends the race; player off his mount with 0x4A9: resets all race bits
+glabel CRCloudRace_stateRacing
 /* 0308 */ lui    $gp, 0x0
 /* 030C */ ori    $gp, $gp, 0x0
 /* 0310 */ nop

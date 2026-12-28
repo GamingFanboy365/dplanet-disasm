@@ -34,7 +34,7 @@ dll_gp_relocs
     .word WCApertureSymbo_setup
     .word WCApertureSymbo_control
     .word WCApertureSymbo_print
-    .word WCApertureSymbo_func_490
+    .word WCApertureSymbo_getGlow
 dll_data_relocs
 dll_got_end
 
@@ -65,7 +65,7 @@ glabel WCApertureSymbo_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $t1, 0x50($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(WCApertureSymbo_func_43C)
+/* 004C */ addiu  $t8, $t8, %lo(WCApertureSymbo_seqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lb     $t9, 0x19($a1)
@@ -202,7 +202,7 @@ glabel WCApertureSymbo_control
 /* 0240 */ lwc1   $f6, 0x48($sp)
 /* 0244 */ lui    $a2, 0x4780
 /* 0248 */ lui    $a3, 0x4790
-/* 024C */ addiu  $t9, $t9, %lo(WCApertureSymbo_func_490)
+/* 024C */ addiu  $t9, $t9, %lo(WCApertureSymbo_getGlow)
 /* 0250 */ ori    $a3, $a3, 0x8800
 /* 0254 */ ori    $a2, $a2, 0xE800
 /* 0258 */ or     $a0, $s1, $zero
@@ -216,7 +216,7 @@ glabel WCApertureSymbo_control
 /* 0274 */ lw     $t9, GOT_text($gp)
 /* 0278 */ lwc1   $f8, 0x48($sp)
 /* 027C */ lui    $a3, 0x479F
-/* 0280 */ addiu  $t9, $t9, %lo(WCApertureSymbo_func_490)
+/* 0280 */ addiu  $t9, $t9, %lo(WCApertureSymbo_getGlow)
 /* 0284 */ ori    $a3, $a3, 0x2E00
 /* 0288 */ jalr   $t9
 /* 028C */ swc1   $f8, 0x10($sp)
@@ -354,7 +354,8 @@ glabel WCApertureSymbo_getStateSize
 /* 0434 */ jr     $ra
 /* 0438 */ nop
 
-glabel WCApertureSymbo_func_43C
+# command 1 sets its flag 2
+glabel WCApertureSymbo_seqCallback
 /* 043C */ sw     $a1, 0x4($sp)
 /* 0440 */ sw     $a3, 0xC($sp)
 /* 0444 */ lbu    $a1, 0x98($a2)
@@ -380,7 +381,8 @@ glabel WCApertureSymbo_func_43C
 /* 0488 */ jr     $ra
 /* 048C */ nop
 
-glabel WCApertureSymbo_func_490
+# 0-255: strongest in the middle of the screen and of its time range ("dpos=%f dt=%f")
+glabel WCApertureSymbo_getGlow
 /* 0490 */ lui    $gp, 0x0
 /* 0494 */ ori    $gp, $gp, 0x0
 /* 0498 */ nop

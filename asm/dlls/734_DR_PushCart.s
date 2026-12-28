@@ -12,7 +12,7 @@ dll_export DR_PushCart_print  # 3
 dll_export DR_PushCart_free  # 4
 dll_export DR_PushCart_getModelFlags  # 5
 dll_export DR_PushCart_getStateSize  # 6
-dll_export DR_PushCart_func_C34  # 7
+dll_export DR_PushCart_push  # 7
 dll_header_end
 
 dll_got
@@ -53,19 +53,19 @@ dll_gp_relocs
     .word DR_PushCart_update
     .word DR_PushCart_print
     .word DR_PushCart_free
-    .word DR_PushCart_func_C34
+    .word DR_PushCart_push
     .word DR_PushCart_func_D30
-    .word DR_PushCart_func_DD8
-    .word DR_PushCart_func_133C
-    .word DR_PushCart_func_1434
-    .word DR_PushCart_func_1588
-    .word DR_PushCart_func_1624
-    .word DR_PushCart_func_16EC
-    .word DR_PushCart_func_1A10
-    .word DR_PushCart_func_1FD8
-    .word DR_PushCart_func_20BC
-    .word DR_PushCart_func_21A0
-    .word DR_PushCart_func_25A4
+    .word DR_PushCart_trackCommand
+    .word DR_PushCart_bounce
+    .word DR_PushCart_countRiders
+    .word DR_PushCart_createLoads
+    .word DR_PushCart_createLoad
+    .word DR_PushCart_checkSwitches
+    .word DR_PushCart_nextTrackPoint
+    .word DR_PushCart_chooseNextPoint
+    .word DR_PushCart_choosePreviousPoint
+    .word DR_PushCart_startTrackAt
+    .word DR_PushCart_placeOnTrack
 dll_data_relocs
 dll_got_end
 
@@ -138,7 +138,7 @@ glabel DR_PushCart_setup
 /* 00E8 */ lw     $a0, 0x28($sp)
 /* 00EC */ or     $a1, $v0, $zero
 /* 00F0 */ lw     $t9, GOT_text($gp)
-/* 00F4 */ addiu  $t9, $t9, %lo(DR_PushCart_func_1588)
+/* 00F4 */ addiu  $t9, $t9, %lo(DR_PushCart_createLoads)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x18($sp)
@@ -173,7 +173,7 @@ glabel DR_PushCart_control
 /* 0164 */ lw     $t9, GOT_text($gp)
 /* 0168 */ or     $a0, $s1, $zero
 /* 016C */ or     $a1, $s0, $zero
-/* 0170 */ addiu  $t9, $t9, %lo(DR_PushCart_func_25A4)
+/* 0170 */ addiu  $t9, $t9, %lo(DR_PushCart_placeOnTrack)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lbu    $t0, 0x15D($s0)
@@ -209,7 +209,7 @@ glabel DR_PushCart_control
 .L1F0:
 /* 01F0 */ lw     $t9, GOT_text($gp)
 /* 01F4 */ or     $a0, $s1, $zero
-/* 01F8 */ addiu  $t9, $t9, %lo(DR_PushCart_func_16EC)
+/* 01F8 */ addiu  $t9, $t9, %lo(DR_PushCart_checkSwitches)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ bnez   $v0, .L7CC
@@ -217,7 +217,7 @@ glabel DR_PushCart_control
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s1, $zero
 /* 0214 */ addiu  $a1, $s0, 0x14C
-/* 0218 */ addiu  $t9, $t9, %lo(DR_PushCart_func_1434)
+/* 0218 */ addiu  $t9, $t9, %lo(DR_PushCart_countRiders)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $t9, 0x15C($s0)
@@ -454,7 +454,7 @@ glabel DR_PushCart_control
 /* 0584 */ lw     $t9, GOT_text($gp)
 /* 0588 */ addiu  $a3, $sp, 0x50
 /* 058C */ lbu    $a2, 0x18($t8)
-/* 0590 */ addiu  $t9, $t9, %lo(DR_PushCart_func_DD8)
+/* 0590 */ addiu  $t9, $t9, %lo(DR_PushCart_trackCommand)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ beqz   $v0, .L5C0
@@ -462,7 +462,7 @@ glabel DR_PushCart_control
 /* 05A4 */ lw     $t9, GOT_text($gp)
 /* 05A8 */ or     $a0, $s0, $zero
 /* 05AC */ lw     $a1, 0x50($sp)
-/* 05B0 */ addiu  $t9, $t9, %lo(DR_PushCart_func_1A10)
+/* 05B0 */ addiu  $t9, $t9, %lo(DR_PushCart_nextTrackPoint)
 /* 05B4 */ jalr   $t9
 /* 05B8 */ nop
 /* 05BC */ lw     $gp, 0x30($sp)
@@ -918,8 +918,9 @@ glabel DR_PushCart_getStateSize
 /* 0C2C */ jr     $ra
 /* 0C30 */ nop
 
+# gives the cart speed force/weight in the direction of the pusher; returns its speed
 # export 7
-glabel DR_PushCart_func_C34
+glabel DR_PushCart_push
 /* 0C34 */ lui    $gp, 0x0
 /* 0C38 */ ori    $gp, $gp, 0x0
 /* 0C3C */ nop
@@ -1033,7 +1034,8 @@ glabel DR_PushCart_func_D30
 /* 0DD0 */ jr     $ra
 /* 0DD4 */ nop
 
-glabel DR_PushCart_func_DD8
+# command of the track point just passed: buffers, stops, speed changes, game bits
+glabel DR_PushCart_trackCommand
 /* 0DD8 */ lui    $gp, 0x0
 /* 0DDC */ ori    $gp, $gp, 0x0
 /* 0DE0 */ nop
@@ -1070,7 +1072,7 @@ glabel DR_PushCart_func_DD8
 /* 0E58 */ lw     $t9, GOT_text($gp)
 /* 0E5C */ or     $a0, $a2, $zero
 /* 0E60 */ or     $a1, $s0, $zero
-/* 0E64 */ addiu  $t9, $t9, %lo(DR_PushCart_func_133C)
+/* 0E64 */ addiu  $t9, $t9, %lo(DR_PushCart_bounce)
 /* 0E68 */ jalr   $t9
 /* 0E6C */ nop
 /* 0E70 */ b      .L12C0
@@ -1092,7 +1094,7 @@ glabel DR_PushCart_func_DD8
 /* 0EAC */ lw     $t9, GOT_text($gp)
 /* 0EB0 */ or     $a0, $a2, $zero
 /* 0EB4 */ or     $a1, $s0, $zero
-/* 0EB8 */ addiu  $t9, $t9, %lo(DR_PushCart_func_133C)
+/* 0EB8 */ addiu  $t9, $t9, %lo(DR_PushCart_bounce)
 /* 0EBC */ jalr   $t9
 /* 0EC0 */ nop
 /* 0EC4 */ lw     $gp, 0x18($sp)
@@ -1312,7 +1314,7 @@ glabel DR_PushCart_func_DD8
 /* 11D4 */ lw     $t9, GOT_text($gp)
 /* 11D8 */ or     $a0, $a2, $zero
 /* 11DC */ or     $a1, $s0, $zero
-/* 11E0 */ addiu  $t9, $t9, %lo(DR_PushCart_func_133C)
+/* 11E0 */ addiu  $t9, $t9, %lo(DR_PushCart_bounce)
 /* 11E4 */ jalr   $t9
 /* 11E8 */ nop
 /* 11EC */ b      .L12C0
@@ -1331,7 +1333,7 @@ glabel DR_PushCart_func_DD8
 /* 121C */ lw     $t9, GOT_text($gp)
 /* 1220 */ or     $a0, $a2, $zero
 /* 1224 */ or     $a1, $s0, $zero
-/* 1228 */ addiu  $t9, $t9, %lo(DR_PushCart_func_133C)
+/* 1228 */ addiu  $t9, $t9, %lo(DR_PushCart_bounce)
 /* 122C */ jalr   $t9
 /* 1230 */ nop
 /* 1234 */ b      .L12C0
@@ -1411,7 +1413,8 @@ glabel DR_PushCart_func_DD8
 /* 1334 */ jr     $ra
 /* 1338 */ nop
 
-glabel DR_PushCart_func_133C
+# reverses its speed with loss, shakes the camera if the player is on it, sound 0x856
+glabel DR_PushCart_bounce
 /* 133C */ lui    $gp, 0x0
 /* 1340 */ ori    $gp, $gp, 0x0
 /* 1344 */ nop
@@ -1477,7 +1480,8 @@ glabel DR_PushCart_func_133C
 /* 142C */ jr     $ra
 /* 1430 */ nop
 
-glabel DR_PushCart_func_1434
+# counts objects of group 0x1B standing on it, at most 6
+glabel DR_PushCart_countRiders
 /* 1434 */ lui    $gp, 0x0
 /* 1438 */ ori    $gp, $gp, 0x0
 /* 143C */ nop
@@ -1578,7 +1582,8 @@ glabel DR_PushCart_func_1434
 /* 1580 */ jr     $ra
 /* 1584 */ nop
 
-glabel DR_PushCart_func_1588
+# creates n loads at fixed places with the cart's angles
+glabel DR_PushCart_createLoads
 /* 1588 */ lui    $gp, 0x0
 /* 158C */ ori    $gp, $gp, 0x0
 /* 1590 */ nop
@@ -1599,7 +1604,7 @@ glabel DR_PushCart_func_1588
 /* 15C8 */ lw     $t9, GOT_text($gp)
 /* 15CC */ or     $a0, $s0, $zero
 /* 15D0 */ or     $a1, $s2, $zero
-/* 15D4 */ addiu  $t9, $t9, %lo(DR_PushCart_func_1624)
+/* 15D4 */ addiu  $t9, $t9, %lo(DR_PushCart_createLoad)
 /* 15D8 */ jalr   $t9
 /* 15DC */ nop
 /* 15E0 */ lh     $t6, 0x0($s0)
@@ -1621,7 +1626,8 @@ glabel DR_PushCart_func_1588
 /* 161C */ jr     $ra
 /* 1620 */ addiu  $sp, $sp, 0x30
 
-glabel DR_PushCart_func_1624
+# creates object 0x6D as child of the cart
+glabel DR_PushCart_createLoad
 /* 1624 */ lui    $gp, 0x0
 /* 1628 */ ori    $gp, $gp, 0x0
 /* 162C */ nop
@@ -1673,7 +1679,8 @@ glabel DR_PushCart_func_1624
 /* 16E4 */ jr     $ra
 /* 16E8 */ nop
 
-glabel DR_PushCart_func_16EC
+# reacts to bits 0x661, 0x649, 0x676, 0x690: starts, stops and turns round
+glabel DR_PushCart_checkSwitches
 /* 16EC */ lui    $gp, 0x0
 /* 16F0 */ ori    $gp, $gp, 0x0
 /* 16F4 */ nop
@@ -1862,7 +1869,7 @@ glabel DR_PushCart_func_16EC
 /* 199C */ lw     $t9, GOT_text($gp)
 /* 19A0 */ lui    $a2, 0x3
 /* 19A4 */ ori    $a2, $a2, 0x4BEF
-/* 19A8 */ addiu  $t9, $t9, %lo(DR_PushCart_func_21A0)
+/* 19A8 */ addiu  $t9, $t9, %lo(DR_PushCart_startTrackAt)
 /* 19AC */ or     $a0, $a3, $zero
 /* 19B0 */ lw     $a1, 0x28($sp)
 /* 19B4 */ jalr   $t9
@@ -1891,7 +1898,8 @@ glabel DR_PushCart_func_16EC
 /* 1A08 */ jr     $ra
 /* 1A0C */ nop
 
-glabel DR_PushCart_func_1A10
+# shifts the curve segment one point on, taking the given branch, and rebuilds its coefficients
+glabel DR_PushCart_nextTrackPoint
 /* 1A10 */ lui    $gp, 0x0
 /* 1A14 */ ori    $gp, $gp, 0x0
 /* 1A18 */ nop
@@ -1944,7 +1952,7 @@ glabel DR_PushCart_func_1A10
 /* 1AC8 */ lw     $t9, GOT_text($gp)
 /* 1ACC */ lw     $a0, 0xA0($s0)
 /* 1AD0 */ addiu  $a1, $zero, -0x1
-/* 1AD4 */ addiu  $t9, $t9, %lo(DR_PushCart_func_20BC)
+/* 1AD4 */ addiu  $t9, $t9, %lo(DR_PushCart_choosePreviousPoint)
 /* 1AD8 */ jalr   $t9
 /* 1ADC */ lw     $a2, 0x24($sp)
 /* 1AE0 */ lw     $gp, 0x18($sp)
@@ -1954,7 +1962,7 @@ glabel DR_PushCart_func_1A10
 /* 1AEC */ lw     $t9, GOT_text($gp)
 /* 1AF0 */ lw     $a0, 0xA0($s0)
 /* 1AF4 */ addiu  $a1, $zero, -0x1
-/* 1AF8 */ addiu  $t9, $t9, %lo(DR_PushCart_func_1FD8)
+/* 1AF8 */ addiu  $t9, $t9, %lo(DR_PushCart_chooseNextPoint)
 /* 1AFC */ jalr   $t9
 /* 1B00 */ lw     $a2, 0x24($sp)
 /* 1B04 */ lw     $gp, 0x18($sp)
@@ -2286,7 +2294,8 @@ glabel DR_PushCart_func_1A10
 /* 1FD0 */ jr     $ra
 /* 1FD4 */ nop
 
-glabel DR_PushCart_func_1FD8
+# n-th (or random) neighbour of a track point reached forwards, except one
+glabel DR_PushCart_chooseNextPoint
 /* 1FD8 */ lui    $gp, 0x0
 /* 1FDC */ ori    $gp, $gp, 0x0
 /* 1FE0 */ nop
@@ -2351,7 +2360,8 @@ glabel DR_PushCart_func_1FD8
 /* 20B4 */ jr     $ra
 /* 20B8 */ addiu  $sp, $sp, 0x50
 
-glabel DR_PushCart_func_20BC
+# n-th (or random) neighbour of a track point reached backwards, except one
+glabel DR_PushCart_choosePreviousPoint
 /* 20BC */ lui    $gp, 0x0
 /* 20C0 */ ori    $gp, $gp, 0x0
 /* 20C4 */ nop
@@ -2416,7 +2426,8 @@ glabel DR_PushCart_func_20BC
 /* 2198 */ jr     $ra
 /* 219C */ addiu  $sp, $sp, 0x50
 
-glabel DR_PushCart_func_21A0
+# sets the curve movement up at the track point with the given id
+glabel DR_PushCart_startTrackAt
 /* 21A0 */ lui    $gp, 0x0
 /* 21A4 */ ori    $gp, $gp, 0x0
 /* 21A8 */ nop
@@ -2690,7 +2701,8 @@ glabel DR_PushCart_func_21A0
 /* 259C */ jr     $ra
 /* 25A0 */ nop
 
-glabel DR_PushCart_func_25A4
+# first frame: start point by bit 0x788, or nearest track, 3 above it
+glabel DR_PushCart_placeOnTrack
 /* 25A4 */ lui    $gp, 0x0
 /* 25A8 */ ori    $gp, $gp, 0x0
 /* 25AC */ nop
@@ -2711,7 +2723,7 @@ glabel DR_PushCart_func_25A4
 /* 25E8 */ lw     $t9, GOT_text($gp)
 /* 25EC */ lui    $a2, 0x3
 /* 25F0 */ ori    $a2, $a2, 0x4BD4
-/* 25F4 */ addiu  $t9, $t9, %lo(DR_PushCart_func_21A0)
+/* 25F4 */ addiu  $t9, $t9, %lo(DR_PushCart_startTrackAt)
 /* 25F8 */ or     $a0, $s0, $zero
 /* 25FC */ jalr   $t9
 /* 2600 */ or     $a1, $s1, $zero
@@ -2730,7 +2742,7 @@ glabel DR_PushCart_func_25A4
 /* 2630 */ lw     $t9, GOT_text($gp)
 /* 2634 */ lui    $a2, 0x3
 /* 2638 */ ori    $a2, $a2, 0x3988
-/* 263C */ addiu  $t9, $t9, %lo(DR_PushCart_func_21A0)
+/* 263C */ addiu  $t9, $t9, %lo(DR_PushCart_startTrackAt)
 /* 2640 */ jalr   $t9
 /* 2644 */ or     $a1, $s1, $zero
 /* 2648 */ b      .L2684

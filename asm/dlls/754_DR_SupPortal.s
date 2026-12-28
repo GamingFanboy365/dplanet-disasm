@@ -24,7 +24,7 @@ got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word DR_SupPortal_setup
     .word DR_SupPortal_control
-    .word DR_SupPortal_func_3AC
+    .word DR_SupPortal_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -92,7 +92,7 @@ glabel DR_SupPortal_setup
 /* 00D0 */ sb     $t0, 0x4($v1)
 /* 00D4 */ lw     $t3, GOT_text($gp)
 /* 00D8 */ lhu    $t1, 0xB0($a2)
-/* 00DC */ addiu  $t3, $t3, %lo(DR_SupPortal_func_3AC)
+/* 00DC */ addiu  $t3, $t3, %lo(DR_SupPortal_seqCallback)
 /* 00E0 */ ori    $t2, $t1, 0x6000
 /* 00E4 */ sh     $t2, 0xB0($a2)
 /* 00E8 */ sw     $t3, 0xBC($a2)
@@ -298,7 +298,8 @@ glabel DR_SupPortal_getStateSize
 /* 03A4 */ jr     $ra
 /* 03A8 */ nop
 
-glabel DR_SupPortal_func_3AC
+# command 1 sets its bit; bit 0x783 warps the player to 0x58
+glabel DR_SupPortal_seqCallback
 /* 03AC */ lui    $gp, 0x0
 /* 03B0 */ ori    $gp, $gp, 0x0
 /* 03B4 */ nop

@@ -28,20 +28,21 @@ got_import mtxfTransformPoint, 0x34
 got_import shadowSetPosition, 0x38
 got_import objSetAnim, 0x3C
 dll_gp_relocs
-    .word WCQueenEarthWal_func_0
+    .word WCQueenEarthWal_fillStateTables
     .word WCQueenEarthWal_ctor
     .word WCQueenEarthWal_setup
     .word WCQueenEarthWal_control
     .word WCQueenEarthWal_print
-    .word WCQueenEarthWal_func_358
-    .word WCQueenEarthWal_func_44C
-    .word WCQueenEarthWal_func_4D0
+    .word WCQueenEarthWal_placeShadow
+    .word WCQueenEarthWal_stateIdle
+    .word WCQueenEarthWal_thinkWait
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WCQueenEarthWal_func_0
+# called by ctor: 2 body states and 3 behaviour states
+glabel WCQueenEarthWal_fillStateTables
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -54,11 +55,11 @@ glabel WCQueenEarthWal_func_0
 /* 0024 */ lw     $t8, GOT_text($gp)
 /* 0028 */ lw     $t9, GOT_text($gp)
 /* 002C */ lw     $t0, GOT_text($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(WCQueenEarthWal_func_434)
-/* 0034 */ addiu  $t7, $t7, %lo(WCQueenEarthWal_func_44C)
-/* 0038 */ addiu  $t8, $t8, %lo(WCQueenEarthWal_func_4B8)
-/* 003C */ addiu  $t9, $t9, %lo(WCQueenEarthWal_func_4D0)
-/* 0040 */ addiu  $t0, $t0, %lo(WCQueenEarthWal_func_564)
+/* 0030 */ addiu  $t6, $t6, %lo(WCQueenEarthWal_stateEmpty)
+/* 0034 */ addiu  $t7, $t7, %lo(WCQueenEarthWal_stateIdle)
+/* 0038 */ addiu  $t8, $t8, %lo(WCQueenEarthWal_thinkStart)
+/* 003C */ addiu  $t9, $t9, %lo(WCQueenEarthWal_thinkWait)
+/* 0040 */ addiu  $t0, $t0, %lo(WCQueenEarthWal_thinkWatch)
 /* 0044 */ sw     $t6, 0x0($v0)
 /* 0048 */ sw     $t7, 0x4($v0)
 /* 004C */ sw     $t8, 0x0($v1)
@@ -76,7 +77,7 @@ glabel WCQueenEarthWal_ctor
 /* 0074 */ sw     $gp, 0x18($sp)
 /* 0078 */ sw     $a0, 0x20($sp)
 /* 007C */ lw     $t9, GOT_text($gp)
-/* 0080 */ addiu  $t9, $t9, %lo(WCQueenEarthWal_func_0)
+/* 0080 */ addiu  $t9, $t9, %lo(WCQueenEarthWal_fillStateTables)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $gp, 0x18($sp)
@@ -207,7 +208,7 @@ glabel WCQueenEarthWal_control
 /* 0260 */ lw     $gp, 0x28($sp)
 /* 0264 */ or     $a0, $s1, $zero
 /* 0268 */ lw     $t9, GOT_text($gp)
-/* 026C */ addiu  $t9, $t9, %lo(WCQueenEarthWal_func_358)
+/* 026C */ addiu  $t9, $t9, %lo(WCQueenEarthWal_placeShadow)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x28($sp)
@@ -283,7 +284,8 @@ glabel WCQueenEarthWal_getStateSize
 /* 0350 */ jr     $ra
 /* 0354 */ nop
 
-glabel WCQueenEarthWal_func_358
+# shadow at a point 8 in front of it
+glabel WCQueenEarthWal_placeShadow
 /* 0358 */ lui    $gp, 0x0
 /* 035C */ ori    $gp, $gp, 0x0
 /* 0360 */ nop
@@ -340,7 +342,8 @@ glabel WCQueenEarthWal_func_358
 /* 042C */ jr     $ra
 /* 0430 */ nop
 
-glabel WCQueenEarthWal_func_434
+# body state 0: returns 0
+glabel WCQueenEarthWal_stateEmpty
 /* 0434 */ sw     $a0, 0x0($sp)
 /* 0438 */ sw     $a1, 0x4($sp)
 /* 043C */ sw     $a2, 0x8($sp)
@@ -348,7 +351,8 @@ glabel WCQueenEarthWal_func_434
 /* 0444 */ jr     $ra
 /* 0448 */ nop
 
-glabel WCQueenEarthWal_func_44C
+# body state 1: animation 0x1C
+glabel WCQueenEarthWal_stateIdle
 /* 044C */ lui    $gp, 0x0
 /* 0450 */ ori    $gp, $gp, 0x0
 /* 0454 */ nop
@@ -378,7 +382,8 @@ glabel WCQueenEarthWal_func_44C
 /* 04B0 */ jr     $ra
 /* 04B4 */ nop
 
-glabel WCQueenEarthWal_func_4B8
+# behaviour 0: goes to behaviour 1
+glabel WCQueenEarthWal_thinkStart
 /* 04B8 */ sw     $a0, 0x0($sp)
 /* 04BC */ sw     $a1, 0x4($sp)
 /* 04C0 */ sw     $a2, 0x8($sp)
@@ -386,7 +391,8 @@ glabel WCQueenEarthWal_func_4B8
 /* 04C8 */ jr     $ra
 /* 04CC */ nop
 
-glabel WCQueenEarthWal_func_4D0
+# behaviour 1: no head turning until field 0x828 is under 100
+glabel WCQueenEarthWal_thinkWait
 /* 04D0 */ lui    $gp, 0x0
 /* 04D4 */ ori    $gp, $gp, 0x0
 /* 04D8 */ nop
@@ -427,7 +433,8 @@ glabel WCQueenEarthWal_func_4D0
 /* 055C */ jr     $ra
 /* 0560 */ addiu  $sp, $sp, 0x28
 
-glabel WCQueenEarthWal_func_564
+# behaviour 2: allows the head to turn
+glabel WCQueenEarthWal_thinkWatch
 /* 0564 */ sw     $a2, 0x8($sp)
 /* 0568 */ lb     $t6, 0x273($a1)
 /* 056C */ lw     $v0, 0xB8($a0)

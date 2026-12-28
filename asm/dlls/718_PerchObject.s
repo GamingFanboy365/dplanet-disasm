@@ -12,10 +12,10 @@ dll_export PerchObject_print  # 3
 dll_export PerchObject_free  # 4
 dll_export PerchObject_getModelFlags  # 5
 dll_export PerchObject_getStateSize  # 6
-dll_export PerchObject_func_320  # 7
-dll_export PerchObject_func_388  # 8
-dll_export PerchObject_func_3A0  # 9
-dll_export PerchObject_func_460  # 10
+dll_export PerchObject_kyteCommand  # 7
+dll_export PerchObject_emptyExport8  # 8
+dll_export PerchObject_kyteQuery  # 9
+dll_export PerchObject_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -35,9 +35,9 @@ dll_gp_relocs
     .word PerchObject_control
     .word PerchObject_print
     .word PerchObject_free
-    .word PerchObject_func_320
-    .word PerchObject_func_3A0
-    .word PerchObject_func_470
+    .word PerchObject_kyteCommand
+    .word PerchObject_kyteQuery
+    .word PerchObject_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -73,7 +73,7 @@ glabel PerchObject_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ lw     $a0, 0x20($sp)
 /* 005C */ lw     $t6, GOT_text($gp)
-/* 0060 */ addiu  $t6, $t6, %lo(PerchObject_func_470)
+/* 0060 */ addiu  $t6, $t6, %lo(PerchObject_seqCallback)
 /* 0064 */ sw     $t6, 0xBC($a0)
 /* 0068 */ lw     $ra, 0x1C($sp)
 /* 006C */ jr     $ra
@@ -277,8 +277,9 @@ glabel PerchObject_getStateSize
 /* 0318 */ jr     $ra
 /* 031C */ nop
 
+# 5: Kyte has landed: sets the bit of its spot
 # export 7
-glabel PerchObject_func_320
+glabel PerchObject_kyteCommand
 /* 0320 */ lui    $gp, 0x0
 /* 0324 */ ori    $gp, $gp, 0x0
 /* 0328 */ nop
@@ -307,8 +308,9 @@ glabel PerchObject_func_320
 /* 0380 */ jr     $ra
 /* 0384 */ nop
 
+# returns 0
 # export 8
-glabel PerchObject_func_388
+glabel PerchObject_emptyExport8
 /* 0388 */ sw     $a0, 0x0($sp)
 /* 038C */ sw     $a1, 0x4($sp)
 /* 0390 */ sw     $a2, 0x8($sp)
@@ -316,8 +318,9 @@ glabel PerchObject_func_388
 /* 0398 */ jr     $ra
 /* 039C */ nop
 
+# 0 already used, 1 height above Kyte, 2 rest time 250, 3 no
 # export 9
-glabel PerchObject_func_3A0
+glabel PerchObject_kyteQuery
 /* 03A0 */ lui    $gp, 0x0
 /* 03A4 */ ori    $gp, $gp, 0x0
 /* 03A8 */ nop
@@ -372,14 +375,16 @@ glabel PerchObject_func_3A0
 /* 0458 */ jr     $ra
 /* 045C */ nop
 
+# 4: target for perching
 # export 10
-glabel PerchObject_func_460
+glabel PerchObject_getKyteTargetType
 /* 0460 */ sw     $a0, 0x0($sp)
 /* 0464 */ addiu  $v0, $zero, 0x4
 /* 0468 */ jr     $ra
 /* 046C */ nop
 
-glabel PerchObject_func_470
+# player near: offers Kyte's command 1, choosing it sets bit 0x46E
+glabel PerchObject_seqCallback
 /* 0470 */ lui    $gp, 0x0
 /* 0474 */ ori    $gp, $gp, 0x0
 /* 0478 */ nop

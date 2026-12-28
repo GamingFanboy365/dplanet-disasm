@@ -30,7 +30,7 @@ dll_gp_relocs
     .word DR_BarrelPositi_update
     .word DR_BarrelPositi_print
     .word DR_BarrelPositi_free
-    .word DR_BarrelPositi_func_42C
+    .word DR_BarrelPositi_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel DR_BarrelPositi_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(DR_BarrelPositi_func_42C)
+/* 004C */ addiu  $t8, $t8, %lo(DR_BarrelPositi_seqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lw     $t9, GOT_bitTableGet($gp)
@@ -342,7 +342,8 @@ glabel DR_BarrelPositi_getStateSize
 /* 0424 */ jr     $ra
 /* 0428 */ nop
 
-glabel DR_BarrelPositi_func_42C
+# command 1 sets its bit, 2 jumps to another place in the sequence
+glabel DR_BarrelPositi_seqCallback
 /* 042C */ lui    $gp, 0x0
 /* 0430 */ ori    $gp, $gp, 0x0
 /* 0434 */ nop

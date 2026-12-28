@@ -28,7 +28,7 @@ dll_gp_relocs
     .word WCTempleDial_setup
     .word WCTempleDial_control
     .word WCTempleDial_print
-    .word WCTempleDial_func_51C
+    .word WCTempleDial_showProgress
 dll_data_relocs
 dll_got_end
 
@@ -148,7 +148,7 @@ glabel WCTempleDial_setup
 /* 0180 */ lw     $t9, GOT_text($gp)
 /* 0184 */ lwc1   $f10, 0x0($s2)
 /* 0188 */ lbu    $a1, 0x8($s2)
-/* 018C */ addiu  $t9, $t9, %lo(WCTempleDial_func_51C)
+/* 018C */ addiu  $t9, $t9, %lo(WCTempleDial_showProgress)
 /* 0190 */ jalr   $t9
 /* 0194 */ swc1   $f10, 0x4($s2)
 /* 0198 */ lw     $gp, 0x28($sp)
@@ -186,7 +186,7 @@ glabel WCTempleDial_control
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s3, $zero
 /* 0214 */ lbu    $a1, 0x8($s1)
-/* 0218 */ addiu  $t9, $t9, %lo(WCTempleDial_func_51C)
+/* 0218 */ addiu  $t9, $t9, %lo(WCTempleDial_showProgress)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ b      .L440
@@ -318,7 +318,7 @@ glabel WCTempleDial_control
 .L3F4:
 /* 03F4 */ lw     $t9, GOT_text($gp)
 /* 03F8 */ or     $a0, $s3, $zero
-/* 03FC */ addiu  $t9, $t9, %lo(WCTempleDial_func_51C)
+/* 03FC */ addiu  $t9, $t9, %lo(WCTempleDial_showProgress)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lbu    $t2, 0x8($s1)
@@ -410,7 +410,8 @@ glabel WCTempleDial_getStateSize
 /* 0514 */ jr     $ra
 /* 0518 */ nop
 
-glabel WCTempleDial_func_51C
+# lights the three lamps in the map block by the mask of right moves
+glabel WCTempleDial_showProgress
 /* 051C */ lui    $gp, 0x0
 /* 0520 */ ori    $gp, $gp, 0x0
 /* 0524 */ nop

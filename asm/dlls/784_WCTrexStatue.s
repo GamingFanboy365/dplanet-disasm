@@ -25,7 +25,7 @@ dll_gp_relocs
     .word WCTrexStatue_setup
     .word WCTrexStatue_update
     .word WCTrexStatue_print
-    .word WCTrexStatue_func_2A0
+    .word WCTrexStatue_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -53,7 +53,7 @@ glabel WCTrexStatue_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ lw     $t9, 0x50($s0)
-/* 0040 */ addiu  $t6, $t6, %lo(WCTrexStatue_func_2A0)
+/* 0040 */ addiu  $t6, $t6, %lo(WCTrexStatue_seqCallback)
 /* 0044 */ sw     $t6, 0xBC($s0)
 /* 0048 */ lb     $t7, 0x19($a1)
 /* 004C */ sb     $t7, 0xAD($s0)
@@ -233,7 +233,8 @@ glabel WCTrexStatue_getStateSize
 /* 0298 */ jr     $ra
 /* 029C */ nop
 
-glabel WCTrexStatue_func_2A0
+# command 1 switches to its second texture frame for good
+glabel WCTrexStatue_seqCallback
 /* 02A0 */ lui    $gp, 0x0
 /* 02A4 */ ori    $gp, $gp, 0x0
 /* 02A8 */ nop

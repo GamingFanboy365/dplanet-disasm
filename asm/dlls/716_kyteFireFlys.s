@@ -12,10 +12,10 @@ dll_export kyteFireFlys_print  # 3
 dll_export kyteFireFlys_free  # 4
 dll_export kyteFireFlys_getModelFlags  # 5
 dll_export kyteFireFlys_getStateSize  # 6
-dll_export kyteFireFlys_func_354  # 7
-dll_export kyteFireFlys_func_49C  # 8
-dll_export kyteFireFlys_func_4B4  # 9
-dll_export kyteFireFlys_func_4CC  # 10
+dll_export kyteFireFlys_kyteCommand  # 7
+dll_export kyteFireFlys_emptyExport8  # 8
+dll_export kyteFireFlys_kyteQuery  # 9
+dll_export kyteFireFlys_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -35,8 +35,8 @@ dll_gp_relocs
     .word kyteFireFlys_setup
     .word kyteFireFlys_control
     .word kyteFireFlys_free
-    .word kyteFireFlys_func_354
-    .word kyteFireFlys_func_4DC
+    .word kyteFireFlys_kyteCommand
+    .word kyteFireFlys_createFirefly
 dll_data_relocs
 dll_got_end
 
@@ -77,7 +77,7 @@ glabel kyteFireFlys_setup
 /* 0064 */ lw     $t9, GOT_text($gp)
 /* 0068 */ lbu    $a1, 0x18($s2)
 /* 006C */ or     $a0, $s3, $zero
-/* 0070 */ addiu  $t9, $t9, %lo(kyteFireFlys_func_4DC)
+/* 0070 */ addiu  $t9, $t9, %lo(kyteFireFlys_createFirefly)
 /* 0074 */ jalr   $t9
 /* 0078 */ sra    $a2, $a1, 2
 /* 007C */ lw     $gp, 0x28($sp)
@@ -287,8 +287,9 @@ glabel kyteFireFlys_getStateSize
 /* 034C */ jr     $ra
 /* 0350 */ nop
 
+# 2: Kyte takes one firefly and gets its value; 3: deletes the taken one
 # export 7
-glabel kyteFireFlys_func_354
+glabel kyteFireFlys_kyteCommand
 /* 0354 */ lui    $gp, 0x0
 /* 0358 */ ori    $gp, $gp, 0x0
 /* 035C */ nop
@@ -376,8 +377,9 @@ glabel kyteFireFlys_func_354
 /* 0494 */ jr     $ra
 /* 0498 */ nop
 
+# returns 0
 # export 8
-glabel kyteFireFlys_func_49C
+glabel kyteFireFlys_emptyExport8
 /* 049C */ sw     $a0, 0x0($sp)
 /* 04A0 */ sw     $a1, 0x4($sp)
 /* 04A4 */ sw     $a2, 0x8($sp)
@@ -385,8 +387,9 @@ glabel kyteFireFlys_func_49C
 /* 04AC */ jr     $ra
 /* 04B0 */ nop
 
+# always 0; perches answer questions of Kyte here
 # export 9
-glabel kyteFireFlys_func_4B4
+glabel kyteFireFlys_kyteQuery
 /* 04B4 */ sw     $a0, 0x0($sp)
 /* 04B8 */ sw     $a1, 0x4($sp)
 /* 04BC */ sw     $a2, 0x8($sp)
@@ -394,14 +397,16 @@ glabel kyteFireFlys_func_4B4
 /* 04C4 */ jr     $ra
 /* 04C8 */ nop
 
+# 8: mask by which Kyte finds targets
 # export 10
-glabel kyteFireFlys_func_4CC
+glabel kyteFireFlys_getKyteTargetType
 /* 04CC */ sw     $a0, 0x0($sp)
 /* 04D0 */ addiu  $v0, $zero, 0x8
 /* 04D4 */ jr     $ra
 /* 04D8 */ nop
 
-glabel kyteFireFlys_func_4DC
+# creates object 0x259 at a random place in the range
+glabel kyteFireFlys_createFirefly
 /* 04DC */ lui    $gp, 0x0
 /* 04E0 */ ori    $gp, $gp, 0x0
 /* 04E4 */ nop

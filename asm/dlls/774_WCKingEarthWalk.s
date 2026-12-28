@@ -65,7 +65,7 @@ glabel WCKingEarthWalk_setup
 /* 0050 */ lw     $t6, %lo(data_0)($t6)
 /* 0054 */ lw     $t7, %lo(data_4)($t7)
 /* 0058 */ lw     $s0, 0xB8($a2)
-/* 005C */ addiu  $t8, $t8, %lo(WCKingEarthWalk_func_3F4)
+/* 005C */ addiu  $t8, $t8, %lo(WCKingEarthWalk_seqCallback)
 /* 0060 */ sw     $t6, 0x30($sp)
 /* 0064 */ sw     $t7, 0x2C($sp)
 /* 0068 */ sw     $t8, 0xBC($a2)
@@ -320,7 +320,8 @@ glabel WCKingEarthWalk_func_318
 /* 03EC */ jr     $ra
 /* 03F0 */ nop
 
-glabel WCKingEarthWalk_func_3F4
+# sequence callback: only clears flag 1
+glabel WCKingEarthWalk_seqCallback
 /* 03F4 */ sw     $a1, 0x4($sp)
 /* 03F8 */ sw     $a2, 0x8($sp)
 /* 03FC */ sw     $a3, 0xC($sp)

@@ -12,20 +12,20 @@ dll_export SPShop_print  # 3
 dll_export SPShop_free  # 4
 dll_export SPShop_getModelFlags  # 5
 dll_export SPShop_getStateSize  # 6
-dll_export SPShop_func_398  # 7
-dll_export SPShop_func_3A8  # 8
-dll_export SPShop_func_40C  # 9
-dll_export SPShop_func_4D8  # 10
-dll_export SPShop_func_5A4  # 11
-dll_export SPShop_func_5E8  # 12
-dll_export SPShop_func_62C  # 13
-dll_export SPShop_func_670  # 14
-dll_export SPShop_func_6B4  # 15
-dll_export SPShop_func_6C4  # 16
-dll_export SPShop_func_6D4  # 17
-dll_export SPShop_func_884  # 18
-dll_export SPShop_func_89C  # 19
-dll_export SPShop_func_8C0  # 20
+dll_export SPShop_getState  # 7
+dll_export SPShop_startSequence  # 8
+dll_export SPShop_isInStock  # 9
+dll_export SPShop_isSold  # 10
+dll_export SPShop_getLowestPrice  # 11
+dll_export SPShop_getUnusedPrice  # 12
+dll_export SPShop_getAskingPrice  # 13
+dll_export SPShop_getItemTextId  # 14
+dll_export SPShop_setCurrentItem  # 15
+dll_export SPShop_getCurrentItem  # 16
+dll_export SPShop_sellCurrentItem  # 17
+dll_export SPShop_startScarabGame  # 18
+dll_export SPShop_addScarabs  # 19
+dll_export SPShop_getScarabCounts  # 20
 dll_header_end
 
 dll_got
@@ -48,15 +48,15 @@ dll_gp_relocs
     .word SPShop_control
     .word SPShop_print
     .word SPShop_free
-    .word SPShop_func_3A8
-    .word SPShop_func_40C
-    .word SPShop_func_4D8
-    .word SPShop_func_5A4
-    .word SPShop_func_5E8
-    .word SPShop_func_62C
-    .word SPShop_func_670
-    .word SPShop_func_6D4
-    .word SPShop_func_8E4
+    .word SPShop_startSequence
+    .word SPShop_isInStock
+    .word SPShop_isSold
+    .word SPShop_getLowestPrice
+    .word SPShop_getUnusedPrice
+    .word SPShop_getAskingPrice
+    .word SPShop_getItemTextId
+    .word SPShop_sellCurrentItem
+    .word SPShop_drawPrices
 dll_data_relocs
 dll_got_end
 
@@ -94,7 +94,7 @@ glabel SPShop_setup
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
 /* 0064 */ lw     $t9, GOT_text($gp)
-/* 0068 */ addiu  $t9, $t9, %lo(SPShop_func_8E4)
+/* 0068 */ addiu  $t9, $t9, %lo(SPShop_drawPrices)
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x18($sp)
@@ -323,15 +323,17 @@ glabel SPShop_getStateSize
 /* 0390 */ jr     $ra
 /* 0394 */ nop
 
+# first byte, set by startSequence
 # export 7
-glabel SPShop_func_398
+glabel SPShop_getState
 /* 0398 */ lw     $v1, 0xB8($a0)
 /* 039C */ lbu    $v0, 0x0($v1)
 /* 03A0 */ jr     $ra
 /* 03A4 */ nop
 
+# stores the state; if not 0 plays the given sequence
 # export 8
-glabel SPShop_func_3A8
+glabel SPShop_startSequence
 /* 03A8 */ lui    $gp, 0x0
 /* 03AC */ ori    $gp, $gp, 0x0
 /* 03B0 */ nop
@@ -359,8 +361,9 @@ glabel SPShop_func_3A8
 /* 0404 */ jr     $ra
 /* 0408 */ nop
 
+# item's stock bit (one per hero), or true if it has none
 # export 9
-glabel SPShop_func_40C
+glabel SPShop_isInStock
 /* 040C */ lui    $gp, 0x0
 /* 0410 */ ori    $gp, $gp, 0x0
 /* 0414 */ nop
@@ -416,8 +419,9 @@ glabel SPShop_func_40C
 /* 04D0 */ jr     $ra
 /* 04D4 */ nop
 
+# item's sold bit (one per hero), false if it has none
 # export 10
-glabel SPShop_func_4D8
+glabel SPShop_isSold
 /* 04D8 */ lui    $gp, 0x0
 /* 04DC */ ori    $gp, $gp, 0x0
 /* 04E0 */ nop
@@ -473,8 +477,9 @@ glabel SPShop_func_4D8
 /* 059C */ jr     $ra
 /* 05A0 */ nop
 
+# byte 0: least offer the shopkeeper accepts
 # export 11
-glabel SPShop_func_5A4
+glabel SPShop_getLowestPrice
 /* 05A4 */ lui    $gp, 0x0
 /* 05A8 */ ori    $gp, $gp, 0x0
 /* 05AC */ nop
@@ -495,8 +500,9 @@ glabel SPShop_func_5A4
 /* 05E0 */ jr     $ra
 /* 05E4 */ nop
 
+# byte 4, a price below the lowest one or 0; no caller found
 # export 12
-glabel SPShop_func_5E8
+glabel SPShop_getUnusedPrice
 /* 05E8 */ lui    $gp, 0x0
 /* 05EC */ ori    $gp, $gp, 0x0
 /* 05F0 */ nop
@@ -517,8 +523,9 @@ glabel SPShop_func_5E8
 /* 0624 */ jr     $ra
 /* 0628 */ nop
 
+# byte 5: asking price, drawn from three at setup
 # export 13
-glabel SPShop_func_62C
+glabel SPShop_getAskingPrice
 /* 062C */ lui    $gp, 0x0
 /* 0630 */ ori    $gp, $gp, 0x0
 /* 0634 */ nop
@@ -539,8 +546,9 @@ glabel SPShop_func_62C
 /* 0668 */ jr     $ra
 /* 066C */ nop
 
+# field 0xE; the item shows this text
 # export 14
-glabel SPShop_func_670
+glabel SPShop_getItemTextId
 /* 0670 */ lui    $gp, 0x0
 /* 0674 */ ori    $gp, $gp, 0x0
 /* 0678 */ nop
@@ -561,22 +569,25 @@ glabel SPShop_func_670
 /* 06AC */ jr     $ra
 /* 06B0 */ nop
 
+# item the player is looking at, -1 for none
 # export 15
-glabel SPShop_func_6B4
+glabel SPShop_setCurrentItem
 /* 06B4 */ lw     $v0, 0xB8($a0)
 /* 06B8 */ sb     $a1, 0x1($v0)
 /* 06BC */ jr     $ra
 /* 06C0 */ nop
 
+# item the player is looking at
 # export 16
-glabel SPShop_func_6C4
+glabel SPShop_getCurrentItem
 /* 06C4 */ lw     $v1, 0xB8($a0)
 /* 06C8 */ lbu    $v0, 0x1($v1)
 /* 06CC */ jr     $ra
 /* 06D0 */ nop
 
+# takes the money, gives health or magic or sets the item's sold bit
 # export 17
-glabel SPShop_func_6D4
+glabel SPShop_sellCurrentItem
 /* 06D4 */ lui    $gp, 0x0
 /* 06D8 */ ori    $gp, $gp, 0x0
 /* 06DC */ nop
@@ -695,8 +706,9 @@ glabel SPShop_func_6D4
 /* 087C */ jr     $ra
 /* 0880 */ nop
 
+# clears both counters and stores the number to reach
 # export 18
-glabel SPShop_func_884
+glabel SPShop_startScarabGame
 /* 0884 */ lw     $v0, 0xB8($a0)
 /* 0888 */ sb     $zero, 0x2($v0)
 /* 088C */ sb     $zero, 0x3($v0)
@@ -704,8 +716,9 @@ glabel SPShop_func_884
 /* 0894 */ jr     $ra
 /* 0898 */ nop
 
+# adds to the two counters of the scarab game
 # export 19
-glabel SPShop_func_89C
+glabel SPShop_addScarabs
 /* 089C */ lw     $v0, 0xB8($a0)
 /* 08A0 */ lb     $t6, 0x2($v0)
 /* 08A4 */ lb     $t8, 0x3($v0)
@@ -716,8 +729,9 @@ glabel SPShop_func_89C
 /* 08B8 */ jr     $ra
 /* 08BC */ nop
 
+# returns both counters and the number to reach
 # export 20
-glabel SPShop_func_8C0
+glabel SPShop_getScarabCounts
 /* 08C0 */ lw     $v0, 0xB8($a0)
 /* 08C4 */ lb     $t6, 0x2($v0)
 /* 08C8 */ sw     $t6, 0x0($a2)
@@ -728,7 +742,8 @@ glabel SPShop_func_8C0
 /* 08DC */ jr     $ra
 /* 08E0 */ nop
 
-glabel SPShop_func_8E4
+# for all 60 items picks one of three asking prices at random
+glabel SPShop_drawPrices
 /* 08E4 */ lui    $gp, 0x0
 /* 08E8 */ ori    $gp, $gp, 0x0
 /* 08EC */ nop

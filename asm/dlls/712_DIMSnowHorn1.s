@@ -12,20 +12,20 @@ dll_export DIMSnowHorn1_print  # 3
 dll_export DIMSnowHorn1_free  # 4
 dll_export DIMSnowHorn1_getModelFlags  # 5
 dll_export DIMSnowHorn1_getStateSize  # 6
-dll_export DIMSnowHorn1_func_1150  # 7
-dll_export DIMSnowHorn1_func_124C  # 8
-dll_export DIMSnowHorn1_func_1274  # 9
-dll_export DIMSnowHorn1_func_1298  # 10
-dll_export DIMSnowHorn1_func_1310  # 11
-dll_export DIMSnowHorn1_func_1338  # 12
-dll_export DIMSnowHorn1_func_13FC  # 13
-dll_export DIMSnowHorn1_func_140C  # 14
-dll_export DIMSnowHorn1_func_141C  # 15
-dll_export DIMSnowHorn1_func_1444  # 16
-dll_export DIMSnowHorn1_func_148C  # 17
-dll_export DIMSnowHorn1_func_149C  # 18
-dll_export DIMSnowHorn1_func_14A8  # 19
-dll_export DIMSnowHorn1_func_3448  # 20
+dll_export DIMSnowHorn1_tryMount  # 7
+dll_export DIMSnowHorn1_getMountSide  # 8
+dll_export DIMSnowHorn1_getSeatPos  # 9
+dll_export DIMSnowHorn1_checkDismount  # 10
+dll_export DIMSnowHorn1_getDismountSide  # 11
+dll_export DIMSnowHorn1_getCameraFocus  # 12
+dll_export DIMSnowHorn1_getRideState  # 13
+dll_export DIMSnowHorn1_setRideState  # 14
+dll_export DIMSnowHorn1_getSteerLean  # 15
+dll_export DIMSnowHorn1_getRiderAnimSpeed  # 16
+dll_export DIMSnowHorn1_getRacePlace  # 17
+dll_export DIMSnowHorn1_emptyExport18  # 18
+dll_export DIMSnowHorn1_applyRiderMatrix  # 19
+dll_export DIMSnowHorn1_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -79,46 +79,47 @@ got_import gDLL_animseq, 0xC8
 got_import gDLL_hud, 0xCC
 got_import objCalcAnimSpeed, 0xD0
 dll_gp_relocs
-    .word DIMSnowHorn1_func_0
+    .word DIMSnowHorn1_fillStateTable
     .word DIMSnowHorn1_ctor
     .word DIMSnowHorn1_dtor
     .word DIMSnowHorn1_setup
     .word DIMSnowHorn1_control
     .word DIMSnowHorn1_func_7C0
-    .word DIMSnowHorn1_func_87C
+    .word DIMSnowHorn1_runStates
     .word DIMSnowHorn1_print
     .word DIMSnowHorn1_free
-    .word DIMSnowHorn1_func_E88
-    .word DIMSnowHorn1_func_FA0
-    .word DIMSnowHorn1_func_1150
-    .word DIMSnowHorn1_func_1298
-    .word DIMSnowHorn1_func_1338
-    .word DIMSnowHorn1_func_141C
-    .word DIMSnowHorn1_func_1444
-    .word DIMSnowHorn1_func_14A8
-    .word DIMSnowHorn1_func_159C
-    .word DIMSnowHorn1_func_1860
-    .word DIMSnowHorn1_func_1C78
+    .word DIMSnowHorn1_dlSetTextureFrame
+    .word DIMSnowHorn1_footDust
+    .word DIMSnowHorn1_tryMount
+    .word DIMSnowHorn1_checkDismount
+    .word DIMSnowHorn1_getCameraFocus
+    .word DIMSnowHorn1_getSteerLean
+    .word DIMSnowHorn1_getRiderAnimSpeed
+    .word DIMSnowHorn1_applyRiderMatrix
+    .word DIMSnowHorn1_seqCallback
+    .word DIMSnowHorn1_walkToSeqStart
+    .word DIMSnowHorn1_updateLookTarget
     .word DIMSnowHorn1_func_1D34
-    .word DIMSnowHorn1_func_1D68
-    .word DIMSnowHorn1_func_1EB0
-    .word DIMSnowHorn1_func_2024
-    .word DIMSnowHorn1_func_2174
-    .word DIMSnowHorn1_func_22FC
-    .word DIMSnowHorn1_func_2470
-    .word DIMSnowHorn1_func_25E4
-    .word DIMSnowHorn1_func_27D4
-    .word DIMSnowHorn1_func_29B8
-    .word DIMSnowHorn1_func_2BA0
-    .word DIMSnowHorn1_func_2D90
-    .word DIMSnowHorn1_func_2EEC
-    .word DIMSnowHorn1_func_32C0
+    .word DIMSnowHorn1_stateStart
+    .word DIMSnowHorn1_stateStandTalk
+    .word DIMSnowHorn1_stateFidgetTalk
+    .word DIMSnowHorn1_stateStandTalk2
+    .word DIMSnowHorn1_stateFidgetTalk2
+    .word DIMSnowHorn1_stateFirstTalk
+    .word DIMSnowHorn1_stateWantFirstItem
+    .word DIMSnowHorn1_stateWantSecondItem
+    .word DIMSnowHorn1_stateStand
+    .word DIMSnowHorn1_stateLieDown
+    .word DIMSnowHorn1_stateTurn
+    .word DIMSnowHorn1_stateWalk
+    .word DIMSnowHorn1_stateAttack
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DIMSnowHorn1_func_0
+# called by ctor: writes the 13 state functions into the table
+glabel DIMSnowHorn1_fillStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -128,13 +129,13 @@ glabel DIMSnowHorn1_func_0
 /* 0018 */ lw     $t7, GOT_text($gp)
 /* 001C */ lw     $t8, GOT_text($gp)
 /* 0020 */ lw     $t9, GOT_text($gp)
-/* 0024 */ addiu  $t6, $t6, %lo(DIMSnowHorn1_func_1D68)
-/* 0028 */ addiu  $t7, $t7, %lo(DIMSnowHorn1_func_1EB0)
-/* 002C */ addiu  $t8, $t8, %lo(DIMSnowHorn1_func_2024)
+/* 0024 */ addiu  $t6, $t6, %lo(DIMSnowHorn1_stateStart)
+/* 0028 */ addiu  $t7, $t7, %lo(DIMSnowHorn1_stateStandTalk)
+/* 002C */ addiu  $t8, $t8, %lo(DIMSnowHorn1_stateFidgetTalk)
 /* 0030 */ sw     $t6, 0x0($v0)
 /* 0034 */ sw     $t7, 0x4($v0)
 /* 0038 */ sw     $t8, 0x8($v0)
-/* 003C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_2174)
+/* 003C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stateStandTalk2)
 /* 0040 */ lw     $t0, GOT_text($gp)
 /* 0044 */ lw     $t1, GOT_text($gp)
 /* 0048 */ lw     $t2, GOT_text($gp)
@@ -147,15 +148,15 @@ glabel DIMSnowHorn1_func_0
 /* 0064 */ sw     $t9, 0xC($v0)
 /* 0068 */ lw     $t9, GOT_text($gp)
 /* 006C */ lw     $at, GOT_bss($gp)
-/* 0070 */ addiu  $t0, $t0, %lo(DIMSnowHorn1_func_22FC)
-/* 0074 */ addiu  $t1, $t1, %lo(DIMSnowHorn1_func_2470)
-/* 0078 */ addiu  $t2, $t2, %lo(DIMSnowHorn1_func_25E4)
-/* 007C */ addiu  $t3, $t3, %lo(DIMSnowHorn1_func_27D4)
-/* 0080 */ addiu  $t4, $t4, %lo(DIMSnowHorn1_func_29B8)
-/* 0084 */ addiu  $t5, $t5, %lo(DIMSnowHorn1_func_2BA0)
-/* 0088 */ addiu  $t6, $t6, %lo(DIMSnowHorn1_func_2D90)
-/* 008C */ addiu  $t7, $t7, %lo(DIMSnowHorn1_func_2EEC)
-/* 0090 */ addiu  $t8, $t8, %lo(DIMSnowHorn1_func_32C0)
+/* 0070 */ addiu  $t0, $t0, %lo(DIMSnowHorn1_stateFidgetTalk2)
+/* 0074 */ addiu  $t1, $t1, %lo(DIMSnowHorn1_stateFirstTalk)
+/* 0078 */ addiu  $t2, $t2, %lo(DIMSnowHorn1_stateWantFirstItem)
+/* 007C */ addiu  $t3, $t3, %lo(DIMSnowHorn1_stateWantSecondItem)
+/* 0080 */ addiu  $t4, $t4, %lo(DIMSnowHorn1_stateStand)
+/* 0084 */ addiu  $t5, $t5, %lo(DIMSnowHorn1_stateLieDown)
+/* 0088 */ addiu  $t6, $t6, %lo(DIMSnowHorn1_stateTurn)
+/* 008C */ addiu  $t7, $t7, %lo(DIMSnowHorn1_stateWalk)
+/* 0090 */ addiu  $t8, $t8, %lo(DIMSnowHorn1_stateAttack)
 /* 0094 */ sw     $t0, 0x10($v0)
 /* 0098 */ sw     $t1, 0x14($v0)
 /* 009C */ sw     $t2, 0x18($v0)
@@ -165,7 +166,7 @@ glabel DIMSnowHorn1_func_0
 /* 00AC */ sw     $t6, 0x28($v0)
 /* 00B0 */ sw     $t7, 0x2C($v0)
 /* 00B4 */ sw     $t8, 0x30($v0)
-/* 00B8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_3430)
+/* 00B8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_emptyState)
 /* 00BC */ sw     $t9, %lo(bss_34)($at)
 /* 00C0 */ jr     $ra
 /* 00C4 */ nop
@@ -182,7 +183,7 @@ glabel DIMSnowHorn1_ctor
 /* 00E8 */ sw     $s0, 0x14($sp)
 /* 00EC */ sw     $a0, 0x28($sp)
 /* 00F0 */ lw     $t9, GOT_text($gp)
-/* 00F4 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_0)
+/* 00F4 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_fillStateTable)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x20($sp)
@@ -260,7 +261,7 @@ glabel DIMSnowHorn1_setup
 /* 0200 */ lw     $t9, GOT_text($gp)
 /* 0204 */ or     $a0, $s2, $zero
 /* 0208 */ lw     $t6, %lo(data_68)($t6)
-/* 020C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_159C)
+/* 020C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_seqCallback)
 /* 0210 */ addiu  $a1, $zero, 0xB
 /* 0214 */ sw     $t6, 0x38($sp)
 /* 0218 */ lb     $t7, 0x18($s1)
@@ -450,7 +451,7 @@ glabel DIMSnowHorn1_control
 /* 04D8 */ lw     $t9, GOT_text($gp)
 /* 04DC */ or     $a0, $s1, $zero
 /* 04E0 */ addiu  $a1, $zero, 0x1
-/* 04E4 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_87C)
+/* 04E4 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_runStates)
 /* 04E8 */ jalr   $t9
 /* 04EC */ or     $a2, $s0, $zero
 /* 04F0 */ lw     $gp, 0x20($sp)
@@ -477,7 +478,7 @@ glabel DIMSnowHorn1_control
 /* 0540 */ addiu  $a2, $zero, -0x1
 /* 0544 */ lw     $t9, GOT_text($gp)
 /* 0548 */ lw     $a1, GOT_D_8008C950($gp)
-/* 054C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_87C)
+/* 054C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_runStates)
 /* 0550 */ jalr   $t9
 /* 0554 */ lbu    $a1, 0x0($a1)
 /* 0558 */ lw     $gp, 0x20($sp)
@@ -517,7 +518,7 @@ glabel DIMSnowHorn1_control
 .L5D4:
 /* 05D4 */ lw     $t9, GOT_text($gp)
 /* 05D8 */ or     $a0, $s1, $zero
-/* 05DC */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1C78)
+/* 05DC */ addiu  $t9, $t9, %lo(DIMSnowHorn1_updateLookTarget)
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ lw     $gp, 0x20($sp)
@@ -692,7 +693,8 @@ glabel DIMSnowHorn1_func_7C0
 /* 0874 */ jr     $ra
 /* 0878 */ nop
 
-glabel DIMSnowHorn1_func_87C
+# reads pad when ridden (ride state 2), else zero input, drains energy, runs objfsa
+glabel DIMSnowHorn1_runStates
 /* 087C */ lui    $gp, 0x0
 /* 0880 */ ori    $gp, $gp, 0x0
 /* 0884 */ nop
@@ -842,7 +844,7 @@ glabel DIMSnowHorn1_func_87C
 /* 0AA4 */ or     $a1, $s0, $zero
 /* 0AA8 */ lw     $t9, GOT_text($gp)
 /* 0AAC */ or     $a2, $s0, $zero
-/* 0AB0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_FA0)
+/* 0AB0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_footDust)
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ lw     $gp, 0x20($sp)
@@ -934,7 +936,7 @@ glabel DIMSnowHorn1_print
 /* 0BFC */ or     $a2, $zero, $zero
 /* 0C00 */ lw     $t9, GOT_text($gp)
 /* 0C04 */ lw     $a1, GOT_bss($gp)
-/* 0C08 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_E88)
+/* 0C08 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_dlSetTextureFrame)
 /* 0C0C */ jalr   $t9
 /* 0C10 */ lw     $a1, %lo(bss_38)($a1)
 /* 0C14 */ lw     $gp, 0x28($sp)
@@ -1109,7 +1111,8 @@ glabel DIMSnowHorn1_getStateSize
 /* 0E80 */ jr     $ra
 /* 0E84 */ nop
 
-glabel DIMSnowHorn1_func_E88
+# walks n frames along the texture list and puts that texture into the display list
+glabel DIMSnowHorn1_dlSetTextureFrame
 /* 0E88 */ lui    $gp, 0x0
 /* 0E8C */ ori    $gp, $gp, 0x0
 /* 0E90 */ nop
@@ -1191,7 +1194,8 @@ glabel DIMSnowHorn1_func_E88
 /* 0F98 */ jr     $ra
 /* 0F9C */ addiu  $sp, $sp, 0x28
 
-glabel DIMSnowHorn1_func_FA0
+# footstep bits 2-0x10 of 0x308: dust particles 0x1F9 at the foot
+glabel DIMSnowHorn1_footDust
 /* 0FA0 */ lui    $gp, 0x0
 /* 0FA4 */ ori    $gp, $gp, 0x0
 /* 0FA8 */ nop
@@ -1309,8 +1313,9 @@ glabel DIMSnowHorn1_func_FA0
 /* 1148 */ jr     $ra
 /* 114C */ addiu  $sp, $sp, 0x78
 
+# true when standing in state 8, player's item export gives 0x1E and A is pressed
 # export 7
-glabel DIMSnowHorn1_func_1150
+glabel DIMSnowHorn1_tryMount
 /* 1150 */ lui    $gp, 0x0
 /* 1154 */ ori    $gp, $gp, 0x0
 /* 1158 */ nop
@@ -1380,8 +1385,9 @@ glabel DIMSnowHorn1_func_1150
 /* 1244 */ jr     $ra
 /* 1248 */ nop
 
+# 1 or 2 from field 0x908; player picks his mounting animation by it
 # export 8
-glabel DIMSnowHorn1_func_124C
+glabel DIMSnowHorn1_getMountSide
 /* 124C */ lw     $v0, 0xB8($a0)
 /* 1250 */ addiu  $v1, $zero, 0x2
 /* 1254 */ lbu    $t6, 0x908($v0)
@@ -1394,8 +1400,9 @@ glabel DIMSnowHorn1_func_124C
 /* 126C */ jr     $ra
 /* 1270 */ nop
 
+# returns the saved attach point where the rider sits
 # export 9
-glabel DIMSnowHorn1_func_1274
+glabel DIMSnowHorn1_getSeatPos
 /* 1274 */ lw     $v0, 0xB8($a0)
 /* 1278 */ lwc1   $f4, 0x860($v0)
 /* 127C */ swc1   $f4, 0x0($a1)
@@ -1406,8 +1413,9 @@ glabel DIMSnowHorn1_func_1274
 /* 1290 */ jr     $ra
 /* 1294 */ nop
 
+# true once if flag 2 is set: rider gets off, clears bit 0x3E3
 # export 10
-glabel DIMSnowHorn1_func_1298
+glabel DIMSnowHorn1_checkDismount
 /* 1298 */ lui    $gp, 0x0
 /* 129C */ ori    $gp, $gp, 0x0
 /* 12A0 */ nop
@@ -1440,8 +1448,9 @@ glabel DIMSnowHorn1_func_1298
 /* 1308 */ jr     $ra
 /* 130C */ nop
 
+# 1 or 2 from field 0x907; player picks his animation for getting off
 # export 11
-glabel DIMSnowHorn1_func_1310
+glabel DIMSnowHorn1_getDismountSide
 /* 1310 */ lw     $v0, 0xB8($a0)
 /* 1314 */ addiu  $v1, $zero, 0x1
 /* 1318 */ lbu    $t6, 0x907($v0)
@@ -1454,8 +1463,9 @@ glabel DIMSnowHorn1_func_1310
 /* 1330 */ jr     $ra
 /* 1334 */ nop
 
+# point (0, 80, -25) in the animal's space; player hands it to the camera as focus
 # export 12
-glabel DIMSnowHorn1_func_1338
+glabel DIMSnowHorn1_getCameraFocus
 /* 1338 */ lui    $gp, 0x0
 /* 133C */ ori    $gp, $gp, 0x0
 /* 1340 */ nop
@@ -1506,22 +1516,25 @@ glabel DIMSnowHorn1_func_1338
 /* 13F4 */ jr     $ra
 /* 13F8 */ nop
 
+# always 0; other vehicles return their ride state in this slot
 # export 13
-glabel DIMSnowHorn1_func_13FC
+glabel DIMSnowHorn1_getRideState
 /* 13FC */ sw     $a0, 0x0($sp)
 /* 1400 */ or     $v0, $zero, $zero
 /* 1404 */ jr     $ra
 /* 1408 */ nop
 
+# stores the state the player sets: 1 mounting, 2 riding, 3 getting off, 0 free
 # export 14
-glabel DIMSnowHorn1_func_140C
+glabel DIMSnowHorn1_setRideState
 /* 140C */ lw     $v0, 0xB8($a0)
 /* 1410 */ sb     $a1, 0x902($v0)
 /* 1414 */ jr     $ra
 /* 1418 */ nop
 
+# always 0: no lean for the rider's blend animation
 # export 15
-glabel DIMSnowHorn1_func_141C
+glabel DIMSnowHorn1_getSteerLean
 /* 141C */ lui    $gp, 0x0
 /* 1420 */ ori    $gp, $gp, 0x0
 /* 1424 */ nop
@@ -1533,8 +1546,9 @@ glabel DIMSnowHorn1_func_141C
 /* 143C */ jr     $ra
 /* 1440 */ nop
 
+# speed for the rider's animation: negated own speed while in state 11, else 0.005
 # export 16
-glabel DIMSnowHorn1_func_1444
+glabel DIMSnowHorn1_getRiderAnimSpeed
 /* 1444 */ lui    $gp, 0x0
 /* 1448 */ ori    $gp, $gp, 0x0
 /* 144C */ nop
@@ -1556,21 +1570,24 @@ glabel DIMSnowHorn1_func_1444
 /* 1484 */ jr     $ra
 /* 1488 */ nop
 
+# always 0; race vehicles return their place in this slot
 # export 17
-glabel DIMSnowHorn1_func_148C
+glabel DIMSnowHorn1_getRacePlace
 /* 148C */ sw     $a0, 0x0($sp)
 /* 1490 */ or     $v0, $zero, $zero
 /* 1494 */ jr     $ra
 /* 1498 */ nop
 
+# does nothing
 # export 18
-glabel DIMSnowHorn1_func_149C
+glabel DIMSnowHorn1_emptyExport18
 /* 149C */ sw     $a0, 0x0($sp)
 /* 14A0 */ jr     $ra
 /* 14A4 */ nop
 
+# builds matrix of attach point 1 at the given scale and makes it current for the rider
 # export 19
-glabel DIMSnowHorn1_func_14A8
+glabel DIMSnowHorn1_applyRiderMatrix
 /* 14A8 */ lui    $gp, 0x0
 /* 14AC */ ori    $gp, $gp, 0x0
 /* 14B0 */ nop
@@ -1633,7 +1650,8 @@ glabel DIMSnowHorn1_func_14A8
 /* 1594 */ jr     $ra
 /* 1598 */ nop
 
-glabel DIMSnowHorn1_func_159C
+# sequence callback: picks the state to be in after the sequence, by variant 0x904
+glabel DIMSnowHorn1_seqCallback
 /* 159C */ lui    $gp, 0x0
 /* 15A0 */ ori    $gp, $gp, 0x0
 /* 15A4 */ nop
@@ -1808,7 +1826,7 @@ glabel DIMSnowHorn1_func_159C
 /* 1810 */ lw     $t9, GOT_text($gp)
 /* 1814 */ lw     $a1, 0x34($sp)
 /* 1818 */ or     $a2, $s0, $zero
-/* 181C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1860)
+/* 181C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_walkToSeqStart)
 /* 1820 */ jalr   $t9
 /* 1824 */ lb     $a3, 0x3F($sp)
 /* 1828 */ b      .L1844
@@ -1830,7 +1848,8 @@ glabel DIMSnowHorn1_func_159C
 /* 1858 */ jr     $ra
 /* 185C */ addiu  $sp, $sp, 0x30
 
-glabel DIMSnowHorn1_func_1860
+# steers the animal to the start place of the sequence before it plays
+glabel DIMSnowHorn1_walkToSeqStart
 /* 1860 */ lui    $gp, 0x0
 /* 1864 */ ori    $gp, $gp, 0x0
 /* 1868 */ nop
@@ -2107,7 +2126,8 @@ glabel DIMSnowHorn1_func_1860
 /* 1C70 */ jr     $ra
 /* 1C74 */ addiu  $sp, $sp, 0x58
 
-glabel DIMSnowHorn1_func_1C78
+# looks at the player when nearer than 300 and not ridden
+glabel DIMSnowHorn1_updateLookTarget
 /* 1C78 */ lui    $gp, 0x0
 /* 1C7C */ ori    $gp, $gp, 0x0
 /* 1C80 */ nop
@@ -2173,7 +2193,8 @@ glabel DIMSnowHorn1_func_1D34
 /* 1D60 */ jr     $ra
 /* 1D64 */ nop
 
-glabel DIMSnowHorn1_func_1D68
+# state 0: chooses the first state from the variant and saved game bits
+glabel DIMSnowHorn1_stateStart
 /* 1D68 */ lui    $gp, 0x0
 /* 1D6C */ ori    $gp, $gp, 0x0
 /* 1D70 */ nop
@@ -2267,7 +2288,8 @@ glabel DIMSnowHorn1_func_1D68
 /* 1EA8 */ jr     $ra
 /* 1EAC */ nop
 
-glabel DIMSnowHorn1_func_1EB0
+# state 1: stands 1200-2400 ticks; A plays sequence 5
+glabel DIMSnowHorn1_stateStandTalk
 /* 1EB0 */ lui    $gp, 0x0
 /* 1EB4 */ ori    $gp, $gp, 0x0
 /* 1EB8 */ nop
@@ -2366,7 +2388,8 @@ glabel DIMSnowHorn1_func_1EB0
 /* 201C */ jr     $ra
 /* 2020 */ nop
 
-glabel DIMSnowHorn1_func_2024
+# state 2: one of two idle animations, then back to state 1; A plays sequence 5
+glabel DIMSnowHorn1_stateFidgetTalk
 /* 2024 */ lui    $gp, 0x0
 /* 2028 */ ori    $gp, $gp, 0x0
 /* 202C */ nop
@@ -2455,7 +2478,8 @@ glabel DIMSnowHorn1_func_2024
 /* 216C */ jr     $ra
 /* 2170 */ addiu  $sp, $sp, 0x30
 
-glabel DIMSnowHorn1_func_2174
+# state 3: as state 1, A plays sequence 6, then 7, or 8 with bit 0x1EE
+glabel DIMSnowHorn1_stateStandTalk2
 /* 2174 */ lui    $gp, 0x0
 /* 2178 */ ori    $gp, $gp, 0x0
 /* 217C */ nop
@@ -2561,7 +2585,8 @@ glabel DIMSnowHorn1_func_2174
 /* 22F4 */ jr     $ra
 /* 22F8 */ addiu  $sp, $sp, 0x30
 
-glabel DIMSnowHorn1_func_22FC
+# state 4: as state 2, A plays sequence 6, then 7, or 8 with bit 0x1EE
+glabel DIMSnowHorn1_stateFidgetTalk2
 /* 22FC */ lui    $gp, 0x0
 /* 2300 */ ori    $gp, $gp, 0x0
 /* 2304 */ nop
@@ -2661,7 +2686,8 @@ glabel DIMSnowHorn1_func_22FC
 /* 2468 */ jr     $ra
 /* 246C */ addiu  $sp, $sp, 0x28
 
-glabel DIMSnowHorn1_func_2470
+# state 5: can be talked to once bit 0x172 is set; plays sequence 0 and sets bit 0x27
+glabel DIMSnowHorn1_stateFirstTalk
 /* 2470 */ lui    $gp, 0x0
 /* 2474 */ ori    $gp, $gp, 0x0
 /* 2478 */ nop
@@ -2760,7 +2786,8 @@ glabel DIMSnowHorn1_func_2470
 /* 25DC */ jr     $ra
 /* 25E0 */ nop
 
-glabel DIMSnowHorn1_func_25E4
+# state 6: item 0x170 used on it plays sequence 2 and takes one; A plays sequence 1
+glabel DIMSnowHorn1_stateWantFirstItem
 /* 25E4 */ lui    $gp, 0x0
 /* 25E8 */ ori    $gp, $gp, 0x0
 /* 25EC */ nop
@@ -2890,7 +2917,8 @@ glabel DIMSnowHorn1_func_25E4
 /* 27CC */ jr     $ra
 /* 27D0 */ nop
 
-glabel DIMSnowHorn1_func_27D4
+# state 7: item 0x170 used on it plays sequence 4 and takes one; A plays sequence 3
+glabel DIMSnowHorn1_stateWantSecondItem
 /* 27D4 */ lui    $gp, 0x0
 /* 27D8 */ ori    $gp, $gp, 0x0
 /* 27DC */ nop
@@ -3019,7 +3047,8 @@ glabel DIMSnowHorn1_func_27D4
 /* 29B0 */ jr     $ra
 /* 29B4 */ nop
 
-glabel DIMSnowHorn1_func_29B8
+# state 8: stands; stick starts turning (10) or walking (11), A the attack (12)
+glabel DIMSnowHorn1_stateStand
 /* 29B8 */ lui    $gp, 0x0
 /* 29BC */ ori    $gp, $gp, 0x0
 /* 29C0 */ nop
@@ -3151,7 +3180,8 @@ glabel DIMSnowHorn1_func_29B8
 /* 2B98 */ jr     $ra
 /* 2B9C */ addiu  $sp, $sp, 0x28
 
-glabel DIMSnowHorn1_func_2BA0
+# state 9: lies down, stays down, gets up on pad input if energy is left
+glabel DIMSnowHorn1_stateLieDown
 /* 2BA0 */ lui    $gp, 0x0
 /* 2BA4 */ ori    $gp, $gp, 0x0
 /* 2BA8 */ nop
@@ -3288,7 +3318,8 @@ glabel DIMSnowHorn1_func_2BA0
 /* 2D88 */ jr     $ra
 /* 2D8C */ nop
 
-glabel DIMSnowHorn1_func_2D90
+# state 10: turns on the spot with left/right animation
+glabel DIMSnowHorn1_stateTurn
 /* 2D90 */ lui    $gp, 0x0
 /* 2D94 */ ori    $gp, $gp, 0x0
 /* 2D98 */ nop
@@ -3383,7 +3414,8 @@ glabel DIMSnowHorn1_func_2D90
 /* 2EE4 */ jr     $ra
 /* 2EE8 */ nop
 
-glabel DIMSnowHorn1_func_2EEC
+# state 11: walks with the stick, slower uphill, animation by speed
+glabel DIMSnowHorn1_stateWalk
 /* 2EEC */ lui    $gp, 0x0
 /* 2EF0 */ ori    $gp, $gp, 0x0
 /* 2EF4 */ nop
@@ -3654,7 +3686,8 @@ glabel DIMSnowHorn1_func_2EEC
 /* 32B8 */ jr     $ra
 /* 32BC */ nop
 
-glabel DIMSnowHorn1_func_32C0
+# state 12: animation 0x204 with attack type 11 on until something was hit
+glabel DIMSnowHorn1_stateAttack
 /* 32C0 */ lui    $gp, 0x0
 /* 32C4 */ ori    $gp, $gp, 0x0
 /* 32C8 */ nop
@@ -3753,7 +3786,8 @@ glabel DIMSnowHorn1_func_32C0
 /* 3428 */ jr     $ra
 /* 342C */ addiu  $sp, $sp, 0x30
 
-glabel DIMSnowHorn1_func_3430
+# the only entry of the second table; returns 0
+glabel DIMSnowHorn1_emptyState
 /* 3430 */ sw     $a0, 0x0($sp)
 /* 3434 */ sw     $a1, 0x4($sp)
 /* 3438 */ sw     $a2, 0x8($sp)
@@ -3761,8 +3795,9 @@ glabel DIMSnowHorn1_func_3430
 /* 3440 */ jr     $ra
 /* 3444 */ nop
 
+# does nothing
 # export 20
-glabel DIMSnowHorn1_func_3448
+glabel DIMSnowHorn1_emptyExport20
 /* 3448 */ sw     $a0, 0x0($sp)
 /* 344C */ sw     $a1, 0x4($sp)
 /* 3450 */ sw     $a2, 0x8($sp)

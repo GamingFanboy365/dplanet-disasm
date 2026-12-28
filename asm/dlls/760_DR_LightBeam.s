@@ -23,7 +23,7 @@ got_import func_80060B20, 0x20
 dll_gp_relocs
     .word DR_LightBeam_setup
     .word DR_LightBeam_control
-    .word DR_LightBeam_func_2FC
+    .word DR_LightBeam_scrollTexture
 dll_data_relocs
 dll_got_end
 
@@ -159,7 +159,7 @@ glabel DR_LightBeam_control
 /* 01C4 */ lw     $t9, GOT_text($gp)
 /* 01C8 */ sh     $t0, 0x6($s0)
 /* 01CC */ lb     $a2, 0x19($a3)
-/* 01D0 */ addiu  $t9, $t9, %lo(DR_LightBeam_func_2FC)
+/* 01D0 */ addiu  $t9, $t9, %lo(DR_LightBeam_scrollTexture)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ b      .L290
@@ -253,7 +253,8 @@ glabel DR_LightBeam_getStateSize
 /* 02F4 */ jr     $ra
 /* 02F8 */ nop
 
-glabel DR_LightBeam_func_2FC
+# moves its texture (" ScROLL %i "), wraps at 2048
+glabel DR_LightBeam_scrollTexture
 /* 02FC */ lui    $gp, 0x0
 /* 0300 */ ori    $gp, $gp, 0x0
 /* 0304 */ nop

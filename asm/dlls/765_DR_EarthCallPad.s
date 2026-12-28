@@ -12,7 +12,7 @@ dll_export DR_EarthCallPad_print  # 3
 dll_export DR_EarthCallPad_free  # 4
 dll_export DR_EarthCallPad_getModelFlags  # 5
 dll_export DR_EarthCallPad_getStateSize  # 6
-dll_export DR_EarthCallPad_func_144  # 7
+dll_export DR_EarthCallPad_callEarthWarrior  # 7
 dll_header_end
 
 dll_got
@@ -27,7 +27,7 @@ got_import objCreate, 0x2C
 dll_gp_relocs
     .word DR_EarthCallPad_setup
     .word DR_EarthCallPad_free
-    .word DR_EarthCallPad_func_144
+    .word DR_EarthCallPad_callEarthWarrior
     .word DR_EarthCallPad_func_224
 dll_data_relocs
 dll_got_end
@@ -141,8 +141,9 @@ glabel DR_EarthCallPad_getStateSize
 /* 013C */ jr     $ra
 /* 0140 */ nop
 
+# if its bit is set: loads the EarthWarrior's object group and plays sequence 0
 # export 7
-glabel DR_EarthCallPad_func_144
+glabel DR_EarthCallPad_callEarthWarrior
 /* 0144 */ lui    $gp, 0x0
 /* 0148 */ ori    $gp, $gp, 0x0
 /* 014C */ nop

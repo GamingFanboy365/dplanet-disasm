@@ -12,9 +12,9 @@ dll_export DR_Rock_print  # 3
 dll_export DR_Rock_free  # 4
 dll_export DR_Rock_getModelFlags  # 5
 dll_export DR_Rock_getStateSize  # 6
-dll_export DR_Rock_func_594  # 7
-dll_export DR_Rock_func_870  # 8
-dll_export DR_Rock_func_89C  # 9
+dll_export DR_Rock_drawOnJoint  # 7
+dll_export DR_Rock_getSlot  # 8
+dll_export DR_Rock_detach  # 9
 dll_header_end
 
 dll_got
@@ -37,8 +37,8 @@ dll_gp_relocs
     .word DR_Rock_control
     .word DR_Rock_print
     .word DR_Rock_free
-    .word DR_Rock_func_594
-    .word DR_Rock_func_8B8
+    .word DR_Rock_drawOnJoint
+    .word DR_Rock_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -88,7 +88,7 @@ glabel DR_Rock_setup
 /* 008C */ sll    $t4, $t3, 8
 /* 0090 */ sh     $t4, 0x10($v1)
 /* 0094 */ lh     $t5, 0x1A($a2)
-/* 0098 */ addiu  $t8, $t8, %lo(DR_Rock_func_8B8)
+/* 0098 */ addiu  $t8, $t8, %lo(DR_Rock_seqCallback)
 /* 009C */ sll    $t6, $t5, 8
 /* 00A0 */ sh     $t6, 0x12($v1)
 /* 00A4 */ lh     $t7, 0x1C($a2)
@@ -443,8 +443,9 @@ glabel DR_Rock_getStateSize
 /* 058C */ jr     $ra
 /* 0590 */ nop
 
+# while attached: takes place and angle of a joint of the given model and draws itself
 # export 7
-glabel DR_Rock_func_594
+glabel DR_Rock_drawOnJoint
 /* 0594 */ lui    $gp, 0x0
 /* 0598 */ ori    $gp, $gp, 0x0
 /* 059C */ nop
@@ -636,8 +637,9 @@ glabel DR_Rock_func_594
 /* 0868 */ jr     $ra
 /* 086C */ nop
 
+# attach place from the placement, -1 when no longer attached
 # export 8
-glabel DR_Rock_func_870
+glabel DR_Rock_getSlot
 /* 0870 */ lw     $v0, 0xB8($a0)
 /* 0874 */ lw     $v1, 0x4C($a0)
 /* 0878 */ lw     $t6, 0x14($v0)
@@ -651,8 +653,9 @@ glabel DR_Rock_func_870
 /* 0894 */ jr     $ra
 /* 0898 */ nop
 
+# clears the attached flag
 # export 9
-glabel DR_Rock_func_89C
+glabel DR_Rock_detach
 /* 089C */ lw     $v1, 0xB8($a0)
 /* 08A0 */ addiu  $v0, $zero, 0x1
 /* 08A4 */ lbu    $t6, 0x14($v1)
@@ -661,7 +664,8 @@ glabel DR_Rock_func_89C
 /* 08B0 */ jr     $ra
 /* 08B4 */ nop
 
-glabel DR_Rock_func_8B8
+# sequence callback; 1 attaches, 2 detaches; puts it on the ground
+glabel DR_Rock_seqCallback
 /* 08B8 */ lui    $gp, 0x0
 /* 08BC */ ori    $gp, $gp, 0x0
 /* 08C0 */ nop

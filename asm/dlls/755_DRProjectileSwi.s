@@ -27,7 +27,7 @@ dll_gp_relocs
     .word DRProjectileSwi_setup
     .word DRProjectileSwi_control
     .word DRProjectileSwi_print
-    .word DRProjectileSwi_func_3DC
+    .word DRProjectileSwi_showPosition
 dll_data_relocs
 dll_got_end
 
@@ -139,7 +139,7 @@ glabel DRProjectileSwi_setup
 /* 0178 */ or     $a1, $t9, $zero
 /* 017C */ lw     $t9, GOT_text($gp)
 /* 0180 */ or     $a2, $zero, $zero
-/* 0184 */ addiu  $t9, $t9, %lo(DRProjectileSwi_func_3DC)
+/* 0184 */ addiu  $t9, $t9, %lo(DRProjectileSwi_showPosition)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ b      .L1B4
@@ -148,7 +148,7 @@ glabel DRProjectileSwi_setup
 /* 0198 */ lw     $t9, GOT_text($gp)
 /* 019C */ or     $a0, $s0, $zero
 /* 01A0 */ or     $a1, $zero, $zero
-/* 01A4 */ addiu  $t9, $t9, %lo(DRProjectileSwi_func_3DC)
+/* 01A4 */ addiu  $t9, $t9, %lo(DRProjectileSwi_showPosition)
 /* 01A8 */ jalr   $t9
 /* 01AC */ or     $a2, $zero, $zero
 /* 01B0 */ lw     $gp, 0x18($sp)
@@ -236,7 +236,7 @@ glabel DRProjectileSwi_control
 /* 02DC */ lw     $t9, GOT_text($gp)
 /* 02E0 */ or     $a0, $s2, $zero
 /* 02E4 */ or     $a1, $zero, $zero
-/* 02E8 */ addiu  $t9, $t9, %lo(DRProjectileSwi_func_3DC)
+/* 02E8 */ addiu  $t9, $t9, %lo(DRProjectileSwi_showPosition)
 /* 02EC */ jalr   $t9
 /* 02F0 */ or     $a2, $zero, $zero
 /* 02F4 */ b      .L330
@@ -251,7 +251,7 @@ glabel DRProjectileSwi_control
 /* 0314 */ addiu  $a1, $t9, 0x1
 /* 0318 */ lw     $t9, GOT_text($gp)
 /* 031C */ lbu    $a2, 0x2B($sp)
-/* 0320 */ addiu  $t9, $t9, %lo(DRProjectileSwi_func_3DC)
+/* 0320 */ addiu  $t9, $t9, %lo(DRProjectileSwi_showPosition)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x20($sp)
@@ -316,7 +316,8 @@ glabel DRProjectileSwi_getStateSize
 /* 03D4 */ jr     $ra
 /* 03D8 */ nop
 
-glabel DRProjectileSwi_func_3DC
+# texture frame and sound for switch on or off
+glabel DRProjectileSwi_showPosition
 /* 03DC */ lui    $gp, 0x0
 /* 03E0 */ ori    $gp, $gp, 0x0
 /* 03E4 */ nop

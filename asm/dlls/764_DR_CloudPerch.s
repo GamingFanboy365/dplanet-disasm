@@ -12,8 +12,8 @@ dll_export DR_CloudPerch_print  # 3
 dll_export DR_CloudPerch_free  # 4
 dll_export DR_CloudPerch_getModelFlags  # 5
 dll_export DR_CloudPerch_getStateSize  # 6
-dll_export DR_CloudPerch_func_28C  # 7
-dll_export DR_CloudPerch_func_218  # 8
+dll_export DR_CloudPerch_callCloudRunner  # 7
+dll_export DR_CloudPerch_land  # 8
 dll_header_end
 
 dll_got
@@ -28,8 +28,8 @@ got_import gDLL_animseq, 0x2C
 dll_gp_relocs
     .word DR_CloudPerch_setup
     .word DR_CloudPerch_free
-    .word DR_CloudPerch_func_218
-    .word DR_CloudPerch_func_28C
+    .word DR_CloudPerch_land
+    .word DR_CloudPerch_callCloudRunner
 dll_data_relocs
 dll_got_end
 
@@ -195,8 +195,9 @@ glabel DR_CloudPerch_getStateSize
 /* 0210 */ jr     $ra
 /* 0214 */ nop
 
+# called by the CloudRunner: stores the perch number in 0x7A9, plays sequence 1
 # export 8
-glabel DR_CloudPerch_func_218
+glabel DR_CloudPerch_land
 /* 0218 */ lui    $gp, 0x0
 /* 021C */ ori    $gp, $gp, 0x0
 /* 0220 */ nop
@@ -227,8 +228,9 @@ glabel DR_CloudPerch_func_218
 /* 0284 */ jr     $ra
 /* 0288 */ nop
 
+# if its bit is set: loads the CloudRunner's object group and plays sequence 2
 # export 7
-glabel DR_CloudPerch_func_28C
+glabel DR_CloudPerch_callCloudRunner
 /* 028C */ lui    $gp, 0x0
 /* 0290 */ ori    $gp, $gp, 0x0
 /* 0294 */ nop

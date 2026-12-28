@@ -12,10 +12,10 @@ dll_export RestPerch_print  # 3
 dll_export RestPerch_free  # 4
 dll_export RestPerch_getModelFlags  # 5
 dll_export RestPerch_getStateSize  # 6
-dll_export RestPerch_func_364  # 7
-dll_export RestPerch_func_3F8  # 8
-dll_export RestPerch_func_410  # 9
-dll_export RestPerch_func_4F4  # 10
+dll_export RestPerch_kyteCommand  # 7
+dll_export RestPerch_emptyExport8  # 8
+dll_export RestPerch_kyteQuery  # 9
+dll_export RestPerch_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -37,9 +37,9 @@ dll_gp_relocs
     .word RestPerch_control
     .word RestPerch_print
     .word RestPerch_free
-    .word RestPerch_func_364
-    .word RestPerch_func_410
-    .word RestPerch_func_504
+    .word RestPerch_kyteCommand
+    .word RestPerch_kyteQuery
+    .word RestPerch_updatePlayerSpeed
 dll_data_relocs
 dll_got_end
 
@@ -221,7 +221,7 @@ glabel RestPerch_control
 .L278:
 /* 0278 */ lw     $t9, GOT_text($gp)
 /* 027C */ addiu  $a0, $v1, 0x8
-/* 0280 */ addiu  $t9, $t9, %lo(RestPerch_func_504)
+/* 0280 */ addiu  $t9, $t9, %lo(RestPerch_updatePlayerSpeed)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x18($sp)
@@ -295,8 +295,9 @@ glabel RestPerch_getStateSize
 /* 035C */ jr     $ra
 /* 0360 */ nop
 
+# 5: Kyte has landed: random rest time, sets the bit of its spot
 # export 7
-glabel RestPerch_func_364
+glabel RestPerch_kyteCommand
 /* 0364 */ lui    $gp, 0x0
 /* 0368 */ ori    $gp, $gp, 0x0
 /* 036C */ nop
@@ -336,8 +337,9 @@ glabel RestPerch_func_364
 /* 03F0 */ jr     $ra
 /* 03F4 */ nop
 
+# returns 0
 # export 8
-glabel RestPerch_func_3F8
+glabel RestPerch_emptyExport8
 /* 03F8 */ sw     $a0, 0x0($sp)
 /* 03FC */ sw     $a1, 0x4($sp)
 /* 0400 */ sw     $a2, 0x8($sp)
@@ -345,8 +347,9 @@ glabel RestPerch_func_3F8
 /* 0408 */ jr     $ra
 /* 040C */ nop
 
+# 1 height above Kyte, 2 rest time from the placement, 3 whether the player moves fast
 # export 9
-glabel RestPerch_func_410
+glabel RestPerch_kyteQuery
 /* 0410 */ lui    $gp, 0x0
 /* 0414 */ ori    $gp, $gp, 0x0
 /* 0418 */ nop
@@ -412,14 +415,16 @@ glabel RestPerch_func_410
 /* 04EC */ jr     $ra
 /* 04F0 */ nop
 
+# 4: target for perching
 # export 10
-glabel RestPerch_func_4F4
+glabel RestPerch_getKyteTargetType
 /* 04F4 */ sw     $a0, 0x0($sp)
 /* 04F8 */ addiu  $v0, $zero, 0x4
 /* 04FC */ jr     $ra
 /* 0500 */ nop
 
-glabel RestPerch_func_504
+# running average of the player's speed (debug text " AVG %f ")
+glabel RestPerch_updatePlayerSpeed
 /* 0504 */ lui    $gp, 0x0
 /* 0508 */ ori    $gp, $gp, 0x0
 /* 050C */ nop

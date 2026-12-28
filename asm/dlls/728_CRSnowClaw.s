@@ -40,10 +40,10 @@ dll_gp_relocs
     .word CRSnowClaw_control
     .word CRSnowClaw_update
     .word CRSnowClaw_print
-    .word CRSnowClaw_func_8F8
+    .word CRSnowClaw_seqCallback
     .word CRSnowClaw_func_BF0
     .word CRSnowClaw_func_D58
-    .word CRSnowClaw_func_EC8
+    .word CRSnowClaw_emptyStub
 dll_data_relocs
 dll_got_end
 
@@ -68,7 +68,7 @@ glabel CRSnowClaw_setup
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0x64($a0)
 /* 0030 */ addiu  $t4, $zero, 0x4
-/* 0034 */ addiu  $t6, $t6, %lo(CRSnowClaw_func_8F8)
+/* 0034 */ addiu  $t6, $t6, %lo(CRSnowClaw_seqCallback)
 /* 0038 */ beqz   $v0, .L64
 /* 003C */ sw     $t6, 0xBC($a0)
 /* 0040 */ lw     $t7, 0x30($v0)
@@ -144,7 +144,7 @@ glabel CRSnowClaw_control
 /* 0140 */ lw     $t9, GOT_text($gp)
 /* 0144 */ or     $a1, $s0, $zero
 /* 0148 */ sw     $a0, 0x48($sp)
-/* 014C */ addiu  $t9, $t9, %lo(CRSnowClaw_func_EC8)
+/* 014C */ addiu  $t9, $t9, %lo(CRSnowClaw_emptyStub)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $t3, 0x0($s0)
@@ -681,7 +681,8 @@ glabel CRSnowClaw_getStateSize
 /* 08F0 */ jr     $ra
 /* 08F4 */ nop
 
-glabel CRSnowClaw_func_8F8
+# commands: get on and off the bike, wait for bits, start and end the race object
+glabel CRSnowClaw_seqCallback
 /* 08F8 */ lui    $gp, 0x0
 /* 08FC */ ori    $gp, $gp, 0x0
 /* 0900 */ nop
@@ -857,7 +858,7 @@ glabel CRSnowClaw_func_8F8
 /* 0B74 */ lw     $t9, GOT_text($gp)
 /* 0B78 */ or     $a0, $s4, $zero
 /* 0B7C */ or     $a1, $s0, $zero
-/* 0B80 */ addiu  $t9, $t9, %lo(CRSnowClaw_func_EC8)
+/* 0B80 */ addiu  $t9, $t9, %lo(CRSnowClaw_emptyStub)
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ beqz   $s1, .LBC4
@@ -1080,7 +1081,8 @@ glabel CRSnowClaw_func_D58
 /* 0EC0 */ jr     $ra
 /* 0EC4 */ nop
 
-glabel CRSnowClaw_func_EC8
+# only copies three constants to its stack, no effect
+glabel CRSnowClaw_emptyStub
 /* 0EC8 */ lui    $gp, 0x0
 /* 0ECC */ ori    $gp, $gp, 0x0
 /* 0ED0 */ nop

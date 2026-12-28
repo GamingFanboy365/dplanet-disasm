@@ -12,7 +12,7 @@ dll_export DR_Chimmey_print  # 3
 dll_export DR_Chimmey_free  # 4
 dll_export DR_Chimmey_getModelFlags  # 5
 dll_export DR_Chimmey_getStateSize  # 6
-dll_export DR_Chimmey_func_3C4  # 7
+dll_export DR_Chimmey_takeHits  # 7
 dll_header_end
 
 dll_got
@@ -34,7 +34,7 @@ dll_gp_relocs
     .word DR_Chimmey_control
     .word DR_Chimmey_print
     .word DR_Chimmey_free
-    .word DR_Chimmey_func_3F4
+    .word DR_Chimmey_setCamera
 dll_data_relocs
 dll_got_end
 
@@ -127,7 +127,7 @@ glabel DR_Chimmey_control
 /* 012C */ lw     $t9, GOT_text($gp)
 /* 0130 */ sw     $v0, 0x0($s0)
 /* 0134 */ sb     $t0, 0x17($s0)
-/* 0138 */ addiu  $t9, $t9, %lo(DR_Chimmey_func_3F4)
+/* 0138 */ addiu  $t9, $t9, %lo(DR_Chimmey_setCamera)
 /* 013C */ sw     $t1, 0x10($s0)
 /* 0140 */ addiu  $a0, $zero, 0x1
 /* 0144 */ jalr   $t9
@@ -224,7 +224,7 @@ glabel DR_Chimmey_control
 /* 02A4 */ lw     $t9, GOT_text($gp)
 /* 02A8 */ sw     $zero, 0x10($s0)
 /* 02AC */ sb     $zero, 0x17($s0)
-/* 02B0 */ addiu  $t9, $t9, %lo(DR_Chimmey_func_3F4)
+/* 02B0 */ addiu  $t9, $t9, %lo(DR_Chimmey_setCamera)
 /* 02B4 */ sb     $t4, 0x16($s0)
 /* 02B8 */ addiu  $a0, $zero, 0x1
 /* 02BC */ jalr   $t9
@@ -312,8 +312,9 @@ glabel DR_Chimmey_getStateSize
 /* 03BC */ jr     $ra
 /* 03C0 */ nop
 
+# lowers its counter by n; true when it is used up
 # export 7
-glabel DR_Chimmey_func_3C4
+glabel DR_Chimmey_takeHits
 /* 03C4 */ lw     $v0, 0xB8($a0)
 /* 03C8 */ lb     $t6, 0x16($v0)
 /* 03CC */ subu   $t7, $t6, $a1
@@ -328,7 +329,8 @@ glabel DR_Chimmey_func_3C4
 /* 03EC */ jr     $ra
 /* 03F0 */ nop
 
-glabel DR_Chimmey_func_3F4
+# switches to camera mode 0x5A looking at it, or back to normal
+glabel DR_Chimmey_setCamera
 /* 03F4 */ lui    $gp, 0x0
 /* 03F8 */ ori    $gp, $gp, 0x0
 /* 03FC */ nop

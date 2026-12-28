@@ -12,8 +12,8 @@ dll_export DRbullet_print  # 3
 dll_export DRbullet_free  # 4
 dll_export DRbullet_getModelFlags  # 5
 dll_export DRbullet_getStateSize  # 6
-dll_export DRbullet_func_3C4  # 7
-dll_export DRbullet_func_3DC  # 8
+dll_export DRbullet_isFree  # 7
+dll_export DRbullet_fire  # 8
 dll_export DRbullet_func_750  # 9
 dll_export DRbullet_func_7A0  # 10
 dll_header_end
@@ -41,10 +41,10 @@ dll_gp_relocs
     .word DRbullet_control
     .word DRbullet_print
     .word DRbullet_free
-    .word DRbullet_func_3DC
+    .word DRbullet_fire
     .word DRbullet_func_750
-    .word DRbullet_func_7C4
-    .word DRbullet_func_A1C
+    .word DRbullet_explode
+    .word DRbullet_createGlow
 dll_data_relocs
 dll_got_end
 
@@ -211,7 +211,7 @@ glabel DRbullet_control
 /* 0238 */ lw     $t9, GOT_text($gp)
 /* 023C */ or     $a0, $s0, $zero
 /* 0240 */ sw     $t0, 0x34($sp)
-/* 0244 */ addiu  $t9, $t9, %lo(DRbullet_func_7C4)
+/* 0244 */ addiu  $t9, $t9, %lo(DRbullet_explode)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x28($sp)
@@ -328,8 +328,9 @@ glabel DRbullet_getStateSize
 /* 03BC */ jr     $ra
 /* 03C0 */ nop
 
+# true when its state is 0 (not flying)
 # export 7
-glabel DRbullet_func_3C4
+glabel DRbullet_isFree
 /* 03C4 */ lw     $v1, 0xB8($a0)
 /* 03C8 */ lbu    $v0, 0x8($v1)
 /* 03CC */ sltiu  $t6, $v0, 0x1
@@ -337,8 +338,9 @@ glabel DRbullet_func_3C4
 /* 03D4 */ jr     $ra
 /* 03D8 */ nop
 
+# speed from one point to another, sound, range by line of sight, creates its glow
 # export 8
-glabel DRbullet_func_3DC
+glabel DRbullet_fire
 /* 03DC */ lui    $gp, 0x0
 /* 03E0 */ ori    $gp, $gp, 0x0
 /* 03E4 */ nop
@@ -540,7 +542,7 @@ glabel DRbullet_func_3DC
 /* 06E4 */ lw     $t9, GOT_text($gp)
 /* 06E8 */ or     $a0, $s0, $zero
 /* 06EC */ addiu  $a1, $zero, 0x24B
-/* 06F0 */ addiu  $t9, $t9, %lo(DRbullet_func_A1C)
+/* 06F0 */ addiu  $t9, $t9, %lo(DRbullet_createGlow)
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ lw     $gp, 0x30($sp)
@@ -603,7 +605,8 @@ glabel DRbullet_func_7A0
 /* 07BC */ jr     $ra
 /* 07C0 */ nop
 
-glabel DRbullet_func_7C4
+# particles and sounds, then fades out within 128 ticks
+glabel DRbullet_explode
 /* 07C4 */ lui    $gp, 0x0
 /* 07C8 */ ori    $gp, $gp, 0x0
 /* 07CC */ nop
@@ -762,7 +765,8 @@ glabel DRbullet_func_7C4
 /* 0A14 */ jr     $ra
 /* 0A18 */ addiu  $sp, $sp, 0x40
 
-glabel DRbullet_func_A1C
+# creates effect object 0x263 with the given number
+glabel DRbullet_createGlow
 /* 0A1C */ lui    $gp, 0x0
 /* 0A20 */ ori    $gp, $gp, 0x0
 /* 0A24 */ nop

@@ -12,7 +12,7 @@ dll_export DR_Cage_print  # 3
 dll_export DR_Cage_free  # 4
 dll_export DR_Cage_getModelFlags  # 5
 dll_export DR_Cage_getStateSize  # 6
-dll_export DR_Cage_func_DEC  # 7
+dll_export DR_Cage_wasHit  # 7
 dll_header_end
 
 dll_got
@@ -41,7 +41,7 @@ dll_gp_relocs
     .word DR_Cage_update
     .word DR_Cage_print
     .word DR_Cage_free
-    .word DR_Cage_func_CAC
+    .word DR_Cage_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -102,7 +102,7 @@ glabel DR_Cage_setup
 /* 00B0 */ lw     $t2, GOT_text($gp)
 /* 00B4 */ lui    $at, 0x4120
 /* 00B8 */ sll    $t1, $t0, 8
-/* 00BC */ addiu  $t2, $t2, %lo(DR_Cage_func_CAC)
+/* 00BC */ addiu  $t2, $t2, %lo(DR_Cage_seqCallback)
 /* 00C0 */ sh     $t1, 0x0($v0)
 /* 00C4 */ sw     $t2, 0xBC($v0)
 /* 00C8 */ lh     $t3, 0x1C($a2)
@@ -930,7 +930,8 @@ glabel DR_Cage_getStateSize
 /* 0CA4 */ jr     $ra
 /* 0CA8 */ nop
 
-glabel DR_Cage_func_CAC
+# sequence callback: moves the hanging part and the second object with the cage
+glabel DR_Cage_seqCallback
 /* 0CAC */ lui    $gp, 0x0
 /* 0CB0 */ ori    $gp, $gp, 0x0
 /* 0CB4 */ nop
@@ -1016,8 +1017,9 @@ glabel DR_Cage_func_CAC
 /* 0DE4 */ jr     $ra
 /* 0DE8 */ nop
 
+# flag 0x40, set when the cage was hit this frame; the caged CloudRunner then plays sequence 2
 # export 7
-glabel DR_Cage_func_DEC
+glabel DR_Cage_wasHit
 /* 0DEC */ lw     $v1, 0xB8($a0)
 /* 0DF0 */ lw     $v0, 0x14($v1)
 /* 0DF4 */ sll    $t6, $v0, 1

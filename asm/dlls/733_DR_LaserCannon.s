@@ -51,11 +51,11 @@ dll_gp_relocs
     .word DR_LaserCannon_update
     .word DR_LaserCannon_print
     .word DR_LaserCannon_free
-    .word DR_LaserCannon_func_9A4
-    .word DR_LaserCannon_func_AF0
-    .word DR_LaserCannon_func_D74
-    .word DR_LaserCannon_func_E98
-    .word DR_LaserCannon_func_F54
+    .word DR_LaserCannon_findTarget
+    .word DR_LaserCannon_aim
+    .word DR_LaserCannon_fireBullet
+    .word DR_LaserCannon_createBullet
+    .word DR_LaserCannon_scrollTexture
 dll_data_relocs
 dll_got_end
 
@@ -139,7 +139,7 @@ glabel DR_LaserCannon_setup
 .L10C:
 /* 010C */ lw     $t9, GOT_text($gp)
 /* 0110 */ or     $a0, $s2, $zero
-/* 0114 */ addiu  $t9, $t9, %lo(DR_LaserCannon_func_E98)
+/* 0114 */ addiu  $t9, $t9, %lo(DR_LaserCannon_createBullet)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ addiu  $s0, $s0, 0x1
@@ -199,7 +199,7 @@ glabel DR_LaserCannon_control
 /* 01E4 */ lw     $t9, GOT_text($gp)
 /* 01E8 */ or     $a0, $s1, $zero
 /* 01EC */ addiu  $a1, $s0, 0x24
-/* 01F0 */ addiu  $t9, $t9, %lo(DR_LaserCannon_func_9A4)
+/* 01F0 */ addiu  $t9, $t9, %lo(DR_LaserCannon_findTarget)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ beqz   $v0, .L618
@@ -300,7 +300,7 @@ glabel DR_LaserCannon_control
 /* 036C */ lw     $t9, GOT_text($gp)
 /* 0370 */ or     $a0, $s1, $zero
 /* 0374 */ or     $a1, $zero, $zero
-/* 0378 */ addiu  $t9, $t9, %lo(DR_LaserCannon_func_F54)
+/* 0378 */ addiu  $t9, $t9, %lo(DR_LaserCannon_scrollTexture)
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x30($sp)
@@ -395,7 +395,7 @@ glabel DR_LaserCannon_control
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ lui    $a2, 0x40C0
 /* 04DC */ addiu  $a3, $s0, 0x18
-/* 04E0 */ addiu  $t9, $t9, %lo(DR_LaserCannon_func_D74)
+/* 04E0 */ addiu  $t9, $t9, %lo(DR_LaserCannon_fireBullet)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x30($sp)
@@ -426,7 +426,7 @@ glabel DR_LaserCannon_control
 /* 054C */ lw     $t9, GOT_text($gp)
 /* 0550 */ lw     $t7, 0x40($sp)
 /* 0554 */ or     $a0, $s1, $zero
-/* 0558 */ addiu  $t9, $t9, %lo(DR_LaserCannon_func_AF0)
+/* 0558 */ addiu  $t9, $t9, %lo(DR_LaserCannon_aim)
 /* 055C */ lw     $a1, 0x4C($sp)
 /* 0560 */ addiu  $a2, $s0, 0x34
 /* 0564 */ jalr   $t9
@@ -728,7 +728,8 @@ glabel DR_LaserCannon_getStateSize
 /* 099C */ jr     $ra
 /* 09A0 */ nop
 
-glabel DR_LaserCannon_func_9A4
+# sidekick being a decoy for 600 ticks, else the player's mount, else the player
+glabel DR_LaserCannon_findTarget
 /* 09A4 */ lui    $gp, 0x0
 /* 09A8 */ ori    $gp, $gp, 0x0
 /* 09AC */ nop
@@ -820,7 +821,8 @@ glabel DR_LaserCannon_func_9A4
 /* 0AE8 */ jr     $ra
 /* 0AEC */ addiu  $sp, $sp, 0x28
 
-glabel DR_LaserCannon_func_AF0
+# turns joint 0 to the target by a delayed angle; true if still off by more than 0x100
+glabel DR_LaserCannon_aim
 /* 0AF0 */ lui    $gp, 0x0
 /* 0AF4 */ ori    $gp, $gp, 0x0
 /* 0AF8 */ nop
@@ -995,7 +997,8 @@ glabel DR_LaserCannon_func_AF0
 /* 0D6C */ jr     $ra
 /* 0D70 */ nop
 
-glabel DR_LaserCannon_func_D74
+# takes the first free of its 5 bullets and fires it at the target
+glabel DR_LaserCannon_fireBullet
 /* 0D74 */ lui    $gp, 0x0
 /* 0D78 */ ori    $gp, $gp, 0x0
 /* 0D7C */ nop
@@ -1074,7 +1077,8 @@ glabel DR_LaserCannon_func_D74
 /* 0E90 */ jr     $ra
 /* 0E94 */ addiu  $sp, $sp, 0x68
 
-glabel DR_LaserCannon_func_E98
+# creates bullet object 0x429 80 above
+glabel DR_LaserCannon_createBullet
 /* 0E98 */ lui    $gp, 0x0
 /* 0E9C */ ori    $gp, $gp, 0x0
 /* 0EA0 */ nop
@@ -1123,7 +1127,8 @@ glabel DR_LaserCannon_func_E98
 /* 0F4C */ jr     $ra
 /* 0F50 */ nop
 
-glabel DR_LaserCannon_func_F54
+# moves texture 0 by 8 per tick, wraps at 512
+glabel DR_LaserCannon_scrollTexture
 /* 0F54 */ lui    $gp, 0x0
 /* 0F58 */ ori    $gp, $gp, 0x0
 /* 0F5C */ nop

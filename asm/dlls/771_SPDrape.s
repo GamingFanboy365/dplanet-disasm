@@ -33,7 +33,7 @@ dll_gp_relocs
     .word SPDrape_control
     .word SPDrape_free
     .word SPDrape_func_6BC
-    .word SPDrape_func_7DC
+    .word SPDrape_chooseSide
 dll_data_relocs
 dll_got_end
 
@@ -110,7 +110,7 @@ glabel SPDrape_setup
 /* 00F8 */ or     $a0, $v0, $zero
 /* 00FC */ or     $a1, $s0, $zero
 /* 0100 */ lw     $t9, GOT_text($gp)
-/* 0104 */ addiu  $t9, $t9, %lo(SPDrape_func_7DC)
+/* 0104 */ addiu  $t9, $t9, %lo(SPDrape_chooseSide)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x18($sp)
@@ -196,7 +196,7 @@ glabel SPDrape_control
 /* 023C */ lw     $t9, GOT_text($gp)
 /* 0240 */ lw     $a0, 0x40($sp)
 /* 0244 */ or     $a1, $s0, $zero
-/* 0248 */ addiu  $t9, $t9, %lo(SPDrape_func_7DC)
+/* 0248 */ addiu  $t9, $t9, %lo(SPDrape_chooseSide)
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x30($sp)
@@ -380,7 +380,7 @@ glabel SPDrape_control
 /* 0504 */ lw     $t9, GOT_text($gp)
 /* 0508 */ lw     $a0, 0x40($sp)
 /* 050C */ or     $a1, $s0, $zero
-/* 0510 */ addiu  $t9, $t9, %lo(SPDrape_func_7DC)
+/* 0510 */ addiu  $t9, $t9, %lo(SPDrape_chooseSide)
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ lw     $gp, 0x30($sp)
@@ -583,7 +583,8 @@ glabel SPDrape_func_6BC
 /* 07D4 */ jr     $ra
 /* 07D8 */ nop
 
-glabel SPDrape_func_7DC
+# side of the curtain's plane an object is on decides the animation set
+glabel SPDrape_chooseSide
 /* 07DC */ lui    $gp, 0x0
 /* 07E0 */ ori    $gp, $gp, 0x0
 /* 07E4 */ nop

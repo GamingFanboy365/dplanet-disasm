@@ -12,10 +12,10 @@ dll_export SC_beacon_print  # 3
 dll_export SC_beacon_free  # 4
 dll_export SC_beacon_getModelFlags  # 5
 dll_export SC_beacon_getStateSize  # 6
-dll_export SC_beacon_func_5FC  # 7
-dll_export SC_beacon_func_7D4  # 8
-dll_export SC_beacon_func_7EC  # 9
-dll_export SC_beacon_func_804  # 10
+dll_export SC_beacon_kyteCommand  # 7
+dll_export SC_beacon_emptyExport8  # 8
+dll_export SC_beacon_kyteQuery  # 9
+dll_export SC_beacon_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
@@ -44,9 +44,9 @@ dll_gp_relocs
     .word SC_beacon_control
     .word SC_beacon_print
     .word SC_beacon_free
-    .word SC_beacon_func_5FC
-    .word SC_beacon_func_814
-    .word SC_beacon_func_9E0
+    .word SC_beacon_kyteCommand
+    .word SC_beacon_light
+    .word SC_beacon_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -75,7 +75,7 @@ glabel SC_beacon_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ lw     $v0, 0xB8($a0)
 /* 0040 */ addiu  $a1, $zero, 0x30
-/* 0044 */ addiu  $t6, $t6, %lo(SC_beacon_func_9E0)
+/* 0044 */ addiu  $t6, $t6, %lo(SC_beacon_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a0)
 /* 004C */ lw     $t7, 0x2C($sp)
 /* 0050 */ lbu    $t8, 0x1F($t7)
@@ -227,7 +227,7 @@ glabel SC_beacon_control
 /* 0268 */ lw     $gp, 0x28($sp)
 /* 026C */ lw     $t9, GOT_text($gp)
 /* 0270 */ or     $a0, $s1, $zero
-/* 0274 */ addiu  $t9, $t9, %lo(SC_beacon_func_814)
+/* 0274 */ addiu  $t9, $t9, %lo(SC_beacon_light)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ b      .L4D4
@@ -479,8 +479,9 @@ glabel SC_beacon_getStateSize
 /* 05F4 */ jr     $ra
 /* 05F8 */ nop
 
+# 0: Kyte starts to flame, 1: lit if wood is there; all three lit warps the player
 # export 7
-glabel SC_beacon_func_5FC
+glabel SC_beacon_kyteCommand
 /* 05FC */ lui    $gp, 0x0
 /* 0600 */ ori    $gp, $gp, 0x0
 /* 0604 */ nop
@@ -539,7 +540,7 @@ glabel SC_beacon_func_5FC
 /* 06D0 */ lw     $a3, 0x28($sp)
 /* 06D4 */ lw     $t9, GOT_text($gp)
 /* 06D8 */ or     $a0, $a3, $zero
-/* 06DC */ addiu  $t9, $t9, %lo(SC_beacon_func_814)
+/* 06DC */ addiu  $t9, $t9, %lo(SC_beacon_light)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x18($sp)
@@ -605,8 +606,9 @@ glabel SC_beacon_func_5FC
 /* 07CC */ jr     $ra
 /* 07D0 */ nop
 
+# returns 0
 # export 8
-glabel SC_beacon_func_7D4
+glabel SC_beacon_emptyExport8
 /* 07D4 */ sw     $a0, 0x0($sp)
 /* 07D8 */ sw     $a1, 0x4($sp)
 /* 07DC */ sw     $a2, 0x8($sp)
@@ -614,8 +616,9 @@ glabel SC_beacon_func_7D4
 /* 07E4 */ jr     $ra
 /* 07E8 */ nop
 
+# always 0
 # export 9
-glabel SC_beacon_func_7EC
+glabel SC_beacon_kyteQuery
 /* 07EC */ sw     $a0, 0x0($sp)
 /* 07F0 */ sw     $a1, 0x4($sp)
 /* 07F4 */ sw     $a2, 0x8($sp)
@@ -623,14 +626,16 @@ glabel SC_beacon_func_7EC
 /* 07FC */ jr     $ra
 /* 0800 */ nop
 
+# 2: target for flaming
 # export 10
-glabel SC_beacon_func_804
+glabel SC_beacon_getKyteTargetType
 /* 0804 */ sw     $a0, 0x0($sp)
 /* 0808 */ addiu  $v0, $zero, 0x2
 /* 080C */ jr     $ra
 /* 0810 */ nop
 
-glabel SC_beacon_func_814
+# fire sounds and effect 0x100A, sets its lit bit, state 4
+glabel SC_beacon_light
 /* 0814 */ lui    $gp, 0x0
 /* 0818 */ ori    $gp, $gp, 0x0
 /* 081C */ nop
@@ -749,7 +754,8 @@ glabel SC_beacon_func_814
 /* 09D8 */ jr     $ra
 /* 09DC */ addiu  $sp, $sp, 0x48
 
-glabel SC_beacon_func_9E0
+# sequence callback: flames while lit, light effect while the player is near
+glabel SC_beacon_seqCallback
 /* 09E0 */ lui    $gp, 0x0
 /* 09E4 */ ori    $gp, $gp, 0x0
 /* 09E8 */ nop

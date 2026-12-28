@@ -21,7 +21,7 @@ got_import objFindNearestInGroup, 0x18
 dll_gp_relocs
     .word WCBouncyCrate_control
     .word WCBouncyCrate_print
-    .word WCBouncyCrate_func_224
+    .word WCBouncyCrate_getJumpSpeed
 dll_data_relocs
 dll_got_end
 
@@ -77,7 +77,7 @@ glabel WCBouncyCrate_control
 /* 0098 */ lw     $t9, GOT_text($gp)
 /* 009C */ sw     $v0, 0x24($sp)
 /* 00A0 */ sw     $a0, 0x28($sp)
-/* 00A4 */ addiu  $t9, $t9, %lo(WCBouncyCrate_func_224)
+/* 00A4 */ addiu  $t9, $t9, %lo(WCBouncyCrate_getJumpSpeed)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $a0, 0x28($sp)
@@ -193,7 +193,8 @@ glabel WCBouncyCrate_getStateSize
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
-glabel WCBouncyCrate_func_224
+# 2 near an object of group 4, fading to 0 between 200 and 500 away
+glabel WCBouncyCrate_getJumpSpeed
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop

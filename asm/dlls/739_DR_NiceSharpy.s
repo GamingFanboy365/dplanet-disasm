@@ -50,10 +50,10 @@ dll_gp_relocs
     .word DR_NiceSharpy_control
     .word DR_NiceSharpy_print
     .word DR_NiceSharpy_free
-    .word DR_NiceSharpy_func_7B4
-    .word DR_NiceSharpy_func_9C8
-    .word DR_NiceSharpy_func_B04
-    .word DR_NiceSharpy_func_D78
+    .word DR_NiceSharpy_seqCallback
+    .word DR_NiceSharpy_controlNice
+    .word DR_NiceSharpy_controlGuard
+    .word DR_NiceSharpy_animSounds
 dll_data_relocs
 dll_got_end
 
@@ -94,7 +94,7 @@ glabel DR_NiceSharpy_setup
 /* 0068 */ lw     $t9, GOT_text($gp)
 /* 006C */ sh     $at, 0x4($t6)
 /* 0070 */ lw     $at, 0x0($t2)
-/* 0074 */ addiu  $t9, $t9, %lo(DR_NiceSharpy_func_7B4)
+/* 0074 */ addiu  $t9, $t9, %lo(DR_NiceSharpy_seqCallback)
 /* 0078 */ sw     $at, 0x0($t1)
 /* 007C */ lhu    $at, 0x4($t2)
 /* 0080 */ sh     $at, 0x4($t1)
@@ -121,7 +121,7 @@ glabel DR_NiceSharpy_setup
 /* 00D0 */ lw     $t2, GOT_text($gp)
 /* 00D4 */ lw     $t5, GOT_data($gp)
 /* 00D8 */ addiu  $t1, $t1, %lo(data_18)
-/* 00DC */ addiu  $t2, $t2, %lo(DR_NiceSharpy_func_9C8)
+/* 00DC */ addiu  $t2, $t2, %lo(DR_NiceSharpy_controlNice)
 /* 00E0 */ addiu  $t5, $t5, %lo(data_10)
 /* 00E4 */ sw     $t1, 0x54C($s0)
 /* 00E8 */ sw     $t2, 0x544($s0)
@@ -134,7 +134,7 @@ glabel DR_NiceSharpy_setup
 /* 0100 */ lw     $t6, GOT_data($gp)
 /* 0104 */ lw     $t7, GOT_data($gp)
 /* 0108 */ addiu  $t9, $t9, %lo(data_24)
-/* 010C */ addiu  $t8, $t8, %lo(DR_NiceSharpy_func_B04)
+/* 010C */ addiu  $t8, $t8, %lo(DR_NiceSharpy_controlGuard)
 /* 0110 */ addiu  $t6, $t6, %lo(data_0)
 /* 0114 */ addiu  $t7, $t7, %lo(data_8)
 /* 0118 */ sw     $t9, 0x54C($s0)
@@ -460,7 +460,7 @@ glabel DR_NiceSharpy_control
 /* 05C8 */ lw     $t9, GOT_text($gp)
 /* 05CC */ or     $a0, $s1, $zero
 /* 05D0 */ lw     $a1, 0x30($sp)
-/* 05D4 */ addiu  $t9, $t9, %lo(DR_NiceSharpy_func_D78)
+/* 05D4 */ addiu  $t9, $t9, %lo(DR_NiceSharpy_animSounds)
 /* 05D8 */ jalr   $t9
 /* 05DC */ lw     $a2, 0x548($s0)
 /* 05E0 */ lw     $gp, 0x20($sp)
@@ -599,7 +599,8 @@ glabel DR_NiceSharpy_getStateSize
 /* 07AC */ jr     $ra
 /* 07B0 */ nop
 
-glabel DR_NiceSharpy_func_7B4
+# sequence callback; command 1 removes the guard; reacts to the item the player shows
+glabel DR_NiceSharpy_seqCallback
 /* 07B4 */ lui    $gp, 0x0
 /* 07B8 */ ori    $gp, $gp, 0x0
 /* 07BC */ nop
@@ -742,7 +743,8 @@ glabel DR_NiceSharpy_func_7B4
 /* 09C0 */ jr     $ra
 /* 09C4 */ addiu  $sp, $sp, 0x50
 
-glabel DR_NiceSharpy_func_9C8
+# variant 0: talks (sequence 0); true when shown item 0x380 or 0x381
+glabel DR_NiceSharpy_controlNice
 /* 09C8 */ lui    $gp, 0x0
 /* 09CC */ ori    $gp, $gp, 0x0
 /* 09D0 */ nop
@@ -829,7 +831,8 @@ glabel DR_NiceSharpy_func_9C8
 /* 0AFC */ jr     $ra
 /* 0B00 */ nop
 
-glabel DR_NiceSharpy_func_B04
+# variant 1: talks, attacks player or sidekick nearer than 40; true for player export state 0x40
+glabel DR_NiceSharpy_controlGuard
 /* 0B04 */ lui    $gp, 0x0
 /* 0B08 */ ori    $gp, $gp, 0x0
 /* 0B0C */ nop
@@ -995,7 +998,8 @@ glabel DR_NiceSharpy_func_B04
 /* 0D70 */ jr     $ra
 /* 0D74 */ nop
 
-glabel DR_NiceSharpy_func_D78
+# sounds for the animation events from the table of its variant
+glabel DR_NiceSharpy_animSounds
 /* 0D78 */ lui    $gp, 0x0
 /* 0D7C */ ori    $gp, $gp, 0x0
 /* 0D80 */ nop

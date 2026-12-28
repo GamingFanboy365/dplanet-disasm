@@ -850,3 +850,371 @@
 75:text:7E0 cmdmenuHasChanged # Was the value changed in this frame?
 75:text:7F4 cmdmenuSetEnabled # Can the value be changed?
 79:text:1340 menuWarpSetPage # Sets the open page, 0 for none.
+712:text:0 DIMSnowHorn1_fillStateTable # called by ctor: writes the 13 state functions into the table
+712:text:87C DIMSnowHorn1_runStates # reads pad when ridden (ride state 2), else zero input, drains energy, runs objfsa
+712:text:E88 DIMSnowHorn1_dlSetTextureFrame # walks n frames along the texture list and puts that texture into the display list
+712:text:FA0 DIMSnowHorn1_footDust # footstep bits 2-0x10 of 0x308: dust particles 0x1F9 at the foot
+712:text:1150 DIMSnowHorn1_tryMount # true when standing in state 8, player's item export gives 0x1E and A is pressed
+712:text:124C DIMSnowHorn1_getMountSide # 1 or 2 from field 0x908; player picks his mounting animation by it
+712:text:1274 DIMSnowHorn1_getSeatPos # returns the saved attach point where the rider sits
+712:text:1298 DIMSnowHorn1_checkDismount # true once if flag 2 is set: rider gets off, clears bit 0x3E3
+712:text:1310 DIMSnowHorn1_getDismountSide # 1 or 2 from field 0x907; player picks his animation for getting off
+712:text:1338 DIMSnowHorn1_getCameraFocus # point (0, 80, -25) in the animal's space; player hands it to the camera as focus
+712:text:13FC DIMSnowHorn1_getRideState # always 0; other vehicles return their ride state in this slot
+712:text:140C DIMSnowHorn1_setRideState # stores the state the player sets: 1 mounting, 2 riding, 3 getting off, 0 free
+712:text:141C DIMSnowHorn1_getSteerLean # always 0: no lean for the rider's blend animation
+712:text:1444 DIMSnowHorn1_getRiderAnimSpeed # speed for the rider's animation: negated own speed while in state 11, else 0.005
+712:text:148C DIMSnowHorn1_getRacePlace # always 0; race vehicles return their place in this slot
+712:text:149C DIMSnowHorn1_emptyExport18 # does nothing
+712:text:14A8 DIMSnowHorn1_applyRiderMatrix # builds matrix of attach point 1 at the given scale and makes it current for the rider
+712:text:159C DIMSnowHorn1_seqCallback # sequence callback: picks the state to be in after the sequence, by variant 0x904
+712:text:1860 DIMSnowHorn1_walkToSeqStart # steers the animal to the start place of the sequence before it plays
+712:text:1C78 DIMSnowHorn1_updateLookTarget # looks at the player when nearer than 300 and not ridden
+712:text:1D68 DIMSnowHorn1_stateStart # state 0: chooses the first state from the variant and saved game bits
+712:text:1EB0 DIMSnowHorn1_stateStandTalk # state 1: stands 1200-2400 ticks; A plays sequence 5
+712:text:2024 DIMSnowHorn1_stateFidgetTalk # state 2: one of two idle animations, then back to state 1; A plays sequence 5
+712:text:2174 DIMSnowHorn1_stateStandTalk2 # state 3: as state 1, A plays sequence 6, then 7, or 8 with bit 0x1EE
+712:text:22FC DIMSnowHorn1_stateFidgetTalk2 # state 4: as state 2, A plays sequence 6, then 7, or 8 with bit 0x1EE
+712:text:2470 DIMSnowHorn1_stateFirstTalk # state 5: can be talked to once bit 0x172 is set; plays sequence 0 and sets bit 0x27
+712:text:25E4 DIMSnowHorn1_stateWantFirstItem # state 6: item 0x170 used on it plays sequence 2 and takes one; A plays sequence 1
+712:text:27D4 DIMSnowHorn1_stateWantSecondItem # state 7: item 0x170 used on it plays sequence 4 and takes one; A plays sequence 3
+712:text:29B8 DIMSnowHorn1_stateStand # state 8: stands; stick starts turning (10) or walking (11), A the attack (12)
+712:text:2BA0 DIMSnowHorn1_stateLieDown # state 9: lies down, stays down, gets up on pad input if energy is left
+712:text:2D90 DIMSnowHorn1_stateTurn # state 10: turns on the spot with left/right animation
+712:text:2EEC DIMSnowHorn1_stateWalk # state 11: walks with the stick, slower uphill, animation by speed
+712:text:32C0 DIMSnowHorn1_stateAttack # state 12: animation 0x204 with attack type 11 on until something was hit
+712:text:3430 DIMSnowHorn1_emptyState # the only entry of the second table; returns 0
+712:text:3448 DIMSnowHorn1_emptyExport20 # does nothing
+713:text:0 DR_EarthWarrior_fillStateTable # called by ctor: writes the 8 state functions into the table
+713:text:ABC DR_EarthWarrior_unloadFarFromPlayer # player farther than 600: switches object group 2 of map 0x34 off
+713:text:B54 DR_EarthWarrior_runStates # input from the pad (ridden) or along its curve path, then runs objfsa
+713:text:1684 DR_EarthWarrior_footSteps # footstep bits of 0x308: step sounds and dust, louder kind when fast
+713:text:197C DR_EarthWarrior_tryMount # always 0: mounting is started by its own sequences 5 and 6
+713:text:1990 DR_EarthWarrior_getMountSide # 1 or 2 from field 0xA5F
+713:text:19B8 DR_EarthWarrior_getSeatPos # returns the saved attach point of the rider
+713:text:19DC DR_EarthWarrior_checkDismount # B: picks the side free of walls and plays sequence 7 or 8; true when energy is 0
+713:text:1BB8 DR_EarthWarrior_getDismountSide # 1 or 2 from field 0xA5E
+713:text:1BE0 DR_EarthWarrior_getCameraFocus # point (0, 50, -35) in the animal's space for the camera
+713:text:1CA4 DR_EarthWarrior_getRideState # always 0
+713:text:1CB4 DR_EarthWarrior_setRideState # stores ride state in 0xA5A and sets bits 0x7BC / 0x7D4
+713:text:1D84 DR_EarthWarrior_getRiderAnimSpeed # returns 5.0 and 0: rider copies the animal's animation progress
+713:text:1DAC DR_EarthWarrior_getRacePlace # always 0
+713:text:1DBC DR_EarthWarrior_emptyExport18 # does nothing
+713:text:1DC8 DR_EarthWarrior_applyRiderMatrix # matrix of attach point 2 at the given scale made current for the rider
+713:text:1EBC DR_EarthWarrior_seqCallback # sequence callback; command 14 bursts with particles and sounds
+713:text:21A8 DR_EarthWarrior_stateStart # state 0: sets flag 0x20 unless variant 1, goes to state 1
+713:text:21DC DR_EarthWarrior_stateStand # state 1: stands with idle animations; walk (4), attack (5), collapse (2) without energy
+713:text:2454 DR_EarthWarrior_stateCollapsed # state 2: lies down exhausted, gets up again when energy is 5 or more
+713:text:2704 DR_EarthWarrior_stateTurn # state 3: turns on the spot until the angle is small
+713:text:2860 DR_EarthWarrior_stateWalk # state 4: walks and runs, animation chosen by speed
+713:text:2D80 DR_EarthWarrior_stateAttack # state 5: attack type 5, strength 1 standing, 2 or 3 when running
+713:text:2F90 DR_EarthWarrior_stateHurt # state 6: hurt animation, energy minus one, collapses at 0
+713:text:311C DR_EarthWarrior_stateWaitAtPathEnd # state 7: set at the end of its path; waits for bit 0x5CD, then sets 0x656 and lies down
+713:text:31F8 DR_EarthWarrior_emptyState # the only entry of the second table; returns 0
+713:text:3210 DR_EarthWarrior_turnHead # eases joint 9 towards the given angles, limit 0x1555
+713:text:32EC DR_EarthWarrior_pathCommand # command stored in a path point: 1, 2 or 5 change light effect, subtitle and next talk
+713:text:3420 DR_EarthWarrior_addEnergy # command 1 adds 12 energy and plays a mouth sound
+714:text:0 DR_CloudRunner_fillStateTable # called by ctor: writes the 8 state functions into the table
+714:text:85C DR_CloudRunner_unloadFarFromPlayer # player farther than 600: switches object group 12 off
+714:text:984 DR_CloudRunner_runStates # input from the pad when ridden, else none, then runs objfsa
+714:text:F74 DR_CloudRunner_tryMount # true when standing (state 2) and player nearer than 80; finds out the side
+714:text:10BC DR_CloudRunner_getMountSide # 1 or 2 from field 0x918
+714:text:10E4 DR_CloudRunner_getSeatPos # returns the saved attach point of the rider
+714:text:1108 DR_CloudRunner_checkDismount # B on the ground, or energy 0; B in the air near a perch lands there instead
+714:text:1318 DR_CloudRunner_getDismountSide # 1 or 2 from field 0x917
+714:text:1340 DR_CloudRunner_getCameraFocus # point (0, 16, -16) in the animal's space for the camera
+714:text:1404 DR_CloudRunner_getRideState # always 0
+714:text:1414 DR_CloudRunner_setRideState # stores ride state in 0x912; mounting stops its sequence
+714:text:14D8 DR_CloudRunner_getRacePlace # always 0
+714:text:14E8 DR_CloudRunner_emptyExport18 # does nothing
+714:text:15E8 DR_CloudRunner_seqCallback # sequence callback; command 1 lets it fall to the ground, 2 ends the fall
+714:text:18E0 DR_CloudRunner_stateStart # state 0: goes to state 1 (variant 0) or 2
+714:text:1968 DR_CloudRunner_stateCaged # state 1: random sequences while hanging on object 0x472, until its placement bit is set
+714:text:1B20 DR_CloudRunner_stateStand # state 2: stands still on the ground
+714:text:1C6C DR_CloudRunner_stateExhausted # state 3: lies until energy is not 0, then gets up
+714:text:1DE0 DR_CloudRunner_stateFly # state 4: whole flight: wing beats, gliding, steering, walls
+714:text:2E0C DR_CloudRunner_stateShoot # state 5: shoots fireball object 0x42A forwards
+714:text:303C DR_CloudRunner_stateHurt # state 6: hurt, energy minus one; at 0 sequence 7 and state 7
+714:text:31CC DR_CloudRunner_stateDead # state 7: without energy, counts down and switches object group 12 off
+714:text:3268 DR_CloudRunner_emptyState # the only entry of the second table; returns 0
+714:text:3280 DR_CloudRunner_fireShot # creates fireball 0x42A and sets its range by a line of sight test 300 ahead
+714:text:3560 DR_CloudRunner_emptyExport20 # does nothing
+714:text:3574 DR_CloudRunner_setCollisionShape # mode 0 ground, 1 flying, 2 falling: different line points and sphere
+714:text:37F4 DR_CloudRunner_createHelperD4 # creates object 0xD4 at its place with the given number
+714:text:38A0 DR_CloudRunner_animEvents # animation event bit 1: fires a shot
+716:text:354 kyteFireFlys_kyteCommand # 2: Kyte takes one firefly and gets its value; 3: deletes the taken one
+716:text:49C kyteFireFlys_emptyExport8 # returns 0
+716:text:4B4 kyteFireFlys_kyteQuery # always 0; perches answer questions of Kyte here
+716:text:4CC kyteFireFlys_getKyteTargetType # 8: mask by which Kyte finds targets
+716:text:4DC kyteFireFlys_createFirefly # creates object 0x259 at a random place in the range
+717:text:514 FlameObject_kyteCommand # 0: Kyte starts to flame it (sound 0x591), 1: Kyte stops
+717:text:5C0 FlameObject_emptyExport8 # returns 0
+717:text:5D8 FlameObject_kyteQuery # always 0
+717:text:5F0 FlameObject_getKyteTargetType # 2: target for flaming
+718:text:320 PerchObject_kyteCommand # 5: Kyte has landed: sets the bit of its spot
+718:text:388 PerchObject_emptyExport8 # returns 0
+718:text:3A0 PerchObject_kyteQuery # 0 already used, 1 height above Kyte, 2 rest time 250, 3 no
+718:text:460 PerchObject_getKyteTargetType # 4: target for perching
+718:text:470 PerchObject_seqCallback # player near: offers Kyte's command 1, choosing it sets bit 0x46E
+719:text:4E4 CCvines_emptyExport8 # returns 0
+719:text:4FC CCvines_kyteQuery # always 0
+719:text:514 CCvines_getKyteTargetType # 2: target for flaming
+720:text:3D0 FindKyteObject_kyteCommand # always 0
+720:text:3E4 FindKyteObject_emptyExport8 # returns 0
+720:text:460 FindKyteObject_kyteQuery # always 0
+720:text:478 FindKyteObject_getKyteTargetType # 1: target for the find command
+721:text:5FC SC_beacon_kyteCommand # 0: Kyte starts to flame, 1: lit if wood is there; all three lit warps the player
+721:text:7D4 SC_beacon_emptyExport8 # returns 0
+721:text:7EC SC_beacon_kyteQuery # always 0
+721:text:804 SC_beacon_getKyteTargetType # 2: target for flaming
+721:text:814 SC_beacon_light # fire sounds and effect 0x100A, sets its lit bit, state 4
+721:text:9E0 SC_beacon_seqCallback # sequence callback: flames while lit, light effect while the player is near
+722:text:BEC MMP_mseedrecept_kyteCommand # 0: Kyte starts to flame, 1: opens if a seed was planted
+722:text:D00 MMP_mseedrecept_emptyExport8 # returns 0
+722:text:D18 MMP_mseedrecept_kyteQuery # always 0
+722:text:D30 MMP_mseedrecept_getKyteTargetType # 2: target for flaming
+722:text:D40 MMP_mseedrecept_finish # sound 0x798, sets its done bit and that of the spot, state 4
+722:text:E5C MMP_mseedrecept_seqCallback # sequence callback: only sets flag 1
+723:text:910 GPbonfire_kyteCommand # 0: Kyte starts to flame, 1: lit if there is wood
+723:text:A08 GPbonfire_emptyExport8 # returns 0
+723:text:A20 GPbonfire_kyteQuery # always 0
+723:text:A38 GPbonfire_getKyteTargetType # 2: target for flaming
+723:text:A44 GPbonfire_light # fire sounds and effect 0x104B, sets its lit bit, state 4
+723:text:C24 GPbonfire_seqCallback # sequence callback; command 1 shows its second model
+724:text:2CC CCfireflyfind_kyteCommand # always 0
+724:text:2E0 CCfireflyfind_emptyExport8 # returns 0
+724:text:35C CCfireflyfind_kyteQuery # always 0
+724:text:374 CCfireflyfind_getKyteTargetType # 1: target for the find command
+725:text:354 SC_flamegamefla_kyteCommand # 0: Kyte starts to flame it, 1: Kyte stops
+725:text:3A4 SC_flamegamefla_emptyExport8 # returns 0
+725:text:3BC SC_flamegamefla_kyteQuery # always 0
+725:text:3D4 SC_flamegamefla_getKyteTargetType # 2 (flaming) only while flag 4 is set, else no target
+726:text:364 RestPerch_kyteCommand # 5: Kyte has landed: random rest time, sets the bit of its spot
+726:text:3F8 RestPerch_emptyExport8 # returns 0
+726:text:410 RestPerch_kyteQuery # 1 height above Kyte, 2 rest time from the placement, 3 whether the player moves fast
+726:text:4F4 RestPerch_getKyteTargetType # 4: target for perching
+726:text:504 RestPerch_updatePlayerSpeed # running average of the player's speed (debug text " AVG %f ")
+727:text:4BC KyteCurveCreate_setPointCount # creates or deletes curve point objects 0x6E up to the wanted number
+727:text:6B0 KyteCurveCreate_placePoints # puts the curve points around the object and links them to a path
+728:text:8F8 CRSnowClaw_seqCallback # commands: get on and off the bike, wait for bits, start and end the race object
+728:text:EC8 CRSnowClaw_emptyStub # only copies three constants to its stack, no effect
+729:text:150 CRCloudRace_seqCallback # sequence callback: only sets flag 1
+729:text:178 CRCloudRace_runStates # race state: 2 waits until the player rides, 3 running, 4 finished, 5 back to 2
+729:text:308 CRCloudRace_stateRacing # bit 0x2E8 ends the race; player off his mount with 0x4A9: resets all race bits
+730:text:2EC CRSpellstone_setState # stores a new state, 2 lifts it by 4; tells whether the old one was 1
+730:text:334 CRSpellstone_isNotState2 # true unless state is 2
+732:text:0 CRSnow_moveAlongTrack # advances the race position by a distance; random branch where the track forks
+732:text:18FC CRSnow_tryMount # gives the mounting side if its bit is set and it is no rival's bike
+732:text:1980 CRSnow_getMountSide # field 0x3ED
+732:text:1990 CRSnow_getSeatPos # returns the saved seat point
+732:text:19B4 CRSnow_checkDismount # 2 when B is pressed and flag 8 is off
+732:text:1A24 CRSnow_getDismountSide # always 2
+732:text:1A34 CRSnow_getCameraFocus # returns the saved focus point for the camera
+732:text:1A58 CRSnow_getRideState # ride state the rider set last
+732:text:1A68 CRSnow_setRideState # stores ride state; 2 gives the player full energy, top speeds and the energy bar
+732:text:1B10 CRSnow_getSteerLean # steering angle / 2500 limited to 1, and its side
+732:text:1C28 CRSnow_getRacePlace # field 0x3F1; map control compares it with 1 at the end of the race
+732:text:1C38 CRSnow_placeOnTrackStart # puts the bike on the start point of its track and resets it
+732:text:1DB8 CRSnow_emptyExport19 # does nothing
+732:text:1DC8 CRSnow_driveFx # called by print: exhaust and snow particles by speed, wall scraping sound
+732:text:2340 CRSnow_movePlayerBike # player bike: acceleration, drag, slope and wall handling of one step
+732:text:2E64 CRSnow_moveRivalBike # rival bike: shorter version of the same step, no wall test, fixed speed limits
+732:text:3694 CRSnow_buildMatrix # matrix from own angles and position, optional pitch, roll and steering
+732:text:3748 CRSnow_checkHits # hits 13 and 20 slow it down for a while, hit 29 gives energy
+732:text:3860 CRSnow_seqCallback # commands 2 (bit 0x499) and 3 (frees the bar); keeps speed and engine sound going
+732:text:3AF8 CRSnow_collideWalls # tests the corner points against walls and pushes the bike back
+732:text:3DAC CRSnow_steerAlongTrack # rival driver: angle to the next track point gives stick values (" YJOY %i ")
+732:text:3FE0 CRSnow_resetCollision # takes the corner points anew after a jump to another place
+732:text:40FC CRSnow_updateSounds # engine, skid and wind sounds by speed, and snow spray effects
+733:text:9A4 DR_LaserCannon_findTarget # sidekick being a decoy for 600 ticks, else the player's mount, else the player
+733:text:AF0 DR_LaserCannon_aim # turns joint 0 to the target by a delayed angle; true if still off by more than 0x100
+733:text:D74 DR_LaserCannon_fireBullet # takes the first free of its 5 bullets and fires it at the target
+733:text:E98 DR_LaserCannon_createBullet # creates bullet object 0x429 80 above
+733:text:F54 DR_LaserCannon_scrollTexture # moves texture 0 by 8 per tick, wraps at 512
+734:text:C34 DR_PushCart_push # gives the cart speed force/weight in the direction of the pusher; returns its speed
+734:text:DD8 DR_PushCart_trackCommand # command of the track point just passed: buffers, stops, speed changes, game bits
+734:text:133C DR_PushCart_bounce # reverses its speed with loss, shakes the camera if the player is on it, sound 0x856
+734:text:1434 DR_PushCart_countRiders # counts objects of group 0x1B standing on it, at most 6
+734:text:1588 DR_PushCart_createLoads # creates n loads at fixed places with the cart's angles
+734:text:1624 DR_PushCart_createLoad # creates object 0x6D as child of the cart
+734:text:16EC DR_PushCart_checkSwitches # reacts to bits 0x661, 0x649, 0x676, 0x690: starts, stops and turns round
+734:text:1A10 DR_PushCart_nextTrackPoint # shifts the curve segment one point on, taking the given branch, and rebuilds its coefficients
+734:text:1FD8 DR_PushCart_chooseNextPoint # n-th (or random) neighbour of a track point reached forwards, except one
+734:text:20BC DR_PushCart_choosePreviousPoint # n-th (or random) neighbour of a track point reached backwards, except one
+734:text:21A0 DR_PushCart_startTrackAt # sets the curve movement up at the track point with the given id
+734:text:25A4 DR_PushCart_placeOnTrack # first frame: start point by bit 0x788, or nearest track, 3 above it
+735:text:3C4 DRbullet_isFree # true when its state is 0 (not flying)
+735:text:3DC DRbullet_fire # speed from one point to another, sound, range by line of sight, creates its glow
+735:text:7C4 DRbullet_explode # particles and sounds, then fades out within 128 ticks
+735:text:A1C DRbullet_createGlow # creates effect object 0x263 with the given number
+737:text:294 DRLavaControl_takeHit # hit 25: one strength less with particles; at 0 sets its bit and counts bit 0x789 up
+737:text:47C DRLavaControl_updateLevel # brightness of the nearest light and size of the effect by the strength left
+737:text:604 DRLavaControl_createEffect # creates effect object 0x263 for the level, 30 above
+737:text:720 DRLavaControl_emitParticles # particles 0x683 and 0x684, how often depends on the level
+739:text:7B4 DR_NiceSharpy_seqCallback # sequence callback; command 1 removes the guard; reacts to the item the player shows
+739:text:9C8 DR_NiceSharpy_controlNice # variant 0: talks (sequence 0); true when shown item 0x380 or 0x381
+739:text:B04 DR_NiceSharpy_controlGuard # variant 1: talks, attacks player or sidekick nearer than 40; true for player export state 0x40
+739:text:D78 DR_NiceSharpy_animSounds # sounds for the animation events from the table of its variant
+740:text:3F8 DR_tube_animateTextures # for each of three bits: moves its texture on or resets it
+740:text:4B8 DR_tube_scrollTexture # texture frame plus 16 per tick, wraps
+740:text:548 DR_tube_resetTexture # texture frame to 0
+740:text:58C DR_tube_readBits # packs three game bits into one mask
+741:text:1D8 DR_CageControl_seqCallback # sequence callback: winch sounds while its bit is on, 4 ends when the cage is done
+744:text:3C4 DR_Chimmey_takeHits # lowers its counter by n; true when it is used up
+744:text:3F4 DR_Chimmey_setCamera # switches to camera mode 0x5A looking at it, or back to normal
+745:text:CAC DR_Cage_seqCallback # sequence callback: moves the hanging part and the second object with the cage
+747:text:580 DR_Shackle_drawOnJoint # hangs itself between two joints of the given model, draws itself and moves its chain
+747:text:7D4 DR_Shackle_getSlot # number of the attach place from the placement
+747:text:7E4 DR_Shackle_seqCallback # sequence callback; command 2 detaches it, 1 attaches it again
+749:text:594 DR_Rock_drawOnJoint # while attached: takes place and angle of a joint of the given model and draws itself
+749:text:870 DR_Rock_getSlot # attach place from the placement, -1 when no longer attached
+749:text:89C DR_Rock_detach # clears the attached flag
+749:text:8B8 DR_Rock_seqCallback # sequence callback; 1 attaches, 2 detaches; puts it on the ground
+750:text:0 DR_HighTop_fillStateTable # called by ctor: writes the 9 state functions into the table
+750:text:C44 DR_HighTop_footSteps # footstep bits of 0x308: step sounds and dust
+750:text:EA4 DR_HighTop_seqCallback # sequence callback: copies the neck joint's angles to five more joints
+750:text:FC8 DR_HighTop_stateStart # state 0: goes to state 4
+750:text:FE0 DR_HighTop_stateStand # state 1: stands, walks (2) when there is input
+750:text:10F4 DR_HighTop_stateWalk # state 2: walks, animation chosen by speed
+750:text:14D0 DR_HighTop_stateHurt # state 3: hurt, sequence 3 at 3 energy left, sequence 6 at 0, then back to the old state
+750:text:16A4 DR_HighTop_emptyState # the only entry of the second table; returns 0
+750:text:16BC DR_HighTop_turnHead # eases joint 9 towards the given angles, limit 0x1555
+750:text:1798 DR_HighTop_pathCommand # command stored in a path point: light effects, sequences, states 7 and 8, bits
+750:text:1984 DR_HighTop_stateCaptive # state 4: moans and calls until bit 0x62B is set
+750:text:1CCC DR_HighTop_stateWaitFreed # state 5: stands still until bit 0x630 is set
+750:text:1D8C DR_HighTop_stateStartPath # state 6: sets out along the path from point 0x3463A
+750:text:1E60 DR_HighTop_stateWaitTalk # state 7: does nothing but be ready to talk (sequence 5)
+750:text:1E94 DR_HighTop_stateRest # state 8: lowers itself for 400 ticks and gets up again
+750:text:2064 DR_HighTop_getHeadPoint # point 260 in front of it and 205 up
+750:text:2120 DR_HighTop_createHelperD4 # creates object 0xD4 at its place with the given number
+754:text:3AC DR_SupPortal_seqCallback # command 1 sets its bit; bit 0x783 warps the player to 0x58
+755:text:3DC DRProjectileSwi_showPosition # texture frame and sound for switch on or off
+756:text:2E8 DRCollapsePieac_placeShadow # puts its shadow at the given height
+756:text:310 DRCollapsePieac_fadeOut # counts its time, fades in the last 127 ticks; true at the end
+756:text:3AC DRCollapsePieac_fall # gravity, bounce with camera shake and sound; true when it lies still
+756:text:840 DRCollapsePieac_startFall # puts it back on its placement with random spin and life time
+757:text:27C DR_CollapseTube_animateTexture # moves the texture on, or lets it flicker at random
+757:text:33C DR_CollapseTube_seqCallback # sequence callback: attack on, command 1 shakes the camera
+759:text:468 DR_CaveIn_scrollTextures # moves all its textures at their own speed times a factor
+759:text:528 DR_CaveIn_scrollTexture # moves one texture, wraps at 2048
+759:text:598 DR_CaveIn_shakeCamera # now and then shakes the camera, less when the player is far
+759:text:68C DR_CaveIn_emitDust # dust particles on the way from it to a point
+759:text:828 DR_CaveIn_seqCallback # speed from its opacity value (" CaveIn Speed : "); command 1 makes it collapse
+759:text:970 DR_CaveIn_collapse # sets its bit, second model, no more hits, stops the sounds
+760:text:2FC DR_LightBeam_scrollTexture # moves its texture (" ScROLL %i "), wraps at 2048
+761:text:2F0 DR_Platform_seqCallback # moves up or down by its bits; breaks down with bit 0x656
+761:text:590 DR_Platform_toggleSideBit # flips one of two bits by the side of a plane the camera is on
+764:text:218 DR_CloudPerch_land # called by the CloudRunner: stores the perch number in 0x7A9, plays sequence 1
+764:text:28C DR_CloudPerch_callCloudRunner # if its bit is set: loads the CloudRunner's object group and plays sequence 2
+765:text:144 DR_EarthCallPad_callEarthWarrior # if its bit is set: loads the EarthWarrior's object group and plays sequence 0
+766:text:42C DR_BarrelPositi_seqCallback # command 1 sets its bit, 2 jumps to another place in the sequence
+767:text:47C SPFruit_seqCallback # only sets the function for the end of the sequence
+767:text:4AC SPFruit_seqEnd # hides the item if it is sold now and clears the shop's current item
+768:text:398 SPShop_getState # first byte, set by startSequence
+768:text:3A8 SPShop_startSequence # stores the state; if not 0 plays the given sequence
+768:text:40C SPShop_isInStock # item's stock bit (one per hero), or true if it has none
+768:text:4D8 SPShop_isSold # item's sold bit (one per hero), false if it has none
+768:text:5A4 SPShop_getLowestPrice # byte 0: least offer the shopkeeper accepts
+768:text:5E8 SPShop_getUnusedPrice # byte 4, a price below the lowest one or 0; no caller found
+768:text:62C SPShop_getAskingPrice # byte 5: asking price, drawn from three at setup
+768:text:670 SPShop_getItemTextId # field 0xE; the item shows this text
+768:text:6B4 SPShop_setCurrentItem # item the player is looking at, -1 for none
+768:text:6C4 SPShop_getCurrentItem # item the player is looking at
+768:text:6D4 SPShop_sellCurrentItem # takes the money, gives health or magic or sets the item's sold bit
+768:text:884 SPShop_startScarabGame # clears both counters and stores the number to reach
+768:text:89C SPShop_addScarabs # adds to the two counters of the scarab game
+768:text:8C0 SPShop_getScarabCounts # returns both counters and the number to reach
+768:text:8E4 SPShop_drawPrices # for all 60 items picks one of three asking prices at random
+769:text:494 SPShopKeeper_pushState # puts a state on the state stack unless it is full
+769:text:4F4 SPShopKeeper_popState # takes the state from the top of the stack, 0 if empty
+769:text:558 SPShopKeeper_emptyCheck1 # always 0; a removed test when the player comes in
+769:text:564 SPShopKeeper_emptyCheck2 # always 0; second removed test when the player comes in
+769:text:570 SPShopKeeper_createScarabs # creates n scarabs and three quarters of n of the second kind
+769:text:7E4 SPShopKeeper_faceTarget # turns to an object, at once or slowly; returns the distance
+769:text:954 SPShopKeeper_hover # moves up and down on a sine, new height each round
+769:text:A1C SPShopKeeper_seqCallback # starts haggling with the current item, commands for scarabs, warps, menu and camera
+769:text:E80 SPShopKeeper_seqEnd # after the bet: starts the 30 s timer, music and the number of scarabs to catch
+769:text:FC8 SPShopKeeper_seqCondition # tests of the sequence: enter offer (20) or bet (23), accepted (21), refused for good (22)
+769:text:1294 SPShopKeeper_showNumber # puts three digits on textures 6 to 8
+771:text:7DC SPDrape_chooseSide # side of the curtain's plane an object is on decides the animation set
+773:text:0 WCQueenEarthWal_fillStateTables # called by ctor: 2 body states and 3 behaviour states
+773:text:358 WCQueenEarthWal_placeShadow # shadow at a point 8 in front of it
+773:text:434 WCQueenEarthWal_stateEmpty # body state 0: returns 0
+773:text:44C WCQueenEarthWal_stateIdle # body state 1: animation 0x1C
+773:text:4B8 WCQueenEarthWal_thinkStart # behaviour 0: goes to behaviour 1
+773:text:4D0 WCQueenEarthWal_thinkWait # behaviour 1: no head turning until field 0x828 is under 100
+773:text:564 WCQueenEarthWal_thinkWatch # behaviour 2: allows the head to turn
+774:text:3F4 WCKingEarthWalk_seqCallback # sequence callback: only clears flag 1
+775:text:0 WCTrex_fillStateTables # called by ctor: 4 body states and 4 behaviour states
+775:text:4A8 WCTrex_placeShadow # shadow at its own place
+775:text:584 WCTrex_stateStart # body state 0: goes to state 1
+775:text:59C WCTrex_stateIdle # body state 1: standing animation
+775:text:608 WCTrex_stateWalkPath # body state 2: follows its curve, animation by speed
+775:text:728 WCTrex_stateFacePlayer # body state 3: computes the angle to the player, result is not used
+775:text:7E8 WCTrex_thinkStart # behaviour 0: goes to behaviour 1
+775:text:800 WCTrex_thinkPatrol # behaviour 1: moves along the path until the player is nearer than 200
+775:text:8DC WCTrex_thinkWatch # behaviour 2: stands; back to patrol beyond 220, attack (3) under 100
+775:text:9E4 WCTrex_thinkAttack # behaviour 3: body state 3 until its animation is over
+776:text:224 WCBouncyCrate_getJumpSpeed # 2 near an object of group 4, fading to 0 between 200 and 500 away
+779:text:464 WCLevelControl_sunTileToWorld # centre of tile (x, z) of the day puzzle: 48 wide, from the map block's corner
+779:text:534 WCLevelControl_sunWorldToTile # tile (x, z) of a place in the day puzzle
+769:text:0 SPShopKeeper_fillStateTable # called by ctor: writes the 8 state functions into the table
+769:text:13BC SPShopKeeper_stateStart # state 0: tells the shop which greeting to play (both tests always 0); goes to state 1
+769:text:14A0 SPShopKeeper_stateCounter # state 1: hovers with idle animations, A plays one of three sequences; leaves when bit 0x617 is off
+769:text:1918 SPShopKeeper_stateOfferGame # state 2: hovers, A sets bit 0x61D; leaves when bit 0x617 is off
+769:text:1A74 SPShopKeeper_stateScarabGame # state 3: invisible; ends when time is up or the goal is reached, bit 0x624 won, 0x625 lost
+769:text:1C00 SPShopKeeper_stateGone # state 4: waits for bit 0x617, then appears
+769:text:1C58 SPShopKeeper_stateAppear # state 5: jumps to the spot nearest the player and fades in, then takes the state from the stack
+769:text:1E78 SPShopKeeper_stateVanish # state 6: fades out, then takes the state from the stack
+769:text:1F04 SPShopKeeper_emptyState7 # state 7: returns 0
+745:text:DEC DR_Cage_wasHit # flag 0x40, set when the cage was hit this frame; the caged CloudRunner then plays sequence 2
+779:text:64C WCLevelControl_sunSetTile # writes one tile of the 8 x 8 day puzzle
+779:text:6C0 WCLevelControl_sunGetTile # reads one tile of the 8 x 8 day puzzle
+779:text:730 WCLevelControl_sunFindStart # tile of the start layout that holds the given block number
+779:text:7FC WCLevelControl_sunFindSolved # tile of the finished layout that holds the given block number
+779:text:8C8 WCLevelControl_sunFindSlideEnd # where a pushed block stops: 1 at a block, 2 on a goal (tile 5 or more), 4 outside
+779:text:BA8 WCLevelControl_moonTileToWorld # centre of tile (x, z) of the night puzzle
+779:text:C78 WCLevelControl_moonWorldToTile # tile (x, z) of a place in the night puzzle
+779:text:D90 WCLevelControl_moonSetTile # writes one tile of the 8 x 8 night puzzle
+779:text:E04 WCLevelControl_moonGetTile # reads one tile of the 8 x 8 night puzzle
+779:text:E74 WCLevelControl_moonFindStart # as sunFindStart for the night puzzle
+779:text:F40 WCLevelControl_moonFindSolved # as sunFindSolved for the night puzzle
+779:text:100C WCLevelControl_moonFindSlideEnd # as sunFindSlideEnd for the night puzzle
+779:text:12EC WCLevelControl_seqCallback # sequence callback: delayed bit 0x7F7 or 0x802; command 1 starts the timed part of act 2
+779:text:1444 WCLevelControl_controlAct1 # two runs with a 60 s timer and own music, sequence 0 when both are done
+779:text:1928 WCLevelControl_controlAct2 # 60 s timer with doors, and both block puzzles, reset when day or night comes
+779:text:1CF4 WCLevelControl_resetSunPuzzle # copies the start layout of the day puzzle back, count bit 0x810 to 0
+779:text:1D54 WCLevelControl_resetMoonPuzzle # copies the start layout of the night puzzle back, count bit 0x811 to 0
+781:text:6CC WCPressureSwitc_seqCallback # command 1 stores the places of the objects on it, 2 puts it back and clears its bit
+782:text:FF0 WCPushBlock_canReappear # true at its time of day if the player is more than 56 away from its start tile
+784:text:2A0 WCTrexStatue_seqCallback # command 1 switches to its second texture frame for good
+785:text:634 WCInvUseObj_seqCallback # 1 sets its bit and texture, 2 jumps in the sequence, 3 sets the restart point
+787:text:43C WCApertureSymbo_seqCallback # command 1 sets its flag 2
+787:text:490 WCApertureSymbo_getGlow # 0-255: strongest in the middle of the screen and of its time range ("dpos=%f dt=%f")
+789:text:51C WCTempleDial_showProgress # lights the three lamps in the map block by the mask of right moves
+790:text:500 WCTempleBridge_seqCallback # command 1 makes the bridge appear, piece by piece more opaque
+790:text:7A4 WCTempleBridge_waveVertices # moves its points in a sine wave and sets their opacity
+791:text:544 WCFloorTile_updateHitLine # switches the hit line of the hole on or off by flag 1
+793:text:950 BWLog_tryMount # true if free, near a place of group 0x17 and player nearer than 50
+793:text:B48 BWLog_checkDismount # true for B near a landing place when the log is slow (under 2)
+793:text:C3C BWLog_getDismountSide # always 0
+793:text:C4C BWLog_getCameraFocus # point (0, 0, -10) in the log's space for the camera
+793:text:D08 BWLog_getRideState # ride state in 0x32E
+793:text:D18 BWLog_setRideState # stores ride state, tells the player and switches the camera to action 0x2B or back
+793:text:E2C BWLog_getSteerLean # progress of the roll and which side, for the rider's animation
+793:text:E48 BWLog_getRiderAnimSpeed # always -0.006
+793:text:E70 BWLog_getRacePlace # always 0
+793:text:E80 BWLog_emptyExport18 # does nothing
+793:text:E8C BWLog_emptyExport19 # does nothing
+793:text:E9C BWLog_emptyExport20 # does nothing
+793:text:EB0 BWLog_floatEnd # buoyancy, drag and splash sounds of one end of the log ("Water too high")
+793:text:1600 BWLog_readPad # A twice within 15 ticks with the stick aside starts a roll, A alone pushes
+793:text:178C BWLog_startRoll # sets speed and curve for a full turn to the left or right
+793:text:1858 BWLog_updateRoll # turns the log about its long axis by a Hermite curve until a full turn is done
+793:text:1A4C BWLog_emptyMove # called for moves 3 and 4, does nothing
+793:text:1A5C BWLog_updateSteering # normal ride: leans, turns with the stick, A pushes forward for 30 ticks
+793:text:1C18 BWLog_sampleCurrents # averages the water current objects (group 0x16) near both ends of the log
+793:text:2020 BWLog_updateSounds # water sound by speed and depth, bump sound 0x76D on new wall contact
+793:text:2444 BWLog_waterFx # particles 0x76C, more of them the more the current outruns the log
+794:text:178 BWAlphaAnim_flickerAlpha # lets the opacity of the tagged points swing between 180 and 255
+796:text:1E8 AMLevelControl_seqCallback # sequence callback: only sets field 0xDC

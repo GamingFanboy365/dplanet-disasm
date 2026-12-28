@@ -37,25 +37,26 @@ got_import objCalcAnimSpeed, 0x58
 got_import curveMoveAdvance, 0x5C
 got_import mathRnd, 0x60
 dll_gp_relocs
-    .word WCTrex_func_0
+    .word WCTrex_fillStateTables
     .word WCTrex_ctor
     .word WCTrex_setup
     .word WCTrex_control
     .word WCTrex_print
     .word WCTrex_free
-    .word WCTrex_func_4A8
-    .word WCTrex_func_59C
-    .word WCTrex_func_608
-    .word WCTrex_func_728
-    .word WCTrex_func_800
-    .word WCTrex_func_8DC
-    .word WCTrex_func_9E4
+    .word WCTrex_placeShadow
+    .word WCTrex_stateIdle
+    .word WCTrex_stateWalkPath
+    .word WCTrex_stateFacePlayer
+    .word WCTrex_thinkPatrol
+    .word WCTrex_thinkWatch
+    .word WCTrex_thinkAttack
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WCTrex_func_0
+# called by ctor: 4 body states and 4 behaviour states
+glabel WCTrex_fillStateTables
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -71,14 +72,14 @@ glabel WCTrex_func_0
 /* 0030 */ lw     $t1, GOT_text($gp)
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
-/* 003C */ addiu  $t6, $t6, %lo(WCTrex_func_584)
-/* 0040 */ addiu  $t7, $t7, %lo(WCTrex_func_59C)
-/* 0044 */ addiu  $t8, $t8, %lo(WCTrex_func_608)
-/* 0048 */ addiu  $t9, $t9, %lo(WCTrex_func_728)
-/* 004C */ addiu  $t0, $t0, %lo(WCTrex_func_7E8)
-/* 0050 */ addiu  $t1, $t1, %lo(WCTrex_func_800)
-/* 0054 */ addiu  $t2, $t2, %lo(WCTrex_func_8DC)
-/* 0058 */ addiu  $t3, $t3, %lo(WCTrex_func_9E4)
+/* 003C */ addiu  $t6, $t6, %lo(WCTrex_stateStart)
+/* 0040 */ addiu  $t7, $t7, %lo(WCTrex_stateIdle)
+/* 0044 */ addiu  $t8, $t8, %lo(WCTrex_stateWalkPath)
+/* 0048 */ addiu  $t9, $t9, %lo(WCTrex_stateFacePlayer)
+/* 004C */ addiu  $t0, $t0, %lo(WCTrex_thinkStart)
+/* 0050 */ addiu  $t1, $t1, %lo(WCTrex_thinkPatrol)
+/* 0054 */ addiu  $t2, $t2, %lo(WCTrex_thinkWatch)
+/* 0058 */ addiu  $t3, $t3, %lo(WCTrex_thinkAttack)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -99,7 +100,7 @@ glabel WCTrex_ctor
 /* 0098 */ sw     $gp, 0x18($sp)
 /* 009C */ sw     $a0, 0x20($sp)
 /* 00A0 */ lw     $t9, GOT_text($gp)
-/* 00A4 */ addiu  $t9, $t9, %lo(WCTrex_func_0)
+/* 00A4 */ addiu  $t9, $t9, %lo(WCTrex_fillStateTables)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -295,7 +296,7 @@ glabel WCTrex_control
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ or     $a0, $s1, $zero
 /* 0388 */ lw     $t9, GOT_text($gp)
-/* 038C */ addiu  $t9, $t9, %lo(WCTrex_func_4A8)
+/* 038C */ addiu  $t9, $t9, %lo(WCTrex_placeShadow)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x28($sp)
@@ -383,7 +384,8 @@ glabel WCTrex_getStateSize
 /* 04A0 */ jr     $ra
 /* 04A4 */ nop
 
-glabel WCTrex_func_4A8
+# shadow at its own place
+glabel WCTrex_placeShadow
 /* 04A8 */ lui    $gp, 0x0
 /* 04AC */ ori    $gp, $gp, 0x0
 /* 04B0 */ nop
@@ -440,7 +442,8 @@ glabel WCTrex_func_4A8
 /* 057C */ jr     $ra
 /* 0580 */ nop
 
-glabel WCTrex_func_584
+# body state 0: goes to state 1
+glabel WCTrex_stateStart
 /* 0584 */ sw     $a0, 0x0($sp)
 /* 0588 */ sw     $a1, 0x4($sp)
 /* 058C */ sw     $a2, 0x8($sp)
@@ -448,7 +451,8 @@ glabel WCTrex_func_584
 /* 0594 */ jr     $ra
 /* 0598 */ nop
 
-glabel WCTrex_func_59C
+# body state 1: standing animation
+glabel WCTrex_stateIdle
 /* 059C */ lui    $gp, 0x0
 /* 05A0 */ ori    $gp, $gp, 0x0
 /* 05A4 */ nop
@@ -478,7 +482,8 @@ glabel WCTrex_func_59C
 /* 0600 */ jr     $ra
 /* 0604 */ nop
 
-glabel WCTrex_func_608
+# body state 2: follows its curve, animation by speed
+glabel WCTrex_stateWalkPath
 /* 0608 */ lui    $gp, 0x0
 /* 060C */ ori    $gp, $gp, 0x0
 /* 0610 */ nop
@@ -553,7 +558,8 @@ glabel WCTrex_func_608
 /* 0720 */ jr     $ra
 /* 0724 */ nop
 
-glabel WCTrex_func_728
+# body state 3: computes the angle to the player, result is not used
+glabel WCTrex_stateFacePlayer
 /* 0728 */ lui    $gp, 0x0
 /* 072C */ ori    $gp, $gp, 0x0
 /* 0730 */ nop
@@ -606,7 +612,8 @@ glabel WCTrex_func_728
 /* 07E0 */ jr     $ra
 /* 07E4 */ nop
 
-glabel WCTrex_func_7E8
+# behaviour 0: goes to behaviour 1
+glabel WCTrex_thinkStart
 /* 07E8 */ sw     $a0, 0x0($sp)
 /* 07EC */ sw     $a1, 0x4($sp)
 /* 07F0 */ sw     $a2, 0x8($sp)
@@ -614,7 +621,8 @@ glabel WCTrex_func_7E8
 /* 07F8 */ jr     $ra
 /* 07FC */ nop
 
-glabel WCTrex_func_800
+# behaviour 1: moves along the path until the player is nearer than 200
+glabel WCTrex_thinkPatrol
 /* 0800 */ lui    $gp, 0x0
 /* 0804 */ ori    $gp, $gp, 0x0
 /* 0808 */ nop
@@ -675,7 +683,8 @@ glabel WCTrex_func_800
 /* 08D4 */ jr     $ra
 /* 08D8 */ addiu  $sp, $sp, 0x30
 
-glabel WCTrex_func_8DC
+# behaviour 2: stands; back to patrol beyond 220, attack (3) under 100
+glabel WCTrex_thinkWatch
 /* 08DC */ lui    $gp, 0x0
 /* 08E0 */ ori    $gp, $gp, 0x0
 /* 08E4 */ nop
@@ -746,7 +755,8 @@ glabel WCTrex_func_8DC
 /* 09DC */ jr     $ra
 /* 09E0 */ nop
 
-glabel WCTrex_func_9E4
+# behaviour 3: body state 3 until its animation is over
+glabel WCTrex_thinkAttack
 /* 09E4 */ lui    $gp, 0x0
 /* 09E8 */ ori    $gp, $gp, 0x0
 /* 09EC */ nop
