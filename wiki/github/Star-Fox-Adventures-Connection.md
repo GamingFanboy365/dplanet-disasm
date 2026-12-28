@@ -58,6 +58,7 @@ finished after this ROM.
   ([Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures)).
 * Some voices stayed. 51 recordings of this ROM are heard in the demo, among them lines that Sabre speaks here at the end of the snow bike race, a scene
   that belongs to Fox there.
+* The demo's newer Nintendo 64 files can be [put into the ROM and played](../../docs/kiosk_rom.md).
 
 ## Sources
 

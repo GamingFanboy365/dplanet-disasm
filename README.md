@@ -105,6 +105,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game
+* [A ROM with the data of that demo](docs/kiosk_rom.md): puts the demo's newer Nintendo 64 files into your ROM
 * [Wiki](wiki/README.md)
 * [Roadmap](docs/roadmap.md): what is next, with a fixed N64 version and a GameCube port as later projects
 

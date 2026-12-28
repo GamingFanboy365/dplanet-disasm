@@ -20,9 +20,9 @@
 # Where: core `mmAlloc` 0x80016AA8
 # Bug: The game has three heaps. A request of 4,500 bytes or more looked only in the first and second,
 #   one of 1,024 or more only in the second and third, a smaller one only in the third. So a
-#   request could fail while 100 KB lay free. Diamond Bay crashed this way.
+#   request could fail while 100 KB lay free. No map was seen to get that far in normal play.
 # Now: The order is the same, but the heaps that are left are tried too.
-# Seen: game
+# Seen: code
 @core 80016AA8-80016BB4
     addiu      $sp, $sp, -0x28
     sw         $s0, 0x18($sp)

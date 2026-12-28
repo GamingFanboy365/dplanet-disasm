@@ -8,6 +8,8 @@ still carries a large part of the Nintendo 64 project. This page lists what it s
 "ROM" is the Nintendo 64 build of 1 December 2000, "disc" is the demo disc. All numbers were
 measured on the files of both. The disc has 2,916 files.
 
+[`tools/kiosk_rom.py`](kiosk_rom.md) puts the newer Nintendo 64 files of the disc into your ROM, so that they can be played.
+
 ## Overview
 
 | Find | Why it matters |

@@ -25,10 +25,10 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   entry says where the bug is, what goes wrong and how to see it, and is tried in
   the [emulator](emulator.md) before and after the fix.
 * **Fixes.** Crashes, wrong results, dead ends and broken scripts.
-* **Memory.** The game could run out of it even with the Expansion Pak: Diamond Bay
-  (map 35), started as from the level select, crashed while loading. Of the 4,006,080 bytes of
-  the main heap 6,208 were free when the sword asked for 15,000, while the third heap had 103,024 left that nobody
-  asked. Now every heap is tried. Left to do: requests that fail are often not checked.
+* **Memory.** A request for memory could fail while another heap had room. Now every heap is tried. Left to do: requests that
+  fail are often not checked. No map tested so far runs out of memory. In Diamond Bay (map 35), one of the fullest, the unchanged game kept
+  at least 817 KB of the main heap free, in three runs of 30 to 70 seconds with both heroes. An earlier version of this page said that this map crashes. That was
+  **wrong**: the test had jumped there from the game select screen without freeing its 614 KB of pictures.
 * **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
 * **From start to end.** The ROM has unfinished places where the story stops. First comes a list of every step
   of the story and where it breaks. Then each gap is closed, with unused content of the ROM where there is some. What has to be newly
