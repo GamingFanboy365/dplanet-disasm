@@ -275,13 +275,17 @@ def clamp(shape, axis, half):
     return [part for part in parts if part]
 
 
+HIDDEN = 0x200000       # flag of a shape: not drawn, only collision
+
+
 def model_parts(d):
-    """Unpacked model -> joints, hit spheres, texture numbers, shapes."""
+    """Unpacked model -> joints, hit spheres, texture numbers, shapes (texture, first command, flags)."""
     o = struct.unpack_from(">16I", d)
     joints = [struct.unpack_from(">bB2x3f", d, o[8] + 16 * k) for k in range(d[0x6F])]
     spheres = [struct.unpack_from(">5h4B", d, o[10] + 14 * k) for k in range(d[0x6E])]
     tex = [struct.unpack_from(">I", d, o[0] + 8 * k)[0] for k in range(d[0x73])]
-    shapes = [(d[o[2] + 16 * k], struct.unpack_from(">I", d, o[2] + 16 * k + 12)[0] & 0x7FF) for k in range(d[0x70])]
+    shapes = [(d[o[2] + 16 * k], struct.unpack_from(">H", d, o[2] + 16 * k + 8)[0],
+               struct.unpack_from(">I", d, o[2] + 16 * k + 12)[0]) for k in range(d[0x70])]
     return joints, spheres, tex, shapes
 
 
@@ -325,28 +329,37 @@ def standing_pose(a, i, joints):
 
 
 def model_triangles(d, pose=None):
-    """Follows the display list: yields (shape, 3 x (x, y, z, s, t, r, g, b))."""
+    """Follows the display list: yields (shape, 3 x (x, y, z, s, t, r, g, b)). Shapes that are never drawn, only
+    used for collision, come after the end of the list, so the order is not that of the shapes."""
     o = struct.unpack_from(">16I", d)
     joints, _, _, shapes = model_parts(d)
     matrix = place_joints(joints, pose)
     still = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 0)]
-    slots, at, n, shape = [None] * 32, still, 0, 0
+    slots, at, shape, ended = [None] * 256, still, 0, False
+
+    def load(first, count, slot, at):
+        for k in range(count):
+            x, y, z, _, s, t, r, g, b, _ = VERTEX.unpack_from(d, first + 16 * k)
+            slots[slot + k] = (*(x * at[0][j] + y * at[1][j] + z * at[2][j] + at[3][j] for j in range(3)), s, t, r, g, b)
+
+    starts = {command: k for k, (_, command, _) in enumerate(shapes)}
     for c in range(struct.unpack_from(">h", d, 0x6C)[0]):
         a, b = struct.unpack_from(">II", d, o[3] + 8 * c)
-        op = a >> 24
+        op, shape = a >> 24, starts.get(c, shape)
+        if ended and c in starts:                        # these count from the first vertex of their shape
+            record = o[2] + 16 * shape
+            joint, count, first = d[record + 1], d[record + 5], struct.unpack_from(">H", d, record + 6)[0]
+            load(o[1] + 16 * first, count, 0, matrix.get(joints[joint][1] & 0x7F, still) if joint < len(joints) else still)
         if op == 0xDA:                                   # matrix
             at = matrix.get((b & 0xFFFFFF) // 64, still)
         elif op == 0x01:                                 # vertices
             count, end = a >> 12 & 0xFF, a >> 1 & 0x7F
-            for k in range(count):
-                x, y, z, _, s, t, r, g, bl, _ = VERTEX.unpack_from(d, o[1] + (b & 0xFFFFFF) + 16 * k)
-                slots[end - count + k] = (*(x * at[0][j] + y * at[1][j] + z * at[2][j] + at[3][j] for j in range(3)), s, t, r, g, bl)
+            load(o[1] + (b & 0xFFFFFF), count, end - count, at)
+        elif op == 0xDF:
+            ended = True
         elif op in (0x05, 0x06):                         # one or two triangles
             for word in (a, b)[:op - 4]:
-                while shape + 1 < len(shapes) and shapes[shape + 1][1] <= n:
-                    shape += 1
                 corners = [slots[(word >> s & 0xFF) // 2] for s in (16, 8, 0)]
-                n += 1
                 if None not in corners:
                     yield shape, corners
 
@@ -371,12 +384,15 @@ def models(a, out, part, parts):
         joints, spheres, tex, shapes = model_parts(d)
         name, pose = model_stem(i, names), standing_pose(a, i, joints)
         for suffix, p in ((("", pose), ("_rest", None)) if pose else (("", None),)):
-            obj = Obj(sizes, "../textures/TEX1")
+            obj, hidden = Obj(sizes, "../textures/TEX1"), Obj(sizes, "../textures/TEX1")
             for shape, corners in model_triangles(d, p):
-                obj.group(f"shape{shape}")
-                t = shapes[shape][0]
-                obj.triangle(tex[t] if t != 0xFF else None, corners)
+                t, _, flags = shapes[shape]
+                target = hidden if flags & HIDDEN else obj
+                target.group(f"shape{shape}")
+                target.triangle(tex[t] if t != 0xFF else None, corners)
             obj.write(folder / f"{name}{suffix}.obj")
+            if hidden.rows:
+                hidden.write(folder / f"{name}{suffix}_hidden.obj")
             if not suffix:
                 obj.preview(a, folder / f"{name}.png", 384, math.pi + 0.5, 0.2)
         width = (len(joints) + 7) & ~7
@@ -393,15 +409,17 @@ def models(a, out, part, parts):
         save_json(folder / "ids.json", list(ids[:-1]))
 
 
-def block_triangles(d):
-    """Unpacked map block -> (texture or None, corners)."""
+def block_triangles(d, hidden=False):
+    """Unpacked map block -> (texture or None, corners) of all shapes that are drawn, or of the others."""
     o = struct.unpack_from(">4I", d)
     nv, nt, ns = struct.unpack_from(">3h", d, 0x32)
     tex = [struct.unpack_from(">I", d, o[0] + 12 * k)[0] for k in range(d[0x4A])]
     verts = [VERTEX.unpack_from(d, o[1] + 16 * k) for k in range(nv)]
-    shapes = [(struct.unpack_from(">hh", d, o[3] + 0x18 * k + 4), d[o[3] + 0x18 * k + 0x12]) for k in range(ns)]
-    for k, ((v0, first), t) in enumerate(shapes):
-        end = shapes[k + 1][0][1] if k + 1 < ns else nt
+    shapes = [(*struct.unpack_from(">Ihh", d, o[3] + 0x18 * k), d[o[3] + 0x18 * k + 0x12]) for k in range(ns)]
+    for k, (flags, v0, first, t) in enumerate(shapes):
+        if bool(flags & HIDDEN) != hidden:
+            continue
+        end = shapes[k + 1][2] if k + 1 < ns else nt
         for n in range(first, end):
             i = d[o[2] + 8 * n + 1:o[2] + 8 * n + 4]
             yield tex[t] if t != 0xFF else None, [(v[0], v[1], v[2], v[4], v[5], v[6], v[7], v[8]) for v in (verts[v0 + j] for j in i)]
@@ -416,6 +434,11 @@ def blocks(a, out, part, parts):
         for tex, corners in block_triangles(d):
             obj.triangle(tex, corners)
         obj.write(folder / f"{i:04d}.obj")
+        obj = Obj(sizes, "../../textures/TEX1")
+        for tex, corners in block_triangles(d, True):
+            obj.triangle(tex, corners)
+        if obj.rows:
+            obj.write(folder / f"{i:04d}_hidden.obj")
     for i, (r, d) in mine(zip(a.entries("VOXMAP"), a.voxmaps()), part, parts):
         if d:
             voxel_picture(folder / f"{i:04d}_walk", d)

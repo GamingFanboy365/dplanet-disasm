@@ -272,7 +272,7 @@ Shape:
 
 | Offset | Type | Meaning |
 |---|---|---|
-| 0x00 | u32 | Flags for the renderer. 0x20000000: water surface that the loader moves |
+| 0x00 | u32 | Flags for the renderer. 0x20000000: water surface that the loader moves. 0x200000: never drawn, only there for collision (`trackCullShapes` skips it) |
 | 0x04 | s16 | First vertex |
 | 0x06 | s16 | First triangle |
 | 0x08, 0x0A | s16 | Lowest and highest y |
@@ -507,7 +507,7 @@ Shape:
 | 0x6 | u16 | First vertex |
 | 0x8 | u16 | Display list command of the first triangle |
 | 0xA | u16 | Unknown, mostly 0 |
-| 0xC | u32 | Low 11 bits: first triangle. The rest: flags for the renderer |
+| 0xC | u32 | Low 11 bits: first triangle. The rest: flags for the renderer. 0x200000: never drawn, only there for collision |
 
 Lighting data: groups of {u16 number of records, u8 joint, records}, ended by a 0 word. A
 record is a normal shared by up to eight vertices:
@@ -534,8 +534,9 @@ addresses in. Vertices are addressed through segment 5, matrices through segment
 Checked in all 1,028 models: every part has the size its count asks for, the display
 list draws exactly the number of triangles in the header and never loads a vertex or matrix
 that does not exist, the shapes cover every triangle once, and no vertex appears twice in
-the lighting data. Two models (588, a *Diddy Kong Racing* door no object uses, and 915, `DIM2Crystal`) have triangles, 11 in all, with
-vertex slots that nothing was loaded into.
+the lighting data. The triangles of the 21 shapes that are never
+drawn (in 17 models) stand behind the end of the list. They have no command that loads their vertices; their numbers count
+from the first vertex of the shape.
 
 ### `MODELIND.bin`
 

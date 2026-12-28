@@ -25,22 +25,32 @@ Names found in this way carry the note "DKR" and a percentage in
 The crash screen for the graphics chip gives its own version: 2.8, of 14 December 1998,
 by L. Schuneman. So it is older than the game around it.
 
+Not everything is used. The functions that split the screen for up to four players and
+share out the controllers are still there, but nothing calls them.
+
 ## In the data
 
-* Some textures are identical, for example large orange digits, a wheel, white smoke and
-  a blade of grass.
-* A good part of the instrument samples is identical.
+* 22 models come from the older game. Among them are five wooden doors with golden
+  balloons, two palm trees with a "PARTY" banner, the head of a yellow dinosaur, the
+  Nintendo 64 logo and the Rare logo. None of them is seen in the game.
+* The signs, the arrow and the blue shapes that stand in for invisible objects such as
+  triggers and cameras come from it too.
+* 65 textures and two fonts are identical.
+* 68 instrument samples, two ambient samples and the cheering of a crowd are identical.
+
+The list with all numbers is in [unused content](../../docs/unused_content.md#diddy-kong-racing).
 
 ## In the game
 
 * A [race](Ice-Mountain.md) is part of the story in two places, and more were begun.
   See [CloudRunner Fortress](CloudRunner-Fortress.md) and
   [Golden Plains](Golden-Plains.md).
-* DLL 4 is a checkpoint library for races.
+* DLL 4 is a checkpoint library for races. The idea is the same, numbered gates that
+  decide the places, but the code is new.
 
 ## Sources
 
-* The ROM, compared with *Diddy Kong Racing* (US version 1.1).
+* The ROM, compared with four versions of *Diddy Kong Racing*.
 * Web pages linked above.
 
 <!-- categories: Development, Technical -->

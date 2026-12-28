@@ -372,7 +372,7 @@ editor. The models are in use by definitions, but not meant for players.
 | Model | Label | Model | Label |
 |---:|---|---:|---|
 | 996 | "MIDI FADE" | 1017 | "VIS ANIM" |
-| 1001 | White box (69 objects) | 1018 | "RGBA LIGHT" |
+| 1001 | White arrow with green and red sides (69 objects) | 1018 | "RGBA LIGHT" |
 | 1007, 1008 | Clapperboard, for sequences | 1019 | "GRND ANIM" |
 | 1009 | "LEV CTRL" (48 objects) | 1020-1023 | "TRIG AREA", "TRIG CURVE" |
 | 1010 | "LEV NAME" | 1024 | "OVER RIDE" |
@@ -390,34 +390,45 @@ editor. The models are in use by definitions, but not meant for players.
 
 ### Diddy Kong Racing
 
-The engine of this game grew out of Rare's *Diddy Kong Racing* (1997). The ROM was compared with two
-versions of that game.
+The engine of this game grew out of Rare's *Diddy Kong Racing* (1997). The ROM was compared with four
+versions of that game (USA 1.0 and 1.1, Japan, Europe 1.1). A picture-by-picture list with the numbers on the other
+side is in [dkr64-disasm](https://github.com/GamingFanboy365/dkr64-disasm/blob/main/docs/dinosaur_planet.md).
 
 | What | Amount |
 |---|---|
+| Object models | 22: 585 to 593, 595, 596, 994 and 996 to 1005. 20 have the same corner points, 590 is in another pose, 585 is 10 % larger |
+| Textures with the same pixels | 65 (81 pictures) |
+| Fonts | 2: the font of the debug text, and `SubtitleFont` with all 71 letters |
+| Sample data | 68 instrument samples in `MUSIC.bin` (about 225,000 bytes), 2 in `AMBIENT.bin` (about 13,500 bytes), and the sound effect `crowd_cheer_snd` |
 | Functions of the core with exactly the same code | 184: mathematics, decompression, scheduler, camera, fonts and more |
-| Textures with the same pixels | 45, of which 42 are the same throughout |
-| Sample data in `MUSIC.bin` | About 230,000 bytes |
-| Sample data in `AMBIENT.bin` | About 13,500 bytes |
 
-The textures:
+The models:
 
-| Textures | What they show |
-|---|---|
-| TEX0 0-2 | Three strips of font characters |
-| TEX0 3-5 | Aiming frames |
-| TEX0 7, 0x23 | An orange "1"; a leaf |
-| TEX1 0x40, 0x45, 0x47, 0xE0F, 0x4D7, 0xDE7 | Water, wood, waterfall |
-| TEX1 0x62E, 0x63B | Not identified |
-| TEX1 0x69D, 0xB8B | Parts of the Rare logo |
-| TEX1 0x7B9-0x7BB, 0x7C2, 0xD8C, 0xD8D | Model 590, a yellow head |
-| TEX1 0x8CB | `PadlockKey`, model 594 |
-| TEX1 0xA3C-0xA47 | Balloon doors with number plates, models 585 to 589 |
-| TEX1 0xB5D, 0xB60, 0xB63-0xB66, 0xD18 | Palm trees and "PARTY" banner, model 592 |
-| TEX1 0xD32 | `EffectBox`, model 595 |
+| Models | What they show | Status |
+|---|---|---|
+| 585-589 | Wooden doors with golden balloons, which open when you have enough balloons | Only 586 is named by an object, `ExplodingWall`, which is placed nowhere |
+| 590 | Yellow dinosaur, head and neck | No object |
+| 591 | Nintendo 64 logo | `N64logo` is placed nowhere, but the model stands in for `WarpPoint` and four other objects |
+| 593 | Rare logo | `Rarelogo` is placed nowhere |
+| 592 | Two palm trees with a "PARTY" banner | No object |
+| 595 | White and red pyramid | Stands in for the invisible `EffectBox` |
+| 596 | Wooden frame | No object |
+| 994, 996-999 | Signs "CHECK", "MIDI FADE", "MODE", "EXIT", "BONUS" | 994 and 996 stand in for the invisible `checkpoint4` and `TriggerPlane` |
+| 1000 | Camera | Stands in for `AnimCamera` and two more |
+| 1001 | Arrow | Stands in for 69 objects without a picture |
+| 1002-1005 | Blue box, ball, cylinder and cone | 1003 stands in for the triggers |
 
-So the wooden doors that count your balloons in the older game are in this ROM as whole models. Only
-one of them, 586, is still named by an object: `ExplodingWall`, which is itself placed nowhere.
+So the helpers of the older game's level editor moved over with the engine. The sign 995 "CAMERA" is not in the older game.
+
+**Dead code for four players.** These core functions split the screen or share out the controllers. *Diddy Kong Racing* uses
+them; here nothing calls them: `camUpdateUserViews`, `camEnableUserView`, `camSetUserView`, `camSetViewportProperties`,
+`camGetViewportBounds`, `camGetViewportSize`, `camViewIsOn`, `joyAssignPlayers`, `joyGetPlayerId` and `joySwapPlayers`.
+
+**Two things that game never used live on here:** its loader for full-screen pictures shows the title cards in
+`SCREENS.bin`, in the same file format, and its object `InfoPoint` is placed eight times, with new code. On those maps
+`SubtitleFont` is loaded, but no text is drawn with it.
+
+DLL 73 (`textlist`), a list of choices for dialogues, also seems to descend from that game. It is not in the menu table, and nothing loads it.
 
 ### An older, bigger build behind the last file
 

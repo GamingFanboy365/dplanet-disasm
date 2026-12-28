@@ -300,12 +300,20 @@ Files that go back to Rare's racing game of 1997. `out` dates most of them to Ja
 | File | Bytes | Contents |
 |---|---:|---|
 | `FRONTTEXT.bin` | 11,104 | Menu texts of *Diddy Kong Racing* in four languages, 186 per language: "HI, I'M TT.", "SILVER COIN", "TROPHY RACE", "HOVERCRAFT", ghost data on the Controller Pak. Most of its bytes are also in that game's ROM |
-| `TRIGGERS.bin` | 19,200 | 57 % of the sampled blocks are also in the racing game's ROM |
-| `PARTICLES.bin` | 1,896 | Differs from it for the most part |
-| `TEX.bin`, `TRACKS.bin`, `LEVELS.bin`, `CAMANIMS.bin`, `OBJFSAS.bin`, `SFXEVENTS.bin`, `WEATHERTEX.bin` | | Two of them (`CAMANIMS`, `SFXEVENTS`) are from September 1999. No sampled block of them was found in the racing game's ROM, so they are probably early *Dinosaur Planet* data in the old formats |
+| `TEX.bin` | 2,249,728 | 850 textures. 427 are in the released game, 423 are in no version of it: earlier characters, signs and race display |
+| `TRACKS.bin` | 54,544 | Four level models. Two are those of the released game; the other two were most likely made after it |
+| `PARTICLES.bin` | 1,896 | 79 kinds of particles; the released game has 70 |
+| `TRIGGERS.bin` | 19,200 | 120 kinds of object behaviour; the released game has 75 |
+| `WEATHERTEX.bin` | 28 | List of the six pictures for the weather, with other numbers |
+| `LEVELS.bin`, `CAMANIMS.bin`, `OBJFSAS.bin`, `SFXEVENTS.bin` | | Two of them (`CAMANIMS`, `SFXEVENTS`) are from September 1999. No block of them was found in the racing game's ROM |
 
+The comparison texture by texture is in
+[dkr64-disasm](https://github.com/GamingFanboy365/dkr64-disasm/blob/main/docs/star_fox_adventures_demo.md).
 None of these files is in the ROM of December 2000. For what the ROM itself keeps of that game, see
 [unused content](unused_content.md#diddy-kong-racing).
+
+The file formats of the disc are described in
+[sfa-e32002-disasm](https://github.com/GamingFanboy365/sfa-e32002-disasm/blob/main/docs/formats.md), the project for that game.
 
 ## Smaller things
 
