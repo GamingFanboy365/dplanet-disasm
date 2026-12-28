@@ -53,38 +53,32 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   ([format](https://gist.github.com/anonymous/bd56fc12003b3fde03f122d681828040)), so it cannot be
   applied to a wrong ROM unnoticed. Only the patch is published, never a ROM.
 
-## 4. Nintendo GameCube port (later)
+## 4. Nintendo GameCube port (in progress)
 
 A version of *Dinosaur Planet* that runs on a GameCube, **made from the fixed
-version** of stage 3, so that both have the same fixes and Sabre as the hero. Nothing has been started,
-and it waits until the stages before it are complete. It can then be tested on a real GameCube.
+version** of stage 3, so that both have the same fixes and Sabre as the hero.
+It is in [`gamecube/`](../gamecube/README.md).
 
-**Why it is plausible**
+**Why it is possible**
 
 * The GameCube has [24 MB of main memory](https://en.wikipedia.org/wiki/GameCube_technical_specifications);
-  the core and its data were made for a Nintendo 64 with far less.
-* Rare moved this engine to the GameCube itself for *Star Fox Adventures*. Some
-  data files, such as `LACTIONS.bin` and `SKYANIM.bin`, are byte-identical in
-  the N64 ROM and on the GameCube kiosk disc, so not all data needs converting.
+  the game was made for 8 MB. The complete 8 MB of the Nintendo 64 fit in, next to the port's own program.
+* Both processors are big-endian, so the game's data can stay as it is.
+* Rare moved this engine to the GameCube itself for *Star Fox Adventures*.
 
-**What it needs first**
+**Where it stands**
 
-* **Portable code.** A disassembly is MIPS assembly, and the GameCube has a
-  PowerPC processor. The code has to become C, either by decompiling it by hand
-  or by static recompilation, as [N64Recomp](https://github.com/N64Recomp/N64Recomp)
-  does. Which one is an open question.
-* **DLLs.** The 796 overlays must be loaded or linked another way.
-* **Graphics.** RSP microcode and RDP commands have to be replaced by drawing
-  code for the GameCube's graphics chip.
-* **Sound, controller, saves.** These drivers talk to N64 hardware.
-* **Streaming.** The 64 MB of game data does not fit in memory and has to be read
-  as needed.
+* [x] The code: all of the game is translated from MIPS to C by a tool, and compiled for the PowerPC.
+  A test runs both versions side by side: the memory is the same after each frame in all 53 maps that were tried.
+* [x] It starts in the emulator Dolphin and shows the first title picture.
+* [ ] Graphics, sound, controller and saves are written, but not finished and tested.
+* [ ] Playing in the emulator, from the title to the credits.
+* [ ] A real GameCube.
 
 **Rules**
 
 * Every fix goes into the Nintendo 64 patch and the port alike. Fixes that only the port needs stay there.
-* It becomes a repository of its own; this one stays a byte-matching
-  disassembly.
+* The disassembly itself stays byte-matching. Everything of the port is in `gamecube/`.
 * No game data is distributed. Users supply their own ROM.
 * The newer files of the demo disc can be an option here as well, from the user's own disc, as on the Nintendo 64. No code or files of
   *Star Fox Adventures* go into the repository.

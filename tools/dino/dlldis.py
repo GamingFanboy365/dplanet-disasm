@@ -77,6 +77,7 @@ class DllDisassembler:
         self.lo = {}          # instr offset -> (section, offset)
         self.iface = {}       # instr offset -> (core pointer address, vtable slot)
         self.jtbls = {}       # rodata offset -> [targets]
+        self.jumps = {}       # offset of a jump through a table -> rodata offset
         words = struct.unpack(f">{len(dll.code) // 4}I", dll.code)
         self.ins = [Ins(4 * i, w) for i, w in enumerate(words)]
         self.labels = set()
@@ -220,6 +221,7 @@ class DllDisassembler:
                 pc += 4
                 if pc in state_in:
                     break
+        self.jumps.update(jumps)
         for pc, off in jumps.items():
             if off not in self.jtbls:
                 t = self._jtbl(off, a, b)
