@@ -867,7 +867,8 @@ glabel modelBlendVertices
     /* 210F8 800204F8 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel modelBlendVertices
 
-glabel func_800204FC
+/* takes a 3-bit count and that many 12-bit numbers from a packed 8-byte word; no caller */
+glabel animUnpackBits
     /* 210FC 800204FC 68880006 */  ldl        $t0, 0x6($a0)
     /* 21100 80020500 6C88000D */  ldr        $t0, 0xD($a0)
     /* 21104 80020504 24A50002 */  addiu      $a1, $a1, 0x2
@@ -888,7 +889,7 @@ glabel func_800204FC
   .L8002053C:
     /* 2113C 8002053C 03E00008 */  jr         $ra
     /* 21140 80020540 24420001 */   addiu     $v0, $v0, 0x1
-endlabel func_800204FC
+endlabel animUnpackBits
     /* 21144 80020544 00000000 */  nop
     /* 21148 80020548 00000000 */  nop
     /* 2114C 8002054C 00000000 */  nop

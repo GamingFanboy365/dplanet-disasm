@@ -30,7 +30,7 @@ got_import bitTableSet, 0x38
 got_import objDrawModel, 0x3C
 got_import objNewPlacement, 0x40
 got_import objCreate, 0x44
-got_import func_800267A4, 0x48
+got_import objHitsOff, 0x48
 dll_gp_relocs
     .word Chuka_setup
     .word Chuka_control
@@ -663,7 +663,7 @@ glabel Chuka_vanish
 /* 08B4 */ sw     $ra, 0x1C($sp)
 /* 08B8 */ sw     $gp, 0x18($sp)
 /* 08BC */ sw     $a1, 0x24($sp)
-/* 08C0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 08C0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 08C4 */ sw     $a0, 0x20($sp)
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop

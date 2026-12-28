@@ -48,7 +48,7 @@ glabel NWanimice_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ lhu    $t7, 0xB0($a0)
 /* 0040 */ addiu  $a1, $zero, 0x3E
-/* 0044 */ addiu  $t6, $t6, %lo(NWanimice_func_108)
+/* 0044 */ addiu  $t6, $t6, %lo(NWanimice_emptySeqCallback)
 /* 0048 */ ori    $t8, $t7, 0x6000
 /* 004C */ sw     $t6, 0xBC($a0)
 /* 0050 */ sh     $t8, 0xB0($a0)
@@ -116,7 +116,8 @@ glabel NWanimice_getStateSize
 /* 0100 */ jr     $ra
 /* 0104 */ nop
 
-glabel NWanimice_func_108
+# same code as dll335_func_B48
+glabel NWanimice_emptySeqCallback
 /* 0108 */ sw     $a0, 0x0($sp)
 /* 010C */ sw     $a1, 0x4($sp)
 /* 0110 */ sw     $a2, 0x8($sp)

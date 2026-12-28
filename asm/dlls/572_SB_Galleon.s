@@ -21,8 +21,8 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_80023A00, 0x14
-got_import func_8003CD7C, 0x18
+got_import objSetOrder, 0x14
+got_import texLoad, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import envLightFxStart, 0x20
 got_import bitTableGet, 0x24
@@ -97,7 +97,7 @@ glabel SB_Galleon_setup
 /* 0058 */ lw     $gp, 0x28($sp)
 /* 005C */ or     $a0, $s0, $zero
 /* 0060 */ addiu  $a1, $zero, 0x5A
-/* 0064 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0064 */ lw     $t9, GOT_objSetOrder($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x28($sp)
@@ -125,12 +125,12 @@ glabel SB_Galleon_setup
 /* 00C8 */ sh     $t0, 0x0($s0)
 /* 00CC */ sh     $zero, 0x2($s0)
 /* 00D0 */ sh     $zero, 0x4($s0)
-/* 00D4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00D4 */ lw     $t9, GOT_texLoad($gp)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lw     $gp, 0x28($sp)
 /* 00E4 */ addiu  $a0, $zero, 0x89
-/* 00E8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00E8 */ lw     $t9, GOT_texLoad($gp)
 /* 00EC */ lw     $at, GOT_data($gp)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ sw     $v0, %lo(data_0)($at)

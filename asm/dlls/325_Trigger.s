@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_80023A00, 0x14
+got_import objSetOrder, 0x14
 got_import bitTableGet, 0x18
 got_import dllLoad, 0x1C
 got_import objGetPlayer, 0x20
-got_import func_8002394C, 0x24
+got_import objGetSidekick, 0x24
 got_import objFindNearestInGroup, 0x28
 got_import gDLL_camcontrol, 0x2C
 got_import D_8008C950, 0x30
-got_import func_8001454C, 0x34
+got_import mainReturnOne, 0x34
 got_import objDelete, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
@@ -35,23 +35,23 @@ got_import objSendMessageInRange, 0x50
 got_import gDLL_amseq, 0x54
 got_import gDLL_amseq2, 0x58
 got_import trackSetSky, 0x5C
-got_import func_80041CA8, 0x60
+got_import trackSetFlag20, 0x60
 got_import trackSetStars, 0x64
 got_import gDLL_minic, 0x68
 got_import gDLL_partfx_old, 0x6C
 got_import footprintSetEnabled, 0x70
-got_import func_8001EBD0, 0x74
-got_import func_80041E24, 0x78
+got_import lightSetOverhead, 0x74
+got_import trackSetGlare, 0x78
 got_import envFxActionStart, 0x7C
 got_import envLightFxStart, 0x80
 got_import gDLL_animseq, 0x84
 got_import objSetModelNo, 0x88
 got_import bitTableSet, 0x8C
-got_import func_80048498, 0x90
-got_import func_80047374, 0x94
-got_import func_800473BC, 0x98
-got_import mapSetupGetList, 0x9C
-got_import func_8003E960, 0xA0
+got_import trackGetLayer, 0x90
+got_import trackLayerUp, 0x94
+got_import trackLayerDown, 0x98
+got_import tablesGet, 0x9C
+got_import texFindLoaded, 0xA0
 got_import assetQueueAsync, 0xA4
 got_import texFree, 0xA8
 got_import modelLoadNow, 0xAC
@@ -119,7 +119,7 @@ glabel Trigger_setup
 /* 005C */ lw     $gp, 0x20($sp)
 /* 0060 */ or     $a0, $s0, $zero
 /* 0064 */ addiu  $a1, $zero, 0x28
-/* 0068 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0068 */ lw     $t9, GOT_objSetOrder($gp)
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lh     $v0, 0x0($s1)
@@ -304,7 +304,7 @@ glabel Trigger_control
 /* 02FC */ lw     $t0, 0x54($sp)
 /* 0300 */ sw     $v0, 0x4C($sp)
 .L304:
-/* 0304 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0304 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0308 */ sw     $t0, 0x54($sp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
@@ -584,7 +584,7 @@ glabel Trigger_control
 /* 06E8 */ jalr   $t9
 /* 06EC */ or     $a3, $zero, $zero
 /* 06F0 */ lw     $gp, 0x18($sp)
-/* 06F4 */ lw     $t9, GOT_func_8001454C($gp)
+/* 06F4 */ lw     $t9, GOT_mainReturnOne($gp)
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ beqz   $v0, .L7C4
@@ -1119,7 +1119,7 @@ glabel Trigger_runCommands
 /* 0E68 */ sb     $t0, 0x3($s0)
 /* 0E6C */ andi   $a0, $t0, 0xFF
 .LE70:
-/* 0E70 */ lw     $t9, GOT_func_80041CA8($gp)
+/* 0E70 */ lw     $t9, GOT_trackSetFlag20($gp)
 /* 0E74 */ jalr   $t9
 /* 0E78 */ nop
 /* 0E7C */ lbu    $t1, 0x3($s0)
@@ -1192,14 +1192,14 @@ glabel Trigger_runCommands
 /* 0F6C */ lbu    $t1, 0x3($s0)
 /* 0F70 */ blez   $t1, .LF90
 /* 0F74 */ nop
-/* 0F78 */ lw     $t9, GOT_func_8001EBD0($gp)
+/* 0F78 */ lw     $t9, GOT_lightSetOverhead($gp)
 /* 0F7C */ addiu  $a0, $zero, 0x1
 /* 0F80 */ jalr   $t9
 /* 0F84 */ nop
 /* 0F88 */ b      .L16D8
 /* 0F8C */ lw     $gp, 0x30($sp)
 .LF90:
-/* 0F90 */ lw     $t9, GOT_func_8001EBD0($gp)
+/* 0F90 */ lw     $t9, GOT_lightSetOverhead($gp)
 /* 0F94 */ or     $a0, $zero, $zero
 /* 0F98 */ jalr   $t9
 /* 0F9C */ nop
@@ -1209,14 +1209,14 @@ glabel Trigger_runCommands
 /* 0FA8 */ lbu    $t2, 0x3($s0)
 /* 0FAC */ blez   $t2, .LFCC
 /* 0FB0 */ nop
-/* 0FB4 */ lw     $t9, GOT_func_80041E24($gp)
+/* 0FB4 */ lw     $t9, GOT_trackSetGlare($gp)
 /* 0FB8 */ addiu  $a0, $zero, 0x1
 /* 0FBC */ jalr   $t9
 /* 0FC0 */ nop
 /* 0FC4 */ b      .L16D8
 /* 0FC8 */ lw     $gp, 0x30($sp)
 .LFCC:
-/* 0FCC */ lw     $t9, GOT_func_80041E24($gp)
+/* 0FCC */ lw     $t9, GOT_trackSetGlare($gp)
 /* 0FD0 */ or     $a0, $zero, $zero
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
@@ -1551,7 +1551,7 @@ glabel Trigger_runCommands
 /* 1498 */ b      .L16D8
 /* 149C */ lw     $gp, 0x30($sp)
 .L14A0:
-/* 14A0 */ lw     $t9, GOT_func_80048498($gp)
+/* 14A0 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 14A4 */ addiu  $t3, $s1, 0xC
 /* 14A8 */ sw     $t3, 0x3C($sp)
 /* 14AC */ jalr   $t9
@@ -1574,13 +1574,13 @@ glabel Trigger_runCommands
 /* 14EC */ lbu    $t5, 0x2($s0)
 /* 14F0 */ bnez   $t5, .L150C
 /* 14F4 */ nop
-/* 14F8 */ lw     $t9, GOT_func_80047374($gp)
+/* 14F8 */ lw     $t9, GOT_trackLayerUp($gp)
 /* 14FC */ jalr   $t9
 /* 1500 */ nop
 /* 1504 */ b      .L16D8
 /* 1508 */ lw     $gp, 0x30($sp)
 .L150C:
-/* 150C */ lw     $t9, GOT_func_800473BC($gp)
+/* 150C */ lw     $t9, GOT_trackLayerDown($gp)
 /* 1510 */ jalr   $t9
 /* 1514 */ nop
 /* 1518 */ b      .L16D8
@@ -1597,7 +1597,7 @@ glabel Trigger_runCommands
 /* 1540 */ b      .L16DC
 /* 1544 */ addiu  $s4, $s4, 0x1
 .L1548:
-/* 1548 */ lw     $t9, GOT_func_80048498($gp)
+/* 1548 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 154C */ addiu  $t0, $s1, 0xC
 /* 1550 */ sw     $t0, 0x3C($sp)
 /* 1554 */ jalr   $t9
@@ -1630,7 +1630,7 @@ glabel Trigger_runCommands
 /* 15B8 */ b      .L16D8
 /* 15BC */ lw     $gp, 0x30($sp)
 .L15C0:
-/* 15C0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 15C0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 15C4 */ jalr   $t9
 /* 15C8 */ nop
 /* 15CC */ lw     $gp, 0x30($sp)
@@ -1656,7 +1656,7 @@ glabel Trigger_runCommands
 /* 1618 */ b      .L16D8
 /* 161C */ lw     $gp, 0x30($sp)
 .L1620:
-/* 1620 */ lw     $t9, GOT_func_8002394C($gp)
+/* 1620 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1624 */ jalr   $t9
 /* 1628 */ nop
 /* 162C */ lw     $gp, 0x30($sp)
@@ -1834,7 +1834,7 @@ glabel Trigger_loadTextures
 /* 1884 */ sw     $s0, 0x28($sp)
 /* 1888 */ sw     $a0, 0x38($sp)
 /* 188C */ andi   $a1, $a0, 0xFFFF
-/* 1890 */ lw     $t9, GOT_mapSetupGetList($gp)
+/* 1890 */ lw     $t9, GOT_tablesGet($gp)
 /* 1894 */ addiu  $a0, $a1, 0x2
 /* 1898 */ jalr   $t9
 /* 189C */ nop
@@ -1846,7 +1846,7 @@ glabel Trigger_loadTextures
 /* 18B4 */ beq    $s1, $t6, .L190C
 /* 18B8 */ or     $a0, $t6, $zero
 .L18BC:
-/* 18BC */ lw     $t9, GOT_func_8003E960($gp)
+/* 18BC */ lw     $t9, GOT_texFindLoaded($gp)
 /* 18C0 */ jalr   $t9
 /* 18C4 */ nop
 /* 18C8 */ bnez   $v0, .L18FC
@@ -1886,7 +1886,7 @@ glabel Trigger_freeTextures
 /* 193C */ sw     $s0, 0x18($sp)
 /* 1940 */ sw     $a0, 0x28($sp)
 /* 1944 */ andi   $a1, $a0, 0xFFFF
-/* 1948 */ lw     $t9, GOT_mapSetupGetList($gp)
+/* 1948 */ lw     $t9, GOT_tablesGet($gp)
 /* 194C */ addiu  $a0, $a1, 0x2
 /* 1950 */ jalr   $t9
 /* 1954 */ nop
@@ -1898,7 +1898,7 @@ glabel Trigger_freeTextures
 /* 196C */ beq    $s1, $t6, .L19AC
 /* 1970 */ or     $a0, $t6, $zero
 .L1974:
-/* 1974 */ lw     $t9, GOT_func_8003E960($gp)
+/* 1974 */ lw     $t9, GOT_texFindLoaded($gp)
 /* 1978 */ jalr   $t9
 /* 197C */ nop
 /* 1980 */ lw     $gp, 0x20($sp)

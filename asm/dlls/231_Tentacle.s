@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import texFree, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import gDLL_baddiecontrol, 0x18
 got_import bzero, 0x1C
 got_import mathRnd, 0x20
 got_import objSetAnim, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import modelSetMorph, 0x2C
 got_import modelSetMorphAmount, 0x30
 got_import angleDiff, 0x34
 got_import sinTable, 0x38
-got_import func_800162F4, 0x3C
+got_import cosTable, 0x3C
 got_import objGetPlayer, 0x40
 got_import D_8008C950, 0x44
 got_import arctan2f, 0x48
@@ -39,13 +39,13 @@ got_import gDLL_amsfx, 0x60
 got_import sqrtf, 0x64
 got_import gDLL_partfx, 0x68
 got_import gDLL_objfsa, 0x6C
-got_import func_800038CC, 0x70
+got_import camGetViewMatrix, 0x70
 got_import D_80092A70, 0x74
 got_import D_80092A74, 0x78
 got_import mtxfTransformPoint, 0x7C
 got_import camGetPointOnScreen, 0x80
 got_import arctan2Table, 0x84
-got_import func_800038BC, 0x88
+got_import camGetProjectionMtx, 0x88
 got_import camGetDepth, 0x8C
 got_import texSetup, 0x90
 got_import objDrawModel, 0x94
@@ -164,7 +164,7 @@ glabel Tentacle_setup
 /* 0120 */ lw     $t6, %lo(data_10)($t6)
 /* 0124 */ bnez   $t6, .L148
 /* 0128 */ nop
-/* 012C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 012C */ lw     $t9, GOT_texLoad($gp)
 /* 0130 */ addiu  $a0, $zero, 0x463
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -312,7 +312,7 @@ glabel Tentacle_setup
 /* 0358 */ sh     $zero, 0x3B6($s3)
 /* 035C */ sb     $zero, 0x3B4($s3)
 /* 0360 */ sb     $zero, 0x25B($s3)
-/* 0364 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0364 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0368 */ or     $a0, $s0, $zero
 /* 036C */ jalr   $t9
 /* 0370 */ nop
@@ -481,7 +481,7 @@ glabel Tentacle_poseIdle
 /* 05D8 */ mul.s  $f6, $f0, $f24
 /* 05DC */ lw     $gp, 0x64($sp)
 /* 05E0 */ lw     $at, GOT_data($gp)
-/* 05E4 */ lw     $t9, GOT_func_800162F4($gp)
+/* 05E4 */ lw     $t9, GOT_cosTable($gp)
 /* 05E8 */ cvt.s.w $f18, $f16
 /* 05EC */ add.s  $f8, $f6, $f26
 /* 05F0 */ mul.s  $f4, $f18, $f28
@@ -525,13 +525,13 @@ glabel Tentacle_poseIdle
 /* 0688 */ mul.s  $f6, $f18, $f4
 /* 068C */ add.s  $f8, $f16, $f6
 /* 0690 */ swc1   $f8, 0x4($s3)
-/* 0694 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0694 */ lw     $t9, GOT_cosTable($gp)
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lw     $gp, 0x64($sp)
 /* 06A4 */ mov.s  $f20, $f0
 /* 06A8 */ lh     $a0, 0xF8($s2)
-/* 06AC */ lw     $t9, GOT_func_800162F4($gp)
+/* 06AC */ lw     $t9, GOT_cosTable($gp)
 /* 06B0 */ jalr   $t9
 /* 06B4 */ nop
 /* 06B8 */ mul.s  $f10, $f0, $f20
@@ -685,7 +685,7 @@ glabel Tentacle_poseAttack
 /* 08F0 */ mul.s  $f10, $f0, $f24
 /* 08F4 */ lw     $gp, 0x64($sp)
 /* 08F8 */ sll    $a0, $s0, 2
-/* 08FC */ lw     $t9, GOT_func_800162F4($gp)
+/* 08FC */ lw     $t9, GOT_cosTable($gp)
 /* 0900 */ cvt.s.w $f8, $f6
 /* 0904 */ add.s  $f16, $f8, $f10
 /* 0908 */ trunc.w.s $f18, $f16
@@ -740,7 +740,7 @@ glabel Tentacle_poseAttack
 /* 09C4 */ sh     $s1, 0xF8($s6)
 /* 09C8 */ lwc1   $f10, 0x47C($s2)
 /* 09CC */ lwc1   $f6, %lo(data_18)($at)
-/* 09D0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 09D0 */ lw     $t9, GOT_cosTable($gp)
 /* 09D4 */ mul.s  $f4, $f16, $f18
 /* 09D8 */ or     $a0, $s0, $zero
 /* 09DC */ mul.s  $f8, $f4, $f6
@@ -775,13 +775,13 @@ glabel Tentacle_poseAttack
 /* 0A50 */ mul.s  $f6, $f18, $f4
 /* 0A54 */ add.s  $f8, $f16, $f6
 /* 0A58 */ swc1   $f8, 0x4($s3)
-/* 0A5C */ lw     $t9, GOT_func_800162F4($gp)
+/* 0A5C */ lw     $t9, GOT_cosTable($gp)
 /* 0A60 */ jalr   $t9
 /* 0A64 */ nop
 /* 0A68 */ lw     $gp, 0x64($sp)
 /* 0A6C */ mov.s  $f20, $f0
 /* 0A70 */ lh     $a0, 0xF8($s6)
-/* 0A74 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0A74 */ lw     $t9, GOT_cosTable($gp)
 /* 0A78 */ jalr   $t9
 /* 0A7C */ nop
 /* 0A80 */ mul.s  $f10, $f0, $f20
@@ -1924,7 +1924,7 @@ glabel Tentacle_drawSegment
 /* 1B4C */ sw     $gp, 0x30($sp)
 /* 1B50 */ sw     $a0, 0xA0($sp)
 /* 1B54 */ sw     $a3, 0xAC($sp)
-/* 1B58 */ lw     $t9, GOT_func_800038CC($gp)
+/* 1B58 */ lw     $t9, GOT_camGetViewMatrix($gp)
 /* 1B5C */ jalr   $t9
 /* 1B60 */ nop
 /* 1B64 */ lw     $gp, 0x30($sp)
@@ -2181,7 +2181,7 @@ glabel Tentacle_drawSegment
 /* 1F40 */ nop
 /* 1F44 */ sh     $t1, 0x8($v1)
 /* 1F48 */ sh     $t2, 0x8($v0)
-/* 1F4C */ lw     $t9, GOT_func_800162F4($gp)
+/* 1F4C */ lw     $t9, GOT_cosTable($gp)
 /* 1F50 */ lh     $a0, 0x5E($sp)
 /* 1F54 */ sw     $v0, 0x40($sp)
 /* 1F58 */ jalr   $t9
@@ -2392,7 +2392,7 @@ glabel Tentacle_drawSegment
 /* 225C */ addiu  $t3, $s0, 0x8
 /* 2260 */ sw     $t3, 0x0($s1)
 /* 2264 */ sw     $t4, 0x0($s0)
-/* 2268 */ lw     $t9, GOT_func_800038BC($gp)
+/* 2268 */ lw     $t9, GOT_camGetProjectionMtx($gp)
 /* 226C */ sw     $v1, 0x58($sp)
 /* 2270 */ jalr   $t9
 /* 2274 */ nop

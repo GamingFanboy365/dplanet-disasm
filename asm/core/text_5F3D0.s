@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8005E7D0
+/* matrix for a view without perspective (floats) */
+glabel mtxfOrtho
     /* 5F3D0 8005E7D0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5F3D4 8005E7D4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5F3D8 8005E7D8 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -94,9 +95,10 @@ glabel func_8005E7D0
     /* 5F518 8005E918 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5F51C 8005E91C 03E00008 */  jr         $ra
     /* 5F520 8005E920 00000000 */   nop
-endlabel func_8005E7D0
+endlabel mtxfOrtho
 
-glabel func_8005E924
+/* mtxfOrtho and guMtxF2L */
+glabel mtxOrtho
     /* 5F524 8005E924 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 5F528 8005E928 44856000 */  mtc1       $a1, $f12
     /* 5F52C 8005E92C 44867000 */  mtc1       $a2, $f14
@@ -114,7 +116,7 @@ glabel func_8005E924
     /* 5F55C 8005E95C E7A40010 */  swc1       $f4, 0x10($sp)
     /* 5F560 8005E960 E7A60014 */  swc1       $f6, 0x14($sp)
     /* 5F564 8005E964 E7A80018 */  swc1       $f8, 0x18($sp)
-    /* 5F568 8005E968 0C0179F4 */  jal        func_8005E7D0
+    /* 5F568 8005E968 0C0179F4 */  jal        mtxfOrtho
     /* 5F56C 8005E96C E7AA001C */   swc1      $f10, 0x1C($sp)
     /* 5F570 8005E970 27A40028 */  addiu      $a0, $sp, 0x28
     /* 5F574 8005E974 0C01FF78 */  jal        guMtxF2L
@@ -123,5 +125,5 @@ glabel func_8005E924
     /* 5F580 8005E980 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 5F584 8005E984 03E00008 */  jr         $ra
     /* 5F588 8005E988 00000000 */   nop
-endlabel func_8005E924
+endlabel mtxOrtho
     /* 5F58C 8005E98C 00000000 */  nop

@@ -49,7 +49,7 @@ glabel hitTrackInit
     /* 53F98 80053398 3C018009 */  lui        $at, %hi(D_80092E84)
     /* 53F9C 8005339C AC222E84 */  sw         $v0, %lo(D_80092E84)($at)
   .L800533A0:
-    /* 53FA0 800533A0 0C0163E3 */  jal        func_80058F8C
+    /* 53FA0 800533A0 0C0163E3 */  jal        hitLinesClearRecords
     /* 53FA4 800533A4 00000000 */   nop
     /* 53FA8 800533A8 3C01800C */  lui        $at, %hi(D_800BB4D6)
     /* 53FAC 800533AC A420B4D6 */  sh         $zero, %lo(D_800BB4D6)($at)
@@ -65,7 +65,8 @@ glabel hitTrackInit
     /* 53FD4 800533D4 00000000 */   nop
 endlabel hitTrackInit
 
-glabel func_800533D8
+/* returns the last triangle range and the triangle buffer */
+glabel hitTrackGetTriangles
     /* 53FD8 800533D8 3C0E800C */  lui        $t6, %hi(D_800BB3A8)
     /* 53FDC 800533DC 91CEB3A8 */  lbu        $t6, %lo(D_800BB3A8)($t6)
     /* 53FE0 800533E0 3C18800C */  lui        $t8, %hi(D_800BB26C)
@@ -78,17 +79,19 @@ glabel func_800533D8
     /* 53FFC 800533FC ACB90000 */  sw         $t9, 0x0($a1)
     /* 54000 80053400 03E00008 */  jr         $ra
     /* 54004 80053404 00000000 */   nop
-endlabel func_800533D8
+endlabel hitTrackGetTriangles
 
-glabel func_80053408
+/* returns the address of D_800BB200, the origin of the collected triangles */
+glabel hitTrackGetOrigin
     /* 54008 80053408 3C0E800C */  lui        $t6, %hi(D_800BB200)
     /* 5400C 8005340C 25CEB200 */  addiu      $t6, $t6, %lo(D_800BB200)
     /* 54010 80053410 AC8E0000 */  sw         $t6, 0x0($a0)
     /* 54014 80053414 03E00008 */  jr         $ra
     /* 54018 80053418 00000000 */   nop
-endlabel func_80053408
+endlabel hitTrackGetOrigin
 
-glabel func_8005341C
+/* returns the triangle ranges per object and how many there are */
+glabel hitTrackGetRanges
     /* 5401C 8005341C 3C0E800C */  lui        $t6, %hi(D_800BB3A8)
     /* 54020 80053420 91CEB3A8 */  lbu        $t6, %lo(D_800BB3A8)($t6)
     /* 54024 80053424 3C02800C */  lui        $v0, %hi(D_800BB268)
@@ -96,7 +99,7 @@ glabel func_8005341C
     /* 5402C 8005342C AC8E0000 */  sw         $t6, 0x0($a0)
     /* 54030 80053430 03E00008 */  jr         $ra
     /* 54034 80053434 00000000 */   nop
-endlabel func_8005341C
+endlabel hitTrackGetRanges
 
 /* Box that holds a list of moving spheres at start and end. */
 glabel geomBoxOfSpheres
@@ -401,7 +404,7 @@ glabel hitTrackCollect
     /* 54494 80053894 52A0007B */  beql       $s5, $zero, .L80053A84
     /* 54498 80053898 8ECD0000 */   lw        $t5, 0x0($s6)
     /* 5449C 8005389C AFB200B8 */  sw         $s2, 0xB8($sp)
-    /* 544A0 800538A0 0C009775 */  jal        func_80025DD4
+    /* 544A0 800538A0 0C009775 */  jal        objGetMovers
     /* 544A4 800538A4 27A400B0 */   addiu     $a0, $sp, 0xB0
     /* 544A8 800538A8 8FA800B0 */  lw         $t0, 0xB0($sp)
     /* 544AC 800538AC 00409825 */  or         $s3, $v0, $zero
@@ -624,28 +627,28 @@ glabel hitTrackCollectBlocks
     /* 547D8 80053BD8 AFA7016C */  sw         $a3, 0x16C($sp)
     /* 547DC 80053BDC AFB00170 */  sw         $s0, 0x170($sp)
     /* 547E0 80053BE0 AFB10178 */  sw         $s1, 0x178($sp)
-    /* 547E4 80053BE4 0C00591F */  jal        func_8001647C
+    /* 547E4 80053BE4 0C00591F */  jal        mathFloor
     /* 547E8 80053BE8 46143303 */   div.s     $f12, $f6, $f20
     /* 547EC 80053BEC 8FAE016C */  lw         $t6, 0x16C($sp)
     /* 547F0 80053BF0 0040A025 */  or         $s4, $v0, $zero
     /* 547F4 80053BF4 448E4000 */  mtc1       $t6, $f8
     /* 547F8 80053BF8 00000000 */  nop
     /* 547FC 80053BFC 468042A0 */  cvt.s.w    $f10, $f8
-    /* 54800 80053C00 0C00591F */  jal        func_8001647C
+    /* 54800 80053C00 0C00591F */  jal        mathFloor
     /* 54804 80053C04 46145303 */   div.s     $f12, $f10, $f20
     /* 54808 80053C08 8FAF0170 */  lw         $t7, 0x170($sp)
     /* 5480C 80053C0C 0040B825 */  or         $s7, $v0, $zero
     /* 54810 80053C10 448F8000 */  mtc1       $t7, $f16
     /* 54814 80053C14 00000000 */  nop
     /* 54818 80053C18 468084A0 */  cvt.s.w    $f18, $f16
-    /* 5481C 80053C1C 0C00591F */  jal        func_8001647C
+    /* 5481C 80053C1C 0C00591F */  jal        mathFloor
     /* 54820 80053C20 46149303 */   div.s     $f12, $f18, $f20
     /* 54824 80053C24 8FB80178 */  lw         $t8, 0x178($sp)
     /* 54828 80053C28 0040A825 */  or         $s5, $v0, $zero
     /* 5482C 80053C2C 44982000 */  mtc1       $t8, $f4
     /* 54830 80053C30 00000000 */  nop
     /* 54834 80053C34 468021A0 */  cvt.s.w    $f6, $f4
-    /* 54838 80053C38 0C00591F */  jal        func_8001647C
+    /* 54838 80053C38 0C00591F */  jal        mathFloor
     /* 5483C 80053C3C 46143303 */   div.s     $f12, $f6, $f20
     /* 54840 80053C40 00409825 */  or         $s3, $v0, $zero
     /* 54844 80053C44 00008025 */  or         $s0, $zero, $zero
@@ -6317,15 +6320,17 @@ glabel geomPlaneFromIndexed
     /* 59B38 80058F38 27BD0060 */   addiu     $sp, $sp, 0x60
 endlabel geomPlaneFromIndexed
 
-glabel func_80058F3C
+/* the hit lines must be built again; when a block is added or freed */
+glabel hitLinesMarkChanged
     /* 59B3C 80058F3C 240E0001 */  addiu      $t6, $zero, 0x1
     /* 59B40 80058F40 3C01800C */  lui        $at, %hi(D_800BB539)
     /* 59B44 80058F44 A02EB539 */  sb         $t6, %lo(D_800BB539)($at)
     /* 59B48 80058F48 03E00008 */  jr         $ra
     /* 59B4C 80058F4C 00000000 */   nop
-endlabel func_80058F3C
+endlabel hitLinesMarkChanged
 
-glabel func_80058F50
+/* true while the hit lines are still to be built */
+glabel hitLinesArePending
     /* 59B50 80058F50 3C02800C */  lui        $v0, %hi(D_800BB539)
     /* 59B54 80058F54 8042B539 */  lb         $v0, %lo(D_800BB539)($v0)
     /* 59B58 80058F58 0002702B */  sltu       $t6, $zero, $v0
@@ -6338,16 +6343,18 @@ glabel func_80058F50
   .L80058F74:
     /* 59B74 80058F74 03E00008 */  jr         $ra
     /* 59B78 80058F78 00000000 */   nop
-endlabel func_80058F50
+endlabel hitLinesArePending
 
-glabel func_80058F7C
+/* flag that the hit lines were built this frame; no caller */
+glabel hitLinesWereRebuilt
     /* 59B7C 80058F7C 3C028009 */  lui        $v0, %hi(D_80092E80)
     /* 59B80 80058F80 80422E80 */  lb         $v0, %lo(D_80092E80)($v0)
     /* 59B84 80058F84 03E00008 */  jr         $ra
     /* 59B88 80058F88 00000000 */   nop
-endlabel func_80058F7C
+endlabel hitLinesWereRebuilt
 
-glabel func_80058F8C
+/* clears the time of all 20 records at D_80092E84 */
+glabel hitLinesClearRecords
     /* 59B8C 80058F8C 3C048009 */  lui        $a0, %hi(D_80092E84)
     /* 59B90 80058F90 24842E84 */  addiu      $a0, $a0, %lo(D_80092E84)
     /* 59B94 80058F94 00001825 */  or         $v1, $zero, $zero
@@ -6372,9 +6379,10 @@ glabel func_80058F8C
     /* 59BDC 80058FDC A0400014 */   sb        $zero, 0x14($v0)
     /* 59BE0 80058FE0 03E00008 */  jr         $ra
     /* 59BE4 80058FE4 00000000 */   nop
-endlabel func_80058F8C
+endlabel hitLinesClearRecords
 
-glabel func_80058FE8
+/* counts the time of the 20 records down once per frame */
+glabel hitLinesTickRecords
     /* 59BE8 80058FE8 3C068009 */  lui        $a2, %hi(D_80092E84)
     /* 59BEC 80058FEC 00001025 */  or         $v0, $zero, $zero
     /* 59BF0 80058FF0 24C62E84 */  addiu      $a2, $a2, %lo(D_80092E84)
@@ -6397,7 +6405,7 @@ glabel func_80058FE8
     /* 59C2C 8005902C 00000000 */   nop
     /* 59C30 80059030 03E00008 */  jr         $ra
     /* 59C34 80059034 00000000 */   nop
-endlabel func_80058FE8
+endlabel hitLinesTickRecords
 
 /* Switches the collision lines with a given number on or off, for a map or an object. */
 glabel hitLinesEnable
@@ -6576,7 +6584,7 @@ glabel hitLinesRebuild
     /* 59E88 80059288 27B50084 */  addiu      $s5, $sp, 0x84
     /* 59E8C 8005928C 24130002 */  addiu      $s3, $zero, 0x2
   .L80059290:
-    /* 59E90 80059290 0C0112E6 */  jal        func_80044B98
+    /* 59E90 80059290 0C0112E6 */  jal        trackGetBlockTable
     /* 59E94 80059294 8FA406F8 */   lw        $a0, 0x6F8($sp)
     /* 59E98 80059298 AFA206D0 */  sw         $v0, 0x6D0($sp)
     /* 59E9C 8005929C 00001825 */  or         $v1, $zero, $zero

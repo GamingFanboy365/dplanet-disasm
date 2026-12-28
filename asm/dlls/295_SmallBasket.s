@@ -15,7 +15,7 @@ dll_export SmallBasket_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import objAddToGroup, 0x14
 got_import dllLoad, 0x18
 got_import mathRnd, 0x1C
@@ -30,7 +30,7 @@ got_import joyGetPressed, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import objSendMessage, 0x44
 got_import vec3fRotate, 0x48
-got_import func_80026160, 0x4C
+got_import objClearAttack, 0x4C
 got_import objSetAttack, 0x50
 got_import vec3fDistanceSquaredXZ, 0x54
 got_import objDrawModel, 0x58
@@ -91,7 +91,7 @@ glabel SmallBasket_setup
 /* 0058 */ sw     $v0, 0x44($t6)
 /* 005C */ lw     $t7, 0x54($s1)
 /* 0060 */ sw     $v0, 0x40($t7)
-/* 0064 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0064 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x20($sp)
@@ -160,7 +160,7 @@ glabel SmallBasket_setup
 /* 0160 */ lw     $gp, 0x20($sp)
 /* 0164 */ addiu  $t1, $zero, 0x1
 /* 0168 */ sw     $t1, 0x0($s0)
-/* 016C */ lw     $t9, GOT_func_800267A4($gp)
+/* 016C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0170 */ or     $a0, $s1, $zero
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
@@ -326,7 +326,7 @@ glabel SmallBasket_control
 /* 03D0 */ swc1   $f0, 0x28($s0)
 /* 03D4 */ swc1   $f0, 0x2C($s0)
 /* 03D8 */ swc1   $f6, 0x88($s0)
-/* 03DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x30($sp)
@@ -376,7 +376,7 @@ glabel SmallBasket_control
 /* 0488 */ b      .L99C
 /* 048C */ swc1   $f8, 0x80($s0)
 .L490:
-/* 0490 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0490 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0494 */ or     $a0, $s0, $zero
 /* 0498 */ jalr   $t9
 /* 049C */ nop
@@ -554,7 +554,7 @@ glabel SmallBasket_control
 /* 0738 */ or     $a0, $s0, $zero
 /* 073C */ andi   $t4, $t5, 0xFFF7
 /* 0740 */ sb     $t4, 0xAF($s0)
-/* 0744 */ lw     $t9, GOT_func_80026160($gp)
+/* 0744 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0748 */ jalr   $t9
 /* 074C */ nop
 /* 0750 */ b      .L99C
@@ -675,7 +675,7 @@ glabel SmallBasket_control
 /* 0910 */ or     $a0, $s0, $zero
 /* 0914 */ swc1   $f10, 0x24($s0)
 /* 0918 */ swc1   $f18, 0x2C($s0)
-/* 091C */ lw     $t9, GOT_func_80026160($gp)
+/* 091C */ lw     $t9, GOT_objClearAttack($gp)
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ b      .L99C
@@ -704,7 +704,7 @@ glabel SmallBasket_control
 /* 0980 */ or     $a0, $s0, $zero
 /* 0984 */ andi   $t3, $t2, 0xFFF7
 /* 0988 */ sb     $t3, 0xAF($s0)
-/* 098C */ lw     $t9, GOT_func_80026160($gp)
+/* 098C */ lw     $t9, GOT_objClearAttack($gp)
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ lw     $gp, 0x30($sp)
@@ -748,7 +748,7 @@ glabel SmallBasket_control
 /* 0A2C */ or     $a0, $s0, $zero
 /* 0A30 */ andi   $t1, $t0, 0xFFF7
 /* 0A34 */ sb     $t1, 0xAF($s0)
-/* 0A38 */ lw     $t9, GOT_func_80026160($gp)
+/* 0A38 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
 /* 0A44 */ b      .LA68
@@ -1043,7 +1043,7 @@ glabel SmallBasket_checkPickUp
 /* 0E44 */ addiu  $t2, $zero, -0x8000
 /* 0E48 */ sh     $t2, 0xC($v0)
 /* 0E4C */ sh     $zero, 0xE($v0)
-/* 0E50 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0E50 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0E54 */ jalr   $t9
 /* 0E58 */ nop
 /* 0E5C */ lw     $gp, 0x18($sp)
@@ -2323,7 +2323,7 @@ glabel SmallBasket_checkBroken
 /* 2144 */ ori    $t6, $t5, 0x8
 /* 2148 */ sb     $t6, 0xAF($s0)
 /* 214C */ swc1   $f0, 0x2C($s0)
-/* 2150 */ lw     $t9, GOT_func_80026160($gp)
+/* 2150 */ lw     $t9, GOT_objClearAttack($gp)
 /* 2154 */ jalr   $t9
 /* 2158 */ nop
 /* 215C */ lw     $gp, 0x30($sp)

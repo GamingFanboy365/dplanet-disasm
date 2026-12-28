@@ -532,7 +532,8 @@ glabel objTurnSpineTo
     /* 33C40 80033040 27BD0038 */   addiu     $sp, $sp, 0x38
 endlabel objTurnSpineTo
 
-glabel func_80033044
+/* spreads the turn to a target over the spine joints within limits; no caller */
+glabel objTurnSpineToEased
     /* 33C44 80033044 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 33C48 80033048 AFB50030 */  sw         $s5, 0x30($sp)
     /* 33C4C 8003304C AFB4002C */  sw         $s4, 0x2C($sp)
@@ -661,7 +662,7 @@ glabel func_80033044
     /* 33E18 80033218 8FB70038 */  lw         $s7, 0x38($sp)
     /* 33E1C 8003321C 03E00008 */  jr         $ra
     /* 33E20 80033220 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_80033044
+endlabel objTurnSpineToEased
 
 /* Copies the angles of a list of joints into turn records of 0x48 bytes. */
 glabel jointChangesLoad
@@ -751,7 +752,8 @@ glabel objRelaxJoints
     /* 33F4C 8003334C 27BD0030 */   addiu     $sp, $sp, 0x30
 endlabel objRelaxJoints
 
-glabel func_80033350
+/* sets the wanted turns of a list of joint records to one value */
+glabel objFillJointTurns
     /* 33F50 80033350 AFA60008 */  sw         $a2, 0x8($sp)
     /* 33F54 80033354 00067400 */  sll        $t6, $a2, 16
     /* 33F58 80033358 AFA7000C */  sw         $a3, 0xC($sp)
@@ -785,7 +787,7 @@ glabel func_80033350
   .L800333C0:
     /* 33FC0 800333C0 03E00008 */  jr         $ra
     /* 33FC4 800333C4 00000000 */   nop
-endlabel func_80033350
+endlabel objFillJointTurns
 
 /* Moves a list of joints smoothly to their target angles. */
 glabel objEaseJoints
@@ -2370,12 +2372,13 @@ glabel objFindTexture
     /* 355AC 800349AC 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel objFindTexture
 
-glabel func_800349B0
+/* returns the list of spine and neck joint numbers D_80091720 */
+glabel objGetSpineJoints
     /* 355B0 800349B0 3C028009 */  lui        $v0, %hi(D_80091720)
     /* 355B4 800349B4 24421720 */  addiu      $v0, $v0, %lo(D_80091720)
     /* 355B8 800349B8 03E00008 */  jr         $ra
     /* 355BC 800349BC 00000000 */   nop
-endlabel func_800349B0
+endlabel objGetSpineJoints
 
 /* Plays a sound and opens the jaw (joint 1) by an angle until it ends. */
 glabel objStartJawSound
@@ -2490,7 +2493,8 @@ glabel objStartJawSound
     /* 35750 80034B50 00000000 */   nop
 endlabel objStartJawSound
 
-glabel func_80034B54
+/* objStartJawSound with sound and value taken from a pair */
+glabel objStartJawSoundFrom
     /* 35754 80034B54 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 35758 80034B58 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3575C 80034B5C AFA60028 */  sw         $a2, 0x28($sp)
@@ -2507,7 +2511,7 @@ glabel func_80034B54
     /* 35788 80034B88 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3578C 80034B8C 03E00008 */  jr         $ra
     /* 35790 80034B90 00000000 */   nop
-endlabel func_80034B54
+endlabel objStartJawSoundFrom
 
 /* objStartJawSound with sound 0x500. */
 glabel objStartDefaultJawSound
@@ -2653,7 +2657,8 @@ glabel objUpdateJawSound
     /* 35990 80034D90 27BD0030 */   addiu     $sp, $sp, 0x30
 endlabel objUpdateJawSound
 
-glabel func_80034D94
+/* flag for the next objAimJoints; used by movelibLookAround */
+glabel objAimJointsBackwards
     /* 35994 80034D94 AFA40000 */  sw         $a0, 0x0($sp)
     /* 35998 80034D98 308E00FF */  andi       $t6, $a0, 0xFF
     /* 3599C 80034D9C AFA50004 */  sw         $a1, 0x4($sp)
@@ -2671,7 +2676,7 @@ glabel func_80034D94
   .L80034DCC:
     /* 359CC 80034DCC 03E00008 */  jr         $ra
     /* 359D0 80034DD0 00000000 */   nop
-endlabel func_80034D94
+endlabel objAimJointsBackwards
     /* 359D4 80034DD4 00000000 */  nop
     /* 359D8 80034DD8 00000000 */  nop
     /* 359DC 80034DDC 00000000 */  nop

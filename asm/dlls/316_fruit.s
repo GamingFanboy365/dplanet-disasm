@@ -39,7 +39,7 @@ got_import vec3fDistance, 0x54
 got_import gDLL_animseq, 0x58
 got_import objSendMessage, 0x5C
 got_import bitTableSet, 0x60
-got_import func_800267A4, 0x64
+got_import objHitsOff, 0x64
 got_import gDLL_amsfx, 0x68
 got_import D_8008C950, 0x6C
 got_import objDelete, 0x70
@@ -1529,7 +1529,7 @@ glabel fruit_startFall
 /* 14B4 */ lwc1   $f4, 0x10($s1)
 /* 14B8 */ sub.s  $f10, $f4, $f0
 /* 14BC */ swc1   $f10, 0x34($s0)
-/* 14C0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 14C0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 14C4 */ jalr   $t9
 /* 14C8 */ nop
 /* 14CC */ lw     $gp, 0x30($sp)
@@ -1833,7 +1833,7 @@ glabel fruit_remove
 /* 1900 */ b      .L192C
 /* 1904 */ lw     $gp, 0x18($sp)
 .L1908:
-/* 1908 */ lw     $t9, GOT_func_800267A4($gp)
+/* 1908 */ lw     $t9, GOT_objHitsOff($gp)
 /* 190C */ sw     $v0, 0x24($sp)
 /* 1910 */ jalr   $t9
 /* 1914 */ nop
@@ -1932,7 +1932,7 @@ glabel fruit_knockOffBud
 /* 1A38 */ sw     $v0, 0x24($sp)
 /* 1A3C */ lw     $gp, 0x18($sp)
 /* 1A40 */ lw     $a0, 0x28($sp)
-/* 1A44 */ lw     $t9, GOT_func_800267A4($gp)
+/* 1A44 */ lw     $t9, GOT_objHitsOff($gp)
 /* 1A48 */ jalr   $t9
 /* 1A4C */ nop
 /* 1A50 */ lw     $v0, 0x24($sp)

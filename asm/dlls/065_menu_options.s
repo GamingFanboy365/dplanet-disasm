@@ -12,16 +12,16 @@ dll_header_end
 
 dll_got
 got_import gDLL_screenfade, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import gDLL_gametext, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import D_8008C950, 0x20
 got_import gDLL_picmenu, 0x24
-got_import func_80014604, 0x28
+got_import mainGetScheduler, 0x28
 got_import viInit, 0x2C
 got_import trackSetDepthBuffer, 0x30
 got_import trackSetSky, 0x34
-got_import func_80014BBC, 0x38
+got_import mainResetNewGameStage, 0x38
 got_import mainStartNewGame, 0x3C
 got_import menuRequest, 0x40
 got_import gDLL_cmdmenu, 0x44
@@ -29,19 +29,19 @@ got_import texFree, 0x48
 got_import joyGetStickSteps, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import viSetOffset, 0x54
-got_import func_800112C4, 0x58
+got_import joyResetStickRepeat, 0x58
 got_import viGetSize, 0x5C
 got_import fontSetWindowCoords, 0x60
 got_import fontClearWindow, 0x64
-got_import func_8003825C, 0x68
+got_import texDrawRectWhole, 0x68
 got_import fontSetWindowFont, 0x6C
 got_import fontSetWindowTextColour, 0x70
 got_import fontAddText, 0x74
 got_import menuGetBounds, 0x78
 got_import texDrawRectRows, 0x7C
 got_import fontDrawWindow, 0x80
-got_import func_8005F6DC, 0x84
-got_import func_800112A8, 0x88
+got_import sprintf, 0x84
+got_import joySetStickRepeat, 0x88
 got_import gDLL_subtitles, 0x8C
 got_import gDLL_hud, 0x90
 got_import gDLL_camcontrol, 0x94
@@ -114,18 +114,18 @@ glabel menu_options_ctor
 /* 0044 */ nop
 /* 0048 */ lw     $gp, 0x20($sp)
 /* 004C */ addiu  $a0, $zero, 0x2DF
-/* 0050 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0050 */ lw     $t9, GOT_texLoad($gp)
 /* 0054 */ jalr   $t9
 /* 0058 */ nop
 /* 005C */ lw     $gp, 0x20($sp)
 /* 0060 */ addiu  $a0, $zero, 0x30E
-/* 0064 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0064 */ lw     $t9, GOT_texLoad($gp)
 /* 0068 */ lw     $at, GOT_bss($gp)
 /* 006C */ jalr   $t9
 /* 0070 */ sw     $v0, %lo(bss_118)($at)
 /* 0074 */ lw     $gp, 0x20($sp)
 /* 0078 */ addiu  $a0, $zero, 0x30D
-/* 007C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 007C */ lw     $t9, GOT_texLoad($gp)
 /* 0080 */ lw     $at, GOT_bss($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ sw     $v0, %lo(bss_120)($at)
@@ -182,7 +182,7 @@ glabel menu_options_ctor
 /* 0150 */ addiu  $s0, $s0, %lo(bss_D0)
 /* 0154 */ addiu  $s2, $s2, %lo(bss_118)
 .L158:
-/* 0158 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0158 */ lw     $t9, GOT_texLoad($gp)
 /* 015C */ lh     $a0, 0x0($s1)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
@@ -285,7 +285,7 @@ glabel menuOptionsUpdate
 /* 02C4 */ slti   $at, $t4, 0xD
 /* 02C8 */ beql   $at, $zero, .L348
 /* 02CC */ lb     $v0, 0x0($s0)
-/* 02D0 */ lw     $t9, GOT_func_80014604($gp)
+/* 02D0 */ lw     $t9, GOT_mainGetScheduler($gp)
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
 /* 02DC */ lw     $gp, 0x30($sp)
@@ -318,7 +318,7 @@ glabel menuOptionsUpdate
 .L348:
 /* 0348 */ bgtzl  $v0, .L3A8
 /* 034C */ slti   $at, $v0, 0xD
-/* 0350 */ lw     $t9, GOT_func_80014BBC($gp)
+/* 0350 */ lw     $t9, GOT_mainResetNewGameStage($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x30($sp)
@@ -638,7 +638,7 @@ glabel menuOptionsUpdate
 /* 07F4 */ lw     $a0, 0x0($s0)
 /* 07F8 */ lw     $gp, 0x30($sp)
 /* 07FC */ addiu  $a0, $zero, 0x2DF
-/* 0800 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0800 */ lw     $t9, GOT_texLoad($gp)
 /* 0804 */ jalr   $t9
 /* 0808 */ nop
 /* 080C */ lw     $gp, 0x30($sp)
@@ -806,7 +806,7 @@ glabel menuOptionsUpdate
 .LA70:
 /* 0A70 */ beq    $s0, $at, .LAA8
 /* 0A74 */ nop
-/* 0A78 */ lw     $t9, GOT_func_800112C4($gp)
+/* 0A78 */ lw     $t9, GOT_joyResetStickRepeat($gp)
 /* 0A7C */ jalr   $t9
 /* 0A80 */ nop
 /* 0A84 */ lw     $gp, 0x30($sp)
@@ -949,7 +949,7 @@ glabel menuOptionsDraw
 /* 0C64 */ lw     $gp, 0x40($sp)
 /* 0C68 */ bne    $v0, $at, .LEA0
 /* 0C6C */ lw     $a0, 0x88($sp)
-/* 0C70 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0C70 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0C74 */ lw     $a1, GOT_bss($gp)
 /* 0C78 */ addiu  $t2, $zero, 0xFF
 /* 0C7C */ addiu  $t3, $zero, 0x2
@@ -965,7 +965,7 @@ glabel menuOptionsDraw
 /* 0CA4 */ addiu  $t4, $zero, 0xFF
 /* 0CA8 */ addiu  $t5, $zero, 0x1
 /* 0CAC */ lw     $s0, GOT_bss($gp)
-/* 0CB0 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0CB0 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0CB4 */ sw     $t5, 0x1C($sp)
 /* 0CB8 */ addiu  $s0, $s0, %lo(bss_11C)
 /* 0CBC */ lw     $a1, 0x0($s0)
@@ -980,7 +980,7 @@ glabel menuOptionsDraw
 /* 0CE0 */ addiu  $t6, $zero, 0xFF
 /* 0CE4 */ addiu  $t7, $zero, 0x1
 /* 0CE8 */ lw     $s1, GOT_bss($gp)
-/* 0CEC */ lw     $t9, GOT_func_8003825C($gp)
+/* 0CEC */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0CF0 */ sw     $t7, 0x1C($sp)
 /* 0CF4 */ addiu  $s1, $s1, %lo(bss_120)
 /* 0CF8 */ lw     $a1, 0x0($s1)
@@ -994,7 +994,7 @@ glabel menuOptionsDraw
 /* 0D18 */ lw     $gp, 0x40($sp)
 /* 0D1C */ addiu  $t9, $zero, 0x1
 /* 0D20 */ sw     $t9, 0x1C($sp)
-/* 0D24 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0D24 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0D28 */ addiu  $t8, $zero, 0xFF
 /* 0D2C */ sw     $t8, 0x18($sp)
 /* 0D30 */ lw     $a0, 0x88($sp)
@@ -1007,7 +1007,7 @@ glabel menuOptionsDraw
 /* 0D4C */ lw     $gp, 0x40($sp)
 /* 0D50 */ addiu  $t0, $zero, 0xFF
 /* 0D54 */ addiu  $t1, $zero, 0x1
-/* 0D58 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0D58 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0D5C */ sw     $t1, 0x1C($sp)
 /* 0D60 */ sw     $t0, 0x18($sp)
 /* 0D64 */ lw     $a0, 0x88($sp)
@@ -1093,7 +1093,7 @@ glabel menuOptionsDraw
 /* 0EA0 */ addiu  $at, $zero, 0x7
 /* 0EA4 */ bne    $v0, $at, .L1110
 /* 0EA8 */ lw     $a0, 0x88($sp)
-/* 0EAC */ lw     $t9, GOT_func_8003825C($gp)
+/* 0EAC */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0EB0 */ lw     $a1, GOT_bss($gp)
 /* 0EB4 */ addiu  $t1, $zero, 0xFF
 /* 0EB8 */ addiu  $t2, $zero, 0x2
@@ -1259,7 +1259,7 @@ glabel menuOptionsDraw
 /* 1128 */ addiu  $t8, $zero, 0x2
 /* 112C */ beqz   $t6, .L1444
 /* 1130 */ addiu  $a0, $sp, 0x74
-/* 1134 */ lw     $t9, GOT_func_8003825C($gp)
+/* 1134 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 1138 */ lw     $a1, GOT_bss($gp)
 /* 113C */ lw     $a0, 0x88($sp)
 /* 1140 */ sw     $zero, 0x10($sp)
@@ -2116,7 +2116,7 @@ glabel menuOptionsOpenCheats
 /* 1E00 */ or     $fp, $v0, $zero
 /* 1E04 */ lw     $t4, GOT_bss($gp)
 /* 1E08 */ lb     $t3, 0x0($s5)
-/* 1E0C */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 1E0C */ lw     $t9, GOT_sprintf($gp)
 /* 1E10 */ lw     $t4, %lo(bss_128)($t4)
 /* 1E14 */ addu   $v0, $t3, $s0
 /* 1E18 */ lw     $a1, GOT_ro($gp)
@@ -2140,7 +2140,7 @@ glabel menuOptionsOpenCheats
 /* 1E60 */ sh     $t9, 0x52($v1)
 .L1E64:
 /* 1E64 */ lb     $t3, 0x0($s5)
-/* 1E68 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 1E68 */ lw     $t9, GOT_sprintf($gp)
 /* 1E6C */ lw     $a1, GOT_ro($gp)
 /* 1E70 */ addu   $a2, $t3, $s0
 /* 1E74 */ addiu  $a2, $a2, 0x1
@@ -2794,7 +2794,7 @@ glabel menuOptionsOpenLayout
 /* 283C */ lw     $a0, 0x0($s0)
 /* 2840 */ lw     $gp, 0x40($sp)
 /* 2844 */ addiu  $a0, $zero, 0x2E0
-/* 2848 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2848 */ lw     $t9, GOT_texLoad($gp)
 /* 284C */ jalr   $t9
 /* 2850 */ nop
 /* 2854 */ lw     $gp, 0x40($sp)
@@ -2902,7 +2902,7 @@ glabel menuOptionsOpenPosition
 /* 29D4 */ bnez   $at, .L299C
 /* 29D8 */ sw     $zero, -0x4($s0)
 .L29DC:
-/* 29DC */ lw     $t9, GOT_func_800112A8($gp)
+/* 29DC */ lw     $t9, GOT_joySetStickRepeat($gp)
 /* 29E0 */ addiu  $a0, $zero, 0xF
 /* 29E4 */ jalr   $t9
 /* 29E8 */ nop
@@ -3300,7 +3300,7 @@ glabel menuOptionsCheatsChanged
 /* 2F80 */ lw     $gp, 0x34($sp)
 /* 2F84 */ lw     $t0, GOT_bss($gp)
 /* 2F88 */ lb     $t8, 0x0($s7)
-/* 2F8C */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 2F8C */ lw     $t9, GOT_sprintf($gp)
 /* 2F90 */ lw     $t0, %lo(bss_128)($t0)
 /* 2F94 */ addu   $v0, $t8, $s0
 /* 2F98 */ lw     $a1, GOT_ro($gp)
@@ -3355,7 +3355,7 @@ glabel menuOptionsCheatsChanged
 /* 3054 */ lw     $gp, 0x34($sp)
 .L3058:
 /* 3058 */ lb     $t7, 0x0($s7)
-/* 305C */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 305C */ lw     $t9, GOT_sprintf($gp)
 /* 3060 */ lw     $a1, GOT_ro($gp)
 /* 3064 */ addu   $a2, $t7, $s0
 /* 3068 */ addiu  $a2, $a2, 0x1

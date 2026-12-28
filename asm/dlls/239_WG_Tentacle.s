@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
@@ -36,22 +36,23 @@ got_import hitAddExtraObject, 0x54
 got_import objSendMessageToAll, 0x58
 got_import D_8008C950, 0x5C
 dll_gp_relocs
-    .word WG_Tentacle_func_0
+    .word WG_Tentacle_initStates
     .word WG_Tentacle_ctor
     .word WG_Tentacle_setup
     .word WG_Tentacle_control
     .word WG_Tentacle_print
     .word WG_Tentacle_free
-    .word WG_Tentacle_func_830
+    .word WG_Tentacle_stateWaitTarget
     .word WG_Tentacle_stateAttack
-    .word WG_Tentacle_func_AD0
-    .word WG_Tentacle_func_BD4
+    .word WG_Tentacle_stateDying
+    .word WG_Tentacle_stateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WG_Tentacle_func_0
+# same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+glabel WG_Tentacle_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -63,15 +64,15 @@ glabel WG_Tentacle_func_0
 /* 0020 */ lw     $t9, GOT_text($gp)
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $at, GOT_bss($gp)
-/* 002C */ addiu  $t6, $t6, %lo(WG_Tentacle_func_830)
+/* 002C */ addiu  $t6, $t6, %lo(WG_Tentacle_stateWaitTarget)
 /* 0030 */ addiu  $t7, $t7, %lo(WG_Tentacle_stateAttack)
-/* 0034 */ addiu  $t8, $t8, %lo(WG_Tentacle_func_AD0)
-/* 0038 */ addiu  $t9, $t9, %lo(WG_Tentacle_func_BD4)
+/* 0034 */ addiu  $t8, $t8, %lo(WG_Tentacle_stateDying)
+/* 0038 */ addiu  $t9, $t9, %lo(WG_Tentacle_stateDead)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x8($v0)
 /* 0048 */ sw     $t9, 0xC($v0)
-/* 004C */ addiu  $t0, $t0, %lo(WG_Tentacle_func_D10)
+/* 004C */ addiu  $t0, $t0, %lo(WG_Tentacle_stateEmpty)
 /* 0050 */ sw     $t0, %lo(bss_10)($at)
 /* 0054 */ jr     $ra
 /* 0058 */ nop
@@ -85,7 +86,7 @@ glabel WG_Tentacle_ctor
 /* 0070 */ sw     $gp, 0x18($sp)
 /* 0074 */ sw     $a0, 0x20($sp)
 /* 0078 */ lw     $t9, GOT_text($gp)
-/* 007C */ addiu  $t9, $t9, %lo(WG_Tentacle_func_0)
+/* 007C */ addiu  $t9, $t9, %lo(WG_Tentacle_initStates)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -170,7 +171,7 @@ glabel WG_Tentacle_setup
 /* 01A8 */ sh     $zero, 0x3B6($s0)
 /* 01AC */ sb     $zero, 0x3B4($s0)
 /* 01B0 */ sb     $zero, 0x25B($s0)
-/* 01B4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01B4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01B8 */ or     $a0, $s1, $zero
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
@@ -617,7 +618,8 @@ glabel WG_Tentacle_getStateSize
 /* 0828 */ jr     $ra
 /* 082C */ nop
 
-glabel WG_Tentacle_func_830
+# same code as WG_Triffid_stateWaitTarget
+glabel WG_Tentacle_stateWaitTarget
 /* 0830 */ lui    $gp, 0x0
 /* 0834 */ ori    $gp, $gp, 0x0
 /* 0838 */ nop
@@ -794,7 +796,8 @@ glabel WG_Tentacle_stateAttack
 /* 0AC8 */ jr     $ra
 /* 0ACC */ addiu  $sp, $sp, 0x38
 
-glabel WG_Tentacle_func_AD0
+# same code as WG_Triffid_stateDying
+glabel WG_Tentacle_stateDying
 /* 0AD0 */ lui    $gp, 0x0
 /* 0AD4 */ ori    $gp, $gp, 0x0
 /* 0AD8 */ nop
@@ -824,7 +827,7 @@ glabel WG_Tentacle_func_AD0
 /* 0B38 */ nop
 /* 0B3C */ lw     $gp, 0x18($sp)
 /* 0B40 */ lw     $a0, 0x28($sp)
-/* 0B44 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0B44 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0B48 */ jalr   $t9
 /* 0B4C */ nop
 /* 0B50 */ lw     $gp, 0x18($sp)
@@ -863,7 +866,8 @@ glabel WG_Tentacle_func_AD0
 /* 0BCC */ jr     $ra
 /* 0BD0 */ nop
 
-glabel WG_Tentacle_func_BD4
+# same code as WG_Triffid_stateDead
+glabel WG_Tentacle_stateDead
 /* 0BD4 */ lui    $gp, 0x0
 /* 0BD8 */ ori    $gp, $gp, 0x0
 /* 0BDC */ nop
@@ -948,7 +952,8 @@ glabel WG_Tentacle_func_BD4
 /* 0D08 */ jr     $ra
 /* 0D0C */ nop
 
-glabel WG_Tentacle_func_D10
+# same code as WG_PollenPod_stateEmpty: only logic state: returns 0
+glabel WG_Tentacle_stateEmpty
 /* 0D10 */ sw     $a0, 0x0($sp)
 /* 0D14 */ sw     $a1, 0x4($sp)
 /* 0D18 */ sw     $a2, 0x8($sp)

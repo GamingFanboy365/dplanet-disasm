@@ -97,10 +97,10 @@ The entries of `MAPS.bin` with their names from `MAPINFO.bin`. "Blocks" is the n
 | 88 | drliftplat | moving part | 3 x 3 | 4 | 5 | - | - |
 | 89 | drhighplat | moving part | 3 x 3 | 4 | 1 | - | - |
 | 90 | dim2stonepillar | moving part | 3 x 3 | 4 | 1 | - | - |
-| 91 | bossdrakorrock | moving part | 3 x 3 | 9 | 0 | - | - |
+| 91 | bossdrakorrock | moving part | 3 x 3 | 0 | 0 | - | - |
 | 92 | wcbouncycrate | moving part | 3 x 3 | 4 | 1 | - | - |
 | 93 | wcpushblock | moving part | 3 x 3 | 4 | 1 | - | - |
 | 94 | wctemplelift | moving part | 3 x 3 | 4 | 1 | - | - |
-| 95 | kameriancolumn | moving part | 1 x 1 | 1 | 0 | - | - |
+| 95 | kameriancolumn | moving part | 1 x 1 | 0 | 0 | - | - |
 | 96 | dbstepstone | moving part | 1 x 1 | 0 | 1 | - | - |
 | 97 | vfppushblock | moving part | 3 x 3 | 4 | 1 | - | - |

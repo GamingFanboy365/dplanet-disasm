@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
@@ -31,7 +31,7 @@ got_import objRemoveFromGroup, 0x40
 got_import objDelete, 0x44
 got_import objNewPlacement, 0x48
 got_import sinTable, 0x4C
-got_import func_800162F4, 0x50
+got_import cosTable, 0x50
 got_import objCreate, 0x54
 got_import mathRnd, 0x58
 got_import objHitsOn, 0x5C
@@ -180,7 +180,7 @@ glabel WG_PollenPod_setup
 /* 01B8 */ sh     $zero, 0x3B6($s0)
 /* 01BC */ sb     $zero, 0x3B4($s0)
 /* 01C0 */ sb     $zero, 0x25B($s0)
-/* 01C4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01C4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01C8 */ or     $a0, $s1, $zero
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
@@ -655,7 +655,7 @@ glabel WG_PollenPod_shootPollen
 /* 0898 */ swc1   $f8, 0x8($s0)
 /* 089C */ lwc1   $f10, 0x10($s2)
 /* 08A0 */ swc1   $f10, 0xC($s0)
-/* 08A4 */ lw     $t9, GOT_func_800162F4($gp)
+/* 08A4 */ lw     $t9, GOT_cosTable($gp)
 /* 08A8 */ lh     $a0, 0x0($s2)
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop
@@ -697,7 +697,7 @@ glabel WG_PollenPod_shootPollen
 /* 0940 */ sll    $s1, $v0, 16
 /* 0944 */ sra    $t9, $s1, 16
 /* 0948 */ or     $s1, $t9, $zero
-/* 094C */ lw     $t9, GOT_func_800162F4($gp)
+/* 094C */ lw     $t9, GOT_cosTable($gp)
 /* 0950 */ sll    $a0, $v0, 16
 /* 0954 */ sra    $t0, $a0, 16
 /* 0958 */ jalr   $t9
@@ -720,13 +720,13 @@ glabel WG_PollenPod_shootPollen
 /* 099C */ lw     $gp, 0x50($sp)
 /* 09A0 */ or     $a0, $s1, $zero
 /* 09A4 */ swc1   $f10, 0x28($s0)
-/* 09A8 */ lw     $t9, GOT_func_800162F4($gp)
+/* 09A8 */ lw     $t9, GOT_cosTable($gp)
 /* 09AC */ jalr   $t9
 /* 09B0 */ nop
 /* 09B4 */ lw     $gp, 0x50($sp)
 /* 09B8 */ mov.s  $f20, $f0
 /* 09BC */ or     $a0, $s3, $zero
-/* 09C0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 09C0 */ lw     $t9, GOT_cosTable($gp)
 /* 09C4 */ jalr   $t9
 /* 09C8 */ nop
 /* 09CC */ mul.s  $f16, $f0, $f20
@@ -937,7 +937,7 @@ glabel WG_PollenPod_moveStateDie
 /* 0CC8 */ nop
 /* 0CCC */ lw     $gp, 0x18($sp)
 /* 0CD0 */ lw     $a0, 0x28($sp)
-/* 0CD4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0CD4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
 /* 0CE0 */ lw     $gp, 0x18($sp)

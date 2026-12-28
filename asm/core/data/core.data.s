@@ -16540,7 +16540,7 @@ dlabel D_800980B4
 enddlabel D_800980B4
 
 dlabel D_800980E0
-    /* 98CE0 800980E0 80086978 */ .word func_80086978
+    /* 98CE0 800980E0 80086978 */ .word __rmonNotSupported
     /* 98CE4 800980E4 800868F8 */ .word __rmonListProcesses
     /* 98CE8 800980E8 80086984 */ .word __rmonGetExeName
     /* 98CEC 800980EC 80086E84 */ .word __rmonListThreads
@@ -16562,7 +16562,7 @@ dlabel D_800980E0
     /* 98D2C 8009812C 800866AC */ .word __rmonWriteMem
     /* 98D30 80098130 80088614 */ .word __rmonSetBreak
     /* 98D34 80098134 800887E0 */ .word __rmonClearBreak
-    /* 98D38 80098138 800887D4 */ .word func_800887D4
+    /* 98D38 80098138 800887D4 */ .word __rmonNotSupported2
     /* 98D3C 8009813C 800849F0 */ .word __rmonPanic
     /* 98D40 80098140 800849F0 */ .word __rmonPanic
     /* 98D44 80098144 800849F0 */ .word __rmonPanic

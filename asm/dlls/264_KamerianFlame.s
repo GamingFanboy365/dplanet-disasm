@@ -15,7 +15,7 @@ dll_export KamerianFlame_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import gDLL_amsfx, 0x14
 got_import gDLL_partfx, 0x18
 got_import D_8008C950, 0x1C
@@ -28,10 +28,10 @@ got_import objSetAttack, 0x34
 got_import objSetHitRadius, 0x38
 got_import objHitsOn, 0x3C
 got_import objGetPlayer, 0x40
-got_import func_8002394C, 0x44
+got_import objGetSidekick, 0x44
 got_import camEnableShakeOffset, 0x48
 got_import camSetShake, 0x4C
-got_import func_800013D0, 0x50
+got_import camDisableShakeOffset, 0x50
 dll_gp_relocs
     .word KamerianFlame_setup
     .word KamerianFlame_emitTrail
@@ -65,7 +65,7 @@ glabel KamerianFlame_setup
 /* 0034 */ sw     $a2, 0x38($sp)
 /* 0038 */ addiu  $t6, $zero, 0xFF
 /* 003C */ sb     $t6, 0x36($a0)
-/* 0040 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0040 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0044 */ sw     $a0, 0x30($sp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -327,7 +327,7 @@ glabel KamerianFlame_control
 /* 0424 */ lw     $t2, 0x48($t1)
 /* 0428 */ beq    $v0, $t2, .L450
 /* 042C */ nop
-/* 0430 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0430 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ lw     $t3, 0x54($s1)
@@ -369,7 +369,7 @@ glabel KamerianFlame_control
 /* 04C4 */ bnez   $s0, .L48C
 /* 04C8 */ addiu  $s0, $s0, -0x1
 /* 04CC */ sb     $zero, 0x36($s1)
-/* 04D0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 04D0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 04D4 */ or     $a0, $s1, $zero
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
@@ -414,7 +414,7 @@ glabel KamerianFlame_update
 /* 0564 */ swc1   $f0, 0x28($a0)
 /* 0568 */ swc1   $f0, 0x2C($a0)
 /* 056C */ swc1   $f8, 0x14($a0)
-/* 0570 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0570 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x18($sp)
@@ -476,7 +476,7 @@ glabel KamerianFlame_free
 /* 063C */ jalr   $t9
 /* 0640 */ nop
 /* 0644 */ lw     $gp, 0x28($sp)
-/* 0648 */ lw     $t9, GOT_func_800013D0($gp)
+/* 0648 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $gp, 0x28($sp)

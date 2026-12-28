@@ -26,7 +26,7 @@ got_import objGetPlayer, 0x2C
 got_import sqrtf, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_partfx, 0x38
-got_import func_80036F6C, 0x3C
+got_import objSetNextTint, 0x3C
 got_import objDrawModel, 0x40
 got_import objGetAttachPoint, 0x44
 got_import bitTableSet, 0x48
@@ -600,7 +600,7 @@ glabel SHBirchTree_print
 /* 0808 */ lw     $s4, 0xB8($s5)
 /* 080C */ beql   $t6, $zero, .L8C0
 /* 0810 */ lw     $ra, 0x3C($sp)
-/* 0814 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0814 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0818 */ lbu    $a0, 0x20($v0)
 /* 081C */ lbu    $a1, 0x21($v0)
 /* 0820 */ jalr   $t9

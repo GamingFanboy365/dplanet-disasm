@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
@@ -35,7 +35,7 @@ got_import hitAddExtraObject, 0x50
 got_import objSendMessageToAll, 0x54
 got_import D_8008C950, 0x58
 dll_gp_relocs
-    .word WG_Triffid_func_0
+    .word WG_Triffid_initStates
     .word WG_Triffid_ctor
     .word WG_Triffid_setup
     .word WG_Triffid_control
@@ -50,7 +50,8 @@ dll_got_end
 
 dll_text
 
-glabel WG_Triffid_func_0
+# same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+glabel WG_Triffid_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -70,7 +71,7 @@ glabel WG_Triffid_func_0
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x8($v0)
 /* 0048 */ sw     $t9, 0xC($v0)
-/* 004C */ addiu  $t0, $t0, %lo(WG_Triffid_func_C90)
+/* 004C */ addiu  $t0, $t0, %lo(WG_Triffid_stateEmpty)
 /* 0050 */ sw     $t0, %lo(bss_10)($at)
 /* 0054 */ jr     $ra
 /* 0058 */ nop
@@ -84,7 +85,7 @@ glabel WG_Triffid_ctor
 /* 0070 */ sw     $gp, 0x18($sp)
 /* 0074 */ sw     $a0, 0x20($sp)
 /* 0078 */ lw     $t9, GOT_text($gp)
-/* 007C */ addiu  $t9, $t9, %lo(WG_Triffid_func_0)
+/* 007C */ addiu  $t9, $t9, %lo(WG_Triffid_initStates)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -169,7 +170,7 @@ glabel WG_Triffid_setup
 /* 01A8 */ sh     $zero, 0x3B6($s0)
 /* 01AC */ sb     $zero, 0x3B4($s0)
 /* 01B0 */ sb     $zero, 0x25B($s0)
-/* 01B4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01B4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01B8 */ or     $a0, $s1, $zero
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
@@ -793,7 +794,7 @@ glabel WG_Triffid_stateDying
 /* 0AB8 */ nop
 /* 0ABC */ lw     $gp, 0x18($sp)
 /* 0AC0 */ lw     $a0, 0x28($sp)
-/* 0AC4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0AC4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0AC8 */ jalr   $t9
 /* 0ACC */ nop
 /* 0AD0 */ lw     $gp, 0x18($sp)
@@ -918,7 +919,8 @@ glabel WG_Triffid_stateDead
 /* 0C88 */ jr     $ra
 /* 0C8C */ nop
 
-glabel WG_Triffid_func_C90
+# same code as WG_PollenPod_stateEmpty: only logic state: returns 0
+glabel WG_Triffid_stateEmpty
 /* 0C90 */ sw     $a0, 0x0($sp)
 /* 0C94 */ sw     $a1, 0x4($sp)
 /* 0C98 */ sw     $a2, 0x8($sp)

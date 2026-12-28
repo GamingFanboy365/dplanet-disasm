@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import gDLL_amsfx, 0x10
-got_import func_8002394C, 0x14
+got_import objGetSidekick, 0x14
 got_import objSendMessageToAll, 0x18
 got_import objDrawModel, 0x1C
 dll_gp_relocs
@@ -61,7 +61,7 @@ glabel AnimTest_control
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x20($sp)
-/* 0064 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0064 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ bnez   $v0, .L98

@@ -23,9 +23,9 @@ got_import mtxfTransformPoint, 0x20
 got_import gDLL_partfx, 0x24
 got_import objSetHitCylinder, 0x28
 got_import objHitsOn, 0x2C
-got_import func_800267A4, 0x30
+got_import objHitsOff, 0x30
 got_import objSetAttack, 0x34
-got_import func_80026160, 0x38
+got_import objClearAttack, 0x38
 got_import objSetAnim, 0x3C
 got_import D_8008C958, 0x40
 got_import objAdvanceAnim, 0x44
@@ -363,7 +363,7 @@ glabel SHrocketmushroo_control
 /* 0478 */ b      .L494
 /* 047C */ lw     $gp, 0x28($sp)
 .L480:
-/* 0480 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0480 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0484 */ or     $a0, $s0, $zero
 /* 0488 */ jalr   $t9
 /* 048C */ nop
@@ -383,7 +383,7 @@ glabel SHrocketmushroo_control
 /* 04C0 */ b      .L4DC
 /* 04C4 */ lw     $gp, 0x28($sp)
 .L4C8:
-/* 04C8 */ lw     $t9, GOT_func_80026160($gp)
+/* 04C8 */ lw     $t9, GOT_objClearAttack($gp)
 /* 04CC */ or     $a0, $s0, $zero
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop

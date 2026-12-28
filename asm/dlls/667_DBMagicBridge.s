@@ -27,8 +27,8 @@ dll_gp_relocs
     .word DBMagicBridge_setup
     .word DBMagicBridge_control
     .word DBMagicBridge_print
-    .word DBMagicBridge_func_4B4
-    .word DBMagicBridge_func_620
+    .word DBMagicBridge_seqCallback
+    .word DBMagicBridge_scrollTextures
     .word DBMagicBridge_updateVertices
 dll_data_relocs
 dll_got_end
@@ -63,7 +63,7 @@ glabel DBMagicBridge_setup
 /* 004C */ lw     $t9, 0x7C($a0)
 /* 0050 */ sll    $t7, $t6, 8
 /* 0054 */ sh     $t7, 0x0($a0)
-/* 0058 */ addiu  $t8, $t8, %lo(DBMagicBridge_func_4B4)
+/* 0058 */ addiu  $t8, $t8, %lo(DBMagicBridge_seqCallback)
 /* 005C */ sll    $t6, $t5, 2
 /* 0060 */ sw     $t8, 0xBC($a0)
 /* 0064 */ addu   $t7, $t9, $t6
@@ -256,7 +256,7 @@ glabel DBMagicBridge_control
 /* 02F4 */ or     $s0, $v0, $zero
 /* 02F8 */ lw     $t9, GOT_text($gp)
 /* 02FC */ lw     $a1, 0xB8($a0)
-/* 0300 */ addiu  $t9, $t9, %lo(DBMagicBridge_func_620)
+/* 0300 */ addiu  $t9, $t9, %lo(DBMagicBridge_scrollTextures)
 /* 0304 */ jalr   $t9
 /* 0308 */ sw     $a1, 0x30($sp)
 /* 030C */ lw     $gp, 0x18($sp)
@@ -387,7 +387,8 @@ glabel DBMagicBridge_getStateSize
 /* 04AC */ jr     $ra
 /* 04B0 */ nop
 
-glabel DBMagicBridge_func_4B4
+# same code as DIMMagicBridge_seqCallback: Makes the parts of the bridge appear one after the other.
+glabel DBMagicBridge_seqCallback
 /* 04B4 */ lui    $gp, 0x0
 /* 04B8 */ ori    $gp, $gp, 0x0
 /* 04BC */ nop
@@ -399,7 +400,7 @@ glabel DBMagicBridge_func_4B4
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ lw     $a1, 0xB8($a0)
 /* 04DC */ sb     $zero, 0x62($a2)
-/* 04E0 */ addiu  $t9, $t9, %lo(DBMagicBridge_func_620)
+/* 04E0 */ addiu  $t9, $t9, %lo(DBMagicBridge_scrollTextures)
 /* 04E4 */ sw     $a2, 0x30($sp)
 /* 04E8 */ sw     $a0, 0x28($sp)
 /* 04EC */ jalr   $t9
@@ -489,7 +490,8 @@ glabel DBMagicBridge_func_4B4
 /* 0618 */ jr     $ra
 /* 061C */ nop
 
-glabel DBMagicBridge_func_620
+# same code as DIMMagicBridge_scrollTextures: Scrolls 20 textures and moves on the wave.
+glabel DBMagicBridge_scrollTextures
 /* 0620 */ lui    $gp, 0x0
 /* 0624 */ ori    $gp, $gp, 0x0
 /* 0628 */ nop

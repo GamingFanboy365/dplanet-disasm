@@ -25,7 +25,7 @@ got_import objAdvanceAnim, 0x28
 got_import objDrawModel, 0x2C
 got_import mtxfFromTransform, 0x30
 got_import mtxfMulAffine, 0x34
-got_import func_80034FF0, 0x38
+got_import objSetNextMatrix, 0x38
 got_import mtxfTransformPoint, 0x3C
 got_import vec3fRotate, 0x40
 got_import D_80092A70, 0x44
@@ -333,7 +333,7 @@ glabel SB_KyteCage_print
 /* 0420 */ nop
 /* 0424 */ lw     $gp, 0x28($sp)
 /* 0428 */ addiu  $a0, $sp, 0x70
-/* 042C */ lw     $t9, GOT_func_80034FF0($gp)
+/* 042C */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
 /* 0438 */ lw     $gp, 0x28($sp)
@@ -350,7 +350,7 @@ glabel SB_KyteCage_print
 /* 0464 */ sw     $t5, 0x10($sp)
 /* 0468 */ lw     $gp, 0x28($sp)
 /* 046C */ or     $a0, $zero, $zero
-/* 0470 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 0470 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ lw     $gp, 0x28($sp)

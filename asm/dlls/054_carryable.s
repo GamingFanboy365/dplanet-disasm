@@ -25,7 +25,7 @@ got_import objGetPlayer, 0x14
 got_import objHitsClearFlag40, 0x18
 got_import D_8008C958, 0x1C
 got_import hitTrackGetHeights, 0x20
-got_import func_8002681C, 0x24
+got_import objHitsSetFlag40, 0x24
 got_import joyGetPressed, 0x28
 got_import joyMaskButtons, 0x2C
 got_import gDLL_amsfx, 0x30
@@ -348,7 +348,7 @@ glabel carryableUpdate
 /* 0440 */ b      .L5C4
 /* 0444 */ sb     $t8, 0x10F($v0)
 .L448:
-/* 0448 */ lw     $t9, GOT_func_8002681C($gp)
+/* 0448 */ lw     $t9, GOT_objHitsSetFlag40($gp)
 /* 044C */ or     $a0, $s1, $zero
 /* 0450 */ sw     $a1, 0x6C($sp)
 /* 0454 */ jalr   $t9

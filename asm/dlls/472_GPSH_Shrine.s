@@ -22,7 +22,7 @@ got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import objGetPlayer, 0x24
 got_import bitTableGet, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 got_import D_8008C950, 0x30
 got_import objFindNearestInGroup, 0x34
 got_import vec3fDistance, 0x38
@@ -42,7 +42,7 @@ dll_gp_relocs
     .word GPSH_Shrine_print
     .word GPSH_Shrine_free
     .word GPSH_Shrine_seqCallback
-    .word GPSH_Shrine_func_13E0
+    .word GPSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -273,7 +273,7 @@ glabel GPSH_Shrine_control
 /* 0350 */ mul.s  $f4, $f16, $f18
 /* 0354 */ sub.s  $f6, $f2, $f4
 /* 0358 */ swc1   $f6, 0x8($v0)
-/* 035C */ lw     $t9, GOT_func_80060B20($gp)
+/* 035C */ lw     $t9, GOT_diPrintf($gp)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ lw     $gp, 0x20($sp)
@@ -320,7 +320,7 @@ glabel GPSH_Shrine_control
 /* 0404 */ mul.s  $f8, $f4, $f6
 /* 0408 */ add.s  $f10, $f8, $f2
 /* 040C */ swc1   $f10, 0x8($v0)
-/* 0410 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0410 */ lw     $t9, GOT_diPrintf($gp)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ lw     $gp, 0x20($sp)
@@ -349,7 +349,7 @@ glabel GPSH_Shrine_control
 .L470:
 /* 0470 */ lw     $t9, GOT_text($gp)
 /* 0474 */ lw     $a0, 0x58($sp)
-/* 0478 */ addiu  $t9, $t9, %lo(GPSH_Shrine_func_13E0)
+/* 0478 */ addiu  $t9, $t9, %lo(GPSH_Shrine_handleMessages)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x20($sp)
@@ -718,7 +718,7 @@ glabel GPSH_Shrine_control
 /* 09E8 */ addiu  $a0, $a0, %lo(ro_28)
 /* 09EC */ subu   $a1, $t4, $t5
 /* 09F0 */ sw     $a1, 0x10($s0)
-/* 09F4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 09F4 */ lw     $t9, GOT_diPrintf($gp)
 /* 09F8 */ jalr   $t9
 /* 09FC */ nop
 /* 0A00 */ lw     $gp, 0x20($sp)
@@ -1412,7 +1412,8 @@ glabel GPSH_Shrine_seqCallback
 /* 13D8 */ jr     $ra
 /* 13DC */ addiu  $sp, $sp, 0x48
 
-glabel GPSH_Shrine_func_13E0
+# same code as MMSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel GPSH_Shrine_handleMessages
 /* 13E0 */ lui    $gp, 0x0
 /* 13E4 */ ori    $gp, $gp, 0x0
 /* 13E8 */ nop

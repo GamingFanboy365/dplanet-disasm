@@ -39,7 +39,7 @@ got_import sinCosF_A, 0x58
 got_import sinCosF_B, 0x5C
 got_import mathRnd, 0x60
 got_import objSendMessage, 0x64
-got_import func_800267A4, 0x68
+got_import objHitsOff, 0x68
 got_import bitTableSet, 0x6C
 got_import curveMoveAdvance, 0x70
 got_import gDLL_curves, 0x74
@@ -2203,7 +2203,7 @@ glabel WaterBaddie_stateDie
 /* 1EC0 */ sw     $zero, 0x2C8($v1)
 /* 1EC4 */ sb     $zero, 0x25B($v1)
 /* 1EC8 */ sb     $zero, 0x33D($v1)
-/* 1ECC */ lw     $t9, GOT_func_800267A4($gp)
+/* 1ECC */ lw     $t9, GOT_objHitsOff($gp)
 /* 1ED0 */ jalr   $t9
 /* 1ED4 */ nop
 /* 1ED8 */ lw     $gp, 0x28($sp)

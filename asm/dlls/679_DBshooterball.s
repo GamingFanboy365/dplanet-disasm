@@ -29,7 +29,7 @@ got_import D_8008C958, 0x30
 got_import objAdvanceAnim, 0x34
 got_import objGetHit, 0x38
 got_import joyGetPressed, 0x3C
-got_import func_800267A4, 0x40
+got_import objHitsOff, 0x40
 got_import dllLoad, 0x44
 got_import dllFree, 0x48
 got_import objDelete, 0x4C
@@ -524,7 +524,7 @@ glabel DBshooterball_update
 /* 06B4 */ lw     $gp, 0x30($sp)
 /* 06B8 */ bnel   $t5, $zero, .L7D8
 /* 06BC */ lw     $ra, 0x34($sp)
-/* 06C0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 06C0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 06C4 */ or     $a0, $s1, $zero
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop

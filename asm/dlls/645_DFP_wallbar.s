@@ -50,7 +50,7 @@ glabel DFP_wallbar_setup
 /* 0030 */ lw     $v0, 0xB8($a0)
 /* 0034 */ lwc1   $f4, 0x10($a0)
 /* 0038 */ sll    $t7, $t6, 8
-/* 003C */ addiu  $t8, $t8, %lo(DFP_wallbar_func_598)
+/* 003C */ addiu  $t8, $t8, %lo(DFP_wallbar_emptySeqCallback)
 /* 0040 */ sh     $t7, 0x0($a0)
 /* 0044 */ sw     $t8, 0xBC($a0)
 /* 0048 */ swc1   $f4, 0x0($v0)
@@ -441,7 +441,8 @@ glabel DFP_wallbar_getStateSize
 /* 0590 */ jr     $ra
 /* 0594 */ nop
 
-glabel DFP_wallbar_func_598
+# same code as dll335_func_B48
+glabel DFP_wallbar_emptySeqCallback
 /* 0598 */ sw     $a0, 0x0($sp)
 /* 059C */ sw     $a1, 0x4($sp)
 /* 05A0 */ sw     $a2, 0x8($sp)

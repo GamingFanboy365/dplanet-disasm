@@ -13,8 +13,8 @@ dll_export BWLog_free  # 4
 dll_export BWLog_getModelFlags  # 5
 dll_export BWLog_getStateSize  # 6
 dll_export BWLog_tryMount  # 7
-dll_export BWLog_func_9E0  # 8
-dll_export BWLog_func_B28  # 9
+dll_export BWLog_getMountSide  # 8
+dll_export BWLog_getSeatPos  # 9
 dll_export BWLog_checkDismount  # 10
 dll_export BWLog_getDismountSide  # 11
 dll_export BWLog_getCameraFocus  # 12
@@ -44,10 +44,10 @@ got_import objRemoveFromGroup, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import objGetPlayer, 0x44
 got_import joyGetPressed, 0x48
-got_import func_80023984, 0x4C
+got_import objLeaveMap, 0x4C
 got_import gDLL_camcontrol, 0x50
 got_import objUpdateMap, 0x54
-got_import func_80060B20, 0x58
+got_import diPrintf, 0x58
 got_import sinCosF_A, 0x5C
 got_import D_8008C950, 0x60
 got_import joyClampStickX, 0x64
@@ -62,7 +62,7 @@ dll_gp_relocs
     .word BWLog_print
     .word BWLog_free
     .word BWLog_tryMount
-    .word BWLog_func_9E0
+    .word BWLog_getMountSide
     .word BWLog_checkDismount
     .word BWLog_getCameraFocus
     .word BWLog_setRideState
@@ -759,8 +759,9 @@ glabel BWLog_tryMount
 /* 09D8 */ jr     $ra
 /* 09DC */ nop
 
+# same code as DFlog_getMountSide: Export: 1 or 2, on which side of the log the player stands.
 # export 8
-glabel BWLog_func_9E0
+glabel BWLog_getMountSide
 /* 09E0 */ lui    $gp, 0x0
 /* 09E4 */ ori    $gp, $gp, 0x0
 /* 09E8 */ nop
@@ -846,8 +847,9 @@ glabel BWLog_func_9E0
 /* 0B20 */ jr     $ra
 /* 0B24 */ nop
 
+# same code as DFlog_getSeatPos: Export: own position for the rider.
 # export 9
-glabel BWLog_func_B28
+glabel BWLog_getSeatPos
 /* 0B28 */ lwc1   $f4, 0xC($a0)
 /* 0B2C */ swc1   $f4, 0x0($a1)
 /* 0B30 */ lwc1   $f6, 0x10($a0)
@@ -1014,7 +1016,7 @@ glabel BWLog_setRideState
 /* 0D54 */ or     $a2, $v0, $zero
 /* 0D58 */ beqz   $t7, .LDBC
 /* 0D5C */ sw     $t6, 0x20($sp)
-/* 0D60 */ lw     $t9, GOT_func_80023984($gp)
+/* 0D60 */ lw     $t9, GOT_objLeaveMap($gp)
 /* 0D64 */ sw     $v0, 0x24($sp)
 /* 0D68 */ jalr   $t9
 /* 0D6C */ nop
@@ -1156,7 +1158,7 @@ glabel BWLog_floatEnd
 /* 0F18 */ nop
 /* 0F1C */ bc1fl  .LF4C
 /* 0F20 */ lw     $t9, 0x78($sp)
-/* 0F24 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F24 */ lw     $t9, GOT_diPrintf($gp)
 /* 0F28 */ lw     $a0, GOT_ro($gp)
 /* 0F2C */ sw     $t0, 0x40($sp)
 /* 0F30 */ sw     $t1, 0x3C($sp)
@@ -1460,7 +1462,7 @@ glabel BWLog_floatEnd
 /* 1388 */ mul.s  $f6, $f20, $f8
 /* 138C */ sub.s  $f4, $f10, $f6
 /* 1390 */ swc1   $f4, 0x27C($t1)
-/* 1394 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1394 */ lw     $t9, GOT_diPrintf($gp)
 /* 1398 */ lbu    $v1, 0x0($v1)
 /* 139C */ sw     $t1, 0x3C($sp)
 /* 13A0 */ sw     $t0, 0x40($sp)

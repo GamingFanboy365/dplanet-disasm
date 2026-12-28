@@ -18,7 +18,7 @@ dll_got
 got_import bitTableGet, 0x10
 got_import trackFindBlock, 0x14
 got_import trackGetBlockByIndex, 0x18
-got_import func_80058F50, 0x1C
+got_import hitLinesArePending, 0x1C
 got_import hitLinesEnable, 0x20
 got_import objDrawModel, 0x24
 dll_gp_relocs
@@ -207,7 +207,7 @@ glabel HitAnimator_control
 /* 0270 */ andi   $t5, $t4, 0x8
 /* 0274 */ beql   $t5, $zero, .L2E8
 /* 0278 */ lbu    $t2, 0x1C($s1)
-/* 027C */ lw     $t9, GOT_func_80058F50($gp)
+/* 027C */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ beqz   $v0, .L29C
@@ -220,7 +220,7 @@ glabel HitAnimator_control
 /* 02A0 */ andi   $t9, $t8, 0x2
 /* 02A4 */ beql   $t9, $zero, .L2E8
 /* 02A8 */ lbu    $t2, 0x1C($s1)
-/* 02AC */ lw     $t9, GOT_func_80058F50($gp)
+/* 02AC */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ bnez   $v0, .L2E4

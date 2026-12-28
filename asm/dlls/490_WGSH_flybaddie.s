@@ -35,7 +35,7 @@ dll_gp_relocs
     .word WGSH_flybaddie_setup
     .word WGSH_flybaddie_control
     .word WGSH_flybaddie_print
-    .word WGSH_flybaddie_func_700
+    .word WGSH_flybaddie_nextCurvePoint
     .word WGSH_flybaddie_shoot
 dll_data_relocs
 dll_got_end
@@ -323,7 +323,7 @@ glabel WGSH_flybaddie_control
 /* 0400 */ lw     $t9, GOT_text($gp)
 /* 0404 */ sub.s  $f6, $f0, $f2
 /* 0408 */ or     $a0, $s0, $zero
-/* 040C */ addiu  $t9, $t9, %lo(WGSH_flybaddie_func_700)
+/* 040C */ addiu  $t9, $t9, %lo(WGSH_flybaddie_nextCurvePoint)
 /* 0410 */ jalr   $t9
 /* 0414 */ swc1   $f6, 0x30($s1)
 /* 0418 */ lw     $gp, 0x30($sp)
@@ -534,7 +534,8 @@ glabel WGSH_flybaddie_getStateSize
 /* 06F8 */ jr     $ra
 /* 06FC */ nop
 
-glabel WGSH_flybaddie_func_700
+# same code as GPSH_flybaddie_nextCurvePoint: Shifts the four spline points and adds a new one at a random angle around its centre.
+glabel WGSH_flybaddie_nextCurvePoint
 /* 0700 */ lui    $gp, 0x0
 /* 0704 */ ori    $gp, $gp, 0x0
 /* 0708 */ nop

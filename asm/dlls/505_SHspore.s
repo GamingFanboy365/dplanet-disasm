@@ -15,7 +15,7 @@ dll_export SHspore_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_objcollide, 0x18
 got_import gDLL_partfx, 0x1C
@@ -78,7 +78,7 @@ glabel SHspore_setup
 /* 006C */ ori    $t8, $t7, 0x6000
 /* 0070 */ sh     $t8, 0xB0($s1)
 /* 0074 */ swc1   $f6, 0x28($s1)
-/* 0078 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0078 */ lw     $t9, GOT_objHitsOff($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x28($sp)
@@ -456,7 +456,7 @@ glabel SHspore_control
 /* 0614 */ lh     $t0, 0x6($s2)
 /* 0618 */ ori    $t1, $t0, 0x4000
 /* 061C */ sh     $t1, 0x6($s2)
-/* 0620 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0620 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ b      .L734
@@ -524,7 +524,7 @@ glabel SHspore_control
 /* 0718 */ lh     $t2, 0x6($s2)
 /* 071C */ ori    $t3, $t2, 0x4000
 /* 0720 */ sh     $t3, 0x6($s2)
-/* 0724 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0724 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0728 */ jalr   $t9
 /* 072C */ nop
 /* 0730 */ lw     $gp, 0x38($sp)

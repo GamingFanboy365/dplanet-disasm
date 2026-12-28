@@ -20,7 +20,7 @@ dll_header_end
 dll_got
 got_import fontLoad, 0x10
 got_func   subtitlesSetPosition, 0x14
-got_import func_8003CD7C, 0x18
+got_import texLoad, 0x18
 got_import fontUnload, 0x1C
 got_import texFree, 0x20
 got_func   subtitlesStop, 0x24
@@ -156,7 +156,7 @@ glabel subtitles_ctor
 /* 0140 */ addiu  $a1, $a1, 0x26C
 /* 0144 */ bnel   $a1, $a2, .LB0
 /* 0148 */ or     $v1, $zero, $zero
-/* 014C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 014C */ lw     $t9, GOT_texLoad($gp)
 /* 0150 */ addiu  $a0, $zero, 0x27B
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -165,7 +165,7 @@ glabel subtitles_ctor
 /* 0164 */ lw     $v1, GOT_bss($gp)
 /* 0168 */ addiu  $v1, $v1, %lo(bss_10)
 /* 016C */ sw     $v0, 0x0($v1)
-/* 0170 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0170 */ lw     $t9, GOT_texLoad($gp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x18($sp)
@@ -1934,7 +1934,7 @@ glabel subtitlesParse
 /* 1B0C */ sll    $t3, $s1, 16
 /* 1B10 */ bne    $t7, $a2, .L1B50
 /* 1B14 */ nop
-/* 1B18 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1B18 */ lw     $t9, GOT_texLoad($gp)
 /* 1B1C */ lh     $a0, 0x2($v0)
 /* 1B20 */ sw     $a1, 0x4C($sp)
 /* 1B24 */ jalr   $t9

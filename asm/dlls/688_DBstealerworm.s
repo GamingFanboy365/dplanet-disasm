@@ -40,24 +40,24 @@ got_import gDLL_amsfx, 0x5C
 got_import objNewPlacement, 0x60
 got_import objCreate, 0x64
 got_import osTvType, 0x68
-got_import func_800349B0, 0x6C
+got_import objGetSpineJoints, 0x6C
 got_import objFindJoint, 0x70
 got_import objGetAngleTo, 0x74
 got_import objFindNearestOtherInGroup, 0x78
-got_import func_80060B20, 0x7C
+got_import diPrintf, 0x7C
 got_import sinCosF_A, 0x80
 got_import sinCosF_B, 0x84
 got_import bitTableSet, 0x88
 got_import objSetAttack, 0x8C
 got_import hitAddExtraObject, 0x90
 got_import objSendMessage, 0x94
-got_import func_800267A4, 0x98
-got_import func_80026160, 0x9C
+got_import objHitsOff, 0x98
+got_import objClearAttack, 0x9C
 got_import objIsInGroup, 0xA0
 got_import objCalcAnimSpeed, 0xA4
 got_import objSendMessageToAll, 0xA8
 dll_gp_relocs
-    .word DBstealerworm_func_0
+    .word DBstealerworm_initStates
     .word DBstealerworm_ctor
     .word DBstealerworm_setup
     .word DBstealerworm_control
@@ -68,7 +68,7 @@ dll_gp_relocs
     .word DBstealerworm_updateActive
     .word DBstealerworm_updateBuried
     .word DBstealerworm_updateEffects
-    .word DBstealerworm_func_1048
+    .word DBstealerworm_createSpit
     .word DBstealerworm_bendBody
     .word DBstealerworm_moveToTarget
     .word DBstealerworm_avoidObjects
@@ -94,7 +94,8 @@ dll_got_end
 
 dll_text
 
-glabel DBstealerworm_func_0
+# same code as RopeBaddie_initStates: fills the tables of 10 move states and 6 logic states
+glabel DBstealerworm_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -162,7 +163,7 @@ glabel DBstealerworm_ctor
 /* 00F8 */ sw     $gp, 0x18($sp)
 /* 00FC */ sw     $a0, 0x20($sp)
 /* 0100 */ lw     $t9, GOT_text($gp)
-/* 0104 */ addiu  $t9, $t9, %lo(DBstealerworm_func_0)
+/* 0104 */ addiu  $t9, $t9, %lo(DBstealerworm_initStates)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x18($sp)
@@ -1159,7 +1160,7 @@ glabel DBstealerworm_updateEffects
 /* 0F6C */ andi   $t8, $v0, 0x2
 /* 0F70 */ lw     $t9, GOT_text($gp)
 /* 0F74 */ or     $a0, $s2, $zero
-/* 0F78 */ addiu  $t9, $t9, %lo(DBstealerworm_func_1048)
+/* 0F78 */ addiu  $t9, $t9, %lo(DBstealerworm_createSpit)
 /* 0F7C */ jalr   $t9
 /* 0F80 */ nop
 /* 0F84 */ lw     $gp, 0x30($sp)
@@ -1216,7 +1217,8 @@ glabel DBstealerworm_updateEffects
 /* 1040 */ jr     $ra
 /* 1044 */ addiu  $sp, $sp, 0x38
 
-glabel DBstealerworm_func_1048
+# same code as SnowWormSmall_createSpit: creates object 0x30A flying in an arc to the target, time by distance; allows for PAL (50 frames)
+glabel DBstealerworm_createSpit
 /* 1048 */ lui    $gp, 0x0
 /* 104C */ ori    $gp, $gp, 0x0
 /* 1050 */ nop
@@ -1339,7 +1341,7 @@ glabel DBstealerworm_bendBody
 /* 1208 */ sw     $s0, 0x18($sp)
 /* 120C */ sw     $a1, 0x3C($sp)
 /* 1210 */ sw     $a2, 0x40($sp)
-/* 1214 */ lw     $t9, GOT_func_800349B0($gp)
+/* 1214 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 1218 */ jalr   $t9
 /* 121C */ nop
 /* 1220 */ lw     $gp, 0x30($sp)
@@ -1514,7 +1516,7 @@ glabel DBstealerworm_avoidObjects
 /* 148C */ or     $v0, $zero, $zero
 /* 1490 */ div.s  $f4, $f2, $f20
 .L1494:
-/* 1494 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1494 */ lw     $t9, GOT_diPrintf($gp)
 /* 1498 */ lw     $a0, GOT_ro($gp)
 /* 149C */ addiu  $a1, $sp, 0xA0
 /* 14A0 */ addu   $s5, $s7, $s3
@@ -2523,7 +2525,7 @@ glabel DBstealerworm_stateDie
 /* 2344 */ nop
 /* 2348 */ lw     $gp, 0x30($sp)
 /* 234C */ or     $a0, $s0, $zero
-/* 2350 */ lw     $t9, GOT_func_800267A4($gp)
+/* 2350 */ lw     $t9, GOT_objHitsOff($gp)
 /* 2354 */ jalr   $t9
 /* 2358 */ nop
 /* 235C */ lw     $t4, 0x3C($sp)
@@ -2719,7 +2721,7 @@ glabel DBstealerworm_stateCrawl
 /* 2628 */ nop
 /* 262C */ lw     $gp, 0x20($sp)
 /* 2630 */ lw     $a0, 0x38($sp)
-/* 2634 */ lw     $t9, GOT_func_80026160($gp)
+/* 2634 */ lw     $t9, GOT_objClearAttack($gp)
 /* 2638 */ jalr   $t9
 /* 263C */ nop
 /* 2640 */ lw     $gp, 0x20($sp)

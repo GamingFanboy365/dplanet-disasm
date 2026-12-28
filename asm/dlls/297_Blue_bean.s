@@ -38,7 +38,7 @@ got_import bitTableGet, 0x5C
 got_import gDLL_animseq, 0x60
 got_import objSendMessage, 0x64
 got_import bitTableSet, 0x68
-got_import func_800267A4, 0x6C
+got_import objHitsOff, 0x6C
 got_import objDrawModel, 0x70
 dll_gp_relocs
     .word Blue_bean_setup
@@ -984,7 +984,7 @@ glabel Blue_bean_control
 /* 0D9C */ or     $a2, $s1, $zero
 /* 0DA0 */ lw     $gp, 0x30($sp)
 .LDA4:
-/* 0DA4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0DA4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0DA8 */ or     $a0, $s0, $zero
 /* 0DAC */ jalr   $t9
 /* 0DB0 */ nop

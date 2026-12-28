@@ -36,7 +36,7 @@ got_import gDLL_gameplay, 0x1C
 got_import envFxActionStart, 0x20
 got_import envLightFxStart, 0x24
 got_import gDLL_amseq2, 0x28
-got_import func_8001EBD0, 0x2C
+got_import lightSetOverhead, 0x2C
 got_import bitTableGet, 0x30
 got_import mapWarp, 0x34
 got_import objDrawModel, 0x38
@@ -220,7 +220,7 @@ glabel SPShop_control
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x20($sp)
 /* 0248 */ addiu  $a0, $zero, 0x1
-/* 024C */ lw     $t9, GOT_func_8001EBD0($gp)
+/* 024C */ lw     $t9, GOT_lightSetOverhead($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x20($sp)

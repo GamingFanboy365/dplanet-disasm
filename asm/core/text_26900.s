@@ -63,7 +63,8 @@ glabel hitInit
     /* 269D0 80025DD0 00000000 */   nop
 endlabel hitInit
 
-glabel func_80025DD4
+/* list and count of the objects that others can stand on, for hitTrackCollect */
+glabel objGetMovers
     /* 269D4 80025DD4 3C0E800B */  lui        $t6, %hi(D_800B1998)
     /* 269D8 80025DD8 8DCE1998 */  lw         $t6, %lo(D_800B1998)($t6)
     /* 269DC 80025DDC 3C02800B */  lui        $v0, %hi(D_800B1994)
@@ -71,7 +72,7 @@ glabel func_80025DD4
     /* 269E4 80025DE4 8C421994 */  lw         $v0, %lo(D_800B1994)($v0)
     /* 269E8 80025DE8 03E00008 */  jr         $ra
     /* 269EC 80025DEC 00000000 */   nop
-endlabel func_80025DD4
+endlabel objGetMovers
 
 /* Marks all 30 entries of a collision list free. */
 glabel hitClearLines
@@ -339,7 +340,8 @@ glabel objSetAttack
     /* 26D5C 8002615C 00000000 */   nop
 endlabel objSetAttack
 
-glabel func_80026160
+/* switches the attack of an object's hit record off */
+glabel objClearAttack
     /* 26D60 80026160 8C820054 */  lw         $v0, 0x54($a0)
     /* 26D64 80026164 10400005 */  beqz       $v0, .L8002617C
     /* 26D68 80026168 00000000 */   nop
@@ -350,7 +352,7 @@ glabel func_80026160
   .L8002617C:
     /* 26D7C 8002617C 03E00008 */  jr         $ra
     /* 26D80 80026180 00000000 */   nop
-endlabel func_80026160
+endlabel objClearAttack
 
 /* Adds an object to the list of those standing on a mover. */
 glabel objAddRider
@@ -811,7 +813,8 @@ glabel objHitsOn
     /* 273A0 800267A0 00000000 */   nop
 endlabel objHitsOn
 
-glabel func_800267A4
+/* an object no longer takes part in hit checks */
+glabel objHitsOff
     /* 273A4 800267A4 8C820054 */  lw         $v0, 0x54($a0)
     /* 273A8 800267A8 10400004 */  beqz       $v0, .L800267BC
     /* 273AC 800267AC 00000000 */   nop
@@ -821,7 +824,7 @@ glabel func_800267A4
   .L800267BC:
     /* 273BC 800267BC 03E00008 */  jr         $ra
     /* 273C0 800267C0 00000000 */   nop
-endlabel func_800267A4
+endlabel objHitsOff
 
 /* Clears bit 0x40 of the hit flags and resets the old positions. */
 glabel objHitsClearFlag40
@@ -850,7 +853,8 @@ glabel objHitsClearFlag40
     /* 27418 80026818 00000000 */   nop
 endlabel objHitsClearFlag40
 
-glabel func_8002681C
+/* sets flag 0x40 of an object's hit record */
+glabel objHitsSetFlag40
     /* 2741C 8002681C 8C820054 */  lw         $v0, 0x54($a0)
     /* 27420 80026820 10400004 */  beqz       $v0, .L80026834
     /* 27424 80026824 00000000 */   nop
@@ -860,7 +864,7 @@ glabel func_8002681C
   .L80026834:
     /* 27434 80026834 03E00008 */  jr         $ra
     /* 27438 80026838 00000000 */   nop
-endlabel func_8002681C
+endlabel objHitsSetFlag40
 
 /* Changes radius, bottom and top of an object's collision cylinder. */
 glabel objSetHitCylinder
@@ -977,7 +981,8 @@ glabel objSetHitRadius
     /* 275C8 800269C8 00000000 */   nop
 endlabel objSetHitRadius
 
-glabel func_800269CC
+/* chooses the hit model of an object and drops its old hit timers */
+glabel objSetHitModelNo
     /* 275CC 800269CC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 275D0 800269D0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 275D4 800269D4 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -993,7 +998,7 @@ glabel func_800269CC
     /* 275F8 800269F8 00000000 */   nop
     /* 275FC 800269FC 00003025 */  or         $a2, $zero, $zero
   .L80026A00:
-    /* 27600 80026A00 0C00AD70 */  jal        func_8002B5C0
+    /* 27600 80026A00 0C00AD70 */  jal        hitTimersRemoveAll
     /* 27604 80026A04 AFA60020 */   sw        $a2, 0x20($sp)
     /* 27608 80026A08 8FA60020 */  lw         $a2, 0x20($sp)
     /* 2760C 80026A0C 8FAF001C */  lw         $t7, 0x1C($sp)
@@ -1001,7 +1006,7 @@ glabel func_800269CC
     /* 27614 80026A14 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 27618 80026A18 03E00008 */  jr         $ra
     /* 2761C 80026A1C 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_800269CC
+endlabel objSetHitModelNo
 
 /* Reserves the buffer (300 bytes) for the hit data of an animation. */
 glabel objAllocHitEvents
@@ -1955,12 +1960,12 @@ glabel hitDetectAll
     /* 28398 80027798 332D0200 */  andi       $t5, $t9, 0x200
     /* 2839C 8002779C 51A00009 */  beql       $t5, $zero, .L800277C4
     /* 283A0 800277A0 8FAE0068 */   lw        $t6, 0x68($sp)
-    /* 283A4 800277A4 0C009E4D */  jal        func_80027934
+    /* 283A4 800277A4 0C009E4D */  jal        hitCheckTrack
     /* 283A8 800277A8 02402825 */   or        $a1, $s2, $zero
     /* 283AC 800277AC 8E4500C8 */  lw         $a1, 0xC8($s2)
     /* 283B0 800277B0 50A00004 */  beql       $a1, $zero, .L800277C4
     /* 283B4 800277B4 8FAE0068 */   lw        $t6, 0x68($sp)
-    /* 283B8 800277B8 0C009E4D */  jal        func_80027934
+    /* 283B8 800277B8 0C009E4D */  jal        hitCheckTrack
     /* 283BC 800277BC 02402025 */   or        $a0, $s2, $zero
     /* 283C0 800277C0 8FAE0068 */  lw         $t6, 0x68($sp)
   .L800277C4:
@@ -2065,7 +2070,8 @@ glabel hitDetectAll
     /* 28530 80027930 27BD09A0 */   addiu     $sp, $sp, 0x9A0
 endlabel hitDetectAll
 
-glabel func_80027934
+/* tests attack spheres against the level; notes whether level or object was hit */
+glabel hitCheckTrack
     /* 28534 80027934 27BDFE80 */  addiu      $sp, $sp, -0x180
     /* 28538 80027938 AFBF0044 */  sw         $ra, 0x44($sp)
     /* 2853C 8002793C AFBE0040 */  sw         $fp, 0x40($sp)
@@ -2369,7 +2375,7 @@ glabel func_80027934
     /* 289A0 80027DA0 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 289A4 80027DA4 03E00008 */  jr         $ra
     /* 289A8 80027DA8 27BD0180 */   addiu     $sp, $sp, 0x180
-endlabel func_80027934
+endlabel hitCheckTrack
 
 /* Tests an object with jointed collision against another one and pushes them apart. */
 glabel hitCheckJoints
@@ -4164,7 +4170,7 @@ glabel hitCheckAttackSwept
     /* 2A3EC 800297EC 8E260028 */  lw         $a2, 0x28($s1)
     /* 2A3F0 800297F0 9227006E */  lbu        $a3, 0x6E($s1)
     /* 2A3F4 800297F4 AFA20014 */  sw         $v0, 0x14($sp)
-    /* 2A3F8 800297F8 0C00A6AD */  jal        func_80029AB4
+    /* 2A3F8 800297F8 0C00A6AD */  jal        animSelectJoints
     /* 2A3FC 800297FC AFB00010 */   sw        $s0, 0x10($sp)
     /* 2A400 80029800 44944000 */  mtc1       $s4, $f8
     /* 2A404 80029804 C7B002A4 */  lwc1       $f16, 0x2A4($sp)
@@ -4201,7 +4207,7 @@ glabel hitCheckAttackSwept
     /* 2A480 80029880 AFA0001C */  sw         $zero, 0x1C($sp)
     /* 2A484 80029884 AFB80018 */  sw         $t8, 0x18($sp)
     /* 2A488 80029888 AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 2A48C 8002988C 0C006D3C */  jal        func_8001B4F0
+    /* 2A48C 8002988C 0C006D3C */  jal        animMakeMatrices
     /* 2A490 80029890 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 2A494 80029894 12000016 */  beqz       $s0, .L800298F0
     /* 2A498 80029898 8FB90070 */   lw        $t9, 0x70($sp)
@@ -4353,7 +4359,8 @@ glabel animCopyState
     /* 2A6B0 80029AB0 00000000 */   nop
 endlabel animCopyState
 
-glabel func_80029AB4
+/* marks the joints that need no work, all but the chains to the chosen hit spheres */
+glabel animSelectJoints
     /* 2A6B4 80029AB4 18A0001F */  blez       $a1, .L80029B34
     /* 2A6B8 80029AB8 00001025 */   or        $v0, $zero, $zero
     /* 2A6BC 80029ABC 30A90003 */  andi       $t1, $a1, 0x3
@@ -4449,7 +4456,7 @@ glabel func_80029AB4
   .L80029BFC:
     /* 2A7FC 80029BFC 03E00008 */  jr         $ra
     /* 2A800 80029C00 00000000 */   nop
-endlabel func_80029AB4
+endlabel animSelectJoints
 
 /* Tests the moving hit spheres of one model against another object and records hits. */
 glabel hitCheckSpheres
@@ -5575,7 +5582,7 @@ glabel hitCheckSpheres
     /* 2B818 8002AC18 31F80080 */  andi       $t8, $t7, 0x80
     /* 2B81C 8002AC1C 53000005 */  beql       $t8, $zero, .L8002AC34
     /* 2B820 8002AC20 85390058 */   lh        $t9, 0x58($t1)
-    /* 2B824 8002AC24 0C0099E9 */  jal        func_800267A4
+    /* 2B824 8002AC24 0C0099E9 */  jal        objHitsOff
     /* 2B828 8002AC28 AFA900DC */   sw        $t1, 0xDC($sp)
     /* 2B82C 8002AC2C 8FA900DC */  lw         $t1, 0xDC($sp)
     /* 2B830 8002AC30 85390058 */  lh         $t9, 0x58($t1)
@@ -5583,7 +5590,7 @@ glabel hitCheckSpheres
     /* 2B834 8002AC34 332D0080 */  andi       $t5, $t9, 0x80
     /* 2B838 8002AC38 11A00003 */  beqz       $t5, .L8002AC48
     /* 2B83C 8002AC3C 00000000 */   nop
-    /* 2B840 8002AC40 0C0099E9 */  jal        func_800267A4
+    /* 2B840 8002AC40 0C0099E9 */  jal        objHitsOff
     /* 2B844 8002AC44 8FA401E4 */   lw        $a0, 0x1E4($sp)
   .L8002AC48:
     /* 2B848 8002AC48 1000002A */  b          .L8002ACF4
@@ -6040,7 +6047,8 @@ glabel hitCheckLine
     /* 2BECC 8002B2CC 27BD0100 */   addiu     $sp, $sp, 0x100
 endlabel hitCheckLine
 
-glabel func_8002B2D0
+/* writes one value per hit sphere without extra joints; no caller */
+glabel hitSphereFillSingle
     /* 2BED0 8002B2D0 27BDFF20 */  addiu      $sp, $sp, -0xE0
     /* 2BED4 8002B2D4 AFB00004 */  sw         $s0, 0x4($sp)
     /* 2BED8 8002B2D8 00808025 */  or         $s0, $a0, $zero
@@ -6134,7 +6142,7 @@ glabel func_8002B2D0
     /* 2C004 8002B404 8FB00004 */  lw         $s0, 0x4($sp)
     /* 2C008 8002B408 03E00008 */  jr         $ra
     /* 2C00C 8002B40C 27BD00E0 */   addiu     $sp, $sp, 0xE0
-endlabel func_8002B2D0
+endlabel hitSphereFillSingle
 
 /* Builds the two matrices of a moving platform from rotation and position. */
 glabel objMoverBuildMatrices
@@ -6252,7 +6260,8 @@ glabel objMoverBuildMatrices
     /* 2C1A0 8002B5A0 00000000 */   nop
 endlabel objMoverBuildMatrices
 
-glabel func_8002B5A4
+/* returns 0; asked by the cannon, cloud and fire balls */
+glabel hitReturnZeroB5A4
     /* 2C1A4 8002B5A4 AFA40000 */  sw         $a0, 0x0($sp)
     /* 2C1A8 8002B5A8 AFA50004 */  sw         $a1, 0x4($sp)
     /* 2C1AC 8002B5AC AFA60008 */  sw         $a2, 0x8($sp)
@@ -6260,9 +6269,10 @@ glabel func_8002B5A4
     /* 2C1B4 8002B5B4 00001025 */  or         $v0, $zero, $zero
     /* 2C1B8 8002B5B8 03E00008 */  jr         $ra
     /* 2C1BC 8002B5BC 00000000 */   nop
-endlabel func_8002B5A4
+endlabel hitReturnZeroB5A4
 
-glabel func_8002B5C0
+/* removes all hit timers of an object */
+glabel hitTimersRemoveAll
     /* 2C1C0 8002B5C0 3C06800B */  lui        $a2, %hi(D_800B199C)
     /* 2C1C4 8002B5C4 00001025 */  or         $v0, $zero, $zero
     /* 2C1C8 8002B5C8 24C6199C */  addiu      $a2, $a2, %lo(D_800B199C)
@@ -6288,9 +6298,10 @@ glabel func_8002B5C0
     /* 2C210 8002B610 00000000 */   nop
     /* 2C214 8002B614 03E00008 */  jr         $ra
     /* 2C218 8002B618 00000000 */   nop
-endlabel func_8002B5C0
+endlabel hitTimersRemoveAll
 
-glabel func_8002B61C
+/* finds a hit timer and removes it; no caller */
+glabel hitTimersTake
     /* 2C21C 8002B61C 3C06800B */  lui        $a2, %hi(D_800B199C)
     /* 2C220 8002B620 00001025 */  or         $v0, $zero, $zero
     /* 2C224 8002B624 8CC6199C */  lw         $a2, %lo(D_800B199C)($a2)
@@ -6321,9 +6332,10 @@ glabel func_8002B61C
     /* 2C280 8002B680 00001025 */  or         $v0, $zero, $zero
     /* 2C284 8002B684 03E00008 */  jr         $ra
     /* 2C288 8002B688 00000000 */   nop
-endlabel func_8002B61C
+endlabel hitTimersTake
 
-glabel func_8002B68C
+/* adds a hit timer; no caller */
+glabel hitTimersAdd
     /* 2C28C 8002B68C 3C06800B */  lui        $a2, %hi(D_800B199C)
     /* 2C290 8002B690 00001025 */  or         $v0, $zero, $zero
     /* 2C294 8002B694 8CC6199C */  lw         $a2, %lo(D_800B199C)($a2)
@@ -6350,7 +6362,7 @@ glabel func_8002B68C
     /* 2C2E0 8002B6E0 00001025 */  or         $v0, $zero, $zero
     /* 2C2E4 8002B6E4 03E00008 */  jr         $ra
     /* 2C2E8 8002B6E8 00000000 */   nop
-endlabel func_8002B68C
+endlabel hitTimersAdd
 
 /* Counts down 30 entries of 0x3C bytes and stores the frame time. */
 glabel hitTimersUpdate
@@ -7040,7 +7052,8 @@ glabel geomCircleCapsule
     /* 2CCC0 8002C0C0 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel geomCircleCapsule
 
-glabel func_8002C0C4
+/* does a sphere touch a cone along an axis; no caller */
+glabel geomSphereInCone
     /* 2CCC4 8002C0C4 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 2CCC8 8002C0C8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 2CCCC 8002C0CC AFA40038 */  sw         $a0, 0x38($sp)
@@ -7154,7 +7167,7 @@ glabel func_8002C0C4
     /* 2CE6C 8002C26C 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 2CE70 8002C270 03E00008 */  jr         $ra
     /* 2CE74 8002C274 00000000 */   nop
-endlabel func_8002C0C4
+endlabel geomSphereInCone
 
 /* Runs geomCapsulePair for two bones given by their end points and radii. */
 glabel hitCheckBonePair
@@ -7257,7 +7270,8 @@ glabel hitCheckBonePair
     /* 2CFE8 8002C3E8 27BD0078 */   addiu     $sp, $sp, 0x78
 endlabel hitCheckBonePair
 
-glabel func_8002C3EC
+/* place on a moving sphere's path where it meets a capsule; no caller; probably */
+glabel geomSweptSphereMeetCapsule
     /* 2CFEC 8002C3EC 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 2CFF0 8002C3F0 F7B40038 */  sdc1       $f20, 0x38($sp)
     /* 2CFF4 8002C3F4 AFB00040 */  sw         $s0, 0x40($sp)
@@ -7420,7 +7434,7 @@ glabel func_8002C3EC
     /* 2D24C 8002C64C 8FB00040 */  lw         $s0, 0x40($sp)
     /* 2D250 8002C650 03E00008 */  jr         $ra
     /* 2D254 8002C654 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_8002C3EC
+endlabel geomSweptSphereMeetCapsule
 
 /* Surface direction of such a segment at a point. */
 glabel geomCapsuleNormal
@@ -7984,7 +7998,8 @@ glabel geomPushFromCapsuleFlat
     /* 2DAC4 8002CEC4 27BD0048 */   addiu     $sp, $sp, 0x48
 endlabel geomPushFromCapsuleFlat
 
-glabel func_8002CEC8
+/* point beside a capsule's axis, distance scaled by a ratio, flat; no caller */
+glabel geomPushFromCapsuleScaled
     /* 2DAC8 8002CEC8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 2DACC 8002CECC F7B40008 */  sdc1       $f20, 0x8($sp)
     /* 2DAD0 8002CED0 4480A000 */  mtc1       $zero, $f20
@@ -8121,7 +8136,7 @@ glabel func_8002CEC8
     /* 2DCD0 8002D0D0 D7B40008 */  ldc1       $f20, 0x8($sp)
     /* 2DCD4 8002D0D4 03E00008 */  jr         $ra
     /* 2DCD8 8002D0D8 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8002CEC8
+endlabel geomPushFromCapsuleScaled
 
 /* Works out how far a sphere must move out of the bones it touches. */
 glabel hitRespondSphere
@@ -10114,7 +10129,8 @@ glabel sweptSpheresTouch
     /* 2FA34 8002EE34 27BD0040 */   addiu     $sp, $sp, 0x40
 endlabel sweptSpheresTouch
 
-glabel func_8002EE38
+/* tests swept spheres against boxes axis by axis; no caller */
+glabel sweptSpheresBoxesTouch
     /* 2FA38 8002EE38 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 2FA3C 8002EE3C F7B40018 */  sdc1       $f20, 0x18($sp)
     /* 2FA40 8002EE40 4487A000 */  mtc1       $a3, $f20
@@ -10254,7 +10270,7 @@ glabel func_8002EE38
     /* 2FC40 8002F040 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 2FC44 8002F044 03E00008 */  jr         $ra
     /* 2FC48 8002F048 00000000 */   nop
-endlabel func_8002EE38
+endlabel sweptSpheresBoxesTouch
 
 /* Box around two spheres. */
 glabel boxFromSpheres
@@ -11550,7 +11566,8 @@ glabel hitCheckBoneBoxes
     /* 30EB0 800302B0 27BD0150 */   addiu     $sp, $sp, 0x150
 endlabel hitCheckBoneBoxes
 
-glabel func_800302B4
+/* adds a bone's box if it is not marked yet */
+glabel boxAddBoneOnce
     /* 30EB4 800302B4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 30EB8 800302B8 AFA5002C */  sw         $a1, 0x2C($sp)
     /* 30EBC 800302BC 30AE00FF */  andi       $t6, $a1, 0xFF
@@ -11585,9 +11602,10 @@ glabel func_800302B4
     /* 30F2C 8003032C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 30F30 80030330 03E00008 */  jr         $ra
     /* 30F34 80030334 00000000 */   nop
-endlabel func_800302B4
+endlabel boxAddBoneOnce
 
-glabel func_80030338
+/* tests a sphere against groups of bones and marks the joints it hits */
+glabel hitCheckSphereBones
     /* 30F38 80030338 27BDFE30 */  addiu      $sp, $sp, -0x1D0
     /* 30F3C 8003033C F7BC0058 */  sdc1       $f28, 0x58($sp)
     /* 30F40 80030340 AFBE0088 */  sw         $fp, 0x88($sp)
@@ -11899,7 +11917,7 @@ glabel func_80030338
     /* 313B8 800307B8 8FBE0088 */  lw         $fp, 0x88($sp)
     /* 313BC 800307BC 03E00008 */  jr         $ra
     /* 313C0 800307C0 27BD01D0 */   addiu     $sp, $sp, 0x1D0
-endlabel func_80030338
+endlabel hitCheckSphereBones
 
 /* Moves the joint matrices of all objects when the map origin moves. */
 glabel objShiftMatrices
@@ -11955,7 +11973,8 @@ glabel objShiftMatrices
     /* 3147C 8003087C 27BD0048 */   addiu     $sp, $sp, 0x48
 endlabel objShiftMatrices
 
-glabel func_80030880
+/* flips the matrix buffer of all models with flag 0x20 and clears it; no caller */
+glabel objSwapFlaggedMatrices
     /* 31480 80030880 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31484 80030884 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 31488 80030888 27A40028 */  addiu      $a0, $sp, 0x28
@@ -12031,7 +12050,7 @@ glabel func_80030880
     /* 31588 80030988 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 3158C 8003098C 03E00008 */  jr         $ra
     /* 31590 80030990 00000000 */   nop
-endlabel func_80030880
+endlabel objSwapFlaggedMatrices
 
 /* Adds an x and z offset to every joint matrix of a model. */
 glabel modelShiftMatrices

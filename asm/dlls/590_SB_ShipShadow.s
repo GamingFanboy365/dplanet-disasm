@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_80023A00, 0x14
+got_import objSetOrder, 0x14
 got_import hitLinesEnable, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import objGetPlayer, 0x20
@@ -76,7 +76,7 @@ glabel SB_ShipShadow_setup
 /* 006C */ addiu  $at, $zero, 0x188
 /* 0070 */ beql   $t6, $at, .L134
 /* 0074 */ lw     $ra, 0x2C($sp)
-/* 0078 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0078 */ lw     $t9, GOT_objSetOrder($gp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x5A
 /* 0084 */ jalr   $t9

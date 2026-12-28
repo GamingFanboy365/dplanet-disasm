@@ -744,7 +744,8 @@ glabel dllRelocate
     /* D244 8000C644 00000000 */   nop
 endlabel dllRelocate
 
-glabel func_8000C648
+/* walks the loaded DLLs and does nothing with them */
+glabel dllEmptyLoop
     /* D248 8000C648 3C03800A */  lui        $v1, %hi(gLoadedDllCount)
     /* D24C 8000C64C 8C637D14 */  lw         $v1, %lo(gLoadedDllCount)($v1)
     /* D250 8000C650 00001025 */  or         $v0, $zero, $zero
@@ -760,5 +761,5 @@ glabel func_8000C648
   .L8000C674:
     /* D274 8000C674 03E00008 */  jr         $ra
     /* D278 8000C678 00000000 */   nop
-endlabel func_8000C648
+endlabel dllEmptyLoop
     /* D27C 8000C67C 00000000 */  nop

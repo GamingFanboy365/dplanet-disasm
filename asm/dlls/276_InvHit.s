@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objGetPlayer, 0x10
 got_import sqrtf, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import hitCheckLine, 0x1C
 got_import objAddHit, 0x20
 got_import objExists, 0x24
@@ -271,7 +271,7 @@ glabel InvHit_control
 /* 0340 */ or     $s1, $zero, $zero
 /* 0344 */ bne    $t4, $at, .L364
 /* 0348 */ nop
-/* 034C */ lw     $t9, GOT_func_8002394C($gp)
+/* 034C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x38($sp)

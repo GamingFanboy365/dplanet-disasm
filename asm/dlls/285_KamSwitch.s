@@ -19,7 +19,7 @@ got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
 got_import bitTableSet, 0x18
 got_import objGetHit, 0x1C
-got_import func_80036F6C, 0x20
+got_import objSetNextTint, 0x20
 got_import objDrawModel, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objFindTexture, 0x2C
@@ -313,7 +313,7 @@ glabel KamSwitch_print
 /* 03DC */ lbu    $t8, 0x23($v0)
 /* 03E0 */ beql   $t8, $zero, .L404
 /* 03E4 */ lw     $t9, 0x38($sp)
-/* 03E8 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 03E8 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 03EC */ lbu    $a0, 0x20($v0)
 /* 03F0 */ lbu    $a1, 0x21($v0)
 /* 03F4 */ jalr   $t9

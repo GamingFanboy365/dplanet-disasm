@@ -10,16 +10,16 @@ dll_export minimapDraw  # 1
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import texFree, 0x14
 got_import gDLL_hud, 0x18
 got_import objGetPlayer, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import trackGetMapAt, 0x24
 got_import bitTableGet, 0x28
 got_import bitTableSet, 0x2C
 got_import camGetBarHeight, 0x30
-got_import func_8003825C, 0x34
+got_import texDrawRectWhole, 0x34
 dll_gp_relocs
     .word minimap_ctor
     .word minimap_dtor
@@ -68,13 +68,13 @@ glabel minimap_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 001C */ lw     $t9, GOT_texLoad($gp)
 /* 0020 */ addiu  $a0, $zero, 0x3E1
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
 /* 002C */ lw     $gp, 0x18($sp)
 /* 0030 */ addiu  $a0, $zero, 0x467
-/* 0034 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0034 */ lw     $t9, GOT_texLoad($gp)
 /* 0038 */ lw     $at, GOT_data($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ sw     $v0, %lo(data_10)($at)
@@ -173,7 +173,7 @@ glabel minimapDraw
 /* 0184 */ sb     $zero, 0x54($sp)
 /* 0188 */ lw     $gp, 0x30($sp)
 /* 018C */ sw     $v0, 0x64($sp)
-/* 0190 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0190 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $t6, 0x64($sp)
@@ -524,7 +524,7 @@ glabel minimapDraw
 .L68C:
 /* 068C */ beqz   $t8, .L6BC
 /* 0690 */ nop
-/* 0694 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0694 */ lw     $t9, GOT_texLoad($gp)
 /* 0698 */ or     $a0, $t8, $zero
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
@@ -552,7 +552,7 @@ glabel minimapDraw
 /* 06F4 */ lb     $t6, %lo(data_18)($t6)
 /* 06F8 */ lbu    $t7, %lo(data_20)($t7)
 /* 06FC */ subu   $a3, $t8, $t9
-/* 0700 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0700 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0704 */ subu   $a2, $t6, $t7
 /* 0708 */ addiu  $a2, $a2, 0x32
 /* 070C */ addiu  $a3, $a3, 0xC8
@@ -594,7 +594,7 @@ glabel minimapDraw
 /* 079C */ sw     $zero, 0x1C($sp)
 /* 07A0 */ sw     $zero, 0x14($sp)
 /* 07A4 */ sw     $t9, 0x18($sp)
-/* 07A8 */ lw     $t9, GOT_func_8003825C($gp)
+/* 07A8 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 07AC */ sub.s  $f4, $f6, $f16
 /* 07B0 */ mtc1   $t8, $f6
 /* 07B4 */ sw     $zero, 0x10($sp)
@@ -670,7 +670,7 @@ glabel minimapDraw
 /* 08CC */ addiu  $t6, $zero, 0x32
 /* 08D0 */ cvt.s.w $f4, $f16
 /* 08D4 */ lbu    $t7, %lo(data_20)($t7)
-/* 08D8 */ lw     $t9, GOT_func_8003825C($gp)
+/* 08D8 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 08DC */ lw     $a1, GOT_data($gp)
 /* 08E0 */ subu   $t8, $t6, $t7
 /* 08E4 */ mtc1   $t8, $f8

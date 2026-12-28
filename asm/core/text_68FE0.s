@@ -368,7 +368,7 @@ glabel amStopOscillator
     /* 694DC 800688DC 24010080 */  addiu      $at, $zero, 0x80
     /* 694E0 800688E0 13010003 */  beq        $t8, $at, .L800688F0
     /* 694E4 800688E4 00000000 */   nop
-    /* 694E8 800688E8 0C01A4DE */  jal        func_80069378
+    /* 694E8 800688E8 0C01A4DE */  jal        amFreeOscillator
     /* 694EC 800688EC 8FA40020 */   lw        $a0, 0x20($sp)
   .L800688F0:
     /* 694F0 800688F0 3C19800C */  lui        $t9, %hi(D_800BFF70)
@@ -387,7 +387,8 @@ glabel amStopOscillator
     /* 69520 80068920 00000000 */   nop
 endlabel amStopOscillator
 
-glabel func_80068924
+/* amSin of an angle in 1/65536 turns */
+glabel amSinS16
     /* 69524 80068924 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 69528 80068928 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6952C 8006892C E7AC0018 */  swc1       $f12, 0x18($sp)
@@ -405,7 +406,7 @@ glabel func_80068924
     /* 69558 80068958 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 6955C 8006895C 03E00008 */  jr         $ra
     /* 69560 80068960 00000000 */   nop
-endlabel func_80068924
+endlabel amSinS16
 
 /* "no free oscstates", "unsupported vibrato/tremolo type". */
 glabel amInitOscillators
@@ -944,7 +945,7 @@ glabel amUpdateOscillatorWave
     /* 69D04 80069104 44813000 */  mtc1       $at, $f6
     /* 69D08 80069108 C7B00020 */  lwc1       $f16, 0x20($sp)
     /* 69D0C 8006910C 46068302 */  mul.s      $f12, $f16, $f6
-    /* 69D10 80069110 0C01A249 */  jal        func_80068924
+    /* 69D10 80069110 0C01A249 */  jal        amSinS16
     /* 69D14 80069114 00000000 */   nop
     /* 69D18 80069118 C7A40024 */  lwc1       $f4, 0x24($sp)
     /* 69D1C 8006911C 8FB80028 */  lw         $t8, 0x28($sp)
@@ -1058,7 +1059,7 @@ glabel amUpdateOscillatorWave
     /* 69EB0 800692B0 44819000 */  mtc1       $at, $f18
     /* 69EB4 800692B4 C7B00020 */  lwc1       $f16, 0x20($sp)
     /* 69EB8 800692B8 46128302 */  mul.s      $f12, $f16, $f18
-    /* 69EBC 800692BC 0C01A249 */  jal        func_80068924
+    /* 69EBC 800692BC 0C01A249 */  jal        amSinS16
     /* 69EC0 800692C0 00000000 */   nop
     /* 69EC4 800692C4 C7A40024 */  lwc1       $f4, 0x24($sp)
     /* 69EC8 800692C8 8FAD0028 */  lw         $t5, 0x28($sp)
@@ -1111,7 +1112,8 @@ glabel amUpdateOscillatorWave
     /* 69F74 80069374 00000000 */   nop
 endlabel amUpdateOscillatorWave
 
-glabel func_80069378
+/* puts an oscillator back into the free list */
+glabel amFreeOscillator
     /* 69F78 80069378 3C0E800C */  lui        $t6, %hi(D_800BFF70)
     /* 69F7C 8006937C 8DCEFF70 */  lw         $t6, %lo(D_800BFF70)($t6)
     /* 69F80 80069380 AC8E0000 */  sw         $t6, 0x0($a0)
@@ -1121,7 +1123,7 @@ glabel func_80069378
     /* 69F90 80069390 00000000 */   nop
     /* 69F94 80069394 03E00008 */  jr         $ra
     /* 69F98 80069398 00000000 */   nop
-endlabel func_80069378
+endlabel amFreeOscillator
 
 /* Makes the oscillator list and enters the three callbacks. */
 glabel amOscillatorInit

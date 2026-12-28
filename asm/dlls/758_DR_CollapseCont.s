@@ -21,7 +21,7 @@ got_import hitTrackHeightNearest, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
 got_import bitTableSet, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 dll_gp_relocs
     .word DR_CollapseCont_control
 dll_data_relocs
@@ -215,7 +215,7 @@ glabel DR_CollapseCont_control
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x28($sp)
 .L2AC:
-/* 02AC */ lw     $t9, GOT_func_80060B20($gp)
+/* 02AC */ lw     $t9, GOT_diPrintf($gp)
 /* 02B0 */ lw     $a0, GOT_ro($gp)
 /* 02B4 */ lh     $a1, 0x0($s1)
 /* 02B8 */ jalr   $t9

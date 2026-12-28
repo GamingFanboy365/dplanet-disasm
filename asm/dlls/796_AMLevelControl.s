@@ -15,11 +15,11 @@ dll_export AMLevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014C50, 0x10
+got_import mainGetNewGameStage, 0x10
 got_import gDLL_gameplay, 0x14
 got_import bitTableSet, 0x18
-got_import func_80014C28, 0x1C
-got_import func_80014BD4, 0x20
+got_import mainNextNewGameStage, 0x1C
+got_import mainStartNextNewGameStage, 0x20
 got_import objDrawModel, 0x24
 dll_gp_relocs
     .word AMLevelControl_setup
@@ -53,7 +53,7 @@ glabel AMLevelControl_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ addiu  $t6, $t6, %lo(AMLevelControl_seqCallback)
 /* 0040 */ sw     $t6, 0xBC($a0)
-/* 0044 */ lw     $t9, GOT_func_80014C50($gp)
+/* 0044 */ lw     $t9, GOT_mainGetNewGameStage($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -96,7 +96,7 @@ glabel AMLevelControl_control
 /* 00D8 */ lw     $t7, 0xDC($t6)
 /* 00DC */ beql   $t7, $zero, .L148
 /* 00E0 */ lw     $ra, 0x1C($sp)
-/* 00E4 */ lw     $t9, GOT_func_80014C28($gp)
+/* 00E4 */ lw     $t9, GOT_mainNextNewGameStage($gp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ lw     $gp, 0x18($sp)
@@ -108,7 +108,7 @@ glabel AMLevelControl_control
 /* 0108 */ sll    $t8, $t8, 2
 /* 010C */ addiu  $t9, $t9, %lo(data_18)
 /* 0110 */ addu   $v1, $t8, $t9
-/* 0114 */ lw     $t9, GOT_func_80014BD4($gp)
+/* 0114 */ lw     $t9, GOT_mainStartNextNewGameStage($gp)
 /* 0118 */ sll    $t0, $a0, 1
 /* 011C */ addiu  $t1, $t1, %lo(data_C)
 /* 0120 */ addu   $t2, $t0, $t1

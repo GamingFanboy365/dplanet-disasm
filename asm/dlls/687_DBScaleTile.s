@@ -71,7 +71,7 @@ glabel DBScaleTile_setup
 /* 0090 */ lw     $t9, GOT_text($gp)
 /* 0094 */ addiu  $a1, $sp, 0x2C
 /* 0098 */ addiu  $a2, $sp, 0x20
-/* 009C */ addiu  $t9, $t9, %lo(DBScaleTile_func_1E0)
+/* 009C */ addiu  $t9, $t9, %lo(DBScaleTile_calcBounds)
 /* 00A0 */ swc1   $f0, 0x3C($sp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ swc1   $f2, 0x38($sp)
@@ -174,7 +174,8 @@ glabel DBScaleTile_getStateSize
 /* 01D8 */ jr     $ra
 /* 01DC */ nop
 
-glabel DBScaleTile_func_1E0
+# same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+glabel DBScaleTile_calcBounds
 /* 01E0 */ addiu  $sp, $sp, -0x8
 /* 01E4 */ sw     $s0, 0x4($sp)
 /* 01E8 */ lw     $t6, 0x7C($a0)

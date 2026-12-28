@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800632B0
+/* takes memory for two lists of display list marks */
+glabel diRcpTraceInit
     /* 63EB0 800632B0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 63EB4 800632B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 63EB8 800632B8 3C0500FF */  lui        $a1, (0xFFFFFF >> 16)
@@ -27,9 +28,10 @@ glabel func_800632B0
     /* 63EF4 800632F4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 63EF8 800632F8 03E00008 */  jr         $ra
     /* 63EFC 800632FC 00000000 */   nop
-endlabel func_800632B0
+endlabel diRcpTraceInit
 
-glabel func_80063300
+/* starts the other list of display list marks */
+glabel diRcpTraceSwap
     /* 63F00 80063300 3C028009 */  lui        $v0, %hi(D_80093818)
     /* 63F04 80063304 24423818 */  addiu      $v0, $v0, %lo(D_80093818)
     /* 63F08 80063308 8C4E0000 */  lw         $t6, 0x0($v0)
@@ -42,7 +44,7 @@ glabel func_80063300
     /* 63F24 80063324 AC20FE70 */  sw         $zero, %lo(D_800BFE70)($at)
     /* 63F28 80063328 03E00008 */  jr         $ra
     /* 63F2C 8006332C 00000000 */   nop
-endlabel func_80063300
+endlabel diRcpTraceSwap
 
 /* diRcpTrace(gfx, n, file, line): remember which source line a point in the display list came from. */
 glabel diRcpTrace
@@ -124,7 +126,8 @@ glabel diRcpTrace
     /* 64058 80063458 00000000 */   nop
 endlabel diRcpTrace
 
-glabel func_8006345C
+/* finds the mark of a display list address in both lists; no caller */
+glabel diRcpTraceFind
     /* 6405C 8006345C 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 64060 80063460 AFB00004 */  sw         $s0, 0x4($sp)
     /* 64064 80063464 3C0A8009 */  lui        $t2, %hi(D_80093818)
@@ -216,7 +219,7 @@ glabel func_8006345C
     /* 641A8 800635A8 8FB00004 */  lw         $s0, 0x4($sp)
     /* 641AC 800635AC 03E00008 */  jr         $ra
     /* 641B0 800635B0 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8006345C
+endlabel diRcpTraceFind
 
 /* Finds the marks in the display list before and after an address. */
 glabel dlFindMark

@@ -22,7 +22,7 @@ got_import camGetView, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import vec3fDistance, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 got_import objSendMessage, 0x30
 got_import objDelete, 0x34
 got_import gDLL_animseq, 0x38
@@ -733,7 +733,7 @@ glabel CFTreasureChest_shared_control
 /* 09EC */ nop
 /* 09F0 */ bc1fl  .LA44
 /* 09F4 */ lw     $t8, 0xE0($s0)
-/* 09F8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 09F8 */ lw     $t9, GOT_diPrintf($gp)
 /* 09FC */ lw     $a0, GOT_ro($gp)
 /* 0A00 */ jalr   $t9
 /* 0A04 */ addiu  $a0, $a0, %lo(ro_0)
@@ -817,7 +817,7 @@ glabel CFTreasureChest_shared_control
 /* 0B34 */ nop
 /* 0B38 */ bc1fl  .LB8C
 /* 0B3C */ lw     $t7, 0xE0($s0)
-/* 0B40 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0B40 */ lw     $t9, GOT_diPrintf($gp)
 /* 0B44 */ lw     $a0, GOT_ro($gp)
 /* 0B48 */ jalr   $t9
 /* 0B4C */ addiu  $a0, $a0, %lo(ro_10)
@@ -983,12 +983,12 @@ glabel CFTreasureChest_shared_control
 /* 0DAC */ nop
 /* 0DB0 */ bc1fl  .L1D18
 /* 0DB4 */ lw     $ra, 0x2C($sp)
-/* 0DB8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0DB8 */ lw     $t9, GOT_diPrintf($gp)
 /* 0DBC */ lw     $a0, GOT_ro($gp)
 /* 0DC0 */ jalr   $t9
 /* 0DC4 */ addiu  $a0, $a0, %lo(ro_20)
 /* 0DC8 */ lw     $gp, 0x28($sp)
-/* 0DCC */ lw     $t9, GOT_func_80060B20($gp)
+/* 0DCC */ lw     $t9, GOT_diPrintf($gp)
 /* 0DD0 */ lw     $a0, GOT_ro($gp)
 /* 0DD4 */ jalr   $t9
 /* 0DD8 */ addiu  $a0, $a0, %lo(ro_34)
@@ -1281,12 +1281,12 @@ glabel CFTreasureChest_shared_control
 /* 1214 */ nop
 /* 1218 */ bc1fl  .L1D18
 /* 121C */ lw     $ra, 0x2C($sp)
-/* 1220 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1220 */ lw     $t9, GOT_diPrintf($gp)
 /* 1224 */ lw     $a0, GOT_ro($gp)
 /* 1228 */ jalr   $t9
 /* 122C */ addiu  $a0, $a0, %lo(ro_60)
 /* 1230 */ lw     $gp, 0x28($sp)
-/* 1234 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1234 */ lw     $t9, GOT_diPrintf($gp)
 /* 1238 */ lw     $a0, GOT_ro($gp)
 /* 123C */ jalr   $t9
 /* 1240 */ addiu  $a0, $a0, %lo(ro_70)
@@ -1335,12 +1335,12 @@ glabel CFTreasureChest_shared_control
 /* 12E4 */ nop
 /* 12E8 */ bc1fl  .L1D18
 /* 12EC */ lw     $ra, 0x2C($sp)
-/* 12F0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 12F0 */ lw     $t9, GOT_diPrintf($gp)
 /* 12F4 */ lw     $a0, GOT_ro($gp)
 /* 12F8 */ jalr   $t9
 /* 12FC */ addiu  $a0, $a0, %lo(ro_8C)
 /* 1300 */ lw     $gp, 0x28($sp)
-/* 1304 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1304 */ lw     $t9, GOT_diPrintf($gp)
 /* 1308 */ lw     $a0, GOT_ro($gp)
 /* 130C */ jalr   $t9
 /* 1310 */ addiu  $a0, $a0, %lo(ro_9C)

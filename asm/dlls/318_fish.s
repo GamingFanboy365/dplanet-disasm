@@ -33,7 +33,7 @@ got_import mathRnd, 0x48
 got_import objSetAnimProgress, 0x4C
 got_import gDLL_waterfx, 0x50
 got_import bitTableSet, 0x54
-got_import func_800267A4, 0x58
+got_import objHitsOff, 0x58
 dll_gp_relocs
     .word fish_setup
     .word fish_startSwim
@@ -2393,7 +2393,7 @@ glabel fish_caught
 /* 2230 */ sh     $zero, 0x4($a2)
 /* 2234 */ sh     $zero, 0x0($a2)
 /* 2238 */ swc1   $f10, 0x14($a2)
-/* 223C */ lw     $t9, GOT_func_800267A4($gp)
+/* 223C */ lw     $t9, GOT_objHitsOff($gp)
 /* 2240 */ jalr   $t9
 /* 2244 */ nop
 /* 2248 */ lw     $gp, 0x18($sp)

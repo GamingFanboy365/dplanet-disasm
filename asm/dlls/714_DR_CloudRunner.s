@@ -20,11 +20,11 @@ dll_export DR_CloudRunner_getDismountSide  # 11
 dll_export DR_CloudRunner_getCameraFocus  # 12
 dll_export DR_CloudRunner_getRideState  # 13
 dll_export DR_CloudRunner_setRideState  # 14
-dll_export DR_CloudRunner_func_1488  # 15
-dll_export DR_CloudRunner_func_14B0  # 16
+dll_export DR_CloudRunner_getSteerLean  # 15
+dll_export DR_CloudRunner_getRiderAnimSpeed  # 16
 dll_export DR_CloudRunner_getRacePlace  # 17
 dll_export DR_CloudRunner_emptyExport18  # 18
-dll_export DR_CloudRunner_func_14F4  # 19
+dll_export DR_CloudRunner_applyRiderMatrix  # 19
 dll_export DR_CloudRunner_emptyExport20  # 20
 dll_header_end
 
@@ -34,7 +34,7 @@ got_import bitTableGet, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import gDLL_objfsa, 0x20
-got_import func_8003CD7C, 0x24
+got_import texLoad, 0x24
 got_import objGetPlayer, 0x28
 got_import D_8008C950, 0x2C
 got_import hitAddExtraObject, 0x30
@@ -49,7 +49,7 @@ got_import gDLL_amseq2, 0x50
 got_import gDLL_hud, 0x54
 got_import objGetAngleTo, 0x58
 got_import mathRnd, 0x5C
-got_import func_80034B54, 0x60
+got_import objStartJawSoundFrom, 0x60
 got_import vec3fDistanceXZ, 0x64
 got_import gDLL_gameplay, 0x68
 got_import hitTrackHeightBelow, 0x6C
@@ -65,7 +65,7 @@ got_import gDLL_amsfx, 0x90
 got_import bitTableSet, 0x94
 got_import objRemoveFromGroup, 0x98
 got_import texFree, 0x9C
-got_import func_80014A80, 0xA0
+got_import menuUnset, 0xA0
 got_import vec3fDistance, 0xA4
 got_import joyGetPressed, 0xA8
 got_import objFindNearestInGroup, 0xAC
@@ -74,9 +74,9 @@ got_import mtxfTransformPoint, 0xB4
 got_import objGetAttachMatrix, 0xB8
 got_import objGetDefPoint, 0xBC
 got_import mtxfMulAffine, 0xC0
-got_import func_80034FF0, 0xC4
+got_import objSetNextMatrix, 0xC4
 got_import objHitsOn, 0xC8
-got_import func_800267A4, 0xCC
+got_import objHitsOff, 0xCC
 got_import hitTrackHeightNearest, 0xD0
 got_import objSetAnim, 0xD4
 got_import sqrtf, 0xD8
@@ -96,7 +96,7 @@ dll_gp_relocs
     .word DR_CloudRunner_setup
     .word DR_CloudRunner_control
     .word DR_CloudRunner_unloadFarFromPlayer
-    .word DR_CloudRunner_func_8F8
+    .word DR_CloudRunner_placeShadow
     .word DR_CloudRunner_runStates
     .word DR_CloudRunner_update
     .word DR_CloudRunner_print
@@ -105,11 +105,11 @@ dll_gp_relocs
     .word DR_CloudRunner_checkDismount
     .word DR_CloudRunner_getCameraFocus
     .word DR_CloudRunner_setRideState
-    .word DR_CloudRunner_func_1488
-    .word DR_CloudRunner_func_14B0
-    .word DR_CloudRunner_func_14F4
+    .word DR_CloudRunner_getSteerLean
+    .word DR_CloudRunner_getRiderAnimSpeed
+    .word DR_CloudRunner_applyRiderMatrix
     .word DR_CloudRunner_seqCallback
-    .word DR_CloudRunner_func_18AC
+    .word DR_CloudRunner_stopMoving
     .word DR_CloudRunner_stateStart
     .word DR_CloudRunner_stateCaged
     .word DR_CloudRunner_stateStand
@@ -319,12 +319,12 @@ glabel DR_CloudRunner_setup
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x28($sp)
 /* 02D0 */ addiu  $a0, $zero, 0x156
-/* 02D4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 02D4 */ lw     $t9, GOT_texLoad($gp)
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
 /* 02E4 */ addiu  $a0, $zero, 0x47
-/* 02E8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 02E8 */ lw     $t9, GOT_texLoad($gp)
 /* 02EC */ lw     $at, GOT_data($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ sw     $v0, %lo(data_18)($at)
@@ -457,7 +457,7 @@ glabel DR_CloudRunner_control
 /* 04D4 */ lw     $gp, 0x28($sp)
 /* 04D8 */ or     $a0, $s1, $zero
 /* 04DC */ lw     $t9, GOT_text($gp)
-/* 04E0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_8F8)
+/* 04E0 */ addiu  $t9, $t9, %lo(DR_CloudRunner_placeShadow)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lbu    $t7, 0x912($s2)
@@ -663,7 +663,7 @@ glabel DR_CloudRunner_control
 /* 07EC */ sll    $t0, $v0, 2
 /* 07F0 */ or     $a0, $s1, $zero
 /* 07F4 */ lw     $t1, GOT_data($gp)
-/* 07F8 */ lw     $t9, GOT_func_80034B54($gp)
+/* 07F8 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 07FC */ lw     $a1, 0x38($sp)
 /* 0800 */ addiu  $t1, $t1, %lo(data_8)
 /* 0804 */ addu   $a2, $t0, $t1
@@ -734,7 +734,8 @@ glabel DR_CloudRunner_unloadFarFromPlayer
 /* 08F0 */ jr     $ra
 /* 08F4 */ nop
 
-glabel DR_CloudRunner_func_8F8
+# same code as Kyte_placeShadow: puts the shadow under the object: place of the object, height over the ground
+glabel DR_CloudRunner_placeShadow
 /* 08F8 */ lui    $gp, 0x0
 /* 08FC */ ori    $gp, $gp, 0x0
 /* 0900 */ nop
@@ -1163,7 +1164,7 @@ glabel DR_CloudRunner_free
 /* 0F24 */ nop
 /* 0F28 */ lw     $gp, 0x18($sp)
 .LF2C:
-/* 0F2C */ lw     $t9, GOT_func_80014A80($gp)
+/* 0F2C */ lw     $t9, GOT_menuUnset($gp)
 /* 0F30 */ addiu  $a0, $zero, 0x35
 /* 0F34 */ jalr   $t9
 /* 0F38 */ nop
@@ -1566,8 +1567,9 @@ glabel DR_CloudRunner_setRideState
 /* 1480 */ jr     $ra
 /* 1484 */ nop
 
+# same code as DIMSnowHorn1_getSteerLean: always 0: no lean for the rider's blend animation
 # export 15
-glabel DR_CloudRunner_func_1488
+glabel DR_CloudRunner_getSteerLean
 /* 1488 */ lui    $gp, 0x0
 /* 148C */ ori    $gp, $gp, 0x0
 /* 1490 */ nop
@@ -1579,8 +1581,9 @@ glabel DR_CloudRunner_func_1488
 /* 14A8 */ jr     $ra
 /* 14AC */ nop
 
+# same code as DR_EarthWarrior_getRiderAnimSpeed: returns 5.0 and 0: rider copies the animal's animation progress
 # export 16
-glabel DR_CloudRunner_func_14B0
+glabel DR_CloudRunner_getRiderAnimSpeed
 /* 14B0 */ lui    $gp, 0x0
 /* 14B4 */ ori    $gp, $gp, 0x0
 /* 14B8 */ nop
@@ -1607,8 +1610,9 @@ glabel DR_CloudRunner_emptyExport18
 /* 14EC */ jr     $ra
 /* 14F0 */ nop
 
+# same code as DR_EarthWarrior_applyRiderMatrix: matrix of attach point 2 at the given scale made current for the rider
 # export 19
-glabel DR_CloudRunner_func_14F4
+glabel DR_CloudRunner_applyRiderMatrix
 /* 14F4 */ lui    $gp, 0x0
 /* 14F8 */ ori    $gp, $gp, 0x0
 /* 14FC */ nop
@@ -1661,7 +1665,7 @@ glabel DR_CloudRunner_func_14F4
 /* 15B8 */ jalr   $t9
 /* 15BC */ or     $a2, $a0, $zero
 /* 15C0 */ lw     $gp, 0x20($sp)
-/* 15C4 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 15C4 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 15C8 */ lw     $a0, GOT_bss($gp)
 /* 15CC */ jalr   $t9
 /* 15D0 */ addiu  $a0, $a0, %lo(bss_28)
@@ -1745,7 +1749,7 @@ glabel DR_CloudRunner_seqCallback
 /* 16F4 */ swc1   $f20, 0x28($s0)
 .L16F8:
 /* 16F8 */ sb     $zero, 0x921($s5)
-/* 16FC */ lw     $t9, GOT_func_800267A4($gp)
+/* 16FC */ lw     $t9, GOT_objHitsOff($gp)
 /* 1700 */ or     $a0, $s0, $zero
 /* 1704 */ jalr   $t9
 /* 1708 */ nop
@@ -1839,7 +1843,7 @@ glabel DR_CloudRunner_seqCallback
 .L185C:
 /* 185C */ lw     $t9, GOT_text($gp)
 /* 1860 */ or     $a0, $s0, $zero
-/* 1864 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_8F8)
+/* 1864 */ addiu  $t9, $t9, %lo(DR_CloudRunner_placeShadow)
 /* 1868 */ jalr   $t9
 /* 186C */ nop
 /* 1870 */ lw     $gp, 0x44($sp)
@@ -1858,7 +1862,8 @@ glabel DR_CloudRunner_seqCallback
 /* 18A4 */ jr     $ra
 /* 18A8 */ addiu  $sp, $sp, 0x70
 
-glabel DR_CloudRunner_func_18AC
+# same code as Sabre_stopMoving: sets all speeds to 0
+glabel DR_CloudRunner_stopMoving
 /* 18AC */ lui    $gp, 0x0
 /* 18B0 */ ori    $gp, $gp, 0x0
 /* 18B4 */ nop
@@ -1929,7 +1934,7 @@ glabel DR_CloudRunner_stateCaged
 /* 1998 */ lb     $t7, 0x272($a1)
 /* 199C */ beqz   $t7, .L19CC
 /* 19A0 */ nop
-/* 19A4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 19A4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 19A8 */ or     $a0, $s0, $zero
 /* 19AC */ sw     $a1, 0x34($sp)
 /* 19B0 */ jalr   $t9
@@ -2051,7 +2056,7 @@ glabel DR_CloudRunner_stateStand
 /* 1B60 */ lw     $t9, GOT_text($gp)
 /* 1B64 */ or     $a1, $s0, $zero
 /* 1B68 */ sw     $v1, 0x24($sp)
-/* 1B6C */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_18AC)
+/* 1B6C */ addiu  $t9, $t9, %lo(DR_CloudRunner_stopMoving)
 /* 1B70 */ jalr   $t9
 /* 1B74 */ sw     $a0, 0x28($sp)
 /* 1B78 */ lw     $gp, 0x18($sp)
@@ -2204,7 +2209,7 @@ glabel DR_CloudRunner_stateExhausted
 /* 1D98 */ lw     $t9, GOT_text($gp)
 /* 1D9C */ ori    $t2, $t1, 0x2
 /* 1DA0 */ sb     $t2, 0x83D($s0)
-/* 1DA4 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_18AC)
+/* 1DA4 */ addiu  $t9, $t9, %lo(DR_CloudRunner_stopMoving)
 /* 1DA8 */ jalr   $t9
 /* 1DAC */ or     $a1, $s1, $zero
 /* 1DB0 */ lw     $gp, 0x20($sp)
@@ -2327,7 +2332,7 @@ glabel DR_CloudRunner_stateFly
 /* 1F64 */ lh     $t9, 0x4($s0)
 /* 1F68 */ sh     $t9, 0x91E($s1)
 /* 1F6C */ lw     $t9, GOT_text($gp)
-/* 1F70 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_18AC)
+/* 1F70 */ addiu  $t9, $t9, %lo(DR_CloudRunner_stopMoving)
 /* 1F74 */ jalr   $t9
 /* 1F78 */ nop
 /* 1F7C */ lw     $gp, 0x30($sp)
@@ -3473,7 +3478,7 @@ glabel DR_CloudRunner_stateHurt
 /* 3068 */ lw     $t9, GOT_text($gp)
 /* 306C */ lw     $s1, 0xB8($s0)
 /* 3070 */ or     $a0, $s0, $zero
-/* 3074 */ addiu  $t9, $t9, %lo(DR_CloudRunner_func_18AC)
+/* 3074 */ addiu  $t9, $t9, %lo(DR_CloudRunner_stopMoving)
 /* 3078 */ jalr   $t9
 /* 307C */ lw     $a1, 0x3C($sp)
 /* 3080 */ lw     $t6, 0x3C($sp)

@@ -21,7 +21,7 @@ got_import gDLL_curves, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objGetHitAt, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import objSetAttack, 0x2C
 got_import objHitsOn, 0x30
 got_import objGetPlayer, 0x34
@@ -269,7 +269,7 @@ glabel WispBaddie_control
 /* 0344 */ lwc1   $f6, %lo(ro_4)($at)
 /* 0348 */ add.s  $f8, $f0, $f6
 /* 034C */ swc1   $f8, 0x8($s0)
-/* 0350 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0350 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ b      .L414

@@ -47,7 +47,8 @@ glabel n_alCSPClearMasks
     /* 7A134 80079534 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel n_alCSPClearMasks
 
-glabel func_80079538
+/* sends controller 0xFC with 0 to a channel */
+glabel n_alCSPChlOff
     /* 7A138 80079538 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7A13C 8007953C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7A140 80079540 AFA40020 */  sw         $a0, 0x20($sp)
@@ -66,7 +67,7 @@ glabel func_80079538
     /* 7A170 80079570 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7A174 80079574 03E00008 */  jr         $ra
     /* 7A178 80079578 00000000 */   nop
-endlabel func_80079538
+endlabel n_alCSPChlOff
 
 /* Sets a channel's bit in the mask and posts controller 0xFC. */
 glabel n_alCSPChlOn
@@ -98,7 +99,8 @@ glabel n_alCSPChlOn
     /* 7A1DC 800795DC 00000000 */   nop
 endlabel n_alCSPChlOn
 
-glabel func_800795E0
+/* sends controllers 0xFD (speed) and 0xFF (target) to a channel */
+glabel n_alCSPFadeChl
     /* 7A1E0 800795E0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7A1E4 800795E4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7A1E8 800795E8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -128,9 +130,10 @@ glabel func_800795E0
     /* 7A244 80079644 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7A248 80079648 03E00008 */  jr         $ra
     /* 7A24C 8007964C 00000000 */   nop
-endlabel func_800795E0
+endlabel n_alCSPFadeChl
 
-glabel func_80079650
+/* sends controller 0x41, the top bit of the effect share */
+glabel n_alCSPSetChlFXBit
     /* 7A250 80079650 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7A254 80079654 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7A258 80079658 AFA40020 */  sw         $a0, 0x20($sp)
@@ -151,9 +154,10 @@ glabel func_80079650
     /* 7A290 80079690 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7A294 80079694 03E00008 */  jr         $ra
     /* 7A298 80079698 00000000 */   nop
-endlabel func_80079650
+endlabel n_alCSPSetChlFXBit
 
-glabel func_8007969C
+/* sends controller 0xFC with a value to a channel */
+glabel n_alCSPSetChlLevel
     /* 7A29C 8007969C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7A2A0 800796A0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7A2A4 800796A4 AFA40020 */  sw         $a0, 0x20($sp)
@@ -174,6 +178,6 @@ glabel func_8007969C
     /* 7A2DC 800796DC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7A2E0 800796E0 03E00008 */  jr         $ra
     /* 7A2E4 800796E4 00000000 */   nop
-endlabel func_8007969C
+endlabel n_alCSPSetChlLevel
     /* 7A2E8 800796E8 00000000 */  nop
     /* 7A2EC 800796EC 00000000 */  nop

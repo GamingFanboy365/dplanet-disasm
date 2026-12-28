@@ -32,7 +32,7 @@ dll_gp_relocs
     .word SPDrape_setup
     .word SPDrape_control
     .word SPDrape_free
-    .word SPDrape_func_6BC
+    .word SPDrape_toggleSideBit
     .word SPDrape_chooseSide
 dll_data_relocs
 dll_got_end
@@ -228,7 +228,7 @@ glabel SPDrape_control
 /* 02BC */ or     $a0, $s0, $zero
 /* 02C0 */ lw     $a1, 0x3C($sp)
 /* 02C4 */ lw     $t9, GOT_text($gp)
-/* 02C8 */ addiu  $t9, $t9, %lo(SPDrape_func_6BC)
+/* 02C8 */ addiu  $t9, $t9, %lo(SPDrape_toggleSideBit)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ b      .L5D4
@@ -425,7 +425,7 @@ glabel SPDrape_control
 /* 05B4 */ lw     $at, GOT_ro($gp)
 /* 05B8 */ lw     $t9, GOT_text($gp)
 /* 05BC */ lwc1   $f18, %lo(ro_48)($at)
-/* 05C0 */ addiu  $t9, $t9, %lo(SPDrape_func_6BC)
+/* 05C0 */ addiu  $t9, $t9, %lo(SPDrape_toggleSideBit)
 /* 05C4 */ swc1   $f18, 0x0($s0)
 /* 05C8 */ jalr   $t9
 /* 05CC */ lw     $a1, 0x3C($sp)
@@ -506,7 +506,8 @@ glabel SPDrape_getStateSize
 /* 06B4 */ jr     $ra
 /* 06B8 */ nop
 
-glabel SPDrape_func_6BC
+# same code as SHVineDoor_toggleSideBit: On opening and when shut: toggles the bit for the side of the door the camera is on.
+glabel SPDrape_toggleSideBit
 /* 06BC */ lui    $gp, 0x0
 /* 06C0 */ ori    $gp, $gp, 0x0
 /* 06C4 */ nop

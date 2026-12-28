@@ -19,7 +19,7 @@ got_import camGetActive, 0x10
 got_import mtxfFromScale, 0x14
 got_import D_80092A70, 0x18
 got_import D_80092A74, 0x1C
-got_import func_80034FF0, 0x20
+got_import objSetNextMatrix, 0x20
 got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DB_FakeHorizon_print
@@ -139,7 +139,7 @@ glabel DB_FakeHorizon_print
 /* 0168 */ lwc1   $f4, 0xC($s0)
 /* 016C */ addiu  $a0, $sp, 0x40
 /* 0170 */ lw     $at, GOT_D_80092A70($gp)
-/* 0174 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 0174 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 0178 */ lwc1   $f6, 0x0($at)
 /* 017C */ lw     $at, GOT_D_80092A74($gp)
 /* 0180 */ sub.s  $f8, $f4, $f6
@@ -165,7 +165,7 @@ glabel DB_FakeHorizon_print
 /* 01D0 */ swc1   $f6, 0x14($sp)
 /* 01D4 */ lw     $gp, 0x20($sp)
 /* 01D8 */ or     $a0, $zero, $zero
-/* 01DC */ lw     $t9, GOT_func_80034FF0($gp)
+/* 01DC */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x20($sp)

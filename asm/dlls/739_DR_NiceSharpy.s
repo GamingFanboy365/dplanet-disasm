@@ -24,24 +24,24 @@ got_import objSetAnim, 0x24
 got_import menuSet, 0x28
 got_import D_8008CA24, 0x2C
 got_import bitTableSet, 0x30
-got_import func_80060B20, 0x34
+got_import diPrintf, 0x34
 got_import D_8008C950, 0x38
-got_import func_80034B54, 0x3C
+got_import objStartJawSoundFrom, 0x3C
 got_import D_8008C958, 0x40
 got_import objAdvanceAnim, 0x44
 got_import objBlinkEyes, 0x48
 got_import objUpdateJawSound, 0x4C
 got_import objFindNearestInGroup, 0x50
 got_import objDrawModel, 0x54
-got_import func_80014A80, 0x58
+got_import menuUnset, 0x58
 got_import objRemoveFromGroup, 0x5C
 got_import objGetPlayer, 0x60
 got_import objHitsOn, 0x64
-got_import func_800267A4, 0x68
+got_import objHitsOff, 0x68
 got_import gDLL_animseq, 0x6C
 got_import joyMaskButtons, 0x70
 got_import gDLL_hud, 0x74
-got_import func_8002394C, 0x78
+got_import objGetSidekick, 0x78
 got_import vec3fDistanceXZ, 0x7C
 got_import objSetAttack, 0x80
 got_import gDLL_amsfx, 0x84
@@ -297,7 +297,7 @@ glabel DR_NiceSharpy_control
 .L36C:
 /* 036C */ beqz   $v1, .L474
 /* 0370 */ nop
-/* 0374 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0374 */ lw     $t9, GOT_diPrintf($gp)
 /* 0378 */ lw     $a0, GOT_ro($gp)
 /* 037C */ sh     $v1, 0x46($sp)
 /* 0380 */ jalr   $t9
@@ -388,7 +388,7 @@ glabel DR_NiceSharpy_control
 /* 04C4 */ lw     $gp, 0x20($sp)
 /* 04C8 */ lw     $t8, 0x540($s0)
 /* 04CC */ sll    $t6, $v0, 2
-/* 04D0 */ lw     $t9, GOT_func_80034B54($gp)
+/* 04D0 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 04D4 */ or     $a0, $s1, $zero
 /* 04D8 */ addiu  $a1, $s0, 0x500
 /* 04DC */ or     $a3, $zero, $zero
@@ -562,7 +562,7 @@ glabel DR_NiceSharpy_free
 /* 0734 */ sw     $a0, 0x28($sp)
 /* 0738 */ sw     $a1, 0x2C($sp)
 /* 073C */ lw     $t6, 0x28($sp)
-/* 0740 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0740 */ lw     $t9, GOT_menuUnset($gp)
 /* 0744 */ addiu  $a0, $zero, 0x35
 /* 0748 */ lw     $t7, 0x4C($t6)
 /* 074C */ jalr   $t9
@@ -651,7 +651,7 @@ glabel DR_NiceSharpy_seqCallback
 /* 086C */ nop
 /* 0870 */ lw     $gp, 0x38($sp)
 /* 0874 */ or     $a0, $s2, $zero
-/* 0878 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0878 */ lw     $t9, GOT_objHitsOff($gp)
 /* 087C */ jalr   $t9
 /* 0880 */ nop
 /* 0884 */ lh     $t9, 0x6($s2)
@@ -846,7 +846,7 @@ glabel DR_NiceSharpy_controlGuard
 /* 0B2C */ nop
 /* 0B30 */ lw     $gp, 0x18($sp)
 /* 0B34 */ sw     $v0, 0x2C($sp)
-/* 0B38 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0B38 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0B3C */ jalr   $t9
 /* 0B40 */ nop
 /* 0B44 */ sw     $v0, 0x28($sp)

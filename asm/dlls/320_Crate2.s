@@ -22,7 +22,7 @@ got_import gDLL_amsfx, 0x1C
 got_import objSetModelNo, 0x20
 got_import bitTableSet, 0x24
 got_import objFindNearestInGroup, 0x28
-got_import func_80036F6C, 0x2C
+got_import objSetNextTint, 0x2C
 got_import objDrawModel, 0x30
 got_import dllFree, 0x34
 dll_gp_relocs
@@ -332,7 +332,7 @@ glabel Crate2_print
 /* 0434 */ andi   $t1, $t0, 0x1
 /* 0438 */ beqz   $t1, .L458
 /* 043C */ nop
-/* 0440 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0440 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0444 */ lbu    $a0, 0x20($v0)
 /* 0448 */ lbu    $a1, 0x21($v0)
 /* 044C */ jalr   $t9

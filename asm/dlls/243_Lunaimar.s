@@ -20,7 +20,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import objSetAnim, 0x14
 got_import gDLL_objfsa, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import mathRnd, 0x20
 got_import gDLL_gameplay, 0x24
 got_import gDLL_amsfx, 0x28
@@ -32,7 +32,7 @@ got_import objGetPlayer, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
-got_import func_8002394C, 0x4C
+got_import objGetSidekick, 0x4C
 got_import objFindTexture, 0x50
 got_import sinCosF_A, 0x54
 got_import objNewPlacement, 0x58
@@ -61,9 +61,9 @@ dll_gp_relocs
     .word Lunaimar_stateAttack
     .word Lunaimar_stateHurt
     .word Lunaimar_stateDying
-    .word Lunaimar_func_1F54
+    .word Lunaimar_logicAppear
     .word Lunaimar_logicDying
-    .word Lunaimar_func_20EC
+    .word Lunaimar_logicDead
     .word Lunaimar_logicHide
     .word Lunaimar_logicFight
 dll_data_relocs
@@ -100,10 +100,10 @@ glabel Lunaimar_initStates
 /* 0060 */ addiu  $t9, $t9, %lo(Lunaimar_stateAttack)
 /* 0064 */ addiu  $t0, $t0, %lo(Lunaimar_stateHurt)
 /* 0068 */ addiu  $t1, $t1, %lo(Lunaimar_stateDying)
-/* 006C */ addiu  $t2, $t2, %lo(Lunaimar_func_1F54)
-/* 0070 */ addiu  $t3, $t3, %lo(Lunaimar_func_1FE4)
+/* 006C */ addiu  $t2, $t2, %lo(Lunaimar_logicAppear)
+/* 0070 */ addiu  $t3, $t3, %lo(Lunaimar_logicHurt)
 /* 0074 */ addiu  $t4, $t4, %lo(Lunaimar_logicDying)
-/* 0078 */ addiu  $t5, $t5, %lo(Lunaimar_func_20EC)
+/* 0078 */ addiu  $t5, $t5, %lo(Lunaimar_logicDead)
 /* 007C */ addiu  $t6, $t6, %lo(Lunaimar_logicHide)
 /* 0080 */ addiu  $t7, $t7, %lo(Lunaimar_logicFight)
 /* 0084 */ sw     $t8, 0x8($v0)
@@ -200,7 +200,7 @@ glabel Lunaimar_setup
 /* 01D0 */ lw     $gp, 0x30($sp)
 /* 01D4 */ sh     $zero, 0x268($s1)
 /* 01D8 */ sb     $zero, 0x25B($s1)
-/* 01DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 01DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 01E0 */ or     $a0, $s0, $zero
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
@@ -937,7 +937,7 @@ glabel Lunaimar_updateActive
 /* 0C6C */ sw     $ra, 0x34($sp)
 /* 0C70 */ sw     $gp, 0x30($sp)
 /* 0C74 */ sw     $s1, 0x24($sp)
-/* 0C78 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0C78 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0C7C */ lw     $v1, 0x3F4($s2)
 /* 0C80 */ jalr   $t9
 /* 0C84 */ sw     $v1, 0x54($sp)
@@ -1809,7 +1809,7 @@ glabel Lunaimar_stateHide
 .L1954:
 /* 1954 */ beql   $v0, $zero, .L1988
 /* 1958 */ lb     $t8, 0x33A($s0)
-/* 195C */ lw     $t9, GOT_func_800267A4($gp)
+/* 195C */ lw     $t9, GOT_objHitsOff($gp)
 /* 1960 */ lw     $a0, 0x28($sp)
 /* 1964 */ jalr   $t9
 /* 1968 */ nop
@@ -2214,7 +2214,8 @@ glabel Lunaimar_stateDying
 /* 1F4C */ jr     $ra
 /* 1F50 */ addiu  $sp, $sp, 0x40
 
-glabel Lunaimar_func_1F54
+# same code as SnowWormSmall_stateRise
+glabel Lunaimar_logicAppear
 /* 1F54 */ lui    $gp, 0x0
 /* 1F58 */ ori    $gp, $gp, 0x0
 /* 1F5C */ nop
@@ -2254,7 +2255,8 @@ glabel Lunaimar_func_1F54
 /* 1FDC */ jr     $ra
 /* 1FE0 */ nop
 
-glabel Lunaimar_func_1FE4
+# same code as SnowWormSmall_stateHurt
+glabel Lunaimar_logicHurt
 /* 1FE4 */ sw     $a0, 0x0($sp)
 /* 1FE8 */ sw     $a2, 0x8($sp)
 /* 1FEC */ lb     $t6, 0x348($a1)
@@ -2300,7 +2302,7 @@ glabel Lunaimar_logicDying
 /* 2078 */ sw     $zero, 0x2C8($a1)
 /* 207C */ sb     $zero, 0x25B($a1)
 /* 2080 */ sb     $zero, 0x33D($a1)
-/* 2084 */ lw     $t9, GOT_func_800267A4($gp)
+/* 2084 */ lw     $t9, GOT_objHitsOff($gp)
 /* 2088 */ jalr   $t9
 /* 208C */ nop
 /* 2090 */ lw     $a0, 0x20($sp)
@@ -2331,7 +2333,8 @@ glabel Lunaimar_logicDying
 /* 20E4 */ jr     $ra
 /* 20E8 */ nop
 
-glabel Lunaimar_func_20EC
+# same code as SandEels_stateDead
+glabel Lunaimar_logicDead
 /* 20EC */ lui    $gp, 0x0
 /* 20F0 */ ori    $gp, $gp, 0x0
 /* 20F4 */ nop

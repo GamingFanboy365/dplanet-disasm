@@ -31,7 +31,7 @@ got_import D_8008C958, 0x40
 got_import hitLinesMove, 0x44
 got_import objGetHit, 0x48
 got_import objDrawModel, 0x4C
-got_import func_80014A80, 0x50
+got_import menuUnset, 0x50
 got_import gDLL_expgfx, 0x54
 dll_gp_relocs
     .word CFChuckObj1_setup
@@ -681,7 +681,7 @@ glabel CFChuckObj1_free
 /* 0914 */ sw     $gp, 0x18($sp)
 /* 0918 */ sw     $a0, 0x20($sp)
 /* 091C */ sw     $a1, 0x24($sp)
-/* 0920 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0920 */ lw     $t9, GOT_menuUnset($gp)
 /* 0924 */ addiu  $a0, $zero, 0x37
 /* 0928 */ jalr   $t9
 /* 092C */ nop

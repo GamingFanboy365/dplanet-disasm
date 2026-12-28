@@ -12,7 +12,7 @@ dll_export CCvines_print  # 3
 dll_export CCvines_free  # 4
 dll_export CCvines_getModelFlags  # 5
 dll_export CCvines_getStateSize  # 6
-dll_export CCvines_func_438  # 7
+dll_export CCvines_kyteCommand  # 7
 dll_export CCvines_emptyExport8  # 8
 dll_export CCvines_kyteQuery  # 9
 dll_export CCvines_getKyteTargetType  # 10
@@ -22,7 +22,7 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import bitTableGet, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import objGetPlayer, 0x20
 got_import vec3fDistanceSquaredXZ, 0x24
 got_import gDLL_hud, 0x28
@@ -37,7 +37,7 @@ dll_gp_relocs
     .word CCvines_setup
     .word CCvines_control
     .word CCvines_free
-    .word CCvines_func_438
+    .word CCvines_kyteCommand
 dll_data_relocs
 dll_got_end
 
@@ -133,7 +133,7 @@ glabel CCvines_control
 /* 012C */ b      .L394
 /* 0130 */ sb     $t2, 0x0($s0)
 .L134:
-/* 0134 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0134 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x30($sp)
@@ -184,7 +184,7 @@ glabel CCvines_control
 /* 01F4 */ b      .L394
 /* 01F8 */ lw     $gp, 0x30($sp)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_8002394C($gp)
+/* 01FC */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lwc1   $f8, 0x10($v0)
@@ -350,8 +350,9 @@ glabel CCvines_getStateSize
 /* 0430 */ jr     $ra
 /* 0434 */ nop
 
+# same code as FlameObject_kyteCommand: 0: Kyte starts to flame it (sound 0x591), 1: Kyte stops
 # export 7
-glabel CCvines_func_438
+glabel CCvines_kyteCommand
 /* 0438 */ lui    $gp, 0x0
 /* 043C */ ori    $gp, $gp, 0x0
 /* 0440 */ nop

@@ -19,7 +19,7 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import mathRnd, 0x14
 got_import objGetPlayer, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import curveEvalBSpline, 0x20
 got_import D_8008C958, 0x24
 got_import arctan2f, 0x28
@@ -177,7 +177,7 @@ glabel WLFireFly_control
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x28($sp)
 /* 01EC */ sw     $v0, 0x40($sp)
-/* 01F0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 01F0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ lui    $at, 0x3F80

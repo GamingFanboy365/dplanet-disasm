@@ -23,7 +23,7 @@ got_import D_8008C958, 0x10
 got_import objMove, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import objDrawModel, 0x24
 got_import objDelete, 0x28
 got_import sqrtf, 0x2C
@@ -218,7 +218,7 @@ glabel DBbullet_control
 /* 0254 */ b      .L2B4
 /* 0258 */ sw     $v0, 0x40($t8)
 .L25C:
-/* 025C */ lw     $t9, GOT_func_800267A4($gp)
+/* 025C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0260 */ or     $a0, $s0, $zero
 /* 0264 */ sw     $t0, 0x34($sp)
 /* 0268 */ jalr   $t9
@@ -232,7 +232,7 @@ glabel DBbullet_control
 /* 0288 */ lw     $gp, 0x28($sp)
 /* 028C */ beqz   $v0, .L2B4
 /* 0290 */ lw     $t0, 0x34($sp)
-/* 0294 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0294 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0298 */ or     $a0, $s0, $zero
 /* 029C */ sw     $t0, 0x34($sp)
 /* 02A0 */ jalr   $t9
@@ -649,7 +649,7 @@ glabel DBbullet_explode
 /* 0854 */ lw     $gp, 0x30($sp)
 /* 0858 */ sw     $zero, 0x4($s4)
 .L85C:
-/* 085C */ lw     $t9, GOT_func_800267A4($gp)
+/* 085C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0860 */ or     $a0, $s3, $zero
 /* 0864 */ jalr   $t9
 /* 0868 */ nop

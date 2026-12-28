@@ -55,7 +55,7 @@ glabel VFP_coreplathol_setup
 /* 004C */ sh     $t7, 0x0($a2)
 /* 0050 */ lh     $t8, 0x20($a1)
 /* 0054 */ addiu  $at, $zero, 0x3CB
-/* 0058 */ addiu  $t9, $t9, %lo(VFP_coreplathol_func_1C4)
+/* 0058 */ addiu  $t9, $t9, %lo(VFP_coreplathol_emptySeqCallback)
 /* 005C */ sh     $t8, 0x0($v0)
 /* 0060 */ lh     $t0, 0x46($a2)
 /* 0064 */ sw     $t9, 0xBC($a2)
@@ -168,7 +168,8 @@ glabel VFP_coreplathol_getStateSize
 /* 01BC */ jr     $ra
 /* 01C0 */ nop
 
-glabel VFP_coreplathol_func_1C4
+# same code as animseqReturnZeroExport15
+glabel VFP_coreplathol_emptySeqCallback
 /* 01C4 */ sw     $a0, 0x0($sp)
 /* 01C8 */ sw     $a1, 0x4($sp)
 /* 01CC */ sw     $a2, 0x8($sp)

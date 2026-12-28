@@ -34,7 +34,7 @@ got_import objGetPlayer, 0x48
 got_import objDrawModel, 0x4C
 got_import objGetAttachPoint, 0x50
 got_import objDelete, 0x54
-got_import func_80060B20, 0x58
+got_import diPrintf, 0x58
 dll_gp_relocs
     .word DR_Cage_setup
     .word DR_Cage_control
@@ -985,7 +985,7 @@ glabel DR_Cage_seqCallback
 /* 0D70 */ slti   $at, $t0, 0x2
 /* 0D74 */ beql   $at, $zero, .LD9C
 /* 0D78 */ lw     $a0, 0x0($v0)
-/* 0D7C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0D7C */ lw     $t9, GOT_diPrintf($gp)
 /* 0D80 */ lw     $a0, GOT_ro($gp)
 /* 0D84 */ jalr   $t9
 /* 0D88 */ addiu  $a0, $a0, %lo(ro_54)

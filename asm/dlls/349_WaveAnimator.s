@@ -25,7 +25,7 @@ got_import gDLL_flicker, 0x1C
 got_import D_8008C958, 0x20
 got_import mathRnd, 0x24
 got_import blockFindShapeByTag, 0x28
-got_import func_8004A2CC, 0x2C
+got_import blockTexGet, 0x2C
 got_import D_8008C950, 0x30
 got_import objDrawModel, 0x34
 got_import mmFree, 0x38
@@ -364,7 +364,7 @@ glabel WaveAnimator_control
 /* 04A4 */ lw     $gp, 0x6C($sp)
 /* 04A8 */ beqz   $v0, .L4FC
 /* 04AC */ or     $v1, $v0, $zero
-/* 04B0 */ lw     $t9, GOT_func_8004A2CC($gp)
+/* 04B0 */ lw     $t9, GOT_blockTexGet($gp)
 /* 04B4 */ lh     $a0, 0x0($v1)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop

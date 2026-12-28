@@ -91,10 +91,10 @@ dll_got
 got_page   1, 0x10
 got_page   2, 0x14
 got_import objAddToGroup, 0x18
-got_import func_80023A00, 0x1C
+got_import objSetOrder, 0x1C
 got_import objAllocMessages, 0x20
 got_import gDLL_gameplay, 0x24
-got_import func_8005D3A4, 0x28
+got_import objGetPlayerSounds, 0x28
 got_import gDLL_objfsa, 0x2C
 got_import gDLL_objcollide, 0x30
 got_import gDLL_hud, 0x34
@@ -103,7 +103,7 @@ got_import objCreate, 0x3C
 got_import mmAlloc, 0x40
 got_import objLoadWeaponData, 0x44
 got_import bitTableGet, 0x48
-got_import func_8000F44C, 0x4C
+got_import menuGetCurrent, 0x4C
 got_import joyGetButtons, 0x50
 got_func   Sabre_addScarabs, 0x54
 got_import D_8008C958, 0x58
@@ -114,7 +114,7 @@ got_import camGetActive, 0x68
 got_import objGetWorldPosition, 0x6C
 got_import gDLL_amsfx, 0x70
 got_import joyGetPressed, 0x74
-got_import func_80060B20, 0x78
+got_import diPrintf, 0x78
 got_import joyGetStickXAt, 0x7C
 got_import joyGetStickYAt, 0x80
 got_import joyGetButtonsAt, 0x84
@@ -129,7 +129,7 @@ got_import objFindNearestInGroup, 0xA4
 got_import mathRnd, 0xA8
 got_import hitTrackGetHeights, 0xAC
 got_func   Sabre_addHealth, 0xB0
-got_import func_80048498, 0xB4
+got_import trackGetLayer, 0xB4
 got_import bitTableSet, 0xB8
 got_import objMove, 0xBC
 got_import objSetModelNo, 0xC0
@@ -150,7 +150,7 @@ got_import objSetCarrier, 0xF8
 got_import gDLL_partfx_old, 0xFC
 got_import objSetNextColour, 0x100
 got_import objDrawModel, 0x104
-got_import func_80034FF0, 0x108
+got_import objSetNextMatrix, 0x108
 got_import objGetAttachPoints, 0x10C
 got_import objGetAttachPoint, 0x110
 got_import objDrawAttached, 0x114
@@ -175,7 +175,7 @@ got_import gDLL_screenfade, 0x15C
 got_import geomBoxOfSpheres, 0x160
 got_import hitTrackCollect, 0x164
 got_import hitTrackMoveSpheres, 0x168
-got_import func_800267A4, 0x16C
+got_import objHitsOff, 0x16C
 got_import arctan2f, 0x170
 got_import objFindJoint, 0x174
 got_import objHitsOn, 0x178
@@ -189,7 +189,7 @@ got_func   Sabre_startSweep, 0x194
 got_func   Sabre_setCarriedObject, 0x198
 got_import menuRequest, 0x19C
 got_import objSendMessageToAll, 0x1A0
-got_import func_8004D880, 0x1A4
+got_import shadowClearFlag20, 0x1A4
 got_import objSetSecondAnim, 0x1A8
 got_import objAdvanceSecondAnim, 0x1AC
 got_import objLookUpdate, 0x1B0
@@ -201,24 +201,24 @@ got_import objAdvanceAnim, 0x1C4
 got_import modelGetRootOffset, 0x1C8
 got_import objSetBlendAnim, 0x1CC
 got_import objSetBlendAnimLayer2, 0x1D0
-got_import func_800013F0, 0x1D4
-got_import func_8000388C, 0x1D8
+got_import camGetFov, 0x1D4
+got_import camGetWorldMatrix, 0x1D8
 got_import mtxfTransformDir, 0x1DC
 got_import voxWorldToCell, 0x1E0
 got_import voxLineOfSight, 0x1E4
 got_import voxCellToWorld, 0x1E8
-got_import func_80010038, 0x1EC
-got_import func_80024DD0, 0x1F0
+got_import menuSetCanContinue, 0x1EC
+got_import objSetBlendWeight, 0x1F0
 got_import bzero, 0x1F4
 got_import objCalcAnimSpeed, 0x1F8
 got_import objGetAngleTo, 0x1FC
-got_import func_8002681C, 0x200
+got_import objHitsSetFlag40, 0x200
 got_import joyMaskButtons, 0x204
 got_import objSetAnimProgress, 0x208
-got_import func_80025CD4, 0x20C
+got_import objGetSurfaceSound, 0x20C
 got_func   Sabre_command, 0x210
 got_import shadowSetPosition, 0x214
-got_import func_80024E2C, 0x218
+got_import objGetBlendWeight, 0x218
 got_import vec3fRotate, 0x21C
 got_import curveMoveAdvance, 0x220
 got_import gDLL_curves, 0x224
@@ -693,7 +693,7 @@ glabel Sabre_setup
 /* 04A0 */ lw     $gp, 0x30($sp)
 /* 04A4 */ or     $a0, $s3, $zero
 /* 04A8 */ addiu  $a1, $zero, 0x3C
-/* 04AC */ lw     $t9, GOT_func_80023A00($gp)
+/* 04AC */ lw     $t9, GOT_objSetOrder($gp)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ lw     $gp, 0x30($sp)
@@ -731,20 +731,20 @@ glabel Sabre_setup
 /* 0538 */ addiu  $t4, $zero, -0x1
 /* 053C */ sh     $t4, 0x87C($s2)
 /* 0540 */ swc1   $f4, 0x800($s2)
-/* 0544 */ lw     $t9, GOT_func_8005D3A4($gp)
+/* 0544 */ lw     $t9, GOT_objGetPlayerSounds($gp)
 /* 0548 */ addiu  $a0, $zero, 0x3
 /* 054C */ jalr   $t9
 /* 0550 */ nop
 /* 0554 */ lw     $gp, 0x30($sp)
 /* 0558 */ sw     $v0, 0x890($s2)
 /* 055C */ addiu  $a0, $zero, 0x4
-/* 0560 */ lw     $t9, GOT_func_8005D3A4($gp)
+/* 0560 */ lw     $t9, GOT_objGetPlayerSounds($gp)
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
 /* 056C */ lw     $gp, 0x30($sp)
 /* 0570 */ sw     $v0, 0x894($s2)
 /* 0574 */ addiu  $a0, $zero, 0x5
-/* 0578 */ lw     $t9, GOT_func_8005D3A4($gp)
+/* 0578 */ lw     $t9, GOT_objGetPlayerSounds($gp)
 /* 057C */ jalr   $t9
 /* 0580 */ nop
 /* 0584 */ lw     $t5, 0x890($s2)
@@ -1021,7 +1021,7 @@ glabel Sabre_control
 /* 0990 */ lw     $t0, 0x14($t7)
 /* 0994 */ sw     $at, 0x10($t6)
 /* 0998 */ sw     $t0, 0x14($t6)
-/* 099C */ lw     $t9, GOT_func_8000F44C($gp)
+/* 099C */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
 /* 09A8 */ addiu  $at, $zero, 0x4
@@ -1492,7 +1492,7 @@ glabel Sabre_control
 /* 107C */ lwc1   $f18, %lo(ro_360)($at)
 /* 1080 */ swc1   $f18, 0x840($s1)
 .L1084:
-/* 1084 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1084 */ lw     $t9, GOT_diPrintf($gp)
 /* 1088 */ lw     $a0, GOT_ro($gp)
 /* 108C */ addiu  $a2, $s1, 0x840
 /* 1090 */ jalr   $t9
@@ -2077,7 +2077,7 @@ glabel Sabre_updateStep
 /* 1914 */ b      .L1974
 /* 1918 */ lw     $gp, 0x30($sp)
 .L191C:
-/* 191C */ lw     $t9, GOT_func_80048498($gp)
+/* 191C */ lw     $t9, GOT_trackGetLayer($gp)
 /* 1920 */ jalr   $t9
 /* 1924 */ nop
 /* 1928 */ lw     $gp, 0x30($sp)
@@ -3876,7 +3876,7 @@ glabel Sabre_print
 /* 3334 */ bnel   $v0, $at, .L3354
 /* 3338 */ lb     $t7, 0xA7($sp)
 .L333C:
-/* 333C */ lw     $t9, GOT_func_80034FF0($gp)
+/* 333C */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 3340 */ or     $a0, $zero, $zero
 /* 3344 */ jalr   $t9
 /* 3348 */ nop
@@ -5517,7 +5517,7 @@ glabel Sabre_seqCallback
 .L4AB4:
 /* 4AB4 */ sw     $t7, 0x30($v0)
 .L4AB8:
-/* 4AB8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 4AB8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 4ABC */ or     $a0, $a2, $zero
 /* 4AC0 */ jalr   $t9
 /* 4AC4 */ nop
@@ -7174,7 +7174,7 @@ glabel Sabre_runStates
 /* 62C0 */ lw     $t3, 0x54($s1)
 /* 62C4 */ sb     $zero, 0x5E($t3)
 /* 62C8 */ sb     $t4, 0x25B($s0)
-/* 62CC */ lw     $t9, GOT_func_8004D880($gp)
+/* 62CC */ lw     $t9, GOT_shadowClearFlag20($gp)
 /* 62D0 */ jalr   $t9
 /* 62D4 */ nop
 /* 62D8 */ lw     $t5, 0x350($s0)
@@ -10530,7 +10530,7 @@ glabel Sabre_fireProjball
 /* 9370 */ mtc1   $at, $f10
 /* 9374 */ mtc1   $at, $f18
 /* 9378 */ sh     $t0, 0x0($s0)
-/* 937C */ lw     $t9, GOT_func_800013F0($gp)
+/* 937C */ lw     $t9, GOT_camGetFov($gp)
 /* 9380 */ mul.s  $f26, $f10, $f18
 /* 9384 */ jalr   $t9
 /* 9388 */ nop
@@ -10592,7 +10592,7 @@ glabel Sabre_fireProjball
 /* 9468 */ mtc1   $at, $f10
 /* 946C */ div.s  $f6, $f22, $f0
 /* 9470 */ lw     $gp, 0x74($sp)
-/* 9474 */ lw     $t9, GOT_func_8000388C($gp)
+/* 9474 */ lw     $t9, GOT_camGetWorldMatrix($gp)
 /* 9478 */ div.s  $f8, $f24, $f0
 /* 947C */ swc1   $f6, 0x104($sp)
 /* 9480 */ div.s  $f18, $f10, $f0
@@ -11336,13 +11336,13 @@ glabel Sabre_gameOver
 /* 9F8C */ nop
 /* 9F90 */ lw     $gp, 0x20($sp)
 /* 9F94 */ or     $a0, $zero, $zero
-/* 9F98 */ lw     $t9, GOT_func_80010038($gp)
+/* 9F98 */ lw     $t9, GOT_menuSetCanContinue($gp)
 /* 9F9C */ jalr   $t9
 /* 9FA0 */ nop
 /* 9FA4 */ b      .LA008
 /* 9FA8 */ lw     $gp, 0x20($sp)
 .L9FAC:
-/* 9FAC */ lw     $t9, GOT_func_800267A4($gp)
+/* 9FAC */ lw     $t9, GOT_objHitsOff($gp)
 /* 9FB0 */ lw     $a0, 0x28($sp)
 /* 9FB4 */ jalr   $t9
 /* 9FB8 */ nop
@@ -11353,7 +11353,7 @@ glabel Sabre_gameOver
 /* 9FCC */ nop
 /* 9FD0 */ lw     $gp, 0x20($sp)
 /* 9FD4 */ addiu  $a0, $zero, 0x1
-/* 9FD8 */ lw     $t9, GOT_func_80010038($gp)
+/* 9FD8 */ lw     $t9, GOT_menuSetCanContinue($gp)
 /* 9FDC */ jalr   $t9
 /* 9FE0 */ nop
 /* 9FE4 */ lw     $gp, 0x20($sp)
@@ -11604,7 +11604,7 @@ glabel Sabre_measureAnims
 /* A388 */ bnez   $at, .LA310
 /* A38C */ swc1   $f16, 0x0($t1)
 .LA390:
-/* A390 */ lw     $t9, GOT_func_80024DD0($gp)
+/* A390 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* A394 */ or     $a0, $s3, $zero
 /* A398 */ or     $a1, $zero, $zero
 /* A39C */ or     $a2, $zero, $zero
@@ -12794,7 +12794,7 @@ glabel Sabre_stateRun
 /* B490 */ addiu  $a2, $s0, 0x298
 /* B494 */ bnez   $v0, .LB4B0
 /* B498 */ lw     $gp, 0x18($sp)
-/* B49C */ lw     $t9, GOT_func_80060B20($gp)
+/* B49C */ lw     $t9, GOT_diPrintf($gp)
 /* B4A0 */ lw     $a0, GOT_ro($gp)
 /* B4A4 */ jalr   $t9
 /* B4A8 */ addiu  $a0, $a0, %lo(ro_248)
@@ -13075,7 +13075,7 @@ glabel Sabre_stateDropMoving
 /* B890 */ lw     $s1, 0xB8($s0)
 /* B894 */ beql   $t6, $zero, .LB914
 /* B898 */ mtc1   $zero, $f4
-/* B89C */ lw     $t9, GOT_func_8002681C($gp)
+/* B89C */ lw     $t9, GOT_objHitsSetFlag40($gp)
 /* B8A0 */ lw     $a0, 0x868($s1)
 /* B8A4 */ sw     $a1, 0x3C($sp)
 /* B8A8 */ jalr   $t9
@@ -14064,7 +14064,7 @@ glabel Sabre_stateJump
 /* C6F0 */ swc1   $f0, 0x27C($s0)
 /* C6F4 */ lwc1   $f4, %lo(ro_7D8)($at)
 /* C6F8 */ swc1   $f4, 0x298($s0)
-/* C6FC */ lw     $t9, GOT_func_80025CD4($gp)
+/* C6FC */ lw     $t9, GOT_objGetSurfaceSound($gp)
 /* C700 */ jalr   $t9
 /* C704 */ nop
 /* C708 */ lw     $t3, 0xAC($sp)
@@ -14539,7 +14539,7 @@ glabel Sabre_stateFall
 /* CDE8 */ lwc1   $f8, %lo(ro_844)($at)
 /* CDEC */ swc1   $f8, 0x298($s0)
 .LCDF0:
-/* CDF0 */ lw     $t9, GOT_func_80025CD4($gp)
+/* CDF0 */ lw     $t9, GOT_objGetSurfaceSound($gp)
 /* CDF4 */ lb     $a0, 0xBC($s0)
 /* CDF8 */ jalr   $t9
 /* CDFC */ nop
@@ -15794,7 +15794,7 @@ glabel Sabre_stateClimbUp
 /* E038 */ swc1   $f8, 0x14($s0)
 /* E03C */ lw     $gp, 0x38($sp)
 .LE040:
-/* E040 */ lw     $t9, GOT_func_80024DD0($gp)
+/* E040 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* E044 */ or     $a0, $s0, $zero
 /* E048 */ or     $a1, $zero, $zero
 /* E04C */ addiu  $a2, $zero, 0x2
@@ -15803,7 +15803,7 @@ glabel Sabre_stateClimbUp
 /* E058 */ lw     $gp, 0x38($sp)
 /* E05C */ or     $a0, $s0, $zero
 /* E060 */ addiu  $a1, $zero, 0x1
-/* E064 */ lw     $t9, GOT_func_80024DD0($gp)
+/* E064 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* E068 */ addiu  $a2, $zero, 0x2
 /* E06C */ or     $a3, $zero, $zero
 /* E070 */ jalr   $t9
@@ -15811,7 +15811,7 @@ glabel Sabre_stateClimbUp
 /* E078 */ lw     $gp, 0x38($sp)
 /* E07C */ or     $a0, $s0, $zero
 /* E080 */ addiu  $a1, $zero, 0x1
-/* E084 */ lw     $t9, GOT_func_80024DD0($gp)
+/* E084 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* E088 */ or     $a2, $zero, $zero
 /* E08C */ lh     $a3, 0x4D4($s1)
 /* E090 */ jalr   $t9
@@ -17223,7 +17223,7 @@ glabel Sabre_stateLadderMount
 /* F544 */ add.s  $f8, $f10, $f6
 /* F548 */ swc1   $f8, 0x10($s0)
 .LF54C:
-/* F54C */ lw     $t9, GOT_func_80024DD0($gp)
+/* F54C */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* F550 */ or     $a1, $zero, $zero
 /* F554 */ addiu  $a2, $zero, 0x2
 /* F558 */ jalr   $t9
@@ -17231,7 +17231,7 @@ glabel Sabre_stateLadderMount
 /* F560 */ lw     $gp, 0x38($sp)
 /* F564 */ or     $a0, $s0, $zero
 /* F568 */ addiu  $a1, $zero, 0x1
-/* F56C */ lw     $t9, GOT_func_80024DD0($gp)
+/* F56C */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* F570 */ addiu  $a2, $zero, 0x2
 /* F574 */ or     $a3, $zero, $zero
 /* F578 */ jalr   $t9
@@ -17239,7 +17239,7 @@ glabel Sabre_stateLadderMount
 /* F580 */ lw     $gp, 0x38($sp)
 /* F584 */ or     $a0, $s0, $zero
 /* F588 */ addiu  $a1, $zero, 0x1
-/* F58C */ lw     $t9, GOT_func_80024DD0($gp)
+/* F58C */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* F590 */ or     $a2, $zero, $zero
 /* F594 */ lh     $a3, 0x42C($s1)
 /* F598 */ jalr   $t9
@@ -17932,7 +17932,7 @@ glabel Sabre_stateLadderClimb
 /* FFA8 */ b      .L10030
 /* FFAC */ swc1   $f0, 0x10($s1)
 .LFFB0:
-/* FFB0 */ lw     $t9, GOT_func_80024E2C($gp)
+/* FFB0 */ lw     $t9, GOT_objGetBlendWeight($gp)
 /* FFB4 */ or     $a0, $s1, $zero
 /* FFB8 */ swc1   $f12, 0x9C($sp)
 /* FFBC */ jalr   $t9
@@ -18411,7 +18411,7 @@ glabel Sabre_stateLadderSlide
 /* 106A4 */ andi   $t3, $t2, 0x1
 /* 106A8 */ beql   $t3, $zero, .L1070C
 /* 106AC */ lb     $t0, 0x33A($s1)
-/* 106B0 */ lw     $t9, GOT_func_80025CD4($gp)
+/* 106B0 */ lw     $t9, GOT_objGetSurfaceSound($gp)
 /* 106B4 */ lb     $a0, 0xBC($s1)
 /* 106B8 */ jalr   $t9
 /* 106BC */ nop
@@ -18894,7 +18894,7 @@ glabel Sabre_stateWallMount
 /* 10DB8 */ b      .L10E7C
 /* 10DBC */ addiu  $v0, $zero, 0x1D
 .L10DC0:
-/* 10DC0 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 10DC0 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 10DC4 */ or     $a0, $s1, $zero
 /* 10DC8 */ or     $a1, $zero, $zero
 /* 10DCC */ addiu  $a2, $zero, 0x1
@@ -20095,7 +20095,7 @@ glabel Sabre_stateWallTopOut
 /* 11F10 */ or     $a0, $s0, $zero
 /* 11F14 */ or     $a1, $zero, $zero
 /* 11F18 */ swc1   $f10, 0x28($s0)
-/* 11F1C */ lw     $t9, GOT_func_80024DD0($gp)
+/* 11F1C */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 11F20 */ lh     $a3, 0x48C($s1)
 /* 11F24 */ addiu  $a2, $zero, 0x1
 /* 11F28 */ jalr   $t9
@@ -20391,7 +20391,7 @@ glabel Sabre_stateWallStepOff
 /* 12384 */ or     $a0, $s0, $zero
 /* 12388 */ or     $a1, $zero, $zero
 /* 1238C */ swc1   $f18, 0x28($s0)
-/* 12390 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 12390 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 12394 */ lh     $a3, 0x48C($s1)
 /* 12398 */ addiu  $a2, $zero, 0x1
 /* 1239C */ jalr   $t9
@@ -22143,7 +22143,7 @@ glabel Sabre_stateMount
 /* 13D78 */ nop
 /* 13D7C */ sh     $t7, 0x270($v0)
 .L13D80:
-/* 13D80 */ lw     $t9, GOT_func_800267A4($gp)
+/* 13D80 */ lw     $t9, GOT_objHitsOff($gp)
 /* 13D84 */ or     $a0, $s1, $zero
 /* 13D88 */ jalr   $t9
 /* 13D8C */ nop
@@ -22526,7 +22526,7 @@ glabel Sabre_stateRide
 /* 14320 */ or     $a0, $s1, $zero
 /* 14324 */ addiu  $t8, $t8, %lo(Sabre_endRide)
 /* 14328 */ sw     $t8, 0x2FC($v0)
-/* 1432C */ lw     $t9, GOT_func_800267A4($gp)
+/* 1432C */ lw     $t9, GOT_objHitsOff($gp)
 /* 14330 */ jalr   $t9
 /* 14334 */ nop
 /* 14338 */ lw     $t0, 0x858($s0)
@@ -22713,7 +22713,7 @@ glabel Sabre_stateRide
 .L145E8:
 /* 145E8 */ beqz   $v1, .L1462C
 /* 145EC */ or     $a0, $s1, $zero
-/* 145F0 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 145F0 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 145F4 */ or     $a1, $zero, $zero
 /* 145F8 */ addiu  $a2, $zero, 0x2
 /* 145FC */ jalr   $t9
@@ -22721,7 +22721,7 @@ glabel Sabre_stateRide
 /* 14604 */ lw     $gp, 0x20($sp)
 /* 14608 */ or     $a0, $s1, $zero
 /* 1460C */ addiu  $a1, $zero, 0x1
-/* 14610 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 14610 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 14614 */ addiu  $a2, $zero, 0x2
 /* 14618 */ or     $a3, $zero, $zero
 /* 1461C */ jalr   $t9
@@ -22734,7 +22734,7 @@ glabel Sabre_stateRide
 /* 14634 */ lw     $a0, 0x48($sp)
 /* 14638 */ lw     $at, GOT_ro($gp)
 /* 1463C */ lwc1   $f18, 0x3C($sp)
-/* 14640 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 14640 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 14644 */ lwc1   $f4, %lo(ro_AE4)($at)
 /* 14648 */ or     $a0, $s1, $zero
 /* 1464C */ addiu  $a1, $zero, 0x1
@@ -22803,7 +22803,7 @@ glabel Sabre_stateRideLog
 /* 14730 */ addiu  $t0, $t0, %lo(Sabre_endRide)
 /* 14734 */ sb     $zero, 0x25B($v0)
 /* 14738 */ sw     $t0, 0x2FC($v0)
-/* 1473C */ lw     $t9, GOT_func_800267A4($gp)
+/* 1473C */ lw     $t9, GOT_objHitsOff($gp)
 /* 14740 */ jalr   $t9
 /* 14744 */ nop
 /* 14748 */ lw     $t1, 0x64($sp)
@@ -23158,7 +23158,7 @@ glabel Sabre_stateDismount
 /* 14C50 */ b      .L1518C
 /* 14C54 */ lw     $ra, 0x34($sp)
 .L14C58:
-/* 14C58 */ lw     $t9, GOT_func_800267A4($gp)
+/* 14C58 */ lw     $t9, GOT_objHitsOff($gp)
 /* 14C5C */ or     $a0, $s0, $zero
 /* 14C60 */ jalr   $t9
 /* 14C64 */ nop
@@ -23471,7 +23471,7 @@ glabel Sabre_stateDismount
 /* 15108 */ lw     $gp, 0x30($sp)
 /* 1510C */ or     $a0, $s0, $zero
 /* 15110 */ or     $a1, $zero, $zero
-/* 15114 */ lw     $t9, GOT_func_80024DD0($gp)
+/* 15114 */ lw     $t9, GOT_objSetBlendWeight($gp)
 /* 15118 */ or     $a2, $zero, $zero
 /* 1511C */ or     $a3, $zero, $zero
 /* 15120 */ jalr   $t9
@@ -24654,7 +24654,7 @@ glabel Sabre_stateCollectFirst
 /* 16240 */ sw     $s0, 0x18($sp)
 /* 16244 */ sw     $a1, 0x2C($sp)
 /* 16248 */ sw     $a2, 0x30($sp)
-/* 1624C */ lw     $t9, GOT_func_800267A4($gp)
+/* 1624C */ lw     $t9, GOT_objHitsOff($gp)
 /* 16250 */ lw     $s0, 0xB8($s1)
 /* 16254 */ or     $a0, $s1, $zero
 /* 16258 */ jalr   $t9
@@ -24713,7 +24713,7 @@ glabel Sabre_stateCollectFirst
 /* 16324 */ lh     $t4, 0x6($v0)
 /* 16328 */ ori    $t5, $t4, 0x4000
 /* 1632C */ sh     $t5, 0x6($v0)
-/* 16330 */ lw     $t9, GOT_func_800267A4($gp)
+/* 16330 */ lw     $t9, GOT_objHitsOff($gp)
 /* 16334 */ lw     $a0, 0x708($s0)
 /* 16338 */ jalr   $t9
 /* 1633C */ nop
@@ -24845,7 +24845,7 @@ glabel Sabre_stateCollect
 /* 1650C */ addiu  $t6, $t6, %lo(Sabre_endCollect)
 /* 16510 */ sw     $t6, 0x2FC($a1)
 /* 16514 */ swc1   $f4, 0x27C($a1)
-/* 16518 */ lw     $t9, GOT_func_800267A4($gp)
+/* 16518 */ lw     $t9, GOT_objHitsOff($gp)
 /* 1651C */ sw     $a1, 0x2C($sp)
 /* 16520 */ or     $a0, $s0, $zero
 /* 16524 */ jalr   $t9
@@ -24868,7 +24868,7 @@ glabel Sabre_stateCollect
 /* 16568 */ lh     $t9, 0x6($v0)
 /* 1656C */ ori    $t0, $t9, 0x4000
 /* 16570 */ sh     $t0, 0x6($v0)
-/* 16574 */ lw     $t9, GOT_func_800267A4($gp)
+/* 16574 */ lw     $t9, GOT_objHitsOff($gp)
 /* 16578 */ lw     $a0, 0x708($v1)
 /* 1657C */ sw     $v1, 0x24($sp)
 /* 16580 */ jalr   $t9
@@ -25829,7 +25829,7 @@ glabel Sabre_stateRopeMove
 /* 17388 */ b      .L173F4
 /* 1738C */ sh     $t9, 0x0($t0)
 .L17390:
-/* 17390 */ lw     $t9, GOT_func_80024E2C($gp)
+/* 17390 */ lw     $t9, GOT_objGetBlendWeight($gp)
 /* 17394 */ or     $a0, $s1, $zero
 /* 17398 */ jalr   $t9
 /* 1739C */ nop
@@ -28529,7 +28529,7 @@ glabel Sabre_stateAimSpell
 /* 19AD0 */ sub.s  $f8, $f12, $f2
 /* 19AD4 */ lui    $at, 0x42FE
 /* 19AD8 */ mtc1   $at, $f10
-/* 19ADC */ lw     $t9, GOT_func_80060B20($gp)
+/* 19ADC */ lw     $t9, GOT_diPrintf($gp)
 /* 19AE0 */ lw     $a0, GOT_ro($gp)
 /* 19AE4 */ mul.s  $f4, $f8, $f10
 /* 19AE8 */ swc1   $f12, 0x80($sp)

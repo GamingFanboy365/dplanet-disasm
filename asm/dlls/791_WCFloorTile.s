@@ -19,10 +19,10 @@ got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import mathRnd, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import objHitsOn, 0x24
 got_import objDrawModel, 0x28
-got_import func_80058F50, 0x2C
+got_import hitLinesArePending, 0x2C
 got_import hitLinesEnable, 0x30
 dll_gp_relocs
     .word WCFloorTile_control
@@ -276,7 +276,7 @@ glabel WCFloorTile_control
 /* 0368 */ sb     $t8, 0x6($s1)
 .L36C:
 /* 036C */ sb     $zero, 0x36($s0)
-/* 0370 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0370 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0374 */ or     $a0, $s0, $zero
 /* 0378 */ jalr   $t9
 /* 037C */ nop
@@ -429,7 +429,7 @@ glabel WCFloorTile_updateHitLine
 /* 0560 */ sw     $gp, 0x18($sp)
 /* 0564 */ sw     $a0, 0x28($sp)
 /* 0568 */ lw     $t6, 0x28($sp)
-/* 056C */ lw     $t9, GOT_func_80058F50($gp)
+/* 056C */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 0570 */ lw     $t7, 0x4C($t6)
 /* 0574 */ jalr   $t9
 /* 0578 */ sw     $t7, 0x24($sp)
@@ -443,7 +443,7 @@ glabel WCFloorTile_updateHitLine
 /* 0594 */ andi   $t1, $t0, 0x2
 /* 0598 */ beql   $t1, $zero, .L5EC
 /* 059C */ lw     $ra, 0x1C($sp)
-/* 05A0 */ lw     $t9, GOT_func_80058F50($gp)
+/* 05A0 */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
 /* 05AC */ bnez   $v0, .L5E8

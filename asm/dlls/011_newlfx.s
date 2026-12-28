@@ -32,7 +32,7 @@ got_import coss, 0x44
 got_import vec3fRotate, 0x48
 got_import D_80092A70, 0x4C
 got_import D_80092A74, 0x50
-got_import func_80060B20, 0x54
+got_import diPrintf, 0x54
 got_import mmAlloc, 0x58
 got_import lightMakeRamp2, 0x5C
 got_import D_80090CA8, 0x60
@@ -1751,7 +1751,7 @@ glabel newlfxUpdateLights
 .L1824:
 /* 1824 */ beqz   $v0, .L1840
 /* 1828 */ nop
-/* 182C */ lw     $t9, GOT_func_80060B20($gp)
+/* 182C */ lw     $t9, GOT_diPrintf($gp)
 /* 1830 */ lw     $a0, GOT_ro($gp)
 /* 1834 */ jalr   $t9
 /* 1838 */ addiu  $a0, $a0, %lo(ro_0)

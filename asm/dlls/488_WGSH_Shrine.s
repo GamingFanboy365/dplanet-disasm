@@ -28,7 +28,7 @@ got_import gDLL_animseq, 0x34
 got_import gDLL_modgfx, 0x38
 got_import bitTableGet, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80060B20, 0x44
+got_import diPrintf, 0x44
 got_import objDrawModel, 0x48
 got_import envFxActionStart, 0x4C
 got_import D_80092A7C, 0x50
@@ -40,7 +40,7 @@ dll_gp_relocs
     .word WGSH_Shrine_print
     .word WGSH_Shrine_free
     .word WGSH_Shrine_seqCallback
-    .word WGSH_Shrine_func_FEC
+    .word WGSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -219,7 +219,7 @@ glabel WGSH_Shrine_control
 /* 0280 */ lw     $t9, GOT_text($gp)
 /* 0284 */ sw     $v0, 0x48($sp)
 /* 0288 */ lw     $a0, 0x50($sp)
-/* 028C */ addiu  $t9, $t9, %lo(WGSH_Shrine_func_FEC)
+/* 028C */ addiu  $t9, $t9, %lo(WGSH_Shrine_handleMessages)
 /* 0290 */ jalr   $t9
 /* 0294 */ swc1   $f4, 0x3C($sp)
 /* 0298 */ lw     $gp, 0x20($sp)
@@ -586,7 +586,7 @@ glabel WGSH_Shrine_control
 /* 07F0 */ nop
 /* 07F4 */ subu   $t4, $t0, $t3
 /* 07F8 */ sh     $t4, 0xE($s0)
-/* 07FC */ lw     $t9, GOT_func_80060B20($gp)
+/* 07FC */ lw     $t9, GOT_diPrintf($gp)
 /* 0800 */ lh     $a1, 0xE($s0)
 /* 0804 */ jalr   $t9
 /* 0808 */ nop
@@ -1141,7 +1141,8 @@ glabel WGSH_Shrine_seqCallback
 /* 0FE4 */ jr     $ra
 /* 0FE8 */ addiu  $sp, $sp, 0x40
 
-glabel WGSH_Shrine_func_FEC
+# same code as DFSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel WGSH_Shrine_handleMessages
 /* 0FEC */ lui    $gp, 0x0
 /* 0FF0 */ ori    $gp, $gp, 0x0
 /* 0FF4 */ nop

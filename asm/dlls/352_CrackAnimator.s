@@ -31,7 +31,7 @@ got_import gDLL_partfx, 0x40
 got_import gDLL_newlfx, 0x44
 got_import mmFree, 0x48
 got_import D_80092A74, 0x4C
-got_import func_8001647C, 0x50
+got_import mathFloor, 0x50
 got_import sinCosF_B, 0x54
 got_import sinCosF_A, 0x58
 got_import objGetPlayer, 0x5C
@@ -1189,7 +1189,7 @@ glabel CrackAnimator_measure
 /* 106C */ lw     $ra, 0x24($sp)
 /* 1070 */ lw     $at, GOT_D_80092A74($gp)
 /* 1074 */ lwc1   $f4, 0x14($s1)
-/* 1078 */ lw     $t9, GOT_func_8001647C($gp)
+/* 1078 */ lw     $t9, GOT_mathFloor($gp)
 /* 107C */ lwc1   $f6, 0x0($at)
 /* 1080 */ lui    $at, 0x4420
 /* 1084 */ mtc1   $at, $f10

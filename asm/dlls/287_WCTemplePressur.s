@@ -21,7 +21,7 @@ got_import D_8008C958, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import objGetPlayer, 0x24
-got_import func_8002394C, 0x28
+got_import objGetSidekick, 0x28
 got_import vec3fDistanceSquared, 0x2C
 got_import objDrawModel, 0x30
 got_import objRemoveFromGroup, 0x34
@@ -357,7 +357,7 @@ glabel WCTemplePressur_control
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x30($sp)
 /* 0490 */ sw     $v0, 0x5C($sp)
-/* 0494 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0494 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ beqz   $v0, .L510

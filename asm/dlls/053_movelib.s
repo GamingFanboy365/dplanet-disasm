@@ -21,7 +21,7 @@ dll_export movelibGetVertex  # 12
 dll_header_end
 
 dll_got
-got_import func_800349B0, 0x10
+got_import objGetSpineJoints, 0x10
 got_import objGetAngleTo, 0x14
 got_import objAimJoints, 0x18
 got_import objEaseJoints, 0x1C
@@ -29,13 +29,13 @@ got_import objSetAnim, 0x20
 got_import objSetBlendTime, 0x24
 got_import jointChangesLoad, 0x28
 got_import objGetPlayer, 0x2C
-got_import func_80033350, 0x30
+got_import objFillJointTurns, 0x30
 got_import objRelaxJoints, 0x34
 got_import objFindNearestInGroup, 0x38
 got_import sqrtf, 0x3C
 got_import D_8008C950, 0x40
 got_import mathRnd, 0x44
-got_import func_80034D94, 0x48
+got_import objAimJointsBackwards, 0x48
 got_func   movelibSetJointLimits, 0x4C
 got_import objGetAttachPoint, 0x50
 got_import vec3fRotate, 0x54
@@ -106,7 +106,7 @@ glabel movelibTurnToTalk
 /* 0038 */ sw     $a0, 0x40($sp)
 /* 003C */ sw     $a1, 0x44($sp)
 /* 0040 */ sw     $a2, 0x48($sp)
-/* 0044 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0044 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $a1, 0x44($sp)
@@ -362,7 +362,7 @@ glabel movelibTurnToTalkStep
 /* 03D4 */ sw     $a0, 0x30($sp)
 /* 03D8 */ sw     $a1, 0x34($sp)
 /* 03DC */ sw     $a3, 0x3C($sp)
-/* 03E0 */ lw     $t9, GOT_func_800349B0($gp)
+/* 03E0 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
 /* 03EC */ lbu    $v1, 0x498($s0)
@@ -437,7 +437,7 @@ glabel movelibLookAround
 /* 04D8 */ sw     $a0, 0x68($sp)
 /* 04DC */ lui    $at, 0x447A
 /* 04E0 */ mtc1   $at, $f4
-/* 04E4 */ lw     $t9, GOT_func_800349B0($gp)
+/* 04E4 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 04E8 */ lui    $at, 0x41F0
 /* 04EC */ mtc1   $at, $f6
 /* 04F0 */ sh     $zero, 0x5A($sp)
@@ -474,7 +474,7 @@ glabel movelibLookAround
 /* 056C */ lw     $gp, 0x28($sp)
 /* 0570 */ addiu  $t0, $zero, 0x50
 /* 0574 */ sw     $t0, 0x490($s0)
-/* 0578 */ lw     $t9, GOT_func_80033350($gp)
+/* 0578 */ lw     $t9, GOT_objFillJointTurns($gp)
 /* 057C */ lw     $a0, 0x38($sp)
 /* 0580 */ lbu    $a1, 0x4A8($s0)
 /* 0584 */ or     $a2, $zero, $zero
@@ -483,7 +483,7 @@ glabel movelibLookAround
 /* 0590 */ b      .L610
 /* 0594 */ lw     $gp, 0x28($sp)
 .L598:
-/* 0598 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0598 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
 /* 05A4 */ lw     $gp, 0x28($sp)
@@ -538,7 +538,7 @@ glabel movelibLookAround
 /* 065C */ b      .LB70
 /* 0660 */ sw     $t8, 0x490($s0)
 .L664:
-/* 0664 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0664 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0668 */ jalr   $t9
 /* 066C */ nop
 /* 0670 */ lw     $gp, 0x28($sp)
@@ -676,7 +676,7 @@ glabel movelibLookAround
 /* 0868 */ lw     $gp, 0x28($sp)
 /* 086C */ addiu  $t2, $zero, 0x50
 /* 0870 */ sw     $t2, 0x490($s0)
-/* 0874 */ lw     $t9, GOT_func_80033350($gp)
+/* 0874 */ lw     $t9, GOT_objFillJointTurns($gp)
 /* 0878 */ lw     $a0, 0x38($sp)
 /* 087C */ lbu    $a1, 0x4A8($s0)
 /* 0880 */ or     $a2, $zero, $zero
@@ -768,7 +768,7 @@ glabel movelibLookAround
 /* 09B0 */ andi   $t4, $t3, 0x10
 /* 09B4 */ beql   $t4, $zero, .L9E8
 /* 09B8 */ lh     $t6, 0x5A($sp)
-/* 09BC */ lw     $t9, GOT_func_80034D94($gp)
+/* 09BC */ lw     $t9, GOT_objAimJointsBackwards($gp)
 /* 09C0 */ or     $a0, $zero, $zero
 /* 09C4 */ addiu  $a1, $zero, 0x1
 /* 09C8 */ jalr   $t9
@@ -812,7 +812,7 @@ glabel movelibLookAround
 /* 0A50 */ lw     $gp, 0x28($sp)
 /* 0A54 */ addiu  $t2, $zero, 0xA
 /* 0A58 */ sw     $t2, 0x490($s0)
-/* 0A5C */ lw     $t9, GOT_func_80033350($gp)
+/* 0A5C */ lw     $t9, GOT_objFillJointTurns($gp)
 /* 0A60 */ lw     $a0, 0x38($sp)
 /* 0A64 */ lbu    $a1, 0x4A8($s0)
 /* 0A68 */ or     $a2, $zero, $zero
@@ -949,7 +949,7 @@ glabel movelibLookInit
 /* 0C20 */ sw     $t2, 0x4AC($s0)
 /* 0C24 */ sb     $t0, 0x4A8($s0)
 /* 0C28 */ swc1   $f4, 0x0($s0)
-/* 0C2C */ lw     $t9, GOT_func_800349B0($gp)
+/* 0C2C */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop
 /* 0C38 */ lw     $gp, 0x18($sp)
@@ -960,7 +960,7 @@ glabel movelibLookInit
 /* 0C4C */ jalr   $t9
 /* 0C50 */ nop
 /* 0C54 */ lw     $gp, 0x18($sp)
-/* 0C58 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0C58 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ lw     $gp, 0x18($sp)
@@ -974,7 +974,7 @@ glabel movelibLookInit
 /* 0C84 */ lw     $gp, 0x18($sp)
 /* 0C88 */ lw     $a0, 0x20($sp)
 /* 0C8C */ lbu    $a1, 0x4A8($s0)
-/* 0C90 */ lw     $t9, GOT_func_80033350($gp)
+/* 0C90 */ lw     $t9, GOT_objFillJointTurns($gp)
 /* 0C94 */ or     $a2, $zero, $zero
 /* 0C98 */ or     $a3, $zero, $zero
 /* 0C9C */ jalr   $t9
@@ -1011,7 +1011,7 @@ glabel movelibLookUpdatePlace
 /* 0D08 */ lbu    $t6, 0x499($s0)
 /* 0D0C */ beqz   $t6, .LE48
 /* 0D10 */ nop
-/* 0D14 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0D14 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
 /* 0D20 */ lw     $gp, 0x28($sp)
@@ -1247,7 +1247,7 @@ glabel movelibSequenceEnd
 /* 1084 */ sw     $a0, 0x30($sp)
 /* 1088 */ sw     $a1, 0x34($sp)
 /* 108C */ sw     $a2, 0x38($sp)
-/* 1090 */ lw     $t9, GOT_func_800349B0($gp)
+/* 1090 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 1094 */ jalr   $t9
 /* 1098 */ nop
 /* 109C */ lw     $gp, 0x18($sp)
@@ -1276,7 +1276,7 @@ glabel movelibSequenceEnd
 /* 10F8 */ lw     $gp, 0x18($sp)
 /* 10FC */ addiu  $t0, $zero, 0x50
 /* 1100 */ sw     $t0, 0x490($v1)
-/* 1104 */ lw     $t9, GOT_func_80033350($gp)
+/* 1104 */ lw     $t9, GOT_objFillJointTurns($gp)
 /* 1108 */ lw     $a0, 0x24($sp)
 /* 110C */ or     $a2, $zero, $zero
 /* 1110 */ or     $a3, $zero, $zero

@@ -21,7 +21,7 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import gDLL_hud, 0x24
@@ -149,7 +149,7 @@ glabel kyteFireFlys_control
 .L174:
 /* 0174 */ beql   $t4, $zero, .L260
 /* 0178 */ lw     $ra, 0x1C($sp)
-/* 017C */ lw     $t9, GOT_func_8002394C($gp)
+/* 017C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0180 */ sw     $v0, 0x28($sp)
 /* 0184 */ sw     $v1, 0x2C($sp)
 /* 0188 */ jalr   $t9

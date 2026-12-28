@@ -20,7 +20,7 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_80023A00, 0x14
+got_import objSetOrder, 0x14
 got_import objSetAnim, 0x18
 got_import objAllocMessages, 0x1C
 got_import mtxfTransformPoint, 0x20
@@ -117,7 +117,7 @@ glabel DIMPushBlock_setup
 /* 0078 */ lw     $gp, 0x40($sp)
 /* 007C */ or     $a0, $s5, $zero
 /* 0080 */ addiu  $a1, $zero, 0x5A
-/* 0084 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0084 */ lw     $t9, GOT_objSetOrder($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x40($sp)

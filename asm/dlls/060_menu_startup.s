@@ -13,7 +13,7 @@ dll_header_end
 dll_got
 got_import fontLoad, 0x10
 got_import osMemSize, 0x14
-got_import func_8003CD7C, 0x18
+got_import texLoad, 0x18
 got_import gDLL_gametext, 0x1C
 got_import loadMenuDlls, 0x20
 got_import mainStartMap, 0x24
@@ -31,12 +31,12 @@ got_import fontSetWindowCoords, 0x50
 got_import fontClearWindow, 0x54
 got_import fontSetWindowFont, 0x58
 got_import rcpClearBuffers, 0x5C
-got_import func_8000E9D8, 0x60
+got_import fontGetLineHeight, 0x60
 got_import fontSetWindowTextColour, 0x64
 got_import fontAddText, 0x68
-got_import func_8003825C, 0x6C
+got_import texDrawRectWhole, 0x6C
 got_import gDLL_wavepic, 0x70
-got_import func_8000EA04, 0x74
+got_import fontSetWindowWrap, 0x74
 got_import fontDrawWindow, 0x78
 dll_gp_relocs
     .word menu_startup_ctor
@@ -66,7 +66,7 @@ glabel menu_startup_ctor
 /* 0038 */ lw     $t6, 0x0($t6)
 /* 003C */ beq    $t6, $at, .L94
 /* 0040 */ nop
-/* 0044 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0044 */ lw     $t9, GOT_texLoad($gp)
 /* 0048 */ lw     $at, GOT_data($gp)
 /* 004C */ addiu  $t7, $zero, 0x1
 /* 0050 */ addiu  $a0, $zero, 0x2DA
@@ -142,24 +142,24 @@ glabel menu_startup_ctor
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x20($sp)
 /* 016C */ addiu  $a0, $zero, 0x2D2
-/* 0170 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0170 */ lw     $t9, GOT_texLoad($gp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x20($sp)
 /* 0180 */ addiu  $a0, $zero, 0x2D3
-/* 0184 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0184 */ lw     $t9, GOT_texLoad($gp)
 /* 0188 */ lw     $at, GOT_data($gp)
 /* 018C */ jalr   $t9
 /* 0190 */ sw     $v0, %lo(data_8)($at)
 /* 0194 */ lw     $gp, 0x20($sp)
 /* 0198 */ addiu  $a0, $zero, 0x2DB
-/* 019C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 019C */ lw     $t9, GOT_texLoad($gp)
 /* 01A0 */ lw     $at, GOT_data($gp)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ sw     $v0, %lo(data_C)($at)
 /* 01AC */ lw     $gp, 0x20($sp)
 /* 01B0 */ addiu  $a0, $zero, 0x2DC
-/* 01B4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 01B4 */ lw     $t9, GOT_texLoad($gp)
 /* 01B8 */ lw     $at, GOT_bss($gp)
 /* 01BC */ jalr   $t9
 /* 01C0 */ sw     $v0, %lo(bss_18)($at)
@@ -450,7 +450,7 @@ glabel menuStartupDraw
 /* 05D0 */ lbu    $t9, %lo(data_4)($t9)
 /* 05D4 */ bne    $t9, $at, .L780
 /* 05D8 */ nop
-/* 05DC */ lw     $t9, GOT_func_8000E9D8($gp)
+/* 05DC */ lw     $t9, GOT_fontGetLineHeight($gp)
 /* 05E0 */ or     $a0, $zero, $zero
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
@@ -543,7 +543,7 @@ glabel menuStartupDraw
 /* 0744 */ lw     $gp, 0x38($sp)
 /* 0748 */ addiu  $t2, $zero, 0xFF
 /* 074C */ sw     $t2, 0x18($sp)
-/* 0750 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0750 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0754 */ lw     $a1, GOT_data($gp)
 /* 0758 */ lw     $a0, 0x60($sp)
 /* 075C */ addiu  $a2, $zero, 0xFD
@@ -574,7 +574,7 @@ glabel menuStartupDraw
 /* 07BC */ nop
 /* 07C0 */ bc1fl  .L984
 /* 07C4 */ lui    $at, 0x4370
-/* 07C8 */ lw     $t9, GOT_func_8000EA04($gp)
+/* 07C8 */ lw     $t9, GOT_fontSetWindowWrap($gp)
 /* 07CC */ addiu  $a0, $zero, 0x2
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
@@ -658,7 +658,7 @@ glabel menuStartupDraw
 /* 090C */ lw     $gp, 0x38($sp)
 /* 0910 */ addiu  $t3, $zero, 0xFF
 /* 0914 */ sw     $t3, 0x18($sp)
-/* 0918 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0918 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 091C */ lw     $a1, GOT_bss($gp)
 /* 0920 */ lw     $a0, 0x60($sp)
 /* 0924 */ addiu  $a2, $zero, 0x3A
@@ -671,7 +671,7 @@ glabel menuStartupDraw
 /* 0940 */ lw     $gp, 0x38($sp)
 /* 0944 */ addiu  $t4, $zero, 0xFF
 /* 0948 */ sw     $t4, 0x18($sp)
-/* 094C */ lw     $t9, GOT_func_8003825C($gp)
+/* 094C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0950 */ lw     $a1, GOT_bss($gp)
 /* 0954 */ lw     $a0, 0x60($sp)
 /* 0958 */ addiu  $a2, $zero, 0x16D
@@ -802,7 +802,7 @@ glabel menuStartupDraw
 /* 0B28 */ mov.s  $f0, $f14
 .LB2C:
 /* 0B2C */ mul.s  $f6, $f4, $f0
-/* 0B30 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0B30 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0B34 */ lw     $a1, GOT_data($gp)
 /* 0B38 */ lw     $a0, 0x60($sp)
 /* 0B3C */ addiu  $a2, $zero, 0x5D
@@ -902,7 +902,7 @@ glabel menuStartupDraw
 /* 0C98 */ bltz   $t2, .LC88
 /* 0C9C */ nop
 .LCA0:
-/* 0CA0 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0CA0 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0CA4 */ ctc1   $t1, $31
 /* 0CA8 */ andi   $t3, $t2, 0xFF
 /* 0CAC */ sw     $t3, 0x18($sp)

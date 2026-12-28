@@ -27,7 +27,7 @@ got_import objGetPlayer, 0x30
 got_import objGetGroup, 0x34
 got_import vec3fDistance, 0x38
 got_import D_8008C958, 0x3C
-got_import func_80060B20, 0x40
+got_import diPrintf, 0x40
 got_import curveMoveAdvance, 0x44
 got_import bitTableSet, 0x48
 got_import arctan2f, 0x4C
@@ -387,7 +387,7 @@ glabel DR_cradle_control
 .L500:
 /* 0500 */ cvt.d.s $f4, $f2
 .L504:
-/* 0504 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0504 */ lw     $t9, GOT_diPrintf($gp)
 /* 0508 */ lw     $a0, GOT_ro($gp)
 /* 050C */ mfc1   $a3, $f4
 /* 0510 */ mfc1   $a2, $f5
@@ -569,13 +569,13 @@ glabel DR_cradle_control
 /* 0798 */ beq    $s3, $t3, .L7B8
 /* 079C */ nop
 /* 07A0 */ sb     $zero, 0xB4($s2)
-/* 07A4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 07A4 */ lw     $t9, GOT_diPrintf($gp)
 /* 07A8 */ lw     $a0, GOT_ro($gp)
 /* 07AC */ jalr   $t9
 /* 07B0 */ addiu  $a0, $a0, %lo(ro_1C)
 /* 07B4 */ lw     $gp, 0x38($sp)
 .L7B8:
-/* 07B8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 07B8 */ lw     $t9, GOT_diPrintf($gp)
 /* 07BC */ lw     $a0, GOT_ro($gp)
 /* 07C0 */ jalr   $t9
 /* 07C4 */ addiu  $a0, $a0, %lo(ro_24)

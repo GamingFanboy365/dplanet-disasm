@@ -15,7 +15,7 @@ dll_export CFBlastedRoof_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A00, 0x10
+got_import objSetOrder, 0x10
 got_import bitTableGet, 0x14
 got_import objSetModelNo, 0x18
 got_import bitTableSet, 0x1C
@@ -60,7 +60,7 @@ glabel CFBlastedRoof_setup
 /* 004C */ or     $a0, $s1, $zero
 /* 0050 */ addiu  $a1, $zero, 0x51
 /* 0054 */ sw     $zero, 0x0($s0)
-/* 0058 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0058 */ lw     $t9, GOT_objSetOrder($gp)
 /* 005C */ jalr   $t9
 /* 0060 */ nop
 /* 0064 */ lw     $v0, 0x54($s1)

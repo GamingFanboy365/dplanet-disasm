@@ -25,7 +25,7 @@ got_import mmFree, 0x18
 got_import texFree, 0x1C
 got_import osGetCount, 0x20
 got_import objGetPlayer, 0x24
-got_import func_80000824, 0x28
+got_import envFxOffFlag, 0x28
 got_import D_8008C504, 0x2C
 got_import gDLL_partfx, 0x30
 got_func   expgfxFreeObject, 0x34
@@ -47,10 +47,10 @@ got_import dlSetCombine, 0x70
 got_import dlSetOtherMode, 0x74
 got_import dlTriangles, 0x78
 got_import lightSetPrimColour, 0x7C
-got_import func_8002394C, 0x80
+got_import objGetSidekick, 0x80
 got_import sqrtf, 0x84
 got_import D_8008C950, 0x88
-got_import func_8003CD7C, 0x8C
+got_import texLoad, 0x8C
 dll_gp_relocs
     .word expgfx_ctor
     .word expgfx_dtor
@@ -917,7 +917,7 @@ glabel expgfxUpdateAll
 /* 0C34 */ sw     $a1, 0x24($sp)
 /* 0C38 */ sw     $a2, 0x28($sp)
 /* 0C3C */ sw     $a3, 0x2C($sp)
-/* 0C40 */ lw     $t9, GOT_func_80000824($gp)
+/* 0C40 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 0C44 */ addiu  $a0, $zero, -0x1
 /* 0C48 */ jalr   $t9
 /* 0C4C */ nop
@@ -1291,7 +1291,7 @@ glabel expgfxDraw
 .L1188:
 /* 1188 */ mflo   $t9
 /* 118C */ addu   $t0, $t9, $a1
-/* 1190 */ lw     $t9, GOT_func_80000824($gp)
+/* 1190 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 1194 */ sll    $t3, $t2, 16
 /* 1198 */ sra    $t4, $t3, 16
 /* 119C */ addu   $t5, $t4, $v1
@@ -2541,7 +2541,7 @@ glabel expgfxUpdate
 /* 2324 */ swc1   $f6, 0x11C($sp)
 /* 2328 */ lw     $gp, 0x6C($sp)
 /* 232C */ sw     $v0, 0xAC($sp)
-/* 2330 */ lw     $t9, GOT_func_8002394C($gp)
+/* 2330 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 2334 */ jalr   $t9
 /* 2338 */ nop
 /* 233C */ lw     $gp, 0x6C($sp)
@@ -5660,7 +5660,7 @@ glabel expgfxFindTexture
 /* 5100 */ lw     $t0, 0x0($a1)
 /* 5104 */ bnel   $t0, $zero, .L51C0
 /* 5108 */ addiu  $v1, $v1, 0x1
-/* 510C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 510C */ lw     $t9, GOT_texLoad($gp)
 /* 5110 */ or     $a0, $s0, $zero
 /* 5114 */ sw     $v1, 0x2C($sp)
 /* 5118 */ jalr   $t9
@@ -5745,7 +5745,7 @@ glabel expgfxFindTexture
 /* 5238 */ lw     $a3, 0x28($sp)
 /* 523C */ sw     $zero, 0x0($v1)
 .L5240:
-/* 5240 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 5240 */ lw     $t9, GOT_texLoad($gp)
 /* 5244 */ or     $a0, $s0, $zero
 /* 5248 */ sw     $v1, 0x20($sp)
 /* 524C */ jalr   $t9

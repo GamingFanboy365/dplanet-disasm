@@ -18,9 +18,9 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import menuSet, 0x20
-got_import func_8002394C, 0x24
+got_import objGetSidekick, 0x24
 got_import objGetPlayer, 0x28
 got_import vec3fDistanceSquared, 0x2C
 got_import D_8008C950, 0x30
@@ -31,7 +31,7 @@ got_import D_8008CA24, 0x40
 got_import gDLL_partfx, 0x44
 got_import mathRnd, 0x48
 got_import objRemoveFromGroup, 0x4C
-got_import func_80014A80, 0x50
+got_import menuUnset, 0x50
 dll_gp_relocs
     .word SHvines_setup
     .word SHvines_control
@@ -88,7 +88,7 @@ glabel SHvines_setup
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
 /* 0098 */ or     $a0, $s0, $zero
-/* 009C */ lw     $t9, GOT_func_800267A4($gp)
+/* 009C */ lw     $t9, GOT_objHitsOff($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x18($sp)
@@ -126,7 +126,7 @@ glabel SHvines_control
 /* 0118 */ or     $s0, $a0, $zero
 /* 011C */ sw     $ra, 0x1C($sp)
 /* 0120 */ sw     $gp, 0x18($sp)
-/* 0124 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0124 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0128 */ lw     $t6, 0x4C($s0)
 /* 012C */ jalr   $t9
 /* 0130 */ sw     $t6, 0x24($sp)
@@ -183,7 +183,7 @@ glabel SHvines_control
 /* 01F4 */ or     $a0, $s0, $zero
 /* 01F8 */ ori    $t2, $t1, 0x4000
 /* 01FC */ sh     $t2, 0x6($s0)
-/* 0200 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0200 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ b      .L218
@@ -368,7 +368,7 @@ glabel SHvines_free
 /* 0498 */ nop
 /* 049C */ lw     $gp, 0x18($sp)
 /* 04A0 */ addiu  $a0, $zero, 0x35
-/* 04A4 */ lw     $t9, GOT_func_80014A80($gp)
+/* 04A4 */ lw     $t9, GOT_menuUnset($gp)
 /* 04A8 */ jalr   $t9
 /* 04AC */ nop
 /* 04B0 */ lw     $gp, 0x18($sp)

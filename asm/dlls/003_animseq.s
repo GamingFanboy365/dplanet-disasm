@@ -73,10 +73,10 @@ got_import gDLL_hud, 0x80
 got_import envFxActionStart, 0x84
 got_import gDLL_amseq2, 0x88
 got_import gDLL_partfx, 0x8C
-got_import func_800007EC, 0x90
+got_import envFxReturnMinusOne, 0x90
 got_import dllLoad, 0x94
 got_import dllFree, 0x98
-got_import func_8003F4A8, 0x9C
+got_import pictureSetEffect, 0x9C
 got_import bitTableSet, 0xA0
 got_func   animseqTurnToPlayer, 0xA4
 got_import hitTrackGetHeights, 0xA8
@@ -92,7 +92,7 @@ got_import objSendMessage, 0xCC
 got_import bzero, 0xD0
 got_func   animseqSetCamera, 0xD4
 got_import objSetModelNo, 0xD8
-got_import func_80048498, 0xDC
+got_import trackGetLayer, 0xDC
 got_import gDLL_gameplay, 0xE0
 got_import camEnableShakeOffset, 0xE4
 got_import vec3fDistanceXZ, 0xE8
@@ -106,14 +106,14 @@ got_func   animseqIndexCurves, 0x104
 got_import objGetList, 0x108
 got_func   animseqUpdateActor, 0x10C
 got_import objFindByPlacementId, 0x110
-got_import func_8002394C, 0x114
+got_import objGetSidekick, 0x114
 got_func   animseqStop, 0x118
 got_import objNewPlacement, 0x11C
 got_import objCreate, 0x120
 got_func   animseqQueueStart, 0x124
 got_import objDelete, 0x128
 got_import objGetAngleTo, 0x12C
-got_import func_800349B0, 0x130
+got_import objGetSpineJoints, 0x130
 dll_gp_relocs
     .word animseq_ctor
     .word animseq_dtor
@@ -4853,7 +4853,7 @@ glabel animseqRunQueued
 .L4360:
 /* 4360 */ bnez   $s4, .L4668
 /* 4364 */ or     $a1, $zero, $zero
-/* 4368 */ lw     $t9, GOT_func_800007EC($gp)
+/* 4368 */ lw     $t9, GOT_envFxReturnMinusOne($gp)
 /* 436C */ addiu  $t8, $zero, -0x1
 /* 4370 */ sw     $t8, 0x10($sp)
 /* 4374 */ or     $a0, $s2, $zero
@@ -4990,7 +4990,7 @@ glabel animseqRunQueued
 /* 4558 */ b      .L4578
 /* 455C */ lw     $gp, 0x40($sp)
 .L4560:
-/* 4560 */ lw     $t9, GOT_func_8003F4A8($gp)
+/* 4560 */ lw     $t9, GOT_pictureSetEffect($gp)
 /* 4564 */ andi   $a1, $s0, 0xFC0
 /* 4568 */ sra    $t4, $a1, 4
 /* 456C */ jalr   $t9
@@ -7610,7 +7610,7 @@ glabel animseqDoAction
 /* 6A88 */ b      .L6B80
 /* 6A8C */ sb     $t5, 0x142($t1)
 .L6A90:
-/* 6A90 */ lw     $t9, GOT_func_80048498($gp)
+/* 6A90 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 6A94 */ jalr   $t9
 /* 6A98 */ nop
 /* 6A9C */ lw     $gp, 0x20($sp)
@@ -7630,7 +7630,7 @@ glabel animseqDoAction
 /* 6AD4 */ b      .L6B80
 /* 6AD8 */ addiu  $a0, $a0, %lo(bss_3A8)
 .L6ADC:
-/* 6ADC */ lw     $t9, GOT_func_80048498($gp)
+/* 6ADC */ lw     $t9, GOT_trackGetLayer($gp)
 /* 6AE0 */ jalr   $t9
 /* 6AE4 */ nop
 /* 6AE8 */ lw     $gp, 0x20($sp)
@@ -9305,7 +9305,7 @@ glabel animseqFindObject
 /* 8294 */ bne    $t0, $at, .L82B0
 /* 8298 */ or     $t1, $zero, $zero
 .L829C:
-/* 829C */ lw     $t9, GOT_func_8002394C($gp)
+/* 829C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 82A0 */ jalr   $t9
 /* 82A4 */ nop
 /* 82A8 */ b      .L8588
@@ -9569,7 +9569,7 @@ glabel animseqAttachObject
 /* 8648 */ b      .L8810
 /* 864C */ sw     $v0, 0x0($s3)
 .L8650:
-/* 8650 */ lw     $t9, GOT_func_8002394C($gp)
+/* 8650 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 8654 */ jalr   $t9
 /* 8658 */ nop
 /* 865C */ lw     $gp, 0x28($sp)
@@ -11370,7 +11370,7 @@ glabel animseqTurnSpine
 /* 9EF4 */ sw     $gp, 0x28($sp)
 /* 9EF8 */ sw     $s1, 0x18($sp)
 /* 9EFC */ sw     $s0, 0x14($sp)
-/* 9F00 */ lw     $t9, GOT_func_800349B0($gp)
+/* 9F00 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 9F04 */ jalr   $t9
 /* 9F08 */ nop
 /* 9F0C */ lw     $gp, 0x28($sp)

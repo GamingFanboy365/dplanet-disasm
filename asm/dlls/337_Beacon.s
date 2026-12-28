@@ -19,7 +19,7 @@ got_import vec3fRotate, 0x10
 got_import camGetView, 0x14
 got_import sqrtf, 0x18
 got_import sinCosF_A, 0x1C
-got_import func_8001EAA4, 0x20
+got_import lightDarkenSky, 0x20
 got_import gDLL_partfx, 0x24
 got_import objDrawModel, 0x28
 got_import gDLL_modgfx, 0x2C
@@ -419,7 +419,7 @@ glabel Beacon_control
 /* 0594 */ bc1f   .L5D0
 /* 0598 */ sh     $t8, 0x34($sp)
 /* 059C */ mtc1   $at, $f10
-/* 05A0 */ lw     $t9, GOT_func_8001EAA4($gp)
+/* 05A0 */ lw     $t9, GOT_lightDarkenSky($gp)
 /* 05A4 */ addiu  $a0, $zero, 0xFF
 /* 05A8 */ mul.s  $f4, $f14, $f10
 /* 05AC */ addiu  $a1, $zero, 0xFF

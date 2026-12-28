@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import objSetAnim, 0x14
 got_import bzero, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objPopMessage, 0x20
 got_import gDLL_partfx, 0x24
 got_import objFindNearestById, 0x28
@@ -28,7 +28,7 @@ got_import D_8008C958, 0x34
 got_import objAdvanceAnim, 0x38
 got_import gDLL_objfsa, 0x3C
 got_import dlTriangles, 0x40
-got_import func_800164A0, 0x44
+got_import curveCardinal, 0x44
 got_import sqrtf, 0x48
 got_import camGetActive, 0x4C
 got_import camPushTransform, 0x50
@@ -44,7 +44,7 @@ got_import curveMoveAdvance, 0x74
 got_import arctan2Table, 0x78
 got_import angleDiff, 0x7C
 got_import D_8008C950, 0x80
-got_import func_800162F4, 0x84
+got_import cosTable, 0x84
 got_import sinTable, 0x88
 got_import objSetAttack, 0x8C
 got_import hitAddExtraObject, 0x90
@@ -56,7 +56,7 @@ got_import mathRnd, 0xA4
 got_import objAddHit, 0xA8
 got_import objSendMessageToAll, 0xAC
 dll_gp_relocs
-    .word Swoop_func_0
+    .word Swoop_initStates
     .word Swoop_ctor
     .word Swoop_setup
     .word Swoop_handleMessages
@@ -84,7 +84,8 @@ dll_got_end
 
 dll_text
 
-glabel Swoop_func_0
+# same code as BigScorpionRobo_initStates: fills the tables of 7 move states and 1 logic state
+glabel Swoop_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -113,7 +114,7 @@ glabel Swoop_func_0
 /* 0064 */ sw     $t0, 0x10($v0)
 /* 0068 */ sw     $t1, 0x14($v0)
 /* 006C */ sw     $t2, 0x18($v0)
-/* 0070 */ addiu  $t3, $t3, %lo(Swoop_func_2E64)
+/* 0070 */ addiu  $t3, $t3, %lo(Swoop_stateEmpty)
 /* 0074 */ sw     $t3, %lo(bss_1C)($at)
 /* 0078 */ jr     $ra
 /* 007C */ nop
@@ -127,7 +128,7 @@ glabel Swoop_ctor
 /* 0094 */ sw     $gp, 0x18($sp)
 /* 0098 */ sw     $a0, 0x20($sp)
 /* 009C */ lw     $t9, GOT_text($gp)
-/* 00A0 */ addiu  $t9, $t9, %lo(Swoop_func_0)
+/* 00A0 */ addiu  $t9, $t9, %lo(Swoop_initStates)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x18($sp)
@@ -224,7 +225,7 @@ glabel Swoop_setup
 /* 01FC */ sh     $zero, 0x3B6($s0)
 /* 0200 */ sb     $zero, 0x3B4($s0)
 /* 0204 */ sb     $zero, 0x25B($s0)
-/* 0208 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0208 */ lw     $t9, GOT_objHitsOff($gp)
 /* 020C */ or     $a0, $s1, $zero
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
@@ -642,7 +643,7 @@ glabel Swoop_update
 /* 0814 */ swc1   $f0, 0x28($a0)
 /* 0818 */ swc1   $f0, 0x2C($a0)
 /* 081C */ swc1   $f8, 0x14($a0)
-/* 0820 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0820 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
 /* 082C */ lw     $gp, 0x18($sp)
@@ -772,7 +773,7 @@ glabel Swoop_curveLength
 /* 09FC */ sdc1   $f24, 0x28($sp)
 /* 0A00 */ sdc1   $f22, 0x20($sp)
 /* 0A04 */ swc1   $f20, 0x88($sp)
-/* 0A08 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0A08 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0A0C */ lw     $a3, 0x0($s4)
 /* 0A10 */ lw     $a2, 0x0($s3)
 /* 0A14 */ lwc1   $f14, 0x0($s2)
@@ -783,7 +784,7 @@ glabel Swoop_curveLength
 /* 0A28 */ lw     $gp, 0x60($sp)
 /* 0A2C */ lwc1   $f12, 0x4($s1)
 /* 0A30 */ lwc1   $f14, 0x4($s2)
-/* 0A34 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0A34 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0A38 */ lw     $a2, 0x4($s3)
 /* 0A3C */ lw     $a3, 0x4($s4)
 /* 0A40 */ mov.s  $f28, $f0
@@ -792,7 +793,7 @@ glabel Swoop_curveLength
 /* 0A4C */ lw     $gp, 0x60($sp)
 /* 0A50 */ swc1   $f0, 0x80($sp)
 /* 0A54 */ lw     $a3, 0x8($s4)
-/* 0A58 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0A58 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0A5C */ lw     $a2, 0x8($s3)
 /* 0A60 */ lwc1   $f14, 0x8($s2)
 /* 0A64 */ lwc1   $f12, 0x8($s1)
@@ -811,7 +812,7 @@ glabel Swoop_curveLength
 /* 0A98 */ swc1   $f0, 0x6C($sp)
 .LA9C:
 /* 0A9C */ lwc1   $f0, 0x6C($sp)
-/* 0AA0 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0AA0 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0AA4 */ lwc1   $f12, 0x0($s1)
 /* 0AA8 */ add.s  $f22, $f22, $f0
 /* 0AAC */ lwc1   $f14, 0x0($s2)
@@ -822,7 +823,7 @@ glabel Swoop_curveLength
 /* 0AC0 */ lw     $gp, 0x60($sp)
 /* 0AC4 */ lwc1   $f12, 0x4($s1)
 /* 0AC8 */ lwc1   $f14, 0x4($s2)
-/* 0ACC */ lw     $t9, GOT_func_800164A0($gp)
+/* 0ACC */ lw     $t9, GOT_curveCardinal($gp)
 /* 0AD0 */ lw     $a2, 0x4($s3)
 /* 0AD4 */ lw     $a3, 0x4($s4)
 /* 0AD8 */ mov.s  $f20, $f0
@@ -831,7 +832,7 @@ glabel Swoop_curveLength
 /* 0AE4 */ lw     $gp, 0x60($sp)
 /* 0AE8 */ lwc1   $f12, 0x8($s1)
 /* 0AEC */ lwc1   $f14, 0x8($s2)
-/* 0AF0 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0AF0 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0AF4 */ lw     $a2, 0x8($s3)
 /* 0AF8 */ lw     $a3, 0x8($s4)
 /* 0AFC */ mov.s  $f24, $f0
@@ -998,7 +999,7 @@ glabel Swoop_drawPath
 /* 0D6C */ mov.s  $f24, $f20
 /* 0D70 */ addiu  $s3, $zero, 0x10
 .LD74:
-/* 0D74 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0D74 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0D78 */ lwc1   $f12, 0xE4($sp)
 /* 0D7C */ lwc1   $f14, 0xF0($sp)
 /* 0D80 */ lw     $a2, 0xFC($sp)
@@ -1008,7 +1009,7 @@ glabel Swoop_drawPath
 /* 0D90 */ lw     $gp, 0x68($sp)
 /* 0D94 */ mov.s  $f28, $f0
 /* 0D98 */ lwc1   $f12, 0xE8($sp)
-/* 0D9C */ lw     $t9, GOT_func_800164A0($gp)
+/* 0D9C */ lw     $t9, GOT_curveCardinal($gp)
 /* 0DA0 */ lwc1   $f14, 0xF4($sp)
 /* 0DA4 */ lw     $a2, 0x100($sp)
 /* 0DA8 */ lw     $a3, 0x10C($sp)
@@ -1017,7 +1018,7 @@ glabel Swoop_drawPath
 /* 0DB4 */ lw     $gp, 0x68($sp)
 /* 0DB8 */ mov.s  $f30, $f0
 /* 0DBC */ lwc1   $f12, 0xEC($sp)
-/* 0DC0 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0DC0 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0DC4 */ lwc1   $f14, 0xF8($sp)
 /* 0DC8 */ lw     $a2, 0x104($sp)
 /* 0DCC */ lw     $a3, 0x110($sp)
@@ -1035,7 +1036,7 @@ glabel Swoop_drawPath
 /* 0DFC */ swc1   $f10, 0x74($sp)
 .LE00:
 /* 0E00 */ lwc1   $f16, 0x74($sp)
-/* 0E04 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0E04 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0E08 */ lwc1   $f12, 0xE4($sp)
 /* 0E0C */ add.s  $f24, $f24, $f16
 /* 0E10 */ lwc1   $f14, 0xF0($sp)
@@ -1046,7 +1047,7 @@ glabel Swoop_drawPath
 /* 0E24 */ lw     $gp, 0x68($sp)
 /* 0E28 */ mov.s  $f20, $f0
 /* 0E2C */ lwc1   $f12, 0xE8($sp)
-/* 0E30 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0E30 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0E34 */ lwc1   $f14, 0xF4($sp)
 /* 0E38 */ lw     $a2, 0x100($sp)
 /* 0E3C */ lw     $a3, 0x10C($sp)
@@ -1055,7 +1056,7 @@ glabel Swoop_drawPath
 /* 0E48 */ lw     $gp, 0x68($sp)
 /* 0E4C */ mov.s  $f22, $f0
 /* 0E50 */ lwc1   $f12, 0xEC($sp)
-/* 0E54 */ lw     $t9, GOT_func_800164A0($gp)
+/* 0E54 */ lw     $t9, GOT_curveCardinal($gp)
 /* 0E58 */ lwc1   $f14, 0xF8($sp)
 /* 0E5C */ lw     $a2, 0x104($sp)
 /* 0E60 */ lw     $a3, 0x110($sp)
@@ -1549,7 +1550,7 @@ glabel Swoop_flyAlongCurve
 /* 1590 */ sra    $t9, $t6, 5
 /* 1594 */ addu   $t7, $v1, $t9
 /* 1598 */ sh     $t7, 0x2($s0)
-/* 159C */ lw     $t9, GOT_func_800162F4($gp)
+/* 159C */ lw     $t9, GOT_cosTable($gp)
 /* 15A0 */ lh     $a0, 0x2($s0)
 /* 15A4 */ jalr   $t9
 /* 15A8 */ negu   $a0, $a0
@@ -1576,13 +1577,13 @@ glabel Swoop_flyAlongCurve
 /* 15FC */ mul.s  $f16, $f0, $f10
 /* 1600 */ negu   $a0, $a0
 /* 1604 */ swc1   $f16, 0x28($s0)
-/* 1608 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1608 */ lw     $t9, GOT_cosTable($gp)
 /* 160C */ jalr   $t9
 /* 1610 */ nop
 /* 1614 */ lw     $gp, 0x28($sp)
 /* 1618 */ swc1   $f0, 0x38($sp)
 /* 161C */ lh     $a0, 0x0($s0)
-/* 1620 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1620 */ lw     $t9, GOT_cosTable($gp)
 /* 1624 */ jalr   $t9
 /* 1628 */ nop
 /* 162C */ lwc1   $f18, 0x38($sp)
@@ -1882,7 +1883,7 @@ glabel Swoop_flyToPoint
 /* 1A84 */ lw     $t1, 0x54($sp)
 /* 1A88 */ sw     $zero, 0x2C8($t1)
 .L1A8C:
-/* 1A8C */ lw     $t9, GOT_func_800162F4($gp)
+/* 1A8C */ lw     $t9, GOT_cosTable($gp)
 /* 1A90 */ lh     $a0, 0x2($s1)
 /* 1A94 */ jalr   $t9
 /* 1A98 */ negu   $a0, $a0
@@ -1909,13 +1910,13 @@ glabel Swoop_flyToPoint
 /* 1AEC */ mul.s  $f4, $f0, $f18
 /* 1AF0 */ negu   $a0, $a0
 /* 1AF4 */ swc1   $f4, 0x28($s1)
-/* 1AF8 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1AF8 */ lw     $t9, GOT_cosTable($gp)
 /* 1AFC */ jalr   $t9
 /* 1B00 */ nop
 /* 1B04 */ lw     $gp, 0x20($sp)
 /* 1B08 */ swc1   $f0, 0x2C($sp)
 /* 1B0C */ lh     $a0, 0x0($s1)
-/* 1B10 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1B10 */ lw     $t9, GOT_cosTable($gp)
 /* 1B14 */ jalr   $t9
 /* 1B18 */ nop
 /* 1B1C */ lwc1   $f6, 0x2C($sp)
@@ -2442,7 +2443,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 22D4 */ swc1   $f8, 0x4C($s0)
 /* 22D8 */ add.s  $f6, $f18, $f4
 /* 22DC */ swc1   $f6, 0x48($s0)
-/* 22E0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 22E0 */ lw     $t9, GOT_cosTable($gp)
 /* 22E4 */ jalr   $t9
 /* 22E8 */ nop
 /* 22EC */ mul.s  $f10, $f0, $f20
@@ -2627,7 +2628,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 2578 */ lw     $t2, 0xAC($sp)
 /* 257C */ lw     $t3, 0xB0($sp)
 /* 2580 */ lw     $t4, 0xB4($sp)
-/* 2584 */ lw     $t9, GOT_func_800164A0($gp)
+/* 2584 */ lw     $t9, GOT_curveCardinal($gp)
 /* 2588 */ lwc1   $f16, 0x70($s0)
 /* 258C */ lwc1   $f12, 0x0($t1)
 /* 2590 */ lwc1   $f14, 0x0($t2)
@@ -2642,7 +2643,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 25B4 */ lw     $t6, 0xAC($sp)
 /* 25B8 */ lw     $t7, 0xB4($sp)
 /* 25BC */ lw     $a2, 0x4($t9)
-/* 25C0 */ lw     $t9, GOT_func_800164A0($gp)
+/* 25C0 */ lw     $t9, GOT_curveCardinal($gp)
 /* 25C4 */ lwc1   $f18, 0x70($s0)
 /* 25C8 */ lwc1   $f12, 0x4($t5)
 /* 25CC */ lwc1   $f14, 0x4($t6)
@@ -2655,7 +2656,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 25E8 */ lw     $t0, 0xAC($sp)
 /* 25EC */ lw     $t1, 0xB0($sp)
 /* 25F0 */ lw     $t2, 0xB4($sp)
-/* 25F4 */ lw     $t9, GOT_func_800164A0($gp)
+/* 25F4 */ lw     $t9, GOT_curveCardinal($gp)
 /* 25F8 */ lwc1   $f4, 0x70($s0)
 /* 25FC */ lwc1   $f12, 0x8($t8)
 /* 2600 */ lwc1   $f14, 0x8($t0)
@@ -2732,7 +2733,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 2704 */ lw     $t5, 0xAC($sp)
 /* 2708 */ lw     $t6, 0xB0($sp)
 /* 270C */ lw     $a3, 0x0($t9)
-/* 2710 */ lw     $t9, GOT_func_800164A0($gp)
+/* 2710 */ lw     $t9, GOT_curveCardinal($gp)
 /* 2714 */ lwc1   $f12, 0x0($t4)
 /* 2718 */ lwc1   $f14, 0x0($t5)
 /* 271C */ lw     $a2, 0x0($t6)
@@ -2743,7 +2744,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 2730 */ lw     $t8, 0xAC($sp)
 /* 2734 */ lw     $t0, 0xB0($sp)
 /* 2738 */ lw     $t1, 0xB4($sp)
-/* 273C */ lw     $t9, GOT_func_800164A0($gp)
+/* 273C */ lw     $t9, GOT_curveCardinal($gp)
 /* 2740 */ lwc1   $f6, 0x70($s0)
 /* 2744 */ lwc1   $f12, 0x4($t7)
 /* 2748 */ lwc1   $f14, 0x4($t8)
@@ -2757,7 +2758,7 @@ glabel Swoop_moveStateAttackHighTop
 /* 2768 */ lw     $t3, 0xAC($sp)
 /* 276C */ lw     $t4, 0xB0($sp)
 /* 2770 */ lw     $t5, 0xB4($sp)
-/* 2774 */ lw     $t9, GOT_func_800164A0($gp)
+/* 2774 */ lw     $t9, GOT_curveCardinal($gp)
 /* 2778 */ lwc1   $f8, 0x70($s0)
 /* 277C */ lwc1   $f12, 0x8($t2)
 /* 2780 */ lwc1   $f14, 0x8($t3)
@@ -3230,7 +3231,8 @@ glabel Swoop_moveStateDead
 /* 2E5C */ jr     $ra
 /* 2E60 */ addiu  $sp, $sp, 0x30
 
-glabel Swoop_func_2E64
+# same code as SandGrabber_emptyState
+glabel Swoop_stateEmpty
 /* 2E64 */ sw     $a0, 0x0($sp)
 /* 2E68 */ sw     $a1, 0x4($sp)
 /* 2E6C */ sw     $a2, 0x8($sp)

@@ -63,7 +63,7 @@ glabel assetQueueAsync
     /* 131A0 800125A0 00000000 */   nop
     /* 131A4 800125A4 3C04800B */  lui        $a0, %hi(D_800ACBC8)
     /* 131A8 800125A8 AFA20018 */  sw         $v0, 0x18($sp)
-    /* 131AC 800125AC 0C002BF7 */  jal        func_8000AFDC
+    /* 131AC 800125AC 0C002BF7 */  jal        queueIsFull
     /* 131B0 800125B0 8C84CBC8 */   lw        $a0, %lo(D_800ACBC8)($a0)
     /* 131B4 800125B4 14400012 */  bnez       $v0, .L80012600
     /* 131B8 800125B8 93AE003F */   lbu       $t6, 0x3F($sp)
@@ -360,19 +360,21 @@ glabel queueLoadAnim
     /* 135C0 800129C0 00000000 */   nop
 endlabel queueLoadAnim
 
-glabel func_800129C4
+/* flag: mapUpdateObjects creates objects through the asset queue */
+glabel assetGetAsyncObjects
     /* 135C4 800129C4 3C02800B */  lui        $v0, %hi(D_800AE29C)
     /* 135C8 800129C8 9042E29C */  lbu        $v0, %lo(D_800AE29C)($v0)
     /* 135CC 800129CC 03E00008 */  jr         $ra
     /* 135D0 800129D0 00000000 */   nop
-endlabel func_800129C4
+endlabel assetGetAsyncObjects
 
-glabel func_800129D4
+/* sets the flag for creating objects through the asset queue; no caller */
+glabel assetSetAsyncObjects
     /* 135D4 800129D4 3C01800B */  lui        $at, %hi(D_800AE29C)
     /* 135D8 800129D8 A024E29C */  sb         $a0, %lo(D_800AE29C)($at)
     /* 135DC 800129DC 03E00008 */  jr         $ra
     /* 135E0 800129E0 00000000 */   nop
-endlabel func_800129D4
+endlabel assetSetAsyncObjects
 
 /* Collects finished loads and wakes the asset thread if work is waiting. */
 glabel assetTick
@@ -511,7 +513,7 @@ glabel assetCancelQueued
     /* 137A8 80012BA8 2407001C */   addiu     $a3, $zero, 0x1C
     /* 137AC 80012BAC 3C11800B */  lui        $s1, %hi(D_800ACBC8)
     /* 137B0 80012BB0 2631CBC8 */  addiu      $s1, $s1, %lo(D_800ACBC8)
-    /* 137B4 80012BB4 0C002BFE */  jal        func_8000AFF8
+    /* 137B4 80012BB4 0C002BFE */  jal        queueIsEmpty
     /* 137B8 80012BB8 8E240000 */   lw        $a0, 0x0($s1)
     /* 137BC 80012BBC 14400019 */  bnez       $v0, .L80012C24
     /* 137C0 80012BC0 24140004 */   addiu     $s4, $zero, 0x4
@@ -538,7 +540,7 @@ glabel assetCancelQueued
     /* 1380C 80012C0C 0C002BA6 */  jal        queuePush
     /* 13810 80012C10 02002825 */   or        $a1, $s0, $zero
   .L80012C14:
-    /* 13814 80012C14 0C002BFE */  jal        func_8000AFF8
+    /* 13814 80012C14 0C002BFE */  jal        queueIsEmpty
     /* 13818 80012C18 8E240000 */   lw        $a0, 0x0($s1)
     /* 1381C 80012C1C 5040FFEB */  beql       $v0, $zero, .L80012BCC
     /* 13820 80012C20 8E240000 */   lw        $a0, 0x0($s1)
@@ -724,7 +726,7 @@ glabel assetRunAsync
     /* 13AA8 80012EA8 00000000 */   nop
     /* 13AAC 80012EAC 3C04800B */  lui        $a0, %hi(D_800ACBC8)
     /* 13AB0 80012EB0 AFA20028 */  sw         $v0, 0x28($sp)
-    /* 13AB4 80012EB4 0C002BFE */  jal        func_8000AFF8
+    /* 13AB4 80012EB4 0C002BFE */  jal        queueIsEmpty
     /* 13AB8 80012EB8 8C84CBC8 */   lw        $a0, %lo(D_800ACBC8)($a0)
     /* 13ABC 80012EBC 14400056 */  bnez       $v0, .L80013018
     /* 13AC0 80012EC0 3C04800B */   lui       $a0, %hi(D_800ACBC8)

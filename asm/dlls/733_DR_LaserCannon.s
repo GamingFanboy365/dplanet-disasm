@@ -18,16 +18,16 @@ dll_got
 got_import objHitsOn, 0x10
 got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objAddToGroup, 0x20
 got_import objSetAnim, 0x24
 got_import vec3fDistanceXZ, 0x28
 got_import D_8008C950, 0x2C
-got_import func_8002394C, 0x30
+got_import objGetSidekick, 0x30
 got_import gDLL_animseq, 0x34
 got_import objGetAngleTo, 0x38
 got_import gDLL_amsfx, 0x3C
-got_import func_80060B20, 0x40
+got_import diPrintf, 0x40
 got_import D_8008C958, 0x44
 got_import objAdvanceAnim, 0x48
 got_import bzero, 0x4C
@@ -111,7 +111,7 @@ glabel DR_LaserCannon_setup
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x28($sp)
 /* 00AC */ or     $a0, $s2, $zero
-/* 00B0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 00B0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x28($sp)
@@ -190,7 +190,7 @@ glabel DR_LaserCannon_control
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x30($sp)
 /* 01CC */ or     $a0, $s1, $zero
-/* 01D0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01D0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ b      .L688
@@ -225,7 +225,7 @@ glabel DR_LaserCannon_control
 /* 024C */ nop
 /* 0250 */ bc1fl  .L5D8
 /* 0254 */ lw     $t4, 0x28($s0)
-/* 0258 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0258 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 025C */ swc1   $f2, 0x3C($sp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -476,13 +476,13 @@ glabel DR_LaserCannon_control
 /* 0610 */ andi   $t0, $t8, 0xFFBF
 /* 0614 */ sb     $t0, 0x28($s0)
 .L618:
-/* 0618 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0618 */ lw     $t9, GOT_diPrintf($gp)
 /* 061C */ lw     $a0, GOT_ro($gp)
 /* 0620 */ lw     $a1, 0x2C($s0)
 /* 0624 */ jalr   $t9
 /* 0628 */ addiu  $a0, $a0, %lo(ro_0)
 /* 062C */ lw     $gp, 0x30($sp)
-/* 0630 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0630 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ lw     $gp, 0x30($sp)
@@ -524,7 +524,7 @@ glabel DR_LaserCannon_update
 /* 06B8 */ sw     $a0, 0x60($sp)
 /* 06BC */ lw     $t7, GOT_data($gp)
 /* 06C0 */ lw     $t6, 0x60($sp)
-/* 06C4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 06C4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 06C8 */ lw     $t7, %lo(data_0)($t7)
 /* 06CC */ lw     $s0, 0xB8($t6)
 /* 06D0 */ jalr   $t9
@@ -740,13 +740,13 @@ glabel DR_LaserCannon_findTarget
 /* 09C0 */ sw     $gp, 0x20($sp)
 /* 09C4 */ sw     $s0, 0x18($sp)
 /* 09C8 */ sw     $a0, 0x28($sp)
-/* 09CC */ lw     $t9, GOT_func_8002394C($gp)
+/* 09CC */ lw     $t9, GOT_objGetSidekick($gp)
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x20($sp)
 /* 09DC */ or     $s0, $v0, $zero
 /* 09E0 */ lw     $a1, 0x0($s1)
-/* 09E4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 09E4 */ lw     $t9, GOT_diPrintf($gp)
 /* 09E8 */ lw     $a0, GOT_ro($gp)
 /* 09EC */ jalr   $t9
 /* 09F0 */ addiu  $a0, $a0, %lo(ro_24)
@@ -1143,7 +1143,7 @@ glabel DR_LaserCannon_scrollTexture
 /* 0F80 */ nop
 /* 0F84 */ beqz   $v0, .LFD4
 /* 0F88 */ lw     $gp, 0x18($sp)
-/* 0F8C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F8C */ lw     $t9, GOT_diPrintf($gp)
 /* 0F90 */ lw     $a0, GOT_ro($gp)
 /* 0F94 */ lw     $a1, 0x2C($sp)
 /* 0F98 */ sw     $v0, 0x24($sp)

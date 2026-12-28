@@ -1,6 +1,7 @@
 # Dinosaur Planet disassembly
 #   make setup   split baserom.z64 (assets always; asm/ from config/)
 #   make         rebuild the ROM and check it against the original
+#   make assets  export models, textures, sound, maps, texts to extracted/ (docs/extracting.md)
 #   make run     play it in an emulator (docs/emulator.md)
 #   make progress / make docs / make check / make test-boot / make clean
 CROSS  ?= mips-linux-gnu-
@@ -21,6 +22,10 @@ setup: extract split
 
 extract:
 	$(PYTHON) tools/extract_assets.py
+
+# Everything in common formats (obj, png, wav, mid, mp3, json)
+assets:
+	$(PYTHON) tools/extract.py baserom.z64
 
 split: extract
 	$(PYTHON) tools/split_core.py
@@ -58,7 +63,7 @@ test-boot: build/dino.z64
 clean:
 	rm -rf build
 
-.PHONY: all setup extract split progress docs run test-boot clean
+.PHONY: all setup extract assets split progress docs run test-boot clean
 .SECONDARY:
 
 check:

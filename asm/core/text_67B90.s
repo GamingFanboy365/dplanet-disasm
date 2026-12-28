@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80066F90
+/* posts event 14 with a bank */
+glabel n_alSeqpSetBank
     /* 67B90 80066F90 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67B94 80066F94 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67B98 80066F98 AFA40028 */  sw         $a0, 0x28($sp)
@@ -28,9 +29,10 @@ glabel func_80066F90
     /* 67BD4 80066FD4 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67BD8 80066FD8 03E00008 */  jr         $ra
     /* 67BDC 80066FDC 00000000 */   nop
-endlabel func_80066F90
+endlabel n_alSeqpSetBank
 
-glabel func_80066FE0
+/* posts event 13 with a sequence */
+glabel n_alSeqpSetSeq
     /* 67BE0 80066FE0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67BE4 80066FE4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67BE8 80066FE8 AFA40028 */  sw         $a0, 0x28($sp)
@@ -52,9 +54,10 @@ glabel func_80066FE0
     /* 67C24 80067024 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67C28 80067028 03E00008 */  jr         $ra
     /* 67C2C 8006702C 00000000 */   nop
-endlabel func_80066FE0
+endlabel n_alSeqpSetSeq
 
-glabel func_80067030
+/* posts event 10 with a volume */
+glabel n_alSeqpSetVol
     /* 67C30 80067030 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67C34 80067034 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67C38 80067038 AFA40028 */  sw         $a0, 0x28($sp)
@@ -76,9 +79,10 @@ glabel func_80067030
     /* 67C74 80067074 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67C78 80067078 03E00008 */  jr         $ra
     /* 67C7C 8006707C 00000000 */   nop
-endlabel func_80067030
+endlabel n_alSeqpSetVol
 
-glabel func_80067080
+/* microseconds per tick divided by the sequence's scale, 0 without a sequence */
+glabel n_alSeqpGetTempo
     /* 67C80 80067080 8C8E0018 */  lw         $t6, 0x18($a0)
     /* 67C84 80067084 15C00003 */  bnez       $t6, .L80067094
     /* 67C88 80067088 00000000 */   nop
@@ -99,5 +103,5 @@ glabel func_80067080
     /* 67CC0 800670C0 00000000 */   nop
     /* 67CC4 800670C4 03E00008 */  jr         $ra
     /* 67CC8 800670C8 00000000 */   nop
-endlabel func_80067080
+endlabel n_alSeqpGetTempo
     /* 67CCC 800670CC 00000000 */  nop

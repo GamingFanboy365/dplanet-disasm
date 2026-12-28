@@ -15,7 +15,7 @@ dll_export DBTrigger_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002394C, 0x10
+got_import objGetSidekick, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import objGetPlayer, 0x1C
@@ -64,7 +64,7 @@ glabel DBTrigger_setup
 /* 0050 */ addiu  $t6, $t6, %lo(DBTrigger_seqCallback)
 /* 0054 */ sw     $t6, 0xBC($a0)
 /* 0058 */ lh     $t7, 0x58($v0)
-/* 005C */ addiu  $t9, $t9, %lo(DBTrigger_func_57C)
+/* 005C */ addiu  $t9, $t9, %lo(DBTrigger_calcBounds)
 /* 0060 */ addiu  $a2, $a1, 0xC
 /* 0064 */ ori    $t8, $t7, 0x1
 /* 0068 */ jalr   $t9
@@ -86,7 +86,7 @@ glabel DBTrigger_control
 /* 009C */ sw     $ra, 0x1C($sp)
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ lw     $t6, GOT_data($gp)
-/* 00A8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00A8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00AC */ lw     $t6, %lo(data_0)($t6)
 /* 00B0 */ sw     $t6, 0x4C($sp)
 /* 00B4 */ lw     $t7, 0xB8($s0)
@@ -436,7 +436,8 @@ glabel DBTrigger_seqCallback
 /* 0574 */ jr     $ra
 /* 0578 */ nop
 
-glabel DBTrigger_func_57C
+# same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+glabel DBTrigger_calcBounds
 /* 057C */ addiu  $sp, $sp, -0x8
 /* 0580 */ sw     $s0, 0x4($sp)
 /* 0584 */ lw     $t6, 0x7C($a0)

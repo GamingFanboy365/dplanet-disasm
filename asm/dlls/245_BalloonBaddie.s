@@ -21,7 +21,7 @@ got_import gDLL_curves, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import D_8008C958, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import objGetHitAt, 0x2C
 got_import gDLL_partfx, 0x30
 got_import gDLL_baddiecontrol, 0x34
@@ -304,7 +304,7 @@ glabel BalloonBaddie_control
 /* 03A4 */ sb     $t4, 0x36($s1)
 /* 03A8 */ nop
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03AC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03B0 */ or     $a0, $s1, $zero
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop

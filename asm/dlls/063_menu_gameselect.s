@@ -11,30 +11,30 @@ dll_export menuGameselectDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_8000F46C, 0x18
+got_import menuGetPrevious, 0x18
 got_import gDLL_screenfade, 0x1C
-got_import func_80010078, 0x20
+got_import menuGetSaveSlot, 0x20
 got_import D_8008C950, 0x24
 got_import gDLL_picmenu, 0x28
-got_import func_80014604, 0x2C
+got_import mainGetScheduler, 0x2C
 got_import viInit, 0x30
 got_import trackSetDepthBuffer, 0x34
 got_import trackSetSky, 0x38
 got_import gDLL_gameplay, 0x3C
-got_import func_80014BBC, 0x40
+got_import mainResetNewGameStage, 0x40
 got_import mainStartNewGame, 0x44
 got_import menuRequest, 0x48
 got_import viGetSize, 0x4C
 got_import fontSetWindowCoords, 0x50
 got_import fontClearWindow, 0x54
-got_import func_8003825C, 0x58
+got_import texDrawRectWhole, 0x58
 got_import gDLL_tasktext, 0x5C
-got_import func_8000EA04, 0x60
+got_import fontSetWindowWrap, 0x60
 got_import fontSetWindowFont, 0x64
 got_import fontSetWindowTextColour, 0x68
-got_import func_8005F6DC, 0x6C
+got_import sprintf, 0x6C
 got_import fontAddText, 0x70
 got_import fontDrawWindow, 0x74
 got_import menuGetBounds, 0x78
@@ -47,7 +47,7 @@ got_import bzero, 0x90
 got_import bitTableGet, 0x94
 got_import gDLL_newday, 0x98
 got_import bcopy, 0x9C
-got_import func_80010068, 0xA0
+got_import menuSetSaveSlot, 0xA0
 got_import gDLL_amseq, 0xA4
 dll_gp_relocs
     .word menu_gameselect_ctor
@@ -105,19 +105,19 @@ glabel menu_gameselect_ctor
 /* 001C */ sw     $s1, 0x18($sp)
 /* 0020 */ sw     $s0, 0x14($sp)
 /* 0024 */ sw     $a0, 0x28($sp)
-/* 0028 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0028 */ lw     $t9, GOT_texLoad($gp)
 /* 002C */ addiu  $a0, $zero, 0x2DD
 /* 0030 */ jalr   $t9
 /* 0034 */ nop
 /* 0038 */ lw     $gp, 0x20($sp)
 /* 003C */ addiu  $a0, $zero, 0xC5
-/* 0040 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0040 */ lw     $t9, GOT_texLoad($gp)
 /* 0044 */ lw     $at, GOT_bss($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ sw     $v0, %lo(bss_50)($at)
 /* 0050 */ lw     $gp, 0x20($sp)
 /* 0054 */ addiu  $a0, $zero, 0x2E1
-/* 0058 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0058 */ lw     $t9, GOT_texLoad($gp)
 /* 005C */ lw     $at, GOT_bss($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ sw     $v0, %lo(bss_54)($at)
@@ -146,7 +146,7 @@ glabel menu_gameselect_ctor
 /* 00BC */ addiu  $s0, $s0, %lo(bss_80)
 /* 00C0 */ addiu  $s2, $s2, %lo(bss_C8)
 .LC4:
-/* 00C4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00C4 */ lw     $t9, GOT_texLoad($gp)
 /* 00C8 */ lh     $a0, 0x0($s1)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
@@ -163,7 +163,7 @@ glabel menu_gameselect_ctor
 /* 00FC */ addiu  $s0, $s0, %lo(bss_70)
 /* 0100 */ addiu  $s2, $s2, %lo(bss_80)
 .L104:
-/* 0104 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0104 */ lw     $t9, GOT_texLoad($gp)
 /* 0108 */ lh     $a0, 0x0($s1)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
@@ -172,7 +172,7 @@ glabel menu_gameselect_ctor
 /* 011C */ lw     $gp, 0x20($sp)
 /* 0120 */ bne    $s0, $s2, .L104
 /* 0124 */ sw     $v0, -0x4($s0)
-/* 0128 */ lw     $t9, GOT_func_8000F46C($gp)
+/* 0128 */ lw     $t9, GOT_menuGetPrevious($gp)
 /* 012C */ jalr   $t9
 /* 0130 */ nop
 /* 0134 */ addiu  $at, $zero, 0x6
@@ -195,7 +195,7 @@ glabel menu_gameselect_ctor
 /* 0178 */ b      .L1D4
 /* 017C */ lw     $gp, 0x20($sp)
 .L180:
-/* 0180 */ lw     $t9, GOT_func_80010078($gp)
+/* 0180 */ lw     $t9, GOT_menuGetSaveSlot($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x20($sp)
@@ -303,7 +303,7 @@ glabel menuGameselectUpdate
 /* 02F8 */ slti   $at, $t5, 0xD
 /* 02FC */ beql   $at, $zero, .L3AC
 /* 0300 */ lb     $v0, 0x0($a0)
-/* 0304 */ lw     $t9, GOT_func_80014604($gp)
+/* 0304 */ lw     $t9, GOT_mainGetScheduler($gp)
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $gp, 0x18($sp)
@@ -363,7 +363,7 @@ glabel menuGameselectUpdate
 /* 03DC */ b      .L438
 /* 03E0 */ lb     $v0, %lo(bss_38)($v0)
 .L3E4:
-/* 03E4 */ lw     $t9, GOT_func_80014BBC($gp)
+/* 03E4 */ lw     $t9, GOT_mainResetNewGameStage($gp)
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x18($sp)
@@ -595,7 +595,7 @@ glabel menuGameselectDraw
 /* 0718 */ addiu  $a0, $sp, 0x70
 /* 071C */ beqz   $t5, .LD24
 /* 0720 */ nop
-/* 0724 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0724 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0728 */ lw     $a1, GOT_bss($gp)
 /* 072C */ lw     $a0, 0x80($sp)
 /* 0730 */ sw     $zero, 0x10($sp)
@@ -610,7 +610,7 @@ glabel menuGameselectDraw
 /* 0754 */ bne    $t8, $at, .LA54
 /* 0758 */ addiu  $t9, $zero, 0xFF
 /* 075C */ sw     $t9, 0x18($sp)
-/* 0760 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0760 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0764 */ lw     $a1, GOT_bss($gp)
 /* 0768 */ lw     $a0, 0x80($sp)
 /* 076C */ addiu  $a2, $zero, 0x77
@@ -623,7 +623,7 @@ glabel menuGameselectDraw
 /* 0788 */ lw     $gp, 0x40($sp)
 /* 078C */ addiu  $t0, $zero, 0xFF
 /* 0790 */ sw     $t0, 0x18($sp)
-/* 0794 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0794 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0798 */ lw     $a1, GOT_bss($gp)
 /* 079C */ lw     $a0, 0x80($sp)
 /* 07A0 */ addiu  $a2, $zero, 0x81
@@ -646,7 +646,7 @@ glabel menuGameselectDraw
 /* 07E4 */ or     $s5, $v0, $zero
 /* 07E8 */ addiu  $s5, $zero, 0x3
 .L7EC:
-/* 07EC */ lw     $t9, GOT_func_8000EA04($gp)
+/* 07EC */ lw     $t9, GOT_fontSetWindowWrap($gp)
 /* 07F0 */ addiu  $a0, $zero, 0x3
 /* 07F4 */ jalr   $t9
 /* 07F8 */ nop
@@ -693,7 +693,7 @@ glabel menuGameselectDraw
 /* 089C */ addiu  $s0, $s0, %lo(bss_60)
 /* 08A0 */ addiu  $s3, $s3, %lo(ro_0)
 .L8A4:
-/* 08A4 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 08A4 */ lw     $t9, GOT_sprintf($gp)
 /* 08A8 */ addiu  $s2, $s1, 0x1
 /* 08AC */ or     $a2, $s2, $zero
 /* 08B0 */ or     $a0, $s0, $zero
@@ -760,7 +760,7 @@ glabel menuGameselectDraw
 /* 09A0 */ lw     $s0, GOT_bss($gp)
 /* 09A4 */ addiu  $s0, $s0, %lo(bss_60)
 .L9A8:
-/* 09A8 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 09A8 */ lw     $t9, GOT_sprintf($gp)
 /* 09AC */ lw     $a1, GOT_ro($gp)
 /* 09B0 */ addiu  $s2, $s1, 0x1
 /* 09B4 */ or     $a2, $s2, $zero
@@ -921,7 +921,7 @@ glabel menuGameselectDraw
 /* 0C10 */ nop
 /* 0C14 */ lw     $gp, 0x40($sp)
 /* 0C18 */ addiu  $a0, $zero, 0x2
-/* 0C1C */ lw     $t9, GOT_func_8000EA04($gp)
+/* 0C1C */ lw     $t9, GOT_fontSetWindowWrap($gp)
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
 /* 0C28 */ lw     $gp, 0x40($sp)
@@ -2099,7 +2099,7 @@ glabel menuGameselectSlotsChosen
 /* 1D4C */ nop
 /* 1D50 */ lw     $gp, 0x18($sp)
 /* 1D54 */ lw     $a0, 0x24($sp)
-/* 1D58 */ lw     $t9, GOT_func_80010068($gp)
+/* 1D58 */ lw     $t9, GOT_menuSetSaveSlot($gp)
 /* 1D5C */ jalr   $t9
 /* 1D60 */ nop
 /* 1D64 */ lw     $gp, 0x18($sp)
@@ -2547,7 +2547,7 @@ glabel menuGameselectDrawSlot
 /* 238C */ lw     $a1, 0x0($t8)
 /* 2390 */ addiu  $t9, $zero, 0xFF
 /* 2394 */ sw     $t9, 0x18($sp)
-/* 2398 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2398 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 239C */ sw     $zero, 0x1C($sp)
 /* 23A0 */ sw     $zero, 0x14($sp)
 /* 23A4 */ sw     $zero, 0x10($sp)
@@ -2562,7 +2562,7 @@ glabel menuGameselectDrawSlot
 /* 23C4 */ lh     $v0, 0x0($s0)
 /* 23C8 */ lw     $t0, 0x5C($sp)
 /* 23CC */ lw     $s2, GOT_bss($gp)
-/* 23D0 */ lw     $t9, GOT_func_8003825C($gp)
+/* 23D0 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 23D4 */ lbu    $t1, 0x1($t0)
 /* 23D8 */ addiu  $s2, $s2, %lo(bss_70)
 /* 23DC */ lw     $a3, 0x58($sp)
@@ -2581,7 +2581,7 @@ glabel menuGameselectDrawSlot
 /* 2410 */ lw     $gp, 0x44($sp)
 /* 2414 */ lw     $s0, 0x58($sp)
 /* 2418 */ addiu  $t5, $zero, 0xFF
-/* 241C */ lw     $t9, GOT_func_8003825C($gp)
+/* 241C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 2420 */ addiu  $s0, $s0, 0x47
 /* 2424 */ or     $a3, $s0, $zero
 /* 2428 */ sw     $t5, 0x18($sp)
@@ -2595,7 +2595,7 @@ glabel menuGameselectDrawSlot
 /* 2448 */ lw     $gp, 0x44($sp)
 /* 244C */ addiu  $t6, $zero, 0xFF
 /* 2450 */ sw     $t6, 0x18($sp)
-/* 2454 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2454 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 2458 */ or     $a0, $s7, $zero
 /* 245C */ lw     $a1, 0xC($s2)
 /* 2460 */ addiu  $a2, $s1, 0xE
@@ -2638,7 +2638,7 @@ glabel menuGameselectDrawSlot
 /* 24F4 */ lw     $s0, GOT_bss($gp)
 /* 24F8 */ lh     $a2, 0x4($t9)
 /* 24FC */ lh     $a3, 0x6($t9)
-/* 2500 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 2500 */ lw     $t9, GOT_sprintf($gp)
 /* 2504 */ lw     $a1, GOT_ro($gp)
 /* 2508 */ addiu  $s0, $s0, %lo(bss_40)
 /* 250C */ or     $a0, $s0, $zero
@@ -2660,7 +2660,7 @@ glabel menuGameselectDrawSlot
 /* 254C */ lw     $gp, 0x44($sp)
 /* 2550 */ or     $a2, $zero, $zero
 /* 2554 */ lw     $s1, GOT_bss($gp)
-/* 2558 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 2558 */ lw     $t9, GOT_sprintf($gp)
 /* 255C */ lw     $a1, GOT_ro($gp)
 /* 2560 */ addiu  $s1, $s1, %lo(bss_4A)
 /* 2564 */ or     $a0, $s1, $zero
@@ -2682,7 +2682,7 @@ glabel menuGameselectDrawSlot
 /* 25A4 */ lw     $gp, 0x44($sp)
 /* 25A8 */ or     $a2, $zero, $zero
 /* 25AC */ lw     $s1, GOT_bss($gp)
-/* 25B0 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 25B0 */ lw     $t9, GOT_sprintf($gp)
 /* 25B4 */ lw     $a1, GOT_ro($gp)
 /* 25B8 */ addiu  $s1, $s1, %lo(bss_4C)
 /* 25BC */ or     $a0, $s1, $zero

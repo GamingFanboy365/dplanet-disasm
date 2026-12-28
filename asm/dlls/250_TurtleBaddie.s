@@ -21,7 +21,7 @@ got_import gDLL_curves, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import D_8008C958, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import objGetHitAt, 0x2C
 got_import gDLL_partfx, 0x30
 got_import gDLL_baddiecontrol, 0x34
@@ -44,7 +44,7 @@ dll_gp_relocs
     .word TurtleBaddie_control
     .word TurtleBaddie_print
     .word TurtleBaddie_free
-    .word TurtleBaddie_func_A5C
+    .word TurtleBaddie_move
 dll_data_relocs
 dll_got_end
 
@@ -304,7 +304,7 @@ glabel TurtleBaddie_control
 /* 03A4 */ sb     $t4, 0x36($s1)
 /* 03A8 */ nop
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03AC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03B0 */ or     $a0, $s1, $zero
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
@@ -584,7 +584,7 @@ glabel TurtleBaddie_control
 /* 07D8 */ lw     $t9, GOT_text($gp)
 /* 07DC */ or     $a0, $s1, $zero
 /* 07E0 */ or     $a1, $s0, $zero
-/* 07E4 */ addiu  $t9, $t9, %lo(TurtleBaddie_func_A5C)
+/* 07E4 */ addiu  $t9, $t9, %lo(TurtleBaddie_move)
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x30($sp)
@@ -764,7 +764,8 @@ glabel TurtleBaddie_getStateSize
 /* 0A54 */ jr     $ra
 /* 0A58 */ nop
 
-glabel TurtleBaddie_func_A5C
+# same code as PinPonBaddie_move: follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+glabel TurtleBaddie_move
 /* 0A5C */ lui    $gp, 0x0
 /* 0A60 */ ori    $gp, $gp, 0x0
 /* 0A64 */ nop

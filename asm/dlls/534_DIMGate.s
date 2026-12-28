@@ -20,7 +20,7 @@ got_import objSetAnim, 0x14
 got_import vec3fDistance, 0x18
 got_import D_8008C958, 0x1C
 got_import objAdvanceAnim, 0x20
-got_import func_800269CC, 0x24
+got_import objSetHitModelNo, 0x24
 got_import objDrawModel, 0x28
 dll_gp_relocs
     .word DIMGate_setup
@@ -49,7 +49,7 @@ glabel DIMGate_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lhu    $t9, 0xB0($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(DIMGate_func_278)
+/* 0030 */ addiu  $t6, $t6, %lo(DIMGate_emptySeqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lb     $t7, 0x18($a1)
 /* 003C */ ori    $t0, $t9, 0x6000
@@ -142,7 +142,7 @@ glabel DIMGate_control
 /* 017C */ lb     $t0, 0xA0($a1)
 /* 0180 */ beql   $t0, $at, .L1D4
 /* 0184 */ lw     $ra, 0x1C($sp)
-/* 0188 */ lw     $t9, GOT_func_800269CC($gp)
+/* 0188 */ lw     $t9, GOT_objSetHitModelNo($gp)
 /* 018C */ or     $a0, $s0, $zero
 /* 0190 */ addiu  $a2, $zero, 0x2
 /* 0194 */ jalr   $t9
@@ -155,7 +155,7 @@ glabel DIMGate_control
 /* 01AC */ lb     $t1, 0xA0($a1)
 /* 01B0 */ beql   $t1, $at, .L1D4
 /* 01B4 */ lw     $ra, 0x1C($sp)
-/* 01B8 */ lw     $t9, GOT_func_800269CC($gp)
+/* 01B8 */ lw     $t9, GOT_objSetHitModelNo($gp)
 /* 01BC */ or     $a0, $s0, $zero
 /* 01C0 */ addiu  $a2, $zero, 0x1
 /* 01C4 */ jalr   $t9
@@ -222,7 +222,8 @@ glabel DIMGate_getStateSize
 /* 0270 */ jr     $ra
 /* 0274 */ nop
 
-glabel DIMGate_func_278
+# same code as dll335_func_B48
+glabel DIMGate_emptySeqCallback
 /* 0278 */ sw     $a0, 0x0($sp)
 /* 027C */ sw     $a1, 0x4($sp)
 /* 0280 */ sw     $a2, 0x8($sp)

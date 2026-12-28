@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 dll_gp_relocs
     .word CCdockdoor1_control
 dll_data_relocs
@@ -76,7 +76,7 @@ glabel CCdockdoor1_control
 /* 00A0 */ ori    $t0, $t9, 0x8000
 /* 00A4 */ sh     $t8, 0x6($a1)
 /* 00A8 */ sh     $t0, 0xB0($a1)
-/* 00AC */ lw     $t9, GOT_func_800267A4($gp)
+/* 00AC */ lw     $t9, GOT_objHitsOff($gp)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)

@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_80058F50, 0x14
+got_import hitLinesArePending, 0x14
 got_import hitLinesEnable, 0x18
 got_import objGetPlayer, 0x1C
 got_import objDelete, 0x20
@@ -128,7 +128,7 @@ glabel PortalSpellDoor_setup
 /* 0134 */ lb     $t3, 0x19($a3)
 /* 0138 */ beql   $t3, $zero, .L178
 /* 013C */ lh     $t4, 0x6($s0)
-/* 0140 */ lw     $t9, GOT_func_80058F50($gp)
+/* 0140 */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 0144 */ sw     $a3, 0x2C($sp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -214,7 +214,7 @@ glabel PortalSpellDoor_control
 /* 0270 */ lb     $t5, 0x19($t4)
 /* 0274 */ beql   $t5, $zero, .L2F0
 /* 0278 */ lw     $v0, 0x8($s0)
-/* 027C */ lw     $t9, GOT_func_80058F50($gp)
+/* 027C */ lw     $t9, GOT_hitLinesArePending($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ bnez   $v0, .L2EC

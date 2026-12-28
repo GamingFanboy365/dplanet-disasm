@@ -18,7 +18,7 @@ dll_got
 got_import texFree, 0x10
 got_import bitTableGet, 0x14
 got_import objAllocMessages, 0x18
-got_import func_8003CD7C, 0x1C
+got_import texLoad, 0x1C
 got_import objNewPlacement, 0x20
 got_import objCreate, 0x24
 got_import objGetWorldPosition, 0x28
@@ -27,7 +27,7 @@ got_import objSetAnim, 0x30
 got_import gDLL_objcollide, 0x34
 got_import objAddToGroup, 0x38
 got_import objHitsOn, 0x3C
-got_import func_80060B20, 0x40
+got_import diPrintf, 0x40
 got_import D_8008C950, 0x44
 got_import objGetHit, 0x48
 got_import gDLL_amsfx, 0x4C
@@ -195,7 +195,7 @@ glabel RobotAnimPatrol_setup
 /* 015C */ lw     $t3, %lo(bss_0)($t3)
 /* 0160 */ bnez   $t3, .L184
 /* 0164 */ nop
-/* 0168 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0168 */ lw     $t9, GOT_texLoad($gp)
 /* 016C */ addiu  $a0, $zero, 0x127
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -207,7 +207,7 @@ glabel RobotAnimPatrol_setup
 /* 0188 */ lw     $t4, %lo(bss_4)($t4)
 /* 018C */ bnez   $t4, .L1B0
 /* 0190 */ nop
-/* 0194 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0194 */ lw     $t9, GOT_texLoad($gp)
 /* 0198 */ addiu  $a0, $zero, 0x16B
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
@@ -219,7 +219,7 @@ glabel RobotAnimPatrol_setup
 /* 01B4 */ lw     $t5, %lo(bss_8)($t5)
 /* 01B8 */ bnel   $t5, $zero, .L1E0
 /* 01BC */ lw     $a0, 0x0($s0)
-/* 01C0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 01C0 */ lw     $t9, GOT_texLoad($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x16E
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
@@ -411,7 +411,7 @@ glabel RobotAnimPatrol_control
 /* 0498 */ or     $s0, $a0, $zero
 /* 049C */ sw     $ra, 0x1C($sp)
 /* 04A0 */ sw     $gp, 0x18($sp)
-/* 04A4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 04A4 */ lw     $t9, GOT_diPrintf($gp)
 /* 04A8 */ lw     $a3, 0xB8($s0)
 /* 04AC */ lw     $a0, GOT_ro($gp)
 /* 04B0 */ sw     $a3, 0x24($sp)
@@ -928,7 +928,7 @@ glabel RobotAnimPatrol_seqCallback
 /* 0C00 */ lui    $at, 0x447A
 /* 0C04 */ mtc1   $at, $f4
 /* 0C08 */ lw     $s2, 0xB8($s3)
-/* 0C0C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0C0C */ lw     $t9, GOT_diPrintf($gp)
 /* 0C10 */ sw     $zero, 0x58($sp)
 /* 0C14 */ swc1   $f4, 0x64($sp)
 /* 0C18 */ lw     $t6, 0x4C($s3)

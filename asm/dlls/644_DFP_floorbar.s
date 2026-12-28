@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_80060B20, 0x14
+got_import diPrintf, 0x14
 got_import gDLL_gameplay, 0x18
 got_import objGetList, 0x1C
 got_import D_8008C958, 0x20
@@ -61,7 +61,7 @@ glabel DFP_floorbar_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(DFP_floorbar_func_6AC)
+/* 004C */ addiu  $t8, $t8, %lo(DFP_floorbar_emptySeqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lb     $t9, 0x19($a1)
@@ -128,7 +128,7 @@ glabel DFP_floorbar_control
 /* 0138 */ sw     $t0, 0x60($sp)
 /* 013C */ lw     $gp, 0x28($sp)
 /* 0140 */ or     $a1, $v0, $zero
-/* 0144 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0144 */ lw     $t9, GOT_diPrintf($gp)
 /* 0148 */ lw     $a0, GOT_ro($gp)
 /* 014C */ jalr   $t9
 /* 0150 */ addiu  $a0, $a0, %lo(ro_0)
@@ -515,7 +515,8 @@ glabel DFP_floorbar_getStateSize
 /* 06A4 */ jr     $ra
 /* 06A8 */ nop
 
-glabel DFP_floorbar_func_6AC
+# same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+glabel DFP_floorbar_emptySeqCallback
 /* 06AC */ sw     $a0, 0x0($sp)
 /* 06B0 */ sw     $a1, 0x4($sp)
 /* 06B4 */ sw     $a2, 0x8($sp)

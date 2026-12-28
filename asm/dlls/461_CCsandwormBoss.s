@@ -15,27 +15,27 @@ dll_export CCsandwormBoss_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import objAddToGroup, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import objGetPlayer, 0x24
-got_import func_8002394C, 0x28
+got_import objGetSidekick, 0x28
 got_import objFindNearestInGroup, 0x2C
 got_import gDLL_animseq, 0x30
 got_import objHitsOn, 0x34
 got_import objSetAttack, 0x38
 got_import D_8008C958, 0x3C
 got_import vec3fDistanceXZ, 0x40
-got_import func_80060B20, 0x44
+got_import diPrintf, 0x44
 got_import vec3fDistanceSquaredXZ, 0x48
 got_import objSetAnim, 0x4C
 got_import objCalcAnimSpeed, 0x50
 got_import mathRnd, 0x54
 got_import gDLL_amsfx, 0x58
 got_import gDLL_carryable, 0x5C
-got_import func_80026160, 0x60
+got_import objClearAttack, 0x60
 got_import objAdvanceAnim, 0x64
 got_import arctan2f, 0x68
 got_import sqrtf, 0x6C
@@ -99,7 +99,7 @@ glabel CCsandwormBoss_setup
 /* 0058 */ ori    $t0, $t9, 0x2000
 /* 005C */ sh     $t8, 0x6($s0)
 /* 0060 */ sh     $t0, 0xB0($s0)
-/* 0064 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0064 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x18($sp)
@@ -314,7 +314,7 @@ glabel CCsandwormBoss_updateIntro
 .L378:
 /* 0378 */ bnel   $t7, $zero, .L398
 /* 037C */ lw     $t8, 0xC($s0)
-/* 0380 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0380 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
 /* 038C */ lw     $gp, 0x18($sp)
@@ -515,7 +515,7 @@ glabel CCsandwormBoss_updateFight
 /* 0664 */ lwc1   $f18, 0x48($sp)
 /* 0668 */ lw     $gp, 0x30($sp)
 /* 066C */ trunc.w.s $f16, $f0
-/* 0670 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0670 */ lw     $t9, GOT_diPrintf($gp)
 /* 0674 */ trunc.w.s $f4, $f18
 /* 0678 */ lw     $a0, GOT_ro($gp)
 /* 067C */ mfc1   $a1, $f16
@@ -581,7 +581,7 @@ glabel CCsandwormBoss_updateFight
 /* 0764 */ addiu  $a1, $a1, 0x18
 /* 0768 */ lw     $gp, 0x30($sp)
 /* 076C */ trunc.w.s $f8, $f0
-/* 0770 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0770 */ lw     $t9, GOT_diPrintf($gp)
 /* 0774 */ lw     $a0, GOT_ro($gp)
 /* 0778 */ mfc1   $a1, $f8
 /* 077C */ jalr   $t9
@@ -1131,12 +1131,12 @@ glabel CCsandwormBoss_updateFight
 /* 0F98 */ or     $a0, $s1, $zero
 /* 0F9C */ ori    $t3, $t1, 0x4000
 /* 0FA0 */ sh     $t3, 0x6($s1)
-/* 0FA4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0FA4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0FA8 */ jalr   $t9
 /* 0FAC */ nop
 /* 0FB0 */ lw     $gp, 0x30($sp)
 /* 0FB4 */ or     $a0, $s1, $zero
-/* 0FB8 */ lw     $t9, GOT_func_80026160($gp)
+/* 0FB8 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0FBC */ jalr   $t9
 /* 0FC0 */ nop
 /* 0FC4 */ lw     $gp, 0x30($sp)

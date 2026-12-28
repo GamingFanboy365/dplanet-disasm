@@ -30,7 +30,7 @@ got_import fontAddText, 0x3C
 got_import fontUnload, 0x40
 got_import mmFree, 0x44
 got_import objFindTexture, 0x48
-got_import func_80060B20, 0x4C
+got_import diPrintf, 0x4C
 dll_gp_relocs
     .word InfoPoint_setup
     .word InfoPoint_control
@@ -430,7 +430,7 @@ glabel InfoPoint_pulseTexture
 /* 0558 */ lw     $gp, 0x18($sp)
 /* 055C */ beqz   $v0, .L5DC
 /* 0560 */ lw     $a3, 0x30($sp)
-/* 0564 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0564 */ lw     $t9, GOT_diPrintf($gp)
 /* 0568 */ lw     $a0, GOT_ro($gp)
 /* 056C */ lw     $a1, 0x2C($sp)
 /* 0570 */ sw     $v0, 0x24($sp)

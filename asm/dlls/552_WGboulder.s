@@ -15,7 +15,7 @@ dll_export WGboulder_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80060B20, 0x10
+got_import diPrintf, 0x10
 got_import gDLL_curves, 0x14
 got_import curveMoveAdvance, 0x18
 got_import objDrawModel, 0x1C
@@ -62,7 +62,7 @@ glabel WGboulder_control
 /* 0044 */ sw     $ra, 0x2C($sp)
 /* 0048 */ sw     $gp, 0x28($sp)
 /* 004C */ sw     $s0, 0x20($sp)
-/* 0050 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0050 */ lw     $t9, GOT_diPrintf($gp)
 /* 0054 */ lw     $s0, 0xB8($s1)
 /* 0058 */ lw     $a0, GOT_ro($gp)
 /* 005C */ lbu    $a1, 0x108($s0)

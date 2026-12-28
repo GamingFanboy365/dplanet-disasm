@@ -19,7 +19,7 @@ got_import D_8008C958, 0x10
 got_import gDLL_amsfx, 0x14
 got_import bitTableGet, 0x18
 got_import gDLL_expgfx, 0x1C
-got_import func_80060B20, 0x20
+got_import diPrintf, 0x20
 got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word VFP_Ladders2_setup
@@ -250,7 +250,7 @@ glabel VFP_Ladders2_controlSequences
 /* 02D8 */ lw     $gp, 0x20($sp)
 /* 02DC */ lh     $a1, 0x2($s0)
 /* 02E0 */ lh     $a2, 0x0($s0)
-/* 02E4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 02E4 */ lw     $t9, GOT_diPrintf($gp)
 /* 02E8 */ lw     $a0, GOT_ro($gp)
 /* 02EC */ sw     $v0, 0x10($sp)
 /* 02F0 */ lw     $a3, 0x2C($sp)
@@ -337,7 +337,7 @@ glabel VFP_Ladders2_seqCallback
 /* 0420 */ lw     $gp, 0x20($sp)
 /* 0424 */ lw     $v1, 0x34($sp)
 /* 0428 */ lw     $a3, 0x2C($sp)
-/* 042C */ lw     $t9, GOT_func_80060B20($gp)
+/* 042C */ lw     $t9, GOT_diPrintf($gp)
 /* 0430 */ lw     $a0, GOT_ro($gp)
 /* 0434 */ lh     $a1, 0x2($v1)
 /* 0438 */ lh     $a2, 0x0($v1)

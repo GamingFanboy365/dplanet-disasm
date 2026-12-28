@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import dllFree, 0x10
 got_import dllLoad, 0x14
-got_import func_8004D984, 0x18
+got_import shadowMarkChanged, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistance, 0x20
 got_import bitTableGet, 0x24
@@ -202,7 +202,7 @@ glabel IMIcicle_control
 /* 0240 */ lwc1   $f4, 0x0($v1)
 /* 0244 */ or     $a0, $s0, $zero
 /* 0248 */ swc1   $f4, 0x24($t3)
-/* 024C */ lw     $t9, GOT_func_8004D984($gp)
+/* 024C */ lw     $t9, GOT_shadowMarkChanged($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ b      .L738

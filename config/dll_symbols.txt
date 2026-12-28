@@ -633,8 +633,8 @@
 59:text:148 minimapDraw # Finds the map piece at the player and draws it with marks for player and helper.
 60:text:2F0 menuStartupUpdate # Per frame: times, fades and the change to the next screen.
 60:text:504 menuStartupDraw # Draws the first screens.
-61:text:164 menu61Update # Per frame: waits 621 frames, then goes to menu 5.
-61:text:2D8 menu61Draw # Draws the moving pictures of this screen.
+61:text:164 menuLogoUpdate # Per frame: waits 621 frames, then goes to menu 5.
+61:text:2D8 menuLogoDraw # Draws the moving pictures of this screen.
 62:text:31C menuStartpageUpdate # Per frame: language list and start button.
 62:text:76C menuStartpageDraw # Draws the list.
 62:text:8AC menuStartpageFree # Frees texture, list and text.
@@ -716,7 +716,7 @@
 76:text:148 wavepicCreate # Creates an effect of pictures cut into waving pieces, in one of 8 places.
 76:text:DA4 wavepicUpdate # Per frame: colours and opacity of all points; frees effects that have ended.
 76:text:18A8 wavepicDraw # Draws all effects with a view of their own.
-77:text:98 menu77Draw # Draws a number that it gets from the nearest object of group 0xA.
+77:text:98 menuScarabsDraw # Draws a number that it gets from the nearest object of group 0xA.
 78:text:D4 menuCreditsUpdate # Per frame: times and opacity of ten pages.
 78:text:570 menuCreditsDraw # Draws the open page.
 79:text:174 menuWarpUpdate # Per frame: opacity.
@@ -754,13 +754,13 @@
 86:text:D90 camLookTurn # Turns camera and player with the stick.
 86:text:1008 camLookStartReturn # Works out the turn and the flight back.
 86:text:1524 camLookStartFlyBack # Starts the flight back; the player fades in.
-87:text:18 cam87Start # Allocates the record with a view angle of 80.
-87:text:98 cam87Update # Per frame: distance 68 and height 48 around the target.
-87:text:3CC cam87End # Frees the record.
-87:text:41C cam87KeepDistance # Keeps the distance.
-87:text:4E4 cam87KeepHeight # Keeps the height between two limits.
-87:text:558 cam87AimYaw # Turns to the target.
-87:text:5E8 cam87AimPitch # Turns up or down to the target.
+87:text:18 cambikeStart # Allocates the record with a view angle of 80.
+87:text:98 cambikeUpdate # Per frame: distance 68 and height 48 around the target.
+87:text:3CC cambikeEnd # Frees the record.
+87:text:41C cambikeKeepDistance # Keeps the distance.
+87:text:4E4 cambikeKeepHeight # Keeps the height between two limits.
+87:text:558 cambikeAimYaw # Turns to the target.
+87:text:5E8 cambikeAimPitch # Turns up or down to the target.
 88:text:18 camOrbitStart # Allocates the record; distance 50.
 88:text:78 camOrbitUpdate # Per frame: the C buttons turn and the D-pad changes the distance (20 to 2000).
 88:text:340 camOrbitEnd # Frees the record.
@@ -786,44 +786,44 @@
 91:text:BC0 camTargetRelease # Lets the target go and goes back to the normal mode.
 91:text:C58 camTargetCollide # Moves the camera to its place with a test against the track.
 91:text:D34 camTargetGetOffset # From player to target; blends when another part of it is aimed at.
-92:text:18 cam92Start # Allocates the record and starts environment effect 0x84.
-92:text:F4 cam92Update # Per frame: view from a fixed side with a view angle of 40.
-92:text:4CC cam92End # Frees the record.
-93:text:18 cam93Start # Takes the values of the normal camera, or new ones with a time.
-93:text:340 cam93Update # Per frame: stands in the direction of the player at a distance and height.
-93:text:5E8 cam93End # Frees the record.
-93:text:63C cam93BlendValues # Step of the change to new values.
+92:text:18 camcloudrunnerStart # Allocates the record and starts environment effect 0x84.
+92:text:F4 camcloudrunnerUpdate # Per frame: view from a fixed side with a view angle of 40.
+92:text:4CC camcloudrunnerEnd # Frees the record.
+93:text:18 camclimbStart # Takes the values of the normal camera, or new ones with a time.
+93:text:340 camclimbUpdate # Per frame: stands in the direction of the player at a distance and height.
+93:text:5E8 camclimbEnd # Frees the record.
+93:text:63C camclimbBlendValues # Step of the change to new values.
 94:text:18 camCopyStart # Takes position, angles and view angle from a record.
 95:text:18 camTalkStart # Chooses side and distance for a view of two objects.
 95:text:320 camTalkUpdate # Per frame: view of the player and the locked object from the side.
 95:text:544 camTalkEnd # Frees the record.
-96:text:18 cam96Start # Works out a flight to the eyes of the player.
-96:text:4BC cam96Update # Per frame: like camLookUpdate.
-96:text:93C cam96End # Frees the record.
-96:text:9C4 cam96FlyIn # Like camLookFlyIn.
-96:text:CE0 cam96Turn # Turns camera and player with the stick.
-96:text:E60 cam96StartReturn # Like camLookStartReturn.
-96:text:137C cam96StartFlyBack # Like camLookStartFlyBack.
-97:text:18 cam97Start # Allocates the record.
-97:text:74 cam97Update # Per frame: moves round close to the player along a fixed curve.
-97:text:250 cam97End # Frees the record.
-98:text:18 cam98Start # Allocates the record.
-98:text:68 cam98Update # Per frame: 13 units in front of the player, 20 up.
-98:text:1A8 cam98End # Frees the record.
-99:text:18 cam99Start # Keeps the object to follow.
-99:text:94 cam99Update # Per frame: 60 units from the object, 80 up.
-100:text:18 cam100Start # Measures the free distance.
-100:text:64 cam100Update # Per frame: turns with the aim angles of the player.
-100:text:2E4 cam100MeasureDistance # Free distance from the player, up to 60.
+96:text:18 camlookmapStart # Works out a flight to the eyes of the player.
+96:text:4BC camlookmapUpdate # Per frame: like camLookUpdate.
+96:text:93C camlookmapEnd # Frees the record.
+96:text:9C4 camlookmapFlyIn # Like camLookFlyIn.
+96:text:CE0 camlookmapTurn # Turns camera and player with the stick.
+96:text:E60 camlookmapStartReturn # Like camLookStartReturn.
+96:text:137C camlookmapStartFlyBack # Like camLookStartFlyBack.
+97:text:18 camswingStart # Allocates the record.
+97:text:74 camswingUpdate # Per frame: moves round close to the player along a fixed curve.
+97:text:250 camswingEnd # Frees the record.
+98:text:18 camcurvewalkStart # Allocates the record.
+98:text:68 camcurvewalkUpdate # Per frame: 13 units in front of the player, 20 up.
+98:text:1A8 camcurvewalkEnd # Frees the record.
+99:text:18 camcannonStart # Keeps the object to follow.
+99:text:94 camcannonUpdate # Per frame: 60 units from the object, 80 up.
+100:text:18 camaimStart # Measures the free distance.
+100:text:64 camaimUpdate # Per frame: turns with the aim angles of the player.
+100:text:2E4 camaimMeasureDistance # Free distance from the player, up to 60.
 101:text:18 camFrontStart # Keeps a place and a distance.
 101:text:17C camFrontUpdate # Per frame: stands before the player and looks at him.
 101:text:2C4 camFrontEnd # Frees the record.
-102:text:18 cam102Start # Takes a start view and keeps it.
-102:text:138 cam102Update # Per frame: view along the line between objects 0x2AB and 0x4DC.
-102:text:61C cam102End # Frees the record.
-103:text:18 cam103Start # Allocates the record; height 200 below the player.
-103:text:98 cam103Update # Per frame: looks straight up or down with a fixed angle.
-103:text:1A4 cam103End # Frees the record.
+102:text:18 camdrakorStart # Takes a start view and keeps it.
+102:text:138 camdrakorUpdate # Per frame: view along the line between objects 0x2AB and 0x4DC.
+102:text:61C camdrakorEnd # Frees the record.
+103:text:18 campitStart # Allocates the record; height 200 below the player.
+103:text:98 campitUpdate # Per frame: looks straight up or down with a fixed angle.
+103:text:1A4 campitEnd # Frees the record.
 1:text:2E0 hudSetInstrumentsMode # Setting INSTRUMENTS of the options menu.
 2:text:1594 camcontrolSetTargetButton # Setting of the options menu for the Z button, as two bits.
 18:text:15D0 objfsaClearSpeed # Sets speeds of object and state record to 0.
@@ -1712,7 +1712,7 @@
 593:text:8E4 WL_deaddino_emptyFunction # does nothing, no caller
 593:text:8EC WL_deaddino_createMagic # creates a MagicDustMid (0x2CD) above it when it has dissolved
 596:text:678 WL_PressureSwit_seqCallback # sequence callback; only sets the flags
-597:text:428 dll597_checkPickup # A pressed at it and not carried: sets the carry values 0 and 0x28 and returns 1
+597:text:428 carryable_old_checkPickup # A pressed at it and not carried: sets the carry values 0 and 0x28 and returns 1
 598:text:364 WM_Wizard_seqCallback # sequence callback; hands on to one function per act of the map
 598:text:470 WM_Wizard_seqCallbackAct1 # act 1: events set bit 0xD0 or give the player 5 of something
 598:text:62C WM_Wizard_seqCallbackAct4 # act 4: only switches activation off
@@ -1830,8 +1830,8 @@
 669:text:13F4 DBExpWall_growCrack # grows a crack along the model's vertices that are marked by the colour (0x69, 0x78, 0x9E)
 669:text:17D4 DBExpWall_drawCrack # draws the triangles of the crack
 669:text:18EC DBExpWall_collectPieces # reads the model numbers of the objects of group 0x29
-671:text:540 dll671_growCrack # grows a crack along the model's vertices that have a given colour
-671:text:93C dll671_drawCrack # draws the triangles of the crack with a given alpha
+671:text:540 crackbeam_growCrack # grows a crack along the model's vertices that have a given colour
+671:text:93C crackbeam_drawCrack # draws the triangles of the crack with a given alpha
 672:text:844 DBwaterhole_scrollTexture # scrolls its texture forward or back
 672:text:924 DBwaterhole_updateSpout # bends and fades the vertices of the water jet by its progress and gives the point at its tip
 673:text:2CC DBbignest_seqCallback # sequence callback; opens or closes by its bits, watches the eggs until bit 0x425 is set
@@ -2047,7 +2047,7 @@
 206:text:18 projgfx20_createLongBeam # straight ribbon 530 units along x
 207:text:18 projgfx21_createShortBeam # straight ribbon from 130 units on x back to the object
 208:text:18 projgfx22_createForwardBeam # ribbon 140 units along z at height 25 with random bends
-209:text:18 dll209_createBeamToPlayer # ribbon from a random point 80 units around the object to the player; a projgfx script at the end of the list
+209:text:18 projgfxbeam_createBeamToPlayer # ribbon from a random point 80 units around the object to the player; a projgfx script at the end of the list
 210:text:0 Sabre_initStateTable # called by the constructor: fills the table of 81 state functions and the one of the second machine
 210:text:11A0 Sabre_updateStep # one time step: pads, state machine, damage by the kind of ground, speed limits, movement
 210:text:1BC0 Sabre_updateWeaponModel # attaches the weapon to hand or back by its state and changes its model
@@ -2985,7 +2985,7 @@
 331:text:1D34 CFTreasureChest_shared_seqCallback # by object: event 1 starts particle 0x44; chest 0x2B7 opens at once if its bit is set
 332:text:6C0 FXEmit_seqCallback # event 1 one burst, event 2 on or off; turns and emits while on
 332:text:8E8 FXEmit_emit # starts its particle, modgfx or projgfx effect with the flags of the placement
-335:text:B48 dll335_emptySeqCallback # sequence callback that does nothing
+335:text:B48 transporter_old_emptySeqCallback # sequence callback that does nothing
 338:text:5AC LFXEmitter_copySettings # copies a light description with its two sets of values
 338:text:6B8 LFXEmitter_getLight # number of its light, or -1
 338:text:6DC LFXEmitter_setRange # sets the range of its light if it has one
@@ -3022,8 +3022,8 @@
 356:text:1A04 XYZAnimator_saveShapes # keeps the first positions and bounds of its shapes
 357:text:1C8 ExplodeAnimator_burst # particles at random places of a box with random speed
 358:text:B6C DIMBossIceSmash_start # place relative to a parent point, speed, turn and acceleration from the placement
-359:text:440 dll359_seqCallback # command 1 sets its bit and blows up, command 2 only sets the bit
-359:text:514 dll359_explode # starts the three effects 0x100C, 0x100B and 0x100A
+359:text:440 seqexplode_seqCallback # command 1 sets its bit and blows up, command 2 only sets the bit
+359:text:514 seqexplode_explode # starts the three effects 0x100C, 0x100B and 0x100A
 360:text:3CC TDtextureCreato_calcShift # shift of the texture at a point, so that it seems to lie behind the surface
 360:text:610 TDtextureCreato_crossProduct # cross product of two directions with length 1
 360:text:6F8 TDtextureCreato_findVertices # first and last vertex of its shape in the map block
@@ -3031,14 +3031,14 @@
 360:text:874 TDtextureCreato_measureShape # largest extent in x, y, z and texture; called by nothing
 362:text:310 PortalTexAnimat_apply # writes the opacity to all vertices of its shapes; hides them at 0
 364:text:178 FEseqobject_seqCallback # sets bit 0x75, particles, and passes messages on to the SB_ShipHead
-365:text:E4 dll365_seqCallback # only clears one field of the sequence data
+365:text:E4 seqprop365_seqCallback # only clears one field of the sequence data
 366:text:3C0 CloudPrisonCont_emptyStart # called once when route tag 8 exists; does nothing
 367:text:728 CloudShipContro_countGuards # counts the guards of the table whose route can be found
 367:text:7F0 CloudShipContro_updateGuards # answers the guards' messages: hello, next route point, gone
 367:text:9DC CloudShipContro_startSpecial # marks one more walker when route tag 2 exists
 367:text:A3C CloudShipContro_updateSpecial # same as for the guards for route tag 2; reports the end of the route to another object
 367:text:D64 CloudShipContro_chooseNextPoint # next route point: along the tag, or one of the ways of a kind but not back
-368:text:424 dll368_seqCallback # type 0 fades out and in around a sequence and sets bit 0x41; type 6 sets the camera
+368:text:424 seqcontrol368_seqCallback # type 0 fades out and in around a sequence and sets bit 0x41; type 6 sets the camera
 369:text:4D0 CFGuardian_seqCallback # turns the neck to the player; command 2 makes six bone dusts, 3 ends the sequence
 369:text:678 CFGuardian_updateState # states 0 to 14: walks its ways, rides the wind lift, talks and takes item 0x2E8
 369:text:1B8C CFGuardian_createDust # creates six BoneDust objects around it
@@ -3120,7 +3120,7 @@
 381:text:35B0 RobotAnimPatrol_placeLight # sets place and speed of such a light
 383:text:19C CFPerch_seqCallback # ends the sequence when bit 0x4D is set
 384:text:26C CFPrisonCage_seqCallback # opens with item 0x44 (or message 0xA0005) and stays open by its bit
-385:text:110 dll385_seqCallback # only resets two fields of the sequence data
+385:text:110 seqprop385_seqCallback # only resets two fields of the sequence data
 386:text:38C CFWindSwitch_seqCallback # command 1 turns the bit of the switch over
 1:text:F24 hudGetOpenPage # returns the number of the page the C button menu shows (0 closed, 2-4 first level, 5-7 second level)
 1:text:F40 hudGetParentItem # returns the item whose own page of choices is open; users compare it with 0x387 or a food bag
@@ -3201,14 +3201,14 @@
 22:text:214C subtitlesGetObjectText # text number for one of three objects (0x438, 0x416, 0x459) from a table, else 0xCD
 22:text:21C0 subtitlesSetObjectText # changes the text number of one of these three objects
 22:text:2248 subtitlesSetShaking # 1: every word is drawn a second time, shifted and faded by chance
-23:text:24 dll23EmptyExport0 # does nothing
-23:text:30 dll23EmptyExport1 # does nothing
-23:text:18 dll23EmptyExport2 # does nothing
-23:text:3C dll23ReturnZeroExport3 # returns 0
-23:text:4C dll23EmptyExport4 # does nothing; SB_Cloudrunner and SB_ShipShadow still call it with (0, 100, 10) and (0, 30, 80)
-23:text:60 dll23EmptyExport5 # does nothing
-23:text:6C dll23SetUnusedValue # sets a variable to 3 that nothing reads
-23:text:8C dll23EmptyExport7 # does nothing
+23:text:24 empty23EmptyExport0 # does nothing
+23:text:30 empty23EmptyExport1 # does nothing
+23:text:18 empty23EmptyExport2 # does nothing
+23:text:3C empty23ReturnZeroExport3 # returns 0
+23:text:4C empty23EmptyExport4 # does nothing; SB_Cloudrunner and SB_ShipShadow still call it with (0, 100, 10) and (0, 30, 80)
+23:text:60 empty23EmptyExport5 # does nothing
+23:text:6C empty23SetUnusedValue # sets a variable to 3 that nothing reads
+23:text:8C empty23EmptyExport7 # does nothing
 24:text:1C88 waterfxSetRingSize # start size of new rings: 0.01 or the given number
 26:text:14C8 curvesGetNearestPair # gives the two points between which curvesNearestPlace found the nearest place
 29:text:94C gameplayEmptyExport5 # does nothing
@@ -3233,7 +3233,7 @@
 58:text:14E0 lightrampEmptyExport4 # does nothing
 60:text:4FC menuStartupEmptyExport1 # does nothing
 60:text:D0C menuStartupEmptyUnused # does nothing and is neither exported nor called
-61:text:2D0 menu61EmptyExport1 # does nothing
+61:text:2D0 menuLogoEmptyExport1 # does nothing
 62:text:764 menuStartpageEmptyExport1 # does nothing
 63:text:5A0 menuGameselectEmptyExport1 # does nothing
 64:text:42C menuCharselectEmptyExport1 # does nothing
@@ -3241,65 +3241,65 @@
 65:text:3404 menuOptionsCinemaChanged # answer on page 6, between CHEATS (5) and layout (7): empty, so CINEMA was never finished
 66:text:524 menuPauseEmptyExport1 # does nothing
 67:text:868 menuGameoverEmptyExport1 # does nothing
-68:text:C4 menu68EmptyUpdate # export 0, called per frame: returns 0
-68:text:D0 menu68EmptyExport1 # does nothing
-68:text:D8 menu68Draw # full-screen picture 2 with text 5 through a DLL that is missing, blinking window; then asks for menu 13
-69:text:18 menu69EmptyUpdate # export 0, called per frame: returns 0
-69:text:24 menu69EmptyExport1 # does nothing
-69:text:2C menu69EmptyDraw # draws nothing: the whole menu is empty
+68:text:C4 menuPressstartEmptyUpdate # export 0, called per frame: returns 0
+68:text:D0 menuPressstartEmptyExport1 # does nothing
+68:text:D8 menuPressstartDraw # full-screen picture 2 with text 5 through a DLL that is missing, blinking window; then asks for menu 13
+69:text:18 menuempty12EmptyUpdate # export 0, called per frame: returns 0
+69:text:24 menuempty12EmptyExport1 # does nothing
+69:text:2C menuempty12EmptyDraw # draws nothing: the whole menu is empty
 70:text:18 menuLevelselectEmptyUpdate # export 0, called per frame: returns 0; the draw function does the work
 70:text:24 menuLevelselectEmptyExport1 # does nothing
 71:text:34 menu71EmptyUpdate # export 0, called per frame: returns 0; the draw function does the work
 71:text:40 menu71EmptyExport1 # does nothing
-72:text:100 menu72EmptyUpdate # export 0, called per frame: returns 0
-72:text:10C menu72EmptyExport1 # does nothing
-72:text:114 menu72Draw # draws the list of textures from 0x1EE on as one picture at 160,160
+72:text:100 menuPicstripEmptyUpdate # export 0, called per frame: returns 0
+72:text:10C menuPicstripEmptyExport1 # does nothing
+72:text:114 menuPicstripDraw # draws the list of textures from 0x1EE on as one picture at 160,160
 73:text:540 textlistSetBackResult # value that textlistUpdate returns for the B button; -1 (nothing) at the start of a list
 73:text:764 textlistSetButtonsOn # with 0 the next textlistUpdate ignores the buttons once
 74:text:1104 picmenuGetChoice # number of the item that is shown at the place of an item: the choice left or right
 74:text:1134 picmenuSetChoice # sets this number
 74:text:11C0 picmenuGetPulse # opacity of the glowing chosen item, for other texts that pulse with it
 75:text:77C cmdmenuIsSelected # is this the element that takes the stick?
-77:text:84 menu77EmptyUpdate # export 0, called per frame: returns 0
-77:text:90 menu77EmptyExport1 # does nothing
+77:text:84 menuScarabsEmptyUpdate # export 0, called per frame: returns 0
+77:text:90 menuScarabsEmptyExport1 # does nothing
 78:text:568 menuCreditsEmptyExport1 # does nothing
 79:text:230 menuWarpEmptyExport1 # does nothing
-80:text:18 menu80EmptyUpdate # export 0, called per frame: returns 0
-80:text:24 menu80EmptyExport1 # does nothing
-80:text:2C menu80EmptyDraw # draws nothing: the whole menu is empty
-81:text:18 trigger81SetBit351 # run by Trigger command 0x19: game bit 0x351 on when entered, off when left
-81:text:A4 trigger81StartEnvironment # entered: environment effect 0x142, music action 5, bit 0x178; left: effect 0x60 and music of day or night
-81:text:224 trigger81StartMusic12 # entered: music action 12, bit 0x177; left: two music actions for day or night
-81:text:3C8 trigger81StartMusic9 # entered: music action 9; left: music action 4 at night, 1 by day
-81:text:4DC trigger81EmptyExport4 # does nothing
-82:text:18 trigger82EmptyExport0 # does nothing; its messages "in cave" and "out of cave" are still in the DLL
-82:text:30 trigger82UnusedText # not code: the texts "in cave" and "out of cave", which no instruction uses
-83:text:18 trigger83SetBit3EB # run by Trigger command 0x19: game bit 0x3EB on when entered, off when left
-83:text:A4 trigger83SetBit3EA # run by Trigger command 0x19: game bit 0x3EA on when entered, off when left
+80:text:18 menuempty17EmptyUpdate # export 0, called per frame: returns 0
+80:text:24 menuempty17EmptyExport1 # does nothing
+80:text:2C menuempty17EmptyDraw # draws nothing: the whole menu is empty
+81:text:18 trigscript00SetBit351 # run by Trigger command 0x19: game bit 0x351 on when entered, off when left
+81:text:A4 trigscript00StartEnvironment # entered: environment effect 0x142, music action 5, bit 0x178; left: effect 0x60 and music of day or night
+81:text:224 trigscript00StartMusic12 # entered: music action 12, bit 0x177; left: two music actions for day or night
+81:text:3C8 trigscript00StartMusic9 # entered: music action 9; left: music action 4 at night, 1 by day
+81:text:4DC trigscript00EmptyExport4 # does nothing
+82:text:18 trigscript01EmptyExport0 # does nothing; its messages "in cave" and "out of cave" are still in the DLL
+82:text:30 trigscript01UnusedText # not code: the texts "in cave" and "out of cave", which no instruction uses
+83:text:18 trigscript02SetBit3EB # run by Trigger command 0x19: game bit 0x3EB on when entered, off when left
+83:text:A4 trigscript02SetBit3EA # run by Trigger command 0x19: game bit 0x3EA on when entered, off when left
 84:text:24F0 camNormalReturnZero # returns 0; camNormalAvoidWalls asks it
 85:text:B04 camAttentionEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 86:text:A64 camLookEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-87:text:40C cam87EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+87:text:40C cambikeEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 88:text:380 camOrbitEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 89:text:E30 camPathEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 90:text:5C4 camStaticEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 91:text:BB0 camTargetEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-92:text:50C cam92EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-93:text:62C cam93EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+92:text:50C camcloudrunnerEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+93:text:62C camclimbEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 94:text:64 camCopyEmptyUpdate # export 1, per frame: does nothing, the sequence player writes the camera record itself
 94:text:70 camCopyEmptyEnd # export 2: does nothing
 94:text:7C camCopyEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 95:text:584 camTalkEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-96:text:990 cam96RequestReturn # export 3: values of size 1 that hold a 1 set the flag that cam96Update waits for
-97:text:290 cam97EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-98:text:1E8 cam98EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-99:text:1CC cam99EmptyEnd # export 2: does nothing
-99:text:1D8 cam99EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-100:text:2C8 cam100EmptyEnd # export 2: does nothing
-100:text:2D4 cam100EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+96:text:990 camlookmapRequestReturn # export 3: values of size 1 that hold a 1 set the flag that camlookmapUpdate waits for
+97:text:290 camswingEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+98:text:1E8 camcurvewalkEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+99:text:1CC camcannonEmptyEnd # export 2: does nothing
+99:text:1D8 camcannonEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+100:text:2C8 camaimEmptyEnd # export 2: does nothing
+100:text:2D4 camaimEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 101:text:304 camFrontEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-102:text:65C cam102EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
-103:text:1E4 cam103EmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+102:text:65C camdrakorEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
+103:text:1E4 campitEmptySetValues # export 3 (values from camcontrolCallExport3): does nothing
 34:text:18 partfx_1500_emptyExport0 # export 0: empty
 34:text:20 partfx_1500_update # export 2, every frame: advances two rising 0-1 values and two sines; no effect here reads them
 34:text:194 partfx_1500_start # export 1: fills the settings of effects 900-935 and 1501-1532 for expgfxAdd; else -1
@@ -3430,3 +3430,133 @@
 177:text:18 modgfx73_start # long purple beam that pulses until modgfxFinish, with particles 1757 and 1758 (boss Drakor)
 178:text:18 modgfx74_start # short breath of flame streaks pointing forward, 76 ticks (Tricky, Kyte)
 179:text:18 modgfx75_start # copy of modgfx10 (camp fire flame), but the count of its sparks is 0
+124:text:18 modgfx20_emptyStart  # same code as modgfx00_emptyStart: the only export: returns 0, starts no effect
+167:text:18 modgfx63_start  # same code as modgfx60_start: as modgfx58 (fan of white streaks), but drawn without depth test (flag 0x10)
+169:text:18 modgfx65_start  # same code as modgfx60_start: as modgfx58 (fan of white streaks), but drawn without depth test (flag 0x10)
+186:text:18 projgfx00_emptyStart  # same code as modgfx00_emptyStart: the only export: returns 0, starts no effect
+212:text:1864 Kyte_checkPointBits  # same code as Tricky_checkPointBits: returns the route point if its two game bits allow it, else 0
+222:text:1E80 SnowWormSmall_moveStateDie  # same code as SandEels_moveStateDie
+224:text:E84 RopeBaddie_emptySeqCallback  # same code as animseqReturnZeroExport15
+225:text:0 SabreBaddie_initStates  # same code as SandEels_initStates: fills the tables of 14 move states and 8 logic states
+225:text:2190 SabreBaddie_stateDead  # same code as WallCrawler_stateDead
+228:text:0 Caictua_initStates  # same code as WallCrawler_initStates: fills the tables of 4 move states and 6 logic states
+228:text:1AB4 Caictua_stateHurt  # same code as SnowWormSmall_stateHurt
+228:text:1BAC Caictua_stateDead  # same code as WallCrawler_stateDead
+232:text:A88 VampireBat_stateStart  # same code as BassaltWeavel_stateStart
+234:text:A10 ScorpionRobot_isInRange  # same code as BigScorpionRobo_isInRange: 1 if two objects are not further apart than arg2
+234:text:AA0 ScorpionRobot_spinUp  # same code as BigScorpionRobo_spinUp: raises the spin speed (added to an angle every frame) up to 0x10E1
+234:text:B00 ScorpionRobot_spinDown  # same code as BigScorpionRobo_spinDown: lowers the spin speed by 40 a frame down to 0
+235:text:0 Swoop_initStates  # same code as BigScorpionRobo_initStates: fills the tables of 7 move states and 1 logic state
+235:text:2E64 Swoop_stateEmpty  # same code as SandGrabber_emptyState
+237:text:1874 WG_PollenCannon_stateEmpty  # same code as SandGrabber_emptyState
+237:text:1F8 WG_PollenCannon_calcLaunchAngle  # same code as Caictua_calcLaunchAngle: angle for a throw to a point from distance, height, speed and gravity; lower or higher solution
+238:text:0 WG_Triffid_initStates  # same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+238:text:C90 WG_Triffid_stateEmpty  # same code as WG_PollenPod_stateEmpty: only logic state: returns 0
+239:text:0 WG_Tentacle_initStates  # same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+239:text:830 WG_Tentacle_stateWaitTarget  # same code as WG_Triffid_stateWaitTarget
+239:text:AD0 WG_Tentacle_stateDying  # same code as WG_Triffid_stateDying
+239:text:BD4 WG_Tentacle_stateDead  # same code as WG_Triffid_stateDead
+239:text:D10 WG_Tentacle_stateEmpty  # same code as WG_PollenPod_stateEmpty: only logic state: returns 0
+240:text:0 Skeetla_initStates  # same code as WG_PollenCannon_initStates
+242:text:760 GP_ChimneySwipe_stateEmpty  # same code as WG_PollenPod_stateEmpty
+243:text:1F54 Lunaimar_logicAppear  # same code as SnowWormSmall_stateRise
+243:text:1FE4 Lunaimar_logicHurt  # same code as SnowWormSmall_stateHurt
+243:text:20EC Lunaimar_logicDead  # same code as SandEels_stateDead
+248:text:A5C PirahnaBaddie_move  # same code as PinPonBaddie_move: follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+250:text:A5C TurtleBaddie_move  # same code as PinPonBaddie_move: follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+256:text:B9C FlameThrowerSpe_emptyExport9  # same code as dll81_func_4DC
+259:text:3D0 icebeam_homeOnTarget  # same code as projball_homeOnTarget: turns its flight direction a limited step towards the target point; speed stays 5
+315:text:41C sidefoodbagGene_hasBag  # same code as foodbagGeneral_hasBag: has the player any food bag?
+315:text:4DC sidefoodbagGene_updateSize  # same code as foodbagGeneral_updateSize: asks for the size of the bags found
+315:text:594 sidefoodbagGene_takeFood  # same code as foodbagGeneral_takeFood: takes the food of a game bit out of the bag
+334:text:D8C KP_Transporter_emptySeqCallback  # same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+342:text:540 LaserEmitter_seqCallback  # same code as AreaFXEmit_seqCallback: event 1 lets it emit once
+397:text:1544 CFTreasRobo_startCurve  # same code as movelibStartCurve
+397:text:16B0 CFTreasRobo_startSparks  # same code as RobotAnimPatrol_startSparks: hit: 8 to 12 trails of sparks from the point of the hit for 400 ticks
+397:text:1844 CFTreasRobo_updateSparks  # same code as RobotAnimPatrol_updateSparks: trails wander around the body; true when over
+397:text:1B50 CFTreasRobo_anglesFromVector  # same code as RobotAnimPatrol_anglesFromVector: direction as two angles
+401:text:10D4 CFRemovalSharpy_advanceCurve  # same code as movelibAdvanceCurve
+428:text:44C DFmole_emptySeqCallback  # same code as animseqReturnZeroExport15
+428:text:704 DFmole_lookForTarget  # same code as RopeBaddie_lookForTarget: without a target: hits off, takes a target in range
+437:text:139C EWTrobotpatrol_initMovement  # same code as RobotPatrol_initMovement: mass, thrust and float height
+437:text:15F8 EWTrobotpatrol_steer  # same code as RobotPatrol_steer: mode 0 brakes, mode 1 flies to the point
+437:text:1BF0 EWTrobotpatrol_initJets  # same code as RobotPatrol_initJets: copies the four directions of the jets
+437:text:2060 EWTrobotpatrol_initGun  # same code as RobotPatrol_initGun: start values of the gun
+437:text:208C EWTrobotpatrol_updateGun  # same code as RobotPatrol_updateGun: aims once per round of the animation
+437:text:2158 EWTrobotpatrol_shoot  # same code as RobotPatrol_shoot: if turned to the target: sound, projectile 0x2007 and particle at the hit point
+437:text:2C38 EWTrobotpatrol_traceBeam  # same code as RobotPatrol_traceBeam: end of the beam at the target, a wall or its full length
+437:text:2ED4 EWTrobotpatrol_aimGun  # same code as RobotPatrol_aimGun: turns head and gun to where the target will be, or looks around
+437:text:3454 EWTrobotpatrol_updateLight  # same code as RobotPatrol_updateLight: swings the light cone, ends it at walls, pulses the colour
+437:text:38C4 EWTrobotpatrol_readPad  # same code as RobotPatrol_readPad: reads stick and buttons of controller 3; nothing uses them any more
+437:text:3AC8 EWTrobotpatrol_seqCallback  # same code as seqprop365_seqCallback: only clears one field of the sequence data
+437:text:3B70 EWTrobotpatrol_startSparks  # same code as RobotAnimPatrol_startSparks: hit: 8 to 12 trails of sparks from the point of the hit for 400 ticks
+437:text:4004 EWTrobotpatrol_anglesFromVector  # same code as RobotAnimPatrol_anglesFromVector: direction as two angles
+472:text:13E0 GPSH_Shrine_handleMessages  # same code as MMSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+486:text:1194 CCSH_Shrine_handleMessages  # same code as NWSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+488:text:FEC WGSH_Shrine_handleMessages  # same code as DFSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+490:text:700 WGSH_flybaddie_nextCurvePoint  # same code as GPSH_flybaddie_nextCurvePoint: Shifts the four spline points and adds a new one at a random angle around its centre.
+498:text:108 NWanimice_emptySeqCallback  # same code as dll335_func_B48
+508:text:1B9C SHthorntail_updateKind2  # same code as SHthorntail_updateKind1
+508:text:1F64 SHthorntail_emptyKind3Act  # same code as DFlog_emptyExport20
+534:text:278 DIMGate_emptySeqCallback  # same code as dll335_func_B48
+553:text:F8 WGmutant_emptySeqCallback  # same code as dll335_func_B48
+558:text:0 DIM2PrisonMammo_initStates  # same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+558:text:46C DIM2PrisonMammo_stopMoving  # same code as Sabre_stopMoving: sets all speeds to 0
+566:text:194 DIM_BossGut_seqCallback  # same code as GPSH_Colrise_seqCallback: Only sets two fields of the sequence.
+598:text:610 WM_Wizard_emptyAct  # same code as animseqReturnZeroExport15
+610:text:5C4 WL_spiritplace_seqCallback  # same code as GPSH_Colrise_seqCallback: Only sets two fields of the sequence.
+619:text:AAC VFP_LevelContro_controlAct3  # same code as VFP_LevelContro_controlAct2
+626:text:1834 VFP_stepstone_emptySeqCallback  # same code as animseqReturnZeroExport15
+632:text:1C4 VFP_coreplathol_emptySeqCallback  # same code as animseqReturnZeroExport15
+635:text:208 VFP_lavapool_seqCallbackReturnOne  # same code as raceReturnOneExport6
+641:text:91C DFPLift1_emptySeqCallback  # same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+643:text:988 DFP_DoorSwitch2_emptySeqCallback  # same code as dll335_func_B48
+644:text:6AC DFP_floorbar_emptySeqCallback  # same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+645:text:598 DFP_wallbar_emptySeqCallback  # same code as dll335_func_B48
+647:text:784 DFP_RotatePuzzl_emptySeqCallback  # same code as animseqReturnZeroExport15
+652:text:45C DFP_SpellPlace_emptySeqCallback  # same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+658:text:153C DBPointMum_findRoutePoint  # same code as CFCloudBaby_findRoutePoint: nearest route point of a kind and way
+658:text:18B8 DBPointMum_startCurve  # same code as movelibStartCurve
+658:text:1944 DBPointMum_advanceCurve  # same code as movelibAdvanceCurve
+658:text:1C24 DBPointMum_measureCurve  # same code as movelibHermiteLength
+659:text:57C DBTrigger_calcBounds  # same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+667:text:4B4 DBMagicBridge_seqCallback  # same code as DIMMagicBridge_seqCallback: Makes the parts of the bridge appear one after the other.
+667:text:620 DBMagicBridge_scrollTextures  # same code as DIMMagicBridge_scrollTextures: Scrolls 20 textures and moves on the wave.
+675:text:714 DBWaterCurve_scrollTexture  # same code as DBwaterhole_scrollTexture: scrolls its texture forward or back
+677:text:FA0 DBlgtbeam_calcBounds  # same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+687:text:1E0 DBScaleTile_calcBounds  # same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+688:text:0 DBstealerworm_initStates  # same code as RopeBaddie_initStates: fills the tables of 10 move states and 6 logic states
+688:text:1048 DBstealerworm_createSpit  # same code as SnowWormSmall_createSpit: creates object 0x30A flying in an arc to the target, time by distance; allows for PAL (50 frames)
+697:text:0 BossDrakor_initStates  # same code as DIM_BossTonsil_initStates: fills the tables of 2 movement and 2 logic states
+707:text:558 KamerianBoss_calcLaunchAngle  # same code as Caictua_calcLaunchAngle: angle for a throw to a point from distance, height, speed and gravity; lower or higher solution
+712:text:1D34 DIMSnowHorn1_stopMoving  # same code as Sabre_stopMoving: sets all speeds to 0
+712:text:7C0 DIMSnowHorn1_updateFocusPoint  # same code as DIM2PrisonMammo_updateFocusPoint: puts the point (0, -30, -20) of the object into field 0x20 of its 0x64 record (shadow)
+713:text:1D5C DR_EarthWarrior_getSteerLean  # same code as DIMSnowHorn1_getSteerLean: always 0: no lean for the rider's blend animation
+713:text:2174 DR_EarthWarrior_stopMoving  # same code as Sabre_stopMoving: sets all speeds to 0
+714:text:1488 DR_CloudRunner_getSteerLean  # same code as DIMSnowHorn1_getSteerLean: always 0: no lean for the rider's blend animation
+714:text:14B0 DR_CloudRunner_getRiderAnimSpeed  # same code as DR_EarthWarrior_getRiderAnimSpeed: returns 5.0 and 0: rider copies the animal's animation progress
+714:text:14F4 DR_CloudRunner_applyRiderMatrix  # same code as DR_EarthWarrior_applyRiderMatrix: matrix of attach point 2 at the given scale made current for the rider
+714:text:18AC DR_CloudRunner_stopMoving  # same code as Sabre_stopMoving: sets all speeds to 0
+714:text:8F8 DR_CloudRunner_placeShadow  # same code as Kyte_placeShadow: puts the shadow under the object: place of the object, height over the ground
+719:text:438 CCvines_kyteCommand  # same code as FlameObject_kyteCommand: 0: Kyte starts to flame it (sound 0x591), 1: Kyte stops
+728:text:BF0 CRSnowClaw_sitOnBike  # same code as GPSharpClaw_sitOnBike: Copies the bike's seat position and angles; also draws the bike if asked.
+728:text:D58 CRSnowClaw_animateRide  # same code as GPSharpClaw_animateRide: Leaning left and right and animation speed from the bike.
+730:text:34C CRSpellstone_emptySeqCallback  # same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+732:text:1B9C CRSnow_getRiderAnimSpeed  # same code as IMSnow_getRiderAnimSpeed
+732:text:22BC CRSnow_initDriveValues  # same code as IMSnow_initDriveValues: sets mass 90, gravity -11, friction and drag values used by the movement step
+732:text:3618 CRSnow_readStick  # same code as IMSnow_readStick: stick x and y of the given sub-frame into 0xE/0xF
+732:text:4B30 CRSnow_emptyExport20  # same code as IMSnow_emptyExport20: does nothing
+734:text:D30 DR_PushCart_createLight  # same code as DBbullet_createLight: creates an LFXEmitter (0x263)
+735:text:750 DRbullet_release  # same code as DBbullet_release
+735:text:7A0 DRbullet_startExplosion  # same code as DBbullet_startExplosion
+746:text:648 DR_Vines_createLight  # same code as DBbullet_createLight: creates an LFXEmitter (0x263)
+750:text:F94 DR_HighTop_stopMoving  # same code as Sabre_stopMoving: sets all speeds to 0
+765:text:224 DR_EarthCallPad_createHelperD4  # same code as DR_CloudRunner_createHelperD4: creates object 0xD4 at its place with the given number
+769:text:1F1C SPShopKeeper_stateEmpty  # same code as BigScorpionRobo_stateEmpty
+771:text:6BC SPDrape_toggleSideBit  # same code as SHVineDoor_toggleSideBit: On opening and when shut: toggles the bit for the side of the door the camera is on.
+774:text:318 WCKingEarthWalk_placeShadow  # same code as WCQueenEarthWal_placeShadow: shadow at a point 8 in front of it
+781:text:5DC WCPressureSwitc_addObject  # same code as WCTemplePressur_addObject: remembers an object standing on the plate and its place
+781:text:648 WCPressureSwitc_isPressed  # same code as WCTemplePressur_isPressed: does a remembered object still stand in its place? forgets the others
+790:text:644 WCTempleBridge_scrollTextures  # same code as DIMMagicBridge_scrollTextures: Scrolls 20 textures and moves on the wave.
+793:text:9E0 BWLog_getMountSide  # same code as DFlog_getMountSide: Export: 1 or 2, on which side of the log the player stands.
+793:text:B28 BWLog_getSeatPos  # same code as DFlog_getSeatPos: Export: own position for the rider.

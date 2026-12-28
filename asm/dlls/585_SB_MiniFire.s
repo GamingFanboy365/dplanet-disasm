@@ -22,9 +22,9 @@ got_import D_8008C958, 0x1C
 got_import gDLL_partfx, 0x20
 got_import D_8008C950, 0x24
 got_import objDelete, 0x28
-got_import func_8003E9B4, 0x2C
+got_import texBlockModes, 0x2C
 got_import objDrawModel, 0x30
-got_import func_8003E9D0, 0x34
+got_import texAllowModes, 0x34
 got_import gDLL_expgfx, 0x38
 got_import gDLL_modgfx, 0x3C
 dll_gp_relocs
@@ -318,7 +318,7 @@ glabel SB_MiniFire_print
 /* 0410 */ lb     $t6, 0x3F($sp)
 /* 0414 */ beql   $t6, $zero, .L478
 /* 0418 */ lw     $ra, 0x24($sp)
-/* 041C */ lw     $t9, GOT_func_8003E9B4($gp)
+/* 041C */ lw     $t9, GOT_texBlockModes($gp)
 /* 0420 */ addiu  $a0, $zero, 0x8
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
@@ -336,7 +336,7 @@ glabel SB_MiniFire_print
 /* 0458 */ sw     $t7, 0x10($sp)
 /* 045C */ lw     $gp, 0x20($sp)
 /* 0460 */ addiu  $a0, $zero, 0x8
-/* 0464 */ lw     $t9, GOT_func_8003E9D0($gp)
+/* 0464 */ lw     $t9, GOT_texAllowModes($gp)
 /* 0468 */ jalr   $t9
 /* 046C */ nop
 /* 0470 */ lw     $gp, 0x20($sp)

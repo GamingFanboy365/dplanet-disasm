@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objHitsOn, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import bitTableSet, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
@@ -246,7 +246,7 @@ glabel MMP_Bridge_setup
 /* 02D0 */ b      .L2EC
 /* 02D4 */ lw     $gp, 0x20($sp)
 .L2D8:
-/* 02D8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02D8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02DC */ or     $a0, $s1, $zero
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
@@ -354,7 +354,7 @@ glabel MMP_Bridge_control
 /* 0460 */ sw     $a2, 0x24($sp)
 /* 0464 */ lw     $gp, 0x18($sp)
 /* 0468 */ lw     $a0, 0x28($sp)
-/* 046C */ lw     $t9, GOT_func_800267A4($gp)
+/* 046C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ lw     $gp, 0x18($sp)

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objFindTexture, 0x14
-got_import func_80060B20, 0x18
+got_import diPrintf, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
 got_import bitTableSet, 0x24
@@ -109,7 +109,7 @@ glabel GP_ShrinePillar_control
 /* 00F4 */ sw     $gp, 0x18($sp)
 /* 00F8 */ or     $a1, $a0, $zero
 /* 00FC */ lw     $t6, 0xB8($a1)
-/* 0100 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0100 */ lw     $t9, GOT_diPrintf($gp)
 /* 0104 */ lw     $a0, GOT_ro($gp)
 /* 0108 */ sw     $t6, 0x2C($sp)
 /* 010C */ lw     $t7, 0x4C($a1)
@@ -233,7 +233,7 @@ glabel GP_ShrinePillar_seqCallback
 /* 028C */ sw     $a1, 0x44($sp)
 /* 0290 */ sw     $a2, 0x48($sp)
 /* 0294 */ lw     $t6, 0x40($sp)
-/* 0298 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0298 */ lw     $t9, GOT_diPrintf($gp)
 /* 029C */ lw     $a0, GOT_ro($gp)
 /* 02A0 */ lw     $s0, 0xB8($t6)
 /* 02A4 */ lw     $t0, 0x4C($t6)

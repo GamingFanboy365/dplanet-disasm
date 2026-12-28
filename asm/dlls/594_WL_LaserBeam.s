@@ -18,7 +18,7 @@ dll_got
 got_import objAllocMessages, 0x10
 got_import mathRnd, 0x14
 got_import dllLoad, 0x18
-got_import func_8003CD7C, 0x1C
+got_import texLoad, 0x1C
 got_import D_8008C950, 0x20
 got_import bitTableGet, 0x24
 got_import gDLL_amsfx, 0x28
@@ -112,7 +112,7 @@ glabel WL_LaserBeam_setup
 /* 00E0 */ lw     $t3, 0x0($s0)
 /* 00E4 */ bnel   $t3, $zero, .L164
 /* 00E8 */ lw     $ra, 0x1C($sp)
-/* 00EC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00EC */ lw     $t9, GOT_texLoad($gp)
 /* 00F0 */ addiu  $a0, $zero, 0x3E9
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
@@ -126,7 +126,7 @@ glabel WL_LaserBeam_setup
 /* 0114 */ lw     $t4, 0x0($s0)
 /* 0118 */ bnel   $t4, $zero, .L164
 /* 011C */ lw     $ra, 0x1C($sp)
-/* 0120 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0120 */ lw     $t9, GOT_texLoad($gp)
 /* 0124 */ addiu  $a0, $zero, 0x23D
 /* 0128 */ jalr   $t9
 /* 012C */ nop
@@ -137,7 +137,7 @@ glabel WL_LaserBeam_setup
 .L140:
 /* 0140 */ bnel   $t5, $zero, .L164
 /* 0144 */ lw     $ra, 0x1C($sp)
-/* 0148 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0148 */ lw     $t9, GOT_texLoad($gp)
 /* 014C */ addiu  $a0, $zero, 0xD9
 /* 0150 */ jalr   $t9
 /* 0154 */ nop

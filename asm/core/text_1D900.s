@@ -2066,7 +2066,8 @@ glabel modelTintVertices
     /* 1F6A0 8001EAA0 27BD0068 */   addiu     $sp, $sp, 0x68
 endlabel modelTintVertices
 
-glabel func_8001EAA4
+/* takes a share of a colour off the ambient light; used by Beacon and WMinroom */
+glabel lightDarkenSky
     /* 1F6A4 8001EAA4 AFA40000 */  sw         $a0, 0x0($sp)
     /* 1F6A8 8001EAA8 308E00FF */  andi       $t6, $a0, 0xFF
     /* 1F6AC 8001EAAC AFA50004 */  sw         $a1, 0x4($sp)
@@ -2125,7 +2126,7 @@ glabel func_8001EAA4
     /* 1F774 8001EB74 A02D0CA4 */  sb         $t5, %lo(D_80090CA4)($at)
     /* 1F778 8001EB78 03E00008 */  jr         $ra
     /* 1F77C 8001EB7C 00000000 */   nop
-endlabel func_8001EAA4
+endlabel lightDarkenSky
 
 /* Empties the list of lights for a new frame. */
 glabel lightClear
@@ -2152,19 +2153,21 @@ glabel lightClear
     /* 1F7CC 8001EBCC 00000000 */   nop
 endlabel lightClear
 
-glabel func_8001EBD0
+/* flag: light comes from a fixed direction overhead; set by Trigger action 6 */
+glabel lightSetOverhead
     /* 1F7D0 8001EBD0 3C018009 */  lui        $at, %hi(D_80090CB0)
     /* 1F7D4 8001EBD4 A0240CB0 */  sb         $a0, %lo(D_80090CB0)($at)
     /* 1F7D8 8001EBD8 03E00008 */  jr         $ra
     /* 1F7DC 8001EBDC 00000000 */   nop
-endlabel func_8001EBD0
+endlabel lightSetOverhead
 
-glabel func_8001EBE0
+/* flag of lightSetOverhead; shadows and the drawn sun ask for it */
+glabel lightIsOverhead
     /* 1F7E0 8001EBE0 3C028009 */  lui        $v0, %hi(D_80090CB0)
     /* 1F7E4 8001EBE4 90420CB0 */  lbu        $v0, %lo(D_80090CB0)($v0)
     /* 1F7E8 8001EBE8 03E00008 */  jr         $ra
     /* 1F7EC 8001EBEC 00000000 */   nop
-endlabel func_8001EBE0
+endlabel lightIsOverhead
 
 /* Sets direction and colours of the sun or moon light; called by newday. */
 glabel lightSetSky
@@ -2511,7 +2514,7 @@ glabel modelCalcReflectionUvs
     /* 1FCD0 8001F0D0 F7B60020 */  sdc1       $f22, 0x20($sp)
     /* 1FCD4 8001F0D4 F7B40018 */  sdc1       $f20, 0x18($sp)
     /* 1FCD8 8001F0D8 AFA400F8 */  sw         $a0, 0xF8($sp)
-    /* 1FCDC 8001F0DC 0C010763 */  jal        func_80041D8C
+    /* 1FCDC 8001F0DC 0C010763 */  jal        trackHasReflections
     /* 1FCE0 8001F0E0 00000000 */   nop
     /* 1FCE4 8001F0E4 504000E5 */  beql       $v0, $zero, .L8001F47C
     /* 1FCE8 8001F0E8 8FBF006C */   lw        $ra, 0x6C($sp)

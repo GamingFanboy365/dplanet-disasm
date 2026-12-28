@@ -20,7 +20,7 @@ dll_export cmdmenuSetEnabled  # 11
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import texFree, 0x14
 got_import mmAlloc, 0x18
 got_import mmFree, 0x1C
@@ -31,7 +31,7 @@ got_import gDLL_amsfx, 0x2C
 got_import joyClampStickX, 0x30
 got_import D_8008C958, 0x34
 got_import joyGetPressed, 0x38
-got_import func_8003825C, 0x3C
+got_import texDrawRectWhole, 0x3C
 got_import fontSetWindowFont, 0x40
 got_import fontSetWindowTextColour, 0x44
 got_import fontAddText, 0x48
@@ -71,7 +71,7 @@ glabel cmdmenu_ctor
 /* 0038 */ addiu  $s0, $s0, %lo(bss_0)
 /* 003C */ addiu  $s2, $s2, %lo(bss_1C)
 .L40:
-/* 0040 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0040 */ lw     $t9, GOT_texLoad($gp)
 /* 0044 */ lh     $a0, 0x0($s1)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -668,7 +668,7 @@ glabel cmdmenuDrawSlider
 /* 0838 */ sw     $ra, 0x2C($sp)
 /* 083C */ sw     $gp, 0x28($sp)
 /* 0840 */ sw     $a1, 0x34($sp)
-/* 0844 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0844 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0848 */ lh     $a2, 0x0($s0)
 /* 084C */ lh     $a3, 0x2($s0)
 /* 0850 */ lw     $a1, GOT_bss($gp)
@@ -718,7 +718,7 @@ glabel cmdmenuDrawSlider
 /* 08FC */ addu   $t8, $t6, $t7
 /* 0900 */ lw     $a1, 0x0($t8)
 /* 0904 */ sw     $t9, 0x18($sp)
-/* 0908 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0908 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 090C */ sw     $zero, 0x1C($sp)
 /* 0910 */ sw     $zero, 0x14($sp)
 /* 0914 */ sw     $zero, 0x10($sp)
@@ -771,7 +771,7 @@ glabel cmdmenuDrawTickBox
 /* 09B4 */ addiu  $v1, $zero, 0xFF
 .L9B8:
 /* 09B8 */ lw     $t1, GOT_bss($gp)
-/* 09BC */ lw     $t9, GOT_func_8003825C($gp)
+/* 09BC */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 09C0 */ lh     $a2, 0x0($s0)
 /* 09C4 */ addiu  $t1, $t1, %lo(bss_0)
 /* 09C8 */ addu   $t2, $t0, $t1

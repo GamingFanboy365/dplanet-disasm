@@ -28,7 +28,7 @@ got_import bitTableSet, 0x34
 got_import vec3fDistanceXZ, 0x38
 got_import joyGetPressed, 0x3C
 got_import objSendMessage, 0x40
-got_import func_80060B20, 0x44
+got_import diPrintf, 0x44
 got_import gDLL_partfx, 0x48
 got_import gDLL_curves, 0x4C
 got_import curveMoveAdvance, 0x50
@@ -625,7 +625,7 @@ glabel DB_egg_control
 /* 0848 */ b      .LC24
 /* 084C */ sb     $t9, 0xAF($s0)
 .L850:
-/* 0850 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0850 */ lw     $t9, GOT_diPrintf($gp)
 /* 0854 */ lw     $a0, GOT_ro($gp)
 /* 0858 */ jalr   $t9
 /* 085C */ addiu  $a0, $a0, %lo(ro_0)
@@ -858,7 +858,7 @@ glabel DB_egg_control
 /* 0BB0 */ nop
 /* 0BB4 */ mul.s  $f16, $f6, $f8
 /* 0BB8 */ swc1   $f16, 0x2C($s0)
-/* 0BBC */ lw     $t9, GOT_func_80060B20($gp)
+/* 0BBC */ lw     $t9, GOT_diPrintf($gp)
 /* 0BC0 */ jalr   $t9
 /* 0BC4 */ nop
 /* 0BC8 */ lw     $gp, 0x20($sp)

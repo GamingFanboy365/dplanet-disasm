@@ -12,10 +12,10 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import fontLoad, 0x18
 got_import gDLL_gametext, 0x1C
-got_import func_80010028, 0x20
+got_import menuGetCanContinue, 0x20
 got_import gDLL_picmenu, 0x24
 got_import texFree, 0x28
 got_import fontUnload, 0x2C
@@ -37,8 +37,8 @@ got_import fontClearWindow, 0x68
 got_import fontSetWindowFont, 0x6C
 got_import fontSetWindowTextColour, 0x70
 got_import fontAddText, 0x74
-got_import func_8003825C, 0x78
-got_import func_8005F6DC, 0x7C
+got_import texDrawRectWhole, 0x78
+got_import sprintf, 0x7C
 got_import fontDrawWindow, 0x80
 dll_gp_relocs
     .word menu_gameover_ctor
@@ -67,7 +67,7 @@ glabel menu_gameover_ctor
 /* 0034 */ lw     $gp, 0x38($sp)
 /* 0038 */ sw     $v0, 0x44($sp)
 /* 003C */ addiu  $a0, $zero, 0x310
-/* 0040 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0040 */ lw     $t9, GOT_texLoad($gp)
 /* 0044 */ jalr   $t9
 /* 0048 */ nop
 /* 004C */ lw     $gp, 0x38($sp)
@@ -90,7 +90,7 @@ glabel menu_gameover_ctor
 /* 0090 */ lw     $at, GOT_bss($gp)
 /* 0094 */ sw     $v0, %lo(bss_0)($at)
 /* 0098 */ sb     $t1, 0xB($t2)
-/* 009C */ lw     $t9, GOT_func_80010028($gp)
+/* 009C */ lw     $t9, GOT_menuGetCanContinue($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ addiu  $v1, $zero, 0x1
@@ -1224,7 +1224,7 @@ glabel menuGameoverDraw
 /* 1164 */ lw     $gp, 0x28($sp)
 /* 1168 */ lw     $a0, 0x68($sp)
 /* 116C */ sw     $t9, 0x18($sp)
-/* 1170 */ lw     $t9, GOT_func_8003825C($gp)
+/* 1170 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 1174 */ lw     $a1, GOT_bss($gp)
 /* 1178 */ addiu  $a2, $zero, 0xF
 /* 117C */ addiu  $a3, $zero, 0x24
@@ -1241,7 +1241,7 @@ glabel menuGameoverDraw
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x28($sp)
 /* 11B0 */ lw     $t2, 0x50($sp)
-/* 11B4 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 11B4 */ lw     $t9, GOT_sprintf($gp)
 /* 11B8 */ lw     $a0, GOT_bss($gp)
 /* 11BC */ lw     $a1, GOT_ro($gp)
 /* 11C0 */ lb     $a2, 0xB($t2)

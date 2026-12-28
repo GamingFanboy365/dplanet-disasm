@@ -20,7 +20,7 @@ got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
 got_import objGetPlayer, 0x1C
 got_import objFindNearestInGroup, 0x20
-got_import func_800267A4, 0x24
+got_import objHitsOff, 0x24
 got_import objRemoveFromGroup, 0x28
 got_import bitTableSet, 0x2C
 got_import objSendMessage, 0x30
@@ -224,7 +224,7 @@ glabel CFTreasureChest_control
 /* 02A4 */ ori    $t6, $t5, 0x4000
 /* 02A8 */ sh     $t6, 0x6($a0)
 /* 02AC */ sh     $t1, 0xB0($a0)
-/* 02B0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02B0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x20($sp)

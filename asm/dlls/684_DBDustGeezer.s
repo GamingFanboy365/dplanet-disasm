@@ -26,7 +26,7 @@ got_import gDLL_amsfx, 0x20
 got_import bitTableSet, 0x24
 got_import gDLL_partfx, 0x28
 got_import objGetPlayer, 0x2C
-got_import func_8002394C, 0x30
+got_import objGetSidekick, 0x30
 got_import vec3fDistanceSquared, 0x34
 got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
@@ -305,7 +305,7 @@ glabel DBDustGeezer_control
 /* 03A8 */ nop
 /* 03AC */ lw     $gp, 0x28($sp)
 /* 03B0 */ sw     $v0, 0x3C($sp)
-/* 03B4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03B4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ beqz   $v0, .L4D4

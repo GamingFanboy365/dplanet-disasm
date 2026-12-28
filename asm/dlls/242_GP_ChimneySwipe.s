@@ -21,7 +21,7 @@ got_import timerIsFinished, 0x18
 got_import gDLL_baddiecontrol, 0x1C
 got_import objSetAnim, 0x20
 got_import bzero, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import objPopMessage, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_objfsa, 0x34
@@ -56,7 +56,7 @@ glabel GP_ChimneySwipe_initStates
 /* 0018 */ addiu  $t6, $t6, %lo(GP_ChimneySwipe_stateIdle)
 /* 001C */ sw     $t6, %lo(bss_0)($at)
 /* 0020 */ lw     $at, GOT_bss($gp)
-/* 0024 */ addiu  $t7, $t7, %lo(GP_ChimneySwipe_func_760)
+/* 0024 */ addiu  $t7, $t7, %lo(GP_ChimneySwipe_stateEmpty)
 /* 0028 */ sw     $t7, %lo(bss_4)($at)
 /* 002C */ jr     $ra
 /* 0030 */ nop
@@ -245,7 +245,7 @@ glabel GP_ChimneySwipe_setup
 /* 02B8 */ sh     $zero, 0x3B6($s0)
 /* 02BC */ sb     $zero, 0x3B4($s0)
 /* 02C0 */ sb     $zero, 0x25B($s0)
-/* 02C4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02C4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02C8 */ or     $a0, $s1, $zero
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
@@ -576,7 +576,8 @@ glabel GP_ChimneySwipe_stateIdle
 /* 0758 */ jr     $ra
 /* 075C */ nop
 
-glabel GP_ChimneySwipe_func_760
+# same code as WG_PollenPod_stateEmpty
+glabel GP_ChimneySwipe_stateEmpty
 /* 0760 */ sw     $a0, 0x0($sp)
 /* 0764 */ sw     $a1, 0x4($sp)
 /* 0768 */ sw     $a2, 0x8($sp)

@@ -126,26 +126,29 @@ glabel camEnableShakeOffset
     /* 1FCC 800013CC 00000000 */   nop
 endlabel camEnableShakeOffset
 
-glabel func_800013D0
+/* clears the flag that camShakeOffsetIsOn returns */
+glabel camDisableShakeOffset
     /* 1FD0 800013D0 3C01800A */  lui        $at, %hi(D_800A6A54)
     /* 1FD4 800013D4 AC206A54 */  sw         $zero, %lo(D_800A6A54)($at)
     /* 1FD8 800013D8 03E00008 */  jr         $ra
     /* 1FDC 800013DC 00000000 */   nop
-endlabel func_800013D0
+endlabel camDisableShakeOffset
 
-glabel func_800013E0
+/* returns the flag cleared by camDisableShakeOffset */
+glabel camShakeOffsetIsOn
     /* 1FE0 800013E0 3C02800A */  lui        $v0, %hi(D_800A6A54)
     /* 1FE4 800013E4 8C426A54 */  lw         $v0, %lo(D_800A6A54)($v0)
     /* 1FE8 800013E8 03E00008 */  jr         $ra
     /* 1FEC 800013EC 00000000 */   nop
-endlabel func_800013E0
+endlabel camShakeOffsetIsOn
 
-glabel func_800013F0
+/* returns the field of view that camSetFov stores */
+glabel camGetFov
     /* 1FF0 800013F0 3C01800A */  lui        $at, %hi(D_800A6720)
     /* 1FF4 800013F4 C4206720 */  lwc1       $f0, %lo(D_800A6720)($at)
     /* 1FF8 800013F8 03E00008 */  jr         $ra
     /* 1FFC 800013FC 00000000 */   nop
-endlabel func_800013F0
+endlabel camGetFov
 
 /* Sets the field of view, 40 to 90 degrees. */
 glabel camSetFov
@@ -222,7 +225,7 @@ glabel camSetOrtho
     /* 20FC 800014FC E7A80018 */  swc1       $f8, 0x18($sp)
     /* 2100 80001500 E7A40010 */  swc1       $f4, 0x10($sp)
     /* 2104 80001504 E7AA001C */  swc1       $f10, 0x1C($sp)
-    /* 2108 80001508 0C0179F4 */  jal        func_8005E7D0
+    /* 2108 80001508 0C0179F4 */  jal        mtxfOrtho
     /* 210C 8000150C E7A60014 */   swc1      $f6, 0x14($sp)
     /* 2110 80001510 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 2114 80001514 27BD0028 */  addiu      $sp, $sp, 0x28
@@ -341,12 +344,13 @@ glabel camSetFar
     /* 22A4 800016A4 00000000 */   nop
 endlabel camSetFar
 
-glabel func_800016A8
+/* returns the far plane distance */
+glabel camGetFar
     /* 22A8 800016A8 3C018009 */  lui        $at, %hi(D_8008C514)
     /* 22AC 800016AC C420C514 */  lwc1       $f0, %lo(D_8008C514)($at)
     /* 22B0 800016B0 03E00008 */  jr         $ra
     /* 22B4 800016B4 00000000 */   nop
-endlabel func_800016A8
+endlabel camGetFar
 
 /* Near plane back to 4. */
 glabel camSetNearDefault
@@ -408,26 +412,29 @@ glabel camSetFovDefault
     /* 2374 80001774 00000000 */   nop
 endlabel camSetFovDefault
 
-glabel func_80001778
+/* returns the matrix of the object the camera rides on times view-projection (D_800A6C68) */
+glabel camGetCarrierMatrix
     /* 2378 80001778 3C02800A */  lui        $v0, %hi(D_800A6C68)
     /* 237C 8000177C 24426C68 */  addiu      $v0, $v0, %lo(D_800A6C68)
     /* 2380 80001780 03E00008 */  jr         $ra
     /* 2384 80001784 00000000 */   nop
-endlabel func_80001778
+endlabel camGetCarrierMatrix
 
-glabel func_80001788
+/* returns the screen layout number */
+glabel camGetLayout
     /* 2388 80001788 3C02800A */  lui        $v0, %hi(D_800A66F8)
     /* 238C 8000178C 8C4266F8 */  lw         $v0, %lo(D_800A66F8)($v0)
     /* 2390 80001790 03E00008 */  jr         $ra
     /* 2394 80001794 00000000 */   nop
-endlabel func_80001788
+endlabel camGetLayout
 
-glabel func_80001798
+/* returns the number of the active camera */
+glabel camGetActiveNo
     /* 2398 80001798 3C02800A */  lui        $v0, %hi(D_800A66FC)
     /* 239C 8000179C 8C4266FC */  lw         $v0, %lo(D_800A66FC)($v0)
     /* 23A0 800017A0 03E00008 */  jr         $ra
     /* 23A4 800017A4 00000000 */   nop
-endlabel func_80001798
+endlabel camGetActiveNo
 
 /* DKR 77% (camera_init_tracks_menu). */
 glabel camInit
@@ -608,12 +615,13 @@ glabel camSetOverride
     /* 2628 80001A28 00000000 */   nop
 endlabel camSetOverride
 
-glabel func_80001A2C
+/* returns the flag of the camera override */
+glabel camOverrideIsOn
     /* 262C 80001A2C 3C02800A */  lui        $v0, %hi(D_800A6729)
     /* 2630 80001A30 80426729 */  lb         $v0, %lo(D_800A6729)($v0)
     /* 2634 80001A34 03E00008 */  jr         $ra
     /* 2638 80001A38 00000000 */   nop
-endlabel func_80001A2C
+endlabel camOverrideIsOn
 
 /* Takes over the request of camSetOverride for this frame. */
 glabel camUpdateOverride
@@ -1748,14 +1756,16 @@ glabel camSetMatrices
     /* 35C0 800029C0 00000000 */   nop
 endlabel camSetMatrices
 
-glabel func_800029C4
+/* writes element [1][1] of the fixed matrix D_8008C788; no caller */
+glabel camSetScreenYScale
     /* 35C4 800029C4 3C018009 */  lui        $at, %hi(D_8008C79C)
     /* 35C8 800029C8 E42CC79C */  swc1       $f12, %lo(D_8008C79C)($at)
     /* 35CC 800029CC 03E00008 */  jr         $ra
     /* 35D0 800029D0 00000000 */   nop
-endlabel func_800029C4
+endlabel camSetScreenYScale
 
-glabel func_800029D4
+/* viewport over the whole screen and the fixed matrix D_8008C788; no caller */
+glabel camSetScreenMatrices
     /* 35D4 800029D4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 35D8 800029D8 AFB00018 */  sw         $s0, 0x18($sp)
     /* 35DC 800029DC 00A08025 */  or         $s0, $a1, $zero
@@ -1844,7 +1854,7 @@ glabel func_800029D4
     /* 3720 80002B20 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3724 80002B24 03E00008 */  jr         $ra
     /* 3728 80002B28 00000000 */   nop
-endlabel func_800029D4
+endlabel camSetScreenMatrices
 
 /* Matrices of a fixed camera, for menus. */
 glabel camSetFixedMatrices
@@ -2357,7 +2367,8 @@ glabel camPushBlockMatrix
     /* 3E74 80003274 27BD0060 */   addiu     $sp, $sp, 0x60
 endlabel camPushBlockMatrix
 
-glabel func_80003278
+/* always 1; asked by objDrawPlain */
+glabel camReturnOne
     /* 3E78 80003278 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3E7C 8000327C AFA50004 */  sw         $a1, 0x4($sp)
     /* 3E80 80003280 AFA60008 */  sw         $a2, 0x8($sp)
@@ -2365,25 +2376,27 @@ glabel func_80003278
     /* 3E88 80003288 24020001 */  addiu      $v0, $zero, 0x1
     /* 3E8C 8000328C 03E00008 */  jr         $ra
     /* 3E90 80003290 00000000 */   nop
-endlabel func_80003278
+endlabel camReturnOne
 
-glabel func_80003294
+/* nothing but a return */
+glabel camEmpty3294
     /* 3E94 80003294 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3E98 80003298 AFA50004 */  sw         $a1, 0x4($sp)
     /* 3E9C 8000329C AFA60008 */  sw         $a2, 0x8($sp)
     /* 3EA0 800032A0 AFA7000C */  sw         $a3, 0xC($sp)
     /* 3EA4 800032A4 03E00008 */  jr         $ra
     /* 3EA8 800032A8 00000000 */   nop
-endlabel func_80003294
+endlabel camEmpty3294
 
-glabel func_800032AC
+/* nothing but a return */
+glabel camEmpty32AC
     /* 3EAC 800032AC AFA40000 */  sw         $a0, 0x0($sp)
     /* 3EB0 800032B0 AFA50004 */  sw         $a1, 0x4($sp)
     /* 3EB4 800032B4 AFA60008 */  sw         $a2, 0x8($sp)
     /* 3EB8 800032B8 AFA7000C */  sw         $a3, 0xC($sp)
     /* 3EBC 800032BC 03E00008 */  jr         $ra
     /* 3EC0 800032C0 00000000 */   nop
-endlabel func_800032AC
+endlabel camEmpty32AC
 
 /* Matrix of a position, angles and scale as display list command. */
 glabel camPushTransform
@@ -2434,7 +2447,7 @@ glabel camPushTransform
     /* 3F6C 8000336C 45020018 */  bc1fl      .L800033D0
     /* 3F70 80003370 AFA40024 */   sw        $a0, 0x24($sp)
   .L80003374:
-    /* 3F74 80003374 0C0057EF */  jal        func_80015FBC
+    /* 3F74 80003374 0C0057EF */  jal        mtxGetIdentity
     /* 3F78 80003378 00000000 */   nop
     /* 3F7C 8000337C 8E230000 */  lw         $v1, 0x0($s1)
     /* 3F80 80003380 3C0FDA38 */  lui        $t7, (0xDA380003 >> 16)
@@ -2798,40 +2811,45 @@ glabel camGetForSound
     /* 4488 80003888 00000000 */   nop
 endlabel camGetForSound
 
-glabel func_8000388C
+/* returns the camera-to-world matrix */
+glabel camGetWorldMatrix
     /* 448C 8000388C 3C02800A */  lui        $v0, %hi(D_800A6B68)
     /* 4490 80003890 24426B68 */  addiu      $v0, $v0, %lo(D_800A6B68)
     /* 4494 80003894 03E00008 */  jr         $ra
     /* 4498 80003898 00000000 */   nop
-endlabel func_8000388C
+endlabel camGetWorldMatrix
 
-glabel func_8000389C
+/* returns the view matrix times the projection */
+glabel camGetViewProjection
     /* 449C 8000389C 3C02800A */  lui        $v0, %hi(D_800A6AA0)
     /* 44A0 800038A0 24426AA0 */  addiu      $v0, $v0, %lo(D_800A6AA0)
     /* 44A4 800038A4 03E00008 */  jr         $ra
     /* 44A8 800038A8 00000000 */   nop
-endlabel func_8000389C
+endlabel camGetViewProjection
 
-glabel func_800038AC
+/* returns the projection matrix (floats) */
+glabel camGetProjection
     /* 44AC 800038AC 3C02800A */  lui        $v0, %hi(D_800A6AE8)
     /* 44B0 800038B0 24426AE8 */  addiu      $v0, $v0, %lo(D_800A6AE8)
     /* 44B4 800038B4 03E00008 */  jr         $ra
     /* 44B8 800038B8 00000000 */   nop
-endlabel func_800038AC
+endlabel camGetProjection
 
-glabel func_800038BC
+/* returns the projection matrix in fixed point */
+glabel camGetProjectionMtx
     /* 44BC 800038BC 3C02800A */  lui        $v0, %hi(D_800A6BA8)
     /* 44C0 800038C0 24426BA8 */  addiu      $v0, $v0, %lo(D_800A6BA8)
     /* 44C4 800038C4 03E00008 */  jr         $ra
     /* 44C8 800038C8 00000000 */   nop
-endlabel func_800038BC
+endlabel camGetProjectionMtx
 
-glabel func_800038CC
+/* returns the world-to-camera matrix */
+glabel camGetViewMatrix
     /* 44CC 800038CC 3C02800A */  lui        $v0, %hi(D_800A6B28)
     /* 44D0 800038D0 24426B28 */  addiu      $v0, $v0, %lo(D_800A6B28)
     /* 44D4 800038D4 03E00008 */  jr         $ra
     /* 44D8 800038D8 00000000 */   nop
-endlabel func_800038CC
+endlabel camGetViewMatrix
 
 /* Pixel position of a point; 0 if it is behind the camera. */
 glabel camGetPointOnScreen
@@ -3079,7 +3097,8 @@ glabel camStartShake
     /* 4844 80003C44 27BD0010 */   addiu     $sp, $sp, 0x10
 endlabel camStartShake
 
-glabel func_80003C48
+/* counts to 4 and does nothing */
+glabel camEmptyLoop3C48
     /* 4848 80003C48 AFA40000 */  sw         $a0, 0x0($sp)
     /* 484C 80003C4C 00001025 */  or         $v0, $zero, $zero
     /* 4850 80003C50 24030010 */  addiu      $v1, $zero, 0x10
@@ -3089,9 +3108,10 @@ glabel func_80003C48
     /* 485C 80003C5C 24420004 */   addiu     $v0, $v0, 0x4
     /* 4860 80003C60 03E00008 */  jr         $ra
     /* 4864 80003C64 00000000 */   nop
-endlabel func_80003C48
+endlabel camEmptyLoop3C48
 
-glabel func_80003C68
+/* counts to 4 and does nothing */
+glabel camEmptyLoop3C68
     /* 4868 80003C68 AFA40000 */  sw         $a0, 0x0($sp)
     /* 486C 80003C6C 00001025 */  or         $v0, $zero, $zero
     /* 4870 80003C70 24030010 */  addiu      $v1, $zero, 0x10
@@ -3101,7 +3121,7 @@ glabel func_80003C68
     /* 487C 80003C7C 24420004 */   addiu     $v0, $v0, 0x4
     /* 4880 80003C80 03E00008 */  jr         $ra
     /* 4884 80003C84 00000000 */   nop
-endlabel func_80003C68
+endlabel camEmptyLoop3C68
 
 /* Puts a matrix into the list that is converted at the end of the frame. */
 glabel mtxfQueue

@@ -24,7 +24,7 @@ got_import objGetHit, 0x20
 got_import gDLL_newday, 0x24
 got_import gDLL_amsfx, 0x28
 got_import sqrtf, 0x2C
-got_import func_80036F6C, 0x30
+got_import objSetNextTint, 0x30
 got_import objDrawModel, 0x34
 got_import objGetList, 0x38
 got_import objNewPlacement, 0x3C
@@ -417,7 +417,7 @@ glabel TumbleWeedBush_print
 /* 0544 */ lw     $t6, 0x28($sp)
 /* 0548 */ beqz   $t7, .L598
 /* 054C */ lw     $v0, 0x4C($t6)
-/* 0550 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0550 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0554 */ lbu    $a0, 0x20($v0)
 /* 0558 */ lbu    $a1, 0x21($v0)
 /* 055C */ jalr   $t9

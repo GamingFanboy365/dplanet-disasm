@@ -35,6 +35,11 @@ This build shows a model of Fox McCloud in Sabre's place
 still called `Sabre`, and texts such as 27, 44, 198 and 538 still use the
 name. See [Fox McCloud in the ROM](Fox-McCloud-in-the-ROM.md).
 
+Sabre's own models are still there, as numbers 9 and 10: grey fur, dark hair and
+crossed straps on the chest. They have the same joints as Fox. When only the model numbers are changed,
+Sabre can be played in [SwapStone Hollow](SwapStone-Hollow.md). Model 9 has 523
+animations against Fox's 589, and model 10 has one.
+
 ## Sources
 
 * The ROM: texts 3, 27, 44, 58, 61 to 67, 71, 198, 251, 538; object list.

@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import func_8002394C, 0x14
+got_import objGetSidekick, 0x14
 got_import bitTableGet, 0x18
 got_import objCreateSidekick, 0x1C
 got_import objDrawModel, 0x20
@@ -85,7 +85,7 @@ glabel sideload_control
 /* 00AC */ sw     $t8, 0x24($sp)
 /* 00B0 */ beqz   $v0, .L138
 /* 00B4 */ lw     $gp, 0x18($sp)
-/* 00B8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00B8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ bnez   $v0, .L138

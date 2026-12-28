@@ -22,7 +22,7 @@ got_import mathRnd, 0x1C
 got_import objDrawModel, 0x20
 got_import gDLL_amsfx, 0x24
 got_import objFindTexture, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 dll_gp_relocs
     .word DRProjectileSwi_setup
     .word DRProjectileSwi_control
@@ -359,7 +359,7 @@ glabel DRProjectileSwi_showPosition
 /* 046C */ sll    $t1, $t0, 8
 /* 0470 */ sw     $t1, 0x0($v0)
 .L474:
-/* 0474 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0474 */ lw     $t9, GOT_diPrintf($gp)
 /* 0478 */ lw     $a0, GOT_ro($gp)
 /* 047C */ lw     $a1, 0x34($sp)
 /* 0480 */ jalr   $t9

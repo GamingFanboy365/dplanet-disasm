@@ -18,7 +18,7 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import gDLL_carryable, 0x14
 got_import trackFindBlock, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objDelete, 0x20
 got_import objDrawModel, 0x24
 got_import objRemoveFromGroup, 0x28
@@ -154,7 +154,7 @@ glabel DFbarrel_control
 /* 0168 */ b      .L1BC
 /* 016C */ lw     $gp, 0x18($sp)
 .L170:
-/* 0170 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0170 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0174 */ or     $a0, $s0, $zero
 /* 0178 */ sw     $a1, 0x24($sp)
 /* 017C */ jalr   $t9

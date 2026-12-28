@@ -38,10 +38,10 @@ dll_got
 got_import bitTableSet, 0x10
 got_import bitTableGet, 0x14
 got_import objAddToGroup, 0x18
-got_import func_80039590, 0x1C
+got_import routeAlloc, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import objGetPlayer, 0x24
-got_import func_80045D58, 0x28
+got_import mapGetLastOpened, 0x28
 got_import gDLL_objcollide, 0x2C
 got_import gDLL_walkgroups, 0x30
 got_import trackGetMapAt, 0x34
@@ -58,7 +58,7 @@ got_import objLookUpdate, 0x5C
 got_import objBlinkEyes, 0x60
 got_import objUpdateJawSound, 0x64
 got_import objDrawModel, 0x68
-got_import func_800395D8, 0x6C
+got_import routeFree, 0x6C
 got_import objRemoveFromGroup, 0x70
 got_import gDLL_expgfx, 0x74
 got_import gDLL_modgfx, 0x78
@@ -75,7 +75,7 @@ got_import sinCosF_A, 0xA0
 got_import sinCosF_B, 0xA4
 got_import arctan2Table, 0xA8
 got_import sinTable, 0xAC
-got_import func_800162F4, 0xB0
+got_import cosTable, 0xB0
 got_import arctan2f, 0xB4
 got_import vec3fRotate, 0xB8
 got_import routeInit, 0xBC
@@ -91,12 +91,12 @@ got_import dlSetCombine, 0xE0
 got_import dlSetOtherMode, 0xE4
 got_import camPushTransform, 0xE8
 got_import dlTriangles, 0xEC
-got_import func_80039870, 0xF0
+got_import routeNextPoint, 0xF0
 got_import routeBuild, 0xF4
 got_import trackFindBlock, 0xF8
 got_import hitTrackHeightNearest, 0xFC
 got_import objHitsOn, 0x100
-got_import func_800267A4, 0x104
+got_import objHitsOff, 0x104
 got_import objGetHit, 0x108
 got_import dllLoad, 0x10C
 got_import dllFree, 0x110
@@ -105,7 +105,7 @@ got_import gDLL_baddiecontrol, 0x118
 got_import objIsInGroup, 0x11C
 got_import vec3fDistanceSquared, 0x120
 got_import objStartJawSound, 0x124
-got_import func_80034B54, 0x128
+got_import objStartJawSoundFrom, 0x128
 dll_gp_relocs
     .word Tricky_ctor
     .word Tricky_setup
@@ -294,27 +294,27 @@ glabel Tricky_setup
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x38($sp)
 /* 01B4 */ addiu  $a0, $s0, 0x4DC
-/* 01B8 */ lw     $t9, GOT_func_80039590($gp)
+/* 01B8 */ lw     $t9, GOT_routeAlloc($gp)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x38($sp)
 /* 01C8 */ addiu  $a0, $s0, 0x50C
-/* 01CC */ lw     $t9, GOT_func_80039590($gp)
+/* 01CC */ lw     $t9, GOT_routeAlloc($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x38($sp)
 /* 01DC */ addiu  $a0, $s0, 0x53C
-/* 01E0 */ lw     $t9, GOT_func_80039590($gp)
+/* 01E0 */ lw     $t9, GOT_routeAlloc($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lw     $gp, 0x38($sp)
 /* 01F0 */ addiu  $a0, $s0, 0x56C
-/* 01F4 */ lw     $t9, GOT_func_80039590($gp)
+/* 01F4 */ lw     $t9, GOT_routeAlloc($gp)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x38($sp)
 /* 0204 */ addiu  $a0, $s0, 0x59C
-/* 0208 */ lw     $t9, GOT_func_80039590($gp)
+/* 0208 */ lw     $t9, GOT_routeAlloc($gp)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x38($sp)
@@ -331,7 +331,7 @@ glabel Tricky_setup
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x38($sp)
 /* 0248 */ sw     $v0, 0x8($s0)
-/* 024C */ lw     $t9, GOT_func_80045D58($gp)
+/* 024C */ lw     $t9, GOT_mapGetLastOpened($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x38($sp)
@@ -471,7 +471,7 @@ glabel Tricky_control
 /* 0454 */ lw     $t0, 0x14($t7)
 /* 0458 */ sw     $at, 0x10($t6)
 /* 045C */ sw     $t0, 0x14($t6)
-/* 0460 */ lw     $t9, GOT_func_80045D58($gp)
+/* 0460 */ lw     $t9, GOT_mapGetLastOpened($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $gp, 0x30($sp)
@@ -1231,28 +1231,28 @@ glabel Tricky_free
 /* 0F3C */ sw     $gp, 0x20($sp)
 /* 0F40 */ sw     $s0, 0x18($sp)
 /* 0F44 */ sw     $a1, 0x2C($sp)
-/* 0F48 */ lw     $t9, GOT_func_800395D8($gp)
+/* 0F48 */ lw     $t9, GOT_routeFree($gp)
 /* 0F4C */ lw     $s0, 0xB8($s1)
 /* 0F50 */ jalr   $t9
 /* 0F54 */ addiu  $a0, $s0, 0x4DC
 /* 0F58 */ lw     $gp, 0x20($sp)
 /* 0F5C */ addiu  $a0, $s0, 0x50C
-/* 0F60 */ lw     $t9, GOT_func_800395D8($gp)
+/* 0F60 */ lw     $t9, GOT_routeFree($gp)
 /* 0F64 */ jalr   $t9
 /* 0F68 */ nop
 /* 0F6C */ lw     $gp, 0x20($sp)
 /* 0F70 */ addiu  $a0, $s0, 0x53C
-/* 0F74 */ lw     $t9, GOT_func_800395D8($gp)
+/* 0F74 */ lw     $t9, GOT_routeFree($gp)
 /* 0F78 */ jalr   $t9
 /* 0F7C */ nop
 /* 0F80 */ lw     $gp, 0x20($sp)
 /* 0F84 */ addiu  $a0, $s0, 0x56C
-/* 0F88 */ lw     $t9, GOT_func_800395D8($gp)
+/* 0F88 */ lw     $t9, GOT_routeFree($gp)
 /* 0F8C */ jalr   $t9
 /* 0F90 */ nop
 /* 0F94 */ lw     $gp, 0x20($sp)
 /* 0F98 */ addiu  $a0, $s0, 0x59C
-/* 0F9C */ lw     $t9, GOT_func_800395D8($gp)
+/* 0F9C */ lw     $t9, GOT_routeFree($gp)
 /* 0FA0 */ jalr   $t9
 /* 0FA4 */ nop
 /* 0FA8 */ lw     $gp, 0x20($sp)
@@ -5267,7 +5267,7 @@ glabel Tricky_stateCircle
 /* 490C */ swc1   $f6, 0x5EC($s0)
 /* 4910 */ lwc1   $f8, 0x10($v0)
 /* 4914 */ swc1   $f8, 0x5F0($s0)
-/* 4918 */ lw     $t9, GOT_func_800162F4($gp)
+/* 4918 */ lw     $t9, GOT_cosTable($gp)
 /* 491C */ jalr   $t9
 /* 4920 */ nop
 /* 4924 */ lui    $at, 0x4248
@@ -8919,7 +8919,7 @@ glabel Tricky_getSearchedPoint
 /* 7E0C */ lw     $t0, 0x5CC($s1)
 /* 7E10 */ bne    $t9, $t0, .L7E64
 /* 7E14 */ nop
-/* 7E18 */ lw     $t9, GOT_func_80039870($gp)
+/* 7E18 */ lw     $t9, GOT_routeNextPoint($gp)
 /* 7E1C */ addiu  $a0, $s1, 0x59C
 /* 7E20 */ jalr   $t9
 /* 7E24 */ nop
@@ -8967,7 +8967,7 @@ glabel Tricky_getSearchedPoint
 /* 7EC0 */ nop
 /* 7EC4 */ lw     $gp, 0x28($sp)
 /* 7EC8 */ or     $a0, $s0, $zero
-/* 7ECC */ lw     $t9, GOT_func_80039870($gp)
+/* 7ECC */ lw     $t9, GOT_routeNextPoint($gp)
 /* 7ED0 */ jalr   $t9
 /* 7ED4 */ nop
 /* 7ED8 */ lw     $gp, 0x28($sp)
@@ -10038,7 +10038,7 @@ glabel Tricky_updateCollision
 /* 8DD4 */ ori    $t7, $t6, 0x8
 /* 8DD8 */ swc1   $f16, 0x330($s0)
 /* 8DDC */ sw     $t7, 0x4C($s0)
-/* 8DE0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 8DE0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 8DE4 */ sw     $v1, 0x34($sp)
 /* 8DE8 */ jalr   $t9
 /* 8DEC */ nop
@@ -10620,7 +10620,7 @@ glabel Tricky_playVoice
 /* 9638 */ b      .L9658
 /* 963C */ lw     $gp, 0x20($sp)
 .L9640:
-/* 9640 */ lw     $t9, GOT_func_80034B54($gp)
+/* 9640 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 9644 */ addiu  $a1, $a1, 0x360
 /* 9648 */ lw     $a2, 0x30($sp)
 /* 964C */ jalr   $t9

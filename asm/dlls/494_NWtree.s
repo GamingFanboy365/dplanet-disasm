@@ -15,7 +15,7 @@ dll_export NWtree_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A00, 0x10
+got_import objSetOrder, 0x10
 got_import bitTableGet, 0x14
 got_import objFindNearestInGroup, 0x18
 got_import gDLL_animseq, 0x1C
@@ -54,7 +54,7 @@ glabel NWtree_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0040 */ lw     $t9, GOT_objSetOrder($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sw     $a3, 0x2C($sp)
 /* 004C */ sw     $a2, 0x28($sp)

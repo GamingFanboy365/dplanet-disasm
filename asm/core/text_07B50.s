@@ -640,14 +640,14 @@ glabel voxFindMap
     /* 83EC 800077EC 00006812 */  mflo       $t5
     /* 83F0 800077F0 01AE8823 */  subu       $s1, $t5, $t6
     /* 83F4 800077F4 26310005 */  addiu      $s1, $s1, 0x5
-    /* 83F8 800077F8 0C00591F */  jal        func_8001647C
+    /* 83F8 800077F8 0C00591F */  jal        mathFloor
     /* 83FC 800077FC 46083303 */   div.s     $f12, $f6, $f8
     /* 8400 80007800 44915000 */  mtc1       $s1, $f10
     /* 8404 80007804 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 8408 80007808 44819000 */  mtc1       $at, $f18
     /* 840C 8000780C 46805420 */  cvt.s.w    $f16, $f10
     /* 8410 80007810 00408025 */  or         $s0, $v0, $zero
-    /* 8414 80007814 0C00591F */  jal        func_8001647C
+    /* 8414 80007814 0C00591F */  jal        mathFloor
     /* 8418 80007818 46128303 */   div.s     $f12, $f16, $f18
     /* 841C 8000781C 24030280 */  addiu      $v1, $zero, 0x280
     /* 8420 80007820 02030019 */  multu      $s0, $v1
@@ -980,12 +980,13 @@ glabel voxFindObjectMap
     /* 88B8 80007CB8 00000000 */   nop
 endlabel voxFindObjectMap
 
-glabel func_80007CBC
+/* returns the address of D_800A7CA0, place of the current vox map */
+glabel voxGetMapPlace
     /* 88BC 80007CBC 3C02800A */  lui        $v0, %hi(D_800A7CA0)
     /* 88C0 80007CC0 24427CA0 */  addiu      $v0, $v0, %lo(D_800A7CA0)
     /* 88C4 80007CC4 03E00008 */  jr         $ra
     /* 88C8 80007CC8 00000000 */   nop
-endlabel func_80007CBC
+endlabel voxGetMapPlace
 
 /* Unpacked size of an animation of file 0x1D by its table offset. */
 glabel animGetFileSize
@@ -2176,7 +2177,8 @@ glabel voxCurveBlocked
     /* 998C 80008D8C 27BD0180 */   addiu     $sp, $sp, 0x180
 endlabel voxCurveBlocked
 
-glabel func_80008D90
+/* sets the object whose own vox map is used (D_800A7D08), none when its definition has -1 */
+glabel voxSetObject
     /* 9990 80008D90 3C02800A */  lui        $v0, %hi(D_800A7D08)
     /* 9994 80008D94 24427D08 */  addiu      $v0, $v0, %lo(D_800A7D08)
     /* 9998 80008D98 10800007 */  beqz       $a0, .L80008DB8
@@ -2190,7 +2192,7 @@ glabel func_80008D90
   .L80008DB8:
     /* 99B8 80008DB8 03E00008 */  jr         $ra
     /* 99BC 80008DBC 00000000 */   nop
-endlabel func_80008D90
+endlabel voxSetObject
 
 /* Allocates the node list, priority queue and way points of a path search. */
 glabel voxPathAlloc
@@ -2214,7 +2216,8 @@ glabel voxPathAlloc
     /* 9A04 80008E04 00000000 */   nop
 endlabel voxPathAlloc
 
-glabel func_80008E08
+/* frees the memory of a vox path search */
+glabel voxPathFree
     /* 9A08 80008E08 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 9A0C 80008E0C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 9A10 80008E10 00803025 */  or         $a2, $a0, $zero
@@ -2230,7 +2233,7 @@ glabel func_80008E08
     /* 9A34 80008E34 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 9A38 80008E38 03E00008 */  jr         $ra
     /* 9A3C 80008E3C 00000000 */   nop
-endlabel func_80008E08
+endlabel voxPathFree
 
 /* Starts an A* search between two positions; returns 1 if the straight line is free. */
 glabel voxPathStart
@@ -3848,7 +3851,7 @@ glabel voxPathTryNeighbour
     /* B198 8000A598 10200017 */  beqz       $at, .L8000A5F8
     /* B19C 8000A59C 25F9001E */   addiu     $t9, $t7, 0x1E
     /* B1A0 8000A5A0 8FA400B8 */  lw         $a0, 0xB8($sp)
-    /* B1A4 8000A5A4 0C002990 */  jal        func_8000A640
+    /* B1A4 8000A5A4 0C002990 */  jal        voxPathCellAllowed
     /* B1A8 8000A5A8 AFA20050 */   sw        $v0, 0x50($sp)
     /* B1AC 8000A5AC 14400006 */  bnez       $v0, .L8000A5C8
     /* B1B0 8000A5B0 8FA30050 */   lw        $v1, 0x50($sp)
@@ -3894,12 +3897,13 @@ glabel voxPathTryNeighbour
     /* B23C 8000A63C 00000000 */   nop
 endlabel voxPathTryNeighbour
 
-glabel func_8000A640
+/* always 1; asked by voxPathTryNeighbour for each cell */
+glabel voxPathCellAllowed
     /* B240 8000A640 AFA40000 */  sw         $a0, 0x0($sp)
     /* B244 8000A644 24020001 */  addiu      $v0, $zero, 0x1
     /* B248 8000A648 03E00008 */  jr         $ra
     /* B24C 8000A64C 00000000 */   nop
-endlabel func_8000A640
+endlabel voxPathCellAllowed
 
 /* Empties the node list and the queue. */
 glabel voxPathClear
@@ -4501,7 +4505,8 @@ glabel queueAlloc
     /* BA74 8000AE74 27BD0018 */   addiu     $sp, $sp, 0x18
 endlabel queueAlloc
 
-glabel func_8000AE78
+/* frees the queue */
+glabel queueFree
     /* BA78 8000AE78 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BA7C 8000AE7C AFBF0014 */  sw         $ra, 0x14($sp)
     /* BA80 8000AE80 0C005CBA */  jal        mmFree
@@ -4510,7 +4515,7 @@ glabel func_8000AE78
     /* BA8C 8000AE8C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* BA90 8000AE90 03E00008 */  jr         $ra
     /* BA94 8000AE94 00000000 */   nop
-endlabel func_8000AE78
+endlabel queueFree
 
 /* Copies an item to the end of a queue. */
 glabel queuePush
@@ -4578,21 +4583,23 @@ glabel queuePop
     /* BB74 8000AF74 27BD0018 */   addiu     $sp, $sp, 0x18
 endlabel queuePop
 
-glabel func_8000AF78
+/* iterator = read position of the queue */
+glabel queueIterStart
     /* BB78 8000AF78 848E000A */  lh         $t6, 0xA($a0)
     /* BB7C 8000AF7C A48E0006 */  sh         $t6, 0x6($a0)
     /* BB80 8000AF80 03E00008 */  jr         $ra
     /* BB84 8000AF84 00000000 */   nop
-endlabel func_8000AF78
+endlabel queueIterStart
 
-glabel func_8000AF88
+/* compares the iterator with the end of the queue */
+glabel queueIterAtEnd
     /* BB88 8000AF88 848E0008 */  lh         $t6, 0x8($a0)
     /* BB8C 8000AF8C 848F0006 */  lh         $t7, 0x6($a0)
     /* BB90 8000AF90 01CF1026 */  xor        $v0, $t6, $t7
     /* BB94 8000AF94 2C420001 */  sltiu      $v0, $v0, 0x1
     /* BB98 8000AF98 03E00008 */  jr         $ra
     /* BB9C 8000AF9C 00000000 */   nop
-endlabel func_8000AF88
+endlabel queueIterAtEnd
 
 /* Next entry of a ring buffer. */
 glabel poolTakeNext
@@ -4614,7 +4621,8 @@ glabel poolTakeNext
     /* BBD8 8000AFD8 00000000 */   nop
 endlabel poolTakeNext
 
-glabel func_8000AFDC
+/* count equals capacity */
+glabel queueIsFull
     /* BBDC 8000AFDC 848F0000 */  lh         $t7, 0x0($a0)
     /* BBE0 8000AFE0 848E0002 */  lh         $t6, 0x2($a0)
     /* BBE4 8000AFE4 25F80001 */  addiu      $t8, $t7, 0x1
@@ -4622,13 +4630,14 @@ glabel func_8000AFDC
     /* BBEC 8000AFEC 2C420001 */  sltiu      $v0, $v0, 0x1
     /* BBF0 8000AFF0 03E00008 */  jr         $ra
     /* BBF4 8000AFF4 00000000 */   nop
-endlabel func_8000AFDC
+endlabel queueIsFull
 
-glabel func_8000AFF8
+/* count is 0 */
+glabel queueIsEmpty
     /* BBF8 8000AFF8 84820000 */  lh         $v0, 0x0($a0)
     /* BBFC 8000AFFC 2C4E0001 */  sltiu      $t6, $v0, 0x1
     /* BC00 8000B000 01C01025 */  or         $v0, $t6, $zero
     /* BC04 8000B004 03E00008 */  jr         $ra
     /* BC08 8000B008 00000000 */   nop
-endlabel func_8000AFF8
+endlabel queueIsEmpty
     /* BC0C 8000B00C 00000000 */  nop

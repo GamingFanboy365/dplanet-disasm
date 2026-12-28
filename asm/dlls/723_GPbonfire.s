@@ -28,7 +28,7 @@ got_import dllLoad, 0x24
 got_import dllFree, 0x28
 got_import bitTableGet, 0x2C
 got_import gDLL_animseq, 0x30
-got_import func_8002394C, 0x34
+got_import objGetSidekick, 0x34
 got_import gDLL_hud, 0x38
 got_import gDLL_partfx, 0x3C
 got_import envLightFxStart, 0x40
@@ -284,7 +284,7 @@ glabel GPbonfire_control
 /* 034C */ b      .L7D0
 /* 0350 */ lw     $gp, 0x30($sp)
 .L354:
-/* 0354 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0354 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x30($sp)
@@ -316,7 +316,7 @@ glabel GPbonfire_control
 /* 03C8 */ b      .L7D0
 /* 03CC */ lw     $gp, 0x30($sp)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03D0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $gp, 0x30($sp)

@@ -3061,7 +3061,8 @@ glabel sndpStopMatching
     /* 67450 80066850 00000000 */   nop
 endlabel sndpStopMatching
 
-glabel func_80066854
+/* stops every sound */
+glabel sndpStopAll
     /* 67454 80066854 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67458 80066858 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6745C 8006685C 0C0199E5 */  jal        sndpStopMatching
@@ -3073,9 +3074,10 @@ glabel func_80066854
     /* 67470 80066870 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 67474 80066874 03E00008 */  jr         $ra
     /* 67478 80066878 00000000 */   nop
-endlabel func_80066854
+endlabel sndpStopAll
 
-glabel func_8006687C
+/* stops the sounds with a follow-up part still to start (flag 0x10); no caller */
+glabel sndpStopAllChained
     /* 6747C 8006687C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67480 80066880 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67484 80066884 0C0199E5 */  jal        sndpStopMatching
@@ -3087,9 +3089,10 @@ glabel func_8006687C
     /* 67498 80066898 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 6749C 8006689C 03E00008 */  jr         $ra
     /* 674A0 800668A0 00000000 */   nop
-endlabel func_8006687C
+endlabel sndpStopAllChained
 
-glabel func_800668A4
+/* stops the sounds that never end by themselves (flag 2); on map change */
+glabel sndpStopAllLooped
     /* 674A4 800668A4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 674A8 800668A8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 674AC 800668AC 0C0199E5 */  jal        sndpStopMatching
@@ -3101,7 +3104,7 @@ glabel func_800668A4
     /* 674C0 800668C0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 674C4 800668C4 03E00008 */  jr         $ra
     /* 674C8 800668C8 00000000 */   nop
-endlabel func_800668A4
+endlabel sndpStopAllLooped
 
 /* "Attempt to modify NULL sound". */
 glabel sndpSetParam
@@ -3142,7 +3145,8 @@ glabel sndpSetParam
     /* 67548 80066948 00000000 */   nop
 endlabel sndpSetParam
 
-glabel func_8006694C
+/* volume of a group of sounds */
+glabel sndpGetGroupVolume
     /* 6754C 8006694C 308400FF */  andi       $a0, $a0, 0xFF
     /* 67550 80066950 3C0E800C */  lui        $t6, %hi(D_800BFEF4)
     /* 67554 80066954 8DCEFEF4 */  lw         $t6, %lo(D_800BFEF4)($t6)
@@ -3150,14 +3154,15 @@ glabel func_8006694C
     /* 6755C 8006695C 01CFC021 */  addu       $t8, $t6, $t7
     /* 67560 80066960 03E00008 */  jr         $ra
     /* 67564 80066964 97020000 */   lhu       $v0, 0x0($t8)
-endlabel func_8006694C
+endlabel sndpGetGroupVolume
 
-glabel func_80066968
+/* nothing but a return */
+glabel sndpEmpty6968
     /* 67568 80066968 03E00008 */  jr         $ra
     /* 6756C 8006696C 00000000 */   nop
     /* 67570 80066970 03E00008 */  jr         $ra
     /* 67574 80066974 00000000 */   nop
-endlabel func_80066968
+endlabel sndpEmpty6968
 
 /* Sets the volume of a sound group and tells the sounds in it. */
 glabel sndpSetGroupVolume

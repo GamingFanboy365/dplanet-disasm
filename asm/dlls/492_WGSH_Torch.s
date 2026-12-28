@@ -21,7 +21,7 @@ got_import vec3fDistance, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objCalcOpacity, 0x20
 got_import bitTableGet, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 got_import D_8008C950, 0x2C
 got_import objGetHit, 0x30
 got_import bitTableSet, 0x34
@@ -258,7 +258,7 @@ glabel WGSH_Torch_control
 /* 0308 */ lw     $gp, 0x28($sp)
 /* 030C */ lh     $a1, 0xC($s0)
 /* 0310 */ or     $a2, $v0, $zero
-/* 0314 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0314 */ lw     $t9, GOT_diPrintf($gp)
 /* 0318 */ lw     $a0, GOT_ro($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ addiu  $a0, $a0, %lo(ro_0)

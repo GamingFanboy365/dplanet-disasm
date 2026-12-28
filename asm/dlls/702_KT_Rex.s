@@ -37,12 +37,12 @@ got_import memcpy, 0x50
 got_import mathRnd, 0x54
 got_import mtxfTransformPoint, 0x58
 got_import objRemoveFromGroup, 0x5C
-got_import func_8000B090, 0x60
+got_import stackFree, 0x60
 got_import dllFree, 0x64
 got_import bitTableGet, 0x68
-got_import func_8000B29C, 0x6C
+got_import stackIsFull, 0x6C
 got_import stackPush, 0x70
-got_import func_8000B2B8, 0x74
+got_import stackIsEmpty, 0x74
 got_import stackPop, 0x78
 got_import gDLL_amsfx, 0x7C
 got_import camEnableShakeOffset, 0x80
@@ -840,7 +840,7 @@ glabel KT_Rex_free
 /* 0AE8 */ nop
 /* 0AEC */ lw     $gp, 0x18($sp)
 /* 0AF0 */ lw     $t1, GOT_bss($gp)
-/* 0AF4 */ lw     $t9, GOT_func_8000B090($gp)
+/* 0AF4 */ lw     $t9, GOT_stackFree($gp)
 /* 0AF8 */ lw     $t1, %lo(bss_5C)($t1)
 /* 0AFC */ jalr   $t9
 /* 0B00 */ lw     $a0, 0x0($t1)
@@ -1087,7 +1087,7 @@ glabel KT_Rex_pushState
 /* 0E38 */ sw     $gp, 0x18($sp)
 /* 0E3C */ sw     $a0, 0x20($sp)
 /* 0E40 */ lw     $t6, GOT_bss($gp)
-/* 0E44 */ lw     $t9, GOT_func_8000B29C($gp)
+/* 0E44 */ lw     $t9, GOT_stackIsFull($gp)
 /* 0E48 */ lw     $t6, %lo(bss_5C)($t6)
 /* 0E4C */ jalr   $t9
 /* 0E50 */ lw     $a0, 0x0($t6)
@@ -1115,7 +1115,7 @@ glabel KT_Rex_popState
 /* 0E98 */ sw     $ra, 0x1C($sp)
 /* 0E9C */ sw     $gp, 0x18($sp)
 /* 0EA0 */ lw     $t6, GOT_bss($gp)
-/* 0EA4 */ lw     $t9, GOT_func_8000B2B8($gp)
+/* 0EA4 */ lw     $t9, GOT_stackIsEmpty($gp)
 /* 0EA8 */ sw     $zero, 0x24($sp)
 /* 0EAC */ lw     $t6, %lo(bss_5C)($t6)
 /* 0EB0 */ jalr   $t9

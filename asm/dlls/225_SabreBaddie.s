@@ -40,7 +40,7 @@ got_import bcopy, 0x64
 got_import voxPathUpdate, 0x68
 got_import gDLL_camcontrol, 0x6C
 dll_gp_relocs
-    .word SabreBaddie_func_0
+    .word SabreBaddie_initStates
     .word SabreBaddie_ctor
     .word SabreBaddie_setup
     .word SabreBaddie_control
@@ -68,7 +68,7 @@ dll_gp_relocs
     .word SabreBaddie_stateHurt
     .word SabreBaddie_stateRetreat
     .word SabreBaddie_stateDie
-    .word SabreBaddie_func_2190
+    .word SabreBaddie_stateDead
     .word SabreBaddie_stateChase
     .word SabreBaddie_stateFight
 dll_data_relocs
@@ -76,7 +76,8 @@ dll_got_end
 
 dll_text
 
-glabel SabreBaddie_func_0
+# same code as SandEels_initStates: fills the tables of 14 move states and 8 logic states
+glabel SabreBaddie_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -137,7 +138,7 @@ glabel SabreBaddie_func_0
 /* 00E4 */ addiu  $t2, $t2, %lo(SabreBaddie_stateBeaten)
 /* 00E8 */ addiu  $t3, $t3, %lo(SabreBaddie_stateRetreat)
 /* 00EC */ addiu  $t4, $t4, %lo(SabreBaddie_stateDie)
-/* 00F0 */ addiu  $t5, $t5, %lo(SabreBaddie_func_2190)
+/* 00F0 */ addiu  $t5, $t5, %lo(SabreBaddie_stateDead)
 /* 00F4 */ addiu  $t6, $t6, %lo(SabreBaddie_stateChase)
 /* 00F8 */ addiu  $t7, $t7, %lo(SabreBaddie_stateFight)
 /* 00FC */ sw     $t8, 0x30($v0)
@@ -162,7 +163,7 @@ glabel SabreBaddie_ctor
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a0, 0x20($sp)
 /* 0148 */ lw     $t9, GOT_text($gp)
-/* 014C */ addiu  $t9, $t9, %lo(SabreBaddie_func_0)
+/* 014C */ addiu  $t9, $t9, %lo(SabreBaddie_initStates)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x18($sp)
@@ -2402,7 +2403,8 @@ glabel SabreBaddie_stateDie
 /* 2188 */ jr     $ra
 /* 218C */ nop
 
-glabel SabreBaddie_func_2190
+# same code as WallCrawler_stateDead
+glabel SabreBaddie_stateDead
 /* 2190 */ lui    $gp, 0x0
 /* 2194 */ ori    $gp, $gp, 0x0
 /* 2198 */ nop

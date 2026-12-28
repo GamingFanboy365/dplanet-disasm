@@ -25,7 +25,7 @@ got_import vec3fDistanceSquaredXZ, 0x18
 got_import bitTableSet, 0x1C
 got_import bitTableGet, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_8002394C, 0x28
+got_import objGetSidekick, 0x28
 got_import gDLL_hud, 0x2C
 got_import gDLL_partfx, 0x30
 got_import envLightFxStart, 0x34
@@ -254,7 +254,7 @@ glabel SC_beacon_control
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x28($sp)
 .L2D8:
-/* 02D8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 02D8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x28($sp)
@@ -288,7 +288,7 @@ glabel SC_beacon_control
 /* 0354 */ b      .L4D4
 /* 0358 */ lw     $gp, 0x28($sp)
 .L35C:
-/* 035C */ lw     $t9, GOT_func_8002394C($gp)
+/* 035C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ lw     $gp, 0x28($sp)
@@ -810,7 +810,7 @@ glabel SC_beacon_seqCallback
 /* 0AA8 */ b      .LC30
 /* 0AAC */ lbu    $t8, 0x1($s1)
 .LAB0:
-/* 0AB0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0AB0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ lw     $gp, 0x28($sp)

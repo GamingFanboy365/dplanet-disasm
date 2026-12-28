@@ -15,7 +15,7 @@ dll_export CRCloudRace_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8005DA00, 0x10
+got_import viSetMinFrames, 0x10
 got_import objDrawModel, 0x14
 got_import objGetPlayer, 0x18
 got_import bitTableGet, 0x1C
@@ -70,7 +70,7 @@ glabel CRCloudRace_control
 /* 0060 */ sw     $gp, 0x18($sp)
 /* 0064 */ sw     $a0, 0x28($sp)
 /* 0068 */ lw     $t6, 0x28($sp)
-/* 006C */ lw     $t9, GOT_func_8005DA00($gp)
+/* 006C */ lw     $t9, GOT_viSetMinFrames($gp)
 /* 0070 */ addiu  $a0, $zero, 0x1
 /* 0074 */ lw     $t7, 0xB8($t6)
 /* 0078 */ jalr   $t9

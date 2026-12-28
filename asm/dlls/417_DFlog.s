@@ -36,7 +36,7 @@ got_import objHitsOn, 0x1C
 got_import objDrawModel, 0x20
 got_import dllFree, 0x24
 got_import objRemoveFromGroup, 0x28
-got_import func_800267A4, 0x2C
+got_import objHitsOff, 0x2C
 got_import vec3fDistance, 0x30
 got_import objGetPlayer, 0x34
 got_import mtxfFromTransform, 0x38
@@ -355,7 +355,7 @@ glabel DFlog_seqCallback
 /* 03D0 */ sw     $a1, 0x24($sp)
 /* 03D4 */ sw     $a2, 0x28($sp)
 /* 03D8 */ sw     $a3, 0x2C($sp)
-/* 03DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x18($sp)

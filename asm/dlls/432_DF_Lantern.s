@@ -15,7 +15,7 @@ dll_export DF_Lantern_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import objHitsOn, 0x14
 got_import gDLL_newday, 0x18
 got_import camGetActive, 0x1C
@@ -154,7 +154,7 @@ glabel DF_Lantern_setup
 /* 0180 */ andi   $t3, $t2, 0x1
 /* 0184 */ beqz   $t3, .L1A0
 /* 0188 */ nop
-/* 018C */ lw     $t9, GOT_func_800267A4($gp)
+/* 018C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ b      .L1B0

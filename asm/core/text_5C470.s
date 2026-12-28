@@ -221,9 +221,9 @@ glabel shadowPictureInit
     /* 5C7B8 8005BBB8 00057843 */  sra        $t7, $a1, 1
     /* 5C7BC 8005BBBC 0C01F3F8 */  jal        bzero
     /* 5C7C0 8005BBC0 01E02825 */   or        $a1, $t7, $zero
-    /* 5C7C4 8005BBC4 0C016EFC */  jal        func_8005BBF0
+    /* 5C7C4 8005BBC4 0C016EFC */  jal        shadowPictureSwapBuffers
     /* 5C7C8 8005BBC8 00002025 */   or        $a0, $zero, $zero
-    /* 5C7CC 8005BBCC 0C016EFC */  jal        func_8005BBF0
+    /* 5C7CC 8005BBCC 0C016EFC */  jal        shadowPictureSwapBuffers
     /* 5C7D0 8005BBD0 24040001 */   addiu     $a0, $zero, 0x1
     /* 5C7D4 8005BBD4 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 5C7D8 8005BBD8 8FB00014 */  lw         $s0, 0x14($sp)
@@ -234,7 +234,8 @@ glabel shadowPictureInit
     /* 5C7EC 8005BBEC 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel shadowPictureInit
 
-glabel func_8005BBF0
+/* switches a shadow picture to its other buffer */
+glabel shadowPictureSwapBuffers
     /* 5C7F0 8005BBF0 3C0E8009 */  lui        $t6, %hi(D_80092E90)
     /* 5C7F4 8005BBF4 25CE2E90 */  addiu      $t6, $t6, %lo(D_80092E90)
     /* 5C7F8 8005BBF8 00041080 */  sll        $v0, $a0, 2
@@ -253,9 +254,10 @@ glabel func_8005BBF0
     /* 5C82C 8005BC2C AC2CB550 */  sw         $t4, %lo(D_800BB550)($at)
     /* 5C830 8005BC30 03E00008 */  jr         $ra
     /* 5C834 8005BC34 00000000 */   nop
-endlabel func_8005BBF0
+endlabel shadowPictureSwapBuffers
 
-glabel func_8005BC38
+/* size while a shadow picture is drawn; lets viGetSize answer for it */
+glabel shadowPictureGetSize
     /* 5C838 8005BC38 10800004 */  beqz       $a0, .L8005BC4C
     /* 5C83C 8005BC3C 3C028009 */   lui       $v0, %hi(D_80092EA0)
     /* 5C840 8005BC40 3C0E8009 */  lui        $t6, %hi(D_80092E98)
@@ -265,7 +267,7 @@ glabel func_8005BC38
     /* 5C84C 8005BC4C 8C422EA0 */  lw         $v0, %lo(D_80092EA0)($v0)
     /* 5C850 8005BC50 03E00008 */  jr         $ra
     /* 5C854 8005BC54 00000000 */   nop
-endlabel func_8005BC38
+endlabel shadowPictureGetSize
 
 /* Turns the picture just drawn into the shadow texture and swaps the buffers. */
 glabel shadowPictureFinish
@@ -355,7 +357,7 @@ glabel shadowPictureDraw
     /* 5C98C 8005BD8C AC2BB570 */   sw        $t3, %lo(D_800BB570)($at)
     /* 5C990 8005BD90 0C000E00 */  jal        camGetView
     /* 5C994 8005BD94 00000000 */   nop
-    /* 5C998 8005BD98 0C0004FC */  jal        func_800013F0
+    /* 5C998 8005BD98 0C0004FC */  jal        camGetFov
     /* 5C99C 8005BD9C 00408025 */   or        $s0, $v0, $zero
     /* 5C9A0 8005BDA0 3C01428C */  lui        $at, (0x428C0000 >> 16)
     /* 5C9A4 8005BDA4 44816000 */  mtc1       $at, $f12
@@ -646,11 +648,11 @@ glabel shadowPictureDraw
     /* 5CDE8 8005C1E8 460A3100 */  add.s      $f4, $f6, $f10
     /* 5CDEC 8005C1EC E6040014 */  swc1       $f4, 0x14($s0)
   .L8005C1F0:
-    /* 5CDF0 8005C1F0 0C0004F8 */  jal        func_800013E0
+    /* 5CDF0 8005C1F0 0C0004F8 */  jal        camShakeOffsetIsOn
     /* 5CDF4 8005C1F4 00000000 */   nop
     /* 5CDF8 8005C1F8 10400003 */  beqz       $v0, .L8005C208
     /* 5CDFC 8005C1FC AFA200A4 */   sw        $v0, 0xA4($sp)
-    /* 5CE00 8005C200 0C0004F4 */  jal        func_800013D0
+    /* 5CE00 8005C200 0C0004F4 */  jal        camDisableShakeOffset
     /* 5CE04 8005C204 00000000 */   nop
   .L8005C208:
     /* 5CE08 8005C208 02202025 */  or         $a0, $s1, $zero
@@ -697,13 +699,13 @@ glabel shadowPictureDraw
     /* 5CEA8 8005C2A8 2739B550 */  addiu      $t9, $t9, %lo(D_800BB550)
     /* 5CEAC 8005C2AC 01F93821 */  addu       $a3, $t7, $t9
     /* 5CEB0 8005C2B0 8CE60000 */  lw         $a2, 0x0($a3)
-    /* 5CEB4 8005C2B4 0C00F314 */  jal        func_8003CC50
+    /* 5CEB4 8005C2B4 0C00F314 */  jal        dlSetSegment
     /* 5CEB8 8005C2B8 AFA70034 */   sw        $a3, 0x34($sp)
     /* 5CEBC 8005C2BC 8FA70034 */  lw         $a3, 0x34($sp)
     /* 5CEC0 8005C2C0 02202025 */  or         $a0, $s1, $zero
     /* 5CEC4 8005C2C4 24050004 */  addiu      $a1, $zero, 0x4
     /* 5CEC8 8005C2C8 8CE60000 */  lw         $a2, 0x0($a3)
-    /* 5CECC 8005C2CC 0C00F314 */  jal        func_8003CC50
+    /* 5CECC 8005C2CC 0C00F314 */  jal        dlSetSegment
     /* 5CED0 8005C2D0 24C6FD80 */   addiu     $a2, $a2, -0x280
     /* 5CED4 8005C2D4 8E220000 */  lw         $v0, 0x0($s1)
     /* 5CED8 8005C2D8 3C09EF30 */  lui        $t1, (0xEF302C00 >> 16)
@@ -893,7 +895,7 @@ glabel shadowPictureDraw
     /* 5D1A4 8005C5A4 8FAD00AC */  lw         $t5, 0xAC($sp)
     /* 5D1A8 8005C5A8 A60D0000 */  sh         $t5, 0x0($s0)
     /* 5D1AC 8005C5AC 8FA900A8 */  lw         $t1, 0xA8($sp)
-    /* 5D1B0 8005C5B0 0C010782 */  jal        func_80041E08
+    /* 5D1B0 8005C5B0 0C010782 */  jal        trackIsHighRes
     /* 5D1B4 8005C5B4 A6090004 */   sh        $t1, 0x4($s0)
     /* 5D1B8 8005C5B8 10400016 */  beqz       $v0, .L8005C614
     /* 5D1BC 8005C5BC 00000000 */   nop
@@ -953,12 +955,12 @@ glabel shadowPictureDraw
     /* 5D280 8005C680 2610CCAC */  addiu      $s0, $s0, %lo(D_800BCCAC)
     /* 5D284 8005C684 8E060000 */  lw         $a2, 0x0($s0)
     /* 5D288 8005C688 02202025 */  or         $a0, $s1, $zero
-    /* 5D28C 8005C68C 0C00F314 */  jal        func_8003CC50
+    /* 5D28C 8005C68C 0C00F314 */  jal        dlSetSegment
     /* 5D290 8005C690 24050001 */   addiu     $a1, $zero, 0x1
     /* 5D294 8005C694 8E060000 */  lw         $a2, 0x0($s0)
     /* 5D298 8005C698 02202025 */  or         $a0, $s1, $zero
     /* 5D29C 8005C69C 24050004 */  addiu      $a1, $zero, 0x4
-    /* 5D2A0 8005C6A0 0C00F314 */  jal        func_8003CC50
+    /* 5D2A0 8005C6A0 0C00F314 */  jal        dlSetSegment
     /* 5D2A4 8005C6A4 24C6FB00 */   addiu     $a2, $a2, -0x500
     /* 5D2A8 8005C6A8 3C038009 */  lui        $v1, %hi(D_80092A90)
     /* 5D2AC 8005C6AC 8C632A90 */  lw         $v1, %lo(D_80092A90)($v1)
@@ -989,7 +991,7 @@ glabel shadowPictureDraw
     /* 5D30C 8005C70C 8FA500E8 */  lw         $a1, 0xE8($sp)
     /* 5D310 8005C710 0C016F16 */  jal        shadowPictureFinish
     /* 5D314 8005C714 8FA600F0 */   lw        $a2, 0xF0($sp)
-    /* 5D318 8005C718 0C016EFC */  jal        func_8005BBF0
+    /* 5D318 8005C718 0C016EFC */  jal        shadowPictureSwapBuffers
     /* 5D31C 8005C71C 8FA400F0 */   lw        $a0, 0xF0($sp)
     /* 5D320 8005C720 8FAA0084 */  lw         $t2, 0x84($sp)
     /* 5D324 8005C724 8FAE00DC */  lw         $t6, 0xDC($sp)
@@ -1001,7 +1003,8 @@ glabel shadowPictureDraw
     /* 5D33C 8005C73C 27BD00D0 */   addiu     $sp, $sp, 0xD0
 endlabel shadowPictureDraw
 
-glabel func_8005C740
+/* the two buffers of a shadow picture by number and turn */
+glabel shadowPictureGetBuffers
     /* 5D340 8005C740 00077040 */  sll        $t6, $a3, 1
     /* 5D344 8005C744 008E1021 */  addu       $v0, $a0, $t6
     /* 5D348 8005C748 00027880 */  sll        $t7, $v0, 2
@@ -1015,7 +1018,7 @@ glabel func_8005C740
     /* 5D368 8005C768 ACD90000 */  sw         $t9, 0x0($a2)
     /* 5D36C 8005C76C 03E00008 */  jr         $ra
     /* 5D370 8005C770 00000000 */   nop
-endlabel func_8005C740
+endlabel shadowPictureGetBuffers
     /* 5D374 8005C774 00000000 */  nop
     /* 5D378 8005C778 00000000 */  nop
     /* 5D37C 8005C77C 00000000 */  nop

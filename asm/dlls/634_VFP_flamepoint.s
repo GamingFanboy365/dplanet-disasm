@@ -18,7 +18,7 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import bitTableSet, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import objDrawModel, 0x24
@@ -110,7 +110,7 @@ glabel VFP_flamepoint_control
 /* 0104 */ b      .L1AC
 /* 0108 */ sb     $t8, 0x3($v0)
 .L10C:
-/* 010C */ lw     $t9, GOT_func_8002394C($gp)
+/* 010C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0110 */ sw     $a3, 0x30($sp)
 /* 0114 */ jalr   $t9
 /* 0118 */ nop

@@ -20,7 +20,7 @@ got_import objGetPlayer, 0x14
 got_import vec3fDistance, 0x18
 got_import bitTableGet, 0x1C
 got_import bitTableSet, 0x20
-got_import func_8005DA00, 0x24
+got_import viSetMinFrames, 0x24
 got_import objDrawModel, 0x28
 got_import gDLL_minic, 0x2C
 got_import envFxActionStart, 0x30
@@ -267,7 +267,7 @@ glabel IMIceMountain_control
 /* 0340 */ sw     $ra, 0x1C($sp)
 /* 0344 */ sw     $gp, 0x18($sp)
 /* 0348 */ or     $a1, $a0, $zero
-/* 034C */ lw     $t9, GOT_func_8005DA00($gp)
+/* 034C */ lw     $t9, GOT_viSetMinFrames($gp)
 /* 0350 */ lw     $t6, 0xB8($a1)
 /* 0354 */ sw     $a1, 0x28($sp)
 /* 0358 */ addiu  $a0, $zero, 0x1
@@ -803,7 +803,7 @@ glabel IMIceMountain_updateRace
 /* 0AEC */ nop
 /* 0AF0 */ lw     $gp, 0x18($sp)
 /* 0AF4 */ addiu  $a0, $zero, 0x3
-/* 0AF8 */ lw     $t9, GOT_func_8005DA00($gp)
+/* 0AF8 */ lw     $t9, GOT_viSetMinFrames($gp)
 /* 0AFC */ jalr   $t9
 /* 0B00 */ nop
 /* 0B04 */ lw     $gp, 0x18($sp)

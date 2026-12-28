@@ -26,7 +26,7 @@ got_import gDLL_objcollide, 0x14
 got_import objGetList, 0x18
 got_import bitTableGet, 0x1C
 got_import objAddToGroup, 0x20
-got_import func_800267A4, 0x24
+got_import objHitsOff, 0x24
 got_import gDLL_partfx, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_newday, 0x30
@@ -37,7 +37,7 @@ got_import objHitsOn, 0x40
 got_import objGetHit, 0x44
 got_import bitTableSet, 0x48
 got_import objDelete, 0x4C
-got_import func_8002394C, 0x50
+got_import objGetSidekick, 0x50
 got_import vec3fDistanceSquaredXZ, 0x54
 got_import objMove, 0x58
 got_import objDrawModel, 0x5C
@@ -285,7 +285,7 @@ glabel Tumbleweed_setup
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
 /* 0324 */ or     $a0, $s3, $zero
-/* 0328 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0328 */ lw     $t9, GOT_objHitsOff($gp)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x30($sp)
@@ -974,7 +974,7 @@ glabel Tumbleweed_updateRoller
 /* 0D08 */ lw     $gp, 0x20($sp)
 /* 0D0C */ sub.s  $f2, $f10, $f4
 /* 0D10 */ mul.s  $f6, $f0, $f0
-/* 0D14 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0D14 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0D18 */ swc1   $f0, 0x50($sp)
 /* 0D1C */ mul.s  $f8, $f2, $f2
 /* 0D20 */ swc1   $f2, 0x4C($sp)

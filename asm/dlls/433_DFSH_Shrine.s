@@ -26,7 +26,7 @@ got_import objFindNearestInGroup, 0x2C
 got_import vec3fDistance, 0x30
 got_import gDLL_animseq, 0x34
 got_import gDLL_modgfx, 0x38
-got_import func_80060B20, 0x3C
+got_import diPrintf, 0x3C
 got_import bitTableGet, 0x40
 got_import objGetGroup, 0x44
 got_import objDelete, 0x48
@@ -569,7 +569,7 @@ glabel DFSH_Shrine_control
 /* 07A4 */ addiu  $a0, $a0, %lo(ro_0)
 /* 07A8 */ subu   $t6, $t4, $t5
 /* 07AC */ sh     $t6, 0xE($s0)
-/* 07B0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 07B0 */ lw     $t9, GOT_diPrintf($gp)
 /* 07B4 */ lh     $a1, 0xE($s0)
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop

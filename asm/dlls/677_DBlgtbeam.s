@@ -25,7 +25,7 @@ got_import gDLL_amsfx, 0x1C
 got_import objHitsOn, 0x20
 got_import bitTableSet, 0x24
 got_import sinCosF_B, 0x28
-got_import func_800267A4, 0x2C
+got_import objHitsOff, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import objDrawModel, 0x38
@@ -141,7 +141,7 @@ glabel DBlgtbeam_setup
 /* 0134 */ lw     $t9, GOT_text($gp)
 /* 0138 */ or     $a0, $s0, $zero
 /* 013C */ mul.s  $f6, $f18, $f4
-/* 0140 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_FA0)
+/* 0140 */ addiu  $t9, $t9, %lo(DBlgtbeam_calcBounds)
 /* 0144 */ addiu  $a1, $v0, 0x1C
 /* 0148 */ addiu  $a2, $sp, 0x28
 /* 014C */ trunc.w.s $f8, $f6
@@ -492,7 +492,7 @@ glabel DBlgtbeam_control
 /* 0670 */ or     $a0, $s3, $zero
 /* 0674 */ andi   $t4, $t0, 0xFF7F
 /* 0678 */ sb     $t4, 0x2F($s0)
-/* 067C */ lw     $t9, GOT_func_800267A4($gp)
+/* 067C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
 /* 0688 */ lw     $gp, 0x38($sp)
@@ -1153,7 +1153,8 @@ glabel DBlgtbeam_initAlpha
 /* 0F98 */ jr     $ra
 /* 0F9C */ addiu  $sp, $sp, 0x10
 
-glabel DBlgtbeam_func_FA0
+# same code as CFBrickTest_calcBounds: Largest and smallest coordinates of the model's vertices, scaled.
+glabel DBlgtbeam_calcBounds
 /* 0FA0 */ addiu  $sp, $sp, -0x8
 /* 0FA4 */ sw     $s0, 0x4($sp)
 /* 0FA8 */ lw     $t6, 0x7C($a0)

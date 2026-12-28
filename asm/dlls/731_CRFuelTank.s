@@ -18,8 +18,8 @@ dll_got
 got_import objHitsOn, 0x10
 got_import objSetAttack, 0x14
 got_import bitTableGet, 0x18
-got_import func_80026160, 0x1C
-got_import func_800267A4, 0x20
+got_import objClearAttack, 0x1C
+got_import objHitsOff, 0x20
 got_import D_8008C950, 0x24
 got_import gDLL_amsfx, 0x28
 got_import bitTableSet, 0x2C
@@ -83,13 +83,13 @@ glabel CRFuelTank_setup
 /* 00A8 */ nop
 /* 00AC */ beqz   $v0, .LE8
 /* 00B0 */ lw     $gp, 0x18($sp)
-/* 00B4 */ lw     $t9, GOT_func_80026160($gp)
+/* 00B4 */ lw     $t9, GOT_objClearAttack($gp)
 /* 00B8 */ or     $a0, $s0, $zero
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x18($sp)
 /* 00C8 */ or     $a0, $s0, $zero
-/* 00CC */ lw     $t9, GOT_func_800267A4($gp)
+/* 00CC */ lw     $t9, GOT_objHitsOff($gp)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lh     $t1, 0x6($s0)
@@ -155,13 +155,13 @@ glabel CRFuelTank_update
 /* 01A0 */ addiu  $at, $zero, 0x38C
 /* 01A4 */ bnel   $t7, $at, .L248
 /* 01A8 */ lw     $ra, 0x2C($sp)
-/* 01AC */ lw     $t9, GOT_func_80026160($gp)
+/* 01AC */ lw     $t9, GOT_objClearAttack($gp)
 /* 01B0 */ or     $a0, $s0, $zero
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x28($sp)
 /* 01C0 */ or     $a0, $s0, $zero
-/* 01C4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01C4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x28($sp)

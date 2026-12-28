@@ -22,7 +22,7 @@ got_import D_8008C958, 0x1C
 got_import objSetAttack, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_waterfx, 0x28
-got_import func_80026160, 0x2C
+got_import objClearAttack, 0x2C
 got_import objDelete, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_partfx, 0x38
@@ -330,7 +330,7 @@ glabel projball_control
 /* 0410 */ swc1   $f0, 0x24($s0)
 /* 0414 */ swc1   $f0, 0x28($s0)
 /* 0418 */ swc1   $f0, 0x2C($s0)
-/* 041C */ lw     $t9, GOT_func_80026160($gp)
+/* 041C */ lw     $t9, GOT_objClearAttack($gp)
 /* 0420 */ or     $a0, $s0, $zero
 /* 0424 */ jalr   $t9
 /* 0428 */ nop

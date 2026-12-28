@@ -34,7 +34,7 @@ got_import objCreate, 0x4C
 got_import objGetPlayer, 0x50
 got_import sqrtf, 0x54
 got_import mathRnd, 0x58
-got_import func_80036F6C, 0x5C
+got_import objSetNextTint, 0x5C
 got_import objDrawModel, 0x60
 got_import objGetAttachPoint, 0x64
 got_import gDLL_partfx, 0x68
@@ -605,7 +605,7 @@ glabel SB_ShipHead_print
 /* 0808 */ subu   $a1, $t8, $v1
 /* 080C */ sll    $t9, $a1, 16
 /* 0810 */ sra    $a1, $t9, 16
-/* 0814 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0814 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0818 */ sll    $a2, $a1, 16
 /* 081C */ sra    $t1, $a2, 16
 /* 0820 */ jalr   $t9

@@ -22,7 +22,7 @@
  20 0x0014 screen  # full-screen pictures from SCREENS.bin: "SCREEN: No out of range"
  21 0x0015 gametext  # reads GAMETEXT.bin: line N of text M in the current language
  22 0x0016 subtitles  # "subtitles error: sentence has a delay less than %d ms"
- 23 0x0017 unk
+ 23 0x0017 empty23  # engine slot between subtitles and waterfx; gameInit loads it, mainChangeMap calls export 2, but every function is empty
  24 0x0018 waterfx  # "waterfx dll"
  25 0x0019 walkgroups  # "isPointWithinPatchGroup"
  26 0x001A curves  # path network: "curves.c"
@@ -60,49 +60,49 @@
  58 0x003A lightramp  # blends four light ramps between colours
  59 0x003B minimap  # draws the map piece at the player; item 0x57D switches it
  60 0x003C menu_startup  # first screen: Expansion Pak check, credits of the sound system: texts 242, 243
- 61 0x003D unk
+ 61 0x003D menu_logo  # menu 3: fades the Rareware logo with the word RAREWARE, then a glow (textures 0x2D4-0x2D7); then menu 5
  62 0x003E menu_startpage  # language list and PRESS START: text 238
  63 0x003F menu_gameselect  # save slots, copy, erase, play time: text 236
  64 0x0040 menu_charselect  # letters for a player name: text 237
  65 0x0041 menu_options  # options, cheats, cinema: texts 239, 501-503
  66 0x0042 menu_pause  # pause screens; prints a play time
  67 0x0043 menu_gameover  # CONTINUE PLAYING? / GAME OVER: text 512
- 68 0x0044 unk
- 69 0x0045 unk
+ 68 0x0044 menu_pressstart  # menu 11: text 5 "PRESS START" blinks over screen 2, then menu 13 (level select); nothing asks for it
+ 69 0x0045 menuempty12  # menu 12: only empty functions; nothing asks for it
  70 0x0046 menu_levelselect  # level select: "LEVEL NOT AVAILABLE", list of 40+ places
  71 0x0047 menu_71  # "CONTINUE" / "TO WARLOCK"
- 72 0x0048 unk
+ 72 0x0048 menu_picstrip  # draws six textures (0x1EE-0x1F3, now all picture 0) as one strip; not in the menu table, never loaded
  73 0x0049 textlist  # menu helper: a list of lines, the chosen one pulses
  74 0x004A picmenu  # menu widget: "PICMENU: maxitems exceeded"
  75 0x004B cmdmenu  # in-game C button command menu; loaded with DLL 76 by loadMenuDlls
  76 0x004C wavepic  # pictures cut into waving pieces
- 77 0x004D unk
+ 77 0x004D menu_scarabs  # menu 14: scarab icon and number still to catch in the ShopKeeper's scarab game (SPShopKeeper asks for it)
  78 0x004E menu_credits  # developer credits: text 509
  79 0x004F menu_warp  # WARP / SWAP / SHOP: text 511
- 80 0x0050 unk
- 81 0x0051 unk
- 82 0x0052 unk
- 83 0x0053 unk
+ 80 0x0050 menuempty17  # menu 17: only empty functions; nothing asks for it
+ 81 0x0051 trigscript00  # Trigger command 0x19 loads DLL 81 + n: bits, music, sky on entering or leaving; one trigger in SwapStone Hollow
+ 82 0x0052 trigscript01  # Trigger command 0x19 with n = 1: empty, unused texts "in cave", "out of cave"; no placed trigger uses it
+ 83 0x0053 trigscript02  # Trigger command 0x19 with n = 2: sets bits 0x3EB, 0x3EA of the SHswapstone; no placed trigger uses it
  84 0x0054 cam_normal  # " CUT CAM "
  85 0x0055 cam_attention  # "Attention cam given NULL data"
  86 0x0056 camlook  # camera mode: look around through the eyes of the player
- 87 0x0057 unk
+ 87 0x0057 cambike  # camera behind the player, view angle 80; Sabre_stateMount asks for it on an IMSnowBike or CRSnowBike
  88 0x0058 camorbit  # camera mode: circles the player with the C buttons and the D-pad; looks like a debug camera
  89 0x0059 cam_path  # "PATHCAM error"
  90 0x005A camstatic  # camera mode: stands at a camera object
  91 0x005B camtarget  # camera mode: keeps player and target in view until Z
- 92 0x005C unk
- 93 0x005D unk
+ 92 0x005C camcloudrunner  # camera at a fixed side, 75-100 above; SB_Cloudrunner asks for it through animseqSetCamera
+ 93 0x005D camclimb  # stands behind the player; Sabre asks for it on ladders and climbing walls, also 3 CAMACTIONS records
  94 0x005E camcopy  # camera mode: takes position and angles from a record
  95 0x005F camtalk  # camera mode: side view of the player and a second object
- 96 0x0060 unk
- 97 0x0061 unk
- 98 0x0062 unk
- 99 0x0063 unk
-100 0x0064 unk
+ 96 0x0060 camlookmap  # near copy of camlook, through the player's eyes; DBmap asks for it when the player holds the map up
+ 97 0x0061 camswing  # swings 80 degrees round the player at 22 units while sinking 15; no code asks for it
+ 98 0x0062 camcurvewalk  # 13 units from the player, 20 high; Sabre_stateFollowCurve (state 39, curve type 0x1F) asks for it
+ 99 0x0063 camcannon  # 60 behind and 80 above the object it is given; DIMCannon asks for it when the player works the cannon
+100 0x0064 camaim  # turns with the player's aim, distance cut by walls; Sabre asks for it for spell aiming (state 58)
 101 0x0065 camfront  # camera mode: stands in front of the player
-102 0x0066 unk
-103 0x0067 unk
+102 0x0066 camdrakor  # keeps BossDrakor and the BossDrakorFlatRock in view; BossDrakorLevel asks for it
+103 0x0067 campit  # waits 200 below the player and looks straight up; Sabre_stateFallInPit asks for it
 104 0x1000 modgfx00  # effect script for modgfx (DLL 14)
 105 0x1001 modgfx01  # effect script for modgfx (DLL 14)
 106 0x1002 modgfx02  # effect script for modgfx (DLL 14)
@@ -208,11 +208,11 @@
 206 0x2014 projgfx20  # effect script for projgfx (DLL 15)
 207 0x2015 projgfx21  # effect script for projgfx (DLL 15)
 208 0x2016 projgfx22  # effect script for projgfx (DLL 15)
-209 0x8000 unused  # no object definition uses this DLL
+209 0x8000 projgfxbeam  # effect script like projgfx00-22: ribbon to the player, bit 0x1D9; no object definition uses this DLL
 210 0x8001 Sabre  # objects: Sabre, Krystal
 211 0x8002 Tricky  # objects: Tricky
 212 0x8003 Kyte  # objects: Kyte
-213 0x8004 unused  # no object definition uses this DLL
+213 0x8004 emptyobj213  # object with only empty functions and no model; no object definition uses this DLL
 214 0x8005 AnimTricky  # objects: AnimTricky, AnimKyte, AnimClub, AnimGuardClaw, BKfleshmelt, AnimSnowClaw, SpaceShip, DIMAnimSpellsto ... (178)
 215 0x8006 ClubSharpClaw  # objects: ClubSharpClaw, SnowClaw
 216 0x8007 SandEels  # objects: SandEels, SandSnakes, SnowWormMed, SnowWormLarge
@@ -287,7 +287,7 @@
 285 0x804C KamSwitch  # objects: KamSwitch, ProjectileSwitc, ProjectileTarge
 286 0x804D BlownUpTarget  # objects: BlownUpTarget
 287 0x804E WCTemplePressur  # objects: WCTemplePressur, DIM2PuzzlePad, VFP_PuzzlePad, DFP_PuzzlePad, DR_PressurePad
-288 0x804F unused  # no object definition uses this DLL
+288 0x804F seqattach  # sits on the nearest object of a group, A plays a sequence and sets a bit; no object definition uses this DLL
 289 0x8050 CClogpush  # objects: CClogpush
 290 0x8051 MagicPlant  # objects: MagicPlant
 291 0x8052 MagicDust  # objects: MagicDustSmall, MagicDustMid, MagicDustLarge, MagicDustHuge
@@ -325,7 +325,7 @@
 323 0x8072 waterfallContro  # objects: waterfallContro
 324 0x8073 curve  # objects: curve
 325 0x8074 Trigger  # objects: TriggerPoint, TriggerCylinder, TriggerPlane, TriggerArea, TriggerTime, TriggerButton, TriggerSetup, TriggerBits ... (9)
-326 0x8075 unused  # no object definition uses this DLL
+326 0x8075 hitscenery  # placed model with size and turn; a hit starts a 100-frame wait only; no object definition uses this DLL
 327 0x8076 KT_Torch  # objects: KT_Torch, Trex1, WCAperture, DIMBridgeCog1, DIMBridgeCog2, DIMBridgeCog3, DIMBridgeCog4, DIMBridgeCog5 ... (17)
 328 0x8077 fire  # objects: fire
 329 0x8078 WallTorch  # objects: WallTorch
@@ -334,7 +334,7 @@
 332 0x807B FXEmit  # objects: FXEmit
 333 0x807C EnvEmitter  # objects: EnvEmitter
 334 0x807D KP_Transporter  # objects: KP_Transporter, Transporter
-335 0x807E unused  # no object definition uses this DLL
+335 0x807E transporter_old  # near copy of KP_Transporter that starts by bit 0xFD, range 400; no object definition uses this DLL
 336 0x807F FirePole  # objects: FirePole
 337 0x8080 Beacon  # objects: Beacon
 338 0x8081 LFXEmitter  # objects: LFXEmitter
@@ -358,16 +358,16 @@
 356 0x8093 XYZAnimator  # objects: XYZAnimator
 357 0x8094 ExplodeAnimator  # objects: ExplodeAnimator
 358 0x8095 DIMBossIceSmash  # objects: DIMBossIceSmash, DIM2ExplodeWall, DFdebris3xxxx, SHmushroombit
-359 0x8096 unused  # no object definition uses this DLL
+359 0x8096 seqexplode  # plays a sequence by a bit and explodes (effects 0x100A-0x100C); no object definition uses this DLL
 360 0x8097 TDtextureCreato  # objects: TDtextureCreato
 361 0x8098 TexFrameAnimato  # objects: TexFrameAnimato
 362 0x8099 PortalTexAnimat  # objects: PortalTexAnimat
 363 0x809A FElevControl  # objects: FElevControl
 364 0x809B FEseqobject  # objects: FEseqobject
-365 0x809C unused  # no object definition uses this DLL
+365 0x809C seqprop365  # model moved by sequences only; no object definition uses this DLL
 366 0x809D CloudPrisonCont  # objects: CloudPrisonCont
 367 0x809E CloudShipContro  # objects: CloudShipContro
-368 0x809F unused  # no object definition uses this DLL
+368 0x809F seqcontrol368  # starts sequence 0-8 by its type, bits 0x41, 0x61, 0x66, 0x20A; no object definition uses this DLL
 369 0x80A0 CFGuardian  # objects: CFGuardian
 370 0x80A1 CFWindLift  # objects: CFWindLift, CFTreasWindLift
 371 0x80A2 CFPowerBase  # objects: CFPowerBase
@@ -384,7 +384,7 @@
 382 0x80AD CFIllusionClaw  # objects: CFIllusionClaw
 383 0x80AE CFPerch  # objects: CFPerch
 384 0x80AF CFPrisonCage  # objects: CFPrisonCage, CFCageSwitch
-385 0x80B0 unused  # no object definition uses this DLL
+385 0x80B0 seqprop385  # model moved by sequences only, drawn early (order 0x5A); no object definition uses this DLL
 386 0x80B1 CFWindSwitch  # objects: CFWindSwitch, DR_Lever, DR_TrackLever
 387 0x80B2 CFBigDoorSwitch  # objects: CFBigDoorSwitch
 388 0x80B3 CFbarrel  # objects: CFbarrel
@@ -596,7 +596,7 @@
 594 0x8181 WL_LaserBeam  # objects: WL_LaserBeam
 595 0x8182 WL_LaserTarget  # objects: WL_LaserTarget
 596 0x8183 WL_PressureSwit  # objects: WL_PressureSwit
-597 0x8184 unused  # no object definition uses this DLL
+597 0x8184 carryable_old  # falls to the ground, picked up with A; knows id 0x146 (WL_Column_Top); no object definition uses this DLL
 598 0x8185 WM_Wizard  # objects: WM_Wizard
 599 0x8186 WL_colrise  # objects: WL_colrise
 600 0x8187 WL_podiumgem  # objects: WL_podiumgem
@@ -670,7 +670,7 @@
 668 0x81CB DBDiamond  # objects: DBDiamond
 669 0x81CC DBExpWall  # objects: DBExpWall
 670 0x81CD DBExpbit  # objects: DBExpbit
-671 0x81CE unused  # no object definition uses this DLL
+671 0x81CE crackbeam  # after a bit a crack grows along vertices of one colour; "Beam Cont %i"; no object definition uses this DLL
 672 0x81CF DBwaterhole  # objects: DBwaterhole, DBwaterspray
 673 0x81D0 DBbignest  # objects: DBbignest
 674 0x81D1 DBwaterplant  # objects: DBwaterplant
@@ -791,7 +791,7 @@
 789 0x8244 WCTempleDial  # objects: WCTempleDial
 790 0x8245 WCTempleBridge  # objects: WCTempleBridge
 791 0x8246 WCFloorTile  # objects: WCFloorTile
-792 0x8247 unused  # no object definition uses this DLL
+792 0x8247 fxemitter792  # invisible, effect DLL 0x104E and particles 0x545-0x547 every frame; no object definition uses this DLL
 793 0x8248 BWLog  # objects: BWLog
 794 0x8249 BWAlphaAnim  # objects: BWAlphaAnim
 795 0x824A BWLevelControl  # objects: BWLevelControl

@@ -23,8 +23,8 @@ got_import objSetAttack, 0x20
 got_import objNewPlacement, 0x24
 got_import objCreate, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80026160, 0x30
-got_import func_800267A4, 0x34
+got_import objClearAttack, 0x30
+got_import objHitsOff, 0x34
 got_import D_8008C958, 0x38
 got_import trackSphereInView, 0x3C
 got_import objHitsOn, 0x40
@@ -225,14 +225,14 @@ glabel barrel_control
 /* 02B4 */ b      .L394
 /* 02B8 */ sb     $t1, 0xA($s1)
 .L2BC:
-/* 02BC */ lw     $t9, GOT_func_80026160($gp)
+/* 02BC */ lw     $t9, GOT_objClearAttack($gp)
 /* 02C0 */ or     $a0, $s0, $zero
 /* 02C4 */ sw     $v0, 0x48($sp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x30($sp)
 /* 02D4 */ or     $a0, $s0, $zero
-/* 02D8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02D8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lbu    $t2, 0xAF($s0)

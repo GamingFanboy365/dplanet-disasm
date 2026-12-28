@@ -25,7 +25,7 @@ got_import mmAlloc, 0x1C
 got_import bitTableGet, 0x20
 got_import objAddToGroup, 0x24
 got_import objGetPlayer, 0x28
-got_import func_8002394C, 0x2C
+got_import objGetSidekick, 0x2C
 got_import objFindNearestInGroup, 0x30
 got_import vec3fDistanceSquared, 0x34
 got_import trackFindBlock, 0x38
@@ -36,7 +36,7 @@ got_import objDrawModel, 0x48
 got_import mmFree, 0x4C
 got_import objRemoveFromGroup, 0x50
 got_import D_80092A70, 0x54
-got_import func_8001647C, 0x58
+got_import mathFloor, 0x58
 got_import D_80092A74, 0x5C
 dll_gp_relocs
     .word WallAnimator_setup
@@ -212,7 +212,7 @@ glabel WallAnimator_control
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x28($sp)
 /* 0248 */ sw     $v0, 0x50($sp)
-/* 024C */ lw     $t9, GOT_func_8002394C($gp)
+/* 024C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x28($sp)
@@ -643,7 +643,7 @@ glabel WallAnimator_measure
 /* 086C */ mtc1   $at, $f20
 /* 0870 */ lw     $at, GOT_D_80092A70($gp)
 /* 0874 */ lwc1   $f4, 0xC($t8)
-/* 0878 */ lw     $t9, GOT_func_8001647C($gp)
+/* 0878 */ lw     $t9, GOT_mathFloor($gp)
 /* 087C */ lwc1   $f6, 0x0($at)
 /* 0880 */ sw     $v0, 0x34($sp)
 /* 0884 */ sw     $a3, 0x74($sp)
@@ -655,7 +655,7 @@ glabel WallAnimator_measure
 /* 089C */ sw     $v0, 0x40($sp)
 /* 08A0 */ lw     $at, GOT_D_80092A74($gp)
 /* 08A4 */ lwc1   $f10, 0x14($t9)
-/* 08A8 */ lw     $t9, GOT_func_8001647C($gp)
+/* 08A8 */ lw     $t9, GOT_mathFloor($gp)
 /* 08AC */ lwc1   $f4, 0x0($at)
 /* 08B0 */ sub.s  $f6, $f10, $f4
 /* 08B4 */ jalr   $t9

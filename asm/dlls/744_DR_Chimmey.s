@@ -20,10 +20,10 @@ got_import objAddToGroup, 0x10
 got_import objNewPlacement, 0x14
 got_import objCreate, 0x18
 got_import envLightFxStart, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import objGetPlayer, 0x24
 got_import vec3fDistanceSquared, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 got_import D_8008C950, 0x30
 got_import objDelete, 0x34
 got_import objDrawModel, 0x38
@@ -144,7 +144,7 @@ glabel DR_Chimmey_control
 /* 0170 */ b      .L208
 /* 0174 */ lw     $gp, 0x28($sp)
 .L178:
-/* 0178 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0178 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ beqz   $v0, .L208
@@ -188,7 +188,7 @@ glabel DR_Chimmey_control
 /* 0214 */ lw     $a1, 0x10($s0)
 /* 0218 */ beql   $a1, $zero, .L2F0
 /* 021C */ lw     $ra, 0x2C($sp)
-/* 0220 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0220 */ lw     $t9, GOT_diPrintf($gp)
 /* 0224 */ lw     $a0, GOT_ro($gp)
 /* 0228 */ jalr   $t9
 /* 022C */ addiu  $a0, $a0, %lo(ro_0)

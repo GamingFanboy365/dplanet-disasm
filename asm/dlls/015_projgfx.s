@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import curveCoefCatmullRom, 0x18
 got_import curveCoefBSpline, 0x1C
 got_import curveSample3Accel, 0x20
@@ -439,7 +439,7 @@ glabel projgfxCreate
 /* 03F0 */ nop
 /* 03F4 */ sh     $t4, 0x13E($s7)
 .L3F8:
-/* 03F8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 03F8 */ lw     $t9, GOT_texLoad($gp)
 /* 03FC */ lh     $a0, 0x5E($s5)
 /* 0400 */ sw     $t0, 0x90($sp)
 /* 0404 */ jalr   $t9

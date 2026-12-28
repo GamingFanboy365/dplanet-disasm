@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import arctan2f, 0x14
-got_import func_8002B5A4, 0x18
+got_import hitReturnZeroB5A4, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import gDLL_amsfx, 0x24
@@ -144,7 +144,7 @@ glabel DR_FireBall_control
 /* 0184 */ sw     $v0, 0x44($t4)
 /* 0188 */ lw     $a1, 0x54($s0)
 /* 018C */ sw     $t9, 0x20($sp)
-/* 0190 */ lw     $t9, GOT_func_8002B5A4($gp)
+/* 0190 */ lw     $t9, GOT_hitReturnZeroB5A4($gp)
 /* 0194 */ sw     $zero, 0x28($sp)
 /* 0198 */ sw     $zero, 0x24($sp)
 /* 019C */ sw     $t8, 0x1C($sp)

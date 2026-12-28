@@ -24,7 +24,7 @@ got_import sinCosF_B, 0x24
 got_import sinCosF_A, 0x28
 got_import D_8008C950, 0x2C
 got_import objDelete, 0x30
-got_import func_8002B5A4, 0x34
+got_import hitReturnZeroB5A4, 0x34
 got_import gDLL_amsfx, 0x38
 got_import gDLL_partfx, 0x3C
 got_import objDrawModel, 0x40
@@ -372,7 +372,7 @@ glabel SB_CannonBall_control
 /* 04E0 */ sw     $v0, 0x44($t0)
 /* 04E4 */ lw     $a1, 0x54($s1)
 /* 04E8 */ sw     $t9, 0x18($sp)
-/* 04EC */ lw     $t9, GOT_func_8002B5A4($gp)
+/* 04EC */ lw     $t9, GOT_hitReturnZeroB5A4($gp)
 /* 04F0 */ sw     $zero, 0x28($sp)
 /* 04F4 */ sw     $zero, 0x24($sp)
 /* 04F8 */ sw     $t3, 0x20($sp)

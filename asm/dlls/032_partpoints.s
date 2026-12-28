@@ -14,7 +14,7 @@ dll_export partpointsPartfxOnParts  # 5
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import mmAlloc, 0x14
 got_import mmFree, 0x18
 got_import texFree, 0x1C
@@ -166,13 +166,13 @@ glabel partpoints_ctor
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $s0, 0x14($sp)
 /* 001C */ sw     $a0, 0x20($sp)
-/* 0020 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0020 */ lw     $t9, GOT_texLoad($gp)
 /* 0024 */ addiu  $a0, $zero, 0x16B
 /* 0028 */ jalr   $t9
 /* 002C */ nop
 /* 0030 */ lw     $gp, 0x18($sp)
 /* 0034 */ addiu  $a0, $zero, 0x201
-/* 0038 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0038 */ lw     $t9, GOT_texLoad($gp)
 /* 003C */ lw     $at, GOT_data($gp)
 /* 0040 */ jalr   $t9
 /* 0044 */ sw     $v0, %lo(data_1828)($at)

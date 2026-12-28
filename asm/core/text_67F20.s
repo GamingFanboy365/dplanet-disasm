@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80067320
+/* effect share of a channel */
+glabel n_alSeqpGetChlFXMix
     /* 67F20 80067320 30A500FF */  andi       $a1, $a1, 0xFF
     /* 67F24 80067324 8C8E0060 */  lw         $t6, 0x60($a0)
     /* 67F28 80067328 00057900 */  sll        $t7, $a1, 4
@@ -15,14 +16,15 @@ glabel func_80067320
     /* 67F34 80067334 01CFC021 */  addu       $t8, $t6, $t7
     /* 67F38 80067338 03E00008 */  jr         $ra
     /* 67F3C 8006733C 9302000A */   lbu       $v0, 0xA($t8)
-endlabel func_80067320
+endlabel n_alSeqpGetChlFXMix
 
-glabel func_80067340
+/* nothing but a return */
+glabel n_alSeqpEmpty7340
     /* 67F40 80067340 03E00008 */  jr         $ra
     /* 67F44 80067344 00000000 */   nop
     /* 67F48 80067348 03E00008 */  jr         $ra
     /* 67F4C 8006734C 00000000 */   nop
-endlabel func_80067340
+endlabel n_alSeqpEmpty7340
 
 /* Allocates the buffers of the speech decoder and sets its volume. */
 glabel mpegInit
@@ -51,7 +53,7 @@ glabel mpegInit
     /* 67FA8 800673A8 34078000 */   ori       $a3, $zero, 0x8000
     /* 67FAC 800673AC 3C01800C */  lui        $at, %hi(D_800C01C4)
     /* 67FB0 800673B0 AC2201C4 */  sw         $v0, %lo(D_800C01C4)($at)
-    /* 67FB4 800673B4 0C01C8C9 */  jal        func_80072324
+    /* 67FB4 800673B4 0C01C8C9 */  jal        mpegInitTablesOnce
     /* 67FB8 800673B8 00000000 */   nop
     /* 67FBC 800673BC 24180050 */  addiu      $t8, $zero, 0x50
     /* 67FC0 800673C0 AFB80010 */  sw         $t8, 0x10($sp)
@@ -124,7 +126,7 @@ glabel mpegInit
     /* 680CC 800674CC 3C01800C */  lui        $at, %hi(D_800BFF16)
     /* 680D0 800674D0 A420FF16 */  sh         $zero, %lo(D_800BFF16)($at)
     /* 680D4 800674D4 3C048007 */  lui        $a0, %hi(mpegRead)
-    /* 680D8 800674D8 0C01A098 */  jal        func_80068260
+    /* 680D8 800674D8 0C01A098 */  jal        mpegSetReader
     /* 680DC 800674DC 24848278 */   addiu     $a0, $a0, %lo(mpegRead)
     /* 680E0 800674E0 10000001 */  b          .L800674E8
     /* 680E4 800674E4 00000000 */   nop
@@ -178,7 +180,8 @@ glabel mpegStart
     /* 68188 80067588 00000000 */   nop
 endlabel mpegStart
 
-glabel func_8006758C
+/* state 3 of the MP3 player */
+glabel mpegStop
     /* 6818C 8006758C 240E0003 */  addiu      $t6, $zero, 0x3
     /* 68190 80067590 3C01800C */  lui        $at, %hi(D_800BFF50)
     /* 68194 80067594 AC2EFF50 */  sw         $t6, %lo(D_800BFF50)($at)
@@ -186,9 +189,10 @@ glabel func_8006758C
     /* 6819C 8006759C 00000000 */   nop
     /* 681A0 800675A0 03E00008 */  jr         $ra
     /* 681A4 800675A4 00000000 */   nop
-endlabel func_8006758C
+endlabel mpegStop
 
-glabel func_800675A8
+/* state 2 of the MP3 player */
+glabel mpegPause
     /* 681A8 800675A8 240E0002 */  addiu      $t6, $zero, 0x2
     /* 681AC 800675AC 3C01800C */  lui        $at, %hi(D_800BFF50)
     /* 681B0 800675B0 AC2EFF50 */  sw         $t6, %lo(D_800BFF50)($at)
@@ -196,9 +200,10 @@ glabel func_800675A8
     /* 681B8 800675B8 00000000 */   nop
     /* 681BC 800675BC 03E00008 */  jr         $ra
     /* 681C0 800675C0 00000000 */   nop
-endlabel func_800675A8
+endlabel mpegPause
 
-glabel func_800675C4
+/* state 5 of the MP3 player */
+glabel mpegResume
     /* 681C4 800675C4 240E0005 */  addiu      $t6, $zero, 0x5
     /* 681C8 800675C8 3C01800C */  lui        $at, %hi(D_800BFF60)
     /* 681CC 800675CC A02EFF60 */  sb         $t6, %lo(D_800BFF60)($at)
@@ -209,7 +214,7 @@ glabel func_800675C4
     /* 681E0 800675E0 00000000 */   nop
     /* 681E4 800675E4 03E00008 */  jr         $ra
     /* 681E8 800675E8 00000000 */   nop
-endlabel func_800675C4
+endlabel mpegResume
 
 /* State of the speech player, or 0 if it is not active. */
 glabel mpegGetState
@@ -243,7 +248,8 @@ glabel mpegGetState
     /* 6824C 8006764C 00000000 */   nop
 endlabel mpegGetState
 
-glabel func_80067650
+/* volume 0-0x7FFF and the time to reach it */
+glabel mpegSetVolume
     /* 68250 80067650 04810004 */  bgez       $a0, .L80067664
     /* 68254 80067654 00000000 */   nop
     /* 68258 80067658 3C01800C */  lui        $at, %hi(D_800BFF54)
@@ -268,9 +274,10 @@ glabel func_80067650
     /* 68298 80067698 00000000 */   nop
     /* 6829C 8006769C 03E00008 */  jr         $ra
     /* 682A0 800676A0 00000000 */   nop
-endlabel func_80067650
+endlabel mpegSetVolume
 
-glabel func_800676A4
+/* pan 0-127, at once when asked */
+glabel mpegSetPan
     /* 682A4 800676A4 28810080 */  slti       $at, $a0, 0x80
     /* 682A8 800676A8 14200002 */  bnez       $at, .L800676B4
     /* 682AC 800676AC 00000000 */   nop
@@ -293,7 +300,7 @@ glabel func_800676A4
     /* 682E4 800676E4 00000000 */   nop
     /* 682E8 800676E8 03E00008 */  jr         $ra
     /* 682EC 800676EC 00000000 */   nop
-endlabel func_800676A4
+endlabel mpegSetPan
 
 /* Adds the decoded speech to the audio command list, with volume and pan. */
 glabel mpegPull
@@ -1069,14 +1076,15 @@ glabel mpegUpdateVolume
     /* 68E5C 8006825C 00000000 */   nop
 endlabel mpegUpdateVolume
 
-glabel func_80068260
+/* stores the function that reads the MP3 data */
+glabel mpegSetReader
     /* 68E60 80068260 3C01800C */  lui        $at, %hi(D_800BFF4C)
     /* 68E64 80068264 AC24FF4C */  sw         $a0, %lo(D_800BFF4C)($at)
     /* 68E68 80068268 03E00008 */  jr         $ra
     /* 68E6C 8006826C 00000000 */   nop
     /* 68E70 80068270 03E00008 */  jr         $ra
     /* 68E74 80068274 00000000 */   nop
-endlabel func_80068260
+endlabel mpegSetReader
 
 /* Read function of the decoder: loads the next bytes of the track. */
 glabel mpegRead

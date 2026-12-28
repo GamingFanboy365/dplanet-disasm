@@ -21,9 +21,9 @@ got_import hitTrackHeightNearest, 0x18
 got_import D_8008C958, 0x1C
 got_import mathRnd, 0x20
 got_import objDelete, 0x24
-got_import func_8003E9B4, 0x28
+got_import texBlockModes, 0x28
 got_import objDrawModel, 0x2C
-got_import func_8003E9D0, 0x30
+got_import texAllowModes, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word VFP_MiniFire_setup
@@ -450,7 +450,7 @@ glabel VFP_MiniFire_print
 /* 05F8 */ lbu    $t8, 0x36($t7)
 /* 05FC */ beql   $t8, $zero, .L660
 /* 0600 */ lw     $ra, 0x24($sp)
-/* 0604 */ lw     $t9, GOT_func_8003E9B4($gp)
+/* 0604 */ lw     $t9, GOT_texBlockModes($gp)
 /* 0608 */ addiu  $a0, $zero, 0x8
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -468,7 +468,7 @@ glabel VFP_MiniFire_print
 /* 0640 */ swc1   $f4, 0x14($sp)
 /* 0644 */ lw     $gp, 0x20($sp)
 /* 0648 */ addiu  $a0, $zero, 0x8
-/* 064C */ lw     $t9, GOT_func_8003E9D0($gp)
+/* 064C */ lw     $t9, GOT_texAllowModes($gp)
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lw     $gp, 0x20($sp)

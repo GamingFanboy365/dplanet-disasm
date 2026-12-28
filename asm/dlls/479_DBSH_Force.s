@@ -20,7 +20,7 @@ got_import objGetPlayer, 0x14
 got_import bitTableGet, 0x18
 got_import arctan2f, 0x1C
 got_import vec3fDistance, 0x20
-got_import func_80060B20, 0x24
+got_import diPrintf, 0x24
 got_import objNewPlacement, 0x28
 got_import objCreate, 0x2C
 got_import objDrawModel, 0x30
@@ -144,7 +144,7 @@ glabel DBSH_Force_control
 /* 017C */ b      .L1A4
 /* 0180 */ sh     $t0, 0xE($s1)
 .L184:
-/* 0184 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0184 */ lw     $t9, GOT_diPrintf($gp)
 /* 0188 */ lw     $a0, GOT_ro($gp)
 /* 018C */ swc1   $f2, 0x40($sp)
 /* 0190 */ jalr   $t9

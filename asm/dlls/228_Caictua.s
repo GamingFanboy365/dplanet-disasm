@@ -21,7 +21,7 @@ got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import mathRnd, 0x18
 got_import objSetAnim, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import gDLL_animseq, 0x24
 got_import gDLL_newday, 0x28
 got_import objDrawModel, 0x2C
@@ -36,7 +36,7 @@ got_import D_8008C958, 0x4C
 got_import gDLL_objfsa, 0x50
 got_import objNewPlacement, 0x54
 got_import objCreate, 0x58
-got_import func_800162F4, 0x5C
+got_import cosTable, 0x5C
 got_import sinTable, 0x60
 got_import objGetList, 0x64
 got_import objHitsOn, 0x68
@@ -49,7 +49,7 @@ got_import gDLL_amsfx, 0x80
 got_import bitTableSet, 0x84
 got_import objSendMessageToAll, 0x88
 dll_gp_relocs
-    .word Caictua_func_0
+    .word Caictua_initStates
     .word Caictua_ctor
     .word Caictua_setup
     .word Caictua_control
@@ -68,7 +68,7 @@ dll_gp_relocs
     .word Caictua_moveStateDie
     .word Caictua_stateStart
     .word Caictua_stateDie
-    .word Caictua_func_1BAC
+    .word Caictua_stateDead
     .word Caictua_stateCalm
     .word Caictua_stateFight
 dll_data_relocs
@@ -76,7 +76,8 @@ dll_got_end
 
 dll_text
 
-glabel Caictua_func_0
+# same code as WallCrawler_initStates: fills the tables of 4 move states and 6 logic states
+glabel Caictua_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -99,9 +100,9 @@ glabel Caictua_func_0
 /* 004C */ addiu  $t8, $t8, %lo(Caictua_moveStateHurt)
 /* 0050 */ addiu  $t9, $t9, %lo(Caictua_moveStateDie)
 /* 0054 */ addiu  $t0, $t0, %lo(Caictua_stateStart)
-/* 0058 */ addiu  $t1, $t1, %lo(Caictua_func_1AB4)
+/* 0058 */ addiu  $t1, $t1, %lo(Caictua_stateHurt)
 /* 005C */ addiu  $t2, $t2, %lo(Caictua_stateDie)
-/* 0060 */ addiu  $t3, $t3, %lo(Caictua_func_1BAC)
+/* 0060 */ addiu  $t3, $t3, %lo(Caictua_stateDead)
 /* 0064 */ addiu  $t4, $t4, %lo(Caictua_stateCalm)
 /* 0068 */ addiu  $t5, $t5, %lo(Caictua_stateFight)
 /* 006C */ sw     $t6, 0x0($v0)
@@ -126,7 +127,7 @@ glabel Caictua_ctor
 /* 00B0 */ sw     $gp, 0x18($sp)
 /* 00B4 */ sw     $a0, 0x20($sp)
 /* 00B8 */ lw     $t9, GOT_text($gp)
-/* 00BC */ addiu  $t9, $t9, %lo(Caictua_func_0)
+/* 00BC */ addiu  $t9, $t9, %lo(Caictua_initStates)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -220,7 +221,7 @@ glabel Caictua_setup
 /* 020C */ sh     $zero, 0x26C($s1)
 /* 0210 */ sh     $zero, 0x268($s1)
 /* 0214 */ sb     $zero, 0x25B($s1)
-/* 0218 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0218 */ lw     $t9, GOT_objHitsOff($gp)
 /* 021C */ or     $a0, $s2, $zero
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
@@ -1379,7 +1380,7 @@ glabel Caictua_shootSpines
 /* 12A4 */ lw     $gp, 0x7C($sp)
 /* 12A8 */ sh     $v0, 0x0($s0)
 /* 12AC */ or     $a0, $s1, $zero
-/* 12B0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 12B0 */ lw     $t9, GOT_cosTable($gp)
 /* 12B4 */ jalr   $t9
 /* 12B8 */ nop
 /* 12BC */ lw     $gp, 0x7C($sp)
@@ -1400,13 +1401,13 @@ glabel Caictua_shootSpines
 /* 12F8 */ lw     $gp, 0x7C($sp)
 /* 12FC */ or     $a0, $s1, $zero
 /* 1300 */ swc1   $f16, 0x28($s0)
-/* 1304 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1304 */ lw     $t9, GOT_cosTable($gp)
 /* 1308 */ jalr   $t9
 /* 130C */ nop
 /* 1310 */ lw     $gp, 0x7C($sp)
 /* 1314 */ mov.s  $f22, $f0
 /* 1318 */ lh     $a0, 0x0($s0)
-/* 131C */ lw     $t9, GOT_func_800162F4($gp)
+/* 131C */ lw     $t9, GOT_cosTable($gp)
 /* 1320 */ jalr   $t9
 /* 1324 */ nop
 /* 1328 */ mul.s  $f18, $f22, $f20
@@ -1837,7 +1838,7 @@ glabel Caictua_moveStateDie
 /* 1950 */ nop
 /* 1954 */ lw     $gp, 0x30($sp)
 /* 1958 */ or     $a0, $s0, $zero
-/* 195C */ lw     $t9, GOT_func_800267A4($gp)
+/* 195C */ lw     $t9, GOT_objHitsOff($gp)
 /* 1960 */ jalr   $t9
 /* 1964 */ nop
 /* 1968 */ lw     $gp, 0x30($sp)
@@ -1933,7 +1934,8 @@ glabel Caictua_stateStart
 /* 1AAC */ jr     $ra
 /* 1AB0 */ nop
 
-glabel Caictua_func_1AB4
+# same code as SnowWormSmall_stateHurt
+glabel Caictua_stateHurt
 /* 1AB4 */ sw     $a0, 0x0($sp)
 /* 1AB8 */ sw     $a2, 0x8($sp)
 /* 1ABC */ lb     $t6, 0x348($a1)
@@ -2006,7 +2008,8 @@ glabel Caictua_stateDie
 /* 1BA4 */ jr     $ra
 /* 1BA8 */ nop
 
-glabel Caictua_func_1BAC
+# same code as WallCrawler_stateDead
+glabel Caictua_stateDead
 /* 1BAC */ lui    $gp, 0x0
 /* 1BB0 */ ori    $gp, $gp, 0x0
 /* 1BB4 */ nop

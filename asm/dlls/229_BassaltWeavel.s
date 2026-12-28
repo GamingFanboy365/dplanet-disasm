@@ -20,7 +20,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import D_80092A74, 0x20
 got_import D_80092A70, 0x24
 got_import hitTrackGetHeights, 0x28
@@ -31,7 +31,7 @@ got_import sqrtf, 0x38
 got_import gDLL_partfx, 0x3C
 got_import gDLL_objfsa, 0x40
 got_import sinTable, 0x44
-got_import func_800162F4, 0x48
+got_import cosTable, 0x48
 got_import arctan2f, 0x4C
 got_import mtxfFromTransform, 0x50
 got_import mtxfQueue, 0x54
@@ -231,7 +231,7 @@ glabel BassaltWeavel_setup
 /* 0214 */ sh     $zero, 0x3B6($s2)
 /* 0218 */ sb     $zero, 0x3B4($s2)
 /* 021C */ sb     $zero, 0x25B($s2)
-/* 0220 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0220 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0224 */ or     $a0, $s1, $zero
 /* 0228 */ jalr   $t9
 /* 022C */ nop
@@ -799,7 +799,7 @@ glabel BassaltWeavel_poseStraight
 /* 0A70 */ lwc1   $f16, 0x10($a3)
 /* 0A74 */ add.s  $f4, $f16, $f18
 /* 0A78 */ swc1   $f4, 0x10($a1)
-/* 0A7C */ lw     $t9, GOT_func_800162F4($gp)
+/* 0A7C */ lw     $t9, GOT_cosTable($gp)
 /* 0A80 */ lh     $a0, 0x0($a3)
 /* 0A84 */ jalr   $t9
 /* 0A88 */ nop
@@ -867,7 +867,7 @@ glabel BassaltWeavel_poseTurn
 .LB70:
 /* 0B70 */ trunc.w.s $f8, $f2
 .LB74:
-/* 0B74 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0B74 */ lw     $t9, GOT_cosTable($gp)
 /* 0B78 */ sw     $v1, 0x40($sp)
 /* 0B7C */ swc1   $f2, 0x34($sp)
 /* 0B80 */ mfc1   $a0, $f8
@@ -882,7 +882,7 @@ glabel BassaltWeavel_poseTurn
 /* 0BA4 */ mtc1   $at, $f6
 /* 0BA8 */ mul.s  $f10, $f0, $f16
 /* 0BAC */ lw     $gp, 0x20($sp)
-/* 0BB0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0BB0 */ lw     $t9, GOT_cosTable($gp)
 /* 0BB4 */ div.s  $f8, $f2, $f6
 /* 0BB8 */ add.s  $f4, $f10, $f18
 /* 0BBC */ swc1   $f4, 0x30($sp)
@@ -940,7 +940,7 @@ glabel BassaltWeavel_poseTurn
 /* 0C8C */ add.s  $f8, $f10, $f4
 /* 0C90 */ add.s  $f6, $f8, $f16
 /* 0C94 */ swc1   $f6, 0x10($s1)
-/* 0C98 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0C98 */ lw     $t9, GOT_cosTable($gp)
 /* 0C9C */ jalr   $t9
 /* 0CA0 */ nop
 /* 0CA4 */ lui    $at, 0x4110
@@ -1041,7 +1041,7 @@ glabel BassaltWeavel_poseCurlUp
 /* 0E0C */ sub.s  $f6, $f4, $f2
 /* 0E10 */ mul.s  $f18, $f10, $f16
 /* 0E14 */ lwc1   $f10, 0x48($sp)
-/* 0E18 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0E18 */ lw     $t9, GOT_cosTable($gp)
 /* 0E1C */ mul.s  $f8, $f6, $f12
 /* 0E20 */ lw     $a0, 0x2C($sp)
 /* 0E24 */ mul.s  $f16, $f8, $f10
@@ -1106,7 +1106,7 @@ glabel BassaltWeavel_poseCurlUp
 /* 0F10 */ add.s  $f8, $f4, $f16
 /* 0F14 */ add.s  $f18, $f8, $f6
 /* 0F18 */ swc1   $f18, 0x10($s1)
-/* 0F1C */ lw     $t9, GOT_func_800162F4($gp)
+/* 0F1C */ lw     $t9, GOT_cosTable($gp)
 /* 0F20 */ lh     $a0, 0x0($s0)
 /* 0F24 */ jalr   $t9
 /* 0F28 */ nop
@@ -1164,7 +1164,7 @@ glabel BassaltWeavel_poseWheel
 /* 0FEC */ lh     $a0, 0x32($sp)
 /* 0FF0 */ lw     $at, GOT_ro($gp)
 /* 0FF4 */ lwc1   $f16, 0x0($v1)
-/* 0FF8 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0FF8 */ lw     $t9, GOT_cosTable($gp)
 /* 0FFC */ lwc1   $f10, %lo(ro_4)($at)
 /* 1000 */ lui    $at, 0x4140
 /* 1004 */ mtc1   $at, $f4
@@ -1210,7 +1210,7 @@ glabel BassaltWeavel_poseWheel
 /* 10A4 */ add.s  $f16, $f18, $f8
 /* 10A8 */ add.s  $f4, $f16, $f10
 /* 10AC */ swc1   $f4, 0x10($s1)
-/* 10B0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 10B0 */ lw     $t9, GOT_cosTable($gp)
 /* 10B4 */ lh     $a0, 0x0($s0)
 /* 10B8 */ jalr   $t9
 /* 10BC */ nop
@@ -1311,7 +1311,7 @@ glabel BassaltWeavel_poseUncurl
 /* 1224 */ lw     $gp, 0x20($sp)
 /* 1228 */ mul.s  $f4, $f0, $f2
 /* 122C */ lw     $a0, 0x2C($sp)
-/* 1230 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1230 */ lw     $t9, GOT_cosTable($gp)
 /* 1234 */ mul.s  $f8, $f4, $f6
 /* 1238 */ mtc1   $at, $f4
 /* 123C */ lui    $at, 0x3F00
@@ -1373,7 +1373,7 @@ glabel BassaltWeavel_poseUncurl
 /* 131C */ add.s  $f4, $f18, $f8
 /* 1320 */ add.s  $f10, $f4, $f16
 /* 1324 */ swc1   $f10, 0x10($s1)
-/* 1328 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1328 */ lw     $t9, GOT_cosTable($gp)
 /* 132C */ lh     $a0, 0x0($s0)
 /* 1330 */ jalr   $t9
 /* 1334 */ nop
@@ -1437,7 +1437,7 @@ glabel BassaltWeavel_poseRaise
 .L140C:
 /* 140C */ div.s  $f10, $f2, $f6
 .L1410:
-/* 1410 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1410 */ lw     $t9, GOT_cosTable($gp)
 /* 1414 */ sw     $v1, 0x48($sp)
 /* 1418 */ swc1   $f14, 0x44($sp)
 /* 141C */ swc1   $f16, 0x2C($sp)
@@ -1476,7 +1476,7 @@ glabel BassaltWeavel_poseRaise
 /* 14A0 */ sh     $t2, 0x2($s1)
 /* 14A4 */ lh     $t3, 0x4($s0)
 /* 14A8 */ sh     $t3, 0x4($s1)
-/* 14AC */ lw     $t9, GOT_func_800162F4($gp)
+/* 14AC */ lw     $t9, GOT_cosTable($gp)
 /* 14B0 */ sh     $t1, 0x32($sp)
 /* 14B4 */ jalr   $t9
 /* 14B8 */ nop
@@ -1511,7 +1511,7 @@ glabel BassaltWeavel_poseRaise
 /* 152C */ add.s  $f18, $f6, $f4
 /* 1530 */ add.s  $f8, $f18, $f10
 /* 1534 */ swc1   $f8, 0x10($s1)
-/* 1538 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1538 */ lw     $t9, GOT_cosTable($gp)
 /* 153C */ swc1   $f2, 0x28($sp)
 /* 1540 */ lh     $a0, 0x32($sp)
 /* 1544 */ jalr   $t9
@@ -1583,7 +1583,7 @@ glabel BassaltWeavel_poseLook
 /* 1634 */ addu   $t0, $v0, $t9
 /* 1638 */ mtc1   $t0, $f4
 /* 163C */ cvt.s.w $f10, $f6
-/* 1640 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1640 */ lw     $t9, GOT_cosTable($gp)
 /* 1644 */ swc1   $f16, 0x38($sp)
 /* 1648 */ swc1   $f12, 0x34($sp)
 /* 164C */ swc1   $f2, 0x54($sp)
@@ -1636,14 +1636,14 @@ glabel BassaltWeavel_poseLook
 /* 1708 */ sh     $t2, 0x2($s3)
 /* 170C */ lh     $t3, 0x4($s2)
 /* 1710 */ sh     $t3, 0x4($s3)
-/* 1714 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1714 */ lw     $t9, GOT_cosTable($gp)
 /* 1718 */ lw     $a0, 0x30($sp)
 /* 171C */ jalr   $t9
 /* 1720 */ nop
 /* 1724 */ lw     $gp, 0x28($sp)
 /* 1728 */ swc1   $f0, 0x3C($sp)
 /* 172C */ lw     $a0, 0x30($sp)
-/* 1730 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1730 */ lw     $t9, GOT_cosTable($gp)
 /* 1734 */ jalr   $t9
 /* 1738 */ nop
 /* 173C */ lui    $at, 0x3F00
@@ -1656,7 +1656,7 @@ glabel BassaltWeavel_poseLook
 /* 1758 */ lwc1   $f18, 0x3C($sp)
 /* 175C */ lwc1   $f12, 0x34($sp)
 /* 1760 */ lw     $gp, 0x28($sp)
-/* 1764 */ lw     $t9, GOT_func_800162F4($gp)
+/* 1764 */ lw     $t9, GOT_cosTable($gp)
 /* 1768 */ add.s  $f4, $f8, $f2
 /* 176C */ mul.s  $f6, $f4, $f10
 /* 1770 */ lwc1   $f10, 0x8($s0)
@@ -1702,7 +1702,7 @@ glabel BassaltWeavel_poseLook
 /* 1810 */ add.s  $f10, $f4, $f8
 /* 1814 */ add.s  $f18, $f10, $f6
 /* 1818 */ swc1   $f18, 0x10($s3)
-/* 181C */ lw     $t9, GOT_func_800162F4($gp)
+/* 181C */ lw     $t9, GOT_cosTable($gp)
 /* 1820 */ swc1   $f2, 0x34($sp)
 /* 1824 */ jalr   $t9
 /* 1828 */ nop
@@ -1768,7 +1768,7 @@ glabel BassaltWeavel_poseLower
 .L1908:
 /* 1908 */ div.s  $f10, $f2, $f6
 .L190C:
-/* 190C */ lw     $t9, GOT_func_800162F4($gp)
+/* 190C */ lw     $t9, GOT_cosTable($gp)
 /* 1910 */ sw     $v1, 0x48($sp)
 /* 1914 */ swc1   $f14, 0x44($sp)
 /* 1918 */ swc1   $f16, 0x2C($sp)
@@ -1805,7 +1805,7 @@ glabel BassaltWeavel_poseLower
 /* 1994 */ sh     $t2, 0x2($s1)
 /* 1998 */ lh     $t3, 0x4($s0)
 /* 199C */ sh     $t3, 0x4($s1)
-/* 19A0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 19A0 */ lw     $t9, GOT_cosTable($gp)
 /* 19A4 */ sh     $t1, 0x32($sp)
 /* 19A8 */ jalr   $t9
 /* 19AC */ nop
@@ -1840,7 +1840,7 @@ glabel BassaltWeavel_poseLower
 /* 1A20 */ add.s  $f10, $f18, $f8
 /* 1A24 */ add.s  $f6, $f10, $f4
 /* 1A28 */ swc1   $f6, 0x10($s1)
-/* 1A2C */ lw     $t9, GOT_func_800162F4($gp)
+/* 1A2C */ lw     $t9, GOT_cosTable($gp)
 /* 1A30 */ swc1   $f2, 0x28($sp)
 /* 1A34 */ lh     $a0, 0x32($sp)
 /* 1A38 */ jalr   $t9
@@ -3013,7 +3013,7 @@ glabel BassaltWeavel_stateCurlUp
 /* 2AC4 */ lw     $gp, 0x20($sp)
 /* 2AC8 */ swc1   $f0, 0x2C($sp)
 /* 2ACC */ lh     $a0, 0x12($s0)
-/* 2AD0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2AD0 */ lw     $t9, GOT_cosTable($gp)
 /* 2AD4 */ jalr   $t9
 /* 2AD8 */ nop
 /* 2ADC */ lw     $gp, 0x20($sp)
@@ -3073,7 +3073,7 @@ glabel BassaltWeavel_stateCurlUp
 /* 2BB0 */ lw     $gp, 0x20($sp)
 /* 2BB4 */ swc1   $f0, 0x2C($sp)
 /* 2BB8 */ lh     $a0, 0x0($s1)
-/* 2BBC */ lw     $t9, GOT_func_800162F4($gp)
+/* 2BBC */ lw     $t9, GOT_cosTable($gp)
 /* 2BC0 */ jalr   $t9
 /* 2BC4 */ nop
 /* 2BC8 */ lui    $at, 0x4110
@@ -3161,7 +3161,7 @@ glabel BassaltWeavel_stateRoll
 /* 2CFC */ lw     $gp, 0x20($sp)
 /* 2D00 */ swc1   $f0, 0x2C($sp)
 /* 2D04 */ lh     $a0, 0x0($s0)
-/* 2D08 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2D08 */ lw     $t9, GOT_cosTable($gp)
 /* 2D0C */ jalr   $t9
 /* 2D10 */ nop
 /* 2D14 */ lw     $gp, 0x20($sp)
@@ -3221,7 +3221,7 @@ glabel BassaltWeavel_stateRoll
 /* 2DE4 */ lw     $gp, 0x20($sp)
 /* 2DE8 */ swc1   $f0, 0x2C($sp)
 /* 2DEC */ lh     $a0, 0x0($s0)
-/* 2DF0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2DF0 */ lw     $t9, GOT_cosTable($gp)
 /* 2DF4 */ jalr   $t9
 /* 2DF8 */ nop
 /* 2DFC */ lw     $gp, 0x20($sp)
@@ -3308,7 +3308,7 @@ glabel BassaltWeavel_stateUncurl
 /* 2F28 */ lw     $gp, 0x18($sp)
 /* 2F2C */ swc1   $f0, 0x20($sp)
 /* 2F30 */ lh     $a0, 0x0($s0)
-/* 2F34 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2F34 */ lw     $t9, GOT_cosTable($gp)
 /* 2F38 */ jalr   $t9
 /* 2F3C */ nop
 /* 2F40 */ lui    $at, 0x4110

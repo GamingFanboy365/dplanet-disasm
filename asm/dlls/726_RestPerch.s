@@ -23,7 +23,7 @@ got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import D_8008C950, 0x18
 got_import bitTableGet, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import bitTableSet, 0x24
 got_import objDrawModel, 0x28
 got_import objRemoveFromGroup, 0x2C
@@ -31,7 +31,7 @@ got_import mathRnd, 0x30
 got_import D_8008C958, 0x34
 got_import objGetPlayer, 0x38
 got_import sqrtf, 0x3C
-got_import func_80060B20, 0x40
+got_import diPrintf, 0x40
 dll_gp_relocs
     .word RestPerch_setup
     .word RestPerch_control
@@ -183,7 +183,7 @@ glabel RestPerch_control
 /* 01E0 */ nop
 /* 01E4 */ bc1f   .L278
 /* 01E8 */ nop
-/* 01EC */ lw     $t9, GOT_func_8002394C($gp)
+/* 01EC */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01F0 */ sw     $v1, 0x24($sp)
 /* 01F4 */ sw     $a2, 0x20($sp)
 /* 01F8 */ jalr   $t9
@@ -357,7 +357,7 @@ glabel RestPerch_kyteQuery
 /* 0420 */ sw     $ra, 0x1C($sp)
 /* 0424 */ sw     $gp, 0x18($sp)
 /* 0428 */ sw     $a2, 0x28($sp)
-/* 042C */ lw     $t9, GOT_func_8002394C($gp)
+/* 042C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0430 */ sw     $a0, 0x20($sp)
 /* 0434 */ sw     $a1, 0x24($sp)
 /* 0438 */ jalr   $t9
@@ -479,7 +479,7 @@ glabel RestPerch_updatePlayerSpeed
 /* 05D0 */ div.s  $f8, $f0, $f16
 /* 05D4 */ add.s  $f2, $f2, $f8
 /* 05D8 */ swc1   $f2, 0x0($a1)
-/* 05DC */ lw     $t9, GOT_func_80060B20($gp)
+/* 05DC */ lw     $t9, GOT_diPrintf($gp)
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ lw     $gp, 0x18($sp)

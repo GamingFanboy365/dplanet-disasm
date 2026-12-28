@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import gDLL_curves, 0x10
 got_import bitTableGet, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import objHitsOn, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import objSetAttack, 0x24
@@ -31,13 +31,13 @@ got_import objGetPlayer, 0x40
 got_import vec3fDistanceXZ, 0x44
 got_import camSetShake, 0x48
 got_import gDLL_partfx, 0x4C
-got_import func_80060B20, 0x50
+got_import diPrintf, 0x50
 got_import bitTableSet, 0x54
 got_import objSetModelNo, 0x58
-got_import func_800269CC, 0x5C
+got_import objSetHitModelNo, 0x5C
 got_import objSetHitRadius, 0x60
 got_import objHitsClearFlag40, 0x64
-got_import func_80026160, 0x68
+got_import objClearAttack, 0x68
 dll_gp_relocs
     .word DR_CaveIn_setup
     .word DR_CaveIn_control
@@ -122,7 +122,7 @@ glabel DR_CaveIn_setup
 /* 00EC */ or     $a0, $s0, $zero
 /* 00F0 */ ori    $t7, $t6, 0x4000
 /* 00F4 */ sh     $t7, 0x6($s0)
-/* 00F8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 00F8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x28($sp)
@@ -662,7 +662,7 @@ glabel DR_CaveIn_seqCallback
 /* 0884 */ lui    $at, 0x3D80
 /* 0888 */ mtc1   $at, $f16
 /* 088C */ lwc1   $f10, 0x4C($sp)
-/* 0890 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0890 */ lw     $t9, GOT_diPrintf($gp)
 /* 0894 */ lw     $a0, GOT_ro($gp)
 /* 0898 */ mul.s  $f18, $f10, $f16
 /* 089C */ addiu  $a1, $sp, 0x4C
@@ -773,7 +773,7 @@ glabel DR_CaveIn_collapse
 /* 0A28 */ lw     $gp, 0x20($sp)
 /* 0A2C */ or     $a0, $s0, $zero
 /* 0A30 */ lw     $a1, 0x54($s0)
-/* 0A34 */ lw     $t9, GOT_func_800269CC($gp)
+/* 0A34 */ lw     $t9, GOT_objSetHitModelNo($gp)
 /* 0A38 */ addiu  $a2, $zero, 0x1
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
@@ -806,7 +806,7 @@ glabel DR_CaveIn_collapse
 /* 0AAC */ nop
 /* 0AB0 */ lw     $gp, 0x20($sp)
 /* 0AB4 */ or     $a0, $s0, $zero
-/* 0AB8 */ lw     $t9, GOT_func_80026160($gp)
+/* 0AB8 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0ABC */ jalr   $t9
 /* 0AC0 */ nop
 /* 0AC4 */ lw     $gp, 0x20($sp)

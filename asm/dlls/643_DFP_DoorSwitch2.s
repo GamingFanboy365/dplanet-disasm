@@ -67,7 +67,7 @@ glabel DFP_DoorSwitch2_setup
 /* 0048 */ lw     $v1, 0xB8($a3)
 /* 004C */ lwc1   $f4, 0x10($a3)
 /* 0050 */ sll    $t7, $t6, 8
-/* 0054 */ addiu  $t8, $t8, %lo(DFP_DoorSwitch2_func_988)
+/* 0054 */ addiu  $t8, $t8, %lo(DFP_DoorSwitch2_emptySeqCallback)
 /* 0058 */ sh     $t7, 0x0($a3)
 /* 005C */ sw     $t8, 0xBC($a3)
 /* 0060 */ swc1   $f4, 0x0($v1)
@@ -714,7 +714,8 @@ glabel DFP_DoorSwitch2_controlBit
 /* 0980 */ jr     $ra
 /* 0984 */ nop
 
-glabel DFP_DoorSwitch2_func_988
+# same code as dll335_func_B48
+glabel DFP_DoorSwitch2_emptySeqCallback
 /* 0988 */ sw     $a0, 0x0($sp)
 /* 098C */ sw     $a1, 0x4($sp)
 /* 0990 */ sw     $a2, 0x8($sp)

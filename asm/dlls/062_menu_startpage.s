@@ -11,14 +11,14 @@ dll_export menuStartpageDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import rcpSetFillColour, 0x14
 got_import gDLL_gameplay, 0x18
 got_import gDLL_gametext, 0x1C
-got_import func_8000F46C, 0x20
+got_import menuGetPrevious, 0x20
 got_import gDLL_picmenu, 0x24
 got_import D_8008C950, 0x28
-got_import func_80014604, 0x2C
+got_import mainGetScheduler, 0x2C
 got_import viInit, 0x30
 got_import trackSetDepthBuffer, 0x34
 got_import trackSetSky, 0x38
@@ -28,8 +28,8 @@ got_import mmFree, 0x44
 got_import viGetSize, 0x48
 got_import fontSetWindowCoords, 0x4C
 got_import fontClearWindow, 0x50
-got_import func_80014C60, 0x54
-got_import func_8003825C, 0x58
+got_import mainNewGameStagesDone, 0x54
+got_import texDrawRectWhole, 0x58
 got_import fontDrawWindow, 0x5C
 got_import texFree, 0x60
 dll_gp_relocs
@@ -51,7 +51,7 @@ glabel menu_startpage_ctor
 /* 0014 */ sw     $gp, 0x38($sp)
 /* 0018 */ sw     $s0, 0x34($sp)
 /* 001C */ sw     $a0, 0x40($sp)
-/* 0020 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0020 */ lw     $t9, GOT_texLoad($gp)
 /* 0024 */ addiu  $s0, $zero, 0x8
 /* 0028 */ addiu  $a0, $zero, 0xC5
 /* 002C */ jalr   $t9
@@ -168,7 +168,7 @@ glabel menu_startpage_ctor
 /* 01DC */ bne    $v0, $a2, .L178
 /* 01E0 */ sw     $t8, -0x3C($v1)
 .L1E4:
-/* 01E4 */ lw     $t9, GOT_func_8000F46C($gp)
+/* 01E4 */ lw     $t9, GOT_menuGetPrevious($gp)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ addiu  $at, $zero, 0x3
@@ -287,7 +287,7 @@ glabel menuStartpageUpdate
 /* 038C */ slti   $at, $v0, 0xD
 /* 0390 */ beqz   $at, .L43C
 /* 0394 */ nop
-/* 0398 */ lw     $t9, GOT_func_80014604($gp)
+/* 0398 */ lw     $t9, GOT_mainGetScheduler($gp)
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lw     $gp, 0x38($sp)
@@ -605,12 +605,12 @@ glabel menuStartpageDraw
 /* 082C */ jalr   $t9
 /* 0830 */ nop
 /* 0834 */ lw     $gp, 0x28($sp)
-/* 0838 */ lw     $t9, GOT_func_80014C60($gp)
+/* 0838 */ lw     $t9, GOT_mainNewGameStagesDone($gp)
 /* 083C */ jalr   $t9
 /* 0840 */ nop
 /* 0844 */ beqz   $v0, .L880
 /* 0848 */ lw     $gp, 0x28($sp)
-/* 084C */ lw     $t9, GOT_func_8003825C($gp)
+/* 084C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0850 */ lw     $a1, GOT_bss($gp)
 /* 0854 */ addiu  $t2, $zero, 0xFF
 /* 0858 */ sw     $t2, 0x18($sp)

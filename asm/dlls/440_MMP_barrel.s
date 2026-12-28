@@ -28,7 +28,7 @@ got_import arctan2f, 0x34
 got_import objGetPlayer, 0x38
 got_import objGetHit, 0x3C
 got_import mathRnd, 0x40
-got_import func_800267A4, 0x44
+got_import objHitsOff, 0x44
 got_import gDLL_newlfx, 0x48
 got_import objAddToGroup, 0x4C
 got_import objDelete, 0x50
@@ -436,7 +436,7 @@ glabel MMP_barrel_control
 /* 05A8 */ b      .L760
 /* 05AC */ lw     $gp, 0x28($sp)
 .L5B0:
-/* 05B0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 05B0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 05B4 */ or     $a0, $s1, $zero
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop

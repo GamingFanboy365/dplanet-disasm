@@ -15,7 +15,7 @@ dll_export ZBomb_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import objAddToGroup, 0x14
 got_import dllLoad, 0x18
 got_import gDLL_newday, 0x1C
@@ -25,7 +25,7 @@ got_import gDLL_amsfx, 0x28
 got_import D_8008C950, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_80026160, 0x38
+got_import objClearAttack, 0x38
 got_import objSendMessage, 0x3C
 got_import objSetHitCylinder, 0x40
 got_import objSetAttack, 0x44
@@ -85,7 +85,7 @@ glabel ZBomb_setup
 /* 005C */ lw     $t7, 0x54($s1)
 /* 0060 */ or     $a0, $s1, $zero
 /* 0064 */ sw     $v0, 0x40($t7)
-/* 0068 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0068 */ lw     $t9, GOT_objHitsOff($gp)
 /* 006C */ sw     $a2, 0x2C($sp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
@@ -332,7 +332,7 @@ glabel ZBomb_control
 /* 0408 */ addiu  $t3, $zero, 0x2
 /* 040C */ sw     $zero, 0xE0($s0)
 /* 0410 */ sw     $t3, 0xDC($s0)
-/* 0414 */ lw     $t9, GOT_func_80026160($gp)
+/* 0414 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0418 */ or     $a0, $s0, $zero
 /* 041C */ jalr   $t9
 /* 0420 */ nop
@@ -458,7 +458,7 @@ glabel ZBomb_control
 /* 05EC */ swc1   $f16, 0x28($s0)
 /* 05F0 */ swc1   $f18, 0x2C($s0)
 /* 05F4 */ swc1   $f8, 0x88($s0)
-/* 05F8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 05F8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ lw     $gp, 0x30($sp)
@@ -520,7 +520,7 @@ glabel ZBomb_control
 /* 06D4 */ b      .L958
 /* 06D8 */ swc1   $f4, 0x80($s0)
 .L6DC:
-/* 06DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 06DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 06E0 */ or     $a0, $s0, $zero
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
@@ -857,7 +857,7 @@ glabel ZBomb_control
 /* 0BF0 */ or     $a0, $s0, $zero
 /* 0BF4 */ swc1   $f18, 0x24($s0)
 /* 0BF8 */ swc1   $f6, 0x2C($s0)
-/* 0BFC */ lw     $t9, GOT_func_80026160($gp)
+/* 0BFC */ lw     $t9, GOT_objClearAttack($gp)
 /* 0C00 */ jalr   $t9
 /* 0C04 */ nop
 /* 0C08 */ lw     $gp, 0x30($sp)
@@ -886,7 +886,7 @@ glabel ZBomb_control
 /* 0C60 */ or     $a0, $s0, $zero
 /* 0C64 */ andi   $t4, $t3, 0xFFF7
 /* 0C68 */ sb     $t4, 0xAF($s0)
-/* 0C6C */ lw     $t9, GOT_func_80026160($gp)
+/* 0C6C */ lw     $t9, GOT_objClearAttack($gp)
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
 /* 0C78 */ lw     $gp, 0x30($sp)
@@ -938,7 +938,7 @@ glabel ZBomb_control
 /* 0D28 */ or     $a0, $s0, $zero
 /* 0D2C */ andi   $t2, $t1, 0xFFF7
 /* 0D30 */ sb     $t2, 0xAF($s0)
-/* 0D34 */ lw     $t9, GOT_func_80026160($gp)
+/* 0D34 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0D38 */ jalr   $t9
 /* 0D3C */ nop
 /* 0D40 */ lw     $gp, 0x30($sp)

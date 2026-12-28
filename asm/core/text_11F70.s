@@ -250,7 +250,8 @@ glabel gcJoyRead
     /* 122D0 800116D0 00000000 */   nop
 endlabel gcJoyRead
 
-glabel func_800116D4
+/* sets the pad's command byte sent by gcJoySend; probably rumble */
+glabel gcJoyRumbleOn
     /* 122D4 800116D4 000570C0 */  sll        $t6, $a1, 3
     /* 122D8 800116D8 01C57023 */  subu       $t6, $t6, $a1
     /* 122DC 800116DC 000E70C0 */  sll        $t6, $t6, 3
@@ -260,9 +261,10 @@ glabel func_800116D4
     /* 122EC 800116EC 00001025 */  or         $v0, $zero, $zero
     /* 122F0 800116F0 03E00008 */  jr         $ra
     /* 122F4 800116F4 00000000 */   nop
-endlabel func_800116D4
+endlabel gcJoyRumbleOn
 
-glabel func_800116F8
+/* clears the pad's command byte sent by gcJoySend; probably rumble */
+glabel gcJoyRumbleOff
     /* 122F8 800116F8 000570C0 */  sll        $t6, $a1, 3
     /* 122FC 800116FC 01C57023 */  subu       $t6, $t6, $a1
     /* 12300 80011700 000E70C0 */  sll        $t6, $t6, 3
@@ -271,6 +273,6 @@ glabel func_800116F8
     /* 1230C 8001170C 00001025 */  or         $v0, $zero, $zero
     /* 12310 80011710 03E00008 */  jr         $ra
     /* 12314 80011714 00000000 */   nop
-endlabel func_800116F8
+endlabel gcJoyRumbleOff
     /* 12318 80011718 00000000 */  nop
     /* 1231C 8001171C 00000000 */  nop

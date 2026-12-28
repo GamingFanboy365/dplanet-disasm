@@ -159,7 +159,8 @@ glabel n_alResamplePull
     /* 7CA60 8007BE60 00000000 */   nop
 endlabel n_alResamplePull
 
-glabel func_8007BE64
+/* parameter handler of the resampler */
+glabel n_alResampleParam
     /* 7CA64 8007BE64 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7CA68 8007BE68 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7CA6C 8007BE6C AFA40018 */  sw         $a0, 0x18($sp)
@@ -178,6 +179,6 @@ glabel func_8007BE64
     /* 7CA9C 8007BE9C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 7CAA0 8007BEA0 03E00008 */  jr         $ra
     /* 7CAA4 8007BEA4 00000000 */   nop
-endlabel func_8007BE64
+endlabel n_alResampleParam
     /* 7CAA8 8007BEA8 00000000 */  nop
     /* 7CAAC 8007BEAC 00000000 */  nop

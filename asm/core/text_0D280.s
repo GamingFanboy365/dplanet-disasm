@@ -300,12 +300,13 @@ glabel fontLoadAll
     /* D6EC 8000CAEC 00000000 */   nop
 endlabel fontLoadAll
 
-glabel func_8000CAF0
+/* when set every letter advances one pixel less */
+glabel fontSetTight
     /* D6F0 8000CAF0 3C01800A */  lui        $at, %hi(D_800A7D40)
     /* D6F4 8000CAF4 AC247D40 */  sw         $a0, %lo(D_800A7D40)($at)
     /* D6F8 8000CAF8 03E00008 */  jr         $ra
     /* D6FC 8000CAFC 00000000 */   nop
-endlabel func_8000CAF0
+endlabel fontSetTight
 
 /* Adds a reference to a font; the first one loads its textures. The partner of fontUnload. */
 glabel fontLoad
@@ -342,7 +343,7 @@ glabel fontLoad
     /* D778 8000CB78 006B9021 */  addu       $s2, $v1, $t3
     /* D77C 8000CB7C 86220040 */  lh         $v0, 0x40($s1)
   .L8000CB80:
-    /* D780 8000CB80 0C00F35F */  jal        func_8003CD7C
+    /* D780 8000CB80 0C00F35F */  jal        texLoad
     /* D784 8000CB84 00022023 */   negu      $a0, $v0
     /* D788 8000CB88 26100002 */  addiu      $s0, $s0, 0x2
     /* D78C 8000CB8C 2A010080 */  slti       $at, $s0, 0x80
@@ -1500,7 +1501,8 @@ glabel fontSetWindowFont
     /* E7C8 8000DBC8 00000000 */   nop
 endlabel fontSetWindowFont
 
-glabel func_8000DBCC
+/* extra space between letters of a text window (+0x20); used by the credits */
+glabel fontSetWindowSpacing
     /* E7CC 8000DBCC 44856000 */  mtc1       $a1, $f12
     /* E7D0 8000DBD0 28810008 */  slti       $at, $a0, 0x8
     /* E7D4 8000DBD4 0480000B */  bltz       $a0, .L8000DC04
@@ -1518,7 +1520,7 @@ glabel func_8000DBCC
   .L8000DC04:
     /* E804 8000DC04 03E00008 */  jr         $ra
     /* E808 8000DC08 00000000 */   nop
-endlabel func_8000DBCC
+endlabel fontSetWindowSpacing
 
 /* Colour of the box behind a text window. */
 glabel fontSetWindowBoxColour
@@ -2537,7 +2539,8 @@ glabel fontHideWindow
     /* F5D4 8000E9D4 00000000 */   nop
 endlabel fontHideWindow
 
-glabel func_8000E9D8
+/* returns field 0x22 of a font, its line height */
+glabel fontGetLineHeight
     /* F5D8 8000E9D8 000478C0 */  sll        $t7, $a0, 3
     /* F5DC 8000E9DC 01E47821 */  addu       $t7, $t7, $a0
     /* F5E0 8000E9E0 3C0E800A */  lui        $t6, %hi(D_800A7D34)
@@ -2549,9 +2552,10 @@ glabel func_8000E9D8
     /* F5F8 8000E9F8 97020022 */  lhu        $v0, 0x22($t8)
     /* F5FC 8000E9FC 03E00008 */  jr         $ra
     /* F600 8000EA00 00000000 */   nop
-endlabel func_8000E9D8
+endlabel fontGetLineHeight
 
-glabel func_8000EA04
+/* sets flag 1 of a text window: texts drawn with fontDrawStringWrapped */
+glabel fontSetWindowWrap
     /* F604 8000EA04 0480000D */  bltz       $a0, .L8000EA3C
     /* F608 8000EA08 28810008 */   slti      $at, $a0, 0x8
     /* F60C 8000EA0C 1020000B */  beqz       $at, .L8000EA3C
@@ -2569,9 +2573,10 @@ glabel func_8000EA04
   .L8000EA3C:
     /* F63C 8000EA3C 03E00008 */  jr         $ra
     /* F640 8000EA40 00000000 */   nop
-endlabel func_8000EA04
+endlabel fontSetWindowWrap
 
-glabel func_8000EA44
+/* clears flag 1 (wrapping) of a text window */
+glabel fontClearWindowWrap
     /* F644 8000EA44 0480000D */  bltz       $a0, .L8000EA7C
     /* F648 8000EA48 28810008 */   slti      $at, $a0, 0x8
     /* F64C 8000EA4C 1020000B */  beqz       $at, .L8000EA7C
@@ -2589,9 +2594,10 @@ glabel func_8000EA44
   .L8000EA7C:
     /* F67C 8000EA7C 03E00008 */  jr         $ra
     /* F680 8000EA80 00000000 */   nop
-endlabel func_8000EA44
+endlabel fontClearWindowWrap
 
-glabel func_8000EA84
+/* sets flag 0x4000 of a text window */
+glabel fontSetWindowFlag4000
     /* F684 8000EA84 0480000D */  bltz       $a0, .L8000EABC
     /* F688 8000EA88 28810008 */   slti      $at, $a0, 0x8
     /* F68C 8000EA8C 1020000B */  beqz       $at, .L8000EABC
@@ -2609,9 +2615,10 @@ glabel func_8000EA84
   .L8000EABC:
     /* F6BC 8000EABC 03E00008 */  jr         $ra
     /* F6C0 8000EAC0 00000000 */   nop
-endlabel func_8000EA84
+endlabel fontSetWindowFlag4000
 
-glabel func_8000EAC4
+/* clears flag 0x4000 of a text window */
+glabel fontClearWindowFlag4000
     /* F6C4 8000EAC4 0480000D */  bltz       $a0, .L8000EAFC
     /* F6C8 8000EAC8 28810008 */   slti      $at, $a0, 0x8
     /* F6CC 8000EACC 1020000B */  beqz       $at, .L8000EAFC
@@ -2629,7 +2636,7 @@ glabel func_8000EAC4
   .L8000EAFC:
     /* F6FC 8000EAFC 03E00008 */  jr         $ra
     /* F700 8000EB00 00000000 */   nop
-endlabel func_8000EAC4
+endlabel fontClearWindowFlag4000
 
 /* Draws every visible text window. */
 glabel fontDrawAllWindows
@@ -3062,7 +3069,7 @@ glabel fontDrawWindow
     /* FCFC 8000F0FC 862F000A */  lh         $t7, 0xA($s1)
     /* FD00 8000F100 86380006 */  lh         $t8, 0x6($s1)
     /* FD04 8000F104 00009025 */  or         $s2, $zero, $zero
-    /* FD08 8000F108 0C017598 */  jal        func_8005D660
+    /* FD08 8000F108 0C017598 */  jal        viGetMode
     /* FD0C 8000F10C 01F88023 */   subu      $s0, $t7, $t8
     /* FD10 8000F110 24010003 */  addiu      $at, $zero, 0x3
     /* FD14 8000F114 14410007 */  bne        $v0, $at, .L8000F134
@@ -3304,26 +3311,29 @@ glabel menuRequest
     /* 10048 8000F448 00000000 */   nop
 endlabel menuRequest
 
-glabel func_8000F44C
+/* returns the number of the current menu */
+glabel menuGetCurrent
     /* 1004C 8000F44C 3C02800A */  lui        $v0, %hi(D_800A7D84)
     /* 10050 8000F450 8C427D84 */  lw         $v0, %lo(D_800A7D84)($v0)
     /* 10054 8000F454 03E00008 */  jr         $ra
     /* 10058 8000F458 00000000 */   nop
-endlabel func_8000F44C
+endlabel menuGetCurrent
 
-glabel func_8000F45C
+/* returns the handle of the loaded menu DLL */
+glabel menuGetDll
     /* 1005C 8000F45C 3C02800A */  lui        $v0, %hi(D_800A7D54)
     /* 10060 8000F460 8C427D54 */  lw         $v0, %lo(D_800A7D54)($v0)
     /* 10064 8000F464 03E00008 */  jr         $ra
     /* 10068 8000F468 00000000 */   nop
-endlabel func_8000F45C
+endlabel menuGetDll
 
-glabel func_8000F46C
+/* returns the number of the menu before this one */
+glabel menuGetPrevious
     /* 1006C 8000F46C 3C02800A */  lui        $v0, %hi(D_800A7D88)
     /* 10070 8000F470 8C427D88 */  lw         $v0, %lo(D_800A7D88)($v0)
     /* 10074 8000F474 03E00008 */  jr         $ra
     /* 10078 8000F478 00000000 */   nop
-endlabel func_8000F46C
+endlabel menuGetPrevious
 
 /* Frees the current menu DLL and loads the requested one. */
 glabel menuChange
@@ -3463,11 +3473,12 @@ glabel menuDraw
     /* 1023C 8000F63C 00000000 */   nop
 endlabel menuDraw
 
-glabel func_8000F640
+/* nothing but a return */
+glabel menuEmptyF640
     /* 10240 8000F640 AFA40000 */  sw         $a0, 0x0($sp)
     /* 10244 8000F644 03E00008 */  jr         $ra
     /* 10248 8000F648 00000000 */   nop
-endlabel func_8000F640
+endlabel menuEmptyF640
 
 /* Starts the clock on the screen: flags (1 = counts down) and seconds. */
 glabel timerStart
@@ -3832,7 +3843,7 @@ glabel fontFormatNumber
     /* 10744 8000FB44 C422C958 */  lwc1       $f2, %lo(D_8008C958)($at)
     /* 10748 8000FB48 55C00006 */  bnel       $t6, $zero, .L8000FB64
     /* 1074C 8000FB4C 44801000 */   mtc1      $zero, $f2
-    /* 10750 8000FB50 0C005107 */  jal        func_8001441C
+    /* 10750 8000FB50 0C005107 */  jal        mainGetPauseState
     /* 10754 8000FB54 E7A2002C */   swc1      $f2, 0x2C($sp)
     /* 10758 8000FB58 10400003 */  beqz       $v0, .L8000FB68
     /* 1075C 8000FB5C C7A2002C */   lwc1      $f2, 0x2C($sp)
@@ -4104,7 +4115,7 @@ glabel fontFormatNumber
     /* 10B48 8000FF48 00000000 */  nop
     /* 10B4C 8000FF4C 00C1001A */  div        $zero, $a2, $at
     /* 10B50 8000FF50 00003012 */  mflo       $a2
-    /* 10B54 8000FF54 0C017DB7 */  jal        func_8005F6DC
+    /* 10B54 8000FF54 0C017DB7 */  jal        sprintf
     /* 10B58 8000FF58 00000000 */   nop
     /* 10B5C 8000FF5C 3C07800A */  lui        $a3, %hi(D_800A7D98)
     /* 10B60 8000FF60 240B0001 */  addiu      $t3, $zero, 0x1
@@ -4128,7 +4139,7 @@ glabel fontFormatNumber
     /* 10BA8 8000FFA8 00000000 */  nop
     /* 10BAC 8000FFAC 00C1001A */  div        $zero, $a2, $at
     /* 10BB0 8000FFB0 00003010 */  mfhi       $a2
-    /* 10BB4 8000FFB4 0C017DB7 */  jal        func_8005F6DC
+    /* 10BB4 8000FFB4 0C017DB7 */  jal        sprintf
     /* 10BB8 8000FFB8 00000000 */   nop
     /* 10BBC 8000FFBC 3C07800A */  lui        $a3, %hi(D_800A7DA0)
     /* 10BC0 8000FFC0 240D0001 */  addiu      $t5, $zero, 0x1
@@ -4152,61 +4163,69 @@ glabel fontFormatNumber
     /* 10C04 80010004 00000000 */   nop
 endlabel fontFormatNumber
 
-glabel func_80010008
+/* returns D_8008C888; no caller, so the value of menuSetFieldC888 is never used */
+glabel menuGetFieldC888
     /* 10C08 80010008 3C028009 */  lui        $v0, %hi(D_8008C888)
     /* 10C0C 8001000C 8C42C888 */  lw         $v0, %lo(D_8008C888)($v0)
     /* 10C10 80010010 03E00008 */  jr         $ra
     /* 10C14 80010014 00000000 */   nop
-endlabel func_80010008
+endlabel menuGetFieldC888
 
-glabel func_80010018
+/* the logo screen (DLL 61) stores 0, the old PRESS START screen (DLL 68) 2; never read */
+glabel menuSetFieldC888
     /* 10C18 80010018 3C018009 */  lui        $at, %hi(D_8008C888)
     /* 10C1C 8001001C AC24C888 */  sw         $a0, %lo(D_8008C888)($at)
     /* 10C20 80010020 03E00008 */  jr         $ra
     /* 10C24 80010024 00000000 */   nop
-endlabel func_80010018
+endlabel menuSetFieldC888
 
-glabel func_80010028
+/* flag asked by menu_gameover before it offers to continue */
+glabel menuGetCanContinue
     /* 10C28 80010028 3C028009 */  lui        $v0, %hi(D_8008C88C)
     /* 10C2C 8001002C 8042C88C */  lb         $v0, %lo(D_8008C88C)($v0)
     /* 10C30 80010030 03E00008 */  jr         $ra
     /* 10C34 80010034 00000000 */   nop
-endlabel func_80010028
+endlabel menuGetCanContinue
 
-glabel func_80010038
+/* sets the flag that lets menu_gameover offer to continue */
+glabel menuSetCanContinue
     /* 10C38 80010038 3C018009 */  lui        $at, %hi(D_8008C88C)
     /* 10C3C 8001003C A024C88C */  sb         $a0, %lo(D_8008C88C)($at)
     /* 10C40 80010040 03E00008 */  jr         $ra
     /* 10C44 80010044 00000000 */   nop
-endlabel func_80010038
+endlabel menuSetCanContinue
 
-glabel func_80010048
+/* asked by trackDrawStart, which then uses a 16:9 aspect */
+glabel menuIsWidescreen
     /* 10C48 80010048 3C028009 */  lui        $v0, %hi(D_8008C890)
     /* 10C4C 8001004C 8C42C890 */  lw         $v0, %lo(D_8008C890)($v0)
     /* 10C50 80010050 03E00008 */  jr         $ra
     /* 10C54 80010054 00000000 */   nop
-endlabel func_80010048
+endlabel menuIsWidescreen
 
-glabel func_80010058
+/* sets the widescreen flag; no caller */
+glabel menuSetWidescreen
     /* 10C58 80010058 3C018009 */  lui        $at, %hi(D_8008C890)
     /* 10C5C 8001005C AC24C890 */  sw         $a0, %lo(D_8008C890)($at)
     /* 10C60 80010060 03E00008 */  jr         $ra
     /* 10C64 80010064 00000000 */   nop
-endlabel func_80010058
+endlabel menuSetWidescreen
 
-glabel func_80010068
+/* stores the number of the save slot in use */
+glabel menuSetSaveSlot
     /* 10C68 80010068 3C01800A */  lui        $at, %hi(D_800A7D68)
     /* 10C6C 8001006C A0247D68 */  sb         $a0, %lo(D_800A7D68)($at)
     /* 10C70 80010070 03E00008 */  jr         $ra
     /* 10C74 80010074 00000000 */   nop
-endlabel func_80010068
+endlabel menuSetSaveSlot
 
-glabel func_80010078
+/* returns the number of the save slot in use */
+glabel menuGetSaveSlot
     /* 10C78 80010078 3C02800A */  lui        $v0, %hi(D_800A7D68)
     /* 10C7C 8001007C 90427D68 */  lbu        $v0, %lo(D_800A7D68)($v0)
     /* 10C80 80010080 03E00008 */  jr         $ra
     /* 10C84 80010084 00000000 */   nop
-endlabel func_80010078
+endlabel menuGetSaveSlot
 
 /* Resets the rectangle that menus draw into. */
 glabel menuClearBounds
@@ -4316,14 +4335,16 @@ glabel menuGetBounds
     /* 10DEC 800101EC 00000000 */   nop
 endlabel menuGetBounds
 
-glabel func_800101F0
+/* returns the message queue of the pad thread */
+glabel joyGetMesgQueue
     /* 10DF0 800101F0 3C02800A */  lui        $v0, %hi(D_800A7F00)
     /* 10DF4 800101F4 24427F00 */  addiu      $v0, $v0, %lo(D_800A7F00)
     /* 10DF8 800101F8 03E00008 */  jr         $ra
     /* 10DFC 800101FC 00000000 */   nop
-endlabel func_800101F0
+endlabel joyGetMesgQueue
 
-glabel func_80010200
+/* viSwap sends message 10 to the pad thread */
+glabel joySendFrameDone
     /* 10E00 80010200 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10E04 80010204 3C05800B */  lui        $a1, %hi(D_800A8618)
     /* 10E08 80010208 24A58618 */  addiu      $a1, $a1, %lo(D_800A8618)
@@ -4338,7 +4359,7 @@ glabel func_80010200
     /* 10E2C 8001022C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10E30 80010230 03E00008 */  jr         $ra
     /* 10E34 80010234 00000000 */   nop
-endlabel func_80010200
+endlabel joySendFrameDone
 
 /* Sends the quit message to the controller thread and waits for the reply. */
 glabel joyStopThread
@@ -4390,7 +4411,7 @@ glabel joyInitPads
     /* 10EDC 800102DC 3C04800A */  lui        $a0, %hi(D_800A7F00)
     /* 10EE0 800102E0 0C01F61C */  jal        osContStartReadData
     /* 10EE4 800102E4 24847F00 */   addiu     $a0, $a0, %lo(D_800A7F00)
-    /* 10EE8 800102E8 0C0042D0 */  jal        func_80010B40
+    /* 10EE8 800102E8 0C0042D0 */  jal        joyResetPlayers
     /* 10EEC 800102EC 00000000 */   nop
     /* 10EF0 800102F0 3C018009 */  lui        $at, %hi(D_8008C8A0)
     /* 10EF4 800102F4 3C04800A */  lui        $a0, %hi(D_800A7F88)
@@ -4973,7 +4994,8 @@ glabel joyThreadMain
     /* 1173C 80010B3C 27BD0090 */   addiu     $sp, $sp, 0x90
 endlabel joyThreadMain
 
-glabel func_80010B40
+/* players 0-3 read pads 0-3 again */
+glabel joyResetPlayers
     /* 11740 80010B40 3C01800A */  lui        $at, %hi(D_800A7FB3)
     /* 11744 80010B44 240E0001 */  addiu      $t6, $zero, 0x1
     /* 11748 80010B48 240F0002 */  addiu      $t7, $zero, 0x2
@@ -4984,7 +5006,7 @@ glabel func_80010B40
     /* 1175C 80010B5C A0207FB0 */  sb         $zero, %lo(D_800A7FB0)($at)
     /* 11760 80010B60 03E00008 */  jr         $ra
     /* 11764 80010B64 00000000 */   nop
-endlabel func_80010B40
+endlabel joyResetPlayers
 
 /* DKR 78% (charselect_assign_players). */
 glabel joyAssignPlayers
@@ -5047,7 +5069,8 @@ glabel joyGetPlayerId
     /* 11820 80010C20 00000000 */   nop
 endlabel joyGetPlayerId
 
-glabel func_80010C24
+/* swaps the pads of the first two players */
+glabel joySwapPlayers
     /* 11824 80010C24 3C03800A */  lui        $v1, %hi(D_800A7FB0)
     /* 11828 80010C28 24637FB0 */  addiu      $v1, $v1, %lo(D_800A7FB0)
     /* 1182C 80010C2C 90620000 */  lbu        $v0, 0x0($v1)
@@ -5056,7 +5079,7 @@ glabel func_80010C24
     /* 11838 80010C38 A06E0000 */  sb         $t6, 0x0($v1)
     /* 1183C 80010C3C 03E00008 */  jr         $ra
     /* 11840 80010C40 00000000 */   nop
-endlabel func_80010C24
+endlabel joySwapPlayers
 
 /* Buttons held down on a player's controller. */
 glabel joyGetButtons
@@ -5161,7 +5184,8 @@ glabel joyGetPressed
     /* 11998 80010D98 00000000 */   nop
 endlabel joyGetPressed
 
-glabel func_80010D9C
+/* new button presses without applying the button mask */
+glabel joyGetPressedRaw
     /* 1199C 80010D9C 18800003 */  blez       $a0, .L80010DAC
     /* 119A0 80010DA0 3C0E800A */   lui       $t6, %hi(D_800A7FB0)
     /* 119A4 80010DA4 03E00008 */  jr         $ra
@@ -5175,7 +5199,7 @@ glabel func_80010D9C
     /* 119C0 80010DC0 94427FA0 */  lhu        $v0, %lo(D_800A7FA0)($v0)
     /* 119C4 80010DC4 03E00008 */  jr         $ra
     /* 119C8 80010DC8 00000000 */   nop
-endlabel func_80010D9C
+endlabel joyGetPressedRaw
 
 /* joyGetPressed for one sample of the double buffer. */
 glabel joyGetPressedAt
@@ -5527,12 +5551,13 @@ glabel joyDeadZone
     /* 11E48 80011248 00000000 */   nop
 endlabel joyDeadZone
 
-glabel func_8001124C
+/* clears the press and release masks for good; no caller */
+glabel joyBlockPresses
     /* 11E4C 8001124C 3C018009 */  lui        $at, %hi(D_8008C8A4)
     /* 11E50 80011250 A420C8A4 */  sh         $zero, %lo(D_8008C8A4)($at)
     /* 11E54 80011254 03E00008 */  jr         $ra
     /* 11E58 80011258 00000000 */   nop
-endlabel func_8001124C
+endlabel joyBlockPresses
 
 /* Buttons in the mask no longer count as pressed for this frame. */
 glabel joyMaskButtons
@@ -5551,16 +5576,18 @@ glabel joyMaskButtons
     /* 11E8C 8001128C 00000000 */   nop
 endlabel joyMaskButtons
 
-glabel func_80011290
+/* stick reads as centred until the next pad frame */
+glabel joyIgnoreStick
     /* 11E90 80011290 AFA40000 */  sw         $a0, 0x0($sp)
     /* 11E94 80011294 240E0001 */  addiu      $t6, $zero, 0x1
     /* 11E98 80011298 3C018009 */  lui        $at, %hi(D_8008C8B0)
     /* 11E9C 8001129C A02EC8B0 */  sb         $t6, %lo(D_8008C8B0)($at)
     /* 11EA0 800112A0 03E00008 */  jr         $ra
     /* 11EA4 800112A4 00000000 */   nop
-endlabel func_80011290
+endlabel joyIgnoreStick
 
-glabel func_800112A8
+/* frames before a held stick counts again */
+glabel joySetStickRepeat
     /* 11EA8 800112A8 AFA40000 */  sw         $a0, 0x0($sp)
     /* 11EAC 800112AC 00047600 */  sll        $t6, $a0, 24
     /* 11EB0 800112B0 000E2603 */  sra        $a0, $t6, 24
@@ -5568,21 +5595,23 @@ glabel func_800112A8
     /* 11EB8 800112B8 A0248638 */  sb         $a0, %lo(D_800A8638)($at)
     /* 11EBC 800112BC 03E00008 */  jr         $ra
     /* 11EC0 800112C0 00000000 */   nop
-endlabel func_800112A8
+endlabel joySetStickRepeat
 
-glabel func_800112C4
+/* puts the stick repeat back to 5 frames */
+glabel joyResetStickRepeat
     /* 11EC4 800112C4 240E0005 */  addiu      $t6, $zero, 0x5
     /* 11EC8 800112C8 3C01800B */  lui        $at, %hi(D_800A8638)
     /* 11ECC 800112CC A02E8638 */  sb         $t6, %lo(D_800A8638)($at)
     /* 11ED0 800112D0 03E00008 */  jr         $ra
     /* 11ED4 800112D4 00000000 */   nop
-endlabel func_800112C4
+endlabel joyResetStickRepeat
 
-glabel func_800112D8
+/* always 1 */
+glabel joyReturnOne
     /* 11ED8 800112D8 24020001 */  addiu      $v0, $zero, 0x1
     /* 11EDC 800112DC 03E00008 */  jr         $ra
     /* 11EE0 800112E0 00000000 */   nop
-endlabel func_800112D8
+endlabel joyReturnOne
     /* 11EE4 800112E4 00000000 */  nop
     /* 11EE8 800112E8 00000000 */  nop
     /* 11EEC 800112EC 00000000 */  nop

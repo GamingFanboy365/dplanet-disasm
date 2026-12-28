@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8003CC50
+/* display list command that sets a segment address */
+glabel dlSetSegment
     /* 3D850 8003CC50 8C830000 */  lw         $v1, 0x0($a0)
     /* 3D854 8003CC54 00057880 */  sll        $t7, $a1, 2
     /* 3D858 8003CC58 31F8FFFF */  andi       $t8, $t7, 0xFFFF
@@ -20,7 +21,7 @@ glabel func_8003CC50
     /* 3D878 8003CC78 AC790000 */  sw         $t9, 0x0($v1)
     /* 3D87C 8003CC7C 03E00008 */  jr         $ra
     /* 3D880 8003CC80 00000000 */   nop
-endlabel func_8003CC50
+endlabel dlSetSegment
     /* 3D884 8003CC84 00000000 */  nop
     /* 3D888 8003CC88 00000000 */  nop
     /* 3D88C 8003CC8C 00000000 */  nop

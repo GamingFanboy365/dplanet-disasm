@@ -15,7 +15,7 @@ dll_export Cannon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80060B20, 0x10
+got_import diPrintf, 0x10
 got_import gDLL_animseq, 0x14
 got_import gDLL_partfx, 0x18
 got_import gDLL_amsfx, 0x1C
@@ -103,7 +103,7 @@ glabel Cannon_control
 /* 00C8 */ or     $s0, $a0, $zero
 /* 00CC */ sw     $ra, 0x2C($sp)
 /* 00D0 */ sw     $gp, 0x28($sp)
-/* 00D4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 00D4 */ lw     $t9, GOT_diPrintf($gp)
 /* 00D8 */ lw     $v1, 0xB8($s0)
 /* 00DC */ lw     $a0, GOT_ro($gp)
 /* 00E0 */ sw     $v1, 0x40($sp)

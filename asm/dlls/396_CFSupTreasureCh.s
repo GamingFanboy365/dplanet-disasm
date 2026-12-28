@@ -29,7 +29,7 @@ got_import objRemoveFromGroup, 0x2C
 got_import gDLL_hud, 0x30
 got_import bitTableSet, 0x34
 got_import objSetModelNo, 0x38
-got_import func_800267A4, 0x3C
+got_import objHitsOff, 0x3C
 got_import objHitsOn, 0x40
 got_import objFindTexture, 0x44
 got_import D_8008C950, 0x48
@@ -585,7 +585,7 @@ glabel CFSupTreasureCh_carriedBy
 /* 0760 */ sw     $v0, 0x24($sp)
 /* 0764 */ lw     $gp, 0x18($sp)
 /* 0768 */ lw     $a0, 0x28($sp)
-/* 076C */ lw     $t9, GOT_func_800267A4($gp)
+/* 076C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
 /* 0778 */ lw     $v0, 0x24($sp)

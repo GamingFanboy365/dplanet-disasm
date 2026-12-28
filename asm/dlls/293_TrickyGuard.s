@@ -18,7 +18,7 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import bitTableGet, 0x14
 got_import objGetPlayer, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
@@ -92,7 +92,7 @@ glabel TrickyGuard_control
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
 /* 00CC */ sw     $v0, 0x28($sp)
-/* 00D0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00D0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ beqz   $v0, .L17C

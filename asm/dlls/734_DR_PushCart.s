@@ -19,7 +19,7 @@ dll_got
 got_import bitTableGet, 0x10
 got_import bitTableSet, 0x14
 got_import objGetPlayer, 0x18
-got_import func_80060B20, 0x1C
+got_import diPrintf, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
 got_import sinCosF_B, 0x28
@@ -30,7 +30,7 @@ got_import hitLinesEnable, 0x38
 got_import curveMoveAdvance, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import mapSaveObjectPosition, 0x44
-got_import func_80026160, 0x48
+got_import objClearAttack, 0x48
 got_import objGetHit, 0x4C
 got_import objDrawModel, 0x50
 got_import gDLL_partfx, 0x54
@@ -54,7 +54,7 @@ dll_gp_relocs
     .word DR_PushCart_print
     .word DR_PushCart_free
     .word DR_PushCart_push
-    .word DR_PushCart_func_D30
+    .word DR_PushCart_createLight
     .word DR_PushCart_trackCommand
     .word DR_PushCart_bounce
     .word DR_PushCart_countRiders
@@ -181,7 +181,7 @@ glabel DR_PushCart_control
 /* 0184 */ andi   $t1, $t0, 0xFFDF
 /* 0188 */ sb     $t1, 0x15D($s0)
 .L18C:
-/* 018C */ lw     $t9, GOT_func_80060B20($gp)
+/* 018C */ lw     $t9, GOT_diPrintf($gp)
 /* 0190 */ lw     $a0, GOT_ro($gp)
 /* 0194 */ jalr   $t9
 /* 0198 */ addiu  $a0, $a0, %lo(ro_1C)
@@ -192,7 +192,7 @@ glabel DR_PushCart_control
 /* 01AC */ lw     $t9, GOT_text($gp)
 /* 01B0 */ or     $a0, $s1, $zero
 /* 01B4 */ addiu  $a1, $zero, 0x23B
-/* 01B8 */ addiu  $t9, $t9, %lo(DR_PushCart_func_D30)
+/* 01B8 */ addiu  $t9, $t9, %lo(DR_PushCart_createLight)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ mtc1   $zero, $f0
@@ -499,7 +499,7 @@ glabel DR_PushCart_control
 /* 0630 */ add.s  $f6, $f18, $f4
 /* 0634 */ swc1   $f10, 0x14($s1)
 /* 0638 */ swc1   $f6, 0x10($s1)
-/* 063C */ lw     $t9, GOT_func_80060B20($gp)
+/* 063C */ lw     $t9, GOT_diPrintf($gp)
 /* 0640 */ jalr   $t9
 /* 0644 */ nop
 /* 0648 */ lw     $gp, 0x30($sp)
@@ -582,7 +582,7 @@ glabel DR_PushCart_control
 /* 0768 */ b      .L7CC
 /* 076C */ lw     $gp, 0x30($sp)
 .L770:
-/* 0770 */ lw     $t9, GOT_func_80026160($gp)
+/* 0770 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0774 */ or     $a0, $s1, $zero
 /* 0778 */ jalr   $t9
 /* 077C */ nop
@@ -990,7 +990,8 @@ glabel DR_PushCart_push
 /* 0D28 */ jr     $ra
 /* 0D2C */ addiu  $sp, $sp, 0x30
 
-glabel DR_PushCart_func_D30
+# same code as DBbullet_createLight: creates an LFXEmitter (0x263)
+glabel DR_PushCart_createLight
 /* 0D30 */ lui    $gp, 0x0
 /* 0D34 */ ori    $gp, $gp, 0x0
 /* 0D38 */ nop

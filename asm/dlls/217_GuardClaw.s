@@ -32,7 +32,7 @@ got_import objRemoveFromGroup, 0x34
 got_import objDelete, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objcollide, 0x40
-got_import func_8002394C, 0x44
+got_import objGetSidekick, 0x44
 got_func   GuardClaw_receiveOrder, 0x48
 got_import objGetPlayer, 0x4C
 got_import sqrtf, 0x50
@@ -1071,7 +1071,7 @@ glabel GuardClaw_updateCommon
 /* 0DEC */ jalr   $t9
 /* 0DF0 */ nop
 /* 0DF4 */ lw     $gp, 0x30($sp)
-/* 0DF8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0DF8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0DFC */ jalr   $t9
 /* 0E00 */ nop
 /* 0E04 */ lw     $gp, 0x30($sp)
@@ -1143,7 +1143,7 @@ glabel GuardClaw_updateCommon
 /* 0EF4 */ andi   $t6, $t5, 0x80
 /* 0EF8 */ beqz   $t6, .LF30
 /* 0EFC */ nop
-/* 0F00 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0F00 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0F04 */ jalr   $t9
 /* 0F08 */ nop
 /* 0F0C */ lw     $gp, 0x30($sp)
@@ -1304,7 +1304,7 @@ glabel GuardClaw_updateGuard
 /* 1150 */ sw     $ra, 0x3C($sp)
 /* 1154 */ sw     $gp, 0x38($sp)
 /* 1158 */ lw     $t6, 0x3F4($s1)
-/* 115C */ lw     $t9, GOT_func_8002394C($gp)
+/* 115C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1160 */ sw     $t6, 0x5C($sp)
 /* 1164 */ lw     $t7, 0x4C($s0)
 /* 1168 */ jalr   $t9
@@ -2434,7 +2434,7 @@ glabel GuardClaw_moveStateStepAside
 /* 21EC */ sw     $gp, 0x28($sp)
 /* 21F0 */ sw     $a2, 0x58($sp)
 /* 21F4 */ lw     $t6, 0xB8($s0)
-/* 21F8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 21F8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 21FC */ sw     $t6, 0x3C($sp)
 /* 2200 */ lw     $t7, 0x4C($s0)
 /* 2204 */ jalr   $t9

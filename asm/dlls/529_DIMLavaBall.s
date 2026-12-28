@@ -20,7 +20,7 @@ dll_got
 got_import sinCosF_A, 0x10
 got_import sinCosF_B, 0x14
 got_import objFindByPlacementId, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
 got_import objMove, 0x28
@@ -146,7 +146,7 @@ glabel DIMLavaBall_setup
 /* 0158 */ sw     $v0, 0x0($s1)
 /* 015C */ ori    $t6, $t5, 0x10
 /* 0160 */ sb     $t6, 0xC($s1)
-/* 0164 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0164 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0168 */ or     $a0, $s0, $zero
 /* 016C */ jalr   $t9
 /* 0170 */ nop
@@ -189,7 +189,7 @@ glabel DIMLavaBall_control
 /* 01F0 */ andi   $t8, $t7, 0x10
 /* 01F4 */ beqz   $t8, .L214
 /* 01F8 */ nop
-/* 01FC */ lw     $t9, GOT_func_800267A4($gp)
+/* 01FC */ lw     $t9, GOT_objHitsOff($gp)
 /* 0200 */ or     $a0, $s0, $zero
 /* 0204 */ jalr   $t9
 /* 0208 */ nop

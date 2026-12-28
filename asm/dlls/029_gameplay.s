@@ -69,10 +69,10 @@ got_func   gameplayGoToSavePoint, 0x30
 got_import bcopy, 0x34
 got_func   gameplayLoadSlot, 0x38
 got_import bzero, 0x3C
-got_import func_8001EBE0, 0x40
-got_import func_8001442C, 0x44
+got_import lightIsOverhead, 0x40
+got_import mainUnpause, 0x44
 got_import mainLoadMapAt, 0x48
-got_import func_8000F44C, 0x4C
+got_import menuGetCurrent, 0x4C
 got_import menuRequest, 0x50
 got_import gDLL_screenfade, 0x54
 got_import D_8008C958, 0x58
@@ -822,7 +822,7 @@ glabel gameplaySavePoint
 /* 09AC */ b      .LAAC
 /* 09B0 */ addiu  $a0, $a0, %lo(bss_10)
 .L9B4:
-/* 09B4 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 09B4 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 09B8 */ jalr   $t9
 /* 09BC */ nop
 /* 09C0 */ lw     $gp, 0x18($sp)
@@ -966,7 +966,7 @@ glabel gameplaySetRestartPoint
 /* 0BB4 */ jalr   $t9
 /* 0BB8 */ addiu  $a0, $a0, %lo(bss_10)
 /* 0BBC */ lw     $gp, 0x18($sp)
-/* 0BC0 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 0BC0 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 0BC4 */ jalr   $t9
 /* 0BC8 */ nop
 /* 0BCC */ lw     $gp, 0x18($sp)
@@ -1120,7 +1120,7 @@ glabel gameplayRestart
 /* 0DCC */ jalr   $t9
 /* 0DD0 */ sw     $v0, %lo(bss_1A50)($at)
 /* 0DD4 */ lw     $gp, 0x18($sp)
-/* 0DD8 */ lw     $t9, GOT_func_8001442C($gp)
+/* 0DD8 */ lw     $t9, GOT_mainUnpause($gp)
 /* 0DDC */ jalr   $t9
 /* 0DE0 */ nop
 /* 0DE4 */ lw     $gp, 0x18($sp)
@@ -1135,7 +1135,7 @@ glabel gameplayRestart
 /* 0E08 */ jalr   $t9
 /* 0E0C */ lw     $a2, 0x16DC($v0)
 /* 0E10 */ lw     $gp, 0x18($sp)
-/* 0E14 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0E14 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0E18 */ jalr   $t9
 /* 0E1C */ nop
 /* 0E20 */ addiu  $at, $zero, 0x4

@@ -20,9 +20,9 @@ got_import dllFree, 0x14
 got_import D_8008C950, 0x18
 got_import objDelete, 0x1C
 got_import D_8008C958, 0x20
-got_import func_8003E9B4, 0x24
+got_import texBlockModes, 0x24
 got_import objDrawModel, 0x28
-got_import func_8003E9D0, 0x2C
+got_import texAllowModes, 0x2C
 got_import gDLL_modgfx, 0x30
 got_import gDLL_expgfx, 0x34
 got_import gDLL_partfx, 0x38
@@ -253,7 +253,7 @@ glabel SB_FireBall_print
 /* 0300 */ lb     $t6, 0x3F($sp)
 /* 0304 */ beql   $t6, $zero, .L368
 /* 0308 */ lw     $ra, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_8003E9B4($gp)
+/* 030C */ lw     $t9, GOT_texBlockModes($gp)
 /* 0310 */ addiu  $a0, $zero, 0x8
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
@@ -271,7 +271,7 @@ glabel SB_FireBall_print
 /* 0348 */ sw     $t7, 0x10($sp)
 /* 034C */ lw     $gp, 0x20($sp)
 /* 0350 */ addiu  $a0, $zero, 0x8
-/* 0354 */ lw     $t9, GOT_func_8003E9D0($gp)
+/* 0354 */ lw     $t9, GOT_texAllowModes($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x20($sp)

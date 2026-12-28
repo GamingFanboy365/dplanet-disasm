@@ -34,17 +34,17 @@ dll_header_end
 dll_got
 got_import gDLL_gameplay, 0x10
 got_import envFxActionStart, 0x14
-got_import func_8001EBD0, 0x18
+got_import lightSetOverhead, 0x18
 got_import lightFadeColour, 0x1C
 got_import D_8008C958, 0x20
 got_func   newdayIsNight, 0x24
 got_import objGetPlayer, 0x28
-got_import func_8001EBE0, 0x2C
-got_import func_8003DB5C, 0x30
+got_import lightIsOverhead, 0x2C
+got_import texResetState, 0x30
 got_import texFree, 0x34
-got_import func_8003CD7C, 0x38
+got_import texLoad, 0x38
 got_import camGetView, 0x3C
-got_import func_800013F0, 0x40
+got_import camGetFov, 0x40
 got_import sinCosF_B, 0x44
 got_import dlSetGeometryMode, 0x48
 got_import gDLL_newfog, 0x4C
@@ -57,10 +57,10 @@ got_import mmAlloc, 0x64
 got_import mathRnd, 0x68
 got_import mmFree, 0x6C
 got_import gDLL_newday, 0x70
-got_import func_800016A8, 0x74
+got_import camGetFar, 0x74
 got_import camSetFar, 0x78
 got_import vec3fRotate, 0x7C
-got_import func_80041E68, 0x80
+got_import trackHasGlare, 0x80
 got_import objDelete, 0x84
 got_import camPushTransform, 0x88
 got_import texSetup, 0x8C
@@ -780,7 +780,7 @@ glabel newdayReset
 /* 0960 */ or     $a3, $zero, $zero
 /* 0964 */ lw     $gp, 0x20($sp)
 /* 0968 */ or     $a0, $zero, $zero
-/* 096C */ lw     $t9, GOT_func_8001EBD0($gp)
+/* 096C */ lw     $t9, GOT_lightSetOverhead($gp)
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x20($sp)
@@ -994,7 +994,7 @@ glabel newdayDrawSun
 /* 0C70 */ sw     $a0, 0x20($sp)
 /* 0C74 */ sw     $a1, 0x24($sp)
 /* 0C78 */ sw     $a2, 0x28($sp)
-/* 0C7C */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 0C7C */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 0C80 */ jalr   $t9
 /* 0C84 */ nop
 /* 0C88 */ bnez   $v0, .LCB8
@@ -1297,7 +1297,7 @@ glabel newdayDrawSky
 /* 1048 */ sw     $gp, 0x28($sp)
 /* 104C */ sw     $s0, 0x20($sp)
 /* 1050 */ sw     $a1, 0x6C($sp)
-/* 1054 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 1054 */ lw     $t9, GOT_texResetState($gp)
 /* 1058 */ sw     $zero, 0x44($sp)
 /* 105C */ jalr   $t9
 /* 1060 */ nop
@@ -1542,7 +1542,7 @@ glabel newdayDrawSky
 /* 13E4 */ addiu  $a0, $zero, 0x1
 /* 13E8 */ beq    $a0, $t6, .L1420
 /* 13EC */ nop
-/* 13F0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 13F0 */ lw     $t9, GOT_texLoad($gp)
 /* 13F4 */ lw     $a0, 0xEC($v1)
 /* 13F8 */ jalr   $t9
 /* 13FC */ nop
@@ -1555,7 +1555,7 @@ glabel newdayDrawSky
 /* 1418 */ addiu  $t8, $t9, -0x210
 /* 141C */ sh     $t8, %lo(data_1C0)($at)
 .L1420:
-/* 1420 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1420 */ lw     $t9, GOT_texLoad($gp)
 /* 1424 */ lw     $a0, 0xF0($v1)
 /* 1428 */ jalr   $t9
 /* 142C */ nop
@@ -1574,7 +1574,7 @@ glabel newdayDrawSky
 /* 145C */ lbu    $t8, 0x114($v1)
 /* 1460 */ beq    $a0, $t8, .L1498
 /* 1464 */ nop
-/* 1468 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1468 */ lw     $t9, GOT_texLoad($gp)
 /* 146C */ lw     $a0, 0xF0($v1)
 /* 1470 */ jalr   $t9
 /* 1474 */ nop
@@ -1587,7 +1587,7 @@ glabel newdayDrawSky
 /* 1490 */ addiu  $t9, $t7, -0x210
 /* 1494 */ sh     $t9, %lo(data_1C0)($at)
 .L1498:
-/* 1498 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1498 */ lw     $t9, GOT_texLoad($gp)
 /* 149C */ lw     $a0, 0xF4($v1)
 /* 14A0 */ jalr   $t9
 /* 14A4 */ nop
@@ -1606,7 +1606,7 @@ glabel newdayDrawSky
 /* 14D4 */ lbu    $t9, 0x114($v1)
 /* 14D8 */ beq    $a0, $t9, .L1510
 /* 14DC */ nop
-/* 14E0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 14E0 */ lw     $t9, GOT_texLoad($gp)
 /* 14E4 */ lw     $a0, 0xF4($v1)
 /* 14E8 */ jalr   $t9
 /* 14EC */ nop
@@ -1619,7 +1619,7 @@ glabel newdayDrawSky
 /* 1508 */ addiu  $t7, $t6, -0x210
 /* 150C */ sh     $t7, %lo(data_1C0)($at)
 .L1510:
-/* 1510 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1510 */ lw     $t9, GOT_texLoad($gp)
 /* 1514 */ lw     $a0, 0xF8($v1)
 /* 1518 */ jalr   $t9
 /* 151C */ nop
@@ -1639,7 +1639,7 @@ glabel newdayDrawSky
 /* 1550 */ lbu    $t7, 0x114($v1)
 /* 1554 */ beq    $a0, $t7, .L158C
 /* 1558 */ nop
-/* 155C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 155C */ lw     $t9, GOT_texLoad($gp)
 /* 1560 */ lw     $a0, 0xF8($v1)
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
@@ -1652,7 +1652,7 @@ glabel newdayDrawSky
 /* 1584 */ addiu  $t6, $t8, -0x210
 /* 1588 */ sh     $t6, %lo(data_1C0)($at)
 .L158C:
-/* 158C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 158C */ lw     $t9, GOT_texLoad($gp)
 /* 1590 */ lw     $a0, 0xFC($v1)
 /* 1594 */ jalr   $t9
 /* 1598 */ nop
@@ -1672,7 +1672,7 @@ glabel newdayDrawSky
 /* 15CC */ lbu    $t6, 0x114($v1)
 /* 15D0 */ beq    $a0, $t6, .L1608
 /* 15D4 */ nop
-/* 15D8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 15D8 */ lw     $t9, GOT_texLoad($gp)
 /* 15DC */ lw     $a0, 0xFC($v1)
 /* 15E0 */ jalr   $t9
 /* 15E4 */ nop
@@ -1685,7 +1685,7 @@ glabel newdayDrawSky
 /* 1600 */ addiu  $t8, $t9, -0x210
 /* 1604 */ sh     $t8, %lo(data_1C0)($at)
 .L1608:
-/* 1608 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1608 */ lw     $t9, GOT_texLoad($gp)
 /* 160C */ lw     $a0, 0x100($v1)
 /* 1610 */ jalr   $t9
 /* 1614 */ nop
@@ -1705,7 +1705,7 @@ glabel newdayDrawSky
 /* 1648 */ lbu    $t8, 0x114($v1)
 /* 164C */ beq    $a0, $t8, .L1684
 /* 1650 */ nop
-/* 1654 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1654 */ lw     $t9, GOT_texLoad($gp)
 /* 1658 */ lw     $a0, 0x100($v1)
 /* 165C */ jalr   $t9
 /* 1660 */ nop
@@ -1718,7 +1718,7 @@ glabel newdayDrawSky
 /* 167C */ addiu  $t9, $t7, -0x210
 /* 1680 */ sh     $t9, %lo(data_1C0)($at)
 .L1684:
-/* 1684 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1684 */ lw     $t9, GOT_texLoad($gp)
 /* 1688 */ lw     $a0, 0x104($v1)
 /* 168C */ jalr   $t9
 /* 1690 */ nop
@@ -1738,7 +1738,7 @@ glabel newdayDrawSky
 /* 16C4 */ lbu    $t9, 0x114($v1)
 /* 16C8 */ beq    $a0, $t9, .L1700
 /* 16CC */ nop
-/* 16D0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 16D0 */ lw     $t9, GOT_texLoad($gp)
 /* 16D4 */ lw     $a0, 0x104($v1)
 /* 16D8 */ jalr   $t9
 /* 16DC */ nop
@@ -1751,7 +1751,7 @@ glabel newdayDrawSky
 /* 16F8 */ addiu  $t7, $t6, -0x210
 /* 16FC */ sh     $t7, %lo(data_1C0)($at)
 .L1700:
-/* 1700 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1700 */ lw     $t9, GOT_texLoad($gp)
 /* 1704 */ lw     $a0, 0x108($v1)
 /* 1708 */ jalr   $t9
 /* 170C */ nop
@@ -1768,7 +1768,7 @@ glabel newdayDrawSky
 .L1738:
 /* 1738 */ beq    $a0, $t7, .L1770
 /* 173C */ nop
-/* 1740 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1740 */ lw     $t9, GOT_texLoad($gp)
 /* 1744 */ lw     $a0, 0x108($v1)
 /* 1748 */ jalr   $t9
 /* 174C */ nop
@@ -1781,7 +1781,7 @@ glabel newdayDrawSky
 /* 1768 */ addiu  $t6, $t8, -0x210
 /* 176C */ sh     $t6, %lo(data_1C0)($at)
 .L1770:
-/* 1770 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1770 */ lw     $t9, GOT_texLoad($gp)
 /* 1774 */ lw     $a0, 0xEC($v1)
 /* 1778 */ jalr   $t9
 /* 177C */ nop
@@ -1831,7 +1831,7 @@ glabel newdayDrawSky
 /* 1818 */ beqz   $at, .L18A0
 /* 181C */ sll    $t9, $v0, 2
 /* 1820 */ addu   $t8, $v1, $t9
-/* 1824 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1824 */ lw     $t9, GOT_texLoad($gp)
 /* 1828 */ lw     $a0, 0xE8($t8)
 /* 182C */ jalr   $t9
 /* 1830 */ nop
@@ -1842,7 +1842,7 @@ glabel newdayDrawSky
 /* 1844 */ lw     $t7, 0x10C($v1)
 /* 1848 */ sll    $t9, $t7, 2
 /* 184C */ addu   $t8, $v1, $t9
-/* 1850 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1850 */ lw     $t9, GOT_texLoad($gp)
 /* 1854 */ lw     $a0, 0xEC($t8)
 /* 1858 */ jalr   $t9
 /* 185C */ nop
@@ -1863,14 +1863,14 @@ glabel newdayDrawSky
 /* 1898 */ b      .L18FC
 /* 189C */ sh     $t9, %lo(data_1C4)($at)
 .L18A0:
-/* 18A0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 18A0 */ lw     $t9, GOT_texLoad($gp)
 /* 18A4 */ lw     $a0, 0xEC($v1)
 /* 18A8 */ jalr   $t9
 /* 18AC */ nop
 /* 18B0 */ lw     $t8, 0x0($s0)
 /* 18B4 */ lw     $gp, 0x28($sp)
 /* 18B8 */ sw     $v0, 0x18($t8)
-/* 18BC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 18BC */ lw     $t9, GOT_texLoad($gp)
 /* 18C0 */ lw     $t6, 0x0($s0)
 /* 18C4 */ jalr   $t9
 /* 18C8 */ lw     $a0, 0x108($t6)
@@ -2048,14 +2048,14 @@ glabel newdayDrawSky
 /* 1B50 */ mfc1   $t7, $f4
 /* 1B54 */ bnez   $v1, .L1B90
 /* 1B58 */ sw     $t7, %lo(data_48)($at)
-/* 1B5C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1B5C */ lw     $t9, GOT_texLoad($gp)
 /* 1B60 */ addiu  $a0, $zero, 0x210
 /* 1B64 */ jalr   $t9
 /* 1B68 */ nop
 /* 1B6C */ lw     $gp, 0x28($sp)
 /* 1B70 */ sw     $v0, 0x3C($sp)
 /* 1B74 */ addiu  $a0, $zero, 0x210
-/* 1B78 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 1B78 */ lw     $t9, GOT_texLoad($gp)
 /* 1B7C */ jalr   $t9
 /* 1B80 */ nop
 /* 1B84 */ lw     $gp, 0x28($sp)
@@ -2072,7 +2072,7 @@ glabel newdayDrawSky
 /* 1BA8 */ nop
 /* 1BAC */ lw     $gp, 0x28($sp)
 /* 1BB0 */ sw     $v0, 0x40($sp)
-/* 1BB4 */ lw     $t9, GOT_func_800013F0($gp)
+/* 1BB4 */ lw     $t9, GOT_camGetFov($gp)
 /* 1BB8 */ jalr   $t9
 /* 1BBC */ nop
 /* 1BC0 */ lw     $v0, 0x3C($sp)
@@ -2395,7 +2395,7 @@ glabel newdayDrawSky
 /* 20A8 */ nop
 /* 20AC */ lw     $gp, 0x28($sp)
 .L20B0:
-/* 20B0 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 20B0 */ lw     $t9, GOT_texResetState($gp)
 /* 20B4 */ jalr   $t9
 /* 20B8 */ nop
 /* 20BC */ lw     $gp, 0x28($sp)
@@ -3415,7 +3415,7 @@ glabel newdayCreate
 /* 2F9C */ lw     $t4, 0x0($s0)
 /* 2FA0 */ addiu  $a0, $zero, 0x20D
 /* 2FA4 */ swc1   $f8, 0x94($t4)
-/* 2FA8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2FA8 */ lw     $t9, GOT_texLoad($gp)
 /* 2FAC */ sw     $a3, 0xE8($sp)
 /* 2FB0 */ jalr   $t9
 /* 2FB4 */ nop
@@ -3423,21 +3423,21 @@ glabel newdayCreate
 /* 2FBC */ lw     $gp, 0x18($sp)
 /* 2FC0 */ addiu  $a0, $zero, 0x20C
 /* 2FC4 */ sw     $v0, 0x8($t8)
-/* 2FC8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2FC8 */ lw     $t9, GOT_texLoad($gp)
 /* 2FCC */ jalr   $t9
 /* 2FD0 */ nop
 /* 2FD4 */ lw     $t7, 0x0($s0)
 /* 2FD8 */ lw     $gp, 0x18($sp)
 /* 2FDC */ addiu  $a0, $zero, 0x20E
 /* 2FE0 */ sw     $v0, 0xC($t7)
-/* 2FE4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2FE4 */ lw     $t9, GOT_texLoad($gp)
 /* 2FE8 */ jalr   $t9
 /* 2FEC */ nop
 /* 2FF0 */ lw     $t5, 0x0($s0)
 /* 2FF4 */ lw     $gp, 0x18($sp)
 /* 2FF8 */ addiu  $a0, $zero, 0x20F
 /* 2FFC */ sw     $v0, 0x10($t5)
-/* 3000 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 3000 */ lw     $t9, GOT_texLoad($gp)
 /* 3004 */ jalr   $t9
 /* 3008 */ nop
 /* 300C */ lw     $t6, 0x0($s0)
@@ -3476,14 +3476,14 @@ glabel newdayCreate
 /* 3090 */ lw     $t6, 0x0($s0)
 /* 3094 */ addiu  $t5, $t7, 0x210
 /* 3098 */ sw     $t5, 0x108($t6)
-/* 309C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 309C */ lw     $t9, GOT_texLoad($gp)
 /* 30A0 */ lw     $t2, 0x0($s0)
 /* 30A4 */ jalr   $t9
 /* 30A8 */ lw     $a0, 0xEC($t2)
 /* 30AC */ lw     $t9, 0x0($s0)
 /* 30B0 */ lw     $gp, 0x18($sp)
 /* 30B4 */ sw     $v0, 0x18($t9)
-/* 30B8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 30B8 */ lw     $t9, GOT_texLoad($gp)
 /* 30BC */ lw     $t3, 0x0($s0)
 /* 30C0 */ jalr   $t9
 /* 30C4 */ lw     $a0, 0xF0($t3)
@@ -3685,7 +3685,7 @@ glabel newdayDrawSunMoon
 /* 3394 */ lw     $t7, 0x0($s0)
 /* 3398 */ beql   $t7, $zero, .L4474
 /* 339C */ lw     $ra, 0x34($sp)
-/* 33A0 */ lw     $t9, GOT_func_800016A8($gp)
+/* 33A0 */ lw     $t9, GOT_camGetFar($gp)
 /* 33A4 */ jalr   $t9
 /* 33A8 */ nop
 /* 33AC */ lw     $gp, 0x30($sp)
@@ -3884,7 +3884,7 @@ glabel newdayDrawSunMoon
 /* 368C */ sll    $t6, $t9, 16
 /* 3690 */ sra    $t7, $t6, 16
 /* 3694 */ mtc1   $t7, $f4
-/* 3698 */ lw     $t9, GOT_func_80041E68($gp)
+/* 3698 */ lw     $t9, GOT_trackHasGlare($gp)
 /* 369C */ cvt.s.w $f6, $f4
 /* 36A0 */ lwc1   $f4, %lo(ro_74)($at)
 /* 36A4 */ mul.s  $f2, $f4, $f0
@@ -6145,7 +6145,7 @@ glabel newdayUpdateCycle
 /* 5828 */ sw     $ra, 0x24($sp)
 /* 582C */ sw     $gp, 0x20($sp)
 /* 5830 */ sw     $s0, 0x1C($sp)
-/* 5834 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5834 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5838 */ jalr   $t9
 /* 583C */ nop
 /* 5840 */ beqz   $v0, .L585C
@@ -6211,7 +6211,7 @@ glabel newdayUpdateCycle
 /* 591C */ andi   $t2, $v0, 0x1
 /* 5920 */ beqz   $t2, .L5968
 /* 5924 */ nop
-/* 5928 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5928 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 592C */ jalr   $t9
 /* 5930 */ nop
 /* 5934 */ bnez   $v0, .L5968
@@ -6247,7 +6247,7 @@ glabel newdayUpdateCycle
 /* 59A4 */ lhu    $t4, 0x0($t2)
 /* 59A8 */ beql   $t4, $zero, .L5B64
 /* 59AC */ lb     $t4, 0x24($s0)
-/* 59B0 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 59B0 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 59B4 */ jalr   $t9
 /* 59B8 */ nop
 /* 59BC */ bnez   $v0, .L5B60
@@ -6273,7 +6273,7 @@ glabel newdayUpdateCycle
 /* 5A08 */ andi   $t0, $t8, 0x1
 /* 5A0C */ beql   $t0, $zero, .L5B64
 /* 5A10 */ lb     $t4, 0x24($s0)
-/* 5A14 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5A14 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5A18 */ jalr   $t9
 /* 5A1C */ nop
 /* 5A20 */ bnez   $v0, .L5B60
@@ -6295,7 +6295,7 @@ glabel newdayUpdateCycle
 /* 5A5C */ andi   $t3, $t5, 0x1
 /* 5A60 */ beql   $t3, $zero, .L5B64
 /* 5A64 */ lb     $t4, 0x24($s0)
-/* 5A68 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5A68 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5A6C */ jalr   $t9
 /* 5A70 */ nop
 /* 5A74 */ bnez   $v0, .L5B60
@@ -6317,7 +6317,7 @@ glabel newdayUpdateCycle
 /* 5AB0 */ andi   $t9, $t1, 0x2
 /* 5AB4 */ beql   $t9, $zero, .L5B64
 /* 5AB8 */ lb     $t4, 0x24($s0)
-/* 5ABC */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5ABC */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5AC0 */ jalr   $t9
 /* 5AC4 */ nop
 /* 5AC8 */ bnez   $v0, .L5B60
@@ -6341,7 +6341,7 @@ glabel newdayUpdateCycle
 /* 5B0C */ andi   $t6, $t7, 0x2
 /* 5B10 */ beql   $t6, $zero, .L5B64
 /* 5B14 */ lb     $t4, 0x24($s0)
-/* 5B18 */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5B18 */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5B1C */ jalr   $t9
 /* 5B20 */ nop
 /* 5B24 */ bnez   $v0, .L5B60
@@ -6364,7 +6364,7 @@ glabel newdayUpdateCycle
 .L5B64:
 /* 5B64 */ bgtzl  $t4, .L5D0C
 /* 5B68 */ lbu    $t4, 0x3F($sp)
-/* 5B6C */ lw     $t9, GOT_func_8001EBE0($gp)
+/* 5B6C */ lw     $t9, GOT_lightIsOverhead($gp)
 /* 5B70 */ jalr   $t9
 /* 5B74 */ nop
 /* 5B78 */ bnez   $v0, .L5D04

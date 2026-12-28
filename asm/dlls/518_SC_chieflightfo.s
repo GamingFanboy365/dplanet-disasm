@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import bitTableSet, 0x20
 got_import objDrawModel, 0x24
 got_import objRemoveFromGroup, 0x28
@@ -178,7 +178,7 @@ glabel SC_chieflightfo_setup
 .L1AC:
 /* 01AC */ beql   $t7, $zero, .L1D8
 /* 01B0 */ lhu    $t1, 0xB0($s0)
-/* 01B4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01B4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01B8 */ or     $a0, $s0, $zero
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
@@ -405,7 +405,7 @@ glabel SC_chieflightfo_seqCallback
 /* 04BC */ lw     $t2, 0xDC($s0)
 /* 04C0 */ beql   $t2, $zero, .L4F4
 /* 04C4 */ lbu    $v1, 0x98($a2)
-/* 04C8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 04C8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 04CC */ or     $a0, $s0, $zero
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop

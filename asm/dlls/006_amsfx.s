@@ -42,7 +42,7 @@ got_import mpegGetState, 0x34
 got_import sndpGetState, 0x38
 got_func   amSfxGetDef, 0x3C
 got_import mpegPlayTrack, 0x40
-got_import func_80067650, 0x44
+got_import mpegSetVolume, 0x44
 got_import sndpAllocate, 0x48
 got_import bcopy, 0x4C
 got_import sndpSetGroupVolume, 0x50
@@ -61,10 +61,10 @@ got_import objGetPlayer, 0x80
 got_import trackGetMapAt, 0x84
 got_import camGetView, 0x88
 got_import vec3fDistance, 0x8C
-got_import func_80044A20, 0x90
-got_import func_8006758C, 0x94
+got_import mapGetRecordsAt, 0x90
+got_import mpegStop, 0x94
 got_import sndpStop, 0x98
-got_import func_800676A4, 0x9C
+got_import mpegSetPan, 0x9C
 got_import arctan2f, 0xA0
 got_import sins, 0xA4
 got_import coss, 0xA8
@@ -553,7 +553,7 @@ glabel amSfxPlay
 /* 0680 */ lw     $gp, 0x30($sp)
 /* 0684 */ lb     $a0, 0x45($sp)
 /* 0688 */ or     $a1, $zero, $zero
-/* 068C */ lw     $t9, GOT_func_80067650($gp)
+/* 068C */ lw     $t9, GOT_mpegSetVolume($gp)
 /* 0690 */ sll    $t4, $a0, 8
 /* 0694 */ or     $a0, $t4, $zero
 /* 0698 */ jalr   $t9
@@ -727,7 +727,7 @@ glabel amSfxSetVolume
 /* 08F8 */ or     $v1, $t6, $zero
 /* 08FC */ bne    $a0, $at, .L920
 /* 0900 */ sb     $t6, 0x13($v0)
-/* 0904 */ lw     $t9, GOT_func_80067650($gp)
+/* 0904 */ lw     $t9, GOT_mpegSetVolume($gp)
 /* 0908 */ sll    $a0, $t6, 8
 /* 090C */ or     $a1, $zero, $zero
 /* 0910 */ jalr   $t9
@@ -2128,7 +2128,7 @@ glabel amSfxFindWater
 /* 1C68 */ b      .L1D48
 /* 1C6C */ addiu  $v0, $zero, 0x1
 .L1C70:
-/* 1C70 */ lw     $t9, GOT_func_80044A20($gp)
+/* 1C70 */ lw     $t9, GOT_mapGetRecordsAt($gp)
 /* 1C74 */ lwc1   $f12, 0xC($v1)
 /* 1C78 */ lwc1   $f14, 0x14($v1)
 /* 1C7C */ jalr   $t9
@@ -2308,7 +2308,7 @@ glabel amSfxFreeHandle
 .L1EEC:
 /* 1EEC */ bne    $a0, $at, .L1F20
 /* 1EF0 */ nop
-/* 1EF4 */ lw     $t9, GOT_func_8006758C($gp)
+/* 1EF4 */ lw     $t9, GOT_mpegStop($gp)
 /* 1EF8 */ sw     $a1, 0x24($sp)
 /* 1EFC */ jalr   $t9
 /* 1F00 */ nop
@@ -2432,7 +2432,7 @@ glabel amSfxUpdate3d
 /* 20B8 */ lb     $t9, 0x17($v0)
 /* 20BC */ bne    $s0, $s4, .L20E8
 /* 20C0 */ sb     $t5, 0x14($v0)
-/* 20C4 */ lw     $t9, GOT_func_800676A4($gp)
+/* 20C4 */ lw     $t9, GOT_mpegSetPan($gp)
 /* 20C8 */ lb     $a0, 0x5E($sp)
 /* 20CC */ or     $a1, $zero, $zero
 /* 20D0 */ jalr   $t9
@@ -2473,7 +2473,7 @@ glabel amSfxUpdate3d
 /* 214C */ bne    $s0, $s4, .L217C
 /* 2150 */ sb     $t6, 0x13($v0)
 /* 2154 */ lb     $a0, 0x5F($sp)
-/* 2158 */ lw     $t9, GOT_func_80067650($gp)
+/* 2158 */ lw     $t9, GOT_mpegSetVolume($gp)
 /* 215C */ or     $a1, $zero, $zero
 /* 2160 */ sll    $t7, $a0, 8
 /* 2164 */ jalr   $t9

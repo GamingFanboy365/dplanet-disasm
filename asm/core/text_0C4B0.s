@@ -134,9 +134,10 @@ glabel bitStreamAppend
     /* C64C 8000BA4C 00000000 */   nop
 endlabel bitStreamAppend
 
-glabel func_8000BA50
+/* sets the bit position of a bit stream */
+glabel bitStreamSeek
     /* C650 8000BA50 AC850010 */  sw         $a1, 0x10($a0)
     /* C654 8000BA54 03E00008 */  jr         $ra
     /* C658 8000BA58 00000000 */   nop
-endlabel func_8000BA50
+endlabel bitStreamSeek
     /* C65C 8000BA5C 00000000 */  nop

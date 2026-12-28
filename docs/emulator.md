@@ -88,7 +88,8 @@ python3 tools/emulator.py --test --seconds 90 --input "28 a; 36.5 a; 38 down 0.1
 * `--patch OFFSET=HEX` changes the copy of the ROM, `--poke TIME:ADDRESS=HEX`
   writes to RAM, `--watch ADDRESS` prints a word with every screenshot.
 * When the game crashes, its own crash screen is saved as `boot_crash.png`. The
-  DLL numbers on it are those of `config/dlls.txt`.
+  DLL numbers on it are those of `config/dlls.txt`. `boot_crash.ram` is the whole
+  memory at that moment (8 MB, big-endian).
 
 Example: show the options menu. The game changes menus when `0x800A7D80` holds
 a menu number plus one:

@@ -21,7 +21,7 @@ got_import bitTableGet, 0x18
 got_import objHitsOn, 0x1C
 got_import objGetHit, 0x20
 got_import bitTableSet, 0x24
-got_import func_8002394C, 0x28
+got_import objGetSidekick, 0x28
 got_import objGetPlayer, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import D_8008C950, 0x34
@@ -195,7 +195,7 @@ glabel DB_FlameSwitch_control
 /* 0234 */ sb     $t9, 0x4($s0)
 /* 0238 */ sw     $t2, 0x0($s0)
 .L23C:
-/* 023C */ lw     $t9, GOT_func_8002394C($gp)
+/* 023C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
 /* 0248 */ beqz   $v0, .L334

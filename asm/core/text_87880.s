@@ -852,8 +852,9 @@ glabel rmonMain
     /* 88414 80087814 00000000 */   nop
 endlabel rmonMain
 
-glabel func_80087818
-    /* 88418 80087818 1000FFFF */  b          func_80087818
+/* jumps to itself for ever */
+glabel __rmonIdle
+    /* 88418 80087818 1000FFFF */  b          __rmonIdle
     /* 8841C 8008781C 00000000 */   nop
     /* 88420 80087820 00000000 */  nop
     /* 88424 80087824 00000000 */  nop
@@ -861,7 +862,7 @@ glabel func_80087818
     /* 8842C 8008782C 00000000 */  nop
     /* 88430 80087830 03E00008 */  jr         $ra
     /* 88434 80087834 00000000 */   nop
-endlabel func_80087818
+endlabel __rmonIdle
 
 /* libultra: debugger request, only sends an answer. */
 glabel __rmonAck

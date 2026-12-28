@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objSetAttack, 0x10
-got_import func_8002394C, 0x14
+got_import objGetSidekick, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
 got_import vec3fRotate, 0x20
@@ -79,7 +79,7 @@ glabel flameblast_control
 /* 0094 */ or     $s0, $a0, $zero
 /* 0098 */ sw     $ra, 0x2C($sp)
 /* 009C */ sw     $gp, 0x28($sp)
-/* 00A0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00A0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x28($sp)

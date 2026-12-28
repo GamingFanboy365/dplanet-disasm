@@ -26,7 +26,7 @@ got_import vec3fDistance, 0x2C
 got_import D_8008C958, 0x30
 got_import objBlinkEyes, 0x34
 got_import objDrawModel, 0x38
-got_import func_80014A80, 0x3C
+got_import menuUnset, 0x3C
 got_import objRemoveFromGroup, 0x40
 got_import mtxfFromTransform, 0x44
 got_import mtxfTransformPoint, 0x48
@@ -45,7 +45,7 @@ got_import objCalcAnimSpeed, 0x78
 got_import objSetAnim, 0x7C
 got_import objSetBlendAnim, 0x80
 got_import objFindTexture, 0x84
-got_import func_8002394C, 0x88
+got_import objGetSidekick, 0x88
 got_import vec3fDistanceSquared, 0x8C
 got_import bitTableSet, 0x90
 dll_gp_relocs
@@ -62,7 +62,7 @@ dll_gp_relocs
     .word SHthorntail_updateWander
     .word SHthorntail_setupKind2
     .word SHthorntail_initWanderKind2
-    .word SHthorntail_func_1B9C
+    .word SHthorntail_updateKind2
     .word SHthorntail_updateKind2Act1
     .word SHthorntail_setupKind3
     .word SHthorntail_initWanderKind3
@@ -303,7 +303,7 @@ glabel SHthorntail_control
 /* 0354 */ lw     $t9, GOT_text($gp)
 /* 0358 */ or     $a0, $s0, $zero
 /* 035C */ or     $a1, $s1, $zero
-/* 0360 */ addiu  $t9, $t9, %lo(SHthorntail_func_1B9C)
+/* 0360 */ addiu  $t9, $t9, %lo(SHthorntail_updateKind2)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ b      .L390
@@ -430,7 +430,7 @@ glabel SHthorntail_free
 /* 0518 */ sw     $gp, 0x18($sp)
 /* 051C */ sw     $a0, 0x20($sp)
 /* 0520 */ sw     $a1, 0x24($sp)
-/* 0524 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0524 */ lw     $t9, GOT_menuUnset($gp)
 /* 0528 */ addiu  $a0, $zero, 0x35
 /* 052C */ jalr   $t9
 /* 0530 */ nop
@@ -2026,7 +2026,8 @@ glabel SHthorntail_initWanderKind2
 /* 1B94 */ jr     $ra
 /* 1B98 */ addiu  $sp, $sp, 0x28
 
-glabel SHthorntail_func_1B9C
+# same code as SHthorntail_updateKind1
+glabel SHthorntail_updateKind2
 /* 1B9C */ lui    $gp, 0x0
 /* 1BA0 */ ori    $gp, $gp, 0x0
 /* 1BA4 */ nop
@@ -2088,7 +2089,7 @@ glabel SHthorntail_updateKind2Act1
 /* 1C64 */ sw     $a0, 0x28($sp)
 /* 1C68 */ sw     $a1, 0x2C($sp)
 /* 1C6C */ sw     $a2, 0x30($sp)
-/* 1C70 */ lw     $t9, GOT_func_8002394C($gp)
+/* 1C70 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1C74 */ jalr   $t9
 /* 1C78 */ nop
 /* 1C7C */ lw     $gp, 0x18($sp)
@@ -2279,7 +2280,7 @@ glabel SHthorntail_updateKind3
 /* 1F00 */ lw     $gp, 0x18($sp)
 .L1F04:
 /* 1F04 */ lw     $t9, GOT_text($gp)
-/* 1F08 */ addiu  $t9, $t9, %lo(SHthorntail_func_1F64)
+/* 1F08 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind3Act)
 /* 1F0C */ jalr   $t9
 /* 1F10 */ nop
 /* 1F14 */ lw     $gp, 0x18($sp)
@@ -2314,7 +2315,8 @@ glabel SHthorntail_emptyKind3Act3
 /* 1F5C */ jr     $ra
 /* 1F60 */ nop
 
-glabel SHthorntail_func_1F64
+# same code as DFlog_emptyExport20
+glabel SHthorntail_emptyKind3Act
 /* 1F64 */ sw     $a0, 0x0($sp)
 /* 1F68 */ sw     $a1, 0x4($sp)
 /* 1F6C */ sw     $a2, 0x8($sp)

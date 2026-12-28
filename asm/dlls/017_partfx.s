@@ -19,8 +19,8 @@ got_import dllLoad, 0x20
 got_import mathRnd, 0x24
 got_import gDLL_expgfx, 0x28
 got_import vec3fRotate, 0x2C
-got_import func_80060B20, 0x30
-got_import func_80015584, 0x34
+got_import diPrintf, 0x30
+got_import mathRndSetSeed, 0x34
 dll_gp_relocs
     .word partfx_ctor
     .word partfx_dtor
@@ -3632,7 +3632,7 @@ glabel partfxStart
 /* 34B8 */ lui    $at, 0x437F
 /* 34BC */ mtc1   $at, $f8
 /* 34C0 */ sub.s  $f6, $f4, $f18
-/* 34C4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 34C4 */ lw     $t9, GOT_diPrintf($gp)
 /* 34C8 */ lw     $a0, GOT_ro($gp)
 /* 34CC */ mul.s  $f16, $f6, $f8
 /* 34D0 */ addiu  $a0, $a0, %lo(ro_0)
@@ -8588,7 +8588,7 @@ glabel partfxStart
 /* 7F9C */ b      .LB820
 /* 7FA0 */ swc1   $f10, 0xA8($sp)
 .L7FA4:
-/* 7FA4 */ lw     $t9, GOT_func_80015584($gp)
+/* 7FA4 */ lw     $t9, GOT_mathRndSetSeed($gp)
 /* 7FA8 */ lui    $a0, 0x4
 /* 7FAC */ ori    $a0, $a0, 0x233D
 /* 7FB0 */ jalr   $t9

@@ -21,9 +21,9 @@ got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
 got_import objDelete, 0x24
-got_import func_8003E9B4, 0x28
+got_import texBlockModes, 0x28
 got_import objDrawModel, 0x2C
-got_import func_8003E9D0, 0x30
+got_import texAllowModes, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word SB_Debris_setup
@@ -335,7 +335,7 @@ glabel SB_Debris_print
 /* 0458 */ lb     $t0, 0x3F($sp)
 /* 045C */ beql   $t0, $zero, .L4C0
 /* 0460 */ lw     $ra, 0x24($sp)
-/* 0464 */ lw     $t9, GOT_func_8003E9B4($gp)
+/* 0464 */ lw     $t9, GOT_texBlockModes($gp)
 /* 0468 */ addiu  $a0, $zero, 0x8
 /* 046C */ jalr   $t9
 /* 0470 */ nop
@@ -353,7 +353,7 @@ glabel SB_Debris_print
 /* 04A0 */ sw     $t1, 0x10($sp)
 /* 04A4 */ lw     $gp, 0x20($sp)
 /* 04A8 */ addiu  $a0, $zero, 0x8
-/* 04AC */ lw     $t9, GOT_func_8003E9D0($gp)
+/* 04AC */ lw     $t9, GOT_texAllowModes($gp)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ lw     $gp, 0x20($sp)

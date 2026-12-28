@@ -29,7 +29,7 @@ dll_gp_relocs
     .word DBWaterCurve_setup
     .word DBWaterCurve_control
     .word DBWaterCurve_print
-    .word DBWaterCurve_func_714
+    .word DBWaterCurve_scrollTexture
     .word DBWaterCurve_updateJet
 dll_data_relocs
 dll_got_end
@@ -202,7 +202,7 @@ glabel DBWaterCurve_control
 /* 0248 */ lw     $t9, GOT_text($gp)
 /* 024C */ lh     $a2, 0x1A($t1)
 /* 0250 */ sw     $t1, 0x6C($sp)
-/* 0254 */ addiu  $t9, $t9, %lo(DBWaterCurve_func_714)
+/* 0254 */ addiu  $t9, $t9, %lo(DBWaterCurve_scrollTexture)
 /* 0258 */ jalr   $t9
 /* 025C */ sw     $v1, 0x48($sp)
 /* 0260 */ lbu    $t3, 0x45($s0)
@@ -531,7 +531,8 @@ glabel DBWaterCurve_getStateSize
 /* 070C */ jr     $ra
 /* 0710 */ nop
 
-glabel DBWaterCurve_func_714
+# same code as DBwaterhole_scrollTexture: scrolls its texture forward or back
+glabel DBWaterCurve_scrollTexture
 /* 0714 */ lui    $gp, 0x0
 /* 0718 */ ori    $gp, $gp, 0x0
 /* 071C */ nop

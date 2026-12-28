@@ -21,7 +21,7 @@ got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
 got_import bitTableSet, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80036F6C, 0x28
+got_import objSetNextTint, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_curves, 0x30
 dll_gp_relocs
@@ -717,7 +717,7 @@ glabel KT_RexFloorSwit_print
 /* 0998 */ lw     $t6, 0x28($sp)
 /* 099C */ beqz   $t7, .L9EC
 /* 09A0 */ lw     $v0, 0x4C($t6)
-/* 09A4 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 09A4 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 09A8 */ lbu    $a0, 0x20($v0)
 /* 09AC */ lbu    $a1, 0x21($v0)
 /* 09B0 */ jalr   $t9

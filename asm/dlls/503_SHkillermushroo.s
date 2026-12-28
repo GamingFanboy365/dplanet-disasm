@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import func_80026160, 0x14
+got_import objClearAttack, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
 got_import vec3fDistance, 0x20
@@ -28,7 +28,7 @@ got_import mathRnd, 0x34
 got_import gDLL_expgfx, 0x38
 got_import objResetTargetArea, 0x3C
 got_import objSendMessage, 0x40
-got_import func_800267A4, 0x44
+got_import objHitsOff, 0x44
 got_import sqrtf, 0x48
 got_import objGetHit, 0x4C
 got_import bitTableSet, 0x50
@@ -126,7 +126,7 @@ glabel SHkillermushroo_control
 /* 00F8 */ lw     $gp, 0x30($sp)
 /* 00FC */ sw     $v0, 0x80($sp)
 /* 0100 */ lw     $t6, 0x4C($s1)
-/* 0104 */ lw     $t9, GOT_func_80026160($gp)
+/* 0104 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0108 */ or     $a0, $s1, $zero
 /* 010C */ sw     $t6, 0x58($sp)
 /* 0110 */ jalr   $t9
@@ -695,7 +695,7 @@ glabel SHkillermushroo_control
 /* 0964 */ b      .LB64
 /* 0968 */ sb     $t2, 0xAF($s1)
 .L96C:
-/* 096C */ lw     $t9, GOT_func_800267A4($gp)
+/* 096C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0970 */ or     $a0, $s1, $zero
 /* 0974 */ jalr   $t9
 /* 0978 */ nop

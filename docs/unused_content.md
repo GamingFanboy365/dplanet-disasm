@@ -174,7 +174,7 @@ Some that are easy to recognise:
 | Models | What they show |
 |---|---|
 | 2 | Another model of Krystal |
-| 10 | A grey character with dark hair and an X-shaped strap; not identified |
+| 10 | Sabre, complete. Model 9 is Sabre too, with a longer list of animations; the object `Sabre` lists it third, but the game shows its first models, 7 and 8, which are Fox |
 | 18, 153 | A galleon; a raft with sails and a black flag |
 | 127 | A planet with ice and orange land |
 | 585, 587, 588, 589 | Doors from *Diddy Kong Racing* (see [part 3](#diddy-kong-racing)) |
@@ -332,7 +332,7 @@ language, Japanese, is empty.
 
 Five texts already name Fox: 56 ("I am Fox Mcloud, Royal Knight of the Lylat System"), 143,
 202, 517 and 595. 517 also names General Pepper. Text 595 is a tutorial for
-pushing blocks. No model, object or DLL of this build is named after Fox. How far these
+pushing blocks. No object or DLL of this build is named after Fox, but models 7 and 8, which the object `Sabre` uses, show him. How far these
 texts can be seen in play was not checked. They show that the change to *Star Fox* had begun by
 1 December 2000.
 

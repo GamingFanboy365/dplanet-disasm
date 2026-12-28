@@ -28,7 +28,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 20 | `screen` | full-screen pictures from SCREENS.bin: "SCREEN: No out of range" |
 | 21 | `gametext` | reads GAMETEXT.bin: line N of text M in the current language |
 | 22 | `subtitles` | "subtitles error: sentence has a delay less than %d ms" |
-| 23 | `unk` |  |
+| 23 | `empty23` | engine slot between subtitles and waterfx; gameInit loads it, mainChangeMap calls export 2, but every function is empty |
 | 24 | `waterfx` | "waterfx dll" |
 | 25 | `walkgroups` | "isPointWithinPatchGroup" |
 | 26 | `curves` | path network: "curves.c" |
@@ -66,49 +66,49 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 58 | `lightramp` | blends four light ramps between colours |
 | 59 | `minimap` | draws the map piece at the player; item 0x57D switches it |
 | 60 | `menu_startup` | first screen: Expansion Pak check, credits of the sound system: texts 242, 243 |
-| 61 | `unk` |  |
+| 61 | `menu_logo` | menu 3: fades the Rareware logo with the word RAREWARE, then a glow (textures 0x2D4-0x2D7); then menu 5 |
 | 62 | `menu_startpage` | language list and PRESS START: text 238 |
 | 63 | `menu_gameselect` | save slots, copy, erase, play time: text 236 |
 | 64 | `menu_charselect` | letters for a player name: text 237 |
 | 65 | `menu_options` | options, cheats, cinema: texts 239, 501-503 |
 | 66 | `menu_pause` | pause screens; prints a play time |
 | 67 | `menu_gameover` | CONTINUE PLAYING? / GAME OVER: text 512 |
-| 68 | `unk` |  |
-| 69 | `unk` |  |
+| 68 | `menu_pressstart` | menu 11: text 5 "PRESS START" blinks over screen 2, then menu 13 (level select); nothing asks for it |
+| 69 | `menuempty12` | menu 12: only empty functions; nothing asks for it |
 | 70 | `menu_levelselect` | level select: "LEVEL NOT AVAILABLE", list of 40+ places |
 | 71 | `menu_71` | "CONTINUE" / "TO WARLOCK" |
-| 72 | `unk` |  |
+| 72 | `menu_picstrip` | draws six textures (0x1EE-0x1F3, now all picture 0) as one strip; not in the menu table, never loaded |
 | 73 | `textlist` | menu helper: a list of lines, the chosen one pulses |
 | 74 | `picmenu` | menu widget: "PICMENU: maxitems exceeded" |
 | 75 | `cmdmenu` | in-game C button command menu; loaded with DLL 76 by loadMenuDlls |
 | 76 | `wavepic` | pictures cut into waving pieces |
-| 77 | `unk` |  |
+| 77 | `menu_scarabs` | menu 14: scarab icon and number still to catch in the ShopKeeper's scarab game (SPShopKeeper asks for it) |
 | 78 | `menu_credits` | developer credits: text 509 |
 | 79 | `menu_warp` | WARP / SWAP / SHOP: text 511 |
-| 80 | `unk` |  |
-| 81 | `unk` |  |
-| 82 | `unk` |  |
-| 83 | `unk` |  |
+| 80 | `menuempty17` | menu 17: only empty functions; nothing asks for it |
+| 81 | `trigscript00` | Trigger command 0x19 loads DLL 81 + n: bits, music, sky on entering or leaving; one trigger in SwapStone Hollow |
+| 82 | `trigscript01` | Trigger command 0x19 with n = 1: empty, unused texts "in cave", "out of cave"; no placed trigger uses it |
+| 83 | `trigscript02` | Trigger command 0x19 with n = 2: sets bits 0x3EB, 0x3EA of the SHswapstone; no placed trigger uses it |
 | 84 | `cam_normal` | " CUT CAM " |
 | 85 | `cam_attention` | "Attention cam given NULL data" |
 | 86 | `camlook` | camera mode: look around through the eyes of the player |
-| 87 | `unk` |  |
+| 87 | `cambike` | camera behind the player, view angle 80; Sabre_stateMount asks for it on an IMSnowBike or CRSnowBike |
 | 88 | `camorbit` | camera mode: circles the player with the C buttons and the D-pad; looks like a debug camera |
 | 89 | `cam_path` | "PATHCAM error" |
 | 90 | `camstatic` | camera mode: stands at a camera object |
 | 91 | `camtarget` | camera mode: keeps player and target in view until Z |
-| 92 | `unk` |  |
-| 93 | `unk` |  |
+| 92 | `camcloudrunner` | camera at a fixed side, 75-100 above; SB_Cloudrunner asks for it through animseqSetCamera |
+| 93 | `camclimb` | stands behind the player; Sabre asks for it on ladders and climbing walls, also 3 CAMACTIONS records |
 | 94 | `camcopy` | camera mode: takes position and angles from a record |
 | 95 | `camtalk` | camera mode: side view of the player and a second object |
-| 96 | `unk` |  |
-| 97 | `unk` |  |
-| 98 | `unk` |  |
-| 99 | `unk` |  |
-| 100 | `unk` |  |
+| 96 | `camlookmap` | near copy of camlook, through the player's eyes; DBmap asks for it when the player holds the map up |
+| 97 | `camswing` | swings 80 degrees round the player at 22 units while sinking 15; no code asks for it |
+| 98 | `camcurvewalk` | 13 units from the player, 20 high; Sabre_stateFollowCurve (state 39, curve type 0x1F) asks for it |
+| 99 | `camcannon` | 60 behind and 80 above the object it is given; DIMCannon asks for it when the player works the cannon |
+| 100 | `camaim` | turns with the player's aim, distance cut by walls; Sabre asks for it for spell aiming (state 58) |
 | 101 | `camfront` | camera mode: stands in front of the player |
-| 102 | `unk` |  |
-| 103 | `unk` |  |
+| 102 | `camdrakor` | keeps BossDrakor and the BossDrakorFlatRock in view; BossDrakorLevel asks for it |
+| 103 | `campit` | waits 200 below the player and looks straight up; Sabre_stateFallInPit asks for it |
 | 104 | `modgfx00` | effect script for modgfx (DLL 14) |
 | 105 | `modgfx01` | effect script for modgfx (DLL 14) |
 | 106 | `modgfx02` | effect script for modgfx (DLL 14) |
@@ -214,11 +214,11 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 206 | `projgfx20` | effect script for projgfx (DLL 15) |
 | 207 | `projgfx21` | effect script for projgfx (DLL 15) |
 | 208 | `projgfx22` | effect script for projgfx (DLL 15) |
-| 209 | `unused` | no object definition uses this DLL |
+| 209 | `projgfxbeam` | effect script like projgfx00-22: ribbon to the player, bit 0x1D9; no object definition uses this DLL |
 | 210 | `Sabre` | objects: Sabre, Krystal |
 | 211 | `Tricky` | objects: Tricky |
 | 212 | `Kyte` | objects: Kyte |
-| 213 | `unused` | no object definition uses this DLL |
+| 213 | `emptyobj213` | object with only empty functions and no model; no object definition uses this DLL |
 | 214 | `AnimTricky` | objects: AnimTricky, AnimKyte, AnimClub, AnimGuardClaw, BKfleshmelt, AnimSnowClaw, SpaceShip, DIMAnimSpellsto ... (178) |
 | 215 | `ClubSharpClaw` | objects: ClubSharpClaw, SnowClaw |
 | 216 | `SandEels` | objects: SandEels, SandSnakes, SnowWormMed, SnowWormLarge |
@@ -293,7 +293,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 285 | `KamSwitch` | objects: KamSwitch, ProjectileSwitc, ProjectileTarge |
 | 286 | `BlownUpTarget` | objects: BlownUpTarget |
 | 287 | `WCTemplePressur` | objects: WCTemplePressur, DIM2PuzzlePad, VFP_PuzzlePad, DFP_PuzzlePad, DR_PressurePad |
-| 288 | `unused` | no object definition uses this DLL |
+| 288 | `seqattach` | sits on the nearest object of a group, A plays a sequence and sets a bit; no object definition uses this DLL |
 | 289 | `CClogpush` | objects: CClogpush |
 | 290 | `MagicPlant` | objects: MagicPlant |
 | 291 | `MagicDust` | objects: MagicDustSmall, MagicDustMid, MagicDustLarge, MagicDustHuge |
@@ -331,7 +331,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 323 | `waterfallContro` | objects: waterfallContro |
 | 324 | `curve` | objects: curve |
 | 325 | `Trigger` | objects: TriggerPoint, TriggerCylinder, TriggerPlane, TriggerArea, TriggerTime, TriggerButton, TriggerSetup, TriggerBits ... (9) |
-| 326 | `unused` | no object definition uses this DLL |
+| 326 | `hitscenery` | placed model with size and turn; a hit starts a 100-frame wait only; no object definition uses this DLL |
 | 327 | `KT_Torch` | objects: KT_Torch, Trex1, WCAperture, DIMBridgeCog1, DIMBridgeCog2, DIMBridgeCog3, DIMBridgeCog4, DIMBridgeCog5 ... (17) |
 | 328 | `fire` | objects: fire |
 | 329 | `WallTorch` | objects: WallTorch |
@@ -340,7 +340,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 332 | `FXEmit` | objects: FXEmit |
 | 333 | `EnvEmitter` | objects: EnvEmitter |
 | 334 | `KP_Transporter` | objects: KP_Transporter, Transporter |
-| 335 | `unused` | no object definition uses this DLL |
+| 335 | `transporter_old` | near copy of KP_Transporter that starts by bit 0xFD, range 400; no object definition uses this DLL |
 | 336 | `FirePole` | objects: FirePole |
 | 337 | `Beacon` | objects: Beacon |
 | 338 | `LFXEmitter` | objects: LFXEmitter |
@@ -364,16 +364,16 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 356 | `XYZAnimator` | objects: XYZAnimator |
 | 357 | `ExplodeAnimator` | objects: ExplodeAnimator |
 | 358 | `DIMBossIceSmash` | objects: DIMBossIceSmash, DIM2ExplodeWall, DFdebris3xxxx, SHmushroombit |
-| 359 | `unused` | no object definition uses this DLL |
+| 359 | `seqexplode` | plays a sequence by a bit and explodes (effects 0x100A-0x100C); no object definition uses this DLL |
 | 360 | `TDtextureCreato` | objects: TDtextureCreato |
 | 361 | `TexFrameAnimato` | objects: TexFrameAnimato |
 | 362 | `PortalTexAnimat` | objects: PortalTexAnimat |
 | 363 | `FElevControl` | objects: FElevControl |
 | 364 | `FEseqobject` | objects: FEseqobject |
-| 365 | `unused` | no object definition uses this DLL |
+| 365 | `seqprop365` | model moved by sequences only; no object definition uses this DLL |
 | 366 | `CloudPrisonCont` | objects: CloudPrisonCont |
 | 367 | `CloudShipContro` | objects: CloudShipContro |
-| 368 | `unused` | no object definition uses this DLL |
+| 368 | `seqcontrol368` | starts sequence 0-8 by its type, bits 0x41, 0x61, 0x66, 0x20A; no object definition uses this DLL |
 | 369 | `CFGuardian` | objects: CFGuardian |
 | 370 | `CFWindLift` | objects: CFWindLift, CFTreasWindLift |
 | 371 | `CFPowerBase` | objects: CFPowerBase |
@@ -390,7 +390,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 382 | `CFIllusionClaw` | objects: CFIllusionClaw |
 | 383 | `CFPerch` | objects: CFPerch |
 | 384 | `CFPrisonCage` | objects: CFPrisonCage, CFCageSwitch |
-| 385 | `unused` | no object definition uses this DLL |
+| 385 | `seqprop385` | model moved by sequences only, drawn early (order 0x5A); no object definition uses this DLL |
 | 386 | `CFWindSwitch` | objects: CFWindSwitch, DR_Lever, DR_TrackLever |
 | 387 | `CFBigDoorSwitch` | objects: CFBigDoorSwitch |
 | 388 | `CFbarrel` | objects: CFbarrel |
@@ -602,7 +602,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 594 | `WL_LaserBeam` | objects: WL_LaserBeam |
 | 595 | `WL_LaserTarget` | objects: WL_LaserTarget |
 | 596 | `WL_PressureSwit` | objects: WL_PressureSwit |
-| 597 | `unused` | no object definition uses this DLL |
+| 597 | `carryable_old` | falls to the ground, picked up with A; knows id 0x146 (WL_Column_Top); no object definition uses this DLL |
 | 598 | `WM_Wizard` | objects: WM_Wizard |
 | 599 | `WL_colrise` | objects: WL_colrise |
 | 600 | `WL_podiumgem` | objects: WL_podiumgem |
@@ -676,7 +676,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 668 | `DBDiamond` | objects: DBDiamond |
 | 669 | `DBExpWall` | objects: DBExpWall |
 | 670 | `DBExpbit` | objects: DBExpbit |
-| 671 | `unused` | no object definition uses this DLL |
+| 671 | `crackbeam` | after a bit a crack grows along vertices of one colour; "Beam Cont %i"; no object definition uses this DLL |
 | 672 | `DBwaterhole` | objects: DBwaterhole, DBwaterspray |
 | 673 | `DBbignest` | objects: DBbignest |
 | 674 | `DBwaterplant` | objects: DBwaterplant |
@@ -797,7 +797,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 789 | `WCTempleDial` | objects: WCTempleDial |
 | 790 | `WCTempleBridge` | objects: WCTempleBridge |
 | 791 | `WCFloorTile` | objects: WCFloorTile |
-| 792 | `unused` | no object definition uses this DLL |
+| 792 | `fxemitter792` | invisible, effect DLL 0x104E and particles 0x545-0x547 every frame; no object definition uses this DLL |
 | 793 | `BWLog` | objects: BWLog |
 | 794 | `BWAlphaAnim` | objects: BWAlphaAnim |
 | 795 | `BWLevelControl` | objects: BWLevelControl |

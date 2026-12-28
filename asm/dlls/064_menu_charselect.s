@@ -11,18 +11,18 @@ dll_export menuCharselectDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
 got_import gDLL_picmenu, 0x18
 got_import bcopy, 0x1C
-got_import func_80010078, 0x20
+got_import menuGetSaveSlot, 0x20
 got_import gDLL_gameplay, 0x24
 got_import menuRequest, 0x28
 got_import viGetSize, 0x2C
 got_import fontSetWindowCoords, 0x30
 got_import fontClearWindow, 0x34
 got_import fontSetWindowFont, 0x38
-got_import func_8003825C, 0x3C
+got_import texDrawRectWhole, 0x3C
 got_import fontSetWindowTextColour, 0x40
 got_import fontAddText, 0x44
 got_import menuGetBounds, 0x48
@@ -50,7 +50,7 @@ glabel menu_charselect_ctor
 /* 0010 */ sw     $ra, 0x3C($sp)
 /* 0014 */ sw     $gp, 0x38($sp)
 /* 0018 */ sw     $a0, 0x48($sp)
-/* 001C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 001C */ lw     $t9, GOT_texLoad($gp)
 /* 0020 */ addiu  $a3, $zero, 0x1E
 /* 0024 */ sw     $a3, 0x44($sp)
 /* 0028 */ jalr   $t9
@@ -131,7 +131,7 @@ glabel menu_charselect_ctor
 /* 0144 */ bne    $v0, $a2, .L100
 /* 0148 */ sw     $t8, -0x3C($v1)
 .L14C:
-/* 014C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 014C */ lw     $t9, GOT_texLoad($gp)
 /* 0150 */ addiu  $a0, $zero, 0x316
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -288,7 +288,7 @@ glabel menuCharselectUpdate
 .L38C:
 /* 038C */ addu   $t8, $a0, $t7
 /* 0390 */ sb     $zero, 0x0($t8)
-/* 0394 */ lw     $t9, GOT_func_80010078($gp)
+/* 0394 */ lw     $t9, GOT_menuGetSaveSlot($gp)
 /* 0398 */ jalr   $t9
 /* 039C */ nop
 /* 03A0 */ lw     $gp, 0x18($sp)
@@ -388,7 +388,7 @@ glabel menuCharselectDraw
 /* 04F0 */ beqz   $t8, .L6CC
 /* 04F4 */ nop
 /* 04F8 */ sw     $t9, 0x18($sp)
-/* 04FC */ lw     $t9, GOT_func_8003825C($gp)
+/* 04FC */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0500 */ lw     $a1, GOT_bss($gp)
 /* 0504 */ lw     $a0, 0x48($sp)
 /* 0508 */ sw     $zero, 0x10($sp)
@@ -670,7 +670,7 @@ glabel menuCharselectDrawName
 /* 0928 */ addiu  $s2, $s2, %lo(bss_8)
 /* 092C */ addiu  $s4, $s4, %lo(bss_0)
 .L930:
-/* 0930 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0930 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0934 */ addiu  $t6, $zero, 0xFF
 /* 0938 */ sw     $t6, 0x18($sp)
 /* 093C */ or     $a0, $s3, $zero

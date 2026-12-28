@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8000BA60
+/* empty list; stores the offset of the link field in its entries */
+glabel listInit
     /* C660 8000BA60 AFA50004 */  sw         $a1, 0x4($sp)
     /* C664 8000BA64 00057400 */  sll        $t6, $a1, 16
     /* C668 8000BA68 000E2C03 */  sra        $a1, $t6, 16
@@ -15,7 +16,7 @@ glabel func_8000BA60
     /* C674 8000BA74 00801025 */  or         $v0, $a0, $zero
     /* C678 8000BA78 03E00008 */  jr         $ra
     /* C67C 8000BA7C 00000000 */   nop
-endlabel func_8000BA60
+endlabel listInit
 
 /* Puts a block back at the front of a free list. */
 glabel freeListPut

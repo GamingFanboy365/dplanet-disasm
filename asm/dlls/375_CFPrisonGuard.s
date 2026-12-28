@@ -26,7 +26,7 @@ got_import objDrawModel, 0x2C
 got_import D_8008C950, 0x30
 got_import gDLL_partpoints, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_80060B20, 0x3C
+got_import diPrintf, 0x3C
 got_import objHitsOn, 0x40
 got_import objPopMessage, 0x44
 got_import envLightFxStart, 0x48
@@ -398,7 +398,7 @@ glabel CFPrisonGuard_seqCallback
 /* 04E4 */ lw     $s0, 0xB8($s1)
 /* 04E8 */ sw     $zero, 0x54($sp)
 /* 04EC */ lw     $t6, 0x4C($s1)
-/* 04F0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 04F0 */ lw     $t9, GOT_diPrintf($gp)
 /* 04F4 */ lw     $a0, GOT_ro($gp)
 /* 04F8 */ sw     $t6, 0x48($sp)
 /* 04FC */ lb     $a1, 0xB($s0)

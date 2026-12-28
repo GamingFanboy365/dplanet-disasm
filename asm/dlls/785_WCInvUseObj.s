@@ -24,7 +24,7 @@ got_import bitTableSet, 0x24
 got_import joyMaskButtons, 0x28
 got_import objUpdateDefPoints, 0x2C
 got_import objDrawModel, 0x30
-got_import func_80048498, 0x34
+got_import trackGetLayer, 0x34
 dll_gp_relocs
     .word WCInvUseObj_setup
     .word WCInvUseObj_control
@@ -585,7 +585,7 @@ glabel WCInvUseObj_seqCallback
 .L788:
 /* 0788 */ bnel   $s3, $t8, .L7CC
 /* 078C */ addu   $v0, $v1, $s0
-/* 0790 */ lw     $t9, GOT_func_80048498($gp)
+/* 0790 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ lw     $t6, 0x0($fp)

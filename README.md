@@ -15,17 +15,17 @@ No game data is stored here: you need your own dump.
 ## Progress
 
 <!-- progress -->
-**Overall: 97.48%** `████████████████████████░`
+**Overall: 100.00%** `█████████████████████████`
 
 | Part | Progress | | Done |
 |---|---|---:|---:|
 | Code disassembled | `█████████████████████████` | 100.00% | 3,214,540 / 3,214,540 bytes |
-| Functions named | `███████████████████████░░` | 95.59% | 10,494 / 10,978 functions |
-| Functions named (by size) | `████████████████████████░` | 98.24% | 3,157,960 / 3,214,540 bytes |
-| Core functions named | `███████████████████░░░░░░` | 79.36% | 1,361 / 1,715 functions |
-| DLL functions named | `████████████████████████░` | 98.60% | 9,133 / 9,263 functions |
-| DLLs identified | `███████████████████████░░` | 95.98% | 764 / 796 DLLs |
-| Asset files documented | `██████████████████████░░░` | 91.89% | 68 / 74 files |
+| Functions named | `█████████████████████████` | 100.00% | 10,978 / 10,978 functions |
+| Functions named (by size) | `█████████████████████████` | 100.00% | 3,214,540 / 3,214,540 bytes |
+| Core functions named | `█████████████████████████` | 100.00% | 1,715 / 1,715 functions |
+| DLL functions named | `█████████████████████████` | 100.00% | 9,263 / 9,263 functions |
+| DLLs identified | `█████████████████████████` | 100.00% | 796 / 796 DLLs |
+| Asset files documented | `█████████████████████████` | 100.00% | 74 / 74 files |
 
 Overall is a weighted average: code disassembled 30%, functions named (by size) 40%, DLLs identified 15%, asset files documented 15%. Run `make progress` to refresh.
 Names generated from an address do not count as named.
@@ -66,6 +66,16 @@ This starts the rebuilt game in the mupen64plus emulator; `make test-boot` check
 without a screen that it still boots. See [emulator](docs/emulator.md) for what to
 install, and for why the byte-identical ROM needs a small change in a copy first.
 
+## Extracting the assets
+
+```bash
+python3 tools/extract.py my_rom.z64
+```
+
+This writes models, maps, textures, animations, sound, speech, music and texts from your own ROM to
+`extracted/` as `.obj`, `.png`, `.wav`, `.mid`, `.mp3` and `.json`, with a picture of every model. It works
+without building anything. See [extracting](docs/extracting.md).
+
 ## Layout
 
 | Path | Contents |
@@ -88,6 +98,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [DLL format and loader](docs/dll_format.md)
 * [Objects](docs/objects.md)
 * [File formats](docs/file_formats.md)
+* [Extracting the assets](docs/extracting.md)
 * [Emulator](docs/emulator.md)
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002

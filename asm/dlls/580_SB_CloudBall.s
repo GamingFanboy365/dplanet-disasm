@@ -21,7 +21,7 @@ got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
 got_import objDelete, 0x20
 got_import arctan2f, 0x24
-got_import func_8002B5A4, 0x28
+got_import hitReturnZeroB5A4, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_partfx, 0x30
 got_import gDLL_modgfx, 0x34
@@ -301,7 +301,7 @@ glabel SB_CloudBall_control
 /* 03E4 */ addiu  $a2, $zero, 0x1
 /* 03E8 */ sw     $v0, 0x44($t9)
 /* 03EC */ lw     $a1, 0x54($s0)
-/* 03F0 */ lw     $t9, GOT_func_8002B5A4($gp)
+/* 03F0 */ lw     $t9, GOT_hitReturnZeroB5A4($gp)
 /* 03F4 */ sw     $zero, 0x28($sp)
 /* 03F8 */ sw     $zero, 0x24($sp)
 /* 03FC */ sw     $t2, 0x20($sp)

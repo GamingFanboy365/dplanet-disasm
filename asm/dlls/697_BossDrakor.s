@@ -32,7 +32,7 @@ got_import objGetList, 0x44
 got_import objTurnHeadTo, 0x48
 got_import objSetAnim, 0x4C
 dll_gp_relocs
-    .word BossDrakor_func_0
+    .word BossDrakor_initStates
     .word BossDrakor_ctor
     .word BossDrakor_setup
     .word BossDrakor_control
@@ -52,7 +52,8 @@ dll_got_end
 
 dll_text
 
-glabel BossDrakor_func_0
+# same code as DIM_BossTonsil_initStates: fills the tables of 2 movement and 2 logic states
+glabel BossDrakor_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -84,7 +85,7 @@ glabel BossDrakor_ctor
 /* 0068 */ sw     $gp, 0x18($sp)
 /* 006C */ sw     $a0, 0x20($sp)
 /* 0070 */ lw     $t9, GOT_text($gp)
-/* 0074 */ addiu  $t9, $t9, %lo(BossDrakor_func_0)
+/* 0074 */ addiu  $t9, $t9, %lo(BossDrakor_initStates)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)

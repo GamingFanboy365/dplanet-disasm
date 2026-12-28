@@ -26,7 +26,7 @@ got_import joyGetPressed, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import objDrawModel, 0x30
 got_import texDrawRects, 0x34
-got_import func_8003CD7C, 0x38
+got_import texLoad, 0x38
 got_import texFree, 0x3C
 dll_gp_relocs
     .word KrazoaText_setup
@@ -466,7 +466,7 @@ glabel KrazoaText_loadLetters
 /* 05C8 */ lw     $t9, 0x44($s0)
 /* 05CC */ bnel   $t9, $zero, .L5F0
 /* 05D0 */ lbu    $v0, 0x4($s1)
-/* 05D4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 05D4 */ lw     $t9, GOT_texLoad($gp)
 /* 05D8 */ addiu  $a0, $v1, 0x187
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop

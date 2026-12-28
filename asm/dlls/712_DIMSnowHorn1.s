@@ -63,13 +63,13 @@ got_import objDrawModel, 0x88
 got_import objGetAttachPoint, 0x8C
 got_import objGetAttachPoints, 0x90
 got_import objRemoveFromGroup, 0x94
-got_import func_8003DB5C, 0x98
+got_import texResetState, 0x98
 got_import gDLL_partfx, 0x9C
 got_import mathRnd, 0xA0
 got_import objGetAttachMatrix, 0xA4
 got_import objGetDefPoint, 0xA8
 got_import mtxfMulAffine, 0xAC
-got_import func_80034FF0, 0xB0
+got_import objSetNextMatrix, 0xB0
 got_import sqrtf, 0xB4
 got_import sinCosF_A, 0xB8
 got_import sinCosF_B, 0xBC
@@ -84,7 +84,7 @@ dll_gp_relocs
     .word DIMSnowHorn1_dtor
     .word DIMSnowHorn1_setup
     .word DIMSnowHorn1_control
-    .word DIMSnowHorn1_func_7C0
+    .word DIMSnowHorn1_updateFocusPoint
     .word DIMSnowHorn1_runStates
     .word DIMSnowHorn1_print
     .word DIMSnowHorn1_free
@@ -99,7 +99,7 @@ dll_gp_relocs
     .word DIMSnowHorn1_seqCallback
     .word DIMSnowHorn1_walkToSeqStart
     .word DIMSnowHorn1_updateLookTarget
-    .word DIMSnowHorn1_func_1D34
+    .word DIMSnowHorn1_stopMoving
     .word DIMSnowHorn1_stateStart
     .word DIMSnowHorn1_stateStandTalk
     .word DIMSnowHorn1_stateFidgetTalk
@@ -634,7 +634,7 @@ glabel DIMSnowHorn1_control
 /* 0790 */ lw     $gp, 0x20($sp)
 /* 0794 */ or     $a0, $s1, $zero
 /* 0798 */ lw     $t9, GOT_text($gp)
-/* 079C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_7C0)
+/* 079C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_updateFocusPoint)
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ lw     $gp, 0x20($sp)
@@ -644,7 +644,8 @@ glabel DIMSnowHorn1_control
 /* 07B8 */ jr     $ra
 /* 07BC */ addiu  $sp, $sp, 0x48
 
-glabel DIMSnowHorn1_func_7C0
+# same code as DIM2PrisonMammo_updateFocusPoint: puts the point (0, -30, -20) of the object into field 0x20 of its 0x64 record (shadow)
+glabel DIMSnowHorn1_updateFocusPoint
 /* 07C0 */ lui    $gp, 0x0
 /* 07C4 */ ori    $gp, $gp, 0x0
 /* 07C8 */ nop
@@ -1182,7 +1183,7 @@ glabel DIMSnowHorn1_dlSetTextureFrame
 /* 0F68 */ addu   $t2, $t1, $at
 /* 0F6C */ sw     $t2, 0x4($v0)
 /* 0F70 */ addiu  $a3, $a3, 0x8
-/* 0F74 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 0F74 */ lw     $t9, GOT_texResetState($gp)
 /* 0F78 */ sw     $a3, 0x24($sp)
 /* 0F7C */ jalr   $t9
 /* 0F80 */ nop
@@ -1640,7 +1641,7 @@ glabel DIMSnowHorn1_applyRiderMatrix
 /* 156C */ jalr   $t9
 /* 1570 */ or     $a2, $a0, $zero
 /* 1574 */ lw     $gp, 0x20($sp)
-/* 1578 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 1578 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 157C */ lw     $a0, GOT_bss($gp)
 /* 1580 */ jalr   $t9
 /* 1584 */ addiu  $a0, $a0, %lo(bss_40)
@@ -2178,7 +2179,8 @@ glabel DIMSnowHorn1_updateLookTarget
 /* 1D2C */ jr     $ra
 /* 1D30 */ nop
 
-glabel DIMSnowHorn1_func_1D34
+# same code as Sabre_stopMoving: sets all speeds to 0
+glabel DIMSnowHorn1_stopMoving
 /* 1D34 */ lui    $gp, 0x0
 /* 1D38 */ ori    $gp, $gp, 0x0
 /* 1D3C */ nop
@@ -2302,7 +2304,7 @@ glabel DIMSnowHorn1_stateStandTalk
 /* 1ED4 */ lw     $t9, GOT_text($gp)
 /* 1ED8 */ lw     $v1, 0xB8($s0)
 /* 1EDC */ sw     $a1, 0x2C($sp)
-/* 1EE0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 1EE0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 1EE4 */ or     $a0, $s0, $zero
 /* 1EE8 */ jalr   $t9
 /* 1EEC */ sw     $v1, 0x24($sp)
@@ -2404,7 +2406,7 @@ glabel DIMSnowHorn1_stateFidgetTalk
 /* 2050 */ lw     $t9, GOT_text($gp)
 /* 2054 */ lw     $t6, 0xB8($s1)
 /* 2058 */ or     $a0, $s1, $zero
-/* 205C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 205C */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 2060 */ or     $a1, $s0, $zero
 /* 2064 */ jalr   $t9
 /* 2068 */ sw     $t6, 0x28($sp)
@@ -2493,7 +2495,7 @@ glabel DIMSnowHorn1_stateStandTalk2
 /* 219C */ lw     $t9, GOT_text($gp)
 /* 21A0 */ lw     $s0, 0xB8($s1)
 /* 21A4 */ sw     $a1, 0x34($sp)
-/* 21A8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 21A8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 21AC */ jalr   $t9
 /* 21B0 */ or     $a0, $s1, $zero
 /* 21B4 */ lw     $a1, 0x34($sp)
@@ -2602,7 +2604,7 @@ glabel DIMSnowHorn1_stateFidgetTalk2
 /* 232C */ lw     $t9, GOT_text($gp)
 /* 2330 */ lw     $s1, 0xB8($s2)
 /* 2334 */ or     $a0, $s2, $zero
-/* 2338 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 2338 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 233C */ jalr   $t9
 /* 2340 */ or     $a1, $s0, $zero
 /* 2344 */ lw     $t6, 0x0($s0)
@@ -2700,7 +2702,7 @@ glabel DIMSnowHorn1_stateFirstTalk
 /* 2494 */ lw     $t9, GOT_text($gp)
 /* 2498 */ or     $a0, $s0, $zero
 /* 249C */ sw     $a1, 0x2C($sp)
-/* 24A0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 24A0 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 24A4 */ jalr   $t9
 /* 24A8 */ nop
 /* 24AC */ lw     $a1, 0x2C($sp)
@@ -2800,7 +2802,7 @@ glabel DIMSnowHorn1_stateWantFirstItem
 /* 2608 */ lw     $t9, GOT_text($gp)
 /* 260C */ or     $a0, $s0, $zero
 /* 2610 */ sw     $a1, 0x2C($sp)
-/* 2614 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 2614 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 2618 */ jalr   $t9
 /* 261C */ nop
 /* 2620 */ lw     $a1, 0x2C($sp)
@@ -2931,7 +2933,7 @@ glabel DIMSnowHorn1_stateWantSecondItem
 /* 27F8 */ lw     $t9, GOT_text($gp)
 /* 27FC */ or     $a0, $s0, $zero
 /* 2800 */ sw     $a1, 0x2C($sp)
-/* 2804 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 2804 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 2808 */ jalr   $t9
 /* 280C */ nop
 /* 2810 */ lw     $a1, 0x2C($sp)
@@ -3061,7 +3063,7 @@ glabel DIMSnowHorn1_stateStand
 /* 29DC */ lw     $t9, GOT_text($gp)
 /* 29E0 */ lw     $t6, 0xB8($a0)
 /* 29E4 */ sw     $a0, 0x28($sp)
-/* 29E8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 29E8 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 29EC */ or     $a1, $s0, $zero
 /* 29F0 */ jalr   $t9
 /* 29F4 */ sw     $t6, 0x24($sp)
@@ -3706,7 +3708,7 @@ glabel DIMSnowHorn1_stateAttack
 /* 32FC */ lui    $at, 0x20
 /* 3300 */ or     $t7, $t6, $at
 /* 3304 */ sw     $t7, 0x0($s0)
-/* 3308 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_func_1D34)
+/* 3308 */ addiu  $t9, $t9, %lo(DIMSnowHorn1_stopMoving)
 /* 330C */ or     $a0, $s1, $zero
 /* 3310 */ or     $a1, $s0, $zero
 /* 3314 */ sw     $v1, 0x28($sp)

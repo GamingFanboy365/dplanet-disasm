@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objAddToGroup, 0x14
-got_import func_80060B20, 0x18
+got_import diPrintf, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import bitTableSet, 0x24
@@ -153,7 +153,7 @@ glabel WCPressureSwitc_control
 /* 0198 */ nop
 /* 019C */ bnez   $v0, .L1C0
 /* 01A0 */ lw     $gp, 0x30($sp)
-/* 01A4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 01A4 */ lw     $t9, GOT_diPrintf($gp)
 /* 01A8 */ lw     $a0, GOT_ro($gp)
 /* 01AC */ lh     $a1, 0x20($s1)
 /* 01B0 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel WCPressureSwitc_control
 /* 023C */ lw     $t9, GOT_text($gp)
 /* 0240 */ or     $a0, $s0, $zero
 /* 0244 */ sw     $v0, 0x38($sp)
-/* 0248 */ addiu  $t9, $t9, %lo(WCPressureSwitc_func_5DC)
+/* 0248 */ addiu  $t9, $t9, %lo(WCPressureSwitc_addObject)
 /* 024C */ jalr   $t9
 /* 0250 */ sw     $a2, 0x4C($sp)
 /* 0254 */ lw     $v1, 0x58($s0)
@@ -215,7 +215,7 @@ glabel WCPressureSwitc_control
 .L278:
 /* 0278 */ lw     $t9, GOT_text($gp)
 /* 027C */ or     $a0, $s0, $zero
-/* 0280 */ addiu  $t9, $t9, %lo(WCPressureSwitc_func_648)
+/* 0280 */ addiu  $t9, $t9, %lo(WCPressureSwitc_isPressed)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ beqz   $v0, .L29C
@@ -458,7 +458,8 @@ glabel WCPressureSwitc_getStateSize
 /* 05D4 */ jr     $ra
 /* 05D8 */ nop
 
-glabel WCPressureSwitc_func_5DC
+# same code as WCTemplePressur_addObject: remembers an object standing on the plate and its place
+glabel WCPressureSwitc_addObject
 /* 05DC */ lw     $v0, 0xB8($a0)
 /* 05E0 */ or     $v1, $zero, $zero
 /* 05E4 */ lw     $t6, 0x8($v0)
@@ -489,7 +490,8 @@ glabel WCPressureSwitc_func_5DC
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel WCPressureSwitc_func_648
+# same code as WCTemplePressur_isPressed: does a remembered object still stand in its place? forgets the others
+glabel WCPressureSwitc_isPressed
 /* 0648 */ lw     $v0, 0xB8($a0)
 /* 064C */ or     $v1, $zero, $zero
 /* 0650 */ or     $a1, $zero, $zero

@@ -21,7 +21,7 @@ got_import envFxActionStart, 0x18
 got_import envLightFxStart, 0x1C
 got_import objGetPlayer, 0x20
 got_import trackGetMapAt, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 got_import D_8008C958, 0x2C
 got_import bitTableSet, 0x30
 got_import objRemoveFromGroup, 0x34
@@ -32,7 +32,7 @@ dll_gp_relocs
     .word VFP_LevelContro_free
     .word VFP_LevelContro_controlAct1
     .word VFP_LevelContro_controlAct2
-    .word VFP_LevelContro_func_AAC
+    .word VFP_LevelContro_controlAct3
 dll_data_relocs
 dll_got_end
 
@@ -225,7 +225,7 @@ glabel VFP_LevelContro_control
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x20($sp)
 /* 02B4 */ or     $a1, $v0, $zero
-/* 02B8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 02B8 */ lw     $t9, GOT_diPrintf($gp)
 /* 02BC */ lw     $a0, GOT_ro($gp)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ addiu  $a0, $a0, %lo(ro_0)
@@ -585,7 +585,7 @@ glabel VFP_LevelContro_control
 .L838:
 /* 0838 */ lw     $t9, GOT_text($gp)
 /* 083C */ or     $a0, $s0, $zero
-/* 0840 */ addiu  $t9, $t9, %lo(VFP_LevelContro_func_AAC)
+/* 0840 */ addiu  $t9, $t9, %lo(VFP_LevelContro_controlAct3)
 /* 0844 */ jalr   $t9
 /* 0848 */ nop
 /* 084C */ lw     $gp, 0x20($sp)
@@ -767,7 +767,8 @@ glabel VFP_LevelContro_controlAct2
 /* 0AA4 */ jr     $ra
 /* 0AA8 */ nop
 
-glabel VFP_LevelContro_func_AAC
+# same code as VFP_LevelContro_controlAct2
+glabel VFP_LevelContro_controlAct3
 /* 0AAC */ lui    $gp, 0x0
 /* 0AB0 */ ori    $gp, $gp, 0x0
 /* 0AB4 */ nop

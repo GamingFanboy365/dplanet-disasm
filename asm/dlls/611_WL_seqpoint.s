@@ -22,7 +22,7 @@ got_import vec3fDistance, 0x1C
 got_import gDLL_animseq, 0x20
 got_import objDrawModel, 0x24
 got_import gDLL_gameplay, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 dll_gp_relocs
     .word WL_seqpoint_setup
     .word WL_seqpoint_control
@@ -587,14 +587,14 @@ glabel WL_seqpoint_seqCallback
 /* 07C8 */ b      .L11F8
 /* 07CC */ sb     $zero, 0x8E($s0)
 .L7D0:
-/* 07D0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 07D0 */ lw     $t9, GOT_diPrintf($gp)
 /* 07D4 */ lw     $a0, GOT_ro($gp)
 /* 07D8 */ jalr   $t9
 /* 07DC */ addiu  $a0, $a0, %lo(ro_14)
 /* 07E0 */ b      .L11F4
 /* 07E4 */ lw     $gp, 0x30($sp)
 .L7E8:
-/* 07E8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 07E8 */ lw     $t9, GOT_diPrintf($gp)
 /* 07EC */ lw     $a0, GOT_ro($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ addiu  $a0, $a0, %lo(ro_28)
@@ -1036,26 +1036,26 @@ glabel WL_seqpoint_seqCallback
 /* 0E50 */ b      .L11F8
 /* 0E54 */ sb     $zero, 0x8E($s0)
 .LE58:
-/* 0E58 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E58 */ lw     $t9, GOT_diPrintf($gp)
 /* 0E5C */ lw     $a0, GOT_ro($gp)
 /* 0E60 */ jalr   $t9
 /* 0E64 */ addiu  $a0, $a0, %lo(ro_4C)
 /* 0E68 */ b      .L11F4
 /* 0E6C */ lw     $gp, 0x30($sp)
 .LE70:
-/* 0E70 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E70 */ lw     $t9, GOT_diPrintf($gp)
 /* 0E74 */ lw     $a0, GOT_ro($gp)
 /* 0E78 */ jalr   $t9
 /* 0E7C */ addiu  $a0, $a0, %lo(ro_6C)
 /* 0E80 */ b      .L11F4
 /* 0E84 */ lw     $gp, 0x30($sp)
 .LE88:
-/* 0E88 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E88 */ lw     $t9, GOT_diPrintf($gp)
 /* 0E8C */ lw     $a0, GOT_ro($gp)
 /* 0E90 */ jalr   $t9
 /* 0E94 */ addiu  $a0, $a0, %lo(ro_90)
 /* 0E98 */ lw     $gp, 0x30($sp)
-/* 0E9C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E9C */ lw     $t9, GOT_diPrintf($gp)
 /* 0EA0 */ lw     $a0, GOT_ro($gp)
 /* 0EA4 */ jalr   $t9
 /* 0EA8 */ addiu  $a0, $a0, %lo(ro_AC)
@@ -1080,62 +1080,62 @@ glabel WL_seqpoint_seqCallback
 /* 0EEC */ jr     $t2
 /* 0EF0 */ nop
 .LEF4:
-/* 0EF4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0EF4 */ lw     $t9, GOT_diPrintf($gp)
 /* 0EF8 */ lw     $a0, GOT_ro($gp)
 /* 0EFC */ jalr   $t9
 /* 0F00 */ addiu  $a0, $a0, %lo(ro_C0)
 /* 0F04 */ b      .L11F4
 /* 0F08 */ lw     $gp, 0x30($sp)
 .LF0C:
-/* 0F0C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F0C */ lw     $t9, GOT_diPrintf($gp)
 /* 0F10 */ lw     $a0, GOT_ro($gp)
 /* 0F14 */ jalr   $t9
 /* 0F18 */ addiu  $a0, $a0, %lo(ro_DC)
 /* 0F1C */ b      .L11F4
 /* 0F20 */ lw     $gp, 0x30($sp)
 .LF24:
-/* 0F24 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F24 */ lw     $t9, GOT_diPrintf($gp)
 /* 0F28 */ lw     $a0, GOT_ro($gp)
 /* 0F2C */ jalr   $t9
 /* 0F30 */ addiu  $a0, $a0, %lo(ro_100)
 /* 0F34 */ lw     $gp, 0x30($sp)
-/* 0F38 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F38 */ lw     $t9, GOT_diPrintf($gp)
 /* 0F3C */ lw     $a0, GOT_ro($gp)
 /* 0F40 */ jalr   $t9
 /* 0F44 */ addiu  $a0, $a0, %lo(ro_12C)
 /* 0F48 */ lw     $gp, 0x30($sp)
-/* 0F4C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F4C */ lw     $t9, GOT_diPrintf($gp)
 /* 0F50 */ lw     $a0, GOT_ro($gp)
 /* 0F54 */ jalr   $t9
 /* 0F58 */ addiu  $a0, $a0, %lo(ro_150)
 /* 0F5C */ b      .L11F4
 /* 0F60 */ lw     $gp, 0x30($sp)
 .LF64:
-/* 0F64 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F64 */ lw     $t9, GOT_diPrintf($gp)
 /* 0F68 */ lw     $a0, GOT_ro($gp)
 /* 0F6C */ jalr   $t9
 /* 0F70 */ addiu  $a0, $a0, %lo(ro_174)
 /* 0F74 */ b      .L11F4
 /* 0F78 */ lw     $gp, 0x30($sp)
 .LF7C:
-/* 0F7C */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F7C */ lw     $t9, GOT_diPrintf($gp)
 /* 0F80 */ lw     $a0, GOT_ro($gp)
 /* 0F84 */ jalr   $t9
 /* 0F88 */ addiu  $a0, $a0, %lo(ro_198)
 /* 0F8C */ lw     $gp, 0x30($sp)
-/* 0F90 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0F90 */ lw     $t9, GOT_diPrintf($gp)
 /* 0F94 */ lw     $a0, GOT_ro($gp)
 /* 0F98 */ jalr   $t9
 /* 0F9C */ addiu  $a0, $a0, %lo(ro_1AC)
 /* 0FA0 */ b      .L11F4
 /* 0FA4 */ lw     $gp, 0x30($sp)
 .LFA8:
-/* 0FA8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0FA8 */ lw     $t9, GOT_diPrintf($gp)
 /* 0FAC */ lw     $a0, GOT_ro($gp)
 /* 0FB0 */ jalr   $t9
 /* 0FB4 */ addiu  $a0, $a0, %lo(ro_1D0)
 /* 0FB8 */ lw     $gp, 0x30($sp)
-/* 0FBC */ lw     $t9, GOT_func_80060B20($gp)
+/* 0FBC */ lw     $t9, GOT_diPrintf($gp)
 /* 0FC0 */ lw     $a0, GOT_ro($gp)
 /* 0FC4 */ jalr   $t9
 /* 0FC8 */ addiu  $a0, $a0, %lo(ro_1F0)
@@ -1155,19 +1155,19 @@ glabel WL_seqpoint_seqCallback
 /* 0FF8 */ b      .L11F8
 /* 0FFC */ sb     $zero, 0x8E($s0)
 .L1000:
-/* 1000 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1000 */ lw     $t9, GOT_diPrintf($gp)
 /* 1004 */ lw     $a0, GOT_ro($gp)
 /* 1008 */ jalr   $t9
 /* 100C */ addiu  $a0, $a0, %lo(ro_21C)
 /* 1010 */ b      .L11F4
 /* 1014 */ lw     $gp, 0x30($sp)
 .L1018:
-/* 1018 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1018 */ lw     $t9, GOT_diPrintf($gp)
 /* 101C */ lw     $a0, GOT_ro($gp)
 /* 1020 */ jalr   $t9
 /* 1024 */ addiu  $a0, $a0, %lo(ro_240)
 /* 1028 */ lw     $gp, 0x30($sp)
-/* 102C */ lw     $t9, GOT_func_80060B20($gp)
+/* 102C */ lw     $t9, GOT_diPrintf($gp)
 /* 1030 */ lw     $a0, GOT_ro($gp)
 /* 1034 */ jalr   $t9
 /* 1038 */ addiu  $a0, $a0, %lo(ro_274)
@@ -1192,101 +1192,101 @@ glabel WL_seqpoint_seqCallback
 /* 107C */ jr     $t4
 /* 1080 */ nop
 .L1084:
-/* 1084 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1084 */ lw     $t9, GOT_diPrintf($gp)
 /* 1088 */ lw     $a0, GOT_ro($gp)
 /* 108C */ jalr   $t9
 /* 1090 */ addiu  $a0, $a0, %lo(ro_290)
 /* 1094 */ b      .L11F4
 /* 1098 */ lw     $gp, 0x30($sp)
 .L109C:
-/* 109C */ lw     $t9, GOT_func_80060B20($gp)
+/* 109C */ lw     $t9, GOT_diPrintf($gp)
 /* 10A0 */ lw     $a0, GOT_ro($gp)
 /* 10A4 */ jalr   $t9
 /* 10A8 */ addiu  $a0, $a0, %lo(ro_2B4)
 /* 10AC */ lw     $gp, 0x30($sp)
-/* 10B0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 10B0 */ lw     $t9, GOT_diPrintf($gp)
 /* 10B4 */ lw     $a0, GOT_ro($gp)
 /* 10B8 */ jalr   $t9
 /* 10BC */ addiu  $a0, $a0, %lo(ro_2D0)
 /* 10C0 */ lw     $gp, 0x30($sp)
-/* 10C4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 10C4 */ lw     $t9, GOT_diPrintf($gp)
 /* 10C8 */ lw     $a0, GOT_ro($gp)
 /* 10CC */ jalr   $t9
 /* 10D0 */ addiu  $a0, $a0, %lo(ro_2F8)
 /* 10D4 */ lw     $gp, 0x30($sp)
-/* 10D8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 10D8 */ lw     $t9, GOT_diPrintf($gp)
 /* 10DC */ lw     $a0, GOT_ro($gp)
 /* 10E0 */ jalr   $t9
 /* 10E4 */ addiu  $a0, $a0, %lo(ro_31C)
 /* 10E8 */ lw     $gp, 0x30($sp)
-/* 10EC */ lw     $t9, GOT_func_80060B20($gp)
+/* 10EC */ lw     $t9, GOT_diPrintf($gp)
 /* 10F0 */ lw     $a0, GOT_ro($gp)
 /* 10F4 */ jalr   $t9
 /* 10F8 */ addiu  $a0, $a0, %lo(ro_348)
 /* 10FC */ b      .L11F4
 /* 1100 */ lw     $gp, 0x30($sp)
 .L1104:
-/* 1104 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1104 */ lw     $t9, GOT_diPrintf($gp)
 /* 1108 */ lw     $a0, GOT_ro($gp)
 /* 110C */ jalr   $t9
 /* 1110 */ addiu  $a0, $a0, %lo(ro_378)
 /* 1114 */ lw     $gp, 0x30($sp)
-/* 1118 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1118 */ lw     $t9, GOT_diPrintf($gp)
 /* 111C */ lw     $a0, GOT_ro($gp)
 /* 1120 */ jalr   $t9
 /* 1124 */ addiu  $a0, $a0, %lo(ro_39C)
 /* 1128 */ b      .L11F4
 /* 112C */ lw     $gp, 0x30($sp)
 .L1130:
-/* 1130 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1130 */ lw     $t9, GOT_diPrintf($gp)
 /* 1134 */ lw     $a0, GOT_ro($gp)
 /* 1138 */ jalr   $t9
 /* 113C */ addiu  $a0, $a0, %lo(ro_3C0)
 /* 1140 */ b      .L11F4
 /* 1144 */ lw     $gp, 0x30($sp)
 .L1148:
-/* 1148 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1148 */ lw     $t9, GOT_diPrintf($gp)
 /* 114C */ lw     $a0, GOT_ro($gp)
 /* 1150 */ jalr   $t9
 /* 1154 */ addiu  $a0, $a0, %lo(ro_3E4)
 /* 1158 */ lw     $gp, 0x30($sp)
-/* 115C */ lw     $t9, GOT_func_80060B20($gp)
+/* 115C */ lw     $t9, GOT_diPrintf($gp)
 /* 1160 */ lw     $a0, GOT_ro($gp)
 /* 1164 */ jalr   $t9
 /* 1168 */ addiu  $a0, $a0, %lo(ro_410)
 /* 116C */ b      .L11F4
 /* 1170 */ lw     $gp, 0x30($sp)
 .L1174:
-/* 1174 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1174 */ lw     $t9, GOT_diPrintf($gp)
 /* 1178 */ lw     $a0, GOT_ro($gp)
 /* 117C */ jalr   $t9
 /* 1180 */ addiu  $a0, $a0, %lo(ro_434)
 /* 1184 */ lw     $gp, 0x30($sp)
-/* 1188 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1188 */ lw     $t9, GOT_diPrintf($gp)
 /* 118C */ lw     $a0, GOT_ro($gp)
 /* 1190 */ jalr   $t9
 /* 1194 */ addiu  $a0, $a0, %lo(ro_45C)
 /* 1198 */ b      .L11F4
 /* 119C */ lw     $gp, 0x30($sp)
 .L11A0:
-/* 11A0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 11A0 */ lw     $t9, GOT_diPrintf($gp)
 /* 11A4 */ lw     $a0, GOT_ro($gp)
 /* 11A8 */ jalr   $t9
 /* 11AC */ addiu  $a0, $a0, %lo(ro_484)
 /* 11B0 */ b      .L11F4
 /* 11B4 */ lw     $gp, 0x30($sp)
 .L11B8:
-/* 11B8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 11B8 */ lw     $t9, GOT_diPrintf($gp)
 /* 11BC */ lw     $a0, GOT_ro($gp)
 /* 11C0 */ jalr   $t9
 /* 11C4 */ addiu  $a0, $a0, %lo(ro_49C)
 /* 11C8 */ lw     $gp, 0x30($sp)
-/* 11CC */ lw     $t9, GOT_func_80060B20($gp)
+/* 11CC */ lw     $t9, GOT_diPrintf($gp)
 /* 11D0 */ lw     $a0, GOT_ro($gp)
 /* 11D4 */ jalr   $t9
 /* 11D8 */ addiu  $a0, $a0, %lo(ro_4C4)
 /* 11DC */ lw     $gp, 0x30($sp)
-/* 11E0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 11E0 */ lw     $t9, GOT_diPrintf($gp)
 /* 11E4 */ lw     $a0, GOT_ro($gp)
 /* 11E8 */ jalr   $t9
 /* 11EC */ addiu  $a0, $a0, %lo(ro_4E4)

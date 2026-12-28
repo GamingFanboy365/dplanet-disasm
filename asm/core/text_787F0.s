@@ -68,7 +68,8 @@ endlabel mpegHuffmanCode
 
 /* Handwritten function */
 
-glabel func_80077CB8
+/* next bits of the MP3 stream, position in registers */
+glabel mpegHuffmanGetBits
     /* 788B8 80077CB8 88890000 */  lwl        $t1, 0x0($a0)
     /* 788BC 80077CBC 98890003 */  lwr        $t1, 0x3($a0)
     /* 788C0 80077CC0 310A0007 */  andi       $t2, $t0, 0x7
@@ -82,11 +83,12 @@ glabel func_80077CB8
     /* 788E0 80077CE0 01491006 */  srlv       $v0, $t1, $t2
     /* 788E4 80077CE4 03E00008 */  jr         $ra
     /* 788E8 80077CE8 01114020 */   add       $t0, $t0, $s1 /* handwritten instruction */
-endlabel func_80077CB8
+endlabel mpegHuffmanGetBits
 
 /* Handwritten function */
 
-glabel func_80077CEC
+/* next bits of the MP3 stream, position in memory */
+glabel mpegReadBits
     /* 788EC 80077CEC 8CA80000 */  lw         $t0, 0x0($a1)
     /* 788F0 80077CF0 000848C2 */  srl        $t1, $t0, 3
     /* 788F4 80077CF4 00892020 */  add        $a0, $a0, $t1 /* handwritten instruction */
@@ -100,7 +102,7 @@ glabel func_80077CEC
     /* 78914 80077D14 01064020 */  add        $t0, $t0, $a2 /* handwritten instruction */
     /* 78918 80077D18 03E00008 */  jr         $ra
     /* 7891C 80077D1C ACA80000 */   sw        $t0, 0x0($a1)
-endlabel func_80077CEC
+endlabel mpegReadBits
 
 /* Handwritten function */
 
@@ -144,7 +146,7 @@ glabel mpegHuffmanPairs
     /* 789A8 80077DA8 240A000F */  addiu      $t2, $zero, 0xF
     /* 789AC 80077DAC 144A0004 */  bne        $v0, $t2, .L80077DC0
     /* 789B0 80077DB0 00000000 */   nop
-    /* 789B4 80077DB4 0C01DF2E */  jal        func_80077CB8
+    /* 789B4 80077DB4 0C01DF2E */  jal        mpegHuffmanGetBits
     /* 789B8 80077DB8 00000000 */   nop
     /* 789BC 80077DBC 2042000F */  addi       $v0, $v0, 0xF /* handwritten instruction */
   .L80077DC0:
@@ -170,7 +172,7 @@ glabel mpegHuffmanPairs
     /* 78A08 80077E08 240A000F */  addiu      $t2, $zero, 0xF
     /* 78A0C 80077E0C 16CA0005 */  bne        $s6, $t2, .L80077E24
     /* 78A10 80077E10 00000000 */   nop
-    /* 78A14 80077E14 0C01DF2E */  jal        func_80077CB8
+    /* 78A14 80077E14 0C01DF2E */  jal        mpegHuffmanGetBits
     /* 78A18 80077E18 00000000 */   nop
     /* 78A1C 80077E1C 2056000F */  addi       $s6, $v0, 0xF /* handwritten instruction */
     /* 78A20 80077E20 00171020 */  add        $v0, $zero, $s7 /* handwritten instruction */
@@ -272,7 +274,7 @@ glabel mpegHuffmanQuads
     /* 78B78 80077F78 A66C0002 */  sh         $t4, 0x2($s3)
     /* 78B7C 80077F7C A66D0004 */  sh         $t5, 0x4($s3)
     /* 78B80 80077F80 A66E0006 */  sh         $t6, 0x6($s3)
-    /* 78B84 80077F84 0C01DF2E */  jal        func_80077CB8
+    /* 78B84 80077F84 0C01DF2E */  jal        mpegHuffmanGetBits
     /* 78B88 80077F88 24110004 */   addiu     $s1, $zero, 0x4
     /* 78B8C 80077F8C 24110003 */  addiu      $s1, $zero, 0x3
     /* 78B90 80077F90 A2820000 */  sb         $v0, 0x0($s4)

@@ -21,7 +21,7 @@ dll_got
 got_import bzero, 0x10
 got_import objGetPlayer, 0x14
 got_import gDLL_objcollide, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objAllocMessages, 0x20
 got_import bitTableSet, 0x24
 got_import D_8008C958, 0x28
@@ -139,7 +139,7 @@ glabel SidekickBall_setup
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
 /* 0148 */ or     $a0, $s0, $zero
-/* 014C */ lw     $t9, GOT_func_800267A4($gp)
+/* 014C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x28($sp)
@@ -821,7 +821,7 @@ glabel SidekickBall_pickUp
 /* 0B08 */ lh     $t6, 0x6($a0)
 /* 0B0C */ ori    $t7, $t6, 0x4000
 /* 0B10 */ sh     $t7, 0x6($a0)
-/* 0B14 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0B14 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0B18 */ sw     $v0, 0x24($sp)
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop

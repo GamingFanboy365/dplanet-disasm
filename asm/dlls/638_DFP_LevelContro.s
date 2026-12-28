@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import gDLL_gameplay, 0x18
 got_import envFxActionStart, 0x1C
 got_import bitTableSet, 0x20
@@ -74,7 +74,7 @@ glabel DFP_LevelContro_setup
 /* 0050 */ nop
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ addiu  $a0, $zero, 0x46C
-/* 005C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 005C */ lw     $t9, GOT_texLoad($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)

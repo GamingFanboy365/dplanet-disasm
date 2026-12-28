@@ -41,7 +41,7 @@ dll_gp_relocs
     .word CCSH_Shrine_print
     .word CCSH_Shrine_free
     .word CCSH_Shrine_seqCallback
-    .word CCSH_Shrine_func_1194
+    .word CCSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -202,7 +202,7 @@ glabel CCSH_Shrine_control
 /* 0238 */ lwc1   $f6, 0xC($a0)
 /* 023C */ lwc1   $f8, 0x10($a0)
 /* 0240 */ lwc1   $f10, 0x14($a0)
-/* 0244 */ addiu  $t9, $t9, %lo(CCSH_Shrine_func_1194)
+/* 0244 */ addiu  $t9, $t9, %lo(CCSH_Shrine_handleMessages)
 /* 0248 */ swc1   $f6, 0x18($a0)
 /* 024C */ swc1   $f8, 0x1C($a0)
 /* 0250 */ jalr   $t9
@@ -1255,7 +1255,8 @@ glabel CCSH_Shrine_seqCallback
 /* 118C */ jr     $ra
 /* 1190 */ addiu  $sp, $sp, 0x40
 
-glabel CCSH_Shrine_func_1194
+# same code as NWSH_Shrine_handleMessages: Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel CCSH_Shrine_handleMessages
 /* 1194 */ lui    $gp, 0x0
 /* 1198 */ ori    $gp, $gp, 0x0
 /* 119C */ nop

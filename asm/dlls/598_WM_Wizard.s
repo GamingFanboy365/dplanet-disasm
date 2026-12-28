@@ -31,7 +31,7 @@ got_import gDLL_amsfx, 0x40
 got_import gDLL_animseq, 0x44
 got_import gDLL_hud, 0x48
 got_import arctan2f, 0x4C
-got_import func_80060B20, 0x50
+got_import diPrintf, 0x50
 got_import sqrtf, 0x54
 got_import objCalcAnimSpeed, 0x58
 dll_gp_relocs
@@ -349,7 +349,7 @@ glabel WM_Wizard_seqCallback
 .L408:
 /* 0408 */ lw     $t9, GOT_text($gp)
 /* 040C */ or     $a0, $s0, $zero
-/* 0410 */ addiu  $t9, $t9, %lo(WM_Wizard_func_610)
+/* 0410 */ addiu  $t9, $t9, %lo(WM_Wizard_emptyAct)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ b      .L458
@@ -490,7 +490,8 @@ glabel WM_Wizard_seqCallbackAct1
 /* 0608 */ jr     $ra
 /* 060C */ addiu  $sp, $sp, 0x40
 
-glabel WM_Wizard_func_610
+# same code as animseqReturnZeroExport15
+glabel WM_Wizard_emptyAct
 /* 0610 */ sw     $a0, 0x0($sp)
 /* 0614 */ sw     $a1, 0x4($sp)
 /* 0618 */ sw     $a2, 0x8($sp)
@@ -956,7 +957,7 @@ glabel WM_Wizard_controlAct2
 /* 0CC8 */ subu   $a1, $v0, $t6
 /* 0CCC */ sll    $t9, $a1, 16
 /* 0CD0 */ sra    $a1, $t9, 16
-/* 0CD4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0CD4 */ lw     $t9, GOT_diPrintf($gp)
 /* 0CD8 */ lw     $a0, GOT_ro($gp)
 /* 0CDC */ sh     $a1, 0x4E($sp)
 /* 0CE0 */ jalr   $t9

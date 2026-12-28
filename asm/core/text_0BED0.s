@@ -75,7 +75,8 @@ glabel heapAlloc
     /* BFC0 8000B3C0 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel heapAlloc
 
-glabel func_8000B3C4
+/* frees the heap */
+glabel heapFree
     /* BFC4 8000B3C4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BFC8 8000B3C8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BFCC 8000B3CC 0C005CBA */  jal        mmFree
@@ -84,7 +85,7 @@ glabel func_8000B3C4
     /* BFD8 8000B3D8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* BFDC 8000B3DC 03E00008 */  jr         $ra
     /* BFE0 8000B3E0 00000000 */   nop
-endlabel func_8000B3C4
+endlabel heapFree
 
 /* Adds an item with a priority to a heap. */
 glabel heapInsert
@@ -277,22 +278,24 @@ glabel heapRemove
     /* C2A0 8000B6A0 00000000 */   nop
 endlabel heapRemove
 
-glabel func_8000B6A4
+/* count equals capacity */
+glabel heapIsFull
     /* C2A4 8000B6A4 848E0002 */  lh         $t6, 0x2($a0)
     /* C2A8 8000B6A8 848F0000 */  lh         $t7, 0x0($a0)
     /* C2AC 8000B6AC 01CF1026 */  xor        $v0, $t6, $t7
     /* C2B0 8000B6B0 2C420001 */  sltiu      $v0, $v0, 0x1
     /* C2B4 8000B6B4 03E00008 */  jr         $ra
     /* C2B8 8000B6B8 00000000 */   nop
-endlabel func_8000B6A4
+endlabel heapIsFull
 
-glabel func_8000B6BC
+/* count is 0 */
+glabel heapIsEmpty
     /* C2BC 8000B6BC 84820000 */  lh         $v0, 0x0($a0)
     /* C2C0 8000B6C0 2C4E0001 */  sltiu      $t6, $v0, 0x1
     /* C2C4 8000B6C4 01C01025 */  or         $v0, $t6, $zero
     /* C2C8 8000B6C8 03E00008 */  jr         $ra
     /* C2CC 8000B6CC 00000000 */   nop
-endlabel func_8000B6BC
+endlabel heapIsEmpty
 
 /* Moves an entry of a heap up. */
 glabel heapSiftUp
@@ -424,10 +427,11 @@ glabel heapSiftDown
     /* C498 8000B898 27BD0010 */   addiu     $sp, $sp, 0x10
 endlabel heapSiftDown
 
-glabel func_8000B89C
+/* nothing but a return */
+glabel heapEmptyB89C
     /* C49C 8000B89C AFA40000 */  sw         $a0, 0x0($sp)
     /* C4A0 8000B8A0 03E00008 */  jr         $ra
     /* C4A4 8000B8A4 00000000 */   nop
-endlabel func_8000B89C
+endlabel heapEmptyB89C
     /* C4A8 8000B8A8 00000000 */  nop
     /* C4AC 8000B8AC 00000000 */  nop

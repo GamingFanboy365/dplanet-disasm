@@ -18,7 +18,7 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import bitTableSet, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import objRemoveFromGroup, 0x24
@@ -113,7 +113,7 @@ glabel DIMIceWall_control
 /* 0118 */ b      .L1C0
 /* 011C */ sb     $t8, 0x3($v1)
 .L120:
-/* 0120 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0120 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0124 */ sw     $v1, 0x24($sp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop

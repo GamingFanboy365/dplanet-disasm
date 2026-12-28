@@ -75,7 +75,8 @@ class Assets:
             if o[6] == 0xFFFFFFFF:
                 break
             w, h, ox, oz = struct.unpack_from(">4h", b, o[0])
-            grid = [(c >> 17) & 0xFFF for c in struct.unpack_from(f">{w * h}I", b, o[1])]
+            cells = min(w * h, (o[2] - o[1]) // 4)          # maps 91 and 95 have a size but no grid
+            grid = [(c >> 17) & 0xFFF for c in struct.unpack_from(f">{cells}I", b, o[1])]
             objs, p, end = [], o[4], o[5]
             while p + 24 <= end:
                 oid, words = struct.unpack_from(">HB", b, p)

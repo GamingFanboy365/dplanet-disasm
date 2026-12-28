@@ -64,14 +64,14 @@ got_import gDLL_camcontrol, 0x80
 got_import objAddToGroup, 0x84
 got_import objAllocMessages, 0x88
 got_import bitTableGet, 0x8C
-got_import func_800267A4, 0x90
+got_import objHitsOff, 0x90
 got_import objHitsOn, 0x94
 got_import voxPathAlloc, 0x98
 got_import mmAlloc, 0x9C
 got_import bzero, 0xA0
 got_import gDLL_curves, 0xA4
 got_import gDLL_amseq2, 0xA8
-got_import func_80008E08, 0xAC
+got_import voxPathFree, 0xAC
 got_import mmFree, 0xB0
 got_import objDelete, 0xB4
 dll_gp_relocs
@@ -2601,7 +2601,7 @@ glabel baddiecontrolSetup
 /* 2384 */ lw     $t2, 0xDC($s2)
 /* 2388 */ beqz   $t2, .L23A8
 /* 238C */ nop
-/* 2390 */ lw     $t9, GOT_func_800267A4($gp)
+/* 2390 */ lw     $t9, GOT_objHitsOff($gp)
 /* 2394 */ or     $a0, $s2, $zero
 /* 2398 */ jalr   $t9
 /* 239C */ nop
@@ -2764,7 +2764,7 @@ glabel baddiecontrolFree
 /* 25D4 */ nop
 /* 25D8 */ lw     $gp, 0x20($sp)
 .L25DC:
-/* 25DC */ lw     $t9, GOT_func_80008E08($gp)
+/* 25DC */ lw     $t9, GOT_voxPathFree($gp)
 /* 25E0 */ addiu  $a0, $s0, 0x374
 /* 25E4 */ jalr   $t9
 /* 25E8 */ nop

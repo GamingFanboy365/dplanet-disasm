@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import gDLL_animseq, 0x18
 got_import objHitsOn, 0x1C
 got_import objFindTexture, 0x20
@@ -77,7 +77,7 @@ glabel NWgeyser_control
 /* 0090 */ sh     $t6, 0x6($a1)
 /* 0094 */ ori    $t8, $t7, 0x8000
 /* 0098 */ sh     $t8, 0xB0($a1)
-/* 009C */ lw     $t9, GOT_func_800267A4($gp)
+/* 009C */ lw     $t9, GOT_objHitsOff($gp)
 /* 00A0 */ or     $a0, $a1, $zero
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop

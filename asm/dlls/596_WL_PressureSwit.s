@@ -20,7 +20,7 @@ got_import objGetPlayer, 0x14
 got_import vec3fDistance, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_8002394C, 0x24
+got_import objGetSidekick, 0x24
 got_import bitTableSet, 0x28
 got_import D_8008C958, 0x2C
 got_import objDrawModel, 0x30
@@ -206,7 +206,7 @@ glabel WL_PressureSwit_control
 /* 0260 */ addiu  $at, $zero, 0x3
 /* 0264 */ bne    $v0, $at, .L2B8
 /* 0268 */ lw     $gp, 0x30($sp)
-/* 026C */ lw     $t9, GOT_func_8002394C($gp)
+/* 026C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ beqz   $v0, .L2B8

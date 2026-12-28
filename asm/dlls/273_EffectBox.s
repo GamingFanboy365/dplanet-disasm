@@ -20,7 +20,7 @@ got_import bitTableGet, 0x14
 got_import sinCosF_B, 0x18
 got_import sinCosF_A, 0x1C
 got_import objGetPlayer, 0x20
-got_import func_8002394C, 0x24
+got_import objGetSidekick, 0x24
 got_import objGetGroup, 0x28
 got_import objDrawModel, 0x2C
 got_import effectBoxRemove, 0x30
@@ -198,7 +198,7 @@ glabel EffectBox_control
 /* 0244 */ b      .L298
 /* 0248 */ sw     $t4, 0xA4($sp)
 .L24C:
-/* 024C */ lw     $t9, GOT_func_8002394C($gp)
+/* 024C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x58($sp)

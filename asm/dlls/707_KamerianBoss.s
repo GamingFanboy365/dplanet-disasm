@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import objNewPlacement, 0x10
 got_import objCreate, 0x14
-got_import func_800162F4, 0x18
+got_import cosTable, 0x18
 got_import sinTable, 0x1C
 got_import objSetAnim, 0x20
 got_import bzero, 0x24
 got_import objHitsOn, 0x28
-got_import func_8003CD7C, 0x2C
+got_import texLoad, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
 got_import playerTrailGet, 0x38
@@ -36,7 +36,7 @@ got_import D_8008C958, 0x54
 got_import objAdvanceAnim, 0x58
 got_import objFindJoint, 0x5C
 got_import gDLL_amsfx, 0x60
-got_import func_800269CC, 0x64
+got_import objSetHitModelNo, 0x64
 got_import menuSet, 0x68
 got_import D_8008CA24, 0x6C
 got_import objDrawModel, 0x70
@@ -49,7 +49,7 @@ dll_gp_relocs
     .word KamerianBoss_createEmitter
     .word KamerianBoss_shoot
     .word KamerianBoss_setup
-    .word KamerianBoss_func_558
+    .word KamerianBoss_calcLaunchAngle
     .word KamerianBoss_attackFlame
     .word KamerianBoss_attackAcid
     .word KamerianBoss_updateTextures
@@ -233,7 +233,7 @@ glabel KamerianBoss_shoot
 /* 0254 */ sh     $a0, 0x2($v0)
 /* 0258 */ lh     $t6, 0x4A($sp)
 /* 025C */ sh     $t6, 0x0($v0)
-/* 0260 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0260 */ lw     $t9, GOT_cosTable($gp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x20($sp)
@@ -257,14 +257,14 @@ glabel KamerianBoss_shoot
 /* 02B4 */ lw     $gp, 0x20($sp)
 /* 02B8 */ mul.s  $f8, $f0, $f6
 /* 02BC */ swc1   $f8, 0x28($s0)
-/* 02C0 */ lw     $t9, GOT_func_800162F4($gp)
+/* 02C0 */ lw     $t9, GOT_cosTable($gp)
 /* 02C4 */ lh     $a0, 0x4E($sp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x20($sp)
 /* 02D4 */ swc1   $f0, 0x2C($sp)
 /* 02D8 */ lh     $a0, 0x4A($sp)
-/* 02DC */ lw     $t9, GOT_func_800162F4($gp)
+/* 02DC */ lw     $t9, GOT_cosTable($gp)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lwc1   $f10, 0x2C($sp)
@@ -367,7 +367,7 @@ glabel KamerianBoss_setup
 /* 045C */ addiu  $s0, $s0, %lo(bss_8)
 /* 0460 */ addiu  $s3, $s3, %lo(bss_38)
 .L464:
-/* 0464 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0464 */ lw     $t9, GOT_texLoad($gp)
 /* 0468 */ lh     $a0, 0x0($s1)
 /* 046C */ jalr   $t9
 /* 0470 */ nop
@@ -431,7 +431,8 @@ glabel KamerianBoss_setup
 /* 0550 */ jr     $ra
 /* 0554 */ addiu  $sp, $sp, 0x50
 
-glabel KamerianBoss_func_558
+# same code as Caictua_calcLaunchAngle: angle for a throw to a point from distance, height, speed and gravity; lower or higher solution
+glabel KamerianBoss_calcLaunchAngle
 /* 0558 */ lui    $gp, 0x0
 /* 055C */ ori    $gp, $gp, 0x0
 /* 0560 */ nop
@@ -654,7 +655,7 @@ glabel KamerianBoss_attackFlame
 /* 088C */ sh     $v0, 0x42($sp)
 /* 0890 */ lwc1   $f18, %lo(ro_28)($at)
 /* 0894 */ lw     $at, GOT_ro($gp)
-/* 0898 */ addiu  $t9, $t9, %lo(KamerianBoss_func_558)
+/* 0898 */ addiu  $t9, $t9, %lo(KamerianBoss_calcLaunchAngle)
 /* 089C */ lwc1   $f12, 0x5C($sp)
 /* 08A0 */ lwc1   $f10, %lo(ro_2C)($at)
 /* 08A4 */ lwc1   $f14, 0x58($sp)
@@ -869,7 +870,7 @@ glabel KamerianBoss_attackAcid
 /* 0BB0 */ lw     $gp, 0x30($sp)
 /* 0BB4 */ mul.s  $f16, $f0, $f10
 /* 0BB8 */ lw     $t2, 0x84($sp)
-/* 0BBC */ lw     $t9, GOT_func_800162F4($gp)
+/* 0BBC */ lw     $t9, GOT_cosTable($gp)
 /* 0BC0 */ lh     $a0, 0x52($sp)
 /* 0BC4 */ add.s  $f4, $f16, $f18
 /* 0BC8 */ swc1   $f4, 0x6C($sp)
@@ -901,7 +902,7 @@ glabel KamerianBoss_attackAcid
 /* 0C2C */ lwc1   $f18, 0x64($sp)
 /* 0C30 */ lwc1   $f6, %lo(ro_40)($at)
 /* 0C34 */ addiu  $t3, $zero, 0x1
-/* 0C38 */ addiu  $t9, $t9, %lo(KamerianBoss_func_558)
+/* 0C38 */ addiu  $t9, $t9, %lo(KamerianBoss_calcLaunchAngle)
 /* 0C3C */ sh     $v0, 0x52($sp)
 /* 0C40 */ sw     $t3, 0x20($sp)
 /* 0C44 */ lwc1   $f12, 0x78($sp)
@@ -1593,7 +1594,7 @@ glabel KamerianBoss_control
 /* 1620 */ lw     $gp, 0x68($sp)
 .L1624:
 /* 1624 */ lw     $t4, GOT_data($gp)
-/* 1628 */ lw     $t9, GOT_func_800269CC($gp)
+/* 1628 */ lw     $t9, GOT_objSetHitModelNo($gp)
 /* 162C */ or     $a0, $s2, $zero
 /* 1630 */ addiu  $t4, $t4, %lo(data_0)
 /* 1634 */ addu   $t3, $s0, $t4

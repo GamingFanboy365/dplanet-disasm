@@ -15,7 +15,7 @@ dll_export Caictua_Thorn_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
@@ -27,12 +27,12 @@ got_import objGetPlayer, 0x30
 got_import objSetAttack, 0x34
 got_import objSetHitRadius, 0x38
 got_import objHitsOn, 0x3C
-got_import func_8002394C, 0x40
+got_import objGetSidekick, 0x40
 got_import camEnableShakeOffset, 0x44
 got_import camSetShake, 0x48
 got_import gDLL_partfx, 0x4C
 got_import objDrawModel, 0x50
-got_import func_800013D0, 0x54
+got_import camDisableShakeOffset, 0x54
 dll_gp_relocs
     .word Caictua_Thorn_setup
     .word Caictua_Thorn_control
@@ -68,7 +68,7 @@ glabel Caictua_Thorn_setup
 /* 003C */ addiu  $t7, $zero, 0xFF
 /* 0040 */ sw     $t6, 0xDC($a0)
 /* 0044 */ sb     $t7, 0x36($a0)
-/* 0048 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0048 */ lw     $t9, GOT_objHitsOff($gp)
 /* 004C */ sw     $a0, 0x30($sp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
@@ -252,7 +252,7 @@ glabel Caictua_Thorn_control
 /* 02FC */ lw     $t1, 0x48($t0)
 /* 0300 */ beq    $v0, $t1, .L328
 /* 0304 */ nop
-/* 0308 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0308 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $t2, 0x54($s2)
@@ -307,7 +307,7 @@ glabel Caictua_Thorn_control
 /* 03D0 */ addiu  $t0, $zero, 0x78
 /* 03D4 */ sw     $t0, 0xDC($s2)
 /* 03D8 */ sb     $zero, 0x36($s2)
-/* 03DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03E0 */ or     $a0, $s2, $zero
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
@@ -362,7 +362,7 @@ glabel Caictua_Thorn_update
 /* 0498 */ swc1   $f0, 0x28($s0)
 /* 049C */ swc1   $f0, 0x2C($s0)
 /* 04A0 */ swc1   $f8, 0x14($s0)
-/* 04A4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 04A4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 04A8 */ jalr   $t9
 /* 04AC */ nop
 /* 04B0 */ lw     $gp, 0x28($sp)
@@ -450,7 +450,7 @@ glabel Caictua_Thorn_free
 /* 05D8 */ lw     $gp, 0x18($sp)
 /* 05DC */ sw     $zero, 0xE0($a1)
 .L5E0:
-/* 05E0 */ lw     $t9, GOT_func_800013D0($gp)
+/* 05E0 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x18($sp)

@@ -12,7 +12,7 @@ dll_export menuWarpSetPage  # 3
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
 got_import texFree, 0x18
 got_import mmFree, 0x1C
@@ -21,7 +21,7 @@ got_import viGetSize, 0x24
 got_import fontSetWindowCoords, 0x28
 got_import fontClearWindow, 0x2C
 got_import fontSetWindowFont, 0x30
-got_import func_8003825C, 0x34
+got_import texDrawRectWhole, 0x34
 got_import fontSetWindowTextColour, 0x38
 got_import fontAddText, 0x3C
 got_import fontDrawWindow, 0x40
@@ -44,7 +44,7 @@ glabel menu_warp_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 001C */ lw     $t9, GOT_texLoad($gp)
 /* 0020 */ addiu  $a0, $zero, 0x274
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
@@ -57,7 +57,7 @@ glabel menu_warp_ctor
 /* 0044 */ addiu  $v1, $v1, %lo(bss_4)
 /* 0048 */ sw     $v0, 0x0($v1)
 /* 004C */ sh     $t6, 0xE($v0)
-/* 0050 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0050 */ lw     $t9, GOT_texLoad($gp)
 /* 0054 */ sw     $t8, %lo(bss_10)($at)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
@@ -70,7 +70,7 @@ glabel menu_warp_ctor
 /* 0078 */ addiu  $v1, $v1, %lo(bss_8)
 /* 007C */ sw     $v0, 0x0($v1)
 /* 0080 */ sh     $t9, 0xE($v0)
-/* 0084 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0084 */ lw     $t9, GOT_texLoad($gp)
 /* 0088 */ sw     $t1, %lo(bss_14)($at)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
@@ -300,7 +300,7 @@ glabel menuWarpDraw
 /* 03B8 */ nop
 .L3BC:
 /* 03BC */ ctc1   $t9, $31
-/* 03C0 */ lw     $t9, GOT_func_8003825C($gp)
+/* 03C0 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 03C4 */ andi   $t1, $t0, 0xFF
 /* 03C8 */ sw     $t1, 0x18($sp)
 /* 03CC */ jalr   $t9
@@ -350,7 +350,7 @@ glabel menuWarpDraw
 /* 0474 */ bltz   $t5, .L464
 /* 0478 */ nop
 .L47C:
-/* 047C */ lw     $t9, GOT_func_8003825C($gp)
+/* 047C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0480 */ ctc1   $t4, $31
 /* 0484 */ andi   $t6, $t5, 0xFF
 /* 0488 */ sw     $t6, 0x18($sp)
@@ -555,7 +555,7 @@ glabel menuWarpDraw
 /* 0780 */ bltz   $t2, .L770
 /* 0784 */ nop
 .L788:
-/* 0788 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0788 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 078C */ ctc1   $t1, $31
 /* 0790 */ andi   $t3, $t2, 0xFF
 /* 0794 */ sw     $t3, 0x18($sp)
@@ -606,7 +606,7 @@ glabel menuWarpDraw
 /* 0840 */ bltz   $t7, .L830
 /* 0844 */ nop
 .L848:
-/* 0848 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0848 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 084C */ ctc1   $t6, $31
 /* 0850 */ andi   $t8, $t7, 0xFF
 /* 0854 */ sw     $t8, 0x18($sp)
@@ -808,7 +808,7 @@ glabel menuWarpDraw
 /* 0B40 */ bltz   $t4, .LB30
 /* 0B44 */ nop
 .LB48:
-/* 0B48 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0B48 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0B4C */ ctc1   $t3, $31
 /* 0B50 */ andi   $t5, $t4, 0xFF
 /* 0B54 */ sw     $t5, 0x18($sp)
@@ -1042,7 +1042,7 @@ glabel menuWarpDraw
 /* 0EC0 */ bltz   $t1, .LEB0
 /* 0EC4 */ nop
 .LEC8:
-/* 0EC8 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0EC8 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0ECC */ ctc1   $t0, $31
 /* 0ED0 */ andi   $t2, $t1, 0xFF
 /* 0ED4 */ sw     $t2, 0x18($sp)
@@ -1093,7 +1093,7 @@ glabel menuWarpDraw
 /* 0F80 */ bltz   $t6, .LF70
 /* 0F84 */ nop
 .LF88:
-/* 0F88 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0F88 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0F8C */ ctc1   $t5, $31
 /* 0F90 */ andi   $t7, $t6, 0xFF
 /* 0F94 */ sw     $t7, 0x18($sp)
@@ -1144,7 +1144,7 @@ glabel menuWarpDraw
 /* 1040 */ bltz   $t1, .L1030
 /* 1044 */ nop
 .L1048:
-/* 1048 */ lw     $t9, GOT_func_8003825C($gp)
+/* 1048 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 104C */ ctc1   $t0, $31
 /* 1050 */ andi   $t2, $t1, 0xFF
 /* 1054 */ sw     $t2, 0x18($sp)

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80066F40
+/* posts event 17, stop */
+glabel n_alSeqpStop
     /* 67B40 80066F40 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67B44 80066F44 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67B48 80066F48 AFA40028 */  sw         $a0, 0x28($sp)
@@ -25,7 +26,7 @@ glabel func_80066F40
     /* 67B78 80066F78 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67B7C 80066F7C 03E00008 */  jr         $ra
     /* 67B80 80066F80 00000000 */   nop
-endlabel func_80066F40
+endlabel n_alSeqpStop
     /* 67B84 80066F84 00000000 */  nop
     /* 67B88 80066F88 00000000 */  nop
     /* 67B8C 80066F8C 00000000 */  nop

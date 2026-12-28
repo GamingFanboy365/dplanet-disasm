@@ -317,7 +317,7 @@ glabel amThreadMain
     /* 127B8 80011BB8 02C02825 */  or         $a1, $s6, $zero
     /* 127BC 80011BBC 0C01F4C0 */  jal        osRecvMesg
     /* 127C0 80011BC0 02403025 */   or        $a2, $s2, $zero
-    /* 127C4 80011BC4 0C0047B0 */  jal        func_80011EC0
+    /* 127C4 80011BC4 0C0047B0 */  jal        amEmpty1EC0
     /* 127C8 80011BC8 00000000 */   nop
     /* 127CC 80011BCC 10000002 */  b          .L80011BD8
     /* 127D0 80011BD0 00000000 */   nop
@@ -341,7 +341,8 @@ glabel amThreadMain
     /* 12814 80011C14 27BD0048 */   addiu     $sp, $sp, 0x48
 endlabel amThreadMain
 
-glabel func_80011C18
+/* starts the audio thread */
+glabel amStartThread
     /* 12818 80011C18 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1281C 80011C1C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 12820 80011C20 3C0E8009 */  lui        $t6, %hi(D_8008C96C)
@@ -356,9 +357,10 @@ glabel func_80011C18
     /* 12840 80011C40 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 12844 80011C44 03E00008 */  jr         $ra
     /* 12848 80011C48 00000000 */   nop
-endlabel func_80011C18
+endlabel amStartThread
 
-glabel func_80011C4C
+/* stops the audio thread */
+glabel amStopThread
     /* 1284C 80011C4C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 12850 80011C50 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 12854 80011C54 3C04800B */  lui        $a0, %hi(D_800A86A8)
@@ -368,7 +370,7 @@ glabel func_80011C4C
     /* 12864 80011C64 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 12868 80011C68 03E00008 */  jr         $ra
     /* 1286C 80011C6C 00000000 */   nop
-endlabel func_80011C4C
+endlabel amStopThread
 
 /* Hands the last buffer to the DAC and sends the next audio task to the scheduler. */
 glabel amHandleFrame
@@ -497,7 +499,7 @@ glabel amHandleFrame
     /* 12A4C 80011E4C 0C01F7EC */  jal        osWritebackDCacheAll
     /* 12A50 80011E50 ACA30040 */   sw        $v1, 0x40($a1)
     /* 12A54 80011E54 3C04800B */  lui        $a0, %hi(D_800A8690)
-    /* 12A58 80011E58 0C00EDF2 */  jal        func_8003B7C8
+    /* 12A58 80011E58 0C00EDF2 */  jal        osScGetAudioQueue
     /* 12A5C 80011E5C 8C848690 */   lw        $a0, %lo(D_800A8690)($a0)
     /* 12A60 80011E60 3C05800B */  lui        $a1, %hi(D_800A88D8)
     /* 12A64 80011E64 24A588D8 */  addiu      $a1, $a1, %lo(D_800A88D8)
@@ -525,10 +527,11 @@ glabel amHandleFrame
     /* 12ABC 80011EBC 00000000 */   nop
 endlabel amHandleFrame
 
-glabel func_80011EC0
+/* empty; called every frame by amThreadMain */
+glabel amEmpty1EC0
     /* 12AC0 80011EC0 03E00008 */  jr         $ra
     /* 12AC4 80011EC4 00000000 */   nop
-endlabel func_80011EC0
+endlabel amEmpty1EC0
 
 /* DKR 72% (__amDMA). */
 glabel amDmaCallback
@@ -779,11 +782,12 @@ glabel amControl
     /* 12E20 80012220 00000000 */   nop
 endlabel amControl
 
-glabel func_80012224
+/* empty; called by gameInit */
+glabel amEmpty2224
     /* 12E24 80012224 AFA40000 */  sw         $a0, 0x0($sp)
     /* 12E28 80012228 03E00008 */  jr         $ra
     /* 12E2C 8001222C 00000000 */   nop
-endlabel func_80012224
+endlabel amEmpty2224
 
 /* Off stores and stops the four music players, on starts them again. */
 glabel amSetMusicOn
@@ -853,7 +857,7 @@ glabel amSetMusicOn
     /* 12F1C 8001231C 2B010004 */  slti       $at, $t8, 0x4
     /* 12F20 80012320 1420FFEE */  bnez       $at, .L800122DC
     /* 12F24 80012324 03008025 */   or        $s0, $t8, $zero
-    /* 12F28 80012328 0C019A15 */  jal        func_80066854
+    /* 12F28 80012328 0C019A15 */  jal        sndpStopAll
     /* 12F2C 8001232C 00000000 */   nop
     /* 12F30 80012330 8FBF0024 */  lw         $ra, 0x24($sp)
   .L80012334:
@@ -864,14 +868,16 @@ glabel amSetMusicOn
     /* 12F44 80012344 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel amSetMusicOn
 
-glabel func_80012348
+/* returns the flag that music may play */
+glabel amMusicIsOn
     /* 12F48 80012348 3C028009 */  lui        $v0, %hi(D_8008C8D4)
     /* 12F4C 8001234C 9042C8D4 */  lbu        $v0, %lo(D_8008C8D4)($v0)
     /* 12F50 80012350 03E00008 */  jr         $ra
     /* 12F54 80012354 00000000 */   nop
-endlabel func_80012348
+endlabel amMusicIsOn
 
-glabel func_80012358
+/* calls 16 sequence player functions with zeros; never called, only links them in */
+glabel amLinkUnused
     /* 12F58 80012358 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 12F5C 8001235C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 12F60 80012360 00002025 */  or         $a0, $zero, $zero
@@ -880,50 +886,50 @@ glabel func_80012358
     /* 12F6C 8001236C 00002025 */  or         $a0, $zero, $zero
     /* 12F70 80012370 0C019A98 */  jal        alSeqFileNew
     /* 12F74 80012374 00002825 */   or        $a1, $zero, $zero
-    /* 12F78 80012378 0C019BB0 */  jal        func_80066EC0
+    /* 12F78 80012378 0C019BB0 */  jal        n_alSeqpDelete
     /* 12F7C 8001237C 00002025 */   or        $a0, $zero, $zero
-    /* 12F80 80012380 0C019BBC */  jal        func_80066EF0
+    /* 12F80 80012380 0C019BBC */  jal        n_alSeqpPlay
     /* 12F84 80012384 00002025 */   or        $a0, $zero, $zero
-    /* 12F88 80012388 0C019BD0 */  jal        func_80066F40
+    /* 12F88 80012388 0C019BD0 */  jal        n_alSeqpStop
     /* 12F8C 8001238C 00002025 */   or        $a0, $zero, $zero
     /* 12F90 80012390 00002025 */  or         $a0, $zero, $zero
-    /* 12F94 80012394 0C019BE4 */  jal        func_80066F90
+    /* 12F94 80012394 0C019BE4 */  jal        n_alSeqpSetBank
     /* 12F98 80012398 00002825 */   or        $a1, $zero, $zero
     /* 12F9C 8001239C 00002025 */  or         $a0, $zero, $zero
-    /* 12FA0 800123A0 0C019BF8 */  jal        func_80066FE0
+    /* 12FA0 800123A0 0C019BF8 */  jal        n_alSeqpSetSeq
     /* 12FA4 800123A4 00002825 */   or        $a1, $zero, $zero
     /* 12FA8 800123A8 00002025 */  or         $a0, $zero, $zero
-    /* 12FAC 800123AC 0C019C0C */  jal        func_80067030
+    /* 12FAC 800123AC 0C019C0C */  jal        n_alSeqpSetVol
     /* 12FB0 800123B0 00002825 */   or        $a1, $zero, $zero
-    /* 12FB4 800123B4 0C019C20 */  jal        func_80067080
+    /* 12FB4 800123B4 0C019C20 */  jal        n_alSeqpGetTempo
     /* 12FB8 800123B8 00002025 */   or        $a0, $zero, $zero
     /* 12FBC 800123BC 00002025 */  or         $a0, $zero, $zero
     /* 12FC0 800123C0 0C019C34 */  jal        n_alSeqpSetTempo
     /* 12FC4 800123C4 00002825 */   or        $a1, $zero, $zero
-    /* 12FC8 800123C8 0C019C58 */  jal        func_80067160
+    /* 12FC8 800123C8 0C019C58 */  jal        n_alSeqpGetState
     /* 12FCC 800123CC 00002025 */   or        $a0, $zero, $zero
     /* 12FD0 800123D0 00002025 */  or         $a0, $zero, $zero
-    /* 12FD4 800123D4 0C019C60 */  jal        func_80067180
+    /* 12FD4 800123D4 0C019C60 */  jal        n_alSeqpGetChlPan
     /* 12FD8 800123D8 00002825 */   or        $a1, $zero, $zero
     /* 12FDC 800123DC 00002025 */  or         $a0, $zero, $zero
     /* 12FE0 800123E0 00002825 */  or         $a1, $zero, $zero
     /* 12FE4 800123E4 0C019C6C */  jal        n_alSeqpSetChlPan
     /* 12FE8 800123E8 00003025 */   or        $a2, $zero, $zero
     /* 12FEC 800123EC 00002025 */  or         $a0, $zero, $zero
-    /* 12FF0 800123F0 0C019CA0 */  jal        func_80067280
+    /* 12FF0 800123F0 0C019CA0 */  jal        n_alSeqpGetChlVol
     /* 12FF4 800123F4 00002825 */   or        $a1, $zero, $zero
     /* 12FF8 800123F8 00002025 */  or         $a0, $zero, $zero
     /* 12FFC 800123FC 00002825 */  or         $a1, $zero, $zero
     /* 13000 80012400 0C019CAC */  jal        n_alSeqpSetChlVol
     /* 13004 80012404 00003025 */   or        $a2, $zero, $zero
     /* 13008 80012408 00002025 */  or         $a0, $zero, $zero
-    /* 1300C 8001240C 0C019CC8 */  jal        func_80067320
+    /* 1300C 8001240C 0C019CC8 */  jal        n_alSeqpGetChlFXMix
     /* 13010 80012410 00002825 */   or        $a1, $zero, $zero
     /* 13014 80012414 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 13018 80012418 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1301C 8001241C 03E00008 */  jr         $ra
     /* 13020 80012420 00000000 */   nop
-endlabel func_80012358
+endlabel amLinkUnused
     /* 13024 80012424 00000000 */  nop
     /* 13028 80012428 00000000 */  nop
     /* 1302C 8001242C 00000000 */  nop

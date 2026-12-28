@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objSetAttack, 0x10
-got_import func_80026160, 0x14
+got_import objClearAttack, 0x14
 got_import objDelete, 0x18
 got_import D_8008C958, 0x1C
 got_import D_8008C950, 0x20
@@ -29,7 +29,7 @@ dll_gp_relocs
     .word icebeam_setup
     .word icebeam_control
     .word icebeam_free
-    .word icebeam_func_3D0
+    .word icebeam_homeOnTarget
 dll_data_relocs
 dll_got_end
 
@@ -125,7 +125,7 @@ glabel icebeam_control
 /* 0128 */ swc1   $f0, 0x24($s0)
 /* 012C */ swc1   $f0, 0x28($s0)
 /* 0130 */ swc1   $f0, 0x2C($s0)
-/* 0134 */ lw     $t9, GOT_func_80026160($gp)
+/* 0134 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0138 */ sw     $a1, 0x24($sp)
 /* 013C */ or     $a0, $s0, $zero
 /* 0140 */ jalr   $t9
@@ -162,7 +162,7 @@ glabel icebeam_control
 /* 01B4 */ lw     $t9, GOT_text($gp)
 /* 01B8 */ or     $a0, $s0, $zero
 /* 01BC */ sw     $a1, 0x24($sp)
-/* 01C0 */ addiu  $t9, $t9, %lo(icebeam_func_3D0)
+/* 01C0 */ addiu  $t9, $t9, %lo(icebeam_homeOnTarget)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ sw     $a2, 0x20($sp)
 /* 01CC */ lw     $gp, 0x18($sp)
@@ -316,7 +316,8 @@ glabel icebeam_getStateSize
 /* 03C8 */ jr     $ra
 /* 03CC */ nop
 
-glabel icebeam_func_3D0
+# same code as projball_homeOnTarget: turns its flight direction a limited step towards the target point; speed stays 5
+glabel icebeam_homeOnTarget
 /* 03D0 */ lui    $gp, 0x0
 /* 03D4 */ ori    $gp, $gp, 0x0
 /* 03D8 */ nop

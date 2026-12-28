@@ -245,11 +245,12 @@ glabel __rmonSetBreak
     /* 893D0 800887D0 27BD0050 */   addiu     $sp, $sp, 0x50
 endlabel __rmonSetBreak
 
-glabel func_800887D4
+/* returns -1; beside __rmonSetBreak and __rmonClearBreak */
+glabel __rmonNotSupported2
     /* 893D4 800887D4 AFA40000 */  sw         $a0, 0x0($sp)
     /* 893D8 800887D8 03E00008 */  jr         $ra
     /* 893DC 800887DC 2402FFFF */   addiu     $v0, $zero, -0x1
-endlabel func_800887D4
+endlabel __rmonNotSupported2
 
 /* libultra: debugger request, remove a break point. */
 glabel __rmonClearBreak

@@ -513,11 +513,12 @@ glabel mtxfTranslationToMtx
     /* 16180 80015580 A4AC001C */   sh        $t4, 0x1C($a1)
 endlabel mtxfTranslationToMtx
 
-glabel func_80015584
+/* stores the seed of mathRnd */
+glabel mathRndSetSeed
     /* 16184 80015584 3C018009 */  lui        $at, %hi(D_8008CA84)
     /* 16188 80015588 03E00008 */  jr         $ra
     /* 1618C 8001558C AC24CA84 */   sw        $a0, %lo(D_8008CA84)($at)
-endlabel func_80015584
+endlabel mathRndSetSeed
 
 /* DKR 100% (save_rng_seed or load_rng_seed; the two are the same code). */
 glabel mathRndSaveSeed
@@ -964,7 +965,7 @@ glabel mtxfPreRotateY
     /* 167BC 80015BBC FFBF0000 */  sd         $ra, 0x0($sp)
     /* 167C0 80015BC0 0C0058BE */  jal        sinTable
     /* 167C4 80015BC4 00000000 */   nop
-    /* 167C8 80015BC8 0C0058BD */  jal        func_800162F4
+    /* 167C8 80015BC8 0C0058BD */  jal        cosTable
     /* 167CC 80015BCC 46000046 */   mov.s     $f1, $f0
     /* 167D0 80015BD0 C4A20000 */  lwc1       $f2, 0x0($a1)
     /* 167D4 80015BD4 C4A50020 */  lwc1       $f5, 0x20($a1)
@@ -1242,11 +1243,12 @@ glabel mtxfFromTranslation
     /* 16BB8 80015FB8 AC870038 */   sw        $a3, 0x38($a0)
 endlabel mtxfFromTranslation
 
-glabel func_80015FBC
+/* returns the address of the fixed point matrix D_8008CA40 that is loaded when nothing moves */
+glabel mtxGetIdentity
     /* 16BBC 80015FBC 3C028009 */  lui        $v0, %hi(D_8008CA40)
     /* 16BC0 80015FC0 03E00008 */  jr         $ra
     /* 16BC4 80015FC4 2442CA40 */   addiu     $v0, $v0, %lo(D_8008CA40)
-endlabel func_80015FBC
+endlabel mtxGetIdentity
 
 /* DKR 100%. */
 glabel mtxfFromScale
@@ -1517,9 +1519,10 @@ glabel vec3fDistanceSquaredXZ
     /* 16EF0 800162F0 46040000 */   add.s     $f0, $f0, $f4
 endlabel vec3fDistanceSquaredXZ
 
-glabel func_800162F4
+/* adds a quarter turn and falls through into sinTable */
+glabel cosTable
     /* 16EF4 800162F4 24844000 */  addiu      $a0, $a0, 0x4000
-endlabel func_800162F4
+endlabel cosTable
 
 /* Handwritten function */
 
@@ -1649,25 +1652,29 @@ glabel angleDiff
     /* 17078 80016478 00481020 */   add       $v0, $v0, $t0 /* handwritten instruction */
 endlabel angleDiff
 
-glabel func_8001647C
+/* largest whole number not above a float (floor.w) */
+glabel mathFloor
     /* 1707C 8001647C 4600638F */  floor.w.s  $f14, $f12
     /* 17080 80016480 44027000 */  mfc1       $v0, $f14
     /* 17084 80016484 03E00008 */  jr         $ra
     /* 17088 80016488 00000000 */   nop
-endlabel func_8001647C
+endlabel mathFloor
 
-glabel func_8001648C
+/* smallest whole number not below a float (ceil.w); no caller */
+glabel mathCeil
     /* 1708C 8001648C 4600638E */  ceil.w.s   $f14, $f12
     /* 17090 80016490 44027000 */  mfc1       $v0, $f14
     /* 17094 80016494 03E00008 */  jr         $ra
     /* 17098 80016498 00000000 */   nop
-endlabel func_8001648C
+endlabel mathCeil
 
-glabel func_8001649C
+/* only a break 7 instruction, the divide by zero trap */
+glabel mathBreak
     /* 1709C 8001649C 0007000D */  break      7
-endlabel func_8001649C
+endlabel mathBreak
 
-glabel func_800164A0
+/* curve through four points with tension 0.56, one coordinate; only Swoop uses it */
+glabel curveCardinal
     /* 170A0 800164A0 C7AA0010 */  lwc1       $f10, 0x10($sp)
     /* 170A4 800164A4 3C01800A */  lui        $at, %hi(D_800991B0)
     /* 170A8 800164A8 C42091B0 */  lwc1       $f0, %lo(D_800991B0)($at)
@@ -1723,5 +1730,5 @@ glabel func_800164A0
     /* 17170 80016570 460B7BC0 */  add.s      $f15, $f15, $f11
     /* 17174 80016574 03E00008 */  jr         $ra
     /* 17178 80016578 460F7000 */   add.s     $f0, $f14, $f15
-endlabel func_800164A0
+endlabel curveCardinal
     /* 1717C 8001657C 00000000 */  nop

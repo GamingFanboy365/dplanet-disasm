@@ -25,7 +25,7 @@ got_import bitTableSet, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import objDrawModel, 0x30
 got_import gDLL_expgfx, 0x34
-got_import func_80060B20, 0x38
+got_import diPrintf, 0x38
 got_import vec3fDistance, 0x3C
 dll_gp_relocs
     .word VFP_stepstone_setup
@@ -64,7 +64,7 @@ glabel VFP_stepstone_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $v0, 0xB8($s0)
 /* 0044 */ addiu  $at, $zero, 0x3C7
-/* 0048 */ addiu  $t6, $t6, %lo(VFP_stepstone_func_1834)
+/* 0048 */ addiu  $t6, $t6, %lo(VFP_stepstone_emptySeqCallback)
 /* 004C */ sw     $t6, 0xBC($s0)
 /* 0050 */ lb     $t7, 0x18($a1)
 /* 0054 */ sll    $t8, $t7, 8
@@ -858,7 +858,7 @@ glabel VFP_stepstone_controlLift1
 .LBD8:
 /* 0BD8 */ beql   $v0, $zero, .L119C
 /* 0BDC */ lw     $ra, 0x34($sp)
-/* 0BE0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0BE0 */ lw     $t9, GOT_diPrintf($gp)
 /* 0BE4 */ lw     $a0, GOT_ro($gp)
 /* 0BE8 */ lh     $a1, 0xE($s0)
 /* 0BEC */ swc1   $f0, 0x3C($sp)
@@ -1693,7 +1693,8 @@ glabel VFP_stepstone_controlObject3C7
 /* 182C */ jr     $ra
 /* 1830 */ nop
 
-glabel VFP_stepstone_func_1834
+# same code as animseqReturnZeroExport15
+glabel VFP_stepstone_emptySeqCallback
 /* 1834 */ sw     $a0, 0x0($sp)
 /* 1838 */ sw     $a1, 0x4($sp)
 /* 183C */ sw     $a2, 0x8($sp)

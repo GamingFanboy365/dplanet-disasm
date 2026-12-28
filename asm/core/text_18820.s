@@ -538,7 +538,7 @@ glabel modelCreateInstance
     /* 18F90 80018390 02202025 */  or         $a0, $s1, $zero
     /* 18F94 80018394 0C01F3F8 */  jal        bzero
     /* 18F98 80018398 8FA50058 */   lw        $a1, 0x58($sp)
-    /* 18F9C 8001839C 0C005E69 */  jal        func_800179A4
+    /* 18F9C 8001839C 0C005E69 */  jal        mmAlign16
     /* 18FA0 800183A0 26240038 */   addiu     $a0, $s1, 0x38
     /* 18FA4 800183A4 AE22000C */  sw         $v0, 0xC($s1)
     /* 18FA8 800183A8 8FB80048 */  lw         $t8, 0x48($sp)
@@ -561,7 +561,7 @@ glabel modelCreateInstance
     /* 18FEC 800183EC 51C00017 */  beql       $t6, $zero, .L8001844C
     /* 18FF0 800183F0 8E490004 */   lw        $t1, 0x4($s2)
   .L800183F4:
-    /* 18FF4 800183F4 0C005E69 */  jal        func_800179A4
+    /* 18FF4 800183F4 0C005E69 */  jal        mmAlign16
     /* 18FF8 800183F8 02002025 */   or        $a0, $s0, $zero
     /* 18FFC 800183FC AE220004 */  sw         $v0, 0x4($s1)
     /* 19000 80018400 864F0062 */  lh         $t7, 0x62($s2)
@@ -744,7 +744,7 @@ glabel modelCreateInstance
     /* 1929C 8001869C AE2F0018 */  sw         $t7, 0x18($s1)
     /* 192A0 800186A0 02402025 */  or         $a0, $s2, $zero
   .L800186A4:
-    /* 192A4 800186A4 0C006254 */  jal        func_80018950
+    /* 192A4 800186A4 0C006254 */  jal        modelUseOpaqueCommands
     /* 192A8 800186A8 02202825 */   or        $a1, $s1, $zero
     /* 192AC 800186AC AE320000 */  sw         $s2, 0x0($s1)
     /* 192B0 800186B0 02201025 */  or         $v0, $s1, $zero
@@ -946,7 +946,8 @@ glabel modelGetInstanceSize
     /* 1954C 8001894C 00000000 */   nop
 endlabel modelGetInstanceSize
 
-glabel func_80018950
+/* copies the solid version of a part's display list command in; used at opacity 0xFF */
+glabel modelUseOpaqueCommands
     /* 19550 80018950 908E0075 */  lbu        $t6, 0x75($a0)
     /* 19554 80018954 8C820038 */  lw         $v0, 0x38($a0)
     /* 19558 80018958 000E7880 */  sll        $t7, $t6, 2
@@ -971,9 +972,10 @@ glabel func_80018950
   .L800189A0:
     /* 195A0 800189A0 03E00008 */  jr         $ra
     /* 195A4 800189A4 00000000 */   nop
-endlabel func_80018950
+endlabel modelUseOpaqueCommands
 
-glabel func_800189A8
+/* copies the see-through version of a part's command in; used below opacity 0xFF */
+glabel modelUseFadedCommands
     /* 195A8 800189A8 908E0075 */  lbu        $t6, 0x75($a0)
     /* 195AC 800189AC 8C820038 */  lw         $v0, 0x38($a0)
     /* 195B0 800189B0 000E7880 */  sll        $t7, $t6, 2
@@ -998,7 +1000,7 @@ glabel func_800189A8
   .L800189F8:
     /* 195F8 800189F8 03E00008 */  jr         $ra
     /* 195FC 800189FC 00000000 */   nop
-endlabel func_800189A8
+endlabel modelUseFadedCommands
 
 /* Frees an instance and drops a reference to the model. */
 glabel modelFreeInstance
@@ -2216,7 +2218,7 @@ glabel modelAnimateState
     /* 1A714 80019B14 AFB9001C */  sw         $t9, 0x1C($sp)
     /* 1A718 80019B18 AFAF0014 */  sw         $t7, 0x14($sp)
     /* 1A71C 80019B1C AFAE0010 */  sw         $t6, 0x10($sp)
-    /* 1A720 80019B20 0C006D3C */  jal        func_8001B4F0
+    /* 1A720 80019B20 0C006D3C */  jal        animMakeMatrices
     /* 1A724 80019B24 AFB80018 */   sw        $t8, 0x18($sp)
     /* 1A728 80019B28 1000011D */  b          .L80019FA0
     /* 1A72C 80019B2C 8FBF003C */   lw        $ra, 0x3C($sp)
@@ -2297,7 +2299,7 @@ glabel modelAnimateState
     /* 1A83C 80019C3C 8FA500F0 */  lw         $a1, 0xF0($sp)
     /* 1A840 80019C40 02A03025 */  or         $a2, $s5, $zero
     /* 1A844 80019C44 AFAF0010 */  sw         $t7, 0x10($sp)
-    /* 1A848 80019C48 0C006D3C */  jal        func_8001B4F0
+    /* 1A848 80019C48 0C006D3C */  jal        animMakeMatrices
     /* 1A84C 80019C4C AFB90018 */   sw        $t9, 0x18($sp)
     /* 1A850 80019C50 12200003 */  beqz       $s1, .L80019C60
     /* 1A854 80019C54 240C0001 */   addiu     $t4, $zero, 0x1
@@ -2520,7 +2522,7 @@ glabel modelAnimateState
     /* 1AB88 80019F88 AFAC0014 */  sw         $t4, 0x14($sp)
     /* 1AB8C 80019F8C AFB4001C */  sw         $s4, 0x1C($sp)
     /* 1AB90 80019F90 AFB90010 */  sw         $t9, 0x10($sp)
-    /* 1AB94 80019F94 0C006D3C */  jal        func_8001B4F0
+    /* 1AB94 80019F94 0C006D3C */  jal        animMakeMatrices
     /* 1AB98 80019F98 AFAD0018 */   sw        $t5, 0x18($sp)
     /* 1AB9C 80019F9C 8FBF003C */  lw         $ra, 0x3C($sp)
   .L80019FA0:
@@ -2669,7 +2671,7 @@ glabel modelAnimateBlend
     /* 1ADAC 8001A1AC 8FA500A8 */  lw         $a1, 0xA8($sp)
     /* 1ADB0 8001A1B0 27A60038 */  addiu      $a2, $sp, 0x38
     /* 1ADB4 8001A1B4 AFA90010 */  sw         $t1, 0x10($sp)
-    /* 1ADB8 8001A1B8 0C006D3C */  jal        func_8001B4F0
+    /* 1ADB8 8001A1B8 0C006D3C */  jal        animMakeMatrices
     /* 1ADBC 8001A1BC AFAB0018 */   sw        $t3, 0x18($sp)
     /* 1ADC0 8001A1C0 8FBF002C */  lw         $ra, 0x2C($sp)
     /* 1ADC4 8001A1C4 8FB00024 */  lw         $s0, 0x24($sp)
@@ -4009,7 +4011,8 @@ glabel modelApplyMorphs
     /* 1C098 8001B498 27BD00A0 */   addiu     $sp, $sp, 0xA0
 endlabel modelApplyMorphs
 
-glabel func_8001B49C
+/* loops without doing anything; no caller */
+glabel modelEmptyLoop
     /* 1C09C 8001B49C 3C03800B */  lui        $v1, %hi(D_800B17AC)
     /* 1C0A0 8001B4A0 8C6317AC */  lw         $v1, %lo(D_800B17AC)($v1)
     /* 1C0A4 8001B4A4 00001025 */  or         $v0, $zero, $zero
@@ -4031,15 +4034,17 @@ glabel func_8001B49C
   .L8001B4DC:
     /* 1C0DC 8001B4DC 03E00008 */  jr         $ra
     /* 1C0E0 8001B4E0 00000000 */   nop
-endlabel func_8001B49C
+endlabel modelEmptyLoop
 
-glabel func_8001B4E4
+/* nothing but a return */
+glabel modelEmptyB4E4
     /* 1C0E4 8001B4E4 AFA40000 */  sw         $a0, 0x0($sp)
     /* 1C0E8 8001B4E8 03E00008 */  jr         $ra
     /* 1C0EC 8001B4EC 00000000 */   nop
-endlabel func_8001B4E4
+endlabel modelEmptyB4E4
 
-glabel func_8001B4F0
+/* decodes one or two animations and writes the joint matrices of a model */
+glabel animMakeMatrices
     /* 1C0F0 8001B4F0 3C018009 */  lui        $at, %hi(D_8008EAD4)
     /* 1C0F4 8001B4F4 AC24EAD4 */  sw         $a0, %lo(D_8008EAD4)($at)
     /* 1C0F8 8001B4F8 8C840000 */  lw         $a0, 0x0($a0)
@@ -4091,7 +4096,7 @@ glabel func_8001B4F0
     /* 1C1AC 8001B5AC 8CCC002C */  lw         $t4, 0x2C($a2)
     /* 1C1B0 8001B5B0 84D4004C */  lh         $s4, 0x4C($a2)
     /* 1C1B4 8001B5B4 C4C40004 */  lwc1       $f4, 0x4($a2)
-    /* 1C1B8 8001B5B8 0C006F3C */  jal        func_8001BCF0
+    /* 1C1B8 8001B5B8 0C006F3C */  jal        animDecodeFrame
     /* 1C1BC 8001B5BC 01206825 */   or        $t5, $t1, $zero
     /* 1C1C0 8001B5C0 84CB0058 */  lh         $t3, 0x58($a2)
     /* 1C1C4 8001B5C4 4409D800 */  mfc1       $t1, $f27
@@ -4111,7 +4116,7 @@ glabel func_8001B4F0
     /* 1C1F4 8001B5F4 8CCC0030 */  lw         $t4, 0x30($a2)
     /* 1C1F8 8001B5F8 84D4004E */  lh         $s4, 0x4E($a2)
     /* 1C1FC 8001B5FC C4C40008 */  lwc1       $f4, 0x8($a2)
-    /* 1C200 8001B600 0C006F3C */  jal        func_8001BCF0
+    /* 1C200 8001B600 0C006F3C */  jal        animDecodeFrame
     /* 1C204 8001B604 01E06825 */   or        $t5, $t7, $zero
     /* 1C208 8001B608 4409D800 */  mfc1       $t1, $f27
     /* 1C20C 8001B60C 00000000 */  nop
@@ -4123,7 +4128,7 @@ glabel func_8001B4F0
     /* 1C220 8001B620 01E06025 */  or         $t4, $t7, $zero
     /* 1C224 8001B624 4680A520 */  cvt.s.w    $f20, $f20
     /* 1C228 8001B628 4481A800 */  mtc1       $at, $f21
-    /* 1C22C 8001B62C 0C006DBC */  jal        func_8001B6F0
+    /* 1C22C 8001B62C 0C006DBC */  jal        animBlendJoints
     /* 1C230 8001B630 4615A703 */   div.s     $f28, $f20, $f21
     /* 1C234 8001B634 0800720F */  j          func_8001C83C
     /* 1C238 8001B638 00000000 */   nop
@@ -4133,7 +4138,7 @@ glabel func_8001B4F0
     /* 1C244 8001B644 8CCC002C */  lw         $t4, 0x2C($a2)
     /* 1C248 8001B648 84D4004C */  lh         $s4, 0x4C($a2)
     /* 1C24C 8001B64C C4DC0004 */  lwc1       $f28, 0x4($a2)
-    /* 1C250 8001B650 0C006FDC */  jal        func_8001BF70
+    /* 1C250 8001B650 0C006FDC */  jal        animDecodeFramePair
     /* 1C254 8001B654 01206825 */   or        $t5, $t1, $zero
     /* 1C258 8001B658 4600E10F */  floor.w.s  $f4, $f28
     /* 1C25C 8001B65C 3C014480 */  lui        $at, (0x44800000 >> 16)
@@ -4147,7 +4152,7 @@ glabel func_8001B4F0
     /* 1C27C 8001B67C 461CAD42 */  mul.s      $f21, $f21, $f28
     /* 1C280 8001B680 4600A924 */  cvt.w.s    $f4, $f21
     /* 1C284 8001B684 440E2000 */  mfc1       $t6, $f4
-    /* 1C288 8001B688 0C006DBC */  jal        func_8001B6F0
+    /* 1C288 8001B688 0C006DBC */  jal        animBlendJoints
     /* 1C28C 8001B68C 00000000 */   nop
     /* 1C290 8001B690 3C098009 */  lui        $t1, %hi(D_8008EADC)
     /* 1C294 8001B694 2529EADC */  addiu      $t1, $t1, %lo(D_8008EADC)
@@ -4157,7 +4162,7 @@ glabel func_8001B4F0
     /* 1C2A4 8001B6A4 8CCC0030 */  lw         $t4, 0x30($a2)
     /* 1C2A8 8001B6A8 84D4004E */  lh         $s4, 0x4E($a2)
     /* 1C2AC 8001B6AC C4C40008 */  lwc1       $f4, 0x8($a2)
-    /* 1C2B0 8001B6B0 0C006F3C */  jal        func_8001BCF0
+    /* 1C2B0 8001B6B0 0C006F3C */  jal        animDecodeFrame
     /* 1C2B4 8001B6B4 01E06825 */   or        $t5, $t7, $zero
     /* 1C2B8 8001B6B8 84CE0058 */  lh         $t6, 0x58($a2)
     /* 1C2BC 8001B6BC 3C014480 */  lui        $at, (0x44800000 >> 16)
@@ -4169,13 +4174,14 @@ glabel func_8001B4F0
     /* 1C2D4 8001B6D4 4481A800 */  mtc1       $at, $f21
     /* 1C2D8 8001B6D8 25AD001C */  addiu      $t5, $t5, 0x1C
     /* 1C2DC 8001B6DC 01E06025 */  or         $t4, $t7, $zero
-    /* 1C2E0 8001B6E0 0C006DBC */  jal        func_8001B6F0
+    /* 1C2E0 8001B6E0 0C006DBC */  jal        animBlendJoints
     /* 1C2E4 8001B6E4 4615A703 */   div.s     $f28, $f20, $f21
     /* 1C2E8 8001B6E8 0800720F */  j          func_8001C83C
     /* 1C2EC 8001B6EC 00000000 */   nop
-endlabel func_8001B4F0
+endlabel animMakeMatrices
 
-glabel func_8001B6F0
+/* mixes two decoded poses, angles as quaternions, and writes the joint matrices */
+glabel animBlendJoints
     /* 1C2F0 8001B6F0 8FB3007C */  lw         $s3, 0x7C($sp)
     /* 1C2F4 8001B6F4 03E0C825 */  or         $t9, $ra, $zero
     /* 1C2F8 8001B6F8 326A0020 */  andi       $t2, $s3, 0x20
@@ -4298,7 +4304,7 @@ glabel func_8001B6F0
     /* 1C4A8 8001B8A8 1000000B */  b          .L8001B8D8
     /* 1C4AC 8001B8AC C5DA000C */   lwc1      $f26, 0xC($t6)
   .L8001B8B0:
-    /* 1C4B0 8001B8B0 0C006F00 */  jal        func_8001BC00
+    /* 1C4B0 8001B8B0 0C006F00 */  jal        animAnglesToQuat
     /* 1C4B4 8001B8B4 01B18021 */   addu      $s0, $t5, $s1
     /* 1C4B8 8001B8B8 46123B82 */  mul.s      $f14, $f7, $f18
     /* 1C4BC 8001B8BC 460B5500 */  add.s      $f20, $f10, $f11
@@ -4326,7 +4332,7 @@ glabel func_8001B6F0
     /* 1C510 8001B910 1000000B */  b          .L8001B940
     /* 1C514 8001B914 C5C7000C */   lwc1      $f7, 0xC($t6)
   .L8001B918:
-    /* 1C518 8001B918 0C006F00 */  jal        func_8001BC00
+    /* 1C518 8001B918 0C006F00 */  jal        animAnglesToQuat
     /* 1C51C 8001B91C 01918021 */   addu      $s0, $t4, $s1
     /* 1C520 8001B920 46123B82 */  mul.s      $f14, $f7, $f18
     /* 1C524 8001B924 460B5100 */  add.s      $f4, $f10, $f11
@@ -4523,9 +4529,10 @@ glabel func_8001B6F0
     /* 1C7F4 8001BBF4 46005282 */  mul.s      $f10, $f10, $f0
     /* 1C7F8 8001BBF8 08006ED4 */  j          func_8001BB50
     /* 1C7FC 8001BBFC E5EA0028 */   swc1      $f10, 0x28($t7)
-endlabel func_8001B6F0
+endlabel animBlendJoints
 
-glabel func_8001BC00
+/* three angles to a quaternion through the sine table */
+glabel animAnglesToQuat
     /* 1C800 8001BC00 860F0000 */  lh         $t7, 0x0($s0)
     /* 1C804 8001BC04 000F5182 */  srl        $t2, $t7, 6
     /* 1C808 8001BC08 000A5080 */  sll        $t2, $t2, 2
@@ -4592,9 +4599,10 @@ glabel func_8001BC00
     /* 1C8E4 8001BCE4 46133B42 */  mul.s      $f13, $f7, $f19
     /* 1C8E8 8001BCE8 03E00008 */  jr         $ra
     /* 1C8EC 8001BCEC 00000000 */   nop
-endlabel func_8001BC00
+endlabel animAnglesToQuat
 
-glabel func_8001BCF0
+/* reads one pose from the bit streams of two key frames */
+glabel animDecodeFrame
     /* 1C8F0 8001BCF0 4600218F */  floor.w.s  $f6, $f4
     /* 1C8F4 8001BCF4 3C014480 */  lui        $at, (0x44800000 >> 16)
     /* 1C8F8 8001BCF8 90EE0000 */  lbu        $t6, 0x0($a3)
@@ -4769,9 +4777,10 @@ glabel func_8001BCF0
   .L8001BF68:
     /* 1CB68 8001BF68 1000FF9F */  b          .L8001BDE8
     /* 1CB6C 8001BF6C 256B0002 */   addiu     $t3, $t3, 0x2
-endlabel func_8001BCF0
+endlabel animDecodeFrame
 
-glabel func_8001BF70
+/* reads the poses of two animations side by side and builds the matrices */
+glabel animDecodeFramePair
     /* 1CB70 8001BF70 90EE0000 */  lbu        $t6, 0x0($a3)
     /* 1CB74 8001BF74 028CA021 */  addu       $s4, $s4, $t4
     /* 1CB78 8001BF78 6A970000 */  ldl        $s7, 0x0($s4)
@@ -5420,7 +5429,7 @@ glabel func_8001BF70
     /* 1D4C8 8001C8C8 4600B580 */  add.s      $f22, $f22, $f0
     /* 1D4CC 8001C8CC 0800720D */  j          func_8001C834
     /* 1D4D0 8001C8D0 E6F60034 */   swc1      $f22, 0x34($s7)
-endlabel func_8001BF70
+endlabel animDecodeFramePair
 
 /* Turns a list of float matrices into fixed point in place. */
 glabel mtxfListToMtx

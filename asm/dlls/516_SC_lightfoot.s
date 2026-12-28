@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import bitTableGet, 0x18
 got_import mathRnd, 0x1C
 got_import objDrawModel, 0x20
@@ -39,7 +39,7 @@ got_import objDelete, 0x60
 got_import bitTableSet, 0x64
 got_import joyMaskButtons, 0x68
 got_import gDLL_animseq, 0x6C
-got_import func_8002394C, 0x70
+got_import objGetSidekick, 0x70
 dll_gp_relocs
     .word SC_lightfoot_initStates
     .word SC_lightfoot_ctor
@@ -170,7 +170,7 @@ glabel SC_lightfoot_setup
 /* 0174 */ sw     $t0, 0xBC($s1)
 /* 0178 */ sh     $t2, 0x26C($s0)
 /* 017C */ sh     $t3, 0x268($s0)
-/* 0180 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0180 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0184 */ or     $a0, $s1, $zero
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -2070,7 +2070,7 @@ glabel SC_lightfoot_logicWork
 /* 1CE0 */ addiu  $at, $zero, 0x3
 /* 1CE4 */ bnel   $a0, $at, .L1D78
 /* 1CE8 */ or     $v0, $zero, $zero
-/* 1CEC */ lw     $t9, GOT_func_8002394C($gp)
+/* 1CEC */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1CF0 */ jalr   $t9
 /* 1CF4 */ nop
 /* 1CF8 */ lw     $t2, 0x68($v0)

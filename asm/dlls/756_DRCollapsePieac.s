@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import objHitsOn, 0x18
 got_import objDelete, 0x1C
-got_import func_80026160, 0x20
+got_import objClearAttack, 0x20
 got_import objSetAttack, 0x24
 got_import bitTableSet, 0x28
 got_import D_8008C950, 0x2C
@@ -112,7 +112,7 @@ glabel DRCollapsePieac_setup
 /* 00D0 */ or     $a0, $a3, $zero
 /* 00D4 */ ori    $t5, $t4, 0x4000
 /* 00D8 */ sh     $t5, 0x6($a3)
-/* 00DC */ lw     $t9, GOT_func_800267A4($gp)
+/* 00DC */ lw     $t9, GOT_objHitsOff($gp)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $gp, 0x18($sp)
@@ -187,7 +187,7 @@ glabel DRCollapsePieac_control
 /* 01E0 */ b      .L284
 /* 01E4 */ lw     $gp, 0x20($sp)
 .L1E8:
-/* 01E8 */ lw     $t9, GOT_func_80026160($gp)
+/* 01E8 */ lw     $t9, GOT_objClearAttack($gp)
 /* 01EC */ or     $a0, $s0, $zero
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
@@ -301,7 +301,7 @@ glabel DRCollapsePieac_fadeOut
 /* 0378 */ slti   $at, $t9, 0x40
 /* 037C */ beqz   $at, .L398
 /* 0380 */ sb     $a0, 0x36($a2)
-/* 0384 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0384 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0388 */ or     $a0, $a2, $zero
 /* 038C */ jalr   $t9
 /* 0390 */ nop

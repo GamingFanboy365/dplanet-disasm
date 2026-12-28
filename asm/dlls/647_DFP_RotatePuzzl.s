@@ -64,7 +64,7 @@ glabel DFP_RotatePuzzl_setup
 /* 0054 */ lw     $s0, 0xB8($s1)
 /* 0058 */ lwc1   $f4, 0x10($s1)
 /* 005C */ sll    $t7, $t6, 8
-/* 0060 */ addiu  $t8, $t8, %lo(DFP_RotatePuzzl_func_784)
+/* 0060 */ addiu  $t8, $t8, %lo(DFP_RotatePuzzl_emptySeqCallback)
 /* 0064 */ sh     $t7, 0x0($s1)
 /* 0068 */ sw     $t8, 0xBC($s1)
 /* 006C */ swc1   $f4, 0x0($s0)
@@ -567,7 +567,8 @@ glabel DFP_RotatePuzzl_getStateSize
 /* 077C */ jr     $ra
 /* 0780 */ nop
 
-glabel DFP_RotatePuzzl_func_784
+# same code as animseqReturnZeroExport15
+glabel DFP_RotatePuzzl_emptySeqCallback
 /* 0784 */ sw     $a0, 0x0($sp)
 /* 0788 */ sw     $a1, 0x4($sp)
 /* 078C */ sw     $a2, 0x8($sp)

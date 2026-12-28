@@ -21,15 +21,15 @@ got_import objHitsOn, 0x10
 got_import objAllocMessages, 0x14
 got_import objAddToGroup, 0x18
 got_import bitTableGet, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import objListRemove, 0x24
 got_import objRemoveFromGroup, 0x28
 got_import objGetPlayer, 0x2C
-got_import func_8002394C, 0x30
+got_import objGetSidekick, 0x30
 got_import D_8008C950, 0x34
 got_import bitTableSet, 0x38
 got_import gDLL_hud, 0x3C
-got_import func_80060B20, 0x40
+got_import diPrintf, 0x40
 got_import vec3fDistance, 0x44
 got_import gDLL_animseq, 0x48
 got_import D_8008C958, 0x4C
@@ -38,7 +38,7 @@ got_import mathRnd, 0x54
 got_import objSetAnim, 0x58
 got_import gDLL_amsfx, 0x5C
 got_import objSetAttack, 0x60
-got_import func_80026160, 0x64
+got_import objClearAttack, 0x64
 got_import bitTableIncrement, 0x68
 got_import joyMaskButtons, 0x6C
 got_import objCalcAnimSpeed, 0x70
@@ -153,7 +153,7 @@ glabel CFCloudBaby_setup
 /* 0108 */ lw     $gp, 0x18($sp)
 /* 010C */ beqz   $v0, .L18C
 /* 0110 */ lw     $v1, 0x24($sp)
-/* 0114 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0114 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ sw     $v1, 0x24($sp)
 /* 0120 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel CFCloudBaby_control
 /* 01D4 */ lw     $s0, 0xB8($s1)
 /* 01D8 */ lw     $gp, 0x30($sp)
 /* 01DC */ sw     $v0, 0x5C($sp)
-/* 01E0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 01E0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ sw     $v0, 0x58($sp)
@@ -263,7 +263,7 @@ glabel CFCloudBaby_control
 /* 02A8 */ lw     $gp, 0x30($sp)
 /* 02AC */ sw     $zero, 0x0($s0)
 .L2B0:
-/* 02B0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02B0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02B4 */ or     $a0, $s1, $zero
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
@@ -305,7 +305,7 @@ glabel CFCloudBaby_control
 /* 0344 */ b      .LDA4
 /* 0348 */ sh     $t2, 0x6($s1)
 .L34C:
-/* 034C */ lw     $t9, GOT_func_80060B20($gp)
+/* 034C */ lw     $t9, GOT_diPrintf($gp)
 /* 0350 */ lw     $a0, GOT_ro($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ addiu  $a0, $a0, %lo(ro_30)
@@ -529,7 +529,7 @@ glabel CFCloudBaby_control
 /* 0688 */ b      .L6A4
 /* 068C */ lw     $gp, 0x30($sp)
 .L690:
-/* 0690 */ lw     $t9, GOT_func_80026160($gp)
+/* 0690 */ lw     $t9, GOT_objClearAttack($gp)
 /* 0694 */ or     $a0, $s1, $zero
 /* 0698 */ jalr   $t9
 /* 069C */ nop
@@ -599,7 +599,7 @@ glabel CFCloudBaby_control
 /* 0794 */ b      .LD30
 /* 0798 */ sw     $zero, 0xDC($s1)
 .L79C:
-/* 079C */ lw     $t9, GOT_func_80026160($gp)
+/* 079C */ lw     $t9, GOT_objClearAttack($gp)
 /* 07A0 */ or     $a0, $s1, $zero
 /* 07A4 */ jalr   $t9
 /* 07A8 */ nop
@@ -1319,7 +1319,7 @@ glabel CFCloudBaby_seqCallback
 /* 1200 */ lh     $t2, 0x7A($t0)
 /* 1204 */ andi   $t4, $t2, 0xFFFD
 /* 1208 */ sh     $t4, 0x7A($t0)
-/* 120C */ lw     $t9, GOT_func_8002394C($gp)
+/* 120C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1210 */ jalr   $t9
 /* 1214 */ nop
 /* 1218 */ lw     $gp, 0x30($sp)
@@ -1331,7 +1331,7 @@ glabel CFCloudBaby_seqCallback
 /* 1230 */ nop
 /* 1234 */ lw     $gp, 0x30($sp)
 /* 1238 */ sh     $v0, 0x38($sp)
-/* 123C */ lw     $t9, GOT_func_8002394C($gp)
+/* 123C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1240 */ jalr   $t9
 /* 1244 */ nop
 /* 1248 */ lw     $gp, 0x30($sp)
@@ -2320,7 +2320,7 @@ glabel CFCloudBaby_checkSidekick
 /* 2060 */ sw     $ra, 0x1C($sp)
 /* 2064 */ sw     $gp, 0x18($sp)
 /* 2068 */ or     $a3, $a0, $zero
-/* 206C */ lw     $t9, GOT_func_8002394C($gp)
+/* 206C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 2070 */ sw     $a1, 0x24($sp)
 /* 2074 */ sw     $a3, 0x20($sp)
 /* 2078 */ jalr   $t9

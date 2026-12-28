@@ -103,29 +103,32 @@ glabel rcpSendGfxTask
     /* 384E4 800378E4 00000000 */   nop
 endlabel rcpSendGfxTask
 
-glabel func_800378E8
+/* nothing but a return */
+glabel rcpEmpty78E8
     /* 384E8 800378E8 AFA40000 */  sw         $a0, 0x0($sp)
     /* 384EC 800378EC AFA50004 */  sw         $a1, 0x4($sp)
     /* 384F0 800378F0 AFA60008 */  sw         $a2, 0x8($sp)
     /* 384F4 800378F4 03E00008 */  jr         $ra
     /* 384F8 800378F8 00000000 */   nop
-endlabel func_800378E8
+endlabel rcpEmpty78E8
 
-glabel func_800378FC
+/* nothing but a return */
+glabel rcpEmpty78FC
     /* 384FC 800378FC AFA40000 */  sw         $a0, 0x0($sp)
     /* 38500 80037900 AFA50004 */  sw         $a1, 0x4($sp)
     /* 38504 80037904 AFA60008 */  sw         $a2, 0x8($sp)
     /* 38508 80037908 03E00008 */  jr         $ra
     /* 3850C 8003790C 00000000 */   nop
-endlabel func_800378FC
+endlabel rcpEmpty78FC
 
-glabel func_80037910
+/* nothing but a return */
+glabel rcpEmpty7910
     /* 38510 80037910 AFA40000 */  sw         $a0, 0x0($sp)
     /* 38514 80037914 AFA50004 */  sw         $a1, 0x4($sp)
     /* 38518 80037918 AFA60008 */  sw         $a2, 0x8($sp)
     /* 3851C 8003791C 03E00008 */  jr         $ra
     /* 38520 80037920 00000000 */   nop
-endlabel func_80037910
+endlabel rcpEmpty7910
 
 /* DKR 68% (gfxtask_wait). */
 glabel rcpWaitGfxTask
@@ -154,15 +157,17 @@ glabel rcpWaitGfxTask
     /* 38574 80037974 00000000 */   nop
 endlabel rcpWaitGfxTask
 
-glabel func_80037978
+/* nothing but a return */
+glabel rcpEmpty7978
     /* 38578 80037978 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3857C 8003797C AFA50004 */  sw         $a1, 0x4($sp)
     /* 38580 80037980 AFA60008 */  sw         $a2, 0x8($sp)
     /* 38584 80037984 03E00008 */  jr         $ra
     /* 38588 80037988 00000000 */   nop
-endlabel func_80037978
+endlabel rcpEmpty7978
 
-glabel func_8003798C
+/* colour rcpClearBuffers fills the screen with */
+glabel rcpSetClearColour
     /* 3858C 8003798C AFA40000 */  sw         $a0, 0x0($sp)
     /* 38590 80037990 308E00FF */  andi       $t6, $a0, 0xFF
     /* 38594 80037994 AFA50004 */  sw         $a1, 0x4($sp)
@@ -180,7 +185,7 @@ glabel func_8003798C
     /* 385C4 800379C4 A02617A8 */  sb         $a2, %lo(D_800917A8)($at)
     /* 385C8 800379C8 03E00008 */  jr         $ra
     /* 385CC 800379CC 00000000 */   nop
-endlabel func_8003798C
+endlabel rcpSetClearColour
 
 /* DKR 81% (bgdraw_fillcolour). */
 glabel rcpSetFillColour
@@ -520,7 +525,8 @@ glabel rcpSetBuffers
     /* 38AC4 80037EC4 00000000 */   nop
 endlabel rcpSetBuffers
 
-glabel func_80037EC8
+/* geometry mode 0 and the start display list D_800917D0 */
+glabel rcpResetState
     /* 38AC8 80037EC8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 38ACC 80037ECC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 38AD0 80037ED0 8C820000 */  lw         $v0, 0x0($a0)
@@ -542,13 +548,13 @@ glabel func_80037EC8
     /* 38B10 80037F10 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 38B14 80037F14 03E00008 */  jr         $ra
     /* 38B18 80037F18 00000000 */   nop
-endlabel func_80037EC8
+endlabel rcpResetState
 
 /* DKR 100% (gfxtask_init). */
 glabel rcpInitGfxTask
     /* 38B1C 80037F1C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 38B20 80037F20 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 38B24 80037F24 0C00EDF5 */  jal        func_8003B7D4
+    /* 38B24 80037F24 0C00EDF5 */  jal        osScGetInterruptQueue
     /* 38B28 80037F28 00000000 */   nop
     /* 38B2C 80037F2C 3C01800B */  lui        $at, %hi(D_800B3D00)
     /* 38B30 80037F30 3C04800B */  lui        $a0, %hi(D_800B3B90)
@@ -576,12 +582,13 @@ glabel rcpInitGfxTask
     /* 38B88 80037F88 00000000 */   nop
 endlabel rcpInitGfxTask
 
-glabel func_80037F8C
+/* writes D_800917BC, which nothing reads */
+glabel rcpSetField17BC
     /* 38B8C 80037F8C 3C018009 */  lui        $at, %hi(D_800917BC)
     /* 38B90 80037F90 AC2417BC */  sw         $a0, %lo(D_800917BC)($at)
     /* 38B94 80037F94 03E00008 */  jr         $ra
     /* 38B98 80037F98 00000000 */   nop
-endlabel func_80037F8C
+endlabel rcpSetField17BC
 
 /* Draws a list of textures as screen rectangles in one colour. */
 glabel texDrawRects
@@ -751,7 +758,7 @@ glabel texDrawRects
     /* 38E10 80038210 54A0FF99 */  bnel       $a1, $zero, .L80038078
     /* 38E14 80038214 86190008 */   lh        $t9, 0x8($s0)
   .L80038218:
-    /* 38E18 80038218 0C00F6D7 */  jal        func_8003DB5C
+    /* 38E18 80038218 0C00F6D7 */  jal        texResetState
     /* 38E1C 8003821C 00000000 */   nop
     /* 38E20 80038220 8FAB0068 */  lw         $t3, 0x68($sp)
     /* 38E24 80038224 8FAD0098 */  lw         $t5, 0x98($sp)
@@ -770,7 +777,8 @@ glabel texDrawRects
     /* 38E58 80038258 27BD0098 */   addiu     $sp, $sp, 0x98
 endlabel texDrawRects
 
-glabel func_8003825C
+/* texDrawRectPart for the whole picture */
+glabel texDrawRectWhole
     /* 38E5C 8003825C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 38E60 80038260 AFBF002C */  sw         $ra, 0x2C($sp)
     /* 38E64 80038264 90AF001B */  lbu        $t7, 0x1B($a1)
@@ -791,7 +799,7 @@ glabel func_8003825C
     /* 38EA0 800382A0 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 38EA4 800382A4 03E00008 */  jr         $ra
     /* 38EA8 800382A8 00000000 */   nop
-endlabel func_8003825C
+endlabel texDrawRectWhole
 
 /* Draws some rows of a texture on screen. */
 glabel texDrawRectRows
@@ -854,7 +862,7 @@ glabel texDrawRectPart
     /* 38F70 80038370 AFA7015C */  sw         $a3, 0x15C($sp)
     /* 38F74 80038374 0C01076F */  jal        trackIsWidescreen
     /* 38F78 80038378 AFA40150 */   sw        $a0, 0x150($sp)
-    /* 38F7C 8003837C 0C010782 */  jal        func_80041E08
+    /* 38F7C 8003837C 0C010782 */  jal        trackIsHighRes
     /* 38F80 80038380 AFA2012C */   sw        $v0, 0x12C($sp)
     /* 38F84 80038384 AFA20128 */  sw         $v0, 0x128($sp)
     /* 38F88 80038388 9603000C */  lhu        $v1, 0xC($s0)
@@ -1564,7 +1572,7 @@ glabel rcpDrawBackdrop
     /* 399E8 80038DE8 AFB20020 */  sw         $s2, 0x20($sp)
     /* 399EC 80038DEC AFB1001C */  sw         $s1, 0x1C($sp)
     /* 399F0 80038DF0 240E00F0 */  addiu      $t6, $zero, 0xF0
-    /* 399F4 80038DF4 0C01774F */  jal        func_8005DD3C
+    /* 399F4 80038DF4 0C01774F */  jal        viGetPausePicture
     /* 399F8 80038DF8 AFAE0048 */   sw        $t6, 0x48($sp)
     /* 399FC 80038DFC 00406025 */  or         $t4, $v0, $zero
     /* 39A00 80038E00 240A0006 */  addiu      $t2, $zero, 0x6
@@ -1977,7 +1985,7 @@ glabel texDrawRectsScaled
     /* 3A00C 8003940C AFBF0090 */  sw         $ra, 0x90($sp)
     /* 3A010 80039410 AFAB00B4 */  sw         $t3, 0xB4($sp)
     /* 3A014 80039414 AFAA00B8 */  sw         $t2, 0xB8($sp)
-    /* 3A018 80039418 0C00FA41 */  jal        func_8003E904
+    /* 3A018 80039418 0C00FA41 */  jal        texGetFrame
     /* 3A01C 8003941C AFA900FC */   sw        $t1, 0xFC($sp)
     /* 3A020 80039420 8FAF00A8 */  lw         $t7, 0xA8($sp)
     /* 3A024 80039424 3C0C8000 */  lui        $t4, (0x80000000 >> 16)
@@ -2041,7 +2049,7 @@ glabel texDrawRectsScaled
     /* 3A104 80039504 AFBE00F8 */  sw         $fp, 0xF8($sp)
     /* 3A108 80039508 AFA900FC */  sw         $t1, 0xFC($sp)
   .L8003950C:
-    /* 3A10C 8003950C 0C00F6D7 */  jal        func_8003DB5C
+    /* 3A10C 8003950C 0C00F6D7 */  jal        texResetState
     /* 3A110 80039510 00000000 */   nop
     /* 3A114 80039514 8FAE00A8 */  lw         $t6, 0xA8($sp)
     /* 3A118 80039518 8FB800E0 */  lw         $t8, 0xE0($sp)
@@ -2064,25 +2072,28 @@ glabel texDrawRectsScaled
     /* 3A15C 8003955C 27BD00E0 */   addiu     $sp, $sp, 0xE0
 endlabel texDrawRectsScaled
 
-glabel func_80039560
+/* nothing but a return */
+glabel texEmpty9560
     /* 3A160 80039560 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3A164 80039564 AFA50004 */  sw         $a1, 0x4($sp)
     /* 3A168 80039568 AFA60008 */  sw         $a2, 0x8($sp)
     /* 3A16C 8003956C AFA7000C */  sw         $a3, 0xC($sp)
     /* 3A170 80039570 03E00008 */  jr         $ra
     /* 3A174 80039574 00000000 */   nop
-endlabel func_80039560
+endlabel texEmpty9560
 
-glabel func_80039578
+/* nothing but a return */
+glabel texEmpty9578
     /* 3A178 80039578 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3A17C 8003957C AFA50004 */  sw         $a1, 0x4($sp)
     /* 3A180 80039580 AFA60008 */  sw         $a2, 0x8($sp)
     /* 3A184 80039584 AFA7000C */  sw         $a3, 0xC($sp)
     /* 3A188 80039588 03E00008 */  jr         $ra
     /* 3A18C 8003958C 00000000 */   nop
-endlabel func_80039578
+endlabel texEmpty9578
 
-glabel func_80039590
+/* takes the memory of a route search; Tricky and Kyte setup */
+glabel routeAlloc
     /* 3A190 80039590 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3A194 80039594 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3A198 80039598 00803825 */  or         $a3, $a0, $zero
@@ -2101,9 +2112,10 @@ glabel func_80039590
     /* 3A1CC 800395CC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3A1D0 800395D0 03E00008 */  jr         $ra
     /* 3A1D4 800395D4 00000000 */   nop
-endlabel func_80039590
+endlabel routeAlloc
 
-glabel func_800395D8
+/* frees the memory of a route search */
+glabel routeFree
     /* 3A1D8 800395D8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3A1DC 800395DC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3A1E0 800395E0 00803025 */  or         $a2, $a0, $zero
@@ -2119,7 +2131,7 @@ glabel func_800395D8
     /* 3A204 80039604 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3A208 80039608 03E00008 */  jr         $ra
     /* 3A20C 8003960C 00000000 */   nop
-endlabel func_800395D8
+endlabel routeFree
 
 /* Starts a route search over the curve points from one point to another. */
 glabel routeInit
@@ -2299,7 +2311,8 @@ glabel routeBuild
     /* 3A46C 8003986C 00000000 */   nop
 endlabel routeBuild
 
-glabel func_80039870
+/* next curve point of the route found, 0 at its end */
+glabel routeNextPoint
     /* 3A470 80039870 8483002C */  lh         $v1, 0x2C($a0)
     /* 3A474 80039874 848E002A */  lh         $t6, 0x2A($a0)
     /* 3A478 80039878 00001025 */  or         $v0, $zero, $zero
@@ -2316,7 +2329,7 @@ glabel func_80039870
   .L800398A4:
     /* 3A4A4 800398A4 03E00008 */  jr         $ra
     /* 3A4A8 800398A8 00000000 */   nop
-endlabel func_80039870
+endlabel routeNextPoint
 
 /* Are the game bits of a curve point right to pass it? */
 glabel routeIsAllowed
@@ -2618,7 +2631,7 @@ glabel routeVisit
   .L80039CC4:
     /* 3A8C4 80039CC4 02002025 */  or         $a0, $s0, $zero
     /* 3A8C8 80039CC8 8FA50050 */  lw         $a1, 0x50($sp)
-    /* 3A8CC 80039CCC 0C00E890 */  jal        func_8003A240
+    /* 3A8CC 80039CCC 0C00E890 */  jal        routeFindNode
     /* 3A8D0 80039CD0 27A6003C */   addiu     $a2, $sp, 0x3C
     /* 3A8D4 80039CD4 04400017 */  bltz       $v0, .L80039D34
     /* 3A8D8 80039CD8 00404025 */   or        $t0, $v0, $zero
@@ -3022,7 +3035,8 @@ glabel routeAddNode
     /* 3AE3C 8003A23C 00000000 */   nop
 endlabel routeAddNode
 
-glabel func_8003A240
+/* finds the node of a curve point in a route search */
+glabel routeFindNode
     /* 3AE40 8003A240 00A03825 */  or         $a3, $a1, $zero
     /* 3AE44 8003A244 84820020 */  lh         $v0, 0x20($a0)
     /* 3AE48 8003A248 00001825 */  or         $v1, $zero, $zero
@@ -3048,7 +3062,7 @@ glabel func_8003A240
   .L8003A290:
     /* 3AE90 8003A290 03E00008 */  jr         $ra
     /* 3AE94 8003A294 00000000 */   nop
-endlabel func_8003A240
+endlabel routeFindNode
 
 /* Is this point the goal of the search? */
 glabel routeIsGoal

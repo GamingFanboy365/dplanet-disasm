@@ -11,7 +11,7 @@ dll_export menuLevelselectDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_80014508, 0x10
+got_import mainDelayPause, 0x10
 got_import gDLL_screen, 0x14
 got_import dllMissingImport_321, 0x18
 got_import gDLL_amseq2, 0x1C
@@ -63,7 +63,7 @@ glabel menuLevelselectDraw
 /* 004C */ sw     $a0, 0x30($sp)
 /* 0050 */ sw     $a1, 0x34($sp)
 /* 0054 */ sw     $a2, 0x38($sp)
-/* 0058 */ lw     $t9, GOT_func_80014508($gp)
+/* 0058 */ lw     $t9, GOT_mainDelayPause($gp)
 /* 005C */ addiu  $a0, $zero, 0x14
 /* 0060 */ jalr   $t9
 /* 0064 */ nop

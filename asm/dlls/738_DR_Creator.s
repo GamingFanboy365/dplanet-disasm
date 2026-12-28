@@ -19,7 +19,7 @@ got_import mathRnd, 0x10
 got_import gDLL_partfx, 0x14
 got_import D_8008C950, 0x18
 got_import bitTableGet, 0x1C
-got_import func_80060B20, 0x20
+got_import diPrintf, 0x20
 got_import objGetGroup, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objNewPlacement, 0x2C
@@ -150,7 +150,7 @@ glabel DR_Creator_control
 /* 0198 */ addiu  $a0, $a0, %lo(ro_8)
 /* 019C */ subu   $t7, $t5, $t6
 /* 01A0 */ sh     $t7, 0x8($s0)
-/* 01A4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 01A4 */ lw     $t9, GOT_diPrintf($gp)
 /* 01A8 */ lh     $a1, 0x8($s0)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
@@ -303,7 +303,7 @@ glabel DR_Creator_control
 /* 03E8 */ addiu  $a0, $a0, %lo(ro_14)
 /* 03EC */ subu   $t8, $t6, $t7
 /* 03F0 */ sh     $t8, 0x8($s0)
-/* 03F4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 03F4 */ lw     $t9, GOT_diPrintf($gp)
 /* 03F8 */ lh     $a1, 0x8($s0)
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -427,7 +427,7 @@ glabel DR_Creator_control
 /* 05D0 */ addiu  $a0, $a0, %lo(ro_58)
 /* 05D4 */ subu   $t4, $t2, $t3
 /* 05D8 */ sh     $t4, 0x8($s0)
-/* 05DC */ lw     $t9, GOT_func_80060B20($gp)
+/* 05DC */ lw     $t9, GOT_diPrintf($gp)
 /* 05E0 */ lh     $a1, 0x8($s0)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop

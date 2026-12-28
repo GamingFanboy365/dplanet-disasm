@@ -29,7 +29,7 @@ dll_gp_relocs
     .word LaserEmitter_setup
     .word LaserEmitter_control
     .word LaserEmitter_free
-    .word LaserEmitter_func_540
+    .word LaserEmitter_seqCallback
     .word LaserEmitter_emit
 dll_data_relocs
 dll_got_end
@@ -54,7 +54,7 @@ glabel LaserEmitter_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(LaserEmitter_func_540)
+/* 0030 */ addiu  $t6, $t6, %lo(LaserEmitter_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lh     $t7, 0x1E($a1)
 /* 003C */ sh     $t7, 0x0($v0)
@@ -407,7 +407,8 @@ glabel LaserEmitter_getStateSize
 /* 0538 */ jr     $ra
 /* 053C */ nop
 
-glabel LaserEmitter_func_540
+# same code as AreaFXEmit_seqCallback: event 1 lets it emit once
+glabel LaserEmitter_seqCallback
 /* 0540 */ lui    $gp, 0x0
 /* 0544 */ ori    $gp, $gp, 0x0
 /* 0548 */ nop

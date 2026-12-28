@@ -21,7 +21,7 @@ got_import D_8008C958, 0x18
 got_import objDelete, 0x1C
 got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 got_import gDLL_partfx, 0x2C
 got_import vec3fDistanceXZ, 0x30
 got_import objGetHit, 0x34
@@ -182,7 +182,7 @@ glabel DFP_BomBot_control
 /* 0200 */ lw     $gp, 0x30($sp)
 /* 0204 */ sw     $zero, 0x0($s1)
 .L208:
-/* 0208 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0208 */ lw     $t9, GOT_diPrintf($gp)
 /* 020C */ lw     $a0, GOT_ro($gp)
 /* 0210 */ lw     $a1, 0xDC($s0)
 /* 0214 */ addiu  $a2, $sp, 0x4C

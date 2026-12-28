@@ -45,7 +45,7 @@ dll_gp_relocs
     .word DFmole_free
     .word DFmole_updateTarget
     .word DFmole_checkTargetLost
-    .word DFmole_func_704
+    .word DFmole_lookForTarget
     .word DFmole_stateWatch
     .word DFmole_stateHidden
     .word DFmole_stateComeUp
@@ -185,7 +185,7 @@ glabel DFmole_setup
 /* 01AC */ lw     $a0, 0x30($sp)
 /* 01B0 */ addiu  $t5, $zero, 0x1
 /* 01B4 */ lw     $t4, GOT_text($gp)
-/* 01B8 */ addiu  $t4, $t4, %lo(DFmole_func_44C)
+/* 01B8 */ addiu  $t4, $t4, %lo(DFmole_emptySeqCallback)
 /* 01BC */ sw     $t4, 0xBC($a0)
 /* 01C0 */ sh     $t5, 0x26C($s0)
 /* 01C4 */ sh     $zero, 0x268($s0)
@@ -252,7 +252,7 @@ glabel DFmole_control
 /* 02A4 */ lw     $t9, GOT_text($gp)
 /* 02A8 */ or     $a1, $s0, $zero
 /* 02AC */ or     $a2, $s0, $zero
-/* 02B0 */ addiu  $t9, $t9, %lo(DFmole_func_704)
+/* 02B0 */ addiu  $t9, $t9, %lo(DFmole_lookForTarget)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x20($sp)
@@ -374,7 +374,8 @@ glabel DFmole_getStateSize
 /* 0444 */ jr     $ra
 /* 0448 */ nop
 
-glabel DFmole_func_44C
+# same code as animseqReturnZeroExport15
+glabel DFmole_emptySeqCallback
 /* 044C */ sw     $a0, 0x0($sp)
 /* 0450 */ sw     $a1, 0x4($sp)
 /* 0454 */ sw     $a2, 0x8($sp)
@@ -565,7 +566,8 @@ glabel DFmole_checkTargetLost
 /* 06FC */ jr     $ra
 /* 0700 */ nop
 
-glabel DFmole_func_704
+# same code as RopeBaddie_lookForTarget: without a target: hits off, takes a target in range
+glabel DFmole_lookForTarget
 /* 0704 */ lui    $gp, 0x0
 /* 0708 */ ori    $gp, $gp, 0x0
 /* 070C */ nop

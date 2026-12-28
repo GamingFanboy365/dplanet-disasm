@@ -37,9 +37,9 @@ got_import objFindNearestById, 0x58
 got_import arctan2Table, 0x5C
 got_import sinTable, 0x60
 got_import mathRnd, 0x64
-got_import func_800162F4, 0x68
+got_import cosTable, 0x68
 got_import objMove, 0x6C
-got_import func_800267A4, 0x70
+got_import objHitsOff, 0x70
 got_import objSendMessageToAll, 0x74
 dll_gp_relocs
     .word Nurse_initStates
@@ -899,7 +899,7 @@ glabel Nurse_stateFly
 /* 0C34 */ or     $a0, $s3, $zero
 /* 0C38 */ add.s  $f18, $f10, $f16
 /* 0C3C */ swc1   $f18, 0xC($s1)
-/* 0C40 */ lw     $t9, GOT_func_800162F4($gp)
+/* 0C40 */ lw     $t9, GOT_cosTable($gp)
 /* 0C44 */ jalr   $t9
 /* 0C48 */ nop
 /* 0C4C */ mul.s  $f4, $f0, $f28
@@ -1006,7 +1006,7 @@ glabel Nurse_stateFly
 /* 0DD0 */ or     $a0, $s3, $zero
 /* 0DD4 */ add.s  $f6, $f18, $f4
 /* 0DD8 */ swc1   $f6, 0xC($s1)
-/* 0DDC */ lw     $t9, GOT_func_800162F4($gp)
+/* 0DDC */ lw     $t9, GOT_cosTable($gp)
 /* 0DE0 */ jalr   $t9
 /* 0DE4 */ nop
 /* 0DE8 */ lwc1   $f8, 0x78($sp)
@@ -1242,7 +1242,7 @@ glabel Nurse_stateDie
 /* 112C */ lw     $at, GOT_ro($gp)
 /* 1130 */ lwc1   $f4, %lo(ro_18)($at)
 /* 1134 */ swc1   $f4, 0x0($s0)
-/* 1138 */ lw     $t9, GOT_func_800267A4($gp)
+/* 1138 */ lw     $t9, GOT_objHitsOff($gp)
 /* 113C */ jalr   $t9
 /* 1140 */ nop
 /* 1144 */ lw     $gp, 0x30($sp)

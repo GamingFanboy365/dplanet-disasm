@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import func_80060B20, 0x14
+got_import diPrintf, 0x14
 got_import sqrtf, 0x18
 got_import gDLL_partfx, 0x1C
 got_import dllLoad, 0x20
@@ -97,7 +97,7 @@ glabel NWSH_Fire_control
 /* 00D0 */ lw     $gp, 0x30($sp)
 /* 00D4 */ beqz   $v0, .L3B8
 /* 00D8 */ or     $s0, $v0, $zero
-/* 00DC */ lw     $t9, GOT_func_80060B20($gp)
+/* 00DC */ lw     $t9, GOT_diPrintf($gp)
 /* 00E0 */ lw     $a0, GOT_ro($gp)
 /* 00E4 */ lh     $a1, 0x8($s1)
 /* 00E8 */ lh     $a2, 0x4($s1)

@@ -21,7 +21,7 @@ dll_export picmenuRedraw  # 12
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import texFree, 0x14
 got_import bcopy, 0x18
 got_import joyGetStickSteps, 0x1C
@@ -30,11 +30,11 @@ got_import joyGetPressed, 0x24
 got_import bitTableGet, 0x28
 got_import joyMaskButtons, 0x2C
 got_import D_8008C950, 0x30
-got_import func_8003825C, 0x34
+got_import texDrawRectWhole, 0x34
 got_import fontSetWindowTextColour, 0x38
 got_import fontSetWindowFont, 0x3C
 got_import fontAddText, 0x40
-got_import func_8000E9D8, 0x44
+got_import fontGetLineHeight, 0x44
 got_import menuGrowBounds, 0x48
 got_import fontGetTextWidth, 0x4C
 got_import mathRnd, 0x50
@@ -78,7 +78,7 @@ glabel picmenu_ctor
 /* 002C */ addiu  $s0, $s0, %lo(data_C)
 /* 0030 */ addiu  $s1, $s1, %lo(data_3C)
 .L34:
-/* 0034 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0034 */ lw     $t9, GOT_texLoad($gp)
 /* 0038 */ lh     $a0, 0x4($s0)
 /* 003C */ jalr   $t9
 /* 0040 */ nop
@@ -176,7 +176,7 @@ glabel picmenuOpen
 /* 0190 */ or     $s4, $s0, $zero
 /* 0194 */ beql   $s5, $a0, .L1B8
 /* 0198 */ sw     $zero, 0x10($s0)
-/* 019C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 019C */ lw     $t9, GOT_texLoad($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x30($sp)
@@ -900,7 +900,7 @@ glabel picmenuDraw
 /* 0C00 */ sll    $t2, $s1, 3
 .LC04:
 /* 0C04 */ addu   $t3, $s7, $t2
-/* 0C08 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0C08 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0C0C */ lw     $a1, 0x0($t3)
 /* 0C10 */ sw     $zero, 0x1C($sp)
 /* 0C14 */ sw     $s4, 0x18($sp)
@@ -1161,7 +1161,7 @@ glabel picmenuDraw
 /* 0FCC */ addiu  $v0, $zero, 0xFF
 .LFD0:
 /* 0FD0 */ lh     $a2, 0xA($s6)
-/* 0FD4 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0FD4 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0FD8 */ lh     $a3, 0xC($s6)
 /* 0FDC */ sw     $zero, 0x1C($sp)
 /* 0FE0 */ sw     $v0, 0x18($sp)
@@ -1177,7 +1177,7 @@ glabel picmenuDraw
 /* 1004 */ b      .L100C
 /* 1008 */ addiu  $v0, $zero, 0x80
 .L100C:
-/* 100C */ lw     $t9, GOT_func_8003825C($gp)
+/* 100C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 1010 */ lh     $a2, 0xA($s6)
 /* 1014 */ lh     $a3, 0xC($s6)
 /* 1018 */ sw     $zero, 0x1C($sp)
@@ -1438,7 +1438,7 @@ glabel picmenuGrowBounds
 /* 1340 */ b      .L1370
 /* 1344 */ or     $a0, $t3, $t6
 .L1348:
-/* 1348 */ lw     $t9, GOT_func_8000E9D8($gp)
+/* 1348 */ lw     $t9, GOT_fontGetLineHeight($gp)
 /* 134C */ lbu    $a0, 0x18($s0)
 /* 1350 */ jalr   $t9
 /* 1354 */ nop
@@ -1539,7 +1539,7 @@ glabel picmenuMarkOverlaps
 /* 14AC */ b      .L14D4
 /* 14B0 */ or     $a0, $t3, $t6
 .L14B4:
-/* 14B4 */ lw     $t9, GOT_func_8000E9D8($gp)
+/* 14B4 */ lw     $t9, GOT_fontGetLineHeight($gp)
 /* 14B8 */ lbu    $a0, 0x18($s0)
 /* 14BC */ jalr   $t9
 /* 14C0 */ nop
@@ -1586,7 +1586,7 @@ glabel picmenuMarkOverlaps
 /* 1554 */ b      .L157C
 /* 1558 */ or     $a0, $t5, $t7
 .L155C:
-/* 155C */ lw     $t9, GOT_func_8000E9D8($gp)
+/* 155C */ lw     $t9, GOT_fontGetLineHeight($gp)
 /* 1560 */ lbu    $a0, 0x18($s0)
 /* 1564 */ jalr   $t9
 /* 1568 */ nop

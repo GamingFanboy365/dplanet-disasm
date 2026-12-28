@@ -36,7 +36,7 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_80039590, 0x14
+got_import routeAlloc, 0x14
 got_import gDLL_gameplay, 0x18
 got_import bitTableSet, 0x1C
 got_import objGetPlayer, 0x20
@@ -51,14 +51,14 @@ got_import objGetAttachPoint, 0x40
 got_import arctan2f, 0x44
 got_import sqrtf, 0x48
 got_import objRemoveFromGroup, 0x4C
-got_import func_800395D8, 0x50
-got_import func_800267A4, 0x54
+got_import routeFree, 0x50
+got_import objHitsOff, 0x54
 got_import objFindJoint, 0x58
 got_func   Kyte_offerCommand, 0x5C
 got_import gDLL_curves, 0x60
 got_import vec3fRotate, 0x64
 got_import hitLinesMove, 0x68
-got_import func_80039870, 0x6C
+got_import routeNextPoint, 0x6C
 got_import routeInit, 0x70
 got_import routeSearch, 0x74
 got_import routeBuild, 0x78
@@ -87,7 +87,7 @@ got_import gDLL_partfx, 0xD0
 got_import gDLL_amsfx, 0xD4
 got_import dllFree, 0xD8
 got_import objDelete, 0xDC
-got_import func_80060B20, 0xE0
+got_import diPrintf, 0xE0
 dll_gp_relocs
     .word Kyte_setup
     .word Kyte_control
@@ -102,7 +102,7 @@ dll_gp_relocs
     .word Kyte_findPointNearPlayer
     .word Kyte_chooseNextPoint
     .word Kyte_chooseRoutePoint
-    .word Kyte_func_1864
+    .word Kyte_checkPointBits
     .word Kyte_chooseGroupPoint
     .word Kyte_chooseNearestLink
     .word Kyte_findSpotObject
@@ -164,7 +164,7 @@ glabel Kyte_setup
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
 /* 0070 */ addiu  $a0, $s0, 0x240
-/* 0074 */ lw     $t9, GOT_func_80039590($gp)
+/* 0074 */ lw     $t9, GOT_routeAlloc($gp)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)
@@ -726,7 +726,7 @@ glabel Kyte_free
 /* 0894 */ sw     $t6, 0x24($sp)
 /* 0898 */ lw     $gp, 0x18($sp)
 /* 089C */ lw     $a0, 0x24($sp)
-/* 08A0 */ lw     $t9, GOT_func_800395D8($gp)
+/* 08A0 */ lw     $t9, GOT_routeFree($gp)
 /* 08A4 */ addiu  $a0, $a0, 0x240
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
@@ -768,7 +768,7 @@ glabel Kyte_seqCallback
 /* 0918 */ lw     $v1, 0xB8($s1)
 /* 091C */ or     $a0, $s1, $zero
 /* 0920 */ sb     $zero, 0x4($v1)
-/* 0924 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0924 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0928 */ sw     $v1, 0x34($sp)
 /* 092C */ jalr   $t9
 /* 0930 */ nop
@@ -1622,7 +1622,7 @@ glabel Kyte_chooseNextPoint
 /* 1478 */ nop
 /* 147C */ lw     $t9, GOT_text($gp)
 /* 1480 */ or     $a0, $s1, $zero
-/* 1484 */ addiu  $t9, $t9, %lo(Kyte_func_1864)
+/* 1484 */ addiu  $t9, $t9, %lo(Kyte_checkPointBits)
 /* 1488 */ jalr   $t9
 /* 148C */ nop
 /* 1490 */ lw     $gp, 0x20($sp)
@@ -1825,7 +1825,7 @@ glabel Kyte_chooseRoutePoint
 /* 1770 */ lw     $t9, 0x270($s1)
 /* 1774 */ bne    $t8, $t9, .L17C8
 /* 1778 */ nop
-/* 177C */ lw     $t9, GOT_func_80039870($gp)
+/* 177C */ lw     $t9, GOT_routeNextPoint($gp)
 /* 1780 */ addiu  $a0, $s1, 0x240
 /* 1784 */ jalr   $t9
 /* 1788 */ nop
@@ -1837,7 +1837,7 @@ glabel Kyte_chooseRoutePoint
 .L17A0:
 /* 17A0 */ lw     $t9, GOT_text($gp)
 /* 17A4 */ lw     $a0, 0x270($s1)
-/* 17A8 */ addiu  $t9, $t9, %lo(Kyte_func_1864)
+/* 17A8 */ addiu  $t9, $t9, %lo(Kyte_checkPointBits)
 /* 17AC */ jalr   $t9
 /* 17B0 */ nop
 /* 17B4 */ lw     $gp, 0x28($sp)
@@ -1874,7 +1874,7 @@ glabel Kyte_chooseRoutePoint
 /* 1828 */ nop
 /* 182C */ lw     $gp, 0x28($sp)
 /* 1830 */ or     $a0, $s0, $zero
-/* 1834 */ lw     $t9, GOT_func_80039870($gp)
+/* 1834 */ lw     $t9, GOT_routeNextPoint($gp)
 /* 1838 */ jalr   $t9
 /* 183C */ nop
 /* 1840 */ lw     $gp, 0x28($sp)
@@ -1889,7 +1889,8 @@ glabel Kyte_chooseRoutePoint
 /* 185C */ jr     $ra
 /* 1860 */ addiu  $sp, $sp, 0x30
 
-glabel Kyte_func_1864
+# same code as Tricky_checkPointBits: returns the route point if its two game bits allow it, else 0
+glabel Kyte_checkPointBits
 /* 1864 */ lui    $gp, 0x0
 /* 1868 */ ori    $gp, $gp, 0x0
 /* 186C */ nop
@@ -4684,7 +4685,7 @@ glabel Kyte_getCommand
 /* 4060 */ srl    $t7, $t6, 31
 /* 4064 */ beql   $t7, $zero, .L40AC
 /* 4068 */ or     $v0, $zero, $zero
-/* 406C */ lw     $t9, GOT_func_80060B20($gp)
+/* 406C */ lw     $t9, GOT_diPrintf($gp)
 /* 4070 */ lw     $a0, GOT_ro($gp)
 /* 4074 */ sw     $v0, 0x24($sp)
 /* 4078 */ sw     $a1, 0x2C($sp)

@@ -21,7 +21,7 @@ dll_got
 got_import D_80092A84, 0x10
 got_import gDLL_gameplay, 0x14
 got_import texFree, 0x18
-got_import func_8003CD7C, 0x1C
+got_import texLoad, 0x1C
 got_import mmAlloc, 0x20
 got_import mathRnd, 0x24
 got_import sinCosF_A, 0x28
@@ -308,7 +308,7 @@ glabel minicStart
 /* 0394 */ addiu  $t6, $t6, %lo(data_4)
 /* 0398 */ lh     $t9, 0xFA($t5)
 /* 039C */ sll    $t7, $t9, 1
-/* 03A0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 03A0 */ lw     $t9, GOT_texLoad($gp)
 /* 03A4 */ addu   $t4, $t7, $t6
 /* 03A8 */ lh     $a0, 0x0($t4)
 /* 03AC */ jalr   $t9
@@ -549,7 +549,7 @@ glabel minicStart
 /* 0714 */ lw     $gp, 0x38($sp)
 /* 0718 */ or     $s1, $zero, $zero
 /* 071C */ sw     $v0, 0x88($t7)
-/* 0720 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0720 */ lw     $t9, GOT_texLoad($gp)
 /* 0724 */ addiu  $a0, $zero, 0x55
 /* 0728 */ jalr   $t9
 /* 072C */ nop
@@ -3936,7 +3936,7 @@ glabel minicLoadSet1
 /* 38DC */ addu   $v0, $t0, $s0
 /* 38E0 */ sw     $zero, 0x10($v0)
 .L38E4:
-/* 38E4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 38E4 */ lw     $t9, GOT_texLoad($gp)
 /* 38E8 */ lh     $t1, 0x0($s4)
 /* 38EC */ jalr   $t9
 /* 38F0 */ addu   $a0, $t1, $s1
@@ -4003,7 +4003,7 @@ glabel minicLoadSet2
 /* 39C8 */ addu   $v0, $t0, $s0
 /* 39CC */ sw     $zero, 0x50($v0)
 .L39D0:
-/* 39D0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 39D0 */ lw     $t9, GOT_texLoad($gp)
 /* 39D4 */ lh     $t1, 0x0($s4)
 /* 39D8 */ jalr   $t9
 /* 39DC */ addu   $a0, $t1, $s1

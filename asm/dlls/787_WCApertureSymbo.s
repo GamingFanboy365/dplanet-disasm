@@ -29,7 +29,7 @@ got_import camProject, 0x38
 got_import camToScreen, 0x3C
 got_import viIsOnScreen, 0x40
 got_import viGetSize, 0x44
-got_import func_80060B20, 0x48
+got_import diPrintf, 0x48
 dll_gp_relocs
     .word WCApertureSymbo_setup
     .word WCApertureSymbo_control
@@ -573,7 +573,7 @@ glabel WCApertureSymbo_getGlow
 /* 073C */ nop
 /* 0740 */ swc1   $f14, 0x44($sp)
 .L744:
-/* 0744 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0744 */ lw     $t9, GOT_diPrintf($gp)
 /* 0748 */ lw     $a0, GOT_ro($gp)
 /* 074C */ addiu  $a2, $sp, 0x44
 /* 0750 */ jalr   $t9

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import objFindNearestOtherInGroup, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import objHitsOn, 0x1C
 got_import objGetGroup, 0x20
 got_import objRemoveFromGroup, 0x24
@@ -108,7 +108,7 @@ glabel NWice_control
 /* 0108 */ slti   $at, $t2, 0x80
 /* 010C */ beqz   $at, .L134
 /* 0110 */ nop
-/* 0114 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0114 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ sw     $t0, 0x44($sp)
 /* 0120 */ jalr   $t9

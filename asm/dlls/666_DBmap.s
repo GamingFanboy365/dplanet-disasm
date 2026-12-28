@@ -21,7 +21,7 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import bcopy, 0x14
-got_import func_8003CD7C, 0x18
+got_import texLoad, 0x18
 got_import objGetPlayer, 0x1C
 got_import joyGetButtons, 0x20
 got_import D_80092A70, 0x24
@@ -188,7 +188,7 @@ glabel DBmap_setup
 .L1C4:
 /* 01C4 */ beql   $s1, $a0, .L1E4
 /* 01C8 */ lw     $a0, 0x4($s0)
-/* 01CC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 01CC */ lw     $t9, GOT_texLoad($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x20($sp)
@@ -197,7 +197,7 @@ glabel DBmap_setup
 .L1E4:
 /* 01E4 */ beql   $s1, $a0, .L204
 /* 01E8 */ addiu  $s0, $s0, 0x24
-/* 01EC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 01EC */ lw     $t9, GOT_texLoad($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x20($sp)

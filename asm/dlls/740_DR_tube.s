@@ -23,7 +23,7 @@ got_import D_8008C958, 0x20
 got_import objAdvanceAnim, 0x24
 got_import bitTableSet, 0x28
 got_import objDrawModel, 0x2C
-got_import func_80060B20, 0x30
+got_import diPrintf, 0x30
 got_import D_8008C950, 0x34
 dll_gp_relocs
     .word DR_tube_setup
@@ -399,7 +399,7 @@ glabel DR_tube_scrollTexture
 /* 04E4 */ nop
 /* 04E8 */ beqz   $v0, .L538
 /* 04EC */ lw     $gp, 0x18($sp)
-/* 04F0 */ lw     $t9, GOT_func_80060B20($gp)
+/* 04F0 */ lw     $t9, GOT_diPrintf($gp)
 /* 04F4 */ lw     $a0, GOT_ro($gp)
 /* 04F8 */ lw     $a1, 0x2C($sp)
 /* 04FC */ sw     $v0, 0x24($sp)

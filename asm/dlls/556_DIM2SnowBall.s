@@ -33,7 +33,7 @@ got_import bitTableGet, 0x48
 got_import hitTrackGetHeights, 0x4C
 got_import objGetPlayer, 0x50
 got_import vec3fDistance, 0x54
-got_import func_80036F6C, 0x58
+got_import objSetNextTint, 0x58
 got_import objDrawModel, 0x5C
 got_import objGetList, 0x60
 dll_gp_relocs
@@ -576,7 +576,7 @@ glabel DIM2SnowBall_print
 /* 07AC */ lb     $t6, 0x3F($sp)
 /* 07B0 */ beql   $t6, $zero, .L804
 /* 07B4 */ lw     $ra, 0x24($sp)
-/* 07B8 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 07B8 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 07BC */ addiu  $a0, $zero, 0x23
 /* 07C0 */ addiu  $a1, $zero, 0x17
 /* 07C4 */ jalr   $t9

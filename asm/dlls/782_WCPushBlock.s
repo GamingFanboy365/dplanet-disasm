@@ -26,7 +26,7 @@ got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
 got_import objMove, 0x34
 got_import bitTableIncrement, 0x38
-got_import func_800267A4, 0x3C
+got_import objHitsOff, 0x3C
 got_import objHitsOn, 0x40
 got_import objDrawModel, 0x44
 dll_gp_relocs
@@ -909,7 +909,7 @@ glabel WCPushBlock_control
 /* 0CB4 */ b      .LF24
 /* 0CB8 */ lw     $gp, 0x30($sp)
 .LCBC:
-/* 0CBC */ lw     $t9, GOT_func_800267A4($gp)
+/* 0CBC */ lw     $t9, GOT_objHitsOff($gp)
 /* 0CC0 */ or     $a0, $s1, $zero
 /* 0CC4 */ jalr   $t9
 /* 0CC8 */ nop

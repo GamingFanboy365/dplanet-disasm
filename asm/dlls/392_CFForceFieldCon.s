@@ -22,7 +22,7 @@ got_import bitTableSet, 0x1C
 got_import bitTableGet, 0x20
 got_import objListRemove, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_8002394C, 0x2C
+got_import objGetSidekick, 0x2C
 got_import gDLL_expgfx, 0x30
 got_import objNewPlacement, 0x34
 got_import objCreate, 0x38
@@ -289,7 +289,7 @@ glabel CFForceFieldCon_update
 /* 0358 */ lw     $ra, 0x2C($sp)
 /* 035C */ beql   $v1, $zero, .L470
 /* 0360 */ lw     $ra, 0x2C($sp)
-/* 0364 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0364 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0368 */ sw     $v1, 0x40($sp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop

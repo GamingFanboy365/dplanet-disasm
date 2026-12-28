@@ -19,7 +19,7 @@ got_import objGetPlayer, 0x10
 got_import vec3fDistanceXZ, 0x14
 got_import gDLL_animseq, 0x18
 got_import objDrawModel, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import bitTableGet, 0x24
 got_import bitTableSet, 0x28
 dll_gp_relocs
@@ -234,7 +234,7 @@ glabel CFSlideDoor1_seqCallback
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x18($sp)
 /* 02A0 */ sw     $v0, 0x2C($sp)
-/* 02A4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 02A4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $v1, 0x2C($sp)

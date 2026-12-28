@@ -26,13 +26,13 @@ got_import gDLL_newday, 0x1C
 got_import bitTableGet, 0x20
 got_import gDLL_hud, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_8002394C, 0x2C
+got_import objGetSidekick, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
 got_import sinCosF_A, 0x3C
 got_import vec3fDistanceSquaredXZ, 0x40
-got_import func_80036F6C, 0x44
+got_import objSetNextTint, 0x44
 got_import objDrawModel, 0x48
 got_import objRemoveFromGroup, 0x4C
 got_import gDLL_walkgroups, 0x50
@@ -290,7 +290,7 @@ glabel MMP_mseedrecept_control
 /* 0364 */ b      .L97C
 /* 0368 */ lw     $gp, 0x38($sp)
 .L36C:
-/* 036C */ lw     $t9, GOT_func_8002394C($gp)
+/* 036C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lbu    $v1, 0x1($s1)
@@ -527,7 +527,7 @@ glabel MMP_mseedrecept_control
 /* 06F8 */ b      .L97C
 /* 06FC */ lw     $gp, 0x38($sp)
 .L700:
-/* 0700 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0700 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0704 */ jalr   $t9
 /* 0708 */ nop
 /* 070C */ lwc1   $f16, 0xC($s2)
@@ -781,7 +781,7 @@ glabel MMP_mseedrecept_print
 /* 0AB8 */ nop
 .LABC:
 /* 0ABC */ or     $t3, $a0, $zero
-/* 0AC0 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0AC0 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0AC4 */ addiu  $a0, $t3, 0x7F
 /* 0AC8 */ andi   $t4, $a0, 0xFF
 /* 0ACC */ sll    $t5, $t4, 16
@@ -806,13 +806,13 @@ glabel MMP_mseedrecept_print
 /* 0B10 */ sra    $t8, $a0, 7
 /* 0B14 */ sll    $t9, $t8, 16
 /* 0B18 */ sra    $a0, $t9, 16
-/* 0B1C */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0B1C */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ b      .LB48
 /* 0B2C */ lw     $gp, 0x20($sp)
 .LB30:
-/* 0B30 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0B30 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0B34 */ addiu  $a0, $zero, 0xFF
 /* 0B38 */ addiu  $a1, $zero, 0xFF
 /* 0B3C */ jalr   $t9

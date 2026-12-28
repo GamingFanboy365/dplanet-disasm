@@ -23,7 +23,7 @@ got_import bitTableGet, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import objAddToGroup, 0x18
 got_import bitTableSet, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import gDLL_hud, 0x24
 got_import objGetHit, 0x28
 got_import gDLL_animseq, 0x2C
@@ -159,7 +159,7 @@ glabel CCfireflyfind_control
 /* 01A4 */ nop
 /* 01A8 */ beqz   $a2, .L23C
 /* 01AC */ nop
-/* 01B0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 01B0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ beqz   $v0, .L298

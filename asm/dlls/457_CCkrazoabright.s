@@ -23,7 +23,7 @@ got_import gDLL_gameplay, 0x20
 got_import trackFindBlock, 0x24
 got_import trackGetBlockByIndex, 0x28
 got_import blockFindShapeByTag, 0x2C
-got_import func_8004A2CC, 0x30
+got_import blockTexGet, 0x30
 dll_gp_relocs
     .word CCkrazoabright_setup
     .word CCkrazoabright_control
@@ -1425,7 +1425,7 @@ glabel CCkrazoabright_setBrightness
 /* 136C */ nop
 /* 1370 */ lw     $gp, 0x38($sp)
 /* 1374 */ lh     $a0, 0x0($v0)
-/* 1378 */ lw     $t9, GOT_func_8004A2CC($gp)
+/* 1378 */ lw     $t9, GOT_blockTexGet($gp)
 /* 137C */ jalr   $t9
 /* 1380 */ nop
 /* 1384 */ addu   $t8, $s5, $s0
@@ -1592,7 +1592,7 @@ glabel CCkrazoabright_updateFinalGlow
 /* 15CC */ nop
 /* 15D0 */ lw     $gp, 0x38($sp)
 /* 15D4 */ lh     $a0, 0x0($v0)
-/* 15D8 */ lw     $t9, GOT_func_8004A2CC($gp)
+/* 15D8 */ lw     $t9, GOT_blockTexGet($gp)
 /* 15DC */ jalr   $t9
 /* 15E0 */ nop
 /* 15E4 */ lw     $gp, 0x38($sp)

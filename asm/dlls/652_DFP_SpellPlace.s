@@ -59,7 +59,7 @@ glabel DFP_SpellPlace_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(DFP_SpellPlace_func_45C)
+/* 004C */ addiu  $t8, $t8, %lo(DFP_SpellPlace_emptySeqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lh     $t9, 0x1E($a1)
@@ -354,7 +354,8 @@ glabel DFP_SpellPlace_checkItemAct2
 /* 0454 */ jr     $ra
 /* 0458 */ addiu  $sp, $sp, 0x30
 
-glabel DFP_SpellPlace_func_45C
+# same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+glabel DFP_SpellPlace_emptySeqCallback
 /* 045C */ sw     $a0, 0x0($sp)
 /* 0460 */ sw     $a1, 0x4($sp)
 /* 0464 */ sw     $a2, 0x8($sp)

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import bitTableGet, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import objGetPlayer, 0x1C
 got_import D_8008C958, 0x20
 got_import hitTrackGetHeights, 0x24
@@ -122,7 +122,7 @@ glabel Duster_setup
 /* 0114 */ bnel   $t8, $zero, .L130
 /* 0118 */ lw     $ra, 0x1C($sp)
 .L11C:
-/* 011C */ lw     $t9, GOT_func_800267A4($gp)
+/* 011C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -518,7 +518,7 @@ glabel Duster_control
 /* 06E8 */ lw     $gp, 0x30($sp)
 /* 06EC */ addiu  $t6, $zero, 0x1
 /* 06F0 */ sb     $t6, 0x10($s1)
-/* 06F4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 06F4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 06F8 */ or     $a0, $s0, $zero
 /* 06FC */ jalr   $t9
 /* 0700 */ nop

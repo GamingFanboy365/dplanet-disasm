@@ -16,7 +16,7 @@ glabel acacheInit
     /* 1754 80000B54 AFA50054 */  sw         $a1, 0x54($sp)
     /* 1758 80000B58 AFA60058 */  sw         $a2, 0x58($sp)
     /* 175C 80000B5C AFA7005C */  sw         $a3, 0x5C($sp)
-    /* 1760 80000B60 0C005E69 */  jal        func_800179A4
+    /* 1760 80000B60 0C005E69 */  jal        mmAlign16
     /* 1764 80000B64 2404001C */   addiu     $a0, $zero, 0x1C
     /* 1768 80000B68 93AE0057 */  lbu        $t6, 0x57($sp)
     /* 176C 80000B6C 93A9005F */  lbu        $t1, 0x5F($sp)
@@ -497,7 +497,8 @@ glabel checksumRanges
     /* 1DF0 800011F0 00000000 */   nop
 endlabel checksumRanges
 
-glabel func_800011F4
+/* sets the state to 1 (record) and calls checksumRanges */
+glabel checksumRangesRecord
     /* 1DF4 800011F4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1DF8 800011F8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1DFC 800011FC 240E0001 */  addiu      $t6, $zero, 0x1
@@ -507,6 +508,6 @@ glabel func_800011F4
     /* 1E0C 8000120C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1E10 80001210 03E00008 */  jr         $ra
     /* 1E14 80001214 00000000 */   nop
-endlabel func_800011F4
+endlabel checksumRangesRecord
     /* 1E18 80001218 00000000 */  nop
     /* 1E1C 8000121C 00000000 */  nop

@@ -140,7 +140,7 @@ glabel __n_seqpReleaseVoice
     /* 7A4B8 800798B8 01CF5821 */  addu       $t3, $t6, $t7
     /* 7A4BC 800798BC AF0B0024 */  sw         $t3, 0x24($t8)
     /* 7A4C0 800798C0 8FA40044 */  lw         $a0, 0x44($sp)
-    /* 7A4C4 800798C4 0C01F0B4 */  jal        func_8007C2D0
+    /* 7A4C4 800798C4 0C01F0B4 */  jal        n_alSynSetPriority
     /* 7A4C8 800798C8 00002825 */   or        $a1, $zero, $zero
     /* 7A4CC 800798CC 8FA40044 */  lw         $a0, 0x44($sp)
     /* 7A4D0 800798D0 00002825 */  or         $a1, $zero, $zero
@@ -1334,7 +1334,8 @@ glabel amGetBusFilter
     /* 7B52C 8007A92C 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel amGetBusFilter
 
-glabel func_8007A930
+/* passes a parameter on to n_alFxParamHdl */
+glabel n_alSynSetFXParam
     /* 7B530 8007A930 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7B534 8007A934 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7B538 8007A938 AFA40020 */  sw         $a0, 0x20($sp)
@@ -1353,7 +1354,7 @@ glabel func_8007A930
     /* 7B568 8007A968 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7B56C 8007A96C 03E00008 */  jr         $ra
     /* 7B570 8007A970 00000000 */   nop
-endlabel func_8007A930
+endlabel n_alSynSetFXParam
 
 /* Sets frequency or resonance of a bus filter. */
 glabel amSetBusFilterParam

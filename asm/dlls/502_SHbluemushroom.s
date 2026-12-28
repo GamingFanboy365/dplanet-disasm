@@ -23,15 +23,15 @@ got_import objAllocMessages, 0x20
 got_import gDLL_curves, 0x24
 got_import vec3fDistance, 0x28
 got_import objAddToGroup, 0x2C
-got_import func_80023D08, 0x30
-got_import func_8002394C, 0x34
+got_import objSelectTargetPicture, 0x30
+got_import objGetSidekick, 0x34
 got_import objPopMessage, 0x38
 got_import bitTableIncrement, 0x3C
 got_import vec3fDistanceSquared, 0x40
 got_import sqrtf, 0x44
 got_import objGetHit, 0x48
 got_import gDLL_amsfx, 0x4C
-got_import func_800267A4, 0x50
+got_import objHitsOff, 0x50
 got_import hitTrackGetHeights, 0x54
 got_import hitLinesMove, 0x58
 got_import objRemoveFromGroup, 0x5C
@@ -300,7 +300,7 @@ glabel SHbluemushroom_setup
 /* 0374 */ sh     $t2, 0x134($s0)
 .L378:
 /* 0378 */ lb     $a1, 0xAD($s1)
-/* 037C */ lw     $t9, GOT_func_80023D08($gp)
+/* 037C */ lw     $t9, GOT_objSelectTargetPicture($gp)
 /* 0380 */ or     $a0, $s1, $zero
 /* 0384 */ andi   $t3, $a1, 0xFFFF
 /* 0388 */ jalr   $t9
@@ -332,7 +332,7 @@ glabel SHbluemushroom_control
 /* 03E4 */ sw     $t6, 0xD8($sp)
 /* 03E8 */ lw     $gp, 0x40($sp)
 /* 03EC */ or     $s1, $v0, $zero
-/* 03F0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03F0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ sw     $v0, 0xD0($sp)
@@ -520,7 +520,7 @@ glabel SHbluemushroom_control
 /* 06AC */ or     $a0, $s2, $zero
 /* 06B0 */ ori    $t1, $t0, 0x4000
 /* 06B4 */ sh     $t1, 0x6($s2)
-/* 06B8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 06B8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ b      .L6D8
@@ -1409,7 +1409,7 @@ glabel SHbluemushroom_updateState
 /* 1370 */ or     $a0, $s1, $zero
 /* 1374 */ ori    $t0, $t8, 0x4000
 /* 1378 */ sh     $t0, 0x6($s1)
-/* 137C */ lw     $t9, GOT_func_800267A4($gp)
+/* 137C */ lw     $t9, GOT_objHitsOff($gp)
 /* 1380 */ jalr   $t9
 /* 1384 */ nop
 /* 1388 */ b      .L1544

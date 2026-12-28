@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import objAllocMessages, 0x10
-got_import func_80023A00, 0x14
+got_import objSetOrder, 0x14
 got_import dllLoad, 0x18
 got_import bitTableGet, 0x1C
 got_import objAddToGroup, 0x20
-got_import func_8002394C, 0x24
+got_import objGetSidekick, 0x24
 got_import objGetPlayer, 0x28
 got_import objSetAnim, 0x2C
 got_import D_8008C950, 0x30
@@ -109,7 +109,7 @@ glabel DIMCannon_setup
 /* 0080 */ b      .L144
 /* 0084 */ lw     $gp, 0x18($sp)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_80023A00($gp)
+/* 0088 */ lw     $t9, GOT_objSetOrder($gp)
 /* 008C */ or     $a0, $s0, $zero
 /* 0090 */ addiu  $a1, $zero, 0x5A
 /* 0094 */ jalr   $t9
@@ -183,7 +183,7 @@ glabel DIMCannon_control
 /* 0190 */ sw     $s0, 0x24($sp)
 /* 0194 */ sw     $a0, 0x58($sp)
 /* 0198 */ lw     $t6, 0x58($sp)
-/* 019C */ lw     $t9, GOT_func_8002394C($gp)
+/* 019C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01A0 */ lw     $t7, 0x4C($t6)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ sw     $t7, 0x50($sp)
@@ -516,7 +516,7 @@ glabel DIMCannon_control
 /* 0668 */ lbu    $t3, 0x26($s0)
 /* 066C */ bnez   $t3, .L6D0
 /* 0670 */ nop
-/* 0674 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0674 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0678 */ jalr   $t9
 /* 067C */ nop
 /* 0680 */ beqz   $v0, .L6AC
@@ -633,7 +633,7 @@ glabel DIMCannon_control
 /* 0828 */ lbu    $t5, 0x26($s0)
 /* 082C */ bnel   $t5, $zero, .L890
 /* 0830 */ lw     $t7, 0x58($sp)
-/* 0834 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0834 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ beqz   $v0, .L86C

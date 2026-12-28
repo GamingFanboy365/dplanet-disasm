@@ -28,14 +28,14 @@ got_import mathRnd, 0x34
 got_import bitTableSet, 0x38
 got_import joyMaskButtons, 0x3C
 dll_gp_relocs
-    .word DIM2PrisonMammo_func_0
+    .word DIM2PrisonMammo_initStates
     .word DIM2PrisonMammo_ctor
     .word DIM2PrisonMammo_setup
     .word DIM2PrisonMammo_control
     .word DIM2PrisonMammo_updateFocusPoint
     .word DIM2PrisonMammo_print
     .word DIM2PrisonMammo_seqCallback
-    .word DIM2PrisonMammo_func_46C
+    .word DIM2PrisonMammo_stopMoving
     .word DIM2PrisonMammo_logicChoose
     .word DIM2PrisonMammo_stateTalkable
     .word DIM2PrisonMammo_stateIdle
@@ -45,7 +45,8 @@ dll_got_end
 
 dll_text
 
-glabel DIM2PrisonMammo_func_0
+# same code as WG_PollenPod_initStates: fills the tables of 4 move states and 1 logic state
+glabel DIM2PrisonMammo_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -79,7 +80,7 @@ glabel DIM2PrisonMammo_ctor
 /* 0070 */ sw     $gp, 0x18($sp)
 /* 0074 */ sw     $a0, 0x20($sp)
 /* 0078 */ lw     $t9, GOT_text($gp)
-/* 007C */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_0)
+/* 007C */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_initStates)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -363,7 +364,8 @@ glabel DIM2PrisonMammo_seqCallback
 /* 0464 */ jr     $ra
 /* 0468 */ nop
 
-glabel DIM2PrisonMammo_func_46C
+# same code as Sabre_stopMoving: sets all speeds to 0
+glabel DIM2PrisonMammo_stopMoving
 /* 046C */ lui    $gp, 0x0
 /* 0470 */ ori    $gp, $gp, 0x0
 /* 0474 */ nop
@@ -441,7 +443,7 @@ glabel DIM2PrisonMammo_stateTalkable
 /* 0568 */ lw     $t9, GOT_text($gp)
 /* 056C */ lw     $t6, 0xB8($s0)
 /* 0570 */ sw     $a1, 0x2C($sp)
-/* 0574 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_46C)
+/* 0574 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_stopMoving)
 /* 0578 */ or     $a0, $s0, $zero
 /* 057C */ jalr   $t9
 /* 0580 */ sw     $t6, 0x24($sp)
@@ -515,7 +517,7 @@ glabel DIM2PrisonMammo_stateIdle
 /* 0678 */ lw     $t9, GOT_text($gp)
 /* 067C */ lw     $t6, 0xB8($s0)
 /* 0680 */ sw     $a1, 0x2C($sp)
-/* 0684 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_46C)
+/* 0684 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_stopMoving)
 /* 0688 */ or     $a0, $s0, $zero
 /* 068C */ jalr   $t9
 /* 0690 */ sw     $t6, 0x24($sp)
@@ -574,7 +576,7 @@ glabel DIM2PrisonMammo_stateRandomAnim
 /* 0750 */ lw     $t9, GOT_text($gp)
 /* 0754 */ lw     $a0, 0x20($sp)
 /* 0758 */ or     $a1, $s0, $zero
-/* 075C */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_46C)
+/* 075C */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_stopMoving)
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ lw     $t6, 0x0($s0)

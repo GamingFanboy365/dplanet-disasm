@@ -18,7 +18,7 @@ dll_got
 got_import objAddToGroup, 0x10
 got_import objGetPlayer, 0x14
 got_import vec3fDistance, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import camDistanceToActive, 0x20
 got_import objDrawModel, 0x24
 got_import objRemoveFromGroup, 0x28
@@ -99,7 +99,7 @@ glabel CFMagicWall_control
 /* 00CC */ sw     $a0, 0x20($sp)
 /* 00D0 */ lw     $gp, 0x18($sp)
 /* 00D4 */ swc1   $f0, 0x28($sp)
-/* 00D8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00D8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)
@@ -123,7 +123,7 @@ glabel CFMagicWall_control
 /* 012C */ b      .L160
 /* 0130 */ mov.s  $f2, $f0
 .L134:
-/* 0134 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0134 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x18($sp)

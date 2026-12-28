@@ -18,9 +18,9 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import bitTableGet, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import bitTableSet, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import objGetPlayer, 0x24
 got_import vec3fDistanceSquared, 0x28
 got_import gDLL_modgfx, 0x2C
@@ -146,7 +146,7 @@ glabel DIMLogFire_control
 /* 0158 */ lb     $t7, 0x18($s0)
 /* 015C */ bgtz   $t7, .L1A8
 /* 0160 */ nop
-/* 0164 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0164 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0168 */ lw     $a0, 0x38($sp)
 /* 016C */ sw     $v1, 0x28($sp)
 /* 0170 */ jalr   $t9
@@ -164,7 +164,7 @@ glabel DIMLogFire_control
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x20($sp)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 01A8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ beqz   $v0, .L24C

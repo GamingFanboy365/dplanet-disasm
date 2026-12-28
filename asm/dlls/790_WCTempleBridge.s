@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import bitTableSet, 0x18
 got_import D_8008C950, 0x1C
 got_import objHitsOn, 0x20
@@ -28,7 +28,7 @@ dll_gp_relocs
     .word WCTempleBridge_control
     .word WCTempleBridge_print
     .word WCTempleBridge_seqCallback
-    .word WCTempleBridge_func_644
+    .word WCTempleBridge_scrollTextures
     .word WCTempleBridge_waveVertices
 dll_data_relocs
 dll_got_end
@@ -239,7 +239,7 @@ glabel WCTempleBridge_setup
 /* 02C0 */ b      .L2E0
 /* 02C4 */ lhu    $t7, 0xB0($s1)
 .L2C8:
-/* 02C8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 02C8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 02CC */ or     $a0, $s1, $zero
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
@@ -270,7 +270,7 @@ glabel WCTempleBridge_control
 /* 0324 */ lw     $t9, GOT_text($gp)
 /* 0328 */ lw     $s0, 0xB8($s1)
 /* 032C */ lw     $t6, 0x4C($s1)
-/* 0330 */ addiu  $t9, $t9, %lo(WCTempleBridge_func_644)
+/* 0330 */ addiu  $t9, $t9, %lo(WCTempleBridge_scrollTextures)
 /* 0334 */ or     $a0, $s1, $zero
 /* 0338 */ or     $a1, $s0, $zero
 /* 033C */ jalr   $t9
@@ -324,7 +324,7 @@ glabel WCTempleBridge_control
 /* 03EC */ b      .L408
 /* 03F0 */ lw     $gp, 0x20($sp)
 .L3F4:
-/* 03F4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 03F4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 03F8 */ or     $a0, $s1, $zero
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -427,7 +427,7 @@ glabel WCTempleBridge_seqCallback
 /* 0530 */ sw     $t6, 0x20($sp)
 /* 0534 */ lw     $a1, 0xB8($a0)
 /* 0538 */ sb     $zero, 0x62($t7)
-/* 053C */ addiu  $t9, $t9, %lo(WCTempleBridge_func_644)
+/* 053C */ addiu  $t9, $t9, %lo(WCTempleBridge_scrollTextures)
 /* 0540 */ sw     $a0, 0x30($sp)
 /* 0544 */ jalr   $t9
 /* 0548 */ sw     $a1, 0x2C($sp)
@@ -499,7 +499,8 @@ glabel WCTempleBridge_seqCallback
 /* 063C */ jr     $ra
 /* 0640 */ nop
 
-glabel WCTempleBridge_func_644
+# same code as DIMMagicBridge_scrollTextures: Scrolls 20 textures and moves on the wave.
+glabel WCTempleBridge_scrollTextures
 /* 0644 */ lui    $gp, 0x0
 /* 0648 */ ori    $gp, $gp, 0x0
 /* 064C */ nop

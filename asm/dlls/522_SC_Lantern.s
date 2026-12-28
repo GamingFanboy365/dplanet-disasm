@@ -15,7 +15,7 @@ dll_export SC_Lantern_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import objHitsOn, 0x14
 got_import gDLL_newday, 0x18
 got_import camGetActive, 0x1C
@@ -30,7 +30,7 @@ got_import camGetDirectionFrom, 0x3C
 got_import viIsOnScreen, 0x40
 got_import envLightFxStart, 0x44
 got_import gDLL_amsfx, 0x48
-got_import func_80036F6C, 0x4C
+got_import objSetNextTint, 0x4C
 got_import objDrawModel, 0x50
 got_import gDLL_partfx, 0x54
 got_import gDLL_expgfx, 0x58
@@ -156,7 +156,7 @@ glabel SC_Lantern_setup
 /* 0180 */ andi   $t3, $t2, 0x1
 /* 0184 */ beqz   $t3, .L1A8
 /* 0188 */ nop
-/* 018C */ lw     $t9, GOT_func_800267A4($gp)
+/* 018C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0190 */ sw     $a0, 0x20($sp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -571,7 +571,7 @@ glabel SC_Lantern_print
 /* 078C */ lw     $v0, 0xB8($t6)
 /* 0790 */ beqz   $t7, .L92C
 /* 0794 */ lw     $v1, 0x4C($t6)
-/* 0798 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0798 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 079C */ lbu    $a0, 0x20($v1)
 /* 07A0 */ lbu    $a1, 0x21($v1)
 /* 07A4 */ lbu    $a2, 0x22($v1)

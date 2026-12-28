@@ -52,7 +52,7 @@ glabel crashThreadMain
     /* 380B0 800374B0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 380B4 800374B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 380B8 800374B8 AFA40030 */  sw         $a0, 0x30($sp)
-    /* 380BC 800374BC 0C005181 */  jal        func_80014604
+    /* 380BC 800374BC 0C005181 */  jal        mainGetScheduler
     /* 380C0 800374C0 AFA0002C */   sw        $zero, 0x2C($sp)
     /* 380C4 800374C4 3C0F8009 */  lui        $t7, %hi(D_80091774)
     /* 380C8 800374C8 AFA20028 */  sw         $v0, 0x28($sp)

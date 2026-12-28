@@ -34,7 +34,7 @@ got_import dllLoad, 0x14
 got_import gDLL_objcollide, 0x18
 got_import objSetAnim, 0x1C
 got_import objAddToGroup, 0x20
-got_import func_8003CD7C, 0x24
+got_import texLoad, 0x24
 got_import bitTableGet, 0x28
 got_import objMoverReset, 0x2C
 got_import objGetPlayer, 0x30
@@ -249,12 +249,12 @@ glabel IMSnow_setup
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
 /* 0228 */ addiu  $a0, $zero, 0x89
-/* 022C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 022C */ lw     $t9, GOT_texLoad($gp)
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x28($sp)
 /* 023C */ addiu  $a0, $zero, 0x3C
-/* 0240 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0240 */ lw     $t9, GOT_texLoad($gp)
 /* 0244 */ lw     $at, GOT_bss($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ sw     $v0, %lo(bss_0)($at)

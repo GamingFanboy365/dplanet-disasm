@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import texFree, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import objAddToGroup, 0x18
 got_import bzero, 0x1C
 got_import objAllocMessages, 0x20
@@ -38,7 +38,7 @@ got_import objGetWorldPosition, 0x5C
 got_import objCalcOpacity, 0x60
 got_import sqrtf, 0x64
 got_import objRemoveFromGroup, 0x68
-got_import func_80008E08, 0x6C
+got_import voxPathFree, 0x6C
 got_import gDLL_expgfx, 0x70
 got_import objPopMessage, 0x74
 got_import objGetPlayer, 0x78
@@ -60,7 +60,7 @@ got_import dlSetCombine, 0xB4
 got_import dlSetOtherMode, 0xB8
 got_import camPushTransform, 0xBC
 got_import dlTriangles, 0xC0
-got_import func_8003DB5C, 0xC4
+got_import texResetState, 0xC4
 got_import lightSetPrimColour, 0xC8
 got_import hitCheckLine, 0xCC
 got_import voxCellToWorld, 0xD0
@@ -164,7 +164,7 @@ glabel RobotPatrol_setup
 /* 00BC */ lw     $t6, 0x0($s0)
 /* 00C0 */ bnez   $t6, .LE0
 /* 00C4 */ nop
-/* 00C8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00C8 */ lw     $t9, GOT_texLoad($gp)
 /* 00CC */ addiu  $a0, $zero, 0x127
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
@@ -176,7 +176,7 @@ glabel RobotPatrol_setup
 /* 00E8 */ lw     $t7, 0x0($s0)
 /* 00EC */ bnez   $t7, .L10C
 /* 00F0 */ nop
-/* 00F4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00F4 */ lw     $t9, GOT_texLoad($gp)
 /* 00F8 */ addiu  $a0, $zero, 0x16F
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
@@ -870,7 +870,7 @@ glabel RobotPatrol_free
 /* 0B44 */ nop
 /* 0B48 */ lw     $gp, 0x18($sp)
 /* 0B4C */ lw     $t6, 0x28($sp)
-/* 0B50 */ lw     $t9, GOT_func_80008E08($gp)
+/* 0B50 */ lw     $t9, GOT_voxPathFree($gp)
 /* 0B54 */ lw     $a1, 0xB8($t6)
 /* 0B58 */ addiu  $a0, $a1, 0x24
 /* 0B5C */ jalr   $t9
@@ -3063,7 +3063,7 @@ glabel RobotPatrol_drawBeam
 /* 2B88 */ lw     $gp, 0x28($sp)
 /* 2B8C */ sb     $zero, 0x50($s0)
 .L2B90:
-/* 2B90 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 2B90 */ lw     $t9, GOT_texResetState($gp)
 /* 2B94 */ jalr   $t9
 /* 2B98 */ nop
 /* 2B9C */ lw     $gp, 0x28($sp)

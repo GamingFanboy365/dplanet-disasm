@@ -27,7 +27,7 @@ got_import D_8008C958, 0x30
 got_import objDrawModel, 0x34
 got_import mmFree, 0x38
 got_import D_80092A70, 0x3C
-got_import func_8001647C, 0x40
+got_import mathFloor, 0x40
 got_import D_80092A74, 0x44
 got_import sqrtf, 0x48
 dll_gp_relocs
@@ -1720,7 +1720,7 @@ glabel XYZAnimator_measure
 /* 1874 */ lw     $ra, 0x4C($sp)
 /* 1878 */ lw     $s2, GOT_D_80092A70($gp)
 /* 187C */ lwc1   $f4, 0xC($s0)
-/* 1880 */ lw     $t9, GOT_func_8001647C($gp)
+/* 1880 */ lw     $t9, GOT_mathFloor($gp)
 /* 1884 */ lwc1   $f6, 0x0($s2)
 /* 1888 */ lui    $at, 0x4420
 /* 188C */ mtc1   $at, $f10
@@ -1731,7 +1731,7 @@ glabel XYZAnimator_measure
 /* 18A0 */ lwc1   $f16, 0x14($s0)
 /* 18A4 */ lui    $at, 0x4420
 /* 18A8 */ lw     $s4, GOT_D_80092A74($gp)
-/* 18AC */ lw     $t9, GOT_func_8001647C($gp)
+/* 18AC */ lw     $t9, GOT_mathFloor($gp)
 /* 18B0 */ mtc1   $at, $f6
 /* 18B4 */ lwc1   $f18, 0x0($s4)
 /* 18B8 */ or     $s1, $v0, $zero

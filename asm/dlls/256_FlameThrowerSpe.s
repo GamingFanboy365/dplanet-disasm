@@ -14,14 +14,14 @@ dll_export FlameThrowerSpe_getModelFlags  # 5
 dll_export FlameThrowerSpe_getStateSize  # 6
 dll_export FlameThrowerSpe_setPose  # 7
 dll_export FlameThrowerSpe_setOn  # 8
-dll_export FlameThrowerSpe_func_B9C  # 9
+dll_export FlameThrowerSpe_emptyExport9  # 9
 dll_header_end
 
 dll_got
 got_import objNewPlacement, 0x10
 got_import objCreate, 0x14
 got_import mathRnd, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import mtxfFromTransform, 0x20
 got_import gDLL_amsfx, 0x24
 got_import D_8008C950, 0x28
@@ -152,7 +152,7 @@ glabel FlameThrowerSpe_setup
 /* 0188 */ sb     $zero, 0x41($s5)
 /* 018C */ bne    $s3, $fp, .LC8
 /* 0190 */ sb     $s7, 0x25($s2)
-/* 0194 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0194 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ beqz   $v0, .L1C4
@@ -850,8 +850,9 @@ glabel FlameThrowerSpe_setOn
 /* 0B94 */ jr     $ra
 /* 0B98 */ nop
 
+# same code as dll81_func_4DC
 # export 9
-glabel FlameThrowerSpe_func_B9C
+glabel FlameThrowerSpe_emptyExport9
 /* 0B9C */ sw     $a0, 0x0($sp)
 /* 0BA0 */ sw     $a1, 0x4($sp)
 /* 0BA4 */ sw     $a2, 0x8($sp)

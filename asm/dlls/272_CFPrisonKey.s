@@ -40,19 +40,19 @@ got_import gDLL_expgfx, 0x48
 got_import gDLL_animseq, 0x4C
 got_import objSendMessage, 0x50
 got_import bitTableSet, 0x54
-got_import func_80036F6C, 0x58
+got_import objSetNextTint, 0x58
 got_import objDrawModel, 0x5C
 got_import objRemoveFromGroup, 0x60
 got_import sinCosF_A, 0x64
 got_import sinCosF_B, 0x68
 got_func   CFPrisonKey_throw, 0x6C
-got_import func_8004D974, 0x70
+got_import shadowSetChanged, 0x70
 got_import shadowGetStrength, 0x74
 got_import mathRnd, 0x78
 got_import hitTrackGetHeights, 0x7C
 got_import sqrtf, 0x80
 got_import objMove, 0x84
-got_import func_8002394C, 0x88
+got_import objGetSidekick, 0x88
 got_import bitTableIncrement, 0x8C
 got_import hitsFindZone, 0x90
 got_import mapSaveObjectPosition, 0x94
@@ -772,7 +772,7 @@ glabel CFPrisonKey_print
 /* 0A24 */ lbu    $t5, 0x3A($v0)
 /* 0A28 */ beqz   $t5, .LA48
 /* 0A2C */ nop
-/* 0A30 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0A30 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0A34 */ lbu    $a0, 0x3C($v0)
 /* 0A38 */ lbu    $a1, 0x3D($v0)
 /* 0A3C */ jalr   $t9
@@ -962,7 +962,7 @@ glabel CFPrisonKey_animate
 /* 0CC8 */ nop
 /* 0CCC */ bc1f   .LD68
 /* 0CD0 */ nop
-/* 0CD4 */ lw     $t9, GOT_func_8004D974($gp)
+/* 0CD4 */ lw     $t9, GOT_shadowSetChanged($gp)
 /* 0CD8 */ addiu  $a0, $zero, 0x1
 /* 0CDC */ sw     $t0, 0x38($sp)
 /* 0CE0 */ jalr   $t9
@@ -1401,7 +1401,7 @@ glabel CFPrisonKey_collect
 /* 1338 */ sw     $t7, 0x78($sp)
 /* 133C */ lw     $gp, 0x28($sp)
 /* 1340 */ sw     $v0, 0x70($sp)
-/* 1344 */ lw     $t9, GOT_func_8002394C($gp)
+/* 1344 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1348 */ jalr   $t9
 /* 134C */ nop
 /* 1350 */ sw     $v0, 0x6C($sp)

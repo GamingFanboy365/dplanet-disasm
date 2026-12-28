@@ -30,7 +30,7 @@ got_import gDLL_amsfx, 0x3C
 got_import objSetAnim, 0x40
 got_import hitAddExtraObject, 0x44
 got_import D_8008C958, 0x48
-got_import func_800267A4, 0x4C
+got_import objHitsOff, 0x4C
 got_import objDelete, 0x50
 got_import bitTableSet, 0x54
 dll_gp_relocs
@@ -188,7 +188,7 @@ glabel RopeBaddie_setup
 /* 01A4 */ lw     $t8, GOT_text($gp)
 /* 01A8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 01AC */ or     $a2, $zero, $zero
-/* 01B0 */ addiu  $t8, $t8, %lo(RopeBaddie_func_E84)
+/* 01B0 */ addiu  $t8, $t8, %lo(RopeBaddie_emptySeqCallback)
 /* 01B4 */ sw     $t8, 0xBC($a0)
 /* 01B8 */ lw     $t0, 0x0($t0)
 /* 01BC */ lw     $t1, 0x0($t0)
@@ -1083,7 +1083,8 @@ glabel RopeBaddie_playStepSound
 /* 0E7C */ jr     $ra
 /* 0E80 */ nop
 
-glabel RopeBaddie_func_E84
+# same code as animseqReturnZeroExport15
+glabel RopeBaddie_emptySeqCallback
 /* 0E84 */ sw     $a0, 0x0($sp)
 /* 0E88 */ sw     $a1, 0x4($sp)
 /* 0E8C */ sw     $a2, 0x8($sp)
@@ -2438,7 +2439,7 @@ glabel RopeBaddie_stateDie
 /* 21F4 */ sw     $zero, 0x2C8($a1)
 /* 21F8 */ sb     $zero, 0x25B($a1)
 /* 21FC */ sb     $zero, 0x33D($a1)
-/* 2200 */ lw     $t9, GOT_func_800267A4($gp)
+/* 2200 */ lw     $t9, GOT_objHitsOff($gp)
 /* 2204 */ jalr   $t9
 /* 2208 */ nop
 /* 220C */ lw     $a0, 0x20($sp)

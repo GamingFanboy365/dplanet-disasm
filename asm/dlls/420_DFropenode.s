@@ -25,7 +25,7 @@ dll_export DFropenode_unlink  # 16
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import objAddToGroup, 0x14
 got_import objGetList, 0x18
 got_import sqrtf, 0x1C
@@ -90,7 +90,7 @@ glabel DFropenode_setup
 /* 0040 */ lbu    $v1, %lo(data_4)($v1)
 /* 0044 */ bnez   $v1, .L70
 /* 0048 */ nop
-/* 004C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 004C */ lw     $t9, GOT_texLoad($gp)
 /* 0050 */ addiu  $a0, $zero, 0x3CA
 /* 0054 */ jalr   $t9
 /* 0058 */ nop

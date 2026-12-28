@@ -21,7 +21,7 @@ got_import objGetPlayer, 0x18
 got_import gDLL_animseq, 0x1C
 got_import vec3fDistance, 0x20
 got_import bitTableSet, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import D_8008C958, 0x2C
 got_import objListRemove, 0x30
 got_import D_8008C950, 0x34
@@ -53,7 +53,7 @@ dll_gp_relocs
     .word CFRemovalSharpy_walkToBarrel
     .word CFRemovalSharpy_throwBarrel
     .word CFRemovalSharpy_startCurve
-    .word CFRemovalSharpy_func_10D4
+    .word CFRemovalSharpy_advanceCurve
     .word CFRemovalSharpy_walkToObject
     .word CFRemovalSharpy_walkToPoint
     .word CFRemovalSharpy_findCurvePoint
@@ -314,7 +314,7 @@ glabel CFRemovalSharpy_control
 /* 0388 */ b      .L450
 /* 038C */ lw     $gp, 0x28($sp)
 .L390:
-/* 0390 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0390 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0394 */ or     $a0, $s1, $zero
 /* 0398 */ jalr   $t9
 /* 039C */ nop
@@ -1238,7 +1238,8 @@ glabel CFRemovalSharpy_startCurve
 /* 10CC */ jr     $ra
 /* 10D0 */ nop
 
-glabel CFRemovalSharpy_func_10D4
+# same code as movelibAdvanceCurve
+glabel CFRemovalSharpy_advanceCurve
 /* 10D4 */ lui    $gp, 0x0
 /* 10D8 */ ori    $gp, $gp, 0x0
 /* 10DC */ nop
@@ -1591,7 +1592,7 @@ glabel CFRemovalSharpy_patrol
 /* 15E4 */ lw     $t9, GOT_text($gp)
 /* 15E8 */ or     $a0, $s0, $zero
 /* 15EC */ lw     $a1, 0x34($sp)
-/* 15F0 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_10D4)
+/* 15F0 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_advanceCurve)
 /* 15F4 */ jalr   $t9
 /* 15F8 */ lw     $a2, 0x38($sp)
 /* 15FC */ lw     $gp, 0x20($sp)

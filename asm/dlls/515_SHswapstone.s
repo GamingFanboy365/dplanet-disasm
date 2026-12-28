@@ -24,11 +24,11 @@ got_import objAdvanceAnim, 0x24
 got_import objDrawModel, 0x28
 got_import objGetPlayer, 0x2C
 got_import objGetAttachPoint, 0x30
-got_import func_8000F44C, 0x34
+got_import menuGetCurrent, 0x34
 got_import menuRequest, 0x38
 got_import gDLL_gameplay, 0x3C
 got_import mapWarp, 0x40
-got_import func_8000F45C, 0x44
+got_import menuGetDll, 0x44
 got_import gDLL_screen, 0x48
 got_import joyGetStickSteps, 0x4C
 dll_gp_relocs
@@ -372,7 +372,7 @@ glabel SHswapstone_seqCallback
 /* 0474 */ sw     $s0, 0x14($sp)
 /* 0478 */ sw     $a1, 0x34($sp)
 /* 047C */ sw     $a3, 0x3C($sp)
-/* 0480 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0480 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0484 */ lw     $s2, 0xB8($a0)
 /* 0488 */ jalr   $t9
 /* 048C */ nop
@@ -737,13 +737,13 @@ glabel SHswapstone_seqCallback
 /* 09D0 */ b      .LA2C
 /* 09D4 */ addu   $v1, $v0, $s1
 .L9D8:
-/* 09D8 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 09D8 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ addiu  $at, $zero, 0x10
 /* 09E8 */ bne    $v0, $at, .LA1C
 /* 09EC */ lw     $gp, 0x28($sp)
-/* 09F0 */ lw     $t9, GOT_func_8000F45C($gp)
+/* 09F0 */ lw     $t9, GOT_menuGetDll($gp)
 /* 09F4 */ jalr   $t9
 /* 09F8 */ nop
 /* 09FC */ lw     $t5, 0x0($v0)

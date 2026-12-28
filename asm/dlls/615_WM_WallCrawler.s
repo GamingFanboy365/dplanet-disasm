@@ -32,21 +32,21 @@ got_import bitTableSet, 0x44
 got_import gDLL_partfx, 0x48
 got_import objGetHit, 0x4C
 got_import gDLL_newlfx, 0x50
-got_import func_8002394C, 0x54
+got_import objGetSidekick, 0x54
 got_import vec3fDistance, 0x58
 got_import D_8008C958, 0x5C
 got_import sqrtf, 0x60
 got_import hitTrackGetHeights, 0x64
 got_import vec3fDistanceXZ, 0x68
 got_import vec3fNormalise, 0x6C
-got_import func_80060B20, 0x70
+got_import diPrintf, 0x70
 got_import objSendMessage, 0x74
 got_import arctan2f, 0x78
 got_import objAddHit, 0x7C
 got_import objDrawModel, 0x80
 got_import objRemoveFromGroup, 0x84
 got_import vec3fRotate, 0x88
-got_import func_800267A4, 0x8C
+got_import objHitsOff, 0x8C
 got_import objDelete, 0x90
 got_import objListRemove, 0x94
 dll_gp_relocs
@@ -683,7 +683,7 @@ glabel WM_WallCrawler_control
 /* 090C */ addiu  $at, $zero, 0x5
 /* 0910 */ beql   $t6, $at, .L9C4
 /* 0914 */ lb     $t4, 0x292($s1)
-/* 0918 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0918 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ beqz   $v0, .L9C0
@@ -1256,7 +1256,7 @@ glabel WM_WallCrawler_control
 /* 1188 */ mul.s  $f8, $f6, $f18
 /* 118C */ swc1   $f8, 0x2C($s0)
 .L1190:
-/* 1190 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1190 */ lw     $t9, GOT_diPrintf($gp)
 /* 1194 */ lw     $a0, GOT_ro($gp)
 /* 1198 */ addiu  $a1, $sp, 0x68
 /* 119C */ jalr   $t9
@@ -1924,7 +1924,7 @@ glabel WM_WallCrawler_remove
 /* 1B0C */ lw     $t6, 0x14($v0)
 /* 1B10 */ bnez   $t6, .L1B44
 /* 1B14 */ nop
-/* 1B18 */ lw     $t9, GOT_func_800267A4($gp)
+/* 1B18 */ lw     $t9, GOT_objHitsOff($gp)
 /* 1B1C */ or     $a0, $s0, $zero
 /* 1B20 */ jalr   $t9
 /* 1B24 */ nop
@@ -1942,7 +1942,7 @@ glabel WM_WallCrawler_remove
 /* 1B50 */ nop
 /* 1B54 */ lw     $gp, 0x18($sp)
 /* 1B58 */ or     $a0, $s0, $zero
-/* 1B5C */ lw     $t9, GOT_func_800267A4($gp)
+/* 1B5C */ lw     $t9, GOT_objHitsOff($gp)
 /* 1B60 */ jalr   $t9
 /* 1B64 */ nop
 /* 1B68 */ lw     $gp, 0x18($sp)

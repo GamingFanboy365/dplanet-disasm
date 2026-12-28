@@ -28,7 +28,7 @@ got_import objNewPlacement, 0x28
 got_import objCreate, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_amsfx, 0x34
-got_import func_80060B20, 0x38
+got_import diPrintf, 0x38
 got_import gDLL_partfx, 0x3C
 got_import D_8008C950, 0x40
 got_import bitTableDecrement, 0x44
@@ -457,7 +457,7 @@ glabel LanternFireFly_control
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x30($sp)
 .L5DC:
-/* 05DC */ lw     $t9, GOT_func_80060B20($gp)
+/* 05DC */ lw     $t9, GOT_diPrintf($gp)
 /* 05E0 */ lw     $a0, GOT_ro($gp)
 /* 05E4 */ lw     $a1, 0x68($sp)
 /* 05E8 */ jalr   $t9

@@ -21,7 +21,7 @@ got_import objGetHit, 0x18
 got_import objGetPlayer, 0x1C
 got_import gDLL_partfx, 0x20
 got_import sinCosF_A, 0x24
-got_import func_80036F6C, 0x28
+got_import objSetNextTint, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word SB_Propeller_setup
@@ -476,7 +476,7 @@ glabel SB_Propeller_print
 /* 0648 */ bltz   $a1, .L638
 /* 064C */ nop
 .L650:
-/* 0650 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0650 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0654 */ andi   $t2, $a1, 0xFF
 /* 0658 */ sll    $a2, $t2, 16
 /* 065C */ sra    $t3, $a2, 16

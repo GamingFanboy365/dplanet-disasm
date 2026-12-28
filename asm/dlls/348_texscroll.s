@@ -20,8 +20,8 @@ got_import D_8008C950, 0x14
 got_import trackFindBlock, 0x18
 got_import trackGetBlockByIndex, 0x1C
 got_import objDrawModel, 0x20
-got_import mapSetupGetList, 0x24
-got_import func_8003E960, 0x28
+got_import tablesGet, 0x24
+got_import texFindLoaded, 0x28
 dll_gp_relocs
     .word texscroll_setup
     .word texscroll_control
@@ -474,7 +474,7 @@ glabel texscroll_findTexture
 /* 05E8 */ b      .L680
 /* 05EC */ sb     $t7, 0x19($t8)
 .L5F0:
-/* 05F0 */ lw     $t9, GOT_mapSetupGetList($gp)
+/* 05F0 */ lw     $t9, GOT_tablesGet($gp)
 /* 05F4 */ addiu  $a0, $zero, 0xE
 /* 05F8 */ sw     $a2, 0x34($sp)
 /* 05FC */ jalr   $t9
@@ -484,7 +484,7 @@ glabel texscroll_findTexture
 /* 060C */ lw     $a2, 0x34($sp)
 /* 0610 */ lw     $t9, 0x24($sp)
 /* 0614 */ lh     $t0, 0x18($t9)
-/* 0618 */ lw     $t9, GOT_func_8003E960($gp)
+/* 0618 */ lw     $t9, GOT_texFindLoaded($gp)
 /* 061C */ sll    $t1, $t0, 2
 /* 0620 */ addu   $t2, $v0, $t1
 /* 0624 */ lw     $a0, 0x0($t2)

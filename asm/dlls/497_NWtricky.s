@@ -18,14 +18,14 @@ dll_got
 got_import gDLL_gameplay, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
 got_import objGetPlayer, 0x28
 got_import objFindByPlacementId, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import gDLL_subtitles, 0x34
-got_import func_80010D9C, 0x38
+got_import joyGetPressedRaw, 0x38
 got_import gDLL_hud, 0x3C
 dll_gp_relocs
     .word NWtricky_setup
@@ -95,7 +95,7 @@ glabel NWtricky_setup
 /* 00BC */ nop
 /* 00C0 */ bnez   $v0, .L114
 /* 00C4 */ lw     $gp, 0x18($sp)
-/* 00C8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00C8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x18($sp)
@@ -132,7 +132,7 @@ glabel NWtricky_control
 /* 0140 */ addiu  $sp, $sp, -0x50
 /* 0144 */ sw     $ra, 0x2C($sp)
 /* 0148 */ sw     $gp, 0x28($sp)
-/* 014C */ lw     $t9, GOT_func_8002394C($gp)
+/* 014C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0150 */ lw     $v1, 0xB8($a0)
 /* 0154 */ jalr   $t9
 /* 0158 */ sw     $v1, 0x4C($sp)
@@ -481,7 +481,7 @@ glabel NWtricky_seqCallback
 /* 0644 */ lbu    $t6, 0x1($t1)
 /* 0648 */ bnez   $t6, .L8AC
 /* 064C */ nop
-/* 0650 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0650 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0654 */ sw     $a3, 0x30($sp)
 /* 0658 */ sw     $t1, 0x24($sp)
 /* 065C */ jalr   $t9
@@ -569,7 +569,7 @@ glabel NWtricky_seqCallback
 /* 0798 */ b      .L888
 /* 079C */ nop
 .L7A0:
-/* 07A0 */ lw     $t9, GOT_func_80010D9C($gp)
+/* 07A0 */ lw     $t9, GOT_joyGetPressedRaw($gp)
 /* 07A4 */ or     $a0, $zero, $zero
 /* 07A8 */ sw     $a3, 0x30($sp)
 /* 07AC */ jalr   $t9
@@ -598,7 +598,7 @@ glabel NWtricky_seqCallback
 /* 07FC */ bnel   $at, $zero, .L7D8
 /* 0800 */ lbu    $v1, 0x8E($v0)
 .L804:
-/* 0804 */ lw     $t9, GOT_func_80010D9C($gp)
+/* 0804 */ lw     $t9, GOT_joyGetPressedRaw($gp)
 /* 0808 */ or     $a0, $zero, $zero
 /* 080C */ jalr   $t9
 /* 0810 */ nop
@@ -622,7 +622,7 @@ glabel NWtricky_seqCallback
 /* 084C */ bnel   $at, $zero, .L838
 /* 0850 */ lbu    $t8, 0x8E($v0)
 .L854:
-/* 0854 */ lw     $t9, GOT_func_80010D9C($gp)
+/* 0854 */ lw     $t9, GOT_joyGetPressedRaw($gp)
 /* 0858 */ or     $a0, $zero, $zero
 /* 085C */ sw     $t1, 0x24($sp)
 /* 0860 */ jalr   $t9

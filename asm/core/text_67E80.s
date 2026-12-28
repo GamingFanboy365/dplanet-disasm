@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80067280
+/* volume of a channel */
+glabel n_alSeqpGetChlVol
     /* 67E80 80067280 30A500FF */  andi       $a1, $a1, 0xFF
     /* 67E84 80067284 8C8E0060 */  lw         $t6, 0x60($a0)
     /* 67E88 80067288 00057900 */  sll        $t7, $a1, 4
@@ -15,14 +16,15 @@ glabel func_80067280
     /* 67E94 80067294 01CFC021 */  addu       $t8, $t6, $t7
     /* 67E98 80067298 03E00008 */  jr         $ra
     /* 67E9C 8006729C 93020009 */   lbu       $v0, 0x9($t8)
-endlabel func_80067280
+endlabel n_alSeqpGetChlVol
 
-glabel func_800672A0
+/* nothing but a return */
+glabel n_alSeqpEmpty72A0
     /* 67EA0 800672A0 03E00008 */  jr         $ra
     /* 67EA4 800672A4 00000000 */   nop
     /* 67EA8 800672A8 03E00008 */  jr         $ra
     /* 67EAC 800672AC 00000000 */   nop
-endlabel func_800672A0
+endlabel n_alSeqpEmpty72A0
 
 /* libultra audio: posts controller 7 (volume) for a channel. */
 glabel n_alSeqpSetChlVol

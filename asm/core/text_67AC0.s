@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80066EC0
+/* takes the sequence player out of the synthesizer */
+glabel n_alSeqpDelete
     /* 67AC0 80066EC0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67AC4 80066EC4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67AC8 80066EC8 AFA40018 */  sw         $a0, 0x18($sp)
@@ -19,5 +20,5 @@ glabel func_80066EC0
     /* 67AE0 80066EE0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 67AE4 80066EE4 03E00008 */  jr         $ra
     /* 67AE8 80066EE8 00000000 */   nop
-endlabel func_80066EC0
+endlabel n_alSeqpDelete
     /* 67AEC 80066EEC 00000000 */  nop

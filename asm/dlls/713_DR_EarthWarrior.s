@@ -20,7 +20,7 @@ dll_export DR_EarthWarrior_getDismountSide  # 11
 dll_export DR_EarthWarrior_getCameraFocus  # 12
 dll_export DR_EarthWarrior_getRideState  # 13
 dll_export DR_EarthWarrior_setRideState  # 14
-dll_export DR_EarthWarrior_func_1D5C  # 15
+dll_export DR_EarthWarrior_getSteerLean  # 15
 dll_export DR_EarthWarrior_getRiderAnimSpeed  # 16
 dll_export DR_EarthWarrior_getRacePlace  # 17
 dll_export DR_EarthWarrior_emptyExport18  # 18
@@ -36,7 +36,7 @@ got_import objHitsOn, 0x1C
 got_import menuSet, 0x20
 got_import D_8008CA24, 0x24
 got_import objGetPlayer, 0x28
-got_import func_80060B20, 0x2C
+got_import diPrintf, 0x2C
 got_import D_8008C950, 0x30
 got_import bitTableGet, 0x34
 got_import objGetGroup, 0x38
@@ -65,13 +65,13 @@ got_import sinCosF_B, 0x90
 got_import D_8008C958, 0x94
 got_import objGetHit, 0x98
 got_import mathRnd, 0x9C
-got_import func_80034B54, 0xA0
+got_import objStartJawSoundFrom, 0xA0
 got_import gDLL_amsfx, 0xA4
 got_import objDrawModel, 0xA8
 got_import objGetAttachPoint, 0xAC
 got_import objGetAttachPoints, 0xB0
 got_import objRemoveFromGroup, 0xB4
-got_import func_80014A80, 0xB8
+got_import menuUnset, 0xB8
 got_import gDLL_partfx, 0xBC
 got_import joyGetPressed, 0xC0
 got_import hitLinesMove, 0xC4
@@ -80,7 +80,7 @@ got_import mtxfTransformPoint, 0xCC
 got_import objGetAttachMatrix, 0xD0
 got_import objGetDefPoint, 0xD4
 got_import mtxfMulAffine, 0xD8
-got_import func_80034FF0, 0xDC
+got_import objSetNextMatrix, 0xDC
 got_import dllLoad, 0xE0
 got_import dllFree, 0xE4
 got_import objSetAnim, 0xE8
@@ -103,11 +103,11 @@ dll_gp_relocs
     .word DR_EarthWarrior_checkDismount
     .word DR_EarthWarrior_getCameraFocus
     .word DR_EarthWarrior_setRideState
-    .word DR_EarthWarrior_func_1D5C
+    .word DR_EarthWarrior_getSteerLean
     .word DR_EarthWarrior_getRiderAnimSpeed
     .word DR_EarthWarrior_applyRiderMatrix
     .word DR_EarthWarrior_seqCallback
-    .word DR_EarthWarrior_func_2174
+    .word DR_EarthWarrior_stopMoving
     .word DR_EarthWarrior_stateStand
     .word DR_EarthWarrior_stateCollapsed
     .word DR_EarthWarrior_stateTurn
@@ -416,7 +416,7 @@ glabel DR_EarthWarrior_control
 /* 044C */ sw     $v0, 0x48($sp)
 /* 0450 */ addiu  $t7, $zero, 0x5
 /* 0454 */ sh     $t7, 0xA52($s0)
-/* 0458 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0458 */ lw     $t9, GOT_diPrintf($gp)
 /* 045C */ lw     $a0, GOT_ro($gp)
 /* 0460 */ lh     $a1, 0xA56($s0)
 /* 0464 */ jalr   $t9
@@ -482,7 +482,7 @@ glabel DR_EarthWarrior_control
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x28($sp)
 /* 0554 */ lw     $a1, 0x40($sp)
-/* 0558 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0558 */ lw     $t9, GOT_diPrintf($gp)
 /* 055C */ lw     $a0, GOT_ro($gp)
 /* 0560 */ jalr   $t9
 /* 0564 */ addiu  $a0, $a0, %lo(ro_18)
@@ -1292,7 +1292,7 @@ glabel DR_EarthWarrior_update
 /* 1140 */ lw     $t0, 0x54($sp)
 /* 1144 */ sll    $t2, $v0, 2
 /* 1148 */ lw     $t3, GOT_data($gp)
-/* 114C */ lw     $t9, GOT_func_80034B54($gp)
+/* 114C */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 1150 */ lw     $a0, 0x58($sp)
 /* 1154 */ addiu  $t3, $t3, %lo(data_18)
 /* 1158 */ addu   $a2, $t2, $t3
@@ -1630,7 +1630,7 @@ glabel DR_EarthWarrior_free
 /* 1634 */ nop
 /* 1638 */ lw     $gp, 0x18($sp)
 /* 163C */ addiu  $a0, $zero, 0x35
-/* 1640 */ lw     $t9, GOT_func_80014A80($gp)
+/* 1640 */ lw     $t9, GOT_menuUnset($gp)
 /* 1644 */ jalr   $t9
 /* 1648 */ nop
 /* 164C */ lw     $gp, 0x18($sp)
@@ -2150,8 +2150,9 @@ glabel DR_EarthWarrior_setRideState
 /* 1D54 */ jr     $ra
 /* 1D58 */ nop
 
+# same code as DIMSnowHorn1_getSteerLean: always 0: no lean for the rider's blend animation
 # export 15
-glabel DR_EarthWarrior_func_1D5C
+glabel DR_EarthWarrior_getSteerLean
 /* 1D5C */ lui    $gp, 0x0
 /* 1D60 */ ori    $gp, $gp, 0x0
 /* 1D64 */ nop
@@ -2247,7 +2248,7 @@ glabel DR_EarthWarrior_applyRiderMatrix
 /* 1E8C */ jalr   $t9
 /* 1E90 */ or     $a2, $a0, $zero
 /* 1E94 */ lw     $gp, 0x20($sp)
-/* 1E98 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 1E98 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 1E9C */ lw     $a0, GOT_bss($gp)
 /* 1EA0 */ jalr   $t9
 /* 1EA4 */ addiu  $a0, $a0, %lo(bss_28)
@@ -2446,7 +2447,8 @@ glabel DR_EarthWarrior_seqCallback
 /* 216C */ jr     $ra
 /* 2170 */ addiu  $sp, $sp, 0x80
 
-glabel DR_EarthWarrior_func_2174
+# same code as Sabre_stopMoving: sets all speeds to 0
+glabel DR_EarthWarrior_stopMoving
 /* 2174 */ lui    $gp, 0x0
 /* 2178 */ ori    $gp, $gp, 0x0
 /* 217C */ nop
@@ -2492,7 +2494,7 @@ glabel DR_EarthWarrior_stateStand
 /* 2200 */ lw     $t9, GOT_text($gp)
 /* 2204 */ lw     $t6, 0xB8($a0)
 /* 2208 */ sw     $a0, 0x28($sp)
-/* 220C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_2174)
+/* 220C */ addiu  $t9, $t9, %lo(DR_EarthWarrior_stopMoving)
 /* 2210 */ or     $a1, $s0, $zero
 /* 2214 */ jalr   $t9
 /* 2218 */ sw     $t6, 0x24($sp)
@@ -2632,7 +2634,7 @@ glabel DR_EarthWarrior_stateStand
 /* 2410 */ lw     $a1, 0x24($sp)
 /* 2414 */ sll    $t1, $v0, 2
 /* 2418 */ lw     $t2, GOT_data($gp)
-/* 241C */ lw     $t9, GOT_func_80034B54($gp)
+/* 241C */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 2420 */ lw     $a0, 0x28($sp)
 /* 2424 */ addiu  $t2, $t2, %lo(data_8)
 /* 2428 */ addu   $a2, $t1, $t2
@@ -2793,7 +2795,7 @@ glabel DR_EarthWarrior_stateCollapsed
 /* 265C */ lw     $t9, GOT_text($gp)
 /* 2660 */ ori    $t4, $t2, 0x2
 /* 2664 */ sb     $t4, 0x861($v1)
-/* 2668 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_2174)
+/* 2668 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_stopMoving)
 /* 266C */ jalr   $t9
 /* 2670 */ lw     $a0, 0x28($sp)
 /* 2674 */ lw     $gp, 0x18($sp)
@@ -2819,7 +2821,7 @@ glabel DR_EarthWarrior_stateCollapsed
 /* 26C0 */ lw     $v1, 0x24($sp)
 /* 26C4 */ sll    $t5, $v0, 2
 /* 26C8 */ lw     $t6, GOT_data($gp)
-/* 26CC */ lw     $t9, GOT_func_80034B54($gp)
+/* 26CC */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 26D0 */ lw     $a0, 0x28($sp)
 /* 26D4 */ addiu  $t6, $t6, %lo(data_8)
 /* 26D8 */ addu   $a2, $t5, $t6
@@ -3192,7 +3194,7 @@ glabel DR_EarthWarrior_stateWalk
 /* 2C20 */ or     $a3, $zero, $zero
 /* 2C24 */ addiu  $t9, $t9, %lo(data_8)
 /* 2C28 */ addu   $a2, $t8, $t9
-/* 2C2C */ lw     $t9, GOT_func_80034B54($gp)
+/* 2C2C */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 2C30 */ addiu  $a1, $a1, 0x394
 /* 2C34 */ jalr   $t9
 /* 2C38 */ nop
@@ -3444,7 +3446,7 @@ glabel DR_EarthWarrior_stateHurt
 /* 2FBC */ lw     $t9, GOT_text($gp)
 /* 2FC0 */ lw     $s0, 0xB8($s1)
 /* 2FC4 */ or     $a0, $s1, $zero
-/* 2FC8 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_2174)
+/* 2FC8 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_stopMoving)
 /* 2FCC */ jalr   $t9
 /* 2FD0 */ lw     $a1, 0x2C($sp)
 /* 2FD4 */ lw     $t6, 0x2C($sp)
@@ -3554,7 +3556,7 @@ glabel DR_EarthWarrior_stateWaitAtPathEnd
 /* 3148 */ nop
 /* 314C */ lw     $t9, GOT_text($gp)
 /* 3150 */ sw     $a0, 0x28($sp)
-/* 3154 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_func_2174)
+/* 3154 */ addiu  $t9, $t9, %lo(DR_EarthWarrior_stopMoving)
 /* 3158 */ jalr   $t9
 /* 315C */ nop
 /* 3160 */ lw     $gp, 0x18($sp)
@@ -3774,7 +3776,7 @@ glabel DR_EarthWarrior_addEnergy
 /* 3450 */ addiu  $a1, $v0, 0x394
 /* 3454 */ addiu  $t7, $t6, 0xC
 /* 3458 */ sh     $t7, 0xA56($v0)
-/* 345C */ lw     $t9, GOT_func_80034B54($gp)
+/* 345C */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 3460 */ addiu  $a3, $zero, 0x1
 /* 3464 */ addiu  $a2, $a2, %lo(data_24)
 /* 3468 */ jalr   $t9

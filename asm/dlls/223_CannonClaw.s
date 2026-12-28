@@ -15,14 +15,14 @@ dll_export CannonClaw_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002394C, 0x10
+got_import objGetSidekick, 0x10
 got_import objSetAnim, 0x14
 got_import D_8008C958, 0x18
 got_import objAdvanceAnim, 0x1C
 got_import objGetHit, 0x20
 got_import bitTableSet, 0x24
 got_import bitTableGet, 0x28
-got_import func_800267A4, 0x2C
+got_import objHitsOff, 0x2C
 got_import objDrawModel, 0x30
 dll_gp_relocs
     .word CannonClaw_setup
@@ -70,7 +70,7 @@ glabel CannonClaw_control
 /* 0060 */ or     $s0, $a0, $zero
 /* 0064 */ sw     $ra, 0x1C($sp)
 /* 0068 */ sw     $gp, 0x18($sp)
-/* 006C */ lw     $t9, GOT_func_8002394C($gp)
+/* 006C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ sw     $v0, 0x20($sp)
@@ -171,7 +171,7 @@ glabel CannonClaw_remove
 /* 01D4 */ sw     $t6, 0xDC($a0)
 /* 01D8 */ ori    $t8, $t7, 0x8
 /* 01DC */ sb     $t8, 0xAF($a0)
-/* 01E0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 01E0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lw     $gp, 0x18($sp)

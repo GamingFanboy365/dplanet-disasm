@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80067180
+/* pan of a channel */
+glabel n_alSeqpGetChlPan
     /* 67D80 80067180 30A500FF */  andi       $a1, $a1, 0xFF
     /* 67D84 80067184 8C8E0060 */  lw         $t6, 0x60($a0)
     /* 67D88 80067188 00057900 */  sll        $t7, $a1, 4
@@ -15,14 +16,15 @@ glabel func_80067180
     /* 67D94 80067194 01CFC021 */  addu       $t8, $t6, $t7
     /* 67D98 80067198 03E00008 */  jr         $ra
     /* 67D9C 8006719C 93020007 */   lbu       $v0, 0x7($t8)
-endlabel func_80067180
+endlabel n_alSeqpGetChlPan
 
-glabel func_800671A0
+/* nothing but a return */
+glabel n_alSeqpEmpty71A0
     /* 67DA0 800671A0 03E00008 */  jr         $ra
     /* 67DA4 800671A4 00000000 */   nop
     /* 67DA8 800671A8 03E00008 */  jr         $ra
     /* 67DAC 800671AC 00000000 */   nop
-endlabel func_800671A0
+endlabel n_alSeqpEmpty71A0
 
 /* libultra audio: posts controller 10 (pan) for a channel. */
 glabel n_alSeqpSetChlPan
@@ -56,7 +58,8 @@ glabel n_alSeqpSetChlPan
     /* 67E18 80067218 00000000 */   nop
 endlabel n_alSeqpSetChlPan
 
-glabel func_8006721C
+/* posts event 26 with a channel and a float; no caller */
+glabel n_alSeqpSendEvent26
     /* 67E1C 8006721C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67E20 80067220 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67E24 80067224 AFA40028 */  sw         $a0, 0x28($sp)
@@ -81,6 +84,6 @@ glabel func_8006721C
     /* 67E6C 8006726C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67E70 80067270 03E00008 */  jr         $ra
     /* 67E74 80067274 00000000 */   nop
-endlabel func_8006721C
+endlabel n_alSeqpSendEvent26
     /* 67E78 80067278 00000000 */  nop
     /* 67E7C 8006727C 00000000 */  nop

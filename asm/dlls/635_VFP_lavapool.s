@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80036F6C, 0x14
+got_import objSetNextTint, 0x14
 got_import objDrawModel, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_amsfx, 0x20
@@ -58,7 +58,7 @@ glabel VFP_lavapool_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ addiu  $t7, $zero, 0x18
-/* 004C */ addiu  $t6, $t6, %lo(VFP_lavapool_func_208)
+/* 004C */ addiu  $t6, $t6, %lo(VFP_lavapool_seqCallbackReturnOne)
 /* 0050 */ sw     $t6, 0xBC($a2)
 /* 0054 */ addiu  $t8, $zero, 0x10
 /* 0058 */ sh     $t7, 0x4($v1)
@@ -144,7 +144,7 @@ glabel VFP_lavapool_print
 /* 0170 */ lb     $t6, 0x3F($sp)
 /* 0174 */ beql   $t6, $zero, .L1C8
 /* 0178 */ lw     $ra, 0x24($sp)
-/* 017C */ lw     $t9, GOT_func_80036F6C($gp)
+/* 017C */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0180 */ addiu  $a0, $zero, 0xFF
 /* 0184 */ addiu  $a1, $zero, 0xE6
 /* 0188 */ jalr   $t9
@@ -190,7 +190,8 @@ glabel VFP_lavapool_getStateSize
 /* 0200 */ jr     $ra
 /* 0204 */ nop
 
-glabel VFP_lavapool_func_208
+# same code as raceReturnOneExport6
+glabel VFP_lavapool_seqCallbackReturnOne
 /* 0208 */ sw     $a0, 0x0($sp)
 /* 020C */ sw     $a1, 0x4($sp)
 /* 0210 */ sw     $a2, 0x8($sp)

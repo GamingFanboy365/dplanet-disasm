@@ -26,7 +26,7 @@ got_import gDLL_animseq, 0x24
 got_import objSetNextColour, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_partpoints, 0x30
-got_import func_800013D0, 0x34
+got_import camDisableShakeOffset, 0x34
 got_import objRemoveFromGroup, 0x38
 got_import objDelete, 0x3C
 got_import objGetPlayer, 0x40
@@ -47,7 +47,7 @@ got_import objNewPlacement, 0x78
 got_import objCreate, 0x7C
 got_import hitAddExtraObject, 0x80
 got_import bitTableSet, 0x84
-got_import func_800267A4, 0x88
+got_import objHitsOff, 0x88
 got_import objSendMessageToAll, 0x8C
 got_import bcopy, 0x90
 got_import voxPathUpdate, 0x94
@@ -633,7 +633,7 @@ glabel SandEels_free
 /* 07C4 */ sw     $ra, 0x1C($sp)
 /* 07C8 */ sw     $gp, 0x18($sp)
 /* 07CC */ sw     $a1, 0x2C($sp)
-/* 07D0 */ lw     $t9, GOT_func_800013D0($gp)
+/* 07D0 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 07D4 */ lw     $t6, 0xB8($s0)
 /* 07D8 */ jalr   $t9
 /* 07DC */ sw     $t6, 0x24($sp)
@@ -3671,7 +3671,7 @@ glabel SandEels_stateDie
 /* 3408 */ sw     $zero, 0x2C8($a1)
 /* 340C */ sb     $zero, 0x25B($a1)
 /* 3410 */ sb     $zero, 0x33D($a1)
-/* 3414 */ lw     $t9, GOT_func_800267A4($gp)
+/* 3414 */ lw     $t9, GOT_objHitsOff($gp)
 /* 3418 */ jalr   $t9
 /* 341C */ nop
 /* 3420 */ lbu    $t0, 0xAF($s0)

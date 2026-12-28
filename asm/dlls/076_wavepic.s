@@ -14,13 +14,13 @@ dll_got
 got_import texFree, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
-got_import func_8003CD7C, 0x1C
+got_import texLoad, 0x1C
 got_import mathRnd, 0x20
 got_import D_8008C950, 0x24
 got_import sinCosF_A, 0x28
 got_import camGetView, 0x2C
 got_import camSetActive, 0x30
-got_import func_800013F0, 0x34
+got_import camGetFov, 0x34
 got_import camSetFov, 0x38
 got_import camSetAspect, 0x3C
 got_import camSetOrtho, 0x40
@@ -279,7 +279,7 @@ glabel wavepicCreate
 /* 0350 */ sw     $t7, 0x68($sp)
 /* 0354 */ sw     $zero, 0xB0($sp)
 .L358:
-/* 0358 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0358 */ lw     $t9, GOT_texLoad($gp)
 /* 035C */ or     $a0, $s2, $zero
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
@@ -383,7 +383,7 @@ glabel wavepicCreate
 /* 04D4 */ sw     $t9, 0x68($sp)
 /* 04D8 */ sw     $v0, 0xA0($sp)
 .L4DC:
-/* 04DC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 04DC */ lw     $t9, GOT_texLoad($gp)
 /* 04E0 */ or     $a0, $s2, $zero
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
@@ -416,7 +416,7 @@ glabel wavepicCreate
 /* 0554 */ b      .L590
 /* 0558 */ lbu    $v1, 0x34($t9)
 .L55C:
-/* 055C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 055C */ lw     $t9, GOT_texLoad($gp)
 /* 0560 */ or     $a0, $s4, $zero
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
@@ -1783,7 +1783,7 @@ glabel wavepicDraw
 /* 1948 */ nop
 /* 194C */ lw     $gp, 0x54($sp)
 /* 1950 */ sw     $v0, 0x130($sp)
-/* 1954 */ lw     $t9, GOT_func_800013F0($gp)
+/* 1954 */ lw     $t9, GOT_camGetFov($gp)
 /* 1958 */ jalr   $t9
 /* 195C */ nop
 /* 1960 */ lw     $gp, 0x54($sp)

@@ -15,7 +15,7 @@ dll_export PollenFragment_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C950, 0x1C
@@ -27,7 +27,7 @@ got_import objSetHitRadius, 0x30
 got_import objHitsOn, 0x34
 got_import gDLL_partfx, 0x38
 got_import objDrawModel, 0x3C
-got_import func_800013D0, 0x40
+got_import camDisableShakeOffset, 0x40
 dll_gp_relocs
     .word PollenFragment_setup
     .word PollenFragment_control
@@ -58,7 +58,7 @@ glabel PollenFragment_setup
 /* 002C */ sw     $gp, 0x28($sp)
 /* 0030 */ sw     $a1, 0x3C($sp)
 /* 0034 */ sw     $a2, 0x40($sp)
-/* 0038 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0038 */ lw     $t9, GOT_objHitsOff($gp)
 /* 003C */ lw     $t6, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x38($sp)
 /* 0044 */ jalr   $t9
@@ -283,7 +283,7 @@ glabel PollenFragment_free
 /* 0364 */ sw     $gp, 0x18($sp)
 /* 0368 */ sw     $a0, 0x20($sp)
 /* 036C */ sw     $a1, 0x24($sp)
-/* 0370 */ lw     $t9, GOT_func_800013D0($gp)
+/* 0370 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
 /* 037C */ lw     $gp, 0x18($sp)

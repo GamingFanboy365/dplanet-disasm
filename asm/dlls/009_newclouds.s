@@ -16,7 +16,7 @@ dll_export newcloudsSetFollowCamera  # 7
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import texFree, 0x14
 got_import dllFree, 0x18
 got_import gDLL_gameplay, 0x1C
@@ -24,25 +24,25 @@ got_import vec3fRotate, 0x20
 got_func   newcloudsStop, 0x24
 got_import dllLoad, 0x28
 got_import camGetView, 0x2C
-got_import func_80000824, 0x30
+got_import envFxOffFlag, 0x30
 got_import D_8008C950, 0x34
 got_import objGetWorldPosition, 0x38
 got_import mathRnd, 0x3C
 got_import sqrtf, 0x40
 got_import viGetSize, 0x44
 got_import dlSetFogColour, 0x48
-got_import func_8004B948, 0x4C
-got_import func_80041E08, 0x50
+got_import trackSetFlag200, 0x4C
+got_import trackIsHighRes, 0x50
 got_import texSetup, 0x54
 got_import dlSetCombine, 0x58
 got_import dlSetOtherMode, 0x5C
 got_import dlSetPrimColour, 0x60
 got_import D_80092A90, 0x64
-got_import func_8003DB5C, 0x68
+got_import texResetState, 0x68
 got_import gDLL_newfog, 0x6C
 got_import mmAlloc, 0x70
 got_import guNormalize, 0x74
-got_import func_80015584, 0x78
+got_import mathRndSetSeed, 0x78
 got_func   newcloudsFlash, 0x7C
 got_import envLightFxStart, 0x80
 got_import sinCosF_B, 0x84
@@ -89,25 +89,25 @@ glabel newclouds_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 001C */ lw     $t9, GOT_texLoad($gp)
 /* 0020 */ addiu  $a0, $zero, 0x16A
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
 /* 002C */ lw     $gp, 0x18($sp)
 /* 0030 */ addiu  $a0, $zero, 0xE7
-/* 0034 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0034 */ lw     $t9, GOT_texLoad($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ sw     $v0, %lo(bss_C8)($at)
 /* 0044 */ lw     $gp, 0x18($sp)
 /* 0048 */ addiu  $a0, $zero, 0xDC
-/* 004C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 004C */ lw     $t9, GOT_texLoad($gp)
 /* 0050 */ lw     $at, GOT_bss($gp)
 /* 0054 */ jalr   $t9
 /* 0058 */ sw     $v0, %lo(bss_D0)($at)
 /* 005C */ lw     $gp, 0x18($sp)
 /* 0060 */ addiu  $a0, $zero, 0x151
-/* 0064 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0064 */ lw     $t9, GOT_texLoad($gp)
 /* 0068 */ lw     $at, GOT_bss($gp)
 /* 006C */ jalr   $t9
 /* 0070 */ sw     $v0, %lo(bss_D4)($at)
@@ -989,7 +989,7 @@ glabel newcloudsUpdate
 /* 0D28 */ lw     $gp, 0x48($sp)
 /* 0D2C */ or     $s2, $v0, $zero
 /* 0D30 */ addiu  $a0, $zero, -0x1
-/* 0D34 */ lw     $t9, GOT_func_80000824($gp)
+/* 0D34 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 0D38 */ jalr   $t9
 /* 0D3C */ nop
 /* 0D40 */ addiu  $at, $zero, 0x1
@@ -1555,7 +1555,7 @@ glabel newcloudsFlash
 /* 1550 */ lbu    $t5, %lo(bss_D8)($t5)
 /* 1554 */ beqz   $t5, .L160C
 /* 1558 */ nop
-/* 155C */ lw     $t9, GOT_func_8004B948($gp)
+/* 155C */ lw     $t9, GOT_trackSetFlag200($gp)
 /* 1560 */ addiu  $a0, $zero, 0x1
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
@@ -1604,7 +1604,7 @@ glabel newcloudsFlash
 /* 1610 */ lh     $v1, %lo(data_CC)($v1)
 /* 1614 */ bnez   $v1, .L1634
 /* 1618 */ nop
-/* 161C */ lw     $t9, GOT_func_8004B948($gp)
+/* 161C */ lw     $t9, GOT_trackSetFlag200($gp)
 /* 1620 */ or     $a0, $zero, $zero
 /* 1624 */ jalr   $t9
 /* 1628 */ nop
@@ -1648,7 +1648,7 @@ glabel newcloudsFlash
 /* 16B4 */ lui    $t6, 0xDB08
 /* 16B8 */ sw     $t6, 0x0($v0)
 /* 16BC */ sw     $t7, 0x4($v0)
-/* 16C0 */ lw     $t9, GOT_func_80041E08($gp)
+/* 16C0 */ lw     $t9, GOT_trackIsHighRes($gp)
 /* 16C4 */ jalr   $t9
 /* 16C8 */ nop
 /* 16CC */ lw     $gp, 0x28($sp)
@@ -1956,7 +1956,7 @@ glabel newcloudsFlash
 /* 1B4C */ lw     $t9, 0x0($t9)
 /* 1B50 */ sb     $t4, 0x28($t9)
 .L1B54:
-/* 1B54 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 1B54 */ lw     $t9, GOT_texResetState($gp)
 /* 1B58 */ jalr   $t9
 /* 1B5C */ nop
 /* 1B60 */ lw     $gp, 0x28($sp)
@@ -3048,7 +3048,7 @@ glabel newcloudsWindAt
 /* 2B84 */ sdc1   $f22, 0x18($sp)
 /* 2B88 */ sdc1   $f20, 0x10($sp)
 /* 2B8C */ sw     $a2, 0xA0($sp)
-/* 2B90 */ lw     $t9, GOT_func_80000824($gp)
+/* 2B90 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 2B94 */ mov.s  $f22, $f26
 /* 2B98 */ addiu  $a0, $zero, -0x1
 /* 2B9C */ jalr   $t9
@@ -3237,7 +3237,7 @@ glabel newcloudsUpdateOne
 /* 2E54 */ sw     $t0, 0x4($t6)
 /* 2E58 */ addiu  $a0, $zero, -0x1
 /* 2E5C */ sw     $at, 0x8($t6)
-/* 2E60 */ lw     $t9, GOT_func_80000824($gp)
+/* 2E60 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 2E64 */ sb     $t1, 0x87($sp)
 /* 2E68 */ jalr   $t9
 /* 2E6C */ nop
@@ -3251,7 +3251,7 @@ glabel newcloudsUpdateOne
 /* 2E8C */ nop
 /* 2E90 */ lw     $gp, 0x40($sp)
 /* 2E94 */ or     $a0, $v0, $zero
-/* 2E98 */ lw     $t9, GOT_func_80015584($gp)
+/* 2E98 */ lw     $t9, GOT_mathRndSetSeed($gp)
 /* 2E9C */ jalr   $t9
 /* 2EA0 */ nop
 /* 2EA4 */ lw     $gp, 0x40($sp)
@@ -3925,7 +3925,7 @@ glabel newcloudsDrawOne
 /* 3890 */ lw     $at, 0x8($t7)
 /* 3894 */ sw     $t9, 0x4($t6)
 /* 3898 */ sw     $at, 0x8($t6)
-/* 389C */ lw     $t9, GOT_func_80000824($gp)
+/* 389C */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 38A0 */ lui    $at, 0x3F80
 /* 38A4 */ mtc1   $at, $f0
 /* 38A8 */ swc1   $f14, 0x84($sp)

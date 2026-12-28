@@ -463,11 +463,12 @@ glabel __rmonListProcesses
     /* 87574 80086974 00000000 */   nop
 endlabel __rmonListProcesses
 
-glabel func_80086978
+/* returns -1; a request the debug monitor does not carry out */
+glabel __rmonNotSupported
     /* 87578 80086978 AFA40000 */  sw         $a0, 0x0($sp)
     /* 8757C 8008697C 03E00008 */  jr         $ra
     /* 87580 80086980 2402FFFF */   addiu     $v0, $zero, -0x1
-endlabel func_80086978
+endlabel __rmonNotSupported
 
 /* libultra: debugger request, answers "imem" or "rmon". */
 glabel __rmonGetExeName

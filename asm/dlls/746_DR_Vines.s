@@ -19,9 +19,9 @@ got_import objAddToGroup, 0x10
 got_import objHitsOn, 0x14
 got_import bitTableGet, 0x18
 got_import objListRemove, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import menuSet, 0x24
-got_import func_8002394C, 0x28
+got_import objGetSidekick, 0x28
 got_import objGetPlayer, 0x2C
 got_import vec3fDistanceSquared, 0x30
 got_import D_8008C950, 0x34
@@ -35,7 +35,7 @@ got_import D_8008CA24, 0x50
 got_import gDLL_partfx, 0x54
 got_import mathRnd, 0x58
 got_import objRemoveFromGroup, 0x5C
-got_import func_80014A80, 0x60
+got_import menuUnset, 0x60
 got_import objNewPlacement, 0x64
 got_import objCreate, 0x68
 dll_gp_relocs
@@ -44,7 +44,7 @@ dll_gp_relocs
     .word DR_Vines_update
     .word DR_Vines_print
     .word DR_Vines_free
-    .word DR_Vines_func_648
+    .word DR_Vines_createLight
 dll_data_relocs
 dll_got_end
 
@@ -100,7 +100,7 @@ glabel DR_Vines_setup
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x18($sp)
 /* 00AC */ or     $a0, $s0, $zero
-/* 00B0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 00B0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x18($sp)
@@ -139,7 +139,7 @@ glabel DR_Vines_control
 /* 0130 */ sw     $ra, 0x1C($sp)
 /* 0134 */ sw     $gp, 0x18($sp)
 /* 0138 */ lw     $t6, 0x4C($s0)
-/* 013C */ lw     $t9, GOT_func_8002394C($gp)
+/* 013C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0140 */ sw     $t6, 0x2C($sp)
 /* 0144 */ lw     $t7, 0xB8($s0)
 /* 0148 */ jalr   $t9
@@ -203,7 +203,7 @@ glabel DR_Vines_control
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x18($sp)
 /* 0230 */ or     $a0, $s0, $zero
-/* 0234 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0234 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lh     $t5, 0x6($s0)
@@ -291,7 +291,7 @@ glabel DR_Vines_update
 /* 0370 */ or     $a0, $s0, $zero
 /* 0374 */ addiu  $a1, $zero, 0x25C
 /* 0378 */ lw     $t9, GOT_text($gp)
-/* 037C */ addiu  $t9, $t9, %lo(DR_Vines_func_648)
+/* 037C */ addiu  $t9, $t9, %lo(DR_Vines_createLight)
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ lw     $t3, 0x30($sp)
@@ -465,7 +465,7 @@ glabel DR_Vines_free
 /* 05F8 */ nop
 /* 05FC */ lw     $gp, 0x18($sp)
 /* 0600 */ addiu  $a0, $zero, 0x35
-/* 0604 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0604 */ lw     $t9, GOT_menuUnset($gp)
 /* 0608 */ jalr   $t9
 /* 060C */ nop
 /* 0610 */ lw     $gp, 0x18($sp)
@@ -489,7 +489,8 @@ glabel DR_Vines_getStateSize
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel DR_Vines_func_648
+# same code as DBbullet_createLight: creates an LFXEmitter (0x263)
+glabel DR_Vines_createLight
 /* 0648 */ lui    $gp, 0x0
 /* 064C */ ori    $gp, $gp, 0x0
 /* 0650 */ nop

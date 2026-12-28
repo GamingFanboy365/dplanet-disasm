@@ -15,7 +15,7 @@ dll_export LunaimarSpit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import objDelete, 0x1C
@@ -25,7 +25,7 @@ got_import sqrtf, 0x28
 got_import objSetAttack, 0x2C
 got_import objHitsOn, 0x30
 got_import objGetPlayer, 0x34
-got_import func_8002394C, 0x38
+got_import objGetSidekick, 0x38
 got_import gDLL_partfx, 0x3C
 dll_gp_relocs
     .word LunaimarSpit_setup
@@ -59,7 +59,7 @@ glabel LunaimarSpit_setup
 /* 0034 */ sw     $a2, 0x38($sp)
 /* 0038 */ addiu  $t6, $zero, 0x12C
 /* 003C */ sw     $t6, 0xDC($a0)
-/* 0040 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0040 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0044 */ sw     $a0, 0x30($sp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -302,7 +302,7 @@ glabel LunaimarSpit_control
 /* 03CC */ lw     $t5, 0x48($t4)
 /* 03D0 */ beq    $v0, $t5, .L3F8
 /* 03D4 */ nop
-/* 03D8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03D8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ lw     $v1, 0x54($s0)

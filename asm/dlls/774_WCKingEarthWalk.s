@@ -30,7 +30,7 @@ dll_gp_relocs
     .word WCKingEarthWalk_setup
     .word WCKingEarthWalk_control
     .word WCKingEarthWalk_print
-    .word WCKingEarthWalk_func_318
+    .word WCKingEarthWalk_placeShadow
 dll_data_relocs
 dll_got_end
 
@@ -187,7 +187,7 @@ glabel WCKingEarthWalk_control
 /* 0224 */ lw     $gp, 0x20($sp)
 /* 0228 */ or     $a0, $s1, $zero
 /* 022C */ lw     $t9, GOT_text($gp)
-/* 0230 */ addiu  $t9, $t9, %lo(WCKingEarthWalk_func_318)
+/* 0230 */ addiu  $t9, $t9, %lo(WCKingEarthWalk_placeShadow)
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x20($sp)
@@ -263,7 +263,8 @@ glabel WCKingEarthWalk_getStateSize
 /* 0310 */ jr     $ra
 /* 0314 */ nop
 
-glabel WCKingEarthWalk_func_318
+# same code as WCQueenEarthWal_placeShadow: shadow at a point 8 in front of it
+glabel WCKingEarthWalk_placeShadow
 /* 0318 */ lui    $gp, 0x0
 /* 031C */ ori    $gp, $gp, 0x0
 /* 0320 */ nop

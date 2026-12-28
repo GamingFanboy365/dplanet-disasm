@@ -19,7 +19,7 @@ got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
 got_import bitTableSet, 0x18
 got_import objFindTexture, 0x1C
-got_import func_80060B20, 0x20
+got_import diPrintf, 0x20
 dll_gp_relocs
     .word DR_LightBeam_setup
     .word DR_LightBeam_control
@@ -270,7 +270,7 @@ glabel DR_LightBeam_scrollTexture
 /* 032C */ nop
 /* 0330 */ beqz   $v0, .L37C
 /* 0334 */ lw     $gp, 0x18($sp)
-/* 0338 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0338 */ lw     $t9, GOT_diPrintf($gp)
 /* 033C */ lw     $a0, GOT_ro($gp)
 /* 0340 */ lw     $a1, 0x30($sp)
 /* 0344 */ sw     $v0, 0x24($sp)

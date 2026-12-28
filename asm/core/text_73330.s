@@ -556,7 +556,7 @@ glabel __n_CSPVoiceHandler
     /* 73B3C 80072F3C 25C60040 */  addiu      $a2, $t6, 0x40
     /* 73B40 80072F40 000AC0C0 */  sll        $t8, $t2, 3
     /* 73B44 80072F44 310C0007 */  andi       $t4, $t0, 0x7
-    /* 73B48 80072F48 0C01EA4C */  jal        func_8007A930
+    /* 73B48 80072F48 0C01EA4C */  jal        n_alSynSetFXParam
     /* 73B4C 80072F4C 030C2825 */   or        $a1, $t8, $t4
   .L80072F50:
     /* 73B50 80072F50 1000000D */  b          .L80072F88
@@ -3777,16 +3777,18 @@ glabel __n_CSPPostNextSeqEvent
     /* 76980 80075D80 00000000 */   nop
 endlabel __n_CSPPostNextSeqEvent
 
-glabel func_80075D84
+/* stores the voice limit of a sequence player */
+glabel n_alCSPSetMaxVoices
     /* 76984 80075D84 30A500FF */  andi       $a1, $a1, 0xFF
     /* 76988 80075D88 A0850088 */  sb         $a1, 0x88($a0)
     /* 7698C 80075D8C 03E00008 */  jr         $ra
     /* 76990 80075D90 00000000 */   nop
     /* 76994 80075D94 03E00008 */  jr         $ra
     /* 76998 80075D98 00000000 */   nop
-endlabel func_80075D84
+endlabel n_alCSPSetMaxVoices
 
-glabel func_80075D9C
+/* fade value of a channel */
+glabel n_alCSPGetChlFade
     /* 7699C 80075D9C 30A500FF */  andi       $a1, $a1, 0xFF
     /* 769A0 80075DA0 8C8E0060 */  lw         $t6, 0x60($a0)
     /* 769A4 80075DA4 00057900 */  sll        $t7, $a1, 4
@@ -3795,14 +3797,15 @@ glabel func_80075D9C
     /* 769B0 80075DB0 01CFC021 */  addu       $t8, $t6, $t7
     /* 769B4 80075DB4 03E00008 */  jr         $ra
     /* 769B8 80075DB8 93020037 */   lbu       $v0, 0x37($t8)
-endlabel func_80075D9C
+endlabel n_alCSPGetChlFade
 
-glabel func_80075DBC
+/* nothing but a return */
+glabel n_alCSPEmpty5DBC
     /* 769BC 80075DBC 03E00008 */  jr         $ra
     /* 769C0 80075DC0 00000000 */   nop
     /* 769C4 80075DC4 03E00008 */  jr         $ra
     /* 769C8 80075DC8 00000000 */   nop
-endlabel func_80075DBC
+endlabel n_alCSPEmpty5DBC
 
 /* Posts controller 8 for a channel; used by amseq for channel volumes. */
 glabel n_alCSPSendChlFade
@@ -3896,13 +3899,14 @@ glabel n_alCSPSendControl6C
     /* 76AFC 80075EFC 00000000 */   nop
 endlabel n_alCSPSendControl6C
 
-glabel func_80075F00
+/* flag: the end of a sequence does not stop its player */
+glabel n_alCSPSetKeepRunning
     /* 76B00 80075F00 3C018009 */  lui        $at, %hi(D_80096B2C)
     /* 76B04 80075F04 AC246B2C */  sw         $a0, %lo(D_80096B2C)($at)
     /* 76B08 80075F08 03E00008 */  jr         $ra
     /* 76B0C 80075F0C 00000000 */   nop
     /* 76B10 80075F10 03E00008 */  jr         $ra
     /* 76B14 80075F14 00000000 */   nop
-endlabel func_80075F00
+endlabel n_alCSPSetKeepRunning
     /* 76B18 80075F18 00000000 */  nop
     /* 76B1C 80075F1C 00000000 */  nop

@@ -19,7 +19,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
@@ -51,8 +51,8 @@ dll_gp_relocs
     .word ScorpionRobot_control
     .word ScorpionRobot_print
     .word ScorpionRobot_free
-    .word ScorpionRobot_func_AA0
-    .word ScorpionRobot_func_B00
+    .word ScorpionRobot_spinUp
+    .word ScorpionRobot_spinDown
     .word ScorpionRobot_moveStatePatrol
     .word ScorpionRobot_moveStateWait
     .word ScorpionRobot_moveStateOpen
@@ -200,7 +200,7 @@ glabel ScorpionRobot_setup
 /* 01E0 */ sh     $zero, 0x3B6($s0)
 /* 01E4 */ sb     $zero, 0x3B4($s0)
 /* 01E8 */ sb     $zero, 0x25B($s0)
-/* 01EC */ lw     $t9, GOT_func_800267A4($gp)
+/* 01EC */ lw     $t9, GOT_objHitsOff($gp)
 /* 01F0 */ or     $a0, $s2, $zero
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
@@ -318,7 +318,7 @@ glabel ScorpionRobot_control
 /* 03A0 */ addiu  $at, $zero, 0x2
 /* 03A4 */ bne    $v0, $at, .L3CC
 /* 03A8 */ nop
-/* 03AC */ lw     $t9, GOT_func_800267A4($gp)
+/* 03AC */ lw     $t9, GOT_objHitsOff($gp)
 /* 03B0 */ or     $a0, $s0, $zero
 /* 03B4 */ sw     $t0, 0x84($sp)
 /* 03B8 */ jalr   $t9
@@ -757,7 +757,8 @@ glabel ScorpionRobot_getStateSize
 /* 0A08 */ jr     $ra
 /* 0A0C */ nop
 
-glabel ScorpionRobot_func_A10
+# same code as BigScorpionRobo_isInRange: 1 if two objects are not further apart than arg2
+glabel ScorpionRobot_isInRange
 /* 0A10 */ mtc1   $a2, $f14
 /* 0A14 */ nop
 /* 0A18 */ beqz   $a0, .LA28
@@ -802,7 +803,8 @@ glabel ScorpionRobot_getSpinAngle
 /* 0A98 */ jr     $ra
 /* 0A9C */ nop
 
-glabel ScorpionRobot_func_AA0
+# same code as BigScorpionRobo_spinUp: raises the spin speed (added to an angle every frame) up to 0x10E1
+glabel ScorpionRobot_spinUp
 /* 0AA0 */ lui    $gp, 0x0
 /* 0AA4 */ ori    $gp, $gp, 0x0
 /* 0AA8 */ nop
@@ -829,7 +831,8 @@ glabel ScorpionRobot_func_AA0
 /* 0AF8 */ jr     $ra
 /* 0AFC */ nop
 
-glabel ScorpionRobot_func_B00
+# same code as BigScorpionRobo_spinDown: lowers the spin speed by 40 a frame down to 0
+glabel ScorpionRobot_spinDown
 /* 0B00 */ lui    $gp, 0x0
 /* 0B04 */ ori    $gp, $gp, 0x0
 /* 0B08 */ nop
@@ -1136,7 +1139,7 @@ glabel ScorpionRobot_moveStatePatrol
 .LF78:
 /* 0F78 */ lw     $t9, GOT_text($gp)
 /* 0F7C */ mfc1   $a2, $f10
-/* 0F80 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_A10)
+/* 0F80 */ addiu  $t9, $t9, %lo(ScorpionRobot_isInRange)
 /* 0F84 */ jalr   $t9
 /* 0F88 */ nop
 /* 0F8C */ beqz   $v0, .LFD4
@@ -1160,7 +1163,7 @@ glabel ScorpionRobot_moveStatePatrol
 .LFD4:
 /* 0FD4 */ lw     $t9, GOT_text($gp)
 /* 0FD8 */ or     $a0, $s2, $zero
-/* 0FDC */ addiu  $t9, $t9, %lo(ScorpionRobot_func_AA0)
+/* 0FDC */ addiu  $t9, $t9, %lo(ScorpionRobot_spinUp)
 /* 0FE0 */ jalr   $t9
 /* 0FE4 */ nop
 /* 0FE8 */ lw     $gp, 0x30($sp)
@@ -1210,7 +1213,7 @@ glabel ScorpionRobot_moveStateWait
 .L1088:
 /* 1088 */ lw     $t9, GOT_text($gp)
 /* 108C */ mfc1   $a2, $f4
-/* 1090 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_A10)
+/* 1090 */ addiu  $t9, $t9, %lo(ScorpionRobot_isInRange)
 /* 1094 */ jalr   $t9
 /* 1098 */ nop
 /* 109C */ beqz   $v0, .L10E8
@@ -1359,7 +1362,7 @@ glabel ScorpionRobot_moveStateOpen
 .L12C4:
 /* 12C4 */ lw     $t9, GOT_text($gp)
 /* 12C8 */ or     $a0, $s1, $zero
-/* 12CC */ addiu  $t9, $t9, %lo(ScorpionRobot_func_B00)
+/* 12CC */ addiu  $t9, $t9, %lo(ScorpionRobot_spinDown)
 /* 12D0 */ jalr   $t9
 /* 12D4 */ nop
 /* 12D8 */ lw     $gp, 0x30($sp)
@@ -1600,7 +1603,7 @@ glabel ScorpionRobot_moveStateFight
 /* 1650 */ mtc1   $at, $f8
 /* 1654 */ lw     $t9, GOT_text($gp)
 /* 1658 */ mul.s  $f10, $f16, $f8
-/* 165C */ addiu  $t9, $t9, %lo(ScorpionRobot_func_A10)
+/* 165C */ addiu  $t9, $t9, %lo(ScorpionRobot_isInRange)
 /* 1660 */ mfc1   $a2, $f10
 /* 1664 */ jalr   $t9
 /* 1668 */ nop
@@ -1624,7 +1627,7 @@ glabel ScorpionRobot_moveStateFight
 .L16B0:
 /* 16B0 */ lw     $t9, GOT_text($gp)
 /* 16B4 */ or     $a0, $s1, $zero
-/* 16B8 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_B00)
+/* 16B8 */ addiu  $t9, $t9, %lo(ScorpionRobot_spinDown)
 /* 16BC */ jalr   $t9
 /* 16C0 */ nop
 /* 16C4 */ lw     $gp, 0x30($sp)
@@ -1753,7 +1756,7 @@ glabel ScorpionRobot_moveStateClose
 .L18A0:
 /* 18A0 */ lw     $t9, GOT_text($gp)
 /* 18A4 */ or     $a0, $s1, $zero
-/* 18A8 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_AA0)
+/* 18A8 */ addiu  $t9, $t9, %lo(ScorpionRobot_spinUp)
 /* 18AC */ jalr   $t9
 /* 18B0 */ nop
 /* 18B4 */ lw     $gp, 0x30($sp)
@@ -1844,7 +1847,7 @@ glabel ScorpionRobot_moveStateHurt
 .L19F8:
 /* 19F8 */ lw     $t9, GOT_text($gp)
 /* 19FC */ or     $a0, $s1, $zero
-/* 1A00 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_B00)
+/* 1A00 */ addiu  $t9, $t9, %lo(ScorpionRobot_spinDown)
 /* 1A04 */ jalr   $t9
 /* 1A08 */ nop
 /* 1A0C */ lw     $gp, 0x20($sp)
@@ -1940,7 +1943,7 @@ glabel ScorpionRobot_moveStateDie
 .L1B64:
 /* 1B64 */ lw     $t9, GOT_text($gp)
 /* 1B68 */ or     $a0, $s0, $zero
-/* 1B6C */ addiu  $t9, $t9, %lo(ScorpionRobot_func_B00)
+/* 1B6C */ addiu  $t9, $t9, %lo(ScorpionRobot_spinDown)
 /* 1B70 */ jalr   $t9
 /* 1B74 */ nop
 /* 1B78 */ lw     $gp, 0x20($sp)
@@ -2040,7 +2043,7 @@ glabel ScorpionRobot_moveStateDead
 .L1CD8:
 /* 1CD8 */ lw     $t9, GOT_text($gp)
 /* 1CDC */ or     $a0, $s1, $zero
-/* 1CE0 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_B00)
+/* 1CE0 */ addiu  $t9, $t9, %lo(ScorpionRobot_spinDown)
 /* 1CE4 */ jalr   $t9
 /* 1CE8 */ nop
 /* 1CEC */ lw     $gp, 0x28($sp)

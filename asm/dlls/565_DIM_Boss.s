@@ -28,18 +28,18 @@ got_import objGetPlayer, 0x2C
 got_import hitAddExtraObject, 0x30
 got_import gDLL_animseq, 0x34
 got_import gDLL_camcontrol, 0x38
-got_import func_8002394C, 0x3C
+got_import objGetSidekick, 0x3C
 got_import objDrawModel, 0x40
-got_import func_800013D0, 0x44
+got_import camDisableShakeOffset, 0x44
 got_import objRemoveFromGroup, 0x48
 got_import objDelete, 0x4C
-got_import func_80014A80, 0x50
+got_import menuUnset, 0x50
 got_import dllFree, 0x54
 got_import gDLL_gameplay, 0x58
 got_import gDLL_partfx_old, 0x5C
 got_import envLightFxStart, 0x60
 got_import gDLL_amseq2, 0x64
-got_import func_800267A4, 0x68
+got_import objHitsOff, 0x68
 got_import objSendMessage, 0x6C
 got_import objHitsOn, 0x70
 got_import D_8008C950, 0x74
@@ -527,7 +527,7 @@ glabel DIM_Boss_control
 /* 0648 */ andi   $t7, $t6, 0x4
 /* 064C */ beqz   $t7, .L66C
 /* 0650 */ nop
-/* 0654 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0654 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $gp, 0x38($sp)
@@ -705,7 +705,7 @@ glabel DIM_Boss_free
 /* 08D4 */ lbu    $t2, 0xAF($s0)
 /* 08D8 */ andi   $t3, $t2, 0xFF7F
 /* 08DC */ sb     $t3, 0xAF($s0)
-/* 08E0 */ lw     $t9, GOT_func_800013D0($gp)
+/* 08E0 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 08E4 */ jalr   $t9
 /* 08E8 */ nop
 /* 08EC */ lw     $gp, 0x18($sp)
@@ -735,7 +735,7 @@ glabel DIM_Boss_free
 /* 0948 */ nop
 /* 094C */ lw     $gp, 0x18($sp)
 /* 0950 */ addiu  $a0, $zero, 0x35
-/* 0954 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0954 */ lw     $t9, GOT_menuUnset($gp)
 /* 0958 */ jalr   $t9
 /* 095C */ nop
 /* 0960 */ lw     $gp, 0x18($sp)
@@ -1070,7 +1070,7 @@ glabel DIM_Boss_seqCallback
 /* 0DEC */ sw     $zero, 0x2C8($s3)
 /* 0DF0 */ sb     $zero, 0x25B($s3)
 /* 0DF4 */ sb     $zero, 0x33D($s3)
-/* 0DF8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0DF8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0DFC */ or     $a0, $s2, $zero
 /* 0E00 */ jalr   $t9
 /* 0E04 */ nop
@@ -1335,7 +1335,7 @@ glabel DIM_Boss_fight
 /* 11C4 */ sw     $s0, 0x24($sp)
 /* 11C8 */ sw     $a1, 0x54($sp)
 /* 11CC */ sw     $a3, 0x5C($sp)
-/* 11D0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 11D0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 11D4 */ lw     $s0, 0x3F4($s2)
 /* 11D8 */ jalr   $t9
 /* 11DC */ nop
@@ -4313,7 +4313,7 @@ glabel DIM_Boss_logicEnd
 /* 3D8C */ sw     $zero, 0x2C8($a1)
 /* 3D90 */ sb     $zero, 0x25B($a1)
 /* 3D94 */ sb     $zero, 0x33D($a1)
-/* 3D98 */ lw     $t9, GOT_func_800267A4($gp)
+/* 3D98 */ lw     $t9, GOT_objHitsOff($gp)
 /* 3D9C */ sw     $v0, 0x24($sp)
 /* 3DA0 */ or     $a0, $s0, $zero
 /* 3DA4 */ jalr   $t9

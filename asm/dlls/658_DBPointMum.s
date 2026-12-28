@@ -23,17 +23,17 @@ got_import D_8008C958, 0x20
 got_import objDrawModel, 0x24
 got_import gDLL_partfx, 0x28
 got_import objGetAttachPoint, 0x2C
-got_import func_80014A80, 0x30
+got_import menuUnset, 0x30
 got_import bitTableSet, 0x34
 got_import joyMaskButtons, 0x38
 got_import gDLL_hud, 0x3C
 got_import gDLL_animseq, 0x40
 got_import mathRnd, 0x44
-got_import func_80034B54, 0x48
+got_import objStartJawSoundFrom, 0x48
 got_import objUpdateJawSound, 0x4C
 got_import objBlinkEyes, 0x50
 got_import objGetPlayer, 0x54
-got_import func_8002394C, 0x58
+got_import objGetSidekick, 0x58
 got_import objFindNearestInGroup, 0x5C
 got_import vec3fDistance, 0x60
 got_import objSetAnim, 0x64
@@ -66,12 +66,12 @@ dll_gp_relocs
     .word DBPointMum_stepWaitForEggs
     .word DBPointMum_stepWalkToNest
     .word DBPointMum_stepRestart
-    .word DBPointMum_func_153C
+    .word DBPointMum_findRoutePoint
     .word DBPointMum_walkOnPath
-    .word DBPointMum_func_18B8
-    .word DBPointMum_func_1944
+    .word DBPointMum_startCurve
+    .word DBPointMum_advanceCurve
     .word DBPointMum_moveOnCurve
-    .word DBPointMum_func_1C24
+    .word DBPointMum_measureCurve
     .word DBPointMum_getHeightOffset
     .word DBPointMum_playAnimSounds
     .word DBPointMum_bendJoint
@@ -479,7 +479,7 @@ glabel DBPointMum_free
 /* 05C8 */ sw     $gp, 0x18($sp)
 /* 05CC */ sw     $a0, 0x20($sp)
 /* 05D0 */ sw     $a1, 0x24($sp)
-/* 05D4 */ lw     $t9, GOT_func_80014A80($gp)
+/* 05D4 */ lw     $t9, GOT_menuUnset($gp)
 /* 05D8 */ addiu  $a0, $zero, 0x35
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop
@@ -777,7 +777,7 @@ glabel DBPointMum_updateSteps
 /* 09EC */ sll    $t6, $v0, 2
 /* 09F0 */ lw     $a0, 0x38($sp)
 /* 09F4 */ lw     $t7, GOT_data($gp)
-/* 09F8 */ lw     $t9, GOT_func_80034B54($gp)
+/* 09F8 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 09FC */ addiu  $a1, $s1, 0x4B8
 /* 0A00 */ addiu  $t7, $t7, %lo(data_10)
 /* 0A04 */ addu   $a2, $t6, $t7
@@ -861,7 +861,7 @@ glabel DBPointMum_isAnyoneNear
 /* 0B20 */ nop
 /* 0B24 */ lw     $gp, 0x30($sp)
 /* 0B28 */ sw     $v0, 0x54($sp)
-/* 0B2C */ lw     $t9, GOT_func_8002394C($gp)
+/* 0B2C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0B30 */ jalr   $t9
 /* 0B34 */ nop
 /* 0B38 */ lw     $gp, 0x30($sp)
@@ -1343,7 +1343,7 @@ glabel DBPointMum_stepWalkToNest
 /* 1214 */ lw     $t9, GOT_text($gp)
 /* 1218 */ or     $a1, $zero, $zero
 /* 121C */ addiu  $a3, $zero, 0x1
-/* 1220 */ addiu  $t9, $t9, %lo(DBPointMum_func_153C)
+/* 1220 */ addiu  $t9, $t9, %lo(DBPointMum_findRoutePoint)
 /* 1224 */ jalr   $t9
 /* 1228 */ addiu  $a2, $a2, 0xC
 /* 122C */ lw     $gp, 0x28($sp)
@@ -1555,7 +1555,8 @@ glabel DBPointMum_stepRestart
 /* 1534 */ jr     $ra
 /* 1538 */ nop
 
-glabel DBPointMum_func_153C
+# same code as CFCloudBaby_findRoutePoint: nearest route point of a kind and way
+glabel DBPointMum_findRoutePoint
 /* 153C */ lui    $gp, 0x0
 /* 1540 */ ori    $gp, $gp, 0x0
 /* 1544 */ nop
@@ -1651,7 +1652,7 @@ glabel DBPointMum_walkOnPath
 /* 1690 */ lw     $t9, GOT_text($gp)
 /* 1694 */ lui    $at, 0x4348
 /* 1698 */ mtc1   $at, $f4
-/* 169C */ addiu  $t9, $t9, %lo(DBPointMum_func_18B8)
+/* 169C */ addiu  $t9, $t9, %lo(DBPointMum_startCurve)
 /* 16A0 */ or     $a0, $s0, $zero
 /* 16A4 */ lw     $a1, 0x44($sp)
 /* 16A8 */ addiu  $a2, $zero, 0x1
@@ -1691,7 +1692,7 @@ glabel DBPointMum_walkOnPath
 /* 1728 */ lw     $t9, GOT_text($gp)
 /* 172C */ mfc1   $a2, $f12
 /* 1730 */ lw     $a1, 0x44($sp)
-/* 1734 */ addiu  $t9, $t9, %lo(DBPointMum_func_1944)
+/* 1734 */ addiu  $t9, $t9, %lo(DBPointMum_advanceCurve)
 /* 1738 */ jalr   $t9
 /* 173C */ swc1   $f12, 0x4C($sp)
 /* 1740 */ lw     $gp, 0x20($sp)
@@ -1796,7 +1797,8 @@ glabel DBPointMum_walkOnPath
 /* 18B0 */ jr     $ra
 /* 18B4 */ nop
 
-glabel DBPointMum_func_18B8
+# same code as movelibStartCurve
+glabel DBPointMum_startCurve
 /* 18B8 */ lui    $gp, 0x0
 /* 18BC */ ori    $gp, $gp, 0x0
 /* 18C0 */ nop
@@ -1835,7 +1837,8 @@ glabel DBPointMum_func_18B8
 /* 193C */ jr     $ra
 /* 1940 */ nop
 
-glabel DBPointMum_func_1944
+# same code as movelibAdvanceCurve
+glabel DBPointMum_advanceCurve
 /* 1944 */ lui    $gp, 0x0
 /* 1948 */ ori    $gp, $gp, 0x0
 /* 194C */ nop
@@ -1939,7 +1942,7 @@ glabel DBPointMum_moveOnCurve
 /* 1AC0 */ lw     $t9, GOT_text($gp)
 /* 1AC4 */ lw     $a1, 0x38($sp)
 /* 1AC8 */ or     $a0, $s0, $zero
-/* 1ACC */ addiu  $t9, $t9, %lo(DBPointMum_func_1C24)
+/* 1ACC */ addiu  $t9, $t9, %lo(DBPointMum_measureCurve)
 /* 1AD0 */ jalr   $t9
 /* 1AD4 */ addiu  $a2, $s0, 0xC
 /* 1AD8 */ lw     $gp, 0x28($sp)
@@ -2030,7 +2033,8 @@ glabel DBPointMum_moveOnCurve
 /* 1C1C */ jr     $ra
 /* 1C20 */ addiu  $sp, $sp, 0x58
 
-glabel DBPointMum_func_1C24
+# same code as movelibHermiteLength
+glabel DBPointMum_measureCurve
 /* 1C24 */ lui    $gp, 0x0
 /* 1C28 */ ori    $gp, $gp, 0x0
 /* 1C2C */ nop
@@ -2505,7 +2509,7 @@ glabel DBPointMum_playAnimSounds
 /* 22DC */ lw     $gp, 0x48($sp)
 /* 22E0 */ sll    $t4, $v0, 2
 /* 22E4 */ addu   $a2, $s6, $t4
-/* 22E8 */ lw     $t9, GOT_func_80034B54($gp)
+/* 22E8 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 22EC */ or     $a0, $s4, $zero
 /* 22F0 */ or     $a1, $s2, $zero
 /* 22F4 */ jalr   $t9

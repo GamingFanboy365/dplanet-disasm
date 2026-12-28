@@ -242,7 +242,7 @@ glabel diShowCpuInfo
     /* 62EC4 800622C4 27A5006C */  addiu      $a1, $sp, 0x6C
     /* 62EC8 800622C8 0C002F47 */  jal        dllFindByAddress
     /* 62ECC 800622CC 27A60068 */   addiu     $a2, $sp, 0x68
-    /* 62ED0 800622D0 0C018C35 */  jal        func_800630D4
+    /* 62ED0 800622D0 0C018C35 */  jal        diClearScreen
     /* 62ED4 800622D4 00408825 */   or        $s1, $v0, $zero
     /* 62ED8 800622D8 24190006 */  addiu      $t9, $zero, 0x6
     /* 62EDC 800622DC 3C06800A */  lui        $a2, %hi(D_8009B34C)
@@ -571,7 +571,7 @@ glabel diShowStackTrace
     /* 633AC 800627AC 0018C880 */  sll        $t9, $t8, 2
     /* 633B0 800627B0 AFAE0060 */  sw         $t6, 0x60($sp)
     /* 633B4 800627B4 01F94021 */  addu       $t0, $t7, $t9
-    /* 633B8 800627B8 0C018C35 */  jal        func_800630D4
+    /* 633B8 800627B8 0C018C35 */  jal        diClearScreen
     /* 633BC 800627BC 8D130000 */   lw        $s3, 0x0($t0)
     /* 633C0 800627C0 3C168009 */  lui        $s6, %hi(D_800937F0)
     /* 633C4 800627C4 26D637F0 */  addiu      $s6, $s6, %lo(D_800937F0)
@@ -786,7 +786,7 @@ glabel diShowFpuInfo
     /* 636C8 80062AC8 AFB00014 */  sw         $s0, 0x14($sp)
     /* 636CC 80062ACC 00127080 */  sll        $t6, $s2, 2
     /* 636D0 80062AD0 022E7821 */  addu       $t7, $s1, $t6
-    /* 636D4 80062AD4 0C018C35 */  jal        func_800630D4
+    /* 636D4 80062AD4 0C018C35 */  jal        diClearScreen
     /* 636D8 80062AD8 8DF00000 */   lw        $s0, 0x0($t7)
     /* 636DC 80062ADC 24180006 */  addiu      $t8, $zero, 0x6
     /* 636E0 80062AE0 3C018009 */  lui        $at, %hi(D_800937F0)
@@ -921,12 +921,12 @@ glabel diScreenInit
     /* 638C0 80062CC0 AFB10018 */  sw         $s1, 0x18($sp)
     /* 638C4 80062CC4 AFB00014 */  sw         $s0, 0x14($sp)
     /* 638C8 80062CC8 3C018009 */  lui        $at, %hi(D_800937F0)
-    /* 638CC 80062CCC 0C017598 */  jal        func_8005D660
+    /* 638CC 80062CCC 0C017598 */  jal        viGetMode
     /* 638D0 80062CD0 AC2037F0 */   sw        $zero, %lo(D_800937F0)($at)
     /* 638D4 80062CD4 28410004 */  slti       $at, $v0, 0x4
     /* 638D8 80062CD8 14200009 */  bnez       $at, .L80062D00
     /* 638DC 80062CDC 00000000 */   nop
-    /* 638E0 80062CE0 0C017598 */  jal        func_8005D660
+    /* 638E0 80062CE0 0C017598 */  jal        viGetMode
     /* 638E4 80062CE4 00000000 */   nop
     /* 638E8 80062CE8 28410007 */  slti       $at, $v0, 0x7
     /* 638EC 80062CEC 10200004 */  beqz       $at, .L80062D00
@@ -941,7 +941,7 @@ glabel diScreenInit
     /* 63908 80062D08 00008025 */  or         $s0, $zero, $zero
     /* 6390C 80062D0C 24110064 */  addiu      $s1, $zero, 0x64
   .L80062D10:
-    /* 63910 80062D10 0C018C35 */  jal        func_800630D4
+    /* 63910 80062D10 0C018C35 */  jal        diClearScreen
     /* 63914 80062D14 00000000 */   nop
     /* 63918 80062D18 26100001 */  addiu      $s0, $s0, 0x1
     /* 6391C 80062D1C 1611FFFC */  bne        $s0, $s1, .L80062D10
@@ -1161,7 +1161,7 @@ glabel diPrintFlags
     /* 63BF4 80062FF4 3C05800A */  lui        $a1, %hi(D_8009B640)
     /* 63BF8 80062FF8 24120001 */  addiu      $s2, $zero, 0x1
     /* 63BFC 80062FFC 24A5B640 */  addiu      $a1, $a1, %lo(D_8009B640)
-    /* 63C00 80063000 0C017DB7 */  jal        func_8005F6DC
+    /* 63C00 80063000 0C017DB7 */  jal        sprintf
     /* 63C04 80063004 02202025 */   or        $a0, $s1, $zero
     /* 63C08 80063008 0C02041F */  jal        strlen
     /* 63C0C 8006300C 02202025 */   or        $a0, $s1, $zero
@@ -1182,14 +1182,14 @@ glabel diPrintFlags
     /* 63C44 80063044 10000003 */  b          .L80063054
     /* 63C48 80063048 00009025 */   or        $s2, $zero, $zero
   .L8006304C:
-    /* 63C4C 8006304C 0C017DB7 */  jal        func_8005F6DC
+    /* 63C4C 8006304C 0C017DB7 */  jal        sprintf
     /* 63C50 80063050 02802825 */   or        $a1, $s4, $zero
   .L80063054:
     /* 63C54 80063054 0C02041F */  jal        strlen
     /* 63C58 80063058 02202025 */   or        $a0, $s1, $zero
     /* 63C5C 8006305C 02222021 */  addu       $a0, $s1, $v0
     /* 63C60 80063060 02602825 */  or         $a1, $s3, $zero
-    /* 63C64 80063064 0C017DB7 */  jal        func_8005F6DC
+    /* 63C64 80063064 0C017DB7 */  jal        sprintf
     /* 63C68 80063068 8E060008 */   lw        $a2, 0x8($s0)
     /* 63C6C 8006306C 0C02041F */  jal        strlen
     /* 63C70 80063070 02202025 */   or        $a0, $s1, $zero
@@ -1202,7 +1202,7 @@ glabel diPrintFlags
   .L80063088:
     /* 63C88 80063088 3C05800A */  lui        $a1, %hi(D_8009B64C)
     /* 63C8C 8006308C 24A5B64C */  addiu      $a1, $a1, %lo(D_8009B64C)
-    /* 63C90 80063090 0C017DB7 */  jal        func_8005F6DC
+    /* 63C90 80063090 0C017DB7 */  jal        sprintf
     /* 63C94 80063094 02262021 */   addu      $a0, $s1, $a2
     /* 63C98 80063098 0C02041F */  jal        strlen
     /* 63C9C 8006309C 02202025 */   or        $a0, $s1, $zero
@@ -1221,7 +1221,8 @@ glabel diPrintFlags
     /* 63CD0 800630D0 27BD0140 */   addiu     $sp, $sp, 0x140
 endlabel diPrintFlags
 
-glabel func_800630D4
+/* writes black to the whole frame buffer */
+glabel diClearScreen
     /* 63CD4 800630D4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 63CD8 800630D8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 63CDC 800630DC 0C0175B2 */  jal        viGetSize
@@ -1246,7 +1247,7 @@ glabel func_800630D4
     /* 63D20 80063120 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 63D24 80063124 03E00008 */  jr         $ra
     /* 63D28 80063128 00000000 */   nop
-endlabel func_800630D4
+endlabel diClearScreen
 
 /* Keeps the last ten steps (kind and address) for the crash screen. */
 glabel diRecordStep
@@ -1301,7 +1302,8 @@ glabel diRecordStep
     /* 63DDC 800631DC 00000000 */   nop
 endlabel diRecordStep
 
-glabel func_800631E0
+/* walks through the ten recorded steps without doing anything */
+glabel diEmptyStepLoop
     /* 63DE0 800631E0 3C038009 */  lui        $v1, %hi(D_80093804)
     /* 63DE4 800631E4 90633804 */  lbu        $v1, %lo(D_80093804)($v1)
     /* 63DE8 800631E8 2406000A */  addiu      $a2, $zero, 0xA
@@ -1355,6 +1357,6 @@ glabel func_800631E0
     /* 63E8C 8006328C 24420001 */   addiu     $v0, $v0, 0x1
     /* 63E90 80063290 03E00008 */  jr         $ra
     /* 63E94 80063294 00000000 */   nop
-endlabel func_800631E0
+endlabel diEmptyStepLoop
     /* 63E98 80063298 00000000 */  nop
     /* 63E9C 8006329C 00000000 */  nop

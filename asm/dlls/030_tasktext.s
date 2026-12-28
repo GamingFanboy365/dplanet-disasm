@@ -16,7 +16,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import bitTableSet, 0x14
-got_import func_80048498, 0x18
+got_import trackGetLayer, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_gametext, 0x20
 dll_gp_relocs
@@ -252,7 +252,7 @@ glabel tasktextAdd
 /* 0304 */ lbu    $t2, 0x33($sp)
 /* 0308 */ bnel   $t2, $zero, .L350
 /* 030C */ lw     $ra, 0x2C($sp)
-/* 0310 */ lw     $t9, GOT_func_80048498($gp)
+/* 0310 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x28($sp)

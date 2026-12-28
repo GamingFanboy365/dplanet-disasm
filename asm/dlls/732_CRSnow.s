@@ -21,11 +21,11 @@ dll_export CRSnow_getCameraFocus  # 12
 dll_export CRSnow_getRideState  # 13
 dll_export CRSnow_setRideState  # 14
 dll_export CRSnow_getSteerLean  # 15
-dll_export CRSnow_func_1B9C  # 16
+dll_export CRSnow_getRiderAnimSpeed  # 16
 dll_export CRSnow_getRacePlace  # 17
 dll_export CRSnow_placeOnTrackStart  # 18
 dll_export CRSnow_emptyExport19  # 19
-dll_export CRSnow_func_4B30  # 20
+dll_export CRSnow_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -35,7 +35,7 @@ got_import bzero, 0x18
 got_import gDLL_objcollide, 0x1C
 got_import objSetAnim, 0x20
 got_import objAddToGroup, 0x24
-got_import func_8003CD7C, 0x28
+got_import texLoad, 0x28
 got_import bitTableGet, 0x2C
 got_import objGetPlayer, 0x30
 got_import vec3fDistance, 0x34
@@ -49,7 +49,7 @@ got_import arctan2f, 0x50
 got_import hitTrackHeightNearest, 0x54
 got_import D_8008C950, 0x58
 got_import sqrtf, 0x5C
-got_import func_80060B20, 0x60
+got_import diPrintf, 0x60
 got_import gDLL_hud, 0x64
 got_import gDLL_animseq, 0x68
 got_import camEnableShakeOffset, 0x6C
@@ -85,13 +85,13 @@ dll_gp_relocs
     .word CRSnow_checkDismount
     .word CRSnow_setRideState
     .word CRSnow_getSteerLean
-    .word CRSnow_func_1B9C
+    .word CRSnow_getRiderAnimSpeed
     .word CRSnow_placeOnTrackStart
     .word CRSnow_driveFx
-    .word CRSnow_func_22BC
+    .word CRSnow_initDriveValues
     .word CRSnow_movePlayerBike
     .word CRSnow_moveRivalBike
-    .word CRSnow_func_3618
+    .word CRSnow_readStick
     .word CRSnow_buildMatrix
     .word CRSnow_checkHits
     .word CRSnow_seqCallback
@@ -257,7 +257,7 @@ glabel CRSnow_setup
 /* 0228 */ or     $a0, $s1, $zero
 /* 022C */ addiu  $a1, $s0, 0x2AC
 /* 0230 */ lw     $t9, GOT_text($gp)
-/* 0234 */ addiu  $t9, $t9, %lo(CRSnow_func_22BC)
+/* 0234 */ addiu  $t9, $t9, %lo(CRSnow_initDriveValues)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x28($sp)
@@ -304,18 +304,18 @@ glabel CRSnow_setup
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
 /* 02E4 */ addiu  $a0, $zero, 0x186
-/* 02E8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 02E8 */ lw     $t9, GOT_texLoad($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x28($sp)
 /* 02F8 */ addiu  $a0, $zero, 0x89
-/* 02FC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 02FC */ lw     $t9, GOT_texLoad($gp)
 /* 0300 */ lw     $at, GOT_bss($gp)
 /* 0304 */ jalr   $t9
 /* 0308 */ sw     $v0, %lo(bss_0)($at)
 /* 030C */ lw     $gp, 0x28($sp)
 /* 0310 */ addiu  $a0, $zero, 0x3C
-/* 0314 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0314 */ lw     $t9, GOT_texLoad($gp)
 /* 0318 */ lw     $at, GOT_bss($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ sw     $v0, %lo(bss_4)($at)
@@ -944,7 +944,7 @@ glabel CRSnow_control
 /* 0C5C */ lw     $t9, GOT_text($gp)
 /* 0C60 */ lw     $a1, 0x40($sp)
 /* 0C64 */ or     $a0, $s2, $zero
-/* 0C68 */ addiu  $t9, $t9, %lo(CRSnow_func_3618)
+/* 0C68 */ addiu  $t9, $t9, %lo(CRSnow_readStick)
 /* 0C6C */ or     $a2, $zero, $zero
 /* 0C70 */ jalr   $t9
 /* 0C74 */ or     $a3, $s0, $zero
@@ -1047,7 +1047,7 @@ glabel CRSnow_control
 /* 0DF4 */ subu   $t2, $t8, $t1
 /* 0DF8 */ div    $zero, $t2, $at
 /* 0DFC */ sw     $t2, 0x3C8($s1)
-/* 0E00 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E00 */ lw     $t9, GOT_diPrintf($gp)
 /* 0E04 */ mflo   $a1
 /* 0E08 */ jalr   $t9
 /* 0E0C */ nop
@@ -1069,7 +1069,7 @@ glabel CRSnow_control
 /* 0E48 */ nop
 /* 0E4C */ bc1fl  .LF68
 /* 0E50 */ lbu    $v0, 0x3EF($s1)
-/* 0E54 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0E54 */ lw     $t9, GOT_diPrintf($gp)
 /* 0E58 */ lw     $a0, GOT_ro($gp)
 /* 0E5C */ jalr   $t9
 /* 0E60 */ addiu  $a0, $a0, %lo(ro_58)
@@ -2015,8 +2015,9 @@ glabel CRSnow_getSteerLean
 /* 1B94 */ jr     $ra
 /* 1B98 */ nop
 
+# same code as IMSnow_getRiderAnimSpeed
 # export 16
-glabel CRSnow_func_1B9C
+glabel CRSnow_getRiderAnimSpeed
 /* 1B9C */ lui    $gp, 0x0
 /* 1BA0 */ ori    $gp, $gp, 0x0
 /* 1BA4 */ nop
@@ -2507,7 +2508,8 @@ glabel CRSnow_driveFx
 /* 22B4 */ jr     $ra
 /* 22B8 */ addiu  $sp, $sp, 0xA8
 
-glabel CRSnow_func_22BC
+# same code as IMSnow_initDriveValues: sets mass 90, gravity -11, friction and drag values used by the movement step
+glabel CRSnow_initDriveValues
 /* 22BC */ lui    $gp, 0x0
 /* 22C0 */ ori    $gp, $gp, 0x0
 /* 22C4 */ nop
@@ -3836,7 +3838,8 @@ glabel CRSnow_moveRivalBike
 /* 3610 */ jr     $ra
 /* 3614 */ addiu  $sp, $sp, 0x160
 
-glabel CRSnow_func_3618
+# same code as IMSnow_readStick: stick x and y of the given sub-frame into 0xE/0xF
+glabel CRSnow_readStick
 /* 3618 */ lui    $gp, 0x0
 /* 361C */ ori    $gp, $gp, 0x0
 /* 3620 */ nop
@@ -4499,7 +4502,7 @@ glabel CRSnow_steerAlongTrack
 /* 3FA8 */ mfc1   $t8, $f6
 /* 3FAC */ nop
 /* 3FB0 */ sb     $t8, 0xF($a2)
-/* 3FB4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 3FB4 */ lw     $t9, GOT_diPrintf($gp)
 /* 3FB8 */ lb     $a1, 0xF($a2)
 /* 3FBC */ jalr   $t9
 /* 3FC0 */ nop
@@ -5290,8 +5293,9 @@ glabel CRSnow_updateSounds
 /* 4B28 */ jr     $ra
 /* 4B2C */ addiu  $sp, $sp, 0x58
 
+# same code as IMSnow_emptyExport20: does nothing
 # export 20
-glabel CRSnow_func_4B30
+glabel CRSnow_emptyExport20
 /* 4B30 */ sw     $a0, 0x0($sp)
 /* 4B34 */ sw     $a1, 0x4($sp)
 /* 4B38 */ sw     $a2, 0x8($sp)

@@ -32,10 +32,10 @@ dll_export hudBarFadeOut  # 23
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import texFree, 0x14
 got_import objGetPlayer, 0x18
-got_import func_8002394C, 0x1C
+got_import objGetSidekick, 0x1C
 got_import joyGetPressed, 0x20
 got_import joyGetButtons, 0x24
 got_import joyMaskButtons, 0x28
@@ -43,7 +43,7 @@ got_import gDLL_camcontrol, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import mmFree, 0x34
 got_import texAnimate, 0x38
-got_import func_8003825C, 0x3C
+got_import texDrawRectWhole, 0x3C
 got_import viGetSize, 0x40
 got_import camSetScissor, 0x44
 got_import camSetActive, 0x48
@@ -66,15 +66,15 @@ got_import fontSetWindowTextColour, 0x88
 got_import fontAddText, 0x8C
 got_import fontDrawWindow, 0x90
 got_import objSendMessage, 0x94
-got_import func_80041E08, 0x98
+got_import trackIsHighRes, 0x98
 got_import texDrawRects, 0x9C
 got_import bitTableGet, 0xA0
-got_import func_8003DB5C, 0xA4
+got_import texResetState, 0xA4
 got_import camGetBarHeight, 0xA8
 got_import D_8008C958, 0xAC
 got_import texDrawRectsScaled, 0xB0
 got_import mathRnd, 0xB4
-got_import func_8005F6DC, 0xB8
+got_import sprintf, 0xB8
 got_import bzero, 0xBC
 got_import mmAlloc, 0xC0
 got_func   hudBarFree, 0xC4
@@ -186,14 +186,14 @@ glabel hud_ctor
 /* 0080 */ lw     $at, GOT_bss($gp)
 /* 0084 */ sh     $v0, %lo(bss_5B0)($at)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0088 */ lw     $t9, GOT_texLoad($gp)
 /* 008C */ lh     $a0, 0x0($s1)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $gp, 0x28($sp)
 /* 009C */ sw     $v0, 0x0($s2)
 /* 00A0 */ lh     $a0, 0x0($s1)
-/* 00A4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00A4 */ lw     $t9, GOT_texLoad($gp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ addiu  $s0, $s0, 0x18
@@ -206,7 +206,7 @@ glabel hud_ctor
 /* 00CC */ sh     $zero, -0xE($s0)
 /* 00D0 */ bne    $s0, $s3, .L88
 /* 00D4 */ sw     $zero, -0xC($s0)
-/* 00D8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00D8 */ lw     $t9, GOT_texLoad($gp)
 /* 00DC */ addiu  $a0, $zero, 0x500
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
@@ -219,14 +219,14 @@ glabel hud_ctor
 /* 0100 */ addiu  $v1, $v1, %lo(bss_C34)
 /* 0104 */ sw     $v0, 0x0($v1)
 /* 0108 */ sh     $s0, 0xE($v0)
-/* 010C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 010C */ lw     $t9, GOT_texLoad($gp)
 /* 0110 */ sw     $t7, %lo(bss_5B8)($at)
 /* 0114 */ lw     $at, GOT_bss($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ sw     $zero, %lo(bss_5C0)($at)
 /* 0120 */ lw     $gp, 0x28($sp)
 /* 0124 */ addiu  $a0, $zero, 0x274
-/* 0128 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0128 */ lw     $t9, GOT_texLoad($gp)
 /* 012C */ lw     $at, GOT_bss($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ sw     $v0, %lo(bss_6B0)($at)
@@ -403,7 +403,7 @@ glabel hudControl
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ sw     $v0, 0x3C($sp)
-/* 0388 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0388 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 038C */ jalr   $t9
 /* 0390 */ nop
 /* 0394 */ lw     $t6, 0x3C($sp)
@@ -1010,7 +1010,7 @@ glabel hudDraw
 /* 0C48 */ lw     $a2, 0x44($sp)
 /* 0C4C */ lw     $a3, 0x40($sp)
 /* 0C50 */ lw     $t8, GOT_bss($gp)
-/* 0C54 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0C54 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0C58 */ lw     $a1, GOT_bss($gp)
 /* 0C5C */ lw     $t8, %lo(bss_5C0)($t8)
 /* 0C60 */ addiu  $t1, $zero, 0x96
@@ -2233,7 +2233,7 @@ glabel hudDrawMessage
 /* 1DF4 */ lw     $s2, GOT_data($gp)
 /* 1DF8 */ lh     $t8, %lo(data_50)($t8)
 /* 1DFC */ sra    $t6, $t9, 8
-/* 1E00 */ lw     $t9, GOT_func_8003825C($gp)
+/* 1E00 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 1E04 */ addiu  $s1, $s1, %lo(data_58)
 /* 1E08 */ addiu  $s2, $s2, %lo(data_60)
 /* 1E0C */ addu   $a3, $t7, $t8
@@ -2931,7 +2931,7 @@ glabel hudDrawActionIcons
 /* 2824 */ lw     $gp, 0x40($sp)
 /* 2828 */ or     $s0, $v0, $zero
 /* 282C */ sb     $zero, 0x5D($sp)
-/* 2830 */ lw     $t9, GOT_func_8002394C($gp)
+/* 2830 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 2834 */ sb     $zero, 0x5C($sp)
 /* 2838 */ jalr   $t9
 /* 283C */ nop
@@ -2994,13 +2994,13 @@ glabel hudDrawActionIcons
 /* 291C */ lw     $gp, 0x40($sp)
 /* 2920 */ beq    $v0, $s2, .L2954
 /* 2924 */ or     $a0, $v0, $zero
-/* 2928 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2928 */ lw     $t9, GOT_texLoad($gp)
 /* 292C */ jalr   $t9
 /* 2930 */ nop
 /* 2934 */ lw     $gp, 0x40($sp)
 /* 2938 */ sw     $v0, 0x0($s1)
 /* 293C */ addiu  $a0, $zero, 0x574
-/* 2940 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2940 */ lw     $t9, GOT_texLoad($gp)
 /* 2944 */ jalr   $t9
 /* 2948 */ nop
 /* 294C */ lw     $gp, 0x40($sp)
@@ -3012,7 +3012,7 @@ glabel hudDrawActionIcons
 /* 295C */ or     $a0, $s6, $zero
 /* 2960 */ beqz   $t0, .L29C0
 /* 2964 */ addiu  $a2, $zero, 0xFD
-/* 2968 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2968 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 296C */ addiu  $t1, $zero, 0xFF
 /* 2970 */ sw     $t1, 0x18($sp)
 /* 2974 */ lw     $a1, 0x0($s4)
@@ -3024,7 +3024,7 @@ glabel hudDrawActionIcons
 /* 298C */ lw     $gp, 0x40($sp)
 /* 2990 */ addiu  $t2, $zero, 0xFF
 /* 2994 */ sw     $t2, 0x18($sp)
-/* 2998 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2998 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 299C */ or     $a0, $s6, $zero
 /* 29A0 */ lw     $a1, 0x0($s1)
 /* 29A4 */ addiu  $a2, $zero, 0x106
@@ -3087,13 +3087,13 @@ glabel hudDrawActionIcons
 /* 2A80 */ lh     $a0, 0x0($t8)
 /* 2A84 */ beq    $a0, $s2, .L2AC0
 /* 2A88 */ nop
-/* 2A8C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2A8C */ lw     $t9, GOT_texLoad($gp)
 /* 2A90 */ jalr   $t9
 /* 2A94 */ nop
 /* 2A98 */ lw     $gp, 0x40($sp)
 /* 2A9C */ sw     $v0, 0x0($s0)
 /* 2AA0 */ addiu  $a0, $zero, 0x584
-/* 2AA4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 2AA4 */ lw     $t9, GOT_texLoad($gp)
 /* 2AA8 */ jalr   $t9
 /* 2AAC */ nop
 /* 2AB0 */ sw     $v0, 0x0($s3)
@@ -3103,7 +3103,7 @@ glabel hudDrawActionIcons
 .L2AC0:
 /* 2AC0 */ beqz   $v1, .L2B28
 /* 2AC4 */ sh     $v0, 0x0($s1)
-/* 2AC8 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2AC8 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 2ACC */ addiu  $t0, $zero, 0xFF
 /* 2AD0 */ sw     $t0, 0x18($sp)
 /* 2AD4 */ or     $a0, $s6, $zero
@@ -3117,7 +3117,7 @@ glabel hudDrawActionIcons
 /* 2AF4 */ lw     $gp, 0x40($sp)
 /* 2AF8 */ addiu  $t1, $zero, 0xFF
 /* 2AFC */ sw     $t1, 0x18($sp)
-/* 2B00 */ lw     $t9, GOT_func_8003825C($gp)
+/* 2B00 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 2B04 */ or     $a0, $s6, $zero
 /* 2B08 */ lw     $a1, 0x0($s0)
 /* 2B0C */ addiu  $a2, $zero, 0x106
@@ -3269,7 +3269,7 @@ glabel hudDrawActionIcons
 /* 2D18 */ addiu  $t3, $t3, %lo(bss_558)
 /* 2D1C */ addu   $t2, $s1, $t3
 /* 2D20 */ sw     $t8, 0x0($s2)
-/* 2D24 */ lw     $t9, GOT_func_80041E08($gp)
+/* 2D24 */ lw     $t9, GOT_trackIsHighRes($gp)
 /* 2D28 */ sll    $t0, $t0, 3
 /* 2D2C */ sw     $t2, 0x50($sp)
 /* 2D30 */ sb     $v1, 0x5F($sp)
@@ -3343,7 +3343,7 @@ glabel hudDrawActionIcons
 /* 2E34 */ b      .L2EF8
 /* 2E38 */ lw     $v1, %lo(bss_C44)($v1)
 .L2E3C:
-/* 2E3C */ lw     $t9, GOT_func_80041E08($gp)
+/* 2E3C */ lw     $t9, GOT_trackIsHighRes($gp)
 /* 2E40 */ sll    $t1, $s4, 2
 /* 2E44 */ subu   $t1, $t1, $s4
 /* 2E48 */ sll    $t1, $t1, 3
@@ -3584,7 +3584,7 @@ glabel hudDrawActionIcons
 /* 31B0 */ beql   $v1, $zero, .L3238
 /* 31B4 */ lw     $ra, 0x44($sp)
 /* 31B8 */ lw     $t6, GOT_data($gp)
-/* 31BC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 31BC */ lw     $t9, GOT_texLoad($gp)
 /* 31C0 */ sll    $t5, $a1, 1
 /* 31C4 */ addiu  $t6, $t6, %lo(data_9D8)
 /* 31C8 */ addu   $t7, $t5, $t6
@@ -3599,7 +3599,7 @@ glabel hudDrawActionIcons
 /* 31EC */ or     $a0, $s6, $zero
 /* 31F0 */ addiu  $s0, $s0, %lo(data_68)
 /* 31F4 */ sw     $v0, 0x0($s0)
-/* 31F8 */ lw     $t9, GOT_func_8003825C($gp)
+/* 31F8 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 31FC */ or     $a1, $v0, $zero
 /* 3200 */ sw     $zero, 0x10($sp)
 /* 3204 */ sw     $zero, 0x14($sp)
@@ -3710,7 +3710,7 @@ glabel hudBuildItemList
 /* 3390 */ lw     $t7, GOT_bss($gp)
 /* 3394 */ lw     $t8, GOT_bss($gp)
 /* 3398 */ lw     $t0, GOT_bss($gp)
-/* 339C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 339C */ lw     $t9, GOT_texLoad($gp)
 /* 33A0 */ addiu  $t4, $t4, %lo(bss_98)
 /* 33A4 */ addiu  $t6, $t6, %lo(bss_298)
 /* 33A8 */ addiu  $t7, $t7, %lo(bss_318)
@@ -3794,7 +3794,7 @@ glabel hudBuildItemList
 /* 34CC */ lw     $at, GOT_bss($gp)
 /* 34D0 */ sh     $s7, %lo(bss_C7A)($at)
 .L34D4:
-/* 34D4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 34D4 */ lw     $t9, GOT_texLoad($gp)
 /* 34D8 */ lh     $a0, 0x4($s1)
 /* 34DC */ jalr   $t9
 /* 34E0 */ nop
@@ -3828,7 +3828,7 @@ glabel hudBuildItemList
 /* 3548 */ b      .L3694
 /* 354C */ or     $fp, $zero, $zero
 .L3550:
-/* 3550 */ lw     $t9, GOT_func_8002394C($gp)
+/* 3550 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 3554 */ jalr   $t9
 /* 3558 */ nop
 /* 355C */ lw     $gp, 0x34($sp)
@@ -3869,7 +3869,7 @@ glabel hudBuildItemList
 /* 35DC */ lw     $t4, GOT_bss($gp)
 /* 35E0 */ lw     $t5, GOT_bss($gp)
 /* 35E4 */ addu   $s2, $s7, $t9
-/* 35E8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 35E8 */ lw     $t9, GOT_texLoad($gp)
 /* 35EC */ addiu  $t2, $t2, %lo(bss_98)
 /* 35F0 */ addiu  $t3, $t3, %lo(bss_318)
 /* 35F4 */ addiu  $t4, $t4, %lo(bss_558)
@@ -3887,7 +3887,7 @@ glabel hudBuildItemList
 /* 3624 */ lw     $gp, 0x34($sp)
 /* 3628 */ beql   $s6, $a0, .L364C
 /* 362C */ sw     $zero, 0x0($s5)
-/* 3630 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 3630 */ lw     $t9, GOT_texLoad($gp)
 /* 3634 */ jalr   $t9
 /* 3638 */ nop
 /* 363C */ lw     $gp, 0x34($sp)
@@ -4010,7 +4010,7 @@ glabel hudCountItems
 /* 37DC */ b      .L3864
 /* 37E0 */ or     $v0, $s1, $zero
 .L37E4:
-/* 37E4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 37E4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 37E8 */ jalr   $t9
 /* 37EC */ nop
 /* 37F0 */ lw     $gp, 0x28($sp)
@@ -4155,7 +4155,7 @@ glabel hudLoadTextureFrame
 /* 39C4 */ addu   $t2, $t1, $at
 /* 39C8 */ sw     $t2, 0x4($v0)
 /* 39CC */ addiu  $a3, $a3, 0x8
-/* 39D0 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 39D0 */ lw     $t9, GOT_texResetState($gp)
 /* 39D4 */ sw     $a3, 0x24($sp)
 /* 39D8 */ jalr   $t9
 /* 39DC */ nop
@@ -4417,7 +4417,7 @@ glabel hudDrawItemMenu
 /* 3D40 */ sw     $a0, 0x58($sp)
 /* 3D44 */ sw     $a1, 0x5C($sp)
 /* 3D48 */ sw     $a2, 0x60($sp)
-/* 3D4C */ lw     $t9, GOT_func_8002394C($gp)
+/* 3D4C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 3D50 */ jalr   $t9
 /* 3D54 */ nop
 /* 3D58 */ lw     $gp, 0x28($sp)
@@ -4521,7 +4521,7 @@ glabel hudDrawItemMenu
 /* 3EC8 */ sw     $t6, 0x38($sp)
 /* 3ECC */ beqz   $t6, .L3F60
 /* 3ED0 */ or     $v1, $a2, $zero
-/* 3ED4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 3ED4 */ lw     $t9, GOT_texLoad($gp)
 /* 3ED8 */ lw     $a0, GOT_data($gp)
 /* 3EDC */ addiu  $t8, $zero, 0x2F
 /* 3EE0 */ sb     $t8, 0x4B($sp)
@@ -4538,7 +4538,7 @@ glabel hudDrawItemMenu
 /* 3F0C */ addiu  $t0, $t0, %lo(data_68)
 /* 3F10 */ sw     $v0, 0x0($t0)
 /* 3F14 */ lwc1   $f8, %lo(bss_8C)($at)
-/* 3F18 */ lw     $t9, GOT_func_8003825C($gp)
+/* 3F18 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 3F1C */ addiu  $a3, $zero, 0x19
 /* 3F20 */ trunc.w.s $f10, $f8
 /* 3F24 */ sw     $zero, 0x10($sp)
@@ -4649,7 +4649,7 @@ glabel hudDrawItemMenu
 .L409C:
 /* 409C */ lw     $t7, GOT_data($gp)
 /* 40A0 */ sll    $t6, $t9, 1
-/* 40A4 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 40A4 */ lw     $t9, GOT_texLoad($gp)
 /* 40A8 */ addiu  $t7, $t7, %lo(data_9D8)
 /* 40AC */ addu   $t8, $t6, $t7
 /* 40B0 */ lh     $a0, 0x0($t8)
@@ -4664,7 +4664,7 @@ glabel hudDrawItemMenu
 /* 40D4 */ addiu  $v1, $v1, %lo(data_68)
 /* 40D8 */ sw     $v0, 0x0($v1)
 /* 40DC */ lwc1   $f4, %lo(bss_8C)($at)
-/* 40E0 */ lw     $t9, GOT_func_8003825C($gp)
+/* 40E0 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 40E4 */ addiu  $a3, $zero, 0x11
 /* 40E8 */ trunc.w.s $f6, $f4
 /* 40EC */ sw     $zero, 0x10($sp)
@@ -5042,7 +5042,7 @@ glabel hudSetMenuScissor
 /* 463C */ addiu  $sp, $sp, -0x20
 /* 4640 */ sw     $ra, 0x1C($sp)
 /* 4644 */ sw     $gp, 0x18($sp)
-/* 4648 */ lw     $t9, GOT_func_80041E08($gp)
+/* 4648 */ lw     $t9, GOT_trackIsHighRes($gp)
 /* 464C */ sw     $a0, 0x20($sp)
 /* 4650 */ jalr   $t9
 /* 4654 */ nop
@@ -6125,7 +6125,7 @@ glabel hudUpdateStatus
 /* 5654 */ nop
 /* 5658 */ lw     $gp, 0x54($sp)
 /* 565C */ or     $s0, $v0, $zero
-/* 5660 */ lw     $t9, GOT_func_8002394C($gp)
+/* 5660 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 5664 */ jalr   $t9
 /* 5668 */ nop
 /* 566C */ lw     $t6, 0x68($s0)
@@ -7130,7 +7130,7 @@ glabel hudDrawStatus
 /* 64E4 */ addiu  $v0, $zero, 0x28
 .L64E8:
 /* 64E8 */ lw     $t4, GOT_data($gp)
-/* 64EC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 64EC */ lw     $t9, GOT_texLoad($gp)
 /* 64F0 */ sll    $t8, $v0, 1
 /* 64F4 */ addiu  $t4, $t4, %lo(data_9D8)
 /* 64F8 */ addu   $t7, $t8, $t4
@@ -7146,7 +7146,7 @@ glabel hudDrawStatus
 /* 6520 */ or     $a0, $s2, $zero
 /* 6524 */ addiu  $s0, $s0, %lo(data_68)
 /* 6528 */ sw     $v0, 0x0($s0)
-/* 652C */ lw     $t9, GOT_func_8003825C($gp)
+/* 652C */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 6530 */ or     $a1, $v0, $zero
 /* 6534 */ sw     $zero, 0x10($sp)
 /* 6538 */ sw     $zero, 0x14($sp)
@@ -7347,7 +7347,7 @@ glabel hudDrawStatus
 /* 6814 */ lw     $gp, 0x48($sp)
 /* 6818 */ addiu  $a0, $sp, 0x68
 /* 681C */ lw     $a2, 0xC($s1)
-/* 6820 */ lw     $t9, GOT_func_8005F6DC($gp)
+/* 6820 */ lw     $t9, GOT_sprintf($gp)
 /* 6824 */ lw     $a1, GOT_ro($gp)
 /* 6828 */ jalr   $t9
 /* 682C */ addiu  $a1, $a1, %lo(ro_4)
@@ -7515,7 +7515,7 @@ glabel hudShowItemIcon
 .L6A7C:
 /* 6A7C */ bnel   $s1, $v1, .L6AA4
 /* 6A80 */ lh     $v1, 0xC($v0)
-/* 6A84 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 6A84 */ lw     $t9, GOT_texLoad($gp)
 /* 6A88 */ lh     $a0, 0x4($v0)
 /* 6A8C */ jalr   $t9
 /* 6A90 */ nop
@@ -7566,7 +7566,7 @@ glabel hudShowTextureIcon
 /* 6B20 */ sw     $gp, 0x18($sp)
 /* 6B24 */ sw     $a1, 0x24($sp)
 /* 6B28 */ sw     $a2, 0x28($sp)
-/* 6B2C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 6B2C */ lw     $t9, GOT_texLoad($gp)
 /* 6B30 */ jalr   $t9
 /* 6B34 */ nop
 /* 6B38 */ lw     $gp, 0x18($sp)
@@ -7987,7 +7987,7 @@ glabel hudBarCreate
 /* 712C */ sw     $t6, 0x0($s0)
 /* 7130 */ lw     $t7, 0x24($sp)
 /* 7134 */ sw     $t7, 0x4($s0)
-/* 7138 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 7138 */ lw     $t9, GOT_texLoad($gp)
 /* 713C */ lw     $a0, 0x28($sp)
 /* 7140 */ jalr   $t9
 /* 7144 */ nop
@@ -7998,7 +7998,7 @@ glabel hudBarCreate
 /* 7158 */ sh     $zero, 0x8($v1)
 /* 715C */ sh     $zero, 0xA($v1)
 /* 7160 */ sw     $zero, 0x24($s0)
-/* 7164 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 7164 */ lw     $t9, GOT_texLoad($gp)
 /* 7168 */ lw     $a0, 0x2C($sp)
 /* 716C */ jalr   $t9
 /* 7170 */ nop

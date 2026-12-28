@@ -21,7 +21,7 @@ dll_header_end
 dll_got
 got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import vec3fDistanceSquaredXZ, 0x24
@@ -114,7 +114,7 @@ glabel PerchObject_control
 /* 00E8 */ b      .L24C
 /* 00EC */ sb     $t8, 0x0($v1)
 .LF0:
-/* 00F0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00F0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00F4 */ sw     $v1, 0x2C($sp)
 /* 00F8 */ sw     $a2, 0x28($sp)
 /* 00FC */ jalr   $t9
@@ -329,7 +329,7 @@ glabel PerchObject_kyteQuery
 /* 03B4 */ sw     $gp, 0x18($sp)
 /* 03B8 */ sw     $a0, 0x20($sp)
 /* 03BC */ sw     $a2, 0x28($sp)
-/* 03C0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03C0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03C4 */ sw     $a1, 0x24($sp)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
@@ -395,13 +395,13 @@ glabel PerchObject_seqCallback
 /* 048C */ sw     $a1, 0x34($sp)
 /* 0490 */ sw     $a2, 0x38($sp)
 /* 0494 */ sw     $a3, 0x3C($sp)
-/* 0498 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0498 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ lw     $v1, 0x30($sp)
 /* 04A8 */ lw     $gp, 0x18($sp)
 /* 04AC */ lw     $t6, 0xB8($v1)
-/* 04B0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 04B0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 04B4 */ sw     $t6, 0x24($sp)
 /* 04B8 */ lw     $t7, 0x4C($v1)
 /* 04BC */ jalr   $t9

@@ -19,7 +19,7 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import objAddToGroup, 0x14
-got_import func_8000F44C, 0x18
+got_import menuGetCurrent, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_animseq, 0x20
 got_import objHitsOn, 0x24
@@ -29,13 +29,13 @@ got_import objDrawModel, 0x30
 got_import gDLL_partpoints, 0x34
 got_import objRemoveFromGroup, 0x38
 got_import objDelete, 0x3C
-got_import func_8002394C, 0x40
-got_import func_800267A4, 0x44
+got_import objGetSidekick, 0x40
+got_import objHitsOff, 0x44
 got_import bitTableGet, 0x48
 got_import objGetPlayer, 0x4C
 got_import objBlinkEyes, 0x50
 got_import hitAddExtraObject, 0x54
-got_import func_80026160, 0x58
+got_import objClearAttack, 0x58
 got_import D_8008C958, 0x5C
 got_import objTurnHeadTo, 0x60
 got_import gDLL_curves, 0x64
@@ -342,7 +342,7 @@ glabel ClubSharpClaw_control
 /* 0344 */ sw     $ra, 0x3C($sp)
 /* 0348 */ sw     $gp, 0x38($sp)
 /* 034C */ sw     $s0, 0x30($sp)
-/* 0350 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0350 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0354 */ lw     $t6, 0x4C($s1)
 /* 0358 */ lw     $s0, 0xB8($s1)
 /* 035C */ jalr   $t9
@@ -896,7 +896,7 @@ glabel ClubSharpClaw_seqCallback
 /* 0B18 */ b      .LBDC
 /* 0B1C */ addu   $v0, $v1, $s1
 .LB20:
-/* 0B20 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0B20 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0B24 */ jalr   $t9
 /* 0B28 */ nop
 /* 0B2C */ lw     $gp, 0x30($sp)
@@ -967,7 +967,7 @@ glabel ClubSharpClaw_seqCallback
 /* 0C1C */ nop
 /* 0C20 */ bnez   $v0, .LC44
 /* 0C24 */ lw     $gp, 0x30($sp)
-/* 0C28 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0C28 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0C2C */ or     $a0, $s4, $zero
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop
@@ -1111,7 +1111,7 @@ glabel ClubSharpClaw_seqCallback
 /* 0E38 */ or     $a0, $s4, $zero
 /* 0E3C */ ori    $t8, $t7, 0x2
 /* 0E40 */ sh     $t8, 0x3B2($s2)
-/* 0E44 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0E44 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
 /* 0E50 */ lw     $gp, 0x30($sp)
@@ -1280,7 +1280,7 @@ glabel ClubSharpClaw_updateCommon
 /* 10AC */ b      .L10D0
 /* 10B0 */ lw     $a2, 0x3C($sp)
 .L10B4:
-/* 10B4 */ lw     $t9, GOT_func_80026160($gp)
+/* 10B4 */ lw     $t9, GOT_objClearAttack($gp)
 /* 10B8 */ lw     $a0, 0x50($sp)
 /* 10BC */ sw     $a2, 0x3C($sp)
 /* 10C0 */ jalr   $t9
@@ -1678,7 +1678,7 @@ glabel ClubSharpClaw_updateFight
 /* 1684 */ andi   $t2, $t1, 0x4
 /* 1688 */ beql   $t2, $zero, .L16D8
 /* 168C */ sh     $t6, 0x268($s1)
-/* 1690 */ lw     $t9, GOT_func_8002394C($gp)
+/* 1690 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 1694 */ jalr   $t9
 /* 1698 */ nop
 /* 169C */ lw     $gp, 0x28($sp)
@@ -5181,7 +5181,7 @@ glabel ClubSharpClaw_stateDie
 /* 493C */ sb     $zero, 0x25B($a1)
 /* 4940 */ sb     $zero, 0x33D($a1)
 /* 4944 */ sb     $t0, 0x3B4($v0)
-/* 4948 */ lw     $t9, GOT_func_800267A4($gp)
+/* 4948 */ lw     $t9, GOT_objHitsOff($gp)
 /* 494C */ or     $a0, $s0, $zero
 /* 4950 */ jalr   $t9
 /* 4954 */ nop
@@ -5922,7 +5922,7 @@ glabel ClubSharpClaw_stateDistracted
 /* 53D8 */ nop
 /* 53DC */ lw     $gp, 0x40($sp)
 /* 53E0 */ or     $s0, $v0, $zero
-/* 53E4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 53E4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 53E8 */ jalr   $t9
 /* 53EC */ nop
 /* 53F0 */ lw     $gp, 0x40($sp)

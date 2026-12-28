@@ -38,7 +38,7 @@ got_import camGetView, 0x5C
 got_import vec3fRotate, 0x60
 got_import sqrtf, 0x64
 got_import sinCosF_A, 0x68
-got_import func_8001EAA4, 0x6C
+got_import lightDarkenSky, 0x6C
 dll_gp_relocs
     .word WMinroom_setup
     .word WMinroom_control
@@ -2035,7 +2035,7 @@ glabel WMinroom_updateSunGlow
 /* 1CFC */ mfc1   $t9, $f4
 /* 1D00 */ bc1f   .L1D20
 /* 1D04 */ sh     $t9, 0x38($sp)
-/* 1D08 */ lw     $t9, GOT_func_8001EAA4($gp)
+/* 1D08 */ lw     $t9, GOT_lightDarkenSky($gp)
 /* 1D0C */ mfc1   $a3, $f14
 /* 1D10 */ addiu  $a2, $zero, 0x9B
 /* 1D14 */ jalr   $t9

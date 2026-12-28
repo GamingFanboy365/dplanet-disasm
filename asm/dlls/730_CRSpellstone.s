@@ -69,7 +69,7 @@ glabel CRSpellstone_setup
 /* 005C */ lw     $t9, GOT_text($gp)
 /* 0060 */ addiu  $t7, $zero, 0x1
 /* 0064 */ sb     $t7, 0x0($t8)
-/* 0068 */ addiu  $t9, $t9, %lo(CRSpellstone_func_34C)
+/* 0068 */ addiu  $t9, $t9, %lo(CRSpellstone_emptySeqCallback)
 /* 006C */ sw     $t9, 0xBC($a0)
 /* 0070 */ lw     $ra, 0x1C($sp)
 /* 0074 */ addiu  $sp, $sp, 0x28
@@ -288,7 +288,8 @@ glabel CRSpellstone_isNotState2
 /* 0344 */ jr     $ra
 /* 0348 */ nop
 
-glabel CRSpellstone_func_34C
+# same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+glabel CRSpellstone_emptySeqCallback
 /* 034C */ sw     $a0, 0x0($sp)
 /* 0350 */ sw     $a1, 0x4($sp)
 /* 0354 */ sw     $a2, 0x8($sp)

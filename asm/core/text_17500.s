@@ -1074,7 +1074,8 @@ glabel mmFreeSlot
     /* 1838C 8001778C 00000000 */   nop
 endlabel mmFreeSlot
 
-glabel func_80017790
+/* first word of a heap's 20-byte record at D_800B09D8; no caller */
+glabel mmGetPoolField0
     /* 18390 80017790 AFA50004 */  sw         $a1, 0x4($sp)
     /* 18394 80017794 00047080 */  sll        $t6, $a0, 2
     /* 18398 80017798 01C47021 */  addu       $t6, $t6, $a0
@@ -1084,7 +1085,7 @@ glabel func_80017790
     /* 183A8 800177A8 8C4209D8 */  lw         $v0, %lo(D_800B09D8)($v0)
     /* 183AC 800177AC 03E00008 */  jr         $ra
     /* 183B0 800177B0 00000000 */   nop
-endlabel func_80017790
+endlabel mmGetPoolField0
 
 /* Gives the first part of a slot to a new owner and makes a slot from the rest. */
 glabel mmSplitSlot
@@ -1223,7 +1224,8 @@ glabel mmSplitSlotTop
     /* 185A0 800179A0 00000000 */   nop
 endlabel mmSplitSlotTop
 
-glabel func_800179A4
+/* rounds an address up to 16 */
+glabel mmAlign16
     /* 185A4 800179A4 3083000F */  andi       $v1, $a0, 0xF
     /* 185A8 800179A8 58600004 */  blezl      $v1, .L800179BC
     /* 185AC 800179AC 00801025 */   or        $v0, $a0, $zero
@@ -1233,7 +1235,7 @@ glabel func_800179A4
   .L800179BC:
     /* 185BC 800179BC 03E00008 */  jr         $ra
     /* 185C0 800179C0 00000000 */   nop
-endlabel func_800179A4
+endlabel mmAlign16
 
 glabel mmAlign8
     /* 185C4 800179C4 30830007 */  andi       $v1, $a0, 0x7
@@ -1259,7 +1261,8 @@ glabel mmAlign4
     /* 18600 80017A00 00000000 */   nop
 endlabel mmAlign4
 
-glabel func_80017A04
+/* rounds an address up to 2 */
+glabel mmAlign2
     /* 18604 80017A04 30830001 */  andi       $v1, $a0, 0x1
     /* 18608 80017A08 58600004 */  blezl      $v1, .L80017A1C
     /* 1860C 80017A0C 00801025 */   or        $v0, $a0, $zero
@@ -1269,7 +1272,7 @@ glabel func_80017A04
   .L80017A1C:
     /* 1861C 80017A1C 03E00008 */  jr         $ra
     /* 18620 80017A20 00000000 */   nop
-endlabel func_80017A04
+endlabel mmAlign2
 
 /* Prints " mem %dk/%dk ... slot %d/%d ...". */
 glabel mmPrintStats
@@ -1336,7 +1339,7 @@ glabel mmPrintStats
     /* 186FC 80017AFC AFB9002C */  sw         $t9, 0x2C($sp)
     /* 18700 80017B00 AFB80028 */  sw         $t8, 0x28($sp)
     /* 18704 80017B04 AFAF0024 */  sw         $t7, 0x24($sp)
-    /* 18708 80017B08 0C0182C8 */  jal        func_80060B20
+    /* 18708 80017B08 0C0182C8 */  jal        diPrintf
     /* 1870C 80017B0C AFAE0020 */   sw        $t6, 0x20($sp)
     /* 18710 80017B10 3C098009 */  lui        $t1, %hi(D_8008EAA0)
     /* 18714 80017B14 3C0A8009 */  lui        $t2, %hi(D_8008EAA4)
@@ -1374,7 +1377,7 @@ glabel mmAudioHeapInit
     /* 18784 80017B84 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 18788 80017B88 0C01F3F8 */  jal        bzero
     /* 1878C 80017B8C 00402025 */   or        $a0, $v0, $zero
-    /* 18790 80017B90 0C005E69 */  jal        func_800179A4
+    /* 18790 80017B90 0C005E69 */  jal        mmAlign16
     /* 18794 80017B94 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 18798 80017B98 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 1879C 80017B9C 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -1406,7 +1409,7 @@ glabel mmAudioHeapReset
     /* 187F4 80017BF4 00402025 */  or         $a0, $v0, $zero
     /* 187F8 80017BF8 0C01F3F8 */  jal        bzero
     /* 187FC 80017BFC 02002825 */   or        $a1, $s0, $zero
-    /* 18800 80017C00 0C005E69 */  jal        func_800179A4
+    /* 18800 80017C00 0C005E69 */  jal        mmAlign16
     /* 18804 80017C04 8FA40024 */   lw        $a0, 0x24($sp)
     /* 18808 80017C08 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 1880C 80017C0C 8FB00018 */  lw         $s0, 0x18($sp)

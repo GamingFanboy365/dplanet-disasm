@@ -156,19 +156,22 @@ glabel osScRemoveClient
     /* 3C3C4 8003B7C4 00000000 */   nop
 endlabel osScRemoveClient
 
-glabel func_8003B7C8
+/* scheduler queue 0x78, to which amHandleFrame sends its tasks */
+glabel osScGetAudioQueue
     /* 3C3C8 8003B7C8 24820078 */  addiu      $v0, $a0, 0x78
     /* 3C3CC 8003B7CC 03E00008 */  jr         $ra
     /* 3C3D0 8003B7D0 00000000 */   nop
-endlabel func_8003B7C8
+endlabel osScGetAudioQueue
 
-glabel func_8003B7D4
+/* scheduler queue 0x40 for retrace and RCP events; kept by rcpInitGfxTask */
+glabel osScGetInterruptQueue
     /* 3C3D4 8003B7D4 24820040 */  addiu      $v0, $a0, 0x40
     /* 3C3D8 8003B7D8 03E00008 */  jr         $ra
     /* 3C3DC 8003B7DC 00000000 */   nop
-endlabel func_8003B7D4
+endlabel osScGetInterruptQueue
 
-glabel func_8003B7E0
+/* three times measured by the scheduler, multiplied by 1.15; no caller */
+glabel osScGetLoads
     /* 3C3E0 8003B7E0 3C01800A */  lui        $at, %hi(D_8009A340)
     /* 3C3E4 8003B7E4 C420A340 */  lwc1       $f0, %lo(D_8009A340)($at)
     /* 3C3E8 8003B7E8 3C018009 */  lui        $at, %hi(D_800918E0)
@@ -185,7 +188,7 @@ glabel func_8003B7E0
     /* 3C414 8003B814 E4D20000 */  swc1       $f18, 0x0($a2)
     /* 3C418 8003B818 03E00008 */  jr         $ra
     /* 3C41C 8003B81C 00000000 */   nop
-endlabel func_8003B7E0
+endlabel osScGetLoads
 
 /* DKR 74%. */
 glabel __scMain
@@ -385,11 +388,12 @@ glabel osScGetTaskType
     /* 3C6C0 8003BAC0 00000000 */   nop
 endlabel osScGetTaskType
 
-glabel func_8003BAC4
+/* nothing but a return */
+glabel __scEmptyBAC4
     /* 3C6C4 8003BAC4 AFA40000 */  sw         $a0, 0x0($sp)
     /* 3C6C8 8003BAC8 03E00008 */  jr         $ra
     /* 3C6CC 8003BACC 00000000 */   nop
-endlabel func_8003BAC4
+endlabel __scEmptyBAC4
 
 /* Runs the graphics task again, cut off at different places, to find the command that hangs. */
 glabel diTraceGfxTask
@@ -409,7 +413,7 @@ glabel diTraceGfxTask
     /* 3C704 8003BB04 AFA600F8 */  sw         $a2, 0xF8($sp)
     /* 3C708 8003BB08 AFA700FC */  sw         $a3, 0xFC($sp)
     /* 3C70C 8003BB0C AFA000CC */  sw         $zero, 0xCC($sp)
-    /* 3C710 8003BB10 0C004713 */  jal        func_80011C4C
+    /* 3C710 8003BB10 0C004713 */  jal        amStopThread
     /* 3C714 8003BB14 AFA00084 */   sw        $zero, 0x84($sp)
     /* 3C718 8003BB18 8FAE00F0 */  lw         $t6, 0xF0($sp)
     /* 3C71C 8003BB1C 27B600B4 */  addiu      $s6, $sp, 0xB4
@@ -662,7 +666,7 @@ glabel __scHandleRetrace
     /* 3CA9C 8003BE9C 3C0400AA */   lui       $a0, (0xAAAA82 >> 16)
     /* 3CAA0 8003BEA0 0C00EE98 */  jal        osScGetTaskType
     /* 3CAA4 8003BEA4 8C44006C */   lw        $a0, 0x6C($v0)
-    /* 3CAA8 8003BEA8 0C00EEB1 */  jal        func_8003BAC4
+    /* 3CAA8 8003BEA8 0C00EEB1 */  jal        __scEmptyBAC4
     /* 3CAAC 8003BEAC 8E2402F4 */   lw        $a0, 0x2F4($s1)
     /* 3CAB0 8003BEB0 8E2C02F4 */  lw         $t4, 0x2F4($s1)
     /* 3CAB4 8003BEB4 24010001 */  addiu      $at, $zero, 0x1
@@ -722,7 +726,7 @@ glabel __scHandleRetrace
     /* 3CB78 8003BF78 8E2B02F8 */  lw         $t3, 0x2F8($s1)
     /* 3CB7C 8003BF7C 0C00EE98 */  jal        osScGetTaskType
     /* 3CB80 8003BF80 8D64006C */   lw        $a0, 0x6C($t3)
-    /* 3CB84 8003BF84 0C00EEB1 */  jal        func_8003BAC4
+    /* 3CB84 8003BF84 0C00EEB1 */  jal        __scEmptyBAC4
     /* 3CB88 8003BF88 8E2402F8 */   lw        $a0, 0x2F8($s1)
     /* 3CB8C 8003BF8C 8E2C02F8 */  lw         $t4, 0x2F8($s1)
     /* 3CB90 8003BF90 24010001 */  addiu      $at, $zero, 0x1
@@ -801,23 +805,23 @@ glabel __scHandleRetrace
     /* 3CC94 8003C094 02202025 */  or         $a0, $s1, $zero
     /* 3CC98 8003C098 8D8D0040 */  lw         $t5, 0x40($t4)
     /* 3CC9C 8003C09C 00003025 */  or         $a2, $zero, $zero
-    /* 3CCA0 8003C0A0 0C00F314 */  jal        func_8003CC50
+    /* 3CCA0 8003C0A0 0C00F314 */  jal        dlSetSegment
     /* 3CCA4 8003C0A4 AFAD0048 */   sw        $t5, 0x48($sp)
     /* 3CCA8 8003C0A8 3C06800C */  lui        $a2, %hi(D_800BCCAC)
     /* 3CCAC 8003C0AC 8CC6CCAC */  lw         $a2, %lo(D_800BCCAC)($a2)
     /* 3CCB0 8003C0B0 02202025 */  or         $a0, $s1, $zero
-    /* 3CCB4 8003C0B4 0C00F314 */  jal        func_8003CC50
+    /* 3CCB4 8003C0B4 0C00F314 */  jal        dlSetSegment
     /* 3CCB8 8003C0B8 24050001 */   addiu     $a1, $zero, 0x1
     /* 3CCBC 8003C0BC 3C06800C */  lui        $a2, %hi(D_800BCCB4)
     /* 3CCC0 8003C0C0 8CC6CCB4 */  lw         $a2, %lo(D_800BCCB4)($a2)
     /* 3CCC4 8003C0C4 02202025 */  or         $a0, $s1, $zero
-    /* 3CCC8 8003C0C8 0C00F314 */  jal        func_8003CC50
+    /* 3CCC8 8003C0C8 0C00F314 */  jal        dlSetSegment
     /* 3CCCC 8003C0CC 24050002 */   addiu     $a1, $zero, 0x2
     /* 3CCD0 8003C0D0 3C06800C */  lui        $a2, %hi(D_800BCCA8)
     /* 3CCD4 8003C0D4 8CC6CCA8 */  lw         $a2, %lo(D_800BCCA8)($a2)
     /* 3CCD8 8003C0D8 02202025 */  or         $a0, $s1, $zero
     /* 3CCDC 8003C0DC 24050004 */  addiu      $a1, $zero, 0x4
-    /* 3CCE0 8003C0E0 0C00F314 */  jal        func_8003CC50
+    /* 3CCE0 8003C0E0 0C00F314 */  jal        dlSetSegment
     /* 3CCE4 8003C0E4 24C6FB00 */   addiu     $a2, $a2, -0x500
     /* 3CCE8 8003C0E8 00002025 */  or         $a0, $zero, $zero
     /* 3CCEC 8003C0EC 00002825 */  or         $a1, $zero, $zero
@@ -831,7 +835,7 @@ glabel __scHandleRetrace
     /* 3CD0C 8003C10C 2405001E */   addiu     $a1, $zero, 0x1E
     /* 3CD10 8003C110 3C04800A */  lui        $a0, %hi(D_8009A280)
     /* 3CD14 8003C114 2484A280 */  addiu      $a0, $a0, %lo(D_8009A280)
-    /* 3CD18 8003C118 0C0182C8 */  jal        func_80060B20
+    /* 3CD18 8003C118 0C0182C8 */  jal        diPrintf
     /* 3CD1C 8003C11C 8FA500BC */   lw        $a1, 0xBC($sp)
     /* 3CD20 8003C120 8FA500A4 */  lw         $a1, 0xA4($sp)
     /* 3CD24 8003C124 8FAF00A0 */  lw         $t7, 0xA0($sp)
@@ -848,7 +852,7 @@ glabel __scHandleRetrace
     /* 3CD4C 8003C14C 8FA500A4 */  lw         $a1, 0xA4($sp)
     /* 3CD50 8003C150 2484A294 */  addiu      $a0, $a0, %lo(D_8009A294)
     /* 3CD54 8003C154 8FA60094 */  lw         $a2, 0x94($sp)
-    /* 3CD58 8003C158 0C0182C8 */  jal        func_80060B20
+    /* 3CD58 8003C158 0C0182C8 */  jal        diPrintf
     /* 3CD5C 8003C15C 8FA700B4 */   lw        $a3, 0xB4($sp)
   .L8003C160:
     /* 3CD60 8003C160 8FB800A0 */  lw         $t8, 0xA0($sp)
@@ -861,7 +865,7 @@ glabel __scHandleRetrace
     /* 3CD7C 8003C17C 2484A2B0 */  addiu      $a0, $a0, %lo(D_8009A2B0)
     /* 3CD80 8003C180 8FA500A0 */  lw         $a1, 0xA0($sp)
     /* 3CD84 8003C184 8FA60090 */  lw         $a2, 0x90($sp)
-    /* 3CD88 8003C188 0C0182C8 */  jal        func_80060B20
+    /* 3CD88 8003C188 0C0182C8 */  jal        diPrintf
     /* 3CD8C 8003C18C 8FA700B0 */   lw        $a3, 0xB0($sp)
   .L8003C190:
     /* 3CD90 8003C190 8FB900B8 */  lw         $t9, 0xB8($sp)
@@ -872,7 +876,7 @@ glabel __scHandleRetrace
     /* 3CDA0 8003C1A0 24050046 */   addiu     $a1, $zero, 0x46
     /* 3CDA4 8003C1A4 3C04800A */  lui        $a0, %hi(D_8009A2CC)
     /* 3CDA8 8003C1A8 2484A2CC */  addiu      $a0, $a0, %lo(D_8009A2CC)
-    /* 3CDAC 8003C1AC 0C0182C8 */  jal        func_80060B20
+    /* 3CDAC 8003C1AC 0C0182C8 */  jal        diPrintf
     /* 3CDB0 8003C1B0 8FA500B8 */   lw        $a1, 0xB8($sp)
     /* 3CDB4 8003C1B4 8FA500A4 */  lw         $a1, 0xA4($sp)
     /* 3CDB8 8003C1B8 8FA800A0 */  lw         $t0, 0xA0($sp)
@@ -889,7 +893,7 @@ glabel __scHandleRetrace
     /* 3CDE0 8003C1E0 8FA500A4 */  lw         $a1, 0xA4($sp)
     /* 3CDE4 8003C1E4 2484A2E0 */  addiu      $a0, $a0, %lo(D_8009A2E0)
     /* 3CDE8 8003C1E8 8FA60094 */  lw         $a2, 0x94($sp)
-    /* 3CDEC 8003C1EC 0C0182C8 */  jal        func_80060B20
+    /* 3CDEC 8003C1EC 0C0182C8 */  jal        diPrintf
     /* 3CDF0 8003C1F0 8FA700B4 */   lw        $a3, 0xB4($sp)
   .L8003C1F4:
     /* 3CDF4 8003C1F4 8FA900A0 */  lw         $t1, 0xA0($sp)
@@ -902,7 +906,7 @@ glabel __scHandleRetrace
     /* 3CE10 8003C210 2484A2FC */  addiu      $a0, $a0, %lo(D_8009A2FC)
     /* 3CE14 8003C214 8FA500A0 */  lw         $a1, 0xA0($sp)
     /* 3CE18 8003C218 8FA60090 */  lw         $a2, 0x90($sp)
-    /* 3CE1C 8003C21C 0C0182C8 */  jal        func_80060B20
+    /* 3CE1C 8003C21C 0C0182C8 */  jal        diPrintf
     /* 3CE20 8003C220 8FA700B0 */   lw        $a3, 0xB0($sp)
   .L8003C224:
     /* 3CE24 8003C224 A3A000C2 */  sb         $zero, 0xC2($sp)
@@ -922,7 +926,7 @@ glabel __scHandleRetrace
     /* 3CE58 8003C258 8CE7C8F8 */  lw         $a3, %lo(D_8008C8F8)($a3)
     /* 3CE5C 8003C25C 8CC6C8F4 */  lw         $a2, %lo(D_8008C8F4)($a2)
     /* 3CE60 8003C260 8CA5C8F0 */  lw         $a1, %lo(D_8008C8F0)($a1)
-    /* 3CE64 8003C264 0C0182C8 */  jal        func_80060B20
+    /* 3CE64 8003C264 0C0182C8 */  jal        diPrintf
     /* 3CE68 8003C268 2484A318 */   addiu     $a0, $a0, %lo(D_8009A318)
     /* 3CE6C 8003C26C 2404001E */  addiu      $a0, $zero, 0x1E
     /* 3CE70 8003C270 0C0183F4 */  jal        diPrintfSetPosition
@@ -930,7 +934,7 @@ glabel __scHandleRetrace
     /* 3CE78 8003C278 3C04800A */  lui        $a0, %hi(D_8009A334)
     /* 3CE7C 8003C27C 3C058009 */  lui        $a1, %hi(D_8008C8FC)
     /* 3CE80 8003C280 24A5C8FC */  addiu      $a1, $a1, %lo(D_8008C8FC)
-    /* 3CE84 8003C284 0C0182C8 */  jal        func_80060B20
+    /* 3CE84 8003C284 0C0182C8 */  jal        diPrintf
     /* 3CE88 8003C288 2484A334 */   addiu     $a0, $a0, %lo(D_8009A334)
     /* 3CE8C 8003C28C 0C0182E5 */  jal        diPrintfFlush
     /* 3CE90 8003C290 02202025 */   or        $a0, $s1, $zero

@@ -46,7 +46,8 @@ glabel stackAlloc
     /* BC8C 8000B08C 27BD0018 */   addiu     $sp, $sp, 0x18
 endlabel stackAlloc
 
-glabel func_8000B090
+/* frees the stack */
+glabel stackFree
     /* BC90 8000B090 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BC94 8000B094 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BC98 8000B098 0C005CBA */  jal        mmFree
@@ -55,7 +56,7 @@ glabel func_8000B090
     /* BCA4 8000B0A4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* BCA8 8000B0A8 03E00008 */  jr         $ra
     /* BCAC 8000B0AC 00000000 */   nop
-endlabel func_8000B090
+endlabel stackFree
 
 /* Copies an item to the top of a stack. */
 glabel stackPush
@@ -172,22 +173,25 @@ glabel stackRemoveAt
     /* BE38 8000B238 27BD0030 */   addiu     $sp, $sp, 0x30
 endlabel stackRemoveAt
 
-glabel func_8000B23C
+/* sets the stack's iterator to its start */
+glabel stackIterStart
     /* BE3C 8000B23C A4800006 */  sh         $zero, 0x6($a0)
     /* BE40 8000B240 03E00008 */  jr         $ra
     /* BE44 8000B244 00000000 */   nop
-endlabel func_8000B23C
+endlabel stackIterStart
 
-glabel func_8000B248
+/* tells whether the iterator has passed the last entry */
+glabel stackIterAtEnd
     /* BE48 8000B248 848E0008 */  lh         $t6, 0x8($a0)
     /* BE4C 8000B24C 848F0006 */  lh         $t7, 0x6($a0)
     /* BE50 8000B250 01CF1026 */  xor        $v0, $t6, $t7
     /* BE54 8000B254 2C420001 */  sltiu      $v0, $v0, 0x1
     /* BE58 8000B258 03E00008 */  jr         $ra
     /* BE5C 8000B25C 00000000 */   nop
-endlabel func_8000B248
+endlabel stackIterAtEnd
 
-glabel func_8000B260
+/* returns the entry under the iterator and moves it on */
+glabel stackIterNext
     /* BE60 8000B260 84820006 */  lh         $v0, 0x6($a0)
     /* BE64 8000B264 848F0004 */  lh         $t7, 0x4($a0)
     /* BE68 8000B268 8C8E000C */  lw         $t6, 0xC($a0)
@@ -204,9 +208,10 @@ glabel func_8000B260
   .L8000B294:
     /* BE94 8000B294 03E00008 */  jr         $ra
     /* BE98 8000B298 00000000 */   nop
-endlabel func_8000B260
+endlabel stackIterNext
 
-glabel func_8000B29C
+/* count equals capacity */
+glabel stackIsFull
     /* BE9C 8000B29C 848F0000 */  lh         $t7, 0x0($a0)
     /* BEA0 8000B2A0 848E0002 */  lh         $t6, 0x2($a0)
     /* BEA4 8000B2A4 25F80001 */  addiu      $t8, $t7, 0x1
@@ -214,13 +219,14 @@ glabel func_8000B29C
     /* BEAC 8000B2AC 2C420001 */  sltiu      $v0, $v0, 0x1
     /* BEB0 8000B2B0 03E00008 */  jr         $ra
     /* BEB4 8000B2B4 00000000 */   nop
-endlabel func_8000B29C
+endlabel stackIsFull
 
-glabel func_8000B2B8
+/* count is 0 */
+glabel stackIsEmpty
     /* BEB8 8000B2B8 84820000 */  lh         $v0, 0x0($a0)
     /* BEBC 8000B2BC 2C4E0001 */  sltiu      $t6, $v0, 0x1
     /* BEC0 8000B2C0 01C01025 */  or         $v0, $t6, $zero
     /* BEC4 8000B2C4 03E00008 */  jr         $ra
     /* BEC8 8000B2C8 00000000 */   nop
-endlabel func_8000B2B8
+endlabel stackIsEmpty
     /* BECC 8000B2CC 00000000 */  nop

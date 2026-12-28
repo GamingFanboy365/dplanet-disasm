@@ -23,8 +23,8 @@ got_import bitTableGet, 0x20
 got_import bitTableSet, 0x24
 got_import objFindNearestInGroup, 0x28
 got_import gDLL_gameplay, 0x2C
-got_import func_80048498, 0x30
-got_import func_80047374, 0x34
+got_import trackGetLayer, 0x30
+got_import trackLayerUp, 0x34
 got_import sinCosF_A, 0x38
 got_import sqrtf, 0x3C
 got_import atan2s, 0x40
@@ -57,11 +57,11 @@ dll_gp_relocs
     .word CFTreasRobo_flyTo
     .word CFTreasRobo_findCurvePoint
     .word CFTreasRobo_getCurvePointAction
-    .word CFTreasRobo_func_1544
+    .word CFTreasRobo_startCurve
     .word CFTreasRobo_followCurve
-    .word CFTreasRobo_func_16B0
-    .word CFTreasRobo_func_1844
-    .word CFTreasRobo_func_1B50
+    .word CFTreasRobo_startSparks
+    .word CFTreasRobo_updateSparks
+    .word CFTreasRobo_anglesFromVector
     .word CFTreasRobo_anglesToVector
 dll_data_relocs
 dll_got_end
@@ -359,7 +359,7 @@ glabel CFTreasRobo_control
 /* 0428 */ mtc1   $at, $f4
 /* 042C */ addu   $t2, $t3, $t1
 /* 0430 */ lw     $a3, 0x0($t2)
-/* 0434 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1544)
+/* 0434 */ addiu  $t9, $t9, %lo(CFTreasRobo_startCurve)
 /* 0438 */ or     $a0, $s1, $zero
 /* 043C */ or     $a1, $s0, $zero
 /* 0440 */ or     $a2, $zero, $zero
@@ -428,7 +428,7 @@ glabel CFTreasRobo_control
 /* 0528 */ mtc1   $at, $f16
 /* 052C */ lbu    $a2, 0x1A7($s0)
 /* 0530 */ lbu    $a3, 0x1A5($s0)
-/* 0534 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1544)
+/* 0534 */ addiu  $t9, $t9, %lo(CFTreasRobo_startCurve)
 /* 0538 */ or     $a0, $s1, $zero
 /* 053C */ or     $a1, $s0, $zero
 /* 0540 */ jalr   $t9
@@ -531,7 +531,7 @@ glabel CFTreasRobo_control
 /* 06B0 */ lui    $at, 0x44FA
 /* 06B4 */ mtc1   $at, $f18
 /* 06B8 */ lbu    $a3, 0x1A5($s0)
-/* 06BC */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1544)
+/* 06BC */ addiu  $t9, $t9, %lo(CFTreasRobo_startCurve)
 /* 06C0 */ or     $a0, $s1, $zero
 /* 06C4 */ or     $a1, $s0, $zero
 /* 06C8 */ addiu  $a2, $zero, 0x1
@@ -613,12 +613,12 @@ glabel CFTreasRobo_control
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x28($sp)
-/* 07F4 */ lw     $t9, GOT_func_80048498($gp)
+/* 07F4 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
 /* 0800 */ beqz   $v0, .L818
 /* 0804 */ lw     $gp, 0x28($sp)
-/* 0808 */ lw     $t9, GOT_func_80047374($gp)
+/* 0808 */ lw     $t9, GOT_trackLayerUp($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x28($sp)
@@ -857,7 +857,7 @@ glabel CFTreasRobo_control
 /* 0B74 */ lw     $t9, GOT_text($gp)
 /* 0B78 */ or     $a0, $s1, $zero
 /* 0B7C */ addiu  $a1, $s0, 0x15C
-/* 0B80 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1844)
+/* 0B80 */ addiu  $t9, $t9, %lo(CFTreasRobo_updateSparks)
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ beqz   $v0, .LBC0
@@ -922,7 +922,7 @@ glabel CFTreasRobo_update
 /* 0C60 */ mtc1   $at, $f10
 /* 0C64 */ lw     $a1, 0x3C($sp)
 /* 0C68 */ mfc1   $a3, $f18
-/* 0C6C */ addiu  $t9, $t9, %lo(CFTreasRobo_func_16B0)
+/* 0C6C */ addiu  $t9, $t9, %lo(CFTreasRobo_startSparks)
 /* 0C70 */ swc1   $f8, 0x10($sp)
 /* 0C74 */ or     $a0, $s0, $zero
 /* 0C78 */ addiu  $a1, $a1, 0x15C
@@ -1542,7 +1542,8 @@ glabel CFTreasRobo_getCurvePointAction
 /* 153C */ jr     $ra
 /* 1540 */ nop
 
-glabel CFTreasRobo_func_1544
+# same code as movelibStartCurve
+glabel CFTreasRobo_startCurve
 /* 1544 */ lui    $gp, 0x0
 /* 1548 */ ori    $gp, $gp, 0x0
 /* 154C */ nop
@@ -1648,7 +1649,8 @@ glabel CFTreasRobo_resetBolt
 /* 16A8 */ jr     $ra
 /* 16AC */ nop
 
-glabel CFTreasRobo_func_16B0
+# same code as RobotAnimPatrol_startSparks: hit: 8 to 12 trails of sparks from the point of the hit for 400 ticks
+glabel CFTreasRobo_startSparks
 /* 16B0 */ lui    $gp, 0x0
 /* 16B4 */ ori    $gp, $gp, 0x0
 /* 16B8 */ nop
@@ -1694,7 +1696,7 @@ glabel CFTreasRobo_func_16B0
 /* 1750 */ lw     $t9, GOT_text($gp)
 /* 1754 */ sw     $t6, 0x10($sp)
 /* 1758 */ lw     $a2, 0x58($sp)
-/* 175C */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1B50)
+/* 175C */ addiu  $t9, $t9, %lo(CFTreasRobo_anglesFromVector)
 /* 1760 */ lwc1   $f14, 0x54($sp)
 /* 1764 */ lwc1   $f12, 0x50($sp)
 /* 1768 */ jalr   $t9
@@ -1755,7 +1757,8 @@ glabel CFTreasRobo_func_16B0
 /* 183C */ jr     $ra
 /* 1840 */ nop
 
-glabel CFTreasRobo_func_1844
+# same code as RobotAnimPatrol_updateSparks: trails wander around the body; true when over
+glabel CFTreasRobo_updateSparks
 /* 1844 */ lui    $gp, 0x0
 /* 1848 */ ori    $gp, $gp, 0x0
 /* 184C */ nop
@@ -1966,7 +1969,8 @@ glabel CFTreasRobo_func_1844
 /* 1B48 */ jr     $ra
 /* 1B4C */ addiu  $sp, $sp, 0x98
 
-glabel CFTreasRobo_func_1B50
+# same code as RobotAnimPatrol_anglesFromVector: direction as two angles
+glabel CFTreasRobo_anglesFromVector
 /* 1B50 */ lui    $gp, 0x0
 /* 1B54 */ ori    $gp, $gp, 0x0
 /* 1B58 */ nop

@@ -35,17 +35,17 @@ got_import joyMaskButtons, 0x4C
 got_import gDLL_animseq, 0x50
 got_import bitTableSet, 0x54
 got_import mathRnd, 0x58
-got_import func_80034B54, 0x5C
+got_import objStartJawSoundFrom, 0x5C
 got_import objGetHit, 0x60
 got_import objDrawModel, 0x64
 got_import objGetAttachPoint, 0x68
 got_import objGetAttachPoints, 0x6C
 got_import objGetGroup, 0x70
 got_import objFindJoint, 0x74
-got_import func_80014A80, 0x78
+got_import menuUnset, 0x78
 got_import gDLL_amsfx, 0x7C
 got_import gDLL_partfx, 0x80
-got_import func_800349B0, 0x84
+got_import objGetSpineJoints, 0x84
 got_import objSetAnim, 0x88
 got_import objSetBlendTime, 0x8C
 got_import objCalcAnimSpeed, 0x90
@@ -53,7 +53,7 @@ got_import envLightFxStart, 0x94
 got_import bitTableGet, 0x98
 got_import objGetPlayer, 0x9C
 got_import sinTable, 0xA0
-got_import func_800162F4, 0xA4
+got_import cosTable, 0xA4
 got_import objNewPlacement, 0xA8
 got_import objCreate, 0xAC
 dll_gp_relocs
@@ -65,7 +65,7 @@ dll_gp_relocs
     .word DR_HighTop_free
     .word DR_HighTop_footSteps
     .word DR_HighTop_seqCallback
-    .word DR_HighTop_func_F94
+    .word DR_HighTop_stopMoving
     .word DR_HighTop_stateStand
     .word DR_HighTop_stateWalk
     .word DR_HighTop_stateHurt
@@ -611,7 +611,7 @@ glabel DR_HighTop_control
 /* 07DC */ sll    $t5, $v0, 2
 /* 07E0 */ or     $a0, $s1, $zero
 /* 07E4 */ lw     $t6, GOT_data($gp)
-/* 07E8 */ lw     $t9, GOT_func_80034B54($gp)
+/* 07E8 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 07EC */ lw     $a1, 0x38($sp)
 /* 07F0 */ addiu  $t6, $t6, %lo(data_10)
 /* 07F4 */ addu   $a2, $t5, $t6
@@ -642,7 +642,7 @@ glabel DR_HighTop_control
 /* 0850 */ sll    $t7, $v0, 2
 /* 0854 */ or     $a0, $s1, $zero
 /* 0858 */ lw     $t8, GOT_data($gp)
-/* 085C */ lw     $t9, GOT_func_80034B54($gp)
+/* 085C */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 0860 */ lw     $a1, 0x38($sp)
 /* 0864 */ addiu  $t8, $t8, %lo(data_20)
 /* 0868 */ addu   $a2, $t7, $t8
@@ -890,7 +890,7 @@ glabel DR_HighTop_free
 /* 0BF0 */ sw     $gp, 0x18($sp)
 /* 0BF4 */ sw     $a0, 0x20($sp)
 /* 0BF8 */ sw     $a1, 0x24($sp)
-/* 0BFC */ lw     $t9, GOT_func_80014A80($gp)
+/* 0BFC */ lw     $t9, GOT_menuUnset($gp)
 /* 0C00 */ addiu  $a0, $zero, 0x35
 /* 0C04 */ jalr   $t9
 /* 0C08 */ nop
@@ -1098,7 +1098,7 @@ glabel DR_HighTop_seqCallback
 /* 0ED4 */ sw     $a1, 0x3C($sp)
 /* 0ED8 */ sw     $a2, 0x40($sp)
 /* 0EDC */ sw     $a3, 0x44($sp)
-/* 0EE0 */ lw     $t9, GOT_func_800349B0($gp)
+/* 0EE0 */ lw     $t9, GOT_objGetSpineJoints($gp)
 /* 0EE4 */ jalr   $t9
 /* 0EE8 */ nop
 /* 0EEC */ lw     $gp, 0x28($sp)
@@ -1146,7 +1146,8 @@ glabel DR_HighTop_seqCallback
 /* 0F8C */ jr     $ra
 /* 0F90 */ addiu  $sp, $sp, 0x38
 
-glabel DR_HighTop_func_F94
+# same code as Sabre_stopMoving: sets all speeds to 0
+glabel DR_HighTop_stopMoving
 /* 0F94 */ lui    $gp, 0x0
 /* 0F98 */ ori    $gp, $gp, 0x0
 /* 0F9C */ nop
@@ -1184,7 +1185,7 @@ glabel DR_HighTop_stateStand
 /* 1004 */ lw     $t9, GOT_text($gp)
 /* 1008 */ or     $a1, $s0, $zero
 /* 100C */ sw     $a0, 0x20($sp)
-/* 1010 */ addiu  $t9, $t9, %lo(DR_HighTop_func_F94)
+/* 1010 */ addiu  $t9, $t9, %lo(DR_HighTop_stopMoving)
 /* 1014 */ jalr   $t9
 /* 1018 */ nop
 /* 101C */ lw     $t6, 0x0($s0)
@@ -1531,7 +1532,7 @@ glabel DR_HighTop_stateHurt
 /* 1500 */ lw     $t9, GOT_text($gp)
 /* 1504 */ lw     $s1, 0xB8($s0)
 /* 1508 */ or     $a0, $s0, $zero
-/* 150C */ addiu  $t9, $t9, %lo(DR_HighTop_func_F94)
+/* 150C */ addiu  $t9, $t9, %lo(DR_HighTop_stopMoving)
 /* 1510 */ jalr   $t9
 /* 1514 */ or     $a1, $s2, $zero
 /* 1518 */ lb     $t6, 0x272($s2)
@@ -2226,7 +2227,7 @@ glabel DR_HighTop_stateRest
 /* 1ED8 */ lw     $t9, GOT_text($gp)
 /* 1EDC */ sw     $t8, 0xA64($t6)
 /* 1EE0 */ or     $a0, $s0, $zero
-/* 1EE4 */ addiu  $t9, $t9, %lo(DR_HighTop_func_F94)
+/* 1EE4 */ addiu  $t9, $t9, %lo(DR_HighTop_stopMoving)
 /* 1EE8 */ jalr   $t9
 /* 1EEC */ or     $a1, $s1, $zero
 /* 1EF0 */ lw     $gp, 0x20($sp)
@@ -2363,7 +2364,7 @@ glabel DR_HighTop_getHeadPoint
 /* 20CC */ lwc1   $f16, 0x1C($a2)
 /* 20D0 */ add.s  $f4, $f16, $f18
 /* 20D4 */ swc1   $f4, 0x4($v0)
-/* 20D8 */ lw     $t9, GOT_func_800162F4($gp)
+/* 20D8 */ lw     $t9, GOT_cosTable($gp)
 /* 20DC */ lh     $a0, 0x0($a2)
 /* 20E0 */ jalr   $t9
 /* 20E4 */ addu   $a0, $a0, $at

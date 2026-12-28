@@ -19,7 +19,7 @@ got_import objSetAttack, 0x10
 got_import envLightFxStart, 0x14
 got_import gDLL_amsfx, 0x18
 got_import gDLL_partfx, 0x1C
-got_import func_80026160, 0x20
+got_import objClearAttack, 0x20
 got_import objDelete, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
@@ -232,7 +232,7 @@ glabel WGSH_projball_control
 /* 02CC */ swc1   $f0, 0x24($s0)
 /* 02D0 */ swc1   $f0, 0x28($s0)
 /* 02D4 */ swc1   $f0, 0x2C($s0)
-/* 02D8 */ lw     $t9, GOT_func_80026160($gp)
+/* 02D8 */ lw     $t9, GOT_objClearAttack($gp)
 /* 02DC */ or     $a0, $s0, $zero
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop

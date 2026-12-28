@@ -52,7 +52,7 @@ glabel DFPLift1_setup
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
 /* 0030 */ lw     $at, GOT_ro($gp)
-/* 0034 */ addiu  $t6, $t6, %lo(DFPLift1_func_91C)
+/* 0034 */ addiu  $t6, $t6, %lo(DFPLift1_emptySeqCallback)
 /* 0038 */ sw     $t6, 0xBC($a0)
 /* 003C */ lb     $t7, 0x18($a1)
 /* 0040 */ sll    $t8, $t7, 8
@@ -664,7 +664,8 @@ glabel DFPLift1_getStateSize
 /* 0914 */ jr     $ra
 /* 0918 */ nop
 
-glabel DFPLift1_func_91C
+# same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+glabel DFPLift1_emptySeqCallback
 /* 091C */ sw     $a0, 0x0($sp)
 /* 0920 */ sw     $a1, 0x4($sp)
 /* 0924 */ sw     $a2, 0x8($sp)

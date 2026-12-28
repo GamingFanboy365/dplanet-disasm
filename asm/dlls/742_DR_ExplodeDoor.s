@@ -25,7 +25,7 @@ got_import gDLL_amsfx, 0x28
 got_import objGetHit, 0x2C
 got_import bzero, 0x30
 got_import bitTableSet, 0x34
-got_import func_800267A4, 0x38
+got_import objHitsOff, 0x38
 got_import objDrawModel, 0x3C
 dll_gp_relocs
     .word DR_ExplodeDoor_setup
@@ -298,7 +298,7 @@ glabel DR_ExplodeDoor_update
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x30($sp)
 /* 03C4 */ or     $a0, $s0, $zero
-/* 03C8 */ lw     $t9, GOT_func_800267A4($gp)
+/* 03C8 */ lw     $t9, GOT_objHitsOff($gp)
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x30($sp)

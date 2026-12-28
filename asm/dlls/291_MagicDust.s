@@ -18,7 +18,7 @@ dll_got
 got_import mathRnd, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_objcollide, 0x24
 got_import objPopMessage, 0x28
@@ -140,7 +140,7 @@ glabel MagicDust_setup
 /* 014C */ ori    $t2, $t1, 0x1
 /* 0150 */ sb     $t2, 0x272($s0)
 /* 0154 */ sb     $t3, 0x36($s1)
-/* 0158 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0158 */ lw     $t9, GOT_objHitsOff($gp)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lui    $at, 0x42F0

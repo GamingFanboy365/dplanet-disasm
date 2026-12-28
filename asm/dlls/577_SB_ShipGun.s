@@ -34,7 +34,7 @@ got_import camEnableShakeOffset, 0x4C
 got_import camSetShake, 0x50
 got_import bitTableSet, 0x54
 got_import objDelete, 0x58
-got_import func_80036F6C, 0x5C
+got_import objSetNextTint, 0x5C
 got_import objDrawModel, 0x60
 got_import gDLL_expgfx, 0x64
 dll_gp_relocs
@@ -879,7 +879,7 @@ glabel SB_ShipGun_print
 /* 0C08 */ beqz   $v0, .LC30
 /* 0C0C */ subu   $a1, $t1, $v0
 /* 0C10 */ sll    $t2, $a1, 16
-/* 0C14 */ lw     $t9, GOT_func_80036F6C($gp)
+/* 0C14 */ lw     $t9, GOT_objSetNextTint($gp)
 /* 0C18 */ sra    $a1, $t2, 16
 /* 0C1C */ sll    $a2, $a1, 16
 /* 0C20 */ sra    $t4, $a2, 16

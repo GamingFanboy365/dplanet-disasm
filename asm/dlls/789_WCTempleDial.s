@@ -23,7 +23,7 @@ got_import objDrawModel, 0x20
 got_import trackFindBlock, 0x24
 got_import trackGetBlockByIndex, 0x28
 got_import blockFindShapeByTag, 0x2C
-got_import func_8004A2CC, 0x30
+got_import blockTexGet, 0x30
 dll_gp_relocs
     .word WCTempleDial_setup
     .word WCTempleDial_control
@@ -450,7 +450,7 @@ glabel WCTempleDial_showProgress
 /* 05A4 */ nop
 /* 05A8 */ beqz   $v0, .L5E8
 /* 05AC */ lw     $gp, 0x30($sp)
-/* 05B0 */ lw     $t9, GOT_func_8004A2CC($gp)
+/* 05B0 */ lw     $t9, GOT_blockTexGet($gp)
 /* 05B4 */ lh     $a0, 0x0($v0)
 /* 05B8 */ or     $s1, $s5, $zero
 /* 05BC */ jalr   $t9

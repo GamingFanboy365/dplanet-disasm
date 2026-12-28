@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
-got_import func_8002394C, 0x14
+got_import objGetSidekick, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_amsfx, 0x20
@@ -27,8 +27,8 @@ got_import objNewPlacement, 0x30
 got_import sinCosF_A, 0x34
 got_import sinCosF_B, 0x38
 got_import objCreate, 0x3C
-got_import func_800267A4, 0x40
-got_import func_80048498, 0x44
+got_import objHitsOff, 0x40
+got_import trackGetLayer, 0x44
 got_import gDLL_gameplay, 0x48
 got_import gDLL_camcontrol, 0x4C
 got_import objHitsOn, 0x50
@@ -101,7 +101,7 @@ glabel SC_totembond_control
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x30($sp)
 /* 00A0 */ sw     $v0, 0x40($sp)
-/* 00A4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00A4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lbu    $v1, 0x0($s0)
@@ -622,7 +622,7 @@ glabel SC_totembond_startGame
 /* 0810 */ sw     $ra, 0x1C($sp)
 /* 0814 */ sw     $gp, 0x18($sp)
 /* 0818 */ sw     $a0, 0x20($sp)
-/* 081C */ lw     $t9, GOT_func_8002394C($gp)
+/* 081C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x18($sp)
@@ -646,7 +646,7 @@ glabel SC_totembond_startGame
 /* 0868 */ lw     $a0, 0x20($sp)
 /* 086C */ addiu  $t1, $zero, 0x7FFF
 /* 0870 */ sh     $t1, 0x0($a0)
-/* 0874 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0874 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $gp, 0x18($sp)
@@ -686,7 +686,7 @@ glabel SC_totembond_startGame
 /* 0908 */ nop
 /* 090C */ lw     $gp, 0x18($sp)
 /* 0910 */ or     $s0, $v0, $zero
-/* 0914 */ lw     $t9, GOT_func_80048498($gp)
+/* 0914 */ lw     $t9, GOT_trackGetLayer($gp)
 /* 0918 */ jalr   $t9
 /* 091C */ nop
 /* 0920 */ lw     $gp, 0x18($sp)

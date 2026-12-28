@@ -164,7 +164,7 @@ glabel objUpdateAll
     /* 21384 80020784 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 21388 80020788 AFB00018 */  sw         $s0, 0x18($sp)
     /* 2138C 8002078C 3C12800B */  lui        $s2, %hi(D_800B192A)
-    /* 21390 80020790 0C0163FA */  jal        func_80058FE8
+    /* 21390 80020790 0C0163FA */  jal        hitLinesTickRecords
     /* 21394 80020794 8652192A */   lh        $s2, %lo(D_800B192A)($s2)
     /* 21398 80020798 0C008292 */  jal        objTickMorphs
     /* 2139C 8002079C 00000000 */   nop
@@ -351,10 +351,11 @@ glabel objUpdateAll
     /* 2163C 80020A3C 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel objUpdateAll
 
-glabel func_80020A40
+/* nothing but a return */
+glabel objEmpty0A40
     /* 21640 80020A40 03E00008 */  jr         $ra
     /* 21644 80020A44 00000000 */   nop
-endlabel func_80020A40
+endlabel objEmpty0A40
 
 /* Runs modelTickMorphs for every object and the object it holds. */
 glabel objTickMorphs
@@ -549,7 +550,7 @@ glabel objFreeAll
     /* 218E0 80020CE0 3C04800B */  lui        $a0, %hi(D_800B1928)
     /* 218E4 80020CE4 AE400000 */  sw         $zero, 0x0($s2)
     /* 218E8 80020CE8 24841928 */  addiu      $a0, $a0, %lo(D_800B1928)
-    /* 218EC 80020CEC 0C002E98 */  jal        func_8000BA60
+    /* 218EC 80020CEC 0C002E98 */  jal        listInit
     /* 218F0 80020CF0 24050038 */   addiu     $a1, $zero, 0x38
     /* 218F4 80020CF4 0C00834D */  jal        objClearLists
     /* 218F8 80020CF8 00000000 */   nop
@@ -583,7 +584,7 @@ glabel objClearLists
     /* 21958 80020D58 3C04800B */  lui        $a0, %hi(D_800B1928)
     /* 2195C 80020D5C AC201924 */  sw         $zero, %lo(D_800B1924)($at)
     /* 21960 80020D60 24841928 */  addiu      $a0, $a0, %lo(D_800B1928)
-    /* 21964 80020D64 0C002E98 */  jal        func_8000BA60
+    /* 21964 80020D64 0C002E98 */  jal        listInit
     /* 21968 80020D68 24050038 */   addiu     $a1, $zero, 0x38
     /* 2196C 80020D6C 3C01800B */  lui        $at, %hi(D_800B18E0)
     /* 21970 80020D70 0C00C3B0 */  jal        objClearGroups
@@ -596,12 +597,13 @@ glabel objClearLists
     /* 2198C 80020D8C 00000000 */   nop
 endlabel objClearLists
 
-glabel func_80020D90
+/* flag that the object list needs sorting; set when objects are created or deleted */
+glabel objMarkUnsorted
     /* 21990 80020D90 3C01800B */  lui        $at, %hi(D_800B18E0)
     /* 21994 80020D94 A42018E0 */  sh         $zero, %lo(D_800B18E0)($at)
     /* 21998 80020D98 03E00008 */  jr         $ra
     /* 2199C 80020D9C 00000000 */   nop
-endlabel func_80020D90
+endlabel objMarkUnsorted
 
 /* Puts objects with definition flag 1 behind the others in the object list, once. */
 glabel objSortForUpdate
@@ -1001,20 +1003,23 @@ glabel objFindByPlacementId
     /* 21ED4 800212D4 00000000 */   nop
 endlabel objFindByPlacementId
 
-glabel func_800212D8
+/* returns the number of objects */
+glabel objGetCount
     /* 21ED8 800212D8 3C02800B */  lui        $v0, %hi(D_800B1924)
     /* 21EDC 800212DC 8C421924 */  lw         $v0, %lo(D_800B1924)($v0)
     /* 21EE0 800212E0 03E00008 */  jr         $ra
     /* 21EE4 800212E4 00000000 */   nop
-endlabel func_800212D8
+endlabel objGetCount
 
-glabel func_800212E8
+/* returns 0; no caller */
+glabel objReturnZero
     /* 21EE8 800212E8 00001025 */  or         $v0, $zero, $zero
     /* 21EEC 800212EC 03E00008 */  jr         $ra
     /* 21EF0 800212F0 00000000 */   nop
-endlabel func_800212E8
+endlabel objReturnZero
 
-glabel func_800212F4
+/* the n-th sequence number of an object id, or -1; no caller */
+glabel objIdGetSequence
     /* 21EF4 800212F4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 21EF8 800212F8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 21EFC 800212FC 3C0E800B */  lui        $t6, %hi(D_800B190C)
@@ -1062,10 +1067,10 @@ glabel func_800212F4
     /* 21F94 80021394 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 21F98 80021398 03E00008 */  jr         $ra
     /* 21F9C 8002139C 00000000 */   nop
-endlabel func_800212F4
+endlabel objIdGetSequence
 
-/* Entry n of MAPSETUP.ind, found through MAPSETUP.tab. */
-glabel mapSetupGetList
+/* Address of table n of TABLES.bin, found through TABLES.tab. */
+glabel tablesGet
     /* 21FA0 800213A0 04800005 */  bltz       $a0, .L800213B8
     /* 21FA4 800213A4 3C0E800B */   lui       $t6, %hi(D_800B18FC)
     /* 21FA8 800213A8 8DCE18FC */  lw         $t6, %lo(D_800B18FC)($t6)
@@ -1087,7 +1092,7 @@ glabel mapSetupGetList
     /* 21FE0 800213E0 012A1021 */  addu       $v0, $t1, $t2
     /* 21FE4 800213E4 03E00008 */  jr         $ra
     /* 21FE8 800213E8 00000000 */   nop
-endlabel mapSetupGetList
+endlabel tablesGet
 
 /* Creates an object from a placement record and runs its set-up. */
 glabel objCreate
@@ -1643,7 +1648,7 @@ glabel objFinishCreate
     /* 227C4 80021BC4 02002025 */  or         $a0, $s0, $zero
     /* 227C8 80021BC8 51E1000C */  beql       $t7, $at, .L80021BFC
     /* 227CC 80021BCC 8FB90034 */   lw        $t9, 0x34($sp)
-    /* 227D0 80021BD0 0C008E80 */  jal        func_80023A00
+    /* 227D0 80021BD0 0C008E80 */  jal        objSetOrder
     /* 227D4 80021BD4 2405005A */   addiu     $a1, $zero, 0x5A
     /* 227D8 80021BD8 10000008 */  b          .L80021BFC
     /* 227DC 80021BDC 8FB90034 */   lw        $t9, 0x34($sp)
@@ -1652,7 +1657,7 @@ glabel objFinishCreate
     /* 227E4 80021BE4 02002025 */  or         $a0, $s0, $zero
     /* 227E8 80021BE8 57000004 */  bnel       $t8, $zero, .L80021BFC
     /* 227EC 80021BEC 8FB90034 */   lw        $t9, 0x34($sp)
-    /* 227F0 80021BF0 0C008E80 */  jal        func_80023A00
+    /* 227F0 80021BF0 0C008E80 */  jal        objSetOrder
     /* 227F4 80021BF4 24050050 */   addiu     $a1, $zero, 0x50
     /* 227F8 80021BF8 8FB90034 */  lw         $t9, 0x34($sp)
   .L80021BFC:
@@ -1689,7 +1694,7 @@ glabel objFinishCreate
     /* 2286C 80021C6C 30680001 */  andi       $t0, $v1, 0x1
     /* 22870 80021C70 51000006 */  beql       $t0, $zero, .L80021C8C
     /* 22874 80021C74 306A0010 */   andi      $t2, $v1, 0x10
-    /* 22878 80021C78 0C008364 */  jal        func_80020D90
+    /* 22878 80021C78 0C008364 */  jal        objMarkUnsorted
     /* 2287C 80021C7C 00000000 */   nop
     /* 22880 80021C80 8E090050 */  lw         $t1, 0x50($s0)
     /* 22884 80021C84 8D230044 */  lw         $v1, 0x44($t1)
@@ -2245,7 +2250,7 @@ glabel objDelete
     /* 23014 80022414 00C02025 */  or         $a0, $a2, $zero
     /* 23018 80022418 0C00889D */  jal        objListRemove
     /* 2301C 8002241C AFA60018 */   sw        $a2, 0x18($sp)
-    /* 23020 80022420 0C008364 */  jal        func_80020D90
+    /* 23020 80022420 0C008364 */  jal        objMarkUnsorted
     /* 23024 80022424 00000000 */   nop
     /* 23028 80022428 8FA60018 */  lw         $a2, 0x18($sp)
     /* 2302C 8002242C 94C200B0 */  lhu        $v0, 0xB0($a2)
@@ -2971,20 +2976,22 @@ glabel modLinesLoad
     /* 239D4 80022DD4 00000000 */   nop
 endlabel modLinesLoad
 
-glabel func_80022DD8
+/* nothing but a return */
+glabel objEmpty2DD8
     /* 239D8 80022DD8 AFA40000 */  sw         $a0, 0x0($sp)
     /* 239DC 80022DDC AFA50004 */  sw         $a1, 0x4($sp)
     /* 239E0 80022DE0 AFA60008 */  sw         $a2, 0x8($sp)
     /* 239E4 80022DE4 03E00008 */  jr         $ra
     /* 239E8 80022DE8 00000000 */   nop
-endlabel func_80022DD8
+endlabel objEmpty2DD8
 
-glabel func_80022DEC
+/* returns how many object ids there are */
+glabel objGetIdCount
     /* 239EC 80022DEC 3C02800B */  lui        $v0, %hi(D_800B190C)
     /* 239F0 80022DF0 8C42190C */  lw         $v0, %lo(D_800B190C)($v0)
     /* 239F4 80022DF4 03E00008 */  jr         $ra
     /* 239F8 80022DF8 00000000 */   nop
-endlabel func_80022DEC
+endlabel objGetIdCount
 
 /* Is there an object behind this id in OBJINDEX.bin? */
 glabel objIdExists
@@ -3007,7 +3014,8 @@ glabel objIdExists
     /* 23A38 80022E38 00000000 */   nop
 endlabel objIdExists
 
-glabel func_80022E3C
+/* field 0xA0 of an id's definition if it has flag 0x40; no caller */
+glabel objIdGetFieldA0
     /* 23A3C 80022E3C 3C0E800B */  lui        $t6, %hi(D_800B190C)
     /* 23A40 80022E40 8DCE190C */  lw         $t6, %lo(D_800B190C)($t6)
     /* 23A44 80022E44 3C0F800B */  lui        $t7, %hi(D_800B1908)
@@ -3044,9 +3052,10 @@ glabel func_80022E3C
   .L80022EB8:
     /* 23AB8 80022EB8 03E00008 */  jr         $ra
     /* 23ABC 80022EBC 00000000 */   nop
-endlabel func_80022E3C
+endlabel objIdGetFieldA0
 
-glabel func_80022EC0
+/* reads the kind field of an id's definition from the ROM; no caller */
+glabel objIdGetKind
     /* 23AC0 80022EC0 27BDFF28 */  addiu      $sp, $sp, -0xD8
     /* 23AC4 80022EC4 AFB00018 */  sw         $s0, 0x18($sp)
     /* 23AC8 80022EC8 00808025 */  or         $s0, $a0, $zero
@@ -3105,7 +3114,7 @@ glabel func_80022EC0
     /* 23B88 80022F88 27BD00D8 */  addiu      $sp, $sp, 0xD8
     /* 23B8C 80022F8C 03E00008 */  jr         $ra
     /* 23B90 80022F90 00000000 */   nop
-endlabel func_80022EC0
+endlabel objIdGetKind
 
 /* Object DLL export 4, then drop the DLL. */
 glabel objFreeObject
@@ -3332,7 +3341,7 @@ glabel objFreeObject
     /* 23EBC 800232BC 85CF0048 */  lh         $t7, 0x48($t6)
     /* 23EC0 800232C0 55E10006 */  bnel       $t7, $at, .L800232DC
     /* 23EC4 800232C4 8C440004 */   lw        $a0, 0x4($v0)
-    /* 23EC8 800232C8 0C01365D */  jal        func_8004D974
+    /* 23EC8 800232C8 0C01365D */  jal        shadowSetChanged
     /* 23ECC 800232CC AFA8003C */   sw        $t0, 0x3C($sp)
     /* 23ED0 800232D0 8FA8003C */  lw         $t0, 0x3C($sp)
     /* 23ED4 800232D4 8E020064 */  lw         $v0, 0x64($s0)
@@ -3576,7 +3585,7 @@ endlabel objSwitchPlayer
 glabel objSpawnPlayer
     /* 24228 80023628 27BDFFA0 */  addiu      $sp, $sp, -0x60
     /* 2422C 8002362C AFBF0024 */  sw         $ra, 0x24($sp)
-    /* 24230 80023630 0C012009 */  jal        func_80048024
+    /* 24230 80023630 0C012009 */  jal        mapGetType
     /* 24234 80023634 00000000 */   nop
     /* 24238 80023638 24010002 */  addiu      $at, $zero, 0x2
     /* 2423C 8002363C 10410003 */  beq        $v0, $at, .L8002364C
@@ -3790,7 +3799,8 @@ glabel objGetPlayer
     /* 24548 80023948 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel objGetPlayer
 
-glabel func_8002394C
+/* first object of group 1, which Tricky and Kyte join */
+glabel objGetSidekick
     /* 2454C 8002394C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 24550 80023950 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 24554 80023954 24040001 */  addiu      $a0, $zero, 0x1
@@ -3806,14 +3816,15 @@ glabel func_8002394C
   .L8002397C:
     /* 2457C 8002397C 03E00008 */  jr         $ra
     /* 24580 80023980 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8002394C
+endlabel objGetSidekick
 
-glabel func_80023984
+/* sets the map number of an object (+0xAC) to -1 */
+glabel objLeaveMap
     /* 24584 80023984 240EFFFF */  addiu      $t6, $zero, -0x1
     /* 24588 80023988 A08E00AC */  sb         $t6, 0xAC($a0)
     /* 2458C 8002398C 03E00008 */  jr         $ra
     /* 24590 80023990 00000000 */   nop
-endlabel func_80023984
+endlabel objLeaveMap
 
 /* Stores the map number at the object's position in 0xAC. */
 glabel objUpdateMap
@@ -3850,14 +3861,15 @@ glabel objMove
     /* 245FC 800239FC 00000000 */   nop
 endlabel objMove
 
-glabel func_80023A00
+/* sets +0xAE, the key objSortForUpdate sorts by */
+glabel objSetOrder
     /* 24600 80023A00 AFA50004 */  sw         $a1, 0x4($sp)
     /* 24604 80023A04 00057600 */  sll        $t6, $a1, 24
     /* 24608 80023A08 000E2E03 */  sra        $a1, $t6, 24
     /* 2460C 80023A0C A08500AE */  sb         $a1, 0xAE($a0)
     /* 24610 80023A10 03E00008 */  jr         $ra
     /* 24614 80023A14 00000000 */   nop
-endlabel func_80023A00
+endlabel objSetOrder
 
 /* Asks for another of the object's models. */
 glabel objSetModelNo
@@ -4076,7 +4088,8 @@ glabel objResetTargetArea
     /* 248D4 80023CD4 00000000 */   nop
 endlabel objResetTargetArea
 
-glabel func_80023CD8
+/* chooses which target area of the definition is used (+0xD4) */
+glabel objSelectTargetArea
     /* 248D8 80023CD8 AFA50004 */  sw         $a1, 0x4($sp)
     /* 248DC 80023CDC 30AEFFFF */  andi       $t6, $a1, 0xFFFF
     /* 248E0 80023CE0 01C02825 */  or         $a1, $t6, $zero
@@ -4090,9 +4103,10 @@ glabel func_80023CD8
   .L80023D00:
     /* 24900 80023D00 03E00008 */  jr         $ra
     /* 24904 80023D04 00000000 */   nop
-endlabel func_80023CD8
+endlabel objSelectTargetArea
 
-glabel func_80023D08
+/* chooses which of four target pictures camcontrol shows (+0xD8) */
+glabel objSelectTargetPicture
     /* 24908 80023D08 AFA50004 */  sw         $a1, 0x4($sp)
     /* 2490C 80023D0C 30AEFFFF */  andi       $t6, $a1, 0xFFFF
     /* 24910 80023D10 01C02825 */  or         $a1, $t6, $zero
@@ -4104,7 +4118,7 @@ glabel func_80023D08
   .L80023D28:
     /* 24928 80023D28 03E00008 */  jr         $ra
     /* 2492C 80023D2C 00000000 */   nop
-endlabel func_80023D08
+endlabel objSelectTargetPicture
 
 /* Starts animation n of an object at a point from 0 to 1. */
 glabel objSetAnim
@@ -5292,7 +5306,8 @@ glabel objSetBlendTime
     /* 259CC 80024DCC 00000000 */   nop
 endlabel objSetBlendTime
 
-glabel func_80024DD0
+/* weight of the second pose of an animation state */
+glabel objSetBlendWeight
     /* 259D0 80024DD0 AFA60008 */  sw         $a2, 0x8($sp)
     /* 259D4 80024DD4 00067400 */  sll        $t6, $a2, 16
     /* 259D8 80024DD8 AFA7000C */  sw         $a3, 0xC($sp)
@@ -5318,9 +5333,10 @@ glabel func_80024DD0
   .L80024E24:
     /* 25A24 80024E24 03E00008 */  jr         $ra
     /* 25A28 80024E28 00000000 */   nop
-endlabel func_80024DD0
+endlabel objSetBlendWeight
 
-glabel func_80024E2C
+/* weight of the second pose of an animation state */
+glabel objGetBlendWeight
     /* 25A2C 80024E2C 808F00AD */  lb         $t7, 0xAD($a0)
     /* 25A30 80024E30 8C8E007C */  lw         $t6, 0x7C($a0)
     /* 25A34 80024E34 000FC080 */  sll        $t8, $t7, 2
@@ -5330,7 +5346,7 @@ glabel func_80024E2C
     /* 25A44 80024E44 84A20058 */  lh         $v0, 0x58($a1)
     /* 25A48 80024E48 03E00008 */  jr         $ra
     /* 25A4C 80024E4C 00000000 */   nop
-endlabel func_80024E2C
+endlabel objGetBlendWeight
 
 /* objSetAnim for the second animation layer of a model. */
 glabel objSetSecondAnim
@@ -5519,7 +5535,8 @@ glabel objSetSecondAnim
     /* 25CF0 800250F0 00000000 */   nop
 endlabel objSetSecondAnim
 
-glabel func_800250F4
+/* position in the second animation (+0x9C), kept between 0 and 0.999; no caller */
+glabel objSetSecondAnimProgress
     /* 25CF4 800250F4 3C01800A */  lui        $at, %hi(D_8009983C)
     /* 25CF8 800250F8 44856000 */  mtc1       $a1, $f12
     /* 25CFC 800250FC C420983C */  lwc1       $f0, %lo(D_8009983C)($at)
@@ -5542,7 +5559,7 @@ glabel func_800250F4
   .L80025138:
     /* 25D38 80025138 03E00008 */  jr         $ra
     /* 25D3C 8002513C 00000000 */   nop
-endlabel func_800250F4
+endlabel objSetSecondAnimProgress
 
 /* objAdvanceAnim for the second animation layer. */
 glabel objAdvanceSecondAnim
@@ -6374,7 +6391,8 @@ glabel objHandleAnimEvents
     /* 268D0 80025CD0 27BD0098 */   addiu     $sp, $sp, 0x98
 endlabel objHandleAnimEvents
 
-glabel func_80025CD4
+/* sound group of the ground type below, table D_800916B0 */
+glabel objGetSurfaceSound
     /* 268D4 80025CD4 28810021 */  slti       $at, $a0, 0x21
     /* 268D8 80025CD8 14200003 */  bnez       $at, .L80025CE8
     /* 268DC 80025CDC 3C028009 */   lui       $v0, %hi(D_800916B0)
@@ -6385,6 +6403,6 @@ glabel func_80025CD4
     /* 268EC 80025CEC 904216B0 */  lbu        $v0, %lo(D_800916B0)($v0)
     /* 268F0 80025CF0 03E00008 */  jr         $ra
     /* 268F4 80025CF4 00000000 */   nop
-endlabel func_80025CD4
+endlabel objGetSurfaceSound
     /* 268F8 80025CF8 00000000 */  nop
     /* 268FC 80025CFC 00000000 */  nop

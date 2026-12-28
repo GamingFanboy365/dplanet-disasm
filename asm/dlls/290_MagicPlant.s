@@ -30,7 +30,7 @@ got_import mtxfFromTransform, 0x3C
 got_import mtxfMulAffine, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
-got_import func_80034FF0, 0x4C
+got_import objSetNextMatrix, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import objRemoveFromGroup, 0x54
 got_import objNewPlacement, 0x58
@@ -396,7 +396,7 @@ glabel MagicPlant_print
 /* 04B8 */ lw     $t5, 0x0($s1)
 /* 04BC */ add.s  $f6, $f18, $f4
 /* 04C0 */ swc1   $f6, 0x14($t5)
-/* 04C4 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 04C4 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)
@@ -413,7 +413,7 @@ glabel MagicPlant_print
 /* 04FC */ sw     $t6, 0x10($sp)
 /* 0500 */ lw     $gp, 0x28($sp)
 /* 0504 */ or     $a0, $zero, $zero
-/* 0508 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 0508 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 050C */ jalr   $t9
 /* 0510 */ nop
 /* 0514 */ lw     $gp, 0x28($sp)

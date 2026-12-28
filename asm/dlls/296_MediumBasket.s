@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import dllLoadActual, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_newday, 0x20
@@ -124,7 +124,7 @@ glabel MediumBasket_setup
 /* 00F4 */ mtc1   $at, $f4
 /* 00F8 */ or     $a0, $s1, $zero
 /* 00FC */ swc1   $f4, 0x4($s0)
-/* 0100 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0100 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x20($sp)
@@ -364,7 +364,7 @@ glabel MediumBasket_control
 /* 048C */ swc1   $f2, 0x28($s1)
 /* 0490 */ swc1   $f2, 0x2C($s1)
 /* 0494 */ swc1   $f10, 0x88($s1)
-/* 0498 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0498 */ lw     $t9, GOT_objHitsOff($gp)
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ lw     $gp, 0x30($sp)

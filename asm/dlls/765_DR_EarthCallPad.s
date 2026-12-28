@@ -28,7 +28,7 @@ dll_gp_relocs
     .word DR_EarthCallPad_setup
     .word DR_EarthCallPad_free
     .word DR_EarthCallPad_callEarthWarrior
-    .word DR_EarthCallPad_func_224
+    .word DR_EarthCallPad_createHelperD4
 dll_data_relocs
 dll_got_end
 
@@ -180,7 +180,7 @@ glabel DR_EarthCallPad_callEarthWarrior
 /* 01C4 */ lw     $t9, GOT_text($gp)
 /* 01C8 */ lw     $a0, 0x28($sp)
 /* 01CC */ addiu  $a1, $zero, 0x675
-/* 01D0 */ addiu  $t9, $t9, %lo(DR_EarthCallPad_func_224)
+/* 01D0 */ addiu  $t9, $t9, %lo(DR_EarthCallPad_createHelperD4)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $t2, 0x20($sp)
@@ -204,7 +204,8 @@ glabel DR_EarthCallPad_callEarthWarrior
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
-glabel DR_EarthCallPad_func_224
+# same code as DR_CloudRunner_createHelperD4: creates object 0xD4 at its place with the given number
+glabel DR_EarthCallPad_createHelperD4
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop

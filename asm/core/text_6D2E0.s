@@ -2667,7 +2667,7 @@ glabel mpegReadScaleFactors
     /* 6F98C 8006ED8C 00000000 */   nop
     /* 6F990 8006ED90 2544001C */  addiu      $a0, $t2, 0x1C
     /* 6F994 8006ED94 25452020 */  addiu      $a1, $t2, 0x2020
-    /* 6F998 8006ED98 0C01DF3B */  jal        func_80077CEC
+    /* 6F998 8006ED98 0C01DF3B */  jal        mpegReadBits
     /* 6F99C 8006ED9C 01203025 */   or        $a2, $t1, $zero
     /* 6F9A0 8006EDA0 8FAC003C */  lw         $t4, 0x3C($sp)
     /* 6F9A4 8006EDA4 8FAD0040 */  lw         $t5, 0x40($sp)
@@ -2727,7 +2727,7 @@ glabel mpegReadScaleFactors
     /* 6FA6C 8006EE6C 00000000 */   nop
     /* 6FA70 8006EE70 25C4001C */  addiu      $a0, $t6, 0x1C
     /* 6FA74 8006EE74 25C52020 */  addiu      $a1, $t6, 0x2020
-    /* 6FA78 8006EE78 0C01DF3B */  jal        func_80077CEC
+    /* 6FA78 8006EE78 0C01DF3B */  jal        mpegReadBits
     /* 6FA7C 8006EE7C 01803025 */   or        $a2, $t4, $zero
     /* 6FA80 8006EE80 8FAD003C */  lw         $t5, 0x3C($sp)
     /* 6FA84 8006EE84 8FAB002C */  lw         $t3, 0x2C($sp)
@@ -2806,7 +2806,7 @@ glabel mpegReadScaleFactors
     /* 6FB98 8006EF98 00000000 */   nop
     /* 6FB9C 8006EF9C 25E4001C */  addiu      $a0, $t7, 0x1C
     /* 6FBA0 8006EFA0 25E52020 */  addiu      $a1, $t7, 0x2020
-    /* 6FBA4 8006EFA4 0C01DF3B */  jal        func_80077CEC
+    /* 6FBA4 8006EFA4 0C01DF3B */  jal        mpegReadBits
     /* 6FBA8 8006EFA8 01803025 */   or        $a2, $t4, $zero
     /* 6FBAC 8006EFAC 8FB9003C */  lw         $t9, 0x3C($sp)
     /* 6FBB0 8006EFB0 8FAE002C */  lw         $t6, 0x2C($sp)
@@ -2904,7 +2904,7 @@ glabel mpegReadScaleFactors
     /* 6FD08 8006F108 032E6821 */  addu       $t5, $t9, $t6
     /* 6FD0C 8006F10C 91A60000 */  lbu        $a2, 0x0($t5)
     /* 6FD10 8006F110 2524001C */  addiu      $a0, $t1, 0x1C
-    /* 6FD14 8006F114 0C01DF3B */  jal        func_80077CEC
+    /* 6FD14 8006F114 0C01DF3B */  jal        mpegReadBits
     /* 6FD18 8006F118 25252020 */   addiu     $a1, $t1, 0x2020
     /* 6FD1C 8006F11C 8FAB003C */  lw         $t3, 0x3C($sp)
     /* 6FD20 8006F120 8FB9002C */  lw         $t9, 0x2C($sp)
@@ -3078,7 +3078,7 @@ glabel mpegReadScaleFactors
     /* 6FF8C 8006F38C 00CD3021 */  addu       $a2, $a2, $t5
     /* 6FF90 8006F390 90C6012C */  lbu        $a2, %lo(D_800A012C)($a2)
     /* 6FF94 8006F394 2584001C */  addiu      $a0, $t4, 0x1C
-    /* 6FF98 8006F398 0C01DF3B */  jal        func_80077CEC
+    /* 6FF98 8006F398 0C01DF3B */  jal        mpegReadBits
     /* 6FF9C 8006F39C 25852020 */   addiu     $a1, $t4, 0x2020
     /* 6FFA0 8006F3A0 8FAC003C */  lw         $t4, 0x3C($sp)
     /* 6FFA4 8006F3A4 8FAE0040 */  lw         $t6, 0x40($sp)
@@ -3602,7 +3602,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70734 8006FB34 8FAB0190 */  lw         $t3, 0x190($sp)
     /* 70738 8006FB38 01203025 */  or         $a2, $t1, $zero
     /* 7073C 8006FB3C 2564001C */  addiu      $a0, $t3, 0x1C
-    /* 70740 8006FB40 0C01DF3B */  jal        func_80077CEC
+    /* 70740 8006FB40 0C01DF3B */  jal        mpegReadBits
     /* 70744 8006FB44 25652020 */   addiu     $a1, $t3, 0x2020
     /* 70748 8006FB48 8FA80198 */  lw         $t0, 0x198($sp)
     /* 7074C 8006FB4C 8FAC0190 */  lw         $t4, 0x190($sp)
@@ -3692,7 +3692,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70880 8006FC80 8FAD0190 */  lw         $t5, 0x190($sp)
     /* 70884 8006FC84 01003025 */  or         $a2, $t0, $zero
     /* 70888 8006FC88 25A4001C */  addiu      $a0, $t5, 0x1C
-    /* 7088C 8006FC8C 0C01DF3B */  jal        func_80077CEC
+    /* 7088C 8006FC8C 0C01DF3B */  jal        mpegReadBits
     /* 70890 8006FC90 25A52020 */   addiu     $a1, $t5, 0x2020
     /* 70894 8006FC94 8FB80198 */  lw         $t8, 0x198($sp)
     /* 70898 8006FC98 8FAF0190 */  lw         $t7, 0x190($sp)
@@ -3723,7 +3723,7 @@ glabel mpegReadScaleFactorsLsf
     /* 708F4 8006FCF4 8FAE0190 */  lw         $t6, 0x190($sp)
     /* 708F8 8006FCF8 03203025 */  or         $a2, $t9, $zero
     /* 708FC 8006FCFC 25C4001C */  addiu      $a0, $t6, 0x1C
-    /* 70900 8006FD00 0C01DF3B */  jal        func_80077CEC
+    /* 70900 8006FD00 0C01DF3B */  jal        mpegReadBits
     /* 70904 8006FD04 25C52020 */   addiu     $a1, $t6, 0x2020
     /* 70908 8006FD08 8FAD0198 */  lw         $t5, 0x198($sp)
     /* 7090C 8006FD0C 8FA90190 */  lw         $t1, 0x190($sp)
@@ -3754,7 +3754,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70968 8006FD68 8FB80190 */  lw         $t8, 0x190($sp)
     /* 7096C 8006FD6C 01003025 */  or         $a2, $t0, $zero
     /* 70970 8006FD70 2704001C */  addiu      $a0, $t8, 0x1C
-    /* 70974 8006FD74 0C01DF3B */  jal        func_80077CEC
+    /* 70974 8006FD74 0C01DF3B */  jal        mpegReadBits
     /* 70978 8006FD78 27052020 */   addiu     $a1, $t8, 0x2020
     /* 7097C 8006FD7C 8FAE0198 */  lw         $t6, 0x198($sp)
     /* 70980 8006FD80 8FAB0190 */  lw         $t3, 0x190($sp)
@@ -3827,7 +3827,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70A74 8006FE74 8FAC0190 */  lw         $t4, 0x190($sp)
     /* 70A78 8006FE78 01203025 */  or         $a2, $t1, $zero
     /* 70A7C 8006FE7C 2584001C */  addiu      $a0, $t4, 0x1C
-    /* 70A80 8006FE80 0C01DF3B */  jal        func_80077CEC
+    /* 70A80 8006FE80 0C01DF3B */  jal        mpegReadBits
     /* 70A84 8006FE84 25852020 */   addiu     $a1, $t4, 0x2020
     /* 70A88 8006FE88 8FAD0198 */  lw         $t5, 0x198($sp)
     /* 70A8C 8006FE8C 8FAF0190 */  lw         $t7, 0x190($sp)
@@ -3902,7 +3902,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70B8C 8006FF8C 8FA90190 */  lw         $t1, 0x190($sp)
     /* 70B90 8006FF90 01C03025 */  or         $a2, $t6, $zero
     /* 70B94 8006FF94 2524001C */  addiu      $a0, $t1, 0x1C
-    /* 70B98 8006FF98 0C01DF3B */  jal        func_80077CEC
+    /* 70B98 8006FF98 0C01DF3B */  jal        mpegReadBits
     /* 70B9C 8006FF9C 25252020 */   addiu     $a1, $t1, 0x2020
     /* 70BA0 8006FFA0 8FA80198 */  lw         $t0, 0x198($sp)
     /* 70BA4 8006FFA4 8FAF0190 */  lw         $t7, 0x190($sp)
@@ -3933,7 +3933,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70C00 80070000 8FB90190 */  lw         $t9, 0x190($sp)
     /* 70C04 80070004 01403025 */  or         $a2, $t2, $zero
     /* 70C08 80070008 2724001C */  addiu      $a0, $t9, 0x1C
-    /* 70C0C 8007000C 0C01DF3B */  jal        func_80077CEC
+    /* 70C0C 8007000C 0C01DF3B */  jal        mpegReadBits
     /* 70C10 80070010 27252020 */   addiu     $a1, $t9, 0x2020
     /* 70C14 80070014 8FA90198 */  lw         $t1, 0x198($sp)
     /* 70C18 80070018 8FAB0190 */  lw         $t3, 0x190($sp)
@@ -3964,7 +3964,7 @@ glabel mpegReadScaleFactorsLsf
     /* 70C74 80070074 8FA80190 */  lw         $t0, 0x190($sp)
     /* 70C78 80070078 01C03025 */  or         $a2, $t6, $zero
     /* 70C7C 8007007C 2504001C */  addiu      $a0, $t0, 0x1C
-    /* 70C80 80070080 0C01DF3B */  jal        func_80077CEC
+    /* 70C80 80070080 0C01DF3B */  jal        mpegReadBits
     /* 70C84 80070084 25052020 */   addiu     $a1, $t0, 0x2020
     /* 70C88 80070088 8FB90198 */  lw         $t9, 0x198($sp)
     /* 70C8C 8007008C 8FAD0190 */  lw         $t5, 0x190($sp)
@@ -4928,7 +4928,7 @@ glabel mpegReadSideInfo
     /* 71A94 80070E94 8FAF0038 */  lw         $t7, 0x38($sp)
     /* 71A98 80070E98 24060009 */  addiu      $a2, $zero, 0x9
     /* 71A9C 80070E9C 25E42024 */  addiu      $a0, $t7, 0x2024
-    /* 71AA0 80070EA0 0C01DF3B */  jal        func_80077CEC
+    /* 71AA0 80070EA0 0C01DF3B */  jal        mpegReadBits
     /* 71AA4 80070EA4 25E52064 */   addiu     $a1, $t7, 0x2064
     /* 71AA8 80070EA8 8FB80038 */  lw         $t8, 0x38($sp)
     /* 71AAC 80070EAC AF023BF4 */  sw         $v0, 0x3BF4($t8)
@@ -4939,7 +4939,7 @@ glabel mpegReadSideInfo
     /* 71AC0 80070EC0 00000000 */   nop
     /* 71AC4 80070EC4 25242024 */  addiu      $a0, $t1, 0x2024
     /* 71AC8 80070EC8 25252064 */  addiu      $a1, $t1, 0x2064
-    /* 71ACC 80070ECC 0C01DF3B */  jal        func_80077CEC
+    /* 71ACC 80070ECC 0C01DF3B */  jal        mpegReadBits
     /* 71AD0 80070ED0 24060005 */   addiu     $a2, $zero, 0x5
     /* 71AD4 80070ED4 10000006 */  b          .L80070EF0
     /* 71AD8 80070ED8 00000000 */   nop
@@ -4947,7 +4947,7 @@ glabel mpegReadSideInfo
     /* 71ADC 80070EDC 8FAB0038 */  lw         $t3, 0x38($sp)
     /* 71AE0 80070EE0 24060003 */  addiu      $a2, $zero, 0x3
     /* 71AE4 80070EE4 25642024 */  addiu      $a0, $t3, 0x2024
-    /* 71AE8 80070EE8 0C01DF3B */  jal        func_80077CEC
+    /* 71AE8 80070EE8 0C01DF3B */  jal        mpegReadBits
     /* 71AEC 80070EEC 25652064 */   addiu     $a1, $t3, 0x2064
   .L80070EF0:
     /* 71AF0 80070EF0 10000018 */  b          .L80070F54
@@ -4956,7 +4956,7 @@ glabel mpegReadSideInfo
     /* 71AF8 80070EF8 8FAA0038 */  lw         $t2, 0x38($sp)
     /* 71AFC 80070EFC 24060008 */  addiu      $a2, $zero, 0x8
     /* 71B00 80070F00 25442024 */  addiu      $a0, $t2, 0x2024
-    /* 71B04 80070F04 0C01DF3B */  jal        func_80077CEC
+    /* 71B04 80070F04 0C01DF3B */  jal        mpegReadBits
     /* 71B08 80070F08 25452064 */   addiu     $a1, $t2, 0x2064
     /* 71B0C 80070F0C 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 71B10 80070F10 ADC23BF4 */  sw         $v0, 0x3BF4($t6)
@@ -4967,7 +4967,7 @@ glabel mpegReadSideInfo
     /* 71B24 80070F24 00000000 */   nop
     /* 71B28 80070F28 25842024 */  addiu      $a0, $t4, 0x2024
     /* 71B2C 80070F2C 25852064 */  addiu      $a1, $t4, 0x2064
-    /* 71B30 80070F30 0C01DF3B */  jal        func_80077CEC
+    /* 71B30 80070F30 0C01DF3B */  jal        mpegReadBits
     /* 71B34 80070F34 24060001 */   addiu     $a2, $zero, 0x1
     /* 71B38 80070F38 10000006 */  b          .L80070F54
     /* 71B3C 80070F3C 00000000 */   nop
@@ -4975,7 +4975,7 @@ glabel mpegReadSideInfo
     /* 71B40 80070F40 8FB90038 */  lw         $t9, 0x38($sp)
     /* 71B44 80070F44 24060002 */  addiu      $a2, $zero, 0x2
     /* 71B48 80070F48 27242024 */  addiu      $a0, $t9, 0x2024
-    /* 71B4C 80070F4C 0C01DF3B */  jal        func_80077CEC
+    /* 71B4C 80070F4C 0C01DF3B */  jal        mpegReadBits
     /* 71B50 80070F50 27252064 */   addiu     $a1, $t9, 0x2064
   .L80070F54:
     /* 71B54 80070F54 8FAF0038 */  lw         $t7, 0x38($sp)
@@ -4993,7 +4993,7 @@ glabel mpegReadSideInfo
     /* 71B7C 80070F7C 8FAB0038 */  lw         $t3, 0x38($sp)
     /* 71B80 80070F80 24060001 */  addiu      $a2, $zero, 0x1
     /* 71B84 80070F84 25642024 */  addiu      $a0, $t3, 0x2024
-    /* 71B88 80070F88 0C01DF3B */  jal        func_80077CEC
+    /* 71B88 80070F88 0C01DF3B */  jal        mpegReadBits
     /* 71B8C 80070F8C 25652064 */   addiu     $a1, $t3, 0x2064
     /* 71B90 80070F90 8FAE0030 */  lw         $t6, 0x30($sp)
     /* 71B94 80070F94 8FAA0038 */  lw         $t2, 0x38($sp)
@@ -5043,7 +5043,7 @@ glabel mpegReadSideInfo
     /* 71C30 80071030 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 71C34 80071034 2406000C */  addiu      $a2, $zero, 0xC
     /* 71C38 80071038 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 71C3C 8007103C 0C01DF3B */  jal        func_80077CEC
+    /* 71C3C 8007103C 0C01DF3B */  jal        mpegReadBits
     /* 71C40 80071040 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 71C44 80071044 8FB90024 */  lw         $t9, 0x24($sp)
     /* 71C48 80071048 8FA80038 */  lw         $t0, 0x38($sp)
@@ -5056,7 +5056,7 @@ glabel mpegReadSideInfo
     /* 71C64 80071064 8FAB0038 */  lw         $t3, 0x38($sp)
     /* 71C68 80071068 24060009 */  addiu      $a2, $zero, 0x9
     /* 71C6C 8007106C 25642024 */  addiu      $a0, $t3, 0x2024
-    /* 71C70 80071070 0C01DF3B */  jal        func_80077CEC
+    /* 71C70 80071070 0C01DF3B */  jal        mpegReadBits
     /* 71C74 80071074 25652064 */   addiu     $a1, $t3, 0x2064
     /* 71C78 80071078 8FAE0024 */  lw         $t6, 0x24($sp)
     /* 71C7C 8007107C 8FAA0038 */  lw         $t2, 0x38($sp)
@@ -5069,7 +5069,7 @@ glabel mpegReadSideInfo
     /* 71C98 80071098 8FAD0038 */  lw         $t5, 0x38($sp)
     /* 71C9C 8007109C 24060008 */  addiu      $a2, $zero, 0x8
     /* 71CA0 800710A0 25A42024 */  addiu      $a0, $t5, 0x2024
-    /* 71CA4 800710A4 0C01DF3B */  jal        func_80077CEC
+    /* 71CA4 800710A4 0C01DF3B */  jal        mpegReadBits
     /* 71CA8 800710A8 25A52064 */   addiu     $a1, $t5, 0x2064
     /* 71CAC 800710AC 8FAB0024 */  lw         $t3, 0x24($sp)
     /* 71CB0 800710B0 8FA90038 */  lw         $t1, 0x38($sp)
@@ -5085,7 +5085,7 @@ glabel mpegReadSideInfo
     /* 71CD8 800710D8 8FAF0038 */  lw         $t7, 0x38($sp)
     /* 71CDC 800710DC 03003025 */  or         $a2, $t8, $zero
     /* 71CE0 800710E0 25E42024 */  addiu      $a0, $t7, 0x2024
-    /* 71CE4 800710E4 0C01DF3B */  jal        func_80077CEC
+    /* 71CE4 800710E4 0C01DF3B */  jal        mpegReadBits
     /* 71CE8 800710E8 25E52064 */   addiu     $a1, $t7, 0x2064
     /* 71CEC 800710EC 8FAB0024 */  lw         $t3, 0x24($sp)
     /* 71CF0 800710F0 8FAD0038 */  lw         $t5, 0x38($sp)
@@ -5109,7 +5109,7 @@ glabel mpegReadSideInfo
     /* 71D30 80071130 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 71D34 80071134 24060001 */  addiu      $a2, $zero, 0x1
     /* 71D38 80071138 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 71D3C 8007113C 0C01DF3B */  jal        func_80077CEC
+    /* 71D3C 8007113C 0C01DF3B */  jal        mpegReadBits
     /* 71D40 80071140 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 71D44 80071144 8FAC0024 */  lw         $t4, 0x24($sp)
     /* 71D48 80071148 8FAA0038 */  lw         $t2, 0x38($sp)
@@ -5132,7 +5132,7 @@ glabel mpegReadSideInfo
     /* 71D8C 8007118C 8FAD0038 */  lw         $t5, 0x38($sp)
     /* 71D90 80071190 24060002 */  addiu      $a2, $zero, 0x2
     /* 71D94 80071194 25A42024 */  addiu      $a0, $t5, 0x2024
-    /* 71D98 80071198 0C01DF3B */  jal        func_80077CEC
+    /* 71D98 80071198 0C01DF3B */  jal        mpegReadBits
     /* 71D9C 8007119C 25A52064 */   addiu     $a1, $t5, 0x2064
     /* 71DA0 800711A0 8FB90024 */  lw         $t9, 0x24($sp)
     /* 71DA4 800711A4 8FAB0038 */  lw         $t3, 0x38($sp)
@@ -5145,7 +5145,7 @@ glabel mpegReadSideInfo
     /* 71DC0 800711C0 8FB80038 */  lw         $t8, 0x38($sp)
     /* 71DC4 800711C4 24060001 */  addiu      $a2, $zero, 0x1
     /* 71DC8 800711C8 27042024 */  addiu      $a0, $t8, 0x2024
-    /* 71DCC 800711CC 0C01DF3B */  jal        func_80077CEC
+    /* 71DCC 800711CC 0C01DF3B */  jal        mpegReadBits
     /* 71DD0 800711D0 27052064 */   addiu     $a1, $t8, 0x2064
     /* 71DD4 800711D4 8FAD0024 */  lw         $t5, 0x24($sp)
     /* 71DD8 800711D8 8FA80038 */  lw         $t0, 0x38($sp)
@@ -5160,7 +5160,7 @@ glabel mpegReadSideInfo
     /* 71DF8 800711F8 8FAC0038 */  lw         $t4, 0x38($sp)
     /* 71DFC 800711FC 24060005 */  addiu      $a2, $zero, 0x5
     /* 71E00 80071200 25842024 */  addiu      $a0, $t4, 0x2024
-    /* 71E04 80071204 0C01DF3B */  jal        func_80077CEC
+    /* 71E04 80071204 0C01DF3B */  jal        mpegReadBits
     /* 71E08 80071208 25852064 */   addiu     $a1, $t4, 0x2064
     /* 71E0C 8007120C 8FB80024 */  lw         $t8, 0x24($sp)
     /* 71E10 80071210 8FB90030 */  lw         $t9, 0x30($sp)
@@ -5199,7 +5199,7 @@ glabel mpegReadSideInfo
     /* 71E90 80071290 8FAC0038 */  lw         $t4, 0x38($sp)
     /* 71E94 80071294 24060003 */  addiu      $a2, $zero, 0x3
     /* 71E98 80071298 25842024 */  addiu      $a0, $t4, 0x2024
-    /* 71E9C 8007129C 0C01DF3B */  jal        func_80077CEC
+    /* 71E9C 8007129C 0C01DF3B */  jal        mpegReadBits
     /* 71EA0 800712A0 25852064 */   addiu     $a1, $t4, 0x2064
     /* 71EA4 800712A4 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 71EA8 800712A8 8FA80030 */  lw         $t0, 0x30($sp)
@@ -5245,7 +5245,7 @@ glabel mpegReadSideInfo
     /* 71F40 80071340 8FAA0038 */  lw         $t2, 0x38($sp)
     /* 71F44 80071344 24060005 */  addiu      $a2, $zero, 0x5
     /* 71F48 80071348 25442024 */  addiu      $a0, $t2, 0x2024
-    /* 71F4C 8007134C 0C01DF3B */  jal        func_80077CEC
+    /* 71F4C 8007134C 0C01DF3B */  jal        mpegReadBits
     /* 71F50 80071350 25452064 */   addiu     $a1, $t2, 0x2064
     /* 71F54 80071354 8FAE0024 */  lw         $t6, 0x24($sp)
     /* 71F58 80071358 8FB80030 */  lw         $t8, 0x30($sp)
@@ -5270,7 +5270,7 @@ glabel mpegReadSideInfo
     /* 71FA4 800713A4 8FAF0038 */  lw         $t7, 0x38($sp)
     /* 71FA8 800713A8 24060004 */  addiu      $a2, $zero, 0x4
     /* 71FAC 800713AC 25E42024 */  addiu      $a0, $t7, 0x2024
-    /* 71FB0 800713B0 0C01DF3B */  jal        func_80077CEC
+    /* 71FB0 800713B0 0C01DF3B */  jal        mpegReadBits
     /* 71FB4 800713B4 25E52064 */   addiu     $a1, $t7, 0x2064
     /* 71FB8 800713B8 8FAC0024 */  lw         $t4, 0x24($sp)
     /* 71FBC 800713BC 8FB80038 */  lw         $t8, 0x38($sp)
@@ -5283,7 +5283,7 @@ glabel mpegReadSideInfo
     /* 71FD8 800713D8 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 71FDC 800713DC 24060003 */  addiu      $a2, $zero, 0x3
     /* 71FE0 800713E0 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 71FE4 800713E4 0C01DF3B */  jal        func_80077CEC
+    /* 71FE4 800713E4 0C01DF3B */  jal        mpegReadBits
     /* 71FE8 800713E8 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 71FEC 800713EC 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 71FF0 800713F0 8FA90038 */  lw         $t1, 0x38($sp)
@@ -5301,7 +5301,7 @@ glabel mpegReadSideInfo
     /* 7201C 8007141C 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 72020 80071420 24060001 */  addiu      $a2, $zero, 0x1
     /* 72024 80071424 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 72028 80071428 0C01DF3B */  jal        func_80077CEC
+    /* 72028 80071428 0C01DF3B */  jal        mpegReadBits
     /* 7202C 8007142C 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 72030 80071430 8FA90024 */  lw         $t1, 0x24($sp)
     /* 72034 80071434 8FAF0038 */  lw         $t7, 0x38($sp)
@@ -5315,7 +5315,7 @@ glabel mpegReadSideInfo
     /* 72050 80071450 8FAB0038 */  lw         $t3, 0x38($sp)
     /* 72054 80071454 24060001 */  addiu      $a2, $zero, 0x1
     /* 72058 80071458 25642024 */  addiu      $a0, $t3, 0x2024
-    /* 7205C 8007145C 0C01DF3B */  jal        func_80077CEC
+    /* 7205C 8007145C 0C01DF3B */  jal        mpegReadBits
     /* 72060 80071460 25652064 */   addiu     $a1, $t3, 0x2064
     /* 72064 80071464 8FAE0024 */  lw         $t6, 0x24($sp)
     /* 72068 80071468 8FAA0038 */  lw         $t2, 0x38($sp)
@@ -5328,7 +5328,7 @@ glabel mpegReadSideInfo
     /* 72084 80071484 8FA80038 */  lw         $t0, 0x38($sp)
     /* 72088 80071488 24060001 */  addiu      $a2, $zero, 0x1
     /* 7208C 8007148C 25042024 */  addiu      $a0, $t0, 0x2024
-    /* 72090 80071490 0C01DF3B */  jal        func_80077CEC
+    /* 72090 80071490 0C01DF3B */  jal        mpegReadBits
     /* 72094 80071494 25052064 */   addiu     $a1, $t0, 0x2064
     /* 72098 80071498 8FAB0024 */  lw         $t3, 0x24($sp)
     /* 7209C 8007149C 8FAD0038 */  lw         $t5, 0x38($sp)

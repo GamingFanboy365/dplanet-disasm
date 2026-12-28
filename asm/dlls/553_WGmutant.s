@@ -46,7 +46,7 @@ glabel WGmutant_setup
 /* 0034 */ sb     $zero, 0x0($v0)
 /* 0038 */ sb     $t6, 0x1($v0)
 /* 003C */ lbu    $t7, 0x1F($a1)
-/* 0040 */ addiu  $t9, $t9, %lo(WGmutant_func_F8)
+/* 0040 */ addiu  $t9, $t9, %lo(WGmutant_emptySeqCallback)
 /* 0044 */ sw     $t9, 0xBC($a0)
 /* 0048 */ sll    $t8, $t7, 8
 /* 004C */ sh     $t8, 0x0($a0)
@@ -112,7 +112,8 @@ glabel WGmutant_getStateSize
 /* 00F0 */ jr     $ra
 /* 00F4 */ nop
 
-glabel WGmutant_func_F8
+# same code as dll335_func_B48
+glabel WGmutant_emptySeqCallback
 /* 00F8 */ sw     $a0, 0x0($sp)
 /* 00FC */ sw     $a1, 0x4($sp)
 /* 0100 */ sw     $a2, 0x8($sp)

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objSetModelNo, 0x14
-got_import func_800267A4, 0x18
+got_import objHitsOff, 0x18
 got_import objSetAttack, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import objGetPlayer, 0x24
@@ -33,7 +33,7 @@ got_import mathRnd, 0x48
 got_import objCreate, 0x4C
 got_import objGetHit, 0x50
 got_import bitTableSet, 0x54
-got_import func_80026160, 0x58
+got_import objClearAttack, 0x58
 got_import objDrawModel, 0x5C
 got_import gDLL_expgfx, 0x60
 dll_gp_relocs
@@ -104,7 +104,7 @@ glabel DR_IceFire_setup
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x30($sp)
 /* 00C0 */ or     $a0, $s0, $zero
-/* 00C4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 00C4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ b      .L164
@@ -626,13 +626,13 @@ glabel DR_IceFire_update
 /* 088C */ lw     $gp, 0x30($sp)
 /* 0890 */ addiu  $t2, $zero, 0xB4
 /* 0894 */ sh     $t2, 0x12($s0)
-/* 0898 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0898 */ lw     $t9, GOT_objHitsOff($gp)
 /* 089C */ or     $a0, $s1, $zero
 /* 08A0 */ jalr   $t9
 /* 08A4 */ nop
 /* 08A8 */ lw     $gp, 0x30($sp)
 /* 08AC */ or     $a0, $s1, $zero
-/* 08B0 */ lw     $t9, GOT_func_80026160($gp)
+/* 08B0 */ lw     $t9, GOT_objClearAttack($gp)
 /* 08B4 */ jalr   $t9
 /* 08B8 */ nop
 /* 08BC */ lw     $gp, 0x30($sp)

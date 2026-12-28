@@ -439,12 +439,13 @@ glabel curveEvalLinear
     /* 5C80 80005080 00000000 */   nop
 endlabel curveEvalLinear
 
-glabel func_80005084
+/* nothing but a return */
+glabel curveEmpty5084
     /* 5C84 80005084 AFA40000 */  sw         $a0, 0x0($sp)
     /* 5C88 80005088 AFA50004 */  sw         $a1, 0x4($sp)
     /* 5C8C 8000508C 03E00008 */  jr         $ra
     /* 5C90 80005090 00000000 */   nop
-endlabel func_80005084
+endlabel curveEmpty5084
 
 /* Measures a path of control points and places the follower at its start or end. */
 glabel curveMoveInit

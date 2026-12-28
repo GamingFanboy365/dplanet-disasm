@@ -89,7 +89,7 @@ glabel KP_Transporter_setup
 /* 007C */ addiu  $t2, $zero, 0x96
 /* 0080 */ swc1   $f4, 0xC($v0)
 /* 0084 */ lbu    $t8, 0x18($a1)
-/* 0088 */ addiu  $t3, $t3, %lo(KP_Transporter_func_D8C)
+/* 0088 */ addiu  $t3, $t3, %lo(KP_Transporter_emptySeqCallback)
 /* 008C */ sw     $zero, 0xDC($a0)
 /* 0090 */ sll    $t9, $t8, 8
 /* 0094 */ mtc1   $t9, $f6
@@ -984,7 +984,8 @@ glabel KP_Transporter_getStateSize
 /* 0D84 */ jr     $ra
 /* 0D88 */ nop
 
-glabel KP_Transporter_func_D8C
+# same code as Fall_Ladders_emptySeqCallback: sequence callback that does nothing
+glabel KP_Transporter_emptySeqCallback
 /* 0D8C */ sw     $a0, 0x0($sp)
 /* 0D90 */ sw     $a1, 0x4($sp)
 /* 0D94 */ sw     $a2, 0x8($sp)

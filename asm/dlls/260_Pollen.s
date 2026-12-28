@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800267A4, 0x14
+got_import objHitsOff, 0x14
 got_import objNewPlacement, 0x18
 got_import objCreate, 0x1C
 got_import D_8008C958, 0x20
@@ -25,14 +25,14 @@ got_import objSetAttack, 0x28
 got_import objSetHitRadius, 0x2C
 got_import objHitsOn, 0x30
 got_import objGetPlayer, 0x34
-got_import func_8002394C, 0x38
+got_import objGetSidekick, 0x38
 got_import camEnableShakeOffset, 0x3C
 got_import camSetShake, 0x40
 got_import gDLL_amsfx, 0x44
 got_import gDLL_partfx, 0x48
 got_import objDelete, 0x4C
 got_import objDrawModel, 0x50
-got_import func_800013D0, 0x54
+got_import camDisableShakeOffset, 0x54
 dll_gp_relocs
     .word Pollen_setup
     .word Pollen_burst
@@ -108,7 +108,7 @@ glabel Pollen_setup
 /* 00D8 */ sh     $t6, 0x12($s0)
 /* 00DC */ addiu  $t7, $zero, 0xFF
 /* 00E0 */ sb     $t7, 0x36($s1)
-/* 00E4 */ lw     $t9, GOT_func_800267A4($gp)
+/* 00E4 */ lw     $t9, GOT_objHitsOff($gp)
 /* 00E8 */ or     $a0, $s1, $zero
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
@@ -305,7 +305,7 @@ glabel Pollen_control
 /* 03C4 */ lw     $t1, 0x48($t9)
 /* 03C8 */ beq    $v0, $t1, .L3F0
 /* 03CC */ nop
-/* 03D0 */ lw     $t9, GOT_func_8002394C($gp)
+/* 03D0 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $t2, 0x54($s3)
@@ -340,7 +340,7 @@ glabel Pollen_control
 /* 044C */ lw     $gp, 0x38($sp)
 /* 0450 */ sb     $zero, 0x36($s3)
 /* 0454 */ or     $a0, $s3, $zero
-/* 0458 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0458 */ lw     $t9, GOT_objHitsOff($gp)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x38($sp)
@@ -460,7 +460,7 @@ glabel Pollen_update
 /* 0608 */ swc1   $f0, 0x28($a0)
 /* 060C */ swc1   $f0, 0x2C($a0)
 /* 0610 */ swc1   $f8, 0x14($a0)
-/* 0614 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0614 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lw     $gp, 0x18($sp)
@@ -505,7 +505,7 @@ glabel Pollen_free
 /* 069C */ sw     $gp, 0x18($sp)
 /* 06A0 */ sw     $a0, 0x20($sp)
 /* 06A4 */ sw     $a1, 0x24($sp)
-/* 06A8 */ lw     $t9, GOT_func_800013D0($gp)
+/* 06A8 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
 /* 06B4 */ lw     $gp, 0x18($sp)

@@ -19,10 +19,10 @@ got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import menuSet, 0x18
 got_import bitTableSet, 0x1C
-got_import func_80048498, 0x20
-got_import func_80060B20, 0x24
+got_import trackGetLayer, 0x20
+got_import diPrintf, 0x24
 got_import objDrawModel, 0x28
-got_import func_80014A80, 0x2C
+got_import menuUnset, 0x2C
 got_import dllFree, 0x30
 got_import gDLL_gameplay, 0x34
 got_import objFindByPlacementId, 0x38
@@ -235,12 +235,12 @@ glabel CFLevelControl_control
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x18($sp)
-/* 027C */ lw     $t9, GOT_func_80048498($gp)
+/* 027C */ lw     $t9, GOT_trackGetLayer($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x18($sp)
 /* 028C */ or     $a1, $v0, $zero
-/* 0290 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0290 */ lw     $t9, GOT_diPrintf($gp)
 /* 0294 */ lw     $a0, GOT_ro($gp)
 /* 0298 */ jalr   $t9
 /* 029C */ addiu  $a0, $a0, %lo(ro_0)
@@ -291,7 +291,7 @@ glabel CFLevelControl_free
 /* 0328 */ sw     $gp, 0x18($sp)
 /* 032C */ sw     $a0, 0x20($sp)
 /* 0330 */ sw     $a1, 0x24($sp)
-/* 0334 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0334 */ lw     $t9, GOT_menuUnset($gp)
 /* 0338 */ addiu  $a0, $zero, 0x35
 /* 033C */ jalr   $t9
 /* 0340 */ nop
@@ -1225,7 +1225,7 @@ glabel CFLevelControl_unloadTreasureGroup
 /* 1024 */ nop
 /* 1028 */ lw     $gp, 0x18($sp)
 /* 102C */ or     $a1, $v0, $zero
-/* 1030 */ lw     $t9, GOT_func_80060B20($gp)
+/* 1030 */ lw     $t9, GOT_diPrintf($gp)
 /* 1034 */ lw     $a0, GOT_ro($gp)
 /* 1038 */ jalr   $t9
 /* 103C */ addiu  $a0, $a0, %lo(ro_104)

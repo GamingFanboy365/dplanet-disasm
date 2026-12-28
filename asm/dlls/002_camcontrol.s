@@ -38,8 +38,8 @@ dll_got
 got_import bzero, 0x10
 got_import voxInit, 0x14
 got_import voxFree, 0x18
-got_import func_8000F44C, 0x1C
-got_import func_80008D90, 0x20
+got_import menuGetCurrent, 0x1C
+got_import voxSetObject, 0x20
 got_import carrierToWorld, 0x24
 got_import mmFree, 0x28
 got_import mmAlloc, 0x2C
@@ -61,7 +61,7 @@ got_import dllLoad, 0x68
 got_import camSetActive, 0x6C
 got_import camGetActive, 0x70
 got_import curveEvalHermite, 0x74
-got_import func_800013F0, 0x78
+got_import camGetFov, 0x78
 got_import camSetFov, 0x7C
 got_import camCalcWorldPlace, 0x80
 got_import trackSetCentre, 0x84
@@ -244,7 +244,7 @@ glabel camcontrolUpdate
 /* 01B8 */ sw     $gp, 0x30($sp)
 /* 01BC */ sw     $s1, 0x2C($sp)
 /* 01C0 */ sw     $s0, 0x28($sp)
-/* 01C4 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 01C4 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ addiu  $at, $zero, 0x4
@@ -262,7 +262,7 @@ glabel camcontrolUpdate
 /* 01F8 */ lw     $s0, 0xA0($t7)
 /* 01FC */ beql   $s0, $zero, .L56C
 /* 0200 */ lw     $ra, 0x34($sp)
-/* 0204 */ lw     $t9, GOT_func_80008D90($gp)
+/* 0204 */ lw     $t9, GOT_voxSetObject($gp)
 /* 0208 */ lw     $a0, 0x30($s0)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
@@ -1146,7 +1146,7 @@ glabel camcontrolUpdateTarget
 /* 0DF0 */ sw     $t1, 0x38($sp)
 /* 0DF4 */ lw     $gp, 0x28($sp)
 /* 0DF8 */ sw     $v0, 0x34($sp)
-/* 0DFC */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0DFC */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0E00 */ jalr   $t9
 /* 0E04 */ nop
 /* 0E08 */ addiu  $at, $zero, 0x4
@@ -1576,7 +1576,7 @@ glabel camcontrolDrawTarget
 /* 1424 */ sw     $a1, 0x2C($sp)
 /* 1428 */ sw     $a2, 0x30($sp)
 /* 142C */ sw     $a3, 0x34($sp)
-/* 1430 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 1430 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 1434 */ jalr   $t9
 /* 1438 */ nop
 /* 143C */ addiu  $at, $zero, 0x4
@@ -2019,7 +2019,7 @@ glabel camcontrolApply
 /* 1A58 */ subu   $t0, $t9, $t1
 /* 1A5C */ sh     $t0, 0x4($s0)
 .L1A60:
-/* 1A60 */ lw     $t9, GOT_func_800013F0($gp)
+/* 1A60 */ lw     $t9, GOT_camGetFov($gp)
 /* 1A64 */ sw     $a3, 0x40($sp)
 /* 1A68 */ jalr   $t9
 /* 1A6C */ nop

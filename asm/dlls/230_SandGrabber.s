@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objAddToGroup, 0x20
 got_import objSendMessage, 0x24
 got_import gDLL_amsfx, 0x28
@@ -28,7 +28,7 @@ got_import objAddContactCallback, 0x34
 got_import D_8008C958, 0x38
 got_import objAdvanceAnim, 0x3C
 got_import gDLL_partfx, 0x40
-got_import func_8002394C, 0x44
+got_import objGetSidekick, 0x44
 got_import vec3fDistanceSquared, 0x48
 got_import gDLL_objfsa, 0x4C
 got_import objRemoveFromGroup, 0x50
@@ -159,7 +159,7 @@ glabel SandGrabber_setup
 /* 016C */ sh     $zero, 0x3B6($s0)
 /* 0170 */ sb     $zero, 0x3B4($s0)
 /* 0174 */ sb     $zero, 0x25B($s0)
-/* 0178 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0178 */ lw     $t9, GOT_objHitsOff($gp)
 /* 017C */ or     $a0, $s2, $zero
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
@@ -546,7 +546,7 @@ glabel SandGrabber_control
 /* 0734 */ bnez   $t0, .L6F4
 /* 0738 */ addiu  $t0, $t0, -0x1
 .L73C:
-/* 073C */ lw     $t9, GOT_func_8002394C($gp)
+/* 073C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
 /* 0748 */ lw     $gp, 0x40($sp)
@@ -787,7 +787,7 @@ glabel SandGrabber_moveStateHide
 /* 0A90 */ or     $a3, $zero, $zero
 /* 0A94 */ lw     $gp, 0x20($sp)
 /* 0A98 */ or     $a0, $s0, $zero
-/* 0A9C */ lw     $t9, GOT_func_800267A4($gp)
+/* 0A9C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0AA0 */ jalr   $t9
 /* 0AA4 */ nop
 /* 0AA8 */ lh     $t2, 0x6($s0)
@@ -1001,7 +1001,7 @@ glabel SandGrabber_moveStateGrab
 /* 0DBC */ lw     $t1, 0x2C8($s2)
 /* 0DC0 */ beql   $t1, $zero, .LE08
 /* 0DC4 */ lh     $t5, 0xA0($s0)
-/* 0DC8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0DC8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0DCC */ jalr   $t9
 /* 0DD0 */ nop
 /* 0DD4 */ lw     $t2, 0x2C8($s2)
@@ -1095,7 +1095,7 @@ glabel SandGrabber_moveStateDie
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x30($sp)
 /* 0F28 */ or     $a0, $s1, $zero
-/* 0F2C */ lw     $t9, GOT_func_800267A4($gp)
+/* 0F2C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0F30 */ jalr   $t9
 /* 0F34 */ nop
 /* 0F38 */ lw     $gp, 0x30($sp)

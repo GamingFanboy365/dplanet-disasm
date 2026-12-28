@@ -23,7 +23,7 @@ got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
-got_import func_8002394C, 0x20
+got_import objGetSidekick, 0x20
 got_import objGetPlayer, 0x24
 got_import vec3fDistanceSquaredXZ, 0x28
 got_import vec3fDistanceSquared, 0x2C
@@ -134,7 +134,7 @@ glabel FindKyteObject_control
 /* 0144 */ b      .L398
 /* 0148 */ sb     $zero, 0x8($s0)
 .L14C:
-/* 014C */ lw     $t9, GOT_func_8002394C($gp)
+/* 014C */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0150 */ sw     $a2, 0x30($sp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop

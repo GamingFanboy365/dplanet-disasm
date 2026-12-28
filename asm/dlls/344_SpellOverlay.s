@@ -22,9 +22,9 @@ got_import gDLL_amsfx, 0x18
 got_import objGetPlayer, 0x1C
 got_import objDelete, 0x20
 got_import D_8008C950, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 got_import camGetActive, 0x2C
-got_import func_800013F0, 0x30
+got_import camGetFov, 0x30
 got_import camSetActive, 0x34
 got_import D_80092A70, 0x38
 got_import D_80092A74, 0x3C
@@ -262,7 +262,7 @@ glabel SpellOverlay_print
 /* 02F0 */ andi   $t4, $t3, 0x1000
 /* 02F4 */ bnel   $t4, $zero, .L484
 /* 02F8 */ lw     $ra, 0x24($sp)
-/* 02FC */ lw     $t9, GOT_func_80060B20($gp)
+/* 02FC */ lw     $t9, GOT_diPrintf($gp)
 /* 0300 */ lw     $a0, GOT_ro($gp)
 /* 0304 */ jalr   $t9
 /* 0308 */ addiu  $a0, $a0, %lo(ro_10)
@@ -271,7 +271,7 @@ glabel SpellOverlay_print
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x20($sp)
-/* 0320 */ lw     $t9, GOT_func_800013F0($gp)
+/* 0320 */ lw     $t9, GOT_camGetFov($gp)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x20($sp)
@@ -469,7 +469,7 @@ glabel SpellOverlay_animateTexture
 /* 05DC */ addiu  $a1, $a1, -0x1
 /* 05E0 */ beqz   $v0, .L658
 /* 05E4 */ lw     $gp, 0x18($sp)
-/* 05E8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 05E8 */ lw     $t9, GOT_diPrintf($gp)
 /* 05EC */ lw     $a0, GOT_ro($gp)
 /* 05F0 */ lw     $a1, 0x2C($sp)
 /* 05F4 */ sw     $v0, 0x24($sp)

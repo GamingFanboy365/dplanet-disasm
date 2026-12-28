@@ -36,14 +36,15 @@ glabel dlUseSecondState
     /* 41C24 80041024 00000000 */   nop
 endlabel dlUseSecondState
 
-glabel func_80041028
+/* makes the first saved render state the current one */
+glabel dlUseFirstState
     /* 41C28 80041028 3C0E800B */  lui        $t6, %hi(D_800B49F0)
     /* 41C2C 8004102C 25CE49F0 */  addiu      $t6, $t6, %lo(D_800B49F0)
     /* 41C30 80041030 3C018009 */  lui        $at, %hi(D_80092A90)
     /* 41C34 80041034 AC2E2A90 */  sw         $t6, %lo(D_80092A90)($at)
     /* 41C38 80041038 03E00008 */  jr         $ra
     /* 41C3C 8004103C 00000000 */   nop
-endlabel func_80041028
+endlabel dlUseFirstState
 
 /* Keeps a colour combiner command only if it differs from the last one. */
 glabel dlSetCombine
@@ -898,7 +899,8 @@ glabel dlTriangles
     /* 4282C 80041C2C 00000000 */   nop
 endlabel dlTriangles
 
-glabel func_80041C30
+/* sets flag 0x1000 of the drawing flags; only trackHasFlag1000 reads it; no caller */
+glabel trackSetFlag1000
     /* 42830 80041C30 10800007 */  beqz       $a0, .L80041C50
     /* 42834 80041C34 3C028009 */   lui       $v0, %hi(D_80092A98)
     /* 42838 80041C38 3C028009 */  lui        $v0, %hi(D_80092A98)
@@ -915,7 +917,7 @@ glabel func_80041C30
     /* 42860 80041C60 AC590000 */  sw         $t9, 0x0($v0)
     /* 42864 80041C64 03E00008 */  jr         $ra
     /* 42868 80041C68 00000000 */   nop
-endlabel func_80041C30
+endlabel trackSetFlag1000
 
 /* Flag 0x10: trackDraw then draws the sky, sun and rain or snow DLLs. */
 glabel trackSetSky
@@ -937,7 +939,8 @@ glabel trackSetSky
     /* 428A4 80041CA4 00000000 */   nop
 endlabel trackSetSky
 
-glabel func_80041CA8
+/* sets or clears flag 0x20 of the drawing flags; a Trigger action */
+glabel trackSetFlag20
     /* 428A8 80041CA8 10800007 */  beqz       $a0, .L80041CC8
     /* 428AC 80041CAC 3C028009 */   lui       $v0, %hi(D_80092A98)
     /* 428B0 80041CB0 3C028009 */  lui        $v0, %hi(D_80092A98)
@@ -954,7 +957,7 @@ glabel func_80041CA8
     /* 428D8 80041CD8 AC590000 */  sw         $t9, 0x0($v0)
     /* 428DC 80041CDC 03E00008 */  jr         $ra
     /* 428E0 80041CE0 00000000 */   nop
-endlabel func_80041CA8
+endlabel trackSetFlag20
 
 /* Flag 0x40: trackDraw then draws the stars DLL. */
 glabel trackSetStars
@@ -996,41 +999,45 @@ glabel trackSetDepthBuffer
     /* 42958 80041D58 00000000 */   nop
 endlabel trackSetDepthBuffer
 
-glabel func_80041D5C
+/* drawing flag 0x2000; mainGameTick asks for it before it clears the buffers */
+glabel trackUsesDepthBuffer
     /* 4295C 80041D5C 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 42960 80041D60 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 42964 80041D64 304E2000 */  andi       $t6, $v0, 0x2000
     /* 42968 80041D68 2DC20001 */  sltiu      $v0, $t6, 0x1
     /* 4296C 80041D6C 03E00008 */  jr         $ra
     /* 42970 80041D70 00000000 */   nop
-endlabel func_80041D5C
+endlabel trackUsesDepthBuffer
 
-glabel func_80041D74
+/* drawing flag 0x10, set where the sky is drawn; asked by mainGameTick */
+glabel trackHasSky
     /* 42974 80041D74 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 42978 80041D78 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 4297C 80041D7C 304E0010 */  andi       $t6, $v0, 0x10
     /* 42980 80041D80 01C01025 */  or         $v0, $t6, $zero
     /* 42984 80041D84 03E00008 */  jr         $ra
     /* 42988 80041D88 00000000 */   nop
-endlabel func_80041D74
+endlabel trackHasSky
 
-glabel func_80041D8C
+/* drawing flag 0x100, asked by modelCalcReflectionUvs */
+glabel trackHasReflections
     /* 4298C 80041D8C 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 42990 80041D90 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 42994 80041D94 304E0100 */  andi       $t6, $v0, 0x100
     /* 42998 80041D98 01C01025 */  or         $v0, $t6, $zero
     /* 4299C 80041D9C 03E00008 */  jr         $ra
     /* 429A0 80041DA0 00000000 */   nop
-endlabel func_80041D8C
+endlabel trackHasReflections
 
-glabel func_80041DA4
+/* drawing flag 0x80, asked by both shadow makers */
+glabel trackHasShadows
     /* 429A4 80041DA4 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 429A8 80041DA8 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 429AC 80041DAC 304E0080 */  andi       $t6, $v0, 0x80
     /* 429B0 80041DB0 01C01025 */  or         $v0, $t6, $zero
     /* 429B4 80041DB4 03E00008 */  jr         $ra
     /* 429B8 80041DB8 00000000 */   nop
-endlabel func_80041DA4
+endlabel trackHasShadows
 
 /* Flag 8, set by trackDraw when it uses the 16:9 picture shape. */
 glabel trackIsWidescreen
@@ -1042,16 +1049,18 @@ glabel trackIsWidescreen
     /* 429D0 80041DD0 00000000 */   nop
 endlabel trackIsWidescreen
 
-glabel func_80041DD4
+/* flag set by trackSetFlag1000; no caller */
+glabel trackHasFlag1000
     /* 429D4 80041DD4 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 429D8 80041DD8 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 429DC 80041DDC 304E1000 */  andi       $t6, $v0, 0x1000
     /* 429E0 80041DE0 01C01025 */  or         $v0, $t6, $zero
     /* 429E4 80041DE4 03E00008 */  jr         $ra
     /* 429E8 80041DE8 00000000 */   nop
-endlabel func_80041DD4
+endlabel trackHasFlag1000
 
-glabel func_80041DEC
+/* sets drawing flag 0x800; no caller */
+glabel trackForceUpdate
     /* 429EC 80041DEC 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 429F0 80041DF0 24422A98 */  addiu      $v0, $v0, %lo(D_80092A98)
     /* 429F4 80041DF4 8C4E0000 */  lw         $t6, 0x0($v0)
@@ -1059,9 +1068,10 @@ glabel func_80041DEC
     /* 429FC 80041DFC AC4F0000 */  sw         $t7, 0x0($v0)
     /* 42A00 80041E00 03E00008 */  jr         $ra
     /* 42A04 80041E04 00000000 */   nop
-endlabel func_80041DEC
+endlabel trackForceUpdate
 
-glabel func_80041E08
+/* drawing flag 0x10000: pictures and HUD use high resolution values; nothing sets it */
+glabel trackIsHighRes
     /* 42A08 80041E08 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 42A0C 80041E0C 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 42A10 80041E10 3C010001 */  lui        $at, (0x10000 >> 16)
@@ -1069,9 +1079,10 @@ glabel func_80041E08
     /* 42A18 80041E18 01C01025 */  or         $v0, $t6, $zero
     /* 42A1C 80041E1C 03E00008 */  jr         $ra
     /* 42A20 80041E20 00000000 */   nop
-endlabel func_80041E08
+endlabel trackIsHighRes
 
-glabel func_80041E24
+/* drawing flag 0x20000, sun glare; a Trigger action */
+glabel trackSetGlare
     /* 42A24 80041E24 10800008 */  beqz       $a0, .L80041E48
     /* 42A28 80041E28 3C028009 */   lui       $v0, %hi(D_80092A98)
     /* 42A2C 80041E2C 3C028009 */  lui        $v0, %hi(D_80092A98)
@@ -1090,9 +1101,10 @@ glabel func_80041E24
     /* 42A5C 80041E5C AC590000 */  sw         $t9, 0x0($v0)
     /* 42A60 80041E60 03E00008 */  jr         $ra
     /* 42A64 80041E64 00000000 */   nop
-endlabel func_80041E24
+endlabel trackSetGlare
 
-glabel func_80041E68
+/* drawing flag 0x20000, asked when newday draws the sun */
+glabel trackHasGlare
     /* 42A68 80041E68 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 42A6C 80041E6C 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
     /* 42A70 80041E70 3C010002 */  lui        $at, (0x20000 >> 16)
@@ -1100,7 +1112,7 @@ glabel func_80041E68
     /* 42A78 80041E78 01C01025 */  or         $v0, $t6, $zero
     /* 42A7C 80041E7C 03E00008 */  jr         $ra
     /* 42A80 80041E80 00000000 */   nop
-endlabel func_80041E68
+endlabel trackHasGlare
 
 /* Allocates the map lists and loads the map tables (files 0x20, 0x2D, 0x2B, 0x2A). */
 glabel trackInit
@@ -1416,7 +1428,7 @@ glabel trackDrawStart
     /* 42F0C 8004230C AD0A0000 */  sw         $t2, 0x0($t0)
     /* 42F10 80042310 AC6C0004 */  sw         $t4, 0x4($v1)
     /* 42F14 80042314 AC6B0000 */  sw         $t3, 0x0($v1)
-    /* 42F18 80042318 0C0057EF */  jal        func_80015FBC
+    /* 42F18 80042318 0C0057EF */  jal        mtxGetIdentity
     /* 42F1C 8004231C 00000000 */   nop
     /* 42F20 80042320 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 42F24 80042324 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
@@ -1433,7 +1445,7 @@ glabel trackDrawStart
     /* 42F50 80042350 00002825 */   or        $a1, $zero, $zero
     /* 42F54 80042354 0C0112FB */  jal        trackSetViewPlanes
     /* 42F58 80042358 00000000 */   nop
-    /* 42F5C 8004235C 0C004012 */  jal        func_80010048
+    /* 42F5C 8004235C 0C004012 */  jal        menuIsWidescreen
     /* 42F60 80042360 00000000 */   nop
     /* 42F64 80042364 1040000D */  beqz       $v0, .L8004239C
     /* 42F68 80042368 3C038009 */   lui       $v1, %hi(D_80092A98)
@@ -1479,7 +1491,7 @@ glabel trackDrawStart
     /* 42FF8 800423F8 0C000548 */  jal        camSetAspect
     /* 42FFC 800423FC C42CA95C */   lwc1      $f12, %lo(D_8009A95C)($at)
   .L80042400:
-    /* 43000 80042400 0C0005E6 */  jal        func_80001798
+    /* 43000 80042400 0C0005E6 */  jal        camGetActiveNo
     /* 43004 80042404 00000000 */   nop
     /* 43008 80042408 00402025 */  or         $a0, $v0, $zero
     /* 4300C 8004240C 0C000756 */  jal        camDisableUserView
@@ -2107,7 +2119,7 @@ glabel trackDraw
     /* 43934 80042D34 8D790008 */  lw         $t9, 0x8($t3)
     /* 43938 80042D38 0320F809 */  jalr       $t9
     /* 4393C 80042D3C 00000000 */   nop
-    /* 43940 80042D40 0C01365D */  jal        func_8004D974
+    /* 43940 80042D40 0C01365D */  jal        shadowSetChanged
     /* 43944 80042D44 00002025 */   or        $a0, $zero, $zero
     /* 43948 80042D48 3C01800B */  lui        $at, %hi(D_800B1847)
     /* 4394C 80042D4C 3C04800B */  lui        $a0, %hi(D_800B51CC)
@@ -2419,7 +2431,7 @@ glabel trackDrawList
     /* 43DB0 800431B0 240100FF */  addiu      $at, $zero, 0xFF
     /* 43DB4 800431B4 10810037 */  beq        $a0, $at, .L80043294
     /* 43DB8 800431B8 00000000 */   nop
-    /* 43DBC 800431BC 0C01275A */  jal        func_80049D68
+    /* 43DBC 800431BC 0C01275A */  jal        texScrollGet
     /* 43DC0 800431C0 00000000 */   nop
     /* 43DC4 800431C4 8E230000 */  lw         $v1, 0x0($s1)
     /* 43DC8 800431C8 3C01F200 */  lui        $at, (0xF2000000 >> 16)
@@ -3642,7 +3654,7 @@ glabel trackIsInMap
     /* 44F3C 8004433C 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 44F40 80044340 44815000 */  mtc1       $at, $f10
     /* 44F44 80044344 46062201 */  sub.s      $f8, $f4, $f6
-    /* 44F48 80044348 0C00591F */  jal        func_8001647C
+    /* 44F48 80044348 0C00591F */  jal        mathFloor
     /* 44F4C 8004434C 460A4303 */   div.s     $f12, $f8, $f10
     /* 44F50 80044350 3C0E800C */  lui        $t6, %hi(D_800B96AC)
     /* 44F54 80044354 8DCE96AC */  lw         $t6, %lo(D_800B96AC)($t6)
@@ -3650,7 +3662,7 @@ glabel trackIsInMap
     /* 44F5C 8004435C 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 44F60 80044360 44819000 */  mtc1       $at, $f18
     /* 44F64 80044364 C5D00024 */  lwc1       $f16, 0x24($t6)
-    /* 44F68 80044368 0C00591F */  jal        func_8001647C
+    /* 44F68 80044368 0C00591F */  jal        mathFloor
     /* 44F6C 8004436C 46128303 */   div.s     $f12, $f16, $f18
     /* 44F70 80044370 3C08800C */  lui        $t0, %hi(D_800B96AC)
     /* 44F74 80044374 8D0896AC */  lw         $t0, %lo(D_800B96AC)($t0)
@@ -3668,7 +3680,7 @@ glabel trackIsInMap
     /* 44FA4 800443A4 03295021 */  addu       $t2, $t9, $t1
     /* 44FA8 800443A8 01425823 */  subu       $t3, $t2, $v0
     /* 44FAC 800443AC AFAB0024 */  sw         $t3, 0x24($sp)
-    /* 44FB0 800443B0 0C00591F */  jal        func_8001647C
+    /* 44FB0 800443B0 0C00591F */  jal        mathFloor
     /* 44FB4 800443B4 460A4303 */   div.s     $f12, $f8, $f10
     /* 44FB8 800443B8 3C0C800C */  lui        $t4, %hi(D_800B96AC)
     /* 44FBC 800443BC 8D8C96AC */  lw         $t4, %lo(D_800B96AC)($t4)
@@ -3676,7 +3688,7 @@ glabel trackIsInMap
     /* 44FC4 800443C4 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 44FC8 800443C8 44819000 */  mtc1       $at, $f18
     /* 44FCC 800443CC C5900028 */  lwc1       $f16, 0x28($t4)
-    /* 44FD0 800443D0 0C00591F */  jal        func_8001647C
+    /* 44FD0 800443D0 0C00591F */  jal        mathFloor
     /* 44FD4 800443D4 46128303 */   div.s     $f12, $f16, $f18
     /* 44FD8 800443D8 3C03800C */  lui        $v1, %hi(D_800B96AC)
     /* 44FDC 800443DC 8C6396AC */  lw         $v1, %lo(D_800B96AC)($v1)
@@ -3800,7 +3812,7 @@ glabel trackFindBlock
     /* 45160 80044560 44813000 */  mtc1       $at, $f6
     /* 45164 80044564 C7A40020 */  lwc1       $f4, 0x20($sp)
     /* 45168 80044568 E7AE0024 */  swc1       $f14, 0x24($sp)
-    /* 4516C 8004456C 0C00591F */  jal        func_8001647C
+    /* 4516C 8004456C 0C00591F */  jal        mathFloor
     /* 45170 80044570 46062303 */   div.s     $f12, $f4, $f6
     /* 45174 80044574 3C0E8009 */  lui        $t6, %hi(D_80092A68)
     /* 45178 80044578 8DCE2A68 */  lw         $t6, %lo(D_80092A68)($t6)
@@ -3809,7 +3821,7 @@ glabel trackFindBlock
     /* 45184 80044584 C7A80028 */  lwc1       $f8, 0x28($sp)
     /* 45188 80044588 004E3823 */  subu       $a3, $v0, $t6
     /* 4518C 8004458C AFA7001C */  sw         $a3, 0x1C($sp)
-    /* 45190 80044590 0C00591F */  jal        func_8001647C
+    /* 45190 80044590 0C00591F */  jal        mathFloor
     /* 45194 80044594 460A4303 */   div.s     $f12, $f8, $f10
     /* 45198 80044598 8FA7001C */  lw         $a3, 0x1C($sp)
     /* 4519C 8004459C 3C0F8009 */  lui        $t7, %hi(D_80092A6C)
@@ -3958,13 +3970,13 @@ glabel trackGetBlockCorner
     /* 453A4 800447A4 AFA7002C */  sw         $a3, 0x2C($sp)
     /* 453A8 800447A8 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 453AC 800447AC 44812000 */  mtc1       $at, $f4
-    /* 453B0 800447B0 0C00591F */  jal        func_8001647C
+    /* 453B0 800447B0 0C00591F */  jal        mathFloor
     /* 453B4 800447B4 46047303 */   div.s     $f12, $f14, $f4
     /* 453B8 800447B8 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 453BC 800447BC 44814000 */  mtc1       $at, $f8
     /* 453C0 800447C0 C7A60028 */  lwc1       $f6, 0x28($sp)
     /* 453C4 800447C4 AFA2001C */  sw         $v0, 0x1C($sp)
-    /* 453C8 800447C8 0C00591F */  jal        func_8001647C
+    /* 453C8 800447C8 0C00591F */  jal        mathFloor
     /* 453CC 800447CC 46083303 */   div.s     $f12, $f6, $f8
     /* 453D0 800447D0 8FAE001C */  lw         $t6, 0x1C($sp)
     /* 453D4 800447D4 44822000 */  mtc1       $v0, $f4
@@ -3993,7 +4005,7 @@ glabel trackGetMapAt
     /* 45420 80044820 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 45424 80044824 44813000 */  mtc1       $at, $f6
     /* 45428 80044828 C7A40020 */  lwc1       $f4, 0x20($sp)
-    /* 4542C 8004482C 0C00591F */  jal        func_8001647C
+    /* 4542C 8004482C 0C00591F */  jal        mathFloor
     /* 45430 80044830 46062303 */   div.s     $f12, $f4, $f6
     /* 45434 80044834 3C0E8009 */  lui        $t6, %hi(D_80092A68)
     /* 45438 80044838 8DCE2A68 */  lw         $t6, %lo(D_80092A68)($t6)
@@ -4002,7 +4014,7 @@ glabel trackGetMapAt
     /* 45444 80044844 C7A80024 */  lwc1       $f8, 0x24($sp)
     /* 45448 80044848 004E2823 */  subu       $a1, $v0, $t6
     /* 4544C 8004484C AFA5001C */  sw         $a1, 0x1C($sp)
-    /* 45450 80044850 0C00591F */  jal        func_8001647C
+    /* 45450 80044850 0C00591F */  jal        mathFloor
     /* 45454 80044854 460A4303 */   div.s     $f12, $f8, $f10
     /* 45458 80044858 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 4545C 8004485C 3C0F8009 */  lui        $t7, %hi(D_80092A6C)
@@ -4145,7 +4157,8 @@ glabel mapGetOpenTable
     /* 4561C 80044A1C 00000000 */   nop
 endlabel mapGetOpenTable
 
-glabel func_80044A20
+/* object records of the map at a place and their size */
+glabel mapGetRecordsAt
     /* 45620 80044A20 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 45624 80044A24 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 45628 80044A28 AFA60020 */  sw         $a2, 0x20($sp)
@@ -4171,7 +4184,7 @@ glabel func_80044A20
     /* 45670 80044A70 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 45674 80044A74 03E00008 */  jr         $ra
     /* 45678 80044A78 00000000 */   nop
-endlabel func_80044A20
+endlabel mapGetRecordsAt
 
 /* Block index at a position in the lowest layer. */
 glabel trackGetBlockIndex
@@ -4186,7 +4199,7 @@ glabel trackGetBlockIndex
     /* 4569C 80044A9C 8DCE96D0 */  lw         $t6, %lo(D_800B96D0)($t6)
     /* 456A0 80044AA0 44814000 */  mtc1       $at, $f8
     /* 456A4 80044AA4 AFAE001C */  sw         $t6, 0x1C($sp)
-    /* 456A8 80044AA8 0C00591F */  jal        func_8001647C
+    /* 456A8 80044AA8 0C00591F */  jal        mathFloor
     /* 456AC 80044AAC 46083303 */   div.s     $f12, $f6, $f8
     /* 456B0 80044AB0 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 456B4 80044AB4 3C014420 */  lui        $at, (0x44200000 >> 16)
@@ -4194,7 +4207,7 @@ glabel trackGetBlockIndex
     /* 456BC 80044ABC 448F5000 */  mtc1       $t7, $f10
     /* 456C0 80044AC0 AFA20020 */  sw         $v0, 0x20($sp)
     /* 456C4 80044AC4 46805420 */  cvt.s.w    $f16, $f10
-    /* 456C8 80044AC8 0C00591F */  jal        func_8001647C
+    /* 456C8 80044AC8 0C00591F */  jal        mathFloor
     /* 456CC 80044ACC 46128303 */   div.s     $f12, $f16, $f18
     /* 456D0 80044AD0 3C098009 */  lui        $t1, %hi(D_80092A6C)
     /* 456D4 80044AD4 8D292A6C */  lw         $t1, %lo(D_80092A6C)($t1)
@@ -4256,14 +4269,15 @@ glabel trackGetBlock
     /* 45794 80044B94 00000000 */   nop
 endlabel trackGetBlock
 
-glabel func_80044B98
+/* table of the loaded blocks of a layer */
+glabel trackGetBlockTable
     /* 45798 80044B98 00047080 */  sll        $t6, $a0, 2
     /* 4579C 80044B9C 3C02800C */  lui        $v0, %hi(D_800B96D0)
     /* 457A0 80044BA0 004E1021 */  addu       $v0, $v0, $t6
     /* 457A4 80044BA4 8C4296D0 */  lw         $v0, %lo(D_800B96D0)($v0)
     /* 457A8 80044BA8 03E00008 */  jr         $ra
     /* 457AC 80044BAC 00000000 */   nop
-endlabel func_80044B98
+endlabel trackGetBlockTable
 
 /* Block by its number, or 0. */
 glabel trackGetBlockByIndex
@@ -4303,14 +4317,14 @@ glabel trackSetViewPlanes
     /* 4581C 80044C1C 05E10007 */  bgez       $t7, .L80044C3C
     /* 45820 80044C20 00000000 */   nop
   .L80044C24:
-    /* 45824 80044C24 0C0004FC */  jal        func_800013F0
+    /* 45824 80044C24 0C0004FC */  jal        camGetFov
     /* 45828 80044C28 00000000 */   nop
     /* 4582C 80044C2C 3C013FC0 */  lui        $at, (0x3FC00000 >> 16)
     /* 45830 80044C30 44812000 */  mtc1       $at, $f4
     /* 45834 80044C34 10000008 */  b          .L80044C58
     /* 45838 80044C38 46040383 */   div.s     $f14, $f0, $f4
   .L80044C3C:
-    /* 4583C 80044C3C 0C0004FC */  jal        func_800013F0
+    /* 4583C 80044C3C 0C0004FC */  jal        camGetFov
     /* 45840 80044C40 00000000 */   nop
     /* 45844 80044C44 3C013F00 */  lui        $at, (0x3F000000 >> 16)
     /* 45848 80044C48 44813000 */  mtc1       $at, $f6
@@ -4779,14 +4793,15 @@ glabel trackBlockInView
     /* 45F08 80045308 27BD0030 */   addiu     $sp, $sp, 0x30
 endlabel trackBlockInView
 
-glabel func_8004530C
+/* forgets the visibility cell found by trackFindVisCell */
+glabel trackClearVisibility
     /* 45F0C 8004530C 3C01800C */  lui        $at, %hi(D_800B979E)
     /* 45F10 80045310 A420979E */  sh         $zero, %lo(D_800B979E)($at)
     /* 45F14 80045314 3C01800C */  lui        $at, %hi(D_800B9794)
     /* 45F18 80045318 A0209794 */  sb         $zero, %lo(D_800B9794)($at)
     /* 45F1C 8004531C 03E00008 */  jr         $ra
     /* 45F20 80045320 00000000 */   nop
-endlabel func_8004530C
+endlabel trackClearVisibility
 
 /* Finds the cell of the visibility data that holds the camera; debug text "cellx celly cellz". */
 glabel trackFindVisCell
@@ -4805,7 +4820,7 @@ glabel trackFindVisCell
     /* 45F54 80045354 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 45F58 80045358 44815000 */  mtc1       $at, $f10
     /* 45F5C 8004535C 46062201 */  sub.s      $f8, $f4, $f6
-    /* 45F60 80045360 0C00591F */  jal        func_8001647C
+    /* 45F60 80045360 0C00591F */  jal        mathFloor
     /* 45F64 80045364 460A4303 */   div.s     $f12, $f8, $f10
     /* 45F68 80045368 3C18800B */  lui        $t8, %hi(D_800B51E4)
     /* 45F6C 8004536C 8F1851E4 */  lw         $t8, %lo(D_800B51E4)($t8)
@@ -4816,7 +4831,7 @@ glabel trackFindVisCell
     /* 45F80 80045380 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 45F84 80045384 44813000 */  mtc1       $at, $f6
     /* 45F88 80045388 46128101 */  sub.s      $f4, $f16, $f18
-    /* 45F8C 8004538C 0C00591F */  jal        func_8001647C
+    /* 45F8C 8004538C 0C00591F */  jal        mathFloor
     /* 45F90 80045390 46062303 */   div.s     $f12, $f4, $f6
     /* 45F94 80045394 8FA4003C */  lw         $a0, 0x3C($sp)
     /* 45F98 80045398 00402825 */  or         $a1, $v0, $zero
@@ -4828,7 +4843,7 @@ glabel trackFindVisCell
     /* 45FB0 800453B0 44815000 */  mtc1       $at, $f10
     /* 45FB4 800453B4 C728000C */  lwc1       $f8, 0xC($t9)
     /* 45FB8 800453B8 AFA20028 */  sw         $v0, 0x28($sp)
-    /* 45FBC 800453BC 0C00591F */  jal        func_8001647C
+    /* 45FBC 800453BC 0C00591F */  jal        mathFloor
     /* 45FC0 800453C0 460A4303 */   div.s     $f12, $f8, $f10
     /* 45FC4 800453C4 00026080 */  sll        $t4, $v0, 2
     /* 45FC8 800453C8 3C0D800B */  lui        $t5, %hi(D_800B51E4)
@@ -4839,7 +4854,7 @@ glabel trackFindVisCell
     /* 45FDC 800453DC 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 45FE0 800453E0 44819000 */  mtc1       $at, $f18
     /* 45FE4 800453E4 C5B00014 */  lwc1       $f16, 0x14($t5)
-    /* 45FE8 800453E8 0C00591F */  jal        func_8001647C
+    /* 45FE8 800453E8 0C00591F */  jal        mathFloor
     /* 45FEC 800453EC 46128303 */   div.s     $f12, $f16, $f18
     /* 45FF0 800453F0 8FAE003C */  lw         $t6, 0x3C($sp)
     /* 45FF4 800453F4 3C03800B */  lui        $v1, %hi(D_800B51E4)
@@ -4957,7 +4972,7 @@ glabel trackFindVisCell
     /* 46188 80045588 0006000D */  break      6
   .L8004558C:
     /* 4618C 8004558C AFA5001C */  sw         $a1, 0x1C($sp)
-    /* 46190 80045590 0C0182C8 */  jal        func_80060B20
+    /* 46190 80045590 0C0182C8 */  jal        diPrintf
     /* 46194 80045594 00000000 */   nop
     /* 46198 80045598 3C06800C */  lui        $a2, %hi(D_800B979E)
     /* 4619C 8004559C 84C6979E */  lh         $a2, %lo(D_800B979E)($a2)
@@ -5020,7 +5035,7 @@ glabel trackShapeVisible
     /* 46268 80045668 01AE7821 */  addu       $t7, $t5, $t6
     /* 4626C 8004566C 85F80000 */  lh         $t8, 0x0($t7)
     /* 46270 80045670 8FA4001C */  lw         $a0, 0x1C($sp)
-    /* 46274 80045674 0C002E94 */  jal        func_8000BA50
+    /* 46274 80045674 0C002E94 */  jal        bitStreamSeek
     /* 46278 80045678 03192821 */   addu      $a1, $t8, $t9
     /* 4627C 8004567C 8FA4001C */  lw         $a0, 0x1C($sp)
     /* 46280 80045680 0C002E39 */  jal        bitStreamRead
@@ -5028,7 +5043,7 @@ glabel trackShapeVisible
     /* 46288 80045688 10000005 */  b          .L800456A0
     /* 4628C 8004568C 8FBF0014 */   lw        $ra, 0x14($sp)
   .L80045690:
-    /* 46290 80045690 0C0182C8 */  jal        func_80060B20
+    /* 46290 80045690 0C0182C8 */  jal        diPrintf
     /* 46294 80045694 2484A614 */   addiu     $a0, $a0, %lo(D_8009A614)
     /* 46298 80045698 00001025 */  or         $v0, $zero, $zero
     /* 4629C 8004569C 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -5506,12 +5521,13 @@ glabel mapOpen
     /* 46954 80045D54 00000000 */   nop
 endlabel mapOpen
 
-glabel func_80045D58
+/* number of the map opened last; asked by Tricky */
+glabel mapGetLastOpened
     /* 46958 80045D58 3C028009 */  lui        $v0, %hi(D_80092A94)
     /* 4695C 80045D5C 8C422A94 */  lw         $v0, %lo(D_80092A94)($v0)
     /* 46960 80045D60 03E00008 */  jr         $ra
     /* 46964 80045D64 00000000 */   nop
-endlabel func_80045D58
+endlabel mapGetLastOpened
 
 /* Finds an open map in the list, or -1. */
 glabel mapFindOpen
@@ -5899,10 +5915,11 @@ glabel mapScanRecords
     /* 46EAC 800462AC 27BD0050 */   addiu     $sp, $sp, 0x50
 endlabel mapScanRecords
 
-glabel func_800462B0
+/* nothing but a return */
+glabel trackEmpty62B0
     /* 46EB0 800462B0 03E00008 */  jr         $ra
     /* 46EB4 800462B4 00000000 */   nop
-endlabel func_800462B0
+endlabel trackEmpty62B0
 
 /* Adds an x and z offset to all object records of a map. */
 glabel mapShiftRecords
@@ -6175,12 +6192,13 @@ glabel mapOpenAt
     /* 47284 80046684 00000000 */   nop
 endlabel mapOpenAt
 
-glabel func_80046688
+/* nothing but a return */
+glabel trackEmpty6688
     /* 47288 80046688 AFA40000 */  sw         $a0, 0x0($sp)
     /* 4728C 8004668C AFA50004 */  sw         $a1, 0x4($sp)
     /* 47290 80046690 03E00008 */  jr         $ra
     /* 47294 80046694 00000000 */   nop
-endlabel func_80046688
+endlabel trackEmpty6688
 
 /* Address of the 12 byte grid cell for x and z. */
 glabel trackGetCell
@@ -6196,7 +6214,8 @@ glabel trackGetCell
     /* 472BC 800466BC 00000000 */   nop
 endlabel trackGetCell
 
-glabel func_800466C0
+/* selects the map of the centre block, or the one before when there is none; no caller */
+glabel mapSelectCentre
     /* 472C0 800466C0 3C02800C */  lui        $v0, %hi(D_800B96E8)
     /* 472C4 800466C4 8C4296E8 */  lw         $v0, %lo(D_800B96E8)($v0)
     /* 472C8 800466C8 3C04800B */  lui        $a0, %hi(D_800B5328)
@@ -6222,16 +6241,18 @@ glabel func_800466C0
   .L80046710:
     /* 47310 80046710 03E00008 */  jr         $ra
     /* 47314 80046714 00000000 */   nop
-endlabel func_800466C0
+endlabel mapSelectCentre
 
-glabel func_80046718
+/* how many entries TRKBLK.tab has; no caller */
+glabel trackGetBlockGroupCount
     /* 47318 80046718 3C02800C */  lui        $v0, %hi(D_800B96C0)
     /* 4731C 8004671C 844296C0 */  lh         $v0, %lo(D_800B96C0)($v0)
     /* 47320 80046720 03E00008 */  jr         $ra
     /* 47324 80046724 00000000 */   nop
-endlabel func_80046718
+endlabel trackGetBlockGroupCount
 
-glabel func_80046728
+/* difference of two entries of TRKBLK.tab; no caller */
+glabel trackGetBlockGroupSize
     /* 47328 80046728 04800006 */  bltz       $a0, .L80046744
     /* 4732C 8004672C 3C0E800C */   lui       $t6, %hi(D_800B96C0)
     /* 47330 80046730 85CE96C0 */  lh         $t6, %lo(D_800B96C0)($t6)
@@ -6251,7 +6272,7 @@ glabel func_80046728
     /* 47360 80046760 03281023 */  subu       $v0, $t9, $t0
     /* 47364 80046764 03E00008 */  jr         $ra
     /* 47368 80046768 00000000 */   nop
-endlabel func_80046728
+endlabel trackGetBlockGroupSize
 
 /* Reads GLOBALMAP.bin (file 0x15) and works out which blocks each map covers. */
 glabel mapInitWorld
@@ -6592,11 +6613,11 @@ glabel trackUpdateLoaded
     /* 47848 80046C48 46040381 */  sub.s      $f14, $f0, $f4
     /* 4784C 80046C4C 46061201 */  sub.s      $f8, $f2, $f6
     /* 47850 80046C50 46147303 */  div.s      $f12, $f14, $f20
-    /* 47854 80046C54 0C00591F */  jal        func_8001647C
+    /* 47854 80046C54 0C00591F */  jal        mathFloor
     /* 47858 80046C58 E7A80308 */   swc1      $f8, 0x308($sp)
     /* 4785C 80046C5C C7AA0308 */  lwc1       $f10, 0x308($sp)
     /* 47860 80046C60 AFA202F4 */  sw         $v0, 0x2F4($sp)
-    /* 47864 80046C64 0C00591F */  jal        func_8001647C
+    /* 47864 80046C64 0C00591F */  jal        mathFloor
     /* 47868 80046C68 46145303 */   div.s     $f12, $f10, $f20
     /* 4786C 80046C6C 8E030000 */  lw         $v1, 0x0($s0)
     /* 47870 80046C70 8FAD02F4 */  lw         $t5, 0x2F4($sp)
@@ -6618,7 +6639,7 @@ glabel trackUpdateLoaded
     /* 478AC 80046CAC AFBF02F0 */  sw         $ra, 0x2F0($sp)
   .L80046CB0:
     /* 478B0 80046CB0 24040001 */  addiu      $a0, $zero, 0x1
-    /* 478B4 80046CB4 0C01365D */  jal        func_8004D974
+    /* 478B4 80046CB4 0C01365D */  jal        shadowSetChanged
     /* 478B8 80046CB8 AFAD02F4 */   sw        $t5, 0x2F4($sp)
     /* 478BC 80046CBC 24040001 */  addiu      $a0, $zero, 0x1
     /* 478C0 80046CC0 0C004AD5 */  jal        assetCancelQueued
@@ -7062,7 +7083,7 @@ glabel trackUpdateLoaded
     /* 47F10 80047310 167EFFFC */  bne        $s3, $fp, .L80047304
     /* 47F14 80047314 26100008 */   addiu     $s0, $s0, 0x8
   .L80047318:
-    /* 47F18 80047318 0C0114C3 */  jal        func_8004530C
+    /* 47F18 80047318 0C0114C3 */  jal        trackClearVisibility
     /* 47F1C 8004731C 00000000 */   nop
     /* 47F20 80047320 3C108009 */  lui        $s0, %hi(D_80092A98)
     /* 47F24 80047324 26102A98 */  addiu      $s0, $s0, %lo(D_80092A98)
@@ -7089,7 +7110,8 @@ glabel trackUpdateLoaded
     /* 47F70 80047370 27BD0310 */   addiu     $sp, $sp, 0x310
 endlabel trackUpdateLoaded
 
-glabel func_80047374
+/* one map layer up, at most 2; Trigger and CFTreasRobo */
+glabel trackLayerUp
     /* 47F74 80047374 3C028009 */  lui        $v0, %hi(D_80092A8C)
     /* 47F78 80047378 24422A8C */  addiu      $v0, $v0, %lo(D_80092A8C)
     /* 47F7C 8004737C 804E0000 */  lb         $t6, 0x0($v0)
@@ -7109,9 +7131,10 @@ glabel func_80047374
     /* 47FB0 800473B0 AC490000 */  sw         $t1, 0x0($v0)
     /* 47FB4 800473B4 03E00008 */  jr         $ra
     /* 47FB8 800473B8 00000000 */   nop
-endlabel func_80047374
+endlabel trackLayerUp
 
-glabel func_800473BC
+/* one map layer down, at least -2; Trigger */
+glabel trackLayerDown
     /* 47FBC 800473BC 3C028009 */  lui        $v0, %hi(D_80092A8C)
     /* 47FC0 800473C0 24422A8C */  addiu      $v0, $v0, %lo(D_80092A8C)
     /* 47FC4 800473C4 804E0000 */  lb         $t6, 0x0($v0)
@@ -7131,7 +7154,7 @@ glabel func_800473BC
     /* 47FF8 800473F8 AC490000 */  sw         $t1, 0x0($v0)
     /* 47FFC 800473FC 03E00008 */  jr         $ra
     /* 48000 80047400 00000000 */   nop
-endlabel func_800473BC
+endlabel trackLayerDown
 
 /* Unpacks the ranges of blocks that can be seen from a block. */
 glabel trackGetBlockLinks
@@ -7337,22 +7360,24 @@ glabel trackGetBlockLinks
     /* 4830C 8004770C 00000000 */   nop
 endlabel trackGetBlockLinks
 
-glabel func_80047710
+/* nothing but a return */
+glabel trackEmpty7710
     /* 48310 80047710 AFA40000 */  sw         $a0, 0x0($sp)
     /* 48314 80047714 AFA50004 */  sw         $a1, 0x4($sp)
     /* 48318 80047718 AFA60008 */  sw         $a2, 0x8($sp)
     /* 4831C 8004771C 03E00008 */  jr         $ra
     /* 48320 80047720 00000000 */   nop
-endlabel func_80047710
+endlabel trackEmpty7710
 
-glabel func_80047724
+/* nothing but a return */
+glabel trackEmpty7724
     /* 48324 80047724 AFA40000 */  sw         $a0, 0x0($sp)
     /* 48328 80047728 AFA50004 */  sw         $a1, 0x4($sp)
     /* 4832C 8004772C AFA60008 */  sw         $a2, 0x8($sp)
     /* 48330 80047730 AFA7000C */  sw         $a3, 0xC($sp)
     /* 48334 80047734 03E00008 */  jr         $ra
     /* 48338 80047738 00000000 */   nop
-endlabel func_80047724
+endlabel trackEmpty7724
 
 /* Empties all map lists and loads the map around the saved position. */
 glabel trackStart
@@ -7450,7 +7475,7 @@ glabel trackStart
     /* 48498 80047898 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 4849C 8004789C 44813000 */  mtc1       $at, $f6
     /* 484A0 800478A0 C4440000 */  lwc1       $f4, 0x0($v0)
-    /* 484A4 800478A4 0C00591F */  jal        func_8001647C
+    /* 484A4 800478A4 0C00591F */  jal        mathFloor
     /* 484A8 800478A8 46062303 */   div.s     $f12, $f4, $f6
     /* 484AC 800478AC 8FAE0138 */  lw         $t6, 0x138($sp)
     /* 484B0 800478B0 3C018009 */  lui        $at, %hi(D_80092A68)
@@ -7458,7 +7483,7 @@ glabel trackStart
     /* 484B8 800478B8 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 484BC 800478BC 44815000 */  mtc1       $at, $f10
     /* 484C0 800478C0 C5C80008 */  lwc1       $f8, 0x8($t6)
-    /* 484C4 800478C4 0C00591F */  jal        func_8001647C
+    /* 484C4 800478C4 0C00591F */  jal        mathFloor
     /* 484C8 800478C8 460A4303 */   div.s     $f12, $f8, $f10
     /* 484CC 800478CC 8FA40138 */  lw         $a0, 0x138($sp)
     /* 484D0 800478D0 3C058009 */  lui        $a1, %hi(D_80092A6C)
@@ -7763,7 +7788,7 @@ glabel trackStart
   .L80047D5C:
     /* 4895C 80047D5C 85840010 */  lh         $a0, 0x10($t4)
     /* 48960 80047D60 308D0001 */  andi       $t5, $a0, 0x1
-    /* 48964 80047D64 0C007AF4 */  jal        func_8001EBD0
+    /* 48964 80047D64 0C007AF4 */  jal        lightSetOverhead
     /* 48968 80047D68 01A02025 */   or        $a0, $t5, $zero
     /* 4896C 80047D6C 8FAE003C */  lw         $t6, 0x3C($sp)
     /* 48970 80047D70 8FA50130 */  lw         $a1, 0x130($sp)
@@ -7953,12 +7978,13 @@ glabel trackStart
     /* 48C20 80048020 00000000 */   nop
 endlabel trackStart
 
-glabel func_80048024
+/* type of the current map from MAPINFO; asked by objSpawnPlayer */
+glabel mapGetType
     /* 48C24 80048024 3C02800C */  lui        $v0, %hi(D_800B96A8)
     /* 48C28 80048028 804296A8 */  lb         $v0, %lo(D_800B96A8)($v0)
     /* 48C2C 8004802C 03E00008 */  jr         $ra
     /* 48C30 80048030 00000000 */   nop
-endlabel func_80048024
+endlabel mapGetType
 
 /* Clears the map type and its parent map. */
 glabel mapClearType
@@ -8262,7 +8288,8 @@ glabel mapReadType
     /* 49074 80048474 00000000 */   nop
 endlabel mapReadType
 
-glabel func_80048478
+/* map number and field 0x1E of its MAPINFO record; no caller */
+glabel mapGetStart
     /* 49078 80048478 10800004 */  beqz       $a0, .L8004848C
     /* 4907C 8004847C 3C02800B */   lui       $v0, %hi(D_800B4A72)
     /* 49080 80048480 3C0E800B */  lui        $t6, %hi(D_800B4A70)
@@ -8272,14 +8299,15 @@ glabel func_80048478
     /* 4908C 8004848C 84424A72 */  lh         $v0, %lo(D_800B4A72)($v0)
     /* 49090 80048490 03E00008 */  jr         $ra
     /* 49094 80048494 00000000 */   nop
-endlabel func_80048478
+endlabel mapGetStart
 
-glabel func_80048498
+/* current map layer */
+glabel trackGetLayer
     /* 49098 80048498 3C028009 */  lui        $v0, %hi(D_80092A8C)
     /* 4909C 8004849C 80422A8C */  lb         $v0, %lo(D_80092A8C)($v0)
     /* 490A0 800484A0 03E00008 */  jr         $ra
     /* 490A4 800484A4 00000000 */   nop
-endlabel func_80048498
+endlabel trackGetLayer
 
 /* Frees blocks, objects and maps before a map change. */
 glabel trackFreeAll
@@ -8487,7 +8515,7 @@ glabel blockLoad
     /* 49384 80048784 8E2C0000 */  lw         $t4, 0x0($s1)
     /* 49388 80048788 8FA40068 */  lw         $a0, 0x68($sp)
     /* 4938C 8004878C 8D8D0000 */  lw         $t5, 0x0($t4)
-    /* 49390 80048790 0C012613 */  jal        func_8004984C
+    /* 49390 80048790 0C012613 */  jal        blockGetHitLinesSize
     /* 49394 80048794 AFAD0058 */   sw        $t5, 0x58($sp)
     /* 49398 80048798 8FA40058 */  lw         $a0, 0x58($sp)
     /* 4939C 8004879C 24050005 */  addiu      $a1, $zero, 0x5
@@ -8534,7 +8562,7 @@ glabel blockLoad
     /* 4943C 8004883C AE2E000C */  sw         $t6, 0xC($s1)
     /* 49440 80048840 AE390010 */  sw         $t9, 0x10($s1)
     /* 49444 80048844 AE2C0000 */  sw         $t4, 0x0($s1)
-    /* 49448 80048848 0C00F35B */  jal        func_8003CD6C
+    /* 49448 80048848 0C00F35B */  jal        texSetAllocTag
     /* 4944C 8004884C 24040007 */   addiu     $a0, $zero, 0x7
     /* 49450 80048850 922D004A */  lbu        $t5, 0x4A($s1)
     /* 49454 80048854 00001825 */  or         $v1, $zero, $zero
@@ -8560,7 +8588,7 @@ glabel blockLoad
     /* 494A0 800488A0 5420FFF0 */  bnel       $at, $zero, .L80048864
     /* 494A4 800488A4 8E2F0000 */   lw        $t7, 0x0($s1)
   .L800488A8:
-    /* 494A8 800488A8 0C00F35B */  jal        func_8003CD6C
+    /* 494A8 800488A8 0C00F35B */  jal        texSetAllocTag
     /* 494AC 800488AC 24040006 */   addiu     $a0, $zero, 0x6
     /* 494B0 800488B0 0C0124ED */  jal        blockSetupTriangles
     /* 494B4 800488B4 02202025 */   or        $a0, $s1, $zero
@@ -8686,7 +8714,7 @@ glabel blockLoad
     /* 49678 80048A78 AE220028 */  sw         $v0, 0x28($s1)
     /* 4967C 80048A7C 0C01278C */  jal        blockAddAnimatedTextures
     /* 49680 80048A80 02202025 */   or        $a0, $s1, $zero
-    /* 49684 80048A84 0C005E81 */  jal        func_80017A04
+    /* 49684 80048A84 0C005E81 */  jal        mmAlign2
     /* 49688 80048A88 02022021 */   addu      $a0, $s0, $v0
     /* 4968C 80048A8C 86390034 */  lh         $t9, 0x34($s1)
     /* 49690 80048A90 AE220014 */  sw         $v0, 0x14($s1)
@@ -9155,7 +9183,7 @@ glabel blockAdd
     /* 49CF0 800490F0 0C013068 */  jal        blockLightVertices
     /* 49CF4 800490F4 24070001 */   addiu     $a3, $zero, 0x1
   .L800490F8:
-    /* 49CF8 800490F8 0C0163CF */  jal        func_80058F3C
+    /* 49CF8 800490F8 0C0163CF */  jal        hitLinesMarkChanged
     /* 49CFC 800490FC 00000000 */   nop
     /* 49D00 80049100 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 49D04 80049104 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -9239,7 +9267,7 @@ glabel blockSetupShapes
     /* 49E0C 8004920C 320C2000 */   andi      $t4, $s0, 0x2000
     /* 49E10 80049210 2401FDFF */  addiu      $at, $zero, -0x201
     /* 49E14 80049214 01218024 */  and        $s0, $t1, $at
-    /* 49E18 80049218 0C00FA6D */  jal        func_8003E9B4
+    /* 49E18 80049218 0C00FA6D */  jal        texBlockModes
     /* 49E1C 8004921C 24040004 */   addiu     $a0, $zero, 0x4
     /* 49E20 80049220 1000000C */  b          .L80049254
     /* 49E24 80049224 32140400 */   andi      $s4, $s0, 0x400
@@ -9255,7 +9283,7 @@ glabel blockSetupShapes
     /* 49E44 80049244 10000003 */  b          .L80049254
     /* 49E48 80049248 33140400 */   andi      $s4, $t8, 0x400
   .L8004924C:
-    /* 49E4C 8004924C 0C00FA6D */  jal        func_8003E9B4
+    /* 49E4C 8004924C 0C00FA6D */  jal        texBlockModes
     /* 49E50 80049250 24040004 */   addiu     $a0, $zero, 0x4
   .L80049254:
     /* 49E54 80049254 8EAF002C */  lw         $t7, 0x2C($s5)
@@ -9329,7 +9357,7 @@ glabel blockSetupShapes
   .L8004935C:
     /* 49F5C 8004935C 52800004 */  beql       $s4, $zero, .L80049370
     /* 49F60 80049360 86AC0036 */   lh        $t4, 0x36($s5)
-    /* 49F64 80049364 0C00FA74 */  jal        func_8003E9D0
+    /* 49F64 80049364 0C00FA74 */  jal        texAllowModes
     /* 49F68 80049368 24040004 */   addiu     $a0, $zero, 0x4
     /* 49F6C 8004936C 86AC0036 */  lh         $t4, 0x36($s5)
   .L80049370:
@@ -9656,7 +9684,7 @@ glabel blockFree
     /* 4A418 80049818 0C005CBA */  jal        mmFree
     /* 4A41C 8004981C 00000000 */   nop
   .L80049820:
-    /* 4A420 80049820 0C0163CF */  jal        func_80058F3C
+    /* 4A420 80049820 0C0163CF */  jal        hitLinesMarkChanged
     /* 4A424 80049824 00000000 */   nop
     /* 4A428 80049828 0C005CBA */  jal        mmFree
     /* 4A42C 8004982C 02402025 */   or        $a0, $s2, $zero
@@ -9671,7 +9699,8 @@ glabel blockFree
     /* 4A448 80049848 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel blockFree
 
-glabel func_8004984C
+/* bytes a block has in the file of hit lines */
+glabel blockGetHitLinesSize
     /* 4A44C 8004984C 3C0E800C */  lui        $t6, %hi(D_800B971C)
     /* 4A450 80049850 8DCE971C */  lw         $t6, %lo(D_800B971C)($t6)
     /* 4A454 80049854 00047880 */  sll        $t7, $a0, 2
@@ -9681,7 +9710,7 @@ glabel func_8004984C
     /* 4A464 80049864 03191023 */  subu       $v0, $t8, $t9
     /* 4A468 80049868 03E00008 */  jr         $ra
     /* 4A46C 8004986C 00000000 */   nop
-endlabel func_8004984C
+endlabel blockGetHitLinesSize
 
 /* Reads the collision lines of a block from HITS.bin (file 0x2C). */
 glabel blockLoadHitLines
@@ -10048,7 +10077,8 @@ glabel texScrollRelease
     /* 4A964 80049D64 00000000 */   nop
 endlabel texScrollRelease
 
-glabel func_80049D68
+/* the n-th record of moving textures */
+glabel texScrollGet
     /* 4A968 80049D68 3C0F800C */  lui        $t7, %hi(D_800B97A8)
     /* 4A96C 80049D6C 8DEF97A8 */  lw         $t7, %lo(D_800B97A8)($t7)
     /* 4A970 80049D70 00047100 */  sll        $t6, $a0, 4
@@ -10057,7 +10087,7 @@ glabel func_80049D68
     /* 4A97C 80049D7C 01CF1021 */  addu       $v0, $t6, $t7
     /* 4A980 80049D80 03E00008 */  jr         $ra
     /* 4A984 80049D84 00000000 */   nop
-endlabel func_80049D68
+endlabel texScrollGet
 
 /* Runs texAnimate for the 20 animated map textures. */
 glabel blockTexAnimate
@@ -10460,14 +10490,15 @@ glabel blockFindShapeByTag
     /* 4AEC8 8004A2C8 00000000 */   nop
 endlabel blockFindShapeByTag
 
-glabel func_8004A2CC
+/* the n-th record of block textures that objects can change */
+glabel blockTexGet
     /* 4AECC 8004A2CC 3C0F800C */  lui        $t7, %hi(D_800B97A4)
     /* 4AED0 8004A2D0 8DEF97A4 */  lw         $t7, %lo(D_800B97A4)($t7)
     /* 4AED4 8004A2D4 00047100 */  sll        $t6, $a0, 4
     /* 4AED8 8004A2D8 01CF1021 */  addu       $v0, $t6, $t7
     /* 4AEDC 8004A2DC 03E00008 */  jr         $ra
     /* 4AEE0 8004A2E0 00000000 */   nop
-endlabel func_8004A2CC
+endlabel blockTexGet
 
 /* Works out which part of the block each triangle covers. */
 glabel blockSetupTriangleBoxes
@@ -11144,7 +11175,7 @@ glabel mapUpdateObjects
     /* 4B844 8004AC44 1000001D */  b          .L8004ACBC
     /* 4B848 8004AC48 924A0002 */   lbu       $t2, 0x2($s2)
   .L8004AC4C:
-    /* 4B84C 8004AC4C 0C004A71 */  jal        func_800129C4
+    /* 4B84C 8004AC4C 0C004A71 */  jal        assetGetAsyncObjects
     /* 4B850 8004AC50 00000000 */   nop
     /* 4B854 8004AC54 10400010 */  beqz       $v0, .L8004AC98
     /* 4B858 8004AC58 02202025 */   or        $a0, $s1, $zero
@@ -11283,7 +11314,7 @@ glabel mapUpdateObjects
     /* 4BA40 8004AE40 10000016 */  b          .L8004AE9C
     /* 4BA44 8004AE44 92580002 */   lbu       $t8, 0x2($s2)
   .L8004AE48:
-    /* 4BA48 8004AE48 0C004A71 */  jal        func_800129C4
+    /* 4BA48 8004AE48 0C004A71 */  jal        assetGetAsyncObjects
     /* 4BA4C 8004AE4C 00000000 */   nop
     /* 4BA50 8004AE50 1040000C */  beqz       $v0, .L8004AE84
     /* 4BA54 8004AE54 02202025 */   or        $a0, $s1, $zero
@@ -11397,7 +11428,7 @@ glabel mapShouldCreate
     /* 4BBB8 8004AFB8 44815000 */  mtc1       $at, $f10
     /* 4BBBC 8004AFBC 46062201 */  sub.s      $f8, $f4, $f6
     /* 4BBC0 8004AFC0 AFA70040 */  sw         $a3, 0x40($sp)
-    /* 4BBC4 8004AFC4 0C00591F */  jal        func_8001647C
+    /* 4BBC4 8004AFC4 0C00591F */  jal        mathFloor
     /* 4BBC8 8004AFC8 460A4303 */   div.s     $f12, $f8, $f10
     /* 4BBCC 8004AFCC 8FA70040 */  lw         $a3, 0x40($sp)
     /* 4BBD0 8004AFD0 3C018009 */  lui        $at, %hi(D_80092A74)
@@ -11407,7 +11438,7 @@ glabel mapShouldCreate
     /* 4BBE0 8004AFE0 44813000 */  mtc1       $at, $f6
     /* 4BBE4 8004AFE4 46128101 */  sub.s      $f4, $f16, $f18
     /* 4BBE8 8004AFE8 AFA2003C */  sw         $v0, 0x3C($sp)
-    /* 4BBEC 8004AFEC 0C00591F */  jal        func_8001647C
+    /* 4BBEC 8004AFEC 0C00591F */  jal        mathFloor
     /* 4BBF0 8004AFF0 46062303 */   div.s     $f12, $f4, $f6
     /* 4BBF4 8004AFF4 8FA4003C */  lw         $a0, 0x3C($sp)
     /* 4BBF8 8004AFF8 8FA70040 */  lw         $a3, 0x40($sp)
@@ -11596,7 +11627,7 @@ glabel mapShouldRemove
     /* 4BE78 8004B278 44815000 */  mtc1       $at, $f10
     /* 4BE7C 8004B27C 46062201 */  sub.s      $f8, $f4, $f6
     /* 4BE80 8004B280 AFA70058 */  sw         $a3, 0x58($sp)
-    /* 4BE84 8004B284 0C00591F */  jal        func_8001647C
+    /* 4BE84 8004B284 0C00591F */  jal        mathFloor
     /* 4BE88 8004B288 460A4303 */   div.s     $f12, $f8, $f10
     /* 4BE8C 8004B28C 8FA70058 */  lw         $a3, 0x58($sp)
     /* 4BE90 8004B290 3C018009 */  lui        $at, %hi(D_80092A74)
@@ -11606,7 +11637,7 @@ glabel mapShouldRemove
     /* 4BEA0 8004B2A0 44815000 */  mtc1       $at, $f10
     /* 4BEA4 8004B2A4 46062201 */  sub.s      $f8, $f4, $f6
     /* 4BEA8 8004B2A8 AFA20054 */  sw         $v0, 0x54($sp)
-    /* 4BEAC 8004B2AC 0C00591F */  jal        func_8001647C
+    /* 4BEAC 8004B2AC 0C00591F */  jal        mathFloor
     /* 4BEB0 8004B2B0 460A4303 */   div.s     $f12, $f8, $f10
     /* 4BEB4 8004B2B4 8FA40054 */  lw         $a0, 0x54($sp)
     /* 4BEB8 8004B2B8 8FA70058 */  lw         $a3, 0x58($sp)
@@ -11885,7 +11916,7 @@ glabel mapCreateGroup
     /* 4C270 8004B670 02402825 */  or         $a1, $s2, $zero
     /* 4C274 8004B674 0C012DC4 */  jal        mapSetCreated
     /* 4C278 8004B678 24060001 */   addiu     $a2, $zero, 0x1
-    /* 4C27C 8004B67C 0C004A71 */  jal        func_800129C4
+    /* 4C27C 8004B67C 0C004A71 */  jal        assetGetAsyncObjects
     /* 4C280 8004B680 00000000 */   nop
     /* 4C284 8004B684 1040000C */  beqz       $v0, .L8004B6B8
     /* 4C288 8004B688 02002025 */   or        $a0, $s0, $zero
@@ -12088,7 +12119,8 @@ glabel mapFindRaceRecord
     /* 4C510 8004B910 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel mapFindRaceRecord
 
-glabel func_8004B914
+/* sets field 0x18 of a loaded map to 1; no caller */
+glabel mapSetField18
     /* 4C514 8004B914 0480000A */  bltz       $a0, .L8004B940
     /* 4C518 8004B918 28810078 */   slti      $at, $a0, 0x78
     /* 4C51C 8004B91C 10200008 */  beqz       $at, .L8004B940
@@ -12103,9 +12135,10 @@ glabel func_8004B914
   .L8004B940:
     /* 4C540 8004B940 03E00008 */  jr         $ra
     /* 4C544 8004B944 00000000 */   nop
-endlabel func_8004B914
+endlabel mapSetField18
 
-glabel func_8004B948
+/* drawing flag 0x200, set by newcloudsFlash; nothing reads it */
+glabel trackSetFlag200
     /* 4C548 8004B948 10800007 */  beqz       $a0, .L8004B968
     /* 4C54C 8004B94C 3C028009 */   lui       $v0, %hi(D_80092A98)
     /* 4C550 8004B950 3C028009 */  lui        $v0, %hi(D_80092A98)
@@ -12122,7 +12155,7 @@ glabel func_8004B948
     /* 4C578 8004B978 AC590000 */  sw         $t9, 0x0($v0)
     /* 4C57C 8004B97C 03E00008 */  jr         $ra
     /* 4C580 8004B980 00000000 */   nop
-endlabel func_8004B948
+endlabel trackSetFlag200
 
 /* Stores a new position for an object in the save data. */
 glabel mapSaveObjectPosition
@@ -14000,7 +14033,7 @@ glabel mapWarpUpdate
     /* 4E024 8004D424 C4480008 */  lwc1       $f8, 0x8($v0)
     /* 4E028 8004D428 E4C80008 */  swc1       $f8, 0x8($a2)
     /* 4E02C 8004D42C 8C4A000C */  lw         $t2, 0xC($v0)
-    /* 4E030 8004D430 0C0050E9 */  jal        func_800143A4
+    /* 4E030 8004D430 0C0050E9 */  jal        mainRequestMapChange
     /* 4E034 8004D434 A0CA000D */   sb        $t2, 0xD($a2)
     /* 4E038 8004D438 3C02800B */  lui        $v0, %hi(D_800B4A5C)
     /* 4E03C 8004D43C 24424A5C */  addiu      $v0, $v0, %lo(D_800B4A5C)
@@ -14152,7 +14185,7 @@ glabel shadowInit
     /* 4E26C 8004D66C E4680048 */  swc1       $f8, 0x48($v1)
     /* 4E270 8004D670 0C016E1C */  jal        shadowPictureInit
     /* 4E274 8004D674 E46A0054 */   swc1      $f10, 0x54($v1)
-    /* 4E278 8004D678 0C00F35F */  jal        func_8003CD7C
+    /* 4E278 8004D678 0C00F35F */  jal        texLoad
     /* 4E27C 8004D67C 240400D8 */   addiu     $a0, $zero, 0xD8
     /* 4E280 8004D680 3C01800C */  lui        $at, %hi(D_800BB190)
     /* 4E284 8004D684 AC22B190 */  sw         $v0, %lo(D_800BB190)($at)
@@ -14169,7 +14202,7 @@ glabel shadowSetLight
     /* 4E2A0 8004D6A0 AFA60030 */  sw         $a2, 0x30($sp)
     /* 4E2A4 8004D6A4 AFA70034 */  sw         $a3, 0x34($sp)
     /* 4E2A8 8004D6A8 E7AC0028 */  swc1       $f12, 0x28($sp)
-    /* 4E2AC 8004D6AC 0C007AF8 */  jal        func_8001EBE0
+    /* 4E2AC 8004D6AC 0C007AF8 */  jal        lightIsOverhead
     /* 4E2B0 8004D6B0 E7AE002C */   swc1      $f14, 0x2C($sp)
     /* 4E2B4 8004D6B4 8FA30034 */  lw         $v1, 0x34($sp)
     /* 4E2B8 8004D6B8 C7A20030 */  lwc1       $f2, 0x30($sp)
@@ -14271,7 +14304,7 @@ glabel shadowSetLight
     /* 4E420 8004D820 3C01800C */  lui        $at, %hi(D_800BB1B0)
     /* 4E424 8004D824 E42AB1B0 */  swc1       $f10, %lo(D_800BB1B0)($at)
     /* 4E428 8004D828 3C018009 */  lui        $at, %hi(D_80092C40)
-    /* 4E42C 8004D82C 0C01365D */  jal        func_8004D974
+    /* 4E42C 8004D82C 0C01365D */  jal        shadowSetChanged
     /* 4E430 8004D830 AC202C40 */   sw        $zero, %lo(D_80092C40)($at)
     /* 4E434 8004D834 8FBF0014 */  lw         $ra, 0x14($sp)
   .L8004D838:
@@ -14300,7 +14333,8 @@ glabel shadowSetPosition
     /* 4E47C 8004D87C 00000000 */   nop
 endlabel shadowSetPosition
 
-glabel func_8004D880
+/* clears flag 0x20 of an object's shadow */
+glabel shadowClearFlag20
     /* 4E480 8004D880 8C820064 */  lw         $v0, 0x64($a0)
     /* 4E484 8004D884 10400005 */  beqz       $v0, .L8004D89C
     /* 4E488 8004D888 00000000 */   nop
@@ -14311,7 +14345,7 @@ glabel func_8004D880
   .L8004D89C:
     /* 4E49C 8004D89C 03E00008 */  jr         $ra
     /* 4E4A0 8004D8A0 00000000 */   nop
-endlabel func_8004D880
+endlabel shadowClearFlag20
 
 /* Gives an object its shadow data (0x44 bytes) and loads the shadow texture. */
 glabel shadowAlloc
@@ -14360,7 +14394,7 @@ glabel shadowAlloc
     /* 4E54C 8004D94C A06B0039 */  sb         $t3, 0x39($v1)
     /* 4E550 8004D950 A06C003A */  sb         $t4, 0x3A($v1)
     /* 4E554 8004D954 A06D003B */  sb         $t5, 0x3B($v1)
-    /* 4E558 8004D958 0C01365D */  jal        func_8004D974
+    /* 4E558 8004D958 0C01365D */  jal        shadowSetChanged
     /* 4E55C 8004D95C E470001C */   swc1      $f16, 0x1C($v1)
     /* 4E560 8004D960 8FA20024 */  lw         $v0, 0x24($sp)
     /* 4E564 8004D964 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -14369,34 +14403,38 @@ glabel shadowAlloc
     /* 4E570 8004D970 00000000 */   nop
 endlabel shadowAlloc
 
-glabel func_8004D974
+/* writes the flag that makes the shadows be built again */
+glabel shadowSetChanged
     /* 4E574 8004D974 3C018009 */  lui        $at, %hi(D_80092BE8)
     /* 4E578 8004D978 A0242BE8 */  sb         $a0, %lo(D_80092BE8)($at)
     /* 4E57C 8004D97C 03E00008 */  jr         $ra
     /* 4E580 8004D980 00000000 */   nop
-endlabel func_8004D974
+endlabel shadowSetChanged
 
-glabel func_8004D984
+/* sets the flag that makes the shadows be built again */
+glabel shadowMarkChanged
     /* 4E584 8004D984 AFA40000 */  sw         $a0, 0x0($sp)
     /* 4E588 8004D988 240E0001 */  addiu      $t6, $zero, 0x1
     /* 4E58C 8004D98C 3C018009 */  lui        $at, %hi(D_80092BE8)
     /* 4E590 8004D990 A02E2BE8 */  sb         $t6, %lo(D_80092BE8)($at)
     /* 4E594 8004D994 03E00008 */  jr         $ra
     /* 4E598 8004D998 00000000 */   nop
-endlabel func_8004D984
+endlabel shadowMarkChanged
 
-glabel func_8004D99C
+/* writes D_80092BF8, which is only ever cleared; no caller */
+glabel shadowSetField2BF8
     /* 4E59C 8004D99C 3C018009 */  lui        $at, %hi(D_80092BF8)
     /* 4E5A0 8004D9A0 A0242BF8 */  sb         $a0, %lo(D_80092BF8)($at)
     /* 4E5A4 8004D9A4 03E00008 */  jr         $ra
     /* 4E5A8 8004D9A8 00000000 */   nop
-endlabel func_8004D99C
+endlabel shadowSetField2BF8
 
-glabel func_8004D9AC
+/* nothing but a return */
+glabel shadowEmptyD9AC
     /* 4E5AC 8004D9AC AFA40000 */  sw         $a0, 0x0($sp)
     /* 4E5B0 8004D9B0 03E00008 */  jr         $ra
     /* 4E5B4 8004D9B4 00000000 */   nop
-endlabel func_8004D9AC
+endlabel shadowEmptyD9AC
 
 /* Swaps the double buffers for object shadows; called by trackDraw. */
 glabel shadowStartFrame
@@ -14457,7 +14495,7 @@ glabel shadowStartFrame
     /* 4E690 8004DA90 3C01800C */  lui        $at, %hi(D_800BB14C)
     /* 4E694 8004DA94 AC2DB14C */  sw         $t5, %lo(D_800BB14C)($at)
     /* 4E698 8004DA98 3C018009 */  lui        $at, %hi(D_80092BF8)
-    /* 4E69C 8004DA9C 0C013E93 */  jal        func_8004FA4C
+    /* 4E69C 8004DA9C 0C013E93 */  jal        shadowReturnZeroFA4C
     /* 4E6A0 8004DAA0 A0202BF8 */   sb        $zero, %lo(D_80092BF8)($at)
     /* 4E6A4 8004DAA4 3C018009 */  lui        $at, %hi(D_80092BF4)
     /* 4E6A8 8004DAA8 A0222BF4 */  sb         $v0, %lo(D_80092BF4)($at)
@@ -14562,7 +14600,7 @@ glabel shadowMakeProjected
     /* 4E810 8004DC10 ADC8001C */  sw         $t0, 0x1C($t6)
     /* 4E814 8004DC14 ADC10018 */  sw         $at, 0x18($t6)
     /* 4E818 8004DC18 AFA702C4 */  sw         $a3, 0x2C4($sp)
-    /* 4E81C 8004DC1C 0C010769 */  jal        func_80041DA4
+    /* 4E81C 8004DC1C 0C010769 */  jal        trackHasShadows
     /* 4E820 8004DC20 AFA602C0 */   sw        $a2, 0x2C0($sp)
     /* 4E824 8004DC24 8FA602C0 */  lw         $a2, 0x2C0($sp)
     /* 4E828 8004DC28 14400005 */  bnez       $v0, .L8004DC40
@@ -14938,10 +14976,10 @@ glabel shadowMakeProjected
     /* 4ED90 8004E190 27A50068 */  addiu      $a1, $sp, 0x68
     /* 4ED94 8004E194 0C014DD4 */  jal        hitTrackCollect
     /* 4ED98 8004E198 24060001 */   addiu     $a2, $zero, 0x1
-    /* 4ED9C 8004E19C 0C014D02 */  jal        func_80053408
+    /* 4ED9C 8004E19C 0C014D02 */  jal        hitTrackGetOrigin
     /* 4EDA0 8004E1A0 27A4008C */   addiu     $a0, $sp, 0x8C
     /* 4EDA4 8004E1A4 27A402B4 */  addiu      $a0, $sp, 0x2B4
-    /* 4EDA8 8004E1A8 0C014CF6 */  jal        func_800533D8
+    /* 4EDA8 8004E1A8 0C014CF6 */  jal        hitTrackGetTriangles
     /* 4EDAC 8004E1AC 27A50088 */   addiu     $a1, $sp, 0x88
     /* 4EDB0 8004E1B0 8FA50088 */  lw         $a1, 0x88($sp)
     /* 4EDB4 8004E1B4 8FAF02B4 */  lw         $t7, 0x2B4($sp)
@@ -15379,7 +15417,7 @@ glabel shadowMakeSimple
     /* 4F400 8004E800 8DE8001C */  lw         $t0, 0x1C($t7)
     /* 4F404 8004E804 8DE10018 */  lw         $at, 0x18($t7)
     /* 4F408 8004E808 ADC8001C */  sw         $t0, 0x1C($t6)
-    /* 4F40C 8004E80C 0C010769 */  jal        func_80041DA4
+    /* 4F40C 8004E80C 0C010769 */  jal        trackHasShadows
     /* 4F410 8004E810 ADC10018 */   sw        $at, 0x18($t6)
     /* 4F414 8004E814 14400004 */  bnez       $v0, .L8004E828
     /* 4F418 8004E818 3C0A8009 */   lui       $t2, %hi(D_80092BE8)
@@ -15627,10 +15665,10 @@ glabel shadowMakeSimple
     /* 4F7B0 8004EBB0 27A50070 */  addiu      $a1, $sp, 0x70
     /* 4F7B4 8004EBB4 0C014DD4 */  jal        hitTrackCollect
     /* 4F7B8 8004EBB8 24060001 */   addiu     $a2, $zero, 0x1
-    /* 4F7BC 8004EBBC 0C014D02 */  jal        func_80053408
+    /* 4F7BC 8004EBBC 0C014D02 */  jal        hitTrackGetOrigin
     /* 4F7C0 8004EBC0 27A400A0 */   addiu     $a0, $sp, 0xA0
     /* 4F7C4 8004EBC4 27A402B4 */  addiu      $a0, $sp, 0x2B4
-    /* 4F7C8 8004EBC8 0C014CF6 */  jal        func_800533D8
+    /* 4F7C8 8004EBC8 0C014CF6 */  jal        hitTrackGetTriangles
     /* 4F7CC 8004EBCC 27A5009C */   addiu     $a1, $sp, 0x9C
     /* 4F7D0 8004EBD0 8FAF02B4 */  lw         $t7, 0x2B4($sp)
     /* 4F7D4 8004EBD4 8FA800A0 */  lw         $t0, 0xA0($sp)
@@ -15903,7 +15941,7 @@ glabel shadowWritePicture
     /* 4FBD4 8004EFD4 30EF0003 */  andi       $t7, $a3, 0x3
     /* 4FBD8 8004EFD8 01E03825 */  or         $a3, $t7, $zero
     /* 4FBDC 8004EFDC 03202025 */  or         $a0, $t9, $zero
-    /* 4FBE0 8004EFE0 0C0171D0 */  jal        func_8005C740
+    /* 4FBE0 8004EFE0 0C0171D0 */  jal        shadowPictureGetBuffers
     /* 4FBE4 8004EFE4 27A601B4 */   addiu     $a2, $sp, 0x1B4
     /* 4FBE8 8004EFE8 0000A825 */  or         $s5, $zero, $zero
     /* 4FBEC 8004EFEC 0000B025 */  or         $s6, $zero, $zero
@@ -16223,7 +16261,7 @@ glabel shadowWriteTextured
     /* 50088 8004F488 81E40041 */  lb         $a0, 0x41($t7)
     /* 5008C 8004F48C 32070003 */  andi       $a3, $s0, 0x3
     /* 50090 8004F490 38990001 */  xori       $t9, $a0, 0x1
-    /* 50094 8004F494 0C0171D0 */  jal        func_8005C740
+    /* 50094 8004F494 0C0171D0 */  jal        shadowPictureGetBuffers
     /* 50098 8004F498 03202025 */   or        $a0, $t9, $zero
     /* 5009C 8004F49C 8FAE01F0 */  lw         $t6, 0x1F0($sp)
     /* 500A0 8004F4A0 AFA001D4 */  sw         $zero, 0x1D4($sp)
@@ -16287,7 +16325,7 @@ glabel shadowWriteTextured
     /* 5016C 8004F56C 00009025 */  or         $s2, $zero, $zero
     /* 50170 8004F570 0C0103FE */  jal        dlUseSecondState
     /* 50174 8004F574 AFA001E4 */   sw        $zero, 0x1E4($sp)
-    /* 50178 8004F578 0C00F6DF */  jal        func_8003DB7C
+    /* 50178 8004F578 0C00F6DF */  jal        texSaveState
     /* 5017C 8004F57C 00000000 */   nop
     /* 50180 8004F580 27B101EC */  addiu      $s1, $sp, 0x1EC
     /* 50184 8004F584 8FAF01EC */  lw         $t7, 0x1EC($sp)
@@ -16585,9 +16623,9 @@ glabel shadowWriteTextured
     /* 505E4 8004F9E4 AFAF01EC */  sw         $t7, 0x1EC($sp)
     /* 505E8 8004F9E8 AF200004 */  sw         $zero, 0x4($t9)
     /* 505EC 8004F9EC AF2E0000 */  sw         $t6, 0x0($t9)
-    /* 505F0 8004F9F0 0C01040A */  jal        func_80041028
+    /* 505F0 8004F9F0 0C01040A */  jal        dlUseFirstState
     /* 505F4 8004F9F4 00000000 */   nop
-    /* 505F8 8004F9F8 0C00F6F3 */  jal        func_8003DBCC
+    /* 505F8 8004F9F8 0C00F6F3 */  jal        texRestoreState
     /* 505FC 8004F9FC 00000000 */   nop
     /* 50600 8004FA00 8FB801FC */  lw         $t8, 0x1FC($sp)
     /* 50604 8004FA04 AF140000 */  sw         $s4, 0x0($t8)
@@ -16606,18 +16644,20 @@ glabel shadowWriteTextured
     /* 50638 8004FA38 27BD01E8 */   addiu     $sp, $sp, 0x1E8
 endlabel shadowWriteTextured
 
-glabel func_8004FA3C
+/* returns 0; no caller */
+glabel shadowReturnZeroFA3C
     /* 5063C 8004FA3C AFA40000 */  sw         $a0, 0x0($sp)
     /* 50640 8004FA40 00001025 */  or         $v0, $zero, $zero
     /* 50644 8004FA44 03E00008 */  jr         $ra
     /* 50648 8004FA48 00000000 */   nop
-endlabel func_8004FA3C
+endlabel shadowReturnZeroFA3C
 
-glabel func_8004FA4C
+/* returns 0; asked by shadowStartFrame */
+glabel shadowReturnZeroFA4C
     /* 5064C 8004FA4C 00001025 */  or         $v0, $zero, $zero
     /* 50650 8004FA50 03E00008 */  jr         $ra
     /* 50654 8004FA54 00000000 */   nop
-endlabel func_8004FA4C
+endlabel shadowReturnZeroFA4C
 
 /* Cuts the shadow volume against ground triangles, with a fade by camera angle. */
 glabel shadowClipSimple
@@ -19412,7 +19452,7 @@ glabel shadowCollectTriangles
     /* 52F3C 8005233C AFA5004C */  sw         $a1, 0x4C($sp)
     /* 52F40 80052340 AFA70054 */  sw         $a3, 0x54($sp)
     /* 52F44 80052344 E7A20034 */  swc1       $f2, 0x34($sp)
-    /* 52F48 80052348 0C014D07 */  jal        func_8005341C
+    /* 52F48 80052348 0C014D07 */  jal        hitTrackGetRanges
     /* 52F4C 8005234C E7AC0030 */   swc1      $f12, 0x30($sp)
     /* 52F50 80052350 8FAF0044 */  lw         $t7, 0x44($sp)
     /* 52F54 80052354 8FA90068 */  lw         $t1, 0x68($sp)

@@ -29,17 +29,17 @@ got_import D_8008CA24, 0x34
 got_import mathRnd, 0x38
 got_import bzero, 0x3C
 got_import mapSaveObjectPosition, 0x40
-got_import func_80026160, 0x44
+got_import objClearAttack, 0x44
 got_import objListRemove, 0x48
-got_import func_800267A4, 0x4C
+got_import objHitsOff, 0x4C
 got_import objSetCarrier, 0x50
-got_import func_80060B20, 0x54
+got_import diPrintf, 0x54
 got_import D_8008C958, 0x58
 got_import hitLinesMove, 0x5C
 got_import objDrawModel, 0x60
 got_import objRemoveFromGroup, 0x64
 got_import gDLL_expgfx, 0x68
-got_import func_80014A80, 0x6C
+got_import menuUnset, 0x6C
 got_import objMove, 0x70
 got_import sinCosF_A, 0x74
 got_import sinCosF_B, 0x78
@@ -385,7 +385,7 @@ glabel CFbarrel_control
 /* 04B0 */ lw     $gp, 0x28($sp)
 /* 04B4 */ addiu  $t5, $zero, 0x258
 /* 04B8 */ sw     $t5, 0x14($s1)
-/* 04BC */ lw     $t9, GOT_func_80026160($gp)
+/* 04BC */ lw     $t9, GOT_objClearAttack($gp)
 /* 04C0 */ or     $a0, $s0, $zero
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
@@ -406,7 +406,7 @@ glabel CFbarrel_control
 /* 0500 */ nop
 /* 0504 */ lw     $gp, 0x28($sp)
 /* 0508 */ or     $a0, $s0, $zero
-/* 050C */ lw     $t9, GOT_func_800267A4($gp)
+/* 050C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ lh     $t6, 0x6($s0)
@@ -555,7 +555,7 @@ glabel CFbarrel_update
 /* 0724 */ srl    $t9, $t8, 15
 /* 0728 */ beql   $t9, $zero, .L830
 /* 072C */ lbu    $t2, 0x11($v1)
-/* 0730 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0730 */ lw     $t9, GOT_diPrintf($gp)
 /* 0734 */ lw     $a0, GOT_ro($gp)
 /* 0738 */ sw     $v1, 0x9C($sp)
 /* 073C */ jalr   $t9
@@ -783,7 +783,7 @@ glabel CFbarrel_free
 /* 0A80 */ nop
 /* 0A84 */ lw     $gp, 0x18($sp)
 .LA88:
-/* 0A88 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0A88 */ lw     $t9, GOT_menuUnset($gp)
 /* 0A8C */ addiu  $a0, $zero, 0x35
 /* 0A90 */ jalr   $t9
 /* 0A94 */ nop

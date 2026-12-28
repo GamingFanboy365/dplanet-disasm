@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objFindTexture, 0x14
-got_import func_80060B20, 0x18
+got_import diPrintf, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
 got_import bitTableSet, 0x24
@@ -114,7 +114,7 @@ glabel WGsunDialVane_control
 /* 00FC */ sw     $s1, 0x1C($sp)
 /* 0100 */ sw     $s0, 0x18($sp)
 /* 0104 */ or     $a1, $a0, $zero
-/* 0108 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0108 */ lw     $t9, GOT_diPrintf($gp)
 /* 010C */ lw     $a0, GOT_ro($gp)
 /* 0110 */ lw     $s1, 0xB8($a1)
 /* 0114 */ lw     $s0, 0x4C($a1)
@@ -254,7 +254,7 @@ glabel WGsunDialVane_seqCallback
 /* 02CC */ sw     $s1, 0x18($sp)
 /* 02D0 */ sw     $a1, 0x3C($sp)
 /* 02D4 */ sw     $a3, 0x44($sp)
-/* 02D8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 02D8 */ lw     $t9, GOT_diPrintf($gp)
 /* 02DC */ lw     $s5, 0xB8($s0)
 /* 02E0 */ lw     $a0, GOT_ro($gp)
 /* 02E4 */ lw     $s6, 0x4C($s0)
@@ -327,7 +327,7 @@ glabel WGsunDialVane_seqCallback
 /* 03D8 */ nop
 /* 03DC */ trunc.w.s $f4, $f0
 /* 03E0 */ lw     $gp, 0x30($sp)
-/* 03E4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 03E4 */ lw     $t9, GOT_diPrintf($gp)
 /* 03E8 */ mfc1   $a1, $f4
 /* 03EC */ lw     $a0, GOT_ro($gp)
 /* 03F0 */ or     $s0, $a1, $zero
@@ -375,7 +375,7 @@ glabel WGsunDialVane_seqCallback
 /* 0488 */ b      .L4A8
 /* 048C */ lbu    $v1, 0x0($s5)
 .L490:
-/* 0490 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0490 */ lw     $t9, GOT_diPrintf($gp)
 /* 0494 */ lw     $a0, GOT_ro($gp)
 /* 0498 */ jalr   $t9
 /* 049C */ addiu  $a0, $a0, %lo(ro_44)

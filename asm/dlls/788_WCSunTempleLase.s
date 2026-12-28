@@ -18,7 +18,7 @@ dll_got
 got_import objAllocMessages, 0x10
 got_import mathRnd, 0x14
 got_import dllLoad, 0x18
-got_import func_8003CD7C, 0x1C
+got_import texLoad, 0x1C
 got_import D_8008C958, 0x20
 got_import bitTableGet, 0x24
 got_import bitTableSet, 0x28
@@ -99,7 +99,7 @@ glabel WCSunTempleLase_setup
 /* 00C4 */ sh     $t0, 0x3A($s0)
 /* 00C8 */ bnez   $t1, .LE8
 /* 00CC */ nop
-/* 00D0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00D0 */ lw     $t9, GOT_texLoad($gp)
 /* 00D4 */ addiu  $a0, $zero, 0x2E
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop

@@ -15,7 +15,7 @@ dll_export IceBall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800267A4, 0x10
+got_import objHitsOff, 0x10
 got_import D_8008C958, 0x14
 got_import objDelete, 0x18
 got_import objMove, 0x1C
@@ -23,9 +23,9 @@ got_import objSetAttack, 0x20
 got_import objSetHitRadius, 0x24
 got_import objHitsOn, 0x28
 got_import objGetPlayer, 0x2C
-got_import func_8002394C, 0x30
+got_import objGetSidekick, 0x30
 got_import objDrawModel, 0x34
-got_import func_800013D0, 0x38
+got_import camDisableShakeOffset, 0x38
 got_import camEnableShakeOffset, 0x3C
 got_import camSetShake, 0x40
 got_import gDLL_amsfx, 0x44
@@ -66,7 +66,7 @@ glabel IceBall_setup
 /* 0034 */ sw     $a2, 0x28($sp)
 /* 0038 */ addiu  $t6, $zero, 0xB4
 /* 003C */ sw     $t6, 0xDC($a0)
-/* 0040 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0040 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0044 */ sw     $a0, 0x20($sp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -193,7 +193,7 @@ glabel IceBall_control
 /* 021C */ lw     $t9, 0x48($t8)
 /* 0220 */ beq    $v0, $t9, .L248
 /* 0224 */ nop
-/* 0228 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0228 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $v1, 0x54($s0)
@@ -282,7 +282,7 @@ glabel IceBall_free
 /* 0348 */ sw     $gp, 0x18($sp)
 /* 034C */ sw     $a0, 0x20($sp)
 /* 0350 */ sw     $a1, 0x24($sp)
-/* 0354 */ lw     $t9, GOT_func_800013D0($gp)
+/* 0354 */ lw     $t9, GOT_camDisableShakeOffset($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x18($sp)

@@ -55,7 +55,7 @@ glabel WL_spiritplace_setup
 /* 0034 */ lw     $t6, GOT_text($gp)
 /* 0038 */ lw     $at, GOT_ro($gp)
 /* 003C */ lw     $v0, 0xB8($a0)
-/* 0040 */ addiu  $t6, $t6, %lo(WL_spiritplace_func_5C4)
+/* 0040 */ addiu  $t6, $t6, %lo(WL_spiritplace_seqCallback)
 /* 0044 */ sw     $t6, 0xBC($a0)
 /* 0048 */ lb     $t7, 0x18($a1)
 /* 004C */ sll    $t8, $t7, 8
@@ -444,7 +444,8 @@ glabel WL_spiritplace_getStateSize
 /* 05BC */ jr     $ra
 /* 05C0 */ nop
 
-glabel WL_spiritplace_func_5C4
+# same code as GPSH_Colrise_seqCallback: Only sets two fields of the sequence.
+glabel WL_spiritplace_seqCallback
 /* 05C4 */ sw     $a0, 0x0($sp)
 /* 05C8 */ sw     $a1, 0x4($sp)
 /* 05CC */ sw     $a3, 0xC($sp)

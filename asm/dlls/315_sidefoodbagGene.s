@@ -12,12 +12,12 @@ dll_export sidefoodbagGene_print  # 3
 dll_export sidefoodbagGene_free  # 4
 dll_export sidefoodbagGene_getModelFlags  # 5
 dll_export sidefoodbagGene_getStateSize  # 6
-dll_export sidefoodbagGene_func_41C  # 7
+dll_export sidefoodbagGene_hasBag  # 7
 dll_export sidefoodbagGene_findNearest  # 8
 dll_export sidefoodbagGene_removeThrown  # 9
-dll_export sidefoodbagGene_func_4DC  # 10
+dll_export sidefoodbagGene_updateSize  # 10
 dll_export sidefoodbagGene_addFood  # 11
-dll_export sidefoodbagGene_func_594  # 12
+dll_export sidefoodbagGene_takeFood  # 12
 dll_header_end
 
 dll_got
@@ -25,8 +25,8 @@ got_import gDLL_gameplay, 0x10
 got_import dllLoad, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_hud, 0x1C
-got_func   sidefoodbagGene_func_4DC, 0x20
-got_func   sidefoodbagGene_func_594, 0x24
+got_func   sidefoodbagGene_updateSize, 0x20
+got_func   sidefoodbagGene_takeFood, 0x24
 got_func   sidefoodbagGene_addFood, 0x28
 got_import dllFree, 0x2C
 dll_gp_relocs
@@ -35,9 +35,9 @@ dll_gp_relocs
     .word sidefoodbagGene_free
     .word sidefoodbagGene_findNearest
     .word sidefoodbagGene_removeThrown
-    .word sidefoodbagGene_func_4DC
+    .word sidefoodbagGene_updateSize
     .word sidefoodbagGene_addFood
-    .word sidefoodbagGene_func_594
+    .word sidefoodbagGene_takeFood
 dll_data_relocs
 dll_got_end
 
@@ -194,7 +194,7 @@ glabel sidefoodbagGene_control
 /* 0220 */ lw     $gp, 0x30($sp)
 /* 0224 */ sw     $v0, 0x38($sp)
 /* 0228 */ lw     $a0, 0x48($sp)
-/* 022C */ lw     $t9, GOT_sidefoodbagGene_func_4DC($gp)
+/* 022C */ lw     $t9, GOT_sidefoodbagGene_updateSize($gp)
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ addiu  $at, $zero, -0x1
@@ -248,7 +248,7 @@ glabel sidefoodbagGene_control
 /* 02F0 */ nop
 /* 02F4 */ beqz   $v0, .L324
 /* 02F8 */ lw     $gp, 0x30($sp)
-/* 02FC */ lw     $t9, GOT_sidefoodbagGene_func_594($gp)
+/* 02FC */ lw     $t9, GOT_sidefoodbagGene_takeFood($gp)
 /* 0300 */ sll    $a1, $s4, 16
 /* 0304 */ sra    $t3, $a1, 16
 /* 0308 */ or     $a1, $t3, $zero
@@ -340,8 +340,9 @@ glabel sidefoodbagGene_getStateSize
 /* 0414 */ jr     $ra
 /* 0418 */ nop
 
+# same code as foodbagGeneral_hasBag: has the player any food bag?
 # export 7
-glabel sidefoodbagGene_func_41C
+glabel sidefoodbagGene_hasBag
 /* 041C */ lw     $v0, 0xB8($a0)
 /* 0420 */ lhu    $t6, 0xA($v0)
 /* 0424 */ or     $v0, $zero, $zero
@@ -400,8 +401,9 @@ glabel sidefoodbagGene_removeThrown
 /* 04D4 */ jr     $ra
 /* 04D8 */ nop
 
+# same code as foodbagGeneral_updateSize: asks for the size of the bags found
 # export 10
-glabel sidefoodbagGene_func_4DC
+glabel sidefoodbagGene_updateSize
 /* 04DC */ lui    $gp, 0x0
 /* 04E0 */ ori    $gp, $gp, 0x0
 /* 04E4 */ nop
@@ -453,8 +455,9 @@ glabel sidefoodbagGene_addFood
 /* 058C */ jr     $ra
 /* 0590 */ nop
 
+# same code as foodbagGeneral_takeFood: takes the food of a game bit out of the bag
 # export 12
-glabel sidefoodbagGene_func_594
+glabel sidefoodbagGene_takeFood
 /* 0594 */ lui    $gp, 0x0
 /* 0598 */ ori    $gp, $gp, 0x0
 /* 059C */ nop

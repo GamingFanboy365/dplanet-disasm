@@ -15,7 +15,7 @@ dll_export DIM_BossGut_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A00, 0x10
+got_import objSetOrder, 0x10
 got_import objSetAnim, 0x14
 got_import D_8008C958, 0x18
 got_import objAdvanceAnim, 0x1C
@@ -49,7 +49,7 @@ glabel DIM_BossGut_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_80023A00($gp)
+/* 003C */ lw     $t9, GOT_objSetOrder($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x5A
 /* 0048 */ jalr   $t9
@@ -60,7 +60,7 @@ glabel DIM_BossGut_setup
 /* 005C */ lw     $t6, GOT_text($gp)
 /* 0060 */ addiu  $a2, $zero, 0x0
 /* 0064 */ or     $a3, $zero, $zero
-/* 0068 */ addiu  $t6, $t6, %lo(DIM_BossGut_func_194)
+/* 0068 */ addiu  $t6, $t6, %lo(DIM_BossGut_seqCallback)
 /* 006C */ sw     $t6, 0xBC($a0)
 /* 0070 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0074 */ jalr   $t9
@@ -155,7 +155,8 @@ glabel DIM_BossGut_getStateSize
 /* 018C */ jr     $ra
 /* 0190 */ nop
 
-glabel DIM_BossGut_func_194
+# same code as GPSH_Colrise_seqCallback: Only sets two fields of the sequence.
+glabel DIM_BossGut_seqCallback
 /* 0194 */ sw     $a0, 0x0($sp)
 /* 0198 */ sw     $a1, 0x4($sp)
 /* 019C */ sw     $a3, 0xC($sp)

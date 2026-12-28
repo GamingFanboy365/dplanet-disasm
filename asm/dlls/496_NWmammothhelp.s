@@ -56,7 +56,7 @@ got_import objCalcAnimSpeed, 0xA4
 got_import gDLL_subtitles, 0xA8
 got_import objIsActivated, 0xAC
 got_import objFindNearestInGroup, 0xB0
-got_import func_80060B20, 0xB4
+got_import diPrintf, 0xB4
 dll_gp_relocs
     .word NWmammothhelp_setup
     .word NWmammothhelp_control
@@ -2496,7 +2496,7 @@ glabel NWmammothhelp_updateWeedEater
 /* 22AC */ slti   $at, $v0, 0x5
 /* 22B0 */ beql   $at, $zero, .L22D4
 /* 22B4 */ lw     $ra, 0x2C($sp)
-/* 22B8 */ lw     $t9, GOT_func_80060B20($gp)
+/* 22B8 */ lw     $t9, GOT_diPrintf($gp)
 /* 22BC */ lw     $a0, GOT_ro($gp)
 /* 22C0 */ lb     $a1, 0x428($s0)
 /* 22C4 */ jalr   $t9

@@ -505,17 +505,19 @@ glabel __n_alCSeqGetTrackEvent
     /* 7BD5C 8007B15C 00000000 */   nop
 endlabel __n_alCSeqGetTrackEvent
 
-glabel func_8007B160
+/* returns the position of a sequence in ticks */
+glabel n_alCSeqGetTicks
     /* 7BD60 8007B160 03E00008 */  jr         $ra
     /* 7BD64 8007B164 8C82000C */   lw        $v0, 0xC($a0)
-endlabel func_8007B160
+endlabel n_alCSeqGetTicks
 
-glabel func_8007B168
+/* nothing but a return */
+glabel n_alCSeqEmptyB168
     /* 7BD68 8007B168 03E00008 */  jr         $ra
     /* 7BD6C 8007B16C 00000000 */   nop
     /* 7BD70 8007B170 03E00008 */  jr         $ra
     /* 7BD74 8007B174 00000000 */   nop
-endlabel func_8007B168
+endlabel n_alCSeqEmptyB168
 
 /* libultra audio: goes to a stored place. */
 glabel n_alCSeqSetLoc
@@ -619,7 +621,8 @@ glabel n_alCSeqGetLoc
     /* 7BEDC 8007B2DC 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel n_alCSeqGetLoc
 
-glabel func_8007B2E0
+/* plays a sequence forward to a tick and keeps its state as a marker */
+glabel n_alCSeqNewMarker
     /* 7BEE0 8007B2E0 27BDFED8 */  addiu      $sp, $sp, -0x128
     /* 7BEE4 8007B2E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7BEE8 8007B2E8 AFA40128 */  sw         $a0, 0x128($sp)
@@ -703,9 +706,10 @@ glabel func_8007B2E0
     /* 7C00C 8007B40C 27BD0128 */  addiu      $sp, $sp, 0x128
     /* 7C010 8007B410 03E00008 */  jr         $ra
     /* 7C014 8007B414 00000000 */   nop
-endlabel func_8007B2E0
+endlabel n_alCSeqNewMarker
 
-glabel func_8007B418
+/* makes a marker at every type 0x13 event with a number in a range */
+glabel n_alCSeqNewMarkers
     /* 7C018 8007B418 27BDFDE8 */  addiu      $sp, $sp, -0x218
     /* 7C01C 8007B41C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C020 8007B420 AFA40218 */  sw         $a0, 0x218($sp)
@@ -856,7 +860,7 @@ glabel func_8007B418
     /* 7C24C 8007B64C 27BD0218 */  addiu      $sp, $sp, 0x218
     /* 7C250 8007B650 03E00008 */  jr         $ra
     /* 7C254 8007B654 00000000 */   nop
-endlabel func_8007B418
+endlabel n_alCSeqNewMarkers
 
 /* libultra audio: next byte of a track, also from a repeated block. */
 glabel __n_alCSeqGetByte

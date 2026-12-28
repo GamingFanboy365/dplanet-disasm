@@ -25,10 +25,10 @@ got_import D_8008C958, 0x28
 got_import gDLL_objfsa, 0x2C
 got_import objBlinkEyes, 0x30
 got_import objDrawModel, 0x34
-got_import func_8000B090, 0x38
-got_import func_8000B29C, 0x3C
+got_import stackFree, 0x38
+got_import stackIsFull, 0x3C
 got_import stackPush, 0x40
-got_import func_8000B2B8, 0x44
+got_import stackIsEmpty, 0x44
 got_import stackPop, 0x48
 got_import gDLL_gameplay, 0x4C
 got_import hitTrackHeightNearest, 0x50
@@ -41,13 +41,13 @@ got_import D_8008C950, 0x68
 got_import menuRequest, 0x6C
 got_import objAdvanceAnim, 0x70
 got_import mapWarp, 0x74
-got_import func_8000F44C, 0x78
-got_import func_8000F45C, 0x7C
+got_import menuGetCurrent, 0x78
+got_import menuGetDll, 0x7C
 got_import gDLL_camcontrol, 0x80
 got_import timerStart, 0x84
 got_import timerPlaySound, 0x88
 got_import bitTableSet, 0x8C
-got_import func_8001647C, 0x90
+got_import mathFloor, 0x90
 got_import gDLL_amseq2, 0x94
 got_import joyGetStickSteps, 0x98
 got_import joyGetPressed, 0x9C
@@ -121,7 +121,7 @@ glabel SPShopKeeper_fillStateTable
 /* 0070 */ sw     $t1, 0x14($v0)
 /* 0074 */ sw     $t2, 0x18($v0)
 /* 0078 */ sw     $t3, 0x1C($v0)
-/* 007C */ addiu  $t4, $t4, %lo(SPShopKeeper_func_1F1C)
+/* 007C */ addiu  $t4, $t4, %lo(SPShopKeeper_stateEmpty)
 /* 0080 */ sw     $t4, %lo(bss_20)($at)
 /* 0084 */ jr     $ra
 /* 0088 */ nop
@@ -387,7 +387,7 @@ glabel SPShopKeeper_free
 /* 0440 */ sw     $ra, 0x1C($sp)
 /* 0444 */ sw     $gp, 0x18($sp)
 /* 0448 */ sw     $a0, 0x20($sp)
-/* 044C */ lw     $t9, GOT_func_8000B090($gp)
+/* 044C */ lw     $t9, GOT_stackFree($gp)
 /* 0450 */ lw     $v0, 0xB8($a1)
 /* 0454 */ jalr   $t9
 /* 0458 */ lw     $a0, 0x828($v0)
@@ -422,7 +422,7 @@ glabel SPShopKeeper_pushState
 /* 04A8 */ sw     $gp, 0x18($sp)
 /* 04AC */ sw     $a0, 0x20($sp)
 /* 04B0 */ sw     $a1, 0x24($sp)
-/* 04B4 */ lw     $t9, GOT_func_8000B29C($gp)
+/* 04B4 */ lw     $t9, GOT_stackIsFull($gp)
 /* 04B8 */ lw     $a0, 0x20($sp)
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
@@ -449,7 +449,7 @@ glabel SPShopKeeper_popState
 /* 0504 */ sw     $ra, 0x1C($sp)
 /* 0508 */ sw     $gp, 0x18($sp)
 /* 050C */ sw     $a0, 0x28($sp)
-/* 0510 */ lw     $t9, GOT_func_8000B2B8($gp)
+/* 0510 */ lw     $t9, GOT_stackIsEmpty($gp)
 /* 0514 */ sw     $zero, 0x24($sp)
 /* 0518 */ lw     $a0, 0x28($sp)
 /* 051C */ jalr   $t9
@@ -1017,12 +1017,12 @@ glabel SPShopKeeper_seqCallback
 /* 0D34 */ b      .LE44
 /* 0D38 */ addu   $v1, $v0, $s0
 .LD3C:
-/* 0D3C */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0D3C */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0D40 */ jalr   $t9
 /* 0D44 */ nop
 /* 0D48 */ bne    $v0, $s3, .LD78
 /* 0D4C */ lw     $gp, 0x38($sp)
-/* 0D50 */ lw     $t9, GOT_func_8000F45C($gp)
+/* 0D50 */ lw     $t9, GOT_menuGetDll($gp)
 /* 0D54 */ jalr   $t9
 /* 0D58 */ nop
 /* 0D5C */ lw     $t8, 0x0($v0)
@@ -1037,12 +1037,12 @@ glabel SPShopKeeper_seqCallback
 /* 0D7C */ b      .LE44
 /* 0D80 */ addu   $v1, $v0, $s0
 .LD84:
-/* 0D84 */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0D84 */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0D88 */ jalr   $t9
 /* 0D8C */ nop
 /* 0D90 */ bne    $v0, $s3, .LDC0
 /* 0D94 */ lw     $gp, 0x38($sp)
-/* 0D98 */ lw     $t9, GOT_func_8000F45C($gp)
+/* 0D98 */ lw     $t9, GOT_menuGetDll($gp)
 /* 0D9C */ jalr   $t9
 /* 0DA0 */ nop
 /* 0DA4 */ lw     $t0, 0x0($v0)
@@ -1057,12 +1057,12 @@ glabel SPShopKeeper_seqCallback
 /* 0DC4 */ b      .LE44
 /* 0DC8 */ addu   $v1, $v0, $s0
 .LDCC:
-/* 0DCC */ lw     $t9, GOT_func_8000F44C($gp)
+/* 0DCC */ lw     $t9, GOT_menuGetCurrent($gp)
 /* 0DD0 */ jalr   $t9
 /* 0DD4 */ nop
 /* 0DD8 */ bne    $v0, $s3, .LE08
 /* 0DDC */ lw     $gp, 0x38($sp)
-/* 0DE0 */ lw     $t9, GOT_func_8000F45C($gp)
+/* 0DE0 */ lw     $t9, GOT_menuGetDll($gp)
 /* 0DE4 */ jalr   $t9
 /* 0DE8 */ nop
 /* 0DEC */ lw     $t1, 0x0($v0)
@@ -1155,7 +1155,7 @@ glabel SPShopKeeper_seqEnd
 .LF2C:
 /* 0F2C */ lui    $at, 0x3F40
 /* 0F30 */ mtc1   $at, $f10
-/* 0F34 */ lw     $t9, GOT_func_8001647C($gp)
+/* 0F34 */ lw     $t9, GOT_mathFloor($gp)
 /* 0F38 */ mul.s  $f12, $f6, $f10
 /* 0F3C */ jalr   $t9
 /* 0F40 */ nop
@@ -2107,7 +2107,7 @@ glabel SPShopKeeper_stateAppear
 /* 1CB8 */ lw     $s0, 0xB8($a1)
 /* 1CBC */ beqz   $t3, .L1E10
 /* 1CC0 */ lbu    $t0, 0x84A($s0)
-/* 1CC4 */ lw     $t9, GOT_func_8000B2B8($gp)
+/* 1CC4 */ lw     $t9, GOT_stackIsEmpty($gp)
 /* 1CC8 */ lw     $a0, 0x828($s0)
 /* 1CCC */ sw     $t0, 0x30($sp)
 /* 1CD0 */ jalr   $t9
@@ -2272,7 +2272,8 @@ glabel SPShopKeeper_emptyState7
 /* 1F14 */ jr     $ra
 /* 1F18 */ nop
 
-glabel SPShopKeeper_func_1F1C
+# same code as BigScorpionRobo_stateEmpty
+glabel SPShopKeeper_stateEmpty
 /* 1F1C */ sw     $a0, 0x0($sp)
 /* 1F20 */ sw     $a1, 0x4($sp)
 /* 1F24 */ sw     $a2, 0x8($sp)

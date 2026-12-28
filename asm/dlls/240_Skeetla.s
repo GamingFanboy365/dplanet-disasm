@@ -19,7 +19,7 @@ got_import gDLL_objfsa, 0x10
 got_import gDLL_baddiecontrol, 0x14
 got_import bzero, 0x18
 got_import objSetAnim, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import objGetPlayer, 0x24
 got_import objFindNearestById, 0x28
 got_import gDLL_animseq, 0x2C
@@ -36,7 +36,7 @@ got_import mtxfFromScale, 0x54
 got_import mtxfMulAffine, 0x58
 got_import D_80092A70, 0x5C
 got_import D_80092A74, 0x60
-got_import func_80034FF0, 0x64
+got_import objSetNextMatrix, 0x64
 got_import objDrawModel, 0x68
 got_import objRemoveFromGroup, 0x6C
 got_import objDelete, 0x70
@@ -47,7 +47,7 @@ got_import objMove, 0x80
 got_import arctan2Table, 0x84
 got_import objHitsOn, 0x88
 got_import sinTable, 0x8C
-got_import func_800162F4, 0x90
+got_import cosTable, 0x90
 got_import objSetAttack, 0x94
 got_import hitAddExtraObject, 0x98
 got_import gDLL_objcollide, 0x9C
@@ -56,7 +56,7 @@ got_import bitTableGet, 0xA4
 got_import objSendMessageToAll, 0xA8
 got_import bitTableSet, 0xAC
 dll_gp_relocs
-    .word Skeetla_func_0
+    .word Skeetla_initStates
     .word Skeetla_ctor
     .word Skeetla_contactCallback
     .word Skeetla_setup
@@ -81,7 +81,8 @@ dll_got_end
 
 dll_text
 
-glabel Skeetla_func_0
+# same code as WG_PollenCannon_initStates
+glabel Skeetla_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -118,7 +119,7 @@ glabel Skeetla_ctor
 /* 007C */ sw     $gp, 0x18($sp)
 /* 0080 */ sw     $a0, 0x20($sp)
 /* 0084 */ lw     $t9, GOT_text($gp)
-/* 0088 */ addiu  $t9, $t9, %lo(Skeetla_func_0)
+/* 0088 */ addiu  $t9, $t9, %lo(Skeetla_initStates)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -242,7 +243,7 @@ glabel Skeetla_setup
 /* 0244 */ sh     $zero, 0x3B6($s1)
 /* 0248 */ sb     $zero, 0x3B4($s1)
 /* 024C */ sb     $zero, 0x25B($s1)
-/* 0250 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0250 */ lw     $t9, GOT_objHitsOff($gp)
 /* 0254 */ or     $a0, $s2, $zero
 /* 0258 */ jalr   $t9
 /* 025C */ nop
@@ -860,7 +861,7 @@ glabel Skeetla_print
 /* 0B7C */ lwc1   $f4, 0xC($s0)
 /* 0B80 */ addiu  $a0, $sp, 0x34
 /* 0B84 */ lw     $at, GOT_D_80092A70($gp)
-/* 0B88 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 0B88 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 0B8C */ lwc1   $f6, 0x0($at)
 /* 0B90 */ lw     $at, GOT_D_80092A74($gp)
 /* 0B94 */ sub.s  $f8, $f4, $f6
@@ -886,7 +887,7 @@ glabel Skeetla_print
 /* 0BE4 */ sw     $t4, 0x10($sp)
 /* 0BE8 */ lw     $gp, 0x20($sp)
 /* 0BEC */ or     $a0, $zero, $zero
-/* 0BF0 */ lw     $t9, GOT_func_80034FF0($gp)
+/* 0BF0 */ lw     $t9, GOT_objSetNextMatrix($gp)
 /* 0BF4 */ jalr   $t9
 /* 0BF8 */ nop
 /* 0BFC */ b      .LC2C
@@ -2577,7 +2578,7 @@ glabel Skeetla_stateCrawl
 /* 2474 */ mul.s  $f10, $f0, $f8
 /* 2478 */ swc1   $f16, 0x28($s0)
 /* 247C */ swc1   $f10, 0x24($s0)
-/* 2480 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2480 */ lw     $t9, GOT_cosTable($gp)
 /* 2484 */ jalr   $t9
 /* 2488 */ nop
 /* 248C */ lwc1   $f18, 0x60($s1)
@@ -2695,7 +2696,7 @@ glabel Skeetla_stateChase
 /* 2638 */ mul.s  $f10, $f0, $f8
 /* 263C */ swc1   $f16, 0x28($s1)
 /* 2640 */ swc1   $f10, 0x24($s1)
-/* 2644 */ lw     $t9, GOT_func_800162F4($gp)
+/* 2644 */ lw     $t9, GOT_cosTable($gp)
 /* 2648 */ jalr   $t9
 /* 264C */ nop
 /* 2650 */ lwc1   $f18, 0x60($s0)
@@ -2979,7 +2980,7 @@ glabel Skeetla_stateBounceOff
 /* 2A70 */ sh     $t8, 0x8E($s0)
 /* 2A74 */ lwc1   $f4, %lo(ro_74)($at)
 /* 2A78 */ swc1   $f4, 0x60($s0)
-/* 2A7C */ lw     $t9, GOT_func_800267A4($gp)
+/* 2A7C */ lw     $t9, GOT_objHitsOff($gp)
 /* 2A80 */ sw     $a0, 0x48($sp)
 /* 2A84 */ sw     $v0, 0x3C($sp)
 /* 2A88 */ jalr   $t9
@@ -3119,7 +3120,7 @@ glabel Skeetla_stateDying
 /* 2C74 */ sb     $t6, 0x341($t7)
 /* 2C78 */ beqz   $t8, .L2CF0
 /* 2C7C */ nop
-/* 2C80 */ lw     $t9, GOT_func_800267A4($gp)
+/* 2C80 */ lw     $t9, GOT_objHitsOff($gp)
 /* 2C84 */ or     $a0, $s0, $zero
 /* 2C88 */ sw     $v1, 0x28($sp)
 /* 2C8C */ jalr   $t9

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import bitTableSet, 0x14
-got_import func_8002394C, 0x18
+got_import objGetSidekick, 0x18
 got_import gDLL_animseq, 0x1C
 dll_gp_relocs
     .word SHtricky_setup
@@ -88,7 +88,7 @@ glabel SHtricky_control
 /* 00BC */ sw     $gp, 0x18($sp)
 /* 00C0 */ sw     $s0, 0x14($sp)
 /* 00C4 */ sw     $a0, 0x28($sp)
-/* 00C8 */ lw     $t9, GOT_func_8002394C($gp)
+/* 00C8 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 00CC */ lw     $t6, 0x28($sp)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ lw     $s0, 0xB8($t6)

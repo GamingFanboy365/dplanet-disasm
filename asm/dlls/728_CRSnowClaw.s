@@ -22,7 +22,7 @@ got_import objGetPlayer, 0x1C
 got_import vec3fDistance, 0x20
 got_import objGetHit, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_800267A4, 0x2C
+got_import objHitsOff, 0x2C
 got_import objFindNearestInGroup, 0x30
 got_import gDLL_animseq, 0x34
 got_import sinCosF_A, 0x38
@@ -41,8 +41,8 @@ dll_gp_relocs
     .word CRSnowClaw_update
     .word CRSnowClaw_print
     .word CRSnowClaw_seqCallback
-    .word CRSnowClaw_func_BF0
-    .word CRSnowClaw_func_D58
+    .word CRSnowClaw_sitOnBike
+    .word CRSnowClaw_animateRide
     .word CRSnowClaw_emptyStub
 dll_data_relocs
 dll_got_end
@@ -205,7 +205,7 @@ glabel CRSnowClaw_control
 /* 021C */ nop
 /* 0220 */ lw     $t9, GOT_text($gp)
 /* 0224 */ lw     $a0, 0x48($sp)
-/* 0228 */ addiu  $t9, $t9, %lo(CRSnowClaw_func_D58)
+/* 0228 */ addiu  $t9, $t9, %lo(CRSnowClaw_animateRide)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x18($sp)
@@ -384,7 +384,7 @@ glabel CRSnowClaw_update
 /* 04B0 */ addiu  $t3, $zero, 0x14
 /* 04B4 */ bgez   $t4, .L5E4
 /* 04B8 */ sb     $t3, 0x35($s0)
-/* 04BC */ lw     $t9, GOT_func_800267A4($gp)
+/* 04BC */ lw     $t9, GOT_objHitsOff($gp)
 /* 04C0 */ or     $a0, $s1, $zero
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
@@ -476,7 +476,7 @@ glabel CRSnowClaw_update
 /* 0610 */ lw     $t9, GOT_text($gp)
 /* 0614 */ lw     $a1, 0x0($s0)
 /* 0618 */ sw     $zero, 0x20($sp)
-/* 061C */ addiu  $t9, $t9, %lo(CRSnowClaw_func_BF0)
+/* 061C */ addiu  $t9, $t9, %lo(CRSnowClaw_sitOnBike)
 /* 0620 */ sw     $zero, 0x1C($sp)
 /* 0624 */ sw     $zero, 0x18($sp)
 /* 0628 */ sw     $zero, 0x14($sp)
@@ -561,7 +561,7 @@ glabel CRSnowClaw_print
 /* 0748 */ sw     $t4, 0x14($sp)
 /* 074C */ lbu    $t5, 0x30($s1)
 /* 0750 */ addiu  $t6, $zero, 0x1
-/* 0754 */ addiu  $t9, $t9, %lo(CRSnowClaw_func_BF0)
+/* 0754 */ addiu  $t9, $t9, %lo(CRSnowClaw_sitOnBike)
 /* 0758 */ sw     $t6, 0x20($sp)
 /* 075C */ or     $a0, $s0, $zero
 /* 0760 */ lw     $a1, 0x58($sp)
@@ -888,7 +888,8 @@ glabel CRSnowClaw_seqCallback
 /* 0BE8 */ jr     $ra
 /* 0BEC */ addiu  $sp, $sp, 0x58
 
-glabel CRSnowClaw_func_BF0
+# same code as GPSharpClaw_sitOnBike: Copies the bike's seat position and angles; also draws the bike if asked.
+glabel CRSnowClaw_sitOnBike
 /* 0BF0 */ lui    $gp, 0x0
 /* 0BF4 */ ori    $gp, $gp, 0x0
 /* 0BF8 */ nop
@@ -982,7 +983,8 @@ glabel CRSnowClaw_func_BF0
 /* 0D50 */ jr     $ra
 /* 0D54 */ addiu  $sp, $sp, 0x40
 
-glabel CRSnowClaw_func_D58
+# same code as GPSharpClaw_animateRide: Leaning left and right and animation speed from the bike.
+glabel CRSnowClaw_animateRide
 /* 0D58 */ lui    $gp, 0x0
 /* 0D5C */ ori    $gp, $gp, 0x0
 /* 0D60 */ nop

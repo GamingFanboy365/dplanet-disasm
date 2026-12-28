@@ -23,7 +23,7 @@ got_import gDLL_waterfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objDelete, 0x2C
-got_import func_80014A80, 0x30
+got_import menuUnset, 0x30
 got_import objGetPlayer, 0x34
 got_import gDLL_newday, 0x38
 got_import mathRnd, 0x3C
@@ -37,7 +37,7 @@ got_import objGetAngleTo, 0x58
 got_import gDLL_animseq, 0x5C
 got_import bitTableSet, 0x60
 got_import objAdvanceAnim, 0x64
-got_import func_80034B54, 0x68
+got_import objStartJawSoundFrom, 0x68
 got_import objUpdateJawSound, 0x6C
 got_import objBlinkEyes, 0x70
 got_import objNewPlacement, 0x74
@@ -327,7 +327,7 @@ glabel GPBoneHead_free
 /* 03C4 */ bne    $s0, $s2, .L3A4
 /* 03C8 */ addiu  $s1, $s1, 0x4
 .L3CC:
-/* 03CC */ lw     $t9, GOT_func_80014A80($gp)
+/* 03CC */ lw     $t9, GOT_menuUnset($gp)
 /* 03D0 */ addiu  $a0, $zero, 0x35
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
@@ -1084,7 +1084,7 @@ glabel GPBoneHead_updateAwake
 /* 0EA8 */ sll    $t4, $v0, 2
 /* 0EAC */ or     $a0, $s1, $zero
 /* 0EB0 */ lw     $t5, GOT_data($gp)
-/* 0EB4 */ lw     $t9, GOT_func_80034B54($gp)
+/* 0EB4 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 0EB8 */ addiu  $a1, $s0, 0x4DC
 /* 0EBC */ addiu  $t5, $t5, %lo(data_8)
 /* 0EC0 */ addu   $a2, $t4, $t5

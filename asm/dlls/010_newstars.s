@@ -11,7 +11,7 @@ dll_export newstarsFree  # 2
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
 got_import vec3fRotate, 0x1C
@@ -22,8 +22,8 @@ got_import sinCosF_B, 0x2C
 got_import sinCosF_A, 0x30
 got_import D_80092A70, 0x34
 got_import D_80092A74, 0x38
-got_import func_800038BC, 0x3C
-got_import func_800038CC, 0x40
+got_import camGetProjectionMtx, 0x3C
+got_import camGetViewMatrix, 0x40
 got_import guMtxL2F, 0x44
 got_import mtxfMul, 0x48
 got_import mtxfToMtx, 0x4C
@@ -98,14 +98,14 @@ glabel newstarsCreate
 /* 00B4 */ lw     $t5, %lo(data_128)($t5)
 /* 00B8 */ beql   $t5, $zero, .L9D8
 /* 00BC */ lw     $ra, 0x6C($sp)
-/* 00C0 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00C0 */ lw     $t9, GOT_texLoad($gp)
 /* 00C4 */ lw     $at, GOT_data($gp)
 /* 00C8 */ addiu  $a0, $zero, 0x22
 /* 00CC */ jalr   $t9
 /* 00D0 */ sw     $zero, %lo(data_128)($at)
 /* 00D4 */ lw     $gp, 0x64($sp)
 /* 00D8 */ addiu  $a0, $zero, 0xDF
-/* 00DC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00DC */ lw     $t9, GOT_texLoad($gp)
 /* 00E0 */ lw     $at, GOT_data($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ sw     $v0, %lo(data_4)($at)
@@ -888,7 +888,7 @@ glabel newstarsDraw
 /* 0CA0 */ swc1   $f0, 0xF8($sp)
 /* 0CA4 */ lwc1   $f18, 0xC($s1)
 /* 0CA8 */ lw     $at, GOT_D_80092A70($gp)
-/* 0CAC */ lw     $t9, GOT_func_800038BC($gp)
+/* 0CAC */ lw     $t9, GOT_camGetProjectionMtx($gp)
 /* 0CB0 */ lwc1   $f4, 0x0($at)
 /* 0CB4 */ lw     $at, GOT_D_80092A74($gp)
 /* 0CB8 */ sub.s  $f6, $f18, $f4
@@ -902,7 +902,7 @@ glabel newstarsDraw
 /* 0CD8 */ swc1   $f18, 0x108($sp)
 /* 0CDC */ lw     $gp, 0x44($sp)
 /* 0CE0 */ or     $s1, $v0, $zero
-/* 0CE4 */ lw     $t9, GOT_func_800038CC($gp)
+/* 0CE4 */ lw     $t9, GOT_camGetViewMatrix($gp)
 /* 0CE8 */ jalr   $t9
 /* 0CEC */ nop
 /* 0CF0 */ lw     $gp, 0x44($sp)

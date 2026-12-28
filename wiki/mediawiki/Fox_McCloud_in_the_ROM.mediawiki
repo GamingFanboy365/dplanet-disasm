@@ -36,6 +36,35 @@ The rewrite was not finished:
 
 The build shows a model of Fox in Sabre's place ([https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]). No object is named after Fox. The player object is still called <code><nowiki>Sabre</nowiki></code>.
 
+{| class="wikitable"
+|-
+! style="text-align:right" | Model
+! Shows
+! Used by
+|-
+| style="text-align:right" | 7
+| Fox
+| <code><nowiki>Sabre</nowiki></code>, <code><nowiki>AnimSabre</nowiki></code>, <code><nowiki>SabreBaddie</nowiki></code>, <code><nowiki>WCSabreChase</nowiki></code>
+|-
+| style="text-align:right" | 8
+| Fox
+| <code><nowiki>Sabre</nowiki></code>, <code><nowiki>AnimSabre</nowiki></code>
+|-
+| style="text-align:right" | 9
+| [[Sabre]], complete
+| <code><nowiki>Sabre</nowiki></code> lists it, third of four
+|-
+| style="text-align:right" | 10
+| Sabre, complete
+| No object
+|-
+| style="text-align:right" | 11
+| A shadow
+| <code><nowiki>Sabre</nowiki></code>
+|}
+
+All of them have the same 36 joints.
+
 == Sources ==
 
 * The ROM: the texts named above; object list.

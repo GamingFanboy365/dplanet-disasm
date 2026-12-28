@@ -21,7 +21,7 @@ got_import objGetList, 0x18
 got_import objGetHit, 0x1C
 got_import gDLL_partfx, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_800267A4, 0x28
+got_import objHitsOff, 0x28
 got_import camEnableShakeOffset, 0x2C
 got_import camSetShake, 0x30
 got_import objSetHitRadius, 0x34
@@ -298,7 +298,7 @@ glabel BossDrakorAster_control
 /* 03B4 */ addiu  $t4, $zero, 0x7F
 /* 03B8 */ sh     $v0, 0x14($s4)
 /* 03BC */ sb     $t4, 0x8($s4)
-/* 03C0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 03C0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 03C4 */ or     $a0, $s0, $zero
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop

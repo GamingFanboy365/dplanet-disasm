@@ -20,9 +20,9 @@ dll_export SB_Cloudrunner_callShipExport8  # 11
 dll_header_end
 
 dll_got
-got_import func_80023A00, 0x10
+got_import objSetOrder, 0x10
 got_import objSetAnim, 0x14
-got_import func_8003CD7C, 0x18
+got_import texLoad, 0x18
 got_import dllLoad, 0x1C
 got_import objGetPlayer, 0x20
 got_import objDelete, 0x24
@@ -41,7 +41,7 @@ got_import objAdvanceAnim, 0x54
 got_import joyGetPressed, 0x58
 got_import gDLL_dll23, 0x5C
 got_import menuRequest, 0x60
-got_import func_80010038, 0x64
+got_import menuSetCanContinue, 0x64
 got_import vec3fRotate, 0x68
 got_import objNewPlacement, 0x6C
 got_import objCreate, 0x70
@@ -90,7 +90,7 @@ glabel SB_Cloudrunner_setup
 /* 0030 */ sw     $s0, 0x14($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_80023A00($gp)
+/* 003C */ lw     $t9, GOT_objSetOrder($gp)
 /* 0040 */ lw     $s0, 0xB8($a0)
 /* 0044 */ sw     $a0, 0x20($sp)
 /* 0048 */ jalr   $t9
@@ -121,12 +121,12 @@ glabel SB_Cloudrunner_setup
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
 /* 00B4 */ addiu  $a0, $zero, 0x156
-/* 00B8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00B8 */ lw     $t9, GOT_texLoad($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x18($sp)
 /* 00C8 */ addiu  $a0, $zero, 0x47
-/* 00CC */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00CC */ lw     $t9, GOT_texLoad($gp)
 /* 00D0 */ lw     $at, GOT_data($gp)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ sw     $v0, %lo(data_0)($at)
@@ -719,7 +719,7 @@ glabel SB_Cloudrunner_control
 /* 0980 */ nop
 /* 0984 */ lw     $gp, 0x30($sp)
 /* 0988 */ or     $a0, $zero, $zero
-/* 098C */ lw     $t9, GOT_func_80010038($gp)
+/* 098C */ lw     $t9, GOT_menuSetCanContinue($gp)
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ lw     $gp, 0x30($sp)

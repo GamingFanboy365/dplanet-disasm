@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import func_80060B20, 0x14
+got_import diPrintf, 0x14
 got_import objGetGroup, 0x18
 got_import gDLL_curves, 0x1C
 got_import sinCosF_A, 0x20
@@ -120,7 +120,7 @@ glabel DBKillBot_control
 /* 00F4 */ sw     $t6, 0x74($sp)
 /* 00F8 */ addiu  $t7, $t7, %lo(data_0)
 /* 00FC */ lw     $at, 0x0($t7)
-/* 0100 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0100 */ lw     $t9, GOT_diPrintf($gp)
 /* 0104 */ lw     $a0, GOT_ro($gp)
 /* 0108 */ sw     $at, 0x0($s1)
 /* 010C */ lw     $t0, 0x4($t7)
@@ -346,7 +346,7 @@ glabel DBKillBot_control
 /* 0454 */ nop
 /* 0458 */ bc1fl  .L564
 /* 045C */ lh     $t9, 0x0($s0)
-/* 0460 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0460 */ lw     $t9, GOT_diPrintf($gp)
 /* 0464 */ lw     $a0, GOT_ro($gp)
 /* 0468 */ jalr   $t9
 /* 046C */ addiu  $a0, $a0, %lo(ro_1C)

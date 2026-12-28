@@ -18,7 +18,7 @@ dll_got
 got_import joyGetPressed, 0x10
 got_import bitTableSet, 0x14
 got_import bitTableGet, 0x18
-got_import func_80060B20, 0x1C
+got_import diPrintf, 0x1C
 got_import D_8008C950, 0x20
 got_import objDrawModel, 0x24
 got_import objGetGroup, 0x28
@@ -113,7 +113,7 @@ glabel DBbridgeanim_control
 /* 010C */ b      .L210
 /* 0110 */ lw     $gp, 0x18($sp)
 .L114:
-/* 0114 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0114 */ lw     $t9, GOT_diPrintf($gp)
 /* 0118 */ lw     $a0, GOT_ro($gp)
 /* 011C */ jalr   $t9
 /* 0120 */ addiu  $a0, $a0, %lo(ro_0)

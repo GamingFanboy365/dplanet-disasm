@@ -19,9 +19,9 @@ got_import bitTableGet, 0x10
 got_import trackFindBlock, 0x14
 got_import trackGetBlockByIndex, 0x18
 got_import blockFindShapeByTag, 0x1C
-got_import func_8004A2CC, 0x20
+got_import blockTexGet, 0x20
 got_import D_8008C950, 0x24
-got_import func_80060B20, 0x28
+got_import diPrintf, 0x28
 got_import bitTableSet, 0x2C
 got_import objDrawModel, 0x30
 dll_gp_relocs
@@ -162,7 +162,7 @@ glabel TexFrameAnimato_control
 /* 01C8 */ nop
 /* 01CC */ beqz   $v0, .L2A4
 /* 01D0 */ lw     $gp, 0x18($sp)
-/* 01D4 */ lw     $t9, GOT_func_8004A2CC($gp)
+/* 01D4 */ lw     $t9, GOT_blockTexGet($gp)
 /* 01D8 */ lh     $a0, 0x0($v0)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -178,7 +178,7 @@ glabel TexFrameAnimato_control
 /* 0208 */ mflo   $t5
 /* 020C */ addu   $a1, $t6, $t5
 /* 0210 */ sw     $a1, 0x10($s0)
-/* 0214 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0214 */ lw     $t9, GOT_diPrintf($gp)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $v1, 0x10($s0)

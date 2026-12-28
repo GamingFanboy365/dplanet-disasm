@@ -21,7 +21,7 @@ got_import gDLL_baddiecontrol, 0x10
 got_import mathRnd, 0x14
 got_import objSetAnim, 0x18
 got_import gDLL_objfsa, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import gDLL_gameplay, 0x24
 got_import gDLL_amsfx, 0x28
 got_import gDLL_animseq, 0x2C
@@ -65,7 +65,7 @@ dll_gp_relocs
     .word SnowWormSmall_moveStateWait
     .word SnowWormSmall_moveStateSpit
     .word SnowWormSmall_moveStateHurt
-    .word SnowWormSmall_func_1E80
+    .word SnowWormSmall_moveStateDie
     .word SnowWormSmall_stateRise
     .word SnowWormSmall_stateDie
     .word SnowWormSmall_stateDead
@@ -107,7 +107,7 @@ glabel SnowWormSmall_initStates
 /* 0068 */ addiu  $t9, $t9, %lo(SnowWormSmall_moveStateWait)
 /* 006C */ addiu  $t0, $t0, %lo(SnowWormSmall_moveStateSpit)
 /* 0070 */ addiu  $t1, $t1, %lo(SnowWormSmall_moveStateHurt)
-/* 0074 */ addiu  $t2, $t2, %lo(SnowWormSmall_func_1E80)
+/* 0074 */ addiu  $t2, $t2, %lo(SnowWormSmall_moveStateDie)
 /* 0078 */ addiu  $t3, $t3, %lo(SnowWormSmall_stateRise)
 /* 007C */ addiu  $t4, $t4, %lo(SnowWormSmall_stateHurt)
 /* 0080 */ addiu  $t5, $t5, %lo(SnowWormSmall_stateDie)
@@ -225,7 +225,7 @@ glabel SnowWormSmall_setup
 /* 021C */ lw     $gp, 0x30($sp)
 /* 0220 */ sh     $zero, 0x268($s1)
 /* 0224 */ sb     $zero, 0x25B($s1)
-/* 0228 */ lw     $t9, GOT_func_800267A4($gp)
+/* 0228 */ lw     $t9, GOT_objHitsOff($gp)
 /* 022C */ or     $a0, $s0, $zero
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
@@ -1663,7 +1663,7 @@ glabel SnowWormSmall_moveStateWithdraw
 .L16E4:
 /* 16E4 */ beql   $t2, $zero, .L1718
 /* 16E8 */ lb     $t3, 0x33A($s0)
-/* 16EC */ lw     $t9, GOT_func_800267A4($gp)
+/* 16EC */ lw     $t9, GOT_objHitsOff($gp)
 /* 16F0 */ or     $a0, $s1, $zero
 /* 16F4 */ jalr   $t9
 /* 16F8 */ nop
@@ -2179,7 +2179,8 @@ glabel SnowWormSmall_moveStateHurt
 /* 1E78 */ jr     $ra
 /* 1E7C */ nop
 
-glabel SnowWormSmall_func_1E80
+# same code as SandEels_moveStateDie
+glabel SnowWormSmall_moveStateDie
 /* 1E80 */ lui    $gp, 0x0
 /* 1E84 */ ori    $gp, $gp, 0x0
 /* 1E88 */ nop
@@ -2416,7 +2417,7 @@ glabel SnowWormSmall_stateDie
 /* 21E4 */ sw     $zero, 0x2C8($a1)
 /* 21E8 */ sb     $zero, 0x25B($a1)
 /* 21EC */ sb     $zero, 0x33D($a1)
-/* 21F0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 21F0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 21F4 */ jalr   $t9
 /* 21F8 */ nop
 /* 21FC */ lbu    $t0, 0xAF($s0)

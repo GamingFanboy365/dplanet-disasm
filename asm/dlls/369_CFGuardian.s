@@ -27,9 +27,9 @@ got_import objDrawModel, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import objDelete, 0x34
 got_import objRemoveFromGroup, 0x38
-got_import func_80014A80, 0x3C
+got_import menuUnset, 0x3C
 got_import mapSaveObjectPosition, 0x40
-got_import func_80060B20, 0x44
+got_import diPrintf, 0x44
 got_import objGetPlayer, 0x48
 got_import objSetAnim, 0x4C
 got_import bitTableSet, 0x50
@@ -48,7 +48,7 @@ got_import gDLL_hud, 0x80
 got_import D_8008C950, 0x84
 got_import objAdvanceAnim, 0x88
 got_import mathRnd, 0x8C
-got_import func_80034B54, 0x90
+got_import objStartJawSoundFrom, 0x90
 got_import objUpdateJawSound, 0x94
 got_import objBlinkEyes, 0x98
 got_import objNewPlacement, 0x9C
@@ -397,7 +397,7 @@ glabel CFGuardian_free
 /* 0478 */ nop
 /* 047C */ lw     $gp, 0x20($sp)
 /* 0480 */ addiu  $a0, $zero, 0x35
-/* 0484 */ lw     $t9, GOT_func_80014A80($gp)
+/* 0484 */ lw     $t9, GOT_menuUnset($gp)
 /* 0488 */ jalr   $t9
 /* 048C */ nop
 /* 0490 */ lw     $gp, 0x20($sp)
@@ -472,7 +472,7 @@ glabel CFGuardian_seqCallback
 /* 057C */ b      .L584
 /* 0580 */ or     $v1, $v0, $zero
 .L584:
-/* 0584 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0584 */ lw     $t9, GOT_diPrintf($gp)
 /* 0588 */ lw     $a0, GOT_ro($gp)
 /* 058C */ sw     $v1, 0x38($sp)
 /* 0590 */ jalr   $t9
@@ -565,7 +565,7 @@ glabel CFGuardian_updateState
 /* 06D0 */ addiu  $a0, $a0, %lo(ro_5C)
 /* 06D4 */ andi   $t8, $t7, 0xFFFD
 /* 06D8 */ sb     $t8, 0x912($s1)
-/* 06DC */ lw     $t9, GOT_func_80060B20($gp)
+/* 06DC */ lw     $t9, GOT_diPrintf($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x28($sp)
@@ -725,7 +725,7 @@ glabel CFGuardian_updateState
 /* 0924 */ b      .L15A8
 /* 0928 */ sb     $t7, 0x911($s1)
 .L92C:
-/* 092C */ lw     $t9, GOT_func_80060B20($gp)
+/* 092C */ lw     $t9, GOT_diPrintf($gp)
 /* 0930 */ lw     $a0, GOT_ro($gp)
 /* 0934 */ jalr   $t9
 /* 0938 */ addiu  $a0, $a0, %lo(ro_68)
@@ -1030,7 +1030,7 @@ glabel CFGuardian_updateState
 /* 0DC8 */ mul.s  $f18, $f10, $f2
 /* 0DCC */ swc1   $f6, 0x28($s0)
 /* 0DD0 */ swc1   $f18, 0x2C($s0)
-/* 0DD4 */ lw     $t9, GOT_func_80060B20($gp)
+/* 0DD4 */ lw     $t9, GOT_diPrintf($gp)
 /* 0DD8 */ jalr   $t9
 /* 0DDC */ nop
 /* 0DE0 */ b      .L15A8
@@ -1895,7 +1895,7 @@ glabel CFGuardian_updateState
 /* 1A98 */ sll    $t1, $v0, 2
 /* 1A9C */ or     $a0, $s0, $zero
 /* 1AA0 */ lw     $t2, GOT_data($gp)
-/* 1AA4 */ lw     $t9, GOT_func_80034B54($gp)
+/* 1AA4 */ lw     $t9, GOT_objStartJawSoundFrom($gp)
 /* 1AA8 */ addiu  $a1, $s1, 0x4B8
 /* 1AAC */ addiu  $t2, $t2, %lo(data_8)
 /* 1AB0 */ addu   $a2, $t1, $t2

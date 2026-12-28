@@ -14,8 +14,8 @@ dll_export DRbullet_getModelFlags  # 5
 dll_export DRbullet_getStateSize  # 6
 dll_export DRbullet_isFree  # 7
 dll_export DRbullet_fire  # 8
-dll_export DRbullet_func_750  # 9
-dll_export DRbullet_func_7A0  # 10
+dll_export DRbullet_release  # 9
+dll_export DRbullet_startExplosion  # 10
 dll_header_end
 
 dll_got
@@ -23,7 +23,7 @@ got_import D_8008C958, 0x10
 got_import objMove, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_800267A4, 0x20
+got_import objHitsOff, 0x20
 got_import objGetPlayer, 0x24
 got_import objDrawModel, 0x28
 got_import objDelete, 0x2C
@@ -42,7 +42,7 @@ dll_gp_relocs
     .word DRbullet_print
     .word DRbullet_free
     .word DRbullet_fire
-    .word DRbullet_func_750
+    .word DRbullet_release
     .word DRbullet_explode
     .word DRbullet_createGlow
 dll_data_relocs
@@ -217,7 +217,7 @@ glabel DRbullet_control
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ beqz   $v0, .L27C
 /* 0258 */ lw     $t0, 0x34($sp)
-/* 025C */ lw     $t9, GOT_func_800267A4($gp)
+/* 025C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0260 */ or     $a0, $s0, $zero
 /* 0264 */ sw     $t0, 0x34($sp)
 /* 0268 */ jalr   $t9
@@ -568,8 +568,9 @@ glabel DRbullet_fire
 /* 0748 */ jr     $ra
 /* 074C */ addiu  $sp, $sp, 0x90
 
+# same code as DBbullet_release
 # export 9
-glabel DRbullet_func_750
+glabel DRbullet_release
 /* 0750 */ lui    $gp, 0x0
 /* 0754 */ ori    $gp, $gp, 0x0
 /* 0758 */ nop
@@ -592,8 +593,9 @@ glabel DRbullet_func_750
 /* 0798 */ jr     $ra
 /* 079C */ nop
 
+# same code as DBbullet_startExplosion
 # export 10
-glabel DRbullet_func_7A0
+glabel DRbullet_startExplosion
 /* 07A0 */ lw     $v0, 0xB8($a0)
 /* 07A4 */ addiu  $at, $zero, 0x2
 /* 07A8 */ addiu  $t7, $zero, 0x1
@@ -672,7 +674,7 @@ glabel DRbullet_explode
 /* 08B8 */ lw     $gp, 0x38($sp)
 /* 08BC */ sw     $zero, 0x4($s4)
 .L8C0:
-/* 08C0 */ lw     $t9, GOT_func_800267A4($gp)
+/* 08C0 */ lw     $t9, GOT_objHitsOff($gp)
 /* 08C4 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 08C8 */ or     $a0, $s3, $zero
 /* 08CC */ jalr   $t9

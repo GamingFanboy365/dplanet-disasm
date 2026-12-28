@@ -20,7 +20,7 @@ dll_header_end
 
 dll_got
 got_import objAddToGroup, 0x10
-got_import func_8002394C, 0x14
+got_import objGetSidekick, 0x14
 got_import bitTableGet, 0x18
 got_import vec3fDistanceSquaredXZ, 0x1C
 got_import gDLL_hud, 0x20
@@ -111,7 +111,7 @@ glabel SC_flamegamefla_control
 /* 00F4 */ sw     $gp, 0x20($sp)
 /* 00F8 */ sw     $s1, 0x1C($sp)
 /* 00FC */ sw     $s0, 0x18($sp)
-/* 0100 */ lw     $t9, GOT_func_8002394C($gp)
+/* 0100 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 0104 */ lw     $t6, 0x4C($a0)
 /* 0108 */ lw     $s0, 0xB8($a0)
 /* 010C */ sw     $a0, 0x30($sp)

@@ -11,7 +11,7 @@ dll_export menuCreditsDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8003CD7C, 0x10
+got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
 got_import texFree, 0x18
 got_import mmFree, 0x1C
@@ -20,9 +20,9 @@ got_import viGetSize, 0x24
 got_import fontSetWindowCoords, 0x28
 got_import fontClearWindow, 0x2C
 got_import fontSetWindowFont, 0x30
-got_import func_8003825C, 0x34
+got_import texDrawRectWhole, 0x34
 got_import fontSetWindowTextColour, 0x38
-got_import func_8000DBCC, 0x3C
+got_import fontSetWindowSpacing, 0x3C
 got_import fontAddText, 0x40
 got_import fontDrawWindow, 0x44
 dll_gp_relocs
@@ -43,7 +43,7 @@ glabel menu_credits_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 001C */ lw     $t9, GOT_texLoad($gp)
 /* 0020 */ addiu  $a0, $zero, 0xC5
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
@@ -493,7 +493,7 @@ glabel menuCreditsDraw
 /* 0678 */ lw     $a1, GOT_bss($gp)
 /* 067C */ sw     $zero, 0x1C($sp)
 /* 0680 */ sw     $t9, 0x18($sp)
-/* 0684 */ lw     $t9, GOT_func_8003825C($gp)
+/* 0684 */ lw     $t9, GOT_texDrawRectWhole($gp)
 /* 0688 */ addiu  $a2, $zero, 0x2D
 /* 068C */ addiu  $a3, $zero, 0x4C
 /* 0690 */ jalr   $t9
@@ -558,7 +558,7 @@ glabel menuCreditsDraw
 /* 076C */ lw     $gp, 0x40($sp)
 .L770:
 /* 0770 */ lb     $s1, 0x9($s0)
-/* 0774 */ lw     $t9, GOT_func_8000DBCC($gp)
+/* 0774 */ lw     $t9, GOT_fontSetWindowSpacing($gp)
 /* 0778 */ addiu  $a0, $zero, 0x1
 /* 077C */ addiu  $s1, $s1, -0x1
 /* 0780 */ sll    $t8, $s1, 4

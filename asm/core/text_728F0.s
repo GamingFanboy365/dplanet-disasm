@@ -184,84 +184,84 @@ glabel mpegFindFrame
     /* 72B68 80071F68 8FAD0028 */  lw         $t5, 0x28($sp)
     /* 72B6C 80071F6C 24060001 */  addiu      $a2, $zero, 0x1
     /* 72B70 80071F70 25A42024 */  addiu      $a0, $t5, 0x2024
-    /* 72B74 80071F74 0C01DF3B */  jal        func_80077CEC
+    /* 72B74 80071F74 0C01DF3B */  jal        mpegReadBits
     /* 72B78 80071F78 25A52064 */   addiu     $a1, $t5, 0x2064
     /* 72B7C 80071F7C 8FB80028 */  lw         $t8, 0x28($sp)
     /* 72B80 80071F80 AF023BA4 */  sw         $v0, 0x3BA4($t8)
     /* 72B84 80071F84 8FA80028 */  lw         $t0, 0x28($sp)
     /* 72B88 80071F88 24060002 */  addiu      $a2, $zero, 0x2
     /* 72B8C 80071F8C 25042024 */  addiu      $a0, $t0, 0x2024
-    /* 72B90 80071F90 0C01DF3B */  jal        func_80077CEC
+    /* 72B90 80071F90 0C01DF3B */  jal        mpegReadBits
     /* 72B94 80071F94 25052064 */   addiu     $a1, $t0, 0x2064
     /* 72B98 80071F98 8FB90028 */  lw         $t9, 0x28($sp)
     /* 72B9C 80071F9C AF223BA8 */  sw         $v0, 0x3BA8($t9)
     /* 72BA0 80071FA0 8FAA0028 */  lw         $t2, 0x28($sp)
     /* 72BA4 80071FA4 24060001 */  addiu      $a2, $zero, 0x1
     /* 72BA8 80071FA8 25442024 */  addiu      $a0, $t2, 0x2024
-    /* 72BAC 80071FAC 0C01DF3B */  jal        func_80077CEC
+    /* 72BAC 80071FAC 0C01DF3B */  jal        mpegReadBits
     /* 72BB0 80071FB0 25452064 */   addiu     $a1, $t2, 0x2064
     /* 72BB4 80071FB4 8FAB0028 */  lw         $t3, 0x28($sp)
     /* 72BB8 80071FB8 AD623BAC */  sw         $v0, 0x3BAC($t3)
     /* 72BBC 80071FBC 8FAC0028 */  lw         $t4, 0x28($sp)
     /* 72BC0 80071FC0 24060004 */  addiu      $a2, $zero, 0x4
     /* 72BC4 80071FC4 25842024 */  addiu      $a0, $t4, 0x2024
-    /* 72BC8 80071FC8 0C01DF3B */  jal        func_80077CEC
+    /* 72BC8 80071FC8 0C01DF3B */  jal        mpegReadBits
     /* 72BCC 80071FCC 25852064 */   addiu     $a1, $t4, 0x2064
     /* 72BD0 80071FD0 8FA90028 */  lw         $t1, 0x28($sp)
     /* 72BD4 80071FD4 AD223BB0 */  sw         $v0, 0x3BB0($t1)
     /* 72BD8 80071FD8 8FAE0028 */  lw         $t6, 0x28($sp)
     /* 72BDC 80071FDC 24060002 */  addiu      $a2, $zero, 0x2
     /* 72BE0 80071FE0 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 72BE4 80071FE4 0C01DF3B */  jal        func_80077CEC
+    /* 72BE4 80071FE4 0C01DF3B */  jal        mpegReadBits
     /* 72BE8 80071FE8 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 72BEC 80071FEC 8FAF0028 */  lw         $t7, 0x28($sp)
     /* 72BF0 80071FF0 ADE23BB4 */  sw         $v0, 0x3BB4($t7)
     /* 72BF4 80071FF4 8FAD0028 */  lw         $t5, 0x28($sp)
     /* 72BF8 80071FF8 24060001 */  addiu      $a2, $zero, 0x1
     /* 72BFC 80071FFC 25A42024 */  addiu      $a0, $t5, 0x2024
-    /* 72C00 80072000 0C01DF3B */  jal        func_80077CEC
+    /* 72C00 80072000 0C01DF3B */  jal        mpegReadBits
     /* 72C04 80072004 25A52064 */   addiu     $a1, $t5, 0x2064
     /* 72C08 80072008 8FB80028 */  lw         $t8, 0x28($sp)
     /* 72C0C 8007200C AF023BB8 */  sw         $v0, 0x3BB8($t8)
     /* 72C10 80072010 8FA80028 */  lw         $t0, 0x28($sp)
     /* 72C14 80072014 24060001 */  addiu      $a2, $zero, 0x1
     /* 72C18 80072018 25042024 */  addiu      $a0, $t0, 0x2024
-    /* 72C1C 8007201C 0C01DF3B */  jal        func_80077CEC
+    /* 72C1C 8007201C 0C01DF3B */  jal        mpegReadBits
     /* 72C20 80072020 25052064 */   addiu     $a1, $t0, 0x2064
     /* 72C24 80072024 8FB90028 */  lw         $t9, 0x28($sp)
     /* 72C28 80072028 AF223BBC */  sw         $v0, 0x3BBC($t9)
     /* 72C2C 8007202C 8FAA0028 */  lw         $t2, 0x28($sp)
     /* 72C30 80072030 24060002 */  addiu      $a2, $zero, 0x2
     /* 72C34 80072034 25442024 */  addiu      $a0, $t2, 0x2024
-    /* 72C38 80072038 0C01DF3B */  jal        func_80077CEC
+    /* 72C38 80072038 0C01DF3B */  jal        mpegReadBits
     /* 72C3C 8007203C 25452064 */   addiu     $a1, $t2, 0x2064
     /* 72C40 80072040 8FAB0028 */  lw         $t3, 0x28($sp)
     /* 72C44 80072044 AD623BC0 */  sw         $v0, 0x3BC0($t3)
     /* 72C48 80072048 8FAC0028 */  lw         $t4, 0x28($sp)
     /* 72C4C 8007204C 24060002 */  addiu      $a2, $zero, 0x2
     /* 72C50 80072050 25842024 */  addiu      $a0, $t4, 0x2024
-    /* 72C54 80072054 0C01DF3B */  jal        func_80077CEC
+    /* 72C54 80072054 0C01DF3B */  jal        mpegReadBits
     /* 72C58 80072058 25852064 */   addiu     $a1, $t4, 0x2064
     /* 72C5C 8007205C 8FA90028 */  lw         $t1, 0x28($sp)
     /* 72C60 80072060 AD223BC4 */  sw         $v0, 0x3BC4($t1)
     /* 72C64 80072064 8FAE0028 */  lw         $t6, 0x28($sp)
     /* 72C68 80072068 24060001 */  addiu      $a2, $zero, 0x1
     /* 72C6C 8007206C 25C42024 */  addiu      $a0, $t6, 0x2024
-    /* 72C70 80072070 0C01DF3B */  jal        func_80077CEC
+    /* 72C70 80072070 0C01DF3B */  jal        mpegReadBits
     /* 72C74 80072074 25C52064 */   addiu     $a1, $t6, 0x2064
     /* 72C78 80072078 8FAF0028 */  lw         $t7, 0x28($sp)
     /* 72C7C 8007207C ADE23BC8 */  sw         $v0, 0x3BC8($t7)
     /* 72C80 80072080 8FAD0028 */  lw         $t5, 0x28($sp)
     /* 72C84 80072084 24060001 */  addiu      $a2, $zero, 0x1
     /* 72C88 80072088 25A42024 */  addiu      $a0, $t5, 0x2024
-    /* 72C8C 8007208C 0C01DF3B */  jal        func_80077CEC
+    /* 72C8C 8007208C 0C01DF3B */  jal        mpegReadBits
     /* 72C90 80072090 25A52064 */   addiu     $a1, $t5, 0x2064
     /* 72C94 80072094 8FB80028 */  lw         $t8, 0x28($sp)
     /* 72C98 80072098 AF023BCC */  sw         $v0, 0x3BCC($t8)
     /* 72C9C 8007209C 8FA80028 */  lw         $t0, 0x28($sp)
     /* 72CA0 800720A0 24060002 */  addiu      $a2, $zero, 0x2
     /* 72CA4 800720A4 25042024 */  addiu      $a0, $t0, 0x2024
-    /* 72CA8 800720A8 0C01DF3B */  jal        func_80077CEC
+    /* 72CA8 800720A8 0C01DF3B */  jal        mpegReadBits
     /* 72CAC 800720AC 25052064 */   addiu     $a1, $t0, 0x2064
     /* 72CB0 800720B0 8FB90028 */  lw         $t9, 0x28($sp)
     /* 72CB4 800720B4 AF223BD0 */  sw         $v0, 0x3BD0($t9)
@@ -434,7 +434,8 @@ glabel mpegFindFrame
     /* 72F20 80072320 00000000 */   nop
 endlabel mpegFindFrame
 
-glabel func_80072324
+/* runs mpegInitTables the first time only */
+glabel mpegInitTablesOnce
     /* 72F24 80072324 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 72F28 80072328 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 72F2C 8007232C AFB00018 */  sw         $s0, 0x18($sp)
@@ -460,7 +461,7 @@ glabel func_80072324
     /* 72F74 80072374 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 72F78 80072378 03E00008 */  jr         $ra
     /* 72F7C 8007237C 00000000 */   nop
-endlabel func_80072324
+endlabel mpegInitTablesOnce
 
 /* Starts a stream: read function, address, size and first frame. */
 glabel mpegOpen

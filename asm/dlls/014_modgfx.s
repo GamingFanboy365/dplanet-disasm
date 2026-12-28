@@ -31,9 +31,9 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_import D_8008C504, 0x18
-got_import func_80000824, 0x1C
+got_import envFxOffFlag, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import vec3fRotate, 0x28
@@ -66,8 +66,8 @@ got_import dlSetCombine, 0x90
 got_import texSetup, 0x94
 got_import dlSetOtherMode, 0x98
 got_import dlTriangles, 0x9C
-got_import func_8003DB5C, 0xA0
-got_import func_800212D8, 0xA4
+got_import texResetState, 0xA0
+got_import objGetCount, 0xA4
 got_import objGet, 0xA8
 got_import vec3sRotateRpy, 0xAC
 got_import D_80092C3C, 0xB0
@@ -899,7 +899,7 @@ glabel modgfxCreate
 /* 0B54 */ lw     $a0, 0x70($sp)
 /* 0B58 */ beql   $a0, $zero, .LB84
 /* 0B5C */ lw     $t6, 0x54($s0)
-/* 0B60 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0B60 */ lw     $t9, GOT_texLoad($gp)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ lw     $t9, 0x0($s1)
@@ -1012,7 +1012,7 @@ glabel modgfxUpdate
 /* 0CD8 */ sw     $a0, 0x110($sp)
 /* 0CDC */ sw     $a1, 0x114($sp)
 /* 0CE0 */ sw     $a2, 0x118($sp)
-/* 0CE4 */ lw     $t9, GOT_func_80000824($gp)
+/* 0CE4 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 0CE8 */ lw     $at, GOT_D_8008C504($gp)
 /* 0CEC */ addiu  $t6, $zero, 0x2
 /* 0CF0 */ sw     $zero, 0x104($sp)
@@ -2781,7 +2781,7 @@ glabel modgfxDraw
 /* 26C8 */ nop
 /* 26CC */ lw     $gp, 0x4C($sp)
 /* 26D0 */ addiu  $a0, $zero, -0x1
-/* 26D4 */ lw     $t9, GOT_func_80000824($gp)
+/* 26D4 */ lw     $t9, GOT_envFxOffFlag($gp)
 /* 26D8 */ jalr   $t9
 /* 26DC */ nop
 /* 26E0 */ addiu  $at, $zero, 0x1
@@ -5003,7 +5003,7 @@ glabel modgfxDraw
 /* 47E0 */ bnel   $at, $zero, .L46B4
 /* 47E4 */ lw     $v0, 0x0($s2)
 .L47E8:
-/* 47E8 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 47E8 */ lw     $t9, GOT_texResetState($gp)
 /* 47EC */ jalr   $t9
 /* 47F0 */ nop
 /* 47F4 */ lw     $s1, 0x0($s5)
@@ -5224,7 +5224,7 @@ glabel modgfxCheckObjects
 /* 4AB8 */ sw     $s2, 0x20($sp)
 /* 4ABC */ sw     $s1, 0x1C($sp)
 /* 4AC0 */ sw     $s0, 0x18($sp)
-/* 4AC4 */ lw     $t9, GOT_func_800212D8($gp)
+/* 4AC4 */ lw     $t9, GOT_objGetCount($gp)
 /* 4AC8 */ jalr   $t9
 /* 4ACC */ nop
 /* 4AD0 */ lw     $gp, 0x38($sp)

@@ -13,7 +13,7 @@ has decoders for most of them. "Unknown" and "probably" mean what they say.
 * [Code](#code), [objects](#objects), [maps](#maps), [textures and pictures](#textures-and-pictures),
   [models and animation](#models-and-animation), [cutscenes](#cutscenes),
   [actions](#actions), [sound](#sound), [text and game state](#text-and-game-state)
-* [Not worked out yet](#not-worked-out-yet)
+* [Tables and empty files](#tables-and-empty-files)
 
 ## Common rules
 
@@ -140,7 +140,7 @@ object definition (0x28), at most 0x400 bytes.
 | 0x0 | s16[3] | One end of the weapon in this frame |
 | 0x6 | s16[3] | The other end |
 
-12 bytes per animation frame. The sword (DLL 251, `sword_func_EC0`) draws a
+12 bytes per animation frame. The sword (DLL 251, `sword_addTrailPoints`) draws a
 smooth curve through four frames. Checked: all 42 lists are in range, and in 31 of
 them the two points keep the same distance to within 1 unit. The other 11 belong
 to an older version with one point (6 bytes) per frame: Krystal's animations 29,
@@ -478,7 +478,7 @@ all of them (39 models), s16 0. Loaded by `modelLoadActual`.
 | 0x2C | offset | Three unit vectors per triangle, as in blocks (288 models) |
 | 0x34 | offset | Bounding box per shape: s16 highest and lowest x, y, z. Room for one per triangle |
 | 0x38 | offset | Changes to the display list for fading, 0x18 bytes each |
-| 0x3C | offset | Extra matrices, 12 bytes each, unknown |
+| 0x3C | offset | List of shapes, 12 bytes each: u32 0, s16 -1 or a number near a display list command, u16 0, u32 shape number. Probably shapes whose vertices or texture coordinates change while the game runs: `modelCreateInstance` copies the vertices when there are any |
 | 0x50, 0x54 | offset | Two blocks with 4 bytes per joint each (30 models), probably sizes for collision |
 | 0x58 | u32 | Size of the model |
 | 0x60 | s16 | Unknown |
@@ -492,7 +492,7 @@ all of them (39 models), s16 0. Loaded by `modelLoadActual`.
 | 0x73 | u8 | Number of textures |
 | 0x74 | u8 | Not 0: the model needs its own copy of the vertices |
 | 0x75 | u8 | Number of display list changes |
-| 0x76 | u8 | Number of extra matrices |
+| 0x76 | u8 | Number of entries at 0x3C |
 
 Offset 0x10, 0x24, 0x30, 0x40, 0x5C, 0x66 and 0x68-0x6A are filled in at run time.
 
@@ -552,7 +552,7 @@ models have animations.
 
 ### `ANIM.bin` and `ANIM.tab`
 
-2,295 animations, not compressed. Loaded by `animLoadActual`, decoded by `func_8001BCF0`.
+2,295 animations, not compressed. Loaded by `animLoadActual`, decoded by `animDecodeFrame`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -567,9 +567,17 @@ models have animations.
 | 0xA | u16[] | Channels, three rotations per track |
 
 A channel word holds a base value in its upper bits and in bits 0-3 the number of bits the
-channel has in each frame. Bit 4 announces a further word: position (when bit 4 is set in it
-too) or scale. The frames are bit strings, first channel first; the game interpolates
-between two frames.
+channel has in each frame. The frames are bit strings, first channel first. The game
+interpolates between two frames.
+
+| Word | Value in a frame |
+|---|---|
+| First: rotation | (word & 0xFFE0) + bits × 32; 65,536 = 360 degrees. Bit 4 set: another word follows |
+| Next, bit 4 set: scale | (word & 0xFFC0) + bits × 2; 1,024 = 1. Bit 5 set: a position word follows |
+| Next, otherwise: position | (word & 0xFFF0) + bits, or the whole word when it has 0 bits; in 1/32, added to the joint's own offset |
+
+A joint turns around x first, then y, then z (`animAnglesToQuat`), then its parent moves it. Of the
+502 animations whose frames have an odd total size, 91 lack their last byte in the ROM.
 
 Root movement: f32, probably scale; s16 number of points *n*; then for x, y, z and three
 rotations either 0 or a mark followed by *n* s16.
@@ -874,10 +882,91 @@ layout. Known parts:
 The checksum is the exclusive or of the first 0x2F5 u64 and of (their sum + 3); worked out by
 hand it gives the stored value. The parts not listed are not worked out.
 
-## Not worked out yet
+## Tables and empty files
 
-| File | State |
+### `TABLES.bin` and `TABLES.tab`
+
+15 small tables, 195 words, not compressed. The offsets in `TABLES.tab` count u32
+words, not bytes; the list ends with -1. `objInit` loads both files whole, and
+`tablesGet(n)` (0x800213A0) returns the address of table *n*. For a number
+outside the list it returns the start of the file, which is table 0.
+
+Only three DLLs call `tablesGet`, and nothing else touches the two files:
+
+| Caller | Table | Use |
+|---|---:|---|
+| `texscroll` (DLL 348), `texscroll2` (DLL 347) | 14 | Finds the texture that an object of this kind sets in motion |
+| `Trigger_loadTextures`, `Trigger_freeTextures` (DLL 325, commands 21 and 22) | 2 + the number in the command | Loads or frees a list of textures ahead of time |
+
+The placed triggers hold just one command of each of these two kinds. Both sit in one trigger in
+`CloudRunner - Dungeon` and name table 2, which is empty. Their flags
+(4 and 8, without 1 or 2) also keep them from ever running. So table 14 is the only one
+the game makes use of.
+
+| Table | Words | Contents | Read by |
+|---:|---:|---|---|
+| 0 | 18 | u32 list, ended by -1: 17 numbers from 2,283 to 4,233, two of them twice. Probably textures of an older build | Nothing |
+| 1 | 1 | Only -1: an empty list | Nothing |
+| 2 | 1 | Only -1: an empty texture list | A trigger command that never runs |
+| 3 | 8 | u32 list, ended by -1: 4586, 4587, 4597, 4108, 4112, 4232, 3910 | Nothing. Trigger list 1, but no trigger names it |
+| 4 | 2 | u32 list, ended by -1: 5220 | Nothing. Trigger list 2, but no trigger names it |
+| 5 | 2 | Four u16: 35, 105, 51, 29 | Nothing |
+| 6 | 32 | f32: 120 everywhere, only number 1 is 320 | Nothing |
+| 7 | 32 | f32: 120 everywhere, only number 0 is 640 | Nothing |
+| 8 | 2 | u8: 3, 5, 7, 10, 12, 15, 20 and a filler byte | Nothing |
+| 9 | 2 | u8: 0, 0, 10, 20, 35, 50, 75, 100 | Nothing |
+| 10 | 2 | u8: 0, 10, 20, 30, 40 and three filler bytes | Nothing |
+| 11 | 30 | 15 pairs of f32: (0.075, 1.13), (0.085, 1.11), (0.1, 1.07), (0.11, 1.04), (0.12, 1.0), then ten times (0.07, 1.0) | Nothing |
+| 12 | 3 | u8: 0, 80, 180, 220, 255, then zeros | Nothing |
+| 13 | 2 | u8: 80, 100, 100, 60, 80, 100 and two filler bytes | Nothing |
+| 14 | 58 | u32: 0x8000 + number in `TEX1.bin`, 0 = none; 47 are filled | `texscroll`, `texscroll2` |
+
+Tables 3 and 4 have the form the trigger commands expect, but their numbers cannot be right for
+this ROM: the commands take them as texture ids, and `TEXTABLE.bin` ends at 1,414. `TEX1.bin` is too
+short for them as well, with 3,653 entries at most. What the numbers in tables 5 to 13 were for is not known. They do not
+occur a second time anywhere in the ROM, so no code holds a copy of them.
+
+The s16 at 0x18 of a placed `texscroll` or `texscroll2` is the entry of table 14, and
+the s16 at 0x20 of a `texscroll2` a second one (-1 = none).
+Checked: all 47 numbers exist in `TEX1.bin`, and all 343 placed objects have a first entry inside the
+table. 22 objects in six shrines (`MMShrine`, `ECShrine`, `GPShrine`, `CCShrine`, `WGShrine`, `NWShrine`)
+give 300 as the second, far behind the end of the file: the game reads whatever is in memory there.
+
+### `VOXOBJ.bin` and `VOXOBJ.tab`
+
+Meant for voxel maps of moving objects, so that characters could find their way on a ship
+or a lift. The feature is complete in the code but has no data: `VOXOBJ.bin` has 0 bytes, and
+`VOXOBJ.tab` is 0, -1, a list with no entries.
+
+| Function | What it does |
 |---|---|
-| TABLES.bin, TABLES.tab | The container is clear: 15 tables of 32-bit words; the offsets count words. Loaded by `objInit`, read with `mapSetupGetList`. Table 14 is a list of 58 scrolling textures (0x8000 + `TEX1.bin` number, 0 = none). Table 2 is an empty texture list that one trigger uses. For the other 13 no reader was found: 0, 3 and 4 are lists of numbers up to 5,220, 6 and 7 hold 32 floats each, 11 holds pairs of floats, the rest bytes or halfwords |
-| VOXOBJ.bin, VOXOBJ.tab | Empty; the table is 0, -1. The loader `voxLoadObjectMap` expects the format of `VOXMAP.bin`, for objects |
-| CACHEFON.bin, CACHEFON2.bin | Empty, 0 bytes, never loaded |
+| `voxInit` (0x80006F50) | Loads `VOXOBJ.tab` next to `VOXMAP.tab` and counts its entries: 0 |
+| `voxSetObject` | Sets the object whose own map is used. `camcontrolUpdate` passes the parent of the followed object in every frame |
+| `voxFindMap` | Goes to `voxFindObjectMap` when such an object is set |
+| `voxFindObjectMap` | Works out the map number from the object definition and looks for it in the cache |
+| `voxQueueObjectMap`, `voxLoadObjectMap` | Load it from `VOXOBJ.bin` through the asset thread (job type 6) |
+
+The loader is the same as for [`VOXMAP.bin`](#voxmapbin-and-voxmaptab), with the same limit of 0x5000 bytes, so the
+format would be the same: compressed, one entry per block of 64 × 64 cells. The object definition
+has these fields for it:
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x7E | s8 | First entry of the object in `VOXOBJ`, -1 = none |
+| 0x7F | u8 | Bits 0-3: blocks per row |
+| 0x80, 0x82 | s16 | Cell where the object's first block starts, x and z |
+
+Checked: 0x7E is -1 in all 1,269 objects. `voxSetObject` drops such an object at
+once, so `voxFindObjectMap` and the two loaders never run.
+
+### `CACHEFON.bin` and `CACHEFON2.bin`
+
+Empty, 0 bytes each. In full the names are CACHEFONTSTAB and CACHEFONTSTEX, so they were
+probably a table and pictures for ready-drawn letters.
+
+No code can load them. Their numbers are 0x11 and 0x12. Every call of a function that reads files
+(`queueLoadFile`, `romLoadFile`, `romLoadFileTo`, `queueReadFilePart`, `romReadFilePart`,
+`romFileAddress`, `romFileSize`, `rzipReadFileSize`) in the core and in all DLLs gives the file number as a
+constant, and none of them is 0x11 or 0x12. There are two exceptions: `texLoadActual` chooses between `TEX0.bin` and `TEX1.bin`, and the
+asset thread passes on the number from the request it was sent. The font code
+reads only `FONTS.bin` (0x10) and takes its letters from `TEX0.bin`.

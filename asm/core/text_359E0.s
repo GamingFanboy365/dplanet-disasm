@@ -151,12 +151,13 @@ glabel objPrint
     /* 35BEC 80034FEC 00000000 */   nop
 endlabel objPrint
 
-glabel func_80034FF0
+/* matrix used instead of the object's own for the next draw */
+glabel objSetNextMatrix
     /* 35BF0 80034FF0 3C01800B */  lui        $at, %hi(D_800B2E1C)
     /* 35BF4 80034FF4 AC242E1C */  sw         $a0, %lo(D_800B2E1C)($at)
     /* 35BF8 80034FF8 03E00008 */  jr         $ra
     /* 35BFC 80034FFC 00000000 */   nop
-endlabel func_80034FF0
+endlabel objSetNextMatrix
 
 /* Writes the display list of an object's 3D model, its shadow and what it carries. */
 glabel objDrawModel
@@ -207,7 +208,7 @@ glabel objDrawModel
     /* 35CAC 800350AC 000A5BC0 */  sll        $t3, $t2, 15
     /* 35CB0 800350B0 05610013 */  bgez       $t3, .L80035100
     /* 35CB4 800350B4 240A00FF */   addiu     $t2, $zero, 0xFF
-    /* 35CB8 800350B8 0C007AF8 */  jal        func_8001EBE0
+    /* 35CB8 800350B8 0C007AF8 */  jal        lightIsOverhead
     /* 35CBC 800350BC 00000000 */   nop
     /* 35CC0 800350C0 10400008 */  beqz       $v0, .L800350E4
     /* 35CC4 800350C4 93AF006F */   lbu       $t7, 0x6F($sp)
@@ -389,7 +390,7 @@ glabel objDrawModel
     /* 35F44 80035344 AF2D0004 */  sw         $t5, 0x4($t9)
     /* 35F48 80035348 0C0103F4 */  jal        dlResetTexture
     /* 35F4C 8003534C 00000000 */   nop
-    /* 35F50 80035350 0C00F6D7 */  jal        func_8003DB5C
+    /* 35F50 80035350 0C00F6D7 */  jal        texResetState
     /* 35F54 80035354 00000000 */   nop
   .L80035358:
     /* 35F58 80035358 860C0006 */  lh         $t4, 0x6($s0)
@@ -595,7 +596,7 @@ glabel objDrawModel
     /* 36230 80035630 33280010 */  andi       $t0, $t9, 0x10
     /* 36234 80035634 51000012 */  beql       $t0, $zero, .L80035680
     /* 36238 80035638 8FAE0068 */   lw        $t6, 0x68($sp)
-    /* 3623C 8003563C 0C006254 */  jal        func_80018950
+    /* 3623C 8003563C 0C006254 */  jal        modelUseOpaqueCommands
     /* 36240 80035640 02202825 */   or        $a1, $s1, $zero
     /* 36244 80035644 96380034 */  lhu        $t8, 0x34($s1)
     /* 36248 80035648 3B090010 */  xori       $t1, $t8, 0x10
@@ -607,7 +608,7 @@ glabel objDrawModel
     /* 3625C 8003565C 314B0010 */  andi       $t3, $t2, 0x10
     /* 36260 80035660 55600007 */  bnel       $t3, $zero, .L80035680
     /* 36264 80035664 8FAE0068 */   lw        $t6, 0x68($sp)
-    /* 36268 80035668 0C00626A */  jal        func_800189A8
+    /* 36268 80035668 0C00626A */  jal        modelUseFadedCommands
     /* 3626C 8003566C 02202825 */   or        $a1, $s1, $zero
     /* 36270 80035670 962D0034 */  lhu        $t5, 0x34($s1)
     /* 36274 80035674 39AC0010 */  xori       $t4, $t5, 0x10
@@ -625,7 +626,7 @@ glabel objDrawModel
     /* 3629C 8003569C ADD80004 */  sw         $t8, 0x4($t6)
     /* 362A0 800356A0 0C0103F4 */  jal        dlResetTexture
     /* 362A4 800356A4 00000000 */   nop
-    /* 362A8 800356A8 0C00F6D7 */  jal        func_8003DB5C
+    /* 362A8 800356A8 0C00F6D7 */  jal        texResetState
     /* 362AC 800356AC 00000000 */   nop
   .L800356B0:
     /* 362B0 800356B0 8E0200C8 */  lw         $v0, 0xC8($s0)
@@ -910,7 +911,7 @@ glabel objDrawModelAgain
     /* 366BC 80035ABC AD580004 */  sw         $t8, 0x4($t2)
     /* 366C0 80035AC0 0C0103F4 */  jal        dlResetTexture
     /* 366C4 80035AC4 AFA2001C */   sw        $v0, 0x1C($sp)
-    /* 366C8 80035AC8 0C00F6D7 */  jal        func_8003DB5C
+    /* 366C8 80035AC8 0C00F6D7 */  jal        texResetState
     /* 366CC 80035ACC 00000000 */   nop
     /* 366D0 80035AD0 8FA2001C */  lw         $v0, 0x1C($sp)
     /* 366D4 80035AD4 8FB90024 */  lw         $t9, 0x24($sp)
@@ -1171,7 +1172,7 @@ glabel objDrawAttached
     /* 36A98 80035E98 33190010 */  andi       $t9, $t8, 0x10
     /* 36A9C 80035E9C 53200014 */  beql       $t9, $zero, .L80035EF0
     /* 36AA0 80035EA0 8CC20000 */   lw        $v0, 0x0($a2)
-    /* 36AA4 80035EA4 0C006254 */  jal        func_80018950
+    /* 36AA4 80035EA4 0C006254 */  jal        modelUseOpaqueCommands
     /* 36AA8 80035EA8 02202825 */   or        $a1, $s1, $zero
     /* 36AAC 80035EAC 96290034 */  lhu        $t1, 0x34($s1)
     /* 36AB0 80035EB0 392A0010 */  xori       $t2, $t1, 0x10
@@ -1184,7 +1185,7 @@ glabel objDrawAttached
     /* 36AC8 80035EC8 316E0010 */  andi       $t6, $t3, 0x10
     /* 36ACC 80035ECC 55C00008 */  bnel       $t6, $zero, .L80035EF0
     /* 36AD0 80035ED0 8CC20000 */   lw        $v0, 0x0($a2)
-    /* 36AD4 80035ED4 0C00626A */  jal        func_800189A8
+    /* 36AD4 80035ED4 0C00626A */  jal        modelUseFadedCommands
     /* 36AD8 80035ED8 02202825 */   or        $a1, $s1, $zero
     /* 36ADC 80035EDC 962C0034 */  lhu        $t4, 0x34($s1)
     /* 36AE0 80035EE0 398F0010 */  xori       $t7, $t4, 0x10
@@ -1203,7 +1204,7 @@ glabel objDrawAttached
     /* 36B0C 80035F0C AC490004 */  sw         $t1, 0x4($v0)
     /* 36B10 80035F10 0C0103F4 */  jal        dlResetTexture
     /* 36B14 80035F14 00000000 */   nop
-    /* 36B18 80035F18 0C00F6D7 */  jal        func_8003DB5C
+    /* 36B18 80035F18 0C00F6D7 */  jal        texResetState
     /* 36B1C 80035F1C 00000000 */   nop
   .L80035F20:
     /* 36B20 80035F20 3C03800B */  lui        $v1, %hi(D_800B2E10)
@@ -2116,7 +2117,7 @@ glabel objDrawPlain
     /* 37864 80036C64 AC790004 */  sw         $t9, 0x4($v1)
     /* 37868 80036C68 0C0103F4 */  jal        dlResetTexture
     /* 3786C 80036C6C 00000000 */   nop
-    /* 37870 80036C70 0C00F6D7 */  jal        func_8003DB5C
+    /* 37870 80036C70 0C00F6D7 */  jal        texResetState
     /* 37874 80036C74 00000000 */   nop
     /* 37878 80036C78 8FA80068 */  lw         $t0, 0x68($sp)
     /* 3787C 80036C7C 240100FF */  addiu      $at, $zero, 0xFF
@@ -2208,7 +2209,7 @@ glabel objDrawPlain
     /* 379AC 80036DAC 8FA6007C */  lw         $a2, 0x7C($sp)
     /* 379B0 80036DB0 8FA50078 */  lw         $a1, 0x78($sp)
     /* 379B4 80036DB4 8FA40074 */  lw         $a0, 0x74($sp)
-    /* 379B8 80036DB8 0C000C9E */  jal        func_80003278
+    /* 379B8 80036DB8 0C000C9E */  jal        camReturnOne
     /* 379BC 80036DBC 02003825 */   or        $a3, $s0, $zero
     /* 379C0 80036DC0 C7B00060 */  lwc1       $f16, 0x60($sp)
     /* 379C4 80036DC4 10000015 */  b          .L80036E1C
@@ -2222,7 +2223,7 @@ glabel objDrawPlain
     /* 379DC 80036DDC 8FA6007C */  lw         $a2, 0x7C($sp)
     /* 379E0 80036DE0 02003825 */  or         $a3, $s0, $zero
     /* 379E4 80036DE4 AFA80010 */  sw         $t0, 0x10($sp)
-    /* 379E8 80036DE8 0C000C9E */  jal        func_80003278
+    /* 379E8 80036DE8 0C000C9E */  jal        camReturnOne
     /* 379EC 80036DEC AFA90014 */   sw        $t1, 0x14($sp)
     /* 379F0 80036DF0 1000000B */  b          .L80036E20
     /* 379F4 80036DF4 8FAA0064 */   lw        $t2, 0x64($sp)
@@ -2234,7 +2235,7 @@ glabel objDrawPlain
     /* 37A08 80036E08 8FA6007C */  lw         $a2, 0x7C($sp)
     /* 37A0C 80036E0C 02003825 */  or         $a3, $s0, $zero
     /* 37A10 80036E10 AFA80010 */  sw         $t0, 0x10($sp)
-    /* 37A14 80036E14 0C000C9E */  jal        func_80003278
+    /* 37A14 80036E14 0C000C9E */  jal        camReturnOne
     /* 37A18 80036E18 AFA90014 */   sw        $t1, 0x14($sp)
   .L80036E1C:
     /* 37A1C 80036E1C 8FAA0064 */  lw         $t2, 0x64($sp)
@@ -2324,7 +2325,7 @@ glabel objDrawShadow
   .L80036F48:
     /* 37B48 80036F48 0C0103F4 */  jal        dlResetTexture
     /* 37B4C 80036F4C 00000000 */   nop
-    /* 37B50 80036F50 0C00F6D7 */  jal        func_8003DB5C
+    /* 37B50 80036F50 0C00F6D7 */  jal        texResetState
     /* 37B54 80036F54 00000000 */   nop
     /* 37B58 80036F58 8FBF0024 */  lw         $ra, 0x24($sp)
   .L80036F5C:
@@ -2334,7 +2335,8 @@ glabel objDrawShadow
     /* 37B68 80036F68 00000000 */   nop
 endlabel objDrawShadow
 
-glabel func_80036F6C
+/* the next object's light colour is multiplied by this colour / 256 */
+glabel objSetNextTint
     /* 37B6C 80036F6C AFA40000 */  sw         $a0, 0x0($sp)
     /* 37B70 80036F70 00047400 */  sll        $t6, $a0, 16
     /* 37B74 80036F74 AFA50004 */  sw         $a1, 0x4($sp)
@@ -2355,7 +2357,7 @@ glabel func_80036F6C
     /* 37BB0 80036FB0 A02A1754 */  sb         $t2, %lo(D_80091754)($at)
     /* 37BB4 80036FB4 03E00008 */  jr         $ra
     /* 37BB8 80036FB8 00000000 */   nop
-endlabel func_80036F6C
+endlabel objSetNextTint
 
 /* Colour and strength for the next model that objDrawModel draws. */
 glabel objSetNextColour
@@ -2386,7 +2388,8 @@ glabel objSetNextColour
     /* 37C1C 8003701C 00000000 */   nop
 endlabel objSetNextColour
 
-glabel func_80037020
+/* takes the part along a normal out of a vector; no caller */
+glabel vec3fRemoveComponent
     /* 37C20 80037020 AFA60008 */  sw         $a2, 0x8($sp)
     /* 37C24 80037024 AFA7000C */  sw         $a3, 0xC($sp)
     /* 37C28 80037028 C7A4000C */  lwc1       $f4, 0xC($sp)
@@ -2412,7 +2415,7 @@ glabel func_80037020
     /* 37C78 80037078 E7080000 */  swc1       $f8, 0x0($t8)
     /* 37C7C 8003707C 03E00008 */  jr         $ra
     /* 37C80 80037080 00000000 */   nop
-endlabel func_80037020
+endlabel vec3fRemoveComponent
     /* 37C84 80037084 00000000 */  nop
     /* 37C88 80037088 00000000 */  nop
     /* 37C8C 8003708C 00000000 */  nop

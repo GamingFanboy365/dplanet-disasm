@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import objSetAnim, 0x18
-got_import func_800267A4, 0x1C
+got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
@@ -34,7 +34,7 @@ got_import mathRnd, 0x4C
 got_import arctan2Table, 0x50
 got_import objMove, 0x54
 got_import sinTable, 0x58
-got_import func_800162F4, 0x5C
+got_import cosTable, 0x5C
 got_import objSendMessageToAll, 0x60
 dll_gp_relocs
     .word VampireBat_initStates
@@ -44,7 +44,7 @@ dll_gp_relocs
     .word VampireBat_print
     .word VampireBat_free
     .word VampireBat_moveStateHurt
-    .word VampireBat_func_A88
+    .word VampireBat_stateStart
     .word VampireBat_flyToPoint
     .word VampireBat_stateCircle
     .word VampireBat_stateChase
@@ -73,7 +73,7 @@ glabel VampireBat_initStates
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ addiu  $t6, $t6, %lo(VampireBat_moveStateFly)
 /* 003C */ addiu  $t7, $t7, %lo(VampireBat_moveStateHurt)
-/* 0040 */ addiu  $t8, $t8, %lo(VampireBat_func_A88)
+/* 0040 */ addiu  $t8, $t8, %lo(VampireBat_stateStart)
 /* 0044 */ addiu  $t9, $t9, %lo(VampireBat_stateCircle)
 /* 0048 */ addiu  $t0, $t0, %lo(VampireBat_stateChase)
 /* 004C */ addiu  $t1, $t1, %lo(VampireBat_stateFall)
@@ -198,7 +198,7 @@ glabel VampireBat_setup
 /* 0204 */ sw     $t8, 0x30($v0)
 /* 0208 */ sb     $zero, 0x25B($s1)
 .L20C:
-/* 020C */ lw     $t9, GOT_func_800267A4($gp)
+/* 020C */ lw     $t9, GOT_objHitsOff($gp)
 /* 0210 */ or     $a0, $s3, $zero
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -732,7 +732,7 @@ glabel VampireBat_moveStateHurt
 /* 09B0 */ sb     $t7, 0x341($a1)
 /* 09B4 */ beql   $t8, $zero, .LA70
 /* 09B8 */ lw     $t4, 0x54($s0)
-/* 09BC */ lw     $t9, GOT_func_800267A4($gp)
+/* 09BC */ lw     $t9, GOT_objHitsOff($gp)
 /* 09C0 */ or     $a0, $s0, $zero
 /* 09C4 */ sw     $a1, 0x2C($sp)
 /* 09C8 */ jalr   $t9
@@ -785,7 +785,8 @@ glabel VampireBat_moveStateHurt
 /* 0A80 */ jr     $ra
 /* 0A84 */ addiu  $sp, $sp, 0x28
 
-glabel VampireBat_func_A88
+# same code as BassaltWeavel_stateStart
+glabel VampireBat_stateStart
 /* 0A88 */ lui    $gp, 0x0
 /* 0A8C */ ori    $gp, $gp, 0x0
 /* 0A90 */ nop
@@ -1014,7 +1015,7 @@ glabel VampireBat_stateCircle
 /* 0DC0 */ cvt.s.w $f16, $f10
 /* 0DC4 */ add.s  $f4, $f16, $f18
 /* 0DC8 */ swc1   $f4, 0x10($s0)
-/* 0DCC */ lw     $t9, GOT_func_800162F4($gp)
+/* 0DCC */ lw     $t9, GOT_cosTable($gp)
 /* 0DD0 */ lh     $a0, 0x26($sp)
 /* 0DD4 */ jalr   $t9
 /* 0DD8 */ nop

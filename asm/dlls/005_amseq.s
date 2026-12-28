@@ -54,17 +54,17 @@ got_import mmFree, 0x28
 got_import alSeqFileNew, 0x2C
 got_import bcopy, 0x30
 got_func   amSeqPlaySongEx, 0x34
-got_import func_80066F40, 0x38
-got_import func_80067030, 0x3C
-got_import func_80012348, 0x40
+got_import n_alSeqpStop, 0x38
+got_import n_alSeqpSetVol, 0x3C
+got_import amMusicIsOn, 0x40
 got_import n_alCSPNew, 0x44
-got_import func_80066F90, 0x48
-got_import func_80066EC0, 0x4C
-got_import func_80067160, 0x50
+got_import n_alSeqpSetBank, 0x48
+got_import n_alSeqpDelete, 0x4C
+got_import n_alSeqpGetState, 0x50
 got_import bitTableGet, 0x54
 got_import n_alCSeqNew, 0x58
-got_import func_80066FE0, 0x5C
-got_import func_80066EF0, 0x60
+got_import n_alSeqpSetSeq, 0x5C
+got_import n_alSeqpPlay, 0x60
 got_import n_alSeqpSetTempo, 0x64
 got_import n_alCSPSendControl6A, 0x68
 got_import n_alCSPSendChlFade, 0x6C
@@ -1098,7 +1098,7 @@ glabel amSeqStop
 /* 0E68 */ andi   $t9, $a0, 0x1
 /* 0E6C */ beql   $t9, $zero, .LED8
 /* 0E70 */ lw     $ra, 0x1C($sp)
-/* 0E74 */ lw     $t9, GOT_func_80066F40($gp)
+/* 0E74 */ lw     $t9, GOT_n_alSeqpStop($gp)
 /* 0E78 */ addiu  $a0, $v0, 0x4
 /* 0E7C */ sw     $v1, 0x24($sp)
 /* 0E80 */ jalr   $t9
@@ -1205,7 +1205,7 @@ glabel amSeqSetVolume
 /* 0FD0 */ sh     $t9, 0x0($a3)
 /* 0FD4 */ lw     $t0, %lo(bss_0)($t0)
 /* 0FD8 */ andi   $t3, $t9, 0xFFFF
-/* 0FDC */ lw     $t9, GOT_func_80067030($gp)
+/* 0FDC */ lw     $t9, GOT_n_alSeqpSetVol($gp)
 /* 0FE0 */ lw     $v0, 0x0($t0)
 /* 0FE4 */ lh     $t1, 0x190($v0)
 /* 0FE8 */ addiu  $a0, $v0, 0x4
@@ -1225,7 +1225,7 @@ glabel amSeqSetVolume
 /* 1020 */ addiu  $a0, $v0, 0x4
 /* 1024 */ sra    $t8, $t7, 4
 /* 1028 */ multu  $t8, $t9
-/* 102C */ lw     $t9, GOT_func_80067030($gp)
+/* 102C */ lw     $t9, GOT_n_alSeqpSetVol($gp)
 /* 1030 */ mflo   $a1
 /* 1034 */ sll    $t0, $a1, 16
 /* 1038 */ jalr   $t9
@@ -1233,7 +1233,7 @@ glabel amSeqSetVolume
 /* 1040 */ lw     $gp, 0x18($sp)
 /* 1044 */ lw     $t2, GOT_bss($gp)
 /* 1048 */ lw     $t5, GOT_bss($gp)
-/* 104C */ lw     $t9, GOT_func_80067030($gp)
+/* 104C */ lw     $t9, GOT_n_alSeqpSetVol($gp)
 /* 1050 */ lw     $t2, %lo(bss_0)($t2)
 /* 1054 */ lhu    $t5, %lo(bss_2C)($t5)
 /* 1058 */ lw     $v0, 0x8($t2)
@@ -1353,7 +1353,7 @@ glabel amSeqControl
 /* 1198 */ sw     $s2, 0x1C($sp)
 /* 119C */ sw     $s1, 0x18($sp)
 /* 11A0 */ sw     $s0, 0x14($sp)
-/* 11A4 */ lw     $t9, GOT_func_80012348($gp)
+/* 11A4 */ lw     $t9, GOT_amMusicIsOn($gp)
 /* 11A8 */ jalr   $t9
 /* 11AC */ nop
 /* 11B0 */ beqz   $v0, .L1210
@@ -1592,7 +1592,7 @@ glabel amSeqNewPlayer
 /* 1420 */ lw     $a0, 0x24($sp)
 /* 1424 */ lw     $t3, GOT_bss($gp)
 /* 1428 */ sll    $t5, $t4, 2
-/* 142C */ lw     $t9, GOT_func_80066F90($gp)
+/* 142C */ lw     $t9, GOT_n_alSeqpSetBank($gp)
 /* 1430 */ lw     $t3, %lo(bss_4)($t3)
 /* 1434 */ addu   $t6, $t3, $t5
 /* 1438 */ lw     $t7, 0x0($t6)
@@ -1633,7 +1633,7 @@ glabel amSeqFreePlayer
 /* 14B0 */ sw     $ra, 0x1C($sp)
 /* 14B4 */ sw     $gp, 0x18($sp)
 /* 14B8 */ sw     $a0, 0x20($sp)
-/* 14BC */ lw     $t9, GOT_func_80066EC0($gp)
+/* 14BC */ lw     $t9, GOT_n_alSeqpDelete($gp)
 /* 14C0 */ lw     $a0, 0x20($sp)
 /* 14C4 */ jalr   $t9
 /* 14C8 */ addiu  $a0, $a0, 0x4
@@ -1682,14 +1682,14 @@ glabel amSeqStartQueued
 /* 1564 */ lbu    $t9, 0x1FC($s4)
 /* 1568 */ beql   $t9, $zero, .L1900
 /* 156C */ lw     $ra, 0x3C($sp)
-/* 1570 */ lw     $t9, GOT_func_80067160($gp)
+/* 1570 */ lw     $t9, GOT_n_alSeqpGetState($gp)
 /* 1574 */ addiu  $s6, $s4, 0x4
 /* 1578 */ or     $a0, $s6, $zero
 /* 157C */ jalr   $t9
 /* 1580 */ nop
 /* 1584 */ beqz   $v0, .L15B4
 /* 1588 */ lw     $gp, 0x38($sp)
-/* 158C */ lw     $t9, GOT_func_80066F40($gp)
+/* 158C */ lw     $t9, GOT_n_alSeqpStop($gp)
 /* 1590 */ or     $a0, $s6, $zero
 /* 1594 */ jalr   $t9
 /* 1598 */ nop
@@ -1781,12 +1781,12 @@ glabel amSeqStartQueued
 /* 16D4 */ lw     $gp, 0x38($sp)
 /* 16D8 */ or     $a0, $s6, $zero
 /* 16DC */ or     $a1, $s0, $zero
-/* 16E0 */ lw     $t9, GOT_func_80066FE0($gp)
+/* 16E0 */ lw     $t9, GOT_n_alSeqpSetSeq($gp)
 /* 16E4 */ jalr   $t9
 /* 16E8 */ nop
 /* 16EC */ lw     $gp, 0x38($sp)
 /* 16F0 */ or     $a0, $s6, $zero
-/* 16F4 */ lw     $t9, GOT_func_80066EF0($gp)
+/* 16F4 */ lw     $t9, GOT_n_alSeqpPlay($gp)
 /* 16F8 */ jalr   $t9
 /* 16FC */ nop
 /* 1700 */ lh     $t2, 0x1FE($s4)
@@ -1832,7 +1832,7 @@ glabel amSeqStartQueued
 /* 1794 */ lhu    $t0, %lo(bss_2C)($t0)
 /* 1798 */ sra    $t9, $t8, 4
 /* 179C */ multu  $t9, $t0
-/* 17A0 */ lw     $t9, GOT_func_80067030($gp)
+/* 17A0 */ lw     $t9, GOT_n_alSeqpSetVol($gp)
 /* 17A4 */ mflo   $a1
 /* 17A8 */ sll    $t1, $a1, 16
 /* 17AC */ jalr   $t9
@@ -1957,7 +1957,7 @@ glabel amSeqUpdatePlayer
 /* 1960 */ andi   $a1, $a0, 0xFF
 /* 1964 */ lw     $t6, GOT_bss($gp)
 /* 1968 */ sll    $t7, $a1, 2
-/* 196C */ lw     $t9, GOT_func_80067160($gp)
+/* 196C */ lw     $t9, GOT_n_alSeqpGetState($gp)
 /* 1970 */ lw     $t6, %lo(bss_0)($t6)
 /* 1974 */ addu   $t8, $t6, $t7
 /* 1978 */ lw     $s1, 0x0($t8)
@@ -1980,7 +1980,7 @@ glabel amSeqUpdatePlayer
 /* 19BC */ nop
 /* 19C0 */ bnez   $v0, .L19DC
 /* 19C4 */ sh     $v0, 0x190($s1)
-/* 19C8 */ lw     $t9, GOT_func_80066F40($gp)
+/* 19C8 */ lw     $t9, GOT_n_alSeqpStop($gp)
 /* 19CC */ or     $a0, $s5, $zero
 /* 19D0 */ jalr   $t9
 /* 19D4 */ nop
@@ -2017,7 +2017,7 @@ glabel amSeqUpdatePlayer
 /* 1A44 */ nop
 /* 1A48 */ bnez   $v0, .L1A64
 /* 1A4C */ sh     $v0, 0x190($s1)
-/* 1A50 */ lw     $t9, GOT_func_80066F40($gp)
+/* 1A50 */ lw     $t9, GOT_n_alSeqpStop($gp)
 /* 1A54 */ or     $a0, $s5, $zero
 /* 1A58 */ jalr   $t9
 /* 1A5C */ nop
@@ -2028,7 +2028,7 @@ glabel amSeqUpdatePlayer
 /* 1A6C */ or     $a0, $s5, $zero
 /* 1A70 */ lhu    $t1, %lo(bss_2C)($t1)
 /* 1A74 */ sra    $t0, $t9, 4
-/* 1A78 */ lw     $t9, GOT_func_80067030($gp)
+/* 1A78 */ lw     $t9, GOT_n_alSeqpSetVol($gp)
 /* 1A7C */ multu  $t0, $t1
 /* 1A80 */ mflo   $a1
 /* 1A84 */ sll    $t2, $a1, 16
@@ -2866,7 +2866,7 @@ glabel amSeqRunAction
 /* 2684 */ addiu  $a0, $s1, 0x4
 /* 2688 */ andi   $t1, $t9, 0xFFFE
 /* 268C */ sb     $t1, 0x0($s1)
-/* 2690 */ lw     $t9, GOT_func_80066F40($gp)
+/* 2690 */ lw     $t9, GOT_n_alSeqpStop($gp)
 /* 2694 */ jalr   $t9
 /* 2698 */ nop
 /* 269C */ lw     $gp, 0x40($sp)

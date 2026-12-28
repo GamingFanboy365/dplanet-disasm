@@ -588,7 +588,8 @@ endlabel shadowSoftenPicture
 
 /* Handwritten function */
 
-glabel func_8005320C
+/* mixes two pictures of 1024 bytes by a share; no caller */
+glabel pixelBlendBytes
     /* 53E0C 8005320C 24880400 */  addiu      $t0, $a0, 0x400
   .L80053210:
     /* 53E10 80053210 90890000 */  lbu        $t1, 0x0($a0)
@@ -607,9 +608,10 @@ glabel func_8005320C
     /* 53E40 80053240 24C60001 */   addiu     $a2, $a2, 0x1
     /* 53E44 80053244 03E00008 */  jr         $ra
     /* 53E48 80053248 00000000 */   nop
-endlabel func_8005320C
+endlabel pixelBlendBytes
 
-glabel func_8005324C
+/* averages two runs of 16-bit pixels, four at a time */
+glabel pixelAverageLines
     /* 53E4C 8005324C 3C0B800A */  lui        $t3, %hi(D_8009AA60)
     /* 53E50 80053250 DD6BAA60 */  ld         $t3, %lo(D_8009AA60)($t3)
   .L80053254:
@@ -627,9 +629,10 @@ glabel func_8005324C
     /* 53E80 80053280 24A50008 */   addiu     $a1, $a1, 0x8
     /* 53E84 80053284 03E00008 */  jr         $ra
     /* 53E88 80053288 00000000 */   nop
-endlabel func_8005324C
+endlabel pixelAverageLines
 
-glabel func_8005328C
+/* copies words chosen by a table of indexes into two rows, leaving out zeros; no caller; probably */
+glabel pixelCopyMasked
     /* 53E8C 8005328C 24891E80 */  addiu      $t1, $a0, 0x1E80
   .L80053290:
     /* 53E90 80053290 24980080 */  addiu      $t8, $a0, 0x80
@@ -661,7 +664,7 @@ glabel func_8005328C
   .L800532EC:
     /* 53EEC 800532EC 03E00008 */  jr         $ra
     /* 53EF0 800532F0 00000000 */   nop
-endlabel func_8005328C
+endlabel pixelCopyMasked
     /* 53EF4 800532F4 00000000 */  nop
     /* 53EF8 800532F8 00000000 */  nop
     /* 53EFC 800532FC 00000000 */  nop

@@ -32,13 +32,13 @@ got_import objFindNearestInGroup, 0x38
 got_import trackGetBlockByIndex, 0x3C
 got_import bitTableSet, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_8002394C, 0x48
+got_import objGetSidekick, 0x48
 got_import vec3fDistanceSquared, 0x4C
 got_import mmFree, 0x50
 got_import objRemoveFromGroup, 0x54
 got_import gDLL_modgfx, 0x58
 got_import D_80092A70, 0x5C
-got_import func_8001647C, 0x60
+got_import mathFloor, 0x60
 got_import D_80092A74, 0x64
 dll_gp_relocs
     .word GroundAnimator_setup
@@ -653,7 +653,7 @@ glabel GroundAnimator_control
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x38($sp)
 /* 08B0 */ or     $s1, $v0, $zero
-/* 08B4 */ lw     $t9, GOT_func_8002394C($gp)
+/* 08B4 */ lw     $t9, GOT_objGetSidekick($gp)
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
 /* 08C0 */ lw     $gp, 0x38($sp)
@@ -803,7 +803,7 @@ glabel GroundAnimator_measure
 /* 0AAC */ mtc1   $at, $f20
 /* 0AB0 */ lw     $at, GOT_D_80092A70($gp)
 /* 0AB4 */ lwc1   $f4, 0xC($s0)
-/* 0AB8 */ lw     $t9, GOT_func_8001647C($gp)
+/* 0AB8 */ lw     $t9, GOT_mathFloor($gp)
 /* 0ABC */ lwc1   $f6, 0x0($at)
 /* 0AC0 */ sw     $v0, 0x40($sp)
 /* 0AC4 */ sw     $a3, 0x74($sp)
@@ -814,7 +814,7 @@ glabel GroundAnimator_measure
 /* 0AD8 */ sw     $v0, 0x48($sp)
 /* 0ADC */ lwc1   $f10, 0x14($s0)
 /* 0AE0 */ lw     $at, GOT_D_80092A74($gp)
-/* 0AE4 */ lw     $t9, GOT_func_8001647C($gp)
+/* 0AE4 */ lw     $t9, GOT_mathFloor($gp)
 /* 0AE8 */ lwc1   $f4, 0x0($at)
 /* 0AEC */ sub.s  $f6, $f10, $f4
 /* 0AF0 */ jalr   $t9

@@ -126,15 +126,15 @@ glabel footprintInit
     /* 5D544 8005C944 8CF80000 */  lw         $t8, 0x0($a3)
     /* 5D548 8005C948 E7020058 */  swc1       $f2, 0x58($t8)
     /* 5D54C 8005C94C 8CF90000 */  lw         $t9, 0x0($a3)
-    /* 5D550 8005C950 0C00F35F */  jal        func_8003CD7C
+    /* 5D550 8005C950 0C00F35F */  jal        texLoad
     /* 5D554 8005C954 E720005C */   swc1      $f0, 0x5C($t9)
     /* 5D558 8005C958 3C01800C */  lui        $at, %hi(D_800BCC68)
     /* 5D55C 8005C95C AC22CC68 */  sw         $v0, %lo(D_800BCC68)($at)
-    /* 5D560 8005C960 0C00F35F */  jal        func_8003CD7C
+    /* 5D560 8005C960 0C00F35F */  jal        texLoad
     /* 5D564 8005C964 24040019 */   addiu     $a0, $zero, 0x19
     /* 5D568 8005C968 3C01800C */  lui        $at, %hi(D_800BCC6C)
     /* 5D56C 8005C96C AC22CC6C */  sw         $v0, %lo(D_800BCC6C)($at)
-    /* 5D570 8005C970 0C00F35F */  jal        func_8003CD7C
+    /* 5D570 8005C970 0C00F35F */  jal        texLoad
     /* 5D574 8005C974 2404001A */   addiu     $a0, $zero, 0x1A
     /* 5D578 8005C978 3C01800C */  lui        $at, %hi(D_800BCC70)
     /* 5D57C 8005C97C AC22CC70 */  sw         $v0, %lo(D_800BCC70)($at)
@@ -853,7 +853,8 @@ glabel footprintMake
     /* 5DFA0 8005D3A0 27BD00C8 */   addiu     $sp, $sp, 0xC8
 endlabel footprintMake
 
-glabel func_8005D3A4
+/* one of five sound tables; Sabre_setup takes 3 to 5 */
+glabel objGetPlayerSounds
     /* 5DFA4 8005D3A4 2C810006 */  sltiu      $at, $a0, 0x6
     /* 5DFA8 8005D3A8 10200015 */  beqz       $at, .L8005D400
     /* 5DFAC 8005D3AC 00047080 */   sll       $t6, $a0, 2
@@ -887,7 +888,7 @@ glabel func_8005D3A4
     /* 5E004 8005D404 24422F54 */  addiu      $v0, $v0, %lo(D_80092F54)
     /* 5E008 8005D408 03E00008 */  jr         $ra
     /* 5E00C 8005D40C 00000000 */   nop
-endlabel func_8005D3A4
+endlabel objGetPlayerSounds
 
 /* DKR 61% (video_init). */
 glabel viInit
@@ -965,7 +966,7 @@ glabel viInit
   .L8005D51C:
     /* 5E11C 8005D51C 0C017676 */  jal        viResetTiming
     /* 5E120 8005D520 00000000 */   nop
-    /* 5E124 8005D524 0C017594 */  jal        func_8005D650
+    /* 5E124 8005D524 0C017594 */  jal        viSetMode
     /* 5E128 8005D528 8FA40018 */   lw        $a0, 0x18($sp)
     /* 5E12C 8005D52C 8FB80020 */  lw         $t8, 0x20($sp)
     /* 5E130 8005D530 3C02800C */  lui        $v0, %hi(D_800BCE00)
@@ -1045,26 +1046,29 @@ glabel viInit
     /* 5E24C 8005D64C 00000000 */   nop
 endlabel viInit
 
-glabel func_8005D650
+/* stores the video mode number */
+glabel viSetMode
     /* 5E250 8005D650 3C01800C */  lui        $at, %hi(D_800BCE10)
     /* 5E254 8005D654 AC24CE10 */  sw         $a0, %lo(D_800BCE10)($at)
     /* 5E258 8005D658 03E00008 */  jr         $ra
     /* 5E25C 8005D65C 00000000 */   nop
-endlabel func_8005D650
+endlabel viSetMode
 
-glabel func_8005D660
+/* returns the video mode number */
+glabel viGetMode
     /* 5E260 8005D660 3C02800C */  lui        $v0, %hi(D_800BCE10)
     /* 5E264 8005D664 8C42CE10 */  lw         $v0, %lo(D_800BCE10)($v0)
     /* 5E268 8005D668 03E00008 */  jr         $ra
     /* 5E26C 8005D66C 00000000 */   nop
-endlabel func_8005D660
+endlabel viGetMode
 
-glabel func_8005D670
+/* returns the video message queue; no caller */
+glabel viGetMesgQueue
     /* 5E270 8005D670 3C02800C */  lui        $v0, %hi(D_800BCCE0)
     /* 5E274 8005D674 2442CCE0 */  addiu      $v0, $v0, %lo(D_800BCCE0)
     /* 5E278 8005D678 03E00008 */  jr         $ra
     /* 5E27C 8005D67C 00000000 */   nop
-endlabel func_8005D670
+endlabel viGetMesgQueue
 
 /* DKR 88% (fb_mode_size). */
 glabel viGetFbSize
@@ -1092,7 +1096,7 @@ endlabel viGetFbSize
 glabel viGetSize
     /* 5E2C8 8005D6C8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5E2CC 8005D6CC AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 5E2D0 8005D6D0 0C016F0E */  jal        func_8005BC38
+    /* 5E2D0 8005D6D0 0C016F0E */  jal        shadowPictureGetSize
     /* 5E2D4 8005D6D4 27A4001C */   addiu     $a0, $sp, 0x1C
     /* 5E2D8 8005D6D8 1440000D */  bnez       $v0, .L8005D710
     /* 5E2DC 8005D6DC 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -1324,12 +1328,13 @@ glabel viResetTiming
     /* 5E5FC 8005D9FC 00000000 */   nop
 endlabel viResetTiming
 
-glabel func_8005DA00
+/* least number of retraces per picture; CRCloudRace and IMIceMountain */
+glabel viSetMinFrames
     /* 5E600 8005DA00 3C01800C */  lui        $at, %hi(D_800BCE34)
     /* 5E604 8005DA04 A024CE34 */  sb         $a0, %lo(D_800BCE34)($at)
     /* 5E608 8005DA08 03E00008 */  jr         $ra
     /* 5E60C 8005DA0C 00000000 */   nop
-endlabel func_8005DA00
+endlabel viSetMinFrames
 
 /* Shows the finished picture and waits for the frame rate; returns the frames passed. */
 glabel viSwap
@@ -1405,7 +1410,7 @@ glabel viSwap
     /* 5E708 8005DB08 83393060 */  lb         $t9, %lo(D_80093060)($t9)
     /* 5E70C 8005DB0C 13200036 */  beqz       $t9, .L8005DBE8
     /* 5E710 8005DB10 00000000 */   nop
-    /* 5E714 8005DB14 0C017598 */  jal        func_8005D660
+    /* 5E714 8005DB14 0C017598 */  jal        viGetMode
     /* 5E718 8005DB18 00000000 */   nop
     /* 5E71C 8005DB1C 3C038009 */  lui        $v1, %hi(D_80093060)
     /* 5E720 8005DB20 80633060 */  lb         $v1, %lo(D_80093060)($v1)
@@ -1413,7 +1418,7 @@ glabel viSwap
     /* 5E728 8005DB28 00402025 */  or         $a0, $v0, $zero
     /* 5E72C 8005DB2C 5461000C */  bnel       $v1, $at, .L8005DB60
     /* 5E730 8005DB30 24010002 */   addiu     $at, $zero, 0x2
-    /* 5E734 8005DB34 0C017594 */  jal        func_8005D650
+    /* 5E734 8005DB34 0C017594 */  jal        viSetMode
     /* 5E738 8005DB38 00000000 */   nop
     /* 5E73C 8005DB3C 3C04800C */  lui        $a0, %hi(D_800BCE0C)
     /* 5E740 8005DB40 0C0175A0 */  jal        viGetFbSize
@@ -1462,12 +1467,12 @@ glabel viSwap
     /* 5E7E0 8005DBE0 10000013 */  b          .L8005DC30
     /* 5E7E4 8005DBE4 A02D3060 */   sb        $t5, %lo(D_80093060)($at)
   .L8005DBE8:
-    /* 5E7E8 8005DBE8 0C005107 */  jal        func_8001441C
+    /* 5E7E8 8005DBE8 0C005107 */  jal        mainGetPauseState
     /* 5E7EC 8005DBEC 00000000 */   nop
     /* 5E7F0 8005DBF0 24010001 */  addiu      $at, $zero, 0x1
     /* 5E7F4 8005DBF4 1441000C */  bne        $v0, $at, .L8005DC28
     /* 5E7F8 8005DBF8 3C04800C */   lui       $a0, %hi(D_800BCCAC)
-    /* 5E7FC 8005DBFC 0C00510F */  jal        func_8001443C
+    /* 5E7FC 8005DBFC 0C00510F */  jal        mainSetPauseState
     /* 5E800 8005DC00 24040002 */   addiu     $a0, $zero, 0x2
     /* 5E804 8005DC04 3C04800C */  lui        $a0, %hi(D_800BCCA8)
     /* 5E808 8005DC08 3C05800C */  lui        $a1, %hi(D_800BCE08)
@@ -1482,7 +1487,7 @@ glabel viSwap
     /* 5E828 8005DC28 0C01FA00 */  jal        osViSwapBuffer
     /* 5E82C 8005DC2C 8C84CCAC */   lw        $a0, %lo(D_800BCCAC)($a0)
   .L8005DC30:
-    /* 5E830 8005DC30 0C004080 */  jal        func_80010200
+    /* 5E830 8005DC30 0C004080 */  jal        joySendFrameDone
     /* 5E834 8005DC34 00000000 */   nop
     /* 5E838 8005DC38 0C0177BA */  jal        viReadDepths
     /* 5E83C 8005DC3C 00000000 */   nop
@@ -1498,16 +1503,18 @@ glabel viSwap
     /* 5E864 8005DC64 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel viSwap
 
-glabel func_8005DC68
+/* nothing but a return */
+glabel viEmptyDC68
     /* 5E868 8005DC68 03E00008 */  jr         $ra
     /* 5E86C 8005DC6C 00000000 */   nop
-endlabel func_8005DC68
+endlabel viEmptyDC68
 
-glabel func_8005DC70
+/* nothing but a return */
+glabel viEmptyDC70
     /* 5E870 8005DC70 AFA40000 */  sw         $a0, 0x0($sp)
     /* 5E874 8005DC74 03E00008 */  jr         $ra
     /* 5E878 8005DC78 00000000 */   nop
-endlabel func_8005DC70
+endlabel viEmptyDC70
 
 /* Average: a sum divided by the number of frames. */
 glabel viGetAverage
@@ -1562,19 +1569,21 @@ glabel viSwapFb
     /* 5E928 8005DD28 00000000 */   nop
 endlabel viSwapFb
 
-glabel func_8005DD2C
+/* returns the address of the depth buffer */
+glabel viGetDepthBuffer
     /* 5E92C 8005DD2C 3C028009 */  lui        $v0, %hi(D_80093010)
     /* 5E930 8005DD30 8C423010 */  lw         $v0, %lo(D_80093010)($v0)
     /* 5E934 8005DD34 03E00008 */  jr         $ra
     /* 5E938 8005DD38 00000000 */   nop
-endlabel func_8005DD2C
+endlabel viGetDepthBuffer
 
-glabel func_8005DD3C
+/* returns the buffer viSwap copies the picture to on pausing */
+glabel viGetPausePicture
     /* 5E93C 8005DD3C 3C02800C */  lui        $v0, %hi(D_800BCE08)
     /* 5E940 8005DD40 8C42CE08 */  lw         $v0, %lo(D_800BCE08)($v0)
     /* 5E944 8005DD44 03E00008 */  jr         $ra
     /* 5E948 8005DD48 00000000 */   nop
-endlabel func_8005DD3C
+endlabel viGetPausePicture
 
 /* Asks for the depth at a screen position; gives last frame's answer. */
 glabel viReadDepth
@@ -1759,7 +1768,7 @@ glabel viSetHighRes
     /* 5EBC0 8005DFC0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5EBC4 8005DFC4 10800016 */  beqz       $a0, .L8005E020
     /* 5EBC8 8005DFC8 00000000 */   nop
-    /* 5EBCC 8005DFCC 0C017594 */  jal        func_8005D650
+    /* 5EBCC 8005DFCC 0C017594 */  jal        viSetMode
     /* 5EBD0 8005DFD0 24040007 */   addiu     $a0, $zero, 0x7
     /* 5EBD4 8005DFD4 3C028009 */  lui        $v0, %hi(D_80093020)
     /* 5EBD8 8005DFD8 24423020 */  addiu      $v0, $v0, %lo(D_80093020)
@@ -1781,7 +1790,7 @@ glabel viSetHighRes
     /* 5EC18 8005E018 10000015 */  b          .L8005E070
     /* 5EC1C 8005E01C A02FCE2C */   sb        $t7, %lo(D_800BCE2C)($at)
   .L8005E020:
-    /* 5EC20 8005E020 0C017594 */  jal        func_8005D650
+    /* 5EC20 8005E020 0C017594 */  jal        viSetMode
     /* 5EC24 8005E024 24040001 */   addiu     $a0, $zero, 0x1
     /* 5EC28 8005E028 3C028009 */  lui        $v0, %hi(D_80093020)
     /* 5EC2C 8005E02C 24423020 */  addiu      $v0, $v0, %lo(D_80093020)

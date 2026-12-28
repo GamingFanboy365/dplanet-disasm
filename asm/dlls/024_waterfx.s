@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_8003CD7C, 0x14
+got_import texLoad, 0x14
 got_func   waterfxInit, 0x18
 got_import mmFree, 0x1C
 got_import texFree, 0x20
@@ -32,7 +32,7 @@ got_import dlSetOtherMode, 0x40
 got_import dlSetPrimColour, 0x44
 got_import camPushTransform, 0x48
 got_import dlTriangles, 0x4C
-got_import func_8003DB5C, 0x50
+got_import texResetState, 0x50
 got_import mathRnd, 0x54
 got_import sinCosF_A, 0x58
 got_import sinCosF_B, 0x5C
@@ -88,7 +88,7 @@ glabel waterfx_ctor
 /* 007C */ addiu  $a0, $zero, 0x56
 /* 0080 */ sw     $t9, %lo(bss_0)($at)
 /* 0084 */ lw     $at, GOT_bss($gp)
-/* 0088 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0088 */ lw     $t9, GOT_texLoad($gp)
 /* 008C */ sw     $t0, %lo(bss_8)($at)
 /* 0090 */ lw     $at, GOT_bss($gp)
 /* 0094 */ sw     $t1, %lo(bss_10)($at)
@@ -116,19 +116,19 @@ glabel waterfx_ctor
 /* 00EC */ sw     $zero, %lo(bss_30)($at)
 /* 00F0 */ lw     $gp, 0x18($sp)
 /* 00F4 */ addiu  $a0, $zero, 0x59
-/* 00F8 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 00F8 */ lw     $t9, GOT_texLoad($gp)
 /* 00FC */ lw     $at, GOT_bss($gp)
 /* 0100 */ jalr   $t9
 /* 0104 */ sw     $v0, %lo(bss_40)($at)
 /* 0108 */ lw     $gp, 0x18($sp)
 /* 010C */ addiu  $a0, $zero, 0x22
-/* 0110 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0110 */ lw     $t9, GOT_texLoad($gp)
 /* 0114 */ lw     $at, GOT_bss($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ sw     $v0, %lo(bss_44)($at)
 /* 0120 */ lw     $gp, 0x18($sp)
 /* 0124 */ addiu  $a0, $zero, 0x57
-/* 0128 */ lw     $t9, GOT_func_8003CD7C($gp)
+/* 0128 */ lw     $t9, GOT_texLoad($gp)
 /* 012C */ lw     $at, GOT_bss($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ sw     $v0, %lo(bss_48)($at)
@@ -1340,7 +1340,7 @@ glabel waterfxDraw
 /* 1304 */ addiu  $at, $zero, 0x1E
 /* 1308 */ bne    $s1, $at, .L1214
 /* 130C */ addiu  $s2, $s2, 0x1C
-/* 1310 */ lw     $t9, GOT_func_8003DB5C($gp)
+/* 1310 */ lw     $t9, GOT_texResetState($gp)
 /* 1314 */ jalr   $t9
 /* 1318 */ nop
 /* 131C */ lw     $gp, 0x54($sp)
