@@ -33,7 +33,7 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   and is [fixed](fixed_version.md#too-many-collision-faces-at-one-place). The cause,
   a missing call in `Tricky_setup`, is [fixed](fixed_version.md#tricky-starts-where-he-stands) as well. Left to do: the setup of seven other objects has the same gap (DLLs 280
   `SidekickBall`, 358, 369, 381, 505, 615 and 793). The longer list protects them, and no crash with them has been seen.
-* **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
+* **Sabre is back.** Done: model, texts and voices. Where a character never says "Sabre" in any recording, the name is [left out](fixed_version.md#sabre-is-back).
 * **From start to end.** Done as far as known: the [ten places where the story breaks](story.md) are closed, with Rare's own scenes and levels where the ROM has them. Left to
   do: a real playthrough, because each step was only tried by itself.
 * One candidate for later: the

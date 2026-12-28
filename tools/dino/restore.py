@@ -3,6 +3,8 @@
 Everything is taken from the user's own ROM; nothing of the game is stored here."""
 import struct
 
+from . import speech
+
 
 def u32s(data):
     return list(struct.unpack(f">{len(data) // 4}I", data))
@@ -28,15 +30,119 @@ def sabre_model(files, inner):
     inner["MODELS.bin"] = moves
 
 
-# Text number: [(old, new)]. Only the name changes, except in 56 and 517, where the story of Star Fox had
-# been written in: those words are ours, not Rare's.
+# Text number: [(old, new)]. They follow the voices: a name is replaced, or left out with the words around it.
+# No word is added.
 SABRE_TEXTS = {
-    56: [("I am Fox Mcloud, Royal Knight of the Lylat System. ", "I am Sabre. ")],
+    56: [("I am Fox Mcloud, Royal Knight of the Lylat System. ", "")],
     143: [("Fox", "Sabre")],
-    202: [("Fox", "Sabre")],
-    517: [("You must be Fox", "You must be Sabre"), ("contact, General Pepper.", "contact your father.")],
+    202: [("My name is Fox, and this is", "This is")],
+    517: [("You must be Fox, ", ""), ("beneath this very temple,", "beneath this very temple."),
+          ("it was from there that I was able to contact, General Pepper.", " ")],
     595: [("Fox", "Sabre")],
 }
+
+
+# Recording, counted from 0: what it is made of now, as (recording, from, to) in frames of 26 ms.
+# None is silence. Each new "Sabre" is a word of the same character from another recording.
+# Where nobody of that voice says it, the name is left out. The length stays, so that the lips keep in time.
+SABRE_VOICES = {
+    # "My name is Fox, and this is the Crown Prince of the EarthWalkers": from "this" on
+    189: [(None, 0, 62), (189, 62, 338)],
+    # Belina Te: "Sabre! You made it!"
+    196: [(196, 0, 2), (None, 0, 1), (199, 38, 57), (None, 0, 4), (196, 26, 57)],
+    # Tricky: "Show her, Sabre!"
+    264: [(264, 0, 24), (275, 25, 47), (264, 50, 54), (264, 50, 122)],
+    # Tricky: "Sabre, look!"
+    312: [(None, 0, 2), (275, 25, 47), (None, 0, 2), (312, 26, 48)],
+    # EarthWarrior: "You are very brave to help us."
+    318: [(318, 0, 65), (None, 0, 37), (318, 102, 204)],
+    # EarthWarrior: "Hurry, I won't be able to last much longer."
+    343: [(343, 0, 15), (None, 0, 25), (343, 40, 174)],
+    # Kyte: "But you're not ...!"
+    403: [(None, 0, 54), (403, 54, 82), (None, 0, 47)],
+    # Krazoa: "Time is running short! Sabre must hurry!"
+    416: [(416, 0, 64), (416, 60, 64), (416, 60, 64), (416, 60, 61), (34, 468, 484), (416, 89, 155)],
+    # "I am Fox McCloud, Royal Knight of the Lylat System" is gone, "I've come to take the prince ..." stays
+    426: [(None, 0, 154), (426, 154, 255)],
+    # Tricky: "This is my friend Sabre!"
+    501: [(501, 0, 40), (787, 2, 26), (501, 83, 95), (501, 83, 89), (501, 82, 162)],
+    # The queen of the EarthWalkers: "Thank you, Sabre."
+    674: [(674, 0, 30), (827, 213, 234), (None, 0, 9)],
+    # Drakor: "Tell him, Sabre." The whole line, from another take that is never played
+    798: [(790, 0, 371), (None, 0, 20)],
+    # The king of the EarthWalkers: "Randorn spoke very highly of you."
+    811: [(None, 0, 70), (811, 70, 161)],
+    # The king: ends before "... able to contact General Pepper"
+    812: [(812, 0, 380), (None, 0, 139)],
+    # The queen: "Be strong, Sabre. Be strong."
+    826: [(826, 0, 35), (827, 213, 234), (826, 61, 65), (826, 60, 104)],
+    # Randorn, a single shout
+    883: [(883, 0, 2), (901, 56, 80), (None, 0, 9)],
+    # Randorn: "Krystal. How is Sabre?"
+    887: [(887, 0, 67), (901, 56, 80), (None, 0, 10)],
+    # Krystal: "Sabre's fine." from "Sabre's dead?"
+    888: [(888, 0, 4), (35, 13, 38), (888, 27, 48), (888, 50, 134)],
+    # Randorn on Andross and Pigma: now "I have had enough of these constant battles. I blamed myself."
+    # The first sentence is his own, from a recording that is never played.
+    889: [(None, 0, 20), (894, 0, 110), (None, 0, 40), (889, 76, 126), (None, 0, 178)],
+    # "Can you hear me? It's me!"
+    896: [(896, 0, 81), (None, 0, 33)],
+    # Krystal on General Pepper and Andross: "Of course I remember."
+    899: [(899, 0, 61), (None, 0, 235)],
+}
+# Mouths that would move without a voice: sequence, actor, first and last frame of the scene
+SHUT_MOUTHS = [
+    (366, 2, 166, 262), (706, 4, 1230, 1283), (707, 4, 1230, 1283), (818, 0, 78, 116), (819, 0, 78, 116), (820, 0, 78, 116),
+    (847, 4, 1884, 1971), (847, 4, 2016, 2090), (100, 8, 945, 1187), (946, 4, 654, 758), (947, 4, 654, 758),
+    (946, 4, 1665, 1875), (947, 4, 1665, 1875), (461, 1, 866, 920), (286, 4, 1512, 1553),
+]
+JAW = 17
+
+
+def shut_mouths(files):
+    curves = bytearray(files["ANIMCURVES.bin"])
+    for sequence, actor, a, b in SHUT_MOUTHS:
+        number = struct.unpack_from(">H", files["OBJSEQ2CURVE.tab"], 2 * sequence)[0] + actor
+        size, commands, start = struct.unpack_from(">HHI", files["ANIMCURVES.tab"], 8 * number)
+        changed = 0
+        for at in range(start + 4 * commands, start + size, 8):
+            channel, frame = curves[at + 5] & 31, struct.unpack_from(">h", curves, at + 6)[0]
+            if channel == JAW and a <= frame <= b:
+                struct.pack_into(">f", curves, at, 0)
+                changed += 1
+        if not changed:
+            raise SystemExit(f"sequence {sequence}, actor {actor}: no mouth to shut")
+    files["ANIMCURVES.bin"] = bytes(curves)
+
+
+def sabre_voices(files, inner):
+    """No recording that the game can play calls the hero Fox or tells of Star Fox any more."""
+    data, tab = files["MPEG.bin"], u32s(files["MPEG.tab"])
+    clips = [data[a:b] for a, b in zip(tab, tab[1:])]
+    out, places, moves = bytearray(), [], []
+    for i, clip in enumerate(clips):
+        places.append(len(out))
+        if i in SABRE_VOICES:
+            old, header, rate, end = speech.read(clip)
+            new = []
+            for source, a, b in SABRE_VOICES[i]:
+                new += [speech.QUIET] * (b - a) if source is None else speech.read(clips[source])[0][a:b]
+            if len(new) != len(old):
+                raise SystemExit(f"recording {i}: {len(new)} frames instead of {len(old)}")
+            clip = speech.write(new, header, rate, end)
+            size, at = speech.frame_size(clip), len(out)
+            for source, a, b in SABRE_VOICES[i]:
+                if source is not None and speech.frame_size(clips[source]) == size:
+                    moves.append((at, at + size * (b - a), tab[source] + size * a))
+                at += size * (b - a)
+        else:
+            moves.append((len(out), len(out) + len(clip), tab[i]))
+        out += clip
+        out += b"\xFF" * (-len(out) % 4)
+    places.append(len(out))
+    files["MPEG.bin"], files["MPEG.tab"] = bytes(out), struct.pack(f">{len(places)}I", *places)
+    inner["MPEG.bin"] = moves
+    shut_mouths(files)
 
 
 def sabre_texts(files, inner):
@@ -229,5 +335,6 @@ def story(files, inner):
 ALL = {
     "Sabre is back: his own model": sabre_model,
     "Sabre is back: his name in the texts": sabre_texts,
+    "Sabre is back: his name in the voices": sabre_voices,
     "The story goes on to the end": story,
 }

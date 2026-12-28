@@ -31,15 +31,47 @@ make fixed
 * **Model.** `Sabre` and `AnimSabre` use models 7 and 8, which show Fox. Both now contain the shape of model 10, Rare's own complete Sabre, which no object
   used. It has the same 36 joints. The number of animations stays as it was, so he has all 589 of them.
   This older model does not set the light for the sword in his hand, so one of the fixes below does it.
-* **Texts.** Five English texts called the hero Fox. In 143, 202 and 595 only the name is changed. In two others the story of *Star Fox* was written in, and **the new words are
-  ours, not Rare's**:
+* **Texts.** Five English texts called the hero Fox. In 143 and 595 only the name is changed. In the other three the words around the name are gone too, so that
+  the texts match the voices. No word is added.
 
   | Text | Before | Now |
   |---:|---|---|
-  | 56 | "I am Fox Mcloud, Royal Knight of the Lylat System. I've come ..." | "I am Sabre. I've come ..." |
-  | 517 | "... that I was able to contact, General Pepper." | "... that I was able to contact your father." |
+  | 56 | "I am Fox Mcloud, Royal Knight of the Lylat System. I've come to take the Prince back ..." | "I've come to take the Prince back ..." |
+  | 202 | "My name is Fox, and this is the Crown Prince of the EarthWalkers." | "This is the Crown Prince of the EarthWalkers." |
+  | 517 | "You must be Fox, Randorn spoke very highly of you." | "Randorn spoke very highly of you." |
+  | 517 | "it was from there that I was able to contact, General Pepper." | Left out |
 
-* **Voices are not done yet.** Some recordings still say "Fox".
+* **Voices.** In 21 recordings that the game can play, somebody says "Fox" or tells of *Star Fox*. None of them does now. No voice is imitated: every word is
+  Rare's own recording of the same character.
+
+  | Recording | Who | Now | How |
+  |---:|---|---|---|
+  | 196 | Belina Te | "**Sabre!** You made it!" | "Sabre" from 199 |
+  | 264 | Tricky | "Show her, **Sabre!** Show her the SpellStone!" | "Sabre" from 275 |
+  | 312 | Tricky | "**Sabre,** look!" | "Sabre" from 275 |
+  | 501 | Tricky | "This is my friend **Sabre!** ..." | "Sabre" from 787 |
+  | 674 | The queen of the EarthWalkers | "Thank you, **Sabre.**" | "Sabre" from 827 |
+  | 826 | The queen of the EarthWalkers | "Be strong, **Sabre.** Be strong." | "Sabre" from 827 |
+  | 416 | Krazoa | "Time is running short! **Sabre** must hurry!" | "Sabre" from 34 |
+  | 883 | Probably Randorn | "**Sabre!**" | "Sabre" from 901 |
+  | 887 | Randorn | "Krystal. How is **Sabre?**" | "Sabre" from 901 |
+  | 888 | Krystal | "**Sabre's** fine. He's just happy that you're alive." | "Sabre's" from 35 |
+  | 798 | Drakor | "... Tell him, **Sabre.** Tell him how you destroyed his god." | The whole line from 790, a take that the game never plays |
+  | 889 | Randorn | "I have had enough of these constant battles. I blamed myself." | He spoke of Andross, the Star Fox team and Pigma. The first sentence is from 894, which the game never plays |
+  | 899 | Probably Krystal | "Of course I remember." | The rest, about General Pepper, is silent |
+  | 189 | The hero | "This is the Crown Prince of the EarthWalkers. ..." | "My name is Fox, and" is silent |
+  | 426 | The hero | "I've come to take the prince back ..." | The introduction as Fox McCloud is silent |
+  | 896 | The hero | "Can you hear me? It's me!" | The name is silent |
+  | 318, 343 | EarthWarrior | "You are very brave to help us. ...", "Hurry! I won't ..." | The name is silent |
+  | 403 | Kyte | "But you're not ...!" | Both names are silent |
+  | 811 | The king of the EarthWalkers | "Randorn spoke very highly of you." | "You must be Fox" is silent |
+  | 812 | The king of the EarthWalkers | "... uncovered a chamber beneath this very temple." | The sentence about General Pepper is silent |
+
+  Where a line is only shortened, no recording of that character says "Sabre". Each recording keeps its length, so everything after it stays in time, and
+  mouths stay shut in the silent parts. The sound is not compressed a second time: whole frames of 26 ms are moved
+  (`tools/dino/speech.py`). 17 more recordings say "Fox", but no sound uses them, so they are unchanged.
+
+  *Tested:* the game's own player played all 21 in an emulator. Speech recognition finds no "Fox" in them any more. Nobody has judged by ear yet how natural the joins sound.
 
 Nothing of this is stored in the repository: `tools/dino/restore.py` takes it from your ROM.
 

@@ -27,6 +27,23 @@ The rewrite was not finished:
 * Text 56 makes Fox a royal knight. The word Arwing does not occur in any
   text.
 
+## Voices
+
+The speech was recorded for both heroes. In 21 recordings that the game can
+play, somebody says "Fox" or speaks of *Star Fox*. Others still say "Sabre".
+
+| Recording | What it shows |
+|---:|---|
+| 426 | The hero introduces himself as Fox McCloud, royal knight of the Lylat system. |
+| 403 | [Kyte](Kyte.md) is surprised: "But you're not Fox!" |
+| 812 | The King EarthWalker says that he contacted General Pepper. |
+| 889 | [Randorn](Randorn.md) blames himself for what Andross did to the hero's father, and names the Star Fox team and Pigma. |
+| 899 | Somebody remembers General Pepper. |
+| 798, 790 | Two takes of the same line by Drakor. One says "Fox" and is used, the other says "Sabre" and is never played. |
+
+The [fixed version](../../docs/fixed_version.md#sabre-is-back) uses such
+recordings to give Sabre his name back.
+
 ## Model and objects
 
 The build shows a model of Fox in Sabre's place
@@ -47,7 +64,7 @@ place of Fox.
 
 ## Sources
 
-* The ROM: the texts named above; object list.
+* The ROM: the texts and recordings named above; object list.
 * Web pages linked above.
 
 See also [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md).

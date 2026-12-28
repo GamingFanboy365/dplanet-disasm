@@ -142,7 +142,7 @@ def main():
     args.out.write_bytes(rom)
     print(f"{args.out}: {len(code)} fixes in code, {len(data)} changes to data")
     if args.only is None and not args.no_patch:
-        patch = bps.create(source, bytes(rom), hints)
+        patch = bps.create(source, bytes(rom), hints, periods=[78])     # a frame of speech
         if bps.apply(source, patch) != rom:
             raise SystemExit("the patch does not give the same ROM")
         PATCH.parent.mkdir(exist_ok=True)

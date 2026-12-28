@@ -834,7 +834,8 @@ file, and there is no end mark. Each recording is a run of plain MPEG layer III 
 22,050 Hz, mono, 24 kbit/s (997 recordings) or 40 kbit/s (36), then 8 or 10 bytes of 0xFF.
 One of the 24 kbit/s recordings, 512, is different: MPEG 2.5, 11,025 Hz, joint stereo. Played
 by `mpegPlayTrack`, decoded on the RSP. All together 79 minutes. Checked: the frames of every
-recording end exactly at the filling.
+recording end exactly at the filling. `tools/dino/speech.py` takes the frames apart and puts them
+together again.
 
 ## Text and game state
 

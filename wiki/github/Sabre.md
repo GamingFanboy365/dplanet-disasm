@@ -41,7 +41,8 @@ Sabre can be played in [SwapStone Hollow](SwapStone-Hollow.md). Model 9 has 523
 animations against Fox's 589, and model 10 has one.
 
 The [fixed version](../../docs/fixed_version.md) of the game puts model 10 in the
-place of Fox and keeps all 589 animations, so Sabre is the hero again.
+place of Fox and keeps all 589 animations, so Sabre is the hero again. Texts
+and voices no longer call him Fox either.
 
 ## Sources
 

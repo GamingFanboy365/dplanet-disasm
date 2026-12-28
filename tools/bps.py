@@ -43,11 +43,12 @@ def same(a, i, b, j, limit):
     return limit
 
 
-def create(source, target, hints=()):
-    """hints: (start in target, end, place in source) of parts that were moved."""
+def create(source, target, hints=(), periods=()):
+    """hints: (start in target, end, place in source) of parts that were moved.
+    periods: lengths of blocks that may stand many times in a row, such as frames of silence."""
     out = bytearray(b"BPS1" + number(len(source)) + number(len(target)) + number(0))
     hints = sorted(hints)
-    copied_from = at = pending = 0
+    copied_from = repeated_from = at = pending = 0
 
     def action(kind, length):
         out.extend(number((length - 1) << 2 | kind))
@@ -79,10 +80,20 @@ def create(source, target, hints=()):
                 out.extend(number(abs(step) << 1 | (step < 0)))
                 copied_from = place + n
             at += n
+            continue
+        for period in periods:
+            if at >= period and target[at - period:at] == target[at:at + period]:
+                n = same(target, at - period, target, at, len(target) - at)
+                flush()
+                action(TARGET_COPY, n)
+                step = at - period - repeated_from
+                out.extend(number(abs(step) << 1 | (step < 0)))
+                repeated_from = at - period + n
+                at += n
+                break
         else:
-            n = max(n, 1)
-            pending += n
-            at += n
+            pending += 1
+            at += 1
     flush()
     out += struct.pack("<II", zlib.crc32(source), zlib.crc32(target))
     return bytes(out + struct.pack("<I", zlib.crc32(out)))
