@@ -1,0 +1,91 @@
+# Dinosaur Planet disassembly
+
+A disassembly of *Dinosaur Planet*, Rare's unreleased Nintendo 64 adventure
+that was reworked into *Star Fox Adventures*. It covers the 1 December 2000
+build, and **rebuilds a byte-identical ROM**.
+
+| | |
+|---|---|
+| ROM | 64 MB, internal name `DINO PLANET` |
+| SHA-1 | `cb9760b49198f7b754593a01c8ed642211caacde` |
+| MD5 | `49f7bb346ade39d1915c22e090ffd748` |
+
+No game data is stored here: you need your own dump.
+
+## Progress
+
+<!-- progress -->
+**Overall: 55.22%** `█████████████░░░░░░░░░░░░`
+
+| Part | Progress | | Done |
+|---|---|---:|---:|
+| Code disassembled | `█████████████████████████` | 100.00% | 3,214,540 / 3,214,540 bytes |
+| Functions named | `█████████████░░░░░░░░░░░░` | 53.63% | 5,887 / 10,978 functions |
+| Functions named (by size) | `███████░░░░░░░░░░░░░░░░░░` | 29.40% | 945,132 / 3,214,540 bytes |
+| Core functions named | `██░░░░░░░░░░░░░░░░░░░░░░░` | 10.85% | 186 / 1,715 functions |
+| DLL functions named | `███████████████░░░░░░░░░░` | 61.55% | 5,701 / 9,263 functions |
+| DLLs identified | `██████████████████████░░░` | 89.70% | 714 / 796 DLLs |
+| Asset files documented | `░░░░░░░░░░░░░░░░░░░░░░░░░` | 0.00% | 0 / 74 files |
+
+Overall is a weighted average: code disassembled 30%, functions named (by size) 40%, DLLs identified 15%, asset files documented 15%. Run `make progress` to refresh.
+Names generated from an address do not count as named.
+<!-- /progress -->
+
+## Building
+
+You need Python 3.10+, GNU make and MIPS binutils.
+
+```bash
+sudo apt install make python3-pip binutils-mips-linux-gnu
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+Put the original ROM (the unmodified one, not a "crack") in the root of the
+repository as `baserom.z64`, then:
+
+```bash
+make setup
+```
+
+```bash
+make -j8
+```
+
+The last line should say that `build/dino.z64` matches the original ROM.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `asm/core/` | The main executable: engine, libultra, data |
+| `asm/dlls/` | The 796 overlays ("DLLs"): one file each, relocatable |
+| `config/` | Names and descriptions. **Edit these, not `asm/`** |
+| `docs/` | How the engine, the DLLs and the ROM work; unused content |
+| `wiki/` | Articles on the game, as GitHub Markdown and as MediaWiki markup |
+| `tools/` | Splitting, building, progress, documentation |
+| `include/` | Assembler macros |
+
+`asm/` is generated from the ROM and `config/` by `make split`. To name
+something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
+`config/dlls.txt` and run `make split all progress`.
+
+## Documentation
+
+* [ROM layout](docs/rom_layout.md)
+* [DLL format and loader](docs/dll_format.md)
+* [Objects](docs/objects.md)
+* [File formats](docs/file_formats.md)
+* [Unused content](docs/unused_content.md)
+* [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
+  kiosk demo still contains of this game
+* [Wiki](wiki/README.md)
+
+## Legal
+
+The tools, documentation and configuration files are released under
+[CC0](LICENSE). The game itself, including the code that `asm/` is a
+disassembly of, belongs to its owners; CC0 does not and cannot apply to it.
+This project is not affiliated with Rare, Nintendo or Microsoft.

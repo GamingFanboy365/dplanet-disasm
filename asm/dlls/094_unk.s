@@ -1,0 +1,67 @@
+# DLL 94 (id 0x5E): unk
+# text 0x90, rodata 0x0, data 0x0, bss 0x0
+.include "dll.inc"
+
+dll_header 4, 0, 0
+dll_ctor   dll94_ctor
+dll_dtor   dll94_dtor
+dll_export dll94_func_18  # 0
+dll_export dll94_func_64  # 1
+dll_export dll94_func_70  # 2
+dll_export dll94_func_7C  # 3
+dll_header_end
+
+dll_text
+
+glabel dll94_ctor
+/* 0000 */ sw     $a0, 0x0($sp)
+/* 0004 */ jr     $ra
+/* 0008 */ nop
+
+glabel dll94_dtor
+/* 000C */ sw     $a0, 0x0($sp)
+/* 0010 */ jr     $ra
+/* 0014 */ nop
+
+# export 0
+glabel dll94_func_18
+/* 0018 */ sw     $a1, 0x4($sp)
+/* 001C */ beqz   $a2, .L5C
+/* 0020 */ nop
+/* 0024 */ lwc1   $f4, 0xC($a2)
+/* 0028 */ swc1   $f4, 0xC($a0)
+/* 002C */ lwc1   $f6, 0x10($a2)
+/* 0030 */ swc1   $f6, 0x10($a0)
+/* 0034 */ lwc1   $f8, 0x14($a2)
+/* 0038 */ swc1   $f8, 0x14($a0)
+/* 003C */ lh     $t6, 0x0($a2)
+/* 0040 */ sh     $t6, 0x0($a0)
+/* 0044 */ lh     $t7, 0x2($a2)
+/* 0048 */ sh     $t7, 0x2($a0)
+/* 004C */ lh     $t8, 0x4($a2)
+/* 0050 */ sh     $t8, 0x4($a0)
+/* 0054 */ lwc1   $f10, 0xB0($a2)
+/* 0058 */ swc1   $f10, 0xB0($a0)
+.L5C:
+/* 005C */ jr     $ra
+/* 0060 */ nop
+
+# export 1
+glabel dll94_func_64
+/* 0064 */ sw     $a0, 0x0($sp)
+/* 0068 */ jr     $ra
+/* 006C */ nop
+
+# export 2
+glabel dll94_func_70
+/* 0070 */ sw     $a0, 0x0($sp)
+/* 0074 */ jr     $ra
+/* 0078 */ nop
+
+# export 3
+glabel dll94_func_7C
+/* 007C */ sw     $a0, 0x0($sp)
+/* 0080 */ sw     $a1, 0x4($sp)
+/* 0084 */ jr     $ra
+/* 0088 */ nop
+/* 008C */ nop

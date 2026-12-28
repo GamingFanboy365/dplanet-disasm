@@ -1,0 +1,798 @@
+# DLL number, id, name  # notes
+# Object DLL names come from the object names in OBJECTS.bin (15 characters at most).
+  1 0x0001 hud  # qInfoShow debug strings; loaded with 15 exports by gameInit
+  2 0x0002 camcontrol  # camera manager: hands out the camera DLLs 84-103
+  3 0x0003 animseq  # cutscene player: "endObjSequence", "preemptSequenceTime"
+  4 0x0004 race  # checkpoint racing: "racePostion"
+  5 0x0005 amseq  # music sequencer: "amSeqPlayEx"
+  6 0x0006 amsfx  # sound effects: source file "game/amsfx.c"
+  7 0x0007 unk
+  8 0x0008 unk
+  9 0x0009 newclouds  # cloud and snow effects: "newclouds dll"
+ 10 0x000A newstars  # star field: "newstars dll"
+ 11 0x000B newlfx  # light effects: "newlfx.c"
+ 12 0x000C minic  # "minic error %d null"
+ 13 0x000D expgfx  # particles: "expgfx.c"
+ 14 0x000E modgfx  # model effects, driven by DLLs 104-185: "modgfx dll"
+ 15 0x000F projgfx  # projected effects, driven by DLLs 186-208: "projgfx dll"
+ 16 0x0010 unk
+ 17 0x0011 unk
+ 18 0x0012 unk
+ 19 0x0013 unk
+ 20 0x0014 screen  # full-screen pictures from SCREENS.bin: "SCREEN: No out of range"
+ 21 0x0015 unk
+ 22 0x0016 subtitles  # "subtitles error: sentence has a delay less than %d ms"
+ 23 0x0017 unk
+ 24 0x0018 waterfx  # "waterfx dll"
+ 25 0x0019 walkgroups  # "isPointWithinPatchGroup"
+ 26 0x001A curves  # path network: "curves.c"
+ 27 0x001B objcollide  # "findBounds"
+ 28 0x001C unk
+ 29 0x001D gameplay  # game state, options, cheats, cinema flags: "gameplay.c"
+ 30 0x001E unk
+ 31 0x001F savegame  # flash saves: "flashLoadGame", "flashSaveGame"
+ 32 0x0020 scaledump  # prints float arrays as C source ("static float scal[]={"); a developer tool
+ 33 0x0021 unk
+ 34 0x0022 unk
+ 35 0x0023 unk
+ 36 0x0024 unk
+ 37 0x0025 unk
+ 38 0x0026 unk
+ 39 0x0027 unk
+ 40 0x0028 unk
+ 41 0x0029 unk
+ 42 0x002A unk
+ 43 0x002B unk
+ 44 0x002C unk
+ 45 0x002D unk
+ 46 0x002E unk
+ 47 0x002F unk
+ 48 0x0030 unk
+ 49 0x0031 unk
+ 50 0x0032 unk
+ 51 0x0033 unk
+ 52 0x0034 unk
+ 53 0x0035 movelib  # "MOVELIB LOADED"
+ 54 0x0036 unk
+ 55 0x0037 projlib  # "PROJLIB LOADED"
+ 56 0x0038 unk
+ 57 0x0039 unk
+ 58 0x003A unk
+ 59 0x003B unk
+ 60 0x003C unk
+ 61 0x003D unk
+ 62 0x003E unk
+ 63 0x003F menu_63  # menu; prints a play time
+ 64 0x0040 unk
+ 65 0x0041 menu_65  # menu; prints numbered entries
+ 66 0x0042 menu_66  # menu; prints a play time
+ 67 0x0043 unk
+ 68 0x0044 unk
+ 69 0x0045 unk
+ 70 0x0046 menu_levelselect  # level select: "LEVEL NOT AVAILABLE", list of 40+ places
+ 71 0x0047 menu_71  # "CONTINUE" / "TO WARLOCK"
+ 72 0x0048 unk
+ 73 0x0049 unk
+ 74 0x004A picmenu  # menu widget: "PICMENU: maxitems exceeded"
+ 75 0x004B unk
+ 76 0x004C unk
+ 77 0x004D unk
+ 78 0x004E unk
+ 79 0x004F unk
+ 80 0x0050 unk
+ 81 0x0051 unk
+ 82 0x0052 unk
+ 83 0x0053 unk
+ 84 0x0054 cam_normal  # " CUT CAM "
+ 85 0x0055 cam_attention  # "Attention cam given NULL data"
+ 86 0x0056 unk
+ 87 0x0057 unk
+ 88 0x0058 unk
+ 89 0x0059 cam_path  # "PATHCAM error"
+ 90 0x005A unk
+ 91 0x005B unk
+ 92 0x005C unk
+ 93 0x005D unk
+ 94 0x005E unk
+ 95 0x005F unk
+ 96 0x0060 unk
+ 97 0x0061 unk
+ 98 0x0062 unk
+ 99 0x0063 unk
+100 0x0064 unk
+101 0x0065 unk
+102 0x0066 unk
+103 0x0067 unk
+104 0x1000 modgfx00  # effect script for modgfx (DLL 14)
+105 0x1001 modgfx01  # effect script for modgfx (DLL 14)
+106 0x1002 modgfx02  # effect script for modgfx (DLL 14)
+107 0x1003 modgfx03  # effect script for modgfx (DLL 14)
+108 0x1004 modgfx04  # effect script for modgfx (DLL 14)
+109 0x1005 modgfx05  # effect script for modgfx (DLL 14)
+110 0x1006 modgfx06  # effect script for modgfx (DLL 14)
+111 0x1007 modgfx07  # effect script for modgfx (DLL 14)
+112 0x1008 modgfx08  # effect script for modgfx (DLL 14)
+113 0x1009 modgfx09  # effect script for modgfx (DLL 14)
+114 0x100A modgfx10  # effect script for modgfx (DLL 14)
+115 0x100B modgfx11  # effect script for modgfx (DLL 14)
+116 0x100C modgfx12  # effect script for modgfx (DLL 14)
+117 0x100D modgfx13  # effect script for modgfx (DLL 14)
+118 0x100E modgfx14  # effect script for modgfx (DLL 14)
+119 0x100F modgfx15  # effect script for modgfx (DLL 14)
+120 0x1010 modgfx16  # effect script for modgfx (DLL 14)
+121 0x1011 modgfx17  # effect script for modgfx (DLL 14)
+122 0x1012 modgfx18  # effect script for modgfx (DLL 14)
+123 0x1013 modgfx19  # effect script for modgfx (DLL 14)
+124 0x1014 modgfx20  # effect script for modgfx (DLL 14)
+125 0x1015 modgfx21  # effect script for modgfx (DLL 14)
+126 0x1016 modgfx22  # effect script for modgfx (DLL 14)
+127 0x1017 modgfx23  # effect script for modgfx (DLL 14)
+128 0x1018 modgfx24  # effect script for modgfx (DLL 14)
+129 0x1019 modgfx25  # effect script for modgfx (DLL 14)
+130 0x101A modgfx26  # effect script for modgfx (DLL 14)
+131 0x101B modgfx27  # effect script for modgfx (DLL 14)
+132 0x101C modgfx28  # effect script for modgfx (DLL 14)
+133 0x101D modgfx29  # effect script for modgfx (DLL 14)
+134 0x101E modgfx30  # effect script for modgfx (DLL 14)
+135 0x101F modgfx31  # effect script for modgfx (DLL 14)
+136 0x1020 modgfx32  # effect script for modgfx (DLL 14)
+137 0x1021 modgfx33  # effect script for modgfx (DLL 14)
+138 0x1022 modgfx34  # effect script for modgfx (DLL 14)
+139 0x1023 modgfx35  # effect script for modgfx (DLL 14)
+140 0x1024 modgfx36  # effect script for modgfx (DLL 14)
+141 0x1025 modgfx37  # effect script for modgfx (DLL 14)
+142 0x1026 modgfx38  # effect script for modgfx (DLL 14)
+143 0x1027 modgfx39  # effect script for modgfx (DLL 14)
+144 0x1028 modgfx40  # effect script for modgfx (DLL 14)
+145 0x1029 modgfx41  # effect script for modgfx (DLL 14)
+146 0x102A modgfx42  # effect script for modgfx (DLL 14)
+147 0x102B modgfx43  # effect script for modgfx (DLL 14)
+148 0x102C modgfx44  # effect script for modgfx (DLL 14)
+149 0x102D modgfx45  # effect script for modgfx (DLL 14)
+150 0x102E modgfx46  # effect script for modgfx (DLL 14)
+151 0x102F modgfx47  # effect script for modgfx (DLL 14)
+152 0x1030 modgfx48  # effect script for modgfx (DLL 14)
+153 0x1031 modgfx49  # effect script for modgfx (DLL 14)
+154 0x1032 modgfx50  # effect script for modgfx (DLL 14)
+155 0x1033 modgfx51  # effect script for modgfx (DLL 14)
+156 0x1034 modgfx52  # effect script for modgfx (DLL 14)
+157 0x1035 modgfx53  # effect script for modgfx (DLL 14)
+158 0x1036 modgfx54  # effect script for modgfx (DLL 14)
+159 0x1037 modgfx55  # effect script for modgfx (DLL 14)
+160 0x1038 modgfx56  # effect script for modgfx (DLL 14)
+161 0x1039 modgfx57  # effect script for modgfx (DLL 14)
+162 0x103A modgfx58  # effect script for modgfx (DLL 14)
+163 0x103B modgfx59  # effect script for modgfx (DLL 14)
+164 0x103C modgfx60  # effect script for modgfx (DLL 14)
+165 0x103D modgfx61  # effect script for modgfx (DLL 14)
+166 0x103E modgfx62  # effect script for modgfx (DLL 14)
+167 0x103F modgfx63  # effect script for modgfx (DLL 14)
+168 0x1040 modgfx64  # effect script for modgfx (DLL 14)
+169 0x1041 modgfx65  # effect script for modgfx (DLL 14)
+170 0x1042 modgfx66  # effect script for modgfx (DLL 14)
+171 0x1043 modgfx67  # effect script for modgfx (DLL 14)
+172 0x1044 modgfx68  # effect script for modgfx (DLL 14)
+173 0x1045 modgfx69  # effect script for modgfx (DLL 14)
+174 0x1046 modgfx70  # effect script for modgfx (DLL 14)
+175 0x1047 modgfx71  # effect script for modgfx (DLL 14)
+176 0x1048 modgfx72  # effect script for modgfx (DLL 14)
+177 0x1049 modgfx73  # effect script for modgfx (DLL 14)
+178 0x104A modgfx74  # effect script for modgfx (DLL 14)
+179 0x104B modgfx75  # effect script for modgfx (DLL 14)
+180 0x104C modgfx76  # effect script for modgfx (DLL 14)
+181 0x104D modgfx77  # effect script for modgfx (DLL 14)
+182 0x104E modgfx78  # effect script for modgfx (DLL 14)
+183 0x104F modgfx79  # effect script for modgfx (DLL 14)
+184 0x1050 modgfx80  # effect script for modgfx (DLL 14)
+185 0x1051 modgfx81  # effect script for modgfx (DLL 14)
+186 0x2000 projgfx00  # effect script for projgfx (DLL 15)
+187 0x2001 projgfx01  # effect script for projgfx (DLL 15)
+188 0x2002 projgfx02  # effect script for projgfx (DLL 15)
+189 0x2003 projgfx03  # effect script for projgfx (DLL 15)
+190 0x2004 projgfx04  # effect script for projgfx (DLL 15)
+191 0x2005 projgfx05  # effect script for projgfx (DLL 15)
+192 0x2006 projgfx06  # effect script for projgfx (DLL 15)
+193 0x2007 projgfx07  # effect script for projgfx (DLL 15)
+194 0x2008 projgfx08  # effect script for projgfx (DLL 15)
+195 0x2009 projgfx09  # effect script for projgfx (DLL 15)
+196 0x200A projgfx10  # effect script for projgfx (DLL 15)
+197 0x200B projgfx11  # effect script for projgfx (DLL 15)
+198 0x200C projgfx12  # effect script for projgfx (DLL 15)
+199 0x200D projgfx13  # effect script for projgfx (DLL 15)
+200 0x200E projgfx14  # effect script for projgfx (DLL 15)
+201 0x200F projgfx15  # effect script for projgfx (DLL 15)
+202 0x2010 projgfx16  # effect script for projgfx (DLL 15)
+203 0x2011 projgfx17  # effect script for projgfx (DLL 15)
+204 0x2012 projgfx18  # effect script for projgfx (DLL 15)
+205 0x2013 projgfx19  # effect script for projgfx (DLL 15)
+206 0x2014 projgfx20  # effect script for projgfx (DLL 15)
+207 0x2015 projgfx21  # effect script for projgfx (DLL 15)
+208 0x2016 projgfx22  # effect script for projgfx (DLL 15)
+209 0x8000 unused  # no object definition uses this DLL
+210 0x8001 Sabre  # objects: Sabre, Krystal
+211 0x8002 Tricky  # objects: Tricky
+212 0x8003 Kyte  # objects: Kyte
+213 0x8004 unused  # no object definition uses this DLL
+214 0x8005 AnimTricky  # objects: AnimTricky, AnimKyte, AnimClub, AnimGuardClaw, BKfleshmelt, AnimSnowClaw, SpaceShip, DIMAnimSpellsto ... (178)
+215 0x8006 ClubSharpClaw  # objects: ClubSharpClaw, SnowClaw
+216 0x8007 SandEels  # objects: SandEels, SandSnakes, SnowWormMed, SnowWormLarge
+217 0x8008 GuardClaw  # objects: GuardClaw, SCguardclaw
+218 0x8009 WaterBaddie  # objects: WaterBaddie
+219 0x800A WallCrawler  # objects: WallCrawler
+220 0x800B Chuka  # objects: Chuka
+221 0x800C IceBall  # objects: IceBall, IceBallSmall, ChukaChuck
+222 0x800D SnowWormSmall  # objects: SnowWormSmall
+223 0x800E CannonClaw  # objects: CannonClaw
+224 0x800F RopeBaddie  # objects: RopeBaddie
+225 0x8010 SabreBaddie  # objects: SabreBaddie
+226 0x8011 TumbleWeedBush  # objects: TumbleWeedBush1, TumbleWeedBush2, TumbleWeedBush3
+227 0x8012 Tumbleweed  # objects: Tumbleweed1, Tumbleweed2, Tumbleweed3, Tumbleweed1twig, Tumbleweed2twig, Tumbleweed3twig
+228 0x8013 Caictua  # objects: Caictua
+229 0x8014 BassaltWeavel  # objects: BassaltWeavel
+230 0x8015 SandGrabber  # objects: SandGrabber
+231 0x8016 Tentacle  # objects: Tentacle
+232 0x8017 VampireBat  # objects: VampireBat
+233 0x8018 BigScorpionRobo  # objects: BigScorpionRobo
+234 0x8019 ScorpionRobot  # objects: ScorpionRobot
+235 0x801A Swoop  # objects: Swoop
+236 0x801B WG_PollenPod  # objects: WG_PollenPod
+237 0x801C WG_PollenCannon  # objects: WG_PollenCannon
+238 0x801D WG_Triffid  # objects: WG_Triffid
+239 0x801E WG_Tentacle  # objects: WG_Tentacle
+240 0x801F Skeetla  # objects: Skeetla
+241 0x8020 SkeetlaWall  # objects: SkeetlaWall
+242 0x8021 GP_ChimneySwipe  # objects: GP_ChimneySwipe
+243 0x8022 Lunaimar  # objects: Lunaimar
+244 0x8023 LunaimarSpit  # objects: LunaimarSpit
+245 0x8024 BalloonBaddie  # objects: BalloonBaddie
+246 0x8025 SwarmBaddie  # objects: SwarmBaddie
+247 0x8026 PinPonBaddie  # objects: PinPonBaddie
+248 0x8027 PirahnaBaddie  # objects: PirahnaBaddie
+249 0x8028 WispBaddie  # objects: WispBaddie
+250 0x8029 TurtleBaddie  # objects: TurtleBaddie
+251 0x802A sword  # objects: sword, staff, club
+252 0x802B Cannon  # objects: Cannon
+253 0x802C CannonBall  # objects: CannonBall
+254 0x802D PineCone  # objects: PineCone
+255 0x802E projball  # objects: projball
+256 0x802F FlameThrowerSpe  # objects: FlameThrowerSpe, FlameBall
+257 0x8030 EneryCoil  # objects: EneryCoil, WMtesla
+258 0x8031 Caictua_Thorn  # objects: Caictua_Thorn
+259 0x8032 icebeam  # objects: icebeam
+260 0x8033 Pollen  # objects: Pollen
+261 0x8034 PollenFragment  # objects: PollenFragment
+262 0x8035 grenade  # objects: grenade
+263 0x8036 KamerianAcid  # objects: KamerianAcid
+264 0x8037 KamerianFlame  # objects: KamerianFlame
+265 0x8038 SHvines  # objects: SHvines
+266 0x8039 sfxPlayer  # objects: sfxPlayer
+267 0x803A checkpoint4  # objects: checkpoint4
+268 0x803B setuppoint  # objects: setuppoint
+269 0x803C sideload  # objects: sideload
+270 0x803D sidesetup  # objects: sidesetup
+271 0x803E InfoPoint  # objects: InfoPoint
+272 0x803F CFPrisonKey  # objects: CFPrisonKey, CFPowerCrystal1, CFPowerCrystal2, CFPowerCrystal3, CFPowerRoomKey, CFExplosiveKey, WCSunStone, WCMoonStone ... (44)
+273 0x8040 EffectBox  # objects: EffectBox
+274 0x8041 DIMPushBlock  # objects: DIMPushBlock, DIM2IceBlock, CCboulder, NWboulder, VFP_Block2, WM5pushcrate, NWSH_colpush, NWSH_colpushped ... (9)
+275 0x8042 SC_warppoint  # objects: SC_warppoint, WM_WarpPoint, WarpPoint, RestartPoint
+276 0x8043 InvHit  # objects: InvHit
+277 0x8044 iceblast  # objects: iceblast
+278 0x8045 flameblast  # objects: flameblast
+279 0x8046 CFCageDoor  # objects: CFCageDoor, CFPowerDoor1, CFTrPuzzleDoor, VFP_SmallRoundD, VFP_RoundDoor, VFP_Maindoor, VFP_Door2, DFP_SmallBrownD ... (25)
+280 0x8047 SidekickBall  # objects: SidekickBall
+281 0x8048 Area  # objects: Area
+282 0x8049 Crate  # objects: Crate, BigCrate
+283 0x804A KrazoaText  # objects: KrazoaText
+284 0x804B LevelName  # objects: LevelName
+285 0x804C KamSwitch  # objects: KamSwitch, ProjectileSwitc, ProjectileTarge
+286 0x804D BlownUpTarget  # objects: BlownUpTarget
+287 0x804E WCTemplePressur  # objects: WCTemplePressur, DIM2PuzzlePad, VFP_PuzzlePad, DFP_PuzzlePad, DR_PressurePad
+288 0x804F unused  # no object definition uses this DLL
+289 0x8050 CClogpush  # objects: CClogpush
+290 0x8051 MagicPlant  # objects: MagicPlant
+291 0x8052 MagicDust  # objects: MagicDustSmall, MagicDustMid, MagicDustLarge, MagicDustHuge
+292 0x8053 TrickyWarp  # objects: TrickyWarp
+293 0x8054 TrickyGuard  # objects: TrickyGuard
+294 0x8055 curveFish  # objects: curveFish
+295 0x8056 SmallBasket  # objects: SmallBasket, SmallCrate
+296 0x8057 MediumBasket  # objects: MediumBasket, MediumMetalCrat
+297 0x8058 Blue_bean  # objects: Blue_bean, Green_scarab, Red_scarab, Gold_scarab, Rain_scarab
+298 0x8059 ZBomb  # objects: ZBomb
+299 0x805A EndObject  # objects: EndObject
+300 0x805B foodbag  # objects: foodbagGreenApp, foodbagRedApple, foodbagBrownApp, foodbagNewFish, foodbagSmokedFi, foodbagNewMeat, foodbagOldMeat, foodbagGreenBea ... (17)
+301 0x805C barrel  # objects: barrel
+302 0x805D Fall_Ladders  # objects: Fall_Ladders
+303 0x805E FireFlyLantern  # objects: FireFlyLantern
+304 0x805F LanternFireFly  # objects: LanternFireFly
+305 0x8060 PortalSpellDoor  # objects: PortalSpellDoor
+306 0x8061 MMP_Bridge  # objects: MMP_Bridge
+307 0x8062 KT_RexDoorPlaye  # objects: KT_RexDoorPlaye, KT_RexDoorTrex, CFPrisonDoor, CFWaterDoor, CF_MovDeckDoor, CFMainDoorA, WCSunTempleDoor, WCMoonTempleDoo ... (44)
+308 0x8063 CFPrisonLock  # objects: CFPrisonLock, CFPowerLock, CFDoubleSwitch, CCExplosiveDoor, WCTeethBowl, DIMLever, DIMSnowHornShac, DIMUseObject ... (23)
+309 0x8064 KD_Sequences  # objects: KD_Sequences, BossDrakor_sequ, KT_RexSequences, CFGoldenPerch, CFKyteGoldPerch, CFseqobject, CFseqobjectlev, WCSeqObject ... (32)
+310 0x8065 CCnewseqobject  # objects: CCnewseqobject, CCperchSwitch, NWseqobject
+311 0x8066 IMMultiSeq  # objects: IMMultiSeq
+312 0x8067 NWMultiSeq  # objects: NWMultiSeq
+313 0x8068 WL_Column  # objects: WL_Column, WL_Column_Top, GPSHpickobjroot, GPSHpickobjnugg, GPSHpickobjegg, GPSHpickobjgem, GPSHpickobjbarr, GPSHpickobjplan
+314 0x8069 foodbagGeneral  # objects: foodbagGeneral
+315 0x806A sidefoodbagGene  # objects: sidefoodbagGene
+316 0x806B fruit  # objects: fruit, treebean
+317 0x806C DB_fruittree  # objects: DB_fruittree, DB_shortfruittr, fruitBranch, fruitBranchMoss, fruitBranchSnow, fruitBranchRock
+318 0x806D fish  # objects: fish, colourfullfish
+319 0x806E fishingnet  # objects: fishingnet
+320 0x806F Crate2  # objects: Crate2
+321 0x8070 Duster  # objects: Duster
+322 0x8071 coldWaterContro  # objects: coldWaterContro
+323 0x8072 waterfallContro  # objects: waterfallContro
+324 0x8073 curve  # objects: curve
+325 0x8074 Trigger  # objects: TriggerPoint, TriggerCylinder, TriggerPlane, TriggerArea, TriggerTime, TriggerButton, TriggerSetup, TriggerBits ... (9)
+326 0x8075 unused  # no object definition uses this DLL
+327 0x8076 KT_Torch  # objects: KT_Torch, Trex1, WCAperture, DIMBridgeCog1, DIMBridgeCog2, DIMBridgeCog3, DIMBridgeCog4, DIMBridgeCog5 ... (17)
+328 0x8077 fire  # objects: fire
+329 0x8078 WallTorch  # objects: WallTorch
+330 0x8079 CampFire  # objects: CampFire
+331 0x807A CFTreasureChest_shared  # objects: CFTreasureChest, CFBigTreasureCh, CFCrate, NWbigrock, VFP_PowerBolt, DFP_PowerBolt, DFP_blockwall, DFP_dish ... (39)
+332 0x807B FXEmit  # objects: FXEmit
+333 0x807C EnvEmitter  # objects: EnvEmitter
+334 0x807D KP_Transporter  # objects: KP_Transporter, Transporter
+335 0x807E unused  # no object definition uses this DLL
+336 0x807F FirePole  # objects: FirePole
+337 0x8080 Beacon  # objects: Beacon
+338 0x8081 LFXEmitter  # objects: LFXEmitter
+339 0x8082 CFProjectileFra  # objects: CFProjectileFra, CF_GangPlank, CF_DFBackGround, CF_MMPBackGroun, CFColumn, CFledge, WCSunDoor, WCMoonDoor ... (32)
+340 0x8083 AreaFXEmit  # objects: AreaFXEmit, TAreaFXEmit
+341 0x8084 DoorOpen  # objects: DoorOpen
+342 0x8085 LaserEmitter  # objects: LaserEmitter
+343 0x8086 CF_DoorLight  # objects: CF_DoorLight, DR_LightPole
+344 0x8087 SpellOverlay  # objects: SpellOverlay
+345 0x8088 WaterFallSpray  # objects: WaterFallSpray
+346 0x8089 animator  # objects: animator
+347 0x808A texscroll2  # objects: texscroll2
+348 0x808B texscroll  # objects: texscroll
+349 0x808C WaveAnimator  # objects: WaveAnimator
+350 0x808D AlphaAnimator  # objects: AlphaAnimator
+351 0x808E GroundAnimator  # objects: GroundAnimator
+352 0x808F CrackAnimator  # objects: CrackAnimator
+353 0x8090 HitAnimator  # objects: HitAnimator
+354 0x8091 VisAnimator  # objects: VisAnimator
+355 0x8092 WallAnimator  # objects: WallAnimator
+356 0x8093 XYZAnimator  # objects: XYZAnimator
+357 0x8094 ExplodeAnimator  # objects: ExplodeAnimator
+358 0x8095 DIMBossIceSmash  # objects: DIMBossIceSmash, DIM2ExplodeWall, DFdebris3xxxx, SHmushroombit
+359 0x8096 unused  # no object definition uses this DLL
+360 0x8097 TDtextureCreato  # objects: TDtextureCreato
+361 0x8098 TexFrameAnimato  # objects: TexFrameAnimato
+362 0x8099 PortalTexAnimat  # objects: PortalTexAnimat
+363 0x809A FElevControl  # objects: FElevControl
+364 0x809B FEseqobject  # objects: FEseqobject
+365 0x809C unused  # no object definition uses this DLL
+366 0x809D CloudPrisonCont  # objects: CloudPrisonCont
+367 0x809E CloudShipContro  # objects: CloudShipContro
+368 0x809F unused  # no object definition uses this DLL
+369 0x80A0 CFGuardian  # objects: CFGuardian
+370 0x80A1 CFWindLift  # objects: CFWindLift, CFTreasWindLift
+371 0x80A2 CFPowerBase  # objects: CFPowerBase
+372 0x80A3 CFMainCrystal  # objects: CFMainCrystal
+373 0x80A4 CFCloudBaby  # objects: CFCloudBaby
+374 0x80A5 LaserBeam  # objects: LaserBeam
+375 0x80A6 CFPrisonGuard  # objects: CFPrisonGuard
+376 0x80A7 CFPrisonUncle  # objects: CFPrisonUncle
+377 0x80A8 CFColumnKnocker  # objects: CFColumnKnocker
+378 0x80A9 CFScalesGalleon  # objects: CFScalesGalleon
+379 0x80AA CF_ObjCreator  # objects: CF_ObjCreator
+380 0x80AB RobotPatrol  # objects: RobotPatrol
+381 0x80AC RobotAnimPatrol  # objects: RobotAnimPatrol, RobotAnimPatro2
+382 0x80AD CFIllusionClaw  # objects: CFIllusionClaw
+383 0x80AE CFPerch  # objects: CFPerch
+384 0x80AF CFPrisonCage  # objects: CFPrisonCage, CFCageSwitch
+385 0x80B0 unused  # no object definition uses this DLL
+386 0x80B1 CFWindSwitch  # objects: CFWindSwitch, DR_Lever, DR_TrackLever
+387 0x80B2 CFBigDoorSwitch  # objects: CFBigDoorSwitch
+388 0x80B3 CFbarrel  # objects: CFbarrel
+389 0x80B4 CFBlastedRoof  # objects: CFBlastedRoof, CFBlastedWall, CFBlastedTunnel, DRBlastedWall
+390 0x80B5 CFExplodeWall  # objects: CFExplodeWall, CFExplodeFloor, CFExplodeTunnel, CCrockDoor, CCgrassfloor, CCexplodedoor, DFdebris2, DFdebris1 ... (11)
+391 0x80B6 CFForceField  # objects: CFForceField
+392 0x80B7 CFForceFieldCon  # objects: CFForceFieldCon
+393 0x80B8 CFSlideDoor1  # objects: CFSlideDoor1, CFMainSlideDoor
+394 0x80B9 CFTreasureDoor  # objects: CFTreasureDoor
+395 0x80BA CFAttractor  # objects: CFAttractor
+396 0x80BB CFSupTreasureCh  # objects: CFSupTreasureCh
+397 0x80BC CFTreasRobo  # objects: CFTreasRobo
+398 0x80BD CFMagicWall  # objects: CFMagicWall
+399 0x80BE CFTreasureChest  # objects: CFTreasureChest
+400 0x80BF CFLevelControl  # objects: CFLevelControl
+401 0x80C0 CFRemovalSharpy  # objects: CFRemovalSharpy
+402 0x80C1 CFChuckObj1  # objects: CFChuckObj1, CFChuckObj2
+403 0x80C2 CF_WallTorch  # objects: CF_WallTorch
+404 0x80C3 CFWallPieaces  # objects: CFWallPieaces, CFExplodePieces, CFExplodeTunnPi, CCrockDoorPiece, CCgrassfloorPie, CCexplodedoorPi, DFdebris2piece, DFdebris1piece ... (11)
+405 0x80C4 CF_Lamp  # objects: CF_Lamp
+406 0x80C5 CFCheapGalleon  # objects: CFCheapGalleon
+407 0x80C6 CFBrickTest  # objects: CFBrickTest, CFBrickTest2
+408 0x80C7 IMIceMountain  # objects: IMIceMountain
+409 0x80C8 IMIcicle  # objects: IMIcicle
+410 0x80C9 DIMMagicLight  # objects: DIMMagicLight, IMMagicLight, IMMagicLightHol
+411 0x80CA GPSharpClaw  # objects: GPSharpClaw, IMSnowClaw, IMSnowClaw2
+412 0x80CB IMIcePillar  # objects: IMIcePillar
+413 0x80CC IMAnimSpaceCraf  # objects: IMAnimSpaceCraf
+414 0x80CD IMSpaceThruster  # objects: IMSpaceThruster
+415 0x80CE IMSpaceRing  # objects: IMSpaceRing
+416 0x80CF IMSpaceRingGen  # objects: IMSpaceRingGen
+417 0x80D0 DFlog  # objects: DFlog
+418 0x80D1 DFriverflow  # objects: DFriverflow
+419 0x80D2 DFdockpoint  # objects: DFdockpoint
+420 0x80D3 DFropenode  # objects: DFropenode
+421 0x80D4 DFcradle  # objects: DFcradle
+422 0x80D5 DFpulley  # objects: DFpulley, DFturbine
+423 0x80D6 DFbarrel  # objects: DFbarrel
+424 0x80D7 DFbarrelanim  # objects: DFbarrelanim
+425 0x80D8 DFbarrelcreator  # objects: DFbarrelcreator
+426 0x80D9 DFcavedoor  # objects: DFcavedoor
+427 0x80DA DFlevelcontrol  # objects: DFlevelcontrol
+428 0x80DB DFmole  # objects: DFmole
+429 0x80DC DFSH_Door1Speci  # objects: DFSH_Door1Speci
+430 0x80DD DFSH_Door  # objects: DFSH_Door2Speci, DFSH_Door3Speci, DFSH_Door4Speci
+431 0x80DE DFwhirlpool  # objects: DFwhirlpool
+432 0x80DF DF_Lantern  # objects: DF_Lantern
+433 0x80E0 DFSH_Shrine  # objects: DFSH_Shrine
+434 0x80E1 DFSH_ObjCreator  # objects: DFSH_ObjCreator
+435 0x80E2 DFSH_Spirit  # objects: DFSH_Spirit, DFSH_SpiritPriz, MMSH_Spirit, MMSH_SpiritPriz, ECSH_SpiritPriz, ECSH_SpiritCup, ECSH_Spirit, GPSH_SpiritPriz ... (17)
+436 0x80E3 DFSH_LaserBeam  # objects: DFSH_LaserBeam
+437 0x80E4 EWTrobotpatrol  # objects: EWTrobotpatrol
+438 0x80E5 Robot  # objects: RobotBeam, RobotBeam2, RobottrackBeam
+439 0x80E6 EWTrobotpatrolB  # objects: EWTrobotpatrolB
+440 0x80E7 MMP_barrel  # objects: MMP_barrel
+441 0x80E8 MMP_levelcontro  # objects: MMP_levelcontro
+442 0x80E9 MMP_moonseedbus  # objects: MMP_moonseedbus, MMP_moonseedvin
+443 0x80EA MMP_asteroid_re  # objects: MMP_asteroid_re
+444 0x80EB MMP_trenchFX  # objects: MMP_trenchFX
+445 0x80EC MMP_moonrock  # objects: MMP_moonrock
+446 0x80ED MMP_gyservent  # objects: MMP_gyservent
+447 0x80EE CCguardgiving  # objects: CCguardgiving
+448 0x80EF CCcage  # objects: CCcage
+449 0x80F0 CClightfoot  # objects: CClightfoot
+450 0x80F1 CCspellpage  # objects: CCspellpage
+451 0x80F2 CCbeacon  # objects: CCbeacon
+452 0x80F3 CCfirecrystal  # objects: CCfirecrystal
+453 0x80F4 CCfirecrystalin  # objects: CCfirecrystalin
+454 0x80F5 CCgrubBlue  # objects: CCgrubBlue, CCgrubRed
+455 0x80F6 CChightop  # objects: CChightop
+456 0x80F7 CCfloor  # objects: CCfloor
+457 0x80F8 CCkrazoabright  # objects: CCkrazoabright
+458 0x80F9 CCkrazoaBits  # objects: CCkrazoaBits
+459 0x80FA CCkrazoaTablet  # objects: CCkrazoaTablet
+460 0x80FB CClevcontrol  # objects: CClevcontrol
+461 0x80FC CCsandwormBoss  # objects: CCsandwormBoss
+462 0x80FD CCcannonSwitch  # objects: CCcannonSwitch
+463 0x80FE CCgasvent  # objects: CCgasvent
+464 0x80FF CCgasventContro  # objects: CCgasventContro
+465 0x8100 CCdockdoor1  # objects: CCdockdoor1, CCdockdoor2
+466 0x8101 MMSH_Shrine  # objects: MMSH_Shrine
+467 0x8102 MMSH_Scales  # objects: MMSH_Scales
+468 0x8103 MMSH_Torch  # objects: MMSH_Torch
+469 0x8104 ECSH_Shrine  # objects: ECSH_Shrine
+470 0x8105 ECSH_Cup  # objects: ECSH_Cup
+471 0x8106 ECSH_Creator  # objects: ECSH_Creator
+472 0x8107 GPSH_Shrine  # objects: GPSH_Shrine
+473 0x8108 GPSH_ObjCreator  # objects: GPSH_ObjCreator
+474 0x8109 GPSH_Scene  # objects: GPSH_Scene
+475 0x810A GPSH_flybaddie  # objects: GPSH_flybaddie
+476 0x810B GPSH_Colrise  # objects: GPSH_Colrise
+477 0x810C DBSH_Shrine  # objects: DBSH_Shrine
+478 0x810D DBSH_Symbol  # objects: DBSH_Symbol
+479 0x810E DBSH_Force  # objects: DBSH_Force
+480 0x810F DBSH_Torch  # objects: DBSH_Torch
+481 0x8110 NWSH_Shrine  # objects: NWSH_Shrine
+482 0x8111 NWSH_creator  # objects: NWSH_creator
+483 0x8112 NWSH_Fire  # objects: NWSH_Fire
+484 0x8113 NWSH_Sacrifice  # objects: NWSH_Sacrifice
+485 0x8114 NWSH_ped  # objects: NWSH_ped
+486 0x8115 CCSH_Shrine  # objects: CCSH_Shrine
+487 0x8116 CCSH_ObjCreator  # objects: CCSH_ObjCreator
+488 0x8117 WGSH_Shrine  # objects: WGSH_Shrine
+489 0x8118 WGSH_ObjCreator  # objects: WGSH_ObjCreator
+490 0x8119 WGSH_flybaddie  # objects: WGSH_flybaddie
+491 0x811A WGSH_projball  # objects: WGSH_projball
+492 0x811B WGSH_Torch  # objects: WGSH_Torch
+493 0x811C NWsfx  # objects: NWsfx
+494 0x811D NWtree  # objects: NWtree, NWtreebridge, NWtreebridge2
+495 0x811E NWgeyser  # objects: NWgeyser
+496 0x811F NWmammothhelp  # objects: NWmammothhelp, NWmammothsquirt, NWmammothwalk, NWmammothguardi, NWguardiandaugh
+497 0x8120 NWtricky  # objects: NWtricky
+498 0x8121 NWanimice  # objects: NWanimice1, NWanimice2, NWanimice3
+499 0x8122 NWice  # objects: NWice1, NWice2, NWice3
+500 0x8123 SHVineDoor  # objects: SHVineDoor
+501 0x8124 SHtricky  # objects: SHtricky
+502 0x8125 SHbluemushroom  # objects: SHbluemushroom
+503 0x8126 SHkillermushroo  # objects: SHkillermushroo
+504 0x8127 SHrocketmushroo  # objects: SHrocketmushroo
+505 0x8128 SHspore  # objects: SHspore
+506 0x8129 SHplantspore  # objects: SHplantspore
+507 0x812A SHqueenearthwal  # objects: SHqueenearthwal
+508 0x812B SHthorntail  # objects: SHthorntail
+509 0x812C SHwaterlily  # objects: SHwaterlily
+510 0x812D SHroot  # objects: SHroot
+511 0x812E SHboulder  # objects: SHboulder
+512 0x812F SHLevelControl  # objects: SHLevelControl
+513 0x8130 SHredflower  # objects: SHredflower, SHblueflower
+514 0x8131 SHswaplift  # objects: SHswaplift
+515 0x8132 SHswapstone  # objects: SHswapstone
+516 0x8133 SC_lightfoot  # objects: SC_lightfoot, SC_lightfootSpe
+517 0x8134 SC_babylightfoo  # objects: SC_babylightfoo
+518 0x8135 SC_chieflightfo  # objects: SC_chieflightfo
+519 0x8136 SC_levelcontrol  # objects: SC_levelcontrol
+520 0x8137 SHBirchTree  # objects: SHBirchTree, SC_MusicTree, SC_BirchTree
+521 0x8138 SC_totempole  # objects: SC_totempole
+522 0x8139 SC_Lantern  # objects: SC_Lantern
+523 0x813A SC_golden_nugge  # objects: SC_golden_nugge
+524 0x813B SC_animlightfoo  # objects: SC_animlightfoo, SC_animchieflig, SC_animbabyligh, SC_musclelightf
+525 0x813C SC_totempuzzle  # objects: SC_totempuzzle
+526 0x813D SC_meterblock  # objects: SC_meterblock
+527 0x813E SC_totembond  # objects: SC_totembond
+528 0x813F SC_totemstrengt  # objects: SC_totemstrengt
+529 0x8140 DIMLavaBall  # objects: DIMLavaBall, DIMLavaDebris
+530 0x8141 DIMLavaBallGene  # objects: DIMLavaBallGene
+531 0x8142 DIMLogFire  # objects: DIMLogFire, DIMLogFireRefle
+532 0x8143 DIMSnowBall  # objects: DIMSnowBall
+533 0x8144 DIMSnowBallGene  # objects: DIMSnowBallGene
+534 0x8145 DIMGate  # objects: DIMGate
+535 0x8146 DIMIceWall  # objects: DIMIceWall
+536 0x8147 DIMBoulder  # objects: DIMBoulder
+537 0x8148 DIMCannon  # objects: DIMCannon, DIMCannonBall
+538 0x8149 DIMLavaSmash  # objects: DIMLavaSmash
+539 0x814A DIMBridgeCogMai  # objects: DIMBridgeCogMai
+540 0x814B DIMDismountPoin  # objects: DIMDismountPoin
+541 0x814C DIMExplosion  # objects: DIMExplosion
+542 0x814D DIMWoodDoor  # objects: DIMWoodDoor, DIMWoodDoor2
+543 0x814E DIMMagicBridge  # objects: DIMMagicBridge
+544 0x814F DIM_LevelContro  # objects: DIM_LevelContro
+545 0x8150 DIMTent  # objects: DIMTent, DIMBigTent
+546 0x8151 DIMBikeDoor  # objects: DIMBikeDoor
+547 0x8152 GP_LevelControl  # objects: GP_LevelControl
+548 0x8153 GPBoneHead  # objects: GPBoneHead
+549 0x8154 GP_ShrinePillar  # objects: GP_ShrinePillar
+550 0x8155 WGbouncyVine  # objects: WGbouncyVine
+551 0x8156 WGsunDialVane  # objects: WGsunDialVane
+552 0x8157 WGboulder  # objects: WGboulder
+553 0x8158 WGmutant  # objects: WGmutant
+554 0x8159 DIM2Conveyor  # objects: DIM2Conveyor
+555 0x815A DIM2FlameBurst  # objects: DIM2FlameBurst
+556 0x815B DIM2SnowBall  # objects: DIM2SnowBall
+557 0x815C DIM2PathGenerat  # objects: DIM2PathGenerat
+558 0x815D DIM2PrisonMammo  # objects: DIM2PrisonMammo
+559 0x815E DIM2PuzzleRock  # objects: DIM2PuzzleRock
+560 0x815F DIM2PuzzleLift  # objects: DIM2PuzzleLift
+561 0x8160 DIM2IceFloe  # objects: DIM2IceFloe1, DIM2IceFloe2, DIM2IceFloe5
+562 0x8161 DIM2Icicle  # objects: DIM2Icicle
+563 0x8162 DIM2LavaControl  # objects: DIM2LavaControl
+564 0x8163 DIM2Crystal  # objects: DIM2Crystal, DIM2Crystal2
+565 0x8164 DIM_Boss  # objects: DIM_Boss
+566 0x8165 DIM_BossGut  # objects: DIM_BossGut
+567 0x8166 DIM_BossTonsil  # objects: DIM_BossTonsil
+568 0x8167 DIM_BossGutSpik  # objects: DIM_BossGutSpik
+569 0x8168 MAGICMaker  # objects: MAGICMaker
+570 0x8169 DIM_BossSpit  # objects: DIM_BossSpit
+571 0x816A DIMbosscrackpar  # objects: DIMbosscrackpar
+572 0x816B SB_Galleon  # objects: SB_Galleon
+573 0x816C SB_Cloudrunner  # objects: SB_Cloudrunner
+574 0x816D SB_Propeller  # objects: SB_Propeller
+575 0x816E SB_ShipHead  # objects: SB_ShipHead
+576 0x816F SB_ShipMast  # objects: SB_ShipMast
+577 0x8170 SB_ShipGun  # objects: SB_ShipGun
+578 0x8171 SB_FireBall  # objects: SB_FireBall
+579 0x8172 SB_CannonBall  # objects: SB_CannonBall
+580 0x8173 SB_CloudBall  # objects: SB_CloudBall
+581 0x8174 SB_KyteCage  # objects: SB_KyteCage
+582 0x8175 SB_SeqDoor  # objects: SB_SeqDoor, SB_SeqDoor2, SB_DeckDoor3
+583 0x8176 SB_CageKyte  # objects: SB_CageKyte
+584 0x8177 SB_Debris  # objects: SB_Debris
+585 0x8178 SB_MiniFire  # objects: SB_MiniFire
+586 0x8179 SB_Lamp  # objects: SB_Lamp
+587 0x817A generalscales  # objects: generalscales
+588 0x817B DIMFlag  # objects: DIMFlag, SB_ShipFlag
+589 0x817C SB_ShipGunBroke  # objects: SB_ShipGunBroke
+590 0x817D SB_ShipShadow  # objects: SB_ShipShadow, WL_Galleon
+591 0x817E WM_ObjCreator  # objects: WM_ObjCreator
+592 0x817F WLseqobject  # objects: WLseqobject
+593 0x8180 WL_deaddino  # objects: WL_deaddino
+594 0x8181 WL_LaserBeam  # objects: WL_LaserBeam
+595 0x8182 WL_LaserTarget  # objects: WL_LaserTarget
+596 0x8183 WL_PressureSwit  # objects: WL_PressureSwit
+597 0x8184 unused  # no object definition uses this DLL
+598 0x8185 WM_Wizard  # objects: WM_Wizard
+599 0x8186 WL_colrise  # objects: WL_colrise
+600 0x8187 WL_podiumgem  # objects: WL_podiumgem
+601 0x8188 WL_podium  # objects: WL_podium
+602 0x8189 WL_Torch  # objects: WL_Torch
+603 0x818A WL_Vein  # objects: WL_Vein
+604 0x818B WL_WallTorch  # objects: WL_WallTorch
+605 0x818C WL_Worm  # objects: WL_Worm
+606 0x818D WL_Wallpower  # objects: WL_Wallpower
+607 0x818E WL_LevelControl  # objects: WL_LevelControl
+608 0x818F WM_GeneralScale  # objects: WM_GeneralScale
+609 0x8190 WLFireFly  # objects: WLFireFly
+610 0x8191 WL_spiritplace  # objects: WL_spiritplace
+611 0x8192 WL_seqpoint  # objects: WL_seqpoint
+612 0x8193 WMinroom  # objects: WMinroom, WMsun, WL_Crystal
+613 0x8194 WL_SpiritSet  # objects: WL_SpiritSet
+614 0x8195 WM_PlanetsSun  # objects: WM_PlanetsSun, WM_Planets
+615 0x8196 WM_WallCrawler  # objects: WM_WallCrawler, DR_BigSkeetla, DR_SmallSkeetla, Scorpion
+616 0x8197 WM_MovePlatform  # objects: WM_MovePlatform
+617 0x8198 WL_VConsole  # objects: WL_VConsole
+618 0x8199 WM_TransTop  # objects: WM_TransTop
+619 0x819A VFP_LevelContro  # objects: VFP_LevelContro
+620 0x819B VFP_ObjCreator  # objects: VFP_ObjCreator
+621 0x819C VFP_MiniFire  # objects: VFP_MiniFire
+622 0x819D VFP_statue  # objects: VFP_statue, VFP_statueb, VFP_statuea
+623 0x819E VFP_statueball  # objects: VFP_statueball
+624 0x819F VFP_Doorlock  # objects: VFP_Doorlock
+625 0x81A0 VFP_Ladders2  # objects: VFP_Ladders2, VFP_Ladders
+626 0x81A1 VFP_stepstone  # objects: VFP_stepstone, VFPLift1, VFPLift2, VFPLift3
+627 0x81A2 VFP_Block1  # objects: VFP_Block1
+628 0x81A3 VFPLavaBlock  # objects: VFPLavaBlock, VFP_Platform1
+629 0x81A4 VFP_DoorSwitch  # objects: VFP_DoorSwitch, VFP_LiftIndicat
+630 0x81A5 VFP_seqpoint  # objects: VFP_seqpoint
+631 0x81A6 VFPDragBreath  # objects: VFPDragBreath, VFPDragHead
+632 0x81A7 VFP_coreplathol  # objects: VFP_coreplathol, VFP_coreplat
+633 0x81A8 VFP_PodiumPoint  # objects: VFP_PodiumPoint
+634 0x81A9 VFP_flamepoint  # objects: VFP_flamepoint
+635 0x81AA VFP_lavapool  # objects: VFP_lavapool
+636 0x81AB VFP_lavastar  # objects: VFP_lavastar
+637 0x81AC VFP_SpellPlace  # objects: VFP_SpellPlace
+638 0x81AD DFP_LevelContro  # objects: DFP_LevelContro
+639 0x81AE DFP_ObjCreator  # objects: DFP_ObjCreator
+640 0x81AF DFP_Torch  # objects: DFP_Torch
+641 0x81B0 DFPLift1  # objects: DFPLift1
+642 0x81B1 DFP_seqpoint  # objects: DFP_seqpoint
+643 0x81B2 DFP_DoorSwitch2  # objects: DFP_DoorSwitch2, DFP_DoorSwitch
+644 0x81B3 DFP_floorbar  # objects: DFP_floorbar
+645 0x81B4 DFP_wallbar  # objects: DFP_wallbar
+646 0x81B5 DFP_ForceAway  # objects: DFP_ForceAway
+647 0x81B6 DFP_RotatePuzzl  # objects: DFP_RotatePuzzl
+648 0x81B7 DFP_Statue1  # objects: DFP_Statue1
+649 0x81B8 DFP_PerchSwitch  # objects: DFP_PerchSwitch
+650 0x81B9 DFP_TargetBlock  # objects: DFP_TargetBlock
+651 0x81BA DFP_LaserBeam  # objects: DFP_LaserBeam
+652 0x81BB DFP_SpellPlace  # objects: DFP_SpellPlace
+653 0x81BC DFP_BomBot  # objects: DFP_BomBot
+654 0x81BD KP_textblock_fi  # objects: KP_textblock_fi, KP_textblock_ea, KP_textblock_wa, KP_textblock_ma, DFP_Textblock
+655 0x81BE DFP_Platform1  # objects: DFP_Platform1
+656 0x81BF DB_RockFall  # objects: DB_RockFall
+657 0x81C0 DB_RockFallgen  # objects: DB_RockFallgen
+658 0x81C1 DBPointMum  # objects: DBPointMum
+659 0x81C2 DBTrigger  # objects: DBTrigger
+660 0x81C3 DBSpike  # objects: DBSpike
+661 0x81C4 DBPlaceHolder  # objects: DBPlaceHolder
+662 0x81C5 DB_egg  # objects: DB_egg
+663 0x81C6 DBlevelControl  # objects: DBlevelControl
+664 0x81C7 DBFire  # objects: DBFire
+665 0x81C8 DBFireBall  # objects: DBFireBall
+666 0x81C9 DBmap  # objects: DBmap
+667 0x81CA DBMagicBridge  # objects: DBMagicBridge
+668 0x81CB DBDiamond  # objects: DBDiamond
+669 0x81CC DBExpWall  # objects: DBExpWall
+670 0x81CD DBExpbit  # objects: DBExpbit
+671 0x81CE unused  # no object definition uses this DLL
+672 0x81CF DBwaterhole  # objects: DBwaterhole, DBwaterspray
+673 0x81D0 DBbignest  # objects: DBbignest
+674 0x81D1 DBwaterplant  # objects: DBwaterplant
+675 0x81D2 DBWaterCurve  # objects: DBWaterCurve
+676 0x81D3 DBplatform  # objects: DBplatform
+677 0x81D4 DBlgtbeam  # objects: DBlgtbeam
+678 0x81D5 DBbridgeanim  # objects: DBbridgeanim
+679 0x81D6 DBshooterball  # objects: DBshooterball
+680 0x81D7 DBbullet  # objects: DBbullet
+681 0x81D8 DBNatShield  # objects: DBNatShield
+682 0x81D9 DBKillBot  # objects: DBKillBot
+683 0x81DA DBSupShield  # objects: DBSupShield
+684 0x81DB DBDustGeezer  # objects: DBDustGeezer
+685 0x81DC DBbonedust  # objects: DBbonedust
+686 0x81DD DBkillboulder  # objects: DBkillboulder
+687 0x81DE DBScaleTile  # objects: DBScaleTile
+688 0x81DF DBstealerworm  # objects: DBstealerworm
+689 0x81E0 DB_FlameSwitch  # objects: DB_FlameSwitch
+690 0x81E1 DB_SuperSymbol  # objects: DB_SuperSymbol
+691 0x81E2 DB_FakeHorizon  # objects: DB_FakeHorizon
+692 0x81E3 BossDrakorLevel  # objects: BossDrakorLevel
+693 0x81E4 BossDrakorNebul  # objects: BossDrakorNebul
+694 0x81E5 BossDrakorGalax  # objects: BossDrakorGalax
+695 0x81E6 BossDrakorDiamo  # objects: BossDrakorDiamo
+696 0x81E7 BossDrakorFlatR  # objects: BossDrakorFlatR
+697 0x81E8 BossDrakor  # objects: BossDrakor
+698 0x81E9 BossDrakor_Lase  # objects: BossDrakor_Lase
+699 0x81EA BossDrakorAster  # objects: BossDrakorAster
+700 0x81EB BossDrakor_Dumm  # objects: BossDrakor_Dumm
+701 0x81EC KT_RexLevel  # objects: KT_RexLevel
+702 0x81ED KT_Rex  # objects: KT_Rex
+703 0x81EE KT_RexFloorSwit  # objects: KT_RexFloorSwit
+704 0x81EF KT_Lazerwall  # objects: KT_Lazerwall
+705 0x81F0 KT_Lazerlight  # objects: KT_Lazerlight
+706 0x81F1 KT_Fallingrocks  # objects: KT_Fallingrocks
+707 0x81F2 KamerianBoss  # objects: KamerianBoss
+708 0x81F3 Nurse  # objects: Nurse
+709 0x81F4 KamColumn  # objects: KamColumn
+710 0x81F5 AnimTest  # objects: AnimTest
+711 0x81F6 IMSnow  # objects: IMSnowBike, IMSnowClawBike, IMSnowClawBike2
+712 0x81F7 DIMSnowHorn1  # objects: DIMSnowHorn1
+713 0x81F8 DR_EarthWarrior  # objects: DR_EarthWarrior
+714 0x81F9 DR_CloudRunner  # objects: DR_CloudRunner
+715 0x81FA StaticCamera  # objects: StaticCamera
+716 0x81FB kyteFireFlys  # objects: kyteFireFlys
+717 0x81FC FlameObject  # objects: FlameObject
+718 0x81FD PerchObject  # objects: PerchObject
+719 0x81FE CCvines  # objects: CCvines, FlameWall
+720 0x81FF FindKyteObject  # objects: FindKyteObject
+721 0x8200 SC_beacon  # objects: SC_beacon
+722 0x8201 MMP_mseedrecept  # objects: MMP_mseedrecept
+723 0x8202 GPbonfire  # objects: GPbonfire
+724 0x8203 CCfireflyfind  # objects: CCfireflyfind
+725 0x8204 SC_flamegamefla  # objects: SC_flamegamefla
+726 0x8205 RestPerch  # objects: RestPerch
+727 0x8206 KyteCurveCreate  # objects: KyteCurveCreate
+728 0x8207 CRSnowClaw  # objects: CRSnowClaw, CRSnowClaw2, CRSnowClaw3
+729 0x8208 CRCloudRace  # objects: CRCloudRace
+730 0x8209 CRSpellstone  # objects: CRSpellstone
+731 0x820A CRFuelTank  # objects: CRFuelTank
+732 0x820B CRSnow  # objects: CRSnowBike, CRSnowClawBike, CRSnowClawBike2, CRSnowClawBike3
+733 0x820C DR_LaserCannon  # objects: DR_LaserCannon, DR_IonCannon
+734 0x820D DR_PushCart  # objects: DR_PushCart
+735 0x820E DRbullet  # objects: DRbullet
+736 0x820F DR_FireBall  # objects: DR_FireBall
+737 0x8210 DRLavaControl  # objects: DRLavaControl
+738 0x8211 DR_Creator  # objects: DR_Creator
+739 0x8212 DR_NiceSharpy  # objects: DR_NiceSharpy, DR_SupGuardClaw
+740 0x8213 DR_tube  # objects: DR_tube
+741 0x8214 DR_CageControl  # objects: DR_CageControl
+742 0x8215 DR_ExplodeDoor  # objects: DR_ExplodeDoor
+743 0x8216 DR_Geezer  # objects: DR_Geezer
+744 0x8217 DR_Chimmey  # objects: DR_Chimmey
+745 0x8218 DR_Cage  # objects: DR_Cage
+746 0x8219 DR_Vines  # objects: DR_Vines
+747 0x821A DR_Shackle  # objects: DR_Shackle, DR_BigShackle
+748 0x821B DR_Bell  # objects: DR_Bell
+749 0x821C DR_Rock  # objects: DR_Rock, DR_HighPlatform
+750 0x821D DR_HighTop  # objects: DR_HighTop
+751 0x821E DR_IceFire  # objects: DR_IceFire
+752 0x821F DR_pulley  # objects: DR_pulley
+753 0x8220 DR_cradle  # objects: DR_cradle
+754 0x8221 DR_SupPortal  # objects: DR_SupPortal
+755 0x8222 DRProjectileSwi  # objects: DRProjectileSwi
+756 0x8223 DRCollapsePieac  # objects: DRCollapsePieac, DRPlatformColla
+757 0x8224 DR_CollapseTube  # objects: DR_CollapseTube
+758 0x8225 DR_CollapseCont  # objects: DR_CollapseCont
+759 0x8226 DR_CaveIn  # objects: DR_CaveIn, DR_CaveInFlow
+760 0x8227 DR_LightBeam  # objects: DR_LightBeam
+761 0x8228 DR_Platform  # objects: DR_Platform
+762 0x8229 DRSpecialLoader  # objects: DRSpecialLoader
+763 0x822A DR_Light  # objects: DR_LightHalo, DR_LightPoleYel, DR_LightLamp, DR_LightLampYel
+764 0x822B DR_CloudPerch  # objects: DR_CloudPerch
+765 0x822C DR_EarthCallPad  # objects: DR_EarthCallPad
+766 0x822D DR_BarrelPositi  # objects: DR_BarrelPositi
+767 0x822E SPFruit  # objects: SPFruit, SPMeat, SPRedMushroom, SPRedMaggot, SPMagic, SPFishingNet, SPLantern, SPTranslator ... (13)
+768 0x822F SPShop  # objects: SPShop
+769 0x8230 SPShopKeeper  # objects: SPShopKeeper
+770 0x8231 SPScarab  # objects: SPScarab
+771 0x8232 SPDrape  # objects: SPDrape
+772 0x8233 SPitembeam  # objects: SPitembeam
+773 0x8234 WCQueenEarthWal  # objects: WCQueenEarthWal
+774 0x8235 WCKingEarthWalk  # objects: WCKingEarthWalk
+775 0x8236 WCTrex  # objects: WCTrex
+776 0x8237 WCBouncyCrate  # objects: WCBouncyCrate
+777 0x8238 WCTrexChase  # objects: WCTrexChase
+778 0x8239 WCSabreChase  # objects: WCSabreChase
+779 0x823A WCLevelControl  # objects: WCLevelControl
+780 0x823B WCBeacon  # objects: WCBeacon
+781 0x823C WCPressureSwitc  # objects: WCPressureSwitc
+782 0x823D WCPushBlock  # objects: WCPushBlock
+783 0x823E WCTile  # objects: WCTile
+784 0x823F WCTrexStatue  # objects: WCTrexStatue
+785 0x8240 WCInvUseObj  # objects: WCInvUseObj, WCSunTempleMain, WCSunTempleSwit
+786 0x8241 WCMoonTempleLif  # objects: WCMoonTempleLif, WCSunTempleLift
+787 0x8242 WCApertureSymbo  # objects: WCApertureSymbo
+788 0x8243 WCSunTempleLase  # objects: WCSunTempleLase
+789 0x8244 WCTempleDial  # objects: WCTempleDial
+790 0x8245 WCTempleBridge  # objects: WCTempleBridge
+791 0x8246 WCFloorTile  # objects: WCFloorTile
+792 0x8247 unused  # no object definition uses this DLL
+793 0x8248 BWLog  # objects: BWLog
+794 0x8249 BWAlphaAnim  # objects: BWAlphaAnim
+795 0x824A BWLevelControl  # objects: BWLevelControl
+796 0x824B AMLevelControl  # objects: AMLevelControl

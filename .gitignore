@@ -1,0 +1,15 @@
+# Never commit game data or reference material
+*.z64
+*.n64
+*.v64
+*.rom
+*.7z
+*.zip
+*.iso
+*.gcm
+/bin/
+/reference/
+
+/build/
+/venv/
+__pycache__/

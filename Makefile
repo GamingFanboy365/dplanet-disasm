@@ -1,0 +1,60 @@
+# Dinosaur Planet disassembly
+#   make setup   split baserom.z64 (assets always; asm/ from config/)
+#   make         rebuild the ROM and check it against the original
+#   make progress / make docs / make clean
+CROSS  ?= mips-linux-gnu-
+PYTHON ?= python3
+export CROSS
+
+AS      := $(CROSS)as
+LD      := $(CROSS)ld
+ASFLAGS := -EB -march=vr4300 -mabi=32 -G0 -I include -I .
+
+CORE_S := $(wildcard asm/core/*.s) $(wildcard asm/core/data/*.s)
+CORE_O := $(CORE_S:%.s=build/%.o)
+DLL_S  := $(wildcard asm/dlls/*.s)
+
+all: build/dino.z64
+
+setup: extract split
+
+extract:
+	$(PYTHON) tools/extract_assets.py
+
+split: extract
+	$(PYTHON) tools/split_core.py
+	$(PYTHON) tools/split_dlls.py
+
+build/dino.z64: build/core.elf build/DLLS.bin tools/build_rom.py $(wildcard bin/assets/*)
+	@$(PYTHON) tools/build_rom.py
+
+build/core.elf: $(CORE_O) tools/core.ld asm/core/undefined_syms.ld asm/core/undefined_funcs.ld
+	@echo "LD $@"
+	@$(LD) -EB -T tools/core.ld -T tools/hardware_regs.ld -T asm/core/undefined_syms.ld -T asm/core/undefined_funcs.ld \
+		--no-warn-mismatch -o $@ $(sort $(CORE_O))
+
+build/%.o: %.s include/macro.inc
+	@mkdir -p $(@D)
+	@$(AS) $(ASFLAGS) -o $@ $<
+
+build/DLLS.bin: $(DLL_S) include/dll.inc include/imports.inc tools/dll.ld tools/build_dlls.py
+	@$(PYTHON) tools/build_dlls.py
+
+progress:
+	$(PYTHON) tools/progress.py
+
+docs:
+	$(PYTHON) tools/gen_docs.py
+
+clean:
+	rm -rf build
+
+.PHONY: all setup extract split progress docs clean
+.SECONDARY:
+
+check:
+	$(PYTHON) tools/check_repo.py
+
+hooks:
+	printf '#!/bin/sh\nexec python3 tools/check_repo.py\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+.PHONY: check hooks
