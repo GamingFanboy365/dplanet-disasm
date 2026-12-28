@@ -21,7 +21,7 @@ got_import gDLL_objcollide, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import objHitsOn, 0x2C
 got_import objMove, 0x30
 got_import objSetAttack, 0x34
@@ -29,8 +29,8 @@ got_import objGetPlayer, 0x38
 got_import bitTableIncrement, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import gDLL_expgfx, 0x44
-got_import sinCosF_A, 0x48
-got_import sinCosF_B, 0x4C
+got_import mathSinF, 0x48
+got_import mathCosF, 0x4C
 dll_gp_relocs
     .word SHspore_setup
     .word SHspore_control
@@ -184,7 +184,7 @@ glabel SHspore_control
 /* 0208 */ nop
 /* 020C */ bc1fl  .L738
 /* 0210 */ lw     $ra, 0x3C($sp)
-/* 0214 */ lw     $t9, GOT_objDelete($gp)
+/* 0214 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0218 */ or     $a0, $s2, $zero
 /* 021C */ jalr   $t9
 /* 0220 */ nop
@@ -704,7 +704,7 @@ glabel SHspore_updateDrift
 /* 09A8 */ mul.s  $f8, $f4, $f6
 /* 09AC */ add.s  $f10, $f2, $f8
 /* 09B0 */ swc1   $f10, 0x264($s0)
-/* 09B4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 09B4 */ lw     $t9, GOT_mathSinF($gp)
 /* 09B8 */ jalr   $t9
 /* 09BC */ nop
 /* 09C0 */ lwc1   $f16, 0x264($s0)
@@ -712,7 +712,7 @@ glabel SHspore_updateDrift
 /* 09C8 */ lh     $a0, 0x294($s0)
 /* 09CC */ mul.s  $f18, $f0, $f16
 /* 09D0 */ swc1   $f18, 0x274($s0)
-/* 09D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 09D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lwc1   $f4, 0x264($s0)
@@ -812,13 +812,13 @@ glabel SHspore_startGust
 /* 0B3C */ swc1   $f16, 0x268($s0)
 /* 0B40 */ div.s  $f10, $f6, $f8
 /* 0B44 */ swc1   $f10, 0x288($s0)
-/* 0B48 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B48 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B4C */ jalr   $t9
 /* 0B50 */ nop
 /* 0B54 */ lw     $gp, 0x18($sp)
 /* 0B58 */ swc1   $f0, 0x27C($s0)
 /* 0B5C */ lh     $a0, 0x296($s0)
-/* 0B60 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0B60 */ lw     $t9, GOT_mathCosF($gp)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ lw     $gp, 0x18($sp)

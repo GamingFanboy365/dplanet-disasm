@@ -35,7 +35,7 @@ got_import objDrawModel, 0x50
 got_import gDLL_modgfx, 0x54
 got_import dllFree, 0x58
 got_import objNewPlacement, 0x5C
-got_import objCreate, 0x60
+got_import objSetupObject, 0x60
 got_import sqrtf, 0x64
 got_import vec3fRotate, 0x68
 got_import arctan2f, 0x6C
@@ -1004,7 +1004,7 @@ glabel MediumBasket_dropContents
 /* 0DD0 */ addiu  $a1, $zero, 0x5
 /* 0DD4 */ or     $a3, $fp, $zero
 /* 0DD8 */ swc1   $f8, 0x10($s0)
-/* 0DDC */ lw     $t9, GOT_objCreate($gp)
+/* 0DDC */ lw     $t9, GOT_objSetupObject($gp)
 /* 0DE0 */ lw     $t1, 0x30($s1)
 /* 0DE4 */ lb     $a2, 0xAC($s1)
 /* 0DE8 */ jalr   $t9
@@ -1029,7 +1029,7 @@ glabel MediumBasket_dropContents
 /* 0E30 */ sh     $t2, 0x1A($v0)
 /* 0E34 */ or     $a3, $fp, $zero
 /* 0E38 */ swc1   $f18, 0x10($v0)
-/* 0E3C */ lw     $t9, GOT_objCreate($gp)
+/* 0E3C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0E40 */ lw     $t3, 0x30($s1)
 /* 0E44 */ lb     $a2, 0xAC($s1)
 /* 0E48 */ jalr   $t9
@@ -1160,7 +1160,7 @@ glabel MediumBasket_dropContents
 /* 102C */ lw     $t9, 0x30($s1)
 /* 1030 */ lb     $a2, 0xAC($s1)
 /* 1034 */ sw     $t9, 0x10($sp)
-/* 1038 */ lw     $t9, GOT_objCreate($gp)
+/* 1038 */ lw     $t9, GOT_objSetupObject($gp)
 /* 103C */ jalr   $t9
 /* 1040 */ nop
 /* 1044 */ lwc1   $f6, 0xC($s1)
@@ -1286,7 +1286,7 @@ glabel MediumBasket_dropContents
 /* 1214 */ lwc1   $f6, 0x14($s1)
 /* 1218 */ sh     $t5, 0x1A($s0)
 /* 121C */ swc1   $f6, 0x10($s0)
-/* 1220 */ lw     $t9, GOT_objCreate($gp)
+/* 1220 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1224 */ lw     $t6, 0x30($s1)
 /* 1228 */ lb     $a2, 0xAC($s1)
 /* 122C */ jalr   $t9
@@ -1414,7 +1414,7 @@ glabel MediumBasket_dropContents
 /* 1404 */ lwc1   $f16, 0x14($s1)
 /* 1408 */ sh     $t1, 0x1A($s0)
 /* 140C */ swc1   $f16, 0x10($s0)
-/* 1410 */ lw     $t9, GOT_objCreate($gp)
+/* 1410 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1414 */ lw     $t2, 0x30($s1)
 /* 1418 */ lb     $a2, 0xAC($s1)
 /* 141C */ jalr   $t9
@@ -1553,7 +1553,7 @@ glabel MediumBasket_dropContents
 /* 1618 */ lwc1   $f18, 0x14($s1)
 /* 161C */ sh     $fp, 0x24($a0)
 /* 1620 */ swc1   $f18, 0x10($a0)
-/* 1624 */ lw     $t9, GOT_objCreate($gp)
+/* 1624 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1628 */ lw     $t8, 0x30($s1)
 /* 162C */ lb     $a2, 0xAC($s1)
 /* 1630 */ jalr   $t9

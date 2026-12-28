@@ -16,13 +16,13 @@ dll_export VFP_flamepoint_takeDamage  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableSet, 0x14
 got_import objGetSidekick, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistanceSquared, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 dll_gp_relocs
     .word VFP_flamepoint_setup
     .word VFP_flamepoint_control
@@ -62,7 +62,7 @@ glabel VFP_flamepoint_setup
 /* 0050 */ sb     $t7, 0x4($v0)
 /* 0054 */ lh     $t8, 0x1E($a2)
 /* 0058 */ sh     $t8, 0x0($v0)
-/* 005C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 005C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0060 */ sw     $a0, 0x20($sp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
@@ -197,7 +197,7 @@ glabel VFP_flamepoint_free
 /* 022C */ sw     $ra, 0x1C($sp)
 /* 0230 */ sw     $gp, 0x18($sp)
 /* 0234 */ sw     $a1, 0x24($sp)
-/* 0238 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0238 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 023C */ addiu  $a1, $zero, 0x33
 /* 0240 */ jalr   $t9
 /* 0244 */ nop

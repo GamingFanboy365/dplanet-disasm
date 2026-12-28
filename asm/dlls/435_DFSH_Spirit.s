@@ -19,9 +19,9 @@ got_import gDLL_animseq, 0x10
 got_import dllLoad, 0x14
 got_import D_8008C954, 0x18
 got_import objGetList, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import gDLL_partfx, 0x2C
 got_import camGetView, 0x30
 got_import objDrawModel, 0x34
@@ -277,7 +277,7 @@ glabel DFSH_Spirit_control
 /* 0364 */ addiu  $v0, $zero, -0x1
 .L368:
 /* 0368 */ sh     $v0, 0xB4($s1)
-/* 036C */ lw     $t9, GOT_objDelete($gp)
+/* 036C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0370 */ or     $a0, $s1, $zero
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
@@ -330,7 +330,7 @@ glabel DFSH_Spirit_control
 /* 0424 */ lb     $a2, 0xAC($s1)
 /* 0428 */ addiu  $a1, $zero, 0x5
 /* 042C */ sw     $t9, 0x10($sp)
-/* 0430 */ lw     $t9, GOT_objCreate($gp)
+/* 0430 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0434 */ addiu  $a3, $zero, -0x1
 /* 0438 */ jalr   $t9
 /* 043C */ nop
@@ -350,7 +350,7 @@ glabel DFSH_Spirit_control
 /* 0470 */ lw     $a0, 0x0($s0)
 /* 0474 */ beql   $a0, $zero, .L494
 /* 0478 */ lw     $t7, 0x60($sp)
-/* 047C */ lw     $t9, GOT_objDelete($gp)
+/* 047C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
 /* 0488 */ lw     $gp, 0x28($sp)
@@ -662,7 +662,7 @@ glabel DFSH_Spirit_free
 /* 08E8 */ lw     $a0, %lo(data_4)($a0)
 /* 08EC */ beql   $a0, $zero, .L910
 /* 08F0 */ lw     $ra, 0x1C($sp)
-/* 08F4 */ lw     $t9, GOT_objDelete($gp)
+/* 08F4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08F8 */ jalr   $t9
 /* 08FC */ nop
 /* 0900 */ lw     $gp, 0x18($sp)

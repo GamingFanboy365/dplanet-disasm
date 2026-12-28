@@ -21,7 +21,7 @@ got_import blockCountVertices, 0x18
 got_import mmAlloc, 0x1C
 got_import queueReadFilePart, 0x20
 got_import envFxActionStart, 0x24
-got_import objAddToGroup, 0x28
+got_import objAddObjectType, 0x28
 got_import trackFindBlock, 0x2C
 got_import trackGetBlockByIndex, 0x30
 got_import bitTableGet, 0x34
@@ -32,8 +32,8 @@ got_import gDLL_newlfx, 0x44
 got_import mmFree, 0x48
 got_import D_80092A74, 0x4C
 got_import mathFloor, 0x50
-got_import sinCosF_B, 0x54
-got_import sinCosF_A, 0x58
+got_import mathCosF, 0x54
+got_import mathSinF, 0x58
 got_import objGetPlayer, 0x5C
 got_import gDLL_amsfx, 0x60
 got_import objSendMessage, 0x64
@@ -226,7 +226,7 @@ glabel CrackAnimator_setup
 /* 0294 */ lw     $at, GOT_data($gp)
 /* 0298 */ sb     $t0, %lo(data_0)($at)
 .L29C:
-/* 029C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 029C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 02A0 */ lw     $a0, 0x20($sp)
 /* 02A4 */ addiu  $a1, $zero, 0x13
 /* 02A8 */ jalr   $t9
@@ -1294,7 +1294,7 @@ glabel CrackAnimator_checkPlayer
 /* 11EC */ nop
 /* 11F0 */ bc1tl  .L1530
 /* 11F4 */ lw     $ra, 0x2C($sp)
-/* 11F8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 11F8 */ lw     $t9, GOT_mathCosF($gp)
 /* 11FC */ lh     $a0, 0x0($t6)
 /* 1200 */ swc1   $f16, 0x9C($sp)
 /* 1204 */ jalr   $t9
@@ -1302,7 +1302,7 @@ glabel CrackAnimator_checkPlayer
 /* 120C */ lw     $gp, 0x28($sp)
 /* 1210 */ lw     $t7, 0xA0($sp)
 /* 1214 */ swc1   $f0, 0x80($sp)
-/* 1218 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1218 */ lw     $t9, GOT_mathSinF($gp)
 /* 121C */ lh     $a0, 0x0($t7)
 /* 1220 */ jalr   $t9
 /* 1224 */ nop

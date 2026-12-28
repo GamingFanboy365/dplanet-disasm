@@ -18,18 +18,18 @@ dll_header_end
 
 dll_got
 got_import gDLL_curves, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objGetPlayer, 0x18
 got_import curveMoveAdvance, 0x1C
 got_import D_8008C958, 0x20
 got_import bitTableGet, 0x24
 got_import D_8008C950, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import mmAlloc, 0x30
 got_import queueReadFilePart, 0x34
 got_import gDLL_newlfx, 0x38
 got_import mmFree, 0x3C
-got_import objRemoveFromGroup, 0x40
+got_import objFreeObjectType, 0x40
 dll_gp_relocs
     .word LFXEmitter_ctor
     .word LFXEmitter_setup
@@ -133,7 +133,7 @@ glabel LFXEmitter_setup
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x28($sp)
 .L150:
-/* 0150 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0150 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0154 */ or     $a0, $s2, $zero
 /* 0158 */ addiu  $a1, $zero, 0x1E
 /* 015C */ jalr   $t9
@@ -269,7 +269,7 @@ glabel LFXEmitter_control
 /* 0340 */ lh     $t7, 0x110($s0)
 /* 0344 */ bgtzl  $t7, .L364
 /* 0348 */ lbu    $t8, 0x11F($s0)
-/* 034C */ lw     $t9, GOT_objDelete($gp)
+/* 034C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0350 */ or     $a0, $s1, $zero
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
@@ -420,7 +420,7 @@ glabel LFXEmitter_free
 /* 055C */ lw     $gp, 0x20($sp)
 /* 0560 */ lw     $a0, 0x30($sp)
 .L564:
-/* 0564 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0564 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0568 */ addiu  $a1, $zero, 0x1E
 /* 056C */ jalr   $t9
 /* 0570 */ nop

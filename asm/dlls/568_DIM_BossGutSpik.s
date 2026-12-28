@@ -28,16 +28,16 @@ got_import objPopMessage, 0x2C
 got_import hitAddExtraObject, 0x30
 got_import objDrawModel, 0x34
 got_import gDLL_partfx, 0x38
-got_import objRemoveFromGroup, 0x3C
-got_import objDelete, 0x40
+got_import objFreeObjectType, 0x3C
+got_import objFreeObject, 0x40
 got_import curveMoveAdvance, 0x44
 got_import gDLL_curves, 0x48
 got_import arctan2f, 0x4C
 got_import objGetPlayer, 0x50
 got_import D_8008C950, 0x54
 got_import sins, 0x58
-got_import sinCosF_A, 0x5C
-got_import sinCosF_B, 0x60
+got_import mathSinF, 0x5C
+got_import mathCosF, 0x60
 dll_gp_relocs
     .word DIM_BossGutSpik_setup
     .word DIM_BossGutSpik_control
@@ -431,7 +431,7 @@ glabel DIM_BossGutSpik_free
 /* 0550 */ sw     $gp, 0x18($sp)
 /* 0554 */ sw     $a1, 0x2C($sp)
 /* 0558 */ or     $a3, $a0, $zero
-/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 055C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0560 */ lw     $t6, 0xB8($a3)
 /* 0564 */ sw     $a3, 0x28($sp)
 /* 0568 */ or     $a0, $a3, $zero
@@ -443,7 +443,7 @@ glabel DIM_BossGutSpik_free
 /* 0580 */ lw     $a0, 0xC8($a3)
 /* 0584 */ beqz   $a0, .L5A8
 /* 0588 */ nop
-/* 058C */ lw     $t9, GOT_objDelete($gp)
+/* 058C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0590 */ sw     $a3, 0x28($sp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
@@ -861,7 +861,7 @@ glabel DIM_BossGutSpik_makeRipple
 /* 0B68 */ lui    $at, 0x41A0
 /* 0B6C */ mtc1   $at, $f4
 /* 0B70 */ lwc1   $f18, 0x10($s0)
-/* 0B74 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B74 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B78 */ mul.s  $f6, $f18, $f4
 /* 0B7C */ swc1   $f6, 0x40($sp)
 /* 0B80 */ lh     $a0, 0x0($s1)
@@ -871,7 +871,7 @@ glabel DIM_BossGutSpik_makeRipple
 /* 0B90 */ lwc1   $f8, 0xC($s1)
 /* 0B94 */ lw     $gp, 0x28($sp)
 /* 0B98 */ mul.s  $f16, $f0, $f10
-/* 0B9C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0B9C */ lw     $t9, GOT_mathCosF($gp)
 /* 0BA0 */ sub.s  $f18, $f8, $f16
 /* 0BA4 */ swc1   $f18, 0x50($sp)
 /* 0BA8 */ jalr   $t9

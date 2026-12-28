@@ -19,7 +19,7 @@ got_import objFindTexture, 0x10
 got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
 got_import bitTableSet, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import D_8008C958, 0x24
 got_import objDrawModel, 0x28
 got_import sqrtf, 0x2C
@@ -300,7 +300,7 @@ glabel CFForceField_control
 /* 03B4 */ nop
 /* 03B8 */ lw     $gp, 0x18($sp)
 /* 03BC */ lw     $a0, 0x28($sp)
-/* 03C0 */ lw     $t9, GOT_objDelete($gp)
+/* 03C0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x18($sp)

@@ -34,7 +34,7 @@ got_import objFindTexture, 0x4C
 got_import objDrawModel, 0x50
 got_import gDLL_partpoints, 0x54
 got_import objNewPlacement, 0x58
-got_import objCreate, 0x5C
+got_import objSetupObject, 0x5C
 dll_gp_relocs
     .word WL_deaddino_setup
     .word WL_deaddino_control
@@ -722,7 +722,7 @@ glabel WL_deaddino_createMagic
 /* 097C */ sb     $t0, 0x7($v0)
 /* 0980 */ sh     $t9, 0x0($v0)
 /* 0984 */ swc1   $f16, 0x10($v0)
-/* 0988 */ lw     $t9, GOT_objCreate($gp)
+/* 0988 */ lw     $t9, GOT_objSetupObject($gp)
 /* 098C */ lw     $t1, 0x30($s0)
 /* 0990 */ lb     $a2, 0xAC($s0)
 /* 0994 */ addiu  $a1, $zero, 0x5

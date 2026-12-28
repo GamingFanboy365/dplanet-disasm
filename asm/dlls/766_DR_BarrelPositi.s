@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objGetPlayer, 0x18
 got_import gDLL_hud, 0x1C
 got_import gDLL_animseq, 0x20
 got_import bitTableSet, 0x24
 got_import objUpdateDefPoints, 0x28
 got_import objDrawModel, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 dll_gp_relocs
     .word DR_BarrelPositi_setup
     .word DR_BarrelPositi_control
@@ -84,7 +84,7 @@ glabel DR_BarrelPositi_setup
 /* 009C */ nop
 /* 00A0 */ sb     $zero, 0x36($a2)
 .LA4:
-/* 00A4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00A4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00A8 */ or     $a0, $a2, $zero
 /* 00AC */ addiu  $a1, $zero, 0x3C
 /* 00B0 */ jalr   $t9
@@ -317,7 +317,7 @@ glabel DR_BarrelPositi_free
 /* 03D8 */ sw     $ra, 0x1C($sp)
 /* 03DC */ sw     $gp, 0x18($sp)
 /* 03E0 */ sw     $a1, 0x24($sp)
-/* 03E4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03E4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03E8 */ addiu  $a1, $zero, 0x3C
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop

@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_animseq, 0x10
 got_import D_8008C954, 0x14
 got_import objGetList, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import objDrawModel, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_amseq2, 0x28
@@ -260,7 +260,7 @@ glabel generalscales_control
 .L314:
 /* 0314 */ addiu  $v0, $zero, -0x1
 /* 0318 */ sh     $v0, 0xB4($a0)
-/* 031C */ lw     $t9, GOT_objDelete($gp)
+/* 031C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $gp, 0x18($sp)

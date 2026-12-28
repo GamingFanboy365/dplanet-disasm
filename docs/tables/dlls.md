@@ -78,7 +78,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 70 | `menu_levelselect` | level select: "LEVEL NOT AVAILABLE", list of 40+ places |
 | 71 | `menu_71` | "CONTINUE" / "TO WARLOCK" |
 | 72 | `menu_picstrip` | draws six textures (0x1EE-0x1F3, now all picture 0) as one strip; not in the menu table, never loaded |
-| 73 | `textlist` | menu helper: a list of lines, the chosen one pulses |
+| 73 | `textlist` | menu helper: a list of lines, the chosen one pulses; not in the menu table, never loaded |
 | 74 | `picmenu` | menu widget: "PICMENU: maxitems exceeded" |
 | 75 | `cmdmenu` | in-game C button command menu; loaded with DLL 76 by loadMenuDlls |
 | 76 | `wavepic` | pictures cut into waving pieces |

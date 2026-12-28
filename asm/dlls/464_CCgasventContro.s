@@ -20,7 +20,7 @@ got_import objGetGroup, 0x14
 got_import objGetPlayer, 0x18
 got_import gDLL_animseq, 0x1C
 got_import D_8008C958, 0x20
-got_import objFindNearestInGroup, 0x24
+got_import objGetNearestType, 0x24
 got_import vec3fDistanceSquaredXZ, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import objAddHit, 0x30
@@ -160,7 +160,7 @@ glabel CCgasventContro_control
 /* 01B8 */ addiu  $s3, $zero, 0x10
 /* 01BC */ lw     $s2, GOT_D_8008C958($gp)
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 01C0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x6
 /* 01C8 */ lw     $a1, 0x0($s0)
 /* 01CC */ jalr   $t9

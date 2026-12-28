@@ -14,11 +14,12 @@ from dino.rom import ROOT  # noqa: E402
 CROSS = os.environ.get("CROSS", "mips-linux-gnu-")
 AS = [CROSS + "as", "-EB", "-mips3", "-mabi=32", "-G0", "-no-pad-sections", "-I", "include"]
 LD = [CROSS + "ld", "-EB", "-T", "tools/dll.ld", "--no-check-sections", "--no-warn-mismatch"]
+BANKS = 0x67, 0xB9, 0, 0xD1
 INC = [ROOT / "include/dll.inc", ROOT / "include/imports.inc", ROOT / "tools/dll.ld"]
 
 
-def build(src):
-    obj = ROOT / "build/dlls" / (src.stem + ".o")
+def build(src, folder=ROOT / "build/dlls"):
+    obj = folder / (src.stem + ".o")
     out = obj.with_suffix(".elf")
     if not out.exists() or out.stat().st_mtime < max(p.stat().st_mtime for p in [src, *INC]):
         for cmd in ([*AS, "-o", obj, src], [*LD, "-o", out, obj]):
@@ -59,7 +60,7 @@ def pack(res, tab_size, banks):
 
 def main():
     res = build_all()
-    data, tab = pack(res, 0x1900, (0x67, 0xB9, 0, 0xD1))
+    data, tab = pack(res, 0x1900, BANKS)
     (ROOT / "build/DLLS.bin").write_bytes(data)
     (ROOT / "build/DLLS.tab").write_bytes(tab)
     print(f"build/DLLS.bin: {len(res)} DLLs, 0x{len(data):X} bytes")

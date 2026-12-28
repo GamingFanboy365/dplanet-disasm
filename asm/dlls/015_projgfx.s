@@ -28,8 +28,8 @@ got_import gDLL_amsfx, 0x30
 got_import dllLoad, 0x34
 got_import dllFree, 0x38
 got_import objNewPlacement, 0x3C
-got_import objCreate, 0x40
-got_import objDelete, 0x44
+got_import objSetupObject, 0x40
+got_import objFreeObject, 0x44
 got_import dlSetGeometryMode, 0x48
 got_import dlSetEnvColour, 0x4C
 got_import dlSetPrimColour, 0x50
@@ -41,7 +41,7 @@ got_import camPushTransform, 0x64
 got_import dlTriangles, 0x68
 got_import gDLL_newlfx, 0x6C
 got_import mmFree, 0x70
-got_import texFree, 0x74
+got_import texFreeTexture, 0x74
 dll_gp_relocs
     .word projgfx_ctor
     .word projgfx_dtor
@@ -2466,7 +2466,7 @@ glabel projgfxUpdate
 /* 21D8 */ addiu  $a3, $zero, -0x1
 /* 21DC */ lbu    $t7, 0x15C($t6)
 /* 21E0 */ sb     $t7, 0x19($v0)
-/* 21E4 */ lw     $t9, GOT_objCreate($gp)
+/* 21E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 21E8 */ sw     $zero, 0x10($sp)
 /* 21EC */ jalr   $t9
 /* 21F0 */ nop
@@ -2829,7 +2829,7 @@ glabel projgfxUpdate
 /* 2728 */ addiu  $t7, $zero, 0x5
 /* 272C */ sb     $t7, 0x1A($v0)
 .L2730:
-/* 2730 */ lw     $t9, GOT_objCreate($gp)
+/* 2730 */ lw     $t9, GOT_objSetupObject($gp)
 /* 2734 */ addiu  $a2, $zero, -0x1
 /* 2738 */ addiu  $a3, $zero, -0x1
 /* 273C */ jalr   $t9
@@ -2879,7 +2879,7 @@ glabel projgfxUpdate
 /* 27E4 */ addiu  $at, $zero, 0xFF
 /* 27E8 */ bnel   $t4, $at, .L2878
 /* 27EC */ andi   $t6, $v1, 0x1
-/* 27F0 */ lw     $t9, GOT_objDelete($gp)
+/* 27F0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 27F4 */ jalr   $t9
 /* 27F8 */ nop
 /* 27FC */ lw     $t9, 0x0($s4)
@@ -2900,7 +2900,7 @@ glabel projgfxUpdate
 /* 2834 */ addiu  $at, $zero, 0xFF
 /* 2838 */ bnel   $t7, $at, .L2878
 /* 283C */ andi   $t6, $v1, 0x1
-/* 2840 */ lw     $t9, GOT_objDelete($gp)
+/* 2840 */ lw     $t9, GOT_objFreeObject($gp)
 /* 2844 */ jalr   $t9
 /* 2848 */ nop
 /* 284C */ lw     $t4, 0x0($s4)
@@ -3810,7 +3810,7 @@ glabel projgfxFree
 .L3594:
 /* 3594 */ beqz   $a0, .L35B0
 /* 3598 */ nop
-/* 359C */ lw     $t9, GOT_objDelete($gp)
+/* 359C */ lw     $t9, GOT_objFreeObject($gp)
 /* 35A0 */ jalr   $t9
 /* 35A4 */ nop
 /* 35A8 */ lw     $gp, 0x3C($sp)
@@ -3827,7 +3827,7 @@ glabel projgfxFree
 /* 35D0 */ lw     $a0, 0xB8($s0)
 /* 35D4 */ beql   $a0, $zero, .L35F4
 /* 35D8 */ sw     $zero, 0xB8($s0)
-/* 35DC */ lw     $t9, GOT_texFree($gp)
+/* 35DC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 35E0 */ jalr   $t9
 /* 35E4 */ nop
 /* 35E8 */ lw     $gp, 0x3C($sp)

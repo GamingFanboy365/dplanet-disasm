@@ -19,11 +19,11 @@ got_import objSetAttack, 0x10
 got_import objSetHitRadius, 0x14
 got_import objHitsOn, 0x18
 got_import D_8008C950, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import objDrawModel, 0x24
 got_import gDLL_expgfx, 0x28
 got_import objNewPlacement, 0x2C
-got_import objCreate, 0x30
+got_import objSetupObject, 0x30
 got_import D_8008C958, 0x34
 got_import objMove, 0x38
 got_import gDLL_partfx, 0x3C
@@ -119,7 +119,7 @@ glabel DIM_BossSpit_control
 /* 0100 */ subu   $t9, $t7, $t8
 /* 0104 */ bgez   $t9, .L120
 /* 0108 */ sw     $t9, 0xDC($a0)
-/* 010C */ lw     $t9, GOT_objDelete($gp)
+/* 010C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ b      .L198
@@ -209,7 +209,7 @@ glabel DIM_BossSpit_free
 /* 0230 */ nop
 /* 0234 */ bnez   $a1, .L258
 /* 0238 */ nop
-/* 023C */ lw     $t9, GOT_objDelete($gp)
+/* 023C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0240 */ or     $a0, $a2, $zero
 /* 0244 */ sw     $a3, 0x20($sp)
 /* 0248 */ jalr   $t9
@@ -280,7 +280,7 @@ glabel DIM_BossSpit_createLight
 /* 0324 */ sb     $t1, 0x6($v0)
 /* 0328 */ sb     $t1, 0x7($v0)
 /* 032C */ swc1   $f8, 0x10($v0)
-/* 0330 */ lw     $t9, GOT_objCreate($gp)
+/* 0330 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0334 */ sw     $zero, 0x10($sp)
 /* 0338 */ addiu  $a1, $zero, 0x5
 /* 033C */ addiu  $a2, $zero, -0x1
@@ -524,7 +524,7 @@ glabel DIM_BossSpit_explode
 /* 06CC */ slti   $at, $v0, 0x201
 /* 06D0 */ bnel   $at, $zero, .L6F4
 /* 06D4 */ mtc1   $v0, $f10
-/* 06D8 */ lw     $t9, GOT_objDelete($gp)
+/* 06D8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 06DC */ or     $a0, $s2, $zero
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
@@ -597,7 +597,7 @@ glabel DIM_BossSpit_explode
 .L7EC:
 /* 07EC */ beqz   $a3, .L80C
 /* 07F0 */ nop
-/* 07F4 */ lw     $t9, GOT_objDelete($gp)
+/* 07F4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 07F8 */ or     $a0, $a3, $zero
 /* 07FC */ jalr   $t9
 /* 0800 */ nop

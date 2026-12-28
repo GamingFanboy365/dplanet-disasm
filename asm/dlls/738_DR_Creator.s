@@ -23,7 +23,7 @@ got_import diPrintf, 0x20
 got_import objGetGroup, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objNewPlacement, 0x2C
-got_import objCreate, 0x30
+got_import objSetupObject, 0x30
 got_import gDLL_newlfx, 0x34
 dll_gp_relocs
     .word DR_Creator_setup
@@ -230,7 +230,7 @@ glabel DR_Creator_control
 /* 02D8 */ sb     $t5, 0x19($a0)
 /* 02DC */ addiu  $a1, $zero, 0x5
 /* 02E0 */ swc1   $f8, 0x10($a0)
-/* 02E4 */ lw     $t9, GOT_objCreate($gp)
+/* 02E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 02E8 */ lw     $t6, 0x30($s1)
 /* 02EC */ lb     $a2, 0xAC($s1)
 /* 02F0 */ addiu  $a3, $zero, -0x1
@@ -390,7 +390,7 @@ glabel DR_Creator_control
 /* 0544 */ addiu  $a3, $zero, -0x1
 /* 0548 */ add.s  $f6, $f18, $f4
 /* 054C */ swc1   $f6, 0x10($a0)
-/* 0550 */ lw     $t9, GOT_objCreate($gp)
+/* 0550 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0554 */ lw     $t6, 0x30($s1)
 /* 0558 */ lb     $a2, 0xAC($s1)
 /* 055C */ jalr   $t9
@@ -472,7 +472,7 @@ glabel DR_Creator_control
 /* 0684 */ lw     $gp, 0x30($sp)
 /* 0688 */ addiu  $a1, $zero, 0x5
 /* 068C */ sh     $v0, 0x1A($a0)
-/* 0690 */ lw     $t9, GOT_objCreate($gp)
+/* 0690 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0694 */ lw     $t8, 0x30($s1)
 /* 0698 */ lb     $a2, 0xAC($s1)
 /* 069C */ addiu  $a3, $zero, -0x1

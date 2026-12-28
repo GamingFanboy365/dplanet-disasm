@@ -90,7 +90,7 @@ dll_header_end
 dll_got
 got_page   1, 0x10
 got_page   2, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import objSetOrder, 0x1C
 got_import objAllocMessages, 0x20
 got_import gDLL_gameplay, 0x24
@@ -99,7 +99,7 @@ got_import gDLL_objfsa, 0x2C
 got_import gDLL_objcollide, 0x30
 got_import gDLL_hud, 0x34
 got_import objNewPlacement, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 got_import mmAlloc, 0x40
 got_import objLoadWeaponData, 0x44
 got_import bitTableGet, 0x48
@@ -122,10 +122,10 @@ got_import joyGetPressedAt, 0x88
 got_import joyGetReleasedAt, 0x8C
 got_import mtxfFromTransform, 0x90
 got_import mtxfTransformPoint, 0x94
-got_import sinCosF_A, 0x98
-got_import sinCosF_B, 0x9C
+got_import mathSinF, 0x98
+got_import mathCosF, 0x9C
 got_import objAddHit, 0xA0
-got_import objFindNearestInGroup, 0xA4
+got_import objGetNearestType, 0xA4
 got_import mathRnd, 0xA8
 got_import hitTrackGetHeights, 0xAC
 got_func   Sabre_addHealth, 0xB0
@@ -166,9 +166,9 @@ got_import dlSetCombine, 0x138
 got_import dlSetOtherMode, 0x13C
 got_import camPushTransform, 0x140
 got_import dlTriangles, 0x144
-got_import objDelete, 0x148
+got_import objFreeObject, 0x148
 got_import mmFree, 0x14C
-got_import objRemoveFromGroup, 0x150
+got_import objFreeObjectType, 0x150
 got_import objCreateSidekick, 0x154
 got_import objGetAttachMatrix, 0x158
 got_import gDLL_screenfade, 0x15C
@@ -679,7 +679,7 @@ glabel Sabre_setup
 /* 0468 */ sw     $s1, 0x24($sp)
 /* 046C */ sw     $s0, 0x20($sp)
 /* 0470 */ sw     $a1, 0x3C($sp)
-/* 0474 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0474 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0478 */ lw     $s2, 0xB8($s3)
 /* 047C */ or     $a0, $s3, $zero
 /* 0480 */ jalr   $t9
@@ -687,7 +687,7 @@ glabel Sabre_setup
 /* 0488 */ lw     $gp, 0x30($sp)
 /* 048C */ or     $a0, $s3, $zero
 /* 0490 */ addiu  $a1, $zero, 0x27
-/* 0494 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0494 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ lw     $gp, 0x30($sp)
@@ -859,7 +859,7 @@ glabel Sabre_setup
 /* 072C */ lw     $gp, 0x30($sp)
 /* 0730 */ lw     $t0, 0x30($s3)
 /* 0734 */ or     $a0, $v0, $zero
-/* 0738 */ lw     $t9, GOT_objCreate($gp)
+/* 0738 */ lw     $t9, GOT_objSetupObject($gp)
 /* 073C */ addiu  $a1, $zero, 0x5
 /* 0740 */ addiu  $a2, $zero, -0x1
 /* 0744 */ addiu  $a3, $zero, -0x1
@@ -875,7 +875,7 @@ glabel Sabre_setup
 /* 076C */ lw     $gp, 0x30($sp)
 /* 0770 */ lw     $t1, 0x30($s3)
 /* 0774 */ or     $a0, $v0, $zero
-/* 0778 */ lw     $t9, GOT_objCreate($gp)
+/* 0778 */ lw     $t9, GOT_objSetupObject($gp)
 /* 077C */ addiu  $a1, $zero, 0x5
 /* 0780 */ addiu  $a2, $zero, -0x1
 /* 0784 */ addiu  $a3, $zero, -0x1
@@ -1371,7 +1371,7 @@ glabel Sabre_control
 /* 0EB8 */ lw     $gp, 0x30($sp)
 /* 0EBC */ or     $a0, $v0, $zero
 /* 0EC0 */ sw     $t9, 0x10($sp)
-/* 0EC4 */ lw     $t9, GOT_objCreate($gp)
+/* 0EC4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0EC8 */ addiu  $a1, $zero, 0x4
 /* 0ECC */ addiu  $a2, $zero, -0x1
 /* 0ED0 */ jalr   $t9
@@ -1734,14 +1734,14 @@ glabel Sabre_updateStep
 /* 1410 */ b      .L1480
 /* 1414 */ lw     $gp, 0x30($sp)
 .L1418:
-/* 1418 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1418 */ lw     $t9, GOT_mathSinF($gp)
 /* 141C */ lh     $a0, 0x0($s1)
 /* 1420 */ jalr   $t9
 /* 1424 */ nop
 /* 1428 */ lw     $gp, 0x30($sp)
 /* 142C */ lh     $a0, 0x0($s1)
 /* 1430 */ swc1   $f0, 0xC4($sp)
-/* 1434 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1434 */ lw     $t9, GOT_mathCosF($gp)
 /* 1438 */ jalr   $t9
 /* 143C */ nop
 /* 1440 */ lwc1   $f6, 0x24($s1)
@@ -1817,7 +1817,7 @@ glabel Sabre_updateStep
 /* 1548 */ b      .L1A08
 /* 154C */ lwc1   $f12, 0x4C($sp)
 .L1550:
-/* 1550 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1550 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1554 */ lui    $at, 0x43FA
 /* 1558 */ mtc1   $at, $f10
 /* 155C */ addiu  $a0, $zero, 0x18
@@ -2362,7 +2362,7 @@ glabel Sabre_updateTarget
 /* 1D14 */ b      .L1DC8
 /* 1D18 */ sw     $v0, 0x2C8($s0)
 .L1D1C:
-/* 1D1C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1D1C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1D20 */ lui    $at, 0x43FA
 /* 1D24 */ mtc1   $at, $f4
 /* 1D28 */ addiu  $a0, $zero, 0x4
@@ -3089,7 +3089,7 @@ glabel Sabre_handleHits
 /* 27A8 */ nop
 /* 27AC */ lw     $gp, 0x28($sp)
 /* 27B0 */ lh     $a0, 0x0($s0)
-/* 27B4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 27B4 */ lw     $t9, GOT_mathSinF($gp)
 /* 27B8 */ jalr   $t9
 /* 27BC */ nop
 /* 27C0 */ lui    $at, 0x4120
@@ -3100,7 +3100,7 @@ glabel Sabre_handleHits
 /* 27D4 */ lh     $a0, 0x0($s0)
 /* 27D8 */ add.s  $f18, $f8, $f16
 /* 27DC */ swc1   $f18, 0xC($s0)
-/* 27E0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 27E0 */ lw     $t9, GOT_mathCosF($gp)
 /* 27E4 */ jalr   $t9
 /* 27E8 */ nop
 /* 27EC */ lui    $at, 0x4120
@@ -3610,14 +3610,14 @@ glabel Sabre_update
 /* 2F64 */ beql   $t9, $zero, .L2FE4
 /* 2F68 */ lw     $t7, 0x0($s1)
 .L2F6C:
-/* 2F6C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2F6C */ lw     $t9, GOT_mathSinF($gp)
 /* 2F70 */ lh     $a0, 0x0($s0)
 /* 2F74 */ jalr   $t9
 /* 2F78 */ nop
 /* 2F7C */ lw     $gp, 0x30($sp)
 /* 2F80 */ swc1   $f0, 0x4C($sp)
 /* 2F84 */ lh     $a0, 0x0($s0)
-/* 2F88 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2F88 */ lw     $t9, GOT_mathCosF($gp)
 /* 2F8C */ jalr   $t9
 /* 2F90 */ nop
 /* 2F94 */ lwc1   $f10, 0x24($s0)
@@ -4009,7 +4009,7 @@ glabel Sabre_print
 /* 352C */ mul.s  $f16, $f10, $f0
 /* 3530 */ add.s  $f6, $f18, $f4
 /* 3534 */ lwc1   $f10, 0x74($sp)
-/* 3538 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3538 */ lw     $t9, GOT_mathSinF($gp)
 /* 353C */ mul.s  $f8, $f6, $f0
 /* 3540 */ swc1   $f16, 0x7C($sp)
 /* 3544 */ lwc1   $f16, 0x68($sp)
@@ -4023,7 +4023,7 @@ glabel Sabre_print
 /* 3564 */ lwc1   $f6, 0x7C($sp)
 /* 3568 */ lw     $gp, 0x40($sp)
 /* 356C */ mul.s  $f10, $f0, $f8
-/* 3570 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 3570 */ lw     $t9, GOT_mathCosF($gp)
 /* 3574 */ sub.s  $f16, $f6, $f10
 /* 3578 */ swc1   $f16, 0x7C($sp)
 /* 357C */ jalr   $t9
@@ -4641,7 +4641,7 @@ glabel Sabre_free
 /* 3E84 */ lw     $s2, 0xB8($s3)
 /* 3E88 */ beql   $a1, $zero, .L3EA8
 /* 3E8C */ sw     $zero, 0xC8($s3)
-/* 3E90 */ lw     $t9, GOT_objDelete($gp)
+/* 3E90 */ lw     $t9, GOT_objFreeObject($gp)
 /* 3E94 */ or     $a0, $a1, $zero
 /* 3E98 */ jalr   $t9
 /* 3E9C */ nop
@@ -4670,7 +4670,7 @@ glabel Sabre_free
 /* 3EEC */ bnez   $at, .L3EBC
 /* 3EF0 */ addiu  $s0, $s0, 0x3C
 .L3EF4:
-/* 3EF4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 3EF4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 3EF8 */ or     $a0, $s3, $zero
 /* 3EFC */ or     $a1, $zero, $zero
 /* 3F00 */ jalr   $t9
@@ -4678,7 +4678,7 @@ glabel Sabre_free
 /* 3F08 */ lw     $gp, 0x28($sp)
 /* 3F0C */ or     $a0, $s3, $zero
 /* 3F10 */ addiu  $a1, $zero, 0x27
-/* 3F14 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 3F14 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 3F18 */ jalr   $t9
 /* 3F1C */ nop
 /* 3F20 */ lw     $gp, 0x28($sp)
@@ -4733,7 +4733,7 @@ glabel Sabre_createWeapon
 /* 3FBC */ lw     $gp, 0x20($sp)
 /* 3FC0 */ lw     $t1, 0x30($s0)
 /* 3FC4 */ or     $a0, $v0, $zero
-/* 3FC8 */ lw     $t9, GOT_objCreate($gp)
+/* 3FC8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 3FCC */ addiu  $a1, $zero, 0x4
 /* 3FD0 */ addiu  $a2, $zero, -0x1
 /* 3FD4 */ addiu  $a3, $zero, -0x1
@@ -5325,7 +5325,7 @@ glabel Sabre_checkPutDownRoom
 /* 47D4 */ sw     $ra, 0x24($sp)
 /* 47D8 */ sw     $gp, 0x20($sp)
 /* 47DC */ sw     $a1, 0xCC($sp)
-/* 47E0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 47E0 */ lw     $t9, GOT_mathSinF($gp)
 /* 47E4 */ addiu  $t6, $zero, -0x1
 /* 47E8 */ addiu  $t7, $zero, 0x3
 /* 47EC */ swc1   $f0, 0xA4($sp)
@@ -5341,7 +5341,7 @@ glabel Sabre_checkPutDownRoom
 /* 4814 */ mul.s  $f8, $f0, $f6
 /* 4818 */ mtc1   $at, $f18
 /* 481C */ lw     $gp, 0x20($sp)
-/* 4820 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 4820 */ lw     $t9, GOT_mathCosF($gp)
 /* 4824 */ sub.s  $f10, $f4, $f8
 /* 4828 */ swc1   $f10, 0x98($sp)
 /* 482C */ lwc1   $f16, 0x10($s0)
@@ -5502,7 +5502,7 @@ glabel Sabre_seqCallback
 /* 4A78 */ lw     $gp, 0x3C($sp)
 /* 4A7C */ lw     $t5, 0xD8($sp)
 /* 4A80 */ or     $a0, $v0, $zero
-/* 4A84 */ lw     $t9, GOT_objCreate($gp)
+/* 4A84 */ lw     $t9, GOT_objSetupObject($gp)
 /* 4A88 */ lw     $t6, 0x30($t5)
 /* 4A8C */ addiu  $a1, $zero, 0x4
 /* 4A90 */ addiu  $a2, $zero, -0x1
@@ -6830,7 +6830,7 @@ glabel Sabre_seqCallback
 /* 5DE0 */ b      .L5F04
 /* 5DE4 */ lbu    $v1, 0x98($t0)
 .L5DE8:
-/* 5DE8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 5DE8 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 5DEC */ lui    $at, 0x43C8
 /* 5DF0 */ mtc1   $at, $f6
 /* 5DF4 */ addiu  $a0, $zero, 0x7
@@ -9003,7 +9003,7 @@ glabel Sabre_getStickDirection
 /* 7D30 */ lw     $a2, 0x28($sp)
 /* 7D34 */ lw     $gp, 0x18($sp)
 /* 7D38 */ lh     $t6, 0x324($a2)
-/* 7D3C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 7D3C */ lw     $t9, GOT_mathSinF($gp)
 /* 7D40 */ subu   $v1, $v0, $t6
 /* 7D44 */ sll    $a0, $v1, 16
 /* 7D48 */ sra    $t7, $a0, 16
@@ -9017,7 +9017,7 @@ glabel Sabre_getStickDirection
 /* 7D68 */ lw     $a0, 0x20($sp)
 /* 7D6C */ swc1   $f4, 0x0($v0)
 /* 7D70 */ swc1   $f6, 0x4($v0)
-/* 7D74 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 7D74 */ lw     $t9, GOT_mathCosF($gp)
 /* 7D78 */ jalr   $t9
 /* 7D7C */ nop
 /* 7D80 */ lw     $t8, 0x2C($sp)
@@ -9761,7 +9761,7 @@ glabel Sabre_findAction
 /* 8834 */ nop
 /* 8838 */ bc1fl  .L88D4
 /* 883C */ lbu    $v0, 0x96($sp)
-/* 8840 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 8840 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 8844 */ swc1   $f20, 0x6C($sp)
 /* 8848 */ addiu  $a2, $sp, 0x6C
 /* 884C */ jalr   $t9
@@ -10438,7 +10438,7 @@ glabel Sabre_fireProjball
 /* 9208 */ lw     $gp, 0x74($sp)
 /* 920C */ sb     $v0, 0x19($s0)
 /* 9210 */ sw     $zero, 0x10($sp)
-/* 9214 */ lw     $t9, GOT_objCreate($gp)
+/* 9214 */ lw     $t9, GOT_objSetupObject($gp)
 /* 9218 */ or     $a0, $s0, $zero
 /* 921C */ addiu  $a1, $zero, 0x5
 /* 9220 */ addiu  $a2, $zero, -0x1
@@ -10536,7 +10536,7 @@ glabel Sabre_fireProjball
 /* 9388 */ nop
 /* 938C */ lw     $gp, 0x74($sp)
 /* 9390 */ lw     $at, GOT_ro($gp)
-/* 9394 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 9394 */ lw     $t9, GOT_mathSinF($gp)
 /* 9398 */ lwc1   $f4, %lo(ro_6CC)($at)
 /* 939C */ mul.s  $f22, $f0, $f4
 /* 93A0 */ trunc.w.s $f6, $f22
@@ -10549,7 +10549,7 @@ glabel Sabre_fireProjball
 /* 93BC */ lw     $gp, 0x74($sp)
 /* 93C0 */ mov.s  $f20, $f0
 /* 93C4 */ mfc1   $a0, $f8
-/* 93C8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 93C8 */ lw     $t9, GOT_mathCosF($gp)
 /* 93CC */ sll    $t5, $a0, 16
 /* 93D0 */ jalr   $t9
 /* 93D4 */ sra    $a0, $t5, 16
@@ -10733,7 +10733,7 @@ glabel Sabre_throwGrenade
 /* 9684 */ lw     $gp, 0x6C($sp)
 /* 9688 */ or     $s5, $v0, $zero
 /* 968C */ or     $a0, $s0, $zero
-/* 9690 */ lw     $t9, GOT_objCreate($gp)
+/* 9690 */ lw     $t9, GOT_objSetupObject($gp)
 /* 9694 */ addiu  $a1, $zero, 0x5
 /* 9698 */ addiu  $a2, $zero, -0x1
 /* 969C */ addiu  $a3, $zero, -0x1
@@ -10941,7 +10941,7 @@ glabel Sabre_fireIcebeam
 /* 99A4 */ lw     $gp, 0x30($sp)
 /* 99A8 */ sb     $v0, 0x19($s0)
 /* 99AC */ sw     $zero, 0x10($sp)
-/* 99B0 */ lw     $t9, GOT_objCreate($gp)
+/* 99B0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 99B4 */ or     $a0, $s0, $zero
 /* 99B8 */ addiu  $a1, $zero, 0x5
 /* 99BC */ addiu  $a2, $zero, -0x1
@@ -12569,7 +12569,7 @@ glabel Sabre_stateRun
 /* B164 */ add.s  $f10, $f0, $f6
 /* B168 */ blez   $a0, .LB1A8
 /* B16C */ swc1   $f10, 0x28C($s0)
-/* B170 */ lw     $t9, GOT_sinCosF_A($gp)
+/* B170 */ lw     $t9, GOT_mathSinF($gp)
 /* B174 */ sw     $v1, 0x24($sp)
 /* B178 */ sw     $a3, 0x48($sp)
 /* B17C */ jalr   $t9
@@ -12584,7 +12584,7 @@ glabel Sabre_stateRun
 /* B1A0 */ b      .LB1DC
 /* B1A4 */ sub.s  $f12, $f12, $f8
 .LB1A8:
-/* B1A8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* B1A8 */ lw     $t9, GOT_mathSinF($gp)
 /* B1AC */ sw     $v1, 0x24($sp)
 /* B1B0 */ sw     $a3, 0x48($sp)
 /* B1B4 */ jalr   $t9
@@ -13466,7 +13466,7 @@ glabel Sabre_checkActions
 /* BE2C */ b      .LC1E4
 /* BE30 */ or     $v0, $zero, $zero
 .LBE34:
-/* BE34 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* BE34 */ lw     $t9, GOT_objGetNearestType($gp)
 /* BE38 */ addiu  $a0, $zero, 0x3B
 /* BE3C */ lw     $a1, 0xC8($sp)
 /* BE40 */ jalr   $t9
@@ -14134,14 +14134,14 @@ glabel Sabre_stateJump
 /* C800 */ b      .LCA94
 /* C804 */ addiu  $v0, $zero, 0x20
 .LC808:
-/* C808 */ lw     $t9, GOT_sinCosF_A($gp)
+/* C808 */ lw     $t9, GOT_mathSinF($gp)
 /* C80C */ lh     $a0, 0x0($s1)
 /* C810 */ jalr   $t9
 /* C814 */ nop
 /* C818 */ lw     $gp, 0x30($sp)
 /* C81C */ swc1   $f0, 0xA4($sp)
 /* C820 */ lh     $a0, 0x0($s1)
-/* C824 */ lw     $t9, GOT_sinCosF_B($gp)
+/* C824 */ lw     $t9, GOT_mathCosF($gp)
 /* C828 */ jalr   $t9
 /* C82C */ nop
 /* C830 */ lw     $gp, 0x30($sp)
@@ -14156,7 +14156,7 @@ glabel Sabre_stateJump
 /* C854 */ lw     $gp, 0x30($sp)
 /* C858 */ subu   $v1, $v0, $t4
 /* C85C */ sll    $s1, $v1, 16
-/* C860 */ lw     $t9, GOT_sinCosF_A($gp)
+/* C860 */ lw     $t9, GOT_mathSinF($gp)
 /* C864 */ sra    $t5, $s1, 16
 /* C868 */ sll    $a0, $t5, 16
 /* C86C */ sra    $t6, $a0, 16
@@ -14166,7 +14166,7 @@ glabel Sabre_stateJump
 /* C87C */ lw     $gp, 0x30($sp)
 /* C880 */ sll    $a0, $s1, 16
 /* C884 */ sra    $t7, $a0, 16
-/* C888 */ lw     $t9, GOT_sinCosF_B($gp)
+/* C888 */ lw     $t9, GOT_mathCosF($gp)
 /* C88C */ swc1   $f0, 0x9C($sp)
 /* C890 */ or     $a0, $t7, $zero
 /* C894 */ jalr   $t9
@@ -20854,7 +20854,7 @@ glabel Sabre_addWaterCurrent
 /* 12A5C */ mtc1   $at, $f8
 /* 12A60 */ lwc1   $f4, 0x8($s0)
 /* 12A64 */ div.s  $f20, $f10, $f2
-/* 12A68 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 12A68 */ lw     $t9, GOT_mathSinF($gp)
 /* 12A6C */ lh     $a0, 0x0($s0)
 /* 12A70 */ mul.s  $f6, $f4, $f8
 /* 12A74 */ nop
@@ -20864,7 +20864,7 @@ glabel Sabre_addWaterCurrent
 /* 12A84 */ mul.s  $f10, $f0, $f20
 /* 12A88 */ lw     $gp, 0x60($sp)
 /* 12A8C */ lh     $a0, 0x0($s0)
-/* 12A90 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 12A90 */ lw     $t9, GOT_mathCosF($gp)
 /* 12A94 */ jalr   $t9
 /* 12A98 */ add.s  $f24, $f24, $f10
 /* 12A9C */ mul.s  $f4, $f0, $f20
@@ -21086,7 +21086,7 @@ glabel Sabre_stateTreadWater
 /* 12DC4 */ lwc1   $f10, 0x1B8($s0)
 .L12DC8:
 /* 12DC8 */ mtc1   $at, $f16
-/* 12DCC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 12DCC */ lw     $t9, GOT_mathSinF($gp)
 /* 12DD0 */ lh     $a0, 0x88A($s1)
 /* 12DD4 */ sub.s  $f2, $f10, $f16
 /* 12DD8 */ jalr   $t9
@@ -21697,7 +21697,7 @@ glabel Sabre_stateSwim
 /* 136DC */ b      .L13CC8
 /* 136E0 */ lw     $gp, 0x5C($sp)
 .L136E4:
-/* 136E4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 136E4 */ lw     $t9, GOT_mathSinF($gp)
 /* 136E8 */ addiu  $fp, $s7, 0x4
 /* 136EC */ lwc1   $f10, 0x1B8($fp)
 /* 136F0 */ mtc1   $at, $f18
@@ -21868,13 +21868,13 @@ glabel Sabre_stateSwim
 /* 13958 */ swc1   $f12, 0x120($sp)
 /* 1395C */ lw     $gp, 0x5C($sp)
 /* 13960 */ lh     $a0, 0x0($s0)
-/* 13964 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 13964 */ lw     $t9, GOT_mathSinF($gp)
 /* 13968 */ jalr   $t9
 /* 1396C */ nop
 /* 13970 */ lw     $gp, 0x5C($sp)
 /* 13974 */ mov.s  $f20, $f0
 /* 13978 */ lh     $a0, 0x0($s0)
-/* 1397C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1397C */ lw     $t9, GOT_mathCosF($gp)
 /* 13980 */ jalr   $t9
 /* 13984 */ nop
 /* 13988 */ lwc1   $f4, 0x24($s0)
@@ -24258,7 +24258,7 @@ glabel Sabre_statePushBlock
 /* 15C90 */ beql   $t4, $zero, .L15CE0
 /* 15C94 */ mtc1   $zero, $f6
 /* 15C98 */ lh     $a0, 0x2($s1)
-/* 15C9C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 15C9C */ lw     $t9, GOT_mathSinF($gp)
 /* 15CA0 */ swc1   $f12, 0x78($sp)
 /* 15CA4 */ negu   $a0, $a0
 /* 15CA8 */ sll    $t5, $a0, 16
@@ -24378,7 +24378,7 @@ glabel Sabre_statePushBlock
 /* 15E4C */ lw     $t6, 0x58($sp)
 /* 15E50 */ beql   $t6, $zero, .L15E98
 /* 15E54 */ mtc1   $zero, $f10
-/* 15E58 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 15E58 */ lw     $t9, GOT_mathSinF($gp)
 /* 15E5C */ lh     $a0, 0x2($s1)
 /* 15E60 */ swc1   $f12, 0x78($sp)
 /* 15E64 */ jalr   $t9
@@ -26239,14 +26239,14 @@ glabel Sabre_stateThrowBall
 /* 17990 */ nop
 /* 17994 */ bc1fl  .L17A38
 /* 17998 */ lb     $t2, 0x33A($s3)
-/* 1799C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1799C */ lw     $t9, GOT_mathSinF($gp)
 /* 179A0 */ lh     $a0, 0x0($s0)
 /* 179A4 */ jalr   $t9
 /* 179A8 */ nop
 /* 179AC */ lw     $gp, 0x30($sp)
 /* 179B0 */ swc1   $f0, 0x3C($sp)
 /* 179B4 */ lh     $a0, 0x0($s0)
-/* 179B8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 179B8 */ lw     $t9, GOT_mathCosF($gp)
 /* 179BC */ jalr   $t9
 /* 179C0 */ nop
 /* 179C4 */ neg.s  $f12, $f0
@@ -26804,7 +26804,7 @@ glabel Sabre_stateFightWalk
 /* 181A0 */ sra    $t9, $t8, 16
 /* 181A4 */ or     $a0, $t9, $zero
 /* 181A8 */ sh     $t9, 0x3A($sp)
-/* 181AC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 181AC */ lw     $t9, GOT_mathSinF($gp)
 /* 181B0 */ jalr   $t9
 /* 181B4 */ nop
 /* 181B8 */ lwc1   $f6, 0x290($s1)
@@ -26813,7 +26813,7 @@ glabel Sabre_stateFightWalk
 /* 181C4 */ lh     $a0, 0x3A($sp)
 /* 181C8 */ mul.s  $f8, $f4, $f6
 /* 181CC */ lw     $at, GOT_ro($gp)
-/* 181D0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 181D0 */ lw     $t9, GOT_mathCosF($gp)
 /* 181D4 */ lwc1   $f10, %lo(ro_CE8)($at)
 /* 181D8 */ mul.s  $f14, $f8, $f10
 /* 181DC */ jalr   $t9
@@ -26878,7 +26878,7 @@ glabel Sabre_stateFightWalk
 /* 182C4 */ swc1   $f0, 0x24($s0)
 /* 182C8 */ swc1   $f0, 0x2C($s0)
 .L182CC:
-/* 182CC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 182CC */ lw     $t9, GOT_mathSinF($gp)
 /* 182D0 */ lh     $a0, 0x0($s0)
 /* 182D4 */ sw     $t0, 0x30($sp)
 /* 182D8 */ jalr   $t9
@@ -26886,7 +26886,7 @@ glabel Sabre_stateFightWalk
 /* 182E0 */ lw     $gp, 0x20($sp)
 /* 182E4 */ lh     $a0, 0x0($s0)
 /* 182E8 */ swc1   $f0, 0x48($sp)
-/* 182EC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 182EC */ lw     $t9, GOT_mathCosF($gp)
 /* 182F0 */ jalr   $t9
 /* 182F4 */ nop
 /* 182F8 */ lwc1   $f6, 0x24($s0)
@@ -29247,7 +29247,7 @@ glabel Sabre_stateAimSpell
 .L1A560:
 /* 1A560 */ beqz   $a0, .L1A584
 /* 1A564 */ nop
-/* 1A568 */ lw     $t9, GOT_objDelete($gp)
+/* 1A568 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1A56C */ sw     $v0, 0x40($sp)
 /* 1A570 */ jalr   $t9
 /* 1A574 */ nop
@@ -29694,7 +29694,7 @@ glabel Sabre_endAimSpell
 .L1ABE0:
 /* 1ABE0 */ beql   $a0, $zero, .L1AC00
 /* 1ABE4 */ addiu  $s0, $s0, 0x4
-/* 1ABE8 */ lw     $t9, GOT_objDelete($gp)
+/* 1ABE8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1ABEC */ jalr   $t9
 /* 1ABF0 */ nop
 /* 1ABF4 */ lw     $gp, 0x30($sp)
@@ -29828,7 +29828,7 @@ glabel Sabre_startFreeAttack
 /* 1ADC4 */ sw     $s0, 0x18($sp)
 /* 1ADC8 */ sw     $a1, 0x5C($sp)
 /* 1ADCC */ sw     $a2, 0x60($sp)
-/* 1ADD0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1ADD0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1ADD4 */ lui    $at, 0x42C8
 /* 1ADD8 */ mtc1   $at, $f4
 /* 1ADDC */ lw     $s0, 0xB8($s1)
@@ -29864,13 +29864,13 @@ glabel Sabre_startFreeAttack
 /* 1AE54 */ swc1   $f10, 0x38($sp)
 /* 1AE58 */ lw     $gp, 0x20($sp)
 /* 1AE5C */ lh     $a0, 0x0($s1)
-/* 1AE60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1AE60 */ lw     $t9, GOT_mathSinF($gp)
 /* 1AE64 */ jalr   $t9
 /* 1AE68 */ nop
 /* 1AE6C */ lw     $gp, 0x20($sp)
 /* 1AE70 */ swc1   $f0, 0x4C($sp)
 /* 1AE74 */ lh     $a0, 0x0($s1)
-/* 1AE78 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1AE78 */ lw     $t9, GOT_mathCosF($gp)
 /* 1AE7C */ jalr   $t9
 /* 1AE80 */ nop
 /* 1AE84 */ lw     $v1, 0x40($sp)
@@ -33240,7 +33240,7 @@ glabel Sabre_releaseFirefly
 /* 1DB3C */ swc1   $f10, 0xC($v0)
 /* 1DB40 */ lwc1   $f16, 0x14($v1)
 /* 1DB44 */ swc1   $f16, 0x10($v0)
-/* 1DB48 */ lw     $t9, GOT_objCreate($gp)
+/* 1DB48 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1DB4C */ lw     $t1, 0x30($v1)
 /* 1DB50 */ jalr   $t9
 /* 1DB54 */ sw     $t1, 0x10($sp)
@@ -33272,7 +33272,7 @@ glabel Sabre_placeSeqBeforeObject
 .L1DBB0:
 /* 1DBB0 */ lw     $t7, 0x74($a1)
 /* 1DBB4 */ lwc1   $f8, 0x10($a1)
-/* 1DBB8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1DBB8 */ lw     $t9, GOT_mathSinF($gp)
 /* 1DBBC */ lwc1   $f6, 0x4($t7)
 /* 1DBC0 */ sub.s  $f10, $f6, $f8
 /* 1DBC4 */ sub.s  $f16, $f10, $f12
@@ -33284,7 +33284,7 @@ glabel Sabre_placeSeqBeforeObject
 /* 1DBDC */ lw     $gp, 0x18($sp)
 /* 1DBE0 */ lw     $a1, 0x30($sp)
 /* 1DBE4 */ swc1   $f0, 0x20($sp)
-/* 1DBE8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1DBE8 */ lw     $t9, GOT_mathCosF($gp)
 /* 1DBEC */ lh     $a0, 0x0($a1)
 /* 1DBF0 */ jalr   $t9
 /* 1DBF4 */ nop
@@ -33371,7 +33371,7 @@ glabel Sabre_createIceblasts
 /* 1DD28 */ sh     $zero, 0x1C($v0)
 /* 1DD2C */ sh     $fp, 0x1C($v0)
 .L1DD30:
-/* 1DD30 */ lw     $t9, GOT_objCreate($gp)
+/* 1DD30 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1DD34 */ lw     $t0, 0x30($s0)
 /* 1DD38 */ lb     $a2, 0xAC($s0)
 /* 1DD3C */ jalr   $t9
@@ -33437,7 +33437,7 @@ glabel Sabre_createLight
 /* 1DE18 */ lw     $t8, 0x2C($sp)
 /* 1DE1C */ sh     $t9, 0x22($v0)
 /* 1DE20 */ sh     $t8, 0x1E($v0)
-/* 1DE24 */ lw     $t9, GOT_objCreate($gp)
+/* 1DE24 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1DE28 */ lw     $t0, 0x30($s0)
 /* 1DE2C */ lb     $a2, 0xAC($s0)
 /* 1DE30 */ jalr   $t9

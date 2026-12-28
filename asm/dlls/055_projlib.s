@@ -15,8 +15,8 @@ got_import voxWorldToCell, 0x10
 got_import voxLineOfSight, 0x14
 got_func   projlibGetAngle, 0x18
 got_import arctan2f, 0x1C
-got_import sinCosF_B, 0x20
-got_import sinCosF_A, 0x24
+got_import mathCosF, 0x20
+got_import mathSinF, 0x24
 got_import sqrtf, 0x28
 dll_gp_relocs
     .word projlibAim
@@ -111,13 +111,13 @@ glabel projlibAim
 /* 0120 */ lw     $gp, 0x38($sp)
 /* 0124 */ sh     $v0, 0x56($sp)
 /* 0128 */ lh     $a0, 0x54($sp)
-/* 012C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 012C */ lw     $t9, GOT_mathCosF($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x38($sp)
 /* 013C */ lh     $a0, 0x56($sp)
 /* 0140 */ swc1   $f0, 0x40($sp)
-/* 0144 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0144 */ lw     $t9, GOT_mathSinF($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ lwc1   $f12, 0x40($sp)
@@ -128,7 +128,7 @@ glabel projlibAim
 /* 0164 */ nop
 /* 0168 */ mul.s  $f4, $f0, $f18
 /* 016C */ swc1   $f4, 0x0($t0)
-/* 0170 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0170 */ lw     $t9, GOT_mathSinF($gp)
 /* 0174 */ lh     $a0, 0x54($sp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -137,14 +137,14 @@ glabel projlibAim
 /* 0188 */ lw     $gp, 0x38($sp)
 /* 018C */ mul.s  $f8, $f0, $f6
 /* 0190 */ swc1   $f8, 0x4($t1)
-/* 0194 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0194 */ lw     $t9, GOT_mathCosF($gp)
 /* 0198 */ lh     $a0, 0x54($sp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x38($sp)
 /* 01A8 */ lh     $a0, 0x56($sp)
 /* 01AC */ swc1   $f0, 0x40($sp)
-/* 01B0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 01B0 */ lw     $t9, GOT_mathCosF($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lwc1   $f12, 0x40($sp)

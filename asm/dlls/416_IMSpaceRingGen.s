@@ -19,7 +19,7 @@ got_import objGetList, 0x10
 got_import D_8008C950, 0x14
 got_import objNewPlacement, 0x18
 got_import mathRnd, 0x1C
-got_import objCreate, 0x20
+got_import objSetupObject, 0x20
 got_import objMove, 0x24
 got_import objDrawModel, 0x28
 dll_gp_relocs
@@ -211,7 +211,7 @@ glabel IMSpaceRingGen_control
 /* 0278 */ sb     $s5, 0x5($s0)
 /* 027C */ sb     $s6, 0x7($s0)
 /* 0280 */ sb     $t7, 0x6($s0)
-/* 0284 */ lw     $t9, GOT_objCreate($gp)
+/* 0284 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0288 */ lw     $t0, 0x30($s1)
 /* 028C */ lb     $a2, 0xAC($s1)
 /* 0290 */ addiu  $a3, $zero, -0x1

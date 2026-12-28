@@ -20,8 +20,8 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import mmFree, 0x18
-got_import sinCosF_A, 0x1C
-got_import sinCosF_B, 0x20
+got_import mathSinF, 0x1C
+got_import mathCosF, 0x20
 got_import gDLL_camcontrol, 0x24
 got_import arctan2f, 0x28
 got_import D_8008C958, 0x2C
@@ -139,7 +139,7 @@ glabel camNormalStart
 /* 00F0 */ jr     $t6
 /* 00F4 */ nop
 .LF8:
-/* 00F8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00F8 */ lw     $t9, GOT_mathSinF($gp)
 /* 00FC */ lh     $a0, 0x0($s2)
 /* 0100 */ sw     $a2, 0x60($sp)
 /* 0104 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel camNormalStart
 .L168:
 /* 0168 */ add.s  $f16, $f4, $f6
 /* 016C */ swc1   $f16, 0x10($s1)
-/* 0170 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0170 */ lw     $t9, GOT_mathCosF($gp)
 /* 0174 */ lh     $a0, 0x0($s2)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -1526,7 +1526,7 @@ glabel camNormalKeepHeight
 /* 153C */ lw     $a1, 0xA8($v1)
 /* 1540 */ bgez   $a1, .L1580
 /* 1544 */ nop
-/* 1548 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1548 */ lw     $t9, GOT_mathSinF($gp)
 /* 154C */ sll    $a0, $a1, 16
 /* 1550 */ sra    $t1, $a0, 16
 /* 1554 */ jalr   $t9
@@ -1543,7 +1543,7 @@ glabel camNormalKeepHeight
 .L1580:
 /* 1580 */ blezl  $a1, .L15C4
 /* 1584 */ mtc1   $zero, $f2
-/* 1588 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1588 */ lw     $t9, GOT_mathSinF($gp)
 /* 158C */ sll    $a0, $a1, 16
 /* 1590 */ sra    $t2, $a0, 16
 /* 1594 */ jalr   $t9
@@ -2955,7 +2955,7 @@ glabel camNormalRotate
 /* 29D0 */ sw     $gp, 0x18($sp)
 /* 29D4 */ sw     $a0, 0x28($sp)
 /* 29D8 */ sw     $a1, 0x2C($sp)
-/* 29DC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 29DC */ lw     $t9, GOT_mathSinF($gp)
 /* 29E0 */ lh     $a0, 0x3A($sp)
 /* 29E4 */ swc1   $f12, 0x30($sp)
 /* 29E8 */ jalr   $t9
@@ -2963,7 +2963,7 @@ glabel camNormalRotate
 /* 29F0 */ lw     $gp, 0x18($sp)
 /* 29F4 */ lh     $a0, 0x3A($sp)
 /* 29F8 */ swc1   $f0, 0x24($sp)
-/* 29FC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 29FC */ lw     $t9, GOT_mathCosF($gp)
 /* 2A00 */ jalr   $t9
 /* 2A04 */ nop
 /* 2A08 */ lwc1   $f12, 0x30($sp)
@@ -2999,14 +2999,14 @@ glabel camNormalPlaceBehind
 /* 2A74 */ sw     $ra, 0x24($sp)
 /* 2A78 */ sw     $gp, 0x20($sp)
 /* 2A7C */ sw     $a0, 0xD8($sp)
-/* 2A80 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2A80 */ lw     $t9, GOT_mathSinF($gp)
 /* 2A84 */ lh     $a0, 0x0($s0)
 /* 2A88 */ jalr   $t9
 /* 2A8C */ nop
 /* 2A90 */ lw     $gp, 0x20($sp)
 /* 2A94 */ swc1   $f0, 0xD0($sp)
 /* 2A98 */ lh     $a0, 0x0($s0)
-/* 2A9C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2A9C */ lw     $t9, GOT_mathCosF($gp)
 /* 2AA0 */ jalr   $t9
 /* 2AA4 */ nop
 /* 2AA8 */ lw     $gp, 0x20($sp)

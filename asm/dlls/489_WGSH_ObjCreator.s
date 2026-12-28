@@ -21,7 +21,7 @@ got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word WGSH_ObjCreator_control
@@ -195,7 +195,7 @@ glabel WGSH_ObjCreator_control
 /* 024C */ sb     $t6, 0x6($v0)
 /* 0250 */ lbu    $t5, 0x7($s1)
 /* 0254 */ sb     $t5, 0x7($v0)
-/* 0258 */ lw     $t9, GOT_objCreate($gp)
+/* 0258 */ lw     $t9, GOT_objSetupObject($gp)
 /* 025C */ lw     $t7, 0x30($s0)
 /* 0260 */ lb     $a2, 0xAC($s0)
 /* 0264 */ jalr   $t9

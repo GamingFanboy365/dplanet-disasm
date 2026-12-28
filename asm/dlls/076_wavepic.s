@@ -11,13 +11,13 @@ dll_export wavepicDraw  # 2
 dll_header_end
 
 dll_got
-got_import texFree, 0x10
+got_import texFreeTexture, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
 got_import texLoad, 0x1C
 got_import mathRnd, 0x20
 got_import D_8008C950, 0x24
-got_import sinCosF_A, 0x28
+got_import mathSinF, 0x28
 got_import camGetView, 0x2C
 got_import camSetActive, 0x30
 got_import camGetFov, 0x34
@@ -102,7 +102,7 @@ glabel wavepic_dtor
 /* 00B8 */ blez   $t8, .LF4
 /* 00BC */ nop
 .LC0:
-/* 00C0 */ lw     $t9, GOT_texFree($gp)
+/* 00C0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00C4 */ lw     $a0, 0x0($s0)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -1044,7 +1044,7 @@ glabel wavepicUpdate
 /* 0E90 */ blez   $t7, .LECC
 /* 0E94 */ nop
 .LE98:
-/* 0E98 */ lw     $t9, GOT_texFree($gp)
+/* 0E98 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0E9C */ lw     $a0, 0x0($s0)
 /* 0EA0 */ jalr   $t9
 /* 0EA4 */ nop
@@ -1082,7 +1082,7 @@ glabel wavepicUpdate
 /* 0F18 */ blez   $t8, .LF50
 /* 0F1C */ nop
 .LF20:
-/* 0F20 */ lw     $t9, GOT_texFree($gp)
+/* 0F20 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F24 */ lw     $a0, 0x0($s0)
 /* 0F28 */ jalr   $t9
 /* 0F2C */ nop
@@ -1171,7 +1171,7 @@ glabel wavepicUpdate
 /* 105C */ bnez   $t6, .L1238
 /* 1060 */ nop
 /* 1064 */ lw     $a1, GOT_data($gp)
-/* 1068 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1068 */ lw     $t9, GOT_mathSinF($gp)
 /* 106C */ sll    $s0, $s4, 4
 /* 1070 */ lw     $a1, %lo(data_2AC)($a1)
 /* 1074 */ sw     $t5, 0x74($sp)
@@ -1300,7 +1300,7 @@ glabel wavepicUpdate
 /* 1244 */ addu   $a0, $t5, $a1
 /* 1248 */ sll    $t9, $a0, 16
 /* 124C */ sra    $a0, $t9, 16
-/* 1250 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1250 */ lw     $t9, GOT_mathSinF($gp)
 /* 1254 */ jalr   $t9
 /* 1258 */ nop
 /* 125C */ add.s  $f16, $f0, $f20
@@ -1462,7 +1462,7 @@ glabel wavepicUpdate
 /* 14A4 */ bnez   $t8, .L1648
 /* 14A8 */ nop
 /* 14AC */ lw     $a1, GOT_data($gp)
-/* 14B0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 14B0 */ lw     $t9, GOT_mathSinF($gp)
 /* 14B4 */ sw     $t5, 0x74($sp)
 /* 14B8 */ lw     $a1, %lo(data_2AC)($a1)
 /* 14BC */ addu   $a0, $t5, $a1
@@ -1573,7 +1573,7 @@ glabel wavepicUpdate
 /* 1644 */ addiu  $s2, $s2, 0x5
 .L1648:
 /* 1648 */ lw     $a1, GOT_data($gp)
-/* 164C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 164C */ lw     $t9, GOT_mathSinF($gp)
 /* 1650 */ sw     $t5, 0x74($sp)
 /* 1654 */ lw     $a1, %lo(data_2AC)($a1)
 /* 1658 */ addu   $a0, $t5, $a1

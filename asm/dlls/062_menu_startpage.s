@@ -31,7 +31,7 @@ got_import fontClearWindow, 0x50
 got_import mainNewGameStagesDone, 0x54
 got_import texDrawRectWhole, 0x58
 got_import fontDrawWindow, 0x5C
-got_import texFree, 0x60
+got_import texFreeTexture, 0x60
 dll_gp_relocs
     .word menu_startpage_ctor
     .word menuStartpageUpdate
@@ -645,7 +645,7 @@ glabel menuStartpageFree
 /* 08B8 */ addiu  $sp, $sp, -0x20
 /* 08BC */ sw     $ra, 0x1C($sp)
 /* 08C0 */ sw     $gp, 0x18($sp)
-/* 08C4 */ lw     $t9, GOT_texFree($gp)
+/* 08C4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 08C8 */ lw     $a0, GOT_bss($gp)
 /* 08CC */ jalr   $t9
 /* 08D0 */ lw     $a0, %lo(bss_10)($a0)

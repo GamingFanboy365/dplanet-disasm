@@ -17,10 +17,10 @@ dll_export CFAttractor_getTarget  # 8
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import mapSaveObjectPosition, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObjectType, 0x1C
 got_import objGetPlayer, 0x20
 got_import atan2s, 0x24
 dll_gp_relocs
@@ -55,7 +55,7 @@ glabel CFAttractor_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x20
 /* 0048 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel CFAttractor_free
 /* 013C */ sw     $ra, 0x1C($sp)
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a1, 0x24($sp)
-/* 0148 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0148 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 014C */ addiu  $a1, $zero, 0x20
 /* 0150 */ jalr   $t9
 /* 0154 */ nop

@@ -20,9 +20,9 @@ got_import objDrawModel, 0x14
 got_import objGetAttachPoint, 0x18
 got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 got_import objNewPlacement, 0x28
-got_import objCreate, 0x2C
+got_import objSetupObject, 0x2C
 got_import objGetPlayer, 0x30
 got_import gDLL_animseq, 0x34
 got_import D_8008C958, 0x38
@@ -339,7 +339,7 @@ glabel BossDrakor_free
 /* 0400 */ sw     $ra, 0x1C($sp)
 /* 0404 */ sw     $gp, 0x18($sp)
 /* 0408 */ sw     $a1, 0x24($sp)
-/* 040C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 040C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0410 */ addiu  $a1, $zero, 0x4
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
@@ -402,7 +402,7 @@ glabel BossDrakor_createLaser
 /* 04D8 */ sb     $t9, 0x6($v0)
 /* 04DC */ lbu    $t1, 0x7($v1)
 /* 04E0 */ sb     $t1, 0x7($v0)
-/* 04E4 */ lw     $t9, GOT_objCreate($gp)
+/* 04E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 04E8 */ sw     $zero, 0x10($sp)
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop

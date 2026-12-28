@@ -21,7 +21,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import mmAlloc, 0x18
 got_import mmFree, 0x1C
 got_import menuGetBounds, 0x20
@@ -102,7 +102,7 @@ glabel cmdmenu_dtor
 /* 00A8 */ addiu  $s0, $s0, %lo(bss_0)
 /* 00AC */ addiu  $s1, $s1, %lo(bss_1C)
 .LB0:
-/* 00B0 */ lw     $t9, GOT_texFree($gp)
+/* 00B0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 00B4 */ lw     $a0, 0x0($s0)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop

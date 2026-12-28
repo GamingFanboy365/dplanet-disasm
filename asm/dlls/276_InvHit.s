@@ -21,7 +21,7 @@ got_import objGetSidekick, 0x18
 got_import hitCheckLine, 0x1C
 got_import objAddHit, 0x20
 got_import objExists, 0x24
-got_import objDelete, 0x28
+got_import objFreeObject, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_partfx, 0x34
@@ -459,7 +459,7 @@ glabel InvHit_control
 /* 0610 */ or     $a0, $s2, $zero
 /* 0614 */ and    $t7, $t6, $s3
 /* 0618 */ sh     $t7, 0x58($s0)
-/* 061C */ lw     $t9, GOT_objDelete($gp)
+/* 061C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0620 */ sw     $a1, 0x84($sp)
 /* 0624 */ sw     $v1, 0x5C($sp)
 /* 0628 */ jalr   $t9

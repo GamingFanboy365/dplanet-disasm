@@ -25,7 +25,7 @@ got_import mainResetNewGameStage, 0x38
 got_import mainStartNewGame, 0x3C
 got_import menuRequest, 0x40
 got_import gDLL_cmdmenu, 0x44
-got_import texFree, 0x48
+got_import texFreeTexture, 0x48
 got_import joyGetStickSteps, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import viSetOffset, 0x54
@@ -632,7 +632,7 @@ glabel menuOptionsUpdate
 /* 07DC */ beq    $s0, $at, .L834
 /* 07E0 */ nop
 /* 07E4 */ lw     $s0, GOT_bss($gp)
-/* 07E8 */ lw     $t9, GOT_texFree($gp)
+/* 07E8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 07EC */ addiu  $s0, $s0, %lo(bss_118)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ lw     $a0, 0x0($s0)
@@ -2788,7 +2788,7 @@ glabel menuOptionsOpenLayout
 /* 2828 */ sw     $zero, -0x4($s0)
 .L282C:
 /* 282C */ lw     $s0, GOT_bss($gp)
-/* 2830 */ lw     $t9, GOT_texFree($gp)
+/* 2830 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 2834 */ addiu  $s0, $s0, %lo(bss_118)
 /* 2838 */ jalr   $t9
 /* 283C */ lw     $a0, 0x0($s0)
@@ -3674,7 +3674,7 @@ glabel menuOptionsFree
 .L34E8:
 /* 34E8 */ beql   $a0, $zero, .L3508
 /* 34EC */ addiu  $s0, $s0, 0x4
-/* 34F0 */ lw     $t9, GOT_texFree($gp)
+/* 34F0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 34F4 */ jalr   $t9
 /* 34F8 */ nop
 /* 34FC */ lw     $gp, 0x20($sp)
@@ -3684,17 +3684,17 @@ glabel menuOptionsFree
 /* 3508 */ sltu   $at, $s0, $s1
 /* 350C */ bnel   $at, $zero, .L34E8
 /* 3510 */ lw     $a0, 0x0($s0)
-/* 3514 */ lw     $t9, GOT_texFree($gp)
+/* 3514 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3518 */ lw     $a0, GOT_bss($gp)
 /* 351C */ jalr   $t9
 /* 3520 */ lw     $a0, %lo(bss_118)($a0)
 /* 3524 */ lw     $gp, 0x20($sp)
-/* 3528 */ lw     $t9, GOT_texFree($gp)
+/* 3528 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 352C */ lw     $a0, GOT_bss($gp)
 /* 3530 */ jalr   $t9
 /* 3534 */ lw     $a0, %lo(bss_120)($a0)
 /* 3538 */ lw     $gp, 0x20($sp)
-/* 353C */ lw     $t9, GOT_texFree($gp)
+/* 353C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3540 */ lw     $a0, GOT_bss($gp)
 /* 3544 */ jalr   $t9
 /* 3548 */ lw     $a0, %lo(bss_11C)($a0)

@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import objNewPlacement, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import objDrawModel, 0x20
 dll_gp_relocs
     .word DFbarrelcreator_control
@@ -71,7 +71,7 @@ glabel DFbarrelcreator_control
 /* 007C */ lw     $v1, 0x34($sp)
 /* 0080 */ lbu    $t6, 0x18($v1)
 .L84:
-/* 0084 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0084 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0088 */ addiu  $a0, $zero, 0x1B
 /* 008C */ sll    $t7, $t6, 2
 /* 0090 */ mtc1   $t7, $f4
@@ -107,7 +107,7 @@ glabel DFbarrelcreator_control
 /* 0108 */ swc1   $f18, 0xC($v0)
 /* 010C */ lwc1   $f4, 0x14($s0)
 /* 0110 */ swc1   $f4, 0x10($v0)
-/* 0114 */ lw     $t9, GOT_objCreate($gp)
+/* 0114 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0118 */ lb     $a2, 0xAC($s0)
 /* 011C */ sw     $zero, 0x10($sp)
 /* 0120 */ jalr   $t9

@@ -27,12 +27,12 @@ got_import joyGetButtons, 0x20
 got_import D_80092A70, 0x24
 got_import D_80092A74, 0x28
 got_import gDLL_camcontrol, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import objDrawModel, 0x34
-got_import texFree, 0x38
+got_import texFreeTexture, 0x38
 got_import mmFree, 0x3C
-got_import sinCosF_A, 0x40
-got_import sinCosF_B, 0x44
+got_import mathSinF, 0x40
+got_import mathCosF, 0x44
 got_import sqrtf, 0x48
 got_import mtxfFromTransform, 0x4C
 got_import objGetGroup, 0x50
@@ -382,7 +382,7 @@ glabel DBmap_control
 /* 0494 */ b      .L4B0
 /* 0498 */ sb     $t3, 0x2B($v1)
 .L49C:
-/* 049C */ lw     $t9, GOT_objDelete($gp)
+/* 049C */ lw     $t9, GOT_objFreeObject($gp)
 /* 04A0 */ or     $a0, $s0, $zero
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
@@ -452,7 +452,7 @@ glabel DBmap_free
 .L578:
 /* 0578 */ beql   $a0, $zero, .L594
 /* 057C */ lw     $a0, 0x10($s0)
-/* 0580 */ lw     $t9, GOT_texFree($gp)
+/* 0580 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x20($sp)
@@ -460,7 +460,7 @@ glabel DBmap_free
 .L594:
 /* 0594 */ beql   $a0, $zero, .L5B0
 /* 0598 */ addiu  $s0, $s0, 0x24
-/* 059C */ lw     $t9, GOT_texFree($gp)
+/* 059C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $gp, 0x20($sp)
@@ -522,7 +522,7 @@ glabel DBmap_getCameraValues
 /* 064C */ sw     $a1, 0x34($sp)
 /* 0650 */ sw     $a2, 0x38($sp)
 /* 0654 */ or     $a3, $a0, $zero
-/* 0658 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0658 */ lw     $t9, GOT_mathSinF($gp)
 /* 065C */ lw     $s0, 0xB8($a3)
 /* 0660 */ lh     $a0, 0x4($a3)
 /* 0664 */ jalr   $t9
@@ -531,7 +531,7 @@ glabel DBmap_getCameraValues
 /* 0670 */ lw     $gp, 0x18($sp)
 /* 0674 */ lw     $a3, 0x30($sp)
 /* 0678 */ mul.s  $f14, $f0, $f4
-/* 067C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 067C */ lw     $t9, GOT_mathCosF($gp)
 /* 0680 */ lh     $a0, 0x4($a3)
 /* 0684 */ jalr   $t9
 /* 0688 */ swc1   $f14, 0x28($sp)
@@ -813,7 +813,7 @@ glabel DBmap_drawMap
 /* 0A94 */ sw     $t4, 0x10($sp)
 /* 0A98 */ lw     $gp, 0x64($sp)
 /* 0A9C */ lh     $a0, 0x2C($s6)
-/* 0AA0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0AA0 */ lw     $t9, GOT_mathSinF($gp)
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x64($sp)

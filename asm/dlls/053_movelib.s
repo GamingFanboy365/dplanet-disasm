@@ -31,7 +31,7 @@ got_import jointChangesLoad, 0x28
 got_import objGetPlayer, 0x2C
 got_import objFillJointTurns, 0x30
 got_import objRelaxJoints, 0x34
-got_import objFindNearestInGroup, 0x38
+got_import objGetNearestType, 0x38
 got_import sqrtf, 0x3C
 got_import D_8008C950, 0x40
 got_import mathRnd, 0x44
@@ -47,7 +47,7 @@ got_import guNormalize, 0x68
 got_import D_8008C958, 0x6C
 got_import objMove, 0x70
 got_import arctan2f, 0x74
-got_import sinCosF_B, 0x78
+got_import mathCosF, 0x78
 got_import objCalcAnimSpeed, 0x7C
 got_import gDLL_curves, 0x80
 got_import curveMoveAdvance, 0x84
@@ -554,7 +554,7 @@ glabel movelibLookAround
 .L698:
 /* 0698 */ bnel   $v0, $zero, .L6C4
 /* 069C */ sw     $v0, 0x50($sp)
-/* 06A0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 06A0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 06A4 */ addiu  $a0, $zero, 0x9
 /* 06A8 */ lw     $a1, 0x68($sp)
 /* 06AC */ jalr   $t9
@@ -1521,7 +1521,7 @@ glabel movelibMoveTo
 /* 1498 */ sll    $t9, $a0, 16
 /* 149C */ sra    $a0, $t9, 16
 .L14A0:
-/* 14A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 14A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 14A4 */ swc1   $f2, 0x50($sp)
 /* 14A8 */ jalr   $t9
 /* 14AC */ nop

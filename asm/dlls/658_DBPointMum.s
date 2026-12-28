@@ -34,7 +34,7 @@ got_import objUpdateJawSound, 0x4C
 got_import objBlinkEyes, 0x50
 got_import objGetPlayer, 0x54
 got_import objGetSidekick, 0x58
-got_import objFindNearestInGroup, 0x5C
+got_import objGetNearestType, 0x5C
 got_import vec3fDistance, 0x60
 got_import objSetAnim, 0x64
 got_import objAdvanceAnim, 0x68
@@ -867,7 +867,7 @@ glabel DBPointMum_isAnyoneNear
 /* 0B38 */ lw     $gp, 0x30($sp)
 /* 0B3C */ sw     $v0, 0x58($sp)
 /* 0B40 */ addiu  $a0, $zero, 0x4
-/* 0B44 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0B44 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0B48 */ or     $a1, $s3, $zero
 /* 0B4C */ addiu  $a2, $sp, 0x50
 /* 0B50 */ jalr   $t9

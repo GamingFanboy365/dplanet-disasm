@@ -23,7 +23,7 @@ has decoders for most of them. "Unknown" and "probably" mean what they say.
   list ends with the end of the data and then -1, so the number of entries is
   the number of values minus 2.
 * **Compression.** u32 unpacked size, *little*-endian; byte 0x09; a raw deflate
-  stream. `rzipReadFileSize` reads the size from the ROM and `rzipUnpack`
+  stream. `rzipReadFileSize` reads the size from the ROM and `rzipUncompress`
   unpacks. Files are unpacked in place: the packed data is read to the end of
   the buffer and unpacked to its start.
 * **Loading.** Files are read with these core functions. A file number is a
@@ -78,7 +78,7 @@ them by 1-based index. Loaded by `dllInit`.
 | 0x40 | offset | Unknown (262 objects) |
 | 0x44 | u32 | Flags |
 | 0x58 | u16 | DLL id, 0 = none |
-| 0x5A | s16 | Copied to object + 0x44, probably a kind of object |
+| 0x5A | s16 | Copied to object + 0x44. The control number: says how the settings of a placement record, from 0x18 on, are laid out |
 | 0x5D | u8 | Number of models |
 | 0x5F | char[16] | Name, at most 15 characters |
 | 0x70 | u8 | Number of attachment points |
@@ -197,8 +197,11 @@ Object placement (13,870 in all):
 |---|---|---|
 | 0x00 | u16 | Object id, see `OBJINDEX.bin` |
 | 0x02 | u8 | Length of this record in words |
-| 0x04 | u8 | Flags. 0x10: byte 6 is the number of an object group that can be switched on and off |
-| 0x03, 0x05-0x07 | u8 | Mostly when and at which distance to load; not worked out one by one |
+| 0x03 | u8 | One bit per act, 1 to 8. Set: the object is **not** there in that act |
+| 0x04 | u8 | When it loads. 1 always, 2 never by itself, 4 by the distance to the player, 8 to the camera, 0x10 with an object group (byte 6 is its number), 0x20 with its block |
+| 0x05 | u8 | 0x80, 0x40, 0x20: the same for acts 9, 10 and 11. 1: no fading by distance; 2 and 4: fades by the distance to the player or the camera |
+| 0x06 | u8 | Distance at which it loads, in units of 8 |
+| 0x07 | u8 | Distance at which it can be seen |
 | 0x08 | f32[3] | Position |
 | 0x14 | u32 | Placement number; sequences use it to find the object |
 | 0x18 | | Settings, different for each kind of object |
@@ -272,7 +275,7 @@ Shape:
 
 | Offset | Type | Meaning |
 |---|---|---|
-| 0x00 | u32 | Flags for the renderer. 0x20000000: water surface that the loader moves |
+| 0x00 | u32 | Flags for the renderer. 0x20000000: water surface that the loader moves. 0x200000: never drawn, only there for collision (`trackCullShapes` skips it) |
 | 0x04 | s16 | First vertex |
 | 0x06 | s16 | First triangle |
 | 0x08, 0x0A | s16 | Lowest and highest y |
@@ -300,12 +303,23 @@ each of the 1,102 blocks; 653 blocks have lines. Loaded with the block by
 | 0x04 | s16, s16 | y of both ends |
 | 0x08 | s16, s16 | z of both ends, 0-640 |
 | 0x0C | u8, u8 | Height at both ends (mostly 40) |
-| 0x0E | u8 | Flags, unknown |
-| 0x0F | u8 | Bits 0-5: type, 1-17 in the file. Bit 6: switched off, set by the loader when an end lies outside the block. Bit 7: unknown |
-| 0x10 | s16 | -1 or a number, probably the id of what the line belongs to |
+| 0x0E | u8 | Bits 0-3: ignored for the player, sidekick, enemies, others. Bits 4-6: surface (0 stone, 1 vines, 2 blank). Bit 7: 0x0C is one s16 height. For a wall, bits 1-3: neither, top or bottom, none = both |
+| 0x0F | u8 | Bits 0-5: type, 1-17 in the file. Bit 6: switched off, set by the loader when an end lies outside the block. Bit 7: only reported, does not block |
+| 0x10 | s16 | Identity number, or -1 |
 | 0x12 | s16 | 0 |
 
-An entry is padded to 8 bytes. What the types do is not worked out.
+An entry is padded to 8 bytes. The types, with the number of lines in the ROM:
+
+| Type | Name | Type | Name | Type | Name |
+|---:|---|---:|---|---:|---|
+| 1 | Norm (5,069) | 6 | Ledge (742) | 14 | Crawl (18) |
+| 2 | Drop (1,098) | 8 | Cold Water (4) | 15 | Hop (11) |
+| 3 | Wall (139) | 10 | Ladder (29) | 16 | Water Ledge (105) |
+| 4 | Jump (245) | 12 | Steps (10) | 17 | Drop2 (78) |
+| 5 | Jump Drop (609) | 13 | Boundary (78) | 11, 18 | Push Pull, Push Shove: none |
+
+These names, those of the acts and distances in [placement records](#mapsbin-and-mapstab) and of the commands in sequences come from the level editor
+in [an older program on the demo disc](kiosk_leftovers.md#defaultdol); each was compared with the code of the ROM (`hitLinesTest`, `mapIsInAct`, `mapShouldCreate`, `objCalcOpacity`).
 
 ### `MODLINES.bin` and `MODLINES.tab`
 
@@ -478,7 +492,7 @@ all of them (39 models), s16 0. Loaded by `modelLoadActual`.
 | 0x2C | offset | Three unit vectors per triangle, as in blocks (288 models) |
 | 0x34 | offset | Bounding box per shape: s16 highest and lowest x, y, z. Room for one per triangle |
 | 0x38 | offset | Changes to the display list for fading, 0x18 bytes each |
-| 0x3C | offset | List of shapes, 12 bytes each: u32 0, s16 -1 or a number near a display list command, u16 0, u32 shape number. Probably shapes whose vertices or texture coordinates change while the game runs: `modelCreateInstance` copies the vertices when there are any |
+| 0x3C | offset | List of shapes, 12 bytes each: u32 0, s16 -1 or a number near a display list command, u16 0, u32 shape number. Probably shapes whose vertices or texture coordinates change while the game runs: `createModelInstance` copies the vertices when there are any |
 | 0x50, 0x54 | offset | Two blocks with 4 bytes per joint each (30 models), probably sizes for collision |
 | 0x58 | u32 | Size of the model |
 | 0x60 | s16 | Unknown |
@@ -507,7 +521,7 @@ Shape:
 | 0x6 | u16 | First vertex |
 | 0x8 | u16 | Display list command of the first triangle |
 | 0xA | u16 | Unknown, mostly 0 |
-| 0xC | u32 | Low 11 bits: first triangle. The rest: flags for the renderer |
+| 0xC | u32 | Low 11 bits: first triangle. The rest: flags for the renderer. 0x200000: never drawn, only there for collision |
 
 Lighting data: groups of {u16 number of records, u8 joint, records}, ended by a 0 word. A
 record is a normal shared by up to eight vertices:
@@ -534,8 +548,10 @@ addresses in. Vertices are addressed through segment 5, matrices through segment
 Checked in all 1,028 models: every part has the size its count asks for, the display
 list draws exactly the number of triangles in the header and never loads a vertex or matrix
 that does not exist, the shapes cover every triangle once, and no vertex appears twice in
-the lighting data. Two models (588, a *Diddy Kong Racing* door no object uses, and 915, `DIM2Crystal`) have triangles, 11 in all, with
-vertex slots that nothing was loaded into.
+the lighting data. The triangles of the 21 shapes that are never
+drawn (in 17 models) stand behind the end of the list. They have no command that loads their vertices; their numbers count
+from the first vertex of the shape. Model 590, a head on a neck, loads only one matrix although it has three joints; the joints of its vertices are
+in the lighting data.
 
 ### `MODELIND.bin`
 
@@ -552,7 +568,7 @@ models have animations.
 
 ### `ANIM.bin` and `ANIM.tab`
 
-2,295 animations, not compressed. Loaded by `animLoadActual`, decoded by `animDecodeFrame`.
+2,295 animations, not compressed. Loaded by `modLoadAnimActual`, decoded by `animDecodeFrame`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -589,7 +605,7 @@ bits of all channels, rounded up, give the size of a frame.
 
 Which track of an animation moves which joint. The table has one u32 offset per model. An
 entry has one row per animation of the model: one byte per joint, the number of the track,
-padded to 8 bytes. Loaded by `modelLoadAnimTable` and `animLoadActual`. Checked: for all models the
+padded to 8 bytes. Loaded by `modelLoadAnimTable` and `modLoadAnimActual`. Checked: for all models the
 size is animations × padded joints, and all 5,440 rows name tracks that exist.
 
 ## Cutscenes
@@ -634,11 +650,11 @@ value.
 | 3 | Take over the real object |
 | 4 | Face: morph target (low byte) and its speed |
 | 6 | Sound; low 12 bits number - 1, high 4 bits volume |
-| 7 | Switch, not worked out |
+| 7 | Ground mode: whether the actor is set on the ground |
 | 9 | Marks the time from which a sequence is played through when it is started part-way |
 | 11 | The next *value* words are conditions and jumps (low 6 bits operation) |
 | 13 | Action; high 4 bits kind (0 music, 2 environment, 6 warp, 7 sound, 8, 14 and 15 eye textures, others unknown), low 12 bits number |
-| 14 | Show a text |
+| 14 | Show a text. Rare's name: storyboard |
 | 15 | Sound, with a value from the next command word; not worked out further |
 | 5, 127 | Unknown |
 

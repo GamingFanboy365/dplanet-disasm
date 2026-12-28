@@ -20,9 +20,9 @@ got_import bitTableGet, 0x10
 got_import gDLL_curves, 0x14
 got_import D_8008C950, 0x18
 got_import objGetGroup, 0x1C
-got_import objRemoveFromGroup, 0x20
+got_import objFreeObjectType, 0x20
 got_import objNewPlacement, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 dll_gp_relocs
     .word DIM2PathGenerat_control
 dll_data_relocs
@@ -229,7 +229,7 @@ glabel DIM2PathGenerat_control
 /* 02DC */ lw     $gp, 0x28($sp)
 /* 02E0 */ lw     $v0, 0x38($sp)
 /* 02E4 */ addiu  $a1, $zero, 0x31
-/* 02E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 02E8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 02EC */ lw     $a0, 0x0($v0)
 /* 02F0 */ sw     $zero, 0x44($sp)
 /* 02F4 */ jalr   $t9
@@ -319,7 +319,7 @@ glabel DIM2PathGenerat_control
 /* 0428 */ sh     $t9, 0x1C($v0)
 /* 042C */ lw     $t4, 0x14($t0)
 /* 0430 */ sw     $t4, 0x14($v0)
-/* 0434 */ lw     $t9, GOT_objCreate($gp)
+/* 0434 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0438 */ lb     $a2, 0xAC($s0)
 /* 043C */ sw     $zero, 0x10($sp)
 /* 0440 */ jalr   $t9

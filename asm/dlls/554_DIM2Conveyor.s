@@ -16,12 +16,12 @@ dll_export DIM2Conveyor_moveObject  # 7
 dll_header_end
 
 dll_got
-got_import sinCosF_A, 0x10
-got_import sinCosF_B, 0x14
-got_import objAddToGroup, 0x18
+got_import mathSinF, 0x10
+got_import mathCosF, 0x14
+got_import objAddObjectType, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 got_import objMove, 0x28
 dll_gp_relocs
     .word DIM2Conveyor_setup
@@ -68,7 +68,7 @@ glabel DIM2Conveyor_setup
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($s0)
 /* 006C */ sw     $t9, 0x20($sp)
-/* 0070 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0070 */ lw     $t9, GOT_mathSinF($gp)
 /* 0074 */ lh     $a0, 0x0($s0)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
@@ -77,7 +77,7 @@ glabel DIM2Conveyor_setup
 /* 0088 */ lw     $gp, 0x18($sp)
 /* 008C */ mul.s  $f18, $f0, $f16
 /* 0090 */ swc1   $f18, 0x0($t0)
-/* 0094 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0094 */ lw     $t9, GOT_mathCosF($gp)
 /* 0098 */ lh     $a0, 0x0($s0)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -88,7 +88,7 @@ glabel DIM2Conveyor_setup
 /* 00B4 */ or     $a0, $s0, $zero
 /* 00B8 */ addiu  $a1, $zero, 0x18
 /* 00BC */ swc1   $f6, 0x4($t1)
-/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00C0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lhu    $t2, 0xB0($s0)
@@ -172,7 +172,7 @@ glabel DIM2Conveyor_free
 /* 01CC */ sw     $gp, 0x18($sp)
 /* 01D0 */ sw     $a0, 0x20($sp)
 /* 01D4 */ sw     $a1, 0x24($sp)
-/* 01D8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 01D8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 01DC */ lw     $a0, 0x20($sp)
 /* 01E0 */ addiu  $a1, $zero, 0x18
 /* 01E4 */ jalr   $t9

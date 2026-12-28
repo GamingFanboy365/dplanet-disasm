@@ -29,10 +29,10 @@ got_import bitTableIncrement, 0x38
 got_import objGetPlayer, 0x3C
 got_import objSendMessage, 0x40
 got_import objDrawModel, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_import mmFree, 0x4C
 got_import objNewPlacement, 0x50
-got_import objCreate, 0x54
+got_import objSetupObject, 0x54
 dll_gp_relocs
     .word CCfirecrystal_setup
     .word CCfirecrystal_control
@@ -357,7 +357,7 @@ glabel CCfirecrystal_free
 /* 0460 */ lw     $a0, 0x4($s0)
 /* 0464 */ beql   $a0, $zero, .L484
 /* 0468 */ addiu  $s1, $s1, 0x4
-/* 046C */ lw     $t9, GOT_objDelete($gp)
+/* 046C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ lw     $gp, 0x30($sp)
@@ -466,7 +466,7 @@ glabel CCfirecrystal_createInner
 /* 05E4 */ sb     $t3, 0x1D($v0)
 /* 05E8 */ lbu    $t4, 0x3F($sp)
 /* 05EC */ sb     $t4, 0x1E($v0)
-/* 05F0 */ lw     $t9, GOT_objCreate($gp)
+/* 05F0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 05F4 */ lw     $t5, 0x30($t0)
 /* 05F8 */ jalr   $t9
 /* 05FC */ sw     $t5, 0x10($sp)

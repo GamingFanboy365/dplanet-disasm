@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import objDrawModel, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import objNewPlacement, 0x1C
-got_import objCreate, 0x20
+got_import objSetupObject, 0x20
 got_import mathRnd, 0x24
 got_import objGetPlayer, 0x28
 got_import gDLL_curves, 0x2C
@@ -159,7 +159,7 @@ glabel EWTrobotpatrolB_free
 /* 016C */ lw     $a0, 0x0($s1)
 /* 0170 */ beql   $a0, $zero, .L18C
 /* 0174 */ addiu  $s0, $s0, 0x4
-/* 0178 */ lw     $t9, GOT_objDelete($gp)
+/* 0178 */ lw     $t9, GOT_objFreeObject($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x20($sp)
@@ -241,7 +241,7 @@ glabel EWTrobotpatrolB_spawnRobot
 /* 0280 */ swc1   $f6, 0xC($v0)
 /* 0284 */ lwc1   $f8, 0x10($t0)
 /* 0288 */ swc1   $f8, 0x10($v0)
-/* 028C */ lw     $t9, GOT_objCreate($gp)
+/* 028C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0290 */ lw     $t4, 0x30($s0)
 /* 0294 */ jalr   $t9
 /* 0298 */ sw     $t4, 0x10($sp)

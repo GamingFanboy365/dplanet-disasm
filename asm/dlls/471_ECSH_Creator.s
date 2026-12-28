@@ -21,7 +21,7 @@ got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import mmAlloc, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word ECSH_Creator_control
@@ -210,7 +210,7 @@ glabel ECSH_Creator_control
 /* 0290 */ sh     $zero, 0x1A($v0)
 /* 0294 */ lh     $t6, 0x8($s0)
 /* 0298 */ sb     $t6, 0x32($v0)
-/* 029C */ lw     $t9, GOT_objCreate($gp)
+/* 029C */ lw     $t9, GOT_objSetupObject($gp)
 /* 02A0 */ lw     $t5, 0x30($s2)
 /* 02A4 */ lb     $a2, 0xAC($s2)
 /* 02A8 */ jalr   $t9

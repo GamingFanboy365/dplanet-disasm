@@ -49,6 +49,8 @@ a group; four of them are empty in the ROM.
   all values; [file formats](file_formats.md#animbin-and-animtab) says how they are applied.
 * **Colours.** The `.obj` files carry the vertex colours of the game behind the coordinates (`v x y z r g b`). A
   program that ignores them shows most things too bright, and parts without a texture white.
+* **Hidden shapes.** Some shapes are never drawn and only stop the player, mostly with a placeholder texture. They are
+  in files of their own, `..._hidden.obj`, and not in the previews.
 * **Texture edges.** Where the game repeats the last row of a texture outwards, as around the pupils of the
   eyes, triangles are cut at the edge of the texture, because few programs can do this with an `.obj`. For
   textures that the game mirrors there is a doubled `_mirror.png`.

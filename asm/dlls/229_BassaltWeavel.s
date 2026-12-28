@@ -37,8 +37,8 @@ got_import mtxfFromTransform, 0x50
 got_import mtxfQueue, 0x54
 got_import modelUpdateHitSpheres, 0x58
 got_import objDrawModel, 0x5C
-got_import objRemoveFromGroup, 0x60
-got_import objDelete, 0x64
+got_import objFreeObjectType, 0x60
+got_import objFreeObject, 0x64
 got_import objHitsOn, 0x68
 got_import objSetAttack, 0x6C
 got_import gDLL_objcollide, 0x70
@@ -2189,7 +2189,7 @@ glabel BassaltWeavel_free
 /* 1F24 */ sw     $gp, 0x18($sp)
 /* 1F28 */ sw     $a1, 0x2C($sp)
 /* 1F2C */ or     $a3, $a0, $zero
-/* 1F30 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1F30 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1F34 */ lw     $t6, 0xB8($a3)
 /* 1F38 */ sw     $a3, 0x28($sp)
 /* 1F3C */ or     $a0, $a3, $zero
@@ -2201,7 +2201,7 @@ glabel BassaltWeavel_free
 /* 1F54 */ lw     $a0, 0xC8($a3)
 /* 1F58 */ beqz   $a0, .L1F7C
 /* 1F5C */ nop
-/* 1F60 */ lw     $t9, GOT_objDelete($gp)
+/* 1F60 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1F64 */ sw     $a3, 0x28($sp)
 /* 1F68 */ jalr   $t9
 /* 1F6C */ nop

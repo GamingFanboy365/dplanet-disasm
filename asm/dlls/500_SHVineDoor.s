@@ -15,8 +15,8 @@ dll_export SHVineDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import sinCosF_A, 0x10
-got_import sinCosF_B, 0x14
+got_import mathSinF, 0x10
+got_import mathCosF, 0x14
 got_import objGetPlayer, 0x18
 got_import vec3fDistanceSquaredXZ, 0x1C
 got_import D_8008C958, 0x20
@@ -61,7 +61,7 @@ glabel SHVineDoor_setup
 /* 004C */ ori    $t9, $t8, 0x6000
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sh     $t9, 0xB0($a2)
-/* 0058 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0058 */ lw     $t9, GOT_mathSinF($gp)
 /* 005C */ lh     $a0, 0x0($a2)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ jalr   $t9
@@ -70,7 +70,7 @@ glabel SHVineDoor_setup
 /* 0070 */ lw     $gp, 0x18($sp)
 /* 0074 */ lw     $a2, 0x28($sp)
 /* 0078 */ swc1   $f0, 0x4($v0)
-/* 007C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 007C */ lw     $t9, GOT_mathCosF($gp)
 /* 0080 */ lh     $a0, 0x0($a2)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop

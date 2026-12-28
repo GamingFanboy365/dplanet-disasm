@@ -38,7 +38,13 @@ Volcano Force Point.
 Debug messages in DLL 663 print a flood level and the case that no eggs are left.
 DLL 662 prints when an egg is stolen.
 
-On a later *Star Fox Adventures* disc the map is labelled as not used.
+## After this ROM
+
+On a later *Star Fox Adventures* disc the map is labelled as not used, and all but one of its 651
+objects are gone. But the disc also has a version of its landscape, still in Nintendo 64 format, that is
+probably newer than this ROM. The domed cave, here an empty shell of 88 triangles, is finished there: 530 triangles
+with a round pedestal in the middle, strips of stone on the floor, brackets on the walls and a skylight. Details are in
+[docs/kiosk_leftovers.md](../../docs/kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format).
 
 ## Sources
 

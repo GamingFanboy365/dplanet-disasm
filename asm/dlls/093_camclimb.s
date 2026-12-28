@@ -16,8 +16,8 @@ got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_camcontrol, 0x18
 got_import D_8008C958, 0x1C
-got_import sinCosF_A, 0x20
-got_import sinCosF_B, 0x24
+got_import mathSinF, 0x20
+got_import mathCosF, 0x24
 got_import arctan2f, 0x28
 got_import D_8008C950, 0x2C
 got_import mmFree, 0x30
@@ -329,7 +329,7 @@ glabel camclimbUpdate
 /* 0448 */ lwc1   $f6, 0x4($v0)
 /* 044C */ add.s  $f10, $f6, $f8
 /* 0450 */ swc1   $f10, 0x4($v0)
-/* 0454 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0454 */ lw     $t9, GOT_mathSinF($gp)
 /* 0458 */ lh     $a0, 0x0($s0)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
@@ -341,7 +341,7 @@ glabel camclimbUpdate
 /* 0478 */ mul.s  $f16, $f0, $f18
 /* 047C */ add.s  $f6, $f16, $f4
 /* 0480 */ swc1   $f6, 0xC($s1)
-/* 0484 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0484 */ lw     $t9, GOT_mathCosF($gp)
 /* 0488 */ lh     $a0, 0x0($s0)
 /* 048C */ jalr   $t9
 /* 0490 */ nop

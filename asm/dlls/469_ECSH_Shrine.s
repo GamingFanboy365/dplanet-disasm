@@ -25,10 +25,10 @@ got_import bitTableSet, 0x14
 got_import gDLL_amseq, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
-got_import objAddToGroup, 0x24
+got_import objAddObjectType, 0x24
 got_import objGetPlayer, 0x28
 got_import D_8008C950, 0x2C
-got_import objFindNearestInGroup, 0x30
+got_import objGetNearestType, 0x30
 got_import vec3fDistance, 0x34
 got_import gDLL_animseq, 0x38
 got_import gDLL_modgfx, 0x3C
@@ -37,7 +37,7 @@ got_import mathRnd, 0x44
 got_import gDLL_gameplay, 0x48
 got_import bitTableGet, 0x4C
 got_import objDrawModel, 0x50
-got_import objRemoveFromGroup, 0x54
+got_import objFreeObjectType, 0x54
 got_import envFxActionStart, 0x58
 got_import D_80092A7C, 0x5C
 got_import blockTexFind, 0x60
@@ -186,7 +186,7 @@ glabel ECSH_Shrine_setup
 /* 01D4 */ lw     $gp, 0x28($sp)
 /* 01D8 */ or     $a0, $s1, $zero
 /* 01DC */ addiu  $a1, $zero, 0xD
-/* 01E0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 01E0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 01E4 */ lw     $at, GOT_data($gp)
 /* 01E8 */ jalr   $t9
 /* 01EC */ sw     $s1, %lo(data_40)($at)
@@ -334,7 +334,7 @@ glabel ECSH_Shrine_control
 /* 03FC */ b      .L130C
 /* 0400 */ sb     $t2, 0x1D($s0)
 .L404:
-/* 0404 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0404 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0408 */ addiu  $a0, $zero, 0x10
 /* 040C */ lw     $a1, 0x60($sp)
 /* 0410 */ jalr   $t9
@@ -1395,7 +1395,7 @@ glabel ECSH_Shrine_free
 /* 1394 */ sw     $gp, 0x18($sp)
 /* 1398 */ sw     $a0, 0x20($sp)
 /* 139C */ sw     $a1, 0x24($sp)
-/* 13A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 13A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 13A4 */ lw     $a0, 0x20($sp)
 /* 13A8 */ addiu  $a1, $zero, 0xD
 /* 13AC */ jalr   $t9

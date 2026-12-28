@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import objGetSidekick, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import objGetPlayer, 0x1C
 got_import bitTableGet, 0x20
 got_import bitTableSet, 0x24
@@ -108,7 +108,7 @@ glabel DBTrigger_control
 .LF4:
 /* 00F4 */ neg.s  $f12, $f12
 .LF8:
-/* 00F8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 00F8 */ lw     $t9, GOT_mathSinF($gp)
 /* 00FC */ lh     $a0, 0x0($s0)
 /* 0100 */ swc1   $f12, 0x2C($sp)
 /* 0104 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel DBTrigger_control
 .L140:
 /* 0140 */ neg.s  $f12, $f12
 .L144:
-/* 0144 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0144 */ lw     $t9, GOT_mathCosF($gp)
 /* 0148 */ lh     $a0, 0x0($s0)
 /* 014C */ swc1   $f16, 0x34($sp)
 /* 0150 */ jalr   $t9
@@ -170,7 +170,7 @@ glabel DBTrigger_control
 .L1D8:
 /* 01D8 */ neg.s  $f12, $f12
 .L1DC:
-/* 01DC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 01DC */ lw     $t9, GOT_mathSinF($gp)
 /* 01E0 */ lh     $a0, 0x0($s0)
 /* 01E4 */ swc1   $f12, 0x2C($sp)
 /* 01E8 */ jalr   $t9
@@ -191,7 +191,7 @@ glabel DBTrigger_control
 .L224:
 /* 0224 */ neg.s  $f12, $f12
 .L228:
-/* 0228 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0228 */ lw     $t9, GOT_mathCosF($gp)
 /* 022C */ lh     $a0, 0x0($s0)
 /* 0230 */ swc1   $f16, 0x34($sp)
 /* 0234 */ jalr   $t9

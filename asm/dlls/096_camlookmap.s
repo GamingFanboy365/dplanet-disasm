@@ -17,8 +17,8 @@ got_import gDLL_camcontrol, 0x14
 got_import curveEvalHermite, 0x18
 got_import curveCoefHermite, 0x1C
 got_import sqrtf, 0x20
-got_import sinCosF_A, 0x24
-got_import sinCosF_B, 0x28
+got_import mathSinF, 0x24
+got_import mathCosF, 0x28
 got_import curveMoveInit, 0x2C
 got_import arctan2f, 0x30
 got_import curveMoveAdvance, 0x34
@@ -158,7 +158,7 @@ glabel camlookmapStart
 /* 0198 */ lw     $gp, 0x28($sp)
 /* 019C */ div.s  $f14, $f14, $f0
 /* 01A0 */ lh     $a0, 0x0($s1)
-/* 01A4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 01A4 */ lw     $t9, GOT_mathSinF($gp)
 /* 01A8 */ div.s  $f16, $f16, $f0
 /* 01AC */ swc1   $f14, 0x6C($sp)
 /* 01B0 */ jalr   $t9
@@ -166,7 +166,7 @@ glabel camlookmapStart
 /* 01B8 */ lw     $gp, 0x28($sp)
 /* 01BC */ neg.s  $f12, $f0
 /* 01C0 */ lh     $a0, 0x0($s1)
-/* 01C4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 01C4 */ lw     $t9, GOT_mathCosF($gp)
 /* 01C8 */ swc1   $f12, 0x60($sp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
@@ -1068,7 +1068,7 @@ glabel camlookmapStartReturn
 /* 0EE0 */ swc1   $f20, 0x38($t3)
 /* 0EE4 */ lw     $t4, 0x0($s0)
 /* 0EE8 */ swc1   $f20, 0x3C($t4)
-/* 0EEC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0EEC */ lw     $t9, GOT_mathSinF($gp)
 /* 0EF0 */ lh     $a0, 0x0($s1)
 /* 0EF4 */ sw     $a1, 0x100($sp)
 /* 0EF8 */ jalr   $t9
@@ -1076,7 +1076,7 @@ glabel camlookmapStartReturn
 /* 0F00 */ lw     $gp, 0x30($sp)
 /* 0F04 */ swc1   $f0, 0xEC($sp)
 /* 0F08 */ lh     $a0, 0x0($s1)
-/* 0F0C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0F0C */ lw     $t9, GOT_mathCosF($gp)
 /* 0F10 */ jalr   $t9
 /* 0F14 */ nop
 /* 0F18 */ lw     $v1, 0x0($s0)

@@ -20,12 +20,12 @@ dll_header_end
 dll_got
 got_import D_80092A84, 0x10
 got_import gDLL_gameplay, 0x14
-got_import texFree, 0x18
+got_import texFreeTexture, 0x18
 got_import texLoad, 0x1C
 got_import mmAlloc, 0x20
 got_import mathRnd, 0x24
-got_import sinCosF_A, 0x28
-got_import sinCosF_B, 0x2C
+got_import mathSinF, 0x28
+got_import mathCosF, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_newday, 0x34
 got_import lightGetAmbient, 0x38
@@ -293,7 +293,7 @@ glabel minicStart
 /* 035C */ lw     $a0, 0x90($v1)
 /* 0360 */ beql   $a0, $zero, .L380
 /* 0364 */ sw     $zero, 0x90($v1)
-/* 0368 */ lw     $t9, GOT_texFree($gp)
+/* 0368 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x38($sp)
@@ -1245,14 +1245,14 @@ glabel minicReset
 /* 1190 */ subu   $t7, $s2, $t8
 /* 1194 */ bnez   $at, .L1098
 /* 1198 */ sw     $t7, 0x98($a3)
-/* 119C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 119C */ lw     $t9, GOT_mathSinF($gp)
 /* 11A0 */ addiu  $a0, $zero, -0x7FF
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x64($sp)
 /* 11B0 */ swc1   $f0, 0xD8($sp)
 /* 11B4 */ addiu  $a0, $zero, -0x7FF
-/* 11B8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 11B8 */ lw     $t9, GOT_mathCosF($gp)
 /* 11BC */ jalr   $t9
 /* 11C0 */ nop
 /* 11C4 */ lw     $gp, 0x64($sp)
@@ -3574,7 +3574,7 @@ glabel minicFree
 /* 33FC */ lw     $a0, 0x8C($a1)
 /* 3400 */ beql   $a0, $zero, .L3428
 /* 3404 */ or     $s0, $zero, $zero
-/* 3408 */ lw     $t9, GOT_texFree($gp)
+/* 3408 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 340C */ jalr   $t9
 /* 3410 */ nop
 /* 3414 */ lw     $t6, 0x0($s1)
@@ -3588,7 +3588,7 @@ glabel minicFree
 /* 342C */ lw     $a0, 0x10($t7)
 /* 3430 */ beql   $a0, $zero, .L345C
 /* 3434 */ addiu  $s0, $s0, 0x4
-/* 3438 */ lw     $t9, GOT_texFree($gp)
+/* 3438 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 343C */ jalr   $t9
 /* 3440 */ nop
 /* 3444 */ lw     $t8, 0x0($s1)
@@ -3607,7 +3607,7 @@ glabel minicFree
 /* 3470 */ lw     $a0, 0x50($t0)
 /* 3474 */ beql   $a0, $zero, .L34A0
 /* 3478 */ addiu  $s0, $s0, 0x4
-/* 347C */ lw     $t9, GOT_texFree($gp)
+/* 347C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3480 */ jalr   $t9
 /* 3484 */ nop
 /* 3488 */ lw     $t1, 0x0($s1)
@@ -3678,7 +3678,7 @@ glabel minicFree
 .L3578:
 /* 3578 */ beql   $a0, $zero, .L35A0
 /* 357C */ lw     $a0, 0x90($a1)
-/* 3580 */ lw     $t9, GOT_texFree($gp)
+/* 3580 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3584 */ jalr   $t9
 /* 3588 */ nop
 /* 358C */ lw     $t8, 0x0($s1)
@@ -3689,7 +3689,7 @@ glabel minicFree
 .L35A0:
 /* 35A0 */ beql   $a0, $zero, .L35C8
 /* 35A4 */ lw     $a0, 0x14C($a1)
-/* 35A8 */ lw     $t9, GOT_texFree($gp)
+/* 35A8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 35AC */ jalr   $t9
 /* 35B0 */ nop
 /* 35B4 */ lw     $t9, 0x0($s1)
@@ -3928,7 +3928,7 @@ glabel minicLoadSet1
 /* 38BC */ lw     $a0, 0x10($v0)
 /* 38C0 */ beql   $a0, $zero, .L38E4
 /* 38C4 */ sw     $zero, 0x10($v0)
-/* 38C8 */ lw     $t9, GOT_texFree($gp)
+/* 38C8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 38CC */ jalr   $t9
 /* 38D0 */ nop
 /* 38D4 */ lw     $t0, 0x0($s2)
@@ -3995,7 +3995,7 @@ glabel minicLoadSet2
 /* 39A8 */ lw     $a0, 0x50($v0)
 /* 39AC */ beql   $a0, $zero, .L39D0
 /* 39B0 */ sw     $zero, 0x50($v0)
-/* 39B4 */ lw     $t9, GOT_texFree($gp)
+/* 39B4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 39B8 */ jalr   $t9
 /* 39BC */ nop
 /* 39C0 */ lw     $t0, 0x0($s2)
@@ -4044,7 +4044,7 @@ glabel minicFreeTextures
 /* 3A54 */ lw     $a0, 0x8C($v0)
 /* 3A58 */ beql   $a0, $zero, .L3A80
 /* 3A5C */ or     $s0, $zero, $zero
-/* 3A60 */ lw     $t9, GOT_texFree($gp)
+/* 3A60 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3A64 */ jalr   $t9
 /* 3A68 */ nop
 /* 3A6C */ lw     $t6, 0x0($s2)
@@ -4058,7 +4058,7 @@ glabel minicFreeTextures
 /* 3A84 */ lw     $a0, 0x10($t7)
 /* 3A88 */ beql   $a0, $zero, .L3AB4
 /* 3A8C */ addiu  $s0, $s0, 0x4
-/* 3A90 */ lw     $t9, GOT_texFree($gp)
+/* 3A90 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3A94 */ jalr   $t9
 /* 3A98 */ nop
 /* 3A9C */ lw     $t8, 0x0($s2)
@@ -4078,7 +4078,7 @@ glabel minicFreeTextures
 /* 3ACC */ lw     $a0, 0x50($t0)
 /* 3AD0 */ beql   $a0, $zero, .L3AFC
 /* 3AD4 */ addiu  $s0, $s0, 0x4
-/* 3AD8 */ lw     $t9, GOT_texFree($gp)
+/* 3AD8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3ADC */ jalr   $t9
 /* 3AE0 */ nop
 /* 3AE4 */ lw     $t1, 0x0($s2)

@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import objNewPlacement, 0x10
-got_import objCreate, 0x14
+got_import objSetupObject, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import arctan2f, 0x24
 got_import hitReturnZeroB5A4, 0x28
 got_import gDLL_amsfx, 0x2C
@@ -186,7 +186,7 @@ glabel SB_CloudBall_control
 /* 0220 */ lb     $a2, 0xAC($s0)
 /* 0224 */ addiu  $a1, $zero, 0x5
 /* 0228 */ lw     $t7, 0x30($t9)
-/* 022C */ lw     $t9, GOT_objCreate($gp)
+/* 022C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0230 */ addiu  $a3, $zero, -0x1
 /* 0234 */ sw     $t7, 0x10($sp)
 /* 0238 */ jalr   $t9
@@ -249,7 +249,7 @@ glabel SB_CloudBall_control
 /* 0318 */ subu   $t9, $t5, $t6
 /* 031C */ bgez   $t9, .L338
 /* 0320 */ sw     $t9, 0xDC($s0)
-/* 0324 */ lw     $t9, GOT_objDelete($gp)
+/* 0324 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0328 */ or     $a0, $s0, $zero
 /* 032C */ jalr   $t9
 /* 0330 */ nop
@@ -341,7 +341,7 @@ glabel SB_CloudBall_control
 /* 047C */ nop
 /* 0480 */ lw     $gp, 0x40($sp)
 /* 0484 */ or     $a0, $s0, $zero
-/* 0488 */ lw     $t9, GOT_objDelete($gp)
+/* 0488 */ lw     $t9, GOT_objFreeObject($gp)
 /* 048C */ jalr   $t9
 /* 0490 */ nop
 /* 0494 */ lw     $gp, 0x40($sp)
@@ -447,7 +447,7 @@ glabel SB_CloudBall_update
 /* 060C */ addiu  $s0, $s0, -0x1
 /* 0610 */ bnez   $s0, .L5DC
 /* 0614 */ lw     $gp, 0x30($sp)
-/* 0618 */ lw     $t9, GOT_objDelete($gp)
+/* 0618 */ lw     $t9, GOT_objFreeObject($gp)
 /* 061C */ or     $a0, $s1, $zero
 /* 0620 */ jalr   $t9
 /* 0624 */ nop
@@ -503,7 +503,7 @@ glabel SB_CloudBall_free
 /* 06D0 */ lw     $a0, 0x4($t3)
 /* 06D4 */ beql   $a0, $zero, .L6F8
 /* 06D8 */ lw     $ra, 0x1C($sp)
-/* 06DC */ lw     $t9, GOT_objDelete($gp)
+/* 06DC */ lw     $t9, GOT_objFreeObject($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $t4, 0x24($sp)

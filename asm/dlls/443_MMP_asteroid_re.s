@@ -21,7 +21,7 @@ got_import envLightFxStart, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import objMove, 0x24
-got_import sinCosF_A, 0x28
+got_import mathSinF, 0x28
 got_import gDLL_partfx, 0x2C
 got_import mathRnd, 0x30
 got_import bitTableSet, 0x34
@@ -283,7 +283,7 @@ glabel MMP_asteroid_re_control
 /* 0378 */ nop
 /* 037C */ lw     $gp, 0x30($sp)
 /* 0380 */ lh     $a0, 0x14($s1)
-/* 0384 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0384 */ lw     $t9, GOT_mathSinF($gp)
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lwc1   $f18, 0x10($s0)
@@ -298,7 +298,7 @@ glabel MMP_asteroid_re_control
 /* 03B4 */ nop
 /* 03B8 */ swc1   $f2, 0x10($s0)
 .L3BC:
-/* 03BC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 03BC */ lw     $t9, GOT_mathSinF($gp)
 /* 03C0 */ lh     $a0, 0x16($s1)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
@@ -312,7 +312,7 @@ glabel MMP_asteroid_re_control
 /* 03E8 */ nop
 /* 03EC */ addu   $t4, $t2, $t9
 /* 03F0 */ sh     $t4, 0x4($s0)
-/* 03F4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 03F4 */ lw     $t9, GOT_mathSinF($gp)
 /* 03F8 */ lh     $a0, 0x18($s1)
 /* 03FC */ jalr   $t9
 /* 0400 */ nop

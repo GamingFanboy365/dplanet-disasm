@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import objFindByPlacementId, 0x10
 got_import objGetPlayer, 0x14
-got_import objDelete, 0x18
+got_import objFreeObject, 0x18
 got_import D_8008C950, 0x1C
 got_import sqrtf, 0x20
 got_import gDLL_amsfx, 0x24
@@ -106,7 +106,7 @@ glabel DIMSnowBall_control
 /* 00F0 */ lw     $t6, 0x0($t4)
 /* 00F4 */ bnel   $t6, $zero, .L118
 /* 00F8 */ lw     $t7, 0x8($t4)
-/* 00FC */ lw     $t9, GOT_objDelete($gp)
+/* 00FC */ lw     $t9, GOT_objFreeObject($gp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
@@ -124,7 +124,7 @@ glabel DIMSnowBall_control
 /* 0134 */ slt    $at, $t8, $v1
 /* 0138 */ bnez   $at, .L158
 /* 013C */ lbu    $t5, 0x0($t5)
-/* 0140 */ lw     $t9, GOT_objDelete($gp)
+/* 0140 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0144 */ or     $a0, $s0, $zero
 /* 0148 */ jalr   $t9
 /* 014C */ nop

@@ -19,7 +19,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import D_8008C958, 0x18
 got_import hitTrackGetHeights, 0x1C
 got_import gDLL_partfx, 0x20
@@ -29,7 +29,7 @@ got_import sqrtf, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_amsfx, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import arctan2f, 0x40
 got_import objGetAttachPoint, 0x44
 dll_gp_relocs
@@ -97,7 +97,7 @@ glabel DR_Rock_setup
 /* 00B0 */ cvt.s.w $f6, $f4
 /* 00B4 */ swc1   $f6, 0xC($v1)
 /* 00B8 */ sw     $t8, 0xBC($a0)
-/* 00BC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00BC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $t0, 0x30($sp)
@@ -418,7 +418,7 @@ glabel DR_Rock_free
 /* 0540 */ sw     $ra, 0x1C($sp)
 /* 0544 */ sw     $gp, 0x18($sp)
 /* 0548 */ sw     $a1, 0x24($sp)
-/* 054C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 054C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0550 */ addiu  $a1, $zero, 0x3A
 /* 0554 */ jalr   $t9
 /* 0558 */ nop

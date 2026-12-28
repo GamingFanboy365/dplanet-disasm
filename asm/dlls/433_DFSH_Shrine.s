@@ -22,14 +22,14 @@ got_import dllFree, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_amseq, 0x24
 got_import D_8008C950, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import vec3fDistance, 0x30
 got_import gDLL_animseq, 0x34
 got_import gDLL_modgfx, 0x38
 got_import diPrintf, 0x3C
 got_import bitTableGet, 0x40
 got_import objGetGroup, 0x44
-got_import objDelete, 0x48
+got_import objFreeObject, 0x48
 got_import gDLL_gameplay, 0x4C
 got_import objDrawModel, 0x50
 got_import envFxActionStart, 0x54
@@ -339,7 +339,7 @@ glabel DFSH_Shrine_control
 /* 0434 */ b      .LDF0
 /* 0438 */ sb     $t4, 0x14($s0)
 .L43C:
-/* 043C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 043C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0440 */ addiu  $a0, $zero, 0x10
 /* 0444 */ lw     $a1, 0x50($sp)
 /* 0448 */ jalr   $t9
@@ -722,7 +722,7 @@ glabel DFSH_Shrine_control
 /* 09E8 */ sw     $v0, 0x38($sp)
 /* 09EC */ lw     $a1, 0x38($sp)
 .L9F0:
-/* 09F0 */ lw     $t9, GOT_objDelete($gp)
+/* 09F0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 09F4 */ sll    $t4, $v1, 2
 /* 09F8 */ addu   $t5, $a1, $t4
 /* 09FC */ lw     $a0, 0x0($t5)

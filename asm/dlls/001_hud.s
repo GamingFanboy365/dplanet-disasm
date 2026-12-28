@@ -33,7 +33,7 @@ dll_header_end
 
 dll_got
 got_import texLoad, 0x10
-got_import texFree, 0x14
+got_import texFreeTexture, 0x14
 got_import objGetPlayer, 0x18
 got_import objGetSidekick, 0x1C
 got_import joyGetPressed, 0x20
@@ -267,7 +267,7 @@ glabel hud_dtor
 .L1B8:
 /* 01B8 */ beql   $a0, $zero, .L1D4
 /* 01BC */ addiu  $s0, $s0, 0x4
-/* 01C0 */ lw     $t9, GOT_texFree($gp)
+/* 01C0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x20($sp)
@@ -275,12 +275,12 @@ glabel hud_dtor
 .L1D4:
 /* 01D4 */ bnel   $s0, $s1, .L1B8
 /* 01D8 */ lw     $a0, 0x0($s0)
-/* 01DC */ lw     $t9, GOT_texFree($gp)
+/* 01DC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01E0 */ lw     $a0, GOT_bss($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ lw     $a0, %lo(bss_6B0)($a0)
 /* 01EC */ lw     $gp, 0x20($sp)
-/* 01F0 */ lw     $t9, GOT_texFree($gp)
+/* 01F0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01F4 */ lw     $a0, GOT_bss($gp)
 /* 01F8 */ jalr   $t9
 /* 01FC */ lw     $a0, %lo(bss_C34)($a0)
@@ -289,7 +289,7 @@ glabel hud_dtor
 /* 0208 */ lw     $a0, %lo(bss_598)($a0)
 /* 020C */ beqz   $a0, .L224
 /* 0210 */ nop
-/* 0214 */ lw     $t9, GOT_texFree($gp)
+/* 0214 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x20($sp)
@@ -298,7 +298,7 @@ glabel hud_dtor
 /* 0228 */ lw     $a0, %lo(bss_59C)($a0)
 /* 022C */ beqz   $a0, .L244
 /* 0230 */ nop
-/* 0234 */ lw     $t9, GOT_texFree($gp)
+/* 0234 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x20($sp)
@@ -307,7 +307,7 @@ glabel hud_dtor
 /* 0248 */ lw     $a0, %lo(bss_5A8)($a0)
 /* 024C */ beqz   $a0, .L264
 /* 0250 */ nop
-/* 0254 */ lw     $t9, GOT_texFree($gp)
+/* 0254 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x20($sp)
@@ -316,7 +316,7 @@ glabel hud_dtor
 /* 0268 */ lw     $a0, %lo(bss_5AC)($a0)
 /* 026C */ beqz   $a0, .L284
 /* 0270 */ nop
-/* 0274 */ lw     $t9, GOT_texFree($gp)
+/* 0274 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x20($sp)
@@ -325,7 +325,7 @@ glabel hud_dtor
 /* 0288 */ lw     $a0, %lo(bss_5A0)($a0)
 /* 028C */ beql   $a0, $zero, .L2A8
 /* 0290 */ lw     $ra, 0x24($sp)
-/* 0294 */ lw     $t9, GOT_texFree($gp)
+/* 0294 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x20($sp)
@@ -2963,13 +2963,13 @@ glabel hudDrawActionIcons
 /* 28A4 */ beq    $v0, $t8, .L28E8
 /* 28A8 */ nop
 /* 28AC */ lw     $s4, GOT_bss($gp)
-/* 28B0 */ lw     $t9, GOT_texFree($gp)
+/* 28B0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 28B4 */ addiu  $s4, $s4, %lo(bss_59C)
 /* 28B8 */ jalr   $t9
 /* 28BC */ lw     $a0, 0x0($s4)
 /* 28C0 */ lw     $gp, 0x40($sp)
 /* 28C4 */ lw     $a0, 0x0($s1)
-/* 28C8 */ lw     $t9, GOT_texFree($gp)
+/* 28C8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 28CC */ jalr   $t9
 /* 28D0 */ nop
 /* 28D4 */ addiu  $s2, $zero, -0x1
@@ -3058,13 +3058,13 @@ glabel hudDrawActionIcons
 /* 2A10 */ beq    $v0, $t5, .L2A50
 /* 2A14 */ nop
 /* 2A18 */ lw     $s3, GOT_bss($gp)
-/* 2A1C */ lw     $t9, GOT_texFree($gp)
+/* 2A1C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 2A20 */ addiu  $s3, $s3, %lo(bss_5AC)
 /* 2A24 */ jalr   $t9
 /* 2A28 */ lw     $a0, 0x0($s3)
 /* 2A2C */ lw     $gp, 0x40($sp)
 /* 2A30 */ lw     $a0, 0x0($s0)
-/* 2A34 */ lw     $t9, GOT_texFree($gp)
+/* 2A34 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 2A38 */ jalr   $t9
 /* 2A3C */ nop
 /* 2A40 */ lw     $gp, 0x40($sp)
@@ -3610,7 +3610,7 @@ glabel hudDrawActionIcons
 /* 3218 */ addiu  $a3, $a3, 0xA
 /* 321C */ lw     $gp, 0x40($sp)
 /* 3220 */ lw     $a0, 0x0($s0)
-/* 3224 */ lw     $t9, GOT_texFree($gp)
+/* 3224 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3228 */ jalr   $t9
 /* 322C */ nop
 /* 3230 */ lw     $gp, 0x40($sp)
@@ -3923,7 +3923,7 @@ glabel hudBuildItemList
 /* 36A0 */ lw     $a0, 0x0($s1)
 /* 36A4 */ beql   $a0, $zero, .L36C0
 /* 36A8 */ lw     $a0, 0x0($s0)
-/* 36AC */ lw     $t9, GOT_texFree($gp)
+/* 36AC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 36B0 */ jalr   $t9
 /* 36B4 */ nop
 /* 36B8 */ lw     $gp, 0x34($sp)
@@ -3931,7 +3931,7 @@ glabel hudBuildItemList
 .L36C0:
 /* 36C0 */ beql   $a0, $zero, .L36DC
 /* 36C4 */ addiu  $s0, $s0, 0x4
-/* 36C8 */ lw     $t9, GOT_texFree($gp)
+/* 36C8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 36CC */ jalr   $t9
 /* 36D0 */ nop
 /* 36D4 */ lw     $gp, 0x34($sp)
@@ -4548,7 +4548,7 @@ glabel hudDrawItemMenu
 /* 3F34 */ jalr   $t9
 /* 3F38 */ sw     $t6, 0x18($sp)
 /* 3F3C */ lw     $gp, 0x28($sp)
-/* 3F40 */ lw     $t9, GOT_texFree($gp)
+/* 3F40 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3F44 */ lw     $a0, GOT_data($gp)
 /* 3F48 */ jalr   $t9
 /* 3F4C */ lw     $a0, %lo(data_68)($a0)
@@ -4674,7 +4674,7 @@ glabel hudDrawItemMenu
 /* 40FC */ jalr   $t9
 /* 4100 */ sw     $t6, 0x18($sp)
 /* 4104 */ lw     $gp, 0x28($sp)
-/* 4108 */ lw     $t9, GOT_texFree($gp)
+/* 4108 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 410C */ lw     $a0, GOT_data($gp)
 /* 4110 */ jalr   $t9
 /* 4114 */ lw     $a0, %lo(data_68)($a0)
@@ -7157,7 +7157,7 @@ glabel hudDrawStatus
 /* 654C */ sw     $t5, 0x18($sp)
 /* 6550 */ lw     $gp, 0x48($sp)
 /* 6554 */ lw     $a0, 0x0($s0)
-/* 6558 */ lw     $t9, GOT_texFree($gp)
+/* 6558 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 655C */ jalr   $t9
 /* 6560 */ nop
 /* 6564 */ lw     $gp, 0x48($sp)
@@ -7611,7 +7611,7 @@ glabel hudDrawPickupIcon
 /* 6BC4 */ sw     $t7, 0x4($s0)
 /* 6BC8 */ bgez   $t7, .L6BEC
 /* 6BCC */ or     $v0, $t7, $zero
-/* 6BD0 */ lw     $t9, GOT_texFree($gp)
+/* 6BD0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 6BD4 */ lw     $a0, 0x0($s0)
 /* 6BD8 */ jalr   $t9
 /* 6BDC */ nop
@@ -8286,14 +8286,14 @@ glabel hudBarFree
 /* 7568 */ lw     $v0, GOT_bss($gp)
 /* 756C */ lw     $v0, %lo(bss_90)($v0)
 /* 7570 */ sb     $zero, 0x14($v0)
-/* 7574 */ lw     $t9, GOT_texFree($gp)
+/* 7574 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 7578 */ lw     $a0, 0x18($v0)
 /* 757C */ sw     $v0, 0x24($sp)
 /* 7580 */ jalr   $t9
 /* 7584 */ nop
 /* 7588 */ lw     $gp, 0x18($sp)
 /* 758C */ lw     $v0, 0x24($sp)
-/* 7590 */ lw     $t9, GOT_texFree($gp)
+/* 7590 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 7594 */ lw     $a0, 0x30($v0)
 /* 7598 */ jalr   $t9
 /* 759C */ nop

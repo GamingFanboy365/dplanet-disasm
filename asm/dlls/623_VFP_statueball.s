@@ -24,9 +24,9 @@ got_import gDLL_amsfx, 0x24
 got_import objGetHit, 0x28
 got_import bitTableSet, 0x2C
 got_import objNewPlacement, 0x30
-got_import objCreate, 0x34
+got_import objSetupObject, 0x34
 got_import gDLL_expgfx, 0x38
-got_import objDelete, 0x3C
+got_import objFreeObject, 0x3C
 dll_gp_relocs
     .word VFP_statueball_control
     .word VFP_statueball_free
@@ -417,7 +417,7 @@ glabel VFP_statueball_control
 /* 0594 */ sh     $t2, 0x1E($v0)
 /* 0598 */ sh     $t3, 0x22($v0)
 /* 059C */ swc1   $f6, 0x10($v0)
-/* 05A0 */ lw     $t9, GOT_objCreate($gp)
+/* 05A0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 05A4 */ lw     $t5, 0x30($s0)
 /* 05A8 */ lb     $a2, 0xAC($s0)
 /* 05AC */ addiu  $a3, $zero, -0x1
@@ -475,7 +475,7 @@ glabel VFP_statueball_control
 .L670:
 /* 0670 */ beql   $a0, $zero, .L690
 /* 0674 */ lw     $ra, 0x34($sp)
-/* 0678 */ lw     $t9, GOT_objDelete($gp)
+/* 0678 */ lw     $t9, GOT_objFreeObject($gp)
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ lw     $gp, 0x30($sp)

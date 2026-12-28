@@ -15,11 +15,11 @@ dll_export CCgasvent_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objAddObjectType, 0x10
+got_import objGetNearestType, 0x14
 got_import gDLL_amsfx, 0x18
 got_import gDLL_partfx, 0x1C
-got_import objRemoveFromGroup, 0x20
+got_import objFreeObjectType, 0x20
 dll_gp_relocs
     .word CCgasvent_setup
     .word CCgasvent_control
@@ -49,7 +49,7 @@ glabel CCgasvent_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ addiu  $a1, $zero, 0x40
 /* 0040 */ sw     $a0, 0x20($sp)
 /* 0044 */ jalr   $t9
@@ -74,7 +74,7 @@ glabel CCgasvent_control
 /* 0084 */ sw     $ra, 0x2C($sp)
 /* 0088 */ sw     $gp, 0x28($sp)
 /* 008C */ lw     $at, GOT_ro($gp)
-/* 0090 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0090 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0094 */ lw     $v1, 0xB8($s0)
 /* 0098 */ lwc1   $f4, %lo(ro_0)($at)
 /* 009C */ addiu  $a0, $zero, 0x6
@@ -189,7 +189,7 @@ glabel CCgasvent_free
 /* 021C */ sw     $ra, 0x1C($sp)
 /* 0220 */ sw     $gp, 0x18($sp)
 /* 0224 */ sw     $a1, 0x2C($sp)
-/* 0228 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0228 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 022C */ lw     $t6, 0xB8($a0)
 /* 0230 */ addiu  $a1, $zero, 0x40
 /* 0234 */ jalr   $t9

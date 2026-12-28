@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import objGetPlayer, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 dll_gp_relocs
     .word DBlevelControl_setup
     .word DBlevelControl_control
@@ -86,7 +86,7 @@ glabel DBlevelControl_setup
 /* 00B0 */ lhu    $t2, 0xB0($a0)
 /* 00B4 */ ori    $t3, $t2, 0x6000
 /* 00B8 */ sh     $t3, 0xB0($a0)
-/* 00BC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00BC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x20($sp)
@@ -290,7 +290,7 @@ glabel DBlevelControl_free
 /* 0394 */ sw     $ra, 0x1C($sp)
 /* 0398 */ sw     $gp, 0x18($sp)
 /* 039C */ sw     $a1, 0x24($sp)
-/* 03A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03A4 */ addiu  $a1, $zero, 0x34
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop

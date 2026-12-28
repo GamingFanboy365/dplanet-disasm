@@ -21,7 +21,7 @@ got_import mathRnd, 0x10
 got_import objGetPlayer, 0x14
 got_import objMove, 0x18
 got_import gDLL_partfx, 0x1C
-got_import sinCosF_A, 0x20
+got_import mathSinF, 0x20
 got_import vec3fDistance, 0x24
 got_import vec3fDistanceXZ, 0x28
 got_import gDLL_amsfx, 0x2C
@@ -195,7 +195,7 @@ glabel DBbonedust_control
 /* 0238 */ b      .L454
 /* 023C */ lw     $gp, 0x30($sp)
 .L240:
-/* 0240 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0240 */ lw     $t9, GOT_mathSinF($gp)
 /* 0244 */ lh     $a0, 0x6($s1)
 /* 0248 */ jalr   $t9
 /* 024C */ nop

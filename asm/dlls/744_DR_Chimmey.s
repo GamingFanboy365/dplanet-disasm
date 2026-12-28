@@ -16,18 +16,18 @@ dll_export DR_Chimmey_takeHits  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objNewPlacement, 0x14
-got_import objCreate, 0x18
+got_import objSetupObject, 0x18
 got_import envLightFxStart, 0x1C
 got_import objGetSidekick, 0x20
 got_import objGetPlayer, 0x24
 got_import vec3fDistanceSquared, 0x28
 got_import diPrintf, 0x2C
 got_import D_8008C950, 0x30
-got_import objDelete, 0x34
+got_import objFreeObject, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import gDLL_camcontrol, 0x40
 dll_gp_relocs
     .word DR_Chimmey_setup
@@ -77,7 +77,7 @@ glabel DR_Chimmey_setup
 /* 0070 */ lh     $t0, 0x1E($a2)
 /* 0074 */ sb     $t1, 0x16($v0)
 /* 0078 */ sh     $t0, 0x14($v0)
-/* 007C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 007C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -114,7 +114,7 @@ glabel DR_Chimmey_control
 /* 00F8 */ lw     $gp, 0x28($sp)
 /* 00FC */ addiu  $t9, $zero, 0x2
 /* 0100 */ sb     $t9, 0x4($v0)
-/* 0104 */ lw     $t9, GOT_objCreate($gp)
+/* 0104 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0108 */ sw     $zero, 0x10($sp)
 /* 010C */ or     $a0, $v0, $zero
 /* 0110 */ addiu  $a1, $zero, 0x5
@@ -214,7 +214,7 @@ glabel DR_Chimmey_control
 /* 027C */ subu   $t2, $t0, $t1
 /* 0280 */ bgtz   $t2, .L2EC
 /* 0284 */ sw     $t2, 0x10($s0)
-/* 0288 */ lw     $t9, GOT_objDelete($gp)
+/* 0288 */ lw     $t9, GOT_objFreeObject($gp)
 /* 028C */ lw     $a0, 0x0($s0)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
@@ -287,7 +287,7 @@ glabel DR_Chimmey_free
 /* 0370 */ sw     $ra, 0x1C($sp)
 /* 0374 */ sw     $gp, 0x18($sp)
 /* 0378 */ sw     $a1, 0x24($sp)
-/* 037C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 037C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0380 */ addiu  $a1, $zero, 0x33
 /* 0384 */ jalr   $t9
 /* 0388 */ nop

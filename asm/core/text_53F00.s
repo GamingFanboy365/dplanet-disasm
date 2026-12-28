@@ -4405,7 +4405,7 @@ glabel hitTrackSlideFace
     /* 57F88 80057388 C46C0004 */   lwc1      $f12, 0x4($v1)
     /* 57F8C 8005738C 00022400 */  sll        $a0, $v0, 16
     /* 57F90 80057390 00046C03 */  sra        $t5, $a0, 16
-    /* 57F94 80057394 0C005844 */  jal        sinCosF_A
+    /* 57F94 80057394 0C005844 */  jal        mathSinF
     /* 57F98 80057398 01A02025 */   or        $a0, $t5, $zero
     /* 57F9C 8005739C C7B20054 */  lwc1       $f18, 0x54($sp)
     /* 57FA0 800573A0 8FA30080 */  lw         $v1, 0x80($sp)
@@ -4677,7 +4677,7 @@ glabel hitTrackSlideEdge
     /* 58390 80057790 C46C0004 */   lwc1      $f12, 0x4($v1)
     /* 58394 80057794 00022400 */  sll        $a0, $v0, 16
     /* 58398 80057798 00044403 */  sra        $t0, $a0, 16
-    /* 5839C 8005779C 0C005851 */  jal        sinCosF_B
+    /* 5839C 8005779C 0C005851 */  jal        mathCosF
     /* 583A0 800577A0 01002025 */   or        $a0, $t0, $zero
     /* 583A4 800577A4 44804000 */  mtc1       $zero, $f8
     /* 583A8 800577A8 8FA30058 */  lw         $v1, 0x58($sp)
@@ -4830,7 +4830,7 @@ glabel hitTrackSlideEdge
     /* 585E4 800579E4 C46C0004 */   lwc1      $f12, 0x4($v1)
     /* 585E8 800579E8 00022400 */  sll        $a0, $v0, 16
     /* 585EC 800579EC 00044C03 */  sra        $t1, $a0, 16
-    /* 585F0 800579F0 0C005844 */  jal        sinCosF_A
+    /* 585F0 800579F0 0C005844 */  jal        mathSinF
     /* 585F4 800579F4 01202025 */   or        $a0, $t1, $zero
     /* 585F8 800579F8 C7B20034 */  lwc1       $f18, 0x34($sp)
     /* 585FC 800579FC 8FA30058 */  lw         $v1, 0x58($sp)
@@ -5160,7 +5160,7 @@ glabel hitTrackSlideCorner
     /* 58AD0 80057ED0 C46C0004 */   lwc1      $f12, 0x4($v1)
     /* 58AD4 80057ED4 00022400 */  sll        $a0, $v0, 16
     /* 58AD8 80057ED8 00044403 */  sra        $t0, $a0, 16
-    /* 58ADC 80057EDC 0C005844 */  jal        sinCosF_A
+    /* 58ADC 80057EDC 0C005844 */  jal        mathSinF
     /* 58AE0 80057EE0 01002025 */   or        $a0, $t0, $zero
     /* 58AE4 80057EE4 C7B20038 */  lwc1       $f18, 0x38($sp)
     /* 58AE8 80057EE8 8FA3005C */  lw         $v1, 0x5C($sp)

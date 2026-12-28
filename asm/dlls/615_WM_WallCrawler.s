@@ -15,14 +15,14 @@ dll_export WM_WallCrawler_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objAllocMessages, 0x14
 got_import mathRnd, 0x18
 got_import gDLL_objcollide, 0x1C
 got_import objHitsOn, 0x20
 got_import objHitsClearFlag40, 0x24
 got_import objGetPlayer, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 got_import bitTableGet, 0x30
 got_import objSetAnim, 0x34
 got_import gDLL_amsfx, 0x38
@@ -44,10 +44,10 @@ got_import objSendMessage, 0x74
 got_import arctan2f, 0x78
 got_import objAddHit, 0x7C
 got_import objDrawModel, 0x80
-got_import objRemoveFromGroup, 0x84
+got_import objFreeObjectType, 0x84
 got_import vec3fRotate, 0x88
 got_import objHitsOff, 0x8C
-got_import objDelete, 0x90
+got_import objFreeObject, 0x90
 got_import objListRemove, 0x94
 dll_gp_relocs
     .word WM_WallCrawler_setup
@@ -86,7 +86,7 @@ glabel WM_WallCrawler_setup
 /* 003C */ sw     $gp, 0x28($sp)
 /* 0040 */ sw     $s0, 0x1C($sp)
 /* 0044 */ sw     $a2, 0x38($sp)
-/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0048 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 004C */ lw     $s0, 0xB8($s1)
 /* 0050 */ or     $a0, $s1, $zero
 /* 0054 */ jalr   $t9
@@ -274,7 +274,7 @@ glabel WM_WallCrawler_control
 /* 030C */ b      .L334
 /* 0310 */ sw     $v0, 0x88($sp)
 .L314:
-/* 0314 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0314 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0318 */ or     $a1, $s0, $zero
 /* 031C */ addiu  $a2, $sp, 0x4C
 /* 0320 */ jalr   $t9
@@ -1706,7 +1706,7 @@ glabel WM_WallCrawler_update
 /* 1818 */ b      .L1840
 /* 181C */ or     $a0, $v0, $zero
 .L1820:
-/* 1820 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1820 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1824 */ lw     $a1, 0x38($sp)
 /* 1828 */ addiu  $a2, $sp, 0x2C
 /* 182C */ jalr   $t9
@@ -1819,7 +1819,7 @@ glabel WM_WallCrawler_free
 /* 19A8 */ lw     $a2, 0x28($sp)
 /* 19AC */ sw     $zero, 0x260($v0)
 .L19B0:
-/* 19B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 19B0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 19B4 */ or     $a0, $a2, $zero
 /* 19B8 */ addiu  $a1, $zero, 0x4
 /* 19BC */ jalr   $t9
@@ -1930,7 +1930,7 @@ glabel WM_WallCrawler_remove
 /* 1B24 */ nop
 /* 1B28 */ lw     $gp, 0x18($sp)
 /* 1B2C */ or     $a0, $s0, $zero
-/* 1B30 */ lw     $t9, GOT_objDelete($gp)
+/* 1B30 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1B34 */ jalr   $t9
 /* 1B38 */ nop
 /* 1B3C */ b      .L1B90
@@ -1948,7 +1948,7 @@ glabel WM_WallCrawler_remove
 /* 1B68 */ lw     $gp, 0x18($sp)
 /* 1B6C */ or     $a0, $s0, $zero
 /* 1B70 */ addiu  $a1, $zero, 0x4
-/* 1B74 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1B74 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1B78 */ jalr   $t9
 /* 1B7C */ nop
 /* 1B80 */ lh     $t7, 0x6($s0)

@@ -31,7 +31,7 @@ dll_got
 got_import objGetPlayer, 0x10
 got_import texLoadActual, 0x14
 got_import dllLoadActual, 0x18
-got_import texFree, 0x1C
+got_import texFreeTexture, 0x1C
 got_import dllFree, 0x20
 got_import mmAlloc, 0x24
 got_import gDLL_amsfx, 0x28
@@ -41,8 +41,8 @@ got_import envLightFxStart, 0x34
 got_import D_8008C950, 0x38
 got_import mmFree, 0x3C
 got_import gDLL_expgfx, 0x40
-got_import sinCosF_A, 0x44
-got_import sinCosF_B, 0x48
+got_import mathSinF, 0x44
+got_import mathCosF, 0x48
 got_import sqrtf, 0x4C
 got_import curveEvalBSpline, 0x50
 got_import dlSetPrimColour, 0x54
@@ -175,7 +175,7 @@ glabel sword_dtor
 /* 017C */ addiu  $s0, $s0, %lo(bss_0)
 /* 0180 */ addiu  $s1, $s1, %lo(bss_8)
 .L184:
-/* 0184 */ lw     $t9, GOT_texFree($gp)
+/* 0184 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0188 */ lw     $a0, 0x0($s0)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -1196,13 +1196,13 @@ glabel sword_addTrailPoints
 /* 0F44 */ sll    $a0, $s0, 16
 /* 0F48 */ sra    $t9, $a0, 16
 /* 0F4C */ or     $a0, $t9, $zero
-/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F50 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F54 */ jalr   $t9
 /* 0F58 */ nop
 /* 0F5C */ lw     $gp, 0x5C($sp)
 /* 0F60 */ sll    $a0, $s0, 16
 /* 0F64 */ sra    $t4, $a0, 16
-/* 0F68 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0F68 */ lw     $t9, GOT_mathCosF($gp)
 /* 0F6C */ mov.s  $f24, $f0
 /* 0F70 */ or     $a0, $t4, $zero
 /* 0F74 */ jalr   $t9

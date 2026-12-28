@@ -18,7 +18,7 @@ dll_got
 got_import objGetPlayer, 0x10
 got_import mathRnd, 0x14
 got_import bitTableGet, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_amsfx, 0x24
 got_import curveEvalBSpline, 0x28
@@ -29,7 +29,7 @@ got_import objSetModelNo, 0x38
 got_import objDrawModel, 0x3C
 got_import vec3fRotate, 0x40
 got_import objNewPlacement, 0x44
-got_import objCreate, 0x48
+got_import objSetupObject, 0x48
 got_import sqrtf, 0x4C
 dll_gp_relocs
     .word WGSH_flybaddie_setup
@@ -202,7 +202,7 @@ glabel WGSH_flybaddie_control
 /* 0240 */ nop
 /* 0244 */ beqz   $v0, .L264
 /* 0248 */ lw     $gp, 0x30($sp)
-/* 024C */ lw     $t9, GOT_objDelete($gp)
+/* 024C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0250 */ or     $a0, $s0, $zero
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
@@ -446,7 +446,7 @@ glabel WGSH_flybaddie_control
 /* 05E4 */ mul.s  $f4, $f16, $f18
 /* 05E8 */ bnez   $at, .L640
 /* 05EC */ swc1   $f4, 0x34($s1)
-/* 05F0 */ lw     $t9, GOT_objDelete($gp)
+/* 05F0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 05F4 */ or     $a0, $s0, $zero
 /* 05F8 */ jalr   $t9
 /* 05FC */ nop
@@ -688,7 +688,7 @@ glabel WGSH_flybaddie_shoot
 /* 093C */ swc1   $f16, 0xC($v0)
 /* 0940 */ lwc1   $f18, 0x14($s0)
 /* 0944 */ swc1   $f18, 0x10($v0)
-/* 0948 */ lw     $t9, GOT_objCreate($gp)
+/* 0948 */ lw     $t9, GOT_objSetupObject($gp)
 /* 094C */ sw     $zero, 0x10($sp)
 /* 0950 */ jalr   $t9
 /* 0954 */ nop

@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import objHitsOff, 0x1C
 got_import objGetPlayer, 0x20
 got_import gDLL_objcollide, 0x24
@@ -28,7 +28,7 @@ got_import gDLL_amsfx, 0x34
 got_import D_8008C958, 0x38
 got_import gDLL_expgfx, 0x3C
 got_import objMove, 0x40
-got_import objDelete, 0x44
+got_import objFreeObject, 0x44
 got_import objListRemove, 0x48
 got_import sqrtf, 0x4C
 got_import vec3fDistanceSquaredXZ, 0x50
@@ -90,7 +90,7 @@ glabel MagicDust_setup
 /* 0088 */ cvt.s.w $f6, $f4
 /* 008C */ lw     $gp, 0x28($sp)
 /* 0090 */ lh     $a0, 0x56($sp)
-/* 0094 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0094 */ lw     $t9, GOT_mathSinF($gp)
 /* 0098 */ sw     $a0, 0x38($sp)
 /* 009C */ div.s  $f10, $f6, $f8
 /* 00A0 */ jalr   $t9
@@ -100,7 +100,7 @@ glabel MagicDust_setup
 /* 00B0 */ lw     $a0, 0x38($sp)
 /* 00B4 */ mul.s  $f18, $f0, $f16
 /* 00B8 */ swc1   $f18, 0x24($s1)
-/* 00BC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 00BC */ lw     $t9, GOT_mathCosF($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lwc1   $f4, 0x50($sp)
@@ -688,7 +688,7 @@ glabel MagicDust_control
 /* 0960 */ andi   $t8, $t7, 0x2000
 /* 0964 */ beqz   $t8, .L984
 /* 0968 */ nop
-/* 096C */ lw     $t9, GOT_objDelete($gp)
+/* 096C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ jalr   $t9
 /* 0978 */ nop

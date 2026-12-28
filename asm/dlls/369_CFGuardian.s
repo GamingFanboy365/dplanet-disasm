@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import objAllocMessages, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableGet, 0x18
 got_import gDLL_objcollide, 0x1C
 got_import objHitsOn, 0x20
@@ -25,8 +25,8 @@ got_import menuSet, 0x24
 got_import D_8008CA24, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import objDelete, 0x34
-got_import objRemoveFromGroup, 0x38
+got_import objFreeObject, 0x34
+got_import objFreeObjectType, 0x38
 got_import menuUnset, 0x3C
 got_import mapSaveObjectPosition, 0x40
 got_import diPrintf, 0x44
@@ -38,7 +38,7 @@ got_import gDLL_animseq, 0x58
 got_import D_8008C958, 0x5C
 got_import hitTrackHeightNearest, 0x60
 got_import objSetBlendTime, 0x64
-got_import objFindNearestInGroup, 0x68
+got_import objGetNearestType, 0x68
 got_import vec3fDistanceXZ, 0x6C
 got_import objListRemove, 0x70
 got_import gDLL_camcontrol, 0x74
@@ -52,7 +52,7 @@ got_import objStartJawSoundFrom, 0x90
 got_import objUpdateJawSound, 0x94
 got_import objBlinkEyes, 0x98
 got_import objNewPlacement, 0x9C
-got_import objCreate, 0xA0
+got_import objSetupObject, 0xA0
 got_import vec3fRotate, 0xA4
 got_import gDLL_partfx, 0xA8
 got_import gDLL_curves, 0xAC
@@ -131,7 +131,7 @@ glabel CFGuardian_setup
 /* 00A0 */ lw     $gp, 0x28($sp)
 /* 00A4 */ or     $a0, $s1, $zero
 /* 00A8 */ addiu  $a1, $zero, 0x18
-/* 00AC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00AC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x28($sp)
@@ -381,7 +381,7 @@ glabel CFGuardian_free
 /* 0440 */ lw     $a0, 0x50C($s1)
 /* 0444 */ beql   $a0, $zero, .L460
 /* 0448 */ addiu  $s0, $s0, 0x4
-/* 044C */ lw     $t9, GOT_objDelete($gp)
+/* 044C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x20($sp)
@@ -390,7 +390,7 @@ glabel CFGuardian_free
 /* 0460 */ bne    $s0, $s2, .L440
 /* 0464 */ addiu  $s1, $s1, 0x4
 .L468:
-/* 0468 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0468 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 046C */ lw     $a0, 0x28($sp)
 /* 0470 */ addiu  $a1, $zero, 0x18
 /* 0474 */ jalr   $t9
@@ -822,7 +822,7 @@ glabel CFGuardian_updateState
 /* 0A9C */ nop
 /* 0AA0 */ bc1f   .LAE4
 /* 0AA4 */ nop
-/* 0AA8 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0AA8 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0AAC */ or     $a0, $s0, $zero
 /* 0AB0 */ addiu  $a1, $zero, 0x18
 /* 0AB4 */ jalr   $t9
@@ -892,7 +892,7 @@ glabel CFGuardian_updateState
 /* 0BA8 */ lw     $gp, 0x28($sp)
 /* 0BAC */ or     $a0, $s0, $zero
 /* 0BB0 */ swc1   $f16, 0x28($s0)
-/* 0BB4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0BB4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0BB8 */ addiu  $a1, $zero, 0x18
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ nop
@@ -1076,7 +1076,7 @@ glabel CFGuardian_updateState
 /* 0E74 */ b      .L15A8
 /* 0E78 */ lw     $gp, 0x28($sp)
 .LE7C:
-/* 0E7C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0E7C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0E80 */ addiu  $a0, $zero, 0x4
 /* 0E84 */ or     $a1, $s0, $zero
 /* 0E88 */ jalr   $t9
@@ -1247,7 +1247,7 @@ glabel CFGuardian_updateState
 /* 10FC */ b      .L15A8
 /* 1100 */ sb     $zero, 0x911($s1)
 .L1104:
-/* 1104 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1104 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1108 */ addiu  $a0, $zero, 0x4
 /* 110C */ or     $a1, $s0, $zero
 /* 1110 */ jalr   $t9
@@ -2061,7 +2061,7 @@ glabel CFGuardian_createDust
 /* 1D14 */ lw     $t1, 0x0($s0)
 /* 1D18 */ lbu    $t3, 0x2($s1)
 /* 1D1C */ sb     $t3, 0x2A($t1)
-/* 1D20 */ lw     $t9, GOT_objCreate($gp)
+/* 1D20 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1D24 */ lb     $a2, 0xAC($s4)
 /* 1D28 */ lw     $a0, 0x0($s0)
 /* 1D2C */ jalr   $t9
@@ -2149,7 +2149,7 @@ glabel CFGuardian_updateDust
 /* 1E64 */ lw     $t3, 0xDC($s0)
 /* 1E68 */ beql   $t3, $zero, .L1E90
 /* 1E6C */ lwc1   $f8, 0xC($s0)
-/* 1E70 */ lw     $t9, GOT_objDelete($gp)
+/* 1E70 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1E74 */ or     $a0, $s0, $zero
 /* 1E78 */ jalr   $t9
 /* 1E7C */ nop

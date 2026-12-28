@@ -3227,7 +3227,7 @@ glabel rzipReadFileSize
 endlabel rzipReadFileSize
 
 /* Unpacks a whole rzip stream; called by all loaders of packed files. */
-glabel rzipUnpack
+glabel rzipUncompress
     /* 3B0B4 8003A4B4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3B0B8 8003A4B8 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3B0BC 8003A4BC 3C078009 */  lui        $a3, %hi(D_800918B8)
@@ -3263,7 +3263,7 @@ glabel rzipUnpack
     /* 3B128 8003A528 8FB00018 */  lw         $s0, 0x18($sp)
     /* 3B12C 8003A52C 03E00008 */  jr         $ra
     /* 3B130 8003A530 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel rzipUnpack
+endlabel rzipUncompress
 
 /* DKR 85% (gzip_huft_build). */
 glabel rzipHuftBuild

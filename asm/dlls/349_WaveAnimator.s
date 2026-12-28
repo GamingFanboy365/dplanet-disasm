@@ -18,7 +18,7 @@ dll_export WaveAnimator_fadeColour  # 9
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import trackFindBlock, 0x14
 got_import trackGetBlockByIndex, 0x18
 got_import gDLL_flicker, 0x1C
@@ -29,9 +29,9 @@ got_import blockTexGet, 0x2C
 got_import D_8008C950, 0x30
 got_import objDrawModel, 0x34
 got_import mmFree, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import mmAlloc, 0x40
-got_import sinCosF_A, 0x44
+got_import mathSinF, 0x44
 dll_gp_relocs
     .word WaveAnimator_setup
     .word WaveAnimator_control
@@ -106,7 +106,7 @@ glabel WaveAnimator_setup
 /* 00D4 */ lw     $gp, 0x18($sp)
 /* 00D8 */ lw     $a3, 0x20($sp)
 .LDC:
-/* 00DC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00DC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00E0 */ or     $a0, $a3, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x1D
 /* 00E8 */ jalr   $t9
@@ -906,7 +906,7 @@ glabel WaveAnimator_free
 /* 0C44 */ nop
 /* 0C48 */ lw     $gp, 0x18($sp)
 .LC4C:
-/* 0C4C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0C4C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0C50 */ lw     $a0, 0x20($sp)
 /* 0C54 */ addiu  $a1, $zero, 0x1D
 /* 0C58 */ jalr   $t9
@@ -1023,7 +1023,7 @@ glabel WaveAnimator_buildTables
 /* 0DEC */ sw     $a1, 0x64($sp)
 /* 0DF0 */ sw     $a3, 0x6C($sp)
 .LDF4:
-/* 0DF4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0DF4 */ lw     $t9, GOT_mathSinF($gp)
 /* 0DF8 */ sll    $a0, $s7, 16
 /* 0DFC */ sra    $t4, $a0, 16
 /* 0E00 */ jalr   $t9
@@ -1031,7 +1031,7 @@ glabel WaveAnimator_buildTables
 /* 0E08 */ lw     $gp, 0x54($sp)
 /* 0E0C */ sll    $a0, $s4, 16
 /* 0E10 */ sra    $t5, $a0, 16
-/* 0E14 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0E14 */ lw     $t9, GOT_mathSinF($gp)
 /* 0E18 */ or     $a0, $t5, $zero
 /* 0E1C */ mov.s  $f20, $f0
 /* 0E20 */ jalr   $t9

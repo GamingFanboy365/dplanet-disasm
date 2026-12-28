@@ -26,7 +26,7 @@ got_import gDLL_amsfx, 0x1C
 got_import objHitsOff, 0x20
 got_import objGetPlayer, 0x24
 got_import objDrawModel, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
 got_import objHitsOn, 0x38
@@ -35,7 +35,7 @@ got_import voxLineOfSight, 0x40
 got_import voxCellToWorld, 0x44
 got_import gDLL_partfx, 0x48
 got_import objNewPlacement, 0x4C
-got_import objCreate, 0x50
+got_import objSetupObject, 0x50
 dll_gp_relocs
     .word DRbullet_setup
     .word DRbullet_control
@@ -302,7 +302,7 @@ glabel DRbullet_free
 /* 0370 */ lw     $a1, 0x0($v0)
 /* 0374 */ beql   $a1, $zero, .L394
 /* 0378 */ lw     $ra, 0x1C($sp)
-/* 037C */ lw     $t9, GOT_objDelete($gp)
+/* 037C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0380 */ or     $a0, $a1, $zero
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
@@ -534,7 +534,7 @@ glabel DRbullet_fire
 /* 06C8 */ lw     $a0, 0x0($s1)
 /* 06CC */ beqz   $a0, .L6E4
 /* 06D0 */ nop
-/* 06D4 */ lw     $t9, GOT_objDelete($gp)
+/* 06D4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 06D8 */ jalr   $t9
 /* 06DC */ nop
 /* 06E0 */ lw     $gp, 0x30($sp)
@@ -583,7 +583,7 @@ glabel DRbullet_release
 /* 0774 */ ori    $t7, $t6, 0x1
 /* 0778 */ bnez   $t8, .L790
 /* 077C */ sb     $t7, 0x9($v0)
-/* 0780 */ lw     $t9, GOT_objDelete($gp)
+/* 0780 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ lw     $gp, 0x18($sp)
@@ -749,7 +749,7 @@ glabel DRbullet_explode
 .L9D8:
 /* 09D8 */ beql   $a0, $zero, .L9F8
 /* 09DC */ sb     $zero, 0x36($s3)
-/* 09E0 */ lw     $t9, GOT_objDelete($gp)
+/* 09E0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
 /* 09EC */ lw     $gp, 0x38($sp)
@@ -802,7 +802,7 @@ glabel DRbullet_createGlow
 /* 0A94 */ lw     $t9, 0x30($s0)
 /* 0A98 */ lb     $a2, 0xAC($s0)
 /* 0A9C */ sw     $t9, 0x10($sp)
-/* 0AA0 */ lw     $t9, GOT_objCreate($gp)
+/* 0AA0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x20($sp)

@@ -22,7 +22,7 @@ dll_export CFPrisonKey_setPosition  # 13
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objAllocMessages, 0x14
 got_import bzero, 0x18
 got_import bitTableGet, 0x1C
@@ -30,7 +30,7 @@ got_import gDLL_amsfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_newlfx, 0x28
 got_import D_8008C958, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import gDLL_newday, 0x34
 got_import D_8008C950, 0x38
 got_import objPopMessage, 0x3C
@@ -42,9 +42,9 @@ got_import objSendMessage, 0x50
 got_import bitTableSet, 0x54
 got_import objSetNextTint, 0x58
 got_import objDrawModel, 0x5C
-got_import objRemoveFromGroup, 0x60
-got_import sinCosF_A, 0x64
-got_import sinCosF_B, 0x68
+got_import objFreeObjectType, 0x60
+got_import mathSinF, 0x64
+got_import mathCosF, 0x68
 got_func   CFPrisonKey_throw, 0x6C
 got_import shadowSetChanged, 0x70
 got_import shadowGetStrength, 0x74
@@ -96,7 +96,7 @@ glabel CFPrisonKey_setup
 /* 003C */ sw     $gp, 0x30($sp)
 /* 0040 */ sw     $s1, 0x28($sp)
 /* 0044 */ sw     $a2, 0x88($sp)
-/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0048 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 004C */ lw     $s1, 0xB8($s0)
 /* 0050 */ or     $a0, $s0, $zero
 /* 0054 */ jalr   $t9
@@ -394,7 +394,7 @@ glabel CFPrisonKey_control
 /* 04A8 */ nop
 /* 04AC */ bc1fl  .L984
 /* 04B0 */ lw     $ra, 0x2C($sp)
-/* 04B4 */ lw     $t9, GOT_objDelete($gp)
+/* 04B4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 04B8 */ or     $a0, $s0, $zero
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
@@ -449,7 +449,7 @@ glabel CFPrisonKey_control
 /* 057C */ subu   $t9, $v0, $t0
 /* 0580 */ bgtz   $t9, .L5A0
 /* 0584 */ sw     $t9, 0xE0($s0)
-/* 0588 */ lw     $t9, GOT_objDelete($gp)
+/* 0588 */ lw     $t9, GOT_objFreeObject($gp)
 /* 058C */ or     $a0, $s0, $zero
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
@@ -807,7 +807,7 @@ glabel CFPrisonKey_free
 /* 0A98 */ sw     $ra, 0x1C($sp)
 /* 0A9C */ sw     $gp, 0x18($sp)
 /* 0AA0 */ sw     $a1, 0x2C($sp)
-/* 0AA4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0AA4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0AA8 */ lw     $t6, 0xB8($a0)
 /* 0AAC */ addiu  $a1, $zero, 0x5
 /* 0AB0 */ jalr   $t9
@@ -862,7 +862,7 @@ glabel CFPrisonKey_seqCallback
 /* 0B4C */ sb     $zero, 0x62($a2)
 /* 0B50 */ bnel   $t6, $at, .LBE8
 /* 0B54 */ or     $v0, $zero, $zero
-/* 0B58 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B58 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B5C */ addiu  $a0, $zero, 0x6900
 /* 0B60 */ sw     $a2, 0x30($sp)
 /* 0B64 */ jalr   $t9
@@ -870,7 +870,7 @@ glabel CFPrisonKey_seqCallback
 /* 0B6C */ lw     $gp, 0x18($sp)
 /* 0B70 */ swc1   $f0, 0x20($sp)
 /* 0B74 */ addiu  $a0, $zero, 0x6900
-/* 0B78 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0B78 */ lw     $t9, GOT_mathCosF($gp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lui    $at, 0x4100
@@ -1551,7 +1551,7 @@ glabel CFPrisonKey_collect
 /* 1570 */ lw     $gp, 0x28($sp)
 /* 1574 */ or     $a0, $s0, $zero
 /* 1578 */ addiu  $a1, $zero, 0x5
-/* 157C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 157C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1580 */ jalr   $t9
 /* 1584 */ nop
 /* 1588 */ b      .L176C
@@ -1566,12 +1566,12 @@ glabel CFPrisonKey_collect
 /* 15A8 */ lw     $gp, 0x28($sp)
 /* 15AC */ or     $a0, $s0, $zero
 /* 15B0 */ addiu  $a1, $zero, 0x5
-/* 15B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 15B4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 15B8 */ jalr   $t9
 /* 15BC */ nop
 /* 15C0 */ lw     $gp, 0x28($sp)
 /* 15C4 */ or     $a0, $s0, $zero
-/* 15C8 */ lw     $t9, GOT_objDelete($gp)
+/* 15C8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 15CC */ jalr   $t9
 /* 15D0 */ nop
 /* 15D4 */ b      .L176C

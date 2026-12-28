@@ -30,12 +30,12 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import gDLL_objcollide, 0x18
 got_import objHitsOn, 0x1C
 got_import objDrawModel, 0x20
 got_import dllFree, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import objHitsOff, 0x2C
 got_import vec3fDistance, 0x30
 got_import objGetPlayer, 0x34
@@ -45,10 +45,10 @@ got_import gDLL_camcontrol, 0x40
 got_import gDLL_hud, 0x44
 got_import joyGetPressed, 0x48
 got_import sqrtf, 0x4C
-got_import sinCosF_A, 0x50
+got_import mathSinF, 0x50
 got_import objGetGroup, 0x54
-got_import sinCosF_B, 0x58
-got_import objFindNearestInGroup, 0x5C
+got_import mathCosF, 0x58
+got_import objGetNearestType, 0x5C
 got_import joyClampStickX, 0x60
 got_import D_8008C958, 0x64
 got_import D_8008C950, 0x68
@@ -111,7 +111,7 @@ glabel DFlog_setup
 /* 005C */ lw     $gp, 0x28($sp)
 /* 0060 */ or     $a0, $s0, $zero
 /* 0064 */ addiu  $a1, $zero, 0xB
-/* 0068 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0068 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 006C */ lw     $at, GOT_data($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ sw     $v0, %lo(data_0)($at)
@@ -320,7 +320,7 @@ glabel DFlog_free
 /* 0368 */ lw     $gp, 0x18($sp)
 /* 036C */ lw     $a0, 0x20($sp)
 /* 0370 */ addiu  $a1, $zero, 0xB
-/* 0374 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0374 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x18($sp)
@@ -756,7 +756,7 @@ glabel DFlog_getLean
 /* 095C */ sw     $a0, 0x20($sp)
 /* 0960 */ sw     $a1, 0x24($sp)
 /* 0964 */ sw     $a2, 0x28($sp)
-/* 0968 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0968 */ lw     $t9, GOT_mathSinF($gp)
 /* 096C */ lw     $t6, 0x20($sp)
 /* 0970 */ jalr   $t9
 /* 0974 */ lh     $a0, 0x2($t6)
@@ -1044,7 +1044,7 @@ glabel DFlog_sampleCurrents
 /* 0D50 */ addiu  $s4, $s4, 0x1
 /* 0D54 */ sub.s  $f18, $f2, $f20
 /* 0D58 */ lwc1   $f4, 0x8($s1)
-/* 0D5C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D5C */ lw     $t9, GOT_mathSinF($gp)
 /* 0D60 */ sll    $v0, $s4, 2
 /* 0D64 */ div.s  $f20, $f18, $f2
 /* 0D68 */ addiu  $t2, $sp, 0x9C
@@ -1060,7 +1060,7 @@ glabel DFlog_sampleCurrents
 /* 0D90 */ lw     $gp, 0x5C($sp)
 /* 0D94 */ add.s  $f10, $f8, $f16
 /* 0D98 */ swc1   $f10, 0x270($s0)
-/* 0D9C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0D9C */ lw     $t9, GOT_mathCosF($gp)
 /* 0DA0 */ lh     $a0, 0x0($s1)
 /* 0DA4 */ jalr   $t9
 /* 0DA8 */ nop
@@ -1144,7 +1144,7 @@ glabel DFlog_updateMotion
 /* 0EC0 */ sdc1   $f22, 0x30($sp)
 /* 0EC4 */ sdc1   $f20, 0x28($sp)
 /* 0EC8 */ lw     $at, GOT_ro($gp)
-/* 0ECC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0ECC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0ED0 */ lw     $s4, 0xB8($s5)
 /* 0ED4 */ lwc1   $f4, %lo(ro_8)($at)
 /* 0ED8 */ sb     $zero, 0x8D($sp)
@@ -1335,7 +1335,7 @@ glabel DFlog_updateMotion
 .L1180:
 /* 1180 */ swc1   $f12, 0x284($s4)
 .L1184:
-/* 1184 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1184 */ lw     $t9, GOT_mathSinF($gp)
 /* 1188 */ mtc1   $zero, $f22
 /* 118C */ lh     $a0, 0x0($s5)
 /* 1190 */ jalr   $t9
@@ -1343,7 +1343,7 @@ glabel DFlog_updateMotion
 /* 1198 */ lwc1   $f6, 0x284($s4)
 /* 119C */ lw     $gp, 0x50($sp)
 /* 11A0 */ mul.s  $f8, $f0, $f6
-/* 11A4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 11A4 */ lw     $t9, GOT_mathCosF($gp)
 /* 11A8 */ swc1   $f8, 0xC4($sp)
 /* 11AC */ jalr   $t9
 /* 11B0 */ lh     $a0, 0x0($s5)
@@ -1364,7 +1364,7 @@ glabel DFlog_updateMotion
 /* 11EC */ swc1   $f6, 0x264($s4)
 /* 11F0 */ swc1   $f10, 0x26C($s4)
 /* 11F4 */ lh     $a0, 0x0($s5)
-/* 11F8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 11F8 */ lw     $t9, GOT_mathSinF($gp)
 /* 11FC */ addiu  $a0, $a0, 0x4000
 /* 1200 */ sll    $t8, $a0, 16
 /* 1204 */ jalr   $t9
@@ -1377,7 +1377,7 @@ glabel DFlog_updateMotion
 /* 1220 */ addiu  $a0, $a0, 0x4000
 /* 1224 */ sll    $t9, $a0, 16
 /* 1228 */ sra    $a0, $t9, 16
-/* 122C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 122C */ lw     $t9, GOT_mathCosF($gp)
 /* 1230 */ jalr   $t9
 /* 1234 */ nop
 /* 1238 */ lw     $gp, 0x50($sp)

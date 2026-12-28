@@ -15,10 +15,10 @@ dll_export BWLevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_amsfx, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObjectType, 0x1C
 dll_gp_relocs
     .word BWLevelControl_setup
     .word BWLevelControl_control
@@ -49,7 +49,7 @@ glabel BWLevelControl_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ addiu  $a1, $zero, 0xA
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -120,7 +120,7 @@ glabel BWLevelControl_free
 /* 0114 */ sw     $ra, 0x1C($sp)
 /* 0118 */ sw     $gp, 0x18($sp)
 /* 011C */ sw     $a1, 0x24($sp)
-/* 0120 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0120 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0124 */ addiu  $a1, $zero, 0xA
 /* 0128 */ jalr   $t9
 /* 012C */ nop

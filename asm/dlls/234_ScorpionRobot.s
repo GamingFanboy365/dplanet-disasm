@@ -32,8 +32,8 @@ got_import mathRnd, 0x40
 got_import gDLL_amsfx, 0x44
 got_import gDLL_objfsa, 0x48
 got_import objDrawModel, 0x4C
-got_import objRemoveFromGroup, 0x50
-got_import objDelete, 0x54
+got_import objFreeObjectType, 0x50
+got_import objFreeObject, 0x54
 got_import gDLL_curves, 0x58
 got_import curveMoveAdvance, 0x5C
 got_import arctan2Table, 0x60
@@ -707,7 +707,7 @@ glabel ScorpionRobot_free
 /* 095C */ sw     $gp, 0x18($sp)
 /* 0960 */ sw     $a1, 0x2C($sp)
 /* 0964 */ or     $a3, $a0, $zero
-/* 0968 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0968 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 096C */ lw     $t6, 0xB8($a3)
 /* 0970 */ sw     $a3, 0x28($sp)
 /* 0974 */ or     $a0, $a3, $zero
@@ -719,7 +719,7 @@ glabel ScorpionRobot_free
 /* 098C */ lw     $a0, 0xC8($a3)
 /* 0990 */ beqz   $a0, .L9B4
 /* 0994 */ nop
-/* 0998 */ lw     $t9, GOT_objDelete($gp)
+/* 0998 */ lw     $t9, GOT_objFreeObject($gp)
 /* 099C */ sw     $a3, 0x28($sp)
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
@@ -2013,7 +2013,7 @@ glabel ScorpionRobot_moveStateDead
 /* 1C6C */ lw     $gp, 0x28($sp)
 /* 1C70 */ bnez   $t6, .L1C8C
 /* 1C74 */ nop
-/* 1C78 */ lw     $t9, GOT_objDelete($gp)
+/* 1C78 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1C7C */ or     $a0, $s0, $zero
 /* 1C80 */ jalr   $t9
 /* 1C84 */ nop

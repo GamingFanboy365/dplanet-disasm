@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import mathRnd, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
+got_import objFreeObjectType, 0x1C
 got_import objGetPlayer, 0x20
 got_import objBlinkEyes, 0x24
 got_import D_8008C958, 0x28
@@ -230,7 +230,7 @@ glabel SC_babylightfoo_free
 /* 0278 */ sw     $ra, 0x1C($sp)
 /* 027C */ sw     $gp, 0x18($sp)
 /* 0280 */ sw     $a1, 0x2C($sp)
-/* 0284 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0284 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0288 */ lw     $t6, 0xB8($a0)
 /* 028C */ sw     $a0, 0x28($sp)
 /* 0290 */ addiu  $a1, $zero, 0x4

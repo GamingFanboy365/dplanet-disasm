@@ -17,7 +17,7 @@ dll_got
 got_import texLoad, 0x10
 got_import mmAlloc, 0x14
 got_import mmFree, 0x18
-got_import texFree, 0x1C
+got_import texFreeTexture, 0x1C
 got_import D_80092A70, 0x20
 got_import mtxfTransformPoint, 0x24
 got_import D_80092A74, 0x28
@@ -325,7 +325,7 @@ glabel partpoints_dtor
 /* 0278 */ lw     $a0, %lo(data_1828)($a0)
 /* 027C */ beqz   $a0, .L294
 /* 0280 */ nop
-/* 0284 */ lw     $t9, GOT_texFree($gp)
+/* 0284 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
@@ -334,7 +334,7 @@ glabel partpoints_dtor
 /* 0298 */ lw     $a0, %lo(data_182C)($a0)
 /* 029C */ beql   $a0, $zero, .L2B8
 /* 02A0 */ lw     $ra, 0x24($sp)
-/* 02A4 */ lw     $t9, GOT_texFree($gp)
+/* 02A4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x20($sp)

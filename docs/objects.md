@@ -28,7 +28,7 @@ One DLL can serve many objects. DLL 210 runs both `Sabre` and `Krystal`; DLL
 | 1 | `control` | `objRunControl` | Every frame: behaviour |
 | 2 | `update` | `objRunUpdate` | Every frame, after all objects had their `control` |
 | 3 | `print` | `objPrint` | Draw. Without a DLL the engine's own renderer is used |
-| 4 | `free` | `objFreeObject` | Before the object goes away |
+| 4 | `free` | `objRunFree` | Before the object goes away |
 | 5 | `getModelFlags` | `objGetModelFlags` | Which model and features to load |
 | 6 | `getStateSize` | `objAllocState` | Bytes of private memory wanted |
 
@@ -50,7 +50,7 @@ What is known so far; all offsets were read from the code.
 | 0xB0 | flags | |
 | 0xB8 | pointer | Private state, `getStateSize` bytes, or 0 |
 
-`objFreeObject` also tells the sound (`amsfx`), music (`amseq`) and particle
+`objRunFree` also tells the sound (`amsfx`), music (`amseq`) and particle
 (`expgfx`) DLLs to let go of the object.
 
 If an object crashes, the crash screen can say which one was in which phase,

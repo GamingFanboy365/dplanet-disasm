@@ -18,12 +18,12 @@ dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
 got_import objNewPlacement, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import D_8008C958, 0x20
-got_import sinCosF_B, 0x24
-got_import sinCosF_A, 0x28
+got_import mathCosF, 0x24
+got_import mathSinF, 0x28
 got_import D_8008C950, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import hitReturnZeroB5A4, 0x34
 got_import gDLL_amsfx, 0x38
 got_import gDLL_partfx, 0x3C
@@ -220,7 +220,7 @@ glabel SB_CannonBall_control
 /* 0294 */ sh     $zero, 0x1C($v0)
 /* 0298 */ sb     $zero, 0x24($v0)
 /* 029C */ swc1   $f10, 0x10($v0)
-/* 02A0 */ lw     $t9, GOT_objCreate($gp)
+/* 02A0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 02A4 */ lw     $t1, 0x30($s1)
 /* 02A8 */ lb     $a2, 0xAC($s1)
 /* 02AC */ addiu  $a1, $zero, 0x5
@@ -276,7 +276,7 @@ glabel SB_CannonBall_control
 /* 0368 */ ori    $at, $zero, 0xFFFF
 /* 036C */ addu   $v0, $v0, $at
 .L370:
-/* 0370 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0370 */ lw     $t9, GOT_mathCosF($gp)
 /* 0374 */ sll    $a0, $v0, 16
 /* 0378 */ sra    $t6, $a0, 16
 /* 037C */ or     $a0, $t6, $zero
@@ -286,7 +286,7 @@ glabel SB_CannonBall_control
 /* 038C */ lw     $gp, 0x40($sp)
 /* 0390 */ lw     $a0, 0x48($sp)
 /* 0394 */ swc1   $f0, 0x80($sp)
-/* 0398 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0398 */ lw     $t9, GOT_mathSinF($gp)
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lui    $at, 0x4100
@@ -342,7 +342,7 @@ glabel SB_CannonBall_control
 /* 046C */ subu   $t9, $t0, $t1
 /* 0470 */ bgez   $t9, .L48C
 /* 0474 */ sw     $t9, 0xDC($s1)
-/* 0478 */ lw     $t9, GOT_objDelete($gp)
+/* 0478 */ lw     $t9, GOT_objFreeObject($gp)
 /* 047C */ or     $a0, $s1, $zero
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
@@ -411,7 +411,7 @@ glabel SB_CannonBall_control
 /* 0574 */ nop
 /* 0578 */ lw     $gp, 0x40($sp)
 /* 057C */ or     $a0, $s1, $zero
-/* 0580 */ lw     $t9, GOT_objDelete($gp)
+/* 0580 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x40($sp)
@@ -474,7 +474,7 @@ glabel SB_CannonBall_update
 /* 065C */ lb     $t8, 0x39($s3)
 /* 0660 */ bgtzl  $t8, .L838
 /* 0664 */ lw     $ra, 0x3C($sp)
-/* 0668 */ lw     $t9, GOT_objDelete($gp)
+/* 0668 */ lw     $t9, GOT_objFreeObject($gp)
 /* 066C */ or     $a0, $s2, $zero
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
@@ -660,7 +660,7 @@ glabel SB_CannonBall_free
 /* 0918 */ lw     $a0, 0x4($t3)
 /* 091C */ beql   $a0, $zero, .L940
 /* 0920 */ lw     $ra, 0x1C($sp)
-/* 0924 */ lw     $t9, GOT_objDelete($gp)
+/* 0924 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0928 */ jalr   $t9
 /* 092C */ nop
 /* 0930 */ lw     $t4, 0x24($sp)

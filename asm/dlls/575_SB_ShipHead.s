@@ -15,7 +15,7 @@ dll_export SB_ShipHead_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objAllocMessages, 0x14
 got_import objSetModelNo, 0x18
 got_import D_8008C958, 0x1C
@@ -30,7 +30,7 @@ got_import gDLL_amsfx, 0x3C
 got_import D_8008C950, 0x40
 got_import objGetWorldPosition, 0x44
 got_import objNewPlacement, 0x48
-got_import objCreate, 0x4C
+got_import objSetupObject, 0x4C
 got_import objGetPlayer, 0x50
 got_import sqrtf, 0x54
 got_import mathRnd, 0x58
@@ -38,7 +38,7 @@ got_import objSetNextTint, 0x5C
 got_import objDrawModel, 0x60
 got_import objGetAttachPoint, 0x64
 got_import gDLL_partfx, 0x68
-got_import objRemoveFromGroup, 0x6C
+got_import objFreeObjectType, 0x6C
 dll_gp_relocs
     .word SB_ShipHead_setup
     .word SB_ShipHead_control
@@ -71,7 +71,7 @@ glabel SB_ShipHead_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x4
 /* 0048 */ jalr   $t9
@@ -399,7 +399,7 @@ glabel SB_ShipHead_control
 /* 04FC */ swc1   $f6, 0xC($v0)
 /* 0500 */ lwc1   $f8, 0x7C($sp)
 /* 0504 */ swc1   $f8, 0x10($v0)
-/* 0508 */ lw     $t9, GOT_objCreate($gp)
+/* 0508 */ lw     $t9, GOT_objSetupObject($gp)
 /* 050C */ sw     $zero, 0x10($sp)
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
@@ -530,7 +530,7 @@ glabel SB_ShipHead_control
 /* 0704 */ sb     $t4, 0x6($a0)
 /* 0708 */ swc1   $f6, 0x10($a0)
 /* 070C */ sb     $t5, 0x7($a0)
-/* 0710 */ lw     $t9, GOT_objCreate($gp)
+/* 0710 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0714 */ sw     $zero, 0x10($sp)
 /* 0718 */ addiu  $a1, $zero, 0x5
 /* 071C */ addiu  $a2, $zero, -0x1
@@ -753,7 +753,7 @@ glabel SB_ShipHead_free
 /* 0A38 */ sw     $ra, 0x1C($sp)
 /* 0A3C */ sw     $gp, 0x18($sp)
 /* 0A40 */ sw     $a1, 0x24($sp)
-/* 0A44 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A44 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A48 */ addiu  $a1, $zero, 0x4
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop

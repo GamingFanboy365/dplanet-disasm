@@ -18,7 +18,7 @@ dll_got
 got_import D_8008C950, 0x10
 got_import objNewPlacement, 0x14
 got_import mathRnd, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import objDrawModel, 0x20
 dll_gp_relocs
     .word DIMSnowBallGene_control
@@ -133,7 +133,7 @@ glabel DIMSnowBallGene_control
 /* 0170 */ mfc1   $t1, $f18
 /* 0174 */ nop
 /* 0178 */ sh     $t1, 0x1C($a0)
-/* 017C */ lw     $t9, GOT_objCreate($gp)
+/* 017C */ lw     $t9, GOT_objSetupObject($gp)
 /* 0180 */ lb     $a2, 0xAC($s0)
 /* 0184 */ sw     $zero, 0x10($sp)
 /* 0188 */ jalr   $t9

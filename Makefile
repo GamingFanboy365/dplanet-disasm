@@ -2,6 +2,7 @@
 #   make setup   split baserom.z64 (assets always; asm/ from config/)
 #   make         rebuild the ROM and check it against the original
 #   make assets  export models, textures, sound, maps, texts to extracted/ (docs/extracting.md)
+#   make fixed   the version with bug fixes and Sabre: build/fixed/dino.z64 and its BPS patch (docs/fixed_version.md)
 #   make run     play it in an emulator (docs/emulator.md)
 #   make kiosk-rom DISC=image.iso   mix in the newer data of the E3 2002 disc (docs/kiosk_rom.md)
 #   make progress / make docs / make check / make test-boot / make clean
@@ -54,8 +55,14 @@ docs:
 	$(PYTHON) tools/gen_docs.py
 	$(PYTHON) tools/md2mediawiki.py
 
+fixed: build/dino.z64
+	$(PYTHON) tools/fix_rom.py
+
 run: build/dino.z64
 	$(PYTHON) tools/emulator.py
+
+run-fixed: fixed
+	$(PYTHON) tools/emulator.py --rom build/fixed/dino.z64 --original
 
 # Boots the game without a screen and fails if it crashes or stays blank
 test-boot: build/dino.z64
@@ -68,7 +75,7 @@ kiosk-rom:
 clean:
 	rm -rf build
 
-.PHONY: all setup extract assets split progress docs run test-boot kiosk-rom clean
+.PHONY: all setup extract assets split progress docs fixed run run-fixed test-boot kiosk-rom clean
 .SECONDARY:
 
 check:

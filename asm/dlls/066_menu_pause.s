@@ -15,7 +15,7 @@ got_import texLoad, 0x10
 got_import gDLL_gametext, 0x14
 got_import fontLoad, 0x18
 got_import gDLL_picmenu, 0x1C
-got_import texFree, 0x20
+got_import texFreeTexture, 0x20
 got_import mmFree, 0x24
 got_import fontUnload, 0x28
 got_import gDLL_amsfx, 0x2C
@@ -144,17 +144,17 @@ glabel menu_pause_dtor
 /* 015C */ sw     $ra, 0x1C($sp)
 /* 0160 */ sw     $gp, 0x18($sp)
 /* 0164 */ sw     $a0, 0x20($sp)
-/* 0168 */ lw     $t9, GOT_texFree($gp)
+/* 0168 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 016C */ lw     $a0, GOT_bss($gp)
 /* 0170 */ jalr   $t9
 /* 0174 */ lw     $a0, %lo(bss_4)($a0)
 /* 0178 */ lw     $gp, 0x18($sp)
-/* 017C */ lw     $t9, GOT_texFree($gp)
+/* 017C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0180 */ lw     $a0, GOT_bss($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ lw     $a0, %lo(bss_8)($a0)
 /* 018C */ lw     $gp, 0x18($sp)
-/* 0190 */ lw     $t9, GOT_texFree($gp)
+/* 0190 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0194 */ lw     $a0, GOT_bss($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ lw     $a0, %lo(bss_C)($a0)

@@ -22,8 +22,8 @@ got_import objGetPlayer, 0x18
 got_import diPrintf, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
-got_import sinCosF_B, 0x28
-got_import sinCosF_A, 0x2C
+got_import mathCosF, 0x28
+got_import mathSinF, 0x2C
 got_import gDLL_curves, 0x30
 got_import objSetAttack, 0x34
 got_import hitLinesEnable, 0x38
@@ -36,9 +36,9 @@ got_import objDrawModel, 0x50
 got_import gDLL_partfx, 0x54
 got_import mathRnd, 0x58
 got_import objGetAttachPoint, 0x5C
-got_import objDelete, 0x60
+got_import objFreeObject, 0x60
 got_import objNewPlacement, 0x64
-got_import objCreate, 0x68
+got_import objSetupObject, 0x68
 got_import camEnableShakeOffset, 0x6C
 got_import camSetShake, 0x70
 got_import objGetGroup, 0x74
@@ -258,14 +258,14 @@ glabel DR_PushCart_control
 /* 02AC */ sll    $a0, $v0, 16
 /* 02B0 */ sra    $t9, $a0, 16
 /* 02B4 */ or     $a0, $t9, $zero
-/* 02B8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 02B8 */ lw     $t9, GOT_mathCosF($gp)
 /* 02BC */ sh     $v0, 0x5A($sp)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x30($sp)
 /* 02CC */ lh     $a0, 0x5A($sp)
 /* 02D0 */ lw     $at, GOT_ro($gp)
-/* 02D4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 02D4 */ lw     $t9, GOT_mathSinF($gp)
 /* 02D8 */ lwc1   $f10, %lo(ro_10C)($at)
 /* 02DC */ mul.s  $f18, $f0, $f10
 /* 02E0 */ jalr   $t9
@@ -890,7 +890,7 @@ glabel DR_PushCart_free
 /* 0BD8 */ lw     $a0, 0x108($v0)
 /* 0BDC */ beql   $a0, $zero, .LC04
 /* 0BE0 */ lw     $ra, 0x1C($sp)
-/* 0BE4 */ lw     $t9, GOT_objDelete($gp)
+/* 0BE4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0BE8 */ sw     $v0, 0x24($sp)
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
@@ -962,7 +962,7 @@ glabel DR_PushCart_push
 /* 0CC4 */ sll    $t3, $a0, 16
 /* 0CC8 */ sra    $a0, $t3, 16
 .LCCC:
-/* 0CCC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0CCC */ lw     $t9, GOT_mathCosF($gp)
 /* 0CD0 */ sw     $v0, 0x2C($sp)
 /* 0CD4 */ jalr   $t9
 /* 0CD8 */ nop
@@ -1025,7 +1025,7 @@ glabel DR_PushCart_createLight
 /* 0DA8 */ lw     $t9, 0x30($s0)
 /* 0DAC */ lb     $a2, 0xAC($s0)
 /* 0DB0 */ sw     $t9, 0x10($sp)
-/* 0DB4 */ lw     $t9, GOT_objCreate($gp)
+/* 0DB4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
 /* 0DC0 */ lw     $gp, 0x20($sp)
@@ -1669,7 +1669,7 @@ glabel DR_PushCart_createLoad
 /* 16B8 */ lh     $t3, 0x0($t0)
 /* 16BC */ sb     $t4, 0x19($v0)
 /* 16C0 */ sb     $t3, 0x18($v0)
-/* 16C4 */ lw     $t9, GOT_objCreate($gp)
+/* 16C4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 16C8 */ lb     $a2, 0xAC($t0)
 /* 16CC */ sw     $t0, 0x10($sp)
 /* 16D0 */ jalr   $t9
@@ -1991,7 +1991,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1B58 */ lwc1   $f6, 0x8($t1)
 /* 1B5C */ swc1   $f6, 0xBC($s0)
 /* 1B60 */ lb     $t2, 0x2C($v0)
-/* 1B64 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1B64 */ lw     $t9, GOT_mathSinF($gp)
 /* 1B68 */ sll    $t3, $t2, 24
 /* 1B6C */ jalr   $t9
 /* 1B70 */ sra    $a0, $t3, 16
@@ -2013,7 +2013,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1BAC */ lb     $t8, 0x2C($t7)
 /* 1BB0 */ sll    $t9, $t8, 24
 /* 1BB4 */ sra    $a0, $t9, 16
-/* 1BB8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1BB8 */ lw     $t9, GOT_mathSinF($gp)
 /* 1BBC */ jalr   $t9
 /* 1BC0 */ nop
 /* 1BC4 */ lw     $v1, 0x9C($s0)
@@ -2036,7 +2036,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1C04 */ lwc1   $f18, 0xC($v1)
 /* 1C08 */ swc1   $f18, 0xDC($s0)
 /* 1C0C */ lb     $t2, 0x2D($v0)
-/* 1C10 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1C10 */ lw     $t9, GOT_mathSinF($gp)
 /* 1C14 */ sll    $t3, $t2, 24
 /* 1C18 */ jalr   $t9
 /* 1C1C */ sra    $a0, $t3, 16
@@ -2058,7 +2058,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1C58 */ lb     $t8, 0x2D($t7)
 /* 1C5C */ sll    $t9, $t8, 24
 /* 1C60 */ sra    $a0, $t9, 16
-/* 1C64 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1C64 */ lw     $t9, GOT_mathSinF($gp)
 /* 1C68 */ jalr   $t9
 /* 1C6C */ nop
 /* 1C70 */ lw     $v1, 0x9C($s0)
@@ -2081,7 +2081,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1CB0 */ lwc1   $f16, 0x10($v1)
 /* 1CB4 */ swc1   $f16, 0xFC($s0)
 /* 1CB8 */ lb     $t2, 0x2C($v0)
-/* 1CBC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1CBC */ lw     $t9, GOT_mathCosF($gp)
 /* 1CC0 */ sll    $t3, $t2, 24
 /* 1CC4 */ jalr   $t9
 /* 1CC8 */ sra    $a0, $t3, 16
@@ -2103,7 +2103,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1D04 */ lb     $t8, 0x2C($t7)
 /* 1D08 */ sll    $t9, $t8, 24
 /* 1D0C */ sra    $a0, $t9, 16
-/* 1D10 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1D10 */ lw     $t9, GOT_mathCosF($gp)
 /* 1D14 */ jalr   $t9
 /* 1D18 */ nop
 /* 1D1C */ lw     $t1, 0x9C($s0)
@@ -2129,7 +2129,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1D64 */ lwc1   $f6, 0x8($t3)
 /* 1D68 */ swc1   $f6, 0xBC($s0)
 /* 1D6C */ lb     $t4, 0x2C($v0)
-/* 1D70 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1D70 */ lw     $t9, GOT_mathSinF($gp)
 /* 1D74 */ sll    $t5, $t4, 24
 /* 1D78 */ jalr   $t9
 /* 1D7C */ sra    $a0, $t5, 16
@@ -2149,7 +2149,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1DB0 */ add.s  $f18, $f2, $f2
 /* 1DB4 */ swc1   $f18, 0xC0($s0)
 /* 1DB8 */ lb     $t0, 0x2C($t9)
-/* 1DBC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1DBC */ lw     $t9, GOT_mathSinF($gp)
 /* 1DC0 */ sll    $t1, $t0, 24
 /* 1DC4 */ jalr   $t9
 /* 1DC8 */ sra    $a0, $t1, 16
@@ -2173,7 +2173,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1E0C */ lwc1   $f18, 0xC($v1)
 /* 1E10 */ swc1   $f18, 0xDC($s0)
 /* 1E14 */ lb     $t4, 0x2D($v0)
-/* 1E18 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1E18 */ lw     $t9, GOT_mathSinF($gp)
 /* 1E1C */ sll    $t5, $t4, 24
 /* 1E20 */ jalr   $t9
 /* 1E24 */ sra    $a0, $t5, 16
@@ -2193,7 +2193,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1E58 */ add.s  $f16, $f2, $f2
 /* 1E5C */ swc1   $f16, 0xE0($s0)
 /* 1E60 */ lb     $t0, 0x2D($t9)
-/* 1E64 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1E64 */ lw     $t9, GOT_mathSinF($gp)
 /* 1E68 */ sll    $t1, $t0, 24
 /* 1E6C */ jalr   $t9
 /* 1E70 */ sra    $a0, $t1, 16
@@ -2217,7 +2217,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1EB4 */ lwc1   $f16, 0x10($v1)
 /* 1EB8 */ swc1   $f16, 0xFC($s0)
 /* 1EBC */ lb     $t4, 0x2C($v0)
-/* 1EC0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1EC0 */ lw     $t9, GOT_mathCosF($gp)
 /* 1EC4 */ sll    $t5, $t4, 24
 /* 1EC8 */ jalr   $t9
 /* 1ECC */ sra    $a0, $t5, 16
@@ -2237,7 +2237,7 @@ glabel DR_PushCart_nextTrackPoint
 /* 1F00 */ add.s  $f6, $f2, $f2
 /* 1F04 */ swc1   $f6, 0x100($s0)
 /* 1F08 */ lb     $t0, 0x2C($t9)
-/* 1F0C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1F0C */ lw     $t9, GOT_mathCosF($gp)
 /* 1F10 */ sll    $t1, $t0, 24
 /* 1F14 */ jalr   $t9
 /* 1F18 */ sra    $a0, $t1, 16
@@ -2538,7 +2538,7 @@ glabel DR_PushCart_startTrackAt
 /* 232C */ lwc1   $f6, 0x8($t2)
 /* 2330 */ swc1   $f6, 0xBC($s0)
 /* 2334 */ lb     $t3, 0x2C($v0)
-/* 2338 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2338 */ lw     $t9, GOT_mathSinF($gp)
 /* 233C */ sll    $t4, $t3, 24
 /* 2340 */ jalr   $t9
 /* 2344 */ sra    $a0, $t4, 16
@@ -2558,7 +2558,7 @@ glabel DR_PushCart_startTrackAt
 /* 2378 */ add.s  $f18, $f2, $f2
 /* 237C */ swc1   $f18, 0xC0($s0)
 /* 2380 */ lb     $t0, 0x2C($t8)
-/* 2384 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2384 */ lw     $t9, GOT_mathSinF($gp)
 /* 2388 */ sll    $t1, $t0, 24
 /* 238C */ jalr   $t9
 /* 2390 */ sra    $a0, $t1, 16
@@ -2582,7 +2582,7 @@ glabel DR_PushCart_startTrackAt
 /* 23D4 */ lwc1   $f18, 0xC($v1)
 /* 23D8 */ swc1   $f18, 0xDC($s0)
 /* 23DC */ lb     $t3, 0x2D($v0)
-/* 23E0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 23E0 */ lw     $t9, GOT_mathSinF($gp)
 /* 23E4 */ sll    $t4, $t3, 24
 /* 23E8 */ jalr   $t9
 /* 23EC */ sra    $a0, $t4, 16
@@ -2602,7 +2602,7 @@ glabel DR_PushCart_startTrackAt
 /* 2420 */ add.s  $f16, $f2, $f2
 /* 2424 */ swc1   $f16, 0xE0($s0)
 /* 2428 */ lb     $t0, 0x2D($t8)
-/* 242C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 242C */ lw     $t9, GOT_mathSinF($gp)
 /* 2430 */ sll    $t1, $t0, 24
 /* 2434 */ jalr   $t9
 /* 2438 */ sra    $a0, $t1, 16
@@ -2626,7 +2626,7 @@ glabel DR_PushCart_startTrackAt
 /* 247C */ lwc1   $f16, 0x10($v1)
 /* 2480 */ swc1   $f16, 0xFC($s0)
 /* 2484 */ lb     $t3, 0x2C($v0)
-/* 2488 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2488 */ lw     $t9, GOT_mathCosF($gp)
 /* 248C */ sll    $t4, $t3, 24
 /* 2490 */ jalr   $t9
 /* 2494 */ sra    $a0, $t4, 16
@@ -2646,7 +2646,7 @@ glabel DR_PushCart_startTrackAt
 /* 24C8 */ add.s  $f6, $f2, $f2
 /* 24CC */ swc1   $f6, 0x100($s0)
 /* 24D0 */ lb     $t0, 0x2C($t8)
-/* 24D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 24D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 24D8 */ sll    $t1, $t0, 24
 /* 24DC */ jalr   $t9
 /* 24E0 */ sra    $a0, $t1, 16

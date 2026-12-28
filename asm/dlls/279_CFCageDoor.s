@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import objAllocMessages, 0x10
-got_import objAddToGroup, 0x14
-got_import sinCosF_A, 0x18
-got_import sinCosF_B, 0x1C
+got_import objAddObjectType, 0x14
+got_import mathSinF, 0x18
+got_import mathCosF, 0x1C
 got_import bitTableGet, 0x20
 got_import gDLL_animseq, 0x24
 got_import objDrawModel, 0x28
@@ -110,20 +110,20 @@ glabel CFCageDoor_setup
 .LE8:
 /* 00E8 */ sw     $t7, 0x10($s1)
 .LEC:
-/* 00EC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00EC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00F0 */ or     $a0, $s0, $zero
 /* 00F4 */ addiu  $a1, $zero, 0x10
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x20($sp)
 /* 0104 */ lh     $a0, 0x0($s0)
-/* 0108 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0108 */ lw     $t9, GOT_mathSinF($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x20($sp)
 /* 0118 */ swc1   $f0, 0x0($s1)
 /* 011C */ lh     $a0, 0x0($s0)
-/* 0120 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0120 */ lw     $t9, GOT_mathCosF($gp)
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
 /* 012C */ lw     $gp, 0x20($sp)
@@ -430,7 +430,7 @@ glabel CFCageDoor_seqCallback
 /* 054C */ beqz   $s0, .L5FC
 /* 0550 */ nop
 /* 0554 */ lb     $t6, 0x18($s4)
-/* 0558 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0558 */ lw     $t9, GOT_mathSinF($gp)
 /* 055C */ sll    $a0, $t6, 24
 /* 0560 */ sra    $t7, $a0, 16
 /* 0564 */ or     $a0, $t7, $zero
@@ -439,7 +439,7 @@ glabel CFCageDoor_seqCallback
 /* 0570 */ lw     $gp, 0x40($sp)
 /* 0574 */ lw     $a0, 0x54($sp)
 /* 0578 */ swc1   $f0, 0x88($sp)
-/* 057C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 057C */ lw     $t9, GOT_mathCosF($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lwc1   $f2, 0x88($sp)
@@ -486,7 +486,7 @@ glabel CFCageDoor_seqCallback
 /* 0624 */ nop
 /* 0628 */ lb     $t9, 0x18($s4)
 /* 062C */ sll    $a0, $t9, 24
-/* 0630 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0630 */ lw     $t9, GOT_mathSinF($gp)
 /* 0634 */ sra    $t0, $a0, 16
 /* 0638 */ or     $a0, $t0, $zero
 /* 063C */ jalr   $t9
@@ -494,7 +494,7 @@ glabel CFCageDoor_seqCallback
 /* 0644 */ lw     $gp, 0x40($sp)
 /* 0648 */ lw     $a0, 0x54($sp)
 /* 064C */ swc1   $f0, 0x88($sp)
-/* 0650 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0650 */ lw     $t9, GOT_mathCosF($gp)
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lwc1   $f2, 0x88($sp)
@@ -630,7 +630,7 @@ glabel CFCageDoor_seqCallback
 /* 083C */ lb     $t9, 0x18($s4)
 /* 0840 */ sw     $v1, 0x50($sp)
 /* 0844 */ sll    $a0, $t9, 24
-/* 0848 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0848 */ lw     $t9, GOT_mathSinF($gp)
 /* 084C */ sra    $t0, $a0, 16
 /* 0850 */ or     $a0, $t0, $zero
 /* 0854 */ jalr   $t9
@@ -638,7 +638,7 @@ glabel CFCageDoor_seqCallback
 /* 085C */ lw     $gp, 0x40($sp)
 /* 0860 */ lw     $a0, 0x54($sp)
 /* 0864 */ swc1   $f0, 0x88($sp)
-/* 0868 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0868 */ lw     $t9, GOT_mathCosF($gp)
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ lwc1   $f2, 0x88($sp)
@@ -749,7 +749,7 @@ glabel CFCageDoor_seqCallback
 /* 09F0 */ beqz   $s0, .LAA0
 /* 09F4 */ nop
 /* 09F8 */ lb     $t3, 0x18($s4)
-/* 09FC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 09FC */ lw     $t9, GOT_mathSinF($gp)
 /* 0A00 */ sll    $a0, $t3, 24
 /* 0A04 */ sra    $t4, $a0, 16
 /* 0A08 */ or     $a0, $t4, $zero
@@ -758,7 +758,7 @@ glabel CFCageDoor_seqCallback
 /* 0A14 */ lw     $gp, 0x40($sp)
 /* 0A18 */ lw     $a0, 0x54($sp)
 /* 0A1C */ swc1   $f0, 0x88($sp)
-/* 0A20 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0A20 */ lw     $t9, GOT_mathCosF($gp)
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
 /* 0A2C */ lwc1   $f2, 0x88($sp)

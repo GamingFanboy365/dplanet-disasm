@@ -25,13 +25,13 @@ got_import gDLL_amsfx, 0x28
 got_import objGetSidekick, 0x2C
 got_import gDLL_expgfx, 0x30
 got_import objNewPlacement, 0x34
-got_import objCreate, 0x38
+got_import objSetupObject, 0x38
 got_import guNormalize, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
-got_import sinCosF_A, 0x4C
-got_import sinCosF_B, 0x50
+got_import mathSinF, 0x4C
+got_import mathCosF, 0x50
 got_import D_8008C950, 0x54
 got_import sqrtf, 0x58
 got_import arctan2f, 0x5C
@@ -473,7 +473,7 @@ glabel CFForceFieldCon_spawnField
 /* 05F0 */ mfc1   $t5, $f18
 /* 05F4 */ nop
 /* 05F8 */ sb     $t5, 0x18($v0)
-/* 05FC */ lw     $t9, GOT_objCreate($gp)
+/* 05FC */ lw     $t9, GOT_objSetupObject($gp)
 /* 0600 */ lb     $a2, 0xAC($s0)
 /* 0604 */ sw     $zero, 0x10($sp)
 /* 0608 */ jalr   $t9
@@ -702,7 +702,7 @@ glabel CFForceFieldCon_drawBolt
 /* 0938 */ break  6
 .L93C:
 /* 093C */ multu  $t6, $s2
-/* 0940 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0940 */ lw     $t9, GOT_mathSinF($gp)
 /* 0944 */ mflo   $t7
 /* 0948 */ addu   $s1, $t7, $t8
 /* 094C */ sll    $t0, $s1, 16
@@ -733,7 +733,7 @@ glabel CFForceFieldCon_drawBolt
 /* 09B0 */ nop
 /* 09B4 */ sll    $t9, $s3, 16
 /* 09B8 */ sra    $s3, $t9, 16
-/* 09BC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 09BC */ lw     $t9, GOT_mathCosF($gp)
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $gp, 0x54($sp)
@@ -874,7 +874,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0BC0 */ sw     $a0, 0x30($sp)
 /* 0BC4 */ sw     $a1, 0x34($sp)
 /* 0BC8 */ sw     $a2, 0x38($sp)
-/* 0BCC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0BCC */ lw     $t9, GOT_mathSinF($gp)
 /* 0BD0 */ sll    $a0, $s0, 16
 /* 0BD4 */ sra    $t7, $a0, 16
 /* 0BD8 */ jalr   $t9
@@ -882,7 +882,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0BE0 */ lw     $gp, 0x20($sp)
 /* 0BE4 */ swc1   $f0, 0x2C($sp)
 /* 0BE8 */ lh     $a0, 0x32($sp)
-/* 0BEC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0BEC */ lw     $t9, GOT_mathCosF($gp)
 /* 0BF0 */ jalr   $t9
 /* 0BF4 */ nop
 /* 0BF8 */ lwc1   $f4, 0x2C($sp)
@@ -894,7 +894,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0C10 */ or     $a0, $t9, $zero
 /* 0C14 */ mul.s  $f8, $f6, $f20
 /* 0C18 */ swc1   $f8, 0x0($t8)
-/* 0C1C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C1C */ lw     $t9, GOT_mathCosF($gp)
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
 /* 0C28 */ mul.s  $f10, $f0, $f20
@@ -904,7 +904,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0C38 */ nop
 /* 0C3C */ bc1f   .LC6C
 /* 0C40 */ nop
-/* 0C44 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C44 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C48 */ sll    $a0, $s0, 16
 /* 0C4C */ sra    $t0, $a0, 16
 /* 0C50 */ jalr   $t9
@@ -915,7 +915,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0C64 */ b      .LC94
 /* 0C68 */ swc1   $f18, 0x4($t1)
 .LC6C:
-/* 0C6C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C6C */ lw     $t9, GOT_mathCosF($gp)
 /* 0C70 */ sll    $a0, $s0, 16
 /* 0C74 */ sra    $t2, $a0, 16
 /* 0C78 */ jalr   $t9
@@ -926,7 +926,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0C8C */ neg.s  $f6, $f4
 /* 0C90 */ swc1   $f6, 0x4($t3)
 .LC94:
-/* 0C94 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C94 */ lw     $t9, GOT_mathSinF($gp)
 /* 0C98 */ sll    $a0, $s0, 16
 /* 0C9C */ sra    $t4, $a0, 16
 /* 0CA0 */ jalr   $t9
@@ -934,7 +934,7 @@ glabel CFForceFieldCon_anglesToVector
 /* 0CA8 */ lw     $gp, 0x20($sp)
 /* 0CAC */ swc1   $f0, 0x2C($sp)
 /* 0CB0 */ lh     $a0, 0x32($sp)
-/* 0CB4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CB4 */ lw     $t9, GOT_mathSinF($gp)
 /* 0CB8 */ jalr   $t9
 /* 0CBC */ nop
 /* 0CC0 */ lwc1   $f8, 0x2C($sp)
@@ -1017,7 +1017,7 @@ glabel CFForceFieldCon_spawnFlash
 /* 0DE8 */ lb     $a2, 0xAC($s1)
 /* 0DEC */ or     $a0, $s0, $zero
 /* 0DF0 */ sw     $t9, 0x10($sp)
-/* 0DF4 */ lw     $t9, GOT_objCreate($gp)
+/* 0DF4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0DF8 */ addiu  $a1, $zero, 0x1
 /* 0DFC */ addiu  $a3, $zero, -0x1
 /* 0E00 */ jalr   $t9

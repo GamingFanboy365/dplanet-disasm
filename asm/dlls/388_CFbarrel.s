@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import gDLL_carryable, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objAllocMessages, 0x18
 got_import objHitsOn, 0x1C
 got_import menuSet, 0x20
@@ -37,19 +37,19 @@ got_import diPrintf, 0x54
 got_import D_8008C958, 0x58
 got_import hitLinesMove, 0x5C
 got_import objDrawModel, 0x60
-got_import objRemoveFromGroup, 0x64
+got_import objFreeObjectType, 0x64
 got_import gDLL_expgfx, 0x68
 got_import menuUnset, 0x6C
 got_import objMove, 0x70
-got_import sinCosF_A, 0x74
-got_import sinCosF_B, 0x78
+got_import mathSinF, 0x74
+got_import mathCosF, 0x78
 got_import hitTrackGetHeights, 0x7C
 got_import objGetHit, 0x80
 got_import gDLL_amsfx, 0x84
 got_import objNewPlacement, 0x88
-got_import objCreate, 0x8C
+got_import objSetupObject, 0x8C
 got_import objGetPlayer, 0x90
-got_import objFindNearestInGroup, 0x94
+got_import objGetNearestType, 0x94
 got_import objPopMessage, 0x98
 dll_gp_relocs
     .word CFbarrel_setup
@@ -106,13 +106,13 @@ glabel CFbarrel_setup
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x1B
-/* 0084 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0084 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x20($sp)
 /* 0094 */ or     $a0, $s1, $zero
 /* 0098 */ addiu  $a1, $zero, 0x18
-/* 009C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 009C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x20($sp)
@@ -428,7 +428,7 @@ glabel CFbarrel_control
 /* 0554 */ lbu    $t1, 0x11($s1)
 /* 0558 */ beql   $t1, $zero, .L57C
 /* 055C */ sb     $zero, 0x11($s1)
-/* 0560 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0560 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0564 */ or     $a0, $s0, $zero
 /* 0568 */ addiu  $a1, $zero, 0x18
 /* 056C */ jalr   $t9
@@ -760,13 +760,13 @@ glabel CFbarrel_free
 /* 0A24 */ lw     $gp, 0x18($sp)
 /* 0A28 */ or     $a0, $s0, $zero
 /* 0A2C */ addiu  $a1, $zero, 0x1B
-/* 0A30 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A30 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ lw     $gp, 0x18($sp)
 /* 0A40 */ or     $a0, $s0, $zero
 /* 0A44 */ addiu  $a1, $zero, 0x18
-/* 0A48 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A48 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
 /* 0A54 */ lw     $t0, 0x24($sp)
@@ -905,7 +905,7 @@ glabel CFbarrel_updateFall
 /* 0C3C */ lw     $s0, 0xC8($sp)
 /* 0C40 */ swc1   $f22, 0xAC($sp)
 .LC44:
-/* 0C44 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C44 */ lw     $t9, GOT_mathSinF($gp)
 /* 0C48 */ sll    $a0, $s2, 16
 /* 0C4C */ sra    $t7, $a0, 16
 /* 0C50 */ jalr   $t9
@@ -913,14 +913,14 @@ glabel CFbarrel_updateFall
 /* 0C58 */ lw     $gp, 0x68($sp)
 /* 0C5C */ mov.s  $f20, $f0
 /* 0C60 */ lh     $a0, 0x4($s1)
-/* 0C64 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C64 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C68 */ jalr   $t9
 /* 0C6C */ nop
 /* 0C70 */ mul.s  $f6, $f28, $f20
 /* 0C74 */ lw     $gp, 0x68($sp)
 /* 0C78 */ sll    $a0, $s2, 16
 /* 0C7C */ sra    $t0, $a0, 16
-/* 0C80 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C80 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C84 */ or     $a0, $t0, $zero
 /* 0C88 */ mul.s  $f10, $f0, $f6
 /* 0C8C */ jalr   $t9
@@ -928,14 +928,14 @@ glabel CFbarrel_updateFall
 /* 0C94 */ lw     $gp, 0x68($sp)
 /* 0C98 */ mov.s  $f20, $f0
 /* 0C9C */ lh     $a0, 0x2($s1)
-/* 0CA0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0CA0 */ lw     $t9, GOT_mathCosF($gp)
 /* 0CA4 */ jalr   $t9
 /* 0CA8 */ nop
 /* 0CAC */ mul.s  $f16, $f28, $f20
 /* 0CB0 */ lw     $gp, 0x68($sp)
 /* 0CB4 */ sll    $a0, $s2, 16
 /* 0CB8 */ sra    $t4, $a0, 16
-/* 0CBC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CBC */ lw     $t9, GOT_mathSinF($gp)
 /* 0CC0 */ or     $a0, $t4, $zero
 /* 0CC4 */ mul.s  $f8, $f0, $f16
 /* 0CC8 */ jalr   $t9
@@ -943,19 +943,19 @@ glabel CFbarrel_updateFall
 /* 0CD0 */ lw     $gp, 0x68($sp)
 /* 0CD4 */ swc1   $f0, 0x80($sp)
 /* 0CD8 */ lh     $a0, 0x4($s1)
-/* 0CDC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CDC */ lw     $t9, GOT_mathSinF($gp)
 /* 0CE0 */ jalr   $t9
 /* 0CE4 */ nop
 /* 0CE8 */ lw     $gp, 0x68($sp)
 /* 0CEC */ swc1   $f0, 0x84($sp)
 /* 0CF0 */ lh     $a0, 0x2($s1)
-/* 0CF4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0CF4 */ lw     $t9, GOT_mathSinF($gp)
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ nop
 /* 0D00 */ lw     $gp, 0x68($sp)
 /* 0D04 */ sll    $a0, $s2, 16
 /* 0D08 */ sra    $t3, $a0, 16
-/* 0D0C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0D0C */ lw     $t9, GOT_mathCosF($gp)
 /* 0D10 */ or     $a0, $t3, $zero
 /* 0D14 */ mov.s  $f20, $f0
 /* 0D18 */ jalr   $t9
@@ -1413,7 +1413,7 @@ glabel CFbarrel_checkHits
 /* 1384 */ swc1   $f18, 0xC($v0)
 /* 1388 */ lwc1   $f4, 0x14($s0)
 /* 138C */ swc1   $f4, 0x10($v0)
-/* 1390 */ lw     $t9, GOT_objCreate($gp)
+/* 1390 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1394 */ lw     $t2, 0x30($s0)
 /* 1398 */ lb     $a2, 0xAC($s0)
 /* 139C */ jalr   $t9
@@ -1511,7 +1511,7 @@ glabel CFbarrel_steerToAttractor
 /* 14EC */ lw     $gp, 0x28($sp)
 /* 14F0 */ sw     $v0, 0x40($sp)
 /* 14F4 */ addiu  $a0, $zero, 0x20
-/* 14F8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 14F8 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 14FC */ or     $a1, $s0, $zero
 /* 1500 */ addiu  $a2, $sp, 0x44
 /* 1504 */ jalr   $t9
@@ -1853,7 +1853,7 @@ glabel CFbarrel_setHeld
 /* 19C0 */ lw     $t6, 0x50($a0)
 /* 19C4 */ lbu    $t7, 0x92($t6)
 /* 19C8 */ sb     $t7, 0x5C($a2)
-/* 19CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 19CC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 19D0 */ sw     $a0, 0x28($sp)
 /* 19D4 */ sw     $v0, 0x24($sp)
 /* 19D8 */ jalr   $t9

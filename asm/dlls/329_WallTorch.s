@@ -15,16 +15,16 @@ dll_export WallTorch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import dllLoad, 0x14
 got_import dllFree, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
-got_import objFindNearestInGroup, 0x28
+got_import objGetNearestType, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_modgfx, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 dll_gp_relocs
     .word WallTorch_setup
     .word WallTorch_control
@@ -73,7 +73,7 @@ glabel WallTorch_setup
 /* 0070 */ lwc1   $f16, %lo(ro_0)($at)
 /* 0074 */ swc1   $f16, 0x8($a0)
 .L78:
-/* 0078 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0078 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 007C */ addiu  $a1, $zero, 0x37
 /* 0080 */ sw     $v1, 0x24($sp)
 /* 0084 */ jalr   $t9
@@ -207,7 +207,7 @@ glabel WallTorch_control
 /* 0264 */ cvt.s.w $f18, $f16
 /* 0268 */ swc1   $f18, 0x60($sp)
 .L26C:
-/* 026C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 026C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0270 */ addiu  $a0, $zero, 0x38
 /* 0274 */ lw     $a1, 0x68($sp)
 /* 0278 */ jalr   $t9
@@ -325,7 +325,7 @@ glabel WallTorch_free
 /* 0400 */ lw     $gp, 0x18($sp)
 /* 0404 */ sw     $zero, 0x0($v0)
 .L408:
-/* 0408 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0408 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 040C */ lw     $a0, 0x28($sp)
 /* 0410 */ addiu  $a1, $zero, 0x37
 /* 0414 */ jalr   $t9

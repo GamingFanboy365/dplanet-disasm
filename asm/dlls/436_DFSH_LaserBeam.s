@@ -23,8 +23,8 @@ got_import D_8008C950, 0x20
 got_import bitTableGet, 0x24
 got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
-got_import sinCosF_B, 0x30
-got_import sinCosF_A, 0x34
+got_import mathCosF, 0x30
+got_import mathSinF, 0x34
 got_import objGetPlayer, 0x38
 got_import gDLL_modgfx, 0x3C
 got_import gDLL_partfx, 0x40
@@ -36,7 +36,7 @@ got_import texSetup, 0x54
 got_import bcopy, 0x58
 got_import dlTriangles, 0x5C
 got_import dllFree, 0x60
-got_import texFree, 0x64
+got_import texFreeTexture, 0x64
 dll_gp_relocs
     .word DFSH_LaserBeam_setup
     .word DFSH_LaserBeam_control
@@ -341,7 +341,7 @@ glabel DFSH_LaserBeam_control
 /* 043C */ lw     $gp, 0x28($sp)
 /* 0440 */ lw     $t3, 0x6C($sp)
 .L444:
-/* 0444 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0444 */ lw     $t9, GOT_mathCosF($gp)
 /* 0448 */ lw     $t5, 0x70($sp)
 /* 044C */ lh     $t4, 0x1A($t3)
 /* 0450 */ mtc1   $t4, $f10
@@ -353,7 +353,7 @@ glabel DFSH_LaserBeam_control
 /* 0468 */ lw     $gp, 0x28($sp)
 /* 046C */ lw     $t6, 0x70($sp)
 /* 0470 */ swc1   $f0, 0x48($sp)
-/* 0474 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0474 */ lw     $t9, GOT_mathSinF($gp)
 /* 0478 */ lh     $a0, 0x0($t6)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
@@ -952,7 +952,7 @@ glabel DFSH_LaserBeam_free
 /* 0D44 */ lw     $a0, 0x0($t2)
 /* 0D48 */ beql   $a0, $zero, .LD64
 /* 0D4C */ lw     $t3, 0x24($sp)
-/* 0D50 */ lw     $t9, GOT_texFree($gp)
+/* 0D50 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0D54 */ jalr   $t9
 /* 0D58 */ nop
 /* 0D5C */ lw     $gp, 0x18($sp)

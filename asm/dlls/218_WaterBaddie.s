@@ -26,8 +26,8 @@ got_import gDLL_animseq, 0x24
 got_import objSetNextColour, 0x28
 got_import objDrawModel, 0x2C
 got_import gDLL_partpoints, 0x30
-got_import objRemoveFromGroup, 0x34
-got_import objDelete, 0x38
+got_import objFreeObjectType, 0x34
+got_import objFreeObject, 0x38
 got_import bitTableGet, 0x3C
 got_import objGetPlayer, 0x40
 got_import sqrtf, 0x44
@@ -35,8 +35,8 @@ got_import objBlinkEyes, 0x48
 got_import gDLL_partfx, 0x4C
 got_import D_8008C958, 0x50
 got_import sins, 0x54
-got_import sinCosF_A, 0x58
-got_import sinCosF_B, 0x5C
+got_import mathSinF, 0x58
+got_import mathCosF, 0x5C
 got_import mathRnd, 0x60
 got_import objSendMessage, 0x64
 got_import objHitsOff, 0x68
@@ -695,7 +695,7 @@ glabel WaterBaddie_free
 /* 08FC */ sw     $gp, 0x18($sp)
 /* 0900 */ sw     $a1, 0x2C($sp)
 /* 0904 */ or     $a3, $a0, $zero
-/* 0908 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0908 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 090C */ lw     $t6, 0xB8($a3)
 /* 0910 */ sw     $a3, 0x28($sp)
 /* 0914 */ or     $a0, $a3, $zero
@@ -707,7 +707,7 @@ glabel WaterBaddie_free
 /* 092C */ lw     $a0, 0xC8($a3)
 /* 0930 */ beqz   $a0, .L954
 /* 0934 */ nop
-/* 0938 */ lw     $t9, GOT_objDelete($gp)
+/* 0938 */ lw     $t9, GOT_objFreeObject($gp)
 /* 093C */ sw     $a3, 0x28($sp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
@@ -1753,7 +1753,7 @@ glabel WaterBaddie_waterEffects
 /* 1848 */ lui    $at, 0x4080
 /* 184C */ mtc1   $at, $f10
 /* 1850 */ lwc1   $f8, 0x278($t8)
-/* 1854 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1854 */ lw     $t9, GOT_mathSinF($gp)
 /* 1858 */ sub.s  $f18, $f12, $f16
 /* 185C */ mul.s  $f6, $f18, $f4
 /* 1860 */ nop
@@ -1767,7 +1767,7 @@ glabel WaterBaddie_waterEffects
 /* 1880 */ lwc1   $f4, 0xC($s0)
 /* 1884 */ lw     $gp, 0x30($sp)
 /* 1888 */ mul.s  $f10, $f0, $f8
-/* 188C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 188C */ lw     $t9, GOT_mathCosF($gp)
 /* 1890 */ sub.s  $f6, $f4, $f10
 /* 1894 */ swc1   $f6, 0x68($sp)
 /* 1898 */ jalr   $t9
@@ -1821,7 +1821,7 @@ glabel WaterBaddie_waterEffects
 /* 1954 */ lui    $at, 0x3F80
 /* 1958 */ div.s  $f10, $f8, $f4
 /* 195C */ lwc1   $f6, 0x278($t5)
-/* 1960 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1960 */ lw     $t9, GOT_mathSinF($gp)
 /* 1964 */ mul.s  $f16, $f6, $f18
 /* 1968 */ mtc1   $at, $f6
 /* 196C */ swc1   $f16, 0x58($sp)
@@ -1833,7 +1833,7 @@ glabel WaterBaddie_waterEffects
 /* 1984 */ lwc1   $f16, 0xC($s0)
 /* 1988 */ lw     $gp, 0x30($sp)
 /* 198C */ mul.s  $f4, $f0, $f8
-/* 1990 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1990 */ lw     $t9, GOT_mathCosF($gp)
 /* 1994 */ sub.s  $f6, $f16, $f4
 /* 1998 */ swc1   $f6, 0x68($sp)
 /* 199C */ jalr   $t9

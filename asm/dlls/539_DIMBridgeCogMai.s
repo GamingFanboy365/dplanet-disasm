@@ -15,12 +15,12 @@ dll_export DIMBridgeCogMai_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
-got_import objRemoveFromGroup, 0x24
+got_import objFreeObjectType, 0x24
 dll_gp_relocs
     .word DIMBridgeCogMai_setup
     .word DIMBridgeCogMai_control
@@ -62,7 +62,7 @@ glabel DIMBridgeCogMai_setup
 /* 0054 */ sw     $t9, 0xBC($a2)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ sh     $t8, 0x0($a2)
-/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0060 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0064 */ sw     $a2, 0x20($sp)
 /* 0068 */ addiu  $a1, $zero, 0x11
 /* 006C */ jalr   $t9
@@ -260,7 +260,7 @@ glabel DIMBridgeCogMai_free
 /* 0314 */ sw     $ra, 0x1C($sp)
 /* 0318 */ sw     $gp, 0x18($sp)
 /* 031C */ sw     $a1, 0x24($sp)
-/* 0320 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0320 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0324 */ addiu  $a1, $zero, 0x11
 /* 0328 */ jalr   $t9
 /* 032C */ nop

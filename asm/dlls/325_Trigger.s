@@ -15,21 +15,21 @@ dll_export Trigger_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objSetOrder, 0x14
 got_import bitTableGet, 0x18
 got_import dllLoad, 0x1C
 got_import objGetPlayer, 0x20
 got_import objGetSidekick, 0x24
-got_import objFindNearestInGroup, 0x28
+got_import objGetNearestType, 0x28
 got_import gDLL_camcontrol, 0x2C
 got_import D_8008C950, 0x30
 got_import mainReturnOne, 0x34
-got_import objDelete, 0x38
+got_import objFreeObject, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
-got_import modelFreeInstance, 0x44
-got_import objRemoveFromGroup, 0x48
+got_import ModFreeModel, 0x44
+got_import objFreeObjectType, 0x48
 got_import gDLL_gameplay, 0x4C
 got_import objSendMessageInRange, 0x50
 got_import gDLL_amseq, 0x54
@@ -53,15 +53,15 @@ got_import trackLayerDown, 0x98
 got_import tablesGet, 0x9C
 got_import texFindLoaded, 0xA0
 got_import assetQueueAsync, 0xA4
-got_import texFree, 0xA8
+got_import texFreeTexture, 0xA8
 got_import modelLoadNow, 0xAC
 got_import sqrtf, 0xB0
 got_import gDLL_curves, 0xB4
 got_import carrierFromWorld, 0xB8
 got_import mtxfFromTransform, 0xBC
 got_import mtxfTransformPoint, 0xC0
-got_import sinCosF_A, 0xC4
-got_import sinCosF_B, 0xC8
+got_import mathSinF, 0xC4
+got_import mathCosF, 0xC8
 got_import objGetList, 0xCC
 dll_gp_relocs
     .word Trigger_setup
@@ -111,7 +111,7 @@ glabel Trigger_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s2, 0x1C($sp)
 /* 0044 */ sw     $a2, 0x50($sp)
-/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0048 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ addiu  $a1, $zero, 0x2
 /* 0054 */ jalr   $t9
@@ -343,7 +343,7 @@ glabel Trigger_control
 /* 038C */ slti   $at, $a0, 0x3
 /* 0390 */ bnez   $at, .L3CC
 /* 0394 */ nop
-/* 0398 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0398 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 039C */ addiu  $a2, $sp, 0x30
 /* 03A0 */ sw     $a3, 0x34($sp)
 /* 03A4 */ jalr   $t9
@@ -589,7 +589,7 @@ glabel Trigger_control
 /* 06FC */ nop
 /* 0700 */ beqz   $v0, .L7C4
 /* 0704 */ lw     $gp, 0x18($sp)
-/* 0708 */ lw     $t9, GOT_objDelete($gp)
+/* 0708 */ lw     $t9, GOT_objFreeObject($gp)
 /* 070C */ lw     $a0, 0x58($sp)
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
@@ -735,7 +735,7 @@ glabel Trigger_free
 /* 08F0 */ lh     $t5, 0x0($v0)
 /* 08F4 */ bnez   $t5, .L95C
 /* 08F8 */ nop
-/* 08FC */ lw     $t9, GOT_modelFreeInstance($gp)
+/* 08FC */ lw     $t9, GOT_ModFreeModel($gp)
 /* 0900 */ jalr   $t9
 /* 0904 */ nop
 /* 0908 */ lw     $gp, 0x28($sp)
@@ -755,13 +755,13 @@ glabel Trigger_free
 /* 093C */ lh     $t8, 0x0($v0)
 /* 0940 */ bnez   $t8, .L95C
 /* 0944 */ nop
-/* 0948 */ lw     $t9, GOT_modelFreeInstance($gp)
+/* 0948 */ lw     $t9, GOT_ModFreeModel($gp)
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x28($sp)
 /* 0958 */ sw     $zero, 0x0($s0)
 .L95C:
-/* 095C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 095C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0960 */ lw     $a0, 0x38($sp)
 /* 0964 */ addiu  $a1, $zero, 0x2
 /* 0968 */ jalr   $t9
@@ -1661,13 +1661,13 @@ glabel Trigger_runCommands
 /* 1628 */ nop
 /* 162C */ lw     $gp, 0x30($sp)
 /* 1630 */ or     $a0, $v0, $zero
-/* 1634 */ lw     $t9, GOT_objDelete($gp)
+/* 1634 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1638 */ jalr   $t9
 /* 163C */ nop
 /* 1640 */ b      .L16D8
 /* 1644 */ lw     $gp, 0x30($sp)
 .L1648:
-/* 1648 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 1648 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 164C */ or     $a1, $a3, $zero
 /* 1650 */ or     $a2, $zero, $zero
 /* 1654 */ jalr   $t9
@@ -1676,7 +1676,7 @@ glabel Trigger_runCommands
 /* 1660 */ lw     $a3, 0x58($sp)
 /* 1664 */ bnez   $v0, .L1690
 /* 1668 */ or     $a1, $v0, $zero
-/* 166C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 166C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1670 */ addiu  $a0, $zero, 0x33
 /* 1674 */ or     $a1, $a3, $zero
 /* 1678 */ or     $a2, $zero, $zero
@@ -1904,7 +1904,7 @@ glabel Trigger_freeTextures
 /* 1980 */ lw     $gp, 0x20($sp)
 /* 1984 */ beqz   $v0, .L199C
 /* 1988 */ or     $a0, $v0, $zero
-/* 198C */ lw     $t9, GOT_texFree($gp)
+/* 198C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1990 */ jalr   $t9
 /* 1994 */ nop
 /* 1998 */ lw     $gp, 0x20($sp)
@@ -2950,7 +2950,7 @@ glabel Trigger_toLocal
 /* 28A8 */ sw     $a2, 0x38($sp)
 /* 28AC */ sw     $a3, 0x3C($sp)
 /* 28B0 */ lh     $a0, 0x0($s0)
-/* 28B4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 28B4 */ lw     $t9, GOT_mathSinF($gp)
 /* 28B8 */ negu   $a0, $a0
 /* 28BC */ sll    $t6, $a0, 16
 /* 28C0 */ jalr   $t9
@@ -2958,7 +2958,7 @@ glabel Trigger_toLocal
 /* 28C8 */ lw     $gp, 0x18($sp)
 /* 28CC */ swc1   $f0, 0x2C($sp)
 /* 28D0 */ lh     $a0, 0x0($s0)
-/* 28D4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 28D4 */ lw     $t9, GOT_mathCosF($gp)
 /* 28D8 */ negu   $a0, $a0
 /* 28DC */ sll    $t8, $a0, 16
 /* 28E0 */ jalr   $t9
@@ -2966,7 +2966,7 @@ glabel Trigger_toLocal
 /* 28E8 */ lw     $gp, 0x18($sp)
 /* 28EC */ swc1   $f0, 0x28($sp)
 /* 28F0 */ lh     $a0, 0x2($s0)
-/* 28F4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 28F4 */ lw     $t9, GOT_mathSinF($gp)
 /* 28F8 */ negu   $a0, $a0
 /* 28FC */ sll    $t0, $a0, 16
 /* 2900 */ jalr   $t9
@@ -2974,7 +2974,7 @@ glabel Trigger_toLocal
 /* 2908 */ lw     $gp, 0x18($sp)
 /* 290C */ lh     $a0, 0x2($s0)
 /* 2910 */ swc1   $f0, 0x24($sp)
-/* 2914 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2914 */ lw     $t9, GOT_mathCosF($gp)
 /* 2918 */ negu   $a0, $a0
 /* 291C */ sll    $t2, $a0, 16
 /* 2920 */ jalr   $t9

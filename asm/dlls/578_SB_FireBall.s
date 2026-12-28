@@ -18,7 +18,7 @@ dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
 got_import D_8008C950, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import D_8008C958, 0x20
 got_import texBlockModes, 0x24
 got_import objDrawModel, 0x28
@@ -143,7 +143,7 @@ glabel SB_FireBall_control
 /* 0174 */ subu   $t5, $t3, $t4
 /* 0178 */ bgez   $t5, .L194
 /* 017C */ sw     $t5, 0xDC($s0)
-/* 0180 */ lw     $t9, GOT_objDelete($gp)
+/* 0180 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0184 */ or     $a0, $s0, $zero
 /* 0188 */ jalr   $t9
 /* 018C */ nop

@@ -19,7 +19,7 @@ dll_export DIMPushBlock_isAtWall  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objSetOrder, 0x14
 got_import objSetAnim, 0x18
 got_import objAllocMessages, 0x1C
@@ -39,7 +39,7 @@ got_import arctan2f, 0x50
 got_import objSetNextColour, 0x54
 got_import objDrawModel, 0x58
 got_import gDLL_amsfx, 0x5C
-got_import objRemoveFromGroup, 0x60
+got_import objFreeObjectType, 0x60
 got_import objGetPlayer, 0x64
 got_import mathRnd, 0x68
 got_import mtxfFromTransform, 0x6C
@@ -48,11 +48,11 @@ got_import objAdvanceAnim, 0x74
 got_import objSendMessage, 0x78
 got_import sqrtf, 0x7C
 got_import objPopMessage, 0x80
-got_import objDelete, 0x84
+got_import objFreeObject, 0x84
 got_import hitLinesMove, 0x88
 got_import bcopy, 0x8C
 got_import objFindTexture, 0x90
-got_import objFindNearestInGroup, 0x94
+got_import objGetNearestType, 0x94
 got_import dllLoad, 0x98
 got_import dllFree, 0x9C
 got_import vec3fRotate, 0xA0
@@ -111,7 +111,7 @@ glabel DIMPushBlock_setup
 /* 0060 */ lbu    $t7, 0x22($t6)
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($s5)
-/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 006C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x40($sp)
@@ -1283,7 +1283,7 @@ glabel DIMPushBlock_free
 /* 1134 */ lw     $gp, 0x28($sp)
 /* 1138 */ sw     $zero, 0x78($s2)
 .L113C:
-/* 113C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 113C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 1140 */ or     $a0, $s1, $zero
 /* 1144 */ addiu  $a1, $zero, 0x6
 /* 1148 */ jalr   $t9
@@ -1869,7 +1869,7 @@ glabel DIMPushBlock_handleMessages
 /* 1984 */ nop
 /* 1988 */ beq    $s3, $v0, .L19D4
 /* 198C */ nop
-/* 1990 */ lw     $t9, GOT_objDelete($gp)
+/* 1990 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1994 */ or     $a0, $s0, $zero
 /* 1998 */ jalr   $t9
 /* 199C */ nop
@@ -2543,7 +2543,7 @@ glabel DIMPushBlock_updateShrineColumn
 /* 234C */ addiu  $a0, $zero, 0x13
 /* 2350 */ bnez   $v1, .L237C
 /* 2354 */ nop
-/* 2358 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 2358 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 235C */ or     $a1, $s0, $zero
 /* 2360 */ addiu  $a2, $sp, 0x48
 /* 2364 */ jalr   $t9

@@ -29,7 +29,7 @@ dll_export SPShop_getScarabCounts  # 20
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableSet, 0x14
 got_import objGetPlayer, 0x18
 got_import gDLL_gameplay, 0x1C
@@ -40,7 +40,7 @@ got_import lightSetOverhead, 0x2C
 got_import bitTableGet, 0x30
 got_import mapWarp, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import gDLL_animseq, 0x40
 got_import mathRnd, 0x44
 dll_gp_relocs
@@ -82,7 +82,7 @@ glabel SPShop_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ addiu  $a1, $zero, 0xA
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -298,7 +298,7 @@ glabel SPShop_free
 /* 0344 */ sw     $ra, 0x1C($sp)
 /* 0348 */ sw     $gp, 0x18($sp)
 /* 034C */ sw     $a1, 0x24($sp)
-/* 0350 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0350 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0354 */ addiu  $a1, $zero, 0xA
 /* 0358 */ jalr   $t9
 /* 035C */ nop

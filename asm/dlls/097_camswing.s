@@ -14,8 +14,8 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import curveEvalHermite, 0x14
-got_import sinCosF_B, 0x18
-got_import sinCosF_A, 0x1C
+got_import mathCosF, 0x18
+got_import mathSinF, 0x1C
 got_import D_8008C958, 0x20
 got_import mmFree, 0x24
 dll_gp_relocs
@@ -96,7 +96,7 @@ glabel camswingUpdate
 /* 00DC */ ori    $t8, $zero, 0x8000
 /* 00E0 */ lh     $t7, 0x0($v0)
 /* 00E4 */ lwc1   $f6, %lo(ro_0)($at)
-/* 00E8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 00E8 */ lw     $t9, GOT_mathCosF($gp)
 /* 00EC */ subu   $t0, $t8, $t7
 /* 00F0 */ mul.s  $f8, $f6, $f0
 /* 00F4 */ sw     $v0, 0x4C($sp)
@@ -111,7 +111,7 @@ glabel camswingUpdate
 /* 0118 */ lw     $gp, 0x18($sp)
 /* 011C */ lh     $a0, 0x26($sp)
 /* 0120 */ swc1   $f0, 0x48($sp)
-/* 0124 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0124 */ lw     $t9, GOT_mathSinF($gp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lui    $at, 0x41A0

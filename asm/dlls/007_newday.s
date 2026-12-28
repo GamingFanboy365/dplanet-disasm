@@ -41,11 +41,11 @@ got_func   newdayIsNight, 0x24
 got_import objGetPlayer, 0x28
 got_import lightIsOverhead, 0x2C
 got_import texResetState, 0x30
-got_import texFree, 0x34
+got_import texFreeTexture, 0x34
 got_import texLoad, 0x38
 got_import camGetView, 0x3C
 got_import camGetFov, 0x40
-got_import sinCosF_B, 0x44
+got_import mathCosF, 0x44
 got_import dlSetGeometryMode, 0x48
 got_import gDLL_newfog, 0x4C
 got_import dlSetEnvColour, 0x50
@@ -61,7 +61,7 @@ got_import camGetFar, 0x74
 got_import camSetFar, 0x78
 got_import vec3fRotate, 0x7C
 got_import trackHasGlare, 0x80
-got_import objDelete, 0x84
+got_import objFreeObject, 0x84
 got_import camPushTransform, 0x88
 got_import texSetup, 0x8C
 got_import dlTriangles, 0x90
@@ -74,7 +74,7 @@ got_import shadowSetLight, 0xA8
 got_import gDLL_minic, 0xAC
 got_import D_80090CAC, 0xB0
 got_import objNewPlacement, 0xB4
-got_import objCreate, 0xB8
+got_import objSetupObject, 0xB8
 got_import D_80092A70, 0xBC
 got_import D_80092A74, 0xC0
 got_import camProject, 0xC4
@@ -1515,7 +1515,7 @@ glabel newdayDrawSky
 .L1384:
 /* 1384 */ beql   $a0, $zero, .L13A4
 /* 1388 */ sw     $zero, 0x18($v1)
-/* 138C */ lw     $t9, GOT_texFree($gp)
+/* 138C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1390 */ jalr   $t9
 /* 1394 */ nop
 /* 1398 */ lw     $gp, 0x28($sp)
@@ -1526,7 +1526,7 @@ glabel newdayDrawSky
 /* 13A8 */ lw     $a0, 0x1C($v1)
 /* 13AC */ beql   $a0, $zero, .L13CC
 /* 13B0 */ sw     $zero, 0x1C($v1)
-/* 13B4 */ lw     $t9, GOT_texFree($gp)
+/* 13B4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 13B8 */ jalr   $t9
 /* 13BC */ nop
 /* 13C0 */ lw     $gp, 0x28($sp)
@@ -1811,7 +1811,7 @@ glabel newdayDrawSky
 /* 17D0 */ lw     $a0, 0x1C($v1)
 /* 17D4 */ beql   $a0, $zero, .L17F4
 /* 17D8 */ lw     $a0, 0x18($v1)
-/* 17DC */ lw     $t9, GOT_texFree($gp)
+/* 17DC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 17E0 */ jalr   $t9
 /* 17E4 */ nop
 /* 17E8 */ lw     $gp, 0x28($sp)
@@ -1820,7 +1820,7 @@ glabel newdayDrawSky
 .L17F4:
 /* 17F4 */ beql   $a0, $zero, .L1814
 /* 17F8 */ lw     $v0, 0x10C($v1)
-/* 17FC */ lw     $t9, GOT_texFree($gp)
+/* 17FC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
 /* 1808 */ lw     $gp, 0x28($sp)
@@ -2097,7 +2097,7 @@ glabel newdayDrawSky
 /* 1C0C */ mul.s  $f16, $f4, $f18
 /* 1C10 */ swc1   $f16, 0x5C($sp)
 /* 1C14 */ lh     $a0, 0x54($t9)
-/* 1C18 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1C18 */ lw     $t9, GOT_mathCosF($gp)
 /* 1C1C */ swc1   $f12, 0x50($sp)
 /* 1C20 */ negu   $a0, $a0
 /* 1C24 */ sll    $t6, $a0, 16
@@ -2380,7 +2380,7 @@ glabel newdayDrawSky
 /* 2070 */ nop
 /* 2074 */ beql   $t7, $zero, .L2094
 /* 2078 */ lw     $t6, 0x38($sp)
-/* 207C */ lw     $t9, GOT_texFree($gp)
+/* 207C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 2080 */ or     $a0, $t7, $zero
 /* 2084 */ jalr   $t9
 /* 2088 */ nop
@@ -2389,7 +2389,7 @@ glabel newdayDrawSky
 .L2094:
 /* 2094 */ beqz   $t6, .L20B0
 /* 2098 */ nop
-/* 209C */ lw     $t9, GOT_texFree($gp)
+/* 209C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 20A0 */ or     $a0, $t6, $zero
 /* 20A4 */ jalr   $t9
 /* 20A8 */ nop
@@ -3519,7 +3519,7 @@ glabel newdayFree
 /* 312C */ lw     $a1, 0x8($a0)
 /* 3130 */ beql   $a1, $zero, .L3158
 /* 3134 */ lw     $a1, 0xC($a0)
-/* 3138 */ lw     $t9, GOT_texFree($gp)
+/* 3138 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 313C */ or     $a0, $a1, $zero
 /* 3140 */ jalr   $t9
 /* 3144 */ nop
@@ -3530,7 +3530,7 @@ glabel newdayFree
 .L3158:
 /* 3158 */ beql   $a1, $zero, .L3180
 /* 315C */ lw     $a1, 0x10($a0)
-/* 3160 */ lw     $t9, GOT_texFree($gp)
+/* 3160 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3164 */ or     $a0, $a1, $zero
 /* 3168 */ jalr   $t9
 /* 316C */ nop
@@ -3541,7 +3541,7 @@ glabel newdayFree
 .L3180:
 /* 3180 */ beql   $a1, $zero, .L31A8
 /* 3184 */ lw     $a1, 0x14($a0)
-/* 3188 */ lw     $t9, GOT_texFree($gp)
+/* 3188 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 318C */ or     $a0, $a1, $zero
 /* 3190 */ jalr   $t9
 /* 3194 */ nop
@@ -3552,7 +3552,7 @@ glabel newdayFree
 .L31A8:
 /* 31A8 */ beql   $a1, $zero, .L31D0
 /* 31AC */ lw     $a1, 0x18($a0)
-/* 31B0 */ lw     $t9, GOT_texFree($gp)
+/* 31B0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 31B4 */ or     $a0, $a1, $zero
 /* 31B8 */ jalr   $t9
 /* 31BC */ nop
@@ -3563,7 +3563,7 @@ glabel newdayFree
 .L31D0:
 /* 31D0 */ beql   $a1, $zero, .L31F8
 /* 31D4 */ lw     $a1, 0x1C($a0)
-/* 31D8 */ lw     $t9, GOT_texFree($gp)
+/* 31D8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 31DC */ or     $a0, $a1, $zero
 /* 31E0 */ jalr   $t9
 /* 31E4 */ nop
@@ -3574,7 +3574,7 @@ glabel newdayFree
 .L31F8:
 /* 31F8 */ beql   $a1, $zero, .L3220
 /* 31FC */ lw     $a1, 0x0($a0)
-/* 3200 */ lw     $t9, GOT_texFree($gp)
+/* 3200 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 3204 */ or     $a0, $a1, $zero
 /* 3208 */ jalr   $t9
 /* 320C */ nop
@@ -3915,7 +3915,7 @@ glabel newdayDrawSunMoon
 /* 3704 */ lw     $a0, %lo(data_C0)($a0)
 /* 3708 */ beqz   $a0, .L372C
 /* 370C */ nop
-/* 3710 */ lw     $t9, GOT_objDelete($gp)
+/* 3710 */ lw     $t9, GOT_objFreeObject($gp)
 /* 3714 */ jalr   $t9
 /* 3718 */ nop
 /* 371C */ lw     $gp, 0x30($sp)
@@ -5744,7 +5744,7 @@ glabel newdayUpdateGlare
 /* 5234 */ sh     $t9, 0x1A($v0)
 /* 5238 */ sh     $t8, 0x1C($v0)
 /* 523C */ swc1   $f10, 0x10($v0)
-/* 5240 */ lw     $t9, GOT_objCreate($gp)
+/* 5240 */ lw     $t9, GOT_objSetupObject($gp)
 /* 5244 */ lw     $t6, 0x30($t0)
 /* 5248 */ lb     $a2, 0xAC($t0)
 /* 524C */ or     $a0, $v0, $zero

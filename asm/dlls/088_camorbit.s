@@ -17,8 +17,8 @@ got_import joyGetButtons, 0x14
 got_import joyGetPressed, 0x18
 got_import gDLL_camcontrol, 0x1C
 got_import D_8008C950, 0x20
-got_import sinCosF_A, 0x24
-got_import sinCosF_B, 0x28
+got_import mathSinF, 0x24
+got_import mathCosF, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
     .word camOrbitStart
@@ -201,7 +201,7 @@ glabel camOrbitUpdate
 /* 0254 */ lh     $a0, 0x0($s0)
 /* 0258 */ addu   $t9, $t0, $v1
 /* 025C */ sh     $t9, 0x2($s0)
-/* 0260 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0260 */ lw     $t9, GOT_mathSinF($gp)
 /* 0264 */ addiu  $a0, $a0, -0x4000
 /* 0268 */ sll    $t1, $a0, 16
 /* 026C */ jalr   $t9
@@ -209,7 +209,7 @@ glabel camOrbitUpdate
 /* 0274 */ lw     $gp, 0x28($sp)
 /* 0278 */ swc1   $f0, 0x40($sp)
 /* 027C */ lh     $a0, 0x0($s0)
-/* 0280 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0280 */ lw     $t9, GOT_mathCosF($gp)
 /* 0284 */ addiu  $a0, $a0, -0x4000
 /* 0288 */ sll    $t3, $a0, 16
 /* 028C */ jalr   $t9
@@ -217,13 +217,13 @@ glabel camOrbitUpdate
 /* 0294 */ lw     $gp, 0x28($sp)
 /* 0298 */ swc1   $f0, 0x3C($sp)
 /* 029C */ lh     $a0, 0x2($s0)
-/* 02A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 02A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x28($sp)
 /* 02B0 */ swc1   $f0, 0x38($sp)
 /* 02B4 */ lh     $a0, 0x2($s0)
-/* 02B8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 02B8 */ lw     $t9, GOT_mathSinF($gp)
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x28($sp)

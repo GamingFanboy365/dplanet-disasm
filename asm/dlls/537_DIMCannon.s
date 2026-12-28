@@ -19,7 +19,7 @@ got_import objAllocMessages, 0x10
 got_import objSetOrder, 0x14
 got_import dllLoad, 0x18
 got_import bitTableGet, 0x1C
-got_import objAddToGroup, 0x20
+got_import objAddObjectType, 0x20
 got_import objGetSidekick, 0x24
 got_import objGetPlayer, 0x28
 got_import objSetAnim, 0x2C
@@ -33,7 +33,7 @@ got_import objAdvanceAnim, 0x48
 got_import objDrawModel, 0x4C
 got_import objGetAttachPoint, 0x50
 got_import dllFree, 0x54
-got_import objRemoveFromGroup, 0x58
+got_import objFreeObjectType, 0x58
 got_import objFindJoint, 0x5C
 got_import joyClampStickX, 0x60
 got_import joyGetButtons, 0x64
@@ -41,14 +41,14 @@ got_import joyGetReleased, 0x68
 got_import joyGetPressed, 0x6C
 got_import sqrtf, 0x70
 got_import arctan2f, 0x74
-got_import sinCosF_A, 0x78
-got_import sinCosF_B, 0x7C
+got_import mathSinF, 0x78
+got_import mathCosF, 0x7C
 got_import objNewPlacement, 0x80
-got_import objCreate, 0x84
+got_import objSetupObject, 0x84
 got_import mathRnd, 0x88
 got_import objMove, 0x8C
 got_import objSetAttack, 0x90
-got_import objDelete, 0x94
+got_import objFreeObject, 0x94
 got_import gDLL_modgfx, 0x98
 got_import gDLL_expgfx, 0x9C
 dll_gp_relocs
@@ -158,7 +158,7 @@ glabel DIMCannon_setup
 /* 013C */ addiu  $t8, $zero, 0x4
 /* 0140 */ sb     $t8, 0x24($t9)
 .L144:
-/* 0144 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0144 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0148 */ or     $a0, $s0, $zero
 /* 014C */ addiu  $a1, $zero, 0x4
 /* 0150 */ jalr   $t9
@@ -776,7 +776,7 @@ glabel DIMCannon_free
 /* 0A18 */ lw     $a0, %lo(data_0)($a0)
 /* 0A1C */ lw     $gp, 0x18($sp)
 .LA20:
-/* 0A20 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A20 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A24 */ lw     $a0, 0x20($sp)
 /* 0A28 */ addiu  $a1, $zero, 0x4
 /* 0A2C */ jalr   $t9
@@ -1131,7 +1131,7 @@ glabel DIMCannon_aimAt
 /* 0F1C */ sll    $a0, $t8, 16
 /* 0F20 */ sra    $t9, $a0, 16
 /* 0F24 */ or     $a0, $t9, $zero
-/* 0F28 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F28 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F2C */ or     $s0, $t8, $zero
 /* 0F30 */ jalr   $t9
 /* 0F34 */ nop
@@ -1154,7 +1154,7 @@ glabel DIMCannon_aimAt
 /* 0F78 */ lw     $gp, 0x50($sp)
 /* 0F7C */ mov.s  $f22, $f0
 .LF80:
-/* 0F80 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0F80 */ lw     $t9, GOT_mathCosF($gp)
 /* 0F84 */ sll    $a0, $s0, 16
 /* 0F88 */ sra    $t0, $a0, 16
 /* 0F8C */ jalr   $t9
@@ -1336,7 +1336,7 @@ glabel DIMCannon_fire
 /* 1208 */ lh     $t2, 0x0($s2)
 /* 120C */ sra    $t3, $t2, 8
 /* 1210 */ sb     $t3, 0x18($v0)
-/* 1214 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1214 */ lw     $t9, GOT_mathSinF($gp)
 /* 1218 */ lw     $t4, 0x34($sp)
 /* 121C */ jalr   $t9
 /* 1220 */ lh     $a0, 0x0($t4)
@@ -1349,7 +1349,7 @@ glabel DIMCannon_fire
 /* 123C */ mfc1   $t6, $f18
 /* 1240 */ nop
 /* 1244 */ sh     $t6, 0x1A($t7)
-/* 1248 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1248 */ lw     $t9, GOT_mathCosF($gp)
 /* 124C */ lw     $t8, 0x34($sp)
 /* 1250 */ jalr   $t9
 /* 1254 */ lh     $a0, 0x0($t8)
@@ -1364,7 +1364,7 @@ glabel DIMCannon_fire
 /* 1278 */ mfc1   $t0, $f8
 /* 127C */ nop
 /* 1280 */ sh     $t0, 0x1C($a0)
-/* 1284 */ lw     $t9, GOT_objCreate($gp)
+/* 1284 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1288 */ lb     $a2, 0xAC($s2)
 /* 128C */ sw     $zero, 0x10($sp)
 /* 1290 */ jalr   $t9
@@ -1426,7 +1426,7 @@ glabel DIMCannon_setupBall
 /* 1358 */ swc1   $f8, 0x24($sp)
 /* 135C */ lh     $t9, 0x1C($a1)
 /* 1360 */ mtc1   $t9, $f10
-/* 1364 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1364 */ lw     $t9, GOT_mathSinF($gp)
 /* 1368 */ cvt.s.w $f16, $f10
 /* 136C */ mul.s  $f18, $f16, $f0
 /* 1370 */ swc1   $f18, 0x20($sp)
@@ -1442,7 +1442,7 @@ glabel DIMCannon_setupBall
 /* 1398 */ lwc1   $f8, 0x24($sp)
 /* 139C */ neg.s  $f10, $f8
 /* 13A0 */ swc1   $f10, 0x28($a2)
-/* 13A4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 13A4 */ lw     $t9, GOT_mathCosF($gp)
 /* 13A8 */ jalr   $t9
 /* 13AC */ nop
 /* 13B0 */ lwc1   $f16, 0x20($sp)
@@ -1539,7 +1539,7 @@ glabel DIMCannon_updateBall
 /* 1508 */ nop
 /* 150C */ lw     $gp, 0x20($sp)
 /* 1510 */ or     $a0, $s0, $zero
-/* 1514 */ lw     $t9, GOT_objDelete($gp)
+/* 1514 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1518 */ jalr   $t9
 /* 151C */ nop
 /* 1520 */ lw     $gp, 0x20($sp)
@@ -1556,7 +1556,7 @@ glabel DIMCannon_updateBall
 /* 1544 */ nop
 /* 1548 */ lw     $gp, 0x20($sp)
 /* 154C */ or     $a0, $s0, $zero
-/* 1550 */ lw     $t9, GOT_objDelete($gp)
+/* 1550 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1554 */ jalr   $t9
 /* 1558 */ nop
 /* 155C */ lw     $gp, 0x20($sp)
@@ -1568,7 +1568,7 @@ glabel DIMCannon_updateBall
 /* 1570 */ slti   $at, $t1, 0x4B1
 /* 1574 */ bnez   $at, .L1590
 /* 1578 */ sw     $t1, 0xDC($s0)
-/* 157C */ lw     $t9, GOT_objDelete($gp)
+/* 157C */ lw     $t9, GOT_objFreeObject($gp)
 /* 1580 */ or     $a0, $s0, $zero
 /* 1584 */ jalr   $t9
 /* 1588 */ nop
@@ -1685,7 +1685,7 @@ glabel DIMCannon_explode
 /* 1724 */ swc1   $f6, 0xC($v0)
 /* 1728 */ lwc1   $f8, 0x14($s0)
 /* 172C */ swc1   $f8, 0x10($v0)
-/* 1730 */ lw     $t9, GOT_objCreate($gp)
+/* 1730 */ lw     $t9, GOT_objSetupObject($gp)
 /* 1734 */ lw     $t0, 0x30($s0)
 /* 1738 */ lb     $a2, 0xAC($s0)
 /* 173C */ jalr   $t9

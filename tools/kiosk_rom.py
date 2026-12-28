@@ -258,12 +258,12 @@ IMPORTS = ((1, 1, 13), (2, 12, 1), (14, 93, 14), (107, 1, 482), (108, 1, 107), (
            (508, 2, 498), (510, 5, 506), (515, 7, 512))
 # Two functions that print a warning and an error: the ROM has one, diPrintf, which does nothing.
 PRINT_IMPORTS, DIPRINTF = (109, 240), 204
-# A function that creates an object from a placement, in the room of another: the ROM's modules call objCreate for it.
+# A function that creates an object from a placement, in the room of another: the ROM's modules call objSetupObject for it.
 CREATE_IMPORT = 447
 CREATE = bytes.fromhex("27bdffe0 afbf001c"  # addiu sp, -0x20;  sw ra, 0x1c(sp)
                        "8c880030 00a02025"  # lw t0, 0x30(a0);  move a0, a1
                        "24050005 2406ffff"  # li a1, 5;         li a2, -1
-                       "2407ffff 0c0084fb"  # li a3, -1;        jal objCreate
+                       "2407ffff 0c0084fb"  # li a3, -1;        jal objSetupObject
                        "afa80010 8fbf001c"  # sw t0, 0x10(sp);  lw ra, 0x1c(sp)
                        "03e00008 27bd0020")  # jr ra;           addiu sp, 0x20
 # The player (210) has four new functions, numbers 40 to 43. The core calls the ones behind them by number.

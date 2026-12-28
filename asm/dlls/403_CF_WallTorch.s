@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
-got_import objAddToGroup, 0x18
+got_import objAddObjectType, 0x18
 got_import objGetPlayer, 0x1C
 got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 got_import objGetGroup, 0x30
-got_import objDelete, 0x34
+got_import objFreeObject, 0x34
 got_import gDLL_modgfx, 0x38
 got_import gDLL_expgfx, 0x3C
 dll_gp_relocs
@@ -119,7 +119,7 @@ glabel CF_WallTorch_setup
 /* 011C */ lw     $gp, 0x20($sp)
 /* 0120 */ or     $a0, $s0, $zero
 /* 0124 */ sh     $zero, 0x8($v1)
-/* 0128 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0128 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 012C */ addiu  $a1, $zero, 0x2F
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
@@ -282,7 +282,7 @@ glabel CF_WallTorch_free
 /* 0364 */ sw     $gp, 0x18($sp)
 /* 0368 */ sw     $s0, 0x14($sp)
 /* 036C */ sw     $a1, 0x34($sp)
-/* 0370 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0370 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0374 */ lw     $s0, 0xB8($a0)
 /* 0378 */ sw     $a0, 0x30($sp)
 /* 037C */ jalr   $t9
@@ -315,7 +315,7 @@ glabel CF_WallTorch_free
 /* 03E4 */ lw     $gp, 0x18($sp)
 /* 03E8 */ bnel   $t1, $zero, .L410
 /* 03EC */ sw     $zero, 0x0($s0)
-/* 03F0 */ lw     $t9, GOT_objDelete($gp)
+/* 03F0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03F4 */ lw     $a0, 0x0($s0)
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop

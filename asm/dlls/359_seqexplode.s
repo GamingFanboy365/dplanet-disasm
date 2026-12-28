@@ -15,13 +15,13 @@ dll_export seqexplode_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_animseq, 0x1C
 got_import bitTableSet, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import gDLL_modgfx, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
@@ -58,7 +58,7 @@ glabel seqexplode_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
-/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 003C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0040 */ lw     $v0, 0xB8($a0)
 /* 0044 */ sw     $a2, 0x2C($sp)
 /* 0048 */ sw     $a0, 0x28($sp)
@@ -318,7 +318,7 @@ glabel seqexplode_free
 /* 03C8 */ sw     $gp, 0x18($sp)
 /* 03CC */ sw     $a0, 0x20($sp)
 /* 03D0 */ sw     $a1, 0x24($sp)
-/* 03D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03D4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03D8 */ lw     $a0, 0x20($sp)
 /* 03DC */ addiu  $a1, $zero, 0x1F
 /* 03E0 */ jalr   $t9

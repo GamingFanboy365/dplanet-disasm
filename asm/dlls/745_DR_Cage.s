@@ -20,20 +20,20 @@ got_import objHitsOn, 0x10
 got_import bitTableGet, 0x14
 got_import bitTableSet, 0x18
 got_import objNewPlacement, 0x1C
-got_import objCreate, 0x20
+got_import objSetupObject, 0x20
 got_import gDLL_amsfx, 0x24
-got_import objFindNearestInGroup, 0x28
+got_import objGetNearestType, 0x28
 got_import objGetGroup, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
-got_import sinCosF_A, 0x38
+got_import mathSinF, 0x38
 got_import D_8008C958, 0x3C
 got_import mathRnd, 0x40
 got_import objGetHit, 0x44
 got_import objGetPlayer, 0x48
 got_import objDrawModel, 0x4C
 got_import objGetAttachPoint, 0x50
-got_import objDelete, 0x54
+got_import objFreeObject, 0x54
 got_import diPrintf, 0x58
 dll_gp_relocs
     .word DR_Cage_setup
@@ -162,7 +162,7 @@ glabel DR_Cage_control
 /* 0194 */ swc1   $f8, 0xC($v0)
 /* 0198 */ lwc1   $f10, 0x14($s0)
 /* 019C */ swc1   $f10, 0x10($v0)
-/* 01A0 */ lw     $t9, GOT_objCreate($gp)
+/* 01A0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 01A4 */ lw     $t0, 0x30($s0)
 /* 01A8 */ jalr   $t9
 /* 01AC */ sw     $t0, 0x10($sp)
@@ -204,7 +204,7 @@ glabel DR_Cage_control
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x30($sp)
 .L240:
-/* 0240 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0240 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0244 */ addiu  $a0, $zero, 0xB
 /* 0248 */ or     $a1, $s0, $zero
 /* 024C */ jalr   $t9
@@ -318,7 +318,7 @@ glabel DR_Cage_control
 /* 03E4 */ lw     $gp, 0x30($sp)
 /* 03E8 */ sll    $a0, $v0, 16
 /* 03EC */ sra    $t1, $a0, 16
-/* 03F0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 03F0 */ lw     $t9, GOT_mathSinF($gp)
 /* 03F4 */ sh     $v0, 0x82($sp)
 /* 03F8 */ or     $a0, $t1, $zero
 /* 03FC */ jalr   $t9
@@ -345,7 +345,7 @@ glabel DR_Cage_control
 /* 0450 */ lw     $gp, 0x30($sp)
 /* 0454 */ sll    $a0, $v0, 16
 /* 0458 */ sra    $t2, $a0, 16
-/* 045C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 045C */ lw     $t9, GOT_mathSinF($gp)
 /* 0460 */ sh     $v0, 0x80($sp)
 /* 0464 */ or     $a0, $t2, $zero
 /* 0468 */ jalr   $t9
@@ -634,7 +634,7 @@ glabel DR_Cage_control
 /* 087C */ div    $zero, $t0, $a3
 /* 0880 */ mflo   $t9
 /* 0884 */ sh     $t9, 0x2($t1)
-/* 0888 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0888 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 088C */ bnez   $a3, .L898
 /* 0890 */ nop
 /* 0894 */ break  7
@@ -904,7 +904,7 @@ glabel DR_Cage_free
 /* 0C5C */ lw     $v1, 0x0($v0)
 /* 0C60 */ sw     $zero, 0xC4($v1)
 .LC64:
-/* 0C64 */ lw     $t9, GOT_objDelete($gp)
+/* 0C64 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0C68 */ lw     $a0, 0x0($v0)
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop

@@ -38,8 +38,8 @@ got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import vec3fRotate, 0x28
 got_import objNewPlacement, 0x2C
-got_import objCreate, 0x30
-got_import objDelete, 0x34
+got_import objSetupObject, 0x30
+got_import objFreeObject, 0x34
 got_import objGetList, 0x38
 got_import queueReadFilePart, 0x3C
 got_import gDLL_newlfx, 0x40
@@ -51,7 +51,7 @@ got_import dllLoad, 0x54
 got_import dllFree, 0x58
 got_import D_8008C950, 0x5C
 got_import mmFree, 0x60
-got_import texFree, 0x64
+got_import texFreeTexture, 0x64
 got_import lightGetAmbient, 0x68
 got_import camGetView, 0x6C
 got_import carrierSlotToWorld, 0x70
@@ -1301,7 +1301,7 @@ glabel modgfxUpdate
 /* 111C */ swc1   $f8, 0xC($v0)
 /* 1120 */ lwc1   $f10, 0xE0($sp)
 /* 1124 */ swc1   $f10, 0x10($v0)
-/* 1128 */ lw     $t9, GOT_objCreate($gp)
+/* 1128 */ lw     $t9, GOT_objSetupObject($gp)
 /* 112C */ sw     $zero, 0x10($sp)
 /* 1130 */ jalr   $t9
 /* 1134 */ nop
@@ -1381,7 +1381,7 @@ glabel modgfxUpdate
 /* 124C */ nop
 /* 1250 */ bne    $t8, $t5, .L1384
 /* 1254 */ nop
-/* 1258 */ lw     $t9, GOT_objDelete($gp)
+/* 1258 */ lw     $t9, GOT_objFreeObject($gp)
 /* 125C */ jalr   $t9
 /* 1260 */ nop
 /* 1264 */ lw     $t3, 0x0($s6)
@@ -2544,7 +2544,7 @@ glabel modgfxFreeObject
 /* 2364 */ lw     $a0, 0x0($s0)
 /* 2368 */ beqz   $a0, .L2384
 /* 236C */ nop
-/* 2370 */ lw     $t9, GOT_objDelete($gp)
+/* 2370 */ lw     $t9, GOT_objFreeObject($gp)
 /* 2374 */ jalr   $t9
 /* 2378 */ nop
 /* 237C */ lw     $gp, 0x40($sp)
@@ -2564,7 +2564,7 @@ glabel modgfxFreeObject
 /* 23B0 */ lw     $a0, 0x98($s0)
 /* 23B4 */ beqz   $a0, .L23D4
 /* 23B8 */ nop
-/* 23BC */ lw     $t9, GOT_texFree($gp)
+/* 23BC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 23C0 */ jalr   $t9
 /* 23C4 */ nop
 /* 23C8 */ lw     $s0, 0x0($s1)
@@ -5407,7 +5407,7 @@ glabel modgfxFree
 /* 4D44 */ lw     $a0, 0x0($s0)
 /* 4D48 */ beqz   $a0, .L4D64
 /* 4D4C */ nop
-/* 4D50 */ lw     $t9, GOT_objDelete($gp)
+/* 4D50 */ lw     $t9, GOT_objFreeObject($gp)
 /* 4D54 */ jalr   $t9
 /* 4D58 */ nop
 /* 4D5C */ lw     $gp, 0x3C($sp)
@@ -5427,7 +5427,7 @@ glabel modgfxFree
 /* 4D90 */ lw     $a0, 0x98($s0)
 /* 4D94 */ beqz   $a0, .L4DB4
 /* 4D98 */ nop
-/* 4D9C */ lw     $t9, GOT_texFree($gp)
+/* 4D9C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 4DA0 */ jalr   $t9
 /* 4DA4 */ nop
 /* 4DA8 */ lw     $s0, 0x0($s1)

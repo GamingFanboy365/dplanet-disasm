@@ -33,7 +33,7 @@ got_import objHitsOn, 0x3C
 got_import objPopMessage, 0x40
 got_import gDLL_animseq, 0x44
 got_import objSendMessage, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObject, 0x4C
 got_import objDrawModel, 0x50
 dll_gp_relocs
     .word SidekickBall_setup
@@ -650,7 +650,7 @@ glabel SidekickBall_control
 /* 08CC */ nop
 /* 08D0 */ bc1fl  .L8F4
 /* 08D4 */ mtc1   $at, $f16
-/* 08D8 */ lw     $t9, GOT_objDelete($gp)
+/* 08D8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08DC */ or     $a0, $s4, $zero
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop

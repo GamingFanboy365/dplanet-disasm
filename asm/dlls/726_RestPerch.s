@@ -19,14 +19,14 @@ dll_export RestPerch_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import D_8008C950, 0x18
 got_import bitTableGet, 0x1C
 got_import objGetSidekick, 0x20
 got_import bitTableSet, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 got_import mathRnd, 0x30
 got_import D_8008C958, 0x34
 got_import objGetPlayer, 0x38
@@ -68,7 +68,7 @@ glabel RestPerch_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x18($v0)
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ sw     $v0, 0x24($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -270,7 +270,7 @@ glabel RestPerch_free
 /* 0310 */ sw     $ra, 0x1C($sp)
 /* 0314 */ sw     $gp, 0x18($sp)
 /* 0318 */ sw     $a1, 0x24($sp)
-/* 031C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 031C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0320 */ addiu  $a1, $zero, 0x30
 /* 0324 */ jalr   $t9
 /* 0328 */ nop

@@ -23,7 +23,7 @@ got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
 got_import camSetShake, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import camEnableShakeOffset, 0x34
 got_import D_8008C950, 0x38
 got_import hitTrackHeightNearest, 0x3C
@@ -387,7 +387,7 @@ glabel grenade_control
 /* 04FC */ lh     $t3, 0x29E($s3)
 /* 0500 */ bgtz   $t3, .L51C
 /* 0504 */ nop
-/* 0508 */ lw     $t9, GOT_objDelete($gp)
+/* 0508 */ lw     $t9, GOT_objFreeObject($gp)
 /* 050C */ or     $a0, $s2, $zero
 /* 0510 */ jalr   $t9
 /* 0514 */ nop

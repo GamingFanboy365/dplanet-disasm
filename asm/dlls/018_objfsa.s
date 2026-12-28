@@ -34,8 +34,8 @@ dll_got
 got_import sqrtf, 0x10
 got_import gDLL_objcollide, 0x14
 got_import objSendMessage, 0x18
-got_import sinCosF_A, 0x1C
-got_import sinCosF_B, 0x20
+got_import mathSinF, 0x1C
+got_import mathCosF, 0x20
 got_import D_8008C958, 0x24
 got_import objAdvanceAnim, 0x28
 got_import objHandleAnimEvents, 0x2C
@@ -508,7 +508,7 @@ glabel objfsaRerun
 /* 0608 */ andi   $t7, $t6, 0x1
 /* 060C */ beql   $t7, $zero, .L74C
 /* 0610 */ lw     $ra, 0x1C($sp)
-/* 0614 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0614 */ lw     $t9, GOT_mathSinF($gp)
 /* 0618 */ lh     $a0, 0x0($s0)
 /* 061C */ sw     $a1, 0x2C($sp)
 /* 0620 */ jalr   $t9
@@ -516,7 +516,7 @@ glabel objfsaRerun
 /* 0628 */ lw     $gp, 0x18($sp)
 /* 062C */ lh     $a0, 0x0($s0)
 /* 0630 */ swc1   $f0, 0x24($sp)
-/* 0634 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0634 */ lw     $t9, GOT_mathCosF($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $a1, 0x2C($sp)
@@ -1531,7 +1531,7 @@ glabel objfsaStickToSpeed
 /* 1434 */ lb     $t8, %lo(bss_1C)($t8)
 /* 1438 */ bnel   $t8, $zero, .L14FC
 /* 143C */ lb     $t9, 0x340($s1)
-/* 1440 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1440 */ lw     $t9, GOT_mathSinF($gp)
 /* 1444 */ lw     $a0, GOT_bss($gp)
 /* 1448 */ jalr   $t9
 /* 144C */ lh     $a0, %lo(bss_4)($a0)
@@ -1540,7 +1540,7 @@ glabel objfsaStickToSpeed
 /* 1458 */ lwc1   $f10, 0x44($sp)
 /* 145C */ mul.s  $f8, $f4, $f6
 /* 1460 */ lw     $gp, 0x20($sp)
-/* 1464 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1464 */ lw     $t9, GOT_mathCosF($gp)
 /* 1468 */ lw     $a0, GOT_bss($gp)
 /* 146C */ mul.s  $f12, $f8, $f10
 /* 1470 */ lh     $a0, %lo(bss_4)($a0)
@@ -1604,14 +1604,14 @@ glabel objfsaStickToSpeed
 /* 154C */ swc1   $f2, 0x24($s0)
 /* 1550 */ swc1   $f2, 0x2C($s0)
 .L1554:
-/* 1554 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1554 */ lw     $t9, GOT_mathSinF($gp)
 /* 1558 */ lh     $a0, 0x0($s0)
 /* 155C */ jalr   $t9
 /* 1560 */ nop
 /* 1564 */ lw     $gp, 0x20($sp)
 /* 1568 */ lh     $a0, 0x0($s0)
 /* 156C */ swc1   $f0, 0x2C($sp)
-/* 1570 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1570 */ lw     $t9, GOT_mathCosF($gp)
 /* 1574 */ jalr   $t9
 /* 1578 */ nop
 /* 157C */ lwc1   $f6, 0x24($s0)

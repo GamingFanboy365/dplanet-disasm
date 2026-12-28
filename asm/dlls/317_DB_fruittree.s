@@ -25,9 +25,9 @@ got_import objAddHit, 0x24
 got_import objDrawModel, 0x28
 got_import objGetAttachPoint, 0x2C
 got_import bitTableSet, 0x30
-got_import objDelete, 0x34
+got_import objFreeObject, 0x34
 got_import objNewPlacement, 0x38
-got_import objCreate, 0x3C
+got_import objSetupObject, 0x3C
 dll_gp_relocs
     .word DB_fruittree_setup
     .word DB_fruittree_control
@@ -654,7 +654,7 @@ glabel DB_fruittree_free
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x20($sp)
 /* 08B0 */ lw     $a0, 0x4($s0)
-/* 08B4 */ lw     $t9, GOT_objDelete($gp)
+/* 08B4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
 /* 08C0 */ lw     $gp, 0x20($sp)
@@ -842,7 +842,7 @@ glabel DB_fruittree_createFruit
 /* 0B44 */ lw     $gp, 0x28($sp)
 /* 0B48 */ addiu  $t1, $zero, 0x189
 /* 0B4C */ sh     $t1, 0x26($s0)
-/* 0B50 */ lw     $t9, GOT_objCreate($gp)
+/* 0B50 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0B54 */ lw     $t2, 0x30($s1)
 /* 0B58 */ or     $a0, $s0, $zero
 /* 0B5C */ addiu  $a1, $zero, 0x5

@@ -20,8 +20,8 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import objDrawModel, 0x18
-got_import objRemoveFromGroup, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObjectType, 0x1C
+got_import objFreeObject, 0x20
 got_import bitTableGet, 0x24
 got_import gDLL_animseq, 0x28
 got_import sqrtf, 0x2C
@@ -348,7 +348,7 @@ glabel WallCrawler_free
 /* 03F8 */ sw     $gp, 0x18($sp)
 /* 03FC */ sw     $a1, 0x2C($sp)
 /* 0400 */ or     $a3, $a0, $zero
-/* 0404 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0404 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0408 */ lw     $t6, 0xB8($a3)
 /* 040C */ sw     $a3, 0x28($sp)
 /* 0410 */ or     $a0, $a3, $zero
@@ -360,7 +360,7 @@ glabel WallCrawler_free
 /* 0428 */ lw     $a0, 0xC8($a3)
 /* 042C */ beqz   $a0, .L450
 /* 0430 */ nop
-/* 0434 */ lw     $t9, GOT_objDelete($gp)
+/* 0434 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0438 */ sw     $a3, 0x28($sp)
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -1145,7 +1145,7 @@ glabel WallCrawler_stateDie
 .LF40:
 /* 0F40 */ bnez   $t4, .LF5C
 /* 0F44 */ nop
-/* 0F48 */ lw     $t9, GOT_objDelete($gp)
+/* 0F48 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0F4C */ or     $a0, $s0, $zero
 /* 0F50 */ jalr   $t9
 /* 0F54 */ nop

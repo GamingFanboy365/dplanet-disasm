@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_objcollide, 0x10
 got_import menuSet, 0x14
 got_import D_8008CA24, 0x18
-got_import objAddToGroup, 0x1C
+got_import objAddObjectType, 0x1C
 got_import objGetPlayer, 0x20
 got_import objReactToHit, 0x24
 got_import gDLL_gameplay, 0x28
@@ -27,7 +27,7 @@ got_import D_8008C958, 0x30
 got_import objBlinkEyes, 0x34
 got_import objDrawModel, 0x38
 got_import menuUnset, 0x3C
-got_import objRemoveFromGroup, 0x40
+got_import objFreeObjectType, 0x40
 got_import mtxfFromTransform, 0x44
 got_import mtxfTransformPoint, 0x48
 got_import gDLL_curves, 0x4C
@@ -218,7 +218,7 @@ glabel SHthorntail_setup
 /* 0214 */ or     $a0, $s0, $zero
 /* 0218 */ andi   $t0, $t8, 0xFFF7
 /* 021C */ sb     $t0, 0x4A9($s1)
-/* 0220 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0220 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0224 */ addiu  $a1, $zero, 0x28
 /* 0228 */ jalr   $t9
 /* 022C */ nop
@@ -437,7 +437,7 @@ glabel SHthorntail_free
 /* 0534 */ lw     $gp, 0x18($sp)
 /* 0538 */ lw     $a0, 0x20($sp)
 /* 053C */ addiu  $a1, $zero, 0x28
-/* 0540 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0540 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ lw     $gp, 0x18($sp)

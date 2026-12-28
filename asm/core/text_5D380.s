@@ -2175,10 +2175,10 @@ glabel mtxfPerspective
     /* 5F190 8005E590 00000000 */  nop
     /* 5F194 8005E594 00047C00 */  sll        $t7, $a0, 16
     /* 5F198 8005E598 000F2403 */  sra        $a0, $t7, 16
-    /* 5F19C 8005E59C 0C005851 */  jal        sinCosF_B
+    /* 5F19C 8005E59C 0C005851 */  jal        mathCosF
     /* 5F1A0 8005E5A0 AFA40018 */   sw        $a0, 0x18($sp)
     /* 5F1A4 8005E5A4 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 5F1A8 8005E5A8 0C005844 */  jal        sinCosF_A
+    /* 5F1A8 8005E5A8 0C005844 */  jal        mathSinF
     /* 5F1AC 8005E5AC E7A0001C */   swc1      $f0, 0x1C($sp)
     /* 5F1B0 8005E5B0 C7A4001C */  lwc1       $f4, 0x1C($sp)
     /* 5F1B4 8005E5B4 C7A6003C */  lwc1       $f6, 0x3C($sp)

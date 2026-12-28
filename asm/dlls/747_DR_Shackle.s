@@ -17,7 +17,7 @@ dll_export DR_Shackle_getSlot  # 8
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import objGetGroup, 0x18
 got_import gDLL_animseq, 0x1C
@@ -26,7 +26,7 @@ got_import sqrtf, 0x24
 got_import mathRnd, 0x28
 got_import objDrawModel, 0x2C
 got_import objGetAttachPoint, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 got_import arctan2f, 0x38
 dll_gp_relocs
     .word DR_Shackle_setup
@@ -60,7 +60,7 @@ glabel DR_Shackle_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0038 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 003C */ lw     $v1, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ addiu  $a1, $zero, 0x39
@@ -412,7 +412,7 @@ glabel DR_Shackle_free
 /* 052C */ sw     $ra, 0x1C($sp)
 /* 0530 */ sw     $gp, 0x18($sp)
 /* 0534 */ sw     $a1, 0x24($sp)
-/* 0538 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0538 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 053C */ addiu  $a1, $zero, 0x39
 /* 0540 */ jalr   $t9
 /* 0544 */ nop

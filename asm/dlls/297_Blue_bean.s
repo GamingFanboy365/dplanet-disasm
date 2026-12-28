@@ -20,7 +20,7 @@ got_import objAllocMessages, 0x14
 got_import objGetPlayer, 0x18
 got_import objPopMessage, 0x1C
 got_import D_8008C950, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import objHitsOn, 0x28
 got_import D_8008C958, 0x2C
 got_import gDLL_partfx, 0x30
@@ -252,7 +252,7 @@ glabel Blue_bean_control
 /* 02C4 */ bgtzl  $t9, .L1154
 /* 02C8 */ lw     $ra, 0x34($sp)
 /* 02CC */ sh     $zero, 0x14($s1)
-/* 02D0 */ lw     $t9, GOT_objDelete($gp)
+/* 02D0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 02D4 */ or     $a0, $s0, $zero
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop

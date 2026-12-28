@@ -15,19 +15,31 @@ Names found in this way carry the note "DKR" and a percentage in [https://github
 
 The crash screen for the graphics chip gives its own version: 2.8, of 14 December 1998, by L. Schuneman. So it is older than the game around it.
 
+Not everything is used. The functions that split the screen for up to four players and share out the controllers are still there, but nothing calls them.
+
 == In the data ==
 
-* Some textures are identical, for example large orange digits, a wheel, white smoke and a blade of grass.
-* A good part of the instrument samples is identical.
+* 23 models come from the older game. Among them are five wooden doors with golden balloons, two palm trees with a "PARTY" banner, the head of a yellow dinosaur, a key, the Nintendo 64 logo and the Rare logo. None of them is seen in the game.
+* The signs, the arrow and the blue shapes that stand in for invisible objects such as triggers and cameras come from it too.
+* 65 textures and two fonts are identical. The smoke in many effects is the smoke of the older game, turned upside down.
+* 70 instrument samples and two ambient samples are identical. No tune and no track is left.
+
+The list with all numbers is in [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/unused_content.md#diddy-kong-racing unused content].
+
+== Could the racing game be rebuilt from this one? ==
+
+No, only its foundations are here. Of the 1,627 functions of ''Diddy Kong Racing'' itself about 143 can be recognised, 6 % of the code: start-up, memory, unpacking, fonts, matrices, camera and sound. The code for driving, items, bosses, computer racers, race display and menus is not here, and neither is any course. Together with the files on a later [[Star Fox Adventures Connection|''Star Fox Adventures'' disc]], 16 % of its 3D textures and 29 % of its 2D textures can be found.
+
+The [https://github.com/GamingFanboy365/dkr64-disasm/blob/main/docs/dinosaur_planet.md disassembly of ''Diddy Kong Racing''] has the full table, and a tool that puts the older pictures from both games into one's own ROM of the racing game.
 
 == In the game ==
 
 * A [[Ice Mountain|race]] is part of the story in two places, and more were begun. See [[CloudRunner Fortress]] and [[Golden Plains]].
-* DLL 4 is a checkpoint library for races.
+* DLL 4 is a checkpoint library for races. The idea is the same, numbered gates that decide the places, but the code is new.
 
 == Sources ==
 
-* The ROM, compared with ''Diddy Kong Racing'' (US version 1.1).
+* The ROM, compared with four versions of ''Diddy Kong Racing''.
 * Web pages linked above.
 
 [[Category:Development]]

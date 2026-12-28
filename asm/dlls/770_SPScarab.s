@@ -15,8 +15,8 @@ dll_export SPScarab_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import sinCosF_A, 0x10
-got_import sinCosF_B, 0x14
+got_import mathSinF, 0x10
+got_import mathCosF, 0x14
 got_import mathRnd, 0x18
 got_import D_8008C958, 0x1C
 got_import objMove, 0x20
@@ -66,7 +66,7 @@ glabel SPScarab_setup
 /* 0058 */ lb     $t9, 0x18($s0)
 /* 005C */ sll    $t0, $t9, 8
 /* 0060 */ sh     $t0, 0x0($a2)
-/* 0064 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0064 */ lw     $t9, GOT_mathSinF($gp)
 /* 0068 */ lh     $a0, 0x0($a2)
 /* 006C */ sw     $a2, 0x28($sp)
 /* 0070 */ jalr   $t9
@@ -76,7 +76,7 @@ glabel SPScarab_setup
 /* 0080 */ neg.s  $f4, $f0
 /* 0084 */ lh     $a0, 0x0($a2)
 /* 0088 */ swc1   $f4, 0x24($a2)
-/* 008C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 008C */ lw     $t9, GOT_mathCosF($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $a2, 0x28($sp)

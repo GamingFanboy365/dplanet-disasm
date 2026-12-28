@@ -31,8 +31,8 @@ got_import gDLL_camcontrol, 0x38
 got_import objGetSidekick, 0x3C
 got_import objDrawModel, 0x40
 got_import camDisableShakeOffset, 0x44
-got_import objRemoveFromGroup, 0x48
-got_import objDelete, 0x4C
+got_import objFreeObjectType, 0x48
+got_import objFreeObject, 0x4C
 got_import menuUnset, 0x50
 got_import dllFree, 0x54
 got_import gDLL_gameplay, 0x58
@@ -51,7 +51,7 @@ got_import D_80092A70, 0x88
 got_import D_80092A74, 0x8C
 got_import gDLL_partfx, 0x90
 got_import objFindTexture, 0x94
-got_import sinCosF_A, 0x98
+got_import mathSinF, 0x98
 got_import gDLL_newlfx, 0x9C
 got_import mtxfTransformPoint, 0xA0
 got_import memcpy, 0xA4
@@ -60,7 +60,7 @@ got_import camSetShake, 0xAC
 got_import objGetAttachPoint, 0xB0
 got_import objGetAttachMatrix, 0xB4
 got_import objNewPlacement, 0xB8
-got_import objCreate, 0xBC
+got_import objSetupObject, 0xBC
 got_import objSetAnim, 0xC0
 got_import objSetAttack, 0xC4
 dll_gp_relocs
@@ -711,14 +711,14 @@ glabel DIM_Boss_free
 /* 08EC */ lw     $gp, 0x18($sp)
 /* 08F0 */ or     $a0, $s0, $zero
 /* 08F4 */ addiu  $a1, $zero, 0x4
-/* 08F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 08F8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
 /* 0904 */ lw     $a0, 0xC8($s0)
 /* 0908 */ lw     $gp, 0x18($sp)
 /* 090C */ beqz   $a0, .L928
 /* 0910 */ nop
-/* 0914 */ lw     $t9, GOT_objDelete($gp)
+/* 0914 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0918 */ jalr   $t9
 /* 091C */ nop
 /* 0920 */ lw     $gp, 0x18($sp)
@@ -1099,7 +1099,7 @@ glabel DIM_Boss_seqCallback
 /* 0E60 */ andi   $t6, $t5, 0xFF7F
 /* 0E64 */ bnez   $t7, .LE80
 /* 0E68 */ sb     $t6, 0xAF($s2)
-/* 0E6C */ lw     $t9, GOT_objDelete($gp)
+/* 0E6C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0E70 */ or     $a0, $s2, $zero
 /* 0E74 */ jalr   $t9
 /* 0E78 */ nop
@@ -1462,7 +1462,7 @@ glabel DIM_Boss_fight
 .L13B4:
 /* 13B4 */ beql   $a0, $zero, .L13D8
 /* 13B8 */ lh     $t9, 0x3B6($s2)
-/* 13BC */ lw     $t9, GOT_objDelete($gp)
+/* 13BC */ lw     $t9, GOT_objFreeObject($gp)
 /* 13C0 */ jalr   $t9
 /* 13C4 */ nop
 /* 13C8 */ lw     $gp, 0x30($sp)
@@ -2127,7 +2127,7 @@ glabel DIM_Boss_updateEffects
 /* 1D8C */ andi   $t2, $t1, 0x8
 /* 1D90 */ beql   $t2, $zero, .L1E04
 /* 1D94 */ sh     $t0, 0x4($s5)
-/* 1D98 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1D98 */ lw     $t9, GOT_mathSinF($gp)
 /* 1D9C */ lh     $a0, 0x4($s5)
 /* 1DA0 */ jalr   $t9
 /* 1DA4 */ nop
@@ -3072,7 +3072,7 @@ glabel DIM_Boss_createLight
 /* 2BB8 */ lw     $a0, 0x8($v1)
 /* 2BBC */ beql   $a0, $zero, .L2BE0
 /* 2BC0 */ lw     $v0, 0x30($sp)
-/* 2BC4 */ lw     $t9, GOT_objDelete($gp)
+/* 2BC4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 2BC8 */ sw     $v1, 0x28($sp)
 /* 2BCC */ jalr   $t9
 /* 2BD0 */ nop
@@ -3080,7 +3080,7 @@ glabel DIM_Boss_createLight
 /* 2BD8 */ lw     $v1, 0x28($sp)
 /* 2BDC */ lw     $v0, 0x30($sp)
 .L2BE0:
-/* 2BE0 */ lw     $t9, GOT_objCreate($gp)
+/* 2BE0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 2BE4 */ or     $a0, $s0, $zero
 /* 2BE8 */ lw     $t4, 0x30($v0)
 /* 2BEC */ lb     $a2, 0xAC($v0)
@@ -3131,7 +3131,7 @@ glabel DIM_Boss_spit
 /* 2C94 */ sh     $a3, 0x1E($v0)
 /* 2C98 */ sh     $a3, 0x20($v0)
 /* 2C9C */ swc1   $f8, 0x10($v0)
-/* 2CA0 */ lw     $t9, GOT_objCreate($gp)
+/* 2CA0 */ lw     $t9, GOT_objSetupObject($gp)
 /* 2CA4 */ sw     $zero, 0x10($sp)
 /* 2CA8 */ addiu  $a1, $zero, 0x5
 /* 2CAC */ jalr   $t9
@@ -4343,7 +4343,7 @@ glabel DIM_Boss_logicEnd
 /* 3E04 */ andi   $t5, $t4, 0xFF7F
 /* 3E08 */ bnez   $t6, .L3E24
 /* 3E0C */ sb     $t5, 0xAF($s0)
-/* 3E10 */ lw     $t9, GOT_objDelete($gp)
+/* 3E10 */ lw     $t9, GOT_objFreeObject($gp)
 /* 3E14 */ or     $a0, $s0, $zero
 /* 3E18 */ jalr   $t9
 /* 3E1C */ nop

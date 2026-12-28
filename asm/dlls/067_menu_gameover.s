@@ -17,7 +17,7 @@ got_import fontLoad, 0x18
 got_import gDLL_gametext, 0x1C
 got_import menuGetCanContinue, 0x20
 got_import gDLL_picmenu, 0x24
-got_import texFree, 0x28
+got_import texFreeTexture, 0x28
 got_import fontUnload, 0x2C
 got_import mmFree, 0x30
 got_import objGetPlayer, 0x34
@@ -164,7 +164,7 @@ glabel menu_gameover_dtor
 /* 01A8 */ sw     $ra, 0x1C($sp)
 /* 01AC */ sw     $gp, 0x18($sp)
 /* 01B0 */ sw     $a0, 0x20($sp)
-/* 01B4 */ lw     $t9, GOT_texFree($gp)
+/* 01B4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01B8 */ lw     $a0, GOT_bss($gp)
 /* 01BC */ jalr   $t9
 /* 01C0 */ lw     $a0, %lo(bss_4)($a0)

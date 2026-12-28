@@ -15,7 +15,7 @@ dll_export DBExpWall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import mmAlloc, 0x18
 got_import bcopy, 0x1C
@@ -24,7 +24,7 @@ got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
 got_import objDrawModel, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 got_import vec3fRotate, 0x38
 got_import sqrtf, 0x3C
 got_import guNormalize, 0x40
@@ -77,7 +77,7 @@ glabel DBExpWall_setup
 /* 0048 */ sw     $s3, 0x24($sp)
 /* 004C */ sw     $s2, 0x20($sp)
 /* 0050 */ sw     $a1, 0x6C($sp)
-/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0054 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0058 */ or     $a0, $s0, $zero
 /* 005C */ addiu  $a1, $zero, 0x23
 /* 0060 */ jalr   $t9
@@ -898,7 +898,7 @@ glabel DBExpWall_free
 /* 0C1C */ sw     $ra, 0x1C($sp)
 /* 0C20 */ sw     $gp, 0x18($sp)
 /* 0C24 */ sw     $a1, 0x24($sp)
-/* 0C28 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0C28 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0C2C */ addiu  $a1, $zero, 0x23
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop

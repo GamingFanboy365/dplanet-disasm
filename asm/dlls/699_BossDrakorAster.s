@@ -27,13 +27,13 @@ got_import camSetShake, 0x30
 got_import objSetHitRadius, 0x34
 got_import objSetAttack, 0x38
 got_import D_8008C950, 0x3C
-got_import objDelete, 0x40
+got_import objFreeObject, 0x40
 got_import objHitsOn, 0x44
 got_import sqrtf, 0x48
 got_import D_8008C958, 0x4C
 got_import objMove, 0x50
 got_import objNewPlacement, 0x54
-got_import objCreate, 0x58
+got_import objSetupObject, 0x58
 dll_gp_relocs
     .word BossDrakorAster_setup
     .word BossDrakorAster_control
@@ -515,7 +515,7 @@ glabel BossDrakorAster_control
 /* 06FC */ andi   $t1, $t0, 0x1
 /* 0700 */ beqz   $t1, .L720
 /* 0704 */ nop
-/* 0708 */ lw     $t9, GOT_objDelete($gp)
+/* 0708 */ lw     $t9, GOT_objFreeObject($gp)
 /* 070C */ or     $a0, $s0, $zero
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
@@ -914,7 +914,7 @@ glabel BossDrakorAster_createFragment
 /* 0CA8 */ sb     $v1, 0x7($v0)
 /* 0CAC */ sub.s  $f16, $f8, $f18
 /* 0CB0 */ swc1   $f16, 0x10($v0)
-/* 0CB4 */ lw     $t9, GOT_objCreate($gp)
+/* 0CB4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0CB8 */ sw     $zero, 0x10($sp)
 /* 0CBC */ jalr   $t9
 /* 0CC0 */ nop

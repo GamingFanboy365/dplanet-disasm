@@ -14,7 +14,7 @@ dll_got
 got_import rcpSetFillColour, 0x10
 got_import menuSetFieldC888, 0x14
 got_import texLoad, 0x18
-got_import texFree, 0x1C
+got_import texFreeTexture, 0x1C
 got_import D_8008C950, 0x20
 got_import bitTableSet, 0x24
 got_import menuRequest, 0x28
@@ -101,22 +101,22 @@ glabel menu_logo_dtor
 /* 00F8 */ sw     $ra, 0x1C($sp)
 /* 00FC */ sw     $gp, 0x18($sp)
 /* 0100 */ sw     $a0, 0x20($sp)
-/* 0104 */ lw     $t9, GOT_texFree($gp)
+/* 0104 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0108 */ lw     $a0, GOT_bss($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ lw     $a0, %lo(bss_C)($a0)
 /* 0114 */ lw     $gp, 0x18($sp)
-/* 0118 */ lw     $t9, GOT_texFree($gp)
+/* 0118 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 011C */ lw     $a0, GOT_bss($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ lw     $a0, %lo(bss_10)($a0)
 /* 0128 */ lw     $gp, 0x18($sp)
-/* 012C */ lw     $t9, GOT_texFree($gp)
+/* 012C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0130 */ lw     $a0, GOT_bss($gp)
 /* 0134 */ jalr   $t9
 /* 0138 */ lw     $a0, %lo(bss_14)($a0)
 /* 013C */ lw     $gp, 0x18($sp)
-/* 0140 */ lw     $t9, GOT_texFree($gp)
+/* 0140 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0144 */ lw     $a0, GOT_bss($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ lw     $a0, %lo(bss_18)($a0)

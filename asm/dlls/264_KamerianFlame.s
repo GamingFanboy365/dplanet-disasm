@@ -19,7 +19,7 @@ got_import objHitsOff, 0x10
 got_import gDLL_amsfx, 0x14
 got_import gDLL_partfx, 0x18
 got_import D_8008C950, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import D_8008C958, 0x24
 got_import arctan2f, 0x28
 got_import sqrtf, 0x2C
@@ -236,7 +236,7 @@ glabel KamerianFlame_control
 /* 02C0 */ bnez   $at, .L2E4
 /* 02C4 */ or     $v1, $t6, $zero
 /* 02C8 */ sb     $zero, 0x36($s1)
-/* 02CC */ lw     $t9, GOT_objDelete($gp)
+/* 02CC */ lw     $t9, GOT_objFreeObject($gp)
 /* 02D0 */ or     $a0, $s1, $zero
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop

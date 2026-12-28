@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import gDLL_hud, 0x18
 got_import gDLL_animseq, 0x1C
 got_import bitTableSet, 0x20
 got_import joyMaskButtons, 0x24
 got_import objUpdateDefPoints, 0x28
 got_import objDrawModel, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 dll_gp_relocs
     .word CFPrisonLock_setup
     .word CFPrisonLock_control
@@ -91,7 +91,7 @@ glabel CFPrisonLock_setup
 /* 00B4 */ lw     $gp, 0x18($sp)
 /* 00B8 */ lw     $a0, 0x28($sp)
 /* 00BC */ sb     $v0, 0x0($t8)
-/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00C0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C4 */ addiu  $a1, $zero, 0x11
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -363,7 +363,7 @@ glabel CFPrisonLock_free
 /* 0474 */ sw     $ra, 0x1C($sp)
 /* 0478 */ sw     $gp, 0x18($sp)
 /* 047C */ sw     $a1, 0x24($sp)
-/* 0480 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0480 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0484 */ addiu  $a1, $zero, 0x11
 /* 0488 */ jalr   $t9
 /* 048C */ nop

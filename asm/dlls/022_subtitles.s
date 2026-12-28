@@ -22,7 +22,7 @@ got_import fontLoad, 0x10
 got_func   subtitlesSetPosition, 0x14
 got_import texLoad, 0x18
 got_import fontUnload, 0x1C
-got_import texFree, 0x20
+got_import texFreeTexture, 0x20
 got_func   subtitlesStop, 0x24
 got_import gDLL_gametext, 0x28
 got_import mmFree, 0x2C
@@ -221,7 +221,7 @@ glabel subtitles_dtor
 /* 0234 */ lw     $a0, 0xC8($s0)
 /* 0238 */ beql   $a0, $zero, .L254
 /* 023C */ lw     $a0, 0x188($s0)
-/* 0240 */ lw     $t9, GOT_texFree($gp)
+/* 0240 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x28($sp)
@@ -229,7 +229,7 @@ glabel subtitles_dtor
 .L254:
 /* 0254 */ beql   $a0, $zero, .L270
 /* 0258 */ addiu  $s1, $s1, 0x18
-/* 025C */ lw     $t9, GOT_texFree($gp)
+/* 025C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x28($sp)
@@ -241,13 +241,13 @@ glabel subtitles_dtor
 /* 027C */ bnel   $s3, $s4, .L230
 /* 0280 */ or     $s1, $zero, $zero
 /* 0284 */ lw     $s0, GOT_bss($gp)
-/* 0288 */ lw     $t9, GOT_texFree($gp)
+/* 0288 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 028C */ addiu  $s0, $s0, %lo(bss_10)
 /* 0290 */ jalr   $t9
 /* 0294 */ lw     $a0, 0x0($s0)
 /* 0298 */ lw     $gp, 0x28($sp)
 /* 029C */ lw     $a0, 0xC($s0)
-/* 02A0 */ lw     $t9, GOT_texFree($gp)
+/* 02A0 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x28($sp)
@@ -1736,7 +1736,7 @@ glabel subtitlesParse
 /* 181C */ lw     $a0, 0xC8($s0)
 /* 1820 */ beql   $a0, $zero, .L1840
 /* 1824 */ lw     $a0, 0x188($s0)
-/* 1828 */ lw     $t9, GOT_texFree($gp)
+/* 1828 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 182C */ jalr   $t9
 /* 1830 */ nop
 /* 1834 */ lw     $gp, 0x3C($sp)
@@ -1745,7 +1745,7 @@ glabel subtitlesParse
 .L1840:
 /* 1840 */ beql   $a0, $zero, .L1860
 /* 1844 */ addiu  $s1, $s1, 0x1
-/* 1848 */ lw     $t9, GOT_texFree($gp)
+/* 1848 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 184C */ jalr   $t9
 /* 1850 */ nop
 /* 1854 */ lw     $gp, 0x3C($sp)

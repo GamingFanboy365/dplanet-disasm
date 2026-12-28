@@ -397,7 +397,7 @@ glabel fontUnload
     /* D838 8000CC38 00005080 */   sll       $t2, $zero, 2
     /* D83C 8000CC3C 024A8021 */  addu       $s0, $s2, $t2
   .L8000CC40:
-    /* D840 8000CC40 0C00F690 */  jal        texFree
+    /* D840 8000CC40 0C00F690 */  jal        texFreeTexture
     /* D844 8000CC44 8E0400C0 */   lw        $a0, 0xC0($s0)
     /* D848 8000CC48 26310001 */  addiu      $s1, $s1, 0x1
     /* D84C 8000CC4C 2A210040 */  slti       $at, $s1, 0x40

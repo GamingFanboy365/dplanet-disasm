@@ -25,7 +25,7 @@ got_import objSetAnim, 0x14
 got_import texLoad, 0x18
 got_import dllLoad, 0x1C
 got_import objGetPlayer, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import objGetGroup, 0x28
 got_import joyClampStickX, 0x2C
 got_import joyClampStickY, 0x30
@@ -44,15 +44,15 @@ got_import menuRequest, 0x60
 got_import menuSetCanContinue, 0x64
 got_import vec3fRotate, 0x68
 got_import objNewPlacement, 0x6C
-got_import objCreate, 0x70
+got_import objSetupObject, 0x70
 got_import gDLL_minic, 0x74
-got_import sinCosF_B, 0x78
-got_import sinCosF_A, 0x7C
+got_import mathCosF, 0x78
+got_import mathSinF, 0x7C
 got_import gDLL_camcontrol, 0x80
 got_import gDLL_animseq, 0x84
 got_import objDrawModel, 0x88
 got_import gDLL_expgfx, 0x8C
-got_import texFree, 0x90
+got_import texFreeTexture, 0x90
 got_import dllFree, 0x94
 got_import objSetCarrier, 0x98
 dll_gp_relocs
@@ -174,7 +174,7 @@ glabel SB_Cloudrunner_control
 /* 0174 */ lb     $t3, 0x5A($s1)
 /* 0178 */ beql   $t3, $zero, .L19C
 /* 017C */ lw     $v0, 0x0($s1)
-/* 0180 */ lw     $t9, GOT_objDelete($gp)
+/* 0180 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0184 */ or     $a0, $s0, $zero
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -907,7 +907,7 @@ glabel SB_Cloudrunner_control
 /* 0C5C */ lwc1   $f10, 0x58($sp)
 /* 0C60 */ add.s  $f8, $f10, $f4
 /* 0C64 */ swc1   $f8, 0x10($v0)
-/* 0C68 */ lw     $t9, GOT_objCreate($gp)
+/* 0C68 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0C6C */ sw     $zero, 0x10($sp)
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
@@ -1009,13 +1009,13 @@ glabel SB_Cloudrunner_control
 /* 0DE8 */ nop
 /* 0DEC */ lw     $gp, 0x30($sp)
 /* 0DF0 */ lh     $a0, 0x56($s1)
-/* 0DF4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0DF4 */ lw     $t9, GOT_mathCosF($gp)
 /* 0DF8 */ jalr   $t9
 /* 0DFC */ nop
 /* 0E00 */ lw     $gp, 0x30($sp)
 /* 0E04 */ swc1   $f0, 0xAC($sp)
 /* 0E08 */ lh     $a0, 0x56($s1)
-/* 0E0C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0E0C */ lw     $t9, GOT_mathSinF($gp)
 /* 0E10 */ jalr   $t9
 /* 0E14 */ nop
 /* 0E18 */ swc1   $f0, 0xA8($sp)
@@ -1249,7 +1249,7 @@ glabel SB_Cloudrunner_free
 /* 1154 */ lw     $a0, %lo(data_0)($a0)
 /* 1158 */ beqz   $a0, .L1170
 /* 115C */ nop
-/* 1160 */ lw     $t9, GOT_texFree($gp)
+/* 1160 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1164 */ jalr   $t9
 /* 1168 */ nop
 /* 116C */ lw     $gp, 0x18($sp)
@@ -1258,7 +1258,7 @@ glabel SB_Cloudrunner_free
 /* 1174 */ lw     $a0, %lo(data_4)($a0)
 /* 1178 */ beqz   $a0, .L1190
 /* 117C */ nop
-/* 1180 */ lw     $t9, GOT_texFree($gp)
+/* 1180 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
 /* 118C */ lw     $gp, 0x18($sp)

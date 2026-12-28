@@ -15,17 +15,17 @@ dll_export CFTreasRobo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_hud, 0x14
 got_import objNewPlacement, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import bitTableGet, 0x20
 got_import bitTableSet, 0x24
-got_import objFindNearestInGroup, 0x28
+got_import objGetNearestType, 0x28
 got_import gDLL_gameplay, 0x2C
 got_import trackGetLayer, 0x30
 got_import trackLayerUp, 0x34
-got_import sinCosF_A, 0x38
+got_import mathSinF, 0x38
 got_import sqrtf, 0x3C
 got_import atan2s, 0x40
 got_import objFindJoint, 0x44
@@ -35,8 +35,8 @@ got_import objDrawModel, 0x50
 got_import objGetAttachPoint, 0x54
 got_import gDLL_partfx, 0x58
 got_import objFindTexture, 0x5C
-got_import objDelete, 0x60
-got_import objRemoveFromGroup, 0x64
+got_import objFreeObject, 0x60
+got_import objFreeObjectType, 0x64
 got_import gDLL_expgfx, 0x68
 got_import guNormalize, 0x6C
 got_import D_8008C958, 0x70
@@ -44,7 +44,7 @@ got_import gDLL_curves, 0x74
 got_import curveMoveAdvance, 0x78
 got_import mathRnd, 0x7C
 got_import D_8008C950, 0x80
-got_import sinCosF_B, 0x84
+got_import mathCosF, 0x84
 got_import arctan2f, 0x88
 dll_gp_relocs
     .word CFTreasRobo_setup
@@ -100,7 +100,7 @@ glabel CFTreasRobo_setup
 /* 005C */ sb     $zero, 0x1A4($v0)
 /* 0060 */ sb     $t6, 0x1A6($v0)
 /* 0064 */ sb     $zero, 0x1A7($v0)
-/* 0068 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0068 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 006C */ addiu  $a1, $zero, 0x35
 /* 0070 */ sw     $v0, 0x2C($sp)
 /* 0074 */ jalr   $t9
@@ -216,7 +216,7 @@ glabel CFTreasRobo_control
 /* 0218 */ sb     $t6, 0x4($v0)
 /* 021C */ sb     $t7, 0x5($v0)
 /* 0220 */ swc1   $f10, 0x10($v0)
-/* 0224 */ lw     $t9, GOT_objCreate($gp)
+/* 0224 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0228 */ lw     $t0, 0x30($s1)
 /* 022C */ addiu  $a1, $zero, 0x5
 /* 0230 */ addiu  $a2, $zero, -0x1
@@ -284,7 +284,7 @@ glabel CFTreasRobo_control
 /* 0314 */ lw     $t2, 0x150($s0)
 /* 0318 */ beql   $t2, $zero, .L38C
 /* 031C */ lbu    $t6, 0x1A3($s0)
-/* 0320 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0320 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0324 */ addiu  $a0, $zero, 0x4
 /* 0328 */ or     $a1, $s1, $zero
 /* 032C */ jalr   $t9
@@ -651,7 +651,7 @@ glabel CFTreasRobo_control
 /* 0878 */ swc1   $f6, 0x10($s1)
 /* 087C */ swc1   $f2, 0x10($s1)
 .L880:
-/* 0880 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0880 */ lw     $t9, GOT_mathSinF($gp)
 /* 0884 */ lh     $a0, 0x19E($s0)
 /* 0888 */ jalr   $t9
 /* 088C */ nop
@@ -682,7 +682,7 @@ glabel CFTreasRobo_control
 /* 08EC */ swc1   $f16, 0x10($s1)
 /* 08F0 */ swc1   $f2, 0x10($s1)
 .L8F4:
-/* 08F4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 08F4 */ lw     $t9, GOT_mathSinF($gp)
 /* 08F8 */ lh     $a0, 0x19E($s0)
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
@@ -829,7 +829,7 @@ glabel CFTreasRobo_control
 /* 0B08 */ lw     $gp, 0x28($sp)
 /* 0B0C */ beqz   $v0, .LB74
 /* 0B10 */ lw     $a2, 0x38($sp)
-/* 0B14 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0B14 */ lw     $t9, GOT_mathSinF($gp)
 /* 0B18 */ lh     $a0, 0x19E($s0)
 /* 0B1C */ sw     $a2, 0x38($sp)
 /* 0B20 */ jalr   $t9
@@ -1103,7 +1103,7 @@ glabel CFTreasRobo_print
 .LF14:
 /* 0F14 */ sh     $t5, 0x8($v0)
 .LF18:
-/* 0F18 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F18 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F1C */ lh     $a0, 0x19E($s1)
 /* 0F20 */ jalr   $t9
 /* 0F24 */ nop
@@ -1207,7 +1207,7 @@ glabel CFTreasRobo_free
 /* 1090 */ lw     $a0, 0x158($v0)
 /* 1094 */ beql   $a0, $zero, .L10C0
 /* 1098 */ lw     $a0, 0x154($v0)
-/* 109C */ lw     $t9, GOT_objDelete($gp)
+/* 109C */ lw     $t9, GOT_objFreeObject($gp)
 /* 10A0 */ sw     $v0, 0x24($sp)
 /* 10A4 */ sw     $a1, 0x2C($sp)
 /* 10A8 */ jalr   $t9
@@ -1222,12 +1222,12 @@ glabel CFTreasRobo_free
 /* 10C4 */ nop
 /* 10C8 */ bnez   $a1, .L10E0
 /* 10CC */ nop
-/* 10D0 */ lw     $t9, GOT_objDelete($gp)
+/* 10D0 */ lw     $t9, GOT_objFreeObject($gp)
 /* 10D4 */ jalr   $t9
 /* 10D8 */ nop
 /* 10DC */ lw     $gp, 0x18($sp)
 .L10E0:
-/* 10E0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 10E0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 10E4 */ lw     $a0, 0x28($sp)
 /* 10E8 */ addiu  $a1, $zero, 0x35
 /* 10EC */ jalr   $t9
@@ -1279,7 +1279,7 @@ glabel CFTreasRobo_grabTreasure
 /* 1180 */ or     $a1, $a0, $zero
 /* 1184 */ lui    $at, 0x43C8
 /* 1188 */ mtc1   $at, $f4
-/* 118C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 118C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 1190 */ addiu  $a0, $zero, 0x21
 /* 1194 */ swc1   $f4, 0x2C($sp)
 /* 1198 */ lw     $t6, 0xB8($a1)
@@ -1857,7 +1857,7 @@ glabel CFTreasRobo_updateSparks
 /* 199C */ lw     $gp, 0x54($sp)
 /* 19A0 */ div    $zero, $fp, $t4
 /* 19A4 */ mflo   $t5
-/* 19A8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 19A8 */ lw     $t9, GOT_mathSinF($gp)
 /* 19AC */ bnez   $t4, .L19B8
 /* 19B0 */ nop
 /* 19B4 */ break  7
@@ -1900,7 +1900,7 @@ glabel CFTreasRobo_updateSparks
 /* 1A40 */ nop
 /* 1A44 */ sll    $t9, $s3, 16
 /* 1A48 */ sra    $s3, $t9, 16
-/* 1A4C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1A4C */ lw     $t9, GOT_mathCosF($gp)
 /* 1A50 */ jalr   $t9
 /* 1A54 */ nop
 /* 1A58 */ lw     $gp, 0x54($sp)
@@ -2023,14 +2023,14 @@ glabel CFTreasRobo_anglesToVector
 /* 1C08 */ sw     $a1, 0x2C($sp)
 /* 1C0C */ sw     $a2, 0x30($sp)
 /* 1C10 */ sw     $a3, 0x34($sp)
-/* 1C14 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1C14 */ lw     $t9, GOT_mathSinF($gp)
 /* 1C18 */ lh     $a0, 0x2E($sp)
 /* 1C1C */ jalr   $t9
 /* 1C20 */ nop
 /* 1C24 */ lw     $gp, 0x18($sp)
 /* 1C28 */ swc1   $f0, 0x24($sp)
 /* 1C2C */ lh     $a0, 0x2A($sp)
-/* 1C30 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1C30 */ lw     $t9, GOT_mathCosF($gp)
 /* 1C34 */ jalr   $t9
 /* 1C38 */ nop
 /* 1C3C */ lwc1   $f4, 0x24($sp)
@@ -2040,7 +2040,7 @@ glabel CFTreasRobo_anglesToVector
 /* 1C4C */ lw     $gp, 0x18($sp)
 /* 1C50 */ mul.s  $f10, $f6, $f8
 /* 1C54 */ swc1   $f10, 0x0($t6)
-/* 1C58 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1C58 */ lw     $t9, GOT_mathCosF($gp)
 /* 1C5C */ lh     $a0, 0x2E($sp)
 /* 1C60 */ jalr   $t9
 /* 1C64 */ nop
@@ -2052,14 +2052,14 @@ glabel CFTreasRobo_anglesToVector
 /* 1C7C */ lw     $gp, 0x18($sp)
 /* 1C80 */ add.s  $f6, $f18, $f4
 /* 1C84 */ swc1   $f6, 0x4($t7)
-/* 1C88 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1C88 */ lw     $t9, GOT_mathSinF($gp)
 /* 1C8C */ lh     $a0, 0x2E($sp)
 /* 1C90 */ jalr   $t9
 /* 1C94 */ nop
 /* 1C98 */ lw     $gp, 0x18($sp)
 /* 1C9C */ swc1   $f0, 0x24($sp)
 /* 1CA0 */ lh     $a0, 0x2A($sp)
-/* 1CA4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1CA4 */ lw     $t9, GOT_mathSinF($gp)
 /* 1CA8 */ jalr   $t9
 /* 1CAC */ nop
 /* 1CB0 */ lwc1   $f8, 0x24($sp)

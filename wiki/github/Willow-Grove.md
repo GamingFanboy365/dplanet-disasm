@@ -24,7 +24,8 @@ may be able to help with the Kamerian Belt that General Scales has lost.
 There is no name sign in the map and no sign text for it. A
 [shrine](Krazoa-Shrines.md) belongs to it, the Test of Magic.
 
-On a later *Star Fox Adventures* disc the map is labelled as not used.
+On a later *Star Fox Adventures* disc the map is labelled as not used, and its objects are gone.
+Its landscape is still there, converted to the GameCube on 3 January 2001 and almost unchanged: 2,725 triangles, all of them the same as here.
 
 ## Sources
 

@@ -19,7 +19,7 @@ dll_export CCvines_getKyteTargetType  # 10
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import bitTableGet, 0x18
 got_import objGetSidekick, 0x1C
@@ -32,7 +32,7 @@ got_import vec3fRotate, 0x34
 got_import gDLL_partfx, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 dll_gp_relocs
     .word CCvines_setup
     .word CCvines_control
@@ -68,7 +68,7 @@ glabel CCvines_setup
 /* 0040 */ addiu  $a1, $zero, 0x30
 /* 0044 */ sb     $zero, 0x0($v0)
 /* 0048 */ swc1   $f4, 0xC($v0)
-/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 004C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -325,7 +325,7 @@ glabel CCvines_free
 /* 03E4 */ sw     $ra, 0x1C($sp)
 /* 03E8 */ sw     $gp, 0x18($sp)
 /* 03EC */ sw     $a1, 0x24($sp)
-/* 03F0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03F0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03F4 */ addiu  $a1, $zero, 0x30
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop

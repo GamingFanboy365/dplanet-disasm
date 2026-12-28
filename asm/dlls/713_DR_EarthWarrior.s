@@ -29,7 +29,7 @@ dll_export DR_EarthWarrior_addEnergy  # 20
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import gDLL_objfsa, 0x14
 got_import gDLL_objcollide, 0x18
 got_import objHitsOn, 0x1C
@@ -60,8 +60,8 @@ got_import sqrtf, 0x7C
 got_import gDLL_newlfx, 0x80
 got_import curveMoveAdvance, 0x84
 got_import arctan2f, 0x88
-got_import sinCosF_A, 0x8C
-got_import sinCosF_B, 0x90
+got_import mathSinF, 0x8C
+got_import mathCosF, 0x90
 got_import D_8008C958, 0x94
 got_import objGetHit, 0x98
 got_import mathRnd, 0x9C
@@ -70,7 +70,7 @@ got_import gDLL_amsfx, 0xA4
 got_import objDrawModel, 0xA8
 got_import objGetAttachPoint, 0xAC
 got_import objGetAttachPoints, 0xB0
-got_import objRemoveFromGroup, 0xB4
+got_import objFreeObjectType, 0xB4
 got_import menuUnset, 0xB8
 got_import gDLL_partfx, 0xBC
 got_import joyGetPressed, 0xC0
@@ -228,7 +228,7 @@ glabel DR_EarthWarrior_setup
 /* 0174 */ sw     $t8, 0xBC($s1)
 /* 0178 */ sll    $t7, $t9, 8
 /* 017C */ sh     $t7, 0x0($s1)
-/* 0180 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0180 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $t1, 0x64($sp)
@@ -1159,7 +1159,7 @@ glabel DR_EarthWarrior_runStates
 /* 0F44 */ lw     $gp, 0x20($sp)
 /* 0F48 */ negu   $a0, $v0
 /* 0F4C */ sll    $t8, $a0, 16
-/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F50 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F54 */ sh     $v0, 0x3A($sp)
 /* 0F58 */ sra    $a0, $t8, 16
 /* 0F5C */ jalr   $t9
@@ -1170,7 +1170,7 @@ glabel DR_EarthWarrior_runStates
 /* 0F70 */ mul.s  $f16, $f8, $f10
 /* 0F74 */ swc1   $f16, 0x288($s0)
 /* 0F78 */ lh     $a0, 0x3A($sp)
-/* 0F7C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0F7C */ lw     $t9, GOT_mathCosF($gp)
 /* 0F80 */ negu   $a0, $a0
 /* 0F84 */ sll    $t1, $a0, 16
 /* 0F88 */ jalr   $t9
@@ -1624,7 +1624,7 @@ glabel DR_EarthWarrior_free
 /* 161C */ sw     $ra, 0x1C($sp)
 /* 1620 */ sw     $gp, 0x18($sp)
 /* 1624 */ sw     $a1, 0x24($sp)
-/* 1628 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 1628 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 162C */ addiu  $a1, $zero, 0xB
 /* 1630 */ jalr   $t9
 /* 1634 */ nop
@@ -1937,7 +1937,7 @@ glabel DR_EarthWarrior_checkDismount
 /* 1A60 */ lw     $gp, 0x38($sp)
 /* 1A64 */ swc1   $f4, 0x48($sp)
 /* 1A68 */ lwc1   $f6, 0x10($s0)
-/* 1A6C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1A6C */ lw     $t9, GOT_mathSinF($gp)
 /* 1A70 */ swc1   $f6, 0x4C($sp)
 /* 1A74 */ lwc1   $f8, 0x14($s0)
 /* 1A78 */ swc1   $f8, 0x50($sp)
@@ -1951,7 +1951,7 @@ glabel DR_EarthWarrior_checkDismount
 /* 1A98 */ lwc1   $f10, 0x48($sp)
 /* 1A9C */ lw     $gp, 0x38($sp)
 /* 1AA0 */ mul.s  $f18, $f0, $f16
-/* 1AA4 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1AA4 */ lw     $t9, GOT_mathCosF($gp)
 /* 1AA8 */ add.s  $f4, $f10, $f18
 /* 1AAC */ swc1   $f4, 0x48($sp)
 /* 1AB0 */ lh     $a0, 0x0($s0)
@@ -3090,7 +3090,7 @@ glabel DR_EarthWarrior_stateWalk
 /* 2A94 */ lh     $a0, 0x2($t8)
 /* 2A98 */ blez   $a0, .L2AD4
 /* 2A9C */ nop
-/* 2AA0 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2AA0 */ lw     $t9, GOT_mathSinF($gp)
 /* 2AA4 */ sw     $t1, 0x20($sp)
 /* 2AA8 */ swc1   $f12, 0x38($sp)
 /* 2AAC */ jalr   $t9
@@ -3104,7 +3104,7 @@ glabel DR_EarthWarrior_stateWalk
 /* 2ACC */ b      .L2B04
 /* 2AD0 */ sub.s  $f12, $f12, $f10
 .L2AD4:
-/* 2AD4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2AD4 */ lw     $t9, GOT_mathSinF($gp)
 /* 2AD8 */ sw     $t1, 0x20($sp)
 /* 2ADC */ swc1   $f12, 0x38($sp)
 /* 2AE0 */ jalr   $t9

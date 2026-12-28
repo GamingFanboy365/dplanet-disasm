@@ -18,11 +18,11 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import mmAlloc, 0x18
-got_import objAddToGroup, 0x1C
+got_import objAddObjectType, 0x1C
 got_import gDLL_animseq, 0x20
 got_import objDrawModel, 0x24
-got_import objRemoveFromGroup, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObjectType, 0x28
+got_import objFreeObject, 0x2C
 got_import bitTableGet, 0x30
 got_import sqrtf, 0x34
 got_import objBlinkEyes, 0x38
@@ -247,7 +247,7 @@ glabel SabreBaddie_setup
 /* 0274 */ or     $v1, $v0, $zero
 .L278:
 /* 0278 */ sb     $zero, 0x0($v1)
-/* 027C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 027C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0280 */ or     $a0, $s1, $zero
 /* 0284 */ addiu  $a1, $zero, 0x4
 /* 0288 */ jalr   $t9
@@ -435,7 +435,7 @@ glabel SabreBaddie_free
 /* 0514 */ sw     $gp, 0x18($sp)
 /* 0518 */ sw     $a1, 0x2C($sp)
 /* 051C */ or     $a3, $a0, $zero
-/* 0520 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0520 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0524 */ lw     $t6, 0xB8($a3)
 /* 0528 */ sw     $a3, 0x28($sp)
 /* 052C */ or     $a0, $a3, $zero
@@ -447,7 +447,7 @@ glabel SabreBaddie_free
 /* 0544 */ lw     $a0, 0xC8($a3)
 /* 0548 */ beqz   $a0, .L56C
 /* 054C */ nop
-/* 0550 */ lw     $t9, GOT_objDelete($gp)
+/* 0550 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0554 */ sw     $a3, 0x28($sp)
 /* 0558 */ jalr   $t9
 /* 055C */ nop

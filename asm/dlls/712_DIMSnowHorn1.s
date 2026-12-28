@@ -30,8 +30,8 @@ dll_header_end
 
 dll_got
 got_import texLoadActual, 0x10
-got_import texFree, 0x14
-got_import objAddToGroup, 0x18
+got_import texFreeTexture, 0x14
+got_import objAddObjectType, 0x18
 got_import gDLL_objfsa, 0x1C
 got_import gDLL_objcollide, 0x20
 got_import menuSet, 0x24
@@ -43,7 +43,7 @@ got_import objLookUpdate, 0x38
 got_import joyGetPressed, 0x3C
 got_import joyMaskButtons, 0x40
 got_import bitTableSet, 0x44
-got_import objFindNearestInGroup, 0x48
+got_import objGetNearestType, 0x48
 got_import objBlinkEyes, 0x4C
 got_import mtxfFromTransform, 0x50
 got_import mtxfTransformPoint, 0x54
@@ -62,7 +62,7 @@ got_import D_80092A90, 0x84
 got_import objDrawModel, 0x88
 got_import objGetAttachPoint, 0x8C
 got_import objGetAttachPoints, 0x90
-got_import objRemoveFromGroup, 0x94
+got_import objFreeObjectType, 0x94
 got_import texResetState, 0x98
 got_import gDLL_partfx, 0x9C
 got_import mathRnd, 0xA0
@@ -71,8 +71,8 @@ got_import objGetDefPoint, 0xA8
 got_import mtxfMulAffine, 0xAC
 got_import objSetNextMatrix, 0xB0
 got_import sqrtf, 0xB4
-got_import sinCosF_A, 0xB8
-got_import sinCosF_B, 0xBC
+got_import mathSinF, 0xB8
+got_import mathCosF, 0xBC
 got_import vec3fDistance, 0xC0
 got_import objSetAnim, 0xC4
 got_import gDLL_animseq, 0xC8
@@ -229,7 +229,7 @@ glabel DIMSnowHorn1_dtor
 .L194:
 /* 0194 */ beql   $a0, $zero, .L1B0
 /* 0198 */ addiu  $s0, $s0, 0x4
-/* 019C */ lw     $t9, GOT_texFree($gp)
+/* 019C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x20($sp)
@@ -268,7 +268,7 @@ glabel DIMSnowHorn1_setup
 /* 021C */ sw     $t9, 0xBC($s2)
 /* 0220 */ sll    $t8, $t7, 8
 /* 0224 */ sh     $t8, 0x0($s2)
-/* 0228 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0228 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $s0, 0xB8($s2)
@@ -597,7 +597,7 @@ glabel DIMSnowHorn1_control
 /* 0700 */ andi   $t8, $v0, 0x8000
 /* 0704 */ beqz   $t8, .L77C
 /* 0708 */ lw     $gp, 0x20($sp)
-/* 070C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 070C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0710 */ lui    $at, 0x42C8
 /* 0714 */ mtc1   $at, $f4
 /* 0718 */ addiu  $a0, $zero, 0x15
@@ -1087,7 +1087,7 @@ glabel DIMSnowHorn1_free
 /* 0E34 */ sw     $ra, 0x1C($sp)
 /* 0E38 */ sw     $gp, 0x18($sp)
 /* 0E3C */ sw     $a1, 0x24($sp)
-/* 0E40 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0E40 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0E44 */ addiu  $a1, $zero, 0xB
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
@@ -1996,7 +1996,7 @@ glabel DIMSnowHorn1_walkToSeqStart
 /* 1A78 */ sh     $t7, 0x26C($s0)
 /* 1A7C */ lh     $v1, 0x0($a1)
 .L1A80:
-/* 1A80 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1A80 */ lw     $t9, GOT_mathSinF($gp)
 /* 1A84 */ negu   $a0, $v1
 /* 1A88 */ sll    $t8, $a0, 16
 /* 1A8C */ sra    $a0, $t8, 16
@@ -2010,7 +2010,7 @@ glabel DIMSnowHorn1_walkToSeqStart
 /* 1AAC */ lw     $gp, 0x28($sp)
 /* 1AB0 */ swc1   $f18, 0x288($s0)
 /* 1AB4 */ lh     $a0, 0x0($a1)
-/* 1AB8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1AB8 */ lw     $t9, GOT_mathCosF($gp)
 /* 1ABC */ negu   $a0, $a0
 /* 1AC0 */ sll    $t0, $a0, 16
 /* 1AC4 */ jalr   $t9
@@ -3533,7 +3533,7 @@ glabel DIMSnowHorn1_stateWalk
 /* 308C */ lh     $a0, 0x2($a2)
 /* 3090 */ blez   $a0, .L30C8
 /* 3094 */ nop
-/* 3098 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 3098 */ lw     $t9, GOT_mathSinF($gp)
 /* 309C */ sw     $a2, 0x38($sp)
 /* 30A0 */ swc1   $f2, 0x24($sp)
 /* 30A4 */ jalr   $t9
@@ -3546,7 +3546,7 @@ glabel DIMSnowHorn1_stateWalk
 /* 30C0 */ b      .L30F4
 /* 30C4 */ sub.s  $f2, $f2, $f8
 .L30C8:
-/* 30C8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 30C8 */ lw     $t9, GOT_mathSinF($gp)
 /* 30CC */ sw     $a2, 0x38($sp)
 /* 30D0 */ swc1   $f2, 0x24($sp)
 /* 30D4 */ jalr   $t9

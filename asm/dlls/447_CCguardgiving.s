@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objFindNearestInGroup, 0x14
+got_import objGetNearestType, 0x14
 got_import objSetTargetArea, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objIsActivated, 0x20
@@ -113,7 +113,7 @@ glabel CCguardgiving_control
 /* 0104 */ lw     $v0, 0x4($s1)
 /* 0108 */ bnel   $v0, $zero, .L160
 /* 010C */ lwc1   $f6, 0xC($v0)
-/* 0110 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0110 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0114 */ addiu  $a0, $zero, 0x4
 /* 0118 */ or     $a1, $s0, $zero
 /* 011C */ jalr   $t9

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import objDrawModel, 0x14
-got_import objFindNearestInGroup, 0x18
+got_import objGetNearestType, 0x18
 dll_gp_relocs
     .word WCBouncyCrate_control
     .word WCBouncyCrate_print
@@ -203,7 +203,7 @@ glabel WCBouncyCrate_getJumpSpeed
 /* 0238 */ sw     $gp, 0x18($sp)
 /* 023C */ or     $a1, $a0, $zero
 /* 0240 */ lw     $at, GOT_ro($gp)
-/* 0244 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0244 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0248 */ addiu  $a0, $zero, 0x4
 /* 024C */ lwc1   $f12, %lo(ro_8)($at)
 /* 0250 */ addiu  $a2, $sp, 0x24

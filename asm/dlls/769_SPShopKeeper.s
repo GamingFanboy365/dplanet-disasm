@@ -20,7 +20,7 @@ got_import stackAlloc, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import objGetPlayer, 0x20
-got_import objFindNearestInGroup, 0x24
+got_import objGetNearestType, 0x24
 got_import D_8008C958, 0x28
 got_import gDLL_objfsa, 0x2C
 got_import objBlinkEyes, 0x30
@@ -33,10 +33,10 @@ got_import stackPop, 0x48
 got_import gDLL_gameplay, 0x4C
 got_import hitTrackHeightNearest, 0x50
 got_import objNewPlacement, 0x54
-got_import objCreate, 0x58
+got_import objSetupObject, 0x58
 got_import sqrtf, 0x5C
 got_import arctan2f, 0x60
-got_import sinCosF_A, 0x64
+got_import mathSinF, 0x64
 got_import D_8008C950, 0x68
 got_import menuRequest, 0x6C
 got_import objAdvanceAnim, 0x70
@@ -268,7 +268,7 @@ glabel SPShopKeeper_control
 /* 0290 */ lw     $t9, 0x82C($s0)
 /* 0294 */ bnel   $t9, $zero, .L2C0
 /* 0298 */ lw     $t0, 0x68($a3)
-/* 029C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 029C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 02A0 */ or     $a1, $s1, $zero
 /* 02A4 */ addiu  $a2, $sp, 0x34
 /* 02A8 */ jalr   $t9
@@ -565,7 +565,7 @@ glabel SPShopKeeper_createScarabs
 /* 06A8 */ lw     $t2, 0x5C($sp)
 /* 06AC */ lw     $t3, 0x82C($t2)
 /* 06B0 */ sw     $t3, 0x14($s0)
-/* 06B4 */ lw     $t9, GOT_objCreate($gp)
+/* 06B4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 06B8 */ lw     $t4, 0x30($s1)
 /* 06BC */ lb     $a2, 0xAC($s1)
 /* 06C0 */ jalr   $t9
@@ -623,7 +623,7 @@ glabel SPShopKeeper_createScarabs
 /* 0788 */ lw     $t8, 0x5C($sp)
 /* 078C */ lw     $t0, 0x82C($t8)
 /* 0790 */ sw     $t0, 0x14($s0)
-/* 0794 */ lw     $t9, GOT_objCreate($gp)
+/* 0794 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0798 */ lw     $t1, 0x30($s1)
 /* 079C */ lb     $a2, 0xAC($s1)
 /* 07A0 */ jalr   $t9
@@ -758,7 +758,7 @@ glabel SPShopKeeper_hover
 /* 0968 */ sw     $gp, 0x18($sp)
 /* 096C */ sw     $a0, 0x28($sp)
 /* 0970 */ or     $a2, $a1, $zero
-/* 0974 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0974 */ lw     $t9, GOT_mathSinF($gp)
 /* 0978 */ lh     $a0, 0x83E($a2)
 /* 097C */ sw     $a2, 0x2C($sp)
 /* 0980 */ jalr   $t9

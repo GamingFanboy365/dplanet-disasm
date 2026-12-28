@@ -29,7 +29,7 @@ got_import menuGetBounds, 0x48
 got_import texDrawRectRows, 0x4C
 got_import fontDrawWindow, 0x50
 got_import mmFree, 0x54
-got_import texFree, 0x58
+got_import texFreeTexture, 0x58
 dll_gp_relocs
     .word menu_charselect_ctor
     .word menu_charselect_dtor
@@ -631,12 +631,12 @@ glabel menuCharselectFree
 /* 0898 */ jalr   $t9
 /* 089C */ lw     $a0, %lo(data_708)($a0)
 /* 08A0 */ lw     $gp, 0x18($sp)
-/* 08A4 */ lw     $t9, GOT_texFree($gp)
+/* 08A4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 08A8 */ lw     $a0, GOT_bss($gp)
 /* 08AC */ jalr   $t9
 /* 08B0 */ lw     $a0, %lo(bss_0)($a0)
 /* 08B4 */ lw     $gp, 0x18($sp)
-/* 08B8 */ lw     $t9, GOT_texFree($gp)
+/* 08B8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 08BC */ lw     $a0, GOT_bss($gp)
 /* 08C0 */ jalr   $t9
 /* 08C4 */ lw     $a0, %lo(bss_14)($a0)

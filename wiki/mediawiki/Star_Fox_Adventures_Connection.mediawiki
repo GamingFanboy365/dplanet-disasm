@@ -69,15 +69,18 @@ A demo disc of ''Star Fox Adventures'' for shops, from 2002, uses the same file 
 
 Marked "ZNot Used" on the disc: [[Krazoa Palace]] (3), [[Discovery Falls]] (6), the treasure caves and trap rooms of [[CloudRunner Fortress]] (15, 17), Krazoa Shrine (20), two of the three [[Ice Mountain]] maps (24, 25), Inside Galleon (30), [[Diamond Bay]] (35), [[EarthWalker Temple]] (36), [[Willow Grove]] (37) and its shrine (42), WMinsert (45), two parts of the [[DarkIce Mines]] (46, 47), MikesLava (49) and the Kamerian Dragon (53).
 
+Shapes of the land survive too. [[Willow Grove]] and [[Dragon Rock]] are there completely, converted to the GameCube on 3 January 2001, and [[Walled City]] still has the same shape in the demo itself. [[Diamond Bay]] is even there in Nintendo 64 format, with a cave that was finished after this ROM.
+
 == What changed in the story ==
 
 * One hero instead of two. The Swapstones, which swapped them, became Warpstones ([https://timeextension.com/features/the-making-of-star-fox-adventures-the-game-that-was-once-dinosaur-planet Time Extension]).
 * [[Sabre]] and [[Randorn]] were dropped; [[Krystal]] stayed ([https://en.wikipedia.org/wiki/Star_Fox_Adventures Wikipedia]).
+* Some voices stayed. 51 recordings of this ROM are heard in the demo, among them lines that Sabre speaks here at the end of the snow bike race, a scene that belongs to Fox there.
 
 == Sources ==
 
 * The ROM: map list and texts.
-* The map list on the demo disc.
+* The map list, landscapes and sound streams of the demo disc.
 * Web pages linked above.
 
 [[Category:Star Fox]]

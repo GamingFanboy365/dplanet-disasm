@@ -17,8 +17,8 @@ got_import gDLL_camcontrol, 0x14
 got_import mathRnd, 0x18
 got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
-got_import sinCosF_A, 0x24
-got_import sinCosF_B, 0x28
+got_import mathSinF, 0x24
+got_import mathCosF, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
     .word camTalkStart
@@ -315,7 +315,7 @@ glabel camTalkUpdate
 /* 03FC */ mul.s  $f22, $f22, $f0
 /* 0400 */ lwc1   $f10, 0x0($v1)
 /* 0404 */ addu   $a0, $v0, $t9
-/* 0408 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0408 */ lw     $t9, GOT_mathSinF($gp)
 /* 040C */ lwc1   $f4, 0x4($v1)
 /* 0410 */ lwc1   $f6, 0x8($v1)
 /* 0414 */ sll    $t0, $a0, 16
@@ -328,7 +328,7 @@ glabel camTalkUpdate
 /* 0430 */ lh     $t2, 0x4A($sp)
 /* 0434 */ mov.s  $f24, $f0
 /* 0438 */ lw     $t3, GOT_bss($gp)
-/* 043C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 043C */ lw     $t9, GOT_mathCosF($gp)
 /* 0440 */ lw     $t3, %lo(bss_0)($t3)
 /* 0444 */ lh     $t4, 0x18($t3)
 /* 0448 */ addu   $a0, $t2, $t4

@@ -27,8 +27,8 @@ got_import sqrtf, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_objfsa, 0x38
 got_import objDrawModel, 0x3C
-got_import objRemoveFromGroup, 0x40
-got_import objDelete, 0x44
+got_import objFreeObjectType, 0x40
+got_import objFreeObject, 0x44
 got_import objHitsOn, 0x48
 got_import objSetAttack, 0x4C
 got_import hitAddExtraObject, 0x50
@@ -549,7 +549,7 @@ glabel WG_Triffid_free
 /* 0734 */ sw     $gp, 0x18($sp)
 /* 0738 */ sw     $a1, 0x2C($sp)
 /* 073C */ or     $a3, $a0, $zero
-/* 0740 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0740 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0744 */ lw     $t6, 0xB8($a3)
 /* 0748 */ sw     $a3, 0x28($sp)
 /* 074C */ or     $a0, $a3, $zero
@@ -561,7 +561,7 @@ glabel WG_Triffid_free
 /* 0764 */ lw     $a0, 0xC8($a3)
 /* 0768 */ beqz   $a0, .L78C
 /* 076C */ nop
-/* 0770 */ lw     $t9, GOT_objDelete($gp)
+/* 0770 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0774 */ sw     $a3, 0x28($sp)
 /* 0778 */ jalr   $t9
 /* 077C */ nop
@@ -906,7 +906,7 @@ glabel WG_Triffid_stateDead
 /* 0C58 */ lbu    $t7, 0x36($s0)
 /* 0C5C */ bnel   $t7, $zero, .LC7C
 /* 0C60 */ or     $v0, $zero, $zero
-/* 0C64 */ lw     $t9, GOT_objDelete($gp)
+/* 0C64 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0C68 */ or     $a0, $s0, $zero
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop

@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import sinCosF_A, 0x14
-got_import sinCosF_B, 0x18
+got_import mathSinF, 0x14
+got_import mathCosF, 0x18
 got_import gDLL_animseq, 0x1C
 got_import objDrawModel, 0x20
 got_import objFindTexture, 0x24
@@ -112,14 +112,14 @@ glabel KT_RexDoorPlaye_setup
 /* 0108 */ sb     $v0, 0xC($s1)
 /* 010C */ sb     $zero, 0xC($s1)
 .L110:
-/* 0110 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0110 */ lw     $t9, GOT_mathSinF($gp)
 /* 0114 */ lh     $a0, 0x0($s0)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x20($sp)
 /* 0124 */ swc1   $f0, 0x0($s1)
 /* 0128 */ lh     $a0, 0x0($s0)
-/* 012C */ lw     $t9, GOT_sinCosF_B($gp)
+/* 012C */ lw     $t9, GOT_mathCosF($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x20($sp)

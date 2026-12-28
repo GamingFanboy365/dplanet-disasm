@@ -19,7 +19,7 @@ got_import objHitsOff, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C950, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import D_8008C958, 0x24
 got_import objMove, 0x28
 got_import objSetAttack, 0x2C
@@ -137,7 +137,7 @@ glabel PollenFragment_control
 /* 0158 */ sb     $t8, 0x36($s0)
 .L15C:
 /* 015C */ sb     $zero, 0x36($s0)
-/* 0160 */ lw     $t9, GOT_objDelete($gp)
+/* 0160 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0164 */ or     $a0, $s0, $zero
 /* 0168 */ jalr   $t9
 /* 016C */ nop

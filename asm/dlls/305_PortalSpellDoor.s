@@ -19,15 +19,15 @@ got_import bitTableGet, 0x10
 got_import hitLinesArePending, 0x14
 got_import hitLinesEnable, 0x18
 got_import objGetPlayer, 0x1C
-got_import objDelete, 0x20
+got_import objFreeObject, 0x20
 got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
-got_import sinCosF_A, 0x2C
-got_import sinCosF_B, 0x30
+got_import mathSinF, 0x2C
+got_import mathCosF, 0x30
 got_import gDLL_animseq, 0x34
 got_import objDrawModel, 0x38
 got_import objNewPlacement, 0x3C
-got_import objCreate, 0x40
+got_import objSetupObject, 0x40
 dll_gp_relocs
     .word PortalSpellDoor_setup
     .word PortalSpellDoor_control
@@ -187,7 +187,7 @@ glabel PortalSpellDoor_control
 /* 0208 */ lw     $a0, 0x0($s0)
 /* 020C */ beql   $a0, $zero, .L234
 /* 0210 */ lw     $t1, 0x68($a2)
-/* 0214 */ lw     $t9, GOT_objDelete($gp)
+/* 0214 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0218 */ sw     $v0, 0x3C($sp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
@@ -270,13 +270,13 @@ glabel PortalSpellDoor_control
 /* 0344 */ lw     $gp, 0x20($sp)
 /* 0348 */ sw     $v0, 0x0($s0)
 /* 034C */ lh     $a0, 0x0($s1)
-/* 0350 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0350 */ lw     $t9, GOT_mathSinF($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x20($sp)
 /* 0360 */ swc1   $f0, 0x2C($sp)
 /* 0364 */ lh     $a0, 0x0($s1)
-/* 0368 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0368 */ lw     $t9, GOT_mathCosF($gp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x20($sp)
@@ -361,7 +361,7 @@ glabel PortalSpellDoor_free
 /* 0480 */ lw     $ra, 0x1C($sp)
 /* 0484 */ bnel   $a1, $zero, .L4A4
 /* 0488 */ lw     $ra, 0x1C($sp)
-/* 048C */ lw     $t9, GOT_objDelete($gp)
+/* 048C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0490 */ or     $a0, $a2, $zero
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
@@ -417,7 +417,7 @@ glabel PortalSpellDoor_createAnim
 /* 0538 */ swc1   $f6, 0xC($v0)
 /* 053C */ lwc1   $f8, 0x14($s0)
 /* 0540 */ swc1   $f8, 0x10($v0)
-/* 0544 */ lw     $t9, GOT_objCreate($gp)
+/* 0544 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0548 */ lw     $t8, 0x30($s0)
 /* 054C */ jalr   $t9
 /* 0550 */ sw     $t8, 0x10($sp)

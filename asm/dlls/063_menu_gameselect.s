@@ -40,7 +40,7 @@ got_import fontDrawWindow, 0x74
 got_import menuGetBounds, 0x78
 got_import texDrawRectRows, 0x7C
 got_import mmFree, 0x80
-got_import texFree, 0x84
+got_import texFreeTexture, 0x84
 got_import fontUnload, 0x88
 got_import freeMenuDlls, 0x8C
 got_import bzero, 0x90
@@ -1102,7 +1102,7 @@ glabel menuGameselectFree
 .LEC4:
 /* 0EC4 */ beql   $a0, $zero, .LEE4
 /* 0EC8 */ addiu  $s0, $s0, 0x4
-/* 0ECC */ lw     $t9, GOT_texFree($gp)
+/* 0ECC */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop
 /* 0ED8 */ lw     $gp, 0x20($sp)
@@ -1120,7 +1120,7 @@ glabel menuGameselectFree
 .LF04:
 /* 0F04 */ beql   $a0, $zero, .LF24
 /* 0F08 */ addiu  $s0, $s0, 0x4
-/* 0F0C */ lw     $t9, GOT_texFree($gp)
+/* 0F0C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F10 */ jalr   $t9
 /* 0F14 */ nop
 /* 0F18 */ lw     $gp, 0x20($sp)
@@ -1129,17 +1129,17 @@ glabel menuGameselectFree
 .LF24:
 /* 0F24 */ bnel   $s0, $s1, .LF04
 /* 0F28 */ lw     $a0, 0x0($s0)
-/* 0F2C */ lw     $t9, GOT_texFree($gp)
+/* 0F2C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F30 */ lw     $a0, GOT_bss($gp)
 /* 0F34 */ jalr   $t9
 /* 0F38 */ lw     $a0, %lo(bss_50)($a0)
 /* 0F3C */ lw     $gp, 0x20($sp)
-/* 0F40 */ lw     $t9, GOT_texFree($gp)
+/* 0F40 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F44 */ lw     $a0, GOT_bss($gp)
 /* 0F48 */ jalr   $t9
 /* 0F4C */ lw     $a0, %lo(bss_54)($a0)
 /* 0F50 */ lw     $gp, 0x20($sp)
-/* 0F54 */ lw     $t9, GOT_texFree($gp)
+/* 0F54 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0F58 */ lw     $a0, GOT_bss($gp)
 /* 0F5C */ jalr   $t9
 /* 0F60 */ lw     $a0, %lo(bss_58)($a0)

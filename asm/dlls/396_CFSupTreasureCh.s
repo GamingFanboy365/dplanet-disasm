@@ -18,14 +18,14 @@ dll_export CFSupTreasureCh_drop  # 9
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
 got_import gDLL_animseq, 0x1C
-got_import objFindNearestInGroup, 0x20
+got_import objGetNearestType, 0x20
 got_import mapSaveObjectPosition, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 got_import gDLL_hud, 0x30
 got_import bitTableSet, 0x34
 got_import objSetModelNo, 0x38
@@ -33,7 +33,7 @@ got_import objHitsOff, 0x3C
 got_import objHitsOn, 0x40
 got_import objFindTexture, 0x44
 got_import D_8008C950, 0x48
-got_import sinCosF_A, 0x4C
+got_import mathSinF, 0x4C
 got_import gDLL_curves, 0x50
 dll_gp_relocs
     .word CFSupTreasureCh_setup
@@ -73,7 +73,7 @@ glabel CFSupTreasureCh_setup
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
 /* 003C */ or     $a3, $a0, $zero
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ lw     $s0, 0xB8($a3)
 /* 0048 */ sw     $a3, 0x20($sp)
 /* 004C */ or     $a0, $a3, $zero
@@ -177,7 +177,7 @@ glabel CFSupTreasureCh_control
 /* 01B8 */ addiu  $a0, $zero, 0x22
 /* 01BC */ bnel   $t2, $at, .L20C
 /* 01C0 */ lbu    $v0, 0x8($v1)
-/* 01C4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 01C4 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 01C8 */ or     $a1, $s0, $zero
 /* 01CC */ addiu  $a2, $sp, 0x2C
 /* 01D0 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel CFSupTreasureCh_free
 /* 0388 */ sw     $gp, 0x18($sp)
 /* 038C */ sw     $a1, 0x2C($sp)
 /* 0390 */ or     $a3, $a0, $zero
-/* 0394 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0394 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0398 */ lw     $t6, 0x4C($a3)
 /* 039C */ sw     $a3, 0x28($sp)
 /* 03A0 */ or     $a0, $a3, $zero
@@ -406,7 +406,7 @@ glabel CFSupTreasureCh_seqCallback
 /* 04D4 */ lw     $t3, 0x4($v1)
 /* 04D8 */ bnel   $t3, $at, .L63C
 /* 04DC */ lbu    $t9, 0xAF($s0)
-/* 04E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 04E0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 04E4 */ or     $a1, $s0, $zero
 /* 04E8 */ addiu  $a2, $sp, 0x2C
 /* 04EC */ jalr   $t9
@@ -506,7 +506,7 @@ glabel CFSupTreasureCh_seqCallback
 /* 0654 */ addiu  $a0, $zero, 0x22
 /* 0658 */ bnel   $t0, $at, .L6A8
 /* 065C */ lbu    $v0, 0x8($v1)
-/* 0660 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0660 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0664 */ or     $a1, $s0, $zero
 /* 0668 */ addiu  $a2, $sp, 0x2C
 /* 066C */ jalr   $t9
@@ -833,7 +833,7 @@ glabel CFSupTreasureCh_followCarrier
 .LAF4:
 /* 0AF4 */ lw     $t7, 0x2C($sp)
 /* 0AF8 */ lw     $t8, 0x30($sp)
-/* 0AFC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0AFC */ lw     $t9, GOT_mathSinF($gp)
 /* 0B00 */ lwc1   $f8, 0xC($t7)
 /* 0B04 */ swc1   $f8, 0x24($sp)
 /* 0B08 */ lh     $a0, 0x0($t8)

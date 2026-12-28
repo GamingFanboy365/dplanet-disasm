@@ -21,7 +21,7 @@ got_import objGetPlayer, 0x18
 got_import objGetGroup, 0x1C
 got_import objNewPlacement, 0x20
 got_import mathRnd, 0x24
-got_import objCreate, 0x28
+got_import objSetupObject, 0x28
 got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word MAGICMaker_control
@@ -196,7 +196,7 @@ glabel MAGICMaker_control
 /* 023C */ add.s  $f8, $f4, $f6
 /* 0240 */ addiu  $a3, $zero, -0x1
 /* 0244 */ swc1   $f8, 0x10($a0)
-/* 0248 */ lw     $t9, GOT_objCreate($gp)
+/* 0248 */ lw     $t9, GOT_objSetupObject($gp)
 /* 024C */ lw     $t4, 0x30($v1)
 /* 0250 */ lb     $a2, 0xAC($v1)
 /* 0254 */ jalr   $t9

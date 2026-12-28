@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objListRemove, 0x18
 got_import hitAddExtraObject, 0x1C
 got_import mathRnd, 0x20
@@ -31,10 +31,10 @@ got_import D_8008C958, 0x40
 got_import objAdvanceAnim, 0x44
 got_import objBlinkEyes, 0x48
 got_import objUpdateJawSound, 0x4C
-got_import objFindNearestInGroup, 0x50
+got_import objGetNearestType, 0x50
 got_import objDrawModel, 0x54
 got_import menuUnset, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import objGetPlayer, 0x60
 got_import objHitsOn, 0x64
 got_import objHitsOff, 0x68
@@ -141,7 +141,7 @@ glabel DR_NiceSharpy_setup
 /* 011C */ sw     $t8, 0x544($s0)
 /* 0120 */ sw     $t6, 0x548($s0)
 /* 0124 */ sw     $t7, 0x540($s0)
-/* 0128 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0128 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 012C */ or     $a0, $s1, $zero
 /* 0130 */ addiu  $a1, $zero, 0x4
 /* 0134 */ jalr   $t9
@@ -487,7 +487,7 @@ glabel DR_NiceSharpy_control
 /* 0634 */ lw     $gp, 0x20($sp)
 /* 0638 */ addiu  $a0, $zero, 0x1
 /* 063C */ or     $a1, $s1, $zero
-/* 0640 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0640 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0644 */ addiu  $a2, $sp, 0x3C
 /* 0648 */ jalr   $t9
 /* 064C */ nop
@@ -572,7 +572,7 @@ glabel DR_NiceSharpy_free
 /* 075C */ lb     $t9, 0x19($t8)
 /* 0760 */ beql   $t9, $zero, .L784
 /* 0764 */ lw     $ra, 0x1C($sp)
-/* 0768 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0768 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 076C */ lw     $a0, 0x28($sp)
 /* 0770 */ addiu  $a1, $zero, 0x4
 /* 0774 */ jalr   $t9

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import bitTableGet, 0x10
 got_import objIsActivated, 0x14
-got_import objFindNearestInGroup, 0x18
+got_import objGetNearestType, 0x18
 got_import gDLL_animseq, 0x1C
 got_import bitTableSet, 0x20
 got_import bitTableDecrement, 0x24
@@ -135,7 +135,7 @@ glabel CCkrazoaTablet_control
 /* 0154 */ nop
 /* 0158 */ beqz   $v0, .L1A8
 /* 015C */ lw     $gp, 0x18($sp)
-/* 0160 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0160 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0164 */ addiu  $a0, $zero, 0x11
 /* 0168 */ or     $a1, $s0, $zero
 /* 016C */ jalr   $t9

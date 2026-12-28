@@ -16,7 +16,7 @@ dll_export EneryCoil_isRaised  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import dllLoad, 0x14
 got_import objGetPlayer, 0x18
 got_import vec3fDistanceXZ, 0x1C
@@ -24,12 +24,12 @@ got_import D_8008C958, 0x20
 got_import bitTableGet, 0x24
 got_import gDLL_amsfx, 0x28
 got_import objAddHit, 0x2C
-got_import objFindNearestInGroup, 0x30
+got_import objGetNearestType, 0x30
 got_import objGetGroup, 0x34
 got_import mathRnd, 0x38
 got_import objDrawModel, 0x3C
 got_import dllFree, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 dll_gp_relocs
     .word EneryCoil_setup
     .word EneryCoil_control
@@ -86,7 +86,7 @@ glabel EneryCoil_setup
 /* 008C */ sub.s  $f18, $f6, $f10
 /* 0090 */ addiu  $a1, $zero, 0x3
 /* 0094 */ swc1   $f18, 0x10($a0)
-/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0098 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x18($sp)
@@ -690,7 +690,7 @@ glabel EneryCoil_control
 /* 0960 */ nop
 /* 0964 */ add.s  $f16, $f16, $f4
 .L968:
-/* 0968 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0968 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 096C */ swc1   $f16, 0x64($sp)
 /* 0970 */ or     $a1, $s3, $zero
 /* 0974 */ jalr   $t9
@@ -765,7 +765,7 @@ glabel EneryCoil_control
 /* 0A70 */ nop
 /* 0A74 */ add.s  $f4, $f4, $f6
 .LA78:
-/* 0A78 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0A78 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0A7C */ swc1   $f4, 0x64($sp)
 /* 0A80 */ or     $a1, $s3, $zero
 /* 0A84 */ jalr   $t9
@@ -1218,7 +1218,7 @@ glabel EneryCoil_free
 /* 10F0 */ nop
 /* 10F4 */ lw     $gp, 0x18($sp)
 .L10F8:
-/* 10F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 10F8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 10FC */ lw     $a0, 0x28($sp)
 /* 1100 */ addiu  $a1, $zero, 0x3
 /* 1104 */ jalr   $t9

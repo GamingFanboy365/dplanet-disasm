@@ -36,7 +36,7 @@ got_import objGetAttachMatrix, 0x4C
 got_import memcpy, 0x50
 got_import mathRnd, 0x54
 got_import mtxfTransformPoint, 0x58
-got_import objRemoveFromGroup, 0x5C
+got_import objFreeObjectType, 0x5C
 got_import stackFree, 0x60
 got_import dllFree, 0x64
 got_import bitTableGet, 0x68
@@ -822,7 +822,7 @@ glabel KT_Rex_free
 /* 0AA0 */ lw     $at, GOT_bss($gp)
 /* 0AA4 */ addiu  $a1, $zero, 0x4
 /* 0AA8 */ sw     $t6, 0x0($v0)
-/* 0AAC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0AAC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0AB0 */ lw     $t8, 0x3F4($t6)
 /* 0AB4 */ sw     $a0, 0x20($sp)
 /* 0AB8 */ jalr   $t9

@@ -37,8 +37,8 @@ got_import dlSetPrimColour, 0x58
 got_import texSetup, 0x5C
 got_import D_80092A70, 0x60
 got_import D_80092A74, 0x64
-got_import objRemoveFromGroup, 0x68
-got_import objDelete, 0x6C
+got_import objFreeObjectType, 0x68
+got_import objFreeObject, 0x6C
 got_import gDLL_curves, 0x70
 got_import curveMoveAdvance, 0x74
 got_import arctan2Table, 0x78
@@ -1297,7 +1297,7 @@ glabel Swoop_free
 /* 11E8 */ sw     $gp, 0x18($sp)
 /* 11EC */ sw     $a1, 0x2C($sp)
 /* 11F0 */ or     $a3, $a0, $zero
-/* 11F4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 11F4 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 11F8 */ lw     $t6, 0xB8($a3)
 /* 11FC */ sw     $a3, 0x28($sp)
 /* 1200 */ or     $a0, $a3, $zero
@@ -1309,7 +1309,7 @@ glabel Swoop_free
 /* 1218 */ lw     $a0, 0xC8($a3)
 /* 121C */ beqz   $a0, .L1240
 /* 1220 */ nop
-/* 1224 */ lw     $t9, GOT_objDelete($gp)
+/* 1224 */ lw     $t9, GOT_objFreeObject($gp)
 /* 1228 */ sw     $a3, 0x28($sp)
 /* 122C */ jalr   $t9
 /* 1230 */ nop
@@ -3187,7 +3187,7 @@ glabel Swoop_moveStateDead
 /* 2DBC */ lw     $t6, 0x4C($s0)
 /* 2DC0 */ bnez   $t6, .L2DDC
 /* 2DC4 */ nop
-/* 2DC8 */ lw     $t9, GOT_objDelete($gp)
+/* 2DC8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 2DCC */ or     $a0, $s0, $zero
 /* 2DD0 */ jalr   $t9
 /* 2DD4 */ nop

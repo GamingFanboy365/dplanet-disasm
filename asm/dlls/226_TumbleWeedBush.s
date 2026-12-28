@@ -28,7 +28,7 @@ got_import objSetNextTint, 0x30
 got_import objDrawModel, 0x34
 got_import objGetList, 0x38
 got_import objNewPlacement, 0x3C
-got_import objCreate, 0x40
+got_import objSetupObject, 0x40
 dll_gp_relocs
     .word TumbleWeedBush_setup
     .word TumbleWeedBush_control
@@ -701,7 +701,7 @@ glabel TumbleWeedBush_growTumbleweed
 /* 0928 */ bnez   $at, .L8BC
 /* 092C */ sw     $t9, 0x40($sp)
 .L930:
-/* 0930 */ lw     $t9, GOT_objCreate($gp)
+/* 0930 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0934 */ lw     $t3, 0x30($t2)
 /* 0938 */ lb     $a2, 0xAC($t2)
 /* 093C */ sw     $t1, 0x54($sp)

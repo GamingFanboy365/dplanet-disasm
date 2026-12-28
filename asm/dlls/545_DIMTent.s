@@ -20,7 +20,7 @@ got_import dllLoad, 0x14
 got_import D_8008C958, 0x18
 got_import bitTableSet, 0x1C
 got_import objNewPlacement, 0x20
-got_import objCreate, 0x24
+got_import objSetupObject, 0x24
 got_import objDrawModel, 0x28
 got_import dllFree, 0x2C
 got_import dlSetPrimColour, 0x30
@@ -272,7 +272,7 @@ glabel DIMTent_control
 /* 0344 */ lh     $t8, 0x0($s0)
 /* 0348 */ sra    $t4, $t8, 8
 /* 034C */ sb     $t4, 0x1B($v0)
-/* 0350 */ lw     $t9, GOT_objCreate($gp)
+/* 0350 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0354 */ lb     $a2, 0xAC($s0)
 /* 0358 */ sw     $zero, 0x10($sp)
 /* 035C */ jalr   $t9

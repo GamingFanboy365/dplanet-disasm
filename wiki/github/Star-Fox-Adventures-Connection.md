@@ -45,6 +45,10 @@ three [Ice Mountain](Ice-Mountain.md) maps (24, 25), Inside Galleon (30),
 [Willow Grove](Willow-Grove.md) (37) and its shrine (42), WMinsert (45), two parts of the
 [DarkIce Mines](DarkIce-Mines.md) (46, 47), MikesLava (49) and the Kamerian Dragon (53).
 
+Shapes of the land survive too. [Willow Grove](Willow-Grove.md) and [Dragon Rock](Dragon-Rock.md) are there completely, converted to the GameCube on 3 January
+2001, and [Walled City](Walled-City.md) still has the same shape in the demo itself. [Diamond Bay](Diamond-Bay.md) is even there in Nintendo 64 format, with a cave that was
+finished after this ROM.
+
 ## What changed in the story
 
 * One hero instead of two. The Swapstones, which swapped them, became Warpstones
@@ -52,11 +56,13 @@ three [Ice Mountain](Ice-Mountain.md) maps (24, 25), Inside Galleon (30),
 * [Sabre](Sabre.md) and [Randorn](Randorn.md) were dropped;
   [Krystal](Krystal.md) stayed
   ([Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures)).
+* Some voices stayed. 51 recordings of this ROM are heard in the demo, among them lines that Sabre speaks here at the end of the snow bike race, a scene
+  that belongs to Fox there.
 
 ## Sources
 
 * The ROM: map list and texts.
-* The map list on the demo disc.
+* The map list, landscapes and sound streams of the demo disc.
 * Web pages linked above.
 
 <!-- categories: Star Fox, Development -->

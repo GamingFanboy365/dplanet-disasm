@@ -23,12 +23,12 @@ got_import objSetAttack, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_waterfx, 0x28
 got_import objClearAttack, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_partfx, 0x38
 got_import hitTrackHeightNearest, 0x3C
-got_import sinCosF_A, 0x40
-got_import sinCosF_B, 0x44
+got_import mathSinF, 0x40
+got_import mathCosF, 0x44
 got_import gDLL_modgfx, 0x48
 got_import gDLL_expgfx, 0x4C
 got_import arctan2f, 0x50
@@ -341,7 +341,7 @@ glabel projball_control
 /* 043C */ lh     $t2, 0x3A($s1)
 /* 0440 */ bgtzl  $t2, .L7CC
 /* 0444 */ lw     $ra, 0x34($sp)
-/* 0448 */ lw     $t9, GOT_objDelete($gp)
+/* 0448 */ lw     $t9, GOT_objFreeObject($gp)
 /* 044C */ or     $a0, $s0, $zero
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
@@ -538,7 +538,7 @@ glabel projball_control
 /* 0738 */ lw     $t0, 0x68($sp)
 /* 073C */ beqz   $t0, .L79C
 /* 0740 */ nop
-/* 0744 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0744 */ lw     $t9, GOT_mathSinF($gp)
 /* 0748 */ lh     $a0, 0x3C($s1)
 /* 074C */ jalr   $t9
 /* 0750 */ nop
@@ -549,7 +549,7 @@ glabel projball_control
 /* 0764 */ mul.s  $f10, $f0, $f8
 /* 0768 */ add.s  $f6, $f4, $f10
 /* 076C */ swc1   $f6, 0xC($s0)
-/* 0770 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0770 */ lw     $t9, GOT_mathCosF($gp)
 /* 0774 */ lh     $a0, 0x3C($s1)
 /* 0778 */ jalr   $t9
 /* 077C */ nop
@@ -567,7 +567,7 @@ glabel projball_control
 /* 07A8 */ subu   $t4, $t2, $t3
 /* 07AC */ bgez   $t4, .L7C8
 /* 07B0 */ sw     $t4, 0xDC($s0)
-/* 07B4 */ lw     $t9, GOT_objDelete($gp)
+/* 07B4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 07B8 */ or     $a0, $s0, $zero
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
@@ -881,7 +881,7 @@ glabel projball_homeOnTarget
 /* 0C18 */ multu  $v0, $v1
 /* 0C1C */ sra    $t9, $a0, 16
 /* 0C20 */ or     $a0, $t9, $zero
-/* 0C24 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C24 */ lw     $t9, GOT_mathSinF($gp)
 /* 0C28 */ sh     $t5, 0x26($sp)
 /* 0C2C */ mflo   $t7
 /* 0C30 */ addu   $t8, $a3, $t7
@@ -890,19 +890,19 @@ glabel projball_homeOnTarget
 /* 0C3C */ lw     $gp, 0x18($sp)
 /* 0C40 */ swc1   $f0, 0x24($s0)
 /* 0C44 */ lh     $a0, 0x26($sp)
-/* 0C48 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C48 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C4C */ jalr   $t9
 /* 0C50 */ nop
 /* 0C54 */ lw     $gp, 0x18($sp)
 /* 0C58 */ swc1   $f0, 0x2C($s0)
 /* 0C5C */ lh     $a0, 0x22($sp)
-/* 0C60 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0C60 */ lw     $t9, GOT_mathSinF($gp)
 /* 0C64 */ jalr   $t9
 /* 0C68 */ nop
 /* 0C6C */ lw     $gp, 0x18($sp)
 /* 0C70 */ lh     $a0, 0x22($sp)
 /* 0C74 */ swc1   $f0, 0x2C($sp)
-/* 0C78 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0C78 */ lw     $t9, GOT_mathCosF($gp)
 /* 0C7C */ jalr   $t9
 /* 0C80 */ nop
 /* 0C84 */ mtc1   $zero, $f18

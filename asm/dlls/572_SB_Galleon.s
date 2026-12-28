@@ -20,7 +20,7 @@ dll_export SB_Galleon_getAttackDelay  # 11
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import objSetOrder, 0x14
 got_import texLoad, 0x18
 got_import gDLL_gameplay, 0x1C
@@ -29,9 +29,9 @@ got_import bitTableGet, 0x24
 got_import gDLL_screenfade, 0x28
 got_import gDLL_animseq, 0x2C
 got_import objDrawModel, 0x30
-got_import texFree, 0x34
+got_import texFreeTexture, 0x34
 got_import gDLL_amsfx, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import dllLoad, 0x40
 got_import objGetList, 0x44
 got_import dllFree, 0x48
@@ -40,9 +40,9 @@ got_import D_8008C950, 0x50
 got_import bitTableSet, 0x54
 got_import objGetPlayer, 0x58
 got_import envFxActionStart, 0x5C
-got_import sinCosF_A, 0x60
+got_import mathSinF, 0x60
 got_import gDLL_camcontrol, 0x64
-got_import sinCosF_B, 0x68
+got_import mathCosF, 0x68
 got_import joyGetPressed, 0x6C
 got_import gDLL_subtitles, 0x70
 got_import D_8008C958, 0x74
@@ -89,7 +89,7 @@ glabel SB_Galleon_setup
 /* 0038 */ sw     $s1, 0x24($sp)
 /* 003C */ sw     $a1, 0x34($sp)
 /* 0040 */ sw     $a2, 0x38($sp)
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -402,7 +402,7 @@ glabel SB_Galleon_free
 /* 04BC */ lw     $s0, 0xB8($t6)
 /* 04C0 */ beqz   $a2, .L4E4
 /* 04C4 */ nop
-/* 04C8 */ lw     $t9, GOT_texFree($gp)
+/* 04C8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 04CC */ or     $a0, $a2, $zero
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
@@ -414,7 +414,7 @@ glabel SB_Galleon_free
 /* 04E8 */ lw     $a0, %lo(data_4)($a0)
 /* 04EC */ beql   $a0, $zero, .L510
 /* 04F0 */ lw     $a0, 0x6C($s0)
-/* 04F4 */ lw     $t9, GOT_texFree($gp)
+/* 04F4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
 /* 0500 */ lw     $gp, 0x18($sp)
@@ -443,7 +443,7 @@ glabel SB_Galleon_free
 /* 0554 */ nop
 /* 0558 */ lw     $gp, 0x18($sp)
 .L55C:
-/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 055C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0560 */ lw     $a0, 0x20($sp)
 /* 0564 */ addiu  $a1, $zero, 0x4
 /* 0568 */ jalr   $t9
@@ -1025,7 +1025,7 @@ glabel SB_Galleon_rockAtAnchor
 /* 0D48 */ nop
 /* 0D4C */ lw     $gp, 0x28($sp)
 /* 0D50 */ lh     $a0, 0x74($s0)
-/* 0D54 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0D54 */ lw     $t9, GOT_mathSinF($gp)
 /* 0D58 */ jalr   $t9
 /* 0D5C */ nop
 /* 0D60 */ swc1   $f0, 0x3C($sp)
@@ -1312,7 +1312,7 @@ glabel SB_Galleon_updateBattle
 /* 116C */ sw     $t6, 0xDC($t3)
 /* 1170 */ mtc1   $at, $f10
 /* 1174 */ lwc1   $f8, 0x54($t0)
-/* 1178 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1178 */ lw     $t9, GOT_mathCosF($gp)
 /* 117C */ sub.s  $f4, $f8, $f10
 /* 1180 */ swc1   $f4, 0xE4($sp)
 /* 1184 */ jalr   $t9
@@ -1323,7 +1323,7 @@ glabel SB_Galleon_updateBattle
 /* 1198 */ lw     $gp, 0x28($sp)
 /* 119C */ mul.s  $f8, $f0, $f6
 /* 11A0 */ lwc1   $f10, 0x5C($t0)
-/* 11A4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 11A4 */ lw     $t9, GOT_mathSinF($gp)
 /* 11A8 */ add.s  $f4, $f8, $f10
 /* 11AC */ swc1   $f4, 0xDC($sp)
 /* 11B0 */ jalr   $t9

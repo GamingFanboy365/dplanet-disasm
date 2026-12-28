@@ -22,7 +22,7 @@ got_import bitTableGet, 0x1C
 got_import bitTableSet, 0x20
 got_import envLightFxStart, 0x24
 got_import gDLL_gameplay, 0x28
-got_import objFindNearestInGroup, 0x2C
+got_import objGetNearestType, 0x2C
 dll_gp_relocs
     .word CRCloudRace_setup
     .word CRCloudRace_control
@@ -389,7 +389,7 @@ glabel CRCloudRace_stateRacing
 /* 04D4 */ lw     $gp, 0x18($sp)
 /* 04D8 */ addiu  $a0, $zero, 0x20
 /* 04DC */ lw     $a1, 0x30($sp)
-/* 04E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 04E0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 04E4 */ addiu  $a2, $sp, 0x2C
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop

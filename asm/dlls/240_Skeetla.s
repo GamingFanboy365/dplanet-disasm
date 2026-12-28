@@ -38,8 +38,8 @@ got_import D_80092A70, 0x5C
 got_import D_80092A74, 0x60
 got_import objSetNextMatrix, 0x64
 got_import objDrawModel, 0x68
-got_import objRemoveFromGroup, 0x6C
-got_import objDelete, 0x70
+got_import objFreeObjectType, 0x6C
+got_import objFreeObject, 0x70
 got_import geomBoxOfSpheres, 0x74
 got_import hitTrackCollect, 0x78
 got_import hitTrackMoveSpheres, 0x7C
@@ -921,7 +921,7 @@ glabel Skeetla_free
 /* 0C54 */ sw     $gp, 0x18($sp)
 /* 0C58 */ sw     $a1, 0x2C($sp)
 /* 0C5C */ or     $a3, $a0, $zero
-/* 0C60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0C60 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0C64 */ lw     $t6, 0xB8($a3)
 /* 0C68 */ sw     $a3, 0x28($sp)
 /* 0C6C */ or     $a0, $a3, $zero
@@ -933,7 +933,7 @@ glabel Skeetla_free
 /* 0C84 */ lw     $a0, 0xC8($a3)
 /* 0C88 */ beqz   $a0, .LCAC
 /* 0C8C */ nop
-/* 0C90 */ lw     $t9, GOT_objDelete($gp)
+/* 0C90 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0C94 */ sw     $a3, 0x28($sp)
 /* 0C98 */ jalr   $t9
 /* 0C9C */ nop
@@ -3274,7 +3274,7 @@ glabel Skeetla_stateDying
 /* 2EC0 */ sw     $s0, 0x10($sp)
 /* 2EC4 */ lw     $gp, 0x20($sp)
 /* 2EC8 */ or     $a0, $s0, $zero
-/* 2ECC */ lw     $t9, GOT_objDelete($gp)
+/* 2ECC */ lw     $t9, GOT_objFreeObject($gp)
 /* 2ED0 */ jalr   $t9
 /* 2ED4 */ nop
 /* 2ED8 */ lw     $gp, 0x20($sp)

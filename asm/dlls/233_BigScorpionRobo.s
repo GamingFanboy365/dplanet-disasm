@@ -36,8 +36,8 @@ got_import D_80092A70, 0x54
 got_import D_80092A74, 0x58
 got_import playerTrailGet, 0x5C
 got_import dllFree, 0x60
-got_import objRemoveFromGroup, 0x64
-got_import objDelete, 0x68
+got_import objFreeObjectType, 0x64
+got_import objFreeObject, 0x68
 got_import objGetPlayer, 0x6C
 got_import objSetAttack, 0x70
 got_import hitAddExtraObject, 0x74
@@ -746,7 +746,7 @@ glabel BigScorpionRobo_free
 /* 09F8 */ sw     $gp, 0x18($sp)
 /* 09FC */ sw     $a1, 0x2C($sp)
 /* 0A00 */ or     $a3, $a0, $zero
-/* 0A04 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0A04 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0A08 */ lw     $t6, 0xB8($a3)
 /* 0A0C */ sw     $a3, 0x28($sp)
 /* 0A10 */ or     $a0, $a3, $zero
@@ -758,7 +758,7 @@ glabel BigScorpionRobo_free
 /* 0A28 */ lw     $a0, 0xC8($a3)
 /* 0A2C */ beqz   $a0, .LA50
 /* 0A30 */ nop
-/* 0A34 */ lw     $t9, GOT_objDelete($gp)
+/* 0A34 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0A38 */ sw     $a3, 0x28($sp)
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
@@ -1701,7 +1701,7 @@ glabel BigScorpionRobo_moveStateDead
 /* 17DC */ lw     $gp, 0x30($sp)
 /* 17E0 */ bnez   $t2, .L17FC
 /* 17E4 */ nop
-/* 17E8 */ lw     $t9, GOT_objDelete($gp)
+/* 17E8 */ lw     $t9, GOT_objFreeObject($gp)
 /* 17EC */ or     $a0, $s2, $zero
 /* 17F0 */ jalr   $t9
 /* 17F4 */ nop

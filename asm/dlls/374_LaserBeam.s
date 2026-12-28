@@ -18,8 +18,8 @@ dll_got
 got_import objAllocMessages, 0x10
 got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import sinCosF_B, 0x1C
-got_import sinCosF_A, 0x20
+got_import mathCosF, 0x1C
+got_import mathSinF, 0x20
 got_import objGetGroup, 0x24
 got_import mtxfTransformPoint, 0x28
 got_import sqrtf, 0x2C
@@ -160,7 +160,7 @@ glabel LaserBeam_control
 /* 01A0 */ lw     $gp, 0x68($sp)
 /* 01A4 */ lh     $t3, 0x1A($s0)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 01A8 */ lw     $t9, GOT_mathCosF($gp)
 /* 01AC */ lh     $a0, 0x0($s3)
 /* 01B0 */ mtc1   $t3, $f4
 /* 01B4 */ nop
@@ -171,7 +171,7 @@ glabel LaserBeam_control
 /* 01C8 */ lw     $gp, 0x68($sp)
 /* 01CC */ mov.s  $f28, $f0
 /* 01D0 */ lh     $a0, 0x0($s3)
-/* 01D4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 01D4 */ lw     $t9, GOT_mathSinF($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ swc1   $f0, 0xE8($sp)

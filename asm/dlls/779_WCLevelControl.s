@@ -30,14 +30,14 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableSet, 0x18
 got_import envFxActionStart, 0x1C
 got_import envLightFxStart, 0x20
 got_import gDLL_gameplay, 0x24
 got_import gDLL_newday, 0x28
 got_import objDrawModel, 0x2C
-got_import objRemoveFromGroup, 0x30
+got_import objFreeObjectType, 0x30
 got_import trackGetBlockCorner, 0x34
 got_func   WCLevelControl_sunTileToWorld, 0x38
 got_func   WCLevelControl_moonTileToWorld, 0x3C
@@ -163,7 +163,7 @@ glabel WCLevelControl_setup
 /* 0120 */ ori    $t6, $t5, 0x40
 /* 0124 */ sb     $t6, 0x5($s0)
 .L128:
-/* 0128 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0128 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 012C */ lw     $a0, 0x20($sp)
 /* 0130 */ addiu  $a1, $zero, 0xA
 /* 0134 */ jalr   $t9
@@ -371,7 +371,7 @@ glabel WCLevelControl_free
 /* 0410 */ sw     $ra, 0x1C($sp)
 /* 0414 */ sw     $gp, 0x18($sp)
 /* 0418 */ sw     $a1, 0x24($sp)
-/* 041C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 041C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0420 */ addiu  $a1, $zero, 0xA
 /* 0424 */ jalr   $t9
 /* 0428 */ nop

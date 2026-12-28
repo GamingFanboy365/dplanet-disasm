@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import D_8008C958, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_amsfx, 0x20
@@ -24,7 +24,7 @@ got_import objGetPlayer, 0x24
 got_import objGetSidekick, 0x28
 got_import vec3fDistanceSquared, 0x2C
 got_import objDrawModel, 0x30
-got_import objRemoveFromGroup, 0x34
+got_import objFreeObjectType, 0x34
 dll_gp_relocs
     .word WCTemplePressur_setup
     .word WCTemplePressur_control
@@ -100,7 +100,7 @@ glabel WCTemplePressur_setup
 /* 00D4 */ swc1   $f16, 0x10($a2)
 /* 00D8 */ sb     $t5, 0x4($a3)
 .LDC:
-/* 00DC */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00DC */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00E0 */ or     $a0, $a2, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x33
 /* 00E8 */ sw     $a2, 0x28($sp)
@@ -452,7 +452,7 @@ glabel WCTemplePressur_free
 /* 05D4 */ lw     $gp, 0x18($sp)
 /* 05D8 */ lw     $a2, 0x20($sp)
 .L5DC:
-/* 05DC */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05DC */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05E0 */ or     $a0, $a2, $zero
 /* 05E4 */ addiu  $a1, $zero, 0x33
 /* 05E8 */ jalr   $t9

@@ -13,8 +13,8 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_amsfx, 0x14
-got_import sinCosF_A, 0x18
-got_import sinCosF_B, 0x1C
+got_import mathSinF, 0x18
+got_import mathCosF, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
     .word partfx_500_start
@@ -1839,7 +1839,7 @@ glabel partfx_500_start
 /* 1AFC */ lw     $t5, 0xC8($sp)
 /* 1B00 */ lw     $at, GOT_ro($gp)
 /* 1B04 */ cvt.s.w $f4, $f16
-/* 1B08 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1B08 */ lw     $t9, GOT_mathSinF($gp)
 /* 1B0C */ lwc1   $f10, %lo(ro_150)($at)
 /* 1B10 */ lui    $at, 0x3F80
 /* 1B14 */ mtc1   $at, $f18
@@ -1851,7 +1851,7 @@ glabel partfx_500_start
 /* 1B2C */ lw     $gp, 0x28($sp)
 /* 1B30 */ lw     $t6, 0xC8($sp)
 /* 1B34 */ swc1   $f0, 0x88($sp)
-/* 1B38 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1B38 */ lw     $t9, GOT_mathCosF($gp)
 /* 1B3C */ lh     $a0, 0x0($t6)
 /* 1B40 */ jalr   $t9
 /* 1B44 */ nop

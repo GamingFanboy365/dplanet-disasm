@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import objGetPlayer, 0x18
 got_import objLookUpdate, 0x1C
 got_import objBlinkEyes, 0x20
@@ -25,7 +25,7 @@ got_import D_8008C958, 0x28
 got_import objAdvanceAnim, 0x2C
 got_import bitTableSet, 0x30
 got_import objDrawModel, 0x34
-got_import objRemoveFromGroup, 0x38
+got_import objFreeObjectType, 0x38
 got_import gDLL_animseq, 0x3C
 dll_gp_relocs
     .word CClightfoot_setup
@@ -79,7 +79,7 @@ glabel CClightfoot_setup
 /* 0080 */ lbu    $t0, 0x1A($t9)
 /* 0084 */ sll    $t1, $t0, 8
 /* 0088 */ sh     $t1, 0x0($a0)
-/* 008C */ lw     $t9, GOT_objAddToGroup($gp)
+/* 008C */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $gp, 0x18($sp)
@@ -216,7 +216,7 @@ glabel CClightfoot_free
 /* 0264 */ sw     $ra, 0x1C($sp)
 /* 0268 */ sw     $gp, 0x18($sp)
 /* 026C */ sw     $a1, 0x24($sp)
-/* 0270 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 0270 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0274 */ addiu  $a1, $zero, 0x28
 /* 0278 */ jalr   $t9
 /* 027C */ nop

@@ -20,12 +20,12 @@ got_import gDLL_animseq, 0x14
 got_import gDLL_partfx, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import objSendMessageToAll, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import objGetWorldPosition, 0x28
 got_import objNewPlacement, 0x2C
-got_import objCreate, 0x30
-got_import sinCosF_A, 0x34
-got_import sinCosF_B, 0x38
+got_import objSetupObject, 0x30
+got_import mathSinF, 0x34
+got_import mathCosF, 0x38
 got_import camEnableShakeOffset, 0x3C
 got_import camSetShake, 0x40
 got_import objDrawModel, 0x44
@@ -285,12 +285,12 @@ glabel Cannon_control
 /* 0384 */ sw     $s0, 0x10($sp)
 /* 0388 */ lw     $gp, 0x28($sp)
 /* 038C */ lw     $a0, 0x5C($sp)
-/* 0390 */ lw     $t9, GOT_objDelete($gp)
+/* 0390 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x28($sp)
 /* 03A0 */ or     $a0, $s0, $zero
-/* 03A4 */ lw     $t9, GOT_objDelete($gp)
+/* 03A4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ b      .L874
@@ -327,7 +327,7 @@ glabel Cannon_control
 /* 0424 */ swc1   $f6, 0xC($v0)
 /* 0428 */ lwc1   $f8, 0x48($sp)
 /* 042C */ swc1   $f8, 0x10($v0)
-/* 0430 */ lw     $t9, GOT_objCreate($gp)
+/* 0430 */ lw     $t9, GOT_objSetupObject($gp)
 /* 0434 */ sw     $zero, 0x10($sp)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
@@ -342,7 +342,7 @@ glabel Cannon_control
 /* 0460 */ sll    $t5, $a0, 16
 /* 0464 */ sra    $a0, $t5, 16
 .L468:
-/* 0468 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0468 */ lw     $t9, GOT_mathSinF($gp)
 /* 046C */ addiu  $a0, $a0, 0x4000
 /* 0470 */ sll    $t7, $a0, 16
 /* 0474 */ sra    $a0, $t7, 16
@@ -356,7 +356,7 @@ glabel Cannon_control
 /* 0494 */ mul.s  $f16, $f0, $f10
 /* 0498 */ lh     $a0, 0x46($sp)
 /* 049C */ swc1   $f16, 0x24($t0)
-/* 04A0 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 04A0 */ lw     $t9, GOT_mathCosF($gp)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ lui    $at, 0x40E0
@@ -366,7 +366,7 @@ glabel Cannon_control
 /* 04BC */ mul.s  $f4, $f0, $f18
 /* 04C0 */ lh     $a0, 0x46($sp)
 /* 04C4 */ swc1   $f4, 0x2C($t1)
-/* 04C8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 04C8 */ lw     $t9, GOT_mathSinF($gp)
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
 /* 04D4 */ lui    $at, 0x42A0
@@ -378,7 +378,7 @@ glabel Cannon_control
 /* 04EC */ lh     $a0, 0x46($sp)
 /* 04F0 */ add.s  $f16, $f6, $f10
 /* 04F4 */ swc1   $f16, 0xC($v0)
-/* 04F8 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 04F8 */ lw     $t9, GOT_mathCosF($gp)
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lui    $at, 0x42A0
@@ -572,12 +572,12 @@ glabel Cannon_control
 /* 07E8 */ sw     $t3, %lo(data_4)($at)
 /* 07EC */ lw     $gp, 0x28($sp)
 /* 07F0 */ lw     $a0, 0x5C($sp)
-/* 07F4 */ lw     $t9, GOT_objDelete($gp)
+/* 07F4 */ lw     $t9, GOT_objFreeObject($gp)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
 /* 0800 */ lw     $gp, 0x28($sp)
 /* 0804 */ or     $a0, $s0, $zero
-/* 0808 */ lw     $t9, GOT_objDelete($gp)
+/* 0808 */ lw     $t9, GOT_objFreeObject($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ b      .L874

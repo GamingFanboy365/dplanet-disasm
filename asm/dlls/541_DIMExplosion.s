@@ -18,7 +18,7 @@ dll_got
 got_import gDLL_amsfx, 0x10
 got_import objFindTexture, 0x14
 got_import D_8008C958, 0x18
-got_import objDelete, 0x1C
+got_import objFreeObject, 0x1C
 got_import D_8008C950, 0x20
 got_import objDrawModel, 0x24
 dll_gp_relocs
@@ -117,7 +117,7 @@ glabel DIMExplosion_control
 /* 0128 */ nop
 /* 012C */ bc1f   .L14C
 /* 0130 */ nop
-/* 0134 */ lw     $t9, GOT_objDelete($gp)
+/* 0134 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0138 */ sw     $a0, 0x20($sp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop

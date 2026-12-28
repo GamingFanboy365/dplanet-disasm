@@ -30,8 +30,8 @@ dll_header_end
 
 dll_got
 got_import gDLL_objcollide, 0x10
-got_import objAddToGroup, 0x14
-got_import objFindNearestInGroup, 0x18
+got_import objAddObjectType, 0x14
+got_import objGetNearestType, 0x18
 got_import vec3fDistance, 0x1C
 got_import mtxfFromTransform, 0x20
 got_import mtxfFromInverseTransform, 0x24
@@ -40,7 +40,7 @@ got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
 got_import arctan2f, 0x34
 got_import objDrawModel, 0x38
-got_import objRemoveFromGroup, 0x3C
+got_import objFreeObjectType, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import objGetPlayer, 0x44
 got_import joyGetPressed, 0x48
@@ -48,13 +48,13 @@ got_import objLeaveMap, 0x4C
 got_import gDLL_camcontrol, 0x50
 got_import objUpdateMap, 0x54
 got_import diPrintf, 0x58
-got_import sinCosF_A, 0x5C
+got_import mathSinF, 0x5C
 got_import D_8008C950, 0x60
 got_import joyClampStickX, 0x64
 got_import joyClampStickY, 0x68
 got_import curveEvalHermite, 0x6C
 got_import objGetGroup, 0x70
-got_import sinCosF_B, 0x74
+got_import mathCosF, 0x74
 got_import gDLL_partfx, 0x78
 dll_gp_relocs
     .word BWLog_setup
@@ -134,7 +134,7 @@ glabel BWLog_setup
 /* 00B4 */ lw     $gp, 0x28($sp)
 /* 00B8 */ addiu  $t2, $zero, 0x64
 /* 00BC */ sb     $t2, 0x254($s1)
-/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00C0 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00C4 */ or     $a0, $s0, $zero
 /* 00C8 */ addiu  $a1, $zero, 0xB
 /* 00CC */ jalr   $t9
@@ -201,7 +201,7 @@ glabel BWLog_control
 /* 01B0 */ sdc1   $f20, 0x20($sp)
 /* 01B4 */ or     $a1, $a0, $zero
 /* 01B8 */ lw     $at, GOT_ro($gp)
-/* 01BC */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 01BC */ lw     $t9, GOT_objGetNearestType($gp)
 /* 01C0 */ lw     $t6, 0xB8($a1)
 /* 01C4 */ lwc1   $f4, %lo(ro_1C)($at)
 /* 01C8 */ sw     $a1, 0x198($sp)
@@ -679,7 +679,7 @@ glabel BWLog_free
 /* 08CC */ sw     $ra, 0x1C($sp)
 /* 08D0 */ sw     $gp, 0x18($sp)
 /* 08D4 */ sw     $a1, 0x2C($sp)
-/* 08D8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 08D8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 08DC */ lw     $t6, 0xB8($a0)
 /* 08E0 */ addiu  $a1, $zero, 0xB
 /* 08E4 */ jalr   $t9
@@ -1170,7 +1170,7 @@ glabel BWLog_floatEnd
 /* 0F48 */ lw     $t9, 0x78($sp)
 .LF4C:
 /* 0F4C */ sll    $t2, $t9, 1
-/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 0F50 */ lw     $t9, GOT_mathSinF($gp)
 /* 0F54 */ addu   $v0, $s0, $t2
 /* 0F58 */ lh     $a0, 0x31C($v0)
 /* 0F5C */ sw     $t1, 0x3C($sp)
@@ -2165,7 +2165,7 @@ glabel BWLog_sampleCurrents
 /* 1DA0 */ addiu  $t9, $sp, 0x120
 /* 1DA4 */ div.s  $f20, $f18, $f2
 /* 1DA8 */ addu   $s3, $v0, $t9
-/* 1DAC */ lw     $t9, GOT_sinCosF_A($gp)
+/* 1DAC */ lw     $t9, GOT_mathSinF($gp)
 /* 1DB0 */ addu   $s0, $s6, $v0
 /* 1DB4 */ mul.s  $f6, $f4, $f28
 /* 1DB8 */ lh     $a0, 0x0($s1)
@@ -2177,7 +2177,7 @@ glabel BWLog_sampleCurrents
 /* 1DD0 */ lw     $gp, 0x74($sp)
 /* 1DD4 */ add.s  $f10, $f8, $f16
 /* 1DD8 */ swc1   $f10, 0x2D0($s0)
-/* 1DDC */ lw     $t9, GOT_sinCosF_B($gp)
+/* 1DDC */ lw     $t9, GOT_mathCosF($gp)
 /* 1DE0 */ lh     $a0, 0x0($s1)
 /* 1DE4 */ jalr   $t9
 /* 1DE8 */ nop
@@ -2364,7 +2364,7 @@ glabel BWLog_updateSounds
 /* 2098 */ lh     $a0, 0x328($s0)
 /* 209C */ mul.s  $f8, $f4, $f6
 /* 20A0 */ swc1   $f8, 0x30C($s0)
-/* 20A4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 20A4 */ lw     $t9, GOT_mathSinF($gp)
 /* 20A8 */ jalr   $t9
 /* 20AC */ nop
 /* 20B0 */ lui    $at, 0x41F0
@@ -2470,7 +2470,7 @@ glabel BWLog_updateSounds
 /* 2224 */ mul.s  $f6, $f4, $f0
 /* 2228 */ add.s  $f8, $f6, $f0
 /* 222C */ swc1   $f8, 0x308($s0)
-/* 2230 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 2230 */ lw     $t9, GOT_mathSinF($gp)
 /* 2234 */ jalr   $t9
 /* 2238 */ nop
 /* 223C */ lw     $gp, 0x28($sp)
@@ -2657,7 +2657,7 @@ glabel BWLog_waterFx
 /* 24EC */ div.s  $f20, $f20, $f0
 /* 24F0 */ div.s  $f22, $f22, $f0
 .L24F4:
-/* 24F4 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 24F4 */ lw     $t9, GOT_mathSinF($gp)
 /* 24F8 */ lh     $a0, 0x0($s5)
 /* 24FC */ swc1   $f2, 0xEC($sp)
 /* 2500 */ jalr   $t9
@@ -2665,7 +2665,7 @@ glabel BWLog_waterFx
 /* 2508 */ lw     $gp, 0x58($sp)
 /* 250C */ swc1   $f0, 0xF4($sp)
 /* 2510 */ lh     $a0, 0x0($s5)
-/* 2514 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 2514 */ lw     $t9, GOT_mathCosF($gp)
 /* 2518 */ jalr   $t9
 /* 251C */ nop
 /* 2520 */ lw     $gp, 0x58($sp)

@@ -23,7 +23,7 @@ got_import gDLL_partfx, 0x20
 got_import objMove, 0x24
 got_import hitLinesMove, 0x28
 got_import D_8008C950, 0x2C
-got_import objDelete, 0x30
+got_import objFreeObject, 0x30
 got_import objDrawModel, 0x34
 got_import gDLL_modgfx, 0x38
 got_import gDLL_expgfx, 0x3C
@@ -396,7 +396,7 @@ glabel DBFireBall_control
 /* 051C */ subu   $t7, $v1, $t6
 /* 0520 */ bgez   $t7, .L53C
 /* 0524 */ sw     $t7, 0x1B4($s1)
-/* 0528 */ lw     $t9, GOT_objDelete($gp)
+/* 0528 */ lw     $t9, GOT_objFreeObject($gp)
 /* 052C */ or     $a0, $s0, $zero
 /* 0530 */ jalr   $t9
 /* 0534 */ nop

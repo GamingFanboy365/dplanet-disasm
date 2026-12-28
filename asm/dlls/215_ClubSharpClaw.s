@@ -18,7 +18,7 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import menuGetCurrent, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_animseq, 0x20
@@ -27,8 +27,8 @@ got_import gDLL_objfsa, 0x28
 got_import objSetNextColour, 0x2C
 got_import objDrawModel, 0x30
 got_import gDLL_partpoints, 0x34
-got_import objRemoveFromGroup, 0x38
-got_import objDelete, 0x3C
+got_import objFreeObjectType, 0x38
+got_import objFreeObject, 0x3C
 got_import objGetSidekick, 0x40
 got_import objHitsOff, 0x44
 got_import bitTableGet, 0x48
@@ -321,7 +321,7 @@ glabel ClubSharpClaw_setup
 /* 02FC */ lw     $t6, 0x34($sp)
 /* 0300 */ lbu    $t7, 0x2F($t6)
 /* 0304 */ sb     $t7, 0x1($v0)
-/* 0308 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0308 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x28($sp)
@@ -768,7 +768,7 @@ glabel ClubSharpClaw_free
 /* 0970 */ sw     $ra, 0x1C($sp)
 /* 0974 */ sw     $gp, 0x18($sp)
 /* 0978 */ sw     $a1, 0x2C($sp)
-/* 097C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 097C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0980 */ lw     $t6, 0xB8($s0)
 /* 0984 */ or     $a0, $s0, $zero
 /* 0988 */ addiu  $a1, $zero, 0x4
@@ -777,14 +777,14 @@ glabel ClubSharpClaw_free
 /* 0994 */ lw     $gp, 0x18($sp)
 /* 0998 */ or     $a0, $s0, $zero
 /* 099C */ addiu  $a1, $zero, 0x3F
-/* 09A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 09A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
 /* 09AC */ lw     $a0, 0xC8($s0)
 /* 09B0 */ lw     $gp, 0x18($sp)
 /* 09B4 */ beqz   $a0, .L9D0
 /* 09B8 */ nop
-/* 09BC */ lw     $t9, GOT_objDelete($gp)
+/* 09BC */ lw     $t9, GOT_objFreeObject($gp)
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $gp, 0x18($sp)
@@ -5197,7 +5197,7 @@ glabel ClubSharpClaw_stateDie
 /* 4978 */ lw     $t4, 0x4C($s0)
 /* 497C */ bnez   $t4, .L4998
 /* 4980 */ nop
-/* 4984 */ lw     $t9, GOT_objDelete($gp)
+/* 4984 */ lw     $t9, GOT_objFreeObject($gp)
 /* 4988 */ or     $a0, $s0, $zero
 /* 498C */ jalr   $t9
 /* 4990 */ nop

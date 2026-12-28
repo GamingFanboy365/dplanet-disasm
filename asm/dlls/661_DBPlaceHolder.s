@@ -16,13 +16,13 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableSet, 0x18
 got_import objGetPlayer, 0x1C
 got_import atan2s, 0x20
 got_import gDLL_animseq, 0x24
 got_import objDrawModel, 0x28
-got_import objRemoveFromGroup, 0x2C
+got_import objFreeObjectType, 0x2C
 dll_gp_relocs
     .word DBPlaceHolder_setup
     .word DBPlaceHolder_control
@@ -126,7 +126,7 @@ glabel DBPlaceHolder_control
 /* 0134 */ nop
 /* 0138 */ beqz   $v0, .L164
 /* 013C */ lw     $gp, 0x20($sp)
-/* 0140 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0140 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0144 */ or     $a0, $s0, $zero
 /* 0148 */ addiu  $a1, $zero, 0x27
 /* 014C */ jalr   $t9
@@ -316,7 +316,7 @@ glabel DBPlaceHolder_free
 /* 03DC */ sw     $ra, 0x1C($sp)
 /* 03E0 */ sw     $gp, 0x18($sp)
 /* 03E4 */ sw     $a1, 0x24($sp)
-/* 03E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 03E8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 03EC */ addiu  $a1, $zero, 0x27
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop

@@ -16,7 +16,7 @@ dll_export WLFireFly_setTarget  # 7
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import mathRnd, 0x14
 got_import objGetPlayer, 0x18
 got_import objGetSidekick, 0x1C
@@ -25,11 +25,11 @@ got_import D_8008C958, 0x24
 got_import arctan2f, 0x28
 got_import vec3fDistanceXZ, 0x2C
 got_import objNewPlacement, 0x30
-got_import objCreate, 0x34
-got_import objDelete, 0x38
+got_import objSetupObject, 0x34
+got_import objFreeObject, 0x38
 got_import gDLL_partfx, 0x3C
 got_import objDrawModel, 0x40
-got_import objRemoveFromGroup, 0x44
+got_import objFreeObjectType, 0x44
 got_import gDLL_expgfx, 0x48
 got_import vec3fRotate, 0x4C
 dll_gp_relocs
@@ -66,7 +66,7 @@ glabel WLFireFly_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a1, 0x34($sp)
-/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0040 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0044 */ lw     $s0, 0xB8($a0)
 /* 0048 */ sw     $a2, 0x34($sp)
 /* 004C */ sw     $a0, 0x30($sp)
@@ -329,7 +329,7 @@ glabel WLFireFly_control
 /* 042C */ addiu  $t4, $zero, -0x1
 /* 0430 */ sh     $t3, 0x1E($a0)
 /* 0434 */ sh     $t4, 0x22($a0)
-/* 0438 */ lw     $t9, GOT_objCreate($gp)
+/* 0438 */ lw     $t9, GOT_objSetupObject($gp)
 /* 043C */ lw     $t5, 0x30($s1)
 /* 0440 */ lb     $a2, 0xAC($s1)
 /* 0444 */ addiu  $a1, $zero, 0x5
@@ -366,7 +366,7 @@ glabel WLFireFly_control
 /* 04B0 */ lw     $a0, 0x0($s0)
 /* 04B4 */ beql   $a0, $zero, .L4DC
 /* 04B8 */ lw     $t0, 0x40($sp)
-/* 04BC */ lw     $t9, GOT_objDelete($gp)
+/* 04BC */ lw     $t9, GOT_objFreeObject($gp)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x28($sp)
@@ -616,12 +616,12 @@ glabel WLFireFly_free
 /* 0840 */ lw     $a0, 0x0($v0)
 /* 0844 */ beqz   $a0, .L85C
 /* 0848 */ nop
-/* 084C */ lw     $t9, GOT_objDelete($gp)
+/* 084C */ lw     $t9, GOT_objFreeObject($gp)
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x18($sp)
 .L85C:
-/* 085C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 085C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0860 */ lw     $a0, 0x20($sp)
 /* 0864 */ addiu  $a1, $zero, 0x32
 /* 0868 */ jalr   $t9

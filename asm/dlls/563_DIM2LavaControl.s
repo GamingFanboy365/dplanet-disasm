@@ -19,7 +19,7 @@ dll_got
 got_import bitTableGet, 0x10
 got_import objDrawModel, 0x14
 got_import bitTableSet, 0x18
-got_import objFindNearestInGroup, 0x1C
+got_import objGetNearestType, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import envLightFxStart, 0x24
 dll_gp_relocs
@@ -248,7 +248,7 @@ glabel DIM2LavaControl_applyLevel
 /* 02B8 */ cvt.s.w $f10, $f8
 /* 02BC */ div.s  $f0, $f6, $f10
 .L2C0:
-/* 02C0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 02C0 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 02C4 */ swc1   $f16, 0x44($sp)
 /* 02C8 */ lw     $a1, 0x48($sp)
 /* 02CC */ jalr   $t9

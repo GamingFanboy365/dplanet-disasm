@@ -15,7 +15,7 @@ dll_export WCTile_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objFindNearestInGroup, 0x10
+got_import objGetNearestType, 0x10
 got_import D_8008C958, 0x14
 got_import gDLL_newday, 0x18
 got_import bitTableGet, 0x1C
@@ -90,7 +90,7 @@ glabel WCTile_control
 /* 00BC */ lw     $t6, 0x0($s0)
 /* 00C0 */ bnez   $t6, .LEC
 /* 00C4 */ nop
-/* 00C8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 00C8 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 00CC */ addiu  $a0, $zero, 0xA
 /* 00D0 */ or     $a1, $s1, $zero
 /* 00D4 */ jalr   $t9

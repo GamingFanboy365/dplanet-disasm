@@ -18,7 +18,7 @@ dll_got
 got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C950, 0x18
-got_import objFindNearestInGroup, 0x1C
+got_import objGetNearestType, 0x1C
 got_import gDLL_partfx, 0x20
 dll_gp_relocs
     .word DR_Geezer_setup
@@ -169,7 +169,7 @@ glabel DR_Geezer_control
 /* 0200 */ lw     $gp, 0x38($sp)
 /* 0204 */ addiu  $a0, $zero, 0x1B
 /* 0208 */ or     $a1, $s2, $zero
-/* 020C */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 020C */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0210 */ addiu  $a2, $sp, 0x54
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -191,7 +191,7 @@ glabel DR_Geezer_control
 /* 0258 */ lw     $gp, 0x38($sp)
 /* 025C */ lui    $at, 0x447A
 /* 0260 */ mtc1   $at, $f6
-/* 0264 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0264 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 0268 */ addiu  $a0, $zero, 0x20
 /* 026C */ or     $a1, $s2, $zero
 /* 0270 */ addiu  $a2, $sp, 0x54

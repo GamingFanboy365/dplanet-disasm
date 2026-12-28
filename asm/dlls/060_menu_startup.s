@@ -21,7 +21,7 @@ got_import gDLL_amseq, 0x28
 got_import bitTableSet, 0x2C
 got_import gDLL_camcontrol, 0x30
 got_import gDLL_gameplay, 0x34
-got_import texFree, 0x38
+got_import texFreeTexture, 0x38
 got_import mmFree, 0x3C
 got_import D_8008C958, 0x40
 got_import gDLL_screenfade, 0x44
@@ -206,29 +206,29 @@ glabel menu_startup_dtor
 /* 0258 */ lbu    $t6, %lo(data_4)($t6)
 /* 025C */ bne    $t6, $at, .L27C
 /* 0260 */ nop
-/* 0264 */ lw     $t9, GOT_texFree($gp)
+/* 0264 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0268 */ lw     $a0, GOT_data($gp)
 /* 026C */ jalr   $t9
 /* 0270 */ lw     $a0, %lo(data_10)($a0)
 /* 0274 */ b      .L2CC
 /* 0278 */ lw     $gp, 0x18($sp)
 .L27C:
-/* 027C */ lw     $t9, GOT_texFree($gp)
+/* 027C */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0280 */ lw     $a0, GOT_data($gp)
 /* 0284 */ jalr   $t9
 /* 0288 */ lw     $a0, %lo(data_8)($a0)
 /* 028C */ lw     $gp, 0x18($sp)
-/* 0290 */ lw     $t9, GOT_texFree($gp)
+/* 0290 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0294 */ lw     $a0, GOT_data($gp)
 /* 0298 */ jalr   $t9
 /* 029C */ lw     $a0, %lo(data_C)($a0)
 /* 02A0 */ lw     $gp, 0x18($sp)
-/* 02A4 */ lw     $t9, GOT_texFree($gp)
+/* 02A4 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 02A8 */ lw     $a0, GOT_bss($gp)
 /* 02AC */ jalr   $t9
 /* 02B0 */ lw     $a0, %lo(bss_18)($a0)
 /* 02B4 */ lw     $gp, 0x18($sp)
-/* 02B8 */ lw     $t9, GOT_texFree($gp)
+/* 02B8 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 02BC */ lw     $a0, GOT_bss($gp)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ lw     $a0, %lo(bss_1C)($a0)

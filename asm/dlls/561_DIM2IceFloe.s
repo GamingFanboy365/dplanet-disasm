@@ -22,9 +22,9 @@ got_import curveEvalHermite, 0x1C
 got_import curveCoefHermite, 0x20
 got_import curveMoveInit, 0x24
 got_import curveMoveAdvance, 0x28
-got_import objDelete, 0x2C
+got_import objFreeObject, 0x2C
 got_import D_8008C958, 0x30
-got_import sinCosF_A, 0x34
+got_import mathSinF, 0x34
 got_import objDrawModel, 0x38
 dll_gp_relocs
     .word DIM2IceFloe_setup
@@ -263,7 +263,7 @@ glabel DIM2IceFloe_control
 /* 0344 */ lwc1   $f16, 0x70($s0)
 /* 0348 */ beqz   $v0, .L364
 /* 034C */ swc1   $f16, 0x14($s1)
-/* 0350 */ lw     $t9, GOT_objDelete($gp)
+/* 0350 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0354 */ or     $a0, $s1, $zero
 /* 0358 */ jalr   $t9
 /* 035C */ nop
@@ -319,7 +319,7 @@ glabel DIM2IceFloe_control
 /* 0414 */ nop
 .L418:
 /* 0418 */ sh     $t4, 0xB4($s0)
-/* 041C */ lw     $t9, GOT_sinCosF_A($gp)
+/* 041C */ lw     $t9, GOT_mathSinF($gp)
 /* 0420 */ ctc1   $t3, $31
 /* 0424 */ lh     $a0, 0xB4($s0)
 /* 0428 */ jalr   $t9

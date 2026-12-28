@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import bitTableGet, 0x10
-got_import objAddToGroup, 0x14
+got_import objAddObjectType, 0x14
 got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import objRemoveFromGroup, 0x20
+got_import objFreeObjectType, 0x20
 dll_gp_relocs
     .word CCnewseqobject_setup
     .word CCnewseqobject_control
@@ -78,7 +78,7 @@ glabel CCnewseqobject_setup
 /* 009C */ ori    $t1, $t0, 0x1
 /* 00A0 */ sb     $t1, 0x0($v1)
 .LA4:
-/* 00A4 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 00A4 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 00A8 */ or     $a0, $a2, $zero
 /* 00AC */ addiu  $a1, $zero, 0x11
 /* 00B0 */ jalr   $t9
@@ -271,7 +271,7 @@ glabel CCnewseqobject_free
 /* 0340 */ sw     $ra, 0x1C($sp)
 /* 0344 */ sw     $gp, 0x18($sp)
 /* 0348 */ sw     $a1, 0x24($sp)
-/* 034C */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 034C */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 0350 */ addiu  $a1, $zero, 0x11
 /* 0354 */ jalr   $t9
 /* 0358 */ nop

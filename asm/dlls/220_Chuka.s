@@ -29,7 +29,7 @@ got_import gDLL_baddiecontrol, 0x34
 got_import bitTableSet, 0x38
 got_import objDrawModel, 0x3C
 got_import objNewPlacement, 0x40
-got_import objCreate, 0x44
+got_import objSetupObject, 0x44
 got_import objHitsOff, 0x48
 dll_gp_relocs
     .word Chuka_setup
@@ -603,7 +603,7 @@ glabel Chuka_throwIceBall
 /* 07D8 */ sb     $t8, 0x5($v0)
 /* 07DC */ sb     $t9, 0x7($v0)
 /* 07E0 */ swc1   $f8, 0x10($v0)
-/* 07E4 */ lw     $t9, GOT_objCreate($gp)
+/* 07E4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 07E8 */ sw     $zero, 0x10($sp)
 /* 07EC */ or     $a0, $v0, $zero
 /* 07F0 */ addiu  $a1, $zero, 0x5

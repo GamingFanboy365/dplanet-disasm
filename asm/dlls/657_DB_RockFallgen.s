@@ -18,9 +18,9 @@ dll_got
 got_import D_8008C950, 0x10
 got_import objNewPlacement, 0x14
 got_import mathRnd, 0x18
-got_import objCreate, 0x1C
+got_import objSetupObject, 0x1C
 got_import objDrawModel, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 dll_gp_relocs
     .word DB_RockFallgen_setup
     .word DB_RockFallgen_control
@@ -155,7 +155,7 @@ glabel DB_RockFallgen_control
 /* 01BC */ sh     $t4, 0x1C($a0)
 /* 01C0 */ lbu    $t5, 0x1D($v1)
 /* 01C4 */ sh     $t5, 0x1E($a0)
-/* 01C8 */ lw     $t9, GOT_objCreate($gp)
+/* 01C8 */ lw     $t9, GOT_objSetupObject($gp)
 /* 01CC */ lw     $t6, 0x30($s0)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ sw     $t6, 0x10($sp)
@@ -216,7 +216,7 @@ glabel DB_RockFallgen_free
 /* 0284 */ lw     $ra, 0x1C($sp)
 /* 0288 */ bnel   $a1, $zero, .L2A8
 /* 028C */ lw     $ra, 0x1C($sp)
-/* 0290 */ lw     $t9, GOT_objDelete($gp)
+/* 0290 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0294 */ or     $a0, $a2, $zero
 /* 0298 */ jalr   $t9
 /* 029C */ nop

@@ -27,10 +27,10 @@ got_import dllFree, 0x30
 got_import vec3fDistance, 0x34
 got_import gDLL_partfx, 0x38
 got_import D_8008C950, 0x3C
-got_import objDelete, 0x40
+got_import objFreeObject, 0x40
 got_import objNewPlacement, 0x44
 got_import mathRnd, 0x48
-got_import objCreate, 0x4C
+got_import objSetupObject, 0x4C
 got_import objGetHit, 0x50
 got_import bitTableSet, 0x54
 got_import objClearAttack, 0x58
@@ -467,7 +467,7 @@ glabel DR_IceFire_control
 /* 0638 */ sw     $zero, 0x8($s1)
 /* 063C */ beql   $a0, $zero, .L65C
 /* 0640 */ lw     $a0, 0x0($s1)
-/* 0644 */ lw     $t9, GOT_objDelete($gp)
+/* 0644 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x30($sp)
@@ -489,7 +489,7 @@ glabel DR_IceFire_control
 /* 068C */ nop
 /* 0690 */ bc1fl  .L7C4
 /* 0694 */ lw     $ra, 0x34($sp)
-/* 0698 */ lw     $t9, GOT_objDelete($gp)
+/* 0698 */ lw     $t9, GOT_objFreeObject($gp)
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ lw     $gp, 0x30($sp)
@@ -560,7 +560,7 @@ glabel DR_IceFire_control
 /* 0798 */ sh     $v0, 0x18($a0)
 /* 079C */ sh     $v0, 0x1A($a0)
 /* 07A0 */ sh     $t0, 0x1C($a0)
-/* 07A4 */ lw     $t9, GOT_objCreate($gp)
+/* 07A4 */ lw     $t9, GOT_objSetupObject($gp)
 /* 07A8 */ lw     $t1, 0x30($s0)
 /* 07AC */ lb     $a2, 0xAC($s0)
 /* 07B0 */ jalr   $t9

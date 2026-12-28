@@ -441,7 +441,7 @@ glabel voxLoadMap
     /* 8134 80007534 8FA60034 */   lw        $a2, 0x34($sp)
     /* 8138 80007538 8FA4002C */  lw         $a0, 0x2C($sp)
     /* 813C 8000753C 02002825 */  or         $a1, $s0, $zero
-    /* 8140 80007540 0C00E92D */  jal        rzipUnpack
+    /* 8140 80007540 0C00E92D */  jal        rzipUncompress
     /* 8144 80007544 8FA60024 */   lw        $a2, 0x24($sp)
     /* 8148 80007548 02002025 */  or         $a0, $s0, $zero
     /* 814C 8000754C 8FA50038 */  lw         $a1, 0x38($sp)
@@ -573,7 +573,7 @@ glabel voxLoadObjectMap
     /* 82FC 800076FC 8FA6002C */   lw        $a2, 0x2C($sp)
     /* 8300 80007700 8FA40024 */  lw         $a0, 0x24($sp)
     /* 8304 80007704 02202825 */  or         $a1, $s1, $zero
-    /* 8308 80007708 0C00E92D */  jal        rzipUnpack
+    /* 8308 80007708 0C00E92D */  jal        rzipUncompress
     /* 830C 8000770C 02003025 */   or        $a2, $s0, $zero
     /* 8310 80007710 02202025 */  or         $a0, $s1, $zero
     /* 8314 80007714 02002825 */  or         $a1, $s0, $zero

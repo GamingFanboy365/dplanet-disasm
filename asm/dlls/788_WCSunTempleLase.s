@@ -24,14 +24,14 @@ got_import bitTableGet, 0x24
 got_import bitTableSet, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_modgfx, 0x30
-got_import sinCosF_A, 0x34
-got_import sinCosF_B, 0x38
+got_import mathSinF, 0x34
+got_import mathCosF, 0x38
 got_import objGetPlayer, 0x3C
 got_import D_8008C950, 0x40
 got_import gDLL_partfx, 0x44
 got_import objSendMessage, 0x48
 got_import dllFree, 0x4C
-got_import texFree, 0x50
+got_import texFreeTexture, 0x50
 dll_gp_relocs
     .word WCSunTempleLase_setup
     .word WCSunTempleLase_control
@@ -446,14 +446,14 @@ glabel WCSunTempleLase_control
 /* 05E0 */ andi   $a1, $t6, 0xFF
 /* 05E4 */ lw     $gp, 0x28($sp)
 .L5E8:
-/* 05E8 */ lw     $t9, GOT_sinCosF_A($gp)
+/* 05E8 */ lw     $t9, GOT_mathSinF($gp)
 /* 05EC */ lw     $t2, 0x90($sp)
 /* 05F0 */ jalr   $t9
 /* 05F4 */ lh     $a0, 0x0($t2)
 /* 05F8 */ lw     $gp, 0x28($sp)
 /* 05FC */ lw     $t3, 0x90($sp)
 /* 0600 */ swc1   $f0, 0x78($sp)
-/* 0604 */ lw     $t9, GOT_sinCosF_B($gp)
+/* 0604 */ lw     $t9, GOT_mathCosF($gp)
 /* 0608 */ lh     $a0, 0x0($t3)
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -769,7 +769,7 @@ glabel WCSunTempleLase_free
 /* 0A8C */ lw     $a0, 0x0($t2)
 /* 0A90 */ beql   $a0, $zero, .LAAC
 /* 0A94 */ lw     $t3, 0x24($sp)
-/* 0A98 */ lw     $t9, GOT_texFree($gp)
+/* 0A98 */ lw     $t9, GOT_texFreeTexture($gp)
 /* 0A9C */ jalr   $t9
 /* 0AA0 */ nop
 /* 0AA4 */ lw     $gp, 0x18($sp)

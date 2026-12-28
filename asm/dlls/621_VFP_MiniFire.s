@@ -20,7 +20,7 @@ got_import gDLL_amsfx, 0x14
 got_import hitTrackHeightNearest, 0x18
 got_import D_8008C958, 0x1C
 got_import mathRnd, 0x20
-got_import objDelete, 0x24
+got_import objFreeObject, 0x24
 got_import texBlockModes, 0x28
 got_import objDrawModel, 0x2C
 got_import texAllowModes, 0x30
@@ -411,7 +411,7 @@ glabel VFP_MiniFire_control
 /* 0578 */ nop
 /* 057C */ bc1fl  .L59C
 /* 0580 */ lw     $ra, 0x3C($sp)
-/* 0584 */ lw     $t9, GOT_objDelete($gp)
+/* 0584 */ lw     $t9, GOT_objFreeObject($gp)
 /* 0588 */ or     $a0, $s1, $zero
 /* 058C */ jalr   $t9
 /* 0590 */ nop

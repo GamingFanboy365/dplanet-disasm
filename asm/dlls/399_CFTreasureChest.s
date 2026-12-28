@@ -15,13 +15,13 @@ dll_export CFTreasureChest_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import objAddToGroup, 0x10
+got_import objAddObjectType, 0x10
 got_import bitTableGet, 0x14
 got_import objListRemove, 0x18
 got_import objGetPlayer, 0x1C
-got_import objFindNearestInGroup, 0x20
+got_import objGetNearestType, 0x20
 got_import objHitsOff, 0x24
-got_import objRemoveFromGroup, 0x28
+got_import objFreeObjectType, 0x28
 got_import bitTableSet, 0x2C
 got_import objSendMessage, 0x30
 got_import gDLL_animseq, 0x34
@@ -61,7 +61,7 @@ glabel CFTreasureChest_setup
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a0, 0x20($sp)
 /* 0040 */ or     $a3, $a1, $zero
-/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
+/* 0044 */ lw     $t9, GOT_objAddObjectType($gp)
 /* 0048 */ lw     $s0, 0xB8($a2)
 /* 004C */ sw     $a3, 0x24($sp)
 /* 0050 */ sw     $a2, 0x20($sp)
@@ -190,7 +190,7 @@ glabel CFTreasureChest_control
 /* 021C */ sll    $t1, $v0, 27
 /* 0220 */ bltzl  $t1, .L2E8
 /* 0224 */ lw     $v0, 0x54($s0)
-/* 0228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0228 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 022C */ addiu  $a0, $zero, 0x4
 /* 0230 */ or     $a1, $s0, $zero
 /* 0234 */ jalr   $t9
@@ -230,7 +230,7 @@ glabel CFTreasureChest_control
 /* 02BC */ lw     $gp, 0x20($sp)
 /* 02C0 */ lw     $a0, 0x34($sp)
 /* 02C4 */ addiu  $a1, $zero, 0x4
-/* 02C8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 02C8 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lbu    $t3, 0x0($s1)
@@ -329,7 +329,7 @@ glabel CFTreasureChest_print
 /* 041C */ lw     $gp, 0x20($sp)
 /* 0420 */ bnez   $v0, .L478
 /* 0424 */ lw     $v1, 0x34($sp)
-/* 0428 */ lw     $t9, GOT_objFindNearestInGroup($gp)
+/* 0428 */ lw     $t9, GOT_objGetNearestType($gp)
 /* 042C */ addiu  $a0, $zero, 0x4
 /* 0430 */ or     $a1, $s0, $zero
 /* 0434 */ addiu  $a2, $sp, 0x28
@@ -433,7 +433,7 @@ glabel CFTreasureChest_free
 /* 0594 */ sw     $ra, 0x1C($sp)
 /* 0598 */ sw     $gp, 0x18($sp)
 /* 059C */ sw     $a1, 0x24($sp)
-/* 05A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
+/* 05A0 */ lw     $t9, GOT_objFreeObjectType($gp)
 /* 05A4 */ addiu  $a1, $zero, 0x20
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
