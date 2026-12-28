@@ -82,6 +82,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game
 * [Wiki](wiki/README.md)
+* [Roadmap](docs/roadmap.md): what is next, and a GameCube port as a later project
 
 ## Legal
 
