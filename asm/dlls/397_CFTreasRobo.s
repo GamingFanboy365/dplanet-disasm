@@ -16,36 +16,36 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C994, 0x14
+got_import gDLL_hud, 0x14
 got_import func_800233F4, 0x18
 got_import func_800213EC, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80014670, 0x24
 got_import func_80031238, 0x28
-got_import D_8008C9F4, 0x2C
+got_import gDLL_gameplay, 0x2C
 got_import func_80048498, 0x30
 got_import func_80047374, 0x34
-got_import func_80016110, 0x38
+got_import sinCosF_A, 0x38
 got_import sqrtf, 0x3C
-got_import func_80015FFC, 0x40
+got_import atan2s, 0x40
 got_import func_80034804, 0x44
-got_import D_8008C9A4, 0x48
+got_import gDLL_amsfx, 0x48
 got_import func_80025F40, 0x4C
 got_import func_80035000, 0x50
 got_import func_80031F6C, 0x54
-got_import D_8008C9C4, 0x58
+got_import gDLL_partfx, 0x58
 got_import func_800348A0, 0x5C
 got_import func_80022338, 0x60
 got_import func_80031080, 0x64
-got_import D_8008C9B4, 0x68
+got_import gDLL_expgfx, 0x68
 got_import func_8007F220, 0x6C
 got_import D_8008C958, 0x70
-got_import D_8008C9E4, 0x74
+got_import gDLL_curves, 0x74
 got_import func_800053B0, 0x78
-got_import func_800155C4, 0x7C
+got_import mathRnd, 0x7C
 got_import D_8008C950, 0x80
-got_import func_80016144, 0x84
-got_import func_800160E0, 0x88
+got_import sinCosF_B, 0x84
+got_import arctan2f, 0x88
 dll_gp_relocs
     .word CFTreasRobo_setup
     .word CFTreasRobo_control
@@ -128,7 +128,7 @@ glabel CFTreasRobo_setup
 /* 00C8 */ lw     $gp, 0x20($sp)
 /* 00CC */ sw     $zero, 0x158($v0)
 /* 00D0 */ lwc1   $f4, 0x8($v1)
-/* 00D4 */ lw     $t9, GOT_D_8008C994($gp)
+/* 00D4 */ lw     $t9, GOT_gDLL_hud($gp)
 /* 00D8 */ or     $a0, $zero, $zero
 /* 00DC */ swc1   $f4, 0xC($s0)
 /* 00E0 */ lwc1   $f6, 0xC($v1)
@@ -141,7 +141,7 @@ glabel CFTreasRobo_setup
 /* 00FC */ lw     $t9, 0x0($t9)
 /* 0100 */ sw     $a1, 0x10($sp)
 /* 0104 */ lw     $t0, 0x0($t9)
-/* 0108 */ lw     $t9, 0x54($t0)  # D_8008C994[20]
+/* 0108 */ lw     $t9, 0x54($t0)  # gDLL_hud[20]
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x20($sp)
@@ -446,7 +446,7 @@ glabel CFTreasRobo_control
 /* 056C */ beql   $t6, $zero, .L5D8
 /* 0570 */ lbu    $v0, 0x1A2($s0)
 /* 0574 */ lbu    $t0, 0x1A2($s0)
-/* 0578 */ lw     $t2, GOT_D_8008C994($gp)
+/* 0578 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 057C */ sb     $t7, 0x1A0($s0)
 /* 0580 */ addiu  $t4, $t0, 0x1
 /* 0584 */ sb     $t4, 0x1A2($s0)
@@ -455,7 +455,7 @@ glabel CFTreasRobo_control
 /* 0590 */ andi   $t1, $t4, 0xFF
 /* 0594 */ lw     $t5, 0x0($t2)
 /* 0598 */ subu   $a0, $t3, $t1
-/* 059C */ lw     $t9, 0x58($t5)  # D_8008C994[21]
+/* 059C */ lw     $t9, 0x58($t5)  # gDLL_hud[21]
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $a0, 0x150($s0)
@@ -482,10 +482,10 @@ glabel CFTreasRobo_control
 /* 05F4 */ slt    $at, $v0, $t0
 /* 05F8 */ bnel   $at, $zero, .L628
 /* 05FC */ lbu    $t2, 0x1A4($s0)
-/* 0600 */ lw     $t4, GOT_D_8008C994($gp)
+/* 0600 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 0604 */ lw     $t4, 0x0($t4)
 /* 0608 */ lw     $t3, 0x0($t4)
-/* 060C */ lw     $t9, 0x5C($t3)  # D_8008C994[22]
+/* 060C */ lw     $t9, 0x5C($t3)  # gDLL_hud[22]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x28($sp)
@@ -595,21 +595,21 @@ glabel CFTreasRobo_control
 /* 07A0 */ lw     $gp, 0x28($sp)
 /* 07A4 */ addiu  $a0, $zero, 0xC
 /* 07A8 */ addiu  $a1, $zero, 0x1E
-/* 07AC */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 07AC */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 07B0 */ addiu  $a2, $zero, 0x1
 /* 07B4 */ lw     $t0, 0x0($t0)
 /* 07B8 */ lw     $t4, 0x0($t0)
-/* 07BC */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 07BC */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
 /* 07C8 */ lw     $gp, 0x28($sp)
 /* 07CC */ addiu  $a0, $zero, 0xC
 /* 07D0 */ addiu  $a1, $zero, 0x9
-/* 07D4 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 07D4 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 07D8 */ addiu  $a2, $zero, 0x1
 /* 07DC */ lw     $t3, 0x0($t3)
 /* 07E0 */ lw     $t1, 0x0($t3)
-/* 07E4 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 07E4 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x28($sp)
@@ -651,7 +651,7 @@ glabel CFTreasRobo_control
 /* 0878 */ swc1   $f6, 0x10($s1)
 /* 087C */ swc1   $f2, 0x10($s1)
 .L880:
-/* 0880 */ lw     $t9, GOT_func_80016110($gp)
+/* 0880 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0884 */ lh     $a0, 0x19E($s0)
 /* 0888 */ jalr   $t9
 /* 088C */ nop
@@ -682,7 +682,7 @@ glabel CFTreasRobo_control
 /* 08EC */ swc1   $f16, 0x10($s1)
 /* 08F0 */ swc1   $f2, 0x10($s1)
 .L8F4:
-/* 08F4 */ lw     $t9, GOT_func_80016110($gp)
+/* 08F4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 08F8 */ lh     $a0, 0x19E($s0)
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
@@ -787,7 +787,7 @@ glabel CFTreasRobo_control
 .LA70:
 /* 0A70 */ lwc1   $f10, 0x58($sp)
 /* 0A74 */ trunc.w.s $f6, $f18
-/* 0A78 */ lw     $t9, GOT_func_80015FFC($gp)
+/* 0A78 */ lw     $t9, GOT_atan2s($gp)
 /* 0A7C */ sw     $a2, 0x38($sp)
 /* 0A80 */ trunc.w.s $f8, $f10
 /* 0A84 */ mfc1   $a0, $f6
@@ -829,7 +829,7 @@ glabel CFTreasRobo_control
 /* 0B08 */ lw     $gp, 0x28($sp)
 /* 0B0C */ beqz   $v0, .LB74
 /* 0B10 */ lw     $a2, 0x38($sp)
-/* 0B14 */ lw     $t9, GOT_func_80016110($gp)
+/* 0B14 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B18 */ lh     $a0, 0x19E($s0)
 /* 0B1C */ sw     $a2, 0x38($sp)
 /* 0B20 */ jalr   $t9
@@ -865,10 +865,10 @@ glabel CFTreasRobo_control
 /* 0B94 */ lw     $a0, 0x13C($s0)
 /* 0B98 */ beql   $a0, $zero, .LBC4
 /* 0B9C */ lw     $ra, 0x2C($sp)
-/* 0BA0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0BA0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0BA4 */ lw     $t4, 0x0($t4)
 /* 0BA8 */ lw     $t3, 0x0($t4)
-/* 0BAC */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0BAC */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0BB0 */ jalr   $t9
 /* 0BB4 */ nop
 /* 0BB8 */ lw     $gp, 0x28($sp)
@@ -933,15 +933,15 @@ glabel CFTreasRobo_update
 /* 0C8C */ lw     $a0, 0x13C($t8)
 /* 0C90 */ beqz   $a0, .LCB4
 /* 0C94 */ nop
-/* 0C98 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0C98 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0C9C */ lw     $t9, 0x0($t9)
 /* 0CA0 */ lw     $t0, 0x0($t9)
-/* 0CA4 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0CA4 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0CA8 */ jalr   $t9
 /* 0CAC */ nop
 /* 0CB0 */ lw     $gp, 0x28($sp)
 .LCB4:
-/* 0CB4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0CB4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0CB8 */ sw     $zero, 0x10($sp)
 /* 0CBC */ sw     $zero, 0x14($sp)
 /* 0CC0 */ lw     $t1, 0x0($t1)
@@ -950,7 +950,7 @@ glabel CFTreasRobo_update
 /* 0CCC */ lw     $t2, 0x0($t1)
 /* 0CD0 */ or     $a0, $s0, $zero
 /* 0CD4 */ addiu  $a1, $zero, 0xB16
-/* 0CD8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0CD8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0CDC */ addiu  $a2, $zero, 0x7F
 /* 0CE0 */ addiu  $a3, $a3, 0x13C
 /* 0CE4 */ jalr   $t9
@@ -1026,7 +1026,7 @@ glabel CFTreasRobo_print
 /* 0DEC */ lw     $gp, 0x28($sp)
 /* 0DF0 */ sub.s  $f10, $f6, $f8
 /* 0DF4 */ lwc1   $f6, 0x4C($sp)
-/* 0DF8 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0DF8 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0DFC */ addiu  $t4, $zero, -0x1
 /* 0E00 */ swc1   $f10, 0x44($sp)
 /* 0E04 */ lwc1   $f18, 0x10($s0)
@@ -1043,7 +1043,7 @@ glabel CFTreasRobo_print
 /* 0E30 */ sub.s  $f10, $f6, $f8
 /* 0E34 */ swc1   $f10, 0x4C($sp)
 /* 0E38 */ lw     $t6, 0x0($t5)
-/* 0E3C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0E3C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0E40 */ jalr   $t9
 /* 0E44 */ nop
 /* 0E48 */ lw     $gp, 0x28($sp)
@@ -1103,7 +1103,7 @@ glabel CFTreasRobo_print
 .LF14:
 /* 0F14 */ sh     $t5, 0x8($v0)
 .LF18:
-/* 0F18 */ lw     $t9, GOT_func_80016110($gp)
+/* 0F18 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0F1C */ lh     $a0, 0x19E($s1)
 /* 0F20 */ jalr   $t9
 /* 0F24 */ nop
@@ -1154,7 +1154,7 @@ glabel CFTreasRobo_func_FAC
 /* 0FCC */ or     $a3, $a0, $zero
 /* 0FD0 */ lwc1   $f4, 0x0($a3)
 /* 0FD4 */ lwc1   $f8, 0x8($a3)
-/* 0FD8 */ lw     $t9, GOT_func_80015FFC($gp)
+/* 0FD8 */ lw     $t9, GOT_atan2s($gp)
 /* 0FDC */ trunc.w.s $f6, $f4
 /* 0FE0 */ sw     $a3, 0x20($sp)
 /* 0FE4 */ trunc.w.s $f10, $f8
@@ -1178,7 +1178,7 @@ glabel CFTreasRobo_func_FAC
 /* 102C */ lw     $gp, 0x18($sp)
 /* 1030 */ trunc.w.s $f4, $f0
 /* 1034 */ lwc1   $f6, 0x4($a3)
-/* 1038 */ lw     $t9, GOT_func_80015FFC($gp)
+/* 1038 */ lw     $t9, GOT_atan2s($gp)
 /* 103C */ trunc.w.s $f8, $f6
 /* 1040 */ mfc1   $a0, $f4
 /* 1044 */ mfc1   $a1, $f8
@@ -1232,18 +1232,18 @@ glabel CFTreasRobo_free
 /* 10EC */ jalr   $t9
 /* 10F0 */ nop
 /* 10F4 */ lw     $gp, 0x18($sp)
-/* 10F8 */ lw     $t7, GOT_D_8008C994($gp)
+/* 10F8 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 10FC */ lw     $t7, 0x0($t7)
 /* 1100 */ lw     $t8, 0x0($t7)
-/* 1104 */ lw     $t9, 0x5C($t8)  # D_8008C994[22]
+/* 1104 */ lw     $t9, 0x5C($t8)  # gDLL_hud[22]
 /* 1108 */ jalr   $t9
 /* 110C */ nop
 /* 1110 */ lw     $gp, 0x18($sp)
 /* 1114 */ lw     $a0, 0x28($sp)
-/* 1118 */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 1118 */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 111C */ lw     $t0, 0x0($t0)
 /* 1120 */ lw     $t1, 0x0($t0)
-/* 1124 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 1124 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 1128 */ jalr   $t9
 /* 112C */ nop
 /* 1130 */ lw     $gp, 0x18($sp)
@@ -1455,7 +1455,7 @@ glabel CFTreasRobo_func_13DC
 /* 1418 */ sw     $t6, 0x2C($sp)
 /* 141C */ sw     $t7, 0x30($sp)
 .L1420:
-/* 1420 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 1420 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 1424 */ lwc1   $f12, 0xC($a0)
 /* 1428 */ lwc1   $f14, 0x10($a0)
 /* 142C */ lw     $t9, 0x0($t9)
@@ -1464,16 +1464,16 @@ glabel CFTreasRobo_func_13DC
 /* 1438 */ sw     $t8, 0x10($sp)
 /* 143C */ lw     $t0, 0x0($t9)
 /* 1440 */ addiu  $a3, $sp, 0x2C
-/* 1444 */ lw     $t9, 0x14($t0)  # D_8008C9E4[4]
+/* 1444 */ lw     $t9, 0x14($t0)  # gDLL_curves[4]
 /* 1448 */ jalr   $t9
 /* 144C */ nop
 /* 1450 */ lw     $gp, 0x20($sp)
 /* 1454 */ bltz   $v0, .L1494
 /* 1458 */ or     $a0, $v0, $zero
-/* 145C */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 145C */ lw     $t1, GOT_gDLL_curves($gp)
 /* 1460 */ lw     $t1, 0x0($t1)
 /* 1464 */ lw     $t2, 0x0($t1)
-/* 1468 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 1468 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 146C */ jalr   $t9
 /* 1470 */ nop
 /* 1474 */ lw     $v1, 0x40($sp)
@@ -1501,7 +1501,7 @@ glabel CFTreasRobo_func_14AC
 /* 14B8 */ addiu  $sp, $sp, -0x38
 /* 14BC */ sw     $ra, 0x24($sp)
 /* 14C0 */ sw     $gp, 0x20($sp)
-/* 14C4 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 14C4 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 14C8 */ sw     $zero, 0x30($sp)
 /* 14CC */ lw     $a2, 0x14($a0)
 /* 14D0 */ lw     $t8, 0x0($t8)
@@ -1513,16 +1513,16 @@ glabel CFTreasRobo_func_14AC
 /* 14E8 */ sw     $t6, 0x10($sp)
 /* 14EC */ lw     $t9, 0x0($t8)
 /* 14F0 */ addiu  $a3, $sp, 0x30
-/* 14F4 */ lw     $t9, 0x14($t9)  # D_8008C9E4[4]
+/* 14F4 */ lw     $t9, 0x14($t9)  # gDLL_curves[4]
 /* 14F8 */ jalr   $t9
 /* 14FC */ nop
 /* 1500 */ lw     $gp, 0x20($sp)
 /* 1504 */ bltz   $v0, .L1530
 /* 1508 */ or     $a0, $v0, $zero
-/* 150C */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 150C */ lw     $t0, GOT_gDLL_curves($gp)
 /* 1510 */ lw     $t0, 0x0($t0)
 /* 1514 */ lw     $t1, 0x0($t0)
-/* 1518 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 1518 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 151C */ jalr   $t9
 /* 1520 */ nop
 /* 1524 */ lw     $gp, 0x20($sp)
@@ -1557,7 +1557,7 @@ glabel CFTreasRobo_func_1544
 /* 1584 */ sw     $t6, 0x28($sp)
 /* 1588 */ sw     $t7, 0x2C($sp)
 .L158C:
-/* 158C */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 158C */ lw     $t9, GOT_gDLL_curves($gp)
 /* 1590 */ lw     $t8, 0x3C($sp)
 /* 1594 */ lw     $a0, 0x34($sp)
 /* 1598 */ lw     $t9, 0x0($t9)
@@ -1566,7 +1566,7 @@ glabel CFTreasRobo_func_1544
 /* 15A4 */ lw     $t0, 0x0($t9)
 /* 15A8 */ lw     $a2, 0x40($sp)
 /* 15AC */ addiu  $a3, $sp, 0x28
-/* 15B0 */ lw     $t9, 0x8C($t0)  # D_8008C9E4[34]
+/* 15B0 */ lw     $t9, 0x8C($t0)  # gDLL_curves[34]
 /* 15B4 */ jalr   $t9
 /* 15B8 */ nop
 /* 15BC */ lw     $gp, 0x20($sp)
@@ -1599,12 +1599,12 @@ glabel CFTreasRobo_func_15D0
 /* 1620 */ beql   $t6, $zero, .L165C
 /* 1624 */ lwc1   $f4, 0x68($a2)
 .L1628:
-/* 1628 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 1628 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 162C */ sw     $a2, 0x2C($sp)
 /* 1630 */ or     $a0, $a2, $zero
 /* 1634 */ lw     $t7, 0x0($t7)
 /* 1638 */ lw     $t8, 0x0($t7)
-/* 163C */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 163C */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 1640 */ jalr   $t9
 /* 1644 */ nop
 /* 1648 */ lw     $gp, 0x18($sp)
@@ -1674,7 +1674,7 @@ glabel CFTreasRobo_func_16B0
 /* 1728 */ addiu  $a2, $sp, 0x58
 /* 172C */ lw     $gp, 0x20($sp)
 .L1730:
-/* 1730 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1730 */ lw     $t9, GOT_mathRnd($gp)
 /* 1734 */ addiu  $a0, $zero, 0x8
 /* 1738 */ addiu  $a1, $zero, 0xC
 /* 173C */ jalr   $t9
@@ -1721,7 +1721,7 @@ glabel CFTreasRobo_func_16B0
 /* 17D8 */ lwc1   $f18, 0x54($sp)
 /* 17DC */ lwc1   $f6, 0x58($sp)
 /* 17E0 */ mul.s  $f16, $f10, $f0
-/* 17E4 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 17E4 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 17E8 */ addiu  $t5, $zero, -0x1
 /* 17EC */ mul.s  $f4, $f18, $f0
 /* 17F0 */ lw     $t6, 0x0($t6)
@@ -1736,7 +1736,7 @@ glabel CFTreasRobo_func_16B0
 /* 1814 */ swc1   $f8, 0x40($sp)
 /* 1818 */ lw     $t7, 0x0($t6)
 /* 181C */ or     $a3, $zero, $zero
-/* 1820 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 1820 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1824 */ jalr   $t9
 /* 1828 */ nop
 /* 182C */ lw     $gp, 0x20($sp)
@@ -1808,7 +1808,7 @@ glabel CFTreasRobo_func_1844
 /* 1914 */ lui    $at, 0x44E0
 /* 1918 */ mtc1   $at, $f22
 /* 191C */ lh     $v1, 0x36($s4)
-/* 1920 */ lw     $s7, GOT_D_8008C9C4($gp)
+/* 1920 */ lw     $s7, GOT_gDLL_partfx($gp)
 .L1924:
 /* 1924 */ blez   $v1, .L1AE4
 /* 1928 */ or     $s1, $zero, $zero
@@ -1829,7 +1829,7 @@ glabel CFTreasRobo_func_1844
 /* 1960 */ lw     $t3, 0x0($t2)
 /* 1964 */ lw     $gp, 0x54($sp)
 /* 1968 */ lw     $a0, 0x98($sp)
-/* 196C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 196C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1970 */ bgez   $s1, .L1984
 /* 1974 */ andi   $a1, $s1, 0x1
 /* 1978 */ beqz   $a1, .L1984
@@ -1845,7 +1845,7 @@ glabel CFTreasRobo_func_1844
 /* 199C */ lw     $gp, 0x54($sp)
 /* 19A0 */ div    $zero, $fp, $t4
 /* 19A4 */ mflo   $t5
-/* 19A8 */ lw     $t9, GOT_func_80016110($gp)
+/* 19A8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 19AC */ bnez   $t4, .L19B8
 /* 19B0 */ nop
 /* 19B4 */ break  7
@@ -1870,7 +1870,7 @@ glabel CFTreasRobo_func_1844
 /* 19F8 */ lw     $gp, 0x54($sp)
 /* 19FC */ mov.s  $f20, $f0
 /* 1A00 */ or     $a0, $zero, $zero
-/* 1A04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A04 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A08 */ addiu  $a1, $zero, 0x600
 /* 1A0C */ jalr   $t9
 /* 1A10 */ nop
@@ -1888,13 +1888,13 @@ glabel CFTreasRobo_func_1844
 /* 1A40 */ nop
 /* 1A44 */ sll    $t9, $s3, 16
 /* 1A48 */ sra    $s3, $t9, 16
-/* 1A4C */ lw     $t9, GOT_func_80016144($gp)
+/* 1A4C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1A50 */ jalr   $t9
 /* 1A54 */ nop
 /* 1A58 */ lw     $gp, 0x54($sp)
 /* 1A5C */ mov.s  $f20, $f0
 /* 1A60 */ or     $a0, $zero, $zero
-/* 1A64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A64 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A68 */ addiu  $a1, $zero, 0x600
 /* 1A6C */ jalr   $t9
 /* 1A70 */ nop
@@ -1979,14 +1979,14 @@ glabel CFTreasRobo_func_1B50
 /* 1B98 */ lw     $gp, 0x18($sp)
 /* 1B9C */ swc1   $f0, 0x24($sp)
 /* 1BA0 */ lwc1   $f12, 0x30($sp)
-/* 1BA4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1BA4 */ lw     $t9, GOT_arctan2f($gp)
 /* 1BA8 */ lwc1   $f14, 0x28($sp)
 /* 1BAC */ jalr   $t9
 /* 1BB0 */ nop
 /* 1BB4 */ lw     $t6, 0x34($sp)
 /* 1BB8 */ lw     $gp, 0x18($sp)
 /* 1BBC */ sh     $v0, 0x0($t6)
-/* 1BC0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1BC0 */ lw     $t9, GOT_arctan2f($gp)
 /* 1BC4 */ lwc1   $f14, 0x2C($sp)
 /* 1BC8 */ lwc1   $f12, 0x24($sp)
 /* 1BCC */ jalr   $t9
@@ -2009,14 +2009,14 @@ glabel CFTreasRobo_func_1BEC
 /* 1C08 */ sw     $a1, 0x2C($sp)
 /* 1C0C */ sw     $a2, 0x30($sp)
 /* 1C10 */ sw     $a3, 0x34($sp)
-/* 1C14 */ lw     $t9, GOT_func_80016110($gp)
+/* 1C14 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1C18 */ lh     $a0, 0x2E($sp)
 /* 1C1C */ jalr   $t9
 /* 1C20 */ nop
 /* 1C24 */ lw     $gp, 0x18($sp)
 /* 1C28 */ swc1   $f0, 0x24($sp)
 /* 1C2C */ lh     $a0, 0x2A($sp)
-/* 1C30 */ lw     $t9, GOT_func_80016144($gp)
+/* 1C30 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1C34 */ jalr   $t9
 /* 1C38 */ nop
 /* 1C3C */ lwc1   $f4, 0x24($sp)
@@ -2026,7 +2026,7 @@ glabel CFTreasRobo_func_1BEC
 /* 1C4C */ lw     $gp, 0x18($sp)
 /* 1C50 */ mul.s  $f10, $f6, $f8
 /* 1C54 */ swc1   $f10, 0x0($t6)
-/* 1C58 */ lw     $t9, GOT_func_80016144($gp)
+/* 1C58 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1C5C */ lh     $a0, 0x2E($sp)
 /* 1C60 */ jalr   $t9
 /* 1C64 */ nop
@@ -2038,14 +2038,14 @@ glabel CFTreasRobo_func_1BEC
 /* 1C7C */ lw     $gp, 0x18($sp)
 /* 1C80 */ add.s  $f6, $f18, $f4
 /* 1C84 */ swc1   $f6, 0x4($t7)
-/* 1C88 */ lw     $t9, GOT_func_80016110($gp)
+/* 1C88 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1C8C */ lh     $a0, 0x2E($sp)
 /* 1C90 */ jalr   $t9
 /* 1C94 */ nop
 /* 1C98 */ lw     $gp, 0x18($sp)
 /* 1C9C */ swc1   $f0, 0x24($sp)
 /* 1CA0 */ lh     $a0, 0x2A($sp)
-/* 1CA4 */ lw     $t9, GOT_func_80016110($gp)
+/* 1CA4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1CA8 */ jalr   $t9
 /* 1CAC */ nop
 /* 1CB0 */ lwc1   $f8, 0x24($sp)

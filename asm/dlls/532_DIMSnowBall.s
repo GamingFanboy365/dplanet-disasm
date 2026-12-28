@@ -20,7 +20,7 @@ got_import func_80023914, 0x14
 got_import func_80022338, 0x18
 got_import D_8008C950, 0x1C
 got_import sqrtf, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import D_8008C960, 0x28
 got_import func_80035000, 0x2C
 dll_gp_relocs
@@ -253,7 +253,7 @@ glabel DIMSnowBall_control
 /* 0320 */ andi   $t9, $t8, 0x1000
 /* 0324 */ bnel   $t9, $zero, .L378
 /* 0328 */ addiu  $t8, $zero, 0x1E
-/* 032C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 032C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0330 */ sw     $zero, 0x10($sp)
 /* 0334 */ sw     $zero, 0x14($sp)
 /* 0338 */ lw     $t6, 0x0($t6)
@@ -263,7 +263,7 @@ glabel DIMSnowBall_control
 /* 0348 */ lw     $t7, 0x0($t6)
 /* 034C */ or     $a0, $s0, $zero
 /* 0350 */ addiu  $a1, $zero, 0x111
-/* 0354 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0354 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0358 */ andi   $a2, $v1, 0xFF
 /* 035C */ or     $a3, $zero, $zero
 /* 0360 */ jalr   $t9

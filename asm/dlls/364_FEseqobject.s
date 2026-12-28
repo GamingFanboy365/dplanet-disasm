@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80035000, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import func_80014670, 0x24
 got_import func_80031980, 0x28
 got_import func_800311E4, 0x2C
@@ -86,13 +86,13 @@ glabel FEseqobject_control
 /* 00A0 */ nop
 /* 00A4 */ bnez   $v0, .LD4
 /* 00A8 */ lw     $gp, 0x18($sp)
-/* 00AC */ lw     $t8, GOT_D_8008C97C($gp)
+/* 00AC */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 00B0 */ or     $a0, $zero, $zero
 /* 00B4 */ lw     $a1, 0x20($sp)
 /* 00B8 */ lw     $t8, 0x0($t8)
 /* 00BC */ addiu  $a2, $zero, -0x1
 /* 00C0 */ lw     $t9, 0x0($t8)
-/* 00C4 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 00C4 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x18($sp)
@@ -180,7 +180,7 @@ glabel FEseqobject_func_178
 /* 01CC */ blez   $t6, .L39C
 /* 01D0 */ or     $s4, $s6, $zero
 /* 01D4 */ mtc1   $zero, $f20
-/* 01D8 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 01D8 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 01DC */ addiu  $s1, $sp, 0x54
 /* 01E0 */ lui    $at, 0x3F80
 .L1E4:
@@ -220,7 +220,7 @@ glabel FEseqobject_func_178
 /* 0260 */ lw     $t1, 0x0($t0)
 /* 0264 */ or     $a0, $s5, $zero
 /* 0268 */ addiu  $a1, $zero, 0x85
-/* 026C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 026C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0270 */ or     $a2, $s1, $zero
 /* 0274 */ addiu  $a3, $zero, 0x1
 /* 0278 */ jalr   $t9
@@ -237,7 +237,7 @@ glabel FEseqobject_func_178
 /* 02A0 */ lw     $t5, 0x0($t4)
 /* 02A4 */ or     $a0, $s5, $zero
 /* 02A8 */ addiu  $a1, $zero, 0x85
-/* 02AC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 02AC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 02B0 */ or     $a2, $s1, $zero
 /* 02B4 */ addiu  $a3, $zero, 0x1
 /* 02B8 */ jalr   $t9
@@ -254,7 +254,7 @@ glabel FEseqobject_func_178
 /* 02E0 */ lw     $t0, 0x0($t8)
 /* 02E4 */ or     $a0, $s5, $zero
 /* 02E8 */ addiu  $a1, $zero, 0x85
-/* 02EC */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 02EC */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 02F0 */ or     $a2, $s1, $zero
 /* 02F4 */ addiu  $a3, $zero, 0x1
 /* 02F8 */ jalr   $t9
@@ -271,7 +271,7 @@ glabel FEseqobject_func_178
 /* 0320 */ lw     $t4, 0x0($t3)
 /* 0324 */ or     $a0, $s5, $zero
 /* 0328 */ addiu  $a1, $zero, 0x85
-/* 032C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 032C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0330 */ or     $a2, $s1, $zero
 /* 0334 */ addiu  $a3, $zero, 0x1
 /* 0338 */ jalr   $t9
@@ -288,7 +288,7 @@ glabel FEseqobject_func_178
 /* 0360 */ lw     $t8, 0x0($t7)
 /* 0364 */ or     $a0, $s5, $zero
 /* 0368 */ addiu  $a1, $zero, 0x85
-/* 036C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 036C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0370 */ or     $a2, $s1, $zero
 /* 0374 */ addiu  $a3, $zero, 0x1
 /* 0378 */ jalr   $t9

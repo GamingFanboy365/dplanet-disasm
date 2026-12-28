@@ -34,15 +34,15 @@ got_import dllLoadActual, 0x18
 got_import func_8003DA40, 0x1C
 got_import dllFree, 0x20
 got_import mmAlloc, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80024108, 0x30
 got_import func_80000450, 0x34
 got_import D_8008C950, 0x38
 got_import mmFree, 0x3C
-got_import D_8008C9B4, 0x40
-got_import func_80016110, 0x44
-got_import func_80016144, 0x48
+got_import gDLL_expgfx, 0x40
+got_import sinCosF_A, 0x44
+got_import sinCosF_B, 0x48
 got_import sqrtf, 0x4C
 got_import func_80004A60, 0x50
 got_import func_80041328, 0x54
@@ -455,7 +455,7 @@ glabel sword_control
 /* 0560 */ nop
 /* 0564 */ bc1fl  .L5B8
 /* 0568 */ mtc1   $at, $f6
-/* 056C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 056C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0570 */ sw     $zero, 0x10($sp)
 /* 0574 */ sw     $zero, 0x14($sp)
 /* 0578 */ lw     $t9, 0x0($t9)
@@ -464,7 +464,7 @@ glabel sword_control
 /* 0584 */ lw     $t2, 0x0($t9)
 /* 0588 */ or     $a0, $zero, $zero
 /* 058C */ addiu  $a1, $zero, 0xAF
-/* 0590 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0590 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0594 */ addiu  $a2, $zero, 0x7F
 /* 0598 */ or     $a3, $zero, $zero
 /* 059C */ jalr   $t9
@@ -484,7 +484,7 @@ glabel sword_control
 /* 05D0 */ nop
 /* 05D4 */ bc1f   .L620
 /* 05D8 */ nop
-/* 05DC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 05DC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 05E0 */ sw     $zero, 0x10($sp)
 /* 05E4 */ sw     $zero, 0x14($sp)
 /* 05E8 */ lw     $t3, 0x0($t3)
@@ -493,7 +493,7 @@ glabel sword_control
 /* 05F4 */ lw     $t4, 0x0($t3)
 /* 05F8 */ or     $a0, $zero, $zero
 /* 05FC */ addiu  $a1, $zero, 0xB0
-/* 0600 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0600 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0604 */ addiu  $a2, $zero, 0x7F
 /* 0608 */ or     $a3, $zero, $zero
 /* 060C */ jalr   $t9
@@ -803,11 +803,11 @@ glabel sword_free
 .LA58:
 /* 0A58 */ beql   $a0, $zero, .LA8C
 /* 0A5C */ lh     $t0, 0x74($v0)
-/* 0A60 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0A60 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0A64 */ sw     $v0, 0x2C($sp)
 /* 0A68 */ lw     $t7, 0x0($t7)
 /* 0A6C */ lw     $t8, 0x0($t7)
-/* 0A70 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0A70 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0A74 */ jalr   $t9
 /* 0A78 */ nop
 /* 0A7C */ lw     $v0, 0x2C($sp)
@@ -826,11 +826,11 @@ glabel sword_free
 /* 0AAC */ sw     $zero, 0x14($sp)
 /* 0AB0 */ lw     $gp, 0x20($sp)
 .LAB4:
-/* 0AB4 */ lw     $t2, GOT_D_8008C9B4($gp)
+/* 0AB4 */ lw     $t2, GOT_gDLL_expgfx($gp)
 /* 0AB8 */ lw     $a0, 0x30($sp)
 /* 0ABC */ lw     $t2, 0x0($t2)
 /* 0AC0 */ lw     $t3, 0x0($t2)
-/* 0AC4 */ lw     $t9, 0x18($t3)  # D_8008C9B4[5]
+/* 0AC4 */ lw     $t9, 0x18($t3)  # gDLL_expgfx[5]
 /* 0AC8 */ jalr   $t9
 /* 0ACC */ nop
 /* 0AD0 */ lw     $gp, 0x20($sp)
@@ -1016,7 +1016,7 @@ glabel sword_func_BC0
 /* 0D38 */ lw     $v0, 0x4C($sp)
 /* 0D3C */ or     $a0, $s0, $zero
 /* 0D40 */ lw     $t6, GOT_data($gp)
-/* 0D44 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0D44 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0D48 */ sll    $t5, $v0, 1
 /* 0D4C */ addiu  $t6, $t6, %lo(data_8)
 /* 0D50 */ addu   $t0, $t5, $t6
@@ -1028,7 +1028,7 @@ glabel sword_func_BC0
 /* 0D68 */ lw     $t8, 0x0($t1)
 /* 0D6C */ addiu  $a2, $zero, 0x7F
 /* 0D70 */ or     $a3, $zero, $zero
-/* 0D74 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0D74 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0D78 */ jalr   $t9
 /* 0D7C */ nop
 /* 0D80 */ lw     $gp, 0x28($sp)
@@ -1182,13 +1182,13 @@ glabel sword_func_EC0
 /* 0F44 */ sll    $a0, $s0, 16
 /* 0F48 */ sra    $t9, $a0, 16
 /* 0F4C */ or     $a0, $t9, $zero
-/* 0F50 */ lw     $t9, GOT_func_80016110($gp)
+/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0F54 */ jalr   $t9
 /* 0F58 */ nop
 /* 0F5C */ lw     $gp, 0x5C($sp)
 /* 0F60 */ sll    $a0, $s0, 16
 /* 0F64 */ sra    $t4, $a0, 16
-/* 0F68 */ lw     $t9, GOT_func_80016144($gp)
+/* 0F68 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0F6C */ mov.s  $f24, $f0
 /* 0F70 */ or     $a0, $t4, $zero
 /* 0F74 */ jalr   $t9

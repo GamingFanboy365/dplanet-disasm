@@ -18,11 +18,11 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_800311E4, 0x14
 got_import func_80023914, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80031238, 0x24
 got_import func_800162C8, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import func_8002635C, 0x30
 got_import func_80035000, 0x34
 dll_gp_relocs
@@ -132,13 +132,13 @@ glabel CCgasventContro_control
 /* 014C */ nop
 /* 0150 */ beqz   $v0, .L358
 /* 0154 */ lw     $gp, 0x40($sp)
-/* 0158 */ lw     $s0, GOT_D_8008C97C($gp)
+/* 0158 */ lw     $s0, GOT_gDLL_animseq($gp)
 /* 015C */ or     $a0, $zero, $zero
 /* 0160 */ lw     $a1, 0x68($sp)
 /* 0164 */ lw     $t0, 0x0($s0)
 /* 0168 */ addiu  $a2, $zero, -0x1
 /* 016C */ lw     $t1, 0x0($t0)
-/* 0170 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0170 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x40($sp)
@@ -190,7 +190,7 @@ glabel CCgasventContro_control
 /* 0228 */ lui    $at, 0x4461
 /* 022C */ bnel   $t5, $zero, .L2A4
 /* 0230 */ mtc1   $at, $f2
-/* 0234 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0234 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0238 */ sw     $zero, 0x10($sp)
 /* 023C */ sw     $zero, 0x14($sp)
 /* 0240 */ lw     $t6, 0x0($t6)
@@ -199,18 +199,18 @@ glabel CCgasventContro_control
 /* 024C */ lw     $t7, 0x0($t6)
 /* 0250 */ addiu  $a1, $zero, 0x798
 /* 0254 */ addiu  $a2, $zero, 0x7F
-/* 0258 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0258 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 025C */ or     $a3, $zero, $zero
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x40($sp)
 /* 026C */ addiu  $a0, $zero, 0x1
 /* 0270 */ lw     $a1, 0x68($sp)
-/* 0274 */ lw     $s0, GOT_D_8008C97C($gp)
+/* 0274 */ lw     $s0, GOT_gDLL_animseq($gp)
 /* 0278 */ addiu  $a2, $zero, -0x1
 /* 027C */ lw     $t8, 0x0($s0)
 /* 0280 */ lw     $t0, 0x0($t8)
-/* 0284 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0284 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x40($sp)
@@ -245,12 +245,12 @@ glabel CCgasventContro_control
 /* 0300 */ b      .L358
 /* 0304 */ lw     $gp, 0x40($sp)
 .L308:
-/* 0308 */ lw     $s0, GOT_D_8008C97C($gp)
+/* 0308 */ lw     $s0, GOT_gDLL_animseq($gp)
 /* 030C */ lw     $a0, 0x68($sp)
 /* 0310 */ or     $a1, $zero, $zero
 /* 0314 */ lw     $t4, 0x0($s0)
 /* 0318 */ lw     $t5, 0x0($t4)
-/* 031C */ lw     $t9, 0x54($t5)  # D_8008C97C[20]
+/* 031C */ lw     $t9, 0x54($t5)  # gDLL_animseq[20]
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $t6, 0x0($s0)
@@ -259,7 +259,7 @@ glabel CCgasventContro_control
 /* 0334 */ lw     $t7, 0x0($t6)
 /* 0338 */ lw     $a1, 0x68($sp)
 /* 033C */ addiu  $a2, $zero, 0xC
-/* 0340 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0340 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x40($sp)

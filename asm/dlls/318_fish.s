@@ -24,14 +24,14 @@ got_import D_8008C958, 0x24
 got_import func_80023D30, 0x28
 got_import func_80024D74, 0x2C
 got_import func_8001625C, 0x30
-got_import D_8008C9C4, 0x34
+got_import gDLL_partfx, 0x34
 got_import func_80024108, 0x38
 got_import func_80035000, 0x3C
-got_import func_80015DAC, 0x40
+got_import vec3fRotate, 0x40
 got_import func_80059C40, 0x44
-got_import func_800155C4, 0x48
+got_import mathRnd, 0x48
 got_import func_800240BC, 0x4C
-got_import D_8008C9DC, 0x50
+got_import gDLL_waterfx, 0x50
 got_import func_80014670, 0x54
 got_import func_800267A4, 0x58
 dll_gp_relocs
@@ -922,7 +922,7 @@ glabel fish_control
 /* 0CA8 */ nop
 /* 0CAC */ bc1f   .LE74
 /* 0CB0 */ nop
-/* 0CB4 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0CB4 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0CB8 */ addiu  $t1, $zero, -0x1
 /* 0CBC */ addiu  $t2, $s1, 0xC
 /* 0CC0 */ lw     $t3, 0x0($t3)
@@ -931,7 +931,7 @@ glabel fish_control
 /* 0CCC */ lw     $t4, 0x0($t3)
 /* 0CD0 */ or     $a0, $s0, $zero
 /* 0CD4 */ addiu  $a1, $zero, 0x26
-/* 0CD8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0CD8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0CDC */ or     $a2, $zero, $zero
 /* 0CE0 */ or     $a3, $zero, $zero
 /* 0CE4 */ jalr   $t9
@@ -1153,7 +1153,7 @@ glabel fish_func_F74
 /* 0FD8 */ lwc1   $f16, 0x44($v0)
 /* 0FDC */ lwc1   $f10, 0x38($v0)
 /* 0FE0 */ mtc1   $zero, $f0
-/* 0FE4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0FE4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0FE8 */ add.s  $f18, $f10, $f16
 /* 0FEC */ addiu  $a0, $sp, 0x64
 /* 0FF0 */ addiu  $a1, $sp, 0x4C
@@ -1222,14 +1222,14 @@ glabel fish_func_10BC
 /* 10DC */ lbu    $t6, 0x19($v0)
 /* 10E0 */ bnez   $t6, .L119C
 /* 10E4 */ nop
-/* 10E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 10EC */ or     $a0, $zero, $zero
 /* 10F0 */ addiu  $a1, $zero, 0x63
 /* 10F4 */ jalr   $t9
 /* 10F8 */ sw     $a3, 0x30($sp)
 /* 10FC */ bnez   $v0, .L115C
 /* 1100 */ lw     $gp, 0x18($sp)
-/* 1104 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1104 */ lw     $t9, GOT_mathRnd($gp)
 /* 1108 */ addiu  $a0, $zero, -0x100
 /* 110C */ addiu  $a1, $zero, 0x100
 /* 1110 */ jalr   $t9
@@ -1237,7 +1237,7 @@ glabel fish_func_10BC
 /* 1118 */ lw     $gp, 0x18($sp)
 /* 111C */ sw     $v0, 0x24($sp)
 /* 1120 */ addiu  $a0, $zero, 0x1
-/* 1124 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1124 */ lw     $t9, GOT_mathRnd($gp)
 /* 1128 */ addiu  $a1, $zero, 0x64
 /* 112C */ jalr   $t9
 /* 1130 */ nop
@@ -1252,7 +1252,7 @@ glabel fish_func_10BC
 /* 1154 */ b      .L11B8
 /* 1158 */ lw     $gp, 0x18($sp)
 .L115C:
-/* 115C */ lw     $t9, GOT_func_800155C4($gp)
+/* 115C */ lw     $t9, GOT_mathRnd($gp)
 /* 1160 */ addiu  $a0, $zero, -0x100
 /* 1164 */ addiu  $a1, $zero, 0x100
 /* 1168 */ jalr   $t9
@@ -1488,7 +1488,7 @@ glabel fish_func_11C8
 /* 14C0 */ mtc1   $at, $f6
 /* 14C4 */ lwc1   $f4, 0x0($t0)
 /* 14C8 */ lh     $t6, 0x0($s0)
-/* 14CC */ lw     $t9, GOT_func_80015DAC($gp)
+/* 14CC */ lw     $t9, GOT_vec3fRotate($gp)
 /* 14D0 */ mul.s  $f10, $f4, $f6
 /* 14D4 */ sh     $zero, 0x5E($sp)
 /* 14D8 */ sh     $zero, 0x60($sp)
@@ -1601,7 +1601,7 @@ glabel fish_func_11C8
 /* 1670 */ lui    $at, 0x40A0
 /* 1674 */ mtc1   $at, $f8
 /* 1678 */ mul.s  $f10, $f18, $f6
-/* 167C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 167C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1680 */ swc1   $f12, 0x48($sp)
 /* 1684 */ swc1   $f12, 0x4C($sp)
 /* 1688 */ addiu  $a0, $sp, 0x5C
@@ -1621,7 +1621,7 @@ glabel fish_func_11C8
 /* 16C0 */ swc1   $f6, 0x44($sp)
 /* 16C4 */ lwc1   $f8, 0x10($s0)
 /* 16C8 */ mtc1   $zero, $f12
-/* 16CC */ lw     $t9, GOT_func_80015DAC($gp)
+/* 16CC */ lw     $t9, GOT_vec3fRotate($gp)
 /* 16D0 */ add.s  $f16, $f10, $f8
 /* 16D4 */ lwc1   $f8, 0x0($t0)
 /* 16D8 */ addiu  $a0, $sp, 0x5C
@@ -1763,7 +1763,7 @@ glabel fish_func_1880
 /* 18E0 */ lh     $t7, 0x0($a3)
 /* 18E4 */ negu   $t8, $t7
 /* 18E8 */ sh     $t8, 0x0($a2)
-/* 18EC */ lw     $t9, GOT_func_80015DAC($gp)
+/* 18EC */ lw     $t9, GOT_vec3fRotate($gp)
 /* 18F0 */ sw     $a1, 0x2C($sp)
 /* 18F4 */ sw     $v0, 0x24($sp)
 /* 18F8 */ jalr   $t9
@@ -1837,7 +1837,7 @@ glabel fish_func_1978
 /* 19F4 */ mtc1   $zero, $f22
 /* 19F8 */ nop
 /* 19FC */ lwc1   $f6, 0x50($s0)
-/* 1A00 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1A00 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1A04 */ swc1   $f22, 0x58($sp)
 /* 1A08 */ mul.s  $f8, $f0, $f6
 /* 1A0C */ swc1   $f22, 0x5C($sp)
@@ -1852,7 +1852,7 @@ glabel fish_func_1978
 /* 1A30 */ lw     $gp, 0x38($sp)
 /* 1A34 */ add.s  $f18, $f10, $f16
 /* 1A38 */ lui    $at, 0x4F80
-/* 1A3C */ lw     $s2, GOT_D_8008C9DC($gp)
+/* 1A3C */ lw     $s2, GOT_gDLL_waterfx($gp)
 /* 1A40 */ swc1   $f18, 0x54($sp)
 /* 1A44 */ lbu    $t8, 0x28($v0)
 /* 1A48 */ mtc1   $t8, $f4
@@ -1874,7 +1874,7 @@ glabel fish_func_1978
 /* 1A84 */ swc1   $f6, 0x5C($sp)
 /* 1A88 */ lw     $t0, 0x0($t9)
 /* 1A8C */ mfc1   $a2, $f6
-/* 1A90 */ lw     $t9, 0x10($t0)  # D_8008C9DC[3]
+/* 1A90 */ lw     $t9, 0x10($t0)  # gDLL_waterfx[3]
 /* 1A94 */ jalr   $t9
 /* 1A98 */ nop
 /* 1A9C */ lw     $t1, 0x0($s2)
@@ -1883,7 +1883,7 @@ glabel fish_func_1978
 /* 1AA8 */ lw     $t2, 0x0($t1)
 /* 1AAC */ lwc1   $f10, 0x54($sp)
 /* 1AB0 */ mfc1   $a3, $f22
-/* 1AB4 */ lw     $t9, 0x10($t2)  # D_8008C9DC[3]
+/* 1AB4 */ lw     $t9, 0x10($t2)  # gDLL_waterfx[3]
 /* 1AB8 */ lw     $gp, 0x38($sp)
 /* 1ABC */ lwc1   $f14, 0x58($sp)
 /* 1AC0 */ lw     $a2, 0x5C($sp)
@@ -1898,7 +1898,7 @@ glabel fish_func_1978
 /* 1AE4 */ lw     $t5, 0x0($t4)
 /* 1AE8 */ sub.s  $f18, $f8, $f20
 /* 1AEC */ lwc1   $f4, 0x54($sp)
-/* 1AF0 */ lw     $t9, 0x14($t5)  # D_8008C9DC[4]
+/* 1AF0 */ lw     $t9, 0x14($t5)  # gDLL_waterfx[4]
 /* 1AF4 */ lw     $gp, 0x38($sp)
 /* 1AF8 */ mfc1   $a2, $f18
 /* 1AFC */ lwc1   $f14, 0x58($sp)
@@ -1912,7 +1912,7 @@ glabel fish_func_1978
 /* 1B1C */ lw     $t8, 0x0($t7)
 /* 1B20 */ lwc1   $f16, 0x54($sp)
 /* 1B24 */ lw     $gp, 0x38($sp)
-/* 1B28 */ lw     $t9, 0x14($t8)  # D_8008C9DC[4]
+/* 1B28 */ lw     $t9, 0x14($t8)  # gDLL_waterfx[4]
 /* 1B2C */ lwc1   $f14, 0x58($sp)
 /* 1B30 */ lw     $a2, 0x5C($sp)
 /* 1B34 */ jalr   $t9
@@ -1926,7 +1926,7 @@ glabel fish_func_1978
 /* 1B54 */ lw     $t2, 0x0($t1)
 /* 1B58 */ add.s  $f4, $f10, $f20
 /* 1B5C */ lwc1   $f6, 0x54($sp)
-/* 1B60 */ lw     $t9, 0x14($t2)  # D_8008C9DC[4]
+/* 1B60 */ lw     $t9, 0x14($t2)  # gDLL_waterfx[4]
 /* 1B64 */ lw     $gp, 0x38($sp)
 /* 1B68 */ mfc1   $a2, $f4
 /* 1B6C */ lwc1   $f14, 0x58($sp)
@@ -1950,7 +1950,7 @@ glabel fish_func_1978
 /* 1BAC */ mtc1   $zero, $f22
 /* 1BB0 */ nop
 /* 1BB4 */ lwc1   $f18, 0x50($s0)
-/* 1BB8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1BB8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1BBC */ swc1   $f22, 0x4C($sp)
 /* 1BC0 */ mul.s  $f16, $f0, $f18
 /* 1BC4 */ swc1   $f22, 0x50($sp)
@@ -1965,7 +1965,7 @@ glabel fish_func_1978
 /* 1BE8 */ lw     $gp, 0x38($sp)
 /* 1BEC */ add.s  $f4, $f6, $f10
 /* 1BF0 */ lui    $at, 0x4F80
-/* 1BF4 */ lw     $s2, GOT_D_8008C9DC($gp)
+/* 1BF4 */ lw     $s2, GOT_gDLL_waterfx($gp)
 /* 1BF8 */ swc1   $f4, 0x48($sp)
 /* 1BFC */ lbu    $t3, 0x28($v0)
 /* 1C00 */ mtc1   $t3, $f8
@@ -1987,7 +1987,7 @@ glabel fish_func_1978
 /* 1C3C */ swc1   $f18, 0x50($sp)
 /* 1C40 */ lw     $t5, 0x0($t4)
 /* 1C44 */ mfc1   $a2, $f18
-/* 1C48 */ lw     $t9, 0x10($t5)  # D_8008C9DC[3]
+/* 1C48 */ lw     $t9, 0x10($t5)  # gDLL_waterfx[3]
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
 /* 1C54 */ lw     $t6, 0x0($s2)
@@ -1996,7 +1996,7 @@ glabel fish_func_1978
 /* 1C60 */ lw     $t7, 0x0($t6)
 /* 1C64 */ lwc1   $f6, 0x48($sp)
 /* 1C68 */ mfc1   $a3, $f22
-/* 1C6C */ lw     $t9, 0x10($t7)  # D_8008C9DC[3]
+/* 1C6C */ lw     $t9, 0x10($t7)  # gDLL_waterfx[3]
 /* 1C70 */ lw     $gp, 0x38($sp)
 /* 1C74 */ lwc1   $f14, 0x4C($sp)
 /* 1C78 */ lw     $a2, 0x50($sp)
@@ -2011,7 +2011,7 @@ glabel fish_func_1978
 /* 1C9C */ lw     $t1, 0x0($t0)
 /* 1CA0 */ sub.s  $f4, $f16, $f20
 /* 1CA4 */ lwc1   $f8, 0x48($sp)
-/* 1CA8 */ lw     $t9, 0x14($t1)  # D_8008C9DC[4]
+/* 1CA8 */ lw     $t9, 0x14($t1)  # gDLL_waterfx[4]
 /* 1CAC */ lw     $gp, 0x38($sp)
 /* 1CB0 */ mfc1   $a2, $f4
 /* 1CB4 */ lwc1   $f14, 0x4C($sp)
@@ -2025,7 +2025,7 @@ glabel fish_func_1978
 /* 1CD4 */ lw     $t4, 0x0($t3)
 /* 1CD8 */ lwc1   $f10, 0x48($sp)
 /* 1CDC */ lw     $gp, 0x38($sp)
-/* 1CE0 */ lw     $t9, 0x14($t4)  # D_8008C9DC[4]
+/* 1CE0 */ lw     $t9, 0x14($t4)  # gDLL_waterfx[4]
 /* 1CE4 */ lwc1   $f14, 0x4C($sp)
 /* 1CE8 */ lw     $a2, 0x50($sp)
 /* 1CEC */ jalr   $t9
@@ -2039,7 +2039,7 @@ glabel fish_func_1978
 /* 1D0C */ lw     $t7, 0x0($t6)
 /* 1D10 */ add.s  $f8, $f6, $f20
 /* 1D14 */ lwc1   $f18, 0x48($sp)
-/* 1D18 */ lw     $t9, 0x14($t7)  # D_8008C9DC[4]
+/* 1D18 */ lw     $t9, 0x14($t7)  # gDLL_waterfx[4]
 /* 1D1C */ lw     $gp, 0x38($sp)
 /* 1D20 */ mfc1   $a2, $f8
 /* 1D24 */ lwc1   $f14, 0x4C($sp)
@@ -2136,7 +2136,7 @@ glabel fish_func_1978
 /* 1E80 */ lwc1   $f18, 0x4($s0)
 /* 1E84 */ swc1   $f18, 0x54($s0)
 .L1E88:
-/* 1E88 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1E88 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1E8C */ addiu  $a0, $sp, 0x64
 /* 1E90 */ addiu  $a1, $sp, 0x6C
 /* 1E94 */ jalr   $t9
@@ -2297,7 +2297,7 @@ glabel fish_func_1EF4
 /* 20E4 */ lwc1   $f16, %lo(ro_40)($at)
 /* 20E8 */ swc1   $f16, 0x0($v1)
 .L20EC:
-/* 20EC */ lw     $t9, GOT_func_80015DAC($gp)
+/* 20EC */ lw     $t9, GOT_vec3fRotate($gp)
 /* 20F0 */ addiu  $a0, $sp, 0x2C
 /* 20F4 */ addiu  $a1, $sp, 0x34
 /* 20F8 */ sw     $v1, 0x44($sp)

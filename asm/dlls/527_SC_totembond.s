@@ -19,20 +19,20 @@ got_import func_80023914, 0x10
 got_import func_8002394C, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 got_import func_800233F4, 0x30
-got_import func_80016110, 0x34
-got_import func_80016144, 0x38
+got_import sinCosF_A, 0x34
+got_import sinCosF_B, 0x38
 got_import func_800213EC, 0x3C
 got_import func_800267A4, 0x40
 got_import func_80048498, 0x44
-got_import D_8008C9F4, 0x48
-got_import D_8008C978, 0x4C
+got_import gDLL_gameplay, 0x48
+got_import gDLL_camcontrol, 0x4C
 got_import func_8002674C, 0x50
-got_import func_800155C4, 0x54
+got_import mathRnd, 0x54
 got_import func_80021150, 0x58
 dll_gp_relocs
     .word SC_totembond_setup
@@ -168,7 +168,7 @@ glabel SC_totembond_control
 /* 019C */ ori    $t3, $t2, 0x4
 /* 01A0 */ sb     $t3, 0x0($s0)
 .L1A4:
-/* 01A4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 01A4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 01A8 */ sw     $zero, 0x10($sp)
 /* 01AC */ sw     $zero, 0x14($sp)
 /* 01B0 */ lw     $t4, 0x0($t4)
@@ -177,7 +177,7 @@ glabel SC_totembond_control
 /* 01BC */ lw     $t5, 0x0($t4)
 /* 01C0 */ addiu  $a1, $zero, 0x796
 /* 01C4 */ addiu  $a2, $zero, 0x7F
-/* 01C8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 01C8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 01CC */ or     $a3, $zero, $zero
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
@@ -288,12 +288,12 @@ glabel SC_totembond_free
 /* 0338 */ lw     $a1, 0x4($v0)
 /* 033C */ beql   $a1, $zero, .L374
 /* 0340 */ lw     $ra, 0x1C($sp)
-/* 0344 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0344 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0348 */ sw     $v0, 0x24($sp)
 /* 034C */ or     $a0, $a1, $zero
 /* 0350 */ lw     $t6, 0x0($t6)
 /* 0354 */ lw     $t7, 0x0($t6)
-/* 0358 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0358 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $v0, 0x24($sp)
@@ -345,7 +345,7 @@ glabel SC_totembond_func_3A4
 /* 03F8 */ sb     $zero, 0x62($s0)
 /* 03FC */ blez   $v1, .L4DC
 /* 0400 */ or     $s1, $s0, $zero
-/* 0404 */ lw     $fp, GOT_D_8008C97C($gp)
+/* 0404 */ lw     $fp, GOT_gDLL_animseq($gp)
 /* 0408 */ addiu  $s7, $zero, 0x7FFF
 /* 040C */ addiu  $s6, $zero, 0x3
 /* 0410 */ addiu  $s5, $zero, 0x2
@@ -371,7 +371,7 @@ glabel SC_totembond_func_3A4
 /* 0458 */ or     $a2, $zero, $zero
 /* 045C */ or     $a3, $zero, $zero
 /* 0460 */ lw     $t9, 0x0($t8)
-/* 0464 */ lw     $t9, 0x50($t9)  # D_8008C97C[19]
+/* 0464 */ lw     $t9, 0x50($t9)  # gDLL_animseq[19]
 /* 0468 */ jalr   $t9
 /* 046C */ nop
 /* 0470 */ lbu    $v1, 0x98($s0)
@@ -451,7 +451,7 @@ glabel SC_totembond_func_510
 /* 057C */ lw     $gp, 0x44($sp)
 /* 0580 */ lh     $t6, 0x0($s3)
 /* 0584 */ sll    $s4, $s7, 14
-/* 0588 */ lw     $t9, GOT_func_80016110($gp)
+/* 0588 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 058C */ addu   $a0, $t6, $s4
 /* 0590 */ sll    $t7, $a0, 16
 /* 0594 */ or     $s1, $v0, $zero
@@ -466,7 +466,7 @@ glabel SC_totembond_func_510
 /* 05B8 */ swc1   $f10, 0xC($s1)
 /* 05BC */ lh     $t9, 0x0($s3)
 /* 05C0 */ addu   $a0, $t9, $s4
-/* 05C4 */ lw     $t9, GOT_func_80016144($gp)
+/* 05C4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 05C8 */ sll    $t0, $a0, 16
 /* 05CC */ sra    $a0, $t0, 16
 /* 05D0 */ jalr   $t9
@@ -515,7 +515,7 @@ glabel SC_totembond_func_510
 /* 067C */ lw     $gp, 0x44($sp)
 /* 0680 */ or     $s0, $v0, $zero
 /* 0684 */ addu   $a0, $t9, $s4
-/* 0688 */ lw     $t9, GOT_func_80016110($gp)
+/* 0688 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 068C */ sll    $t0, $a0, 16
 /* 0690 */ sra    $a0, $t0, 16
 /* 0694 */ jalr   $t9
@@ -528,7 +528,7 @@ glabel SC_totembond_func_510
 /* 06B0 */ lwc1   $f16, 0x10($s3)
 /* 06B4 */ swc1   $f16, 0xC($s0)
 /* 06B8 */ lh     $t2, 0x0($s3)
-/* 06BC */ lw     $t9, GOT_func_80016144($gp)
+/* 06BC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 06C0 */ addu   $a0, $t2, $s4
 /* 06C4 */ sll    $t3, $a0, 16
 /* 06C8 */ jalr   $t9
@@ -689,11 +689,11 @@ glabel SC_totembond_func_7F8
 /* 0920 */ lw     $gp, 0x18($sp)
 /* 0924 */ addiu  $a0, $s0, 0xC
 /* 0928 */ lh     $a1, 0x0($s0)
-/* 092C */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 092C */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 0930 */ or     $a2, $v0, $zero
 /* 0934 */ lw     $t1, 0x0($t1)
 /* 0938 */ lw     $t2, 0x0($t1)
-/* 093C */ lw     $t9, 0x24($t2)  # D_8008C9F4[8]
+/* 093C */ lw     $t9, 0x24($t2)  # gDLL_gameplay[8]
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x18($sp)
@@ -717,16 +717,16 @@ glabel SC_totembond_func_960
 /* 0988 */ nop
 /* 098C */ lw     $gp, 0x28($sp)
 /* 0990 */ sw     $v0, 0x34($sp)
-/* 0994 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0994 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0998 */ lw     $t6, 0x0($t6)
 /* 099C */ lw     $t7, 0x0($t6)
-/* 09A0 */ lw     $t9, 0x2C($t7)  # D_8008C9F4[10]
+/* 09A0 */ lw     $t9, 0x2C($t7)  # gDLL_gameplay[10]
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
 /* 09AC */ lw     $gp, 0x28($sp)
 /* 09B0 */ sw     $zero, 0x10($sp)
 /* 09B4 */ sw     $zero, 0x14($sp)
-/* 09B8 */ lw     $t8, GOT_D_8008C978($gp)
+/* 09B8 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 09BC */ sw     $zero, 0x18($sp)
 /* 09C0 */ addiu  $a0, $zero, 0x54
 /* 09C4 */ lw     $t8, 0x0($t8)
@@ -734,7 +734,7 @@ glabel SC_totembond_func_960
 /* 09CC */ addiu  $a2, $zero, 0x3
 /* 09D0 */ lw     $t0, 0x0($t8)
 /* 09D4 */ or     $a3, $zero, $zero
-/* 09D8 */ lw     $t9, 0x1C($t0)  # D_8008C978[6]
+/* 09D8 */ lw     $t9, 0x1C($t0)  # gDLL_camcontrol[6]
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ lw     $t2, 0x38($sp)
@@ -816,7 +816,7 @@ glabel SC_totembond_func_A70
 /* 0B00 */ b      .LB64
 /* 0B04 */ addiu  $v0, $zero, 0x1
 .LB08:
-/* 0B08 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B08 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B0C */ or     $a0, $zero, $zero
 /* 0B10 */ addiu  $a1, $s1, -0x1
 /* 0B14 */ jalr   $t9

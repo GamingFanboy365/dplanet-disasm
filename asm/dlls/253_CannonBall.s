@@ -19,13 +19,13 @@ got_import D_8008C958, 0x10
 got_import D_8008C950, 0x14
 got_import func_80022338, 0x18
 got_import func_80026128, 0x1C
-got_import D_8008C9C4, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_partfx, 0x20
+got_import gDLL_amsfx, 0x24
 got_import D_80092A70, 0x28
 got_import D_80092A74, 0x2C
 got_import func_80031700, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9B4, 0x38
+got_import gDLL_expgfx, 0x38
 dll_gp_relocs
     .word CannonBall_control
     .word CannonBall_print
@@ -141,7 +141,7 @@ glabel CannonBall_control
 /* 016C */ lb     $t8, 0x9D($t7)
 /* 0170 */ beql   $t8, $zero, .L2A0
 /* 0174 */ lw     $t1, 0x34($sp)
-/* 0178 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0178 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 017C */ addiu  $t9, $zero, -0x1
 /* 0180 */ sw     $t9, 0x10($sp)
 /* 0184 */ lw     $t0, 0x0($t0)
@@ -150,14 +150,14 @@ glabel CannonBall_control
 /* 0190 */ lw     $t1, 0x0($t0)
 /* 0194 */ addiu  $a1, $zero, 0x6
 /* 0198 */ or     $a2, $zero, $zero
-/* 019C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 019C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 01A0 */ addiu  $a3, $zero, 0x1
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x28($sp)
 /* 01B0 */ sw     $zero, 0x10($sp)
 /* 01B4 */ sw     $zero, 0x14($sp)
-/* 01B8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 01B8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 01BC */ sw     $zero, 0x18($sp)
 /* 01C0 */ or     $a0, $zero, $zero
 /* 01C4 */ lw     $t2, 0x0($t2)
@@ -165,7 +165,7 @@ glabel CannonBall_control
 /* 01CC */ addiu  $a2, $zero, 0x7F
 /* 01D0 */ lw     $t3, 0x0($t2)
 /* 01D4 */ or     $a3, $zero, $zero
-/* 01D8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01D8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x28($sp)
@@ -267,10 +267,10 @@ glabel CannonBall_free
 /* 0334 */ sw     $ra, 0x1C($sp)
 /* 0338 */ sw     $gp, 0x18($sp)
 /* 033C */ sw     $a1, 0x24($sp)
-/* 0340 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0340 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0344 */ lw     $t6, 0x0($t6)
 /* 0348 */ lw     $t7, 0x0($t6)
-/* 034C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 034C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x18($sp)

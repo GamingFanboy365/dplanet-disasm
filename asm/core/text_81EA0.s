@@ -64,7 +64,8 @@ glabel func_800812A0
     /* 81F6C 8008136C 00000000 */   nop
 endlabel func_800812A0
 
-glabel func_80081370
+/* DKR 73%. */
+glabel rmonPrintf
     /* 81F70 80081370 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 81F74 80081374 3C0E800D */  lui        $t6, %hi(D_800CD320)
     /* 81F78 80081378 8DCED320 */  lw         $t6, %lo(D_800CD320)($t6)
@@ -85,7 +86,7 @@ glabel func_80081370
     /* 81FB0 800813B0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 81FB4 800813B4 03E00008 */  jr         $ra
     /* 81FB8 800813B8 00000000 */   nop
-endlabel func_80081370
+endlabel rmonPrintf
 
 glabel func_800813BC
     /* 81FBC 800813BC 27BDFFD8 */  addiu      $sp, $sp, -0x28

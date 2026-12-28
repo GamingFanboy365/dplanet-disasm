@@ -60,10 +60,10 @@ dll_got
 got_import mmAlloc, 0x10
 got_import mmFree, 0x14
 got_func   gameplay_func_6AC, 0x18
-got_import D_8008C9F4, 0x1C
+got_import gDLL_gameplay, 0x1C
 got_import func_80014670, 0x20
 got_func   gameplay_func_958, 0x24
-got_import D_8008CA00, 0x28
+got_import gDLL_savegame, 0x28
 got_import func_800126E0, 0x2C
 got_func   gameplay_func_AE0, 0x30
 got_import bcopy, 0x34
@@ -74,7 +74,7 @@ got_import func_8001442C, 0x44
 got_import func_800142A0, 0x48
 got_import func_8000F44C, 0x4C
 got_import func_8000F404, 0x50
-got_import D_8008C974, 0x54
+got_import gDLL_screenfade, 0x54
 got_import D_8008C958, 0x58
 got_func   gameplay_func_15B8, 0x5C
 got_import func_800147EC, 0x60
@@ -338,7 +338,7 @@ glabel gameplay_func_198
 /* 02F0 */ lw     $s0, GOT_data($gp)
 /* 02F4 */ or     $s1, $zero, $zero
 /* 02F8 */ addiu  $s4, $zero, 0x78
-/* 02FC */ lw     $s3, GOT_D_8008C9F4($gp)
+/* 02FC */ lw     $s3, GOT_gDLL_gameplay($gp)
 /* 0300 */ addiu  $s0, $s0, %lo(data_0)
 .L304:
 /* 0304 */ lhu    $t7, 0x0($s0)
@@ -348,7 +348,7 @@ glabel gameplay_func_198
 /* 0314 */ or     $a0, $s1, $zero
 /* 0318 */ addiu  $a1, $zero, 0x1
 /* 031C */ lw     $t6, 0x0($t8)
-/* 0320 */ lw     $t9, 0x44($t6)  # D_8008C9F4[16]
+/* 0320 */ lw     $t9, 0x44($t6)  # gDLL_gameplay[16]
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x28($sp)
@@ -431,20 +431,20 @@ glabel gameplay_func_3E4
 /* 0448 */ lw     $gp, 0x18($sp)
 /* 044C */ sw     $v0, 0x28($sp)
 /* 0450 */ lbu    $a1, 0x33($sp)
-/* 0454 */ lw     $t8, GOT_D_8008CA00($gp)
+/* 0454 */ lw     $t8, GOT_gDLL_savegame($gp)
 /* 0458 */ lw     $a0, GOT_bss($gp)
 /* 045C */ addiu  $a2, $zero, 0x1800
 /* 0460 */ lw     $t8, 0x0($t8)
 /* 0464 */ addiu  $a3, $zero, 0x1
 /* 0468 */ lw     $a0, %lo(bss_0)($a0)
 /* 046C */ lw     $t9, 0x0($t8)
-/* 0470 */ lw     $t9, 0x4($t9)  # D_8008CA00[0]
+/* 0470 */ lw     $t9, 0x4($t9)  # gDLL_savegame[0]
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ lw     $gp, 0x18($sp)
 /* 0480 */ sb     $v0, 0x2F($sp)
 /* 0484 */ lb     $a1, 0x33($sp)
-/* 0488 */ lw     $t1, GOT_D_8008CA00($gp)
+/* 0488 */ lw     $t1, GOT_gDLL_savegame($gp)
 /* 048C */ lw     $a0, 0x28($sp)
 /* 0490 */ addiu  $a1, $a1, 0x4
 /* 0494 */ lw     $t1, 0x0($t1)
@@ -453,7 +453,7 @@ glabel gameplay_func_3E4
 /* 04A0 */ lw     $t2, 0x0($t1)
 /* 04A4 */ addiu  $a2, $zero, 0x1800
 /* 04A8 */ addiu  $a3, $zero, 0x1
-/* 04AC */ lw     $t9, 0x4($t2)  # D_8008CA00[0]
+/* 04AC */ lw     $t9, 0x4($t2)  # gDLL_savegame[0]
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ lbu    $t3, 0x2F($sp)
@@ -621,7 +621,7 @@ glabel gameplay_func_6AC
 /* 0708 */ addiu  $a2, $zero, 0x1800
 /* 070C */ addiu  $a3, $zero, 0x1
 /* 0710 */ lw     $a0, GOT_bss($gp)
-/* 0714 */ lw     $t4, GOT_D_8008CA00($gp)
+/* 0714 */ lw     $t4, GOT_gDLL_savegame($gp)
 /* 0718 */ lw     $t9, GOT_bss($gp)
 /* 071C */ lw     $a0, %lo(bss_0)($a0)
 /* 0720 */ lw     $t4, 0x0($t4)
@@ -636,7 +636,7 @@ glabel gameplay_func_6AC
 .L744:
 /* 0744 */ sll    $t2, $t1, 2
 /* 0748 */ addu   $a1, $t9, $t2
-/* 074C */ lw     $t9, 0x8($t5)  # D_8008CA00[1]
+/* 074C */ lw     $t9, 0x8($t5)  # gDLL_savegame[1]
 /* 0750 */ andi   $t3, $a1, 0xFF
 /* 0754 */ or     $a1, $t3, $zero
 /* 0758 */ jalr   $t9
@@ -668,7 +668,7 @@ glabel gameplay_func_79C
 /* 07B0 */ sw     $ra, 0x1C($sp)
 /* 07B4 */ sw     $gp, 0x18($sp)
 /* 07B8 */ addiu  $v1, $v1, %lo(bss_8)
-/* 07BC */ lw     $t6, GOT_D_8008CA00($gp)
+/* 07BC */ lw     $t6, GOT_gDLL_savegame($gp)
 /* 07C0 */ addiu  $t0, $zero, 0x1
 /* 07C4 */ sw     $t0, 0x24($sp)
 /* 07C8 */ lw     $t6, 0x0($t6)
@@ -677,7 +677,7 @@ glabel gameplay_func_79C
 /* 07D4 */ lw     $t7, 0x0($t6)
 /* 07D8 */ addiu  $a2, $zero, 0x80
 /* 07DC */ or     $a3, $zero, $zero
-/* 07E0 */ lw     $t9, 0x4($t7)  # D_8008CA00[0]
+/* 07E0 */ lw     $t9, 0x4($t7)  # gDLL_savegame[0]
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ lw     $gp, 0x18($sp)
@@ -753,7 +753,7 @@ glabel gameplay_func_8D8
 /* 08E4 */ addiu  $sp, $sp, -0x20
 /* 08E8 */ sw     $ra, 0x1C($sp)
 /* 08EC */ sw     $gp, 0x18($sp)
-/* 08F0 */ lw     $t6, GOT_D_8008CA00($gp)
+/* 08F0 */ lw     $t6, GOT_gDLL_savegame($gp)
 /* 08F4 */ lw     $a0, GOT_bss($gp)
 /* 08F8 */ addiu  $a1, $zero, 0x3
 /* 08FC */ lw     $t6, 0x0($t6)
@@ -761,7 +761,7 @@ glabel gameplay_func_8D8
 /* 0904 */ or     $a3, $zero, $zero
 /* 0908 */ lw     $t7, 0x0($t6)
 /* 090C */ lw     $a0, %lo(bss_8)($a0)
-/* 0910 */ lw     $t9, 0x8($t7)  # D_8008CA00[1]
+/* 0910 */ lw     $t9, 0x8($t7)  # gDLL_savegame[1]
 /* 0914 */ jalr   $t9
 /* 0918 */ nop
 /* 091C */ lw     $gp, 0x18($sp)
@@ -1131,12 +1131,12 @@ glabel gameplay_func_D94
 /* 0E38 */ nop
 /* 0E3C */ lw     $gp, 0x18($sp)
 .LE40:
-/* 0E40 */ lw     $t8, GOT_D_8008C974($gp)
+/* 0E40 */ lw     $t8, GOT_gDLL_screenfade($gp)
 /* 0E44 */ addiu  $a0, $zero, 0x28
 /* 0E48 */ addiu  $a1, $zero, 0x1
 /* 0E4C */ lw     $t8, 0x0($t8)
 /* 0E50 */ lw     $t9, 0x0($t8)
-/* 0E54 */ lw     $t9, 0xC($t9)  # D_8008C974[2]
+/* 0E54 */ lw     $t9, 0xC($t9)  # gDLL_screenfade[2]
 /* 0E58 */ jalr   $t9
 /* 0E5C */ nop
 /* 0E60 */ lw     $gp, 0x18($sp)

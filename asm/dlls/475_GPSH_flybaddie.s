@@ -15,17 +15,17 @@ dll_export GPSH_flybaddie_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import D_8008C958, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80004A60, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import func_80025F40, 0x24
 got_import func_80022338, 0x28
 got_import func_80014670, 0x2C
 got_import func_80023A18, 0x30
 got_import func_80035000, 0x34
-got_import func_80015DAC, 0x38
+got_import vec3fRotate, 0x38
 got_import func_80023914, 0x3C
 got_import mmAlloc, 0x40
 got_import bzero, 0x44
@@ -110,7 +110,7 @@ glabel GPSH_flybaddie_setup
 /* 00EC */ sb     $zero, 0x50($s0)
 /* 00F0 */ swc1   $f4, 0x34($s0)
 /* 00F4 */ swc1   $f6, 0x30($s0)
-/* 00F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x18($sp)
@@ -119,7 +119,7 @@ glabel GPSH_flybaddie_setup
 /* 0110 */ sh     $v0, 0x48($s0)
 /* 0114 */ sh     $t6, 0x4A($s0)
 /* 0118 */ sb     $t7, 0x53($s0)
-/* 011C */ lw     $t9, GOT_func_800155C4($gp)
+/* 011C */ lw     $t9, GOT_mathRnd($gp)
 /* 0120 */ or     $a0, $zero, $zero
 /* 0124 */ addiu  $a1, $zero, 0x3E8
 /* 0128 */ jalr   $t9
@@ -127,7 +127,7 @@ glabel GPSH_flybaddie_setup
 /* 0130 */ lw     $gp, 0x18($sp)
 /* 0134 */ addiu  $t8, $v0, 0x3E8
 /* 0138 */ sh     $t8, 0x4C($s0)
-/* 013C */ lw     $t9, GOT_func_800155C4($gp)
+/* 013C */ lw     $t9, GOT_mathRnd($gp)
 /* 0140 */ or     $a0, $zero, $zero
 /* 0144 */ addiu  $a1, $zero, 0x3E8
 /* 0148 */ jalr   $t9
@@ -187,7 +187,7 @@ glabel GPSH_flybaddie_control
 /* 0208 */ lh     $t4, 0x48($s3)
 /* 020C */ bgtzl  $v0, .L254
 /* 0210 */ lh     $t4, 0x48($s3)
-/* 0214 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0214 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0218 */ sw     $zero, 0x10($sp)
 /* 021C */ sw     $zero, 0x14($sp)
 /* 0220 */ lw     $t1, 0x0($t1)
@@ -196,7 +196,7 @@ glabel GPSH_flybaddie_control
 /* 022C */ lw     $t2, 0x0($t1)
 /* 0230 */ addiu  $a1, $zero, 0x72F
 /* 0234 */ addiu  $a2, $zero, 0x28
-/* 0238 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0238 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 023C */ or     $a3, $zero, $zero
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
@@ -264,7 +264,7 @@ glabel GPSH_flybaddie_control
 /* 0324 */ lw     $gp, 0x38($sp)
 /* 0328 */ or     $a0, $zero, $zero
 /* 032C */ addiu  $a1, $zero, 0x3E8
-/* 0330 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0330 */ lw     $t9, GOT_mathRnd($gp)
 /* 0334 */ jalr   $t9
 /* 0338 */ nop
 /* 033C */ lw     $gp, 0x38($sp)
@@ -313,7 +313,7 @@ glabel GPSH_flybaddie_control
 /* 03E0 */ lwc1   $f18, 0x34($s3)
 /* 03E4 */ lw     $t9, GOT_data($gp)
 /* 03E8 */ lw     $at, GOT_D_8008C958($gp)
-/* 03EC */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 03EC */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 03F0 */ lbu    $t9, %lo(data_0)($t9)
 /* 03F4 */ lwc1   $f10, 0x0($at)
 /* 03F8 */ addiu  $t4, $zero, -0x1
@@ -335,7 +335,7 @@ glabel GPSH_flybaddie_control
 /* 0438 */ sw     $t4, 0x10($sp)
 /* 043C */ lw     $t6, 0x0($t5)
 /* 0440 */ addiu  $a1, $a1, 0x286
-/* 0444 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0444 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ lb     $a1, 0xAD($s1)
@@ -346,7 +346,7 @@ glabel GPSH_flybaddie_control
 /* 0464 */ lw     $t8, 0x0($t7)
 /* 0468 */ lw     $gp, 0x38($sp)
 /* 046C */ or     $a0, $s1, $zero
-/* 0470 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0470 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0474 */ or     $a2, $zero, $zero
 /* 0478 */ addiu  $a3, $zero, 0x1
 /* 047C */ jalr   $t9
@@ -379,7 +379,7 @@ glabel GPSH_flybaddie_control
 /* 04E4 */ lw     $t5, 0x0($t4)
 /* 04E8 */ or     $a0, $s1, $zero
 /* 04EC */ or     $a2, $zero, $zero
-/* 04F0 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 04F0 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 04F4 */ addiu  $a3, $zero, 0x1
 /* 04F8 */ addiu  $a1, $a1, 0x286
 /* 04FC */ jalr   $t9
@@ -517,7 +517,7 @@ glabel GPSH_flybaddie_func_654
 /* 06B8 */ swc1   $f4, 0x8($v1)
 /* 06BC */ swc1   $f6, 0x18($v1)
 /* 06C0 */ swc1   $f8, 0x28($v1)
-/* 06C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06C8 */ swc1   $f0, 0x48($sp)
 /* 06CC */ swc1   $f0, 0x4C($sp)
 /* 06D0 */ lwc1   $f10, 0x44($v1)
@@ -546,7 +546,7 @@ glabel GPSH_flybaddie_func_654
 /* 0724 */ negu   $t0, $v0
 /* 0728 */ sb     $t0, 0x53($v1)
 .L72C:
-/* 072C */ lw     $t9, GOT_func_800155C4($gp)
+/* 072C */ lw     $t9, GOT_mathRnd($gp)
 /* 0730 */ addiu  $a0, $zero, 0x7D0
 /* 0734 */ addiu  $a1, $zero, 0xBB8
 /* 0738 */ jalr   $t9
@@ -572,7 +572,7 @@ glabel GPSH_flybaddie_func_654
 /* 0788 */ swc1   $f0, 0x44($sp)
 /* 078C */ swc1   $f16, 0x38($sp)
 /* 0790 */ lh     $t6, 0x4A($v1)
-/* 0794 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0794 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0798 */ sh     $t6, 0x32($sp)
 /* 079C */ lh     $t8, 0x48($v1)
 /* 07A0 */ jalr   $t9
@@ -709,7 +709,7 @@ glabel GPSH_flybaddie_func_7F8
 /* 09A0 */ lwc1   $f8, 0xC($a0)
 /* 09A4 */ lwc1   $f10, 0x10($a0)
 /* 09A8 */ mul.s  $f16, $f18, $f0
-/* 09AC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09AC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09B0 */ addiu  $t0, $zero, 0xBE
 /* 09B4 */ addiu  $a1, $zero, 0x730
 /* 09B8 */ addiu  $a2, $zero, 0x50
@@ -747,7 +747,7 @@ glabel GPSH_flybaddie_func_7F8
 /* 0A38 */ sw     $zero, 0x14($sp)
 /* 0A3C */ sw     $zero, 0x10($sp)
 /* 0A40 */ lw     $t2, 0x0($t1)
-/* 0A44 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0A44 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0A48 */ jalr   $t9
 /* 0A4C */ nop
 /* 0A50 */ lw     $gp, 0x30($sp)

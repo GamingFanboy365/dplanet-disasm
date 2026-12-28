@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_80016298, 0x14
-got_import func_8001107C, 0x18
-got_import func_80010F78, 0x1C
+got_import joyClampStickY, 0x18
+got_import joyClampStickX, 0x1C
 got_import func_80010C44, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_partfx, 0x24
 got_import func_80057F1C, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80035000, 0x30
@@ -127,7 +127,7 @@ glabel WM_MovePlatform_control
 /* 0144 */ lwc1   $f10, %lo(ro_0)($at)
 /* 0148 */ add.s  $f4, $f8, $f10
 /* 014C */ swc1   $f4, 0x28($s0)
-/* 0150 */ lw     $t9, GOT_func_8001107C($gp)
+/* 0150 */ lw     $t9, GOT_joyClampStickY($gp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ lw     $gp, 0x28($sp)
@@ -140,7 +140,7 @@ glabel WM_MovePlatform_control
 /* 0178 */ mul.s  $f4, $f8, $f10
 /* 017C */ add.s  $f8, $f6, $f4
 /* 0180 */ swc1   $f8, 0x24($s0)
-/* 0184 */ lw     $t9, GOT_func_80010F78($gp)
+/* 0184 */ lw     $t9, GOT_joyClampStickX($gp)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lw     $gp, 0x28($sp)
@@ -161,7 +161,7 @@ glabel WM_MovePlatform_control
 /* 01CC */ lw     $gp, 0x28($sp)
 /* 01D0 */ lw     $v0, 0x8C($sp)
 /* 01D4 */ lw     $at, GOT_ro($gp)
-/* 01D8 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 01D8 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 01DC */ lwc1   $f4, 0x4($v0)
 /* 01E0 */ lwc1   $f10, %lo(ro_C)($at)
 /* 01E4 */ lui    $at, 0x4080
@@ -180,13 +180,13 @@ glabel WM_MovePlatform_control
 /* 0218 */ addiu  $a3, $zero, 0x2
 /* 021C */ swc1   $f10, 0x54($sp)
 /* 0220 */ lw     $t2, 0x0($t1)
-/* 0224 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0224 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x28($sp)
 /* 0234 */ addiu  $t3, $zero, -0x1
 /* 0238 */ sw     $t3, 0x10($sp)
-/* 023C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 023C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0240 */ sw     $zero, 0x14($sp)
 /* 0244 */ or     $a0, $s0, $zero
 /* 0248 */ lw     $t4, 0x0($t4)
@@ -194,13 +194,13 @@ glabel WM_MovePlatform_control
 /* 0250 */ addiu  $a2, $sp, 0x4C
 /* 0254 */ lw     $t5, 0x0($t4)
 /* 0258 */ addiu  $a3, $zero, 0x2
-/* 025C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 025C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x28($sp)
 /* 026C */ addiu  $t6, $zero, -0x1
 /* 0270 */ sw     $t6, 0x10($sp)
-/* 0274 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0274 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0278 */ sw     $zero, 0x14($sp)
 /* 027C */ or     $a0, $s0, $zero
 /* 0280 */ lw     $t7, 0x0($t7)
@@ -208,13 +208,13 @@ glabel WM_MovePlatform_control
 /* 0288 */ addiu  $a2, $sp, 0x4C
 /* 028C */ lw     $t8, 0x0($t7)
 /* 0290 */ addiu  $a3, $zero, 0x2
-/* 0294 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0294 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x28($sp)
 /* 02A4 */ addiu  $t0, $zero, -0x1
 /* 02A8 */ sw     $t0, 0x10($sp)
-/* 02AC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 02AC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 02B0 */ sw     $zero, 0x14($sp)
 /* 02B4 */ or     $a0, $s0, $zero
 /* 02B8 */ lw     $t1, 0x0($t1)
@@ -222,13 +222,13 @@ glabel WM_MovePlatform_control
 /* 02C0 */ addiu  $a2, $sp, 0x4C
 /* 02C4 */ lw     $t2, 0x0($t1)
 /* 02C8 */ addiu  $a3, $zero, 0x2
-/* 02CC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02CC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x28($sp)
 /* 02DC */ addiu  $t3, $zero, -0x1
 /* 02E0 */ sw     $t3, 0x10($sp)
-/* 02E4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 02E4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 02E8 */ sw     $zero, 0x14($sp)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ lw     $t4, 0x0($t4)
@@ -236,13 +236,13 @@ glabel WM_MovePlatform_control
 /* 02F8 */ addiu  $a2, $sp, 0x4C
 /* 02FC */ lw     $t5, 0x0($t4)
 /* 0300 */ addiu  $a3, $zero, 0x2
-/* 0304 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0304 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $gp, 0x28($sp)
 /* 0314 */ addiu  $t6, $zero, -0x1
 /* 0318 */ sw     $t6, 0x10($sp)
-/* 031C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 031C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0320 */ sw     $zero, 0x14($sp)
 /* 0324 */ or     $a0, $s0, $zero
 /* 0328 */ lw     $t7, 0x0($t7)
@@ -250,13 +250,13 @@ glabel WM_MovePlatform_control
 /* 0330 */ addiu  $a2, $sp, 0x4C
 /* 0334 */ lw     $t8, 0x0($t7)
 /* 0338 */ addiu  $a3, $zero, 0x2
-/* 033C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 033C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x28($sp)
 /* 034C */ addiu  $t0, $zero, -0x1
 /* 0350 */ sw     $t0, 0x10($sp)
-/* 0354 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0354 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0358 */ sw     $zero, 0x14($sp)
 /* 035C */ or     $a0, $s0, $zero
 /* 0360 */ lw     $t1, 0x0($t1)
@@ -264,13 +264,13 @@ glabel WM_MovePlatform_control
 /* 0368 */ addiu  $a2, $sp, 0x4C
 /* 036C */ lw     $t2, 0x0($t1)
 /* 0370 */ addiu  $a3, $zero, 0x2
-/* 0374 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0374 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ addiu  $t3, $zero, -0x1
 /* 0388 */ sw     $t3, 0x10($sp)
-/* 038C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 038C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0390 */ sw     $zero, 0x14($sp)
 /* 0394 */ or     $a0, $s0, $zero
 /* 0398 */ lw     $t4, 0x0($t4)
@@ -278,13 +278,13 @@ glabel WM_MovePlatform_control
 /* 03A0 */ addiu  $a2, $sp, 0x4C
 /* 03A4 */ lw     $t5, 0x0($t4)
 /* 03A8 */ addiu  $a3, $zero, 0x2
-/* 03AC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 03AC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $gp, 0x28($sp)
 /* 03BC */ addiu  $t6, $zero, -0x1
 /* 03C0 */ sw     $t6, 0x10($sp)
-/* 03C4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 03C4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 03C8 */ sw     $zero, 0x14($sp)
 /* 03CC */ or     $a0, $s0, $zero
 /* 03D0 */ lw     $t7, 0x0($t7)
@@ -292,13 +292,13 @@ glabel WM_MovePlatform_control
 /* 03D8 */ addiu  $a2, $sp, 0x4C
 /* 03DC */ lw     $t8, 0x0($t7)
 /* 03E0 */ addiu  $a3, $zero, 0x2
-/* 03E4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 03E4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x28($sp)
 /* 03F4 */ addiu  $t0, $zero, -0x1
 /* 03F8 */ sw     $t0, 0x10($sp)
-/* 03FC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 03FC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0400 */ sw     $zero, 0x14($sp)
 /* 0404 */ or     $a0, $s0, $zero
 /* 0408 */ lw     $t1, 0x0($t1)
@@ -306,7 +306,7 @@ glabel WM_MovePlatform_control
 /* 0410 */ addiu  $a2, $sp, 0x4C
 /* 0414 */ lw     $t2, 0x0($t1)
 /* 0418 */ addiu  $a3, $zero, 0x2
-/* 041C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 041C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $t3, 0x8C($sp)

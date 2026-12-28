@@ -17,28 +17,28 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
-got_import D_8008C9E4, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_curves, 0x18
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_gameplay, 0x20
 got_import D_8008C958, 0x24
 got_import func_800267A4, 0x28
 got_import func_8002601C, 0x2C
-got_import D_8008C9C4, 0x30
-got_import D_8008CA0C, 0x34
+got_import gDLL_partfx, 0x30
+got_import gDLL_baddiecontrol, 0x34
 got_import func_80026128, 0x38
 got_import func_8002674C, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import func_80023914, 0x44
 got_import sqrtf, 0x48
 got_import func_80035000, 0x4C
-got_import D_8008CA08, 0x50
+got_import gDLL_scaledump, 0x50
 got_import func_80031080, 0x54
 got_import mmFree, 0x58
 got_import func_800053B0, 0x5C
-got_import func_80016110, 0x60
+got_import sinCosF_A, 0x60
 got_import func_800239C0, 0x64
 got_import func_80024108, 0x68
-got_import func_800160E0, 0x6C
+got_import arctan2f, 0x6C
 dll_gp_relocs
     .word PirahnaBaddie_setup
     .word PirahnaBaddie_control
@@ -110,7 +110,7 @@ glabel PirahnaBaddie_setup
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x30($sp)
 .LD4:
-/* 00D4 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 00D4 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 00D8 */ lw     $a0, 0x0($s0)
 /* 00DC */ lw     $a2, 0x20($s0)
 /* 00E0 */ lw     $t1, 0x0($t1)
@@ -119,7 +119,7 @@ glabel PirahnaBaddie_setup
 /* 00EC */ lw     $t2, 0x0($t1)
 /* 00F0 */ lw     $a3, GOT_data($gp)
 /* 00F4 */ or     $a1, $s1, $zero
-/* 00F8 */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 00F8 */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 00FC */ addiu  $a3, $a3, %lo(data_0)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
@@ -129,7 +129,7 @@ glabel PirahnaBaddie_setup
 /* 0114 */ ori    $t4, $t3, 0x1
 /* 0118 */ sb     $t4, 0x2E($s0)
 .L11C:
-/* 011C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 011C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0120 */ sw     $zero, 0x10($sp)
 /* 0124 */ sw     $zero, 0x14($sp)
 /* 0128 */ lw     $t5, 0x0($t5)
@@ -138,7 +138,7 @@ glabel PirahnaBaddie_setup
 /* 0134 */ lw     $t6, 0x0($t5)
 /* 0138 */ addiu  $a1, $zero, 0xB74
 /* 013C */ addiu  $a2, $zero, 0x7F
-/* 0140 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0140 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0144 */ or     $a3, $zero, $zero
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -172,11 +172,11 @@ glabel PirahnaBaddie_control
 /* 01AC */ lw     $v0, 0x4C($s1)
 /* 01B0 */ beql   $t7, $zero, .L27C
 /* 01B4 */ mtc1   $zero, $f2
-/* 01B8 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 01B8 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 01BC */ lw     $a0, 0x14($v0)
 /* 01C0 */ lw     $t8, 0x0($t8)
 /* 01C4 */ lw     $t9, 0x0($t8)
-/* 01C8 */ lw     $t9, 0x68($t9)  # D_8008C9F4[25]
+/* 01C8 */ lw     $t9, 0x68($t9)  # gDLL_gameplay[25]
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ beqz   $v0, .L7F4
@@ -188,7 +188,7 @@ glabel PirahnaBaddie_control
 /* 01EC */ sb     $t0, 0x36($s1)
 /* 01F0 */ sb     $t2, 0xAF($s1)
 /* 01F4 */ lbu    $t3, 0x2E($s0)
-/* 01F8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01F8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01FC */ or     $a0, $s1, $zero
 /* 0200 */ ori    $t4, $t3, 0x8
 /* 0204 */ sb     $t4, 0x2E($s0)
@@ -199,14 +199,14 @@ glabel PirahnaBaddie_control
 /* 0218 */ lw     $t6, 0x0($t5)
 /* 021C */ addiu  $a1, $zero, 0xB20
 /* 0220 */ addiu  $a2, $zero, 0x7F
-/* 0224 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0224 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0228 */ or     $a3, $zero, $zero
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x30($sp)
 /* 0238 */ sw     $zero, 0x10($sp)
 /* 023C */ sw     $zero, 0x14($sp)
-/* 0240 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0240 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0244 */ sw     $zero, 0x18($sp)
 /* 0248 */ or     $a0, $s1, $zero
 /* 024C */ lw     $t7, 0x0($t7)
@@ -214,7 +214,7 @@ glabel PirahnaBaddie_control
 /* 0254 */ addiu  $a2, $zero, 0x7F
 /* 0258 */ lw     $t8, 0x0($t7)
 /* 025C */ or     $a3, $zero, $zero
-/* 0260 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0260 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x30($sp)
@@ -323,11 +323,11 @@ glabel PirahnaBaddie_control
 /* 03E8 */ lw     $v0, 0x24($s0)
 /* 03EC */ beql   $v0, $zero, .L41C
 /* 03F0 */ lbu    $t0, 0x2E($s0)
-/* 03F4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 03F4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 03F8 */ or     $a0, $v0, $zero
 /* 03FC */ lw     $t8, 0x0($t8)
 /* 0400 */ lw     $t9, 0x0($t8)
-/* 0404 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0404 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x30($sp)
@@ -340,7 +340,7 @@ glabel PirahnaBaddie_control
 /* 0428 */ sb     $t1, 0x2E($s0)
 /* 042C */ swc1   $f10, 0x18($s0)
 /* 0430 */ lbu    $t2, 0xAF($s1)
-/* 0434 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0434 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0438 */ or     $a0, $s1, $zero
 /* 043C */ ori    $t3, $t2, 0x8
 /* 0440 */ sb     $t3, 0xAF($s1)
@@ -351,14 +351,14 @@ glabel PirahnaBaddie_control
 /* 0454 */ lw     $t5, 0x0($t4)
 /* 0458 */ addiu  $a1, $zero, 0xB21
 /* 045C */ addiu  $a2, $zero, 0x7F
-/* 0460 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0460 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0464 */ or     $a3, $zero, $zero
 /* 0468 */ jalr   $t9
 /* 046C */ nop
 /* 0470 */ lw     $gp, 0x30($sp)
 /* 0474 */ sw     $zero, 0x10($sp)
 /* 0478 */ sw     $zero, 0x14($sp)
-/* 047C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 047C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0480 */ sw     $zero, 0x18($sp)
 /* 0484 */ or     $a0, $s1, $zero
 /* 0488 */ lw     $t6, 0x0($t6)
@@ -366,13 +366,13 @@ glabel PirahnaBaddie_control
 /* 0490 */ addiu  $a2, $zero, 0x7F
 /* 0494 */ lw     $t7, 0x0($t6)
 /* 0498 */ or     $a3, $zero, $zero
-/* 049C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 049C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ lw     $gp, 0x30($sp)
 /* 04AC */ sw     $zero, 0x10($sp)
 /* 04B0 */ sw     $zero, 0x14($sp)
-/* 04B4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04B4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04B8 */ sw     $zero, 0x18($sp)
 /* 04BC */ or     $a0, $s1, $zero
 /* 04C0 */ lw     $t8, 0x0($t8)
@@ -380,13 +380,13 @@ glabel PirahnaBaddie_control
 /* 04C8 */ addiu  $a2, $zero, 0x7F
 /* 04CC */ lw     $t0, 0x0($t8)
 /* 04D0 */ or     $a3, $zero, $zero
-/* 04D4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 04D4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x30($sp)
 /* 04E4 */ addiu  $t1, $zero, -0x1
 /* 04E8 */ sw     $t1, 0x10($sp)
-/* 04EC */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 04EC */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 04F0 */ sw     $zero, 0x14($sp)
 /* 04F4 */ or     $a0, $s1, $zero
 /* 04F8 */ lw     $t2, 0x0($t2)
@@ -394,25 +394,25 @@ glabel PirahnaBaddie_control
 /* 0500 */ or     $a2, $zero, $zero
 /* 0504 */ lw     $t3, 0x0($t2)
 /* 0508 */ addiu  $a3, $zero, 0x2
-/* 050C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 050C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ lw     $gp, 0x30($sp)
 /* 051C */ lw     $t4, 0x64($sp)
 /* 0520 */ or     $a0, $s1, $zero
-/* 0524 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0524 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0528 */ addiu  $a2, $zero, -0x1
 /* 052C */ or     $a3, $zero, $zero
 /* 0530 */ lw     $t5, 0x0($t5)
 /* 0534 */ lb     $a1, 0x18($t4)
 /* 0538 */ lw     $t6, 0x0($t5)
-/* 053C */ lw     $t9, 0x4C($t6)  # D_8008CA0C[18]
+/* 053C */ lw     $t9, 0x4C($t6)  # gDLL_baddiecontrol[18]
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
 /* 0548 */ lw     $t7, 0x64($sp)
 /* 054C */ lw     $gp, 0x30($sp)
 /* 0550 */ lh     $t8, 0x1C($t7)
-/* 0554 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 0554 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 0558 */ lw     $a0, 0x14($t7)
 /* 055C */ sll    $t0, $t8, 4
 /* 0560 */ subu   $t0, $t0, $t8
@@ -421,7 +421,7 @@ glabel PirahnaBaddie_control
 /* 056C */ lw     $t1, 0x0($t1)
 /* 0570 */ cvt.s.w $f16, $f16
 /* 0574 */ lw     $t2, 0x0($t1)
-/* 0578 */ lw     $t9, 0x64($t2)  # D_8008C9F4[24]
+/* 0578 */ lw     $t9, 0x64($t2)  # gDLL_gameplay[24]
 /* 057C */ mfc1   $a1, $f16
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
@@ -450,7 +450,7 @@ glabel PirahnaBaddie_control
 /* 05DC */ nop
 /* 05E0 */ bc1f   .L644
 /* 05E4 */ nop
-/* 05E8 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 05E8 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 05EC */ addiu  $t3, $zero, -0x1
 /* 05F0 */ sw     $t3, 0x10($sp)
 /* 05F4 */ lw     $t4, 0x0($t4)
@@ -459,14 +459,14 @@ glabel PirahnaBaddie_control
 /* 0600 */ lw     $t5, 0x0($t4)
 /* 0604 */ addiu  $a1, $zero, 0x335
 /* 0608 */ or     $a2, $zero, $zero
-/* 060C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 060C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0610 */ addiu  $a3, $zero, 0x2
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x30($sp)
 /* 0620 */ addiu  $a0, $zero, 0x1E
 /* 0624 */ addiu  $a1, $zero, 0x78
-/* 0628 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0628 */ lw     $t9, GOT_mathRnd($gp)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ mtc1   $v0, $f16
@@ -634,24 +634,24 @@ glabel PirahnaBaddie_print
 /* 0884 */ andi   $t0, $v0, 0x10
 /* 0888 */ beqz   $t0, .L8F0
 /* 088C */ nop
-/* 0890 */ lw     $t1, GOT_D_8008CA08($gp)
+/* 0890 */ lw     $t1, GOT_gDLL_scaledump($gp)
 /* 0894 */ addiu  $a2, $s0, 0x18
 /* 0898 */ sw     $a2, 0x30($sp)
 /* 089C */ lw     $t1, 0x0($t1)
 /* 08A0 */ or     $a0, $s1, $zero
 /* 08A4 */ addiu  $a1, $zero, 0x330
 /* 08A8 */ lw     $t2, 0x0($t1)
-/* 08AC */ lw     $t9, 0xC($t2)  # D_8008CA08[2]
+/* 08AC */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $gp, 0x28($sp)
 /* 08BC */ lw     $a2, 0x30($sp)
 /* 08C0 */ or     $a0, $s1, $zero
-/* 08C4 */ lw     $t3, GOT_D_8008CA08($gp)
+/* 08C4 */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 08C8 */ addiu  $a1, $zero, 0x330
 /* 08CC */ lw     $t3, 0x0($t3)
 /* 08D0 */ lw     $t4, 0x0($t3)
-/* 08D4 */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 08D4 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 08D8 */ jalr   $t9
 /* 08DC */ nop
 /* 08E0 */ lbu    $t5, 0x2E($s0)
@@ -659,13 +659,13 @@ glabel PirahnaBaddie_print
 /* 08E8 */ andi   $t6, $t5, 0xFFEF
 /* 08EC */ sb     $t6, 0x2E($s0)
 .L8F0:
-/* 08F0 */ lw     $t7, GOT_D_8008CA08($gp)
+/* 08F0 */ lw     $t7, GOT_gDLL_scaledump($gp)
 /* 08F4 */ or     $a0, $s1, $zero
 /* 08F8 */ addiu  $a1, $zero, 0x32F
 /* 08FC */ lw     $t7, 0x0($t7)
 /* 0900 */ addiu  $a2, $s0, 0x18
 /* 0904 */ lw     $t8, 0x0($t7)
-/* 0908 */ lw     $t9, 0xC($t8)  # D_8008CA08[2]
+/* 0908 */ lw     $t9, 0xC($t8)  # gDLL_scaledump[2]
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x28($sp)
@@ -674,24 +674,24 @@ glabel PirahnaBaddie_print
 /* 091C */ andi   $t0, $v0, 0x8
 /* 0920 */ beql   $t0, $zero, .L98C
 /* 0924 */ lw     $ra, 0x2C($sp)
-/* 0928 */ lw     $t1, GOT_D_8008CA08($gp)
+/* 0928 */ lw     $t1, GOT_gDLL_scaledump($gp)
 /* 092C */ addiu  $a2, $s0, 0x18
 /* 0930 */ sw     $a2, 0x30($sp)
 /* 0934 */ lw     $t1, 0x0($t1)
 /* 0938 */ or     $a0, $s1, $zero
 /* 093C */ addiu  $a1, $zero, 0x333
 /* 0940 */ lw     $t2, 0x0($t1)
-/* 0944 */ lw     $t9, 0xC($t2)  # D_8008CA08[2]
+/* 0944 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
 /* 0948 */ jalr   $t9
 /* 094C */ nop
 /* 0950 */ lw     $gp, 0x28($sp)
 /* 0954 */ lw     $a2, 0x30($sp)
 /* 0958 */ or     $a0, $s1, $zero
-/* 095C */ lw     $t3, GOT_D_8008CA08($gp)
+/* 095C */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 0960 */ addiu  $a1, $zero, 0x334
 /* 0964 */ lw     $t3, 0x0($t3)
 /* 0968 */ lw     $t4, 0x0($t3)
-/* 096C */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 096C */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lbu    $t5, 0x2E($s0)
@@ -735,11 +735,11 @@ glabel PirahnaBaddie_free
 .LA00:
 /* 0A00 */ beql   $v1, $zero, .LA2C
 /* 0A04 */ lw     $ra, 0x1C($sp)
-/* 0A08 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0A08 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0A0C */ or     $a0, $v1, $zero
 /* 0A10 */ lw     $t6, 0x0($t6)
 /* 0A14 */ lw     $t7, 0x0($t6)
-/* 0A18 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0A18 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
 /* 0A24 */ lw     $gp, 0x18($sp)
@@ -789,16 +789,16 @@ glabel PirahnaBaddie_func_A5C
 /* 0AB0 */ beql   $t6, $t7, .LB28
 /* 0AB4 */ lw     $t5, 0x10($s2)
 .LAB8:
-/* 0AB8 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0AB8 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0ABC */ or     $a0, $s2, $zero
 /* 0AC0 */ lw     $t8, 0x0($t8)
 /* 0AC4 */ lw     $t9, 0x0($t8)
-/* 0AC8 */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 0AC8 */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
 /* 0AD4 */ beqz   $v0, .LB24
 /* 0AD8 */ lw     $gp, 0x28($sp)
-/* 0ADC */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 0ADC */ lw     $t1, GOT_gDLL_curves($gp)
 /* 0AE0 */ lw     $a0, 0x0($s1)
 /* 0AE4 */ addiu  $t0, $zero, -0x1
 /* 0AE8 */ lw     $t1, 0x0($t1)
@@ -807,7 +807,7 @@ glabel PirahnaBaddie_func_A5C
 /* 0AF4 */ lw     $t2, 0x0($t1)
 /* 0AF8 */ or     $a1, $s0, $zero
 /* 0AFC */ lui    $a2, 0x43C8
-/* 0B00 */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 0B00 */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 0B04 */ addiu  $a3, $a3, %lo(data_0)
 /* 0B08 */ jalr   $t9
 /* 0B0C */ nop
@@ -949,13 +949,13 @@ glabel PirahnaBaddie_func_A5C
 /* 0D00 */ lh     $a0, 0x28($s1)
 /* 0D04 */ addu   $t1, $t8, $t7
 /* 0D08 */ sh     $t1, 0x2C($s1)
-/* 0D0C */ lw     $t9, GOT_func_80016110($gp)
+/* 0D0C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D10 */ jalr   $t9
 /* 0D14 */ nop
 /* 0D18 */ lw     $gp, 0x28($sp)
 /* 0D1C */ swc1   $f0, 0x3C($sp)
 /* 0D20 */ lh     $a0, 0x2A($s1)
-/* 0D24 */ lw     $t9, GOT_func_80016110($gp)
+/* 0D24 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D28 */ jalr   $t9
 /* 0D2C */ nop
 /* 0D30 */ lwc1   $f4, 0x3C($sp)
@@ -968,14 +968,14 @@ glabel PirahnaBaddie_func_A5C
 /* 0D4C */ mfc1   $t9, $f16
 /* 0D50 */ nop
 /* 0D54 */ sh     $t9, 0x4($s0)
-/* 0D58 */ lw     $t9, GOT_func_80016110($gp)
+/* 0D58 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D5C */ lh     $a0, 0x28($s1)
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x28($sp)
 /* 0D6C */ swc1   $f0, 0x3C($sp)
 /* 0D70 */ lh     $a0, 0x2C($s1)
-/* 0D74 */ lw     $t9, GOT_func_80016110($gp)
+/* 0D74 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D78 */ jalr   $t9
 /* 0D7C */ nop
 /* 0D80 */ lwc1   $f18, 0x3C($sp)
@@ -1060,14 +1060,14 @@ glabel PirahnaBaddie_func_A5C
 /* 0EB4 */ mul.s  $f16, $f6, $f2
 /* 0EB8 */ add.s  $f18, $f10, $f16
 /* 0EBC */ swc1   $f18, 0x24($s0)
-/* 0EC0 */ lw     $t9, GOT_func_80016110($gp)
+/* 0EC0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0EC4 */ lh     $a0, 0x2A($s1)
 /* 0EC8 */ jalr   $t9
 /* 0ECC */ nop
 /* 0ED0 */ lw     $gp, 0x28($sp)
 /* 0ED4 */ swc1   $f0, 0x38($sp)
 /* 0ED8 */ lh     $a0, 0x28($s1)
-/* 0EDC */ lw     $t9, GOT_func_80016110($gp)
+/* 0EDC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0EE0 */ jalr   $t9
 /* 0EE4 */ nop
 /* 0EE8 */ lw     $gp, 0x28($sp)
@@ -1180,7 +1180,7 @@ glabel PirahnaBaddie_func_A5C
 /* 1078 */ lw     $gp, 0x28($sp)
 /* 107C */ lw     $v1, 0x4($s1)
 /* 1080 */ lwc1   $f16, 0x18($s0)
-/* 1084 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1084 */ lw     $t9, GOT_arctan2f($gp)
 /* 1088 */ lwc1   $f18, 0x20($s0)
 /* 108C */ lwc1   $f10, 0x18($v1)
 /* 1090 */ lwc1   $f4, 0x20($v1)

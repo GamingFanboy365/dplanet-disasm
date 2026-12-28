@@ -12,7 +12,7 @@ dll_header_end
 dll_got
 got_import func_8003CD7C, 0x10
 got_import func_8003DA40, 0x14
-got_import D_8008C994, 0x18
+got_import gDLL_hud, 0x18
 got_import func_80023914, 0x1C
 got_import func_8002394C, 0x20
 got_import func_80044810, 0x24
@@ -130,11 +130,11 @@ glabel dll59_func_E4
 /* 00F0 */ addiu  $sp, $sp, -0x20
 /* 00F4 */ sw     $ra, 0x1C($sp)
 /* 00F8 */ sw     $gp, 0x18($sp)
-/* 00FC */ lw     $t6, GOT_D_8008C994($gp)
+/* 00FC */ lw     $t6, GOT_gDLL_hud($gp)
 /* 0100 */ addiu  $a0, $zero, 0x57D
 /* 0104 */ lw     $t6, 0x0($t6)
 /* 0108 */ lw     $t7, 0x0($t6)
-/* 010C */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 010C */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ beqz   $v0, .L138

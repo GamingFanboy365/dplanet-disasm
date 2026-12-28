@@ -15,7 +15,7 @@ dll_export DIMExplosion_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9A4, 0x10
+got_import gDLL_amsfx, 0x10
 got_import func_800348A0, 0x14
 got_import D_8008C958, 0x18
 got_import func_80022338, 0x1C
@@ -53,7 +53,7 @@ glabel DIMExplosion_setup
 /* 0038 */ sw     $a2, 0x38($sp)
 /* 003C */ lwc1   $f0, %lo(ro_0)($at)
 /* 0040 */ lw     $v0, 0xB8($a0)
-/* 0044 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0044 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0048 */ addiu  $a1, $zero, 0x389
 /* 004C */ swc1   $f0, 0x8($v0)
 /* 0050 */ swc1   $f0, 0x8($a0)
@@ -65,7 +65,7 @@ glabel DIMExplosion_setup
 /* 0068 */ lw     $t7, 0x0($t6)
 /* 006C */ addiu  $a2, $zero, 0x7F
 /* 0070 */ or     $a3, $zero, $zero
-/* 0074 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0074 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $a0, 0x30($sp)

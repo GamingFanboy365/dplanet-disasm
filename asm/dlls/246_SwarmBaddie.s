@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
-got_import D_8008C9E4, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_curves, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import func_8002601C, 0x20
 got_import func_80026128, 0x24
 got_import func_8002674C, 0x28
-got_import func_80016110, 0x2C
-got_import D_8008C9C4, 0x30
+got_import sinCosF_A, 0x2C
+got_import gDLL_partfx, 0x30
 got_import func_80023914, 0x34
 got_import sqrtf, 0x38
 got_import func_80031080, 0x3C
@@ -97,7 +97,7 @@ glabel SwarmBaddie_setup
 /* 00BC */ nop
 /* 00C0 */ lw     $gp, 0x30($sp)
 .LC4:
-/* 00C4 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 00C4 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 00C8 */ lw     $a0, 0x0($s0)
 /* 00CC */ lw     $a2, 0x14($s0)
 /* 00D0 */ lw     $t9, 0x0($t9)
@@ -106,7 +106,7 @@ glabel SwarmBaddie_setup
 /* 00DC */ lw     $t0, 0x0($t9)
 /* 00E0 */ lw     $a3, GOT_data($gp)
 /* 00E4 */ or     $a1, $s1, $zero
-/* 00E8 */ lw     $t9, 0x8C($t0)  # D_8008C9E4[34]
+/* 00E8 */ lw     $t9, 0x8C($t0)  # gDLL_curves[34]
 /* 00EC */ addiu  $a3, $a3, %lo(data_0)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -116,7 +116,7 @@ glabel SwarmBaddie_setup
 /* 0104 */ ori    $t2, $t1, 0x1
 /* 0108 */ sb     $t2, 0x24($s0)
 .L10C:
-/* 010C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 010C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0110 */ sw     $zero, 0x10($sp)
 /* 0114 */ sw     $zero, 0x14($sp)
 /* 0118 */ lw     $t3, 0x0($t3)
@@ -125,14 +125,14 @@ glabel SwarmBaddie_setup
 /* 0124 */ lw     $t4, 0x0($t3)
 /* 0128 */ addiu  $a1, $zero, 0xB83
 /* 012C */ addiu  $a2, $zero, 0x7F
-/* 0130 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0130 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0134 */ or     $a3, $zero, $zero
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x30($sp)
 /* 0144 */ sw     $v0, 0x1C($s0)
 /* 0148 */ sw     $zero, 0x18($sp)
-/* 014C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 014C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0150 */ sw     $zero, 0x14($sp)
 /* 0154 */ sw     $zero, 0x10($sp)
 /* 0158 */ lw     $t5, 0x0($t5)
@@ -141,18 +141,18 @@ glabel SwarmBaddie_setup
 /* 0164 */ lw     $t6, 0x0($t5)
 /* 0168 */ addiu  $a2, $zero, 0x40
 /* 016C */ or     $a3, $zero, $zero
-/* 0170 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0170 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x30($sp)
 /* 0180 */ sw     $v0, 0x20($s0)
 /* 0184 */ lui    $a1, 0x3F33
-/* 0188 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0188 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 018C */ ori    $a1, $a1, 0x3333
 /* 0190 */ or     $a0, $v0, $zero
 /* 0194 */ lw     $t7, 0x0($t7)
 /* 0198 */ lw     $t8, 0x0($t7)
-/* 019C */ lw     $t9, 0x18($t8)  # D_8008C9A4[5]
+/* 019C */ lw     $t9, 0x18($t8)  # gDLL_amsfx[5]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x30($sp)
@@ -225,7 +225,7 @@ glabel SwarmBaddie_control
 /* 02A0 */ lh     $t0, 0x26($s0)
 .L2A4:
 /* 02A4 */ lh     $t1, 0x28($s0)
-/* 02A8 */ lw     $t9, GOT_func_80016110($gp)
+/* 02A8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 02AC */ addu   $a0, $t0, $t1
 /* 02B0 */ sll    $t2, $a0, 16
 /* 02B4 */ jalr   $t9
@@ -234,12 +234,12 @@ glabel SwarmBaddie_control
 /* 02C0 */ lwc1   $f4, 0x18($s0)
 /* 02C4 */ lw     $a0, 0x1C($s0)
 /* 02C8 */ lw     $at, GOT_ro($gp)
-/* 02CC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 02CC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 02D0 */ lwc1   $f16, %lo(ro_4)($at)
 /* 02D4 */ lw     $t4, 0x0($t4)
 /* 02D8 */ mul.s  $f18, $f0, $f16
 /* 02DC */ lw     $t5, 0x0($t4)
-/* 02E0 */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 02E0 */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 02E4 */ add.s  $f6, $f18, $f4
 /* 02E8 */ mfc1   $a1, $f6
 /* 02EC */ jalr   $t9
@@ -284,19 +284,19 @@ glabel SwarmBaddie_control
 /* 0380 */ bltz   $a1, .L370
 /* 0384 */ nop
 .L388:
-/* 0388 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0388 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 038C */ ctc1   $t6, $31
 /* 0390 */ andi   $t7, $a1, 0xFF
 /* 0394 */ lw     $t8, 0x0($t8)
 /* 0398 */ or     $a1, $t7, $zero
 /* 039C */ lw     $t0, 0x0($t8)
-/* 03A0 */ lw     $t9, 0x14($t0)  # D_8008C9A4[4]
+/* 03A0 */ lw     $t9, 0x14($t0)  # gDLL_amsfx[4]
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ lw     $gp, 0x30($sp)
 /* 03B0 */ addiu  $t1, $zero, -0x1
 /* 03B4 */ addiu  $t2, $s0, 0x18
-/* 03B8 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 03B8 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 03BC */ sw     $t2, 0x14($sp)
 /* 03C0 */ sw     $t1, 0x10($sp)
 /* 03C4 */ lw     $t3, 0x0($t3)
@@ -305,7 +305,7 @@ glabel SwarmBaddie_control
 /* 03D0 */ lw     $t4, 0x0($t3)
 /* 03D4 */ or     $a2, $zero, $zero
 /* 03D8 */ addiu  $a3, $zero, 0x2
-/* 03DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 03DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x30($sp)
@@ -474,12 +474,12 @@ glabel SwarmBaddie_free
 .L638:
 /* 0638 */ beql   $v1, $zero, .L66C
 /* 063C */ lw     $v1, 0x20($v0)
-/* 0640 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0640 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0644 */ sw     $v0, 0x24($sp)
 /* 0648 */ or     $a0, $v1, $zero
 /* 064C */ lw     $t6, 0x0($t6)
 /* 0650 */ lw     $t7, 0x0($t6)
-/* 0654 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0654 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $gp, 0x18($sp)
@@ -488,11 +488,11 @@ glabel SwarmBaddie_free
 .L66C:
 /* 066C */ beql   $v1, $zero, .L698
 /* 0670 */ lw     $ra, 0x1C($sp)
-/* 0674 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0674 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0678 */ or     $a0, $v1, $zero
 /* 067C */ lw     $t8, 0x0($t8)
 /* 0680 */ lw     $t0, 0x0($t8)
-/* 0684 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0684 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0688 */ jalr   $t9
 /* 068C */ nop
 /* 0690 */ lw     $gp, 0x18($sp)
@@ -542,16 +542,16 @@ glabel SwarmBaddie_func_6C8
 /* 071C */ beql   $t6, $t7, .L794
 /* 0720 */ lw     $t5, 0x10($s1)
 .L724:
-/* 0724 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0724 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0728 */ or     $a0, $s1, $zero
 /* 072C */ lw     $t8, 0x0($t8)
 /* 0730 */ lw     $t9, 0x0($t8)
-/* 0734 */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 0734 */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ beqz   $v0, .L790
 /* 0744 */ lw     $gp, 0x28($sp)
-/* 0748 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 0748 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 074C */ lw     $a0, 0x0($s2)
 /* 0750 */ addiu  $t0, $zero, -0x1
 /* 0754 */ lw     $t1, 0x0($t1)
@@ -560,7 +560,7 @@ glabel SwarmBaddie_func_6C8
 /* 0760 */ lw     $t2, 0x0($t1)
 /* 0764 */ or     $a1, $s0, $zero
 /* 0768 */ lui    $a2, 0x43C8
-/* 076C */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 076C */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 0770 */ addiu  $a3, $a3, %lo(data_0)
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
@@ -729,7 +729,7 @@ glabel SwarmBaddie_func_6C8
 /* 09DC */ nop
 /* 09E0 */ addu   $t9, $t2, $t1
 /* 09E4 */ sh     $t9, 0x28($s2)
-/* 09E8 */ lw     $t9, GOT_func_80016110($gp)
+/* 09E8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 09EC */ jalr   $t9
 /* 09F0 */ nop
 /* 09F4 */ lui    $at, 0x4336
@@ -745,7 +745,7 @@ glabel SwarmBaddie_func_6C8
 /* 0A1C */ nop
 /* 0A20 */ addu   $t8, $t7, $t6
 /* 0A24 */ sh     $t8, 0x0($s0)
-/* 0A28 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A28 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A2C */ lh     $a0, 0x28($s2)
 /* 0A30 */ jalr   $t9
 /* 0A34 */ nop

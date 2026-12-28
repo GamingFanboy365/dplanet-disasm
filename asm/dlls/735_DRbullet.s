@@ -22,18 +22,18 @@ dll_got
 got_import D_8008C958, 0x10
 got_import func_800239C0, 0x14
 got_import D_8008C950, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_800267A4, 0x20
 got_import func_80023914, 0x24
 got_import func_80035000, 0x28
 got_import func_80022338, 0x2C
 got_import sqrtf, 0x30
-got_import func_800160E0, 0x34
+got_import arctan2f, 0x34
 got_import func_8002674C, 0x38
 got_import func_80007EE0, 0x3C
 got_import func_80008048, 0x40
 got_import func_80007E2C, 0x44
-got_import D_8008C9C4, 0x48
+got_import gDLL_partfx, 0x48
 got_import func_800233F4, 0x4C
 got_import func_800213EC, 0x50
 dll_gp_relocs
@@ -184,7 +184,7 @@ glabel DRbullet_control
 /* 01D4 */ andi   $t5, $t4, 0x8
 /* 01D8 */ beql   $t5, $zero, .L228
 /* 01DC */ addiu  $v0, $zero, 0x10
-/* 01E0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 01E0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 01E4 */ sw     $zero, 0x10($sp)
 /* 01E8 */ sw     $zero, 0x14($sp)
 /* 01EC */ lw     $t6, 0x0($t6)
@@ -193,7 +193,7 @@ glabel DRbullet_control
 /* 01F8 */ lw     $t7, 0x0($t6)
 /* 01FC */ or     $a0, $s0, $zero
 /* 0200 */ addiu  $a1, $zero, 0x851
-/* 0204 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0204 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0208 */ addiu  $a2, $zero, 0x7F
 /* 020C */ or     $a3, $zero, $zero
 /* 0210 */ jalr   $t9
@@ -237,13 +237,13 @@ glabel DRbullet_control
 /* 0298 */ lw     $gp, 0x28($sp)
 /* 029C */ lw     $t0, 0x34($sp)
 /* 02A0 */ or     $a1, $s0, $zero
-/* 02A4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02A4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02A8 */ or     $a2, $v0, $zero
 /* 02AC */ lui    $a3, 0x4316
 /* 02B0 */ lw     $t2, 0x0($t2)
 /* 02B4 */ lw     $a0, 0x4($t0)
 /* 02B8 */ lw     $t3, 0x0($t2)
-/* 02BC */ lw     $t9, 0x48($t3)  # D_8008C9A4[17]
+/* 02BC */ lw     $t9, 0x48($t3)  # gDLL_amsfx[17]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x28($sp)
@@ -414,14 +414,14 @@ glabel DRbullet_func_3DC
 /* 04F8 */ lw     $gp, 0x30($sp)
 /* 04FC */ swc1   $f0, 0x84($sp)
 /* 0500 */ lwc1   $f14, 0x2C($s0)
-/* 0504 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0504 */ lw     $t9, GOT_arctan2f($gp)
 /* 0508 */ lwc1   $f12, 0x24($s0)
 /* 050C */ jalr   $t9
 /* 0510 */ nop
 /* 0514 */ lw     $gp, 0x30($sp)
 /* 0518 */ sh     $v0, 0x0($s0)
 /* 051C */ lwc1   $f14, 0x84($sp)
-/* 0520 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0520 */ lw     $t9, GOT_arctan2f($gp)
 /* 0524 */ lwc1   $f12, 0x28($s0)
 /* 0528 */ jalr   $t9
 /* 052C */ nop
@@ -436,7 +436,7 @@ glabel DRbullet_func_3DC
 /* 0550 */ lw     $gp, 0x30($sp)
 /* 0554 */ addiu  $t7, $zero, 0x2
 /* 0558 */ sb     $t7, 0x8($s1)
-/* 055C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 055C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0560 */ sw     $zero, 0x18($sp)
 /* 0564 */ sw     $zero, 0x14($sp)
 /* 0568 */ lw     $t8, 0x0($t8)
@@ -445,7 +445,7 @@ glabel DRbullet_func_3DC
 /* 0574 */ lw     $t9, 0x0($t8)
 /* 0578 */ addiu  $a1, $zero, 0x927
 /* 057C */ addiu  $a2, $zero, 0x7F
-/* 0580 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0580 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0584 */ addiu  $a3, $s1, 0x4
 /* 0588 */ jalr   $t9
 /* 058C */ nop
@@ -627,7 +627,7 @@ glabel DRbullet_func_7C4
 /* 0814 */ lw     $v0, 0xC($s4)
 /* 0818 */ bnez   $v0, .L93C
 /* 081C */ nop
-/* 0820 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0820 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L824:
 /* 0824 */ lw     $t7, 0x0($s1)
 /* 0828 */ addiu  $t6, $zero, -0x1
@@ -636,7 +636,7 @@ glabel DRbullet_func_7C4
 /* 0834 */ lw     $t8, 0x0($t7)
 /* 0838 */ or     $a0, $s3, $zero
 /* 083C */ addiu  $a1, $zero, 0x340
-/* 0840 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0840 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0844 */ or     $a2, $zero, $zero
 /* 0848 */ addiu  $a3, $zero, 0x1
 /* 084C */ jalr   $t9
@@ -651,7 +651,7 @@ glabel DRbullet_func_7C4
 /* 0870 */ lw     $t2, 0x0($t1)
 /* 0874 */ or     $a0, $s3, $zero
 /* 0878 */ addiu  $a1, $zero, 0x685
-/* 087C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 087C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0880 */ or     $a2, $zero, $zero
 /* 0884 */ addiu  $a3, $zero, 0x1
 /* 0888 */ jalr   $t9
@@ -660,17 +660,17 @@ glabel DRbullet_func_7C4
 /* 0894 */ lw     $gp, 0x38($sp)
 /* 0898 */ beqz   $a0, .L8C0
 /* 089C */ nop
-/* 08A0 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 08A0 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 08A4 */ lw     $t3, 0x0($s0)
 /* 08A8 */ lw     $t4, 0x0($t3)
-/* 08AC */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 08AC */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $gp, 0x38($sp)
 /* 08BC */ sw     $zero, 0x4($s4)
 .L8C0:
 /* 08C0 */ lw     $t9, GOT_func_800267A4($gp)
-/* 08C4 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 08C4 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 08C8 */ or     $a0, $s3, $zero
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
@@ -681,7 +681,7 @@ glabel DRbullet_func_7C4
 /* 08E4 */ lw     $t6, 0x0($t5)
 /* 08E8 */ lw     $gp, 0x38($sp)
 /* 08EC */ or     $a0, $s3, $zero
-/* 08F0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 08F0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 08F4 */ addiu  $a1, $zero, 0x380
 /* 08F8 */ addiu  $a2, $zero, 0x7F
 /* 08FC */ jalr   $t9
@@ -693,7 +693,7 @@ glabel DRbullet_func_7C4
 /* 0914 */ lw     $t8, 0x0($t7)
 /* 0918 */ lw     $gp, 0x38($sp)
 /* 091C */ or     $a0, $s3, $zero
-/* 0920 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0920 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0924 */ addiu  $a1, $zero, 0x386
 /* 0928 */ addiu  $a2, $zero, 0x7F
 /* 092C */ jalr   $t9

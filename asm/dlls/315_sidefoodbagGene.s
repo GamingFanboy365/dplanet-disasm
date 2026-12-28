@@ -21,10 +21,10 @@ dll_export sidefoodbagGene_func_594  # 12
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import dllLoad, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C994, 0x1C
+got_import gDLL_hud, 0x1C
 got_func   sidefoodbagGene_func_4DC, 0x20
 got_func   sidefoodbagGene_func_594, 0x24
 got_func   sidefoodbagGene_func_530, 0x28
@@ -65,12 +65,12 @@ glabel sidefoodbagGene_setup
 /* 0034 */ sw     $a0, 0x30($sp)
 /* 0038 */ sw     $a1, 0x34($sp)
 /* 003C */ sw     $a2, 0x38($sp)
-/* 0040 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0040 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0044 */ lw     $t6, 0x30($sp)
 /* 0048 */ lw     $t7, 0x0($t7)
 /* 004C */ lw     $s0, 0xB8($t6)
 /* 0050 */ lw     $t8, 0x0($t7)
-/* 0054 */ lw     $t9, 0x74($t8)  # D_8008C9F4[28]
+/* 0054 */ lw     $t9, 0x74($t8)  # gDLL_gameplay[28]
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -119,11 +119,11 @@ glabel sidefoodbagGene_setup
 /* 0104 */ sh     $t4, 0x6($s0)
 /* 0108 */ sh     $t5, 0x8($s0)
 .L10C:
-/* 010C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 010C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0110 */ sh     $zero, 0xA($s0)
 /* 0114 */ lw     $t6, 0x0($t6)
 /* 0118 */ lw     $t7, 0x0($t6)
-/* 011C */ lw     $t9, 0xA8($t7)  # D_8008C9F4[41]
+/* 011C */ lw     $t9, 0xA8($t7)  # gDLL_gameplay[41]
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -165,7 +165,7 @@ glabel sidefoodbagGene_control
 /* 01AC */ nop
 /* 01B0 */ addiu  $sp, $sp, -0x48
 /* 01B4 */ sw     $s0, 0x18($sp)
-/* 01B8 */ lw     $s0, GOT_D_8008C994($gp)
+/* 01B8 */ lw     $s0, GOT_gDLL_hud($gp)
 /* 01BC */ sw     $ra, 0x34($sp)
 /* 01C0 */ sw     $gp, 0x30($sp)
 /* 01C4 */ sw     $s5, 0x2C($sp)
@@ -180,7 +180,7 @@ glabel sidefoodbagGene_control
 /* 01E8 */ lw     $t8, 0x0($t7)
 /* 01EC */ addiu  $a1, $zero, 0x6
 /* 01F0 */ lw     $s3, 0xB8($t6)
-/* 01F4 */ lw     $t9, 0x24($t8)  # D_8008C994[8]
+/* 01F4 */ lw     $t9, 0x24($t8)  # gDLL_hud[8]
 /* 01F8 */ addiu  $a0, $a0, %lo(data_78)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -188,7 +188,7 @@ glabel sidefoodbagGene_control
 /* 0208 */ lw     $gp, 0x30($sp)
 /* 020C */ or     $s4, $v0, $zero
 /* 0210 */ lw     $t1, 0x0($t0)
-/* 0214 */ lw     $t9, 0x2C($t1)  # D_8008C994[10]
+/* 0214 */ lw     $t9, 0x2C($t1)  # gDLL_hud[10]
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x30($sp)

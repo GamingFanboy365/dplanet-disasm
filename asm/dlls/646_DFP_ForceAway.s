@@ -15,14 +15,14 @@ dll_export DFP_ForceAway_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9B4, 0x10
+got_import gDLL_expgfx, 0x10
 got_import func_80023914, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
 got_import func_8003168C, 0x20
-got_import D_8008C9C4, 0x24
-got_import D_8008C9A4, 0x28
-got_import func_800155C4, 0x2C
+got_import gDLL_partfx, 0x24
+got_import gDLL_amsfx, 0x28
+got_import mathRnd, 0x2C
 got_import D_8008C958, 0x30
 got_import func_8002635C, 0x34
 dll_gp_relocs
@@ -150,10 +150,10 @@ glabel DFP_ForceAway_free
 /* 015C */ sw     $ra, 0x1C($sp)
 /* 0160 */ sw     $gp, 0x18($sp)
 /* 0164 */ sw     $a1, 0x24($sp)
-/* 0168 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0168 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 016C */ lw     $t6, 0x0($t6)
 /* 0170 */ lw     $t7, 0x0($t6)
-/* 0174 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0174 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $gp, 0x18($sp)
@@ -354,7 +354,7 @@ glabel DFP_ForceAway_func_1B8
 /* 044C */ lw     $gp, 0x28($sp)
 /* 0450 */ addiu  $t5, $zero, -0x1
 /* 0454 */ sw     $t5, 0x10($sp)
-/* 0458 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0458 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 045C */ sw     $zero, 0x14($sp)
 /* 0460 */ lw     $a0, 0x60($sp)
 /* 0464 */ lw     $t6, 0x0($t6)
@@ -362,7 +362,7 @@ glabel DFP_ForceAway_func_1B8
 /* 046C */ addiu  $a2, $sp, 0x30
 /* 0470 */ lw     $t7, 0x0($t6)
 /* 0474 */ addiu  $a3, $zero, 0x2
-/* 0478 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0478 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ b      .L4E4
@@ -378,7 +378,7 @@ glabel DFP_ForceAway_func_1B8
 /* 04A8 */ lw     $gp, 0x28($sp)
 /* 04AC */ addiu  $t8, $zero, -0x1
 /* 04B0 */ sw     $t8, 0x10($sp)
-/* 04B4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 04B4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 04B8 */ sw     $zero, 0x14($sp)
 /* 04BC */ lw     $a0, 0x60($sp)
 /* 04C0 */ lw     $t1, 0x0($t1)
@@ -386,12 +386,12 @@ glabel DFP_ForceAway_func_1B8
 /* 04C8 */ addiu  $a2, $sp, 0x30
 /* 04CC */ lw     $t2, 0x0($t1)
 /* 04D0 */ addiu  $a3, $zero, 0x2
-/* 04D4 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 04D4 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x28($sp)
 .L4E4:
-/* 04E4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 04E4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 04E8 */ sw     $zero, 0x10($sp)
 /* 04EC */ sw     $zero, 0x14($sp)
 /* 04F0 */ lw     $t3, 0x0($t3)
@@ -400,7 +400,7 @@ glabel DFP_ForceAway_func_1B8
 /* 04FC */ lw     $t4, 0x0($t3)
 /* 0500 */ addiu  $a1, $zero, 0x837
 /* 0504 */ addiu  $a2, $zero, 0x7F
-/* 0508 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0508 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 050C */ or     $a3, $zero, $zero
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
@@ -543,7 +543,7 @@ glabel DFP_ForceAway_func_548
 .L714:
 /* 0714 */ bnel   $v1, $at, .L79C
 /* 0718 */ lw     $ra, 0x1C($sp)
-/* 071C */ lw     $t9, GOT_func_800155C4($gp)
+/* 071C */ lw     $t9, GOT_mathRnd($gp)
 /* 0720 */ addiu  $a0, $zero, -0x17
 /* 0724 */ addiu  $a1, $zero, 0x17
 /* 0728 */ jalr   $t9
@@ -553,7 +553,7 @@ glabel DFP_ForceAway_func_548
 /* 0738 */ addiu  $a0, $zero, -0x17
 /* 073C */ lw     $at, GOT_ro($gp)
 /* 0740 */ cvt.s.w $f16, $f10
-/* 0744 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0744 */ lw     $t9, GOT_mathRnd($gp)
 /* 0748 */ lwc1   $f18, %lo(ro_0)($at)
 /* 074C */ addiu  $a1, $zero, 0x17
 /* 0750 */ mul.s  $f4, $f16, $f18
@@ -765,7 +765,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0A5C */ lw     $gp, 0x28($sp)
 /* 0A60 */ sw     $zero, 0x10($sp)
 /* 0A64 */ sw     $zero, 0x14($sp)
-/* 0A68 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0A68 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0A6C */ sw     $zero, 0x18($sp)
 /* 0A70 */ lw     $a0, 0x68($sp)
 /* 0A74 */ lw     $t2, 0x0($t2)
@@ -773,12 +773,12 @@ glabel DFP_ForceAway_func_7A8
 /* 0A7C */ addiu  $a2, $zero, 0x7F
 /* 0A80 */ lw     $t3, 0x0($t2)
 /* 0A84 */ or     $a3, $zero, $zero
-/* 0A88 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0A88 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0A8C */ jalr   $t9
 /* 0A90 */ nop
 /* 0A94 */ lw     $gp, 0x28($sp)
 .LA98:
-/* 0A98 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0A98 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0A9C */ addiu  $t4, $zero, -0x1
 /* 0AA0 */ sw     $t4, 0x10($sp)
 /* 0AA4 */ lw     $t5, 0x0($t5)
@@ -787,7 +787,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0AB0 */ lw     $t6, 0x0($t5)
 /* 0AB4 */ addiu  $a1, $zero, 0x397
 /* 0AB8 */ or     $a2, $zero, $zero
-/* 0ABC */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0ABC */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0AC0 */ addiu  $a3, $zero, 0x2
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop
@@ -813,7 +813,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0B14 */ lw     $gp, 0x28($sp)
 /* 0B18 */ addiu  $t7, $zero, -0x1
 /* 0B1C */ sw     $t7, 0x10($sp)
-/* 0B20 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0B20 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0B24 */ sw     $zero, 0x14($sp)
 /* 0B28 */ lw     $a0, 0x68($sp)
 /* 0B2C */ lw     $t8, 0x0($t8)
@@ -821,13 +821,13 @@ glabel DFP_ForceAway_func_7A8
 /* 0B34 */ addiu  $a2, $sp, 0x38
 /* 0B38 */ lw     $t1, 0x0($t8)
 /* 0B3C */ addiu  $a3, $zero, 0x2
-/* 0B40 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0B40 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0B44 */ jalr   $t9
 /* 0B48 */ nop
 /* 0B4C */ lw     $gp, 0x28($sp)
 /* 0B50 */ sw     $zero, 0x10($sp)
 /* 0B54 */ sw     $zero, 0x14($sp)
-/* 0B58 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0B58 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0B5C */ sw     $zero, 0x18($sp)
 /* 0B60 */ lw     $a0, 0x68($sp)
 /* 0B64 */ lw     $t2, 0x0($t2)
@@ -835,7 +835,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0B6C */ addiu  $a2, $zero, 0x7F
 /* 0B70 */ lw     $t3, 0x0($t2)
 /* 0B74 */ or     $a3, $zero, $zero
-/* 0B78 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0B78 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lw     $gp, 0x28($sp)
@@ -1030,7 +1030,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0E4C */ lw     $gp, 0x28($sp)
 /* 0E50 */ sw     $zero, 0x10($sp)
 /* 0E54 */ sw     $zero, 0x14($sp)
-/* 0E58 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0E58 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0E5C */ sw     $zero, 0x18($sp)
 /* 0E60 */ lw     $a0, 0x38($sp)
 /* 0E64 */ lw     $t4, 0x0($t4)
@@ -1038,13 +1038,13 @@ glabel DFP_ForceAway_func_BB4
 /* 0E6C */ addiu  $a2, $zero, 0x7F
 /* 0E70 */ lw     $t5, 0x0($t4)
 /* 0E74 */ or     $a3, $zero, $zero
-/* 0E78 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0E78 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0E7C */ jalr   $t9
 /* 0E80 */ nop
 /* 0E84 */ lw     $gp, 0x28($sp)
 /* 0E88 */ addiu  $t6, $zero, -0x1
 /* 0E8C */ sw     $t6, 0x10($sp)
-/* 0E90 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0E90 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0E94 */ sw     $zero, 0x14($sp)
 /* 0E98 */ lw     $a0, 0x38($sp)
 /* 0E9C */ lw     $t7, 0x0($t7)
@@ -1052,7 +1052,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0EA4 */ or     $a2, $zero, $zero
 /* 0EA8 */ lw     $t8, 0x0($t7)
 /* 0EAC */ addiu  $a3, $zero, 0x2
-/* 0EB0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0EB0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0EB4 */ jalr   $t9
 /* 0EB8 */ nop
 /* 0EBC */ lw     $t0, 0x3C($sp)
@@ -1075,7 +1075,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0EFC */ lw     $gp, 0x28($sp)
 /* 0F00 */ sw     $zero, 0x10($sp)
 /* 0F04 */ sw     $zero, 0x14($sp)
-/* 0F08 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0F08 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0F0C */ sw     $zero, 0x18($sp)
 /* 0F10 */ lw     $a0, 0x38($sp)
 /* 0F14 */ lw     $t3, 0x0($t3)
@@ -1083,7 +1083,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0F1C */ addiu  $a2, $zero, 0x7F
 /* 0F20 */ lw     $t4, 0x0($t3)
 /* 0F24 */ or     $a3, $zero, $zero
-/* 0F28 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0F28 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0F2C */ jalr   $t9
 /* 0F30 */ nop
 /* 0F34 */ lw     $t0, 0x3C($sp)

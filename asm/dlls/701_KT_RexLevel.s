@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80000860, 0x10
 got_import func_80000450, 0x14
-got_import D_8008C9A0, 0x18
+got_import gDLL_amseq2, 0x18
 got_import func_80014670, 0x1C
 got_import func_800147EC, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80035000, 0x28
 dll_gp_relocs
     .word KT_RexLevel_setup
@@ -91,13 +91,13 @@ glabel KT_RexLevel_setup
 /* 00C8 */ lw     $gp, 0x20($sp)
 /* 00CC */ sw     $zero, 0x10($sp)
 /* 00D0 */ or     $a0, $s0, $zero
-/* 00D4 */ lw     $t7, GOT_D_8008C9A0($gp)
+/* 00D4 */ lw     $t7, GOT_gDLL_amseq2($gp)
 /* 00D8 */ addiu  $a1, $zero, 0xD5
 /* 00DC */ or     $a2, $zero, $zero
 /* 00E0 */ lw     $t7, 0x0($t7)
 /* 00E4 */ or     $a3, $zero, $zero
 /* 00E8 */ lw     $t8, 0x0($t7)
-/* 00EC */ lw     $t9, 0x4($t8)  # D_8008C9A0[0]
+/* 00EC */ lw     $t9, 0x4($t8)  # gDLL_amseq2[0]
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ lw     $gp, 0x20($sp)
@@ -236,7 +236,7 @@ glabel KT_RexLevel_control
 /* 02F8 */ lw     $gp, 0x28($sp)
 /* 02FC */ sw     $zero, 0x10($sp)
 /* 0300 */ sw     $zero, 0x14($sp)
-/* 0304 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0304 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0308 */ sw     $zero, 0x18($sp)
 /* 030C */ lw     $a0, 0x38($sp)
 /* 0310 */ lw     $t2, 0x0($t2)
@@ -244,7 +244,7 @@ glabel KT_RexLevel_control
 /* 0318 */ addiu  $a2, $zero, 0x7F
 /* 031C */ lw     $t3, 0x0($t2)
 /* 0320 */ or     $a3, $zero, $zero
-/* 0324 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0324 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x28($sp)
@@ -373,7 +373,7 @@ glabel KT_RexLevel_free
 /* 04E4 */ sw     $gp, 0x20($sp)
 /* 04E8 */ sw     $a0, 0x28($sp)
 /* 04EC */ sw     $a1, 0x2C($sp)
-/* 04F0 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 04F0 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 04F4 */ sw     $zero, 0x10($sp)
 /* 04F8 */ lw     $a0, 0x28($sp)
 /* 04FC */ lw     $t6, 0x0($t6)
@@ -381,19 +381,19 @@ glabel KT_RexLevel_free
 /* 0504 */ or     $a2, $zero, $zero
 /* 0508 */ lw     $t7, 0x0($t6)
 /* 050C */ or     $a3, $zero, $zero
-/* 0510 */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 0510 */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ lw     $gp, 0x20($sp)
 /* 0520 */ sw     $zero, 0x10($sp)
 /* 0524 */ lw     $a0, 0x28($sp)
-/* 0528 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0528 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 052C */ addiu  $a1, $zero, 0xD5
 /* 0530 */ or     $a2, $zero, $zero
 /* 0534 */ lw     $t8, 0x0($t8)
 /* 0538 */ or     $a3, $zero, $zero
 /* 053C */ lw     $t0, 0x0($t8)
-/* 0540 */ lw     $t9, 0x8($t0)  # D_8008C9A0[1]
+/* 0540 */ lw     $t9, 0x8($t0)  # gDLL_amseq2[1]
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ lw     $gp, 0x20($sp)

@@ -18,12 +18,12 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
 got_import func_80000450, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import func_800239C0, 0x24
-got_import func_80016110, 0x28
-got_import D_8008C9C4, 0x2C
-got_import func_800155C4, 0x30
+got_import sinCosF_A, 0x28
+got_import gDLL_partfx, 0x2C
+got_import mathRnd, 0x30
 got_import func_80014670, 0x34
 got_import func_80035000, 0x38
 got_import func_80041CE4, 0x3C
@@ -196,7 +196,7 @@ glabel MMP_asteroid_re_control
 /* 022C */ sb     $v0, 0x2($s1)
 /* 0230 */ bnez   $a0, .L278
 /* 0234 */ sb     $t7, 0x1($s1)
-/* 0238 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0238 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 023C */ sw     $zero, 0x10($sp)
 /* 0240 */ sw     $zero, 0x14($sp)
 /* 0244 */ lw     $t8, 0x0($t8)
@@ -205,7 +205,7 @@ glabel MMP_asteroid_re_control
 /* 0250 */ lw     $t9, 0x0($t8)
 /* 0254 */ addiu  $a1, $zero, 0xAE7
 /* 0258 */ addiu  $a2, $zero, 0x1
-/* 025C */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 025C */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0260 */ or     $a3, $zero, $zero
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -213,7 +213,7 @@ glabel MMP_asteroid_re_control
 /* 0270 */ sh     $v0, 0x1A($s1)
 /* 0274 */ andi   $a0, $v0, 0xFFFF
 .L278:
-/* 0278 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0278 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 027C */ lbu    $a1, 0x2($s1)
 /* 0280 */ lw     $t2, 0x0($t2)
 /* 0284 */ sll    $t0, $a1, 5
@@ -221,7 +221,7 @@ glabel MMP_asteroid_re_control
 /* 028C */ lw     $t3, 0x0($t2)
 /* 0290 */ andi   $t1, $a1, 0xFF
 /* 0294 */ or     $a1, $t1, $zero
-/* 0298 */ lw     $t9, 0x14($t3)  # D_8008C9A4[4]
+/* 0298 */ lw     $t9, 0x14($t3)  # gDLL_amsfx[4]
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
 /* 02A4 */ lbu    $t4, 0x2($s1)
@@ -283,7 +283,7 @@ glabel MMP_asteroid_re_control
 /* 0378 */ nop
 /* 037C */ lw     $gp, 0x30($sp)
 /* 0380 */ lh     $a0, 0x14($s1)
-/* 0384 */ lw     $t9, GOT_func_80016110($gp)
+/* 0384 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lwc1   $f18, 0x10($s0)
@@ -298,7 +298,7 @@ glabel MMP_asteroid_re_control
 /* 03B4 */ nop
 /* 03B8 */ swc1   $f2, 0x10($s0)
 .L3BC:
-/* 03BC */ lw     $t9, GOT_func_80016110($gp)
+/* 03BC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 03C0 */ lh     $a0, 0x16($s1)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
@@ -312,7 +312,7 @@ glabel MMP_asteroid_re_control
 /* 03E8 */ nop
 /* 03EC */ addu   $t4, $t2, $t9
 /* 03F0 */ sh     $t4, 0x4($s0)
-/* 03F4 */ lw     $t9, GOT_func_80016110($gp)
+/* 03F4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 03F8 */ lh     $a0, 0x18($s1)
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -324,7 +324,7 @@ glabel MMP_asteroid_re_control
 /* 0418 */ lui    $at, 0x3F80
 /* 041C */ mtc1   $at, $f8
 /* 0420 */ lw     $at, GOT_bss($gp)
-/* 0424 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 0424 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 0428 */ lw     $t2, GOT_bss($gp)
 /* 042C */ addiu  $t3, $zero, -0x1
 /* 0430 */ trunc.w.s $f4, $f16
@@ -361,7 +361,7 @@ glabel MMP_asteroid_re_control
 /* 04AC */ sw     $t1, %lo(bss_0)($at)
 /* 04B0 */ lw     $t9, 0x0($s2)
 /* 04B4 */ lw     $t4, 0x0($t9)
-/* 04B8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 04B8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
 /* 04C4 */ lw     $gp, 0x30($sp)
@@ -375,7 +375,7 @@ glabel MMP_asteroid_re_control
 /* 04E4 */ lw     $t8, 0x0($t7)
 /* 04E8 */ lui    $a3, 0x20
 /* 04EC */ ori    $a3, $a3, 0x1
-/* 04F0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04F0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04F4 */ or     $a0, $s0, $zero
 /* 04F8 */ addiu  $a1, $zero, 0x723
 /* 04FC */ jalr   $t9
@@ -391,7 +391,7 @@ glabel MMP_asteroid_re_control
 /* 0524 */ lw     $t2, 0x0($t3)
 /* 0528 */ lui    $a3, 0x20
 /* 052C */ ori    $a3, $a3, 0x1
-/* 0530 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0530 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0534 */ or     $a0, $s0, $zero
 /* 0538 */ addiu  $a1, $zero, 0x723
 /* 053C */ jalr   $t9
@@ -400,7 +400,7 @@ glabel MMP_asteroid_re_control
 /* 0548 */ lbu    $a1, 0x0($s1)
 .L54C:
 /* 054C */ beqz   $a1, .L870
-/* 0550 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 0550 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 0554 */ andi   $t4, $a1, 0x1
 /* 0558 */ beqz   $t4, .L5F8
 /* 055C */ or     $v1, $a1, $zero
@@ -411,7 +411,7 @@ glabel MMP_asteroid_re_control
 /* 0570 */ lw     $t7, 0x0($t5)
 /* 0574 */ or     $a0, $s0, $zero
 /* 0578 */ addiu  $a1, $zero, 0x716
-/* 057C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 057C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0580 */ or     $a2, $zero, $zero
 /* 0584 */ addiu  $a3, $zero, 0x1
 /* 0588 */ jalr   $t9
@@ -423,7 +423,7 @@ glabel MMP_asteroid_re_control
 /* 05A0 */ lw     $t1, 0x0($t0)
 /* 05A4 */ lw     $gp, 0x30($sp)
 /* 05A8 */ or     $a0, $s0, $zero
-/* 05AC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 05AC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 05B0 */ addiu  $a1, $zero, 0x716
 /* 05B4 */ or     $a2, $zero, $zero
 /* 05B8 */ jalr   $t9
@@ -435,7 +435,7 @@ glabel MMP_asteroid_re_control
 /* 05D0 */ lw     $t4, 0x0($t2)
 /* 05D4 */ lw     $gp, 0x30($sp)
 /* 05D8 */ or     $a0, $s0, $zero
-/* 05DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 05DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 05E0 */ addiu  $a1, $zero, 0x716
 /* 05E4 */ or     $a2, $zero, $zero
 /* 05E8 */ jalr   $t9
@@ -452,7 +452,7 @@ glabel MMP_asteroid_re_control
 /* 0610 */ lw     $t8, 0x0($t7)
 /* 0614 */ or     $a0, $s0, $zero
 /* 0618 */ addiu  $a1, $zero, 0x719
-/* 061C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 061C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0620 */ or     $a2, $zero, $zero
 /* 0624 */ addiu  $a3, $zero, 0x1
 /* 0628 */ jalr   $t9
@@ -464,7 +464,7 @@ glabel MMP_asteroid_re_control
 /* 0640 */ lw     $t3, 0x0($t1)
 /* 0644 */ lw     $gp, 0x30($sp)
 /* 0648 */ or     $a0, $s0, $zero
-/* 064C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 064C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0650 */ addiu  $a1, $zero, 0x719
 /* 0654 */ or     $a2, $zero, $zero
 /* 0658 */ jalr   $t9
@@ -476,7 +476,7 @@ glabel MMP_asteroid_re_control
 /* 0670 */ lw     $t6, 0x0($t4)
 /* 0674 */ lw     $gp, 0x30($sp)
 /* 0678 */ or     $a0, $s0, $zero
-/* 067C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 067C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0680 */ addiu  $a1, $zero, 0x719
 /* 0684 */ or     $a2, $zero, $zero
 /* 0688 */ jalr   $t9
@@ -493,7 +493,7 @@ glabel MMP_asteroid_re_control
 /* 06B0 */ lw     $t0, 0x0($t8)
 /* 06B4 */ or     $a0, $s0, $zero
 /* 06B8 */ addiu  $a1, $zero, 0x71A
-/* 06BC */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 06BC */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 06C0 */ or     $a2, $zero, $zero
 /* 06C4 */ addiu  $a3, $zero, 0x2
 /* 06C8 */ jalr   $t9
@@ -510,7 +510,7 @@ glabel MMP_asteroid_re_control
 /* 06F0 */ lw     $t4, 0x0($t2)
 /* 06F4 */ or     $a0, $s0, $zero
 /* 06F8 */ addiu  $a1, $zero, 0x71B
-/* 06FC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 06FC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0700 */ or     $a2, $zero, $zero
 /* 0704 */ addiu  $a3, $zero, 0x1
 /* 0708 */ jalr   $t9
@@ -526,7 +526,7 @@ glabel MMP_asteroid_re_control
 /* 072C */ lw     $t7, 0x0($t5)
 /* 0730 */ or     $a0, $s0, $zero
 /* 0734 */ addiu  $a1, $zero, 0x71C
-/* 0738 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0738 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 073C */ or     $a2, $zero, $zero
 /* 0740 */ addiu  $a3, $zero, 0x1
 /* 0744 */ jalr   $t9
@@ -550,7 +550,7 @@ glabel MMP_asteroid_re_control
 /* 0788 */ lw     $t4, 0x0($t2)
 /* 078C */ or     $a0, $s0, $zero
 /* 0790 */ addiu  $a1, $zero, 0x71D
-/* 0794 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0794 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0798 */ or     $a2, $zero, $zero
 /* 079C */ addiu  $a3, $zero, 0x1
 /* 07A0 */ jalr   $t9
@@ -562,7 +562,7 @@ glabel MMP_asteroid_re_control
 /* 07B8 */ lw     $t7, 0x0($t5)
 /* 07BC */ lw     $gp, 0x30($sp)
 /* 07C0 */ or     $a0, $s0, $zero
-/* 07C4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 07C4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 07C8 */ addiu  $a1, $zero, 0x71D
 /* 07CC */ or     $a2, $zero, $zero
 /* 07D0 */ jalr   $t9
@@ -584,7 +584,7 @@ glabel MMP_asteroid_re_control
 /* 080C */ nop
 /* 0810 */ bc1fl  .L874
 /* 0814 */ mtc1   $zero, $f2
-/* 0818 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0818 */ lw     $t9, GOT_mathRnd($gp)
 /* 081C */ addiu  $a0, $zero, 0xA
 /* 0820 */ addiu  $a1, $zero, 0x3C
 /* 0824 */ jalr   $t9
@@ -602,7 +602,7 @@ glabel MMP_asteroid_re_control
 /* 0854 */ sw     $zero, 0x14($sp)
 /* 0858 */ sw     $t0, 0x10($sp)
 /* 085C */ lw     $t3, 0x0($t1)
-/* 0860 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0860 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0864 */ jalr   $t9
 /* 0868 */ nop
 /* 086C */ lw     $gp, 0x30($sp)
@@ -684,11 +684,11 @@ glabel MMP_asteroid_re_free
 /* 0968 */ lhu    $a1, 0x1A($v0)
 /* 096C */ beql   $a1, $zero, .L998
 /* 0970 */ lw     $ra, 0x1C($sp)
-/* 0974 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0974 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0978 */ or     $a0, $a1, $zero
 /* 097C */ lw     $t6, 0x0($t6)
 /* 0980 */ lw     $t7, 0x0($t6)
-/* 0984 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0984 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0988 */ jalr   $t9
 /* 098C */ nop
 /* 0990 */ lw     $gp, 0x18($sp)
@@ -812,7 +812,7 @@ glabel MMP_asteroid_re_func_9C8
 /* 0B30 */ sb     $t4, 0x0($s0)
 /* 0B34 */ ori    $t5, $t4, 0x50
 /* 0B38 */ sb     $t5, 0x0($s0)
-/* 0B3C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B3C */ lw     $t9, GOT_mathRnd($gp)
 /* 0B40 */ jalr   $t9
 /* 0B44 */ nop
 /* 0B48 */ mtc1   $v0, $f4

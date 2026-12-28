@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_expgfx, 0x18
 got_import func_800147EC, 0x1C
 got_import func_800348A0, 0x20
 got_import D_8008C958, 0x24
-got_import D_8008C994, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_hud, 0x28
+got_import gDLL_animseq, 0x2C
 got_import func_80014670, 0x30
-got_import D_8008C9D4, 0x34
+got_import gDLL_subtitles, 0x34
 dll_gp_relocs
     .word KP_textblock_fi_setup
     .word KP_textblock_fi_control
@@ -150,11 +150,11 @@ glabel KP_textblock_fi_free
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x18($sp)
 .L17C:
-/* 017C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 017C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0180 */ lw     $a0, 0x20($sp)
 /* 0184 */ lw     $t6, 0x0($t6)
 /* 0188 */ lw     $t7, 0x0($t6)
-/* 018C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 018C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x18($sp)
@@ -257,22 +257,22 @@ glabel KP_textblock_fi_func_1D0
 .L2F4:
 /* 02F4 */ sw     $v1, 0x0($v0)
 .L2F8:
-/* 02F8 */ lw     $t3, GOT_D_8008C994($gp)
+/* 02F8 */ lw     $t3, GOT_gDLL_hud($gp)
 /* 02FC */ addiu  $a0, $zero, 0x7BF
 /* 0300 */ lw     $t3, 0x0($t3)
 /* 0304 */ lw     $t4, 0x0($t3)
-/* 0308 */ lw     $t9, 0x20($t4)  # D_8008C994[7]
+/* 0308 */ lw     $t9, 0x20($t4)  # gDLL_hud[7]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ beqz   $v0, .L350
 /* 0318 */ lw     $gp, 0x18($sp)
-/* 031C */ lw     $t5, GOT_D_8008C97C($gp)
+/* 031C */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0320 */ lbu    $a0, 0xD($s0)
 /* 0324 */ lw     $a1, 0x28($sp)
 /* 0328 */ lw     $t5, 0x0($t5)
 /* 032C */ addiu  $a2, $zero, -0x1
 /* 0330 */ lw     $t6, 0x0($t5)
-/* 0334 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0334 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lw     $gp, 0x18($sp)
@@ -327,7 +327,7 @@ glabel KP_textblock_fi_func_3A0
 /* 03F0 */ or     $s0, $s3, $zero
 /* 03F4 */ addiu  $s6, $zero, 0x2
 /* 03F8 */ addiu  $s5, $zero, 0x1
-/* 03FC */ lw     $s2, GOT_D_8008C9D4($gp)
+/* 03FC */ lw     $s2, GOT_gDLL_subtitles($gp)
 .L400:
 /* 0400 */ lbu    $v0, 0x8E($s0)
 /* 0404 */ beql   $v0, $zero, .L468
@@ -342,7 +342,7 @@ glabel KP_textblock_fi_func_3A0
 .L428:
 /* 0428 */ lhu    $a0, 0x8($s4)
 /* 042C */ lw     $t7, 0x0($t6)
-/* 0430 */ lw     $t9, 0x10($t7)  # D_8008C9D4[3]
+/* 0430 */ lw     $t9, 0x10($t7)  # gDLL_subtitles[3]
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ b      .L45C
@@ -350,7 +350,7 @@ glabel KP_textblock_fi_func_3A0
 /* 0444 */ lw     $t8, 0x0($s2)
 .L448:
 /* 0448 */ lw     $t0, 0x0($t8)
-/* 044C */ lw     $t9, 0x14($t0)  # D_8008C9D4[4]
+/* 044C */ lw     $t9, 0x14($t0)  # gDLL_subtitles[4]
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x30($sp)

@@ -20,7 +20,7 @@ got_import func_80044BB0, 0x14
 got_import func_8004A528, 0x18
 got_import func_800147EC, 0x1C
 got_import mmAlloc, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import D_8008C950, 0x28
 got_import func_80014670, 0x2C
 got_import D_8008C958, 0x30
@@ -233,7 +233,7 @@ glabel AlphaAnimator_control
 /* 02AC */ sra    $t9, $t8, 2
 /* 02B0 */ beql   $t9, $zero, .L2F8
 /* 02B4 */ sb     $zero, 0x18($s0)
-/* 02B8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 02B8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 02BC */ lhu    $a1, 0x24($s1)
 /* 02C0 */ sw     $zero, 0x18($sp)
 /* 02C4 */ lw     $t1, 0x0($t1)
@@ -242,7 +242,7 @@ glabel AlphaAnimator_control
 /* 02D0 */ lw     $t2, 0x0($t1)
 /* 02D4 */ lw     $a0, 0x58($sp)
 /* 02D8 */ addiu  $a2, $zero, 0x7F
-/* 02DC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 02DC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 02E0 */ or     $a3, $zero, $zero
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
@@ -279,7 +279,7 @@ glabel AlphaAnimator_control
 /* 0358 */ sra    $t6, $t3, 2
 /* 035C */ beql   $t6, $zero, .L3A0
 /* 0360 */ lw     $v0, 0x3C($sp)
-/* 0364 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0364 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0368 */ lhu    $a1, 0x24($s1)
 /* 036C */ sw     $zero, 0x18($sp)
 /* 0370 */ lw     $t7, 0x0($t7)
@@ -288,7 +288,7 @@ glabel AlphaAnimator_control
 /* 037C */ lw     $t8, 0x0($t7)
 /* 0380 */ lw     $a0, 0x58($sp)
 /* 0384 */ addiu  $a2, $zero, 0x7F
-/* 0388 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0388 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 038C */ or     $a3, $zero, $zero
 /* 0390 */ jalr   $t9
 /* 0394 */ nop

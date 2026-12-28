@@ -15,7 +15,7 @@ dll_export waterfallContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9A4, 0x10
+got_import gDLL_amsfx, 0x10
 dll_gp_relocs
     .word waterfallContro_control
 dll_data_relocs
@@ -52,10 +52,10 @@ glabel waterfallContro_control
 /* 0044 */ sw     $ra, 0x1C($sp)
 /* 0048 */ sw     $gp, 0x18($sp)
 /* 004C */ sw     $a0, 0x20($sp)
-/* 0050 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0050 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0054 */ lw     $t6, 0x0($t6)
 /* 0058 */ lw     $t7, 0x0($t6)
-/* 005C */ lw     $t9, 0x4C($t7)  # D_8008C9A4[18]
+/* 005C */ lw     $t9, 0x4C($t7)  # gDLL_amsfx[18]
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)

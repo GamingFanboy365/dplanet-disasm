@@ -15,18 +15,18 @@ dll_export RopeBaddie_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
+got_import gDLL_gameplay, 0x18
 got_import func_80035000, 0x1C
-got_import D_8008CA08, 0x20
+got_import gDLL_scaledump, 0x20
 got_import func_80031080, 0x24
 got_import func_80023914, 0x28
 got_import func_800311E4, 0x2C
-got_import func_800155C4, 0x30
+got_import mathRnd, 0x30
 got_import sqrtf, 0x34
-got_import func_800160E0, 0x38
-got_import D_8008C9A4, 0x3C
+got_import arctan2f, 0x38
+got_import gDLL_amsfx, 0x3C
 got_import func_80023D30, 0x40
 got_import func_80028D2C, 0x44
 got_import D_8008C958, 0x48
@@ -166,7 +166,7 @@ glabel RopeBaddie_setup
 /* 0154 */ addiu  $v0, $zero, 0x2
 /* 0158 */ addiu  $v0, $zero, 0x3
 .L15C:
-/* 015C */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 015C */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0160 */ lui    $at, 0x41A0
 /* 0164 */ mtc1   $at, $f4
 /* 0168 */ lw     $t6, 0x0($t6)
@@ -178,20 +178,20 @@ glabel RopeBaddie_setup
 /* 0180 */ lw     $t7, 0x0($t6)
 /* 0184 */ or     $a2, $s0, $zero
 /* 0188 */ or     $a3, $zero, $zero
-/* 018C */ lw     $t9, 0x58($t7)  # D_8008CA0C[21]
+/* 018C */ lw     $t9, 0x58($t7)  # gDLL_baddiecontrol[21]
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x28($sp)
 /* 019C */ lw     $a0, 0x30($sp)
 /* 01A0 */ or     $a1, $s0, $zero
 /* 01A4 */ lw     $t8, GOT_text($gp)
-/* 01A8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 01A8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 01AC */ or     $a2, $zero, $zero
 /* 01B0 */ addiu  $t8, $t8, %lo(RopeBaddie_func_E84)
 /* 01B4 */ sw     $t8, 0xBC($a0)
 /* 01B8 */ lw     $t0, 0x0($t0)
 /* 01BC */ lw     $t1, 0x0($t0)
-/* 01C0 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 01C0 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ mtc1   $zero, $f6
@@ -222,18 +222,18 @@ glabel RopeBaddie_control
 /* 0224 */ lw     $a1, 0x4C($s1)
 /* 0228 */ beqz   $t6, .L2BC
 /* 022C */ lw     $v0, 0x3F4($s0)
-/* 0230 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0230 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0234 */ lw     $a0, 0x14($a1)
 /* 0238 */ sw     $a1, 0x3C($sp)
 /* 023C */ lw     $t7, 0x0($t7)
 /* 0240 */ lw     $t8, 0x0($t7)
-/* 0244 */ lw     $t9, 0x68($t8)  # D_8008C9F4[25]
+/* 0244 */ lw     $t9, 0x68($t8)  # gDLL_gameplay[25]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x30($sp)
 /* 0254 */ beqz   $v0, .L3DC
 /* 0258 */ lw     $a1, 0x3C($sp)
-/* 025C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 025C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0260 */ lui    $at, 0x41A0
 /* 0264 */ mtc1   $at, $f4
 /* 0268 */ lw     $t3, 0x0($t3)
@@ -247,7 +247,7 @@ glabel RopeBaddie_control
 /* 0288 */ lw     $t4, 0x0($t3)
 /* 028C */ or     $a0, $s1, $zero
 /* 0290 */ or     $a2, $s0, $zero
-/* 0294 */ lw     $t9, 0x58($t4)  # D_8008CA0C[21]
+/* 0294 */ lw     $t9, 0x58($t4)  # gDLL_baddiecontrol[21]
 /* 0298 */ addiu  $a3, $zero, 0xA
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
@@ -262,7 +262,7 @@ glabel RopeBaddie_control
 /* 02C0 */ lui    $at, 0x3F80
 /* 02C4 */ beqz   $t5, .L3C4
 /* 02C8 */ nop
-/* 02CC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 02CC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 02D0 */ lw     $t6, GOT_bss($gp)
 /* 02D4 */ lw     $t7, GOT_bss($gp)
 /* 02D8 */ lw     $t8, 0x0($t8)
@@ -274,7 +274,7 @@ glabel RopeBaddie_control
 /* 02F0 */ lw     $t0, 0x0($t8)
 /* 02F4 */ mtc1   $at, $f0
 /* 02F8 */ or     $a0, $s1, $zero
-/* 02FC */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 02FC */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0300 */ mfc1   $a2, $f0
 /* 0304 */ mfc1   $a3, $f0
 /* 0308 */ jalr   $t9
@@ -348,13 +348,13 @@ glabel RopeBaddie_update
 /* 03FC */ addiu  $sp, $sp, -0x20
 /* 0400 */ sw     $ra, 0x1C($sp)
 /* 0404 */ sw     $gp, 0x18($sp)
-/* 0408 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0408 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 040C */ lw     $a2, GOT_bss($gp)
 /* 0410 */ lw     $a1, 0xB8($a0)
 /* 0414 */ lw     $t6, 0x0($t6)
 /* 0418 */ addiu  $a2, $a2, %lo(bss_0)
 /* 041C */ lw     $t7, 0x0($t6)
-/* 0420 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0420 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x18($sp)
@@ -397,13 +397,13 @@ glabel RopeBaddie_print
 /* 04B4 */ nop
 /* 04B8 */ bc1fl  .L4EC
 /* 04BC */ lhu    $v0, 0x3B2($s0)
-/* 04C0 */ lw     $t9, GOT_D_8008CA08($gp)
+/* 04C0 */ lw     $t9, GOT_gDLL_scaledump($gp)
 /* 04C4 */ or     $a0, $s1, $zero
 /* 04C8 */ addiu  $a1, $zero, 0x52A
 /* 04CC */ lw     $t9, 0x0($t9)
 /* 04D0 */ or     $a2, $zero, $zero
 /* 04D4 */ lw     $t0, 0x0($t9)
-/* 04D8 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 04D8 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x28($sp)
@@ -414,35 +414,35 @@ glabel RopeBaddie_print
 /* 04F4 */ andi   $t2, $v0, 0x20
 /* 04F8 */ beqz   $t2, .L554
 /* 04FC */ nop
-/* 0500 */ lw     $t3, GOT_D_8008CA08($gp)
+/* 0500 */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 0504 */ addiu  $a2, $s0, 0x3E8
 /* 0508 */ sw     $a2, 0x34($sp)
 /* 050C */ lw     $t3, 0x0($t3)
 /* 0510 */ or     $a0, $s1, $zero
 /* 0514 */ addiu  $a1, $zero, 0x330
 /* 0518 */ lw     $t4, 0x0($t3)
-/* 051C */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 051C */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $gp, 0x28($sp)
 /* 052C */ lw     $a2, 0x34($sp)
 /* 0530 */ or     $a0, $s1, $zero
-/* 0534 */ lw     $t5, GOT_D_8008CA08($gp)
+/* 0534 */ lw     $t5, GOT_gDLL_scaledump($gp)
 /* 0538 */ addiu  $a1, $zero, 0x330
 /* 053C */ lw     $t5, 0x0($t5)
 /* 0540 */ lw     $t6, 0x0($t5)
-/* 0544 */ lw     $t9, 0xC($t6)  # D_8008CA08[2]
+/* 0544 */ lw     $t9, 0xC($t6)  # gDLL_scaledump[2]
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x28($sp)
 .L554:
-/* 0554 */ lw     $t7, GOT_D_8008CA08($gp)
+/* 0554 */ lw     $t7, GOT_gDLL_scaledump($gp)
 /* 0558 */ or     $a0, $s1, $zero
 /* 055C */ addiu  $a1, $zero, 0x32F
 /* 0560 */ lw     $t7, 0x0($t7)
 /* 0564 */ addiu  $a2, $s0, 0x3E8
 /* 0568 */ lw     $t8, 0x0($t7)
-/* 056C */ lw     $t9, 0xC($t8)  # D_8008CA08[2]
+/* 056C */ lw     $t9, 0xC($t8)  # gDLL_scaledump[2]
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
 /* 0578 */ lw     $gp, 0x28($sp)
@@ -451,24 +451,24 @@ glabel RopeBaddie_print
 /* 0580 */ andi   $t0, $v0, 0x100
 /* 0584 */ beql   $t0, $zero, .L5F0
 /* 0588 */ lw     $ra, 0x2C($sp)
-/* 058C */ lw     $t1, GOT_D_8008CA08($gp)
+/* 058C */ lw     $t1, GOT_gDLL_scaledump($gp)
 /* 0590 */ addiu  $a2, $s0, 0x3E8
 /* 0594 */ sw     $a2, 0x34($sp)
 /* 0598 */ lw     $t1, 0x0($t1)
 /* 059C */ or     $a0, $s1, $zero
 /* 05A0 */ addiu  $a1, $zero, 0x333
 /* 05A4 */ lw     $t2, 0x0($t1)
-/* 05A8 */ lw     $t9, 0xC($t2)  # D_8008CA08[2]
+/* 05A8 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x28($sp)
 /* 05B8 */ lw     $a2, 0x34($sp)
 /* 05BC */ or     $a0, $s1, $zero
-/* 05C0 */ lw     $t3, GOT_D_8008CA08($gp)
+/* 05C0 */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 05C4 */ addiu  $a1, $zero, 0x334
 /* 05C8 */ lw     $t3, 0x0($t3)
 /* 05CC */ lw     $t4, 0x0($t3)
-/* 05D0 */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 05D0 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lhu    $t5, 0x3B2($s0)
@@ -501,11 +501,11 @@ glabel RopeBaddie_free
 /* 0634 */ lw     $gp, 0x18($sp)
 /* 0638 */ lw     $a0, 0x28($sp)
 /* 063C */ lw     $a1, 0x24($sp)
-/* 0640 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0640 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0644 */ or     $a2, $zero, $zero
 /* 0648 */ lw     $t7, 0x0($t7)
 /* 064C */ lw     $t8, 0x0($t7)
-/* 0650 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0650 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lw     $gp, 0x18($sp)
@@ -540,7 +540,7 @@ glabel RopeBaddie_func_694
 /* 06B0 */ sw     $gp, 0x30($sp)
 /* 06B4 */ sw     $a0, 0x40($sp)
 /* 06B8 */ sw     $a2, 0x48($sp)
-/* 06BC */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 06BC */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 06C0 */ lh     $a3, 0x39E($s0)
 /* 06C4 */ addiu  $a2, $s0, 0x34C
 /* 06C8 */ lw     $t7, 0x0($t7)
@@ -553,13 +553,13 @@ glabel RopeBaddie_func_694
 /* 06E4 */ lw     $t8, 0x0($t7)
 /* 06E8 */ lw     $a0, 0x40($sp)
 /* 06EC */ lw     $a1, 0x48($sp)
-/* 06F0 */ lw     $t9, 0x54($t8)  # D_8008CA0C[20]
+/* 06F0 */ lw     $t9, 0x54($t8)  # gDLL_baddiecontrol[20]
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ lw     $gp, 0x30($sp)
 /* 0700 */ lh     $a3, 0x39E($s0)
 /* 0704 */ addiu  $t2, $zero, 0x3
-/* 0708 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0708 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 070C */ lw     $t0, GOT_data($gp)
 /* 0710 */ lw     $t1, GOT_data($gp)
 /* 0714 */ lw     $t4, 0x0($t4)
@@ -574,7 +574,7 @@ glabel RopeBaddie_func_694
 /* 0738 */ lw     $t5, 0x0($t4)
 /* 073C */ lw     $a2, 0x38($sp)
 /* 0740 */ lw     $a0, 0x40($sp)
-/* 0744 */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 0744 */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 0748 */ lw     $a1, 0x48($sp)
 /* 074C */ jalr   $t9
 /* 0750 */ nop
@@ -621,12 +621,12 @@ glabel RopeBaddie_func_794
 /* 07E8 */ nop
 /* 07EC */ add.s  $f4, $f4, $f6
 .L7F0:
-/* 07F0 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 07F0 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 07F4 */ mfc1   $a2, $f4
 /* 07F8 */ addiu  $a3, $zero, 0x1
 /* 07FC */ lw     $t0, 0x0($t0)
 /* 0800 */ lw     $t1, 0x0($t0)
-/* 0804 */ lw     $t9, 0x44($t1)  # D_8008CA0C[16]
+/* 0804 */ lw     $t9, 0x44($t1)  # gDLL_baddiecontrol[16]
 /* 0808 */ jalr   $t9
 /* 080C */ nop
 /* 0810 */ beqz   $v0, .L820
@@ -663,12 +663,12 @@ glabel RopeBaddie_func_830
 /* 0880 */ nop
 /* 0884 */ add.s  $f4, $f4, $f6
 .L888:
-/* 0888 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 0888 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 088C */ mfc1   $a2, $f4
 /* 0890 */ ori    $a3, $zero, 0x8000
 /* 0894 */ lw     $t0, 0x0($t0)
 /* 0898 */ lw     $t1, 0x0($t0)
-/* 089C */ lw     $t9, 0x48($t1)  # D_8008CA0C[17]
+/* 089C */ lw     $t9, 0x48($t1)  # gDLL_baddiecontrol[17]
 /* 08A0 */ jalr   $t9
 /* 08A4 */ nop
 /* 08A8 */ lw     $gp, 0x18($sp)
@@ -772,7 +772,7 @@ glabel RopeBaddie_func_8CC
 /* 0A14 */ sll    $t4, $t2, 15
 /* 0A18 */ addu   $t5, $t3, $t4
 /* 0A1C */ sh     $t5, 0x0($s3)
-/* 0A20 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A20 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A24 */ addiu  $a0, $zero, 0xA
 /* 0A28 */ addiu  $a1, $zero, 0x3C
 /* 0A2C */ jalr   $t9
@@ -966,7 +966,7 @@ glabel RopeBaddie_func_C10
 /* 0CF4 */ lw     $gp, 0x20($sp)
 /* 0CF8 */ lwc1   $f12, 0x3C($sp)
 /* 0CFC */ mov.s  $f14, $f0
-/* 0D00 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D00 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D04 */ swc1   $f0, 0x40($sp)
 /* 0D08 */ jalr   $t9
 /* 0D0C */ nop
@@ -1021,7 +1021,7 @@ glabel RopeBaddie_func_DAC
 /* 0DB8 */ addiu  $sp, $sp, -0x30
 /* 0DBC */ sw     $ra, 0x2C($sp)
 /* 0DC0 */ sw     $gp, 0x28($sp)
-/* 0DC4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0DC4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0DC8 */ sw     $zero, 0x10($sp)
 /* 0DCC */ sw     $zero, 0x14($sp)
 /* 0DD0 */ lw     $t6, 0x0($t6)
@@ -1030,7 +1030,7 @@ glabel RopeBaddie_func_DAC
 /* 0DDC */ lw     $t7, 0x0($t6)
 /* 0DE0 */ addiu  $a2, $zero, 0x7F
 /* 0DE4 */ or     $a3, $zero, $zero
-/* 0DE8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0DE8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0DEC */ jalr   $t9
 /* 0DF0 */ nop
 /* 0DF4 */ lw     $gp, 0x28($sp)
@@ -1053,7 +1053,7 @@ glabel RopeBaddie_func_E08
 /* 0E30 */ andi   $t7, $v0, 0x1
 /* 0E34 */ beqz   $t7, .LE74
 /* 0E38 */ and    $t8, $v0, $at
-/* 0E3C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0E3C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0E40 */ sw     $t8, 0x308($t6)
 /* 0E44 */ sw     $zero, 0x18($sp)
 /* 0E48 */ lw     $t9, 0x0($t9)
@@ -1062,7 +1062,7 @@ glabel RopeBaddie_func_E08
 /* 0E54 */ lw     $t0, 0x0($t9)
 /* 0E58 */ addiu  $a1, $zero, 0x768
 /* 0E5C */ addiu  $a2, $zero, 0x7F
-/* 0E60 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0E60 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0E64 */ or     $a3, $zero, $zero
 /* 0E68 */ jalr   $t9
 /* 0E6C */ nop
@@ -1109,7 +1109,7 @@ glabel RopeBaddie_func_EA0
 /* 0EFC */ sb     $zero, 0x33A($s1)
 .LF00:
 /* 0F00 */ lw     $at, GOT_ro($gp)
-/* 0F04 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0F04 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0F08 */ or     $a0, $s2, $zero
 /* 0F0C */ lwc1   $f4, %lo(ro_10)($at)
 /* 0F10 */ or     $a1, $s1, $zero
@@ -1118,7 +1118,7 @@ glabel RopeBaddie_func_EA0
 /* 0F1C */ lw     $t7, 0x0($t7)
 /* 0F20 */ lw     $a2, 0x50($sp)
 /* 0F24 */ lw     $t8, 0x0($t7)
-/* 0F28 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 0F28 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 0F2C */ jalr   $t9
 /* 0F30 */ nop
 /* 0F34 */ lb     $t0, 0x45($s0)
@@ -1147,7 +1147,7 @@ glabel RopeBaddie_func_EA0
 /* 0F90 */ lw     $gp, 0x28($sp)
 /* 0F94 */ lw     $a1, 0x2C8($s1)
 /* 0F98 */ addiu  $t6, $sp, 0x3C
-/* 0F9C */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0F9C */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0FA0 */ addiu  $t7, $sp, 0x3A
 /* 0FA4 */ sw     $t7, 0x14($sp)
 /* 0FA8 */ lw     $t8, 0x0($t8)
@@ -1156,7 +1156,7 @@ glabel RopeBaddie_func_EA0
 /* 0FB4 */ lw     $t0, 0x0($t8)
 /* 0FB8 */ addiu  $a2, $zero, 0x10
 /* 0FBC */ addiu  $a3, $sp, 0x3E
-/* 0FC0 */ lw     $t9, 0x14($t0)  # D_8008CA0C[4]
+/* 0FC0 */ lw     $t9, 0x14($t0)  # gDLL_baddiecontrol[4]
 /* 0FC4 */ jalr   $t9
 /* 0FC8 */ nop
 /* 0FCC */ lhu    $v0, 0x3E($sp)
@@ -1253,14 +1253,14 @@ glabel RopeBaddie_func_10C4
 /* 111C */ lw     $gp, 0x20($sp)
 /* 1120 */ sb     $zero, 0x33A($s1)
 .L1124:
-/* 1124 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1124 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1128 */ or     $a0, $s2, $zero
 /* 112C */ or     $a1, $s1, $zero
 /* 1130 */ lw     $t7, 0x0($t7)
 /* 1134 */ lw     $a2, 0x30($sp)
 /* 1138 */ or     $a3, $zero, $zero
 /* 113C */ lw     $t8, 0x0($t7)
-/* 1140 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 1140 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 1144 */ jalr   $t9
 /* 1148 */ nop
 /* 114C */ lw     $gp, 0x20($sp)
@@ -1344,7 +1344,7 @@ glabel RopeBaddie_func_1218
 /* 1274 */ sb     $zero, 0x33A($s1)
 .L1278:
 /* 1278 */ lw     $at, GOT_ro($gp)
-/* 127C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 127C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1280 */ or     $a0, $s2, $zero
 /* 1284 */ lwc1   $f4, %lo(ro_18)($at)
 /* 1288 */ or     $a1, $s1, $zero
@@ -1353,7 +1353,7 @@ glabel RopeBaddie_func_1218
 /* 1294 */ lw     $t7, 0x0($t7)
 /* 1298 */ lw     $a2, 0x58($sp)
 /* 129C */ lw     $t8, 0x0($t7)
-/* 12A0 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 12A0 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 12A4 */ jalr   $t9
 /* 12A8 */ nop
 /* 12AC */ lb     $t0, 0x45($s0)
@@ -1403,7 +1403,7 @@ glabel RopeBaddie_func_1218
 /* 135C */ lb     $t8, 0x33A($s1)
 /* 1360 */ beqz   $t8, .L14FC
 /* 1364 */ nop
-/* 1368 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 1368 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 136C */ lw     $a1, 0x2C8($s1)
 /* 1370 */ addiu  $t2, $sp, 0x4A
 /* 1374 */ lw     $t1, 0x0($t1)
@@ -1412,7 +1412,7 @@ glabel RopeBaddie_func_1218
 /* 1380 */ lw     $t3, 0x0($t1)
 /* 1384 */ or     $a0, $s2, $zero
 /* 1388 */ addiu  $a2, $zero, 0x10
-/* 138C */ lw     $t9, 0x14($t3)  # D_8008CA0C[4]
+/* 138C */ lw     $t9, 0x14($t3)  # gDLL_baddiecontrol[4]
 /* 1390 */ addiu  $a3, $sp, 0x4E
 /* 1394 */ jalr   $t9
 /* 1398 */ nop
@@ -1428,7 +1428,7 @@ glabel RopeBaddie_func_1218
 /* 13C0 */ sll    $t0, $t7, 15
 /* 13C4 */ addu   $t2, $t8, $t0
 /* 13C8 */ sh     $t2, 0x0($s2)
-/* 13CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 13CC */ lw     $t9, GOT_mathRnd($gp)
 /* 13D0 */ addiu  $a1, $zero, 0x64
 /* 13D4 */ jalr   $t9
 /* 13D8 */ nop
@@ -1652,7 +1652,7 @@ glabel RopeBaddie_func_168C
 .L16F4:
 /* 16F4 */ lw     $at, GOT_ro($gp)
 /* 16F8 */ lw     $a1, 0x34($sp)
-/* 16FC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 16FC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1700 */ lwc1   $f4, %lo(ro_24)($at)
 /* 1704 */ lw     $t2, GOT_data($gp)
 /* 1708 */ or     $a2, $zero, $zero
@@ -1663,7 +1663,7 @@ glabel RopeBaddie_func_168C
 /* 171C */ lw     $t4, 0x0($t3)
 /* 1720 */ lw     $a0, 0x30($sp)
 /* 1724 */ or     $a3, $zero, $zero
-/* 1728 */ lw     $t9, 0x34($t4)  # D_8008C9C8[12]
+/* 1728 */ lw     $t9, 0x34($t4)  # gDLL_objfsa[12]
 /* 172C */ jalr   $t9
 /* 1730 */ nop
 /* 1734 */ lw     $gp, 0x20($sp)
@@ -1708,7 +1708,7 @@ glabel RopeBaddie_func_1768
 /* 17C8 */ lw     $gp, 0x28($sp)
 /* 17CC */ or     $a0, $zero, $zero
 /* 17D0 */ addiu  $a1, $zero, 0x64
-/* 17D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 17D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 17D8 */ jalr   $t9
 /* 17DC */ nop
 /* 17E0 */ slti   $at, $v0, 0x32
@@ -1740,7 +1740,7 @@ glabel RopeBaddie_func_1768
 /* 1844 */ sb     $zero, 0x33A($s1)
 .L1848:
 /* 1848 */ lw     $at, GOT_ro($gp)
-/* 184C */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 184C */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1850 */ or     $a0, $s0, $zero
 /* 1854 */ lwc1   $f4, %lo(ro_28)($at)
 /* 1858 */ or     $a1, $s1, $zero
@@ -1749,19 +1749,19 @@ glabel RopeBaddie_func_1768
 /* 1864 */ lw     $t2, 0x0($t2)
 /* 1868 */ lw     $a2, 0x38($sp)
 /* 186C */ lw     $t3, 0x0($t2)
-/* 1870 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 1870 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 1874 */ jalr   $t9
 /* 1878 */ nop
 /* 187C */ lw     $gp, 0x28($sp)
 /* 1880 */ or     $a0, $zero, $zero
 /* 1884 */ addiu  $a1, $zero, 0x2
-/* 1888 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1888 */ lw     $t9, GOT_mathRnd($gp)
 /* 188C */ jalr   $t9
 /* 1890 */ nop
 /* 1894 */ lw     $gp, 0x28($sp)
 /* 1898 */ or     $a0, $s0, $zero
 /* 189C */ or     $a1, $s1, $zero
-/* 18A0 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 18A0 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 18A4 */ lw     $t4, GOT_data($gp)
 /* 18A8 */ or     $a2, $zero, $zero
 /* 18AC */ lw     $t5, 0x0($t5)
@@ -1769,7 +1769,7 @@ glabel RopeBaddie_func_1768
 /* 18B4 */ sw     $t4, 0x10($sp)
 /* 18B8 */ lw     $t6, 0x0($t5)
 /* 18BC */ or     $a3, $v0, $zero
-/* 18C0 */ lw     $t9, 0x34($t6)  # D_8008C9C8[12]
+/* 18C0 */ lw     $t9, 0x34($t6)  # gDLL_objfsa[12]
 /* 18C4 */ jalr   $t9
 /* 18C8 */ nop
 /* 18CC */ lb     $t7, 0x45($s2)
@@ -1934,7 +1934,7 @@ glabel RopeBaddie_func_1AA4
 /* 1B10 */ andi   $t0, $t9, 0x200
 /* 1B14 */ beqz   $t0, .L1B94
 /* 1B18 */ swc1   $f4, 0x298($s0)
-/* 1B1C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1B1C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1B20 */ sw     $zero, 0x10($sp)
 /* 1B24 */ sw     $zero, 0x14($sp)
 /* 1B28 */ lw     $t1, 0x0($t1)
@@ -1943,14 +1943,14 @@ glabel RopeBaddie_func_1AA4
 /* 1B34 */ lw     $t2, 0x0($t1)
 /* 1B38 */ addiu  $a1, $zero, 0xB1F
 /* 1B3C */ addiu  $a2, $zero, 0x7F
-/* 1B40 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1B40 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1B44 */ or     $a3, $zero, $zero
 /* 1B48 */ jalr   $t9
 /* 1B4C */ nop
 /* 1B50 */ lw     $gp, 0x28($sp)
 /* 1B54 */ lw     $t3, 0x308($s0)
 /* 1B58 */ addiu  $at, $zero, -0x201
-/* 1B5C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1B5C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1B60 */ and    $t4, $t3, $at
 /* 1B64 */ sw     $t4, 0x308($s0)
 /* 1B68 */ lw     $t7, 0x0($t7)
@@ -1959,7 +1959,7 @@ glabel RopeBaddie_func_1AA4
 /* 1B74 */ lw     $t8, 0x0($t7)
 /* 1B78 */ addiu  $a2, $zero, -0x1
 /* 1B7C */ addiu  $a3, $zero, 0x1
-/* 1B80 */ lw     $t9, 0x4C($t8)  # D_8008CA0C[18]
+/* 1B80 */ lw     $t9, 0x4C($t8)  # gDLL_baddiecontrol[18]
 /* 1B84 */ lh     $a1, 0x3E0($t5)
 /* 1B88 */ jalr   $t9
 /* 1B8C */ nop
@@ -1992,7 +1992,7 @@ glabel RopeBaddie_func_1BAC
 /* 1BEC */ swc1   $f0, 0x27C($s0)
 /* 1BF0 */ beqz   $t6, .L1C94
 /* 1BF4 */ swc1   $f4, 0x298($s0)
-/* 1BF8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1BF8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1BFC */ sw     $zero, 0x10($sp)
 /* 1C00 */ sw     $zero, 0x14($sp)
 /* 1C04 */ lw     $t7, 0x0($t7)
@@ -2002,7 +2002,7 @@ glabel RopeBaddie_func_1BAC
 /* 1C14 */ lw     $t8, 0x0($t7)
 /* 1C18 */ addiu  $a1, $zero, 0xB20
 /* 1C1C */ addiu  $a2, $zero, 0x7F
-/* 1C20 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1C20 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1C24 */ or     $a3, $zero, $zero
 /* 1C28 */ jalr   $t9
 /* 1C2C */ nop
@@ -2089,7 +2089,7 @@ glabel RopeBaddie_func_1CBC
 /* 1D5C */ nop
 /* 1D60 */ bc1fl  .L1DFC
 /* 1D64 */ or     $v0, $zero, $zero
-/* 1D68 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 1D68 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 1D6C */ lw     $a1, 0x2C8($s0)
 /* 1D70 */ addiu  $t4, $sp, 0x32
 /* 1D74 */ lw     $t5, 0x0($t5)
@@ -2098,7 +2098,7 @@ glabel RopeBaddie_func_1CBC
 /* 1D80 */ lw     $t6, 0x0($t5)
 /* 1D84 */ lw     $a0, 0x40($sp)
 /* 1D88 */ addiu  $a2, $zero, 0x10
-/* 1D8C */ lw     $t9, 0x14($t6)  # D_8008CA0C[4]
+/* 1D8C */ lw     $t9, 0x14($t6)  # gDLL_baddiecontrol[4]
 /* 1D90 */ addiu  $a3, $sp, 0x36
 /* 1D94 */ jalr   $t9
 /* 1D98 */ nop
@@ -2113,13 +2113,13 @@ glabel RopeBaddie_func_1CBC
 /* 1DB8 */ b      .L1DFC
 /* 1DBC */ addiu  $v0, $zero, 0x3
 .L1DC0:
-/* 1DC0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1DC0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1DC4 */ lw     $a0, 0x40($sp)
 /* 1DC8 */ or     $a1, $s0, $zero
 /* 1DCC */ lw     $t7, 0x0($t7)
 /* 1DD0 */ addiu  $a2, $zero, 0x2
 /* 1DD4 */ lw     $t8, 0x0($t7)
-/* 1DD8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1DD8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1DDC */ jalr   $t9
 /* 1DE0 */ nop
 /* 1DE4 */ lw     $gp, 0x20($sp)
@@ -2147,12 +2147,12 @@ glabel RopeBaddie_func_1E10
 /* 1E2C */ lb     $t6, 0x273($a1)
 /* 1E30 */ beql   $t6, $zero, .L1E64
 /* 1E34 */ lb     $t0, 0x33A($a1)
-/* 1E38 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1E38 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1E3C */ sw     $a1, 0x24($sp)
 /* 1E40 */ addiu  $a2, $zero, 0x9
 /* 1E44 */ lw     $t7, 0x0($t7)
 /* 1E48 */ lw     $t8, 0x0($t7)
-/* 1E4C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1E4C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1E50 */ jalr   $t9
 /* 1E54 */ nop
 /* 1E58 */ lw     $gp, 0x18($sp)
@@ -2197,12 +2197,12 @@ glabel RopeBaddie_func_1E84
 /* 1EE4 */ bnez   $v0, .L1F18
 /* 1EE8 */ lw     $a3, 0x38($sp)
 .L1EEC:
-/* 1EEC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1EEC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1EF0 */ or     $a0, $a3, $zero
 /* 1EF4 */ or     $a2, $zero, $zero
 /* 1EF8 */ lw     $t8, 0x0($t8)
 /* 1EFC */ lw     $t0, 0x0($t8)
-/* 1F00 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 1F00 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 1F04 */ jalr   $t9
 /* 1F08 */ nop
 /* 1F0C */ lw     $gp, 0x20($sp)
@@ -2218,7 +2218,7 @@ glabel RopeBaddie_func_1E84
 /* 1F30 */ lwc1   $f8, 0x14($a3)
 /* 1F34 */ lwc1   $f10, 0x14($a2)
 /* 1F38 */ sub.s  $f20, $f4, $f6
-/* 1F3C */ lw     $t9, GOT_func_800160E0($gp)
+/* 1F3C */ lw     $t9, GOT_arctan2f($gp)
 /* 1F40 */ sw     $a3, 0x38($sp)
 /* 1F44 */ sub.s  $f14, $f8, $f10
 /* 1F48 */ mov.s  $f12, $f20
@@ -2281,13 +2281,13 @@ glabel RopeBaddie_func_1E84
 /* 2020 */ beql   $t4, $zero, .L205C
 /* 2024 */ lh     $v0, 0x26C($a1)
 .L2028:
-/* 2028 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 2028 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 202C */ sw     $a1, 0x3C($sp)
 /* 2030 */ or     $a0, $a3, $zero
 /* 2034 */ lw     $t5, 0x0($t5)
 /* 2038 */ addiu  $a2, $zero, 0x6
 /* 203C */ lw     $t6, 0x0($t5)
-/* 2040 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 2040 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 2044 */ jalr   $t9
 /* 2048 */ nop
 /* 204C */ lw     $gp, 0x20($sp)
@@ -2312,14 +2312,14 @@ glabel RopeBaddie_func_1E84
 /* 2094 */ beql   $t7, $zero, .L20D4
 /* 2098 */ lui    $at, 0xC020
 .L209C:
-/* 209C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 209C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 20A0 */ sw     $a1, 0x3C($sp)
 /* 20A4 */ sw     $a3, 0x38($sp)
 /* 20A8 */ lw     $t8, 0x0($t8)
 /* 20AC */ or     $a0, $a3, $zero
 /* 20B0 */ addiu  $a2, $zero, 0x1
 /* 20B4 */ lw     $t0, 0x0($t8)
-/* 20B8 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 20B8 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 20BC */ jalr   $t9
 /* 20C0 */ nop
 /* 20C4 */ lw     $gp, 0x20($sp)
@@ -2334,13 +2334,13 @@ glabel RopeBaddie_func_1E84
 /* 20E0 */ nop
 /* 20E4 */ bc1fl  .L211C
 /* 20E8 */ lh     $t3, 0x26C($a1)
-/* 20EC */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 20EC */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 20F0 */ sw     $a1, 0x3C($sp)
 /* 20F4 */ or     $a0, $a3, $zero
 /* 20F8 */ lw     $t1, 0x0($t1)
 /* 20FC */ addiu  $a2, $zero, 0x1
 /* 2100 */ lw     $t2, 0x0($t1)
-/* 2104 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 2104 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 2108 */ jalr   $t9
 /* 210C */ nop
 /* 2110 */ lw     $gp, 0x20($sp)
@@ -2398,13 +2398,13 @@ glabel RopeBaddie_func_219C
 /* 21B8 */ lb     $t6, 0x273($a1)
 /* 21BC */ beql   $t6, $zero, .L2224
 /* 21C0 */ lbu    $t2, 0x36($a0)
-/* 21C4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 21C4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 21C8 */ sw     $a0, 0x20($sp)
 /* 21CC */ sw     $a1, 0x24($sp)
 /* 21D0 */ lw     $t7, 0x0($t7)
 /* 21D4 */ addiu  $a2, $zero, 0x8
 /* 21D8 */ lw     $t8, 0x0($t7)
-/* 21DC */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 21DC */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 21E0 */ jalr   $t9
 /* 21E4 */ nop
 /* 21E8 */ lw     $a1, 0x24($sp)

@@ -17,17 +17,17 @@ dll_header_end
 dll_got
 got_import func_80026128, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9B4, 0x18
-got_import D_8008C9B8, 0x1C
+got_import gDLL_expgfx, 0x18
+got_import gDLL_modgfx, 0x1C
 got_import dllFree, 0x20
 got_import D_8008C958, 0x24
 got_import func_800147EC, 0x28
-got_import func_800155C4, 0x2C
-got_import D_8008C9C4, 0x30
+got_import mathRnd, 0x2C
+got_import gDLL_partfx, 0x30
 got_import func_800233F4, 0x34
-got_import D_8008C9A4, 0x38
+got_import gDLL_amsfx, 0x38
 got_import func_800213EC, 0x3C
-got_import func_80015DAC, 0x40
+got_import vec3fRotate, 0x40
 got_import func_80025F40, 0x44
 got_import func_80014670, 0x48
 got_import func_80022338, 0x4C
@@ -210,19 +210,19 @@ glabel VFPDragBreath_free
 /* 0224 */ sw     $gp, 0x18($sp)
 /* 0228 */ sw     $a0, 0x20($sp)
 /* 022C */ sw     $a1, 0x24($sp)
-/* 0230 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0230 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0234 */ lw     $a0, 0x20($sp)
 /* 0238 */ lw     $t6, 0x0($t6)
 /* 023C */ lw     $t7, 0x0($t6)
-/* 0240 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0240 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x18($sp)
 /* 0250 */ lw     $a0, 0x20($sp)
-/* 0254 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0254 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0258 */ lw     $t8, 0x0($t8)
 /* 025C */ lw     $t0, 0x0($t8)
-/* 0260 */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 0260 */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x18($sp)
@@ -302,14 +302,14 @@ glabel VFPDragBreath_func_2C4
 /* 0370 */ lbu    $t7, %lo(data_8)($t7)
 /* 0374 */ bne    $t7, $t1, .L3D0
 /* 0378 */ nop
-/* 037C */ lw     $t9, GOT_func_800155C4($gp)
+/* 037C */ lw     $t9, GOT_mathRnd($gp)
 /* 0380 */ or     $a0, $zero, $zero
 /* 0384 */ addiu  $a1, $zero, 0x2
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ bnez   $v0, .L3D0
 /* 0394 */ lw     $gp, 0x28($sp)
-/* 0398 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0398 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 039C */ addiu  $t3, $zero, -0x1
 /* 03A0 */ sw     $t3, 0x10($sp)
 /* 03A4 */ lw     $t4, 0x0($t4)
@@ -318,7 +318,7 @@ glabel VFPDragBreath_func_2C4
 /* 03B0 */ lw     $t5, 0x0($t4)
 /* 03B4 */ addiu  $a1, $zero, 0x391
 /* 03B8 */ or     $a2, $zero, $zero
-/* 03BC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 03BC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 03C0 */ addiu  $a3, $zero, 0x4
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
@@ -355,7 +355,7 @@ glabel VFPDragBreath_func_2C4
 /* 0440 */ mtc1   $at, $f16
 /* 0444 */ swc1   $f8, 0x8($v0)
 /* 0448 */ lwc1   $f10, 0x10($s0)
-/* 044C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 044C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0450 */ or     $a0, $s0, $zero
 /* 0454 */ add.s  $f18, $f10, $f16
 /* 0458 */ addiu  $a1, $zero, 0xA7E
@@ -369,7 +369,7 @@ glabel VFPDragBreath_func_2C4
 /* 0478 */ sw     $zero, 0x14($sp)
 /* 047C */ sw     $zero, 0x10($sp)
 /* 0480 */ lw     $t1, 0x0($t7)
-/* 0484 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0484 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0488 */ jalr   $t9
 /* 048C */ nop
 /* 0490 */ lw     $gp, 0x28($sp)
@@ -385,7 +385,7 @@ glabel VFPDragBreath_func_2C4
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ lh     $t4, 0x0($s0)
 /* 04C0 */ mtc1   $zero, $f0
-/* 04C4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 04C4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 04C8 */ sh     $zero, 0x34($sp)
 /* 04CC */ sh     $zero, 0x32($sp)
 /* 04D0 */ sw     $v0, 0x54($sp)
@@ -477,7 +477,7 @@ glabel VFPDragBreath_func_5E4
 /* 0614 */ sw     $v0, 0x28($sp)
 /* 0618 */ beqz   $v0, .L6E4
 /* 061C */ lw     $gp, 0x20($sp)
-/* 0620 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0620 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0624 */ addiu  $t6, $zero, -0x1
 /* 0628 */ sw     $t6, 0x10($sp)
 /* 062C */ lw     $t7, 0x0($t7)
@@ -486,14 +486,14 @@ glabel VFPDragBreath_func_5E4
 /* 0638 */ lw     $t8, 0x0($t7)
 /* 063C */ addiu  $a1, $zero, 0x390
 /* 0640 */ or     $a2, $zero, $zero
-/* 0644 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0644 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0648 */ addiu  $a3, $zero, 0x4
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $gp, 0x20($sp)
 /* 0658 */ addiu  $t0, $zero, -0x1
 /* 065C */ sw     $t0, 0x10($sp)
-/* 0660 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0660 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0664 */ sw     $zero, 0x14($sp)
 /* 0668 */ or     $a0, $s0, $zero
 /* 066C */ lw     $t1, 0x0($t1)
@@ -501,18 +501,18 @@ glabel VFPDragBreath_func_5E4
 /* 0674 */ or     $a2, $zero, $zero
 /* 0678 */ lw     $t2, 0x0($t1)
 /* 067C */ addiu  $a3, $zero, 0x4
-/* 0680 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0680 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
 /* 068C */ lw     $gp, 0x20($sp)
 /* 0690 */ or     $a0, $zero, $zero
 /* 0694 */ addiu  $a1, $zero, 0x1
-/* 0698 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0698 */ lw     $t9, GOT_mathRnd($gp)
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ beqz   $v0, .L6E4
 /* 06A8 */ lw     $gp, 0x20($sp)
-/* 06AC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 06AC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 06B0 */ addiu  $t3, $zero, -0x1
 /* 06B4 */ sw     $t3, 0x10($sp)
 /* 06B8 */ lw     $t4, 0x0($t4)
@@ -521,7 +521,7 @@ glabel VFPDragBreath_func_5E4
 /* 06C4 */ lw     $t5, 0x0($t4)
 /* 06C8 */ addiu  $a1, $zero, 0x391
 /* 06CC */ or     $a2, $zero, $zero
-/* 06D0 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 06D0 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 06D4 */ addiu  $a3, $zero, 0x4
 /* 06D8 */ jalr   $t9
 /* 06DC */ nop
@@ -653,14 +653,14 @@ glabel VFPDragBreath_func_80C
 /* 08B8 */ lbu    $t6, %lo(data_8)($t6)
 /* 08BC */ bne    $t6, $t0, .L918
 /* 08C0 */ nop
-/* 08C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 08C8 */ or     $a0, $zero, $zero
 /* 08CC */ addiu  $a1, $zero, 0x2
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
 /* 08D8 */ bnez   $v0, .L918
 /* 08DC */ lw     $gp, 0x28($sp)
-/* 08E0 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 08E0 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 08E4 */ addiu  $t2, $zero, -0x1
 /* 08E8 */ sw     $t2, 0x10($sp)
 /* 08EC */ lw     $t3, 0x0($t3)
@@ -669,7 +669,7 @@ glabel VFPDragBreath_func_80C
 /* 08F8 */ lw     $t4, 0x0($t3)
 /* 08FC */ addiu  $a1, $zero, 0x391
 /* 0900 */ or     $a2, $zero, $zero
-/* 0904 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0904 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0908 */ addiu  $a3, $zero, 0x4
 /* 090C */ jalr   $t9
 /* 0910 */ nop
@@ -706,7 +706,7 @@ glabel VFPDragBreath_func_80C
 /* 0988 */ mtc1   $at, $f16
 /* 098C */ swc1   $f8, 0x8($v0)
 /* 0990 */ lwc1   $f10, 0x10($s0)
-/* 0994 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0994 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0998 */ or     $a0, $s0, $zero
 /* 099C */ add.s  $f18, $f10, $f16
 /* 09A0 */ addiu  $a1, $zero, 0xA7E
@@ -720,7 +720,7 @@ glabel VFPDragBreath_func_80C
 /* 09C0 */ sw     $zero, 0x14($sp)
 /* 09C4 */ sw     $zero, 0x10($sp)
 /* 09C8 */ lw     $t2, 0x0($t0)
-/* 09CC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 09CC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x28($sp)
@@ -736,7 +736,7 @@ glabel VFPDragBreath_func_80C
 /* 0A00 */ lw     $gp, 0x28($sp)
 /* 0A04 */ lh     $t4, 0x0($s0)
 /* 0A08 */ mtc1   $zero, $f0
-/* 0A0C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0A0C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0A10 */ sh     $zero, 0x3C($sp)
 /* 0A14 */ sh     $zero, 0x3A($sp)
 /* 0A18 */ sw     $v0, 0x5C($sp)

@@ -28,8 +28,8 @@ got_import func_80025F40, 0x34
 got_import func_80014670, 0x38
 got_import func_80035000, 0x3C
 got_import D_8008CA24, 0x40
-got_import D_8008C9C4, 0x44
-got_import func_800155C4, 0x48
+got_import gDLL_partfx, 0x44
+got_import mathRnd, 0x48
 got_import func_80031080, 0x4C
 got_import func_80014A80, 0x50
 dll_gp_relocs
@@ -280,9 +280,9 @@ glabel SHvines_print
 /* 0350 */ blez   $t9, .L440
 /* 0354 */ swc1   $f10, 0x5C($sp)
 /* 0358 */ lw     $s7, GOT_D_8008CA24($gp)
-/* 035C */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 035C */ lw     $s4, GOT_gDLL_partfx($gp)
 .L360:
-/* 0360 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0360 */ lw     $t9, GOT_mathRnd($gp)
 /* 0364 */ lw     $a1, 0x0($fp)
 /* 0368 */ or     $a0, $zero, $zero
 /* 036C */ jalr   $t9
@@ -303,7 +303,7 @@ glabel SHvines_print
 /* 03A8 */ lw     $t4, 0x0($t3)
 /* 03AC */ lw     $gp, 0x3C($sp)
 /* 03B0 */ or     $a0, $s0, $zero
-/* 03B4 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 03B4 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 03B8 */ addiu  $a1, $zero, 0x672
 /* 03BC */ or     $a2, $s2, $zero
 /* 03C0 */ jalr   $t9
@@ -315,7 +315,7 @@ glabel SHvines_print
 /* 03D8 */ lw     $t7, 0x0($t6)
 /* 03DC */ lw     $gp, 0x3C($sp)
 /* 03E0 */ or     $a0, $s0, $zero
-/* 03E4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 03E4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 03E8 */ addiu  $a1, $zero, 0x673
 /* 03EC */ or     $a2, $s2, $zero
 /* 03F0 */ jalr   $t9
@@ -327,7 +327,7 @@ glabel SHvines_print
 /* 0408 */ lw     $t1, 0x0($t0)
 /* 040C */ lw     $gp, 0x3C($sp)
 /* 0410 */ or     $a0, $s0, $zero
-/* 0414 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0414 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0418 */ addiu  $a1, $zero, 0x674
 /* 041C */ or     $a2, $s2, $zero
 /* 0420 */ jalr   $t9

@@ -15,18 +15,18 @@ dll_export IMIceMountain_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
 got_import func_800147EC, 0x1C
 got_import func_80014670, 0x20
 got_import func_8005DA00, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C990, 0x2C
+got_import gDLL_minic, 0x2C
 got_import func_80000860, 0x30
 got_import func_80000450, 0x34
 got_import func_8004D1D4, 0x38
-got_import D_8008C994, 0x3C
+got_import gDLL_hud, 0x3C
 dll_gp_relocs
     .word IMIceMountain_setup
     .word IMIceMountain_control
@@ -63,7 +63,7 @@ glabel IMIceMountain_setup
 /* 003C */ sw     $a2, 0x30($sp)
 /* 0040 */ lw     $t6, 0xB8($s0)
 /* 0044 */ lw     $t7, GOT_text($gp)
-/* 0048 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0048 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 004C */ sw     $t6, 0x24($sp)
 /* 0050 */ addiu  $t7, $t7, %lo(IMIceMountain_func_4D8)
 /* 0054 */ sw     $t7, 0xBC($s0)
@@ -72,15 +72,15 @@ glabel IMIceMountain_setup
 /* 0060 */ addiu  $a1, $zero, 0x1
 /* 0064 */ lw     $t9, 0x0($t8)
 /* 0068 */ or     $a2, $zero, $zero
-/* 006C */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 006C */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x18($sp)
 /* 007C */ lb     $a0, 0xAC($s0)
-/* 0080 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 0080 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 0084 */ lw     $t0, 0x0($t0)
 /* 0088 */ lw     $t1, 0x0($t0)
-/* 008C */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 008C */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ addiu  $at, $zero, 0x1
@@ -169,23 +169,23 @@ glabel IMIceMountain_setup
 /* 01D8 */ b      .L2A4
 /* 01DC */ sb     $t5, 0x0($t6)
 .L1E0:
-/* 01E0 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 01E0 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 01E4 */ lb     $a0, 0xAC($s0)
 /* 01E8 */ or     $a1, $zero, $zero
 /* 01EC */ lw     $t7, 0x0($t7)
 /* 01F0 */ addiu  $a2, $zero, 0x1
 /* 01F4 */ lw     $t8, 0x0($t7)
-/* 01F8 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 01F8 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ lw     $gp, 0x18($sp)
 /* 0208 */ lb     $a0, 0xAC($s0)
 /* 020C */ addiu  $a1, $zero, 0x5
-/* 0210 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 0210 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 0214 */ addiu  $a2, $zero, 0x1
 /* 0218 */ lw     $t0, 0x0($t0)
 /* 021C */ lw     $t1, 0x0($t0)
-/* 0220 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 0220 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x18($sp)
@@ -200,13 +200,13 @@ glabel IMIceMountain_setup
 /* 0250 */ b      .L2A4
 /* 0254 */ sb     $t2, 0x0($t3)
 .L258:
-/* 0258 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0258 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 025C */ lb     $a0, 0xAC($s0)
 /* 0260 */ addiu  $a1, $zero, 0x2
 /* 0264 */ lw     $t4, 0x0($t4)
 /* 0268 */ addiu  $a2, $zero, 0x1
 /* 026C */ lw     $t5, 0x0($t4)
-/* 0270 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0270 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $t7, 0x24($sp)
@@ -220,33 +220,33 @@ glabel IMIceMountain_setup
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x18($sp)
 .L2A4:
-/* 02A4 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 02A4 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 02A8 */ lb     $a0, 0xAC($s0)
 /* 02AC */ addiu  $a1, $zero, 0x3
 /* 02B0 */ lw     $t8, 0x0($t8)
 /* 02B4 */ addiu  $a2, $zero, 0x1
 /* 02B8 */ lw     $t0, 0x0($t8)
-/* 02BC */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 02BC */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x18($sp)
 /* 02CC */ lb     $a0, 0xAC($s0)
 /* 02D0 */ addiu  $a1, $zero, 0x4
-/* 02D4 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 02D4 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 02D8 */ addiu  $a2, $zero, 0x1
 /* 02DC */ lw     $t1, 0x0($t1)
 /* 02E0 */ lw     $t2, 0x0($t1)
-/* 02E4 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 02E4 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ lw     $gp, 0x18($sp)
 /* 02F4 */ lb     $a0, 0xAC($s0)
 /* 02F8 */ addiu  $a1, $zero, 0x7
-/* 02FC */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 02FC */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 0300 */ addiu  $a2, $zero, 0x1
 /* 0304 */ lw     $t3, 0x0($t3)
 /* 0308 */ lw     $t4, 0x0($t3)
-/* 030C */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 030C */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
 /* 0318 */ lw     $gp, 0x18($sp)
@@ -275,11 +275,11 @@ glabel IMIceMountain_control
 /* 0360 */ sw     $t6, 0x24($sp)
 /* 0364 */ lw     $gp, 0x18($sp)
 /* 0368 */ lw     $a1, 0x28($sp)
-/* 036C */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 036C */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0370 */ lb     $a0, 0xAC($a1)
 /* 0374 */ lw     $t7, 0x0($t7)
 /* 0378 */ lw     $t8, 0x0($t7)
-/* 037C */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 037C */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ addiu  $at, $zero, 0x1
@@ -416,7 +416,7 @@ glabel IMIceMountain_func_4D8
 /* 0534 */ lbu    $v0, 0x98($s3)
 /* 0538 */ blezl  $v0, .L670
 /* 053C */ or     $v0, $zero, $zero
-/* 0540 */ lw     $s5, GOT_D_8008C990($gp)
+/* 0540 */ lw     $s5, GOT_gDLL_minic($gp)
 .L544:
 /* 0544 */ lbu    $t8, 0x8E($s2)
 /* 0548 */ or     $a0, $s0, $zero
@@ -483,7 +483,7 @@ glabel IMIceMountain_func_4D8
 /* 063C */ lw     $gp, 0x38($sp)
 /* 0640 */ addiu  $a0, $zero, 0x1
 /* 0644 */ lw     $t0, 0x0($t9)
-/* 0648 */ lw     $t9, 0x1C($t0)  # D_8008C990[6]
+/* 0648 */ lw     $t9, 0x1C($t0)  # gDLL_minic[6]
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $gp, 0x38($sp)
@@ -535,7 +535,7 @@ glabel IMIceMountain_func_694
 /* 06F8 */ lw     $gp, 0x20($sp)
 /* 06FC */ beqz   $v0, .LAA0
 /* 0700 */ lw     $a3, 0x2C($sp)
-/* 0704 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0704 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0708 */ addiu  $t7, $zero, 0x1
 /* 070C */ sb     $t7, 0x0($a3)
 /* 0710 */ lw     $t8, 0x0($t8)
@@ -543,7 +543,7 @@ glabel IMIceMountain_func_694
 /* 0718 */ addiu  $a1, $zero, 0x2
 /* 071C */ lw     $t9, 0x0($t8)
 /* 0720 */ or     $a2, $zero, $zero
-/* 0724 */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 0724 */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 0728 */ jalr   $t9
 /* 072C */ nop
 /* 0730 */ b      .LAA0
@@ -557,7 +557,7 @@ glabel IMIceMountain_func_694
 /* 074C */ lw     $gp, 0x20($sp)
 /* 0750 */ beqz   $v0, .LAA0
 /* 0754 */ lw     $a3, 0x2C($sp)
-/* 0758 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 0758 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 075C */ addiu  $t0, $zero, 0x2
 /* 0760 */ sb     $t0, 0x0($a3)
 /* 0764 */ lw     $t1, 0x0($t1)
@@ -565,7 +565,7 @@ glabel IMIceMountain_func_694
 /* 076C */ addiu  $a1, $zero, 0x6
 /* 0770 */ lw     $t2, 0x0($t1)
 /* 0774 */ addiu  $a2, $zero, 0x1
-/* 0778 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 0778 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 077C */ jalr   $t9
 /* 0780 */ nop
 /* 0784 */ b      .LAA0
@@ -579,24 +579,24 @@ glabel IMIceMountain_func_694
 /* 07A0 */ lw     $gp, 0x20($sp)
 /* 07A4 */ beqz   $v0, .L804
 /* 07A8 */ lw     $a3, 0x2C($sp)
-/* 07AC */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 07AC */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 07B0 */ lb     $a0, 0xAC($s0)
 /* 07B4 */ sw     $a3, 0x2C($sp)
 /* 07B8 */ lw     $t3, 0x0($t3)
 /* 07BC */ or     $a1, $zero, $zero
 /* 07C0 */ or     $a2, $zero, $zero
 /* 07C4 */ lw     $t4, 0x0($t3)
-/* 07C8 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 07C8 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 07CC */ jalr   $t9
 /* 07D0 */ nop
 /* 07D4 */ lw     $gp, 0x20($sp)
 /* 07D8 */ lb     $a0, 0xAC($s0)
 /* 07DC */ addiu  $a1, $zero, 0x5
-/* 07E0 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 07E0 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 07E4 */ or     $a2, $zero, $zero
 /* 07E8 */ lw     $t5, 0x0($t5)
 /* 07EC */ lw     $t6, 0x0($t5)
-/* 07F0 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 07F0 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 07F4 */ jalr   $t9
 /* 07F8 */ nop
 /* 07FC */ lw     $gp, 0x20($sp)
@@ -676,10 +676,10 @@ glabel IMIceMountain_func_694
 /* 091C */ sw     $zero, 0x14($sp)
 /* 0920 */ lw     $gp, 0x20($sp)
 /* 0924 */ addiu  $a0, $zero, 0x1
-/* 0928 */ lw     $t0, GOT_D_8008C990($gp)
+/* 0928 */ lw     $t0, GOT_gDLL_minic($gp)
 /* 092C */ lw     $t0, 0x0($t0)
 /* 0930 */ lw     $t1, 0x0($t0)
-/* 0934 */ lw     $t9, 0x1C($t1)  # D_8008C990[6]
+/* 0934 */ lw     $t9, 0x1C($t1)  # gDLL_minic[6]
 /* 0938 */ jalr   $t9
 /* 093C */ nop
 /* 0940 */ lw     $gp, 0x20($sp)
@@ -700,53 +700,53 @@ glabel IMIceMountain_func_694
 /* 0974 */ andi   $t4, $t3, 0x1
 /* 0978 */ beql   $t4, $zero, .LAA4
 /* 097C */ lw     $ra, 0x24($sp)
-/* 0980 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0980 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 0984 */ lb     $a0, 0xAC($s0)
 /* 0988 */ sw     $a3, 0x2C($sp)
 /* 098C */ lw     $t5, 0x0($t5)
 /* 0990 */ addiu  $a1, $zero, 0x2
 /* 0994 */ lw     $t6, 0x0($t5)
-/* 0998 */ lw     $t9, 0x44($t6)  # D_8008C9F4[16]
+/* 0998 */ lw     $t9, 0x44($t6)  # gDLL_gameplay[16]
 /* 099C */ jalr   $t9
 /* 09A0 */ nop
 /* 09A4 */ lw     $gp, 0x20($sp)
 /* 09A8 */ lb     $a0, 0xAC($s0)
 /* 09AC */ addiu  $a1, $zero, 0x3
-/* 09B0 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 09B0 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 09B4 */ or     $a2, $zero, $zero
 /* 09B8 */ lw     $t7, 0x0($t7)
 /* 09BC */ lw     $t8, 0x0($t7)
-/* 09C0 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 09C0 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 09C4 */ jalr   $t9
 /* 09C8 */ nop
 /* 09CC */ lw     $gp, 0x20($sp)
 /* 09D0 */ lb     $a0, 0xAC($s0)
 /* 09D4 */ addiu  $a1, $zero, 0x4
-/* 09D8 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 09D8 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 09DC */ or     $a2, $zero, $zero
 /* 09E0 */ lw     $t0, 0x0($t0)
 /* 09E4 */ lw     $t1, 0x0($t0)
-/* 09E8 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 09E8 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 09EC */ jalr   $t9
 /* 09F0 */ nop
 /* 09F4 */ lw     $gp, 0x20($sp)
 /* 09F8 */ lb     $a0, 0xAC($s0)
 /* 09FC */ addiu  $a1, $zero, 0x6
-/* 0A00 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0A00 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 0A04 */ or     $a2, $zero, $zero
 /* 0A08 */ lw     $t2, 0x0($t2)
 /* 0A0C */ lw     $t3, 0x0($t2)
-/* 0A10 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 0A10 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 0A14 */ jalr   $t9
 /* 0A18 */ nop
 /* 0A1C */ lw     $gp, 0x20($sp)
 /* 0A20 */ lb     $a0, 0xAC($s0)
 /* 0A24 */ addiu  $a1, $zero, 0x7
-/* 0A28 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0A28 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0A2C */ or     $a2, $zero, $zero
 /* 0A30 */ lw     $t4, 0x0($t4)
 /* 0A34 */ lw     $t5, 0x0($t4)
-/* 0A38 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0A38 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
 /* 0A44 */ lw     $a3, 0x2C($sp)
@@ -791,11 +791,11 @@ glabel IMIceMountain_func_AB4
 /* 0AC8 */ sw     $gp, 0x18($sp)
 /* 0ACC */ sw     $a0, 0x28($sp)
 /* 0AD0 */ sw     $a1, 0x2C($sp)
-/* 0AD4 */ lw     $t6, GOT_D_8008C994($gp)
+/* 0AD4 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 0AD8 */ addiu  $a0, $zero, 0x7
 /* 0ADC */ lw     $t6, 0x0($t6)
 /* 0AE0 */ lw     $t7, 0x0($t6)
-/* 0AE4 */ lw     $t9, 0x40($t7)  # D_8008C994[15]
+/* 0AE4 */ lw     $t9, 0x40($t7)  # gDLL_hud[15]
 /* 0AE8 */ jalr   $t9
 /* 0AEC */ nop
 /* 0AF0 */ lw     $gp, 0x18($sp)
@@ -846,7 +846,7 @@ glabel IMIceMountain_func_AB4
 .LBA4:
 /* 0BA4 */ or     $v1, $zero, $zero
 .LBA8:
-/* 0BA8 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0BA8 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0BAC */ lw     $t3, 0x28($sp)
 /* 0BB0 */ addiu  $a1, $zero, 0x1
 /* 0BB4 */ lw     $t4, 0x0($t4)
@@ -854,7 +854,7 @@ glabel IMIceMountain_func_AB4
 /* 0BBC */ sw     $v1, 0x24($sp)
 /* 0BC0 */ lw     $t5, 0x0($t4)
 /* 0BC4 */ addiu  $a2, $zero, 0x1
-/* 0BC8 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0BC8 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0BCC */ jalr   $t9
 /* 0BD0 */ nop
 /* 0BD4 */ lw     $v1, 0x24($sp)
@@ -862,11 +862,11 @@ glabel IMIceMountain_func_AB4
 /* 0BDC */ lw     $gp, 0x18($sp)
 /* 0BE0 */ bne    $v1, $at, .LC30
 /* 0BE4 */ lw     $t2, 0x2C($sp)
-/* 0BE8 */ lw     $t6, GOT_D_8008C994($gp)
+/* 0BE8 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 0BEC */ addiu  $a0, $zero, 0x1
 /* 0BF0 */ lw     $t6, 0x0($t6)
 /* 0BF4 */ lw     $t7, 0x0($t6)
-/* 0BF8 */ lw     $t9, 0x40($t7)  # D_8008C994[15]
+/* 0BF8 */ lw     $t9, 0x40($t7)  # gDLL_hud[15]
 /* 0BFC */ jalr   $t9
 /* 0C00 */ nop
 /* 0C04 */ lw     $t0, 0x2C($sp)

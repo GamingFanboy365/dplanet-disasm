@@ -20,16 +20,16 @@ got_import dllFree, 0x14
 got_import func_800233F4, 0x18
 got_import func_800213EC, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80016144, 0x24
-got_import func_80016110, 0x28
+got_import sinCosF_B, 0x24
+got_import sinCosF_A, 0x28
 got_import D_8008C950, 0x2C
 got_import func_80022338, 0x30
 got_import func_8002B5A4, 0x34
-got_import D_8008C9A4, 0x38
-got_import D_8008C9C4, 0x3C
+got_import gDLL_amsfx, 0x38
+got_import gDLL_partfx, 0x3C
 got_import func_80035000, 0x40
-got_import D_8008C9B8, 0x44
-got_import D_8008C9B4, 0x48
+got_import gDLL_modgfx, 0x44
+got_import gDLL_expgfx, 0x48
 dll_gp_relocs
     .word SB_CannonBall_setup
     .word SB_CannonBall_control
@@ -276,7 +276,7 @@ glabel SB_CannonBall_control
 /* 0368 */ ori    $at, $zero, 0xFFFF
 /* 036C */ addu   $v0, $v0, $at
 .L370:
-/* 0370 */ lw     $t9, GOT_func_80016144($gp)
+/* 0370 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0374 */ sll    $a0, $v0, 16
 /* 0378 */ sra    $t6, $a0, 16
 /* 037C */ or     $a0, $t6, $zero
@@ -286,7 +286,7 @@ glabel SB_CannonBall_control
 /* 038C */ lw     $gp, 0x40($sp)
 /* 0390 */ lw     $a0, 0x48($sp)
 /* 0394 */ swc1   $f0, 0x80($sp)
-/* 0398 */ lw     $t9, GOT_func_80016110($gp)
+/* 0398 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lui    $at, 0x4100
@@ -396,7 +396,7 @@ glabel SB_CannonBall_control
 .L53C:
 /* 053C */ beqz   $a0, .L590
 /* 0540 */ nop
-/* 0544 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0544 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0548 */ sw     $zero, 0x10($sp)
 /* 054C */ sw     $zero, 0x14($sp)
 /* 0550 */ lw     $t0, 0x0($t0)
@@ -405,7 +405,7 @@ glabel SB_CannonBall_control
 /* 055C */ lw     $t1, 0x0($t0)
 /* 0560 */ addiu  $a1, $zero, 0x95
 /* 0564 */ addiu  $a2, $zero, 0x7F
-/* 0568 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0568 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 056C */ or     $a3, $zero, $zero
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
@@ -428,7 +428,7 @@ glabel SB_CannonBall_control
 /* 05B4 */ sltu   $at, $t7, $t5
 /* 05B8 */ beql   $at, $zero, .L600
 /* 05BC */ lw     $ra, 0x44($sp)
-/* 05C0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 05C0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 05C4 */ sw     $zero, 0x10($sp)
 /* 05C8 */ sw     $zero, 0x14($sp)
 /* 05CC */ lw     $t8, 0x0($t8)
@@ -437,7 +437,7 @@ glabel SB_CannonBall_control
 /* 05D8 */ lw     $t0, 0x0($t8)
 /* 05DC */ addiu  $a1, $zero, 0x507
 /* 05E0 */ addiu  $a2, $zero, 0x7F
-/* 05E4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 05E4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 05E8 */ or     $a3, $zero, $zero
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
@@ -491,7 +491,7 @@ glabel SB_CannonBall_update
 /* 069C */ lw     $ra, 0x3C($sp)
 /* 06A0 */ bnel   $v0, $zero, .L838
 /* 06A4 */ lw     $ra, 0x3C($sp)
-/* 06A8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 06A8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 06AC */ sw     $zero, 0x10($sp)
 /* 06B0 */ sw     $zero, 0x14($sp)
 /* 06B4 */ lw     $t1, 0x0($t1)
@@ -500,7 +500,7 @@ glabel SB_CannonBall_update
 /* 06C0 */ lw     $t2, 0x0($t1)
 /* 06C4 */ addiu  $a1, $zero, 0x95
 /* 06C8 */ addiu  $a2, $zero, 0x7F
-/* 06CC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 06CC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 06D0 */ or     $a3, $zero, $zero
 /* 06D4 */ jalr   $t9
 /* 06D8 */ nop
@@ -508,7 +508,7 @@ glabel SB_CannonBall_update
 /* 06E0 */ lw     $gp, 0x38($sp)
 /* 06E4 */ addiu  $t5, $zero, -0x1
 /* 06E8 */ lh     $t3, 0x58($v0)
-/* 06EC */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 06EC */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 06F0 */ or     $a0, $s2, $zero
 /* 06F4 */ andi   $t4, $t3, 0xFFFE
 /* 06F8 */ sh     $t4, 0x58($v0)
@@ -518,7 +518,7 @@ glabel SB_CannonBall_update
 /* 0708 */ lw     $t7, 0x0($t6)
 /* 070C */ addiu  $a1, $zero, 0xA8
 /* 0710 */ or     $a2, $zero, $zero
-/* 0714 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0714 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0718 */ addiu  $a3, $zero, 0x1
 /* 071C */ jalr   $t9
 /* 0720 */ nop
@@ -529,7 +529,7 @@ glabel SB_CannonBall_update
 /* 0734 */ lw     $t1, 0x0($t0)
 /* 0738 */ lw     $gp, 0x38($sp)
 /* 073C */ or     $a0, $s2, $zero
-/* 0740 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0740 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0744 */ addiu  $a1, $zero, 0xA8
 /* 0748 */ or     $a2, $zero, $zero
 /* 074C */ jalr   $t9
@@ -541,7 +541,7 @@ glabel SB_CannonBall_update
 /* 0764 */ lw     $t4, 0x0($t3)
 /* 0768 */ lw     $gp, 0x38($sp)
 /* 076C */ or     $a0, $s2, $zero
-/* 0770 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0770 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0774 */ addiu  $a1, $zero, 0xA8
 /* 0778 */ or     $a2, $zero, $zero
 /* 077C */ jalr   $t9
@@ -553,7 +553,7 @@ glabel SB_CannonBall_update
 /* 0794 */ lw     $t7, 0x0($t6)
 /* 0798 */ lw     $gp, 0x38($sp)
 /* 079C */ or     $a0, $s2, $zero
-/* 07A0 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 07A0 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 07A4 */ addiu  $a1, $zero, 0xA8
 /* 07A8 */ or     $a2, $zero, $zero
 /* 07AC */ jalr   $t9
@@ -568,7 +568,7 @@ glabel SB_CannonBall_update
 /* 07CC */ lw     $t1, 0x0($t0)
 /* 07D0 */ or     $a0, $s2, $zero
 /* 07D4 */ addiu  $a1, $zero, 0xA9
-/* 07D8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 07D8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 07DC */ or     $a2, $zero, $zero
 /* 07E0 */ addiu  $a3, $zero, 0x1
 /* 07E4 */ jalr   $t9
@@ -583,10 +583,10 @@ glabel SB_CannonBall_update
 /* 0808 */ lw     $a0, 0x34($s3)
 /* 080C */ beql   $a0, $zero, .L834
 /* 0810 */ sw     $zero, 0x34($s3)
-/* 0814 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0814 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0818 */ lw     $t4, 0x0($t4)
 /* 081C */ lw     $t5, 0x0($t4)
-/* 0820 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0820 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
 /* 082C */ lw     $gp, 0x38($sp)
@@ -635,21 +635,21 @@ glabel SB_CannonBall_free
 /* 08B4 */ sw     $ra, 0x1C($sp)
 /* 08B8 */ sw     $gp, 0x18($sp)
 /* 08BC */ sw     $a1, 0x2C($sp)
-/* 08C0 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 08C0 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 08C4 */ lw     $t6, 0xB8($a0)
 /* 08C8 */ sw     $a0, 0x28($sp)
 /* 08CC */ lw     $t7, 0x0($t7)
 /* 08D0 */ sw     $t6, 0x24($sp)
 /* 08D4 */ lw     $t8, 0x0($t7)
-/* 08D8 */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 08D8 */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 08DC */ jalr   $t9
 /* 08E0 */ nop
 /* 08E4 */ lw     $gp, 0x18($sp)
 /* 08E8 */ lw     $a0, 0x28($sp)
-/* 08EC */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 08EC */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 08F0 */ lw     $t0, 0x0($t0)
 /* 08F4 */ lw     $t1, 0x0($t0)
-/* 08F8 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 08F8 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
 /* 0904 */ lw     $t2, 0x2C($sp)

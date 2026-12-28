@@ -24,16 +24,16 @@ got_import func_80026128, 0x24
 got_import func_80014670, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C9C4, 0x34
+got_import gDLL_partfx, 0x34
 got_import func_800013BC, 0x38
 got_import func_80003B70, 0x3C
-got_import func_800155C4, 0x40
-got_import D_8008C9A4, 0x44
+got_import mathRnd, 0x40
+got_import gDLL_amsfx, 0x44
 got_import dllLoad, 0x48
 got_import dllFree, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008C9B8, 0x54
-got_import D_8008C9B4, 0x58
+got_import gDLL_modgfx, 0x54
+got_import gDLL_expgfx, 0x58
 got_import func_800588D4, 0x5C
 dll_gp_relocs
     .word DRCollapsePieac_setup
@@ -365,7 +365,7 @@ glabel DRCollapsePieac_func_3AC
 /* 0470 */ neg.s  $f6, $f0
 /* 0474 */ lw     $at, GOT_ro($gp)
 /* 0478 */ mul.s  $f10, $f6, $f8
-/* 047C */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 047C */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0480 */ addiu  $t1, $zero, -0x1
 /* 0484 */ or     $a0, $s0, $zero
 /* 0488 */ addiu  $a1, $zero, 0x67A
@@ -381,7 +381,7 @@ glabel DRCollapsePieac_func_3AC
 /* 04B0 */ sw     $zero, 0x14($sp)
 /* 04B4 */ sw     $t1, 0x10($sp)
 /* 04B8 */ lw     $t3, 0x0($t2)
-/* 04BC */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 04BC */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x30($sp)
@@ -397,13 +397,13 @@ glabel DRCollapsePieac_func_3AC
 /* 04F0 */ lw     $gp, 0x30($sp)
 /* 04F4 */ or     $a0, $zero, $zero
 /* 04F8 */ addiu  $a1, $zero, 0x2
-/* 04FC */ lw     $t9, GOT_func_800155C4($gp)
+/* 04FC */ lw     $t9, GOT_mathRnd($gp)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x30($sp)
 /* 050C */ sw     $zero, 0x10($sp)
 /* 0510 */ sw     $zero, 0x14($sp)
-/* 0514 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0514 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0518 */ sw     $zero, 0x18($sp)
 /* 051C */ addiu  $a1, $v0, 0x8C0
 /* 0520 */ lw     $t5, 0x0($t5)
@@ -412,7 +412,7 @@ glabel DRCollapsePieac_func_3AC
 /* 052C */ lw     $t8, 0x0($t5)
 /* 0530 */ or     $a0, $s0, $zero
 /* 0534 */ addiu  $a2, $zero, 0x7F
-/* 0538 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0538 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 053C */ or     $a3, $zero, $zero
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
@@ -596,19 +596,19 @@ glabel DRCollapsePieac_free
 /* 07C0 */ sw     $gp, 0x18($sp)
 /* 07C4 */ sw     $a0, 0x20($sp)
 /* 07C8 */ sw     $a1, 0x24($sp)
-/* 07CC */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 07CC */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 07D0 */ lw     $a0, 0x20($sp)
 /* 07D4 */ lw     $t6, 0x0($t6)
 /* 07D8 */ lw     $t7, 0x0($t6)
-/* 07DC */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 07DC */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $gp, 0x18($sp)
 /* 07EC */ lw     $a0, 0x20($sp)
-/* 07F0 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 07F0 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 07F4 */ lw     $t8, 0x0($t8)
 /* 07F8 */ lw     $t0, 0x0($t8)
-/* 07FC */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 07FC */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0800 */ jalr   $t9
 /* 0804 */ nop
 /* 0808 */ lw     $gp, 0x18($sp)
@@ -658,7 +658,7 @@ glabel DRCollapsePieac_func_840
 /* 0898 */ lb     $t6, 0x18($s1)
 /* 089C */ sll    $t7, $t6, 8
 /* 08A0 */ sh     $t7, 0x0($s0)
-/* 08A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ mtc1   $v0, $f16
@@ -667,7 +667,7 @@ glabel DRCollapsePieac_func_840
 /* 08BC */ cvt.s.w $f18, $f16
 /* 08C0 */ addiu  $a1, $zero, 0x190
 /* 08C4 */ swc1   $f18, 0x0($s2)
-/* 08C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ mtc1   $v0, $f4
@@ -676,7 +676,7 @@ glabel DRCollapsePieac_func_840
 /* 08E0 */ cvt.s.w $f6, $f4
 /* 08E4 */ addiu  $a1, $zero, 0x190
 /* 08E8 */ swc1   $f6, 0x4($s2)
-/* 08EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 08EC */ lw     $t9, GOT_mathRnd($gp)
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ mtc1   $v0, $f8
@@ -706,7 +706,7 @@ glabel DRCollapsePieac_func_840
 /* 0958 */ lh     $t9, 0x1A($s1)
 /* 095C */ beql   $t9, $zero, .L9B0
 /* 0960 */ sw     $t4, 0x14($s2)
-/* 0964 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0964 */ lw     $t9, GOT_mathRnd($gp)
 /* 0968 */ or     $a0, $zero, $zero
 /* 096C */ addiu  $a1, $zero, 0x64
 /* 0970 */ jalr   $t9

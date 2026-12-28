@@ -24,16 +24,16 @@ got_import func_80060B20, 0x24
 got_import func_80035000, 0x28
 got_import func_80014A80, 0x2C
 got_import dllFree, 0x30
-got_import D_8008C9F4, 0x34
+got_import gDLL_gameplay, 0x34
 got_import func_800211B4, 0x38
-got_import func_80001884, 0x3C
+got_import camDistanceToActive, 0x3C
 got_import func_80031470, 0x40
 got_import D_8008CA24, 0x44
 got_import func_80044448, 0x48
 got_import func_8004B984, 0x4C
-got_import D_8008C974, 0x50
-got_import D_8008C9A4, 0x54
-got_import func_800155C4, 0x58
+got_import gDLL_screenfade, 0x50
+got_import gDLL_amsfx, 0x54
+got_import mathRnd, 0x58
 dll_gp_relocs
     .word CFLevelControl_setup
     .word CFLevelControl_control
@@ -372,7 +372,7 @@ glabel CFLevelControl_func_3F0
 /* 0440 */ addiu  $fp, $zero, 0x1F
 /* 0444 */ blez   $t6, .L64C
 /* 0448 */ addiu  $s3, $zero, -0x1
-/* 044C */ lw     $s7, GOT_D_8008C9F4($gp)
+/* 044C */ lw     $s7, GOT_gDLL_gameplay($gp)
 .L450:
 /* 0450 */ lw     $t7, 0x54($sp)
 /* 0454 */ lw     $t9, 0x5C($sp)
@@ -426,7 +426,7 @@ glabel CFLevelControl_func_3F0
 /* 0500 */ lb     $a0, 0xAC($s6)
 /* 0504 */ lbu    $a1, 0x2($s5)
 /* 0508 */ lw     $t2, 0x0($t1)
-/* 050C */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 050C */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ addiu  $t3, $zero, 0x1
@@ -466,7 +466,7 @@ glabel CFLevelControl_func_3F0
 /* 0598 */ lw     $t0, 0x0($t8)
 /* 059C */ lb     $a0, 0xAC($s6)
 /* 05A0 */ or     $a1, $s0, $zero
-/* 05A4 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 05A4 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 05A8 */ or     $a2, $zero, $zero
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
@@ -494,7 +494,7 @@ glabel CFLevelControl_func_3F0
 /* 05F8 */ or     $a1, $s0, $zero
 /* 05FC */ lw     $t5, 0x0($t4)
 /* 0600 */ addiu  $a2, $zero, 0x1
-/* 0604 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0604 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0608 */ jalr   $t9
 /* 060C */ nop
 /* 0610 */ lh     $s0, 0x2($s1)
@@ -552,7 +552,7 @@ glabel CFLevelControl_func_67C
 /* 06CC */ addiu  $s4, $zero, -0x1
 /* 06D0 */ blezl  $t6, .L800
 /* 06D4 */ lw     $ra, 0x3C($sp)
-/* 06D8 */ lw     $fp, GOT_D_8008C9F4($gp)
+/* 06D8 */ lw     $fp, GOT_gDLL_gameplay($gp)
 /* 06DC */ sll    $t7, $s6, 3
 .L6E0:
 /* 06E0 */ addu   $s2, $t7, $s7
@@ -627,7 +627,7 @@ glabel CFLevelControl_func_67C
 /* 07CC */ lw     $t3, 0x0($t2)
 /* 07D0 */ addiu  $a2, $zero, 0x1
 /* 07D4 */ lb     $a0, 0xAC($t1)
-/* 07D8 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 07D8 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
 /* 07E4 */ lw     $gp, 0x34($sp)
@@ -790,7 +790,7 @@ glabel CFLevelControl_func_9EC
 /* 0A1C */ or     $v0, $s2, $zero
 /* 0A20 */ beqz   $s2, .LACC
 /* 0A24 */ addiu  $s2, $s2, -0x1
-/* 0A28 */ lw     $s3, GOT_D_8008C9F4($gp)
+/* 0A28 */ lw     $s3, GOT_gDLL_gameplay($gp)
 .LA2C:
 /* 0A2C */ lw     $t9, GOT_func_800147EC($gp)
 /* 0A30 */ lh     $a0, 0x4($s1)
@@ -818,7 +818,7 @@ glabel CFLevelControl_func_9EC
 /* 0A88 */ lbu    $a1, 0x6($s1)
 /* 0A8C */ lw     $t0, 0x0($t8)
 /* 0A90 */ or     $a2, $zero, $zero
-/* 0A94 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 0A94 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 0A98 */ jalr   $t9
 /* 0A9C */ nop
 /* 0AA0 */ lw     $gp, 0x28($sp)
@@ -857,7 +857,7 @@ glabel CFLevelControl_func_AE8
 /* 0B14 */ or     $v0, $s1, $zero
 /* 0B18 */ beqz   $s1, .LBA0
 /* 0B1C */ addiu  $s1, $s1, -0x1
-/* 0B20 */ lw     $s2, GOT_D_8008C9F4($gp)
+/* 0B20 */ lw     $s2, GOT_gDLL_gameplay($gp)
 .LB24:
 /* 0B24 */ lw     $t9, GOT_func_800147EC($gp)
 /* 0B28 */ lh     $a0, 0x0($s0)
@@ -876,7 +876,7 @@ glabel CFLevelControl_func_AE8
 /* 0B5C */ lh     $a1, 0x4($s0)
 /* 0B60 */ lw     $t7, 0x0($t6)
 /* 0B64 */ addiu  $a2, $zero, 0x1
-/* 0B68 */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 0B68 */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 0B6C */ jalr   $t9
 /* 0B70 */ nop
 /* 0B74 */ lw     $gp, 0x20($sp)
@@ -920,7 +920,7 @@ glabel CFLevelControl_func_BB8
 /* 0BFC */ addiu  $s2, $s2, -0x1
 /* 0C00 */ addiu  $s6, $zero, 0x1
 /* 0C04 */ addiu  $s5, $sp, 0x44
-/* 0C08 */ lw     $s4, GOT_D_8008C9F4($gp)
+/* 0C08 */ lw     $s4, GOT_gDLL_gameplay($gp)
 /* 0C0C */ addiu  $s3, $zero, -0x1
 .LC10:
 /* 0C10 */ lh     $a0, 0x10($s1)
@@ -940,7 +940,7 @@ glabel CFLevelControl_func_BB8
 /* 0C44 */ lw     $gp, 0x30($sp)
 /* 0C48 */ beqz   $v0, .LD88
 /* 0C4C */ or     $s0, $v0, $zero
-/* 0C50 */ lw     $t9, GOT_func_80001884($gp)
+/* 0C50 */ lw     $t9, GOT_camDistanceToActive($gp)
 /* 0C54 */ lwc1   $f12, 0x0($v0)
 /* 0C58 */ lwc1   $f14, 0x4($v0)
 /* 0C5C */ jalr   $t9
@@ -990,7 +990,7 @@ glabel CFLevelControl_func_BB8
 /* 0D08 */ lbu    $a1, 0xE($s1)
 /* 0D0C */ lw     $t0, 0x0($t8)
 /* 0D10 */ andi   $a2, $zero, 0xFF
-/* 0D14 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 0D14 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
 /* 0D20 */ b      .LD88
@@ -1017,7 +1017,7 @@ glabel CFLevelControl_func_BB8
 /* 0D6C */ lbu    $a1, 0xE($s1)
 /* 0D70 */ lw     $t2, 0x0($t1)
 /* 0D74 */ andi   $a2, $s6, 0xFF
-/* 0D78 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 0D78 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
 /* 0D84 */ lw     $gp, 0x30($sp)
@@ -1119,19 +1119,19 @@ glabel CFLevelControl_func_EC8
 /* 0ED8 */ sw     $ra, 0x1C($sp)
 /* 0EDC */ sw     $gp, 0x18($sp)
 /* 0EE0 */ or     $a2, $a0, $zero
-/* 0EE4 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0EE4 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0EE8 */ sw     $a2, 0x28($sp)
 /* 0EEC */ lw     $t6, 0x0($t6)
 /* 0EF0 */ lw     $t7, 0x0($t6)
-/* 0EF4 */ lw     $t9, 0x80($t7)  # D_8008C9F4[31]
+/* 0EF4 */ lw     $t9, 0x80($t7)  # gDLL_gameplay[31]
 /* 0EF8 */ jalr   $t9
 /* 0EFC */ nop
 /* 0F00 */ lw     $gp, 0x18($sp)
 /* 0F04 */ sh     $v0, 0x26($sp)
-/* 0F08 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 0F08 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 0F0C */ lw     $t3, 0x0($t3)
 /* 0F10 */ lw     $t4, 0x0($t3)
-/* 0F14 */ lw     $t9, 0x7C($t4)  # D_8008C9F4[30]
+/* 0F14 */ lw     $t9, 0x7C($t4)  # gDLL_gameplay[30]
 /* 0F18 */ jalr   $t9
 /* 0F1C */ nop
 /* 0F20 */ lh     $t1, 0x26($sp)
@@ -1221,10 +1221,10 @@ glabel CFLevelControl_func_1000
 /* 1040 */ lw     $gp, 0x18($sp)
 /* 1044 */ addiu  $a0, $zero, 0xC
 /* 1048 */ addiu  $a1, $zero, 0x17
-/* 104C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 104C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 1050 */ lw     $t6, 0x0($t6)
 /* 1054 */ lw     $t7, 0x0($t6)
-/* 1058 */ lw     $t9, 0x4C($t7)  # D_8008C9F4[18]
+/* 1058 */ lw     $t9, 0x4C($t7)  # gDLL_gameplay[18]
 /* 105C */ jalr   $t9
 /* 1060 */ nop
 /* 1064 */ beqz   $v0, .L10AC
@@ -1235,13 +1235,13 @@ glabel CFLevelControl_func_1000
 /* 1078 */ nop
 /* 107C */ beqz   $v0, .L10AC
 /* 1080 */ lw     $gp, 0x18($sp)
-/* 1084 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 1084 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 1088 */ addiu  $a0, $zero, 0xC
 /* 108C */ addiu  $a1, $zero, 0x17
 /* 1090 */ lw     $t8, 0x0($t8)
 /* 1094 */ or     $a2, $zero, $zero
 /* 1098 */ lw     $t0, 0x0($t8)
-/* 109C */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 109C */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 10A0 */ jalr   $t9
 /* 10A4 */ nop
 /* 10A8 */ lw     $gp, 0x18($sp)
@@ -1282,14 +1282,14 @@ glabel CFLevelControl_func_10BC
 /* 1128 */ lw     $t6, %lo(data_0)($t6)
 /* 112C */ beq    $v0, $t6, .L1278
 /* 1130 */ nop
-/* 1134 */ lw     $t7, GOT_D_8008C974($gp)
+/* 1134 */ lw     $t7, GOT_gDLL_screenfade($gp)
 /* 1138 */ lui    $a2, 0x3E99
 /* 113C */ ori    $a2, $a2, 0x999A
 /* 1140 */ lw     $t7, 0x0($t7)
 /* 1144 */ addiu  $a0, $zero, 0xA
 /* 1148 */ addiu  $a1, $zero, 0x2
 /* 114C */ lw     $t8, 0x0($t7)
-/* 1150 */ lw     $t9, 0x10($t8)  # D_8008C974[3]
+/* 1150 */ lw     $t9, 0x10($t8)  # gDLL_screenfade[3]
 /* 1154 */ jalr   $t9
 /* 1158 */ nop
 /* 115C */ lw     $gp, 0x28($sp)
@@ -1343,7 +1343,7 @@ glabel CFLevelControl_func_10BC
 /* 121C */ lw     $gp, 0x28($sp)
 /* 1220 */ sw     $zero, 0x10($sp)
 /* 1224 */ sw     $zero, 0x14($sp)
-/* 1228 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1228 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 122C */ sw     $zero, 0x18($sp)
 /* 1230 */ or     $a0, $s0, $zero
 /* 1234 */ lw     $t3, 0x0($t3)
@@ -1351,7 +1351,7 @@ glabel CFLevelControl_func_10BC
 /* 123C */ addiu  $a2, $zero, 0x7F
 /* 1240 */ lw     $t4, 0x0($t3)
 /* 1244 */ or     $a3, $zero, $zero
-/* 1248 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1248 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 124C */ jalr   $t9
 /* 1250 */ nop
 /* 1254 */ lw     $gp, 0x28($sp)
@@ -1364,7 +1364,7 @@ glabel CFLevelControl_func_10BC
 /* 1270 */ b      .L139C
 /* 1274 */ sw     $v0, %lo(data_0)($at)
 .L1278:
-/* 1278 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1278 */ lw     $t9, GOT_mathRnd($gp)
 /* 127C */ or     $a0, $zero, $zero
 /* 1280 */ addiu  $a1, $zero, 0x64
 /* 1284 */ jalr   $t9
@@ -1377,7 +1377,7 @@ glabel CFLevelControl_func_10BC
 /* 12A0 */ nop
 /* 12A4 */ beqz   $v0, .L139C
 /* 12A8 */ lw     $gp, 0x28($sp)
-/* 12AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 12AC */ lw     $t9, GOT_mathRnd($gp)
 /* 12B0 */ addiu  $a0, $zero, 0x5
 /* 12B4 */ addiu  $a1, $zero, 0xA
 /* 12B8 */ jalr   $t9
@@ -1387,7 +1387,7 @@ glabel CFLevelControl_func_10BC
 /* 12C8 */ sw     $v0, 0x4C($sp)
 /* 12CC */ lw     $at, GOT_ro($gp)
 /* 12D0 */ cvt.s.w $f18, $f16
-/* 12D4 */ lw     $t5, GOT_D_8008C974($gp)
+/* 12D4 */ lw     $t5, GOT_gDLL_screenfade($gp)
 /* 12D8 */ lwc1   $f4, %lo(ro_140)($at)
 /* 12DC */ lw     $at, GOT_ro($gp)
 /* 12E0 */ lw     $t5, 0x0($t5)
@@ -1396,7 +1396,7 @@ glabel CFLevelControl_func_10BC
 /* 12EC */ lwc1   $f8, %lo(ro_144)($at)
 /* 12F0 */ lw     $t6, 0x0($t5)
 /* 12F4 */ addiu  $a1, $zero, 0x2
-/* 12F8 */ lw     $t9, 0x10($t6)  # D_8008C974[3]
+/* 12F8 */ lw     $t9, 0x10($t6)  # gDLL_screenfade[3]
 /* 12FC */ add.s  $f10, $f6, $f8
 /* 1300 */ mfc1   $a2, $f10
 /* 1304 */ jalr   $t9
@@ -1420,7 +1420,7 @@ glabel CFLevelControl_func_10BC
 /* 134C */ lw     $gp, 0x28($sp)
 /* 1350 */ lw     $a2, 0x4C($sp)
 /* 1354 */ sw     $zero, 0x10($sp)
-/* 1358 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 1358 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 135C */ sw     $zero, 0x14($sp)
 /* 1360 */ sw     $zero, 0x18($sp)
 /* 1364 */ lw     $t4, 0x0($t4)
@@ -1429,7 +1429,7 @@ glabel CFLevelControl_func_10BC
 /* 1370 */ lw     $t5, 0x0($t4)
 /* 1374 */ sll    $t2, $t2, 1
 /* 1378 */ addiu  $a2, $t2, 0x4D
-/* 137C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 137C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1380 */ andi   $t3, $a2, 0xFF
 /* 1384 */ or     $a2, $t3, $zero
 /* 1388 */ or     $a0, $s0, $zero

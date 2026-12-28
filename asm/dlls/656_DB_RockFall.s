@@ -15,21 +15,21 @@ dll_export DB_RockFall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800211B4, 0x14
 got_import dllLoad, 0x18
 got_import D_8008C950, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80014670, 0x24
-got_import D_8008C9DC, 0x28
-got_import D_8008C9C4, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_waterfx, 0x28
+got_import gDLL_partfx, 0x2C
+got_import gDLL_amsfx, 0x30
 got_import sqrtf, 0x34
 got_import D_8008C960, 0x38
 got_import func_8004DBAC, 0x3C
 got_import func_80035000, 0x40
 got_import dllFree, 0x44
-got_import D_8008C9B4, 0x48
+got_import gDLL_expgfx, 0x48
 dll_gp_relocs
     .word DB_RockFall_setup
     .word DB_RockFall_control
@@ -79,7 +79,7 @@ glabel DB_RockFall_setup
 /* 0030 */ sw     $a0, 0x28($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
 /* 0038 */ or     $a3, $a1, $zero
-/* 003C */ lw     $t9, GOT_func_800155C4($gp)
+/* 003C */ lw     $t9, GOT_mathRnd($gp)
 /* 0040 */ or     $a0, $zero, $zero
 /* 0044 */ addiu  $a1, $zero, 0x1
 /* 0048 */ jalr   $t9
@@ -273,25 +273,25 @@ glabel DB_RockFall_control
 /* 0308 */ lw     $gp, 0x28($sp)
 /* 030C */ lwc1   $f12, 0xC($s0)
 /* 0310 */ lwc1   $f14, 0x10($s0)
-/* 0314 */ lw     $t4, GOT_D_8008C9DC($gp)
+/* 0314 */ lw     $t4, GOT_gDLL_waterfx($gp)
 /* 0318 */ lw     $a2, 0x14($s0)
 /* 031C */ lui    $a3, 0x41C8
 /* 0320 */ lw     $t4, 0x0($t4)
 /* 0324 */ lw     $t5, 0x0($t4)
-/* 0328 */ lw     $t9, 0x10($t5)  # D_8008C9DC[3]
+/* 0328 */ lw     $t9, 0x10($t5)  # gDLL_waterfx[3]
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x28($sp)
 /* 0338 */ addiu  $a0, $zero, 0x1
 /* 033C */ addiu  $a1, $zero, 0xA
-/* 0340 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0340 */ lw     $t9, GOT_mathRnd($gp)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ mtc1   $v0, $f4
 /* 0350 */ lw     $gp, 0x28($sp)
 /* 0354 */ lwc1   $f12, 0xC($s0)
 /* 0358 */ cvt.s.w $f6, $f4
-/* 035C */ lw     $t7, GOT_D_8008C9DC($gp)
+/* 035C */ lw     $t7, GOT_gDLL_waterfx($gp)
 /* 0360 */ lwc1   $f14, 0x10($s0)
 /* 0364 */ lw     $a2, 0x14($s0)
 /* 0368 */ lw     $t7, 0x0($t7)
@@ -300,7 +300,7 @@ glabel DB_RockFall_control
 /* 0374 */ sw     $t6, 0x14($sp)
 /* 0378 */ swc1   $f6, 0x10($sp)
 /* 037C */ lw     $t8, 0x0($t7)
-/* 0380 */ lw     $t9, 0x14($t8)  # D_8008C9DC[4]
+/* 0380 */ lw     $t9, 0x14($t8)  # gDLL_waterfx[4]
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
 /* 038C */ lw     $t3, 0xA4($sp)
@@ -314,7 +314,7 @@ glabel DB_RockFall_control
 /* 03A4 */ slt    $at, $t4, $t5
 /* 03A8 */ bnez   $at, .L3DC
 /* 03AC */ addiu  $v0, $v0, -0x1
-/* 03B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 03B4 */ addiu  $a0, $zero, 0xA
 /* 03B8 */ addiu  $a1, $zero, 0x64
 /* 03BC */ jalr   $t9
@@ -452,7 +452,7 @@ glabel DB_RockFall_control
 /* 05B8 */ slti   $at, $t9, 0x15
 /* 05BC */ bnel   $at, $zero, .L660
 /* 05C0 */ mtc1   $zero, $f0
-/* 05C4 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 05C4 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 05C8 */ addiu  $t4, $zero, -0x1
 /* 05CC */ sw     $t4, 0x10($sp)
 /* 05D0 */ lw     $t5, 0x0($t5)
@@ -461,7 +461,7 @@ glabel DB_RockFall_control
 /* 05DC */ lw     $t6, 0x0($t5)
 /* 05E0 */ or     $a0, $s0, $zero
 /* 05E4 */ addiu  $a1, $zero, 0x35F
-/* 05E8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 05E8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 05EC */ or     $a2, $zero, $zero
 /* 05F0 */ or     $a3, $zero, $zero
 /* 05F4 */ jalr   $t9
@@ -469,13 +469,13 @@ glabel DB_RockFall_control
 /* 05FC */ lw     $gp, 0x28($sp)
 /* 0600 */ or     $a0, $zero, $zero
 /* 0604 */ addiu  $a1, $zero, 0x2
-/* 0608 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0608 */ lw     $t9, GOT_mathRnd($gp)
 /* 060C */ jalr   $t9
 /* 0610 */ nop
 /* 0614 */ lw     $gp, 0x28($sp)
 /* 0618 */ sw     $zero, 0x10($sp)
 /* 061C */ sw     $zero, 0x14($sp)
-/* 0620 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0620 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0624 */ sw     $zero, 0x18($sp)
 /* 0628 */ addiu  $a1, $v0, 0xACB
 /* 062C */ lw     $t8, 0x0($t8)
@@ -484,7 +484,7 @@ glabel DB_RockFall_control
 /* 0638 */ lw     $t4, 0x0($t8)
 /* 063C */ or     $a0, $s0, $zero
 /* 0640 */ addiu  $a2, $zero, 0x7F
-/* 0644 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0644 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0648 */ or     $a3, $zero, $zero
 /* 064C */ jalr   $t9
 /* 0650 */ nop
@@ -686,10 +686,10 @@ glabel DB_RockFall_free
 /* 0924 */ lw     $a0, %lo(data_0)($a0)
 /* 0928 */ lw     $gp, 0x18($sp)
 /* 092C */ lw     $a0, 0x20($sp)
-/* 0930 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0930 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0934 */ lw     $t6, 0x0($t6)
 /* 0938 */ lw     $t7, 0x0($t6)
-/* 093C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 093C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x18($sp)

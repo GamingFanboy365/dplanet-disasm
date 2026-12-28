@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80023A18, 0x10
 got_import D_8008C958, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9B4, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_expgfx, 0x20
+got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word Fall_Ladders_setup
     .word Fall_Ladders_control
@@ -126,7 +126,7 @@ glabel Fall_Ladders_control
 /* 0148 */ lh     $t2, 0xA($v1)
 /* 014C */ bgtzl  $t2, .L2A4
 /* 0150 */ lw     $ra, 0x2C($sp)
-/* 0154 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0154 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0158 */ sh     $t3, 0x8($v1)
 /* 015C */ sw     $v1, 0x30($sp)
 /* 0160 */ lw     $t4, 0x0($t4)
@@ -136,7 +136,7 @@ glabel Fall_Ladders_control
 /* 0170 */ lw     $t5, 0x0($t4)
 /* 0174 */ or     $a0, $s0, $zero
 /* 0178 */ addiu  $a1, $zero, 0x6E9
-/* 017C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 017C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0180 */ addiu  $a2, $zero, 0x7F
 /* 0184 */ or     $a3, $zero, $zero
 /* 0188 */ jalr   $t9
@@ -245,10 +245,10 @@ glabel Fall_Ladders_free
 /* 02E8 */ sw     $ra, 0x1C($sp)
 /* 02EC */ sw     $gp, 0x18($sp)
 /* 02F0 */ sw     $a1, 0x24($sp)
-/* 02F4 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 02F4 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 02F8 */ lw     $t6, 0x0($t6)
 /* 02FC */ lw     $t7, 0x0($t6)
-/* 0300 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0300 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x18($sp)
@@ -294,13 +294,13 @@ glabel Fall_Ladders_func_344
 /* 038C */ nop
 /* 0390 */ bnez   $v0, .L3C0
 /* 0394 */ lw     $gp, 0x18($sp)
-/* 0398 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0398 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 039C */ or     $a0, $zero, $zero
 /* 03A0 */ lw     $a1, 0x20($sp)
 /* 03A4 */ lw     $t7, 0x0($t7)
 /* 03A8 */ addiu  $a2, $zero, -0x1
 /* 03AC */ lw     $t8, 0x0($t7)
-/* 03B0 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 03B0 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $gp, 0x18($sp)
@@ -317,13 +317,13 @@ glabel Fall_Ladders_func_344
 /* 03E4 */ nop
 /* 03E8 */ beqz   $v0, .L418
 /* 03EC */ lw     $gp, 0x18($sp)
-/* 03F0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 03F0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 03F4 */ addiu  $a0, $zero, 0x1
 /* 03F8 */ lw     $a1, 0x20($sp)
 /* 03FC */ lw     $t0, 0x0($t0)
 /* 0400 */ addiu  $a2, $zero, -0x1
 /* 0404 */ lw     $t1, 0x0($t0)
-/* 0408 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0408 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ lw     $gp, 0x18($sp)

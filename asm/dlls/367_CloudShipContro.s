@@ -16,13 +16,13 @@ dll_header_end
 
 dll_got
 got_import func_80031620, 0x10
-got_import D_8008C9E4, 0x14
+got_import gDLL_curves, 0x14
 got_import func_80031980, 0x18
 got_import func_8003168C, 0x1C
 got_import func_80031700, 0x20
 got_import func_80035000, 0x24
 got_import func_80004500, 0x28
-got_import func_800155C4, 0x2C
+got_import mathRnd, 0x2C
 dll_gp_relocs
     .word CloudShipContro_ctor
     .word CloudShipContro_setup
@@ -99,11 +99,11 @@ glabel CloudShipContro_control
 /* 00C0 */ sw     $zero, 0x68($sp)
 /* 00C4 */ beqz   $t6, .L174
 /* 00C8 */ nop
-/* 00CC */ lw     $s0, GOT_D_8008C9E4($gp)
+/* 00CC */ lw     $s0, GOT_gDLL_curves($gp)
 /* 00D0 */ addiu  $a0, $zero, 0x4
 /* 00D4 */ lw     $t7, 0x0($s0)
 /* 00D8 */ lw     $t8, 0x0($t7)
-/* 00DC */ lw     $t9, 0x40($t8)  # D_8008C9E4[15]
+/* 00DC */ lw     $t9, 0x40($t8)  # gDLL_curves[15]
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $gp, 0x3C($sp)
@@ -112,7 +112,7 @@ glabel CloudShipContro_control
 /* 00F4 */ sw     $v0, %lo(bss_0)($at)
 /* 00F8 */ lw     $t0, 0x0($s0)
 /* 00FC */ lw     $t1, 0x0($t0)
-/* 0100 */ lw     $t9, 0x40($t1)  # D_8008C9E4[15]
+/* 0100 */ lw     $t9, 0x40($t1)  # gDLL_curves[15]
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x3C($sp)
@@ -579,7 +579,7 @@ glabel CloudShipContro_func_728
 /* 076C */ lw     $s0, GOT_data($gp)
 /* 0770 */ lw     $s2, GOT_bss($gp)
 /* 0774 */ lw     $s1, GOT_bss($gp)
-/* 0778 */ lw     $s3, GOT_D_8008C9E4($gp)
+/* 0778 */ lw     $s3, GOT_gDLL_curves($gp)
 /* 077C */ addiu  $s0, $s0, %lo(data_10)
 /* 0780 */ addiu  $s2, $s2, %lo(bss_0)
 /* 0784 */ addiu  $s1, $s1, %lo(bss_158)
@@ -590,7 +590,7 @@ glabel CloudShipContro_func_728
 /* 0794 */ lw     $t8, 0x0($t7)
 /* 0798 */ lb     $a2, 0x3($s0)
 /* 079C */ or     $a3, $zero, $zero
-/* 07A0 */ lw     $t9, 0x44($t8)  # D_8008C9E4[16]
+/* 07A0 */ lw     $t9, 0x44($t8)  # gDLL_curves[16]
 /* 07A4 */ jalr   $t9
 /* 07A8 */ nop
 /* 07AC */ beq    $v0, $s4, .L7C0
@@ -756,12 +756,12 @@ glabel CloudShipContro_func_9DC
 /* 09EC */ sw     $ra, 0x1C($sp)
 /* 09F0 */ sw     $gp, 0x18($sp)
 /* 09F4 */ sw     $a0, 0x20($sp)
-/* 09F8 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 09F8 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 09FC */ lw     $a0, GOT_bss($gp)
 /* 0A00 */ lw     $t6, 0x0($t6)
 /* 0A04 */ lw     $a0, %lo(bss_4)($a0)
 /* 0A08 */ lw     $t7, 0x0($t6)
-/* 0A0C */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 0A0C */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
 /* 0A18 */ beqz   $v0, .LA2C
@@ -802,7 +802,7 @@ glabel CloudShipContro_func_A3C
 /* 0A98 */ lui    $s6, 0xF
 /* 0A9C */ lw     $a0, GOT_bss($gp)
 /* 0AA0 */ ori    $s6, $s6, 0x2
-/* 0AA4 */ lw     $s5, GOT_D_8008C9E4($gp)
+/* 0AA4 */ lw     $s5, GOT_gDLL_curves($gp)
 /* 0AA8 */ lb     $a0, %lo(bss_130)($a0)
 .LAAC:
 /* 0AAC */ blez   $a0, .LD20
@@ -865,7 +865,7 @@ glabel CloudShipContro_func_A3C
 .LB84:
 /* 0B84 */ lw     $a0, 0x4($s0)
 /* 0B88 */ lw     $t3, 0x0($t2)
-/* 0B8C */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 0B8C */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 0B90 */ jalr   $t9
 /* 0B94 */ nop
 /* 0B98 */ beqz   $v0, .LC94
@@ -910,7 +910,7 @@ glabel CloudShipContro_func_A3C
 /* 0C2C */ lw     $t1, 0x0($t0)
 /* 0C30 */ lw     $a2, 0x68($sp)
 /* 0C34 */ lb     $a3, 0xAC($s2)
-/* 0C38 */ lw     $t9, 0x48($t1)  # D_8008C9E4[17]
+/* 0C38 */ lw     $t9, 0x48($t1)  # gDLL_curves[17]
 /* 0C3C */ jalr   $t9
 /* 0C40 */ nop
 /* 0C44 */ lw     $gp, 0x44($sp)
@@ -959,7 +959,7 @@ glabel CloudShipContro_func_A3C
 /* 0CE4 */ lw     $a0, GOT_bss($gp)
 /* 0CE8 */ lw     $t3, 0x0($t2)
 /* 0CEC */ lw     $a0, %lo(bss_4)($a0)
-/* 0CF0 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 0CF0 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 0CF4 */ jalr   $t9
 /* 0CF8 */ nop
 /* 0CFC */ lw     $gp, 0x44($sp)
@@ -1008,11 +1008,11 @@ glabel CloudShipContro_func_D64
 /* 0D90 */ sw     $gp, 0x20($sp)
 /* 0D94 */ sw     $a1, 0x64($sp)
 /* 0D98 */ sw     $a2, 0x68($sp)
-/* 0D9C */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 0D9C */ lw     $t7, GOT_gDLL_curves($gp)
 /* 0DA0 */ lw     $a0, 0x4($s1)
 /* 0DA4 */ lw     $t7, 0x0($t7)
 /* 0DA8 */ lw     $t8, 0x0($t7)
-/* 0DAC */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 0DAC */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 0DB0 */ jalr   $t9
 /* 0DB4 */ nop
 /* 0DB8 */ lw     $gp, 0x20($sp)
@@ -1033,13 +1033,13 @@ glabel CloudShipContro_func_D64
 /* 0DF0 */ lw     $a0, 0x1C($a1)
 /* 0DF4 */ bltzl  $a0, .LE6C
 /* 0DF8 */ addiu  $a3, $a3, 0x4
-/* 0DFC */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 0DFC */ lw     $t4, GOT_gDLL_curves($gp)
 /* 0E00 */ sw     $a1, 0x30($sp)
 /* 0E04 */ sw     $a2, 0x58($sp)
 /* 0E08 */ lw     $t4, 0x0($t4)
 /* 0E0C */ sw     $a3, 0x34($sp)
 /* 0E10 */ lw     $t5, 0x0($t4)
-/* 0E14 */ lw     $t9, 0x1C($t5)  # D_8008C9E4[6]
+/* 0E14 */ lw     $t9, 0x1C($t5)  # gDLL_curves[6]
 /* 0E18 */ jalr   $t9
 /* 0E1C */ nop
 /* 0E20 */ lbu    $t6, 0x31($v0)
@@ -1125,7 +1125,7 @@ glabel CloudShipContro_func_D64
 /* 0F34 */ or     $a0, $zero, $zero
 /* 0F38 */ addiu  $a1, $a2, -0x1
 /* 0F3C */ sw     $t4, 0x8($s1)
-/* 0F40 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F40 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F44 */ jalr   $t9
 /* 0F48 */ nop
 /* 0F4C */ sll    $t5, $v0, 2
@@ -1136,7 +1136,7 @@ glabel CloudShipContro_func_D64
 /* 0F60 */ b      .LFCC
 /* 0F64 */ sw     $t7, 0x4($s1)
 .LF68:
-/* 0F68 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0F68 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0F6C */ lw     $a0, 0x4($s1)
 /* 0F70 */ lb     $a2, 0xC($s1)
 /* 0F74 */ lw     $t8, 0x0($t8)
@@ -1144,7 +1144,7 @@ glabel CloudShipContro_func_D64
 /* 0F7C */ addiu  $a1, $zero, -0x1
 /* 0F80 */ lw     $t2, 0x0($t8)
 /* 0F84 */ addiu  $a3, $sp, 0x40
-/* 0F88 */ lw     $t9, 0x44($t2)  # D_8008C9E4[16]
+/* 0F88 */ lw     $t9, 0x44($t2)  # gDLL_curves[16]
 /* 0F8C */ jalr   $t9
 /* 0F90 */ nop
 /* 0F94 */ addiu  $v1, $zero, -0x1

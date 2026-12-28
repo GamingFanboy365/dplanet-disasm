@@ -23,26 +23,26 @@ got_import func_80030EF0, 0x10
 got_import func_80023914, 0x14
 got_import func_800162C8, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C9B8, 0x20
+got_import gDLL_modgfx, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
 got_import func_800147EC, 0x2C
-got_import D_8008C97C, 0x30
+got_import gDLL_animseq, 0x30
 got_import func_8002394C, 0x34
-got_import D_8008C994, 0x38
-got_import D_8008C9C4, 0x3C
+got_import gDLL_hud, 0x38
+got_import gDLL_partfx, 0x3C
 got_import func_80000450, 0x40
 got_import func_800311E4, 0x44
 got_import func_8001621C, 0x48
 got_import func_80022338, 0x4C
-got_import D_8008C9B4, 0x50
+got_import gDLL_expgfx, 0x50
 got_import func_8000F64C, 0x54
 got_import func_8000F6CC, 0x58
 got_import D_8008C950, 0x5C
-got_import D_8008C9A4, 0x60
+got_import gDLL_amsfx, 0x60
 got_import func_80035000, 0x64
 got_import func_80031080, 0x68
-got_import D_8008C9E0, 0x6C
+got_import gDLL_walkgroups, 0x6C
 dll_gp_relocs
     .word GPbonfire_setup
     .word GPbonfire_control
@@ -175,7 +175,7 @@ glabel GPbonfire_control
 /* 01A8 */ lbu    $t3, 0x0($s2)
 /* 01AC */ lb     $t9, 0x22($s2)
 /* 01B0 */ lw     $t1, GOT_data($gp)
-/* 01B4 */ lw     $t3, GOT_D_8008C9B8($gp)
+/* 01B4 */ lw     $t3, GOT_gDLL_modgfx($gp)
 /* 01B8 */ sll    $t0, $t9, 2
 /* 01BC */ addiu  $t1, $t1, %lo(data_0)
 /* 01C0 */ addu   $t2, $t0, $t1
@@ -184,7 +184,7 @@ glabel GPbonfire_control
 /* 01CC */ swc1   $f8, 0x8($s3)
 /* 01D0 */ lw     $t3, 0x0($t3)
 /* 01D4 */ lw     $t4, 0x0($t3)
-/* 01D8 */ lw     $t9, 0x2C($t4)  # D_8008C9B8[10]
+/* 01D8 */ lw     $t9, 0x2C($t4)  # gDLL_modgfx[10]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x30($sp)
@@ -272,13 +272,13 @@ glabel GPbonfire_control
 /* 031C */ addiu  $at, $zero, 0x4BB
 /* 0320 */ bne    $v0, $at, .L7D0
 /* 0324 */ lw     $gp, 0x30($sp)
-/* 0328 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0328 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 032C */ lw     $a0, 0x4($s2)
 /* 0330 */ or     $a1, $s3, $zero
 /* 0334 */ lw     $t1, 0x0($t1)
 /* 0338 */ addiu  $a2, $zero, -0x1
 /* 033C */ lw     $t2, 0x0($t1)
-/* 0340 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0340 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ b      .L7D0
@@ -300,10 +300,10 @@ glabel GPbonfire_control
 /* 0388 */ nop
 /* 038C */ lw     $gp, 0x30($sp)
 /* 0390 */ addiu  $a0, $zero, 0x4
-/* 0394 */ lw     $t5, GOT_D_8008C994($gp)
+/* 0394 */ lw     $t5, GOT_gDLL_hud($gp)
 /* 0398 */ lw     $t5, 0x0($t5)
 /* 039C */ lw     $t6, 0x0($t5)
-/* 03A0 */ lw     $t9, 0x20($t6)  # D_8008C994[7]
+/* 03A0 */ lw     $t9, 0x20($t6)  # gDLL_hud[7]
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ beqz   $v0, .L7D0
@@ -332,7 +332,7 @@ glabel GPbonfire_control
 /* 0404 */ nop
 /* 0408 */ bc1fl  .L7D4
 /* 040C */ lbu    $t8, 0x1($s2)
-/* 0410 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 0410 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 0414 */ addiu  $t8, $zero, -0x1
 /* 0418 */ sw     $t8, 0x10($sp)
 /* 041C */ lw     $t0, 0x0($s0)
@@ -341,7 +341,7 @@ glabel GPbonfire_control
 /* 0428 */ lw     $t1, 0x0($t0)
 /* 042C */ addiu  $a1, $zero, 0x425
 /* 0430 */ or     $a2, $zero, $zero
-/* 0434 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0434 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0438 */ addiu  $a3, $zero, 0x2
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -352,7 +352,7 @@ glabel GPbonfire_control
 /* 0454 */ lw     $t4, 0x0($t3)
 /* 0458 */ lw     $gp, 0x30($sp)
 /* 045C */ or     $a0, $s3, $zero
-/* 0460 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0460 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0464 */ addiu  $a1, $zero, 0x426
 /* 0468 */ or     $a2, $zero, $zero
 /* 046C */ jalr   $t9
@@ -398,7 +398,7 @@ glabel GPbonfire_control
 /* 0500 */ sw     $zero, 0x14($sp)
 /* 0504 */ lw     $gp, 0x30($sp)
 .L508:
-/* 0508 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 0508 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 050C */ addiu  $t1, $zero, -0x1
 /* 0510 */ sw     $t1, 0x10($sp)
 /* 0514 */ lw     $t2, 0x0($s0)
@@ -407,7 +407,7 @@ glabel GPbonfire_control
 /* 0520 */ lw     $t3, 0x0($t2)
 /* 0524 */ addiu  $a1, $zero, 0x425
 /* 0528 */ or     $a2, $zero, $zero
-/* 052C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 052C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0530 */ addiu  $a3, $zero, 0x2
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
@@ -450,21 +450,21 @@ glabel GPbonfire_control
 /* 05C8 */ slti   $at, $v0, 0x4
 /* 05CC */ beql   $at, $zero, .L6BC
 /* 05D0 */ lw     $t7, 0x54($sp)
-/* 05D4 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 05D4 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 05D8 */ addiu  $t6, $v0, 0x1
 /* 05DC */ sb     $t6, 0x22($s2)
 /* 05E0 */ lw     $t7, 0x0($t7)
 /* 05E4 */ or     $a0, $s3, $zero
 /* 05E8 */ lw     $t8, 0x0($t7)
-/* 05EC */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 05EC */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ lw     $gp, 0x30($sp)
 /* 05FC */ or     $a0, $s3, $zero
-/* 0600 */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 0600 */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 0604 */ lw     $t0, 0x0($t0)
 /* 0608 */ lw     $t1, 0x0($t0)
-/* 060C */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 060C */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lb     $t3, 0x22($s2)
@@ -527,21 +527,21 @@ glabel GPbonfire_control
 /* 06E8 */ bgezl  $t2, .L7D4
 /* 06EC */ lbu    $t8, 0x1($s2)
 /* 06F0 */ lb     $t3, 0x22($s2)
-/* 06F4 */ lw     $t5, GOT_D_8008C9B8($gp)
+/* 06F4 */ lw     $t5, GOT_gDLL_modgfx($gp)
 /* 06F8 */ or     $a0, $s3, $zero
 /* 06FC */ addiu  $t4, $t3, -0x1
 /* 0700 */ sb     $t4, 0x22($s2)
 /* 0704 */ lw     $t5, 0x0($t5)
 /* 0708 */ lw     $t6, 0x0($t5)
-/* 070C */ lw     $t9, 0x18($t6)  # D_8008C9B8[5]
+/* 070C */ lw     $t9, 0x18($t6)  # gDLL_modgfx[5]
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ lw     $gp, 0x30($sp)
 /* 071C */ or     $a0, $s3, $zero
-/* 0720 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0720 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0724 */ lw     $t7, 0x0($t7)
 /* 0728 */ lw     $t8, 0x0($t7)
-/* 072C */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 072C */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0730 */ jalr   $t9
 /* 0734 */ nop
 /* 0738 */ lb     $t0, 0x22($s2)
@@ -554,7 +554,7 @@ glabel GPbonfire_control
 /* 0754 */ b      .L7D0
 /* 0758 */ sh     $t2, 0x20($s2)
 .L75C:
-/* 075C */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 075C */ lw     $s0, GOT_gDLL_amsfx($gp)
 .L760:
 /* 0760 */ sll    $t3, $v0, 2
 /* 0764 */ addu   $v1, $s2, $t3
@@ -565,7 +565,7 @@ glabel GPbonfire_control
 /* 0778 */ sb     $v0, 0x4F($sp)
 /* 077C */ sw     $v1, 0x40($sp)
 /* 0780 */ lw     $t5, 0x0($t4)
-/* 0784 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0784 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0788 */ jalr   $t9
 /* 078C */ nop
 /* 0790 */ lw     $v1, 0x40($sp)
@@ -642,19 +642,19 @@ glabel GPbonfire_free
 /* 0878 */ sw     $gp, 0x18($sp)
 /* 087C */ sw     $a0, 0x20($sp)
 /* 0880 */ sw     $a1, 0x24($sp)
-/* 0884 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0884 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0888 */ lw     $a0, 0x20($sp)
 /* 088C */ lw     $t6, 0x0($t6)
 /* 0890 */ lw     $t7, 0x0($t6)
-/* 0894 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0894 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x18($sp)
 /* 08A4 */ lw     $a0, 0x20($sp)
-/* 08A8 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 08A8 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 08AC */ lw     $t8, 0x0($t8)
 /* 08B0 */ lw     $t0, 0x0($t8)
-/* 08B4 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 08B4 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
 /* 08C0 */ lw     $gp, 0x18($sp)
@@ -696,14 +696,14 @@ glabel GPbonfire_func_910
 /* 092C */ lw     $v1, 0xB8($a3)
 /* 0930 */ bnez   $a1, .L978
 /* 0934 */ or     $a2, $zero, $zero
-/* 0938 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0938 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 093C */ lw     $a0, 0x8($v1)
 /* 0940 */ sw     $v1, 0x24($sp)
 /* 0944 */ lw     $t6, 0x0($t6)
 /* 0948 */ or     $a1, $a3, $zero
 /* 094C */ addiu  $a2, $zero, -0x1
 /* 0950 */ lw     $t7, 0x0($t6)
-/* 0954 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0954 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0958 */ jalr   $t9
 /* 095C */ nop
 /* 0960 */ lw     $v1, 0x24($sp)
@@ -797,7 +797,7 @@ glabel GPbonfire_func_A44
 /* 0A80 */ nop
 /* 0A84 */ beqz   $v0, .LC10
 /* 0A88 */ lw     $gp, 0x30($sp)
-/* 0A8C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0A8C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0A90 */ sw     $zero, 0x10($sp)
 /* 0A94 */ sw     $zero, 0x14($sp)
 /* 0A98 */ lw     $t7, 0x0($t7)
@@ -806,14 +806,14 @@ glabel GPbonfire_func_A44
 /* 0AA4 */ lw     $t8, 0x0($t7)
 /* 0AA8 */ addiu  $a1, $zero, 0x50A
 /* 0AAC */ addiu  $a2, $zero, 0x7F
-/* 0AB0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0AB0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0AB4 */ or     $a3, $zero, $zero
 /* 0AB8 */ jalr   $t9
 /* 0ABC */ nop
 /* 0AC0 */ lw     $gp, 0x30($sp)
 /* 0AC4 */ sw     $v0, 0x18($s1)
 /* 0AC8 */ sw     $zero, 0x18($sp)
-/* 0ACC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0ACC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0AD0 */ sw     $zero, 0x14($sp)
 /* 0AD4 */ sw     $zero, 0x10($sp)
 /* 0AD8 */ lw     $t0, 0x0($t0)
@@ -822,16 +822,16 @@ glabel GPbonfire_func_A44
 /* 0AE4 */ lw     $t1, 0x0($t0)
 /* 0AE8 */ addiu  $a2, $zero, 0x7F
 /* 0AEC */ or     $a3, $zero, $zero
-/* 0AF0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0AF0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ lw     $gp, 0x30($sp)
 /* 0B00 */ sw     $v0, 0x1C($s1)
 /* 0B04 */ or     $a0, $s0, $zero
-/* 0B08 */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 0B08 */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 0B0C */ lw     $t2, 0x0($t2)
 /* 0B10 */ lw     $t3, 0x0($t2)
-/* 0B14 */ lw     $t9, 0x2C($t3)  # D_8008C9B8[10]
+/* 0B14 */ lw     $t9, 0x2C($t3)  # gDLL_modgfx[10]
 /* 0B18 */ jalr   $t9
 /* 0B1C */ nop
 /* 0B20 */ lw     $gp, 0x30($sp)
@@ -873,13 +873,13 @@ glabel GPbonfire_func_A44
 /* 0BB0 */ lw     $gp, 0x30($sp)
 /* 0BB4 */ addiu  $t1, $zero, 0x4
 /* 0BB8 */ sb     $t1, 0x0($s1)
-/* 0BBC */ lw     $t3, GOT_D_8008C9E0($gp)
+/* 0BBC */ lw     $t3, GOT_gDLL_walkgroups($gp)
 /* 0BC0 */ lw     $t2, 0x40($sp)
 /* 0BC4 */ or     $a0, $s0, $zero
 /* 0BC8 */ lw     $t3, 0x0($t3)
 /* 0BCC */ lhu    $a1, 0x1A($t2)
 /* 0BD0 */ lw     $t4, 0x0($t3)
-/* 0BD4 */ lw     $t9, 0x38($t4)  # D_8008C9E0[13]
+/* 0BD4 */ lw     $t9, 0x38($t4)  # gDLL_walkgroups[13]
 /* 0BD8 */ jalr   $t9
 /* 0BDC */ nop
 /* 0BE0 */ lw     $gp, 0x30($sp)

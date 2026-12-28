@@ -24,7 +24,7 @@ got_import func_800267A4, 0x24
 got_import func_80031080, 0x28
 got_import func_80014670, 0x2C
 got_import func_8003168C, 0x30
-got_import D_8008C97C, 0x34
+got_import gDLL_animseq, 0x34
 got_import func_80035000, 0x38
 got_import func_80031F6C, 0x3C
 dll_gp_relocs
@@ -277,13 +277,13 @@ glabel CFTreasureChest_control
 /* 036C */ srl    $t8, $v0, 7
 /* 0370 */ bnel   $t8, $zero, .L3B0
 /* 0374 */ lw     $ra, 0x24($sp)
-/* 0378 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0378 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 037C */ or     $a0, $zero, $zero
 /* 0380 */ or     $a1, $s0, $zero
 /* 0384 */ lw     $t0, 0x0($t0)
 /* 0388 */ addiu  $a2, $zero, -0x1
 /* 038C */ lw     $t1, 0x0($t0)
-/* 0390 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0390 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lbu    $t3, 0x0($s1)

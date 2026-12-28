@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80031080, 0x20
 dll_gp_relocs
     .word CCnewseqobject_setup
@@ -132,22 +132,22 @@ glabel CCnewseqobject_control
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x18($sp)
 .L168:
-/* 0168 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0168 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 016C */ lw     $a0, 0x28($sp)
 /* 0170 */ lh     $a1, 0x20($s0)
 /* 0174 */ lw     $t1, 0x0($t1)
 /* 0178 */ lw     $t2, 0x0($t1)
-/* 017C */ lw     $t9, 0x54($t2)  # D_8008C97C[20]
+/* 017C */ lw     $t9, 0x54($t2)  # gDLL_animseq[20]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x18($sp)
 /* 018C */ lb     $a0, 0x1E($s0)
 /* 0190 */ lw     $a1, 0x28($sp)
-/* 0194 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0194 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0198 */ lhu    $a2, 0x22($s0)
 /* 019C */ lw     $t3, 0x0($t3)
 /* 01A0 */ lw     $t4, 0x0($t3)
-/* 01A4 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 01A4 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $t5, 0x24($sp)
@@ -230,13 +230,13 @@ glabel CCnewseqobject_control
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x18($sp)
 .L2D0:
-/* 02D0 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 02D0 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 02D4 */ lb     $a0, 0x1E($s0)
 /* 02D8 */ lw     $a1, 0x28($sp)
 /* 02DC */ lw     $t7, 0x0($t7)
 /* 02E0 */ addiu  $a2, $zero, -0x1
 /* 02E4 */ lw     $t5, 0x0($t7)
-/* 02E8 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 02E8 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x18($sp)

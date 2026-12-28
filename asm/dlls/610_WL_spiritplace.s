@@ -18,7 +18,7 @@ dll_got
 got_import dllLoad, 0x10
 got_import func_800147EC, 0x14
 got_import D_8008C950, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_80023914, 0x20
 got_import func_8001621C, 0x24
 got_import func_80035000, 0x28
@@ -277,7 +277,7 @@ glabel WL_spiritplace_control
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ or     $a0, $zero, $zero
 /* 0388 */ addiu  $a1, $zero, 0x23
-/* 038C */ lw     $t9, GOT_func_800155C4($gp)
+/* 038C */ lw     $t9, GOT_mathRnd($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x28($sp)
@@ -300,7 +300,7 @@ glabel WL_spiritplace_control
 /* 03D4 */ lh     $t1, 0xC($s0)
 /* 03D8 */ bnez   $t1, .L478
 /* 03DC */ nop
-/* 03E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 03E4 */ addiu  $a0, $zero, 0x1
 /* 03E8 */ addiu  $a1, $zero, 0x2
 /* 03EC */ jalr   $t9

@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
 got_import func_80060B20, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80014670, 0x24
 got_import func_80023914, 0x28
@@ -148,13 +148,13 @@ glabel WGsunDialVane_control
 /* 017C */ lbu    $t9, 0x0($s1)
 /* 0180 */ beqz   $t9, .L1B8
 /* 0184 */ nop
-/* 0188 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0188 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 018C */ lbu    $a2, 0x20($s0)
 /* 0190 */ lw     $a0, 0x38($sp)
 /* 0194 */ lw     $t0, 0x0($t0)
 /* 0198 */ sw     $a2, 0x2C($sp)
 /* 019C */ lw     $t1, 0x0($t0)
-/* 01A0 */ lw     $t9, 0x54($t1)  # D_8008C97C[20]
+/* 01A0 */ lw     $t9, 0x54($t1)  # gDLL_animseq[20]
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x20($sp)
@@ -165,11 +165,11 @@ glabel WGsunDialVane_control
 /* 01BC */ addiu  $at, $zero, -0x1
 /* 01C0 */ beql   $a0, $at, .L1EC
 /* 01C4 */ sb     $zero, 0x1($s1)
-/* 01C8 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 01C8 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 01CC */ lw     $a1, 0x38($sp)
 /* 01D0 */ lw     $t2, 0x0($t2)
 /* 01D4 */ lw     $t3, 0x0($t2)
-/* 01D8 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 01D8 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x20($sp)

@@ -23,15 +23,15 @@ got_import func_80014670, 0x1C
 got_import func_8002394C, 0x20
 got_import func_80023914, 0x24
 got_import func_8001625C, 0x28
-got_import D_8008C9B8, 0x2C
+got_import gDLL_modgfx, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
 got_import func_80035000, 0x38
-got_import D_8008C9B4, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_expgfx, 0x3C
+got_import gDLL_amsfx, 0x40
 got_import func_80022338, 0x44
 got_import func_80031080, 0x48
-got_import D_8008C9C4, 0x4C
+got_import gDLL_partfx, 0x4C
 got_import func_8001621C, 0x50
 dll_gp_relocs
     .word DIMLogFire_setup
@@ -211,11 +211,11 @@ glabel DIMLogFire_control
 .L250:
 /* 0250 */ beql   $t4, $zero, .L3A0
 /* 0254 */ lw     $ra, 0x24($sp)
-/* 0258 */ lw     $t5, GOT_D_8008C9B8($gp)
+/* 0258 */ lw     $t5, GOT_gDLL_modgfx($gp)
 /* 025C */ lw     $a0, 0x38($sp)
 /* 0260 */ lw     $t5, 0x0($t5)
 /* 0264 */ lw     $t6, 0x0($t5)
-/* 0268 */ lw     $t9, 0x2C($t6)  # D_8008C9B8[10]
+/* 0268 */ lw     $t9, 0x2C($t6)  # gDLL_modgfx[10]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x20($sp)
@@ -377,21 +377,21 @@ glabel DIMLogFire_free
 /* 04B4 */ sw     $ra, 0x1C($sp)
 /* 04B8 */ sw     $gp, 0x18($sp)
 /* 04BC */ sw     $a1, 0x2C($sp)
-/* 04C0 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 04C0 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 04C4 */ lw     $t6, 0xB8($a0)
 /* 04C8 */ sw     $a0, 0x28($sp)
 /* 04CC */ lw     $t7, 0x0($t7)
 /* 04D0 */ sw     $t6, 0x24($sp)
 /* 04D4 */ lw     $t8, 0x0($t7)
-/* 04D8 */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 04D8 */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x18($sp)
 /* 04E8 */ lw     $a0, 0x28($sp)
-/* 04EC */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 04EC */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 04F0 */ lw     $t0, 0x0($t0)
 /* 04F4 */ lw     $t1, 0x0($t0)
-/* 04F8 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 04F8 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lw     $t2, 0x24($sp)
@@ -399,10 +399,10 @@ glabel DIMLogFire_free
 /* 050C */ lw     $a0, 0xC($t2)
 /* 0510 */ beql   $a0, $zero, .L538
 /* 0514 */ lw     $t5, 0x24($sp)
-/* 0518 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0518 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 051C */ lw     $t3, 0x0($t3)
 /* 0520 */ lw     $t4, 0x0($t3)
-/* 0524 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 0524 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0528 */ jalr   $t9
 /* 052C */ nop
 /* 0530 */ lw     $gp, 0x18($sp)
@@ -411,10 +411,10 @@ glabel DIMLogFire_free
 /* 0538 */ lw     $a0, 0x10($t5)
 /* 053C */ beql   $a0, $zero, .L564
 /* 0540 */ lw     $t8, 0x24($sp)
-/* 0544 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0544 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0548 */ lw     $t6, 0x0($t6)
 /* 054C */ lw     $t7, 0x0($t6)
-/* 0550 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0550 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ lw     $gp, 0x18($sp)
@@ -503,10 +503,10 @@ glabel DIMLogFire_func_608
 .L670:
 /* 0670 */ beql   $a0, $zero, .L698
 /* 0674 */ lw     $t0, 0x38($sp)
-/* 0678 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0678 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 067C */ lw     $t8, 0x0($t8)
 /* 0680 */ lw     $t9, 0x0($t8)
-/* 0684 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0684 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0688 */ jalr   $t9
 /* 068C */ nop
 /* 0690 */ lw     $gp, 0x28($sp)
@@ -537,13 +537,13 @@ glabel DIMLogFire_func_608
 /* 06E4 */ b      .L714
 /* 06E8 */ lw     $gp, 0x28($sp)
 .L6EC:
-/* 06EC */ lw     $t4, GOT_D_8008C9B8($gp)
+/* 06EC */ lw     $t4, GOT_gDLL_modgfx($gp)
 /* 06F0 */ addiu  $t3, $zero, 0x4
 /* 06F4 */ sb     $t3, 0x16($s0)
 /* 06F8 */ lw     $t4, 0x0($t4)
 /* 06FC */ lw     $a0, 0x30($sp)
 /* 0700 */ lw     $t5, 0x0($t4)
-/* 0704 */ lw     $t9, 0x2C($t5)  # D_8008C9B8[10]
+/* 0704 */ lw     $t9, 0x2C($t5)  # gDLL_modgfx[10]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x28($sp)
@@ -552,7 +552,7 @@ glabel DIMLogFire_func_608
 .L718:
 /* 0718 */ beql   $t7, $zero, .L7A4
 /* 071C */ lw     $a0, 0x10($s0)
-/* 0720 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0720 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0724 */ addiu  $t6, $zero, -0x1
 /* 0728 */ sw     $t6, 0x10($sp)
 /* 072C */ lw     $t8, 0x0($t8)
@@ -561,7 +561,7 @@ glabel DIMLogFire_func_608
 /* 0738 */ lw     $t0, 0x0($t8)
 /* 073C */ addiu  $a1, $zero, 0xD7
 /* 0740 */ or     $a2, $zero, $zero
-/* 0744 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0744 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0748 */ or     $a3, $zero, $zero
 /* 074C */ jalr   $t9
 /* 0750 */ nop
@@ -569,7 +569,7 @@ glabel DIMLogFire_func_608
 /* 0758 */ lw     $gp, 0x28($sp)
 /* 075C */ bnel   $t1, $zero, .L7CC
 /* 0760 */ lw     $t7, 0x38($sp)
-/* 0764 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0764 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0768 */ sw     $zero, 0x10($sp)
 /* 076C */ sw     $zero, 0x14($sp)
 /* 0770 */ lw     $t2, 0x0($t2)
@@ -578,7 +578,7 @@ glabel DIMLogFire_func_608
 /* 077C */ lw     $t3, 0x0($t2)
 /* 0780 */ addiu  $a1, $zero, 0x31B
 /* 0784 */ addiu  $a2, $zero, 0x7F
-/* 0788 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0788 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 078C */ addiu  $a3, $s0, 0x10
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
@@ -588,10 +588,10 @@ glabel DIMLogFire_func_608
 .L7A4:
 /* 07A4 */ beql   $a0, $zero, .L7CC
 /* 07A8 */ lw     $t7, 0x38($sp)
-/* 07AC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 07AC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 07B0 */ lw     $t4, 0x0($t4)
 /* 07B4 */ lw     $t5, 0x0($t4)
-/* 07B8 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 07B8 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x28($sp)
@@ -637,7 +637,7 @@ glabel DIMLogFire_func_7E4
 /* 0854 */ nop
 /* 0858 */ bc1fl  .L8DC
 /* 085C */ lw     $ra, 0x2C($sp)
-/* 0860 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0860 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0864 */ sw     $zero, 0x10($sp)
 /* 0868 */ sw     $zero, 0x14($sp)
 /* 086C */ lw     $t6, 0x0($t6)
@@ -646,7 +646,7 @@ glabel DIMLogFire_func_7E4
 /* 0878 */ lw     $t7, 0x0($t6)
 /* 087C */ addiu  $a1, $zero, 0x1D3
 /* 0880 */ addiu  $a2, $zero, 0x7F
-/* 0884 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0884 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0888 */ addiu  $a3, $v0, 0xC
 /* 088C */ jalr   $t9
 /* 0890 */ nop
@@ -659,10 +659,10 @@ glabel DIMLogFire_func_7E4
 /* 08A8 */ nop
 /* 08AC */ bc1fl  .L8DC
 /* 08B0 */ lw     $ra, 0x2C($sp)
-/* 08B4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 08B4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 08B8 */ lw     $t8, 0x0($t8)
 /* 08BC */ lw     $t0, 0x0($t8)
-/* 08C0 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 08C0 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 08C4 */ jalr   $t9
 /* 08C8 */ nop
 /* 08CC */ lw     $t1, 0x34($sp)

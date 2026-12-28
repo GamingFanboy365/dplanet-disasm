@@ -18,7 +18,7 @@ dll_export fruit_func_10E0  # 9
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80023A18, 0x14
 got_import func_800147EC, 0x18
 got_import func_800588D4, 0x1C
@@ -27,23 +27,23 @@ got_import func_80031980, 0x24
 got_import func_80023914, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80025F40, 0x30
-got_import D_8008C980, 0x34
+got_import gDLL_newday, 0x34
 got_import func_80024108, 0x38
 got_import func_800348A0, 0x3C
-got_import D_8008C9DC, 0x40
+got_import gDLL_waterfx, 0x40
 got_import sqrtf, 0x44
 got_import func_80035000, 0x48
-got_import D_8008C9B4, 0x4C
+got_import gDLL_expgfx, 0x4C
 got_import func_80016298, 0x50
 got_import func_8001621C, 0x54
-got_import D_8008C97C, 0x58
+got_import gDLL_animseq, 0x58
 got_import func_8003168C, 0x5C
 got_import func_80014670, 0x60
 got_import func_800267A4, 0x64
-got_import D_8008C9A4, 0x68
+got_import gDLL_amsfx, 0x68
 got_import D_8008C950, 0x6C
 got_import func_80022338, 0x70
-got_import D_8008C9C4, 0x74
+got_import gDLL_partfx, 0x74
 dll_gp_relocs
     .word fruit_setup
     .word fruit_control
@@ -213,7 +213,7 @@ glabel fruit_setup
 /* 0200 */ swc1   $f4, 0x44($s0)
 /* 0204 */ mul.s  $f4, $f6, $f10
 /* 0208 */ swc1   $f4, 0x50($s0)
-/* 020C */ lw     $t9, GOT_func_800155C4($gp)
+/* 020C */ lw     $t9, GOT_mathRnd($gp)
 /* 0210 */ sw     $a2, 0x44($sp)
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -558,11 +558,11 @@ glabel fruit_control
 /* 06F8 */ b      .LB38
 /* 06FC */ sb     $t1, 0x3A($s0)
 .L700:
-/* 0700 */ lw     $t2, GOT_D_8008C980($gp)
+/* 0700 */ lw     $t2, GOT_gDLL_newday($gp)
 /* 0704 */ addiu  $a0, $sp, 0x48
 /* 0708 */ lw     $t2, 0x0($t2)
 /* 070C */ lw     $t3, 0x0($t2)
-/* 0710 */ lw     $t9, 0x24($t3)  # D_8008C980[8]
+/* 0710 */ lw     $t9, 0x24($t3)  # gDLL_newday[8]
 /* 0714 */ jalr   $t9
 /* 0718 */ nop
 /* 071C */ lw     $gp, 0x20($sp)
@@ -891,7 +891,7 @@ glabel fruit_func_B4C
 /* 0BCC */ lwc1   $f4, 0x44($a1)
 /* 0BD0 */ lwc1   $f10, 0x28($a1)
 /* 0BD4 */ add.s  $f8, $f2, $f2
-/* 0BD8 */ lw     $t6, GOT_D_8008C9DC($gp)
+/* 0BD8 */ lw     $t6, GOT_gDLL_waterfx($gp)
 /* 0BDC */ swc1   $f10, 0x3C($a1)
 /* 0BE0 */ mtc1   $zero, $f18
 /* 0BE4 */ mul.s  $f6, $f8, $f0
@@ -903,7 +903,7 @@ glabel fruit_func_B4C
 /* 0BFC */ lw     $a2, 0x14($a0)
 /* 0C00 */ lwc1   $f12, 0xC($a0)
 /* 0C04 */ lw     $t7, 0x0($t6)
-/* 0C08 */ lw     $t9, 0x10($t7)  # D_8008C9DC[3]
+/* 0C08 */ lw     $t9, 0x10($t7)  # gDLL_waterfx[3]
 /* 0C0C */ jalr   $t9
 /* 0C10 */ nop
 /* 0C14 */ lw     $gp, 0x18($sp)
@@ -1218,11 +1218,11 @@ glabel fruit_free
 /* 1074 */ lw     $gp, 0x18($sp)
 /* 1078 */ lw     $a1, 0x20($sp)
 .L107C:
-/* 107C */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 107C */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 1080 */ or     $a0, $a1, $zero
 /* 1084 */ lw     $t8, 0x0($t8)
 /* 1088 */ lw     $t0, 0x0($t8)
-/* 108C */ lw     $t9, 0x14($t0)  # D_8008C9B4[4]
+/* 108C */ lw     $t9, 0x14($t0)  # gDLL_expgfx[4]
 /* 1090 */ jalr   $t9
 /* 1094 */ nop
 /* 1098 */ lw     $gp, 0x18($sp)
@@ -1306,13 +1306,13 @@ glabel fruit_func_10F0
 /* 1198 */ nop
 /* 119C */ bnez   $v0, .L1218
 /* 11A0 */ lw     $gp, 0x18($sp)
-/* 11A4 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 11A4 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 11A8 */ addiu  $a0, $zero, 0x444
 /* 11AC */ or     $a1, $zero, $zero
 /* 11B0 */ lw     $t8, 0x0($t8)
 /* 11B4 */ or     $a2, $zero, $zero
 /* 11B8 */ lw     $t9, 0x0($t8)
-/* 11BC */ lw     $t9, 0x7C($t9)  # D_8008C97C[30]
+/* 11BC */ lw     $t9, 0x7C($t9)  # gDLL_animseq[30]
 /* 11C0 */ jalr   $t9
 /* 11C4 */ nop
 /* 11C8 */ lw     $gp, 0x18($sp)
@@ -1425,7 +1425,7 @@ glabel fruit_func_12D4
 /* 1358 */ lw     $gp, 0x30($sp)
 .L135C:
 /* 135C */ sw     $zero, 0x0($s0)
-/* 1360 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1360 */ lw     $t9, GOT_mathRnd($gp)
 /* 1364 */ addiu  $a0, $zero, -0x8000
 /* 1368 */ addiu  $a1, $zero, 0x7FFF
 /* 136C */ jalr   $t9
@@ -1433,7 +1433,7 @@ glabel fruit_func_12D4
 /* 1374 */ lw     $gp, 0x30($sp)
 /* 1378 */ sh     $v0, 0x48($s0)
 /* 137C */ addiu  $a0, $zero, -0x8000
-/* 1380 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1380 */ lw     $t9, GOT_mathRnd($gp)
 /* 1384 */ addiu  $a1, $zero, 0x7FFF
 /* 1388 */ jalr   $t9
 /* 138C */ nop
@@ -1525,7 +1525,7 @@ glabel fruit_func_12D4
 /* 14CC */ lw     $gp, 0x30($sp)
 /* 14D0 */ sw     $zero, 0x10($sp)
 /* 14D4 */ sw     $zero, 0x14($sp)
-/* 14D8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 14D8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 14DC */ sw     $zero, 0x18($sp)
 /* 14E0 */ or     $a0, $s1, $zero
 /* 14E4 */ lw     $t5, 0x0($t5)
@@ -1533,7 +1533,7 @@ glabel fruit_func_12D4
 /* 14EC */ addiu  $a2, $zero, 0x7F
 /* 14F0 */ lw     $t6, 0x0($t5)
 /* 14F4 */ or     $a3, $zero, $zero
-/* 14F8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 14F8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 14FC */ jalr   $t9
 /* 1500 */ nop
 /* 1504 */ lw     $gp, 0x30($sp)
@@ -1944,7 +1944,7 @@ glabel fruit_func_1A84
 /* 1AAC */ sw     $s0, 0x20($sp)
 /* 1AB0 */ or     $s0, $zero, $zero
 /* 1AB4 */ addiu  $s3, $zero, 0x8
-/* 1AB8 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1AB8 */ lw     $s2, GOT_gDLL_partfx($gp)
 .L1ABC:
 /* 1ABC */ lw     $t7, 0x0($s2)
 /* 1AC0 */ addiu  $t6, $zero, -0x1
@@ -1953,7 +1953,7 @@ glabel fruit_func_1A84
 /* 1ACC */ lw     $t8, 0x0($t7)
 /* 1AD0 */ or     $a0, $s1, $zero
 /* 1AD4 */ addiu  $a1, $zero, 0x55A
-/* 1AD8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1AD8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1ADC */ or     $a2, $zero, $zero
 /* 1AE0 */ addiu  $a3, $zero, 0x2
 /* 1AE4 */ jalr   $t9

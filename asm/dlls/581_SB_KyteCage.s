@@ -23,11 +23,11 @@ got_import func_80023D30, 0x20
 got_import D_8008C950, 0x24
 got_import func_80024108, 0x28
 got_import func_80035000, 0x2C
-got_import func_800156B8, 0x30
+got_import mtxfFromTransform, 0x30
 got_import func_800150E4, 0x34
 got_import func_80034FF0, 0x38
-got_import func_80014ED0, 0x3C
-got_import func_80015DAC, 0x40
+got_import mtxfTransformPoint, 0x3C
+got_import vec3fRotate, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
 got_import dllLoad, 0x4C
@@ -319,7 +319,7 @@ glabel SB_KyteCage_print
 /* 03E8 */ sh     $zero, 0x42($sp)
 /* 03EC */ sh     $zero, 0x44($sp)
 /* 03F0 */ subu   $t4, $t3, $t9
-/* 03F4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 03F4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 03F8 */ sh     $t4, 0x40($sp)
 /* 03FC */ sw     $t1, 0xC0($sp)
 /* 0400 */ jalr   $t9
@@ -399,7 +399,7 @@ glabel SB_KyteCage_print
 /* 0520 */ lw     $t9, 0x50($s0)
 /* 0524 */ lw     $a1, 0x4C($sp)
 /* 0528 */ lw     $t4, 0x2C($t9)
-/* 052C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 052C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0530 */ lwc1   $f6, 0x4($t4)
 /* 0534 */ swc1   $f6, 0x50($sp)
 /* 0538 */ lw     $t5, 0x50($s0)
@@ -417,7 +417,7 @@ glabel SB_KyteCage_print
 /* 0568 */ addiu  $a0, $sp, 0x58
 /* 056C */ beqz   $v0, .L5CC
 /* 0570 */ nop
-/* 0574 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0574 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0578 */ lh     $t3, 0x0($v0)
 /* 057C */ addiu  $a1, $sp, 0x4C
 /* 0580 */ jalr   $t9
@@ -525,7 +525,7 @@ glabel SB_KyteCage_print
 /* 070C */ lw     $a2, 0x50($sp)
 /* 0710 */ lw     $t9, 0x2C($t8)
 /* 0714 */ lwc1   $f6, 0x8($t9)
-/* 0718 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0718 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 071C */ sw     $t4, 0x18($sp)
 /* 0720 */ swc1   $f6, 0x54($sp)
 /* 0724 */ lw     $a3, 0x54($sp)
@@ -537,7 +537,7 @@ glabel SB_KyteCage_print
 /* 073C */ addiu  $a0, $sp, 0x58
 /* 0740 */ beqz   $v0, .L7A0
 /* 0744 */ nop
-/* 0748 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0748 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 074C */ lh     $t5, 0x0($v0)
 /* 0750 */ addiu  $a1, $sp, 0x4C
 /* 0754 */ jalr   $t9

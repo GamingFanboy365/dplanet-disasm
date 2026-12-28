@@ -29,8 +29,8 @@ got_import func_80041040, 0x38
 got_import func_80041118, 0x3C
 got_import func_800032C4, 0x40
 got_import func_800418E8, 0x44
-got_import D_8008C9C4, 0x48
-got_import func_800155C4, 0x4C
+got_import gDLL_partfx, 0x48
+got_import mathRnd, 0x4C
 got_import D_8008C950, 0x50
 dll_gp_relocs
     .word DIMTent_setup
@@ -596,7 +596,7 @@ glabel DIMTent_func_4A4
 /* 07EC */ nop
 /* 07F0 */ blezl  $t5, .L868
 /* 07F4 */ lui    $at, 0x4270
-/* 07F8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 07F8 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 07FC */ lw     $t7, 0x0($s1)
 .L800:
 /* 0800 */ addiu  $t6, $zero, -0x1
@@ -606,7 +606,7 @@ glabel DIMTent_func_4A4
 /* 0810 */ lw     $t8, 0x0($t7)
 /* 0814 */ or     $a0, $s3, $zero
 /* 0818 */ addiu  $a1, $zero, 0x203
-/* 081C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 081C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0820 */ or     $a2, $s2, $zero
 /* 0824 */ addiu  $a3, $zero, 0x4
 /* 0828 */ jalr   $t9
@@ -627,13 +627,13 @@ glabel DIMTent_func_4A4
 /* 0864 */ lui    $at, 0x4270
 .L868:
 /* 0868 */ mtc1   $at, $f6
-/* 086C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 086C */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0870 */ addiu  $t6, $zero, -0x1
 /* 0874 */ c.lt.s $f6, $f0
 /* 0878 */ nop
 /* 087C */ bc1fl  .L8DC
 /* 0880 */ lw     $t7, 0x0($s1)
-/* 0884 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0884 */ lw     $t9, GOT_mathRnd($gp)
 /* 0888 */ or     $a0, $zero, $zero
 /* 088C */ addiu  $a1, $zero, 0x2
 /* 0890 */ jalr   $t9
@@ -647,7 +647,7 @@ glabel DIMTent_func_4A4
 /* 08B0 */ lw     $t5, 0x0($t4)
 /* 08B4 */ or     $a0, $s3, $zero
 /* 08B8 */ addiu  $a1, $zero, 0x206
-/* 08BC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 08BC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 08C0 */ or     $a2, $s2, $zero
 /* 08C4 */ addiu  $a3, $zero, 0x4
 /* 08C8 */ jalr   $t9
@@ -661,7 +661,7 @@ glabel DIMTent_func_4A4
 /* 08E4 */ lw     $t8, 0x0($t7)
 /* 08E8 */ or     $a0, $s3, $zero
 /* 08EC */ addiu  $a1, $zero, 0x203
-/* 08F0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 08F0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 08F4 */ or     $a2, $s2, $zero
 /* 08F8 */ addiu  $a3, $zero, 0x4
 /* 08FC */ jalr   $t9
@@ -673,7 +673,7 @@ glabel DIMTent_func_4A4
 /* 0914 */ lw     $t3, 0x0($t2)
 /* 0918 */ lw     $gp, 0x30($sp)
 /* 091C */ or     $a0, $s3, $zero
-/* 0920 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0920 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0924 */ addiu  $a1, $zero, 0x203
 /* 0928 */ or     $a2, $s2, $zero
 /* 092C */ jalr   $t9
@@ -685,7 +685,7 @@ glabel DIMTent_func_4A4
 /* 0944 */ lw     $t6, 0x0($t5)
 /* 0948 */ lw     $gp, 0x30($sp)
 /* 094C */ or     $a0, $s3, $zero
-/* 0950 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0950 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0954 */ addiu  $a1, $zero, 0x205
 /* 0958 */ or     $a2, $s2, $zero
 /* 095C */ jalr   $t9
@@ -697,7 +697,7 @@ glabel DIMTent_func_4A4
 /* 0974 */ lw     $t1, 0x0($t8)
 /* 0978 */ lw     $gp, 0x30($sp)
 /* 097C */ or     $a0, $s3, $zero
-/* 0980 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0980 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0984 */ addiu  $a1, $zero, 0x204
 /* 0988 */ or     $a2, $s2, $zero
 /* 098C */ jalr   $t9

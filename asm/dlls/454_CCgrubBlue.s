@@ -15,18 +15,18 @@ dll_export CCgrubBlue_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_curves, 0x10
+got_import gDLL_walkgroups, 0x14
 got_import func_800053B0, 0x18
 got_import func_80031620, 0x1C
 got_import func_80031980, 0x20
 got_import func_80023914, 0x24
 got_import func_80014930, 0x28
-got_import D_8008C994, 0x2C
+got_import gDLL_hud, 0x2C
 got_import func_80025F40, 0x30
 got_import func_80023D30, 0x34
-got_import func_800155C4, 0x38
-got_import func_800160E0, 0x3C
+got_import mathRnd, 0x38
+got_import arctan2f, 0x3C
 got_import D_8008C958, 0x40
 got_import func_80024108, 0x44
 got_import func_8003168C, 0x48
@@ -83,7 +83,7 @@ glabel CCgrubBlue_setup
 /* 0068 */ sb     $v0, 0x19($a1)
 /* 006C */ lw     $t8, 0xB8($s0)
 .L70:
-/* 0070 */ lw     $s2, GOT_D_8008C9E4($gp)
+/* 0070 */ lw     $s2, GOT_gDLL_curves($gp)
 /* 0074 */ addiu  $t9, $zero, -0x1
 /* 0078 */ sw     $t8, 0x3C($sp)
 /* 007C */ lw     $t1, 0x0($s2)
@@ -94,14 +94,14 @@ glabel CCgrubBlue_setup
 /* 0090 */ sw     $t9, 0x10($sp)
 /* 0094 */ lw     $t2, 0x0($t1)
 /* 0098 */ or     $a3, $zero, $zero
-/* 009C */ lw     $t9, 0x14($t2)  # D_8008C9E4[4]
+/* 009C */ lw     $t9, 0x14($t2)  # gDLL_curves[4]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $t3, 0x0($s2)
 /* 00AC */ lw     $gp, 0x28($sp)
 /* 00B0 */ or     $a0, $v0, $zero
 /* 00B4 */ lw     $t4, 0x0($t3)
-/* 00B8 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 00B8 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $t5, 0x0($s2)
@@ -110,14 +110,14 @@ glabel CCgrubBlue_setup
 /* 00D0 */ lw     $t6, 0x0($t5)
 /* 00D4 */ or     $a0, $v0, $zero
 /* 00D8 */ addiu  $a1, $zero, -0x1
-/* 00DC */ lw     $t9, 0x54($t6)  # D_8008C9E4[20]
+/* 00DC */ lw     $t9, 0x54($t6)  # gDLL_curves[20]
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $t7, 0x0($s2)
 /* 00EC */ lw     $gp, 0x28($sp)
 /* 00F0 */ or     $a0, $v0, $zero
 /* 00F4 */ lw     $t8, 0x0($t7)
-/* 00F8 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 00F8 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $t0, 0x0($s2)
@@ -126,25 +126,25 @@ glabel CCgrubBlue_setup
 /* 0110 */ lw     $t1, 0x0($t0)
 /* 0114 */ or     $a0, $v0, $zero
 /* 0118 */ addiu  $a1, $zero, -0x1
-/* 011C */ lw     $t9, 0x54($t1)  # D_8008C9E4[20]
+/* 011C */ lw     $t9, 0x54($t1)  # gDLL_curves[20]
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $t2, 0x0($s2)
 /* 012C */ lw     $gp, 0x28($sp)
 /* 0130 */ or     $a0, $v0, $zero
 /* 0134 */ lw     $t3, 0x0($t2)
-/* 0138 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 0138 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
 /* 0148 */ lw     $a0, 0x3C($sp)
 /* 014C */ or     $a1, $s1, $zero
-/* 0150 */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 0150 */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 0154 */ lw     $a2, 0x34($sp)
 /* 0158 */ or     $a3, $v0, $zero
 /* 015C */ lw     $t4, 0x0($t4)
 /* 0160 */ lw     $t5, 0x0($t4)
-/* 0164 */ lw     $t9, 0x24($t5)  # D_8008C9E0[8]
+/* 0164 */ lw     $t9, 0x24($t5)  # gDLL_walkgroups[8]
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ lw     $gp, 0x28($sp)
@@ -259,11 +259,11 @@ glabel CCgrubBlue_control
 /* 030C */ lw     $gp, 0x20($sp)
 /* 0310 */ addiu  $a0, $zero, 0x23
 /* 0314 */ addiu  $a1, $zero, 0x12C
-/* 0318 */ lw     $t5, GOT_D_8008C994($gp)
+/* 0318 */ lw     $t5, GOT_gDLL_hud($gp)
 /* 031C */ or     $a2, $v0, $zero
 /* 0320 */ lw     $t5, 0x0($t5)
 /* 0324 */ lw     $t6, 0x0($t5)
-/* 0328 */ lw     $t9, 0x48($t6)  # D_8008C994[17]
+/* 0328 */ lw     $t9, 0x48($t6)  # gDLL_hud[17]
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x20($sp)
@@ -310,12 +310,12 @@ glabel CCgrubBlue_control
 /* 03C4 */ lw     $t0, 0x10($s0)
 /* 03C8 */ beqz   $t0, .L3FC
 /* 03CC */ nop
-/* 03D0 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 03D0 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 03D4 */ lw     $a0, 0xA4($s0)
 /* 03D8 */ addiu  $a1, $zero, -0x1
 /* 03DC */ lw     $t1, 0x0($t1)
 /* 03E0 */ lw     $t2, 0x0($t1)
-/* 03E4 */ lw     $t9, 0x54($t2)  # D_8008C9E4[20]
+/* 03E4 */ lw     $t9, 0x54($t2)  # gDLL_curves[20]
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x20($sp)
@@ -327,12 +327,12 @@ glabel CCgrubBlue_control
 /* 0404 */ lw     $t3, 0x10($s0)
 /* 0408 */ bnel   $t3, $zero, .L43C
 /* 040C */ lw     $a0, 0x60($sp)
-/* 0410 */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 0410 */ lw     $t4, GOT_gDLL_curves($gp)
 /* 0414 */ lw     $a0, 0xA4($s0)
 /* 0418 */ addiu  $a1, $zero, -0x1
 /* 041C */ lw     $t4, 0x0($t4)
 /* 0420 */ lw     $t5, 0x0($t4)
-/* 0424 */ lw     $t9, 0x60($t5)  # D_8008C9E4[23]
+/* 0424 */ lw     $t9, 0x60($t5)  # gDLL_curves[23]
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ lw     $gp, 0x20($sp)
@@ -342,19 +342,19 @@ glabel CCgrubBlue_control
 .L43C:
 /* 043C */ bltzl  $a0, .L488
 /* 0440 */ lbu    $t1, 0x109($s0)
-/* 0444 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0444 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0448 */ lw     $t6, 0x0($t6)
 /* 044C */ lw     $t7, 0x0($t6)
-/* 0450 */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 0450 */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x20($sp)
 /* 0460 */ or     $a0, $s0, $zero
 /* 0464 */ or     $a1, $v0, $zero
-/* 0468 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 0468 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 046C */ lw     $t8, 0x0($t8)
 /* 0470 */ lw     $t0, 0x0($t8)
-/* 0474 */ lw     $t9, 0x28($t0)  # D_8008C9E0[9]
+/* 0474 */ lw     $t9, 0x28($t0)  # gDLL_walkgroups[9]
 /* 0478 */ jalr   $t9
 /* 047C */ nop
 /* 0480 */ lw     $gp, 0x20($sp)
@@ -388,7 +388,7 @@ glabel CCgrubBlue_control
 /* 04E4 */ nop
 /* 04E8 */ bc1f   .L998
 /* 04EC */ nop
-/* 04F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 04F4 */ lbu    $a0, 0x18($v0)
 /* 04F8 */ lbu    $a1, 0x19($v0)
 /* 04FC */ jalr   $t9
@@ -592,7 +592,7 @@ glabel CCgrubBlue_control
 /* 07DC */ lwc1   $f10, 0xC($s1)
 /* 07E0 */ lw     $gp, 0x20($sp)
 /* 07E4 */ sub.s  $f18, $f4, $f10
-/* 07E8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 07E8 */ lw     $t9, GOT_arctan2f($gp)
 /* 07EC */ swc1   $f18, 0x40($sp)
 /* 07F0 */ lwc1   $f8, 0x14($s1)
 /* 07F4 */ lwc1   $f6, 0x14($v0)
@@ -1045,7 +1045,7 @@ glabel CCgrubBlue_func_DC4
 /* 0E4C */ lwc1   $f18, 0x6C($s0)
 /* 0E50 */ lw     $gp, 0x20($sp)
 /* 0E54 */ swc1   $f18, 0x10($s1)
-/* 0E58 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0E58 */ lw     $t9, GOT_arctan2f($gp)
 /* 0E5C */ lwc1   $f14, 0x118($s0)
 /* 0E60 */ lwc1   $f12, 0x114($s0)
 /* 0E64 */ neg.s  $f14, $f14
@@ -1206,7 +1206,7 @@ glabel CCgrubBlue_func_104C
 /* 10AC */ lbu    $t6, 0xAF($s1)
 /* 10B0 */ andi   $t7, $t6, 0xFFF7
 /* 10B4 */ sb     $t7, 0xAF($s1)
-/* 10B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 10BC */ lbu    $a1, 0x19($v0)
 /* 10C0 */ lbu    $a0, 0x18($v0)
 /* 10C4 */ jalr   $t9
@@ -1252,7 +1252,7 @@ glabel CCgrubBlue_func_104C
 /* 1160 */ lwc1   $f10, 0x6C($s0)
 /* 1164 */ lw     $gp, 0x20($sp)
 /* 1168 */ swc1   $f10, 0x10($s1)
-/* 116C */ lw     $t9, GOT_func_800160E0($gp)
+/* 116C */ lw     $t9, GOT_arctan2f($gp)
 /* 1170 */ lwc1   $f14, 0x118($s0)
 /* 1174 */ lwc1   $f12, 0x114($s0)
 /* 1178 */ neg.s  $f14, $f14

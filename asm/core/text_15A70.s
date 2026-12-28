@@ -8,7 +8,8 @@
 
 /* Handwritten function */
 
-glabel func_80014E70
+/* DKR 100%. */
+glabel interruptsDisable
     /* 15A70 80014E70 3C088009 */  lui        $t0, %hi(D_8008CA80)
     /* 15A74 80014E74 8108CA80 */  lb         $t0, %lo(D_8008CA80)($t0)
     /* 15A78 80014E78 11000006 */  beqz       $t0, .L80014E94
@@ -21,11 +22,12 @@ glabel func_80014E70
   .L80014E94:
     /* 15A94 80014E94 03E00008 */  jr         $ra
     /* 15A98 80014E98 00000000 */   nop
-endlabel func_80014E70
+endlabel interruptsDisable
 
 /* Handwritten function */
 
-glabel func_80014E9C
+/* DKR 100%. */
+glabel interruptsEnable
     /* 15A9C 80014E9C 3C088009 */  lui        $t0, %hi(D_8008CA80)
     /* 15AA0 80014EA0 8108CA80 */  lb         $t0, %lo(D_8008CA80)($t0)
     /* 15AA4 80014EA4 11000005 */  beqz       $t0, .L80014EBC
@@ -37,15 +39,17 @@ glabel func_80014E9C
   .L80014EBC:
     /* 15ABC 80014EBC 03E00008 */  jr         $ra
     /* 15AC0 80014EC0 00000000 */   nop
-endlabel func_80014E9C
+endlabel interruptsEnable
 
-glabel func_80014EC4
+/* DKR 100%. */
+glabel interruptsSetFlag
     /* 15AC4 80014EC4 3C018009 */  lui        $at, %hi(D_8008CA80)
     /* 15AC8 80014EC8 03E00008 */  jr         $ra
     /* 15ACC 80014ECC A024CA80 */   sb        $a0, %lo(D_8008CA80)($at)
-endlabel func_80014EC4
+endlabel interruptsSetFlag
 
-glabel func_80014ED0
+/* DKR 100%. */
+glabel mtxfTransformPoint
     /* 15AD0 80014ED0 44856000 */  mtc1       $a1, $f12
     /* 15AD4 80014ED4 C4840000 */  lwc1       $f4, 0x0($a0)
     /* 15AD8 80014ED8 44867000 */  mtc1       $a2, $f14
@@ -86,9 +90,10 @@ glabel func_80014ED0
     /* 15B64 80014F64 460A4100 */  add.s      $f4, $f8, $f10
     /* 15B68 80014F68 03E00008 */  jr         $ra
     /* 15B6C 80014F6C E7040000 */   swc1      $f4, 0x0($t8)
-endlabel func_80014ED0
+endlabel mtxfTransformPoint
 
-glabel func_80014F70
+/* DKR 100%. */
+glabel mtxfTransformDir
     /* 15B70 80014F70 C4A40000 */  lwc1       $f4, 0x0($a1)
     /* 15B74 80014F74 C48A0000 */  lwc1       $f10, 0x0($a0)
     /* 15B78 80014F78 C4A60004 */  lwc1       $f6, 0x4($a1)
@@ -120,9 +125,10 @@ glabel func_80014F70
     /* 15BE0 80014FE0 460E6380 */  add.s      $f14, $f12, $f14
     /* 15BE4 80014FE4 03E00008 */  jr         $ra
     /* 15BE8 80014FE8 E4CE0008 */   swc1      $f14, 0x8($a2)
-endlabel func_80014F70
+endlabel mtxfTransformDir
 
-glabel func_80014FEC
+/* DKR 85%. */
+glabel mtxfMul
     /* 15BEC 80014FEC 24880040 */  addiu      $t0, $a0, 0x40
   .L80014FF0:
     /* 15BF0 80014FF0 C4850000 */  lwc1       $f5, 0x0($a0)
@@ -186,7 +192,7 @@ glabel func_80014FEC
     /* 15CD8 800150D8 00000000 */   nop
     /* 15CDC 800150DC 03E00008 */  jr         $ra
     /* 15CE0 800150E0 00000000 */   nop
-endlabel func_80014FEC
+endlabel mtxfMul
 
 glabel func_800150E4
     /* 15CE4 800150E4 24880030 */  addiu      $t0, $a0, 0x30
@@ -305,7 +311,8 @@ glabel func_80015204
     /* 15E94 80015294 00000000 */   nop
 endlabel func_80015204
 
-glabel func_80015298
+/* DKR 93%. */
+glabel mtxfToMtx
     /* 15E98 80015298 3C014780 */  lui        $at, (0x47800000 >> 16)
     /* 15E9C 8001529C 44816000 */  mtc1       $at, $f12
     /* 15EA0 800152A0 24880040 */  addiu      $t0, $a0, 0x40
@@ -345,7 +352,7 @@ glabel func_80015298
     /* 15F24 80015324 00000000 */   nop
     /* 15F28 80015328 03E00008 */  jr         $ra
     /* 15F2C 8001532C 00000000 */   nop
-endlabel func_80015298
+endlabel mtxfToMtx
 
 glabel func_80015330
     /* 15F30 80015330 3C014780 */  lui        $at, (0x47800000 >> 16)
@@ -508,31 +515,35 @@ glabel func_80015584
     /* 1618C 8001558C AC24CA84 */   sw        $a0, %lo(D_8008CA84)($at)
 endlabel func_80015584
 
-glabel func_80015590
+/* DKR 100% (save_rng_seed or load_rng_seed; the two are the same code). */
+glabel mathRndSaveSeed
     /* 16190 80015590 3C048009 */  lui        $a0, %hi(D_8008CA84)
     /* 16194 80015594 8C84CA84 */  lw         $a0, %lo(D_8008CA84)($a0)
     /* 16198 80015598 3C018009 */  lui        $at, %hi(D_8008CA88)
     /* 1619C 8001559C 03E00008 */  jr         $ra
     /* 161A0 800155A0 AC24CA88 */   sw        $a0, %lo(D_8008CA88)($at)
-endlabel func_80015590
+endlabel mathRndSaveSeed
 
-glabel func_800155A4
+/* See mathRndSaveSeed. */
+glabel mathRndLoadSeed
     /* 161A4 800155A4 3C048009 */  lui        $a0, %hi(D_8008CA88)
     /* 161A8 800155A8 8C84CA88 */  lw         $a0, %lo(D_8008CA88)($a0)
     /* 161AC 800155AC 3C018009 */  lui        $at, %hi(D_8008CA84)
     /* 161B0 800155B0 03E00008 */  jr         $ra
     /* 161B4 800155B4 AC24CA84 */   sw        $a0, %lo(D_8008CA84)($at)
-endlabel func_800155A4
+endlabel mathRndLoadSeed
 
-glabel func_800155B8
+/* DKR 100%. */
+glabel mathRndGetSeed
     /* 161B8 800155B8 3C028009 */  lui        $v0, %hi(D_8008CA84)
     /* 161BC 800155BC 03E00008 */  jr         $ra
     /* 161C0 800155C0 8C42CA84 */   lw        $v0, %lo(D_8008CA84)($v0)
-endlabel func_800155B8
+endlabel mathRndGetSeed
 
 /* Handwritten function */
 
-glabel func_800155C4
+/* Random integer in a range, both ends included. DKR 100% (rand_range). */
+glabel mathRnd
     /* 161C4 800155C4 3C088009 */  lui        $t0, %hi(D_8008CA84)
     /* 161C8 800155C8 8D08CA84 */  lw         $t0, %lo(D_8008CA84)($t0)
     /* 161CC 800155CC 3C018009 */  lui        $at, %hi(D_8008CA84)
@@ -561,11 +572,12 @@ glabel func_800155C4
   .L80015628:
     /* 16228 80015628 03E00008 */  jr         $ra
     /* 1622C 8001562C 00000000 */   nop
-endlabel func_800155C4
+endlabel mathRnd
 
 /* Handwritten function */
 
-glabel func_80015630
+/* DKR 100%. */
+glabel vec3sReflect
     /* 16230 80015630 84880000 */  lh         $t0, 0x0($a0)
     /* 16234 80015634 84AB0000 */  lh         $t3, 0x0($a1)
     /* 16238 80015638 84890002 */  lh         $t1, 0x2($a0)
@@ -600,45 +612,46 @@ glabel func_80015630
     /* 162AC 800156AC 01A86822 */  sub        $t5, $t5, $t0 /* handwritten instruction */
     /* 162B0 800156B0 03E00008 */  jr         $ra
     /* 162B4 800156B4 A48D000A */   sh        $t5, 0xA($a0)
-endlabel func_80015630
+endlabel vec3sReflect
 
-glabel func_800156B8
+/* Matrix from rotation, scale and position. DKR 100%. */
+glabel mtxfFromTransform
     /* 162B8 800156B8 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 162BC 800156BC 3C013780 */  lui        $at, (0x37800000 >> 16)
     /* 162C0 800156C0 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 162C4 800156C4 00803825 */  or         $a3, $a0, $zero
     /* 162C8 800156C8 44819000 */  mtc1       $at, $f18
-    /* 162CC 800156CC 0C00585F */  jal        func_8001617C
+    /* 162CC 800156CC 0C00585F */  jal        sins
     /* 162D0 800156D0 84A40000 */   lh        $a0, 0x0($a1)
     /* 162D4 800156D4 44820000 */  mtc1       $v0, $f0
     /* 162D8 800156D8 84A40000 */  lh         $a0, 0x0($a1)
     /* 162DC 800156DC 46800020 */  cvt.s.w    $f0, $f0
     /* 162E0 800156E0 46120002 */  mul.s      $f0, $f0, $f18
-    /* 162E4 800156E4 0C00585E */  jal        func_80016178
+    /* 162E4 800156E4 0C00585E */  jal        coss
     /* 162E8 800156E8 00000000 */   nop
     /* 162EC 800156EC 44821000 */  mtc1       $v0, $f2
     /* 162F0 800156F0 84A40002 */  lh         $a0, 0x2($a1)
     /* 162F4 800156F4 468010A0 */  cvt.s.w    $f2, $f2
     /* 162F8 800156F8 46121082 */  mul.s      $f2, $f2, $f18
-    /* 162FC 800156FC 0C00585F */  jal        func_8001617C
+    /* 162FC 800156FC 0C00585F */  jal        sins
     /* 16300 80015700 00000000 */   nop
     /* 16304 80015704 44822000 */  mtc1       $v0, $f4
     /* 16308 80015708 84A40002 */  lh         $a0, 0x2($a1)
     /* 1630C 8001570C 46802120 */  cvt.s.w    $f4, $f4
     /* 16310 80015710 46122102 */  mul.s      $f4, $f4, $f18
-    /* 16314 80015714 0C00585E */  jal        func_80016178
+    /* 16314 80015714 0C00585E */  jal        coss
     /* 16318 80015718 00000000 */   nop
     /* 1631C 8001571C 44823000 */  mtc1       $v0, $f6
     /* 16320 80015720 84A40004 */  lh         $a0, 0x4($a1)
     /* 16324 80015724 468031A0 */  cvt.s.w    $f6, $f6
     /* 16328 80015728 46123182 */  mul.s      $f6, $f6, $f18
-    /* 1632C 8001572C 0C00585F */  jal        func_8001617C
+    /* 1632C 8001572C 0C00585F */  jal        sins
     /* 16330 80015730 00000000 */   nop
     /* 16334 80015734 44824000 */  mtc1       $v0, $f8
     /* 16338 80015738 84A40004 */  lh         $a0, 0x4($a1)
     /* 1633C 8001573C 46804220 */  cvt.s.w    $f8, $f8
     /* 16340 80015740 46124202 */  mul.s      $f8, $f8, $f18
-    /* 16344 80015744 0C00585E */  jal        func_80016178
+    /* 16344 80015744 0C00585E */  jal        coss
     /* 16348 80015748 00000000 */   nop
     /* 1634C 8001574C 44825000 */  mtc1       $v0, $f10
     /* 16350 80015750 8CAA0008 */  lw         $t2, 0x8($a1)
@@ -720,7 +733,7 @@ glabel func_800156B8
     /* 16480 80015880 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 16484 80015884 03E00008 */  jr         $ra
     /* 16488 80015888 00000000 */   nop
-endlabel func_800156B8
+endlabel mtxfFromTransform
 
 glabel func_8001588C
     /* 1648C 8001588C 44859000 */  mtc1       $a1, $f18
@@ -736,7 +749,8 @@ glabel func_8001588C
     /* 164B4 800158B4 E4900018 */   swc1      $f16, 0x18($a0)
 endlabel func_8001588C
 
-glabel func_800158B8
+/* DKR 100%. */
+glabel mtxfTranslateY
     /* 164B8 800158B8 44858000 */  mtc1       $a1, $f16
     /* 164BC 800158BC C4800010 */  lwc1       $f0, 0x10($a0)
     /* 164C0 800158C0 C4840014 */  lwc1       $f4, 0x14($a0)
@@ -754,45 +768,46 @@ glabel func_800158B8
     /* 164F0 800158F0 E4840034 */  swc1       $f4, 0x34($a0)
     /* 164F4 800158F4 03E00008 */  jr         $ra
     /* 164F8 800158F8 E4880038 */   swc1      $f8, 0x38($a0)
-endlabel func_800158B8
+endlabel mtxfTranslateY
 
-glabel func_800158FC
+/* DKR 100%. */
+glabel mtxfFromInverseTransform
     /* 164FC 800158FC 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16500 80015900 3C013780 */  lui        $at, (0x37800000 >> 16)
     /* 16504 80015904 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 16508 80015908 00803825 */  or         $a3, $a0, $zero
     /* 1650C 8001590C 44819000 */  mtc1       $at, $f18
-    /* 16510 80015910 0C00585F */  jal        func_8001617C
+    /* 16510 80015910 0C00585F */  jal        sins
     /* 16514 80015914 84A40000 */   lh        $a0, 0x0($a1)
     /* 16518 80015918 44820000 */  mtc1       $v0, $f0
     /* 1651C 8001591C 84A40000 */  lh         $a0, 0x0($a1)
     /* 16520 80015920 46800020 */  cvt.s.w    $f0, $f0
     /* 16524 80015924 46120002 */  mul.s      $f0, $f0, $f18
-    /* 16528 80015928 0C00585E */  jal        func_80016178
+    /* 16528 80015928 0C00585E */  jal        coss
     /* 1652C 8001592C 00000000 */   nop
     /* 16530 80015930 44821000 */  mtc1       $v0, $f2
     /* 16534 80015934 84A40002 */  lh         $a0, 0x2($a1)
     /* 16538 80015938 468010A0 */  cvt.s.w    $f2, $f2
     /* 1653C 8001593C 46121082 */  mul.s      $f2, $f2, $f18
-    /* 16540 80015940 0C00585F */  jal        func_8001617C
+    /* 16540 80015940 0C00585F */  jal        sins
     /* 16544 80015944 00000000 */   nop
     /* 16548 80015948 44822000 */  mtc1       $v0, $f4
     /* 1654C 8001594C 84A40002 */  lh         $a0, 0x2($a1)
     /* 16550 80015950 46802120 */  cvt.s.w    $f4, $f4
     /* 16554 80015954 46122102 */  mul.s      $f4, $f4, $f18
-    /* 16558 80015958 0C00585E */  jal        func_80016178
+    /* 16558 80015958 0C00585E */  jal        coss
     /* 1655C 8001595C 00000000 */   nop
     /* 16560 80015960 44823000 */  mtc1       $v0, $f6
     /* 16564 80015964 84A40004 */  lh         $a0, 0x4($a1)
     /* 16568 80015968 468031A0 */  cvt.s.w    $f6, $f6
     /* 1656C 8001596C 46123182 */  mul.s      $f6, $f6, $f18
-    /* 16570 80015970 0C00585F */  jal        func_8001617C
+    /* 16570 80015970 0C00585F */  jal        sins
     /* 16574 80015974 00000000 */   nop
     /* 16578 80015978 44824000 */  mtc1       $v0, $f8
     /* 1657C 8001597C 84A40004 */  lh         $a0, 0x4($a1)
     /* 16580 80015980 46804220 */  cvt.s.w    $f8, $f8
     /* 16584 80015984 46124202 */  mul.s      $f8, $f8, $f18
-    /* 16588 80015988 0C00585E */  jal        func_80016178
+    /* 16588 80015988 0C00585E */  jal        coss
     /* 1658C 8001598C 00000000 */   nop
     /* 16590 80015990 44825000 */  mtc1       $v0, $f10
     /* 16594 80015994 ACE0000C */  sw         $zero, 0xC($a3)
@@ -878,45 +893,46 @@ glabel func_800158FC
     /* 166D4 80015AD4 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 166D8 80015AD8 03E00008 */  jr         $ra
     /* 166DC 80015ADC 00000000 */   nop
-endlabel func_800158FC
+endlabel mtxfFromInverseTransform
 
-glabel func_80015AE0
+/* DKR 100%; unused in Diddy Kong Racing. */
+glabel mtxfFromRotation
     /* 166E0 80015AE0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 166E4 80015AE4 3C013780 */  lui        $at, (0x37800000 >> 16)
     /* 166E8 80015AE8 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 166EC 80015AEC 00803825 */  or         $a3, $a0, $zero
     /* 166F0 80015AF0 44819000 */  mtc1       $at, $f18
-    /* 166F4 80015AF4 0C00585F */  jal        func_8001617C
+    /* 166F4 80015AF4 0C00585F */  jal        sins
     /* 166F8 80015AF8 84A40000 */   lh        $a0, 0x0($a1)
     /* 166FC 80015AFC 44820000 */  mtc1       $v0, $f0
     /* 16700 80015B00 84A40000 */  lh         $a0, 0x0($a1)
     /* 16704 80015B04 46800020 */  cvt.s.w    $f0, $f0
     /* 16708 80015B08 46120002 */  mul.s      $f0, $f0, $f18
-    /* 1670C 80015B0C 0C00585E */  jal        func_80016178
+    /* 1670C 80015B0C 0C00585E */  jal        coss
     /* 16710 80015B10 00000000 */   nop
     /* 16714 80015B14 44821000 */  mtc1       $v0, $f2
     /* 16718 80015B18 84A40002 */  lh         $a0, 0x2($a1)
     /* 1671C 80015B1C 468010A0 */  cvt.s.w    $f2, $f2
     /* 16720 80015B20 46121082 */  mul.s      $f2, $f2, $f18
-    /* 16724 80015B24 0C00585F */  jal        func_8001617C
+    /* 16724 80015B24 0C00585F */  jal        sins
     /* 16728 80015B28 00000000 */   nop
     /* 1672C 80015B2C 44822000 */  mtc1       $v0, $f4
     /* 16730 80015B30 84A40002 */  lh         $a0, 0x2($a1)
     /* 16734 80015B34 46802120 */  cvt.s.w    $f4, $f4
     /* 16738 80015B38 46122102 */  mul.s      $f4, $f4, $f18
-    /* 1673C 80015B3C 0C00585E */  jal        func_80016178
+    /* 1673C 80015B3C 0C00585E */  jal        coss
     /* 16740 80015B40 00000000 */   nop
     /* 16744 80015B44 44823000 */  mtc1       $v0, $f6
     /* 16748 80015B48 84A40004 */  lh         $a0, 0x4($a1)
     /* 1674C 80015B4C 468031A0 */  cvt.s.w    $f6, $f6
     /* 16750 80015B50 46123182 */  mul.s      $f6, $f6, $f18
-    /* 16754 80015B54 0C00585F */  jal        func_8001617C
+    /* 16754 80015B54 0C00585F */  jal        sins
     /* 16758 80015B58 00000000 */   nop
     /* 1675C 80015B5C 44824000 */  mtc1       $v0, $f8
     /* 16760 80015B60 84A40004 */  lh         $a0, 0x4($a1)
     /* 16764 80015B64 46804220 */  cvt.s.w    $f8, $f8
     /* 16768 80015B68 46124202 */  mul.s      $f8, $f8, $f18
-    /* 1676C 80015B6C 0C00585E */  jal        func_80016178
+    /* 1676C 80015B6C 0C00585E */  jal        coss
     /* 16770 80015B70 00000000 */   nop
     /* 16774 80015B74 44825000 */  mtc1       $v0, $f10
     /* 16778 80015B78 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -935,7 +951,7 @@ glabel func_80015AE0
     /* 167AC 80015BAC 46080402 */  mul.s      $f16, $f0, $f8
     /* 167B0 80015BB0 03E00008 */  jr         $ra
     /* 167B4 80015BB4 00000000 */   nop
-endlabel func_80015AE0
+endlabel mtxfFromRotation
 
 glabel func_80015BB8
     /* 167B8 80015BB8 27BDFFF8 */  addiu      $sp, $sp, -0x8
@@ -988,17 +1004,18 @@ endlabel func_80015BB8
 
 /* Handwritten function */
 
-glabel func_80015C70
+/* DKR 100%. */
+glabel vec3sRotateRpy
     /* 16870 80015C70 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16874 80015C74 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 16878 80015C78 00803025 */  or         $a2, $a0, $zero
     /* 1687C 80015C7C 84AB0000 */  lh         $t3, 0x0($a1)
     /* 16880 80015C80 84AC0002 */  lh         $t4, 0x2($a1)
     /* 16884 80015C84 84AD0004 */  lh         $t5, 0x4($a1)
-    /* 16888 80015C88 0C00585F */  jal        func_8001617C
+    /* 16888 80015C88 0C00585F */  jal        sins
     /* 1688C 80015C8C 84C40000 */   lh        $a0, 0x0($a2)
     /* 16890 80015C90 00407025 */  or         $t6, $v0, $zero
-    /* 16894 80015C94 0C00585E */  jal        func_80016178
+    /* 16894 80015C94 0C00585E */  jal        coss
     /* 16898 80015C98 84C40000 */   lh        $a0, 0x0($a2)
     /* 1689C 80015C9C 016E0018 */  mult       $t3, $t6
     /* 168A0 80015CA0 00407825 */  or         $t7, $v0, $zero
@@ -1017,10 +1034,10 @@ glabel func_80015C70
     /* 168D4 80015CD4 018F0018 */  mult       $t4, $t7
     /* 168D8 80015CD8 00006012 */  mflo       $t4
     /* 168DC 80015CDC 01886020 */  add        $t4, $t4, $t0 /* handwritten instruction */
-    /* 168E0 80015CE0 0C00585F */  jal        func_8001617C
+    /* 168E0 80015CE0 0C00585F */  jal        sins
     /* 168E4 80015CE4 000C6403 */   sra       $t4, $t4, 16
     /* 168E8 80015CE8 00407025 */  or         $t6, $v0, $zero
-    /* 168EC 80015CEC 0C00585E */  jal        func_80016178
+    /* 168EC 80015CEC 0C00585E */  jal        coss
     /* 168F0 80015CF0 84C40002 */   lh        $a0, 0x2($a2)
     /* 168F4 80015CF4 018E0018 */  mult       $t4, $t6
     /* 168F8 80015CF8 00407825 */  or         $t7, $v0, $zero
@@ -1039,10 +1056,10 @@ glabel func_80015C70
     /* 1692C 80015D2C 01AF0018 */  mult       $t5, $t7
     /* 16930 80015D30 00006812 */  mflo       $t5
     /* 16934 80015D34 01A86820 */  add        $t5, $t5, $t0 /* handwritten instruction */
-    /* 16938 80015D38 0C00585F */  jal        func_8001617C
+    /* 16938 80015D38 0C00585F */  jal        sins
     /* 1693C 80015D3C 000D6C03 */   sra       $t5, $t5, 16
     /* 16940 80015D40 00407025 */  or         $t6, $v0, $zero
-    /* 16944 80015D44 0C00585E */  jal        func_80016178
+    /* 16944 80015D44 0C00585E */  jal        coss
     /* 16948 80015D48 84C40004 */   lh        $a0, 0x4($a2)
     /* 1694C 80015D4C 016E0018 */  mult       $t3, $t6
     /* 16950 80015D50 00407825 */  or         $t7, $v0, $zero
@@ -1068,43 +1085,44 @@ glabel func_80015C70
     /* 169A0 80015DA0 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 169A4 80015DA4 03E00008 */  jr         $ra
     /* 169A8 80015DA8 00000000 */   nop
-endlabel func_80015C70
+endlabel vec3sRotateRpy
 
-glabel func_80015DAC
+/* DKR 100%. */
+glabel vec3fRotate
     /* 169AC 80015DAC 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 169B0 80015DB0 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 169B4 80015DB4 00803025 */  or         $a2, $a0, $zero
     /* 169B8 80015DB8 C4A40000 */  lwc1       $f4, 0x0($a1)
     /* 169BC 80015DBC C4A60004 */  lwc1       $f6, 0x4($a1)
     /* 169C0 80015DC0 C4A80008 */  lwc1       $f8, 0x8($a1)
-    /* 169C4 80015DC4 0C005844 */  jal        func_80016110
+    /* 169C4 80015DC4 0C005844 */  jal        sinCosF_A
     /* 169C8 80015DC8 84C40004 */   lh        $a0, 0x4($a2)
     /* 169CC 80015DCC 46002282 */  mul.s      $f10, $f4, $f0
     /* 169D0 80015DD0 84C40004 */  lh         $a0, 0x4($a2)
     /* 169D4 80015DD4 46003302 */  mul.s      $f12, $f6, $f0
-    /* 169D8 80015DD8 0C005851 */  jal        func_80016144
+    /* 169D8 80015DD8 0C005851 */  jal        sinCosF_B
     /* 169DC 80015DDC 00000000 */   nop
     /* 169E0 80015DE0 46002102 */  mul.s      $f4, $f4, $f0
     /* 169E4 80015DE4 84C40002 */  lh         $a0, 0x2($a2)
     /* 169E8 80015DE8 46003182 */  mul.s      $f6, $f6, $f0
     /* 169EC 80015DEC 460C2101 */  sub.s      $f4, $f4, $f12
-    /* 169F0 80015DF0 0C005844 */  jal        func_80016110
+    /* 169F0 80015DF0 0C005844 */  jal        sinCosF_A
     /* 169F4 80015DF4 460A3180 */   add.s     $f6, $f6, $f10
     /* 169F8 80015DF8 46003282 */  mul.s      $f10, $f6, $f0
     /* 169FC 80015DFC 84C40002 */  lh         $a0, 0x2($a2)
     /* 16A00 80015E00 46004302 */  mul.s      $f12, $f8, $f0
-    /* 16A04 80015E04 0C005851 */  jal        func_80016144
+    /* 16A04 80015E04 0C005851 */  jal        sinCosF_B
     /* 16A08 80015E08 00000000 */   nop
     /* 16A0C 80015E0C 46003182 */  mul.s      $f6, $f6, $f0
     /* 16A10 80015E10 84C40000 */  lh         $a0, 0x0($a2)
     /* 16A14 80015E14 46004202 */  mul.s      $f8, $f8, $f0
     /* 16A18 80015E18 460C3181 */  sub.s      $f6, $f6, $f12
-    /* 16A1C 80015E1C 0C005844 */  jal        func_80016110
+    /* 16A1C 80015E1C 0C005844 */  jal        sinCosF_A
     /* 16A20 80015E20 460A4200 */   add.s     $f8, $f8, $f10
     /* 16A24 80015E24 46002282 */  mul.s      $f10, $f4, $f0
     /* 16A28 80015E28 84C40000 */  lh         $a0, 0x0($a2)
     /* 16A2C 80015E2C 46004302 */  mul.s      $f12, $f8, $f0
-    /* 16A30 80015E30 0C005851 */  jal        func_80016144
+    /* 16A30 80015E30 0C005851 */  jal        sinCosF_B
     /* 16A34 80015E34 00000000 */   nop
     /* 16A38 80015E38 46002102 */  mul.s      $f4, $f4, $f0
     /* 16A3C 80015E3C E4A60004 */  swc1       $f6, 0x4($a1)
@@ -1117,43 +1135,44 @@ glabel func_80015DAC
     /* 16A58 80015E58 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 16A5C 80015E5C 03E00008 */  jr         $ra
     /* 16A60 80015E60 00000000 */   nop
-endlabel func_80015DAC
+endlabel vec3fRotate
 
-glabel func_80015E64
+/* DKR 100%. */
+glabel vec3fRotateYpr
     /* 16A64 80015E64 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16A68 80015E68 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 16A6C 80015E6C 00803025 */  or         $a2, $a0, $zero
     /* 16A70 80015E70 C4A40000 */  lwc1       $f4, 0x0($a1)
     /* 16A74 80015E74 C4A60004 */  lwc1       $f6, 0x4($a1)
     /* 16A78 80015E78 C4A80008 */  lwc1       $f8, 0x8($a1)
-    /* 16A7C 80015E7C 0C005844 */  jal        func_80016110
+    /* 16A7C 80015E7C 0C005844 */  jal        sinCosF_A
     /* 16A80 80015E80 84C40000 */   lh        $a0, 0x0($a2)
     /* 16A84 80015E84 46002282 */  mul.s      $f10, $f4, $f0
     /* 16A88 80015E88 84C40000 */  lh         $a0, 0x0($a2)
     /* 16A8C 80015E8C 46004302 */  mul.s      $f12, $f8, $f0
-    /* 16A90 80015E90 0C005851 */  jal        func_80016144
+    /* 16A90 80015E90 0C005851 */  jal        sinCosF_B
     /* 16A94 80015E94 00000000 */   nop
     /* 16A98 80015E98 46002102 */  mul.s      $f4, $f4, $f0
     /* 16A9C 80015E9C 84C40002 */  lh         $a0, 0x2($a2)
     /* 16AA0 80015EA0 46004202 */  mul.s      $f8, $f8, $f0
     /* 16AA4 80015EA4 460C2100 */  add.s      $f4, $f4, $f12
-    /* 16AA8 80015EA8 0C005844 */  jal        func_80016110
+    /* 16AA8 80015EA8 0C005844 */  jal        sinCosF_A
     /* 16AAC 80015EAC 460A4201 */   sub.s     $f8, $f8, $f10
     /* 16AB0 80015EB0 46003282 */  mul.s      $f10, $f6, $f0
     /* 16AB4 80015EB4 84C40002 */  lh         $a0, 0x2($a2)
     /* 16AB8 80015EB8 46004302 */  mul.s      $f12, $f8, $f0
-    /* 16ABC 80015EBC 0C005851 */  jal        func_80016144
+    /* 16ABC 80015EBC 0C005851 */  jal        sinCosF_B
     /* 16AC0 80015EC0 00000000 */   nop
     /* 16AC4 80015EC4 46003182 */  mul.s      $f6, $f6, $f0
     /* 16AC8 80015EC8 84C40004 */  lh         $a0, 0x4($a2)
     /* 16ACC 80015ECC 46004202 */  mul.s      $f8, $f8, $f0
     /* 16AD0 80015ED0 460C3181 */  sub.s      $f6, $f6, $f12
-    /* 16AD4 80015ED4 0C005844 */  jal        func_80016110
+    /* 16AD4 80015ED4 0C005844 */  jal        sinCosF_A
     /* 16AD8 80015ED8 460A4200 */   add.s     $f8, $f8, $f10
     /* 16ADC 80015EDC 46002282 */  mul.s      $f10, $f4, $f0
     /* 16AE0 80015EE0 84C40004 */  lh         $a0, 0x4($a2)
     /* 16AE4 80015EE4 46003302 */  mul.s      $f12, $f6, $f0
-    /* 16AE8 80015EE8 0C005851 */  jal        func_80016144
+    /* 16AE8 80015EE8 0C005851 */  jal        sinCosF_B
     /* 16AEC 80015EEC 00000000 */   nop
     /* 16AF0 80015EF0 46002102 */  mul.s      $f4, $f4, $f0
     /* 16AF4 80015EF4 E4A80008 */  swc1       $f8, 0x8($a1)
@@ -1166,24 +1185,25 @@ glabel func_80015E64
     /* 16B10 80015F10 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 16B14 80015F14 03E00008 */  jr         $ra
     /* 16B18 80015F18 00000000 */   nop
-endlabel func_80015E64
+endlabel vec3fRotateYpr
 
-glabel func_80015F1C
+/* DKR 100%. */
+glabel vec3fRotatePy
     /* 16B1C 80015F1C 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16B20 80015F20 FFBF0000 */  sd         $ra, 0x0($sp)
     /* 16B24 80015F24 00803025 */  or         $a2, $a0, $zero
     /* 16B28 80015F28 C4A80008 */  lwc1       $f8, 0x8($a1)
-    /* 16B2C 80015F2C 0C005844 */  jal        func_80016110
+    /* 16B2C 80015F2C 0C005844 */  jal        sinCosF_A
     /* 16B30 80015F30 84C40002 */   lh        $a0, 0x2($a2)
     /* 16B34 80015F34 46004182 */  mul.s      $f6, $f8, $f0
-    /* 16B38 80015F38 0C005851 */  jal        func_80016144
+    /* 16B38 80015F38 0C005851 */  jal        sinCosF_B
     /* 16B3C 80015F3C 84C40002 */   lh        $a0, 0x2($a2)
     /* 16B40 80015F40 46004202 */  mul.s      $f8, $f8, $f0
     /* 16B44 80015F44 46003187 */  neg.s      $f6, $f6
-    /* 16B48 80015F48 0C005844 */  jal        func_80016110
+    /* 16B48 80015F48 0C005844 */  jal        sinCosF_A
     /* 16B4C 80015F4C 84C40000 */   lh        $a0, 0x0($a2)
     /* 16B50 80015F50 46004102 */  mul.s      $f4, $f8, $f0
-    /* 16B54 80015F54 0C005851 */  jal        func_80016144
+    /* 16B54 80015F54 0C005851 */  jal        sinCosF_B
     /* 16B58 80015F58 84C40000 */   lh        $a0, 0x0($a2)
     /* 16B5C 80015F5C 46004202 */  mul.s      $f8, $f8, $f0
     /* 16B60 80015F60 E4A40000 */  swc1       $f4, 0x0($a1)
@@ -1193,9 +1213,10 @@ glabel func_80015F1C
     /* 16B70 80015F70 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 16B74 80015F74 03E00008 */  jr         $ra
     /* 16B78 80015F78 00000000 */   nop
-endlabel func_80015F1C
+endlabel vec3fRotatePy
 
-glabel func_80015F7C
+/* DKR 100%. */
+glabel mtxfFromTranslation
     /* 16B7C 80015F7C 00804025 */  or         $t0, $a0, $zero
     /* 16B80 80015F80 25090040 */  addiu      $t1, $t0, 0x40
   .L80015F84:
@@ -1213,7 +1234,7 @@ glabel func_80015F7C
     /* 16BB0 80015FB0 AC860034 */  sw         $a2, 0x34($a0)
     /* 16BB4 80015FB4 03E00008 */  jr         $ra
     /* 16BB8 80015FB8 AC870038 */   sw        $a3, 0x38($a0)
-endlabel func_80015F7C
+endlabel mtxfFromTranslation
 
 glabel func_80015FBC
     /* 16BBC 80015FBC 3C028009 */  lui        $v0, %hi(D_8008CA40)
@@ -1221,7 +1242,8 @@ glabel func_80015FBC
     /* 16BC4 80015FC4 2442CA40 */   addiu     $v0, $v0, %lo(D_8008CA40)
 endlabel func_80015FBC
 
-glabel func_80015FC8
+/* DKR 100%. */
+glabel mtxfFromScale
     /* 16BC8 80015FC8 00804025 */  or         $t0, $a0, $zero
     /* 16BCC 80015FCC 25090040 */  addiu      $t1, $t0, 0x40
   .L80015FD0:
@@ -1236,9 +1258,10 @@ glabel func_80015FC8
     /* 16BF0 80015FF0 AC860014 */  sw         $a2, 0x14($a0)
     /* 16BF4 80015FF4 03E00008 */  jr         $ra
     /* 16BF8 80015FF8 AC870028 */   sw        $a3, 0x28($a0)
-endlabel func_80015FC8
+endlabel mtxfFromScale
 
-glabel func_80015FFC
+/* Angle of (x, z) in 1/65536 turns. DKR 100%. */
+glabel atan2s
     /* 16BFC 80015FFC 00854025 */  or         $t0, $a0, $a1
     /* 16C00 80016000 14080003 */  bne        $zero, $t0, .L80016010
     /* 16C04 80016004 00000000 */   nop
@@ -1305,9 +1328,10 @@ glabel func_80015FFC
     /* 16CD4 800160D4 00481021 */  addu       $v0, $v0, $t0
     /* 16CD8 800160D8 03E00008 */  jr         $ra
     /* 16CDC 800160DC 3042FFFF */   andi      $v0, $v0, 0xFFFF
-endlabel func_80015FFC
+endlabel atan2s
 
-glabel func_800160E0
+/* DKR 100%. */
+glabel arctan2f
     /* 16CE0 800160E0 3C01437F */  lui        $at, (0x437F0000 >> 16)
     /* 16CE4 800160E4 44810000 */  mtc1       $at, $f0
     /* 16CE8 800160E8 00000000 */  nop
@@ -1318,14 +1342,15 @@ glabel func_800160E0
     /* 16CFC 800160FC 460073A4 */  cvt.w.s    $f14, $f14
     /* 16D00 80016100 44046000 */  mfc1       $a0, $f12
     /* 16D04 80016104 44057000 */  mfc1       $a1, $f14
-    /* 16D08 80016108 080057FF */  j          func_80015FFC
+    /* 16D08 80016108 080057FF */  j          atan2s
     /* 16D0C 8001610C 00000000 */   nop
-endlabel func_800160E0
+endlabel arctan2f
 
-glabel func_80016110
+/* DKR 100% (sins_f or coss_f; same code apart from the call). */
+glabel sinCosF_A
     /* 16D10 80016110 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16D14 80016114 FFBF0000 */  sd         $ra, 0x0($sp)
-    /* 16D18 80016118 0C00585F */  jal        func_8001617C
+    /* 16D18 80016118 0C00585F */  jal        sins
     /* 16D1C 8001611C 00000000 */   nop
     /* 16D20 80016120 44820000 */  mtc1       $v0, $f0
     /* 16D24 80016124 3C013780 */  lui        $at, (0x37800000 >> 16)
@@ -1336,12 +1361,13 @@ glabel func_80016110
     /* 16D38 80016138 46020002 */  mul.s      $f0, $f0, $f2
     /* 16D3C 8001613C 03E00008 */  jr         $ra
     /* 16D40 80016140 00000000 */   nop
-endlabel func_80016110
+endlabel sinCosF_A
 
-glabel func_80016144
+/* See sinCosF_A. */
+glabel sinCosF_B
     /* 16D44 80016144 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 16D48 80016148 FFBF0000 */  sd         $ra, 0x0($sp)
-    /* 16D4C 8001614C 0C00585E */  jal        func_80016178
+    /* 16D4C 8001614C 0C00585E */  jal        coss
     /* 16D50 80016150 00000000 */   nop
     /* 16D54 80016154 44820000 */  mtc1       $v0, $f0
     /* 16D58 80016158 3C013780 */  lui        $at, (0x37800000 >> 16)
@@ -1352,13 +1378,15 @@ glabel func_80016144
     /* 16D6C 8001616C 46020002 */  mul.s      $f0, $f0, $f2
     /* 16D70 80016170 03E00008 */  jr         $ra
     /* 16D74 80016174 00000000 */   nop
-endlabel func_80016144
+endlabel sinCosF_B
 
-glabel func_80016178
+/* Adds a quarter turn and falls through into sins. DKR 100%. */
+glabel coss
     /* 16D78 80016178 24844000 */  addiu      $a0, $a0, 0x4000
-endlabel func_80016178
+endlabel coss
 
-glabel func_8001617C
+/* Table sine, 16-bit result. DKR 100%. */
+glabel sins
     /* 16D7C 8001617C 00041440 */  sll        $v0, $a0, 17
     /* 16D80 80016180 04430003 */  bgezl      $v0, .L80016190
     /* 16D84 80016184 000450C2 */   srl       $t2, $a0, 3
@@ -1384,13 +1412,15 @@ glabel func_8001617C
   .L800161D0:
     /* 16DD0 800161D0 03E00008 */  jr         $ra
     /* 16DD4 800161D4 00000000 */   nop
-endlabel func_8001617C
+endlabel sins
 
-glabel func_800161D8
+/* DKR 100%. */
+glabel coss2
     /* 16DD8 800161D8 24844000 */  addiu      $a0, $a0, 0x4000
-endlabel func_800161D8
+endlabel coss2
 
-glabel func_800161DC
+/* DKR 100%. */
+glabel sins2
     /* 16DDC 800161DC 00041440 */  sll        $v0, $a0, 17
     /* 16DE0 800161E0 04430003 */  bgezl      $v0, .L800161F0
     /* 16DE4 800161E4 000450C2 */   srl       $t2, $a0, 3
@@ -1409,7 +1439,7 @@ glabel func_800161DC
   .L80016214:
     /* 16E14 80016214 03E00008 */  jr         $ra
     /* 16E18 80016218 00000000 */   nop
-endlabel func_800161DC
+endlabel sins2
 
 glabel func_8001621C
     /* 16E1C 8001621C C4800000 */  lwc1       $f0, 0x0($a0)

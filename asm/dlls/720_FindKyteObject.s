@@ -20,14 +20,14 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
 got_import func_8002394C, 0x20
 got_import func_80023914, 0x24
 got_import func_800162C8, 0x28
 got_import func_8001625C, 0x2C
-got_import D_8008C994, 0x30
+got_import gDLL_hud, 0x30
 got_import D_8008C958, 0x34
 got_import func_80031080, 0x38
 dll_gp_relocs
@@ -97,13 +97,13 @@ glabel FindKyteObject_control
 /* 00B8 */ b      .L39C
 /* 00BC */ lw     $ra, 0x1C($sp)
 .LC0:
-/* 00C0 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 00C0 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 00C4 */ lw     $t7, 0x28($sp)
 /* 00C8 */ or     $a0, $a2, $zero
 /* 00CC */ lw     $t8, 0x0($t8)
 /* 00D0 */ lhu    $a1, 0x1A($t7)
 /* 00D4 */ lw     $t9, 0x0($t8)
-/* 00D8 */ lw     $t9, 0x34($t9)  # D_8008C9E0[12]
+/* 00D8 */ lw     $t9, 0x34($t9)  # gDLL_walkgroups[12]
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)
@@ -189,10 +189,10 @@ glabel FindKyteObject_control
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x18($sp)
 /* 021C */ addiu  $a0, $zero, 0x1
-/* 0220 */ lw     $t0, GOT_D_8008C994($gp)
+/* 0220 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 0224 */ lw     $t0, 0x0($t0)
 /* 0228 */ lw     $t1, 0x0($t0)
-/* 022C */ lw     $t9, 0x20($t1)  # D_8008C994[7]
+/* 022C */ lw     $t9, 0x20($t1)  # gDLL_hud[7]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ beqz   $v0, .L398

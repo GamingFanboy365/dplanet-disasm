@@ -19,15 +19,15 @@ got_import mmAlloc, 0x14
 got_import mmFree, 0x18
 got_import func_8003DA40, 0x1C
 got_import D_80092A70, 0x20
-got_import func_80014ED0, 0x24
+got_import mtxfTransformPoint, 0x24
 got_import D_80092A74, 0x28
-got_import D_8008C9C4, 0x2C
-got_import func_800155C4, 0x30
+got_import gDLL_partfx, 0x2C
+got_import mathRnd, 0x30
 got_import func_800147EC, 0x34
 got_import func_80014670, 0x38
 got_import D_8008C950, 0x3C
 got_import D_8008C958, 0x40
-got_import D_8008C9A4, 0x44
+got_import gDLL_amsfx, 0x44
 got_import func_80041328, 0x48
 got_import func_8003E18C, 0x4C
 got_import func_800032C4, 0x50
@@ -39,7 +39,7 @@ got_import func_800418E8, 0x64
 got_import func_80023914, 0x68
 got_import func_80003800, 0x6C
 got_import sqrtf, 0x70
-got_import func_80015DAC, 0x74
+got_import vec3fRotate, 0x74
 dll_gp_relocs
     .word scaledump_ctor
     .word scaledump_dtor
@@ -408,7 +408,7 @@ glabel scaledump_func_2DC
 /* 0394 */ sh     $zero, 0x6E($sp)
 /* 0398 */ sh     $zero, 0x6C($sp)
 /* 039C */ lhu    $t2, 0x34($s2)
-/* 03A0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 03A0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 03A4 */ sll    $t8, $s1, 6
 /* 03A8 */ andi   $t3, $t2, 0x1
 /* 03AC */ sll    $t4, $t3, 2
@@ -429,7 +429,7 @@ glabel scaledump_func_2DC
 /* 03E8 */ sub.s  $f8, $f4, $f6
 /* 03EC */ lwc1   $f4, 0x80($sp)
 /* 03F0 */ lw     $at, GOT_D_80092A74($gp)
-/* 03F4 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 03F4 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 03F8 */ swc1   $f8, 0x78($sp)
 /* 03FC */ lwc1   $f16, 0x10($s0)
 /* 0400 */ lw     $t0, 0x0($t0)
@@ -452,7 +452,7 @@ glabel scaledump_func_2DC
 /* 0444 */ or     $a3, $zero, $zero
 /* 0448 */ swc1   $f6, 0x80($sp)
 /* 044C */ lw     $t1, 0x0($t0)
-/* 0450 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0450 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $t2, 0x0($s2)
@@ -527,7 +527,7 @@ glabel scaledump_func_4B0
 /* 0560 */ lw     $ra, 0x6C($sp)
 /* 0564 */ mtc1   $at, $f26
 /* 0568 */ mtc1   $at, $f24
-/* 056C */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 056C */ lw     $s5, GOT_gDLL_partfx($gp)
 .L570:
 /* 0570 */ lh     $t1, 0x9E($sp)
 /* 0574 */ lw     $v1, 0x8($a0)
@@ -611,7 +611,7 @@ glabel scaledump_func_4B0
 /* 06A0 */ sll    $t7, $t8, 6
 /* 06A4 */ addu   $a0, $t7, $t1
 .L6A8:
-/* 06A8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 06A8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 06AC */ addiu  $t0, $sp, 0xAC
 /* 06B0 */ addiu  $t2, $sp, 0xB0
 /* 06B4 */ addiu  $t6, $sp, 0xB4
@@ -640,14 +640,14 @@ glabel scaledump_func_4B0
 /* 0710 */ nop
 /* 0714 */ bc1fl  .L8B0
 /* 0718 */ lw     $t7, 0x94($sp)
-/* 071C */ lw     $t9, GOT_func_800155C4($gp)
+/* 071C */ lw     $t9, GOT_mathRnd($gp)
 /* 0720 */ or     $a0, $zero, $zero
 /* 0724 */ or     $a1, $s6, $zero
 /* 0728 */ jalr   $t9
 /* 072C */ nop
 /* 0730 */ bnez   $v0, .L8AC
 /* 0734 */ lw     $gp, 0x64($sp)
-/* 0738 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0738 */ lw     $t9, GOT_mathRnd($gp)
 /* 073C */ or     $a0, $zero, $zero
 /* 0740 */ addiu  $a1, $zero, 0x2
 /* 0744 */ jalr   $t9
@@ -659,7 +659,7 @@ glabel scaledump_func_4B0
 /* 075C */ lw     $t4, 0x0($t3)
 /* 0760 */ lw     $gp, 0x64($sp)
 /* 0764 */ or     $a0, $s3, $zero
-/* 0768 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0768 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 076C */ addu   $a1, $v0, $s7
 /* 0770 */ or     $a2, $s4, $zero
 /* 0774 */ jalr   $t9
@@ -676,14 +676,14 @@ glabel scaledump_func_4B0
 /* 079C */ nop
 /* 07A0 */ bc1fl  .L8B0
 /* 07A4 */ lw     $t7, 0x94($sp)
-/* 07A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07AC */ or     $a0, $zero, $zero
 /* 07B0 */ or     $a1, $s6, $zero
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
 /* 07BC */ bnez   $v0, .L8AC
 /* 07C0 */ lw     $gp, 0x64($sp)
-/* 07C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07C8 */ or     $a0, $zero, $zero
 /* 07CC */ addiu  $a1, $zero, 0x2
 /* 07D0 */ jalr   $t9
@@ -695,7 +695,7 @@ glabel scaledump_func_4B0
 /* 07E8 */ lw     $t0, 0x0($t1)
 /* 07EC */ lw     $gp, 0x64($sp)
 /* 07F0 */ or     $a0, $s3, $zero
-/* 07F4 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 07F4 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 07F8 */ addu   $a1, $v0, $s7
 /* 07FC */ or     $a2, $s4, $zero
 /* 0800 */ jalr   $t9
@@ -717,14 +717,14 @@ glabel scaledump_func_4B0
 /* 083C */ nop
 /* 0840 */ bc1fl  .L8B0
 /* 0844 */ lw     $t7, 0x94($sp)
-/* 0848 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0848 */ lw     $t9, GOT_mathRnd($gp)
 /* 084C */ or     $a0, $zero, $zero
 /* 0850 */ or     $a1, $s6, $zero
 /* 0854 */ jalr   $t9
 /* 0858 */ nop
 /* 085C */ bnez   $v0, .L8AC
 /* 0860 */ lw     $gp, 0x64($sp)
-/* 0864 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0864 */ lw     $t9, GOT_mathRnd($gp)
 /* 0868 */ or     $a0, $zero, $zero
 /* 086C */ addiu  $a1, $zero, 0x2
 /* 0870 */ jalr   $t9
@@ -736,7 +736,7 @@ glabel scaledump_func_4B0
 /* 0888 */ lw     $t3, 0x0($t8)
 /* 088C */ lw     $gp, 0x64($sp)
 /* 0890 */ or     $a0, $s3, $zero
-/* 0894 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0894 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0898 */ addu   $a1, $v0, $s7
 /* 089C */ or     $a2, $s4, $zero
 /* 08A0 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel scaledump_func_92C
 /* 0A8C */ lui    $at, 0xBF80
 /* 0A90 */ mtc1   $at, $f8
 /* 0A94 */ lw     $at, GOT_data($gp)
-/* 0A98 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0A98 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0A9C */ mul.s  $f2, $f2, $f8
 /* 0AA0 */ swc1   $f12, %lo(data_1834)($at)
 /* 0AA4 */ lw     $at, GOT_data($gp)
@@ -888,7 +888,7 @@ glabel scaledump_func_92C
 /* 0ABC */ lw     $t9, 0x0($t8)
 /* 0AC0 */ or     $a0, $s6, $zero
 /* 0AC4 */ addiu  $a1, $zero, 0xAB3
-/* 0AC8 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0AC8 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0ACC */ addiu  $a2, $zero, 0x7F
 /* 0AD0 */ or     $a3, $zero, $zero
 /* 0AD4 */ jalr   $t9
@@ -905,7 +905,7 @@ glabel scaledump_func_92C
 /* 0AFC */ lui    $at, 0x3F80
 /* 0B00 */ mtc1   $at, $f10
 /* 0B04 */ lw     $at, GOT_data($gp)
-/* 0B08 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0B08 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0B0C */ mul.s  $f2, $f2, $f10
 /* 0B10 */ swc1   $f12, %lo(data_1834)($at)
 /* 0B14 */ lw     $at, GOT_data($gp)
@@ -917,7 +917,7 @@ glabel scaledump_func_92C
 /* 0B2C */ lw     $t3, 0x0($t1)
 /* 0B30 */ or     $a0, $s6, $zero
 /* 0B34 */ addiu  $a1, $zero, 0xAB3
-/* 0B38 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0B38 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0B3C */ addiu  $a2, $zero, 0x7F
 /* 0B40 */ or     $a3, $zero, $zero
 /* 0B44 */ jalr   $t9
@@ -1025,7 +1025,7 @@ glabel scaledump_func_92C
 /* 0CC0 */ addiu  $t9, $sp, 0xC8
 /* 0CC4 */ sw     $t9, 0x18($sp)
 /* 0CC8 */ mul.s  $f16, $f10, $f22
-/* 0CCC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0CCC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0CD0 */ addiu  $t1, $sp, 0xC0
 /* 0CD4 */ addiu  $t3, $sp, 0xC4
 /* 0CD8 */ sw     $t3, 0x14($sp)
@@ -1123,7 +1123,7 @@ glabel scaledump_func_92C
 /* 0E3C */ mul.s  $f12, $f4, $f8
 /* 0E40 */ nop
 .LE44:
-/* 0E44 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0E44 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0E48 */ mfc1   $a1, $f2
 /* 0E4C */ mfc1   $a3, $f12
 /* 0E50 */ addiu  $t6, $sp, 0xC0
@@ -1238,7 +1238,7 @@ glabel scaledump_func_92C
 /* 1000 */ lh     $v0, %lo(data_1848)($v0)
 /* 1004 */ beqz   $v0, .L1150
 /* 1008 */ nop
-/* 100C */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 100C */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 1010 */ addiu  $t3, $zero, -0x1
 /* 1014 */ sw     $t3, 0x10($sp)
 /* 1018 */ lw     $t7, 0x0($s0)
@@ -1247,7 +1247,7 @@ glabel scaledump_func_92C
 /* 1024 */ lw     $t2, 0x0($t7)
 /* 1028 */ addiu  $a1, $zero, 0x28C
 /* 102C */ or     $a2, $zero, $zero
-/* 1030 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1030 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1034 */ addiu  $a3, $zero, 0x1
 /* 1038 */ jalr   $t9
 /* 103C */ nop
@@ -1258,7 +1258,7 @@ glabel scaledump_func_92C
 /* 1050 */ lw     $t8, 0x0($t6)
 /* 1054 */ lw     $gp, 0x64($sp)
 /* 1058 */ or     $a0, $s6, $zero
-/* 105C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 105C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1060 */ addiu  $a1, $zero, 0x28C
 /* 1064 */ or     $a2, $zero, $zero
 /* 1068 */ jalr   $t9
@@ -1270,7 +1270,7 @@ glabel scaledump_func_92C
 /* 1080 */ lw     $t3, 0x0($t5)
 /* 1084 */ lw     $gp, 0x64($sp)
 /* 1088 */ or     $a0, $s6, $zero
-/* 108C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 108C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1090 */ addiu  $a1, $zero, 0x28C
 /* 1094 */ or     $a2, $zero, $zero
 /* 1098 */ jalr   $t9
@@ -1278,7 +1278,7 @@ glabel scaledump_func_92C
 /* 10A0 */ lw     $gp, 0x64($sp)
 /* 10A4 */ or     $a0, $zero, $zero
 /* 10A8 */ addiu  $a1, $zero, 0x1
-/* 10AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 10AC */ lw     $t9, GOT_mathRnd($gp)
 /* 10B0 */ jalr   $t9
 /* 10B4 */ nop
 /* 10B8 */ beqz   $v0, .L10F0
@@ -1542,7 +1542,7 @@ glabel scaledump_func_1314
 /* 149C */ div.s  $f4, $f16, $f20
 /* 14A0 */ mtc1   $zero, $f22
 /* 14A4 */ sh     $zero, 0xD8($sp)
-/* 14A8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 14A8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 14AC */ addiu  $a0, $sp, 0xD8
 /* 14B0 */ or     $a1, $s0, $zero
 /* 14B4 */ div.s  $f10, $f8, $f20
@@ -1585,7 +1585,7 @@ glabel scaledump_func_1314
 /* 1544 */ mtc1   $at, $f20
 /* 1548 */ addiu  $fp, $sp, 0xE8
 /* 154C */ addiu  $s7, $sp, 0xE4
-/* 1550 */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 1550 */ lw     $s5, GOT_gDLL_partfx($gp)
 /* 1554 */ lui    $s4, 0x20
 /* 1558 */ lh     $t4, 0x46($s1)
 .L155C:
@@ -1848,7 +1848,7 @@ glabel scaledump_func_1314
 /* 1940 */ addu   $t6, $s3, $t7
 /* 1944 */ sll    $t4, $t9, 6
 /* 1948 */ lw     $t3, 0xC($t6)
-/* 194C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 194C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1950 */ sw     $t2, 0x18($sp)
 /* 1954 */ sw     $fp, 0x14($sp)
 /* 1958 */ sw     $s7, 0x10($sp)
@@ -1888,7 +1888,7 @@ glabel scaledump_func_1314
 /* 19E0 */ lw     $t5, 0x0($t9)
 /* 19E4 */ or     $a0, $s1, $zero
 /* 19E8 */ addiu  $a1, $zero, 0x19A
-/* 19EC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 19EC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 19F0 */ or     $a2, $s6, $zero
 /* 19F4 */ or     $a3, $s4, $zero
 /* 19F8 */ jalr   $t9
@@ -1902,7 +1902,7 @@ glabel scaledump_func_1314
 /* 1A14 */ lw     $t6, 0x0($t7)
 /* 1A18 */ or     $a0, $s1, $zero
 /* 1A1C */ addiu  $a1, $zero, 0x19B
-/* 1A20 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1A20 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1A24 */ or     $a2, $s6, $zero
 /* 1A28 */ or     $a3, $s4, $zero
 /* 1A2C */ jalr   $t9
@@ -1916,7 +1916,7 @@ glabel scaledump_func_1314
 /* 1A48 */ lw     $t2, 0x0($t3)
 /* 1A4C */ or     $a0, $s1, $zero
 /* 1A50 */ addiu  $a1, $zero, 0x199
-/* 1A54 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1A54 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1A58 */ or     $a2, $s6, $zero
 /* 1A5C */ or     $a3, $s4, $zero
 /* 1A60 */ jalr   $t9
@@ -1933,7 +1933,7 @@ glabel scaledump_func_1314
 /* 1A84 */ mtc1   $at, $f20
 /* 1A88 */ addiu  $t8, $t5, 0x1
 /* 1A8C */ lui    $s4, 0x20
-/* 1A90 */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 1A90 */ lw     $s5, GOT_gDLL_partfx($gp)
 /* 1A94 */ addiu  $s7, $sp, 0xE4
 /* 1A98 */ addiu  $fp, $sp, 0xE8
 /* 1A9C */ sw     $t8, 0x74($sp)
@@ -1959,7 +1959,7 @@ glabel scaledump_func_1314
 /* 1AE8 */ lui    $at, 0x4000
 /* 1AEC */ mtc1   $at, $f6
 /* 1AF0 */ mtc1   $t1, $f8
-/* 1AF4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1AF4 */ lw     $t9, GOT_mathRnd($gp)
 /* 1AF8 */ addiu  $a0, $zero, -0x5
 /* 1AFC */ cvt.s.w $f18, $f8
 /* 1B00 */ addiu  $a1, $zero, 0x5
@@ -1981,7 +1981,7 @@ glabel scaledump_func_1314
 /* 1B40 */ lw     $gp, 0x5C($sp)
 /* 1B44 */ lwc1   $f10, 0xE4($sp)
 /* 1B48 */ cvt.s.w $f4, $f6
-/* 1B4C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B4C */ lw     $t9, GOT_mathRnd($gp)
 /* 1B50 */ addiu  $a0, $zero, -0x5
 /* 1B54 */ addiu  $a1, $zero, 0x5
 /* 1B58 */ add.s  $f8, $f10, $f4
@@ -1991,7 +1991,7 @@ glabel scaledump_func_1314
 /* 1B68 */ lw     $gp, 0x5C($sp)
 /* 1B6C */ lwc1   $f18, 0xE8($sp)
 /* 1B70 */ cvt.s.w $f6, $f16
-/* 1B74 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B74 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B78 */ addiu  $a0, $zero, -0x5
 /* 1B7C */ addiu  $a1, $zero, 0x5
 /* 1B80 */ add.s  $f10, $f18, $f6
@@ -2014,7 +2014,7 @@ glabel scaledump_func_1314
 /* 1BC4 */ sll    $t9, $t2, 2
 /* 1BC8 */ addu   $t1, $s3, $t9
 /* 1BCC */ lw     $t5, 0xC($t1)
-/* 1BD0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1BD0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1BD4 */ sll    $t4, $t6, 6
 /* 1BD8 */ sw     $t8, 0x18($sp)
 /* 1BDC */ sw     $fp, 0x14($sp)
@@ -2067,7 +2067,7 @@ glabel scaledump_func_1314
 /* 1C98 */ lw     $t3, 0x0($t6)
 /* 1C9C */ or     $a0, $s1, $zero
 /* 1CA0 */ addiu  $a1, $zero, 0x19D
-/* 1CA4 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1CA4 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1CA8 */ or     $a2, $s6, $zero
 /* 1CAC */ or     $a3, $s4, $zero
 /* 1CB0 */ jalr   $t9
@@ -2081,7 +2081,7 @@ glabel scaledump_func_1314
 /* 1CCC */ lw     $t4, 0x0($t1)
 /* 1CD0 */ or     $a0, $s1, $zero
 /* 1CD4 */ addiu  $a1, $zero, 0x19C
-/* 1CD8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 1CD8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 1CDC */ or     $a2, $s6, $zero
 /* 1CE0 */ or     $a3, $s4, $zero
 /* 1CE4 */ jalr   $t9

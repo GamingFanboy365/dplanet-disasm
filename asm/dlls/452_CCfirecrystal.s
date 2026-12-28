@@ -18,9 +18,9 @@ dll_got
 got_import func_800147EC, 0x10
 got_import mmAlloc, 0x14
 got_import func_800126E0, 0x18
-got_import D_8008C9A8, 0x1C
+got_import gDLL_newlfx, 0x1C
 got_import func_80031620, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 got_import func_80031980, 0x28
 got_func   CCfirecrystal_free, 0x2C
 got_import func_80032538, 0x30
@@ -121,7 +121,7 @@ glabel CCfirecrystal_setup
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ lw     $t6, 0x14($s0)
 /* 0108 */ ori    $t5, $zero, 0xFFFE
-/* 010C */ lw     $t7, GOT_D_8008C9A8($gp)
+/* 010C */ lw     $t7, GOT_gDLL_newlfx($gp)
 /* 0110 */ sh     $t5, 0x10($t6)
 /* 0114 */ lw     $a2, 0x14($s0)
 /* 0118 */ lw     $t7, 0x0($t7)
@@ -130,7 +130,7 @@ glabel CCfirecrystal_setup
 /* 0124 */ lw     $t8, 0x0($t7)
 /* 0128 */ or     $a0, $s1, $zero
 /* 012C */ or     $a1, $s1, $zero
-/* 0130 */ lw     $t9, 0x4($t8)  # D_8008C9A8[0]
+/* 0130 */ lw     $t9, 0x4($t8)  # gDLL_newlfx[0]
 /* 0134 */ or     $a3, $zero, $zero
 /* 0138 */ jalr   $t9
 /* 013C */ nop
@@ -202,7 +202,7 @@ glabel CCfirecrystal_control
 /* 0234 */ sw     $s3, 0x20($sp)
 /* 0238 */ sw     $s2, 0x1C($sp)
 /* 023C */ sw     $s1, 0x18($sp)
-/* 0240 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0240 */ lw     $t9, GOT_mathRnd($gp)
 /* 0244 */ lw     $s1, 0x4C($s0)
 /* 0248 */ lw     $s4, 0xB8($s0)
 /* 024C */ or     $a0, $zero, $zero
@@ -373,7 +373,7 @@ glabel CCfirecrystal_free
 /* 0498 */ lw     $ra, 0x34($sp)
 /* 049C */ sb     $t7, 0x12($v0)
 /* 04A0 */ lw     $t8, 0x14($s3)
-/* 04A4 */ lw     $t1, GOT_D_8008C9A8($gp)
+/* 04A4 */ lw     $t1, GOT_gDLL_newlfx($gp)
 /* 04A8 */ or     $a3, $zero, $zero
 /* 04AC */ sh     $zero, 0xE($t8)
 /* 04B0 */ lw     $t9, 0x14($s3)
@@ -384,7 +384,7 @@ glabel CCfirecrystal_free
 /* 04C4 */ sw     $zero, 0x10($sp)
 /* 04C8 */ lw     $t2, 0x0($t1)
 /* 04CC */ lw     $a1, 0x38($sp)
-/* 04D0 */ lw     $t9, 0x4($t2)  # D_8008C9A8[0]
+/* 04D0 */ lw     $t9, 0x4($t2)  # gDLL_newlfx[0]
 /* 04D4 */ or     $a0, $a1, $zero
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
@@ -486,7 +486,7 @@ glabel CCfirecrystal_func_614
 /* 0630 */ sw     $a1, 0x24($sp)
 /* 0634 */ sw     $a2, 0x28($sp)
 /* 0638 */ sw     $a3, 0x2C($sp)
-/* 063C */ lw     $t9, GOT_func_800155C4($gp)
+/* 063C */ lw     $t9, GOT_mathRnd($gp)
 /* 0640 */ or     $a0, $zero, $zero
 /* 0644 */ addiu  $a1, $zero, 0x38
 /* 0648 */ jalr   $t9

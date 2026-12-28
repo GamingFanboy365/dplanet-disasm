@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C9B4, 0x1C
+got_import gDLL_expgfx, 0x1C
 got_import func_80060B20, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word VFP_Ladders2_setup
     .word VFP_Ladders2_control
@@ -104,7 +104,7 @@ glabel VFP_Ladders2_control
 /* 00EC */ lh     $t2, 0x6($v1)
 /* 00F0 */ bgtzl  $t2, .L1EC
 /* 00F4 */ lw     $ra, 0x2C($sp)
-/* 00F8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 00F8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 00FC */ sh     $t3, 0x4($v1)
 /* 0100 */ sw     $v1, 0x30($sp)
 /* 0104 */ lw     $t4, 0x0($t4)
@@ -114,7 +114,7 @@ glabel VFP_Ladders2_control
 /* 0114 */ lw     $t5, 0x0($t4)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ addiu  $a1, $zero, 0x6E9
-/* 0120 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0120 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0124 */ addiu  $a2, $zero, 0x7F
 /* 0128 */ or     $a3, $zero, $zero
 /* 012C */ jalr   $t9
@@ -199,10 +199,10 @@ glabel VFP_Ladders2_free
 /* 0230 */ sw     $ra, 0x1C($sp)
 /* 0234 */ sw     $gp, 0x18($sp)
 /* 0238 */ sw     $a1, 0x24($sp)
-/* 023C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 023C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0240 */ lw     $t6, 0x0($t6)
 /* 0244 */ lw     $t7, 0x0($t6)
-/* 0248 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0248 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x18($sp)
@@ -268,13 +268,13 @@ glabel VFP_Ladders2_func_28C
 /* 0324 */ nop
 /* 0328 */ bnez   $v0, .L358
 /* 032C */ lw     $gp, 0x20($sp)
-/* 0330 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0330 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0334 */ or     $a0, $zero, $zero
 /* 0338 */ lw     $a1, 0x38($sp)
 /* 033C */ lw     $t7, 0x0($t7)
 /* 0340 */ addiu  $a2, $zero, -0x1
 /* 0344 */ lw     $t8, 0x0($t7)
-/* 0348 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0348 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x20($sp)
@@ -291,13 +291,13 @@ glabel VFP_Ladders2_func_28C
 /* 037C */ nop
 /* 0380 */ beqz   $v0, .L3B0
 /* 0384 */ lw     $gp, 0x20($sp)
-/* 0388 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0388 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 038C */ addiu  $a0, $zero, 0x1
 /* 0390 */ lw     $a1, 0x38($sp)
 /* 0394 */ lw     $t0, 0x0($t0)
 /* 0398 */ addiu  $a2, $zero, -0x1
 /* 039C */ lw     $t1, 0x0($t0)
-/* 03A0 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 03A0 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ lw     $gp, 0x20($sp)

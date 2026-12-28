@@ -1286,30 +1286,30 @@ glabel func_80042174
     /* 42D7C 8004217C 14800031 */  bnez       $a0, .L80042244
     /* 42D80 80042180 3C0E8009 */   lui       $t6, %hi(D_80092A98)
     /* 42D84 80042184 8DCE2A98 */  lw         $t6, %lo(D_80092A98)($t6)
-    /* 42D88 80042188 3C188009 */  lui        $t8, %hi(D_8008C990)
+    /* 42D88 80042188 3C188009 */  lui        $t8, %hi(gDLL_minic)
     /* 42D8C 8004218C 31CF0010 */  andi       $t7, $t6, 0x10
     /* 42D90 80042190 11E00006 */  beqz       $t7, .L800421AC
     /* 42D94 80042194 00000000 */   nop
-    /* 42D98 80042198 8F18C990 */  lw         $t8, %lo(D_8008C990)($t8)
+    /* 42D98 80042198 8F18C990 */  lw         $t8, %lo(gDLL_minic)($t8)
     /* 42D9C 8004219C 8F190000 */  lw         $t9, 0x0($t8)
     /* 42DA0 800421A0 8F39000C */  lw         $t9, 0xC($t9)
     /* 42DA4 800421A4 0320F809 */  jalr       $t9
     /* 42DA8 800421A8 00000000 */   nop
   .L800421AC:
-    /* 42DAC 800421AC 3C088009 */  lui        $t0, %hi(D_8008C984)
-    /* 42DB0 800421B0 8D08C984 */  lw         $t0, %lo(D_8008C984)($t0)
+    /* 42DAC 800421AC 3C088009 */  lui        $t0, %hi(gDLL_newfog)
+    /* 42DB0 800421B0 8D08C984 */  lw         $t0, %lo(gDLL_newfog)($t0)
     /* 42DB4 800421B4 8D090000 */  lw         $t1, 0x0($t0)
     /* 42DB8 800421B8 8D39000C */  lw         $t9, 0xC($t1)
     /* 42DBC 800421BC 0320F809 */  jalr       $t9
     /* 42DC0 800421C0 00000000 */   nop
-    /* 42DC4 800421C4 3C0A8009 */  lui        $t2, %hi(D_8008C980)
-    /* 42DC8 800421C8 8D4AC980 */  lw         $t2, %lo(D_8008C980)($t2)
+    /* 42DC4 800421C4 3C0A8009 */  lui        $t2, %hi(gDLL_newday)
+    /* 42DC8 800421C8 8D4AC980 */  lw         $t2, %lo(gDLL_newday)($t2)
     /* 42DCC 800421CC 8D4B0000 */  lw         $t3, 0x0($t2)
     /* 42DD0 800421D0 8D79000C */  lw         $t9, 0xC($t3)
     /* 42DD4 800421D4 0320F809 */  jalr       $t9
     /* 42DD8 800421D8 00000000 */   nop
-    /* 42DDC 800421DC 3C0C8009 */  lui        $t4, %hi(D_8008C988)
-    /* 42DE0 800421E0 8D8CC988 */  lw         $t4, %lo(D_8008C988)($t4)
+    /* 42DDC 800421DC 3C0C8009 */  lui        $t4, %hi(gDLL_newclouds)
+    /* 42DE0 800421E0 8D8CC988 */  lw         $t4, %lo(gDLL_newclouds)($t4)
     /* 42DE4 800421E4 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 42DE8 800421E8 8DB90010 */  lw         $t9, 0x10($t5)
     /* 42DEC 800421EC 0320F809 */  jalr       $t9
@@ -1320,8 +1320,8 @@ glabel func_80042174
     /* 42E00 80042200 00000000 */   nop
     /* 42E04 80042204 0C0134CA */  jal        func_8004D328
     /* 42E08 80042208 00000000 */   nop
-    /* 42E0C 8004220C 3C028009 */  lui        $v0, %hi(D_8008CA04)
-    /* 42E10 80042210 8C42CA04 */  lw         $v0, %lo(D_8008CA04)($v0)
+    /* 42E0C 8004220C 3C028009 */  lui        $v0, %hi(gDLL_dll76)
+    /* 42E10 80042210 8C42CA04 */  lw         $v0, %lo(gDLL_dll76)($v0)
     /* 42E14 80042214 10400005 */  beqz       $v0, .L8004222C
     /* 42E18 80042218 00000000 */   nop
     /* 42E1C 8004221C 8C4E0000 */  lw         $t6, 0x0($v0)
@@ -1329,8 +1329,8 @@ glabel func_80042174
     /* 42E24 80042224 0320F809 */  jalr       $t9
     /* 42E28 80042228 00000000 */   nop
   .L8004222C:
-    /* 42E2C 8004222C 3C0F8009 */  lui        $t7, %hi(D_8008CA10)
-    /* 42E30 80042230 8DEFCA10 */  lw         $t7, %lo(D_8008CA10)($t7)
+    /* 42E2C 8004222C 3C0F8009 */  lui        $t7, %hi(gDLL_dll59)
+    /* 42E30 80042230 8DEFCA10 */  lw         $t7, %lo(gDLL_dll59)($t7)
     /* 42E34 80042234 8DF80000 */  lw         $t8, 0x0($t7)
     /* 42E38 80042238 8F190004 */  lw         $t9, 0x4($t8)
     /* 42E3C 8004223C 0320F809 */  jalr       $t9
@@ -1460,7 +1460,7 @@ glabel func_8004225C
     /* 43000 80042400 0C0005E6 */  jal        func_80001798
     /* 43004 80042404 00000000 */   nop
     /* 43008 80042408 00402025 */  or         $a0, $v0, $zero
-    /* 4300C 8004240C 0C000756 */  jal        func_80001D58
+    /* 4300C 8004240C 0C000756 */  jal        camDisableUserView
     /* 43010 80042410 00002825 */   or        $a1, $zero, $zero
     /* 43014 80042414 0C0177EF */  jal        func_8005DFBC
     /* 43018 80042418 00002025 */   or        $a0, $zero, $zero
@@ -1479,8 +1479,8 @@ glabel func_8004225C
     /* 43048 80042448 24A551D0 */  addiu      $a1, $a1, %lo(D_800B51D0)
     /* 4304C 8004244C 0C0009B2 */  jal        func_800026C8
     /* 43050 80042450 248451CC */   addiu     $a0, $a0, %lo(D_800B51CC)
-    /* 43054 80042454 3C198009 */  lui        $t9, %hi(D_8008C980)
-    /* 43058 80042458 8F39C980 */  lw         $t9, %lo(D_8008C980)($t9)
+    /* 43054 80042454 3C198009 */  lui        $t9, %hi(gDLL_newday)
+    /* 43058 80042458 8F39C980 */  lw         $t9, %lo(gDLL_newday)($t9)
     /* 4305C 8004245C 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43060 80042460 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 43064 80042464 8F2A0000 */  lw         $t2, 0x0($t9)
@@ -1491,11 +1491,11 @@ glabel func_8004225C
     /* 43078 80042478 00000000 */   nop
     /* 4307C 8004247C 3C028009 */  lui        $v0, %hi(D_80092A98)
     /* 43080 80042480 8C422A98 */  lw         $v0, %lo(D_80092A98)($v0)
-    /* 43084 80042484 3C0C8009 */  lui        $t4, %hi(D_8008C98C)
+    /* 43084 80042484 3C0C8009 */  lui        $t4, %hi(gDLL_newstars)
     /* 43088 80042488 304B0040 */  andi       $t3, $v0, 0x40
     /* 4308C 8004248C 1160000C */  beqz       $t3, .L800424C0
     /* 43090 80042490 01601025 */   or        $v0, $t3, $zero
-    /* 43094 80042494 8D8CC98C */  lw         $t4, %lo(D_8008C98C)($t4)
+    /* 43094 80042494 8D8CC98C */  lw         $t4, %lo(gDLL_newstars)($t4)
     /* 43098 80042498 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 4309C 8004249C 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 430A0 800424A0 8D8D0000 */  lw         $t5, 0x0($t4)
@@ -1507,8 +1507,8 @@ glabel func_8004225C
     /* 430B8 800424B8 304E0040 */  andi       $t6, $v0, 0x40
     /* 430BC 800424BC 01C01025 */  or         $v0, $t6, $zero
   .L800424C0:
-    /* 430C0 800424C0 3C0F8009 */  lui        $t7, %hi(D_8008C980)
-    /* 430C4 800424C4 8DEFC980 */  lw         $t7, %lo(D_8008C980)($t7)
+    /* 430C0 800424C0 3C0F8009 */  lui        $t7, %hi(gDLL_newday)
+    /* 430C4 800424C4 8DEFC980 */  lw         $t7, %lo(gDLL_newday)($t7)
     /* 430C8 800424C8 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 430CC 800424CC 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 430D0 800424D0 8DF80000 */  lw         $t8, 0x0($t7)
@@ -1527,32 +1527,32 @@ glabel func_8004225C
     /* 43100 80042500 0C0009B2 */  jal        func_800026C8
     /* 43104 80042504 248451CC */   addiu     $a0, $a0, %lo(D_800B51CC)
   .L80042508:
-    /* 43108 80042508 3C0A8009 */  lui        $t2, %hi(D_8008C9A8)
-    /* 4310C 8004250C 8D4AC9A8 */  lw         $t2, %lo(D_8008C9A8)($t2)
+    /* 43108 80042508 3C0A8009 */  lui        $t2, %hi(gDLL_newlfx)
+    /* 4310C 8004250C 8D4AC9A8 */  lw         $t2, %lo(gDLL_newlfx)($t2)
     /* 43110 80042510 8D4B0000 */  lw         $t3, 0x0($t2)
     /* 43114 80042514 8D79000C */  lw         $t9, 0xC($t3)
     /* 43118 80042518 0320F809 */  jalr       $t9
     /* 4311C 8004251C 00000000 */   nop
-    /* 43120 80042520 3C0C8009 */  lui        $t4, %hi(D_8008C9AC)
-    /* 43124 80042524 8D8CC9AC */  lw         $t4, %lo(D_8008C9AC)($t4)
+    /* 43120 80042520 3C0C8009 */  lui        $t4, %hi(gDLL_dll57)
+    /* 43124 80042524 8D8CC9AC */  lw         $t4, %lo(gDLL_dll57)($t4)
     /* 43128 80042528 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 4312C 8004252C 8DB90010 */  lw         $t9, 0x10($t5)
     /* 43130 80042530 0320F809 */  jalr       $t9
     /* 43134 80042534 00000000 */   nop
-    /* 43138 80042538 3C0E8009 */  lui        $t6, %hi(D_8008C9B0)
-    /* 4313C 8004253C 8DCEC9B0 */  lw         $t6, %lo(D_8008C9B0)($t6)
+    /* 43138 80042538 3C0E8009 */  lui        $t6, %hi(gDLL_dll58)
+    /* 4313C 8004253C 8DCEC9B0 */  lw         $t6, %lo(gDLL_dll58)($t6)
     /* 43140 80042540 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 43144 80042544 8DF9000C */  lw         $t9, 0xC($t7)
     /* 43148 80042548 0320F809 */  jalr       $t9
     /* 4314C 8004254C 00000000 */   nop
     /* 43150 80042550 3C188009 */  lui        $t8, %hi(D_80092A98)
     /* 43154 80042554 8F182A98 */  lw         $t8, %lo(D_80092A98)($t8)
-    /* 43158 80042558 3C0B8009 */  lui        $t3, %hi(D_8008C980)
-    /* 4315C 8004255C 3C0F8009 */  lui        $t7, %hi(D_8008C984)
+    /* 43158 80042558 3C0B8009 */  lui        $t3, %hi(gDLL_newday)
+    /* 4315C 8004255C 3C0F8009 */  lui        $t7, %hi(gDLL_newfog)
     /* 43160 80042560 00185380 */  sll        $t2, $t8, 14
     /* 43164 80042564 05410013 */  bgez       $t2, .L800425B4
     /* 43168 80042568 00000000 */   nop
-    /* 4316C 8004256C 8D6BC980 */  lw         $t3, %lo(D_8008C980)($t3)
+    /* 4316C 8004256C 8D6BC980 */  lw         $t3, %lo(gDLL_newday)($t3)
     /* 43170 80042570 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43174 80042574 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 43178 80042578 8D6C0000 */  lw         $t4, 0x0($t3)
@@ -1560,8 +1560,8 @@ glabel func_8004225C
     /* 43180 80042580 0320F809 */  jalr       $t9
     /* 43184 80042584 00000000 */   nop
     /* 43188 80042588 14400011 */  bnez       $v0, .L800425D0
-    /* 4318C 8004258C 3C0D8009 */   lui       $t5, %hi(D_8008C984)
-    /* 43190 80042590 8DADC984 */  lw         $t5, %lo(D_8008C984)($t5)
+    /* 4318C 8004258C 3C0D8009 */   lui       $t5, %hi(gDLL_newfog)
+    /* 43190 80042590 8DADC984 */  lw         $t5, %lo(gDLL_newfog)($t5)
     /* 43194 80042594 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43198 80042598 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 4319C 8004259C 8DAE0000 */  lw         $t6, 0x0($t5)
@@ -1571,7 +1571,7 @@ glabel func_8004225C
     /* 431AC 800425AC 10000008 */  b          .L800425D0
     /* 431B0 800425B0 00000000 */   nop
   .L800425B4:
-    /* 431B4 800425B4 8DEFC984 */  lw         $t7, %lo(D_8008C984)($t7)
+    /* 431B4 800425B4 8DEFC984 */  lw         $t7, %lo(gDLL_newfog)($t7)
     /* 431B8 800425B8 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 431BC 800425BC 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 431C0 800425C0 8DF80000 */  lw         $t8, 0x0($t7)
@@ -1584,10 +1584,10 @@ glabel func_8004225C
     /* 431D8 800425D8 3C01800B */  lui        $at, %hi(D_800B51E4)
     /* 431DC 800425DC 0C0123D6 */  jal        func_80048F58
     /* 431E0 800425E0 AC2251E4 */   sw        $v0, %lo(D_800B51E4)($at)
-    /* 431E4 800425E4 0C01099F */  jal        func_8004267C
+    /* 431E4 800425E4 0C01099F */  jal        trackDraw
     /* 431E8 800425E8 00000000 */   nop
-    /* 431EC 800425EC 3C0A8009 */  lui        $t2, %hi(D_8008C988)
-    /* 431F0 800425F0 8D4AC988 */  lw         $t2, %lo(D_8008C988)($t2)
+    /* 431EC 800425EC 3C0A8009 */  lui        $t2, %hi(gDLL_newclouds)
+    /* 431F0 800425F0 8D4AC988 */  lw         $t2, %lo(gDLL_newclouds)($t2)
     /* 431F4 800425F4 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 431F8 800425F8 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 431FC 800425FC 8D4B0000 */  lw         $t3, 0x0($t2)
@@ -1595,7 +1595,7 @@ glabel func_8004225C
     /* 43204 80042604 0320F809 */  jalr       $t9
     /* 43208 80042608 00000000 */   nop
     /* 4320C 8004260C 3C04800B */  lui        $a0, %hi(D_800B51CC)
-    /* 43210 80042610 0C000C0B */  jal        func_8000302C
+    /* 43210 80042610 0C000C0B */  jal        camResetViewport
     /* 43214 80042614 248451CC */   addiu     $a0, $a0, %lo(D_800B51CC)
     /* 43218 80042618 3C0C800B */  lui        $t4, %hi(D_800B51CC)
     /* 4321C 8004261C 8D8C51CC */  lw         $t4, %lo(D_800B51CC)($t4)
@@ -1624,7 +1624,8 @@ glabel func_8004225C
     /* 43278 80042678 27BD0018 */   addiu     $sp, $sp, 0x18
 endlabel func_8004225C
 
-glabel func_8004267C
+/* Source file track/track.c; brackets its work with diRcpTrace. */
+glabel trackDraw
     /* 4327C 8004267C 27BDFD68 */  addiu      $sp, $sp, -0x298
     /* 43280 80042680 AFBF005C */  sw         $ra, 0x5C($sp)
     /* 43284 80042684 AFBE0058 */  sw         $fp, 0x58($sp)
@@ -1642,7 +1643,7 @@ glabel func_8004267C
     /* 432B4 800426B4 24C6A510 */  addiu      $a2, $a2, %lo(D_8009A510)
     /* 432B8 800426B8 8C8451CC */  lw         $a0, %lo(D_800B51CC)($a0)
     /* 432BC 800426BC 00002825 */  or         $a1, $zero, $zero
-    /* 432C0 800426C0 0C018CCC */  jal        func_80063330
+    /* 432C0 800426C0 0C018CCC */  jal        diRcpTrace
     /* 432C4 800426C4 2407052B */   addiu     $a3, $zero, 0x52B
     /* 432C8 800426C8 3C04800C */  lui        $a0, %hi(D_800B9780)
     /* 432CC 800426CC 0C0114C9 */  jal        func_80045324
@@ -1661,10 +1662,10 @@ glabel func_8004267C
     /* 43300 80042700 24C6A520 */  addiu      $a2, $a2, %lo(D_8009A520)
     /* 43304 80042704 8C8451CC */  lw         $a0, %lo(D_800B51CC)($a0)
     /* 43308 80042708 00002825 */  or         $a1, $zero, $zero
-    /* 4330C 8004270C 0C018CCC */  jal        func_80063330
+    /* 4330C 8004270C 0C018CCC */  jal        diRcpTrace
     /* 43310 80042710 2407053D */   addiu     $a3, $zero, 0x53D
-    /* 43314 80042714 3C0F8009 */  lui        $t7, %hi(D_8008C988)
-    /* 43318 80042718 8DEFC988 */  lw         $t7, %lo(D_8008C988)($t7)
+    /* 43314 80042714 3C0F8009 */  lui        $t7, %hi(gDLL_newclouds)
+    /* 43318 80042718 8DEFC988 */  lw         $t7, %lo(gDLL_newclouds)($t7)
     /* 4331C 8004271C 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43320 80042720 3C058009 */  lui        $a1, %hi(D_8008C950)
     /* 43324 80042724 8DF80000 */  lw         $t8, 0x0($t7)
@@ -1674,8 +1675,8 @@ glabel func_8004267C
     /* 43334 80042734 00003025 */  or         $a2, $zero, $zero
     /* 43338 80042738 0320F809 */  jalr       $t9
     /* 4333C 8004273C 00000000 */   nop
-    /* 43340 80042740 3C098009 */  lui        $t1, %hi(D_8008C9BC)
-    /* 43344 80042744 8D29C9BC */  lw         $t1, %lo(D_8008C9BC)($t1)
+    /* 43340 80042740 3C098009 */  lui        $t1, %hi(gDLL_projgfx)
+    /* 43344 80042744 8D29C9BC */  lw         $t1, %lo(gDLL_projgfx)($t1)
     /* 43348 80042748 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 4334C 8004274C 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 43350 80042750 8D2A0000 */  lw         $t2, 0x0($t1)
@@ -1691,8 +1692,8 @@ glabel func_8004267C
     /* 43378 80042778 8EEB0000 */  lw         $t3, 0x0($s7)
     /* 4337C 8004277C 316C0010 */  andi       $t4, $t3, 0x10
     /* 43380 80042780 1180000A */  beqz       $t4, .L800427AC
-    /* 43384 80042784 3C0D8009 */   lui       $t5, %hi(D_8008C990)
-    /* 43388 80042788 8DADC990 */  lw         $t5, %lo(D_8008C990)($t5)
+    /* 43384 80042784 3C0D8009 */   lui       $t5, %hi(gDLL_minic)
+    /* 43388 80042788 8DADC990 */  lw         $t5, %lo(gDLL_minic)($t5)
     /* 4338C 8004278C 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43390 80042790 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 43394 80042794 8DAE0000 */  lw         $t6, 0x0($t5)
@@ -1707,7 +1708,7 @@ glabel func_8004267C
     /* 433B4 800427B4 24C6A530 */  addiu      $a2, $a2, %lo(D_8009A530)
     /* 433B8 800427B8 8C8451CC */  lw         $a0, %lo(D_800B51CC)($a0)
     /* 433BC 800427BC 00002825 */  or         $a1, $zero, $zero
-    /* 433C0 800427C0 0C018CCC */  jal        func_80063330
+    /* 433C0 800427C0 0C018CCC */  jal        diRcpTrace
     /* 433C4 800427C4 24070545 */   addiu     $a3, $zero, 0x545
     /* 433C8 800427C8 3C0F800B */  lui        $t7, %hi(D_800B51D0)
     /* 433CC 800427CC 8DEF51D0 */  lw         $t7, %lo(D_800B51D0)($t7)
@@ -1993,10 +1994,10 @@ glabel func_8004267C
     /* 437C8 80042BC8 24C6A540 */  addiu      $a2, $a2, %lo(D_8009A540)
     /* 437CC 80042BCC 8C8451CC */  lw         $a0, %lo(D_800B51CC)($a0)
     /* 437D0 80042BD0 00002825 */  or         $a1, $zero, $zero
-    /* 437D4 80042BD4 0C018CCC */  jal        func_80063330
+    /* 437D4 80042BD4 0C018CCC */  jal        diRcpTrace
     /* 437D8 80042BD8 240705B2 */   addiu     $a3, $zero, 0x5B2
-    /* 437DC 80042BDC 3C098009 */  lui        $t1, %hi(D_8008C9BC)
-    /* 437E0 80042BE0 8D29C9BC */  lw         $t1, %lo(D_8008C9BC)($t1)
+    /* 437DC 80042BDC 3C098009 */  lui        $t1, %hi(gDLL_projgfx)
+    /* 437E0 80042BE0 8D29C9BC */  lw         $t1, %lo(gDLL_projgfx)($t1)
     /* 437E4 80042BE4 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 437E8 80042BE8 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 437EC 80042BEC 8D380000 */  lw         $t8, 0x0($t1)
@@ -2007,8 +2008,8 @@ glabel func_8004267C
     /* 43800 80042C00 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 43804 80042C04 0320F809 */  jalr       $t9
     /* 43808 80042C08 24070002 */   addiu     $a3, $zero, 0x2
-    /* 4380C 80042C0C 3C0A8009 */  lui        $t2, %hi(D_8008C9BC)
-    /* 43810 80042C10 8D4AC9BC */  lw         $t2, %lo(D_8008C9BC)($t2)
+    /* 4380C 80042C0C 3C0A8009 */  lui        $t2, %hi(gDLL_projgfx)
+    /* 43810 80042C10 8D4AC9BC */  lw         $t2, %lo(gDLL_projgfx)($t2)
     /* 43814 80042C14 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43818 80042C18 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 4381C 80042C1C 8D4C0000 */  lw         $t4, 0x0($t2)
@@ -2019,8 +2020,8 @@ glabel func_8004267C
     /* 43830 80042C30 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 43834 80042C34 0320F809 */  jalr       $t9
     /* 43838 80042C38 24070001 */   addiu     $a3, $zero, 0x1
-    /* 4383C 80042C3C 3C118009 */  lui        $s1, %hi(D_8008C9B8)
-    /* 43840 80042C40 2631C9B8 */  addiu      $s1, $s1, %lo(D_8008C9B8)
+    /* 4383C 80042C3C 3C118009 */  lui        $s1, %hi(gDLL_modgfx)
+    /* 43840 80042C40 2631C9B8 */  addiu      $s1, $s1, %lo(gDLL_modgfx)
     /* 43844 80042C44 8E2D0000 */  lw         $t5, 0x0($s1)
     /* 43848 80042C48 02002025 */  or         $a0, $s0, $zero
     /* 4384C 80042C4C 8DAE0000 */  lw         $t6, 0x0($t5)
@@ -2039,8 +2040,8 @@ glabel func_8004267C
     /* 43880 80042C80 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 43884 80042C84 0320F809 */  jalr       $t9
     /* 43888 80042C88 00003825 */   or        $a3, $zero, $zero
-    /* 4388C 80042C8C 3C098009 */  lui        $t1, %hi(D_8008C9DC)
-    /* 43890 80042C90 8D29C9DC */  lw         $t1, %lo(D_8008C9DC)($t1)
+    /* 4388C 80042C8C 3C098009 */  lui        $t1, %hi(gDLL_waterfx)
+    /* 43890 80042C90 8D29C9DC */  lw         $t1, %lo(gDLL_waterfx)($t1)
     /* 43894 80042C94 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43898 80042C98 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 4389C 80042C9C 8D380000 */  lw         $t8, 0x0($t1)
@@ -2049,8 +2050,8 @@ glabel func_8004267C
     /* 438A8 80042CA8 8F19000C */  lw         $t9, 0xC($t8)
     /* 438AC 80042CAC 0320F809 */  jalr       $t9
     /* 438B0 80042CB0 00000000 */   nop
-    /* 438B4 80042CB4 3C0A8009 */  lui        $t2, %hi(D_8008C9BC)
-    /* 438B8 80042CB8 8D4AC9BC */  lw         $t2, %lo(D_8008C9BC)($t2)
+    /* 438B4 80042CB4 3C0A8009 */  lui        $t2, %hi(gDLL_projgfx)
+    /* 438B8 80042CB8 8D4AC9BC */  lw         $t2, %lo(gDLL_projgfx)($t2)
     /* 438BC 80042CBC 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 438C0 80042CC0 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 438C4 80042CC4 8D4C0000 */  lw         $t4, 0x0($t2)
@@ -2061,8 +2062,8 @@ glabel func_8004267C
     /* 438D8 80042CD8 248451CC */  addiu      $a0, $a0, %lo(D_800B51CC)
     /* 438DC 80042CDC 0320F809 */  jalr       $t9
     /* 438E0 80042CE0 00003825 */   or        $a3, $zero, $zero
-    /* 438E4 80042CE4 3C0D8009 */  lui        $t5, %hi(D_8008C978)
-    /* 438E8 80042CE8 8DADC978 */  lw         $t5, %lo(D_8008C978)($t5)
+    /* 438E4 80042CE4 3C0D8009 */  lui        $t5, %hi(gDLL_camcontrol)
+    /* 438E8 80042CE8 8DADC978 */  lw         $t5, %lo(gDLL_camcontrol)($t5)
     /* 438EC 80042CEC 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 438F0 80042CF0 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 438F4 80042CF4 8DAE0000 */  lw         $t6, 0x0($t5)
@@ -2074,8 +2075,8 @@ glabel func_8004267C
     /* 4390C 80042D0C 24A551D0 */  addiu      $a1, $a1, %lo(D_800B51D0)
     /* 43910 80042D10 0320F809 */  jalr       $t9
     /* 43914 80042D14 248451CC */   addiu     $a0, $a0, %lo(D_800B51CC)
-    /* 43918 80042D18 3C0F8009 */  lui        $t7, %hi(D_8008CA10)
-    /* 4391C 80042D1C 8DEFCA10 */  lw         $t7, %lo(D_8008CA10)($t7)
+    /* 43918 80042D18 3C0F8009 */  lui        $t7, %hi(gDLL_dll59)
+    /* 4391C 80042D1C 8DEFCA10 */  lw         $t7, %lo(gDLL_dll59)($t7)
     /* 43920 80042D20 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 43924 80042D24 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 43928 80042D28 8DEB0000 */  lw         $t3, 0x0($t7)
@@ -2093,7 +2094,7 @@ glabel func_8004267C
     /* 43958 80042D58 24C6A550 */  addiu      $a2, $a2, %lo(D_8009A550)
     /* 4395C 80042D5C 8C8451CC */  lw         $a0, %lo(D_800B51CC)($a0)
     /* 43960 80042D60 00002825 */  or         $a1, $zero, $zero
-    /* 43964 80042D64 0C018CCC */  jal        func_80063330
+    /* 43964 80042D64 0C018CCC */  jal        diRcpTrace
     /* 43968 80042D68 240705C6 */   addiu     $a3, $zero, 0x5C6
     /* 4396C 80042D6C 8FBF005C */  lw         $ra, 0x5C($sp)
     /* 43970 80042D70 D7B40030 */  ldc1       $f20, 0x30($sp)
@@ -2108,7 +2109,7 @@ glabel func_8004267C
     /* 43994 80042D94 8FBE0058 */  lw         $fp, 0x58($sp)
     /* 43998 80042D98 03E00008 */  jr         $ra
     /* 4399C 80042D9C 27BD0298 */   addiu     $sp, $sp, 0x298
-endlabel func_8004267C
+endlabel trackDraw
 
 glabel func_80042DA0
     /* 439A0 80042DA0 27BDFF00 */  addiu      $sp, $sp, -0x100
@@ -2129,8 +2130,8 @@ glabel func_80042DA0
     /* 439DC 80042DDC 00002025 */  or         $a0, $zero, $zero
     /* 439E0 80042DE0 0C008454 */  jal        func_80021150
     /* 439E4 80042DE4 00002825 */   or        $a1, $zero, $zero
-    /* 439E8 80042DE8 3C198009 */  lui        $t9, %hi(D_8008C9AC)
-    /* 439EC 80042DEC 8F39C9AC */  lw         $t9, %lo(D_8008C9AC)($t9)
+    /* 439E8 80042DE8 3C198009 */  lui        $t9, %hi(gDLL_dll57)
+    /* 439EC 80042DEC 8F39C9AC */  lw         $t9, %lo(gDLL_dll57)($t9)
     /* 439F0 80042DF0 27AF00D0 */  addiu      $t7, $sp, 0xD0
     /* 439F4 80042DF4 27B800CC */  addiu      $t8, $sp, 0xCC
     /* 439F8 80042DF8 AFA2008C */  sw         $v0, 0x8C($sp)
@@ -2764,8 +2765,8 @@ glabel func_800436DC
     /* 44330 80043730 00001825 */  or         $v1, $zero, $zero
   .L80043734:
     /* 44334 80043734 10600008 */  beqz       $v1, .L80043758
-    /* 44338 80043738 3C188009 */   lui       $t8, %hi(D_8008C9B4)
-    /* 4433C 8004373C 8F18C9B4 */  lw         $t8, %lo(D_8008C9B4)($t8)
+    /* 44338 80043738 3C188009 */   lui       $t8, %hi(gDLL_expgfx)
+    /* 4433C 8004373C 8F18C9B4 */  lw         $t8, %lo(gDLL_expgfx)($t8)
     /* 44340 80043740 02002025 */  or         $a0, $s0, $zero
     /* 44344 80043744 8F080000 */  lw         $t0, 0x0($t8)
     /* 44348 80043748 8D19002C */  lw         $t9, 0x2C($t0)
@@ -2773,8 +2774,8 @@ glabel func_800436DC
     /* 44350 80043750 00000000 */   nop
     /* 44354 80043754 A3A20037 */  sb         $v0, 0x37($sp)
   .L80043758:
-    /* 44358 80043758 3C098009 */  lui        $t1, %hi(D_8008C9B8)
-    /* 4435C 8004375C 8D29C9B8 */  lw         $t1, %lo(D_8008C9B8)($t1)
+    /* 44358 80043758 3C098009 */  lui        $t1, %hi(gDLL_modgfx)
+    /* 4435C 8004375C 8D29C9B8 */  lw         $t1, %lo(gDLL_modgfx)($t1)
     /* 44360 80043760 AFB00010 */  sw         $s0, 0x10($sp)
     /* 44364 80043764 3C04800B */  lui        $a0, %hi(D_800B51CC)
     /* 44368 80043768 8D2A0000 */  lw         $t2, 0x0($t1)
@@ -2796,8 +2797,8 @@ glabel func_800436DC
     /* 443A8 800437A8 2401038C */   addiu     $at, $zero, 0x38C
     /* 443AC 800437AC 10410010 */  beq        $v0, $at, .L800437F0
     /* 443B0 800437B0 02002025 */   or        $a0, $s0, $zero
-    /* 443B4 800437B4 3C0D8009 */  lui        $t5, %hi(D_8008C9B4)
-    /* 443B8 800437B8 8DADC9B4 */  lw         $t5, %lo(D_8008C9B4)($t5)
+    /* 443B4 800437B4 3C0D8009 */  lui        $t5, %hi(gDLL_expgfx)
+    /* 443B8 800437B8 8DADC9B4 */  lw         $t5, %lo(gDLL_expgfx)($t5)
     /* 443BC 800437BC 240C0001 */  addiu      $t4, $zero, 0x1
     /* 443C0 800437C0 AFAC0010 */  sw         $t4, 0x10($sp)
     /* 443C4 800437C4 AFA00014 */  sw         $zero, 0x14($sp)
@@ -2834,8 +2835,8 @@ glabel func_800436DC
     /* 44438 80043838 2401038C */   addiu     $at, $zero, 0x38C
     /* 4443C 8004383C 1041000F */  beq        $v0, $at, .L8004387C
     /* 44440 80043840 02002025 */   or        $a0, $s0, $zero
-    /* 44444 80043844 3C088009 */  lui        $t0, %hi(D_8008C9B4)
-    /* 44448 80043848 8D08C9B4 */  lw         $t0, %lo(D_8008C9B4)($t0)
+    /* 44444 80043844 3C088009 */  lui        $t0, %hi(gDLL_expgfx)
+    /* 44448 80043848 8D08C9B4 */  lw         $t0, %lo(gDLL_expgfx)($t0)
     /* 4444C 8004384C AFA00010 */  sw         $zero, 0x10($sp)
     /* 44450 80043850 AFA00014 */  sw         $zero, 0x14($sp)
     /* 44454 80043854 AFA00018 */  sw         $zero, 0x18($sp)
@@ -2855,8 +2856,8 @@ glabel func_800436DC
     /* 44484 80043884 5080002E */  beql       $a0, $zero, .L80043940
     /* 44488 80043888 8FBF002C */   lw        $ra, 0x2C($sp)
     /* 4448C 8004388C 1140002B */  beqz       $t2, .L8004393C
-    /* 44490 80043890 3C0B8009 */   lui       $t3, %hi(D_8008C9B4)
-    /* 44494 80043894 8D6BC9B4 */  lw         $t3, %lo(D_8008C9B4)($t3)
+    /* 44490 80043890 3C0B8009 */   lui       $t3, %hi(gDLL_expgfx)
+    /* 44494 80043894 8D6BC9B4 */  lw         $t3, %lo(gDLL_expgfx)($t3)
     /* 44498 80043898 8D6C0000 */  lw         $t4, 0x0($t3)
     /* 4449C 8004389C 8D99002C */  lw         $t9, 0x2C($t4)
     /* 444A0 800438A0 0320F809 */  jalr       $t9
@@ -2865,8 +2866,8 @@ glabel func_800436DC
     /* 444AC 800438AC 14200011 */  bnez       $at, .L800438F4
     /* 444B0 800438B0 A3A20037 */   sb        $v0, 0x37($sp)
     /* 444B4 800438B4 8E0400C8 */  lw         $a0, 0xC8($s0)
-    /* 444B8 800438B8 3C0E8009 */  lui        $t6, %hi(D_8008C9B4)
-    /* 444BC 800438BC 8DCEC9B4 */  lw         $t6, %lo(D_8008C9B4)($t6)
+    /* 444B8 800438B8 3C0E8009 */  lui        $t6, %hi(gDLL_expgfx)
+    /* 444BC 800438BC 8DCEC9B4 */  lw         $t6, %lo(gDLL_expgfx)($t6)
     /* 444C0 800438C0 240D0001 */  addiu      $t5, $zero, 0x1
     /* 444C4 800438C4 AFAD0010 */  sw         $t5, 0x10($sp)
     /* 444C8 800438C8 AFA00018 */  sw         $zero, 0x18($sp)
@@ -2883,11 +2884,11 @@ glabel func_800436DC
   .L800438F4:
     /* 444F4 800438F4 83B80037 */  lb         $t8, 0x37($sp)
     /* 444F8 800438F8 3C05800B */  lui        $a1, %hi(D_800B51CC)
-    /* 444FC 800438FC 3C088009 */  lui        $t0, %hi(D_8008C9B4)
+    /* 444FC 800438FC 3C088009 */  lui        $t0, %hi(gDLL_expgfx)
     /* 44500 80043900 5300000F */  beql       $t8, $zero, .L80043940
     /* 44504 80043904 8FBF002C */   lw        $ra, 0x2C($sp)
     /* 44508 80043908 8E0400C8 */  lw         $a0, 0xC8($s0)
-    /* 4450C 8004390C 8D08C9B4 */  lw         $t0, %lo(D_8008C9B4)($t0)
+    /* 4450C 8004390C 8D08C9B4 */  lw         $t0, %lo(gDLL_expgfx)($t0)
     /* 44510 80043910 AFA00018 */  sw         $zero, 0x18($sp)
     /* 44514 80043914 AFA00014 */  sw         $zero, 0x14($sp)
     /* 44518 80043918 AFA00010 */  sw         $zero, 0x10($sp)
@@ -3318,7 +3319,7 @@ glabel func_80043E00
     /* 44B2C 80043F2C 250E0001 */  addiu      $t6, $t0, 0x1
     /* 44B30 80043F30 44056000 */  mfc1       $a1, $f12
     /* 44B34 80043F34 44077000 */  mfc1       $a3, $f14
-    /* 44B38 80043F38 0C0057DF */  jal        func_80015F7C
+    /* 44B38 80043F38 0C0057DF */  jal        mtxfFromTranslation
     /* 44B3C 80043F3C A44E0000 */   sh        $t6, 0x0($v0)
     /* 44B40 80043F40 3C05800B */  lui        $a1, %hi(D_800B51D0)
     /* 44B44 80043F44 8CA551D0 */  lw         $a1, %lo(D_800B51D0)($a1)
@@ -3339,13 +3340,13 @@ glabel func_80043E00
     /* 44B80 80043F80 34C6CCCD */  ori        $a2, $a2, (0x3D4CCCCD & 0xFFFF)
     /* 44B84 80043F84 468021A0 */  cvt.s.w    $f6, $f4
     /* 44B88 80043F88 27A40034 */  addiu      $a0, $sp, 0x34
-    /* 44B8C 80043F8C 0C0057F2 */  jal        func_80015FC8
+    /* 44B8C 80043F8C 0C0057F2 */  jal        mtxfFromScale
     /* 44B90 80043F90 E7A600A8 */   swc1      $f6, 0xA8($sp)
     /* 44B94 80043F94 27A50074 */  addiu      $a1, $sp, 0x74
     /* 44B98 80043F98 3C10800B */  lui        $s0, %hi(D_800B51D0)
     /* 44B9C 80043F9C 261051D0 */  addiu      $s0, $s0, %lo(D_800B51D0)
     /* 44BA0 80043FA0 00A03025 */  or         $a2, $a1, $zero
-    /* 44BA4 80043FA4 0C0053FB */  jal        func_80014FEC
+    /* 44BA4 80043FA4 0C0053FB */  jal        mtxfMul
     /* 44BA8 80043FA8 27A40034 */   addiu     $a0, $sp, 0x34
     /* 44BAC 80043FAC 27A40074 */  addiu      $a0, $sp, 0x74
     /* 44BB0 80043FB0 0C0054CC */  jal        func_80015330
@@ -4308,7 +4309,7 @@ glabel func_80044BEC
     /* 458C4 80044CC4 A7AF0052 */  sh         $t7, 0x52($sp)
     /* 458C8 80044CC8 86190054 */  lh         $t9, 0x54($s0)
     /* 458CC 80044CCC E7AE0080 */  swc1       $f14, 0x80($sp)
-    /* 458D0 80044CD0 0C0055AE */  jal        func_800156B8
+    /* 458D0 80044CD0 0C0055AE */  jal        mtxfFromTransform
     /* 458D4 80044CD4 A7B90054 */   sh        $t9, 0x54($sp)
     /* 458D8 80044CD8 4405A000 */  mfc1       $a1, $f20
     /* 458DC 80044CDC 4406A000 */  mfc1       $a2, $f20
@@ -4319,7 +4320,7 @@ glabel func_80044BEC
     /* 458F0 80044CF0 AFAD0014 */  sw         $t5, 0x14($sp)
     /* 458F4 80044CF4 AFB80010 */  sw         $t8, 0x10($sp)
     /* 458F8 80044CF8 27A40084 */  addiu      $a0, $sp, 0x84
-    /* 458FC 80044CFC 0C0053B4 */  jal        func_80014ED0
+    /* 458FC 80044CFC 0C0053B4 */  jal        mtxfTransformPoint
     /* 45900 80044D00 3C07BF80 */   lui       $a3, (0xBF800000 >> 16)
     /* 45904 80044D04 C7A000DC */  lwc1       $f0, 0xDC($sp)
     /* 45908 80044D08 C7A400D0 */  lwc1       $f4, 0xD0($sp)
@@ -4350,10 +4351,10 @@ glabel func_80044BEC
     /* 4596C 80044D6C 00000000 */  nop
     /* 45970 80044D70 0004CC00 */  sll        $t9, $a0, 16
     /* 45974 80044D74 00192403 */  sra        $a0, $t9, 16
-    /* 45978 80044D78 0C005851 */  jal        func_80016144
+    /* 45978 80044D78 0C005851 */  jal        sinCosF_B
     /* 4597C 80044D7C AFA40048 */   sw        $a0, 0x48($sp)
     /* 45980 80044D80 8FA40048 */  lw         $a0, 0x48($sp)
-    /* 45984 80044D84 0C005844 */  jal        func_80016110
+    /* 45984 80044D84 0C005844 */  jal        sinCosF_A
     /* 45988 80044D88 E7A00078 */   swc1      $f0, 0x78($sp)
     /* 4598C 80044D8C C7AA0078 */  lwc1       $f10, 0x78($sp)
     /* 45990 80044D90 3C014320 */  lui        $at, (0x43200000 >> 16)
@@ -4361,15 +4362,15 @@ glabel func_80044BEC
     /* 45998 80044D98 460A0103 */  div.s      $f4, $f0, $f10
     /* 4599C 80044D9C 3C0142F0 */  lui        $at, (0x42F00000 >> 16)
     /* 459A0 80044DA0 44813000 */  mtc1       $at, $f6
-    /* 459A4 80044DA4 0C005838 */  jal        func_800160E0
+    /* 459A4 80044DA4 0C005838 */  jal        arctan2f
     /* 459A8 80044DA8 46043383 */   div.s     $f14, $f6, $f4
     /* 459AC 80044DAC 00022400 */  sll        $a0, $v0, 16
     /* 459B0 80044DB0 00046C03 */  sra        $t5, $a0, 16
     /* 459B4 80044DB4 A7A2006E */  sh         $v0, 0x6E($sp)
-    /* 459B8 80044DB8 0C005844 */  jal        func_80016110
+    /* 459B8 80044DB8 0C005844 */  jal        sinCosF_A
     /* 459BC 80044DBC 01A02025 */   or        $a0, $t5, $zero
     /* 459C0 80044DC0 E7A0007C */  swc1       $f0, 0x7C($sp)
-    /* 459C4 80044DC4 0C005851 */  jal        func_80016144
+    /* 459C4 80044DC4 0C005851 */  jal        sinCosF_B
     /* 459C8 80044DC8 87A4006E */   lh        $a0, 0x6E($sp)
     /* 459CC 80044DCC C7A2007C */  lwc1       $f2, 0x7C($sp)
     /* 459D0 80044DD0 46000487 */  neg.s      $f18, $f0
@@ -4386,7 +4387,7 @@ glabel func_80044BEC
     /* 459FC 80044DFC AFAF0014 */  sw         $t7, 0x14($sp)
     /* 45A00 80044E00 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 45A04 80044E04 E7A20048 */  swc1       $f2, 0x48($sp)
-    /* 45A08 80044E08 0C0053B4 */  jal        func_80014ED0
+    /* 45A08 80044E08 0C0053B4 */  jal        mtxfTransformPoint
     /* 45A0C 80044E0C 27A40084 */   addiu     $a0, $sp, 0x84
     /* 45A10 80044E10 C7A000DC */  lwc1       $f0, 0xDC($sp)
     /* 45A14 80044E14 C7AA00D0 */  lwc1       $f10, 0xD0($sp)
@@ -4425,7 +4426,7 @@ glabel func_80044BEC
     /* 45A98 80044E98 8FA70048 */  lw         $a3, 0x48($sp)
     /* 45A9C 80044E9C E5000000 */  swc1       $f0, 0x0($t0)
     /* 45AA0 80044EA0 E5020004 */  swc1       $f2, 0x4($t0)
-    /* 45AA4 80044EA4 0C0053B4 */  jal        func_80014ED0
+    /* 45AA4 80044EA4 0C0053B4 */  jal        mtxfTransformPoint
     /* 45AA8 80044EA8 E50C0008 */   swc1      $f12, 0x8($t0)
     /* 45AAC 80044EAC C7A000DC */  lwc1       $f0, 0xDC($sp)
     /* 45AB0 80044EB0 C7AA00D0 */  lwc1       $f10, 0xD0($sp)
@@ -4461,7 +4462,7 @@ glabel func_80044BEC
     /* 45B28 80044F28 8FA70048 */  lw         $a3, 0x48($sp)
     /* 45B2C 80044F2C E5000000 */  swc1       $f0, 0x0($t0)
     /* 45B30 80044F30 E5020004 */  swc1       $f2, 0x4($t0)
-    /* 45B34 80044F34 0C0053B4 */  jal        func_80014ED0
+    /* 45B34 80044F34 0C0053B4 */  jal        mtxfTransformPoint
     /* 45B38 80044F38 E50C0008 */   swc1      $f12, 0x8($t0)
     /* 45B3C 80044F3C C7A000DC */  lwc1       $f0, 0xDC($sp)
     /* 45B40 80044F40 C7AA00D0 */  lwc1       $f10, 0xD0($sp)
@@ -4499,7 +4500,7 @@ glabel func_80044BEC
     /* 45BC0 80044FC0 8FA70048 */  lw         $a3, 0x48($sp)
     /* 45BC4 80044FC4 E5000000 */  swc1       $f0, 0x0($t0)
     /* 45BC8 80044FC8 E5020004 */  swc1       $f2, 0x4($t0)
-    /* 45BCC 80044FCC 0C0053B4 */  jal        func_80014ED0
+    /* 45BCC 80044FCC 0C0053B4 */  jal        mtxfTransformPoint
     /* 45BD0 80044FD0 E50C0008 */   swc1      $f12, 0x8($t0)
     /* 45BD4 80044FD4 C7A000DC */  lwc1       $f0, 0xDC($sp)
     /* 45BD8 80044FD8 C7A400D0 */  lwc1       $f4, 0xD0($sp)
@@ -5058,7 +5059,7 @@ glabel func_800456AC
     /* 46380 80045780 C4EE001C */  lwc1       $f14, 0x1C($a3)
     /* 46384 80045784 8CE60020 */  lw         $a2, 0x20($a3)
     /* 46388 80045788 E7B0001C */  swc1       $f16, 0x1C($sp)
-    /* 4638C 8004578C 0C000621 */  jal        func_80001884
+    /* 4638C 8004578C 0C000621 */  jal        camDistanceToActive
     /* 46390 80045790 AFA70020 */   sw        $a3, 0x20($sp)
     /* 46394 80045794 8FA70020 */  lw         $a3, 0x20($sp)
     /* 46398 80045798 C7B0001C */  lwc1       $f16, 0x1C($sp)
@@ -5340,8 +5341,8 @@ glabel func_80045910
     /* 4679C 80045B9C 02002025 */  or         $a0, $s0, $zero
     /* 467A0 80045BA0 0C0117F1 */  jal        func_80045FC4
     /* 467A4 80045BA4 01AE2821 */   addu      $a1, $t5, $t6
-    /* 467A8 80045BA8 3C0F8009 */  lui        $t7, %hi(D_8008C9F4)
-    /* 467AC 80045BAC 8DEFC9F4 */  lw         $t7, %lo(D_8008C9F4)($t7)
+    /* 467A8 80045BA8 3C0F8009 */  lui        $t7, %hi(gDLL_gameplay)
+    /* 467AC 80045BAC 8DEFC9F4 */  lw         $t7, %lo(gDLL_gameplay)($t7)
     /* 467B0 80045BB0 02602025 */  or         $a0, $s3, $zero
     /* 467B4 80045BB4 8DF80000 */  lw         $t8, 0x0($t7)
     /* 467B8 80045BB8 8F190058 */  lw         $t9, 0x58($t8)
@@ -5676,12 +5677,12 @@ glabel func_80045FC4
     /* 46C50 80046050 24420010 */   addiu     $v0, $v0, 0x10
   .L80046054:
     /* 46C54 80046054 8FA80048 */  lw         $t0, 0x48($sp)
-    /* 46C58 80046058 3C178009 */  lui        $s7, %hi(D_8008C998)
+    /* 46C58 80046058 3C178009 */  lui        $s7, %hi(gDLL_race)
     /* 46C5C 8004605C 2411FFFF */  addiu      $s1, $zero, -0x1
     /* 46C60 80046060 19000056 */  blez       $t0, .L800461BC
-    /* 46C64 80046064 26F7C998 */   addiu     $s7, $s7, %lo(D_8008C998)
-    /* 46C68 80046068 3C158009 */  lui        $s5, %hi(D_8008C9E4)
-    /* 46C6C 8004606C 26B5C9E4 */  addiu      $s5, $s5, %lo(D_8008C9E4)
+    /* 46C64 80046064 26F7C998 */   addiu     $s7, $s7, %lo(gDLL_race)
+    /* 46C68 80046068 3C158009 */  lui        $s5, %hi(gDLL_curves)
+    /* 46C6C 8004606C 26B5C9E4 */  addiu      $s5, $s5, %lo(gDLL_curves)
     /* 46C70 80046070 24160005 */  addiu      $s6, $zero, 0x5
     /* 46C74 80046074 2412006E */  addiu      $s2, $zero, 0x6E
   .L80046078:
@@ -5931,8 +5932,8 @@ glabel func_80046320
     /* 46FC0 800463C0 AFA6001C */  sw         $a2, 0x1C($sp)
     /* 46FC4 800463C4 0C0117F1 */  jal        func_80045FC4
     /* 46FC8 800463C8 AFA80020 */   sw        $t0, 0x20($sp)
-    /* 46FCC 800463CC 3C0B8009 */  lui        $t3, %hi(D_8008C9F4)
-    /* 46FD0 800463D0 8D6BC9F4 */  lw         $t3, %lo(D_8008C9F4)($t3)
+    /* 46FCC 800463CC 3C0B8009 */  lui        $t3, %hi(gDLL_gameplay)
+    /* 46FD0 800463D0 8D6BC9F4 */  lw         $t3, %lo(gDLL_gameplay)($t3)
     /* 46FD4 800463D4 8FA4001C */  lw         $a0, 0x1C($sp)
     /* 46FD8 800463D8 8D6C0000 */  lw         $t4, 0x0($t3)
     /* 46FDC 800463DC 8D990058 */  lw         $t9, 0x58($t4)
@@ -5940,9 +5941,9 @@ glabel func_80046320
     /* 46FE4 800463E4 00000000 */   nop
     /* 46FE8 800463E8 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 46FEC 800463EC 8FAD002C */  lw         $t5, 0x2C($sp)
-    /* 46FF0 800463F0 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
+    /* 46FF0 800463F0 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
     /* 46FF4 800463F4 A1A50034 */  sb         $a1, 0x34($t5)
-    /* 46FF8 800463F8 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 46FF8 800463F8 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 46FFC 800463FC 8FA40028 */  lw         $a0, 0x28($sp)
     /* 47000 80046400 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 47004 80046404 8DF90048 */  lw         $t9, 0x48($t7)
@@ -7302,7 +7303,7 @@ glabel func_8004773C
     /* 4834C 8004774C 2410FFFF */  addiu      $s0, $zero, -0x1
     /* 48350 80047750 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 48354 80047754 844E0000 */  lh         $t6, 0x0($v0)
-    /* 48358 80047758 3C198009 */  lui        $t9, %hi(D_8008C97C)
+    /* 48358 80047758 3C198009 */  lui        $t9, %hi(gDLL_animseq)
     /* 4835C 8004775C 160E0005 */  bne        $s0, $t6, .L80047774
     /* 48360 80047760 240FFFFE */   addiu     $t7, $zero, -0x2
     /* 48364 80047764 A44F0000 */  sh         $t7, 0x0($v0)
@@ -7310,7 +7311,7 @@ glabel func_8004773C
     /* 4836C 8004776C 3C018009 */  lui        $at, %hi(D_80092A78)
     /* 48370 80047770 A0382A78 */  sb         $t8, %lo(D_80092A78)($at)
   .L80047774:
-    /* 48374 80047774 8F39C97C */  lw         $t9, %lo(D_8008C97C)($t9)
+    /* 48374 80047774 8F39C97C */  lw         $t9, %lo(gDLL_animseq)($t9)
     /* 48378 80047778 8F2B0000 */  lw         $t3, 0x0($t9)
     /* 4837C 8004777C 8D790004 */  lw         $t9, 0x4($t3)
     /* 48380 80047780 0320F809 */  jalr       $t9
@@ -7369,8 +7370,8 @@ glabel func_8004773C
     /* 48448 80047848 3C01800C */  lui        $at, %hi(D_800B96B8)
     /* 4844C 8004784C A02096B8 */  sb         $zero, %lo(D_800B96B8)($at)
     /* 48450 80047850 3C018009 */  lui        $at, %hi(D_80092AA4)
-    /* 48454 80047854 3C188009 */  lui        $t8, %hi(D_8008C9F4)
-    /* 48458 80047858 8F18C9F4 */  lw         $t8, %lo(D_8008C9F4)($t8)
+    /* 48454 80047854 3C188009 */  lui        $t8, %hi(gDLL_gameplay)
+    /* 48458 80047858 8F18C9F4 */  lw         $t8, %lo(gDLL_gameplay)($t8)
     /* 4845C 8004785C A0202AA4 */  sb         $zero, %lo(D_80092AA4)($at)
     /* 48460 80047860 3C01800C */  lui        $at, %hi(D_800B97C4)
     /* 48464 80047864 A42097C4 */  sh         $zero, %lo(D_800B97C4)($at)
@@ -7378,8 +7379,8 @@ glabel func_8004773C
     /* 4846C 8004786C 8D790074 */  lw         $t9, 0x74($t3)
     /* 48470 80047870 0320F809 */  jalr       $t9
     /* 48474 80047874 00000000 */   nop
-    /* 48478 80047878 3C0C8009 */  lui        $t4, %hi(D_8008C9F4)
-    /* 4847C 8004787C 8D8CC9F4 */  lw         $t4, %lo(D_8008C9F4)($t4)
+    /* 48478 80047878 3C0C8009 */  lui        $t4, %hi(gDLL_gameplay)
+    /* 4847C 8004787C 8D8CC9F4 */  lw         $t4, %lo(gDLL_gameplay)($t4)
     /* 48480 80047880 AFA2013C */  sw         $v0, 0x13C($sp)
     /* 48484 80047884 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 48488 80047888 8DB90090 */  lw         $t9, 0x90($t5)
@@ -7422,7 +7423,7 @@ glabel func_8004773C
     /* 4851C 8004791C 25082A64 */  addiu      $t0, $t0, %lo(D_80092A64)
     /* 48520 80047920 24C62A60 */  addiu      $a2, $a2, %lo(D_80092A60)
     /* 48524 80047924 3C018009 */  lui        $at, %hi(D_80092A70)
-    /* 48528 80047928 3C188009 */  lui        $t8, %hi(D_8008C9DC)
+    /* 48528 80047928 3C188009 */  lui        $t8, %hi(gDLL_waterfx)
     /* 4852C 8004792C 0000C812 */  mflo       $t9
     /* 48530 80047930 44993000 */  mtc1       $t9, $f6
     /* 48534 80047934 ACD90000 */  sw         $t9, 0x0($a2)
@@ -7433,7 +7434,7 @@ glabel func_8004773C
     /* 48548 80047948 E4282A70 */  swc1       $f8, %lo(D_80092A70)($at)
     /* 4854C 8004794C 8D0E0000 */  lw         $t6, 0x0($t0)
     /* 48550 80047950 3C018009 */  lui        $at, %hi(D_80092A74)
-    /* 48554 80047954 8F18C9DC */  lw         $t8, %lo(D_8008C9DC)($t8)
+    /* 48554 80047954 8F18C9DC */  lw         $t8, %lo(gDLL_waterfx)($t8)
     /* 48558 80047958 448E5000 */  mtc1       $t6, $f10
     /* 4855C 8004795C 00000000 */  nop
     /* 48560 80047960 46805420 */  cvt.s.w    $f16, $f10
@@ -7449,80 +7450,80 @@ glabel func_8004773C
     /* 48588 80047988 8D79001C */  lw         $t9, 0x1C($t3)
     /* 4858C 8004798C 0320F809 */  jalr       $t9
     /* 48590 80047990 00000000 */   nop
-    /* 48594 80047994 3C0C8009 */  lui        $t4, %hi(D_8008C9A8)
-    /* 48598 80047998 8D8CC9A8 */  lw         $t4, %lo(D_8008C9A8)($t4)
+    /* 48594 80047994 3C0C8009 */  lui        $t4, %hi(gDLL_newlfx)
+    /* 48598 80047998 8D8CC9A8 */  lw         $t4, %lo(gDLL_newlfx)($t4)
     /* 4859C 8004799C 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 485A0 800479A0 8DB90008 */  lw         $t9, 0x8($t5)
     /* 485A4 800479A4 0320F809 */  jalr       $t9
     /* 485A8 800479A8 00000000 */   nop
-    /* 485AC 800479AC 3C0E8009 */  lui        $t6, %hi(D_8008C9AC)
-    /* 485B0 800479B0 8DCEC9AC */  lw         $t6, %lo(D_8008C9AC)($t6)
+    /* 485AC 800479AC 3C0E8009 */  lui        $t6, %hi(gDLL_dll57)
+    /* 485B0 800479B0 8DCEC9AC */  lw         $t6, %lo(gDLL_dll57)($t6)
     /* 485B4 800479B4 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 485B8 800479B8 8DF90004 */  lw         $t9, 0x4($t7)
     /* 485BC 800479BC 0320F809 */  jalr       $t9
     /* 485C0 800479C0 00000000 */   nop
-    /* 485C4 800479C4 3C188009 */  lui        $t8, %hi(D_8008C9B0)
-    /* 485C8 800479C8 8F18C9B0 */  lw         $t8, %lo(D_8008C9B0)($t8)
+    /* 485C4 800479C4 3C188009 */  lui        $t8, %hi(gDLL_dll58)
+    /* 485C8 800479C8 8F18C9B0 */  lw         $t8, %lo(gDLL_dll58)($t8)
     /* 485CC 800479CC 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 485D0 800479D0 8D790004 */  lw         $t9, 0x4($t3)
     /* 485D4 800479D4 0320F809 */  jalr       $t9
     /* 485D8 800479D8 00000000 */   nop
-    /* 485DC 800479DC 3C0C8009 */  lui        $t4, %hi(D_8008C9BC)
-    /* 485E0 800479E0 8D8CC9BC */  lw         $t4, %lo(D_8008C9BC)($t4)
+    /* 485DC 800479DC 3C0C8009 */  lui        $t4, %hi(gDLL_projgfx)
+    /* 485E0 800479E0 8D8CC9BC */  lw         $t4, %lo(gDLL_projgfx)($t4)
     /* 485E4 800479E4 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 485E8 800479E8 8DB90004 */  lw         $t9, 0x4($t5)
     /* 485EC 800479EC 0320F809 */  jalr       $t9
     /* 485F0 800479F0 00000000 */   nop
-    /* 485F4 800479F4 3C0E8009 */  lui        $t6, %hi(D_8008C9B8)
-    /* 485F8 800479F8 8DCEC9B8 */  lw         $t6, %lo(D_8008C9B8)($t6)
+    /* 485F4 800479F4 3C0E8009 */  lui        $t6, %hi(gDLL_modgfx)
+    /* 485F8 800479F8 8DCEC9B8 */  lw         $t6, %lo(gDLL_modgfx)($t6)
     /* 485FC 800479FC 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 48600 80047A00 8DF90004 */  lw         $t9, 0x4($t7)
     /* 48604 80047A04 0320F809 */  jalr       $t9
     /* 48608 80047A08 00000000 */   nop
-    /* 4860C 80047A0C 3C188009 */  lui        $t8, %hi(D_8008C9B4)
-    /* 48610 80047A10 8F18C9B4 */  lw         $t8, %lo(D_8008C9B4)($t8)
+    /* 4860C 80047A0C 3C188009 */  lui        $t8, %hi(gDLL_expgfx)
+    /* 48610 80047A10 8F18C9B4 */  lw         $t8, %lo(gDLL_expgfx)($t8)
     /* 48614 80047A14 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 48618 80047A18 8D790004 */  lw         $t9, 0x4($t3)
     /* 4861C 80047A1C 0320F809 */  jalr       $t9
     /* 48620 80047A20 00000000 */   nop
-    /* 48624 80047A24 3C0C8009 */  lui        $t4, %hi(D_8008C9C4)
-    /* 48628 80047A28 8D8CC9C4 */  lw         $t4, %lo(D_8008C9C4)($t4)
+    /* 48624 80047A24 3C0C8009 */  lui        $t4, %hi(gDLL_partfx)
+    /* 48628 80047A28 8D8CC9C4 */  lw         $t4, %lo(gDLL_partfx)($t4)
     /* 4862C 80047A2C 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 48630 80047A30 8DB90004 */  lw         $t9, 0x4($t5)
     /* 48634 80047A34 0320F809 */  jalr       $t9
     /* 48638 80047A38 00000000 */   nop
-    /* 4863C 80047A3C 3C0E8009 */  lui        $t6, %hi(D_8008C990)
-    /* 48640 80047A40 8DCEC990 */  lw         $t6, %lo(D_8008C990)($t6)
+    /* 4863C 80047A3C 3C0E8009 */  lui        $t6, %hi(gDLL_minic)
+    /* 48640 80047A40 8DCEC990 */  lw         $t6, %lo(gDLL_minic)($t6)
     /* 48644 80047A44 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 48648 80047A48 8DF90014 */  lw         $t9, 0x14($t7)
     /* 4864C 80047A4C 0320F809 */  jalr       $t9
     /* 48650 80047A50 00000000 */   nop
-    /* 48654 80047A54 3C188009 */  lui        $t8, %hi(D_8008C990)
-    /* 48658 80047A58 8F18C990 */  lw         $t8, %lo(D_8008C990)($t8)
+    /* 48654 80047A54 3C188009 */  lui        $t8, %hi(gDLL_minic)
+    /* 48658 80047A58 8F18C990 */  lw         $t8, %lo(gDLL_minic)($t8)
     /* 4865C 80047A5C 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 48660 80047A60 8D790008 */  lw         $t9, 0x8($t3)
     /* 48664 80047A64 0320F809 */  jalr       $t9
     /* 48668 80047A68 00000000 */   nop
-    /* 4866C 80047A6C 3C0C8009 */  lui        $t4, %hi(D_8008C984)
-    /* 48670 80047A70 8D8CC984 */  lw         $t4, %lo(D_8008C984)($t4)
+    /* 4866C 80047A6C 3C0C8009 */  lui        $t4, %hi(gDLL_newfog)
+    /* 48670 80047A70 8D8CC984 */  lw         $t4, %lo(gDLL_newfog)($t4)
     /* 48674 80047A74 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 48678 80047A78 8DB90008 */  lw         $t9, 0x8($t5)
     /* 4867C 80047A7C 0320F809 */  jalr       $t9
     /* 48680 80047A80 00000000 */   nop
-    /* 48684 80047A84 3C0E8009 */  lui        $t6, %hi(D_8008C980)
-    /* 48688 80047A88 8DCEC980 */  lw         $t6, %lo(D_8008C980)($t6)
+    /* 48684 80047A84 3C0E8009 */  lui        $t6, %hi(gDLL_newday)
+    /* 48688 80047A88 8DCEC980 */  lw         $t6, %lo(gDLL_newday)($t6)
     /* 4868C 80047A8C 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 48690 80047A90 8DF90008 */  lw         $t9, 0x8($t7)
     /* 48694 80047A94 0320F809 */  jalr       $t9
     /* 48698 80047A98 00000000 */   nop
-    /* 4869C 80047A9C 3C188009 */  lui        $t8, %hi(D_8008C988)
-    /* 486A0 80047AA0 8F18C988 */  lw         $t8, %lo(D_8008C988)($t8)
+    /* 4869C 80047A9C 3C188009 */  lui        $t8, %hi(gDLL_newclouds)
+    /* 486A0 80047AA0 8F18C988 */  lw         $t8, %lo(gDLL_newclouds)($t8)
     /* 486A4 80047AA4 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 486A8 80047AA8 8D790008 */  lw         $t9, 0x8($t3)
     /* 486AC 80047AAC 0320F809 */  jalr       $t9
     /* 486B0 80047AB0 00000000 */   nop
-    /* 486B4 80047AB4 3C0C8009 */  lui        $t4, %hi(D_8008C98C)
-    /* 486B8 80047AB8 8D8CC98C */  lw         $t4, %lo(D_8008C98C)($t4)
+    /* 486B4 80047AB4 3C0C8009 */  lui        $t4, %hi(gDLL_newstars)
+    /* 486B8 80047AB8 8D8CC98C */  lw         $t4, %lo(gDLL_newstars)($t4)
     /* 486BC 80047ABC 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 486C0 80047AC0 8DB90004 */  lw         $t9, 0x4($t5)
     /* 486C4 80047AC4 0320F809 */  jalr       $t9
@@ -7568,7 +7569,7 @@ glabel func_8004773C
     /* 48764 80047B64 2401FFFE */  addiu      $at, $zero, -0x2
     /* 48768 80047B68 AFA20130 */  sw         $v0, 0x130($sp)
     /* 4876C 80047B6C 15E1011A */  bne        $t7, $at, .L80047FD8
-    /* 48770 80047B70 3C188009 */   lui       $t8, %hi(D_8008C980)
+    /* 48770 80047B70 3C188009 */   lui       $t8, %hi(gDLL_newday)
     /* 48774 80047B74 10400118 */  beqz       $v0, .L80047FD8
     /* 48778 80047B78 00000000 */   nop
     /* 4877C 80047B7C 8FA2013C */  lw         $v0, 0x13C($sp)
@@ -7578,21 +7579,21 @@ glabel func_8004773C
     /* 4878C 80047B8C 14410112 */  bne        $v0, $at, .L80047FD8
     /* 48790 80047B90 00000000 */   nop
   .L80047B94:
-    /* 48794 80047B94 3C188009 */  lui        $t8, %hi(D_8008C9F4)
-    /* 48798 80047B98 8F18C9F4 */  lw         $t8, %lo(D_8008C9F4)($t8)
+    /* 48794 80047B94 3C188009 */  lui        $t8, %hi(gDLL_gameplay)
+    /* 48798 80047B98 8F18C9F4 */  lw         $t8, %lo(gDLL_gameplay)($t8)
     /* 4879C 80047B9C 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 487A0 80047BA0 8D790098 */  lw         $t9, 0x98($t3)
     /* 487A4 80047BA4 0320F809 */  jalr       $t9
     /* 487A8 80047BA8 00000000 */   nop
-    /* 487AC 80047BAC 3C0C8009 */  lui        $t4, %hi(D_8008C9F4)
-    /* 487B0 80047BB0 8D8CC9F4 */  lw         $t4, %lo(D_8008C9F4)($t4)
+    /* 487AC 80047BAC 3C0C8009 */  lui        $t4, %hi(gDLL_gameplay)
+    /* 487B0 80047BB0 8D8CC9F4 */  lw         $t4, %lo(gDLL_gameplay)($t4)
     /* 487B4 80047BB4 AFA20040 */  sw         $v0, 0x40($sp)
     /* 487B8 80047BB8 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 487BC 80047BBC 8DB9009C */  lw         $t9, 0x9C($t5)
     /* 487C0 80047BC0 0320F809 */  jalr       $t9
     /* 487C4 80047BC4 00000000 */   nop
-    /* 487C8 80047BC8 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 487CC 80047BCC 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 487C8 80047BC8 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 487CC 80047BCC 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 487D0 80047BD0 AFA2003C */  sw         $v0, 0x3C($sp)
     /* 487D4 80047BD4 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 487D8 80047BD8 8DF900A0 */  lw         $t9, 0xA0($t7)
@@ -7731,8 +7732,8 @@ glabel func_8004773C
     /* 489C4 80047DC4 0C000272 */  jal        func_800009C8
     /* 489C8 80047DC8 00003825 */   or        $a3, $zero, $zero
   .L80047DCC:
-    /* 489CC 80047DCC 3C198009 */  lui        $t9, %hi(D_8008C990)
-    /* 489D0 80047DD0 8F39C990 */  lw         $t9, %lo(D_8008C990)($t9)
+    /* 489CC 80047DCC 3C198009 */  lui        $t9, %hi(gDLL_minic)
+    /* 489D0 80047DD0 8F39C990 */  lw         $t9, %lo(gDLL_minic)($t9)
     /* 489D4 80047DD4 8FAD003C */  lw         $t5, 0x3C($sp)
     /* 489D8 80047DD8 8F380000 */  lw         $t8, 0x0($t9)
     /* 489DC 80047DDC 91AE003C */  lbu        $t6, 0x3C($t5)
@@ -7744,10 +7745,10 @@ glabel func_8004773C
     /* 489F4 80047DF4 8FA80038 */  lw         $t0, 0x38($sp)
   .L80047DF8:
     /* 489F8 80047DF8 85020000 */  lh         $v0, 0x0($t0)
-    /* 489FC 80047DFC 3C0B8009 */  lui        $t3, %hi(D_8008C9A0)
+    /* 489FC 80047DFC 3C0B8009 */  lui        $t3, %hi(gDLL_amseq2)
     /* 48A00 80047E00 52020010 */  beql       $s0, $v0, .L80047E44
     /* 48A04 80047E04 24630002 */   addiu     $v1, $v1, 0x2
-    /* 48A08 80047E08 8D6BC9A0 */  lw         $t3, %lo(D_8008C9A0)($t3)
+    /* 48A08 80047E08 8D6BC9A0 */  lw         $t3, %lo(gDLL_amseq2)($t3)
     /* 48A0C 80047E0C AFA00010 */  sw         $zero, 0x10($sp)
     /* 48A10 80047E10 AFA30030 */  sw         $v1, 0x30($sp)
     /* 48A14 80047E14 AFA80034 */  sw         $t0, 0x34($sp)
@@ -7767,11 +7768,11 @@ glabel func_8004773C
     /* 48A48 80047E48 1461FFEB */  bne        $v1, $at, .L80047DF8
     /* 48A4C 80047E4C 25080002 */   addiu     $t0, $t0, 0x2
     /* 48A50 80047E50 8FAD0040 */  lw         $t5, 0x40($sp)
-    /* 48A54 80047E54 3C0E8009 */  lui        $t6, %hi(D_8008C978)
+    /* 48A54 80047E54 3C0E8009 */  lui        $t6, %hi(gDLL_camcontrol)
     /* 48A58 80047E58 85A50012 */  lh         $a1, 0x12($t5)
     /* 48A5C 80047E5C 52050008 */  beql       $s0, $a1, .L80047E80
     /* 48A60 80047E60 44800000 */   mtc1      $zero, $f0
-    /* 48A64 80047E64 8DCEC978 */  lw         $t6, %lo(D_8008C978)($t6)
+    /* 48A64 80047E64 8DCEC978 */  lw         $t6, %lo(gDLL_camcontrol)($t6)
     /* 48A68 80047E68 00002025 */  or         $a0, $zero, $zero
     /* 48A6C 80047E6C 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 48A70 80047E70 8DF90024 */  lw         $t9, 0x24($t7)
@@ -7859,8 +7860,8 @@ glabel func_8004773C
     /* 48BAC 80047FAC 9446000E */   lhu       $a2, 0xE($v0)
     /* 48BB0 80047FB0 8FA2003C */  lw         $v0, 0x3C($sp)
   .L80047FB4:
-    /* 48BB4 80047FB4 3C0F8009 */  lui        $t7, %hi(D_8008C980)
-    /* 48BB8 80047FB8 8DEFC980 */  lw         $t7, %lo(D_8008C980)($t7)
+    /* 48BB4 80047FB4 3C0F8009 */  lui        $t7, %hi(gDLL_newday)
+    /* 48BB8 80047FB8 8DEFC980 */  lw         $t7, %lo(gDLL_newday)($t7)
     /* 48BBC 80047FBC C44C0000 */  lwc1       $f12, 0x0($v0)
     /* 48BC0 80047FC0 8DF90000 */  lw         $t9, 0x0($t7)
     /* 48BC4 80047FC4 8F390028 */  lw         $t9, 0x28($t9)
@@ -7869,15 +7870,15 @@ glabel func_8004773C
     /* 48BD0 80047FD0 10000010 */  b          .L80048014
     /* 48BD4 80047FD4 8FBF0024 */   lw        $ra, 0x24($sp)
   .L80047FD8:
-    /* 48BD8 80047FD8 8F18C980 */  lw         $t8, %lo(D_8008C980)($t8)
+    /* 48BD8 80047FD8 8F18C980 */  lw         $t8, %lo(gDLL_newday)($t8)
     /* 48BDC 80047FDC 3C01800A */  lui        $at, %hi(D_8009A9C0)
     /* 48BE0 80047FE0 C42CA9C0 */  lwc1       $f12, %lo(D_8009A9C0)($at)
     /* 48BE4 80047FE4 8F0B0000 */  lw         $t3, 0x0($t8)
     /* 48BE8 80047FE8 8D790028 */  lw         $t9, 0x28($t3)
     /* 48BEC 80047FEC 0320F809 */  jalr       $t9
     /* 48BF0 80047FF0 00000000 */   nop
-    /* 48BF4 80047FF4 3C0C8009 */  lui        $t4, %hi(D_8008C990)
-    /* 48BF8 80047FF8 8D8CC990 */  lw         $t4, %lo(D_8008C990)($t4)
+    /* 48BF4 80047FF4 3C0C8009 */  lui        $t4, %hi(gDLL_minic)
+    /* 48BF8 80047FF8 8D8CC990 */  lw         $t4, %lo(gDLL_minic)($t4)
     /* 48BFC 80047FFC 24040001 */  addiu      $a0, $zero, 0x1
     /* 48C00 80048000 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 48C04 80048004 8DB9001C */  lw         $t9, 0x1C($t5)
@@ -8034,9 +8035,9 @@ glabel func_80048054
     /* 48E28 80048228 C6240008 */  lwc1       $f4, 0x8($s1)
     /* 48E2C 8004822C C6A60024 */  lwc1       $f6, 0x24($s5)
     /* 48E30 80048230 8FAD0070 */  lw         $t5, 0x70($sp)
-    /* 48E34 80048234 3C128009 */  lui        $s2, %hi(D_8008C9F4)
+    /* 48E34 80048234 3C128009 */  lui        $s2, %hi(gDLL_gameplay)
     /* 48E38 80048238 46062200 */  add.s      $f8, $f4, $f6
-    /* 48E3C 8004823C 2652C9F4 */  addiu      $s2, $s2, %lo(D_8008C9F4)
+    /* 48E3C 8004823C 2652C9F4 */  addiu      $s2, $s2, %lo(gDLL_gameplay)
     /* 48E40 80048240 02602025 */  or         $a0, $s3, $zero
     /* 48E44 80048244 E5A80000 */  swc1       $f8, 0x0($t5)
     /* 48E48 80048248 8FAE0074 */  lw         $t6, 0x74($sp)
@@ -8224,7 +8225,7 @@ glabel func_800484A8
     /* 490B4 800484B4 AFB2001C */  sw         $s2, 0x1C($sp)
     /* 490B8 800484B8 AFB10018 */  sw         $s1, 0x18($sp)
     /* 490BC 800484BC AFB00014 */  sw         $s0, 0x14($sp)
-    /* 490C0 800484C0 0C005C95 */  jal        func_80017254
+    /* 490C0 800484C0 0C005C95 */  jal        mmFreeTimer
     /* 490C4 800484C4 00002025 */   or        $a0, $zero, $zero
     /* 490C8 800484C8 24040001 */  addiu      $a0, $zero, 0x1
     /* 490CC 800484CC 0C004AD5 */  jal        func_80012B54
@@ -8265,14 +8266,14 @@ glabel func_800484A8
   .L8004854C:
     /* 4914C 8004854C 5630FFF9 */  bnel       $s1, $s0, .L80048534
     /* 49150 80048550 8E240000 */   lw        $a0, 0x0($s1)
-    /* 49154 80048554 3C0E8009 */  lui        $t6, %hi(D_8008C998)
-    /* 49158 80048558 8DCEC998 */  lw         $t6, %lo(D_8008C998)($t6)
+    /* 49154 80048554 3C0E8009 */  lui        $t6, %hi(gDLL_race)
+    /* 49158 80048558 8DCEC998 */  lw         $t6, %lo(gDLL_race)($t6)
     /* 4915C 8004855C 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 49160 80048560 8DF90004 */  lw         $t9, 0x4($t7)
     /* 49164 80048564 0320F809 */  jalr       $t9
     /* 49168 80048568 00000000 */   nop
-    /* 4916C 8004856C 3C188009 */  lui        $t8, %hi(D_8008C9E4)
-    /* 49170 80048570 8F18C9E4 */  lw         $t8, %lo(D_8008C9E4)($t8)
+    /* 4916C 8004856C 3C188009 */  lui        $t8, %hi(gDLL_curves)
+    /* 49170 80048570 8F18C9E4 */  lw         $t8, %lo(gDLL_curves)($t8)
     /* 49174 80048574 8F080000 */  lw         $t0, 0x0($t8)
     /* 49178 80048578 8D190004 */  lw         $t9, 0x4($t0)
     /* 4917C 8004857C 0320F809 */  jalr       $t9
@@ -8281,8 +8282,8 @@ glabel func_800484A8
     /* 49188 80048588 3C018009 */  lui        $at, %hi(D_80092AA4)
     /* 4918C 8004858C A0202AA4 */  sb         $zero, %lo(D_80092AA4)($at)
     /* 49190 80048590 3C018009 */  lui        $at, %hi(D_80092A70)
-    /* 49194 80048594 3C098009 */  lui        $t1, %hi(D_8008C988)
-    /* 49198 80048598 8D29C988 */  lw         $t1, %lo(D_8008C988)($t1)
+    /* 49194 80048594 3C098009 */  lui        $t1, %hi(gDLL_newclouds)
+    /* 49198 80048598 8D29C988 */  lw         $t1, %lo(gDLL_newclouds)($t1)
     /* 4919C 8004859C E4202A70 */  swc1       $f0, %lo(D_80092A70)($at)
     /* 491A0 800485A0 3C018009 */  lui        $at, %hi(D_80092A74)
     /* 491A4 800485A4 E4202A74 */  swc1       $f0, %lo(D_80092A74)($at)
@@ -8292,13 +8293,13 @@ glabel func_800484A8
     /* 491B4 800485B4 8D59000C */  lw         $t9, 0xC($t2)
     /* 491B8 800485B8 0320F809 */  jalr       $t9
     /* 491BC 800485BC 00000000 */   nop
-    /* 491C0 800485C0 3C0B8009 */  lui        $t3, %hi(D_8008C990)
-    /* 491C4 800485C4 8D6BC990 */  lw         $t3, %lo(D_8008C990)($t3)
+    /* 491C0 800485C0 3C0B8009 */  lui        $t3, %hi(gDLL_minic)
+    /* 491C4 800485C4 8D6BC990 */  lw         $t3, %lo(gDLL_minic)($t3)
     /* 491C8 800485C8 8D6C0000 */  lw         $t4, 0x0($t3)
     /* 491CC 800485CC 8D990014 */  lw         $t9, 0x14($t4)
     /* 491D0 800485D0 0320F809 */  jalr       $t9
     /* 491D4 800485D4 00000000 */   nop
-    /* 491D8 800485D8 0C005C95 */  jal        func_80017254
+    /* 491D8 800485D8 0C005C95 */  jal        mmFreeTimer
     /* 491DC 800485DC 24040002 */   addiu     $a0, $zero, 0x2
     /* 491E0 800485E0 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 491E4 800485E4 8FB00014 */  lw         $s0, 0x14($sp)
@@ -10937,13 +10938,13 @@ glabel func_8004A800
   .L8004AA98:
     /* 4B698 8004AA98 8FB900B8 */  lw         $t9, 0xB8($sp)
     /* 4B69C 8004AA9C 3C0C800B */  lui        $t4, %hi(D_800B5328)
-    /* 4B6A0 8004AAA0 3C0D8009 */  lui        $t5, %hi(D_8008C9F4)
+    /* 4B6A0 8004AAA0 3C0D8009 */  lui        $t5, %hi(gDLL_gameplay)
     /* 4B6A4 8004AAA4 00195080 */  sll        $t2, $t9, 2
     /* 4B6A8 8004AAA8 018A6021 */  addu       $t4, $t4, $t2
     /* 4B6AC 8004AAAC 8D8C5328 */  lw         $t4, %lo(D_800B5328)($t4)
     /* 4B6B0 8004AAB0 51800021 */  beql       $t4, $zero, .L8004AB38
     /* 4B6B4 8004AAB4 8FAB00B8 */   lw        $t3, 0xB8($sp)
-    /* 4B6B8 8004AAB8 8DADC9F4 */  lw         $t5, %lo(D_8008C9F4)($t5)
+    /* 4B6B8 8004AAB8 8DADC9F4 */  lw         $t5, %lo(gDLL_gameplay)($t5)
     /* 4B6BC 8004AABC 03202025 */  or         $a0, $t9, $zero
     /* 4B6C0 8004AAC0 8DAB0000 */  lw         $t3, 0x0($t5)
     /* 4B6C4 8004AAC4 8D79005C */  lw         $t9, 0x5C($t3)
@@ -10951,8 +10952,8 @@ glabel func_8004A800
     /* 4B6CC 8004AACC 00000000 */   nop
     /* 4B6D0 8004AAD0 10400018 */  beqz       $v0, .L8004AB34
     /* 4B6D4 8004AAD4 00408025 */   or        $s0, $v0, $zero
-    /* 4B6D8 8004AAD8 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 4B6DC 8004AADC 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 4B6D8 8004AAD8 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 4B6DC 8004AADC 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 4B6E0 8004AAE0 8FA400B8 */  lw         $a0, 0xB8($sp)
     /* 4B6E4 8004AAE4 00009025 */  or         $s2, $zero, $zero
     /* 4B6E8 8004AAE8 8DCF0000 */  lw         $t7, 0x0($t6)
@@ -11114,7 +11115,7 @@ glabel func_8004A800
     /* 4B920 8004AD20 00009825 */  or         $s3, $zero, $zero
     /* 4B924 8004AD24 3C0E800B */  lui        $t6, %hi(D_800B5590)
     /* 4B928 8004AD28 92B40034 */  lbu        $s4, 0x34($s5)
-    /* 4B92C 8004AD2C 3C0F8009 */  lui        $t7, %hi(D_8008C9F4)
+    /* 4B92C 8004AD2C 3C0F8009 */  lui        $t7, %hi(gDLL_gameplay)
     /* 4B930 8004AD30 00146880 */  sll        $t5, $s4, 2
     /* 4B934 8004AD34 02CDB021 */  addu       $s6, $s6, $t5
     /* 4B938 8004AD38 8ED65328 */  lw         $s6, %lo(D_800B5328)($s6)
@@ -11122,7 +11123,7 @@ glabel func_8004A800
     /* 4B940 8004AD40 01745821 */  addu       $t3, $t3, $s4
     /* 4B944 8004AD44 12C0005B */  beqz       $s6, .L8004AEB4
     /* 4B948 8004AD48 000B5880 */   sll       $t3, $t3, 2
-    /* 4B94C 8004AD4C 8DEFC9F4 */  lw         $t7, %lo(D_8008C9F4)($t7)
+    /* 4B94C 8004AD4C 8DEFC9F4 */  lw         $t7, %lo(gDLL_gameplay)($t7)
     /* 4B950 8004AD50 01745823 */  subu       $t3, $t3, $s4
     /* 4B954 8004AD54 000B5880 */  sll        $t3, $t3, 2
     /* 4B958 8004AD58 8DF80000 */  lw         $t8, 0x0($t7)
@@ -11137,8 +11138,8 @@ glabel func_8004A800
     /* 4B97C 8004AD7C 01D1F021 */   addu      $fp, $t6, $s1
     /* 4B980 8004AD80 10400015 */  beqz       $v0, .L8004ADD8
     /* 4B984 8004AD84 00408025 */   or        $s0, $v0, $zero
-    /* 4B988 8004AD88 3C0C8009 */  lui        $t4, %hi(D_8008C9F4)
-    /* 4B98C 8004AD8C 8D8CC9F4 */  lw         $t4, %lo(D_8008C9F4)($t4)
+    /* 4B988 8004AD88 3C0C8009 */  lui        $t4, %hi(gDLL_gameplay)
+    /* 4B98C 8004AD8C 8D8CC9F4 */  lw         $t4, %lo(gDLL_gameplay)($t4)
     /* 4B990 8004AD90 02802025 */  or         $a0, $s4, $zero
     /* 4B994 8004AD94 00009025 */  or         $s2, $zero, $zero
     /* 4B998 8004AD98 8D8A0000 */  lw         $t2, 0x0($t4)
@@ -11460,8 +11461,8 @@ glabel func_8004B190
   .L8004B1EC:
     /* 4BDEC 8004B1EC 11E0000F */  beqz       $t7, .L8004B22C
     /* 4BDF0 8004B1F0 30480002 */   andi      $t0, $v0, 0x2
-    /* 4BDF4 8004B1F4 3C188009 */  lui        $t8, %hi(D_8008C9F4)
-    /* 4BDF8 8004B1F8 8F18C9F4 */  lw         $t8, %lo(D_8008C9F4)($t8)
+    /* 4BDF4 8004B1F4 3C188009 */  lui        $t8, %hi(gDLL_gameplay)
+    /* 4BDF8 8004B1F8 8F18C9F4 */  lw         $t8, %lo(gDLL_gameplay)($t8)
     /* 4BDFC 8004B1FC 80E400AC */  lb         $a0, 0xAC($a3)
     /* 4BE00 8004B200 90650006 */  lbu        $a1, 0x6($v1)
     /* 4BE04 8004B204 8F190000 */  lw         $t9, 0x0($t8)
@@ -11657,8 +11658,8 @@ glabel func_8004B4A0
     /* 4C0A0 8004B4A0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 4C0A4 8004B4A4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 4C0A8 8004B4A8 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 4C0AC 8004B4AC 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 4C0B0 8004B4B0 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 4C0AC 8004B4AC 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 4C0B0 8004B4B0 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 4C0B4 8004B4B4 00A02025 */  or         $a0, $a1, $zero
     /* 4C0B8 8004B4B8 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 4C0BC 8004B4BC 8DF90040 */  lw         $t9, 0x40($t7)
@@ -12031,8 +12032,8 @@ glabel func_8004B984
     /* 4C598 8004B998 AFB00018 */  sw         $s0, 0x18($sp)
     /* 4C59C 8004B99C AFA40020 */  sw         $a0, 0x20($sp)
     /* 4C5A0 8004B9A0 AFA50024 */  sw         $a1, 0x24($sp)
-    /* 4C5A4 8004B9A4 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 4C5A8 8004B9A8 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 4C5A4 8004B9A4 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 4C5A8 8004B9A8 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 4C5AC 8004B9AC AFA60020 */  sw         $a2, 0x20($sp)
     /* 4C5B0 8004B9B0 E7AC0028 */  swc1       $f12, 0x28($sp)
     /* 4C5B4 8004B9B4 E7AE002C */  swc1       $f14, 0x2C($sp)
@@ -12040,8 +12041,8 @@ glabel func_8004B984
     /* 4C5BC 8004B9BC 8DF90080 */  lw         $t9, 0x80($t7)
     /* 4C5C0 8004B9C0 0320F809 */  jalr       $t9
     /* 4C5C4 8004B9C4 00000000 */   nop
-    /* 4C5C8 8004B9C8 3C0B8009 */  lui        $t3, %hi(D_8008C9F4)
-    /* 4C5CC 8004B9CC 8D6BC9F4 */  lw         $t3, %lo(D_8008C9F4)($t3)
+    /* 4C5C8 8004B9C8 3C0B8009 */  lui        $t3, %hi(gDLL_gameplay)
+    /* 4C5CC 8004B9CC 8D6BC9F4 */  lw         $t3, %lo(gDLL_gameplay)($t3)
     /* 4C5D0 8004B9D0 00028400 */  sll        $s0, $v0, 16
     /* 4C5D4 8004B9D4 0010C403 */  sra        $t8, $s0, 16
     /* 4C5D8 8004B9D8 8D6C0000 */  lw         $t4, 0x0($t3)
@@ -12186,8 +12187,8 @@ glabel func_8004B984
     /* 4C7E0 8004BBE0 E4C00010 */  swc1       $f0, 0x10($a2)
     /* 4C7E4 8004BBE4 E4CE000C */  swc1       $f14, 0xC($a2)
     /* 4C7E8 8004BBE8 E4CC0008 */  swc1       $f12, 0x8($a2)
-    /* 4C7EC 8004BBEC 3C0C8009 */  lui        $t4, %hi(D_8008C9F4)
-    /* 4C7F0 8004BBF0 8D8CC9F4 */  lw         $t4, %lo(D_8008C9F4)($t4)
+    /* 4C7EC 8004BBEC 3C0C8009 */  lui        $t4, %hi(gDLL_gameplay)
+    /* 4C7F0 8004BBF0 8D8CC9F4 */  lw         $t4, %lo(gDLL_gameplay)($t4)
     /* 4C7F4 8004BBF4 00107C00 */  sll        $t7, $s0, 16
     /* 4C7F8 8004BBF8 000F2403 */  sra        $a0, $t7, 16
     /* 4C7FC 8004BBFC 8D990000 */  lw         $t9, 0x0($t4)
@@ -12205,12 +12206,12 @@ endlabel func_8004B984
 glabel func_8004BC20
     /* 4C820 8004BC20 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 4C824 8004BC24 AFB00018 */  sw         $s0, 0x18($sp)
-    /* 4C828 8004BC28 3C108009 */  lui        $s0, %hi(D_8008C9F4)
+    /* 4C828 8004BC28 3C108009 */  lui        $s0, %hi(gDLL_gameplay)
     /* 4C82C 8004BC2C AFB60030 */  sw         $s6, 0x30($sp)
     /* 4C830 8004BC30 AFB20020 */  sw         $s2, 0x20($sp)
     /* 4C834 8004BC34 00809025 */  or         $s2, $a0, $zero
     /* 4C838 8004BC38 00A0B025 */  or         $s6, $a1, $zero
-    /* 4C83C 8004BC3C 2610C9F4 */  addiu      $s0, $s0, %lo(D_8008C9F4)
+    /* 4C83C 8004BC3C 2610C9F4 */  addiu      $s0, $s0, %lo(gDLL_gameplay)
     /* 4C840 8004BC40 AFBF0034 */  sw         $ra, 0x34($sp)
     /* 4C844 8004BC44 AFB5002C */  sw         $s5, 0x2C($sp)
     /* 4C848 8004BC48 AFB40028 */  sw         $s4, 0x28($sp)
@@ -12284,15 +12285,15 @@ glabel func_8004BD40
     /* 4C940 8004BD40 27BDFF58 */  addiu      $sp, $sp, -0xA8
     /* 4C944 8004BD44 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 4C948 8004BD48 AFA400A8 */  sw         $a0, 0xA8($sp)
-    /* 4C94C 8004BD4C 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 4C950 8004BD50 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 4C94C 8004BD4C 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 4C950 8004BD50 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 4C954 8004BD54 AFA500AC */  sw         $a1, 0xAC($sp)
     /* 4C958 8004BD58 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 4C95C 8004BD5C 8DF90080 */  lw         $t9, 0x80($t7)
     /* 4C960 8004BD60 0320F809 */  jalr       $t9
     /* 4C964 8004BD64 00000000 */   nop
-    /* 4C968 8004BD68 3C0D8009 */  lui        $t5, %hi(D_8008C9F4)
-    /* 4C96C 8004BD6C 8DADC9F4 */  lw         $t5, %lo(D_8008C9F4)($t5)
+    /* 4C968 8004BD68 3C0D8009 */  lui        $t5, %hi(gDLL_gameplay)
+    /* 4C96C 8004BD6C 8DADC9F4 */  lw         $t5, %lo(gDLL_gameplay)($t5)
     /* 4C970 8004BD70 A7A2008E */  sh         $v0, 0x8E($sp)
     /* 4C974 8004BD74 8DAE0000 */  lw         $t6, 0x0($t5)
     /* 4C978 8004BD78 8DD9007C */  lw         $t9, 0x7C($t6)
@@ -12629,8 +12630,8 @@ glabel func_8004C1A0
     /* 4CE18 8004C218 93B8007B */  lbu        $t8, 0x7B($sp)
     /* 4CE1C 8004C21C 93AE007A */  lbu        $t6, 0x7A($sp)
     /* 4CE20 8004C220 93AF0079 */  lbu        $t7, 0x79($sp)
-    /* 4CE24 8004C224 3C198009 */  lui        $t9, %hi(D_8008C9A8)
-    /* 4CE28 8004C228 8F39C9A8 */  lw         $t9, %lo(D_8008C9A8)($t9)
+    /* 4CE24 8004C224 3C198009 */  lui        $t9, %hi(gDLL_newlfx)
+    /* 4CE28 8004C228 8F39C9A8 */  lw         $t9, %lo(gDLL_newlfx)($t9)
     /* 4CE2C 8004C22C A3B80077 */  sb         $t8, 0x77($sp)
     /* 4CE30 8004C230 A3AE0076 */  sb         $t6, 0x76($sp)
     /* 4CE34 8004C234 A3AF0075 */  sb         $t7, 0x75($sp)
@@ -12643,8 +12644,8 @@ glabel func_8004C1A0
     /* 4CE50 8004C250 00009012 */  mflo       $s2
     /* 4CE54 8004C254 0320F809 */  jalr       $t9
     /* 4CE58 8004C258 00000000 */   nop
-    /* 4CE5C 8004C25C 3C188009 */  lui        $t8, %hi(D_8008C9AC)
-    /* 4CE60 8004C260 8F18C9AC */  lw         $t8, %lo(D_8008C9AC)($t8)
+    /* 4CE5C 8004C25C 3C188009 */  lui        $t8, %hi(gDLL_dll57)
+    /* 4CE60 8004C260 8F18C9AC */  lw         $t8, %lo(gDLL_dll57)($t8)
     /* 4CE64 8004C264 27AE0154 */  addiu      $t6, $sp, 0x154
     /* 4CE68 8004C268 27AF014C */  addiu      $t7, $sp, 0x14C
     /* 4CE6C 8004C26C AFAF0014 */  sw         $t7, 0x14($sp)
@@ -13761,7 +13762,7 @@ glabel func_8004D1D4
     /* 4DE3C 8004D23C 24634A59 */  addiu      $v1, $v1, %lo(D_800B4A59)
     /* 4DE40 8004D240 E4480008 */  swc1       $f8, 0x8($v0)
     /* 4DE44 8004D244 8C8F000C */  lw         $t7, 0xC($a0)
-    /* 4DE48 8004D248 3C0A8009 */  lui        $t2, %hi(D_8008C974)
+    /* 4DE48 8004D248 3C0A8009 */  lui        $t2, %hi(gDLL_screenfade)
     /* 4DE4C 8004D24C AC4F000C */  sw         $t7, 0xC($v0)
     /* 4DE50 8004D250 A4384A5C */  sh         $t8, %lo(D_800B4A5C)($at)
     /* 4DE54 8004D254 3C01800B */  lui        $at, %hi(D_800B4A58)
@@ -13770,7 +13771,7 @@ glabel func_8004D1D4
     /* 4DE60 8004D260 80690000 */  lb         $t1, 0x0($v1)
     /* 4DE64 8004D264 11200008 */  beqz       $t1, .L8004D288
     /* 4DE68 8004D268 00000000 */   nop
-    /* 4DE6C 8004D26C 8D4AC974 */  lw         $t2, %lo(D_8008C974)($t2)
+    /* 4DE6C 8004D26C 8D4AC974 */  lw         $t2, %lo(gDLL_screenfade)($t2)
     /* 4DE70 8004D270 24040028 */  addiu      $a0, $zero, 0x28
     /* 4DE74 8004D274 24050001 */  addiu      $a1, $zero, 0x1
     /* 4DE78 8004D278 8D4B0000 */  lw         $t3, 0x0($t2)
@@ -13778,38 +13779,38 @@ glabel func_8004D1D4
     /* 4DE80 8004D280 0320F809 */  jalr       $t9
     /* 4DE84 8004D284 00000000 */   nop
   .L8004D288:
-    /* 4DE88 8004D288 3C0C8009 */  lui        $t4, %hi(D_8008C990)
-    /* 4DE8C 8004D28C 8D8CC990 */  lw         $t4, %lo(D_8008C990)($t4)
+    /* 4DE88 8004D288 3C0C8009 */  lui        $t4, %hi(gDLL_minic)
+    /* 4DE8C 8004D28C 8D8CC990 */  lw         $t4, %lo(gDLL_minic)($t4)
     /* 4DE90 8004D290 8D8D0000 */  lw         $t5, 0x0($t4)
     /* 4DE94 8004D294 8DB90014 */  lw         $t9, 0x14($t5)
     /* 4DE98 8004D298 0320F809 */  jalr       $t9
     /* 4DE9C 8004D29C 00000000 */   nop
-    /* 4DEA0 8004D2A0 3C0E8009 */  lui        $t6, %hi(D_8008C990)
-    /* 4DEA4 8004D2A4 8DCEC990 */  lw         $t6, %lo(D_8008C990)($t6)
+    /* 4DEA0 8004D2A0 3C0E8009 */  lui        $t6, %hi(gDLL_minic)
+    /* 4DEA4 8004D2A4 8DCEC990 */  lw         $t6, %lo(gDLL_minic)($t6)
     /* 4DEA8 8004D2A8 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 4DEAC 8004D2AC 8DF90008 */  lw         $t9, 0x8($t7)
     /* 4DEB0 8004D2B0 0320F809 */  jalr       $t9
     /* 4DEB4 8004D2B4 00000000 */   nop
-    /* 4DEB8 8004D2B8 3C188009 */  lui        $t8, %hi(D_8008C984)
-    /* 4DEBC 8004D2BC 8F18C984 */  lw         $t8, %lo(D_8008C984)($t8)
+    /* 4DEB8 8004D2B8 3C188009 */  lui        $t8, %hi(gDLL_newfog)
+    /* 4DEBC 8004D2BC 8F18C984 */  lw         $t8, %lo(gDLL_newfog)($t8)
     /* 4DEC0 8004D2C0 8F080000 */  lw         $t0, 0x0($t8)
     /* 4DEC4 8004D2C4 8D190008 */  lw         $t9, 0x8($t0)
     /* 4DEC8 8004D2C8 0320F809 */  jalr       $t9
     /* 4DECC 8004D2CC 00000000 */   nop
-    /* 4DED0 8004D2D0 3C098009 */  lui        $t1, %hi(D_8008C980)
-    /* 4DED4 8004D2D4 8D29C980 */  lw         $t1, %lo(D_8008C980)($t1)
+    /* 4DED0 8004D2D0 3C098009 */  lui        $t1, %hi(gDLL_newday)
+    /* 4DED4 8004D2D4 8D29C980 */  lw         $t1, %lo(gDLL_newday)($t1)
     /* 4DED8 8004D2D8 8D2A0000 */  lw         $t2, 0x0($t1)
     /* 4DEDC 8004D2DC 8D590008 */  lw         $t9, 0x8($t2)
     /* 4DEE0 8004D2E0 0320F809 */  jalr       $t9
     /* 4DEE4 8004D2E4 00000000 */   nop
-    /* 4DEE8 8004D2E8 3C0B8009 */  lui        $t3, %hi(D_8008C988)
-    /* 4DEEC 8004D2EC 8D6BC988 */  lw         $t3, %lo(D_8008C988)($t3)
+    /* 4DEE8 8004D2E8 3C0B8009 */  lui        $t3, %hi(gDLL_newclouds)
+    /* 4DEEC 8004D2EC 8D6BC988 */  lw         $t3, %lo(gDLL_newclouds)($t3)
     /* 4DEF0 8004D2F0 8D6C0000 */  lw         $t4, 0x0($t3)
     /* 4DEF4 8004D2F4 8D990008 */  lw         $t9, 0x8($t4)
     /* 4DEF8 8004D2F8 0320F809 */  jalr       $t9
     /* 4DEFC 8004D2FC 00000000 */   nop
-    /* 4DF00 8004D300 3C0D8009 */  lui        $t5, %hi(D_8008C98C)
-    /* 4DF04 8004D304 8DADC98C */  lw         $t5, %lo(D_8008C98C)($t5)
+    /* 4DF00 8004D300 3C0D8009 */  lui        $t5, %hi(gDLL_newstars)
+    /* 4DF04 8004D304 8DADC98C */  lw         $t5, %lo(gDLL_newstars)($t5)
     /* 4DF08 8004D308 8DAE0000 */  lw         $t6, 0x0($t5)
     /* 4DF0C 8004D30C 8DD90004 */  lw         $t9, 0x4($t6)
     /* 4DF10 8004D310 0320F809 */  jalr       $t9
@@ -13823,8 +13824,8 @@ endlabel func_8004D1D4
 glabel func_8004D328
     /* 4DF28 8004D328 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 4DF2C 8004D32C AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 4DF30 8004D330 3C0E8009 */  lui        $t6, %hi(D_8008C9F4)
-    /* 4DF34 8004D334 8DCEC9F4 */  lw         $t6, %lo(D_8008C9F4)($t6)
+    /* 4DF30 8004D330 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
+    /* 4DF34 8004D334 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
     /* 4DF38 8004D338 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 4DF3C 8004D33C 8DF90090 */  lw         $t9, 0x90($t7)
     /* 4DF40 8004D340 0320F809 */  jalr       $t9
@@ -13845,10 +13846,10 @@ glabel func_8004D328
     /* 4DF7C 8004D37C 0460000E */  bltz       $v1, .L8004D3B8
     /* 4DF80 8004D380 3C0B800B */   lui       $t3, %hi(D_800B4A59)
     /* 4DF84 8004D384 816B4A59 */  lb         $t3, %lo(D_800B4A59)($t3)
-    /* 4DF88 8004D388 3C0C8009 */  lui        $t4, %hi(D_8008C974)
+    /* 4DF88 8004D388 3C0C8009 */  lui        $t4, %hi(gDLL_screenfade)
     /* 4DF8C 8004D38C 5160000B */  beql       $t3, $zero, .L8004D3BC
     /* 4DF90 8004D390 240EFFFF */   addiu     $t6, $zero, -0x1
-    /* 4DF94 8004D394 8D8CC974 */  lw         $t4, %lo(D_8008C974)($t4)
+    /* 4DF94 8004D394 8D8CC974 */  lw         $t4, %lo(gDLL_screenfade)($t4)
     /* 4DF98 8004D398 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 4DF9C 8004D39C 2404001E */  addiu      $a0, $zero, 0x1E
     /* 4DFA0 8004D3A0 8D8D0000 */  lw         $t5, 0x0($t4)
@@ -13865,10 +13866,10 @@ glabel func_8004D328
   .L8004D3C4:
     /* 4DFC4 8004D3C4 3C0F800B */  lui        $t7, %hi(D_800B4A58)
     /* 4DFC8 8004D3C8 81EF4A58 */  lb         $t7, %lo(D_800B4A58)($t7)
-    /* 4DFCC 8004D3CC 3C188009 */  lui        $t8, %hi(D_8008C974)
+    /* 4DFCC 8004D3CC 3C188009 */  lui        $t8, %hi(gDLL_screenfade)
     /* 4DFD0 8004D3D0 51E00024 */  beql       $t7, $zero, .L8004D464
     /* 4DFD4 8004D3D4 8FBF0014 */   lw        $ra, 0x14($sp)
-    /* 4DFD8 8004D3D8 8F18C974 */  lw         $t8, %lo(D_8008C974)($t8)
+    /* 4DFD8 8004D3D8 8F18C974 */  lw         $t8, %lo(gDLL_screenfade)($t8)
     /* 4DFDC 8004D3DC AFA6001C */  sw         $a2, 0x1C($sp)
     /* 4DFE0 8004D3E0 8F080000 */  lw         $t0, 0x0($t8)
     /* 4DFE4 8004D3E4 8D190014 */  lw         $t9, 0x14($t0)
@@ -15079,7 +15080,7 @@ glabel func_8004E540
     /* 4F168 8004E568 00037080 */  sll        $t6, $v1, 2
     /* 4F16C 8004E56C AFAE001C */  sw         $t6, 0x1C($sp)
     /* 4F170 8004E570 AFA70020 */  sw         $a3, 0x20($sp)
-    /* 4F174 8004E574 0C000621 */  jal        func_80001884
+    /* 4F174 8004E574 0C000621 */  jal        camDistanceToActive
     /* 4F178 8004E578 AFA50024 */   sw        $a1, 0x24($sp)
     /* 4F17C 8004E57C 8FA3001C */  lw         $v1, 0x1C($sp)
     /* 4F180 8004E580 8FB90018 */  lw         $t9, 0x18($sp)
@@ -16579,7 +16580,7 @@ glabel func_8004FA58
     /* 50784 8004FB84 0C01F3F4 */  jal        sqrtf
     /* 50788 8004FB88 460A3300 */   add.s     $f12, $f6, $f10
     /* 5078C 8004FB8C C7AC00DC */  lwc1       $f12, 0xDC($sp)
-    /* 50790 8004FB90 0C005838 */  jal        func_800160E0
+    /* 50790 8004FB90 0C005838 */  jal        arctan2f
     /* 50794 8004FB94 46000386 */   mov.s     $f14, $f0
     /* 50798 8004FB98 00021C00 */  sll        $v1, $v0, 16
     /* 5079C 8004FB9C 00032403 */  sra        $a0, $v1, 16
@@ -18426,7 +18427,7 @@ glabel func_800516BC
     /* 522CC 800516CC 00A08025 */  or         $s0, $a1, $zero
     /* 522D0 800516D0 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 522D4 800516D4 AFA40058 */  sw         $a0, 0x58($sp)
-    /* 522D8 800516D8 0C0006C6 */  jal        func_80001B18
+    /* 522D8 800516D8 0C0006C6 */  jal        camSetActive
     /* 522DC 800516DC 00002025 */   or        $a0, $zero, $zero
     /* 522E0 800516E0 0C000E00 */  jal        func_80003800
     /* 522E4 800516E4 00000000 */   nop
@@ -18436,18 +18437,18 @@ glabel func_800516BC
     /* 522F4 800516F4 C466000C */  lwc1       $f6, 0xC($v1)
     /* 522F8 800516F8 C46A0014 */  lwc1       $f10, 0x14($v1)
     /* 522FC 800516FC 46062301 */  sub.s      $f12, $f4, $f6
-    /* 52300 80051700 0C005838 */  jal        func_800160E0
+    /* 52300 80051700 0C005838 */  jal        arctan2f
     /* 52304 80051704 460A4381 */   sub.s     $f14, $f8, $f10
     /* 52308 80051708 00022023 */  negu       $a0, $v0
     /* 5230C 8005170C 00047C00 */  sll        $t7, $a0, 16
     /* 52310 80051710 A7A2002A */  sh         $v0, 0x2A($sp)
-    /* 52314 80051714 0C005844 */  jal        func_80016110
+    /* 52314 80051714 0C005844 */  jal        sinCosF_A
     /* 52318 80051718 000F2403 */   sra       $a0, $t7, 16
     /* 5231C 8005171C 87A4002A */  lh         $a0, 0x2A($sp)
     /* 52320 80051720 E7A00030 */  swc1       $f0, 0x30($sp)
     /* 52324 80051724 00042023 */  negu       $a0, $a0
     /* 52328 80051728 0004CC00 */  sll        $t9, $a0, 16
-    /* 5232C 8005172C 0C005851 */  jal        func_80016144
+    /* 5232C 8005172C 0C005851 */  jal        sinCosF_B
     /* 52330 80051730 00192403 */   sra       $a0, $t9, 16
     /* 52334 80051734 8FA90058 */  lw         $t1, 0x58($sp)
     /* 52338 80051738 3C01800A */  lui        $at, %hi(D_8009AA28)
@@ -18663,12 +18664,12 @@ glabel func_80051944
     /* 52664 80051A64 4600740D */  trunc.w.s  $f16, $f14
     /* 52668 80051A68 44045000 */  mfc1       $a0, $f10
     /* 5266C 80051A6C 44058000 */  mfc1       $a1, $f16
-    /* 52670 80051A70 0C0057FF */  jal        func_80015FFC
+    /* 52670 80051A70 0C0057FF */  jal        atan2s
     /* 52674 80051A74 00000000 */   nop
     /* 52678 80051A78 10000004 */  b          .L80051A8C
     /* 5267C 80051A7C 00408025 */   or        $s0, $v0, $zero
   .L80051A80:
-    /* 52680 80051A80 0C005838 */  jal        func_800160E0
+    /* 52680 80051A80 0C005838 */  jal        arctan2f
     /* 52684 80051A84 00000000 */   nop
     /* 52688 80051A88 00408025 */  or         $s0, $v0, $zero
   .L80051A8C:
@@ -18682,7 +18683,7 @@ glabel func_80051944
     /* 526A8 80051AA8 A7AF008C */   sh        $t7, 0x8C($sp)
     /* 526AC 80051AAC 4600B307 */  neg.s      $f12, $f22
   .L80051AB0:
-    /* 526B0 80051AB0 0C005838 */  jal        func_800160E0
+    /* 526B0 80051AB0 0C005838 */  jal        arctan2f
     /* 526B4 80051AB4 4600C387 */   neg.s     $f14, $f24
     /* 526B8 80051AB8 A7A2008C */  sh         $v0, 0x8C($sp)
   .L80051ABC:
@@ -18761,7 +18762,7 @@ glabel func_80051944
     /* 527D0 80051BD0 46002401 */  sub.s      $f16, $f4, $f0
     /* 527D4 80051BD4 E7B000B4 */  swc1       $f16, 0xB4($sp)
   .L80051BD8:
-    /* 527D8 80051BD8 0C00576B */  jal        func_80015DAC
+    /* 527D8 80051BD8 0C00576B */  jal        vec3fRotate
     /* 527DC 80051BDC 02802825 */   or        $a1, $s4, $zero
     /* 527E0 80051BE0 C7A600AC */  lwc1       $f6, 0xAC($sp)
     /* 527E4 80051BE4 26310001 */  addiu      $s1, $s1, 0x1

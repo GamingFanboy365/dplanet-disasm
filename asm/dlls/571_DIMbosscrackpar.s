@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9C4, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_partfx, 0x14
+got_import gDLL_expgfx, 0x18
 dll_gp_relocs
     .word DIMbosscrackpar_setup
     .word DIMbosscrackpar_control
@@ -81,7 +81,7 @@ glabel DIMbosscrackpar_control
 /* 00A4 */ lw     $gp, 0x20($sp)
 /* 00A8 */ beqz   $v0, .L124
 /* 00AC */ lw     $v1, 0x2C($sp)
-/* 00B0 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 00B0 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 00B4 */ lh     $a1, 0x1A($v1)
 /* 00B8 */ addiu  $t7, $zero, -0x1
 /* 00BC */ lw     $t8, 0x0($t8)
@@ -90,7 +90,7 @@ glabel DIMbosscrackpar_control
 /* 00C8 */ lw     $t9, 0x0($t8)
 /* 00CC */ lw     $a0, 0x30($sp)
 /* 00D0 */ or     $a2, $zero, $zero
-/* 00D4 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 00D4 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 00D8 */ addiu  $a3, $zero, 0x2
 /* 00DC */ addiu  $a1, $a1, 0x4C6
 /* 00E0 */ jalr   $t9
@@ -98,7 +98,7 @@ glabel DIMbosscrackpar_control
 /* 00E8 */ lw     $gp, 0x20($sp)
 /* 00EC */ addiu  $t0, $zero, -0x1
 /* 00F0 */ sw     $t0, 0x10($sp)
-/* 00F4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 00F4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 00F8 */ sw     $zero, 0x14($sp)
 /* 00FC */ lw     $a0, 0x30($sp)
 /* 0100 */ lw     $t1, 0x0($t1)
@@ -106,7 +106,7 @@ glabel DIMbosscrackpar_control
 /* 0108 */ or     $a2, $zero, $zero
 /* 010C */ lw     $t2, 0x0($t1)
 /* 0110 */ addiu  $a3, $zero, 0x2
-/* 0114 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0114 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x20($sp)
@@ -140,10 +140,10 @@ glabel DIMbosscrackpar_free
 /* 0168 */ sw     $ra, 0x1C($sp)
 /* 016C */ sw     $gp, 0x18($sp)
 /* 0170 */ sw     $a1, 0x24($sp)
-/* 0174 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0174 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0178 */ lw     $t6, 0x0($t6)
 /* 017C */ lw     $t7, 0x0($t6)
-/* 0180 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0180 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x18($sp)
@@ -190,7 +190,7 @@ glabel DIMbosscrackpar_func_1C4
 /* 0210 */ b      .L290
 /* 0214 */ or     $v0, $zero, $zero
 .L218:
-/* 0218 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0218 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 021C */ lh     $a1, 0x1A($v1)
 /* 0220 */ addiu  $t7, $zero, -0x1
 /* 0224 */ lw     $t8, 0x0($t8)
@@ -199,7 +199,7 @@ glabel DIMbosscrackpar_func_1C4
 /* 0230 */ lw     $t9, 0x0($t8)
 /* 0234 */ lw     $a0, 0x30($sp)
 /* 0238 */ or     $a2, $zero, $zero
-/* 023C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 023C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0240 */ addiu  $a3, $zero, 0x2
 /* 0244 */ addiu  $a1, $a1, 0x4C6
 /* 0248 */ jalr   $t9
@@ -207,7 +207,7 @@ glabel DIMbosscrackpar_func_1C4
 /* 0250 */ lw     $gp, 0x20($sp)
 /* 0254 */ addiu  $t0, $zero, -0x1
 /* 0258 */ sw     $t0, 0x10($sp)
-/* 025C */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 025C */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0260 */ sw     $zero, 0x14($sp)
 /* 0264 */ lw     $a0, 0x30($sp)
 /* 0268 */ lw     $t1, 0x0($t1)
@@ -215,7 +215,7 @@ glabel DIMbosscrackpar_func_1C4
 /* 0270 */ or     $a2, $zero, $zero
 /* 0274 */ lw     $t2, 0x0($t1)
 /* 0278 */ addiu  $a3, $zero, 0x2
-/* 027C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 027C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x20($sp)

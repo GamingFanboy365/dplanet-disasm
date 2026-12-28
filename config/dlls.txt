@@ -6,8 +6,8 @@
   4 0x0004 race  # checkpoint racing: "racePostion"
   5 0x0005 amseq  # music sequencer: "amSeqPlayEx"
   6 0x0006 amsfx  # sound effects: source file "game/amsfx.c"
-  7 0x0007 unk
-  8 0x0008 unk
+  7 0x0007 newday  # day and night cycle, sky colours; the disc's listing gives newday, newfog, newcloud, newstars, newlfx in this order
+  8 0x0008 newfog  # fog layers; see newday
   9 0x0009 newclouds  # cloud and snow effects: "newclouds dll"
  10 0x000A newstars  # star field: "newstars dll"
  11 0x000B newlfx  # light effects: "newlfx.c"
@@ -15,43 +15,43 @@
  13 0x000D expgfx  # particles: "expgfx.c"
  14 0x000E modgfx  # model effects, driven by DLLs 104-185: "modgfx dll"
  15 0x000F projgfx  # projected effects, driven by DLLs 186-208: "projgfx dll"
- 16 0x0010 unk
- 17 0x0011 unk
- 18 0x0012 unk
- 19 0x0013 unk
+ 16 0x0010 partfx_old  # three small exports and a table of 0x1140 bytes; the slot before partfx
+ 17 0x0011 partfx  # particle effect library: effect number -> settings for expgfx; loads one of DLLs 34-52 for most numbers
+ 18 0x0012 objfsa  # finite state machine library used by the player and the enemies
+ 19 0x0013 instruments  # debug read-out of numbers on screen; the options menu has an INSTRUMENTS switch
  20 0x0014 screen  # full-screen pictures from SCREENS.bin: "SCREEN: No out of range"
- 21 0x0015 unk
+ 21 0x0015 gametext  # reads GAMETEXT.bin: line N of text M in the current language
  22 0x0016 subtitles  # "subtitles error: sentence has a delay less than %d ms"
  23 0x0017 unk
  24 0x0018 waterfx  # "waterfx dll"
  25 0x0019 walkgroups  # "isPointWithinPatchGroup"
  26 0x001A curves  # path network: "curves.c"
  27 0x001B objcollide  # "findBounds"
- 28 0x001C unk
+ 28 0x001C screenfade  # fades the picture to and from a colour; gameInit loads it first
  29 0x001D gameplay  # game state, options, cheats, cinema flags: "gameplay.c"
- 30 0x001E unk
+ 30 0x001E tasktext  # names and clues of the current tasks: texts 245 and up
  31 0x001F savegame  # flash saves: "flashLoadGame", "flashSaveGame"
  32 0x0020 scaledump  # prints float arrays as C source ("static float scal[]={"); a developer tool
- 33 0x0021 unk
- 34 0x0022 unk
- 35 0x0023 unk
- 36 0x0024 unk
- 37 0x0025 unk
- 38 0x0026 unk
- 39 0x0027 unk
- 40 0x0028 unk
- 41 0x0029 unk
- 42 0x002A unk
- 43 0x002B unk
- 44 0x002C unk
- 45 0x002D unk
- 46 0x002E unk
- 47 0x002F unk
- 48 0x0030 unk
- 49 0x0031 unk
- 50 0x0032 unk
- 51 0x0033 unk
- 52 0x0034 unk
+ 33 0x0021 baddiecontrol  # shared enemy behaviour, on top of objfsa
+ 34 0x0022 partfx_1500  # particle effects 1500-1600
+ 35 0x0023 partfx_600  # particle effects 600-699
+ 36 0x0024 partfx_500  # particle effects 500-599
+ 37 0x0025 partfx_400  # particle effects 400-499
+ 38 0x0026 partfx_200  # particle effects 200-299
+ 39 0x0027 partfx_1050  # particle effects 1050-1099
+ 40 0x0028 partfx_1850  # particle effects 1850-1899
+ 41 0x0029 partfx_138  # particle effects 138-199
+ 42 0x002A partfx_950  # particle effects 950-989
+ 43 0x002B partfx_850  # particle effects 850-899
+ 44 0x002C partfx_810  # particle effects 810-848
+ 45 0x002D partfx_300  # particle effects 300-399
+ 46 0x002E partfx_1150  # particle effects 1150-1199
+ 47 0x002F partfx_1200  # particle effects 1200-1249
+ 48 0x0030 partfx_1000  # particle effects 1000-1049
+ 49 0x0031 partfx_1100  # particle effects 1100-1149
+ 50 0x0032 partfx_1751  # particle effects 1751-1799
+ 51 0x0033 partfx_1800  # particle effects 1800-1849
+ 52 0x0034 partfx_1900  # particle effects 1900-1949
  53 0x0035 movelib  # "MOVELIB LOADED"
  54 0x0036 unk
  55 0x0037 projlib  # "PROJLIB LOADED"
@@ -59,14 +59,14 @@
  57 0x0039 unk
  58 0x003A unk
  59 0x003B unk
- 60 0x003C unk
+ 60 0x003C menu_startup  # first screen: Expansion Pak check, credits of the sound system: texts 242, 243
  61 0x003D unk
- 62 0x003E unk
- 63 0x003F menu_63  # menu; prints a play time
- 64 0x0040 unk
- 65 0x0041 menu_65  # menu; prints numbered entries
- 66 0x0042 menu_66  # menu; prints a play time
- 67 0x0043 unk
+ 62 0x003E menu_startpage  # language list and PRESS START: text 238
+ 63 0x003F menu_gameselect  # save slots, copy, erase, play time: text 236
+ 64 0x0040 menu_charselect  # letters for a player name: text 237
+ 65 0x0041 menu_options  # options, cheats, cinema: texts 239, 501-503
+ 66 0x0042 menu_pause  # pause screens; prints a play time
+ 67 0x0043 menu_gameover  # CONTINUE PLAYING? / GAME OVER: text 512
  68 0x0044 unk
  69 0x0045 unk
  70 0x0046 menu_levelselect  # level select: "LEVEL NOT AVAILABLE", list of 40+ places
@@ -74,11 +74,11 @@
  72 0x0048 unk
  73 0x0049 unk
  74 0x004A picmenu  # menu widget: "PICMENU: maxitems exceeded"
- 75 0x004B unk
+ 75 0x004B cmdmenu  # in-game C button command menu; loaded with DLL 76 by loadMenuDlls
  76 0x004C unk
  77 0x004D unk
- 78 0x004E unk
- 79 0x004F unk
+ 78 0x004E menu_credits  # developer credits: text 509
+ 79 0x004F menu_warp  # WARP / SWAP / SHOP: text 511
  80 0x0050 unk
  81 0x0051 unk
  82 0x0052 unk

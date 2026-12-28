@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_800348A0, 0x18
-got_import D_8008C994, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_hud, 0x1C
+got_import gDLL_animseq, 0x20
 got_import func_80014670, 0x24
 got_import func_8001125C, 0x28
 got_import func_80036438, 0x2C
@@ -88,12 +88,12 @@ glabel WCInvUseObj_setup
 /* 00A8 */ lw     $gp, 0x18($sp)
 /* 00AC */ lw     $v1, 0x24($sp)
 /* 00B0 */ lw     $a3, 0x28($sp)
-/* 00B4 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 00B4 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 00B8 */ sb     $v0, 0x0($v1)
 /* 00BC */ lb     $a0, 0xAC($a3)
 /* 00C0 */ lw     $t7, 0x0($t7)
 /* 00C4 */ lw     $t8, 0x0($t7)
-/* 00C8 */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 00C8 */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $v1, 0x24($sp)
@@ -208,10 +208,10 @@ glabel WCInvUseObj_control
 /* 025C */ addiu  $at, $zero, -0x1
 /* 0260 */ beql   $a0, $at, .L28C
 /* 0264 */ lb     $a0, 0x20($s1)
-/* 0268 */ lw     $t2, GOT_D_8008C994($gp)
+/* 0268 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 026C */ lw     $t2, 0x0($t2)
 /* 0270 */ lw     $t3, 0x0($t2)
-/* 0274 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 0274 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ beqz   $v0, .L538
@@ -243,14 +243,14 @@ glabel WCInvUseObj_control
 /* 02E4 */ beqz   $v0, .L31C
 /* 02E8 */ lw     $gp, 0x20($sp)
 .L2EC:
-/* 02EC */ lw     $t7, GOT_D_8008C97C($gp)
+/* 02EC */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 02F0 */ lb     $a0, 0x20($s1)
 /* 02F4 */ or     $a1, $s0, $zero
 /* 02F8 */ lw     $t7, 0x0($t7)
 /* 02FC */ addiu  $a2, $zero, -0x1
 /* 0300 */ addiu  $a0, $a0, 0x2
 /* 0304 */ lw     $t8, 0x0($t7)
-/* 0308 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0308 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ b      .L3E0
@@ -275,37 +275,37 @@ glabel WCInvUseObj_control
 /* 0358 */ beqz   $v0, .L390
 /* 035C */ lw     $gp, 0x20($sp)
 .L360:
-/* 0360 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0360 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0364 */ lb     $a0, 0x20($s1)
 /* 0368 */ or     $a1, $s0, $zero
 /* 036C */ lw     $t2, 0x0($t2)
 /* 0370 */ addiu  $a2, $zero, -0x1
 /* 0374 */ addiu  $a0, $a0, 0x2
 /* 0378 */ lw     $t3, 0x0($t2)
-/* 037C */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 037C */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ b      .L3E0
 /* 038C */ lw     $gp, 0x20($sp)
 .L390:
-/* 0390 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0390 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0394 */ lb     $a0, 0x20($s1)
 /* 0398 */ or     $a1, $s0, $zero
 /* 039C */ lw     $t4, 0x0($t4)
 /* 03A0 */ addiu  $a2, $zero, -0x1
 /* 03A4 */ lw     $t5, 0x0($t4)
-/* 03A8 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 03A8 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ b      .L3E0
 /* 03B8 */ lw     $gp, 0x20($sp)
 .L3BC:
-/* 03BC */ lw     $t6, GOT_D_8008C97C($gp)
+/* 03BC */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 03C0 */ or     $a1, $s0, $zero
 /* 03C4 */ addiu  $a2, $zero, -0x1
 /* 03C8 */ lw     $t6, 0x0($t6)
 /* 03CC */ lw     $t7, 0x0($t6)
-/* 03D0 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 03D0 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $gp, 0x20($sp)
@@ -369,11 +369,11 @@ glabel WCInvUseObj_control
 /* 04A8 */ lh     $a1, 0x24($s1)
 /* 04AC */ beql   $a1, $zero, .L530
 /* 04B0 */ lbu    $t8, 0xAF($s0)
-/* 04B4 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 04B4 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 04B8 */ or     $a0, $s0, $zero
 /* 04BC */ lw     $t8, 0x0($t8)
 /* 04C0 */ lw     $t0, 0x0($t8)
-/* 04C4 */ lw     $t9, 0x54($t0)  # D_8008C97C[20]
+/* 04C4 */ lw     $t9, 0x54($t0)  # gDLL_animseq[20]
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lbu    $v0, 0x1B($s1)
@@ -393,12 +393,12 @@ glabel WCInvUseObj_control
 /* 0500 */ ori    $t5, $a2, 0x4
 /* 0504 */ or     $a2, $t5, $zero
 .L508:
-/* 0508 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0508 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 050C */ lb     $a0, 0x20($s1)
 /* 0510 */ or     $a1, $s0, $zero
 /* 0514 */ lw     $t6, 0x0($t6)
 /* 0518 */ lw     $t7, 0x0($t6)
-/* 051C */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 051C */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $gp, 0x20($sp)
@@ -530,7 +530,7 @@ glabel WCInvUseObj_func_634
 /* 06C8 */ addiu  $s3, $zero, 0x1
 /* 06CC */ blezl  $v1, .L7E0
 /* 06D0 */ or     $v0, $zero, $zero
-/* 06D4 */ lw     $fp, GOT_D_8008C9F4($gp)
+/* 06D4 */ lw     $fp, GOT_gDLL_gameplay($gp)
 /* 06D8 */ lbu    $v0, 0x8E($s1)
 .L6DC:
 /* 06DC */ beql   $v0, $s3, .L6F8
@@ -568,11 +568,11 @@ glabel WCInvUseObj_func_634
 .L750:
 /* 0750 */ beqz   $a1, .L77C
 /* 0754 */ nop
-/* 0758 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0758 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 075C */ or     $a0, $s0, $zero
 /* 0760 */ lw     $t5, 0x0($t5)
 /* 0764 */ lw     $t9, 0x0($t5)
-/* 0768 */ lw     $t9, 0x58($t9)  # D_8008C97C[21]
+/* 0768 */ lw     $t9, 0x58($t9)  # gDLL_animseq[21]
 /* 076C */ jalr   $t9
 /* 0770 */ nop
 /* 0774 */ lw     $gp, 0x34($sp)
@@ -593,7 +593,7 @@ glabel WCInvUseObj_func_634
 /* 07A8 */ lw     $t7, 0x0($t6)
 /* 07AC */ addiu  $a1, $zero, -0x4000
 /* 07B0 */ or     $a2, $v0, $zero
-/* 07B4 */ lw     $t9, 0x24($t7)  # D_8008C9F4[8]
+/* 07B4 */ lw     $t9, 0x24($t7)  # gDLL_gameplay[8]
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x34($sp)

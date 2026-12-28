@@ -22,10 +22,10 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_80023914, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_800239C0, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 got_import func_800311E4, 0x28
 got_import func_80058680, 0x2C
 got_import func_80022338, 0x30
@@ -195,11 +195,11 @@ glabel DBkillboulder_control
 /* 0210 */ b      .L830
 /* 0214 */ swc1   $f6, 0x0($t8)
 .L218:
-/* 0218 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0218 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 021C */ lw     $a0, 0xC($s3)
 /* 0220 */ lw     $t9, 0x0($s0)
 /* 0224 */ lw     $t0, 0x0($t9)
-/* 0228 */ lw     $t9, 0x24($t0)  # D_8008C9A4[8]
+/* 0228 */ lw     $t9, 0x24($t0)  # gDLL_amsfx[8]
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ beqz   $v0, .L258
@@ -207,7 +207,7 @@ glabel DBkillboulder_control
 /* 023C */ lw     $t1, 0x0($s0)
 /* 0240 */ lw     $a0, 0xC($s3)
 /* 0244 */ lw     $t2, 0x0($t1)
-/* 0248 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0248 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x40($sp)
@@ -219,7 +219,7 @@ glabel DBkillboulder_control
 /* 0268 */ lw     $t4, 0x0($t3)
 /* 026C */ or     $a0, $s2, $zero
 /* 0270 */ addiu  $a1, $zero, 0x389
-/* 0274 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0274 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0278 */ addiu  $a2, $zero, 0x7F
 /* 027C */ addiu  $a3, $s3, 0xC
 /* 0280 */ jalr   $t9
@@ -280,7 +280,7 @@ glabel DBkillboulder_control
 /* 0350 */ sw     $t2, 0x30($v1)
 /* 0354 */ lwc1   $f16, 0x8($s3)
 /* 0358 */ swc1   $f16, 0x8($s2)
-/* 035C */ lw     $t9, GOT_func_800155C4($gp)
+/* 035C */ lw     $t9, GOT_mathRnd($gp)
 /* 0360 */ lw     $s0, 0x10($s3)
 /* 0364 */ negu   $a0, $s0
 /* 0368 */ jalr   $t9
@@ -293,7 +293,7 @@ glabel DBkillboulder_control
 /* 0384 */ add.s  $f6, $f18, $f8
 /* 0388 */ swc1   $f6, 0xC($s2)
 /* 038C */ lw     $s0, 0x10($s3)
-/* 0390 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0390 */ lw     $t9, GOT_mathRnd($gp)
 /* 0394 */ negu   $a0, $s0
 /* 0398 */ jalr   $t9
 /* 039C */ or     $a1, $s0, $zero
@@ -311,7 +311,7 @@ glabel DBkillboulder_control
 /* 03CC */ nop
 /* 03D0 */ bc1f   .L404
 /* 03D4 */ nop
-/* 03D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03DC */ addiu  $a0, $zero, 0x12C
 /* 03E0 */ addiu  $a1, $zero, 0x190
 /* 03E4 */ jalr   $t9
@@ -486,11 +486,11 @@ glabel DBkillboulder_control
 /* 0660 */ b      .L830
 /* 0664 */ sw     $a1, 0x40($t9)
 .L668:
-/* 0668 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0668 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 066C */ lw     $a0, 0xC($s3)
 /* 0670 */ lw     $t0, 0x0($s0)
 /* 0674 */ lw     $t1, 0x0($t0)
-/* 0678 */ lw     $t9, 0x24($t1)  # D_8008C9A4[8]
+/* 0678 */ lw     $t9, 0x24($t1)  # gDLL_amsfx[8]
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ beqz   $v0, .L6A8
@@ -498,7 +498,7 @@ glabel DBkillboulder_control
 /* 068C */ lw     $t2, 0x0($s0)
 /* 0690 */ lw     $a0, 0xC($s3)
 /* 0694 */ lw     $t3, 0x0($t2)
-/* 0698 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0698 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ lw     $gp, 0x40($sp)
@@ -510,7 +510,7 @@ glabel DBkillboulder_control
 /* 06B8 */ lw     $t5, 0x0($t4)
 /* 06BC */ or     $a0, $s2, $zero
 /* 06C0 */ addiu  $a1, $zero, 0x389
-/* 06C4 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 06C4 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 06C8 */ addiu  $a2, $zero, 0x7F
 /* 06CC */ addiu  $a3, $s3, 0xC
 /* 06D0 */ jalr   $t9
@@ -689,12 +689,12 @@ glabel DBkillboulder_free
 /* 093C */ lw     $a1, 0xC($v0)
 /* 0940 */ beqz   $a1, .L970
 /* 0944 */ nop
-/* 0948 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0948 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 094C */ sw     $a2, 0x20($sp)
 /* 0950 */ or     $a0, $a1, $zero
 /* 0954 */ lw     $t6, 0x0($t6)
 /* 0958 */ lw     $t7, 0x0($t6)
-/* 095C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 095C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0960 */ jalr   $t9
 /* 0964 */ nop
 /* 0968 */ lw     $gp, 0x18($sp)

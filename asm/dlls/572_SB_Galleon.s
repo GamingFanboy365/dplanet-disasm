@@ -23,35 +23,35 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_80023A00, 0x14
 got_import func_8003CD7C, 0x18
-got_import D_8008C9F4, 0x1C
+got_import gDLL_gameplay, 0x1C
 got_import func_80000450, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C974, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_screenfade, 0x28
+got_import gDLL_animseq, 0x2C
 got_import func_80035000, 0x30
 got_import func_8003DA40, 0x34
-got_import D_8008C9A4, 0x38
+got_import gDLL_amsfx, 0x38
 got_import func_80031080, 0x3C
 got_import dllLoad, 0x40
 got_import func_80021150, 0x44
 got_import dllFree, 0x48
-got_import D_8008C990, 0x4C
+got_import gDLL_minic, 0x4C
 got_import D_8008C950, 0x50
 got_import func_80014670, 0x54
 got_import func_80023914, 0x58
 got_import func_80000860, 0x5C
-got_import func_80016110, 0x60
-got_import D_8008C978, 0x64
-got_import func_80016144, 0x68
+got_import sinCosF_A, 0x60
+got_import gDLL_camcontrol, 0x64
+got_import sinCosF_B, 0x68
 got_import func_80010D50, 0x6C
-got_import D_8008C9D4, 0x70
+got_import gDLL_subtitles, 0x70
 got_import D_8008C958, 0x74
 got_import sqrtf, 0x78
-got_import func_800155C4, 0x7C
-got_import func_800160E0, 0x80
-got_import func_800156B8, 0x84
-got_import func_80014ED0, 0x88
-got_import D_8008C9FC, 0x8C
+got_import mathRnd, 0x7C
+got_import arctan2f, 0x80
+got_import mtxfFromTransform, 0x84
+got_import mtxfTransformPoint, 0x88
+got_import gDLL_tasktext, 0x8C
 dll_gp_relocs
     .word SB_Galleon_setup
     .word SB_Galleon_control
@@ -138,14 +138,14 @@ glabel SB_Galleon_setup
 /* 00FC */ addiu  $t1, $zero, 0x64
 /* 0100 */ addiu  $a1, $zero, 0x1
 /* 0104 */ lw     $at, GOT_data($gp)
-/* 0108 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0108 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 010C */ sw     $v0, %lo(data_4)($at)
 /* 0110 */ sw     $zero, 0x70($s1)
 /* 0114 */ sb     $t1, 0x8E($s1)
 /* 0118 */ lw     $t2, 0x0($t2)
 /* 011C */ lb     $a0, 0xAC($s0)
 /* 0120 */ lw     $t3, 0x0($t2)
-/* 0124 */ lw     $t9, 0x44($t3)  # D_8008C9F4[16]
+/* 0124 */ lw     $t9, 0x44($t3)  # gDLL_gameplay[16]
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x28($sp)
@@ -184,44 +184,44 @@ glabel SB_Galleon_control
 /* 01A8 */ nop
 /* 01AC */ bnez   $v0, .L25C
 /* 01B0 */ lw     $gp, 0x18($sp)
-/* 01B4 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 01B4 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 01B8 */ lbu    $a0, 0x34($s0)
 /* 01BC */ addiu  $a1, $zero, 0x1
 /* 01C0 */ lw     $t7, 0x0($t7)
 /* 01C4 */ lw     $t8, 0x0($t7)
-/* 01C8 */ lw     $t9, 0x4C($t8)  # D_8008C9F4[18]
+/* 01C8 */ lw     $t9, 0x4C($t8)  # gDLL_gameplay[18]
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ bnez   $v0, .L204
 /* 01D8 */ lw     $gp, 0x18($sp)
-/* 01DC */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 01DC */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 01E0 */ lbu    $a0, 0x34($s0)
 /* 01E4 */ addiu  $a1, $zero, 0x1
 /* 01E8 */ lw     $t0, 0x0($t0)
 /* 01EC */ addiu  $a2, $zero, 0x1
 /* 01F0 */ lw     $t1, 0x0($t0)
-/* 01F4 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 01F4 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x18($sp)
 .L204:
-/* 0204 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0204 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 0208 */ lbu    $a0, 0x34($s0)
 /* 020C */ addiu  $a1, $zero, 0x3
 /* 0210 */ lw     $t2, 0x0($t2)
 /* 0214 */ lw     $t3, 0x0($t2)
-/* 0218 */ lw     $t9, 0x4C($t3)  # D_8008C9F4[18]
+/* 0218 */ lw     $t9, 0x4C($t3)  # gDLL_gameplay[18]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ bnez   $v0, .L254
 /* 0228 */ lw     $gp, 0x18($sp)
-/* 022C */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 022C */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0230 */ lbu    $a0, 0x34($s0)
 /* 0234 */ addiu  $a1, $zero, 0x3
 /* 0238 */ lw     $t4, 0x0($t4)
 /* 023C */ addiu  $a2, $zero, 0x1
 /* 0240 */ lw     $t5, 0x0($t4)
-/* 0244 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0244 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x18($sp)
@@ -260,22 +260,22 @@ glabel SB_Galleon_control
 /* 02C4 */ b      .L418
 /* 02C8 */ lw     $gp, 0x18($sp)
 .L2CC:
-/* 02CC */ lw     $t0, GOT_D_8008C974($gp)
+/* 02CC */ lw     $t0, GOT_gDLL_screenfade($gp)
 /* 02D0 */ addiu  $a0, $zero, 0xA
 /* 02D4 */ addiu  $a1, $zero, 0x1
 /* 02D8 */ lw     $t0, 0x0($t0)
 /* 02DC */ lw     $t1, 0x0($t0)
-/* 02E0 */ lw     $t9, 0xC($t1)  # D_8008C974[2]
+/* 02E0 */ lw     $t9, 0xC($t1)  # gDLL_screenfade[2]
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ lw     $gp, 0x18($sp)
 /* 02F0 */ addiu  $a0, $zero, 0x3
 /* 02F4 */ or     $a1, $s0, $zero
-/* 02F8 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 02F8 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 02FC */ addiu  $a2, $zero, -0x1
 /* 0300 */ lw     $t2, 0x0($t2)
 /* 0304 */ lw     $t3, 0x0($t2)
-/* 0308 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0308 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $t5, 0x24($sp)
@@ -292,53 +292,53 @@ glabel SB_Galleon_control
 /* 033C */ b      .L418
 /* 0340 */ lw     $gp, 0x18($sp)
 .L344:
-/* 0344 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0344 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0348 */ addiu  $a0, $zero, 0xB
 /* 034C */ addiu  $a1, $zero, 0x1
 /* 0350 */ lw     $t6, 0x0($t6)
 /* 0354 */ lw     $t7, 0x0($t6)
-/* 0358 */ lw     $t9, 0x44($t7)  # D_8008C9F4[16]
+/* 0358 */ lw     $t9, 0x44($t7)  # gDLL_gameplay[16]
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $gp, 0x18($sp)
 /* 0368 */ addiu  $t8, $zero, -0x1
 /* 036C */ sb     $t8, 0xAC($s0)
-/* 0370 */ lw     $t0, GOT_D_8008C974($gp)
+/* 0370 */ lw     $t0, GOT_gDLL_screenfade($gp)
 /* 0374 */ addiu  $a0, $zero, 0x50
 /* 0378 */ addiu  $a1, $zero, 0x1
 /* 037C */ lw     $t0, 0x0($t0)
 /* 0380 */ lw     $t1, 0x0($t0)
-/* 0384 */ lw     $t9, 0xC($t1)  # D_8008C974[2]
+/* 0384 */ lw     $t9, 0xC($t1)  # gDLL_screenfade[2]
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lw     $gp, 0x18($sp)
 /* 0394 */ addiu  $a0, $zero, 0x2
 /* 0398 */ or     $a1, $s0, $zero
-/* 039C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 039C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 03A0 */ addiu  $a2, $zero, -0x1
 /* 03A4 */ lw     $t2, 0x0($t2)
 /* 03A8 */ lw     $t3, 0x0($t2)
-/* 03AC */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 03AC */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $gp, 0x18($sp)
 /* 03BC */ addiu  $a0, $zero, 0x50
 /* 03C0 */ addiu  $a1, $zero, 0x5
-/* 03C4 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 03C4 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 03C8 */ lw     $t4, 0x0($t4)
 /* 03CC */ lw     $t5, 0x0($t4)
-/* 03D0 */ lw     $t9, 0x4C($t5)  # D_8008C9F4[18]
+/* 03D0 */ lw     $t9, 0x4C($t5)  # gDLL_gameplay[18]
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ beqz   $v0, .L40C
 /* 03E0 */ lw     $gp, 0x18($sp)
-/* 03E4 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 03E4 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 03E8 */ addiu  $a0, $zero, 0x50
 /* 03EC */ addiu  $a1, $zero, 0x5
 /* 03F0 */ lw     $t6, 0x0($t6)
 /* 03F4 */ or     $a2, $zero, $zero
 /* 03F8 */ lw     $t7, 0x0($t6)
-/* 03FC */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 03FC */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lw     $gp, 0x18($sp)
@@ -424,10 +424,10 @@ glabel SB_Galleon_free
 .L510:
 /* 0510 */ beql   $a0, $zero, .L538
 /* 0514 */ lw     $a0, 0x70($s0)
-/* 0518 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0518 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 051C */ lw     $t7, 0x0($t7)
 /* 0520 */ lw     $t8, 0x0($t7)
-/* 0524 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0524 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0528 */ jalr   $t9
 /* 052C */ nop
 /* 0530 */ lw     $gp, 0x18($sp)
@@ -435,10 +435,10 @@ glabel SB_Galleon_free
 .L538:
 /* 0538 */ beqz   $a0, .L55C
 /* 053C */ nop
-/* 0540 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0540 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0544 */ lw     $t0, 0x0($t0)
 /* 0548 */ lw     $t1, 0x0($t0)
-/* 054C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 054C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0550 */ jalr   $t9
 /* 0554 */ nop
 /* 0558 */ lw     $gp, 0x18($sp)
@@ -493,7 +493,7 @@ glabel SB_Galleon_func_5C8
 /* 05F0 */ slti   $at, $v0, 0x2
 /* 05F4 */ bnel   $at, $zero, .L640
 /* 05F8 */ lb     $t8, 0x2B($v1)
-/* 05FC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05FC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0600 */ sw     $zero, 0x10($sp)
 /* 0604 */ sw     $zero, 0x14($sp)
 /* 0608 */ lw     $t6, 0x0($t6)
@@ -502,7 +502,7 @@ glabel SB_Galleon_func_5C8
 /* 0614 */ lw     $t7, 0x0($t6)
 /* 0618 */ or     $a0, $zero, $zero
 /* 061C */ addiu  $a1, $zero, 0x10A
-/* 0620 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0620 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0624 */ addiu  $a2, $zero, 0x61
 /* 0628 */ or     $a3, $zero, $zero
 /* 062C */ jalr   $t9
@@ -645,7 +645,7 @@ glabel SB_Galleon_func_770
 /* 07F4 */ sw     $t8, 0xF4($s3)
 /* 07F8 */ blez   $v1, .LA34
 /* 07FC */ or     $s0, $zero, $zero
-/* 0800 */ lw     $s7, GOT_D_8008C9A4($gp)
+/* 0800 */ lw     $s7, GOT_gDLL_amsfx($gp)
 /* 0804 */ addiu  $s6, $zero, 0x1
 /* 0808 */ addiu  $s5, $zero, 0x1
 /* 080C */ addiu  $s2, $zero, 0xF7
@@ -765,7 +765,7 @@ glabel SB_Galleon_func_770
 /* 09A0 */ lw     $t7, 0x0($t5)
 /* 09A4 */ lw     $a0, 0x70($sp)
 /* 09A8 */ addiu  $a1, $zero, 0x17B
-/* 09AC */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 09AC */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 09B0 */ addiu  $a2, $zero, 0x7F
 /* 09B4 */ or     $a3, $zero, $zero
 /* 09B8 */ jalr   $t9
@@ -780,7 +780,7 @@ glabel SB_Galleon_func_770
 /* 09D8 */ addiu  $s0, $s0, 0x1
 /* 09DC */ lw     $t6, 0x0($s7)
 /* 09E0 */ lw     $t8, 0x0($t6)
-/* 09E4 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 09E4 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $gp, 0x48($sp)
@@ -821,20 +821,20 @@ glabel SB_Galleon_func_770
 /* 0A60 */ lw     $t8, 0xDC($t6)
 /* 0A64 */ bne    $t8, $at, .LAB0
 /* 0A68 */ nop
-/* 0A6C */ lw     $s0, GOT_D_8008C990($gp)
+/* 0A6C */ lw     $s0, GOT_gDLL_minic($gp)
 /* 0A70 */ lui    $at, 0xC1C8
 /* 0A74 */ mtc1   $at, $f12
 /* 0A78 */ lw     $t9, 0x0($s0)
 /* 0A7C */ mtc1   $zero, $f14
 /* 0A80 */ lw     $t0, 0x0($t9)
-/* 0A84 */ lw     $t9, 0x28($t0)  # D_8008C990[9]
+/* 0A84 */ lw     $t9, 0x28($t0)  # gDLL_minic[9]
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop
 /* 0A90 */ lw     $t1, 0x0($s0)
 /* 0A94 */ lw     $gp, 0x48($sp)
 /* 0A98 */ or     $a0, $zero, $zero
 /* 0A9C */ lw     $t2, 0x0($t1)
-/* 0AA0 */ lw     $t9, 0x20($t2)  # D_8008C990[7]
+/* 0AA0 */ lw     $t9, 0x20($t2)  # gDLL_minic[7]
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x48($sp)
@@ -932,10 +932,10 @@ glabel SB_Galleon_func_B88
 /* 0C00 */ lw     $gp, 0x28($sp)
 /* 0C04 */ addiu  $a0, $zero, 0xA
 /* 0C08 */ addiu  $a1, $zero, 0x1
-/* 0C0C */ lw     $t8, GOT_D_8008C974($gp)
+/* 0C0C */ lw     $t8, GOT_gDLL_screenfade($gp)
 /* 0C10 */ lw     $t8, 0x0($t8)
 /* 0C14 */ lw     $t9, 0x0($t8)
-/* 0C18 */ lw     $t9, 0x8($t9)  # D_8008C974[1]
+/* 0C18 */ lw     $t9, 0x8($t9)  # gDLL_screenfade[1]
 /* 0C1C */ jalr   $t9
 /* 0C20 */ nop
 /* 0C24 */ lw     $gp, 0x28($sp)
@@ -966,30 +966,30 @@ glabel SB_Galleon_func_B88
 /* 0C80 */ lb     $t1, %lo(data_8)($t1)
 /* 0C84 */ beqz   $t1, .LD08
 /* 0C88 */ nop
-/* 0C8C */ lw     $t2, GOT_D_8008C974($gp)
+/* 0C8C */ lw     $t2, GOT_gDLL_screenfade($gp)
 /* 0C90 */ lw     $t2, 0x0($t2)
 /* 0C94 */ lw     $t3, 0x0($t2)
-/* 0C98 */ lw     $t9, 0x14($t3)  # D_8008C974[4]
+/* 0C98 */ lw     $t9, 0x14($t3)  # gDLL_screenfade[4]
 /* 0C9C */ jalr   $t9
 /* 0CA0 */ nop
 /* 0CA4 */ beqz   $v0, .LD08
 /* 0CA8 */ lw     $gp, 0x28($sp)
-/* 0CAC */ lw     $t4, GOT_D_8008C974($gp)
+/* 0CAC */ lw     $t4, GOT_gDLL_screenfade($gp)
 /* 0CB0 */ addiu  $a0, $zero, 0x50
 /* 0CB4 */ addiu  $a1, $zero, 0x1
 /* 0CB8 */ lw     $t4, 0x0($t4)
 /* 0CBC */ lw     $t5, 0x0($t4)
-/* 0CC0 */ lw     $t9, 0xC($t5)  # D_8008C974[2]
+/* 0CC0 */ lw     $t9, 0xC($t5)  # gDLL_screenfade[2]
 /* 0CC4 */ jalr   $t9
 /* 0CC8 */ nop
 /* 0CCC */ lw     $gp, 0x28($sp)
 /* 0CD0 */ addiu  $a0, $zero, 0x1
 /* 0CD4 */ lw     $a1, 0x48($sp)
-/* 0CD8 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0CD8 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0CDC */ addiu  $a2, $zero, -0x1
 /* 0CE0 */ lw     $t6, 0x0($t6)
 /* 0CE4 */ lw     $t7, 0x0($t6)
-/* 0CE8 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0CE8 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop
 /* 0CF4 */ lw     $gp, 0x28($sp)
@@ -998,26 +998,26 @@ glabel SB_Galleon_func_B88
 /* 0D00 */ lw     $at, GOT_data($gp)
 /* 0D04 */ sb     $zero, %lo(data_8)($at)
 .LD08:
-/* 0D08 */ lw     $t0, GOT_D_8008C990($gp)
+/* 0D08 */ lw     $t0, GOT_gDLL_minic($gp)
 /* 0D0C */ lui    $at, 0xC1C8
 /* 0D10 */ mtc1   $at, $f12
 /* 0D14 */ lw     $t0, 0x0($t0)
 /* 0D18 */ mtc1   $zero, $f14
 /* 0D1C */ lw     $t1, 0x0($t0)
-/* 0D20 */ lw     $t9, 0x28($t1)  # D_8008C990[9]
+/* 0D20 */ lw     $t9, 0x28($t1)  # gDLL_minic[9]
 /* 0D24 */ jalr   $t9
 /* 0D28 */ nop
 /* 0D2C */ lw     $gp, 0x28($sp)
 /* 0D30 */ or     $a0, $zero, $zero
-/* 0D34 */ lw     $t2, GOT_D_8008C990($gp)
+/* 0D34 */ lw     $t2, GOT_gDLL_minic($gp)
 /* 0D38 */ lw     $t2, 0x0($t2)
 /* 0D3C */ lw     $t3, 0x0($t2)
-/* 0D40 */ lw     $t9, 0x20($t3)  # D_8008C990[7]
+/* 0D40 */ lw     $t9, 0x20($t3)  # gDLL_minic[7]
 /* 0D44 */ jalr   $t9
 /* 0D48 */ nop
 /* 0D4C */ lw     $gp, 0x28($sp)
 /* 0D50 */ lh     $a0, 0x74($s0)
-/* 0D54 */ lw     $t9, GOT_func_80016110($gp)
+/* 0D54 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D58 */ jalr   $t9
 /* 0D5C */ nop
 /* 0D60 */ swc1   $f0, 0x3C($sp)
@@ -1031,7 +1031,7 @@ glabel SB_Galleon_func_B88
 /* 0D80 */ nop
 /* 0D84 */ bc1f   .LDD0
 /* 0D88 */ nop
-/* 0D8C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0D8C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0D90 */ sw     $zero, 0x10($sp)
 /* 0D94 */ sw     $zero, 0x14($sp)
 /* 0D98 */ lw     $t5, 0x0($t5)
@@ -1040,7 +1040,7 @@ glabel SB_Galleon_func_B88
 /* 0DA4 */ lw     $t6, 0x0($t5)
 /* 0DA8 */ addiu  $a1, $zero, 0x27A
 /* 0DAC */ addiu  $a2, $zero, 0x7F
-/* 0DB0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0DB0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0DB4 */ or     $a3, $zero, $zero
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
@@ -1055,7 +1055,7 @@ glabel SB_Galleon_func_B88
 /* 0DDC */ nop
 /* 0DE0 */ bc1fl  .LE64
 /* 0DE4 */ lui    $at, 0x43D8
-/* 0DE8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0DE8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0DEC */ sw     $zero, 0x10($sp)
 /* 0DF0 */ sw     $zero, 0x14($sp)
 /* 0DF4 */ lw     $t8, 0x0($t8)
@@ -1064,7 +1064,7 @@ glabel SB_Galleon_func_B88
 /* 0E00 */ lw     $t0, 0x0($t8)
 /* 0E04 */ addiu  $a1, $zero, 0x27B
 /* 0E08 */ addiu  $a2, $zero, 0x7F
-/* 0E0C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0E0C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0E10 */ or     $a3, $zero, $zero
 /* 0E14 */ jalr   $t9
 /* 0E18 */ nop
@@ -1173,7 +1173,7 @@ glabel SB_Galleon_func_EAC
 /* 0F8C */ lw     $t9, 0x6C($t0)
 /* 0F90 */ bnel   $t9, $zero, .L1018
 /* 0F94 */ lw     $t7, 0x48($t0)
-/* 0F98 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0F98 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0F9C */ sw     $zero, 0x10($sp)
 /* 0FA0 */ sw     $zero, 0x14($sp)
 /* 0FA4 */ lw     $t2, 0x0($t2)
@@ -1182,7 +1182,7 @@ glabel SB_Galleon_func_EAC
 /* 0FB0 */ lw     $t3, 0x0($t2)
 /* 0FB4 */ lw     $a0, 0xF8($sp)
 /* 0FB8 */ addiu  $a1, $zero, 0x17B
-/* 0FBC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0FBC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0FC0 */ addiu  $a2, $zero, 0x7F
 /* 0FC4 */ or     $a3, $zero, $zero
 /* 0FC8 */ jalr   $t9
@@ -1195,11 +1195,11 @@ glabel SB_Galleon_func_EAC
 .LFE4:
 /* 0FE4 */ beql   $a0, $zero, .L1018
 /* 0FE8 */ lw     $t7, 0x48($t0)
-/* 0FEC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0FEC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0FF0 */ sw     $t0, 0xA8($sp)
 /* 0FF4 */ lw     $t4, 0x0($t4)
 /* 0FF8 */ lw     $t5, 0x0($t4)
-/* 0FFC */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0FFC */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 1000 */ jalr   $t9
 /* 1004 */ nop
 /* 1008 */ lw     $t0, 0xA8($sp)
@@ -1275,24 +1275,24 @@ glabel SB_Galleon_func_EAC
 /* 1100 */ lw     $a0, 0x70($t0)
 /* 1104 */ beqz   $a0, .L1134
 /* 1108 */ nop
-/* 110C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 110C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1110 */ sw     $t0, 0xA8($sp)
 /* 1114 */ lw     $t5, 0x0($t5)
 /* 1118 */ lw     $t7, 0x0($t5)
-/* 111C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 111C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 1120 */ jalr   $t9
 /* 1124 */ nop
 /* 1128 */ lw     $t0, 0xA8($sp)
 /* 112C */ lw     $gp, 0x28($sp)
 /* 1130 */ sw     $zero, 0x70($t0)
 .L1134:
-/* 1134 */ lw     $t8, GOT_D_8008C978($gp)
+/* 1134 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 1138 */ sw     $t0, 0xA8($sp)
 /* 113C */ addiu  $a0, $sp, 0x84
 /* 1140 */ lw     $t8, 0x0($t8)
 /* 1144 */ or     $a1, $zero, $zero
 /* 1148 */ lw     $t2, 0x0($t8)
-/* 114C */ lw     $t9, 0x5C($t2)  # D_8008C978[22]
+/* 114C */ lw     $t9, 0x5C($t2)  # gDLL_camcontrol[22]
 /* 1150 */ jalr   $t9
 /* 1154 */ nop
 /* 1158 */ lw     $t3, 0xF8($sp)
@@ -1303,7 +1303,7 @@ glabel SB_Galleon_func_EAC
 /* 116C */ sw     $t6, 0xDC($t3)
 /* 1170 */ mtc1   $at, $f10
 /* 1174 */ lwc1   $f8, 0x54($t0)
-/* 1178 */ lw     $t9, GOT_func_80016144($gp)
+/* 1178 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 117C */ sub.s  $f4, $f8, $f10
 /* 1180 */ swc1   $f4, 0xE4($sp)
 /* 1184 */ jalr   $t9
@@ -1314,7 +1314,7 @@ glabel SB_Galleon_func_EAC
 /* 1198 */ lw     $gp, 0x28($sp)
 /* 119C */ mul.s  $f8, $f0, $f6
 /* 11A0 */ lwc1   $f10, 0x5C($t0)
-/* 11A4 */ lw     $t9, GOT_func_80016110($gp)
+/* 11A4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 11A8 */ add.s  $f4, $f8, $f10
 /* 11AC */ swc1   $f4, 0xDC($sp)
 /* 11B0 */ jalr   $t9
@@ -1494,18 +1494,18 @@ glabel SB_Galleon_func_EAC
 /* 1440 */ lh     $t6, 0x8C($t0)
 /* 1444 */ bgtz   $t6, .L157C
 /* 1448 */ nop
-/* 144C */ lw     $t3, GOT_D_8008C9D4($gp)
+/* 144C */ lw     $t3, GOT_gDLL_subtitles($gp)
 /* 1450 */ sw     $t0, 0xA8($sp)
 /* 1454 */ addiu  $a0, $zero, 0x7
 /* 1458 */ lw     $t3, 0x0($t3)
 /* 145C */ lw     $t5, 0x0($t3)
-/* 1460 */ lw     $t9, 0x10($t5)  # D_8008C9D4[3]
+/* 1460 */ lw     $t9, 0x10($t5)  # gDLL_subtitles[3]
 /* 1464 */ jalr   $t9
 /* 1468 */ nop
 /* 146C */ lw     $gp, 0x28($sp)
 /* 1470 */ sw     $zero, 0x10($sp)
 /* 1474 */ sw     $zero, 0x14($sp)
-/* 1478 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 1478 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 147C */ sw     $zero, 0x18($sp)
 /* 1480 */ or     $a0, $zero, $zero
 /* 1484 */ lw     $t4, 0x0($t4)
@@ -1513,7 +1513,7 @@ glabel SB_Galleon_func_EAC
 /* 148C */ addiu  $a2, $zero, 0x7F
 /* 1490 */ lw     $t7, 0x0($t4)
 /* 1494 */ or     $a3, $zero, $zero
-/* 1498 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1498 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 149C */ jalr   $t9
 /* 14A0 */ nop
 /* 14A4 */ lw     $t0, 0xA8($sp)
@@ -1546,18 +1546,18 @@ glabel SB_Galleon_func_EAC
 /* 1508 */ lh     $t7, 0x8C($t0)
 /* 150C */ bgtz   $t7, .L157C
 /* 1510 */ nop
-/* 1514 */ lw     $t9, GOT_D_8008C9D4($gp)
+/* 1514 */ lw     $t9, GOT_gDLL_subtitles($gp)
 /* 1518 */ sw     $t0, 0xA8($sp)
 /* 151C */ addiu  $a0, $zero, 0x7
 /* 1520 */ lw     $t9, 0x0($t9)
 /* 1524 */ lw     $t8, 0x0($t9)
-/* 1528 */ lw     $t9, 0x10($t8)  # D_8008C9D4[3]
+/* 1528 */ lw     $t9, 0x10($t8)  # gDLL_subtitles[3]
 /* 152C */ jalr   $t9
 /* 1530 */ nop
 /* 1534 */ lw     $gp, 0x28($sp)
 /* 1538 */ sw     $zero, 0x10($sp)
 /* 153C */ sw     $zero, 0x14($sp)
-/* 1540 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1540 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1544 */ sw     $zero, 0x18($sp)
 /* 1548 */ or     $a0, $zero, $zero
 /* 154C */ lw     $t2, 0x0($t2)
@@ -1565,7 +1565,7 @@ glabel SB_Galleon_func_EAC
 /* 1554 */ addiu  $a2, $zero, 0x7F
 /* 1558 */ lw     $t6, 0x0($t2)
 /* 155C */ or     $a3, $zero, $zero
-/* 1560 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1560 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
 /* 156C */ lw     $t0, 0xA8($sp)
@@ -1577,7 +1577,7 @@ glabel SB_Galleon_func_EAC
 /* 1580 */ lw     $t1, GOT_D_8008C958($gp)
 .L1584:
 /* 1584 */ lw     $t4, 0xF8($sp)
-/* 1588 */ lw     $t7, GOT_D_8008C978($gp)
+/* 1588 */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 158C */ addiu  $t5, $zero, 0x2
 /* 1590 */ lui    $at, 0x42F0
 /* 1594 */ mtc1   $at, $f6
@@ -1588,7 +1588,7 @@ glabel SB_Galleon_func_EAC
 /* 15A8 */ lw     $t8, 0x0($t7)
 /* 15AC */ addiu  $a0, $sp, 0x84
 /* 15B0 */ or     $a1, $zero, $zero
-/* 15B4 */ lw     $t9, 0x5C($t8)  # D_8008C978[22]
+/* 15B4 */ lw     $t9, 0x5C($t8)  # gDLL_camcontrol[22]
 /* 15B8 */ jalr   $t9
 /* 15BC */ nop
 /* 15C0 */ lw     $t0, 0xA8($sp)
@@ -1633,18 +1633,18 @@ glabel SB_Galleon_func_EAC
 /* 1654 */ bnel   $v0, $at, .L16C8
 /* 1658 */ lw     $t3, 0x70($t0)
 .L165C:
-/* 165C */ lw     $t4, GOT_D_8008C9D4($gp)
+/* 165C */ lw     $t4, GOT_gDLL_subtitles($gp)
 /* 1660 */ sw     $t0, 0xA8($sp)
 /* 1664 */ addiu  $a0, $zero, 0x65
 /* 1668 */ lw     $t4, 0x0($t4)
 /* 166C */ lw     $t7, 0x0($t4)
-/* 1670 */ lw     $t9, 0x10($t7)  # D_8008C9D4[3]
+/* 1670 */ lw     $t9, 0x10($t7)  # gDLL_subtitles[3]
 /* 1674 */ jalr   $t9
 /* 1678 */ nop
 /* 167C */ lw     $gp, 0x28($sp)
 /* 1680 */ sw     $zero, 0x10($sp)
 /* 1684 */ sw     $zero, 0x14($sp)
-/* 1688 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1688 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 168C */ sw     $zero, 0x18($sp)
 /* 1690 */ or     $a0, $zero, $zero
 /* 1694 */ lw     $t8, 0x0($t8)
@@ -1652,7 +1652,7 @@ glabel SB_Galleon_func_EAC
 /* 169C */ addiu  $a2, $zero, 0x7F
 /* 16A0 */ lw     $t2, 0x0($t8)
 /* 16A4 */ or     $a3, $zero, $zero
-/* 16A8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 16A8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 16AC */ jalr   $t9
 /* 16B0 */ nop
 /* 16B4 */ lw     $t0, 0xA8($sp)
@@ -1663,7 +1663,7 @@ glabel SB_Galleon_func_EAC
 .L16C8:
 /* 16C8 */ bnel   $t3, $zero, .L1910
 /* 16CC */ lw     $t8, 0xF8($sp)
-/* 16D0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 16D0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 16D4 */ sw     $zero, 0x10($sp)
 /* 16D8 */ sw     $zero, 0x14($sp)
 /* 16DC */ lw     $t5, 0x0($t5)
@@ -1672,7 +1672,7 @@ glabel SB_Galleon_func_EAC
 /* 16E8 */ lw     $t4, 0x0($t5)
 /* 16EC */ or     $a0, $zero, $zero
 /* 16F0 */ addiu  $a1, $zero, 0x140
-/* 16F4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 16F4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 16F8 */ addiu  $a2, $zero, 0x50
 /* 16FC */ addiu  $a3, $t0, 0x70
 /* 1700 */ jalr   $t9
@@ -1680,7 +1680,7 @@ glabel SB_Galleon_func_EAC
 /* 1708 */ lw     $gp, 0x28($sp)
 /* 170C */ sw     $zero, 0x10($sp)
 /* 1710 */ sw     $zero, 0x14($sp)
-/* 1714 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1714 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1718 */ sw     $zero, 0x18($sp)
 /* 171C */ or     $a0, $zero, $zero
 /* 1720 */ lw     $t7, 0x0($t7)
@@ -1688,7 +1688,7 @@ glabel SB_Galleon_func_EAC
 /* 1728 */ addiu  $a2, $zero, 0x7F
 /* 172C */ lw     $t8, 0x0($t7)
 /* 1730 */ or     $a3, $zero, $zero
-/* 1734 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1734 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1738 */ jalr   $t9
 /* 173C */ nop
 /* 1740 */ lw     $gp, 0x28($sp)
@@ -1983,7 +1983,7 @@ glabel SB_Galleon_func_EAC
 /* 1B84 */ b      .L1CB4
 /* 1B88 */ sb     $t8, 0x84($t0)
 .L1B8C:
-/* 1B8C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B8C */ lw     $t9, GOT_mathRnd($gp)
 /* 1B90 */ addiu  $a0, $zero, 0x1
 /* 1B94 */ addiu  $a1, $zero, 0x2
 /* 1B98 */ jalr   $t9
@@ -2110,24 +2110,24 @@ glabel SB_Galleon_func_EAC
 /* 1D4C */ lw     $a0, 0x70($t0)
 /* 1D50 */ beqz   $a0, .L1D80
 /* 1D54 */ nop
-/* 1D58 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1D58 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1D5C */ sw     $t0, 0xA8($sp)
 /* 1D60 */ lw     $t3, 0x0($t3)
 /* 1D64 */ lw     $t5, 0x0($t3)
-/* 1D68 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 1D68 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 1D6C */ jalr   $t9
 /* 1D70 */ nop
 /* 1D74 */ lw     $t0, 0xA8($sp)
 /* 1D78 */ lw     $gp, 0x28($sp)
 /* 1D7C */ sw     $zero, 0x70($t0)
 .L1D80:
-/* 1D80 */ lw     $t4, GOT_D_8008C978($gp)
+/* 1D80 */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 1D84 */ sw     $t0, 0xA8($sp)
 /* 1D88 */ addiu  $a0, $sp, 0x84
 /* 1D8C */ lw     $t4, 0x0($t4)
 /* 1D90 */ or     $a1, $zero, $zero
 /* 1D94 */ lw     $t7, 0x0($t4)
-/* 1D98 */ lw     $t9, 0x5C($t7)  # D_8008C978[22]
+/* 1D98 */ lw     $t9, 0x5C($t7)  # gDLL_camcontrol[22]
 /* 1D9C */ jalr   $t9
 /* 1DA0 */ nop
 /* 1DA4 */ lw     $t2, 0xF8($sp)
@@ -2270,18 +2270,18 @@ glabel SB_Galleon_func_EAC
 /* 1FB4 */ addiu  $at, $zero, 0x6
 /* 1FB8 */ bnel   $t9, $at, .L2150
 /* 1FBC */ lwc1   $f6, 0xE4($sp)
-/* 1FC0 */ lw     $t8, GOT_D_8008C9D4($gp)
+/* 1FC0 */ lw     $t8, GOT_gDLL_subtitles($gp)
 /* 1FC4 */ sw     $t0, 0xA8($sp)
 /* 1FC8 */ addiu  $a0, $zero, 0x69
 /* 1FCC */ lw     $t8, 0x0($t8)
 /* 1FD0 */ lw     $t2, 0x0($t8)
-/* 1FD4 */ lw     $t9, 0x10($t2)  # D_8008C9D4[3]
+/* 1FD4 */ lw     $t9, 0x10($t2)  # gDLL_subtitles[3]
 /* 1FD8 */ jalr   $t9
 /* 1FDC */ nop
 /* 1FE0 */ lw     $gp, 0x28($sp)
 /* 1FE4 */ sw     $zero, 0x10($sp)
 /* 1FE8 */ sw     $zero, 0x14($sp)
-/* 1FEC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1FEC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 1FF0 */ sw     $zero, 0x18($sp)
 /* 1FF4 */ or     $a0, $zero, $zero
 /* 1FF8 */ lw     $t6, 0x0($t6)
@@ -2289,7 +2289,7 @@ glabel SB_Galleon_func_EAC
 /* 2000 */ addiu  $a2, $zero, 0x7F
 /* 2004 */ lw     $t3, 0x0($t6)
 /* 2008 */ or     $a3, $zero, $zero
-/* 200C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 200C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2010 */ jalr   $t9
 /* 2014 */ nop
 /* 2018 */ lw     $t0, 0xA8($sp)
@@ -2433,7 +2433,7 @@ glabel SB_Galleon_func_EAC
 .L2228:
 /* 2228 */ sb     $t2, 0x29($t0)
 .L222C:
-/* 222C */ lw     $t9, GOT_func_800160E0($gp)
+/* 222C */ lw     $t9, GOT_arctan2f($gp)
 /* 2230 */ lwc1   $f12, 0xF4($sp)
 /* 2234 */ sw     $t0, 0xA8($sp)
 /* 2238 */ jalr   $t9
@@ -2441,7 +2441,7 @@ glabel SB_Galleon_func_EAC
 /* 2240 */ lw     $gp, 0x28($sp)
 /* 2244 */ ori    $at, $zero, 0x8000
 /* 2248 */ addu   $v1, $v0, $at
-/* 224C */ lw     $t9, GOT_func_800160E0($gp)
+/* 224C */ lw     $t9, GOT_arctan2f($gp)
 /* 2250 */ sw     $v1, 0xB8($sp)
 /* 2254 */ lwc1   $f12, 0xF0($sp)
 /* 2258 */ jalr   $t9
@@ -2610,7 +2610,7 @@ glabel SB_Galleon_func_EAC
 /* 24B8 */ addiu  $a1, $sp, 0x88
 /* 24BC */ sh     $t9, 0x88($sp)
 /* 24C0 */ lh     $t4, 0x2($a2)
-/* 24C4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 24C4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 24C8 */ sh     $t4, 0x8A($sp)
 /* 24CC */ lh     $t7, 0x4($a2)
 /* 24D0 */ sw     $t0, 0xA8($sp)
@@ -2621,7 +2621,7 @@ glabel SB_Galleon_func_EAC
 /* 24E4 */ mtc1   $zero, $f16
 /* 24E8 */ lw     $t1, GOT_D_8008C958($gp)
 /* 24EC */ lwc1   $f8, 0x1C($t0)
-/* 24F0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 24F0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 24F4 */ lwc1   $f4, 0x0($t1)
 /* 24F8 */ neg.s  $f10, $f8
 /* 24FC */ addiu  $t2, $t0, 0x4
@@ -2694,13 +2694,13 @@ glabel SB_Galleon_func_EAC
 /* 2600 */ lh     $v0, 0x78($t0)
 /* 2604 */ bnez   $v0, .L2640
 /* 2608 */ nop
-/* 260C */ lw     $t4, GOT_D_8008C974($gp)
+/* 260C */ lw     $t4, GOT_gDLL_screenfade($gp)
 /* 2610 */ sw     $t0, 0xA8($sp)
 /* 2614 */ addiu  $a0, $zero, 0x41
 /* 2618 */ lw     $t4, 0x0($t4)
 /* 261C */ addiu  $a1, $zero, 0x1
 /* 2620 */ lw     $t7, 0x0($t4)
-/* 2624 */ lw     $t9, 0x8($t7)  # D_8008C974[1]
+/* 2624 */ lw     $t9, 0x8($t7)  # gDLL_screenfade[1]
 /* 2628 */ jalr   $t9
 /* 262C */ nop
 /* 2630 */ lw     $gp, 0x28($sp)
@@ -2719,32 +2719,32 @@ glabel SB_Galleon_func_EAC
 /* 2660 */ slti   $at, $t3, 0x42
 /* 2664 */ bnel   $at, $zero, .L2858
 /* 2668 */ lb     $t6, 0x29($t0)
-/* 266C */ lw     $t7, GOT_D_8008C990($gp)
+/* 266C */ lw     $t7, GOT_gDLL_minic($gp)
 /* 2670 */ sh     $t5, 0x0($t6)
 /* 2674 */ sb     $t4, 0x29($t0)
 /* 2678 */ lw     $t7, 0x0($t7)
 /* 267C */ sw     $t0, 0xA8($sp)
 /* 2680 */ or     $a0, $zero, $zero
 /* 2684 */ lw     $t9, 0x0($t7)
-/* 2688 */ lw     $t9, 0x20($t9)  # D_8008C990[7]
+/* 2688 */ lw     $t9, 0x20($t9)  # gDLL_minic[7]
 /* 268C */ jalr   $t9
 /* 2690 */ nop
 /* 2694 */ lw     $gp, 0x28($sp)
 /* 2698 */ or     $a0, $zero, $zero
-/* 269C */ lw     $t2, GOT_D_8008C990($gp)
+/* 269C */ lw     $t2, GOT_gDLL_minic($gp)
 /* 26A0 */ lw     $t2, 0x0($t2)
 /* 26A4 */ lw     $t8, 0x0($t2)
-/* 26A8 */ lw     $t9, 0x24($t8)  # D_8008C990[8]
+/* 26A8 */ lw     $t9, 0x24($t8)  # gDLL_minic[8]
 /* 26AC */ jalr   $t9
 /* 26B0 */ nop
 /* 26B4 */ lw     $gp, 0x28($sp)
 /* 26B8 */ lui    $at, 0x41C8
 /* 26BC */ mtc1   $at, $f14
-/* 26C0 */ lw     $t3, GOT_D_8008C990($gp)
+/* 26C0 */ lw     $t3, GOT_gDLL_minic($gp)
 /* 26C4 */ mtc1   $zero, $f12
 /* 26C8 */ lw     $t3, 0x0($t3)
 /* 26CC */ lw     $t5, 0x0($t3)
-/* 26D0 */ lw     $t9, 0x28($t5)  # D_8008C990[9]
+/* 26D0 */ lw     $t9, 0x28($t5)  # gDLL_minic[9]
 /* 26D4 */ jalr   $t9
 /* 26D8 */ nop
 /* 26DC */ lw     $t0, 0xA8($sp)
@@ -2755,7 +2755,7 @@ glabel SB_Galleon_func_EAC
 /* 26F0 */ nop
 /* 26F4 */ sb     $t4, 0x8A($t0)
 .L26F8:
-/* 26F8 */ lw     $t2, GOT_D_8008C974($gp)
+/* 26F8 */ lw     $t2, GOT_gDLL_screenfade($gp)
 /* 26FC */ addiu  $t7, $zero, 0x1
 /* 2700 */ sb     $t7, 0x7C($t0)
 /* 2704 */ lw     $t2, 0x0($t2)
@@ -2763,7 +2763,7 @@ glabel SB_Galleon_func_EAC
 /* 270C */ addiu  $a0, $zero, 0x19
 /* 2710 */ lw     $t8, 0x0($t2)
 /* 2714 */ addiu  $a1, $zero, 0x1
-/* 2718 */ lw     $t9, 0xC($t8)  # D_8008C974[2]
+/* 2718 */ lw     $t9, 0xC($t8)  # gDLL_screenfade[2]
 /* 271C */ jalr   $t9
 /* 2720 */ nop
 /* 2724 */ lw     $t3, 0xAC($sp)
@@ -2779,62 +2779,62 @@ glabel SB_Galleon_func_EAC
 /* 274C */ lw     $a0, 0x6C($t0)
 /* 2750 */ beqz   $a0, .L2780
 /* 2754 */ nop
-/* 2758 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 2758 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 275C */ sw     $t0, 0xA8($sp)
 /* 2760 */ lw     $t6, 0x0($t6)
 /* 2764 */ lw     $t4, 0x0($t6)
-/* 2768 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 2768 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 276C */ jalr   $t9
 /* 2770 */ nop
 /* 2774 */ lw     $t0, 0xA8($sp)
 /* 2778 */ lw     $gp, 0x28($sp)
 /* 277C */ sw     $zero, 0x6C($t0)
 .L2780:
-/* 2780 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 2780 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 2784 */ addiu  $a0, $zero, 0x50
 /* 2788 */ addiu  $a1, $zero, 0x3
 /* 278C */ lw     $t7, 0x0($t7)
 /* 2790 */ or     $a2, $zero, $zero
 /* 2794 */ lw     $t2, 0x0($t7)
-/* 2798 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 2798 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 279C */ jalr   $t9
 /* 27A0 */ nop
 /* 27A4 */ lw     $gp, 0x28($sp)
 /* 27A8 */ addiu  $a0, $zero, 0x50
 /* 27AC */ addiu  $a1, $zero, 0x2
-/* 27B0 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 27B0 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 27B4 */ addiu  $a2, $zero, 0x1
 /* 27B8 */ lw     $t8, 0x0($t8)
 /* 27BC */ lw     $t3, 0x0($t8)
-/* 27C0 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 27C0 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 27C4 */ jalr   $t9
 /* 27C8 */ nop
 /* 27CC */ lw     $gp, 0x28($sp)
 /* 27D0 */ addiu  $a0, $zero, 0x50
 /* 27D4 */ addiu  $a1, $zero, 0x5
-/* 27D8 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 27D8 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 27DC */ addiu  $a2, $zero, 0x1
 /* 27E0 */ lw     $t5, 0x0($t5)
 /* 27E4 */ lw     $t6, 0x0($t5)
-/* 27E8 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 27E8 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 27EC */ jalr   $t9
 /* 27F0 */ nop
 /* 27F4 */ lw     $gp, 0x28($sp)
 /* 27F8 */ or     $a0, $zero, $zero
 /* 27FC */ lw     $a1, 0xF8($sp)
-/* 2800 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 2800 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 2804 */ addiu  $a2, $zero, -0x1
 /* 2808 */ lw     $t4, 0x0($t4)
 /* 280C */ lw     $t7, 0x0($t4)
-/* 2810 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 2810 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 2814 */ jalr   $t9
 /* 2818 */ nop
 /* 281C */ lw     $gp, 0x28($sp)
 /* 2820 */ addiu  $a0, $zero, 0x1
-/* 2824 */ lw     $t2, GOT_D_8008C9FC($gp)
+/* 2824 */ lw     $t2, GOT_gDLL_tasktext($gp)
 /* 2828 */ lw     $t2, 0x0($t2)
 /* 282C */ lw     $t8, 0x0($t2)
-/* 2830 */ lw     $t9, 0x8($t8)  # D_8008C9FC[1]
+/* 2830 */ lw     $t9, 0x8($t8)  # gDLL_tasktext[1]
 /* 2834 */ jalr   $t9
 /* 2838 */ nop
 /* 283C */ b      .L2B18

@@ -14,8 +14,8 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import D_8008C958, 0x14
-got_import func_80016110, 0x18
-got_import func_80016144, 0x1C
+got_import sinCosF_A, 0x18
+got_import sinCosF_B, 0x1C
 got_import mmFree, 0x20
 dll_gp_relocs
     .word dll103_func_18
@@ -102,7 +102,7 @@ glabel dll103_func_98
 /* 0100 */ nop
 /* 0104 */ swc1   $f0, 0x0($v0)
 .L108:
-/* 0108 */ lw     $t9, GOT_func_80016110($gp)
+/* 0108 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 010C */ lh     $a0, 0x0($v1)
 /* 0110 */ sw     $a1, 0x28($sp)
 /* 0114 */ jalr   $t9
@@ -121,7 +121,7 @@ glabel dll103_func_98
 /* 0148 */ lw     $t6, 0x0($a2)
 /* 014C */ lwc1   $f16, 0x4($t6)
 /* 0150 */ swc1   $f16, 0x10($a1)
-/* 0154 */ lw     $t9, GOT_func_80016144($gp)
+/* 0154 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0158 */ lh     $a0, 0x0($v1)
 /* 015C */ jalr   $t9
 /* 0160 */ nop

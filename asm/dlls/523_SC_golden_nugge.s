@@ -26,10 +26,10 @@ got_import func_80023914, 0x24
 got_import func_8001621C, 0x28
 got_import func_8003168C, 0x2C
 got_import func_80025F40, 0x30
-got_import D_8008C9C4, 0x34
-got_import D_8008C9A4, 0x38
+got_import gDLL_partfx, 0x34
+got_import gDLL_amsfx, 0x38
 got_import func_80035000, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import D_8008C958, 0x44
 got_import func_80031080, 0x48
 got_import func_80057F1C, 0x4C
@@ -377,7 +377,7 @@ glabel SC_golden_nugge_control
 /* 04A8 */ lw     $gp, 0x30($sp)
 /* 04AC */ addiu  $v1, $zero, 0x14
 .L4B0:
-/* 04B0 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 04B0 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 04B4 */ addiu  $t4, $zero, -0x1
 /* 04B8 */ sw     $t4, 0x10($sp)
 /* 04BC */ lw     $t5, 0x0($t5)
@@ -386,7 +386,7 @@ glabel SC_golden_nugge_control
 /* 04C8 */ lw     $t6, 0x0($t5)
 /* 04CC */ or     $a0, $s0, $zero
 /* 04D0 */ addiu  $a1, $zero, 0x424
-/* 04D4 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 04D4 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 04D8 */ or     $a2, $zero, $zero
 /* 04DC */ addiu  $a3, $zero, 0x2
 /* 04E0 */ jalr   $t9
@@ -396,7 +396,7 @@ glabel SC_golden_nugge_control
 /* 04F0 */ addiu  $v1, $v1, -0x1
 /* 04F4 */ bnez   $v1, .L4B0
 /* 04F8 */ nop
-/* 04FC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 04FC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0500 */ sw     $zero, 0x10($sp)
 /* 0504 */ sw     $zero, 0x14($sp)
 /* 0508 */ lw     $t7, 0x0($t7)
@@ -405,7 +405,7 @@ glabel SC_golden_nugge_control
 /* 0514 */ lw     $t8, 0x0($t7)
 /* 0518 */ addiu  $a1, $zero, 0x613
 /* 051C */ addiu  $a2, $zero, 0x7F
-/* 0520 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0520 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0524 */ or     $a3, $zero, $zero
 /* 0528 */ jalr   $t9
 /* 052C */ nop
@@ -465,14 +465,14 @@ glabel SC_golden_nugge_print
 /* 05E4 */ nop
 /* 05E8 */ bc1fl  .L674
 /* 05EC */ lw     $ra, 0x24($sp)
-/* 05F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 05F4 */ or     $a0, $zero, $zero
 /* 05F8 */ addiu  $a1, $zero, 0xA
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ bnez   $v0, .L644
 /* 0608 */ lw     $gp, 0x20($sp)
-/* 060C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 060C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0610 */ addiu  $t2, $zero, -0x1
 /* 0614 */ sw     $t2, 0x10($sp)
 /* 0618 */ lw     $t3, 0x0($t3)
@@ -481,7 +481,7 @@ glabel SC_golden_nugge_print
 /* 0624 */ lw     $t4, 0x0($t3)
 /* 0628 */ addiu  $a1, $zero, 0x423
 /* 062C */ or     $a2, $zero, $zero
-/* 0630 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0630 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0634 */ addiu  $a3, $zero, 0x2
 /* 0638 */ jalr   $t9
 /* 063C */ nop
@@ -729,7 +729,7 @@ glabel SC_golden_nugge_func_6E8
 /* 09A4 */ or     $v1, $v0, $zero
 /* 09A8 */ addiu  $v1, $zero, 0x7F
 .L9AC:
-/* 09AC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 09AC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 09B0 */ sw     $zero, 0x10($sp)
 /* 09B4 */ sw     $zero, 0x14($sp)
 /* 09B8 */ lw     $t6, 0x0($t6)
@@ -738,7 +738,7 @@ glabel SC_golden_nugge_func_6E8
 /* 09C4 */ lw     $t7, 0x0($t6)
 /* 09C8 */ addiu  $a1, $zero, 0x613
 /* 09CC */ andi   $a2, $v1, 0xFF
-/* 09D0 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 09D0 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 09D4 */ or     $a3, $zero, $zero
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop

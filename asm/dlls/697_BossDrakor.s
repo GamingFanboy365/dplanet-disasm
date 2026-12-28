@@ -15,18 +15,18 @@ dll_export BossDrakor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_80035000, 0x14
 got_import func_80031F6C, 0x18
-got_import func_800160E0, 0x1C
+got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
 got_import func_80031080, 0x24
 got_import func_800233F4, 0x28
 got_import func_800213EC, 0x2C
 got_import func_80023914, 0x30
-got_import D_8008C97C, 0x34
+got_import gDLL_animseq, 0x34
 got_import D_8008C958, 0x38
-got_import D_8008C9C8, 0x3C
+got_import gDLL_objfsa, 0x3C
 got_import func_80025F40, 0x40
 got_import func_80021150, 0x44
 got_import func_80032C0C, 0x48
@@ -112,7 +112,7 @@ glabel BossDrakor_setup
 /* 00C4 */ sw     $t6, 0x34($sp)
 /* 00C8 */ addiu  $v0, $zero, 0x7
 .LCC:
-/* 00CC */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 00CC */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 00D0 */ lui    $at, 0x41A0
 /* 00D4 */ mtc1   $at, $f4
 /* 00D8 */ lw     $t9, 0x0($t9)
@@ -126,7 +126,7 @@ glabel BossDrakor_setup
 /* 00F8 */ lw     $t0, 0x0($t9)
 /* 00FC */ lw     $a2, 0x34($sp)
 /* 0100 */ addiu  $a3, $zero, 0x2
-/* 0104 */ lw     $t9, 0x58($t0)  # D_8008CA0C[21]
+/* 0104 */ lw     $t9, 0x58($t0)  # gDLL_baddiecontrol[21]
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x28($sp)
@@ -172,13 +172,13 @@ glabel BossDrakor_control
 /* 01A0 */ andi   $t8, $v0, 0xFFFD
 /* 01A4 */ sh     $t8, 0x3B2($s0)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 01A8 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 01AC */ or     $a0, $s1, $zero
 /* 01B0 */ or     $a1, $s0, $zero
 /* 01B4 */ lw     $t9, 0x0($t9)
 /* 01B8 */ addiu  $a2, $zero, 0x1
 /* 01BC */ lw     $t0, 0x0($t9)
-/* 01C0 */ lw     $t9, 0x30($t0)  # D_8008CA0C[11]
+/* 01C0 */ lw     $t9, 0x30($t0)  # gDLL_baddiecontrol[11]
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ beqz   $v0, .L238
@@ -293,7 +293,7 @@ glabel BossDrakor_print
 /* 035C */ lw     $t4, 0x8($s0)
 /* 0360 */ lwc1   $f16, 0x38($sp)
 /* 0364 */ swc1   $f16, 0x14($t4)
-/* 0368 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0368 */ lw     $t9, GOT_arctan2f($gp)
 /* 036C */ swc1   $f14, 0x2C($sp)
 /* 0370 */ swc1   $f12, 0x34($sp)
 /* 0374 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel BossDrakor_print
 /* 03A4 */ lw     $gp, 0x20($sp)
 /* 03A8 */ mov.s  $f12, $f0
 /* 03AC */ lwc1   $f14, 0x30($sp)
-/* 03B0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 03B0 */ lw     $t9, GOT_arctan2f($gp)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $t7, 0x8($s0)
@@ -457,7 +457,7 @@ glabel BossDrakor_func_55C
 /* 05A4 */ lw     $gp, 0x28($sp)
 /* 05A8 */ addiu  $t8, $s2, 0x2
 /* 05AC */ addiu  $t9, $s2, 0x4
-/* 05B0 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 05B0 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 05B4 */ sw     $t9, 0x14($sp)
 /* 05B8 */ sw     $t8, 0x10($sp)
 /* 05BC */ lw     $t0, 0x0($t0)
@@ -466,7 +466,7 @@ glabel BossDrakor_func_55C
 /* 05C8 */ lw     $t1, 0x0($t0)
 /* 05CC */ addiu  $a2, $zero, 0x10
 /* 05D0 */ or     $a3, $s2, $zero
-/* 05D4 */ lw     $t9, 0x14($t1)  # D_8008CA0C[4]
+/* 05D4 */ lw     $t9, 0x14($t1)  # gDLL_baddiecontrol[4]
 /* 05D8 */ jalr   $t9
 /* 05DC */ nop
 /* 05E0 */ lhu    $t2, 0x4($s2)
@@ -483,14 +483,14 @@ glabel BossDrakor_func_55C
 /* 0608 */ lw     $t3, 0xE0($s0)
 /* 060C */ bnez   $t3, .L64C
 /* 0610 */ nop
-/* 0614 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0614 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0618 */ lw     $t4, 0x30($sp)
 /* 061C */ or     $a1, $s0, $zero
 /* 0620 */ lw     $t5, 0x0($t5)
 /* 0624 */ addiu  $a2, $zero, -0x1
 /* 0628 */ lb     $a0, 0x2E($t4)
 /* 062C */ lw     $t6, 0x0($t5)
-/* 0630 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0630 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ lw     $gp, 0x28($sp)
@@ -506,7 +506,7 @@ glabel BossDrakor_func_55C
 /* 0660 */ addiu  $at, $zero, 0x1
 /* 0664 */ bne    $t8, $at, .L6A0
 /* 0668 */ sw     $v0, 0x2C8($s1)
-/* 066C */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 066C */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 0670 */ lui    $a2, 0x3E2E
 /* 0674 */ ori    $a2, $a2, 0x147B
 /* 0678 */ lw     $t0, 0x0($t0)
@@ -514,27 +514,27 @@ glabel BossDrakor_func_55C
 /* 0680 */ or     $a1, $s1, $zero
 /* 0684 */ lw     $t1, 0x0($t0)
 /* 0688 */ addiu  $a3, $zero, 0x1
-/* 068C */ lw     $t9, 0x2C($t1)  # D_8008CA0C[10]
+/* 068C */ lw     $t9, 0x2C($t1)  # gDLL_baddiecontrol[10]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ b      .L6CC
 /* 069C */ lw     $gp, 0x28($sp)
 .L6A0:
-/* 06A0 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 06A0 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 06A4 */ or     $a0, $s0, $zero
 /* 06A8 */ or     $a1, $s1, $zero
 /* 06AC */ lw     $t2, 0x0($t2)
 /* 06B0 */ addiu  $a2, $zero, 0x0
 /* 06B4 */ addiu  $a3, $zero, 0x1
 /* 06B8 */ lw     $t3, 0x0($t2)
-/* 06BC */ lw     $t9, 0x2C($t3)  # D_8008CA0C[10]
+/* 06BC */ lw     $t9, 0x2C($t3)  # gDLL_baddiecontrol[10]
 /* 06C0 */ jalr   $t9
 /* 06C4 */ nop
 /* 06C8 */ lw     $gp, 0x28($sp)
 .L6CC:
 /* 06CC */ lw     $t4, 0xC0($s0)
 /* 06D0 */ lw     $t5, 0x3C($sp)
-/* 06D4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 06D4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 06D8 */ lw     $t6, GOT_bss($gp)
 /* 06DC */ lw     $t7, GOT_bss($gp)
 /* 06E0 */ sw     $t4, 0x3AC($t5)
@@ -548,7 +548,7 @@ glabel BossDrakor_func_55C
 /* 0700 */ lw     $t0, 0x0($t8)
 /* 0704 */ lwc1   $f0, 0x0($at)
 /* 0708 */ or     $a0, $s0, $zero
-/* 070C */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 070C */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0710 */ mfc1   $a2, $f0
 /* 0714 */ mfc1   $a3, $f0
 /* 0718 */ jalr   $t9
@@ -779,7 +779,7 @@ glabel BossDrakor_func_99C
 /* 0A50 */ lhu    $t4, 0x6($v1)
 .LA54:
 /* 0A54 */ lw     $t6, GOT_data($gp)
-/* 0A58 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0A58 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0A5C */ sll    $t5, $t4, 2
 /* 0A60 */ addiu  $t6, $t6, %lo(data_60)
 /* 0A64 */ addu   $t7, $t5, $t6
@@ -794,7 +794,7 @@ glabel BossDrakor_func_99C
 /* 0A88 */ lw     $t1, 0x0($t1)
 /* 0A8C */ lw     $a2, 0x38($sp)
 /* 0A90 */ lw     $t2, 0x0($t1)
-/* 0A94 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 0A94 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 0A98 */ jalr   $t9
 /* 0A9C */ nop
 /* 0AA0 */ lw     $gp, 0x18($sp)
@@ -853,7 +853,7 @@ glabel BossDrakor_func_ABC
 /* 0B64 */ lw     $t8, 0x28($sp)
 .LB68:
 /* 0B68 */ lw     $t0, GOT_data($gp)
-/* 0B6C */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 0B6C */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 0B70 */ lhu    $t6, 0x6($t8)
 /* 0B74 */ addiu  $t0, $t0, %lo(data_1C)
 /* 0B78 */ or     $a1, $s0, $zero
@@ -866,7 +866,7 @@ glabel BossDrakor_func_ABC
 /* 0B94 */ lw     $a2, 0x38($sp)
 /* 0B98 */ lw     $a0, 0x30($sp)
 /* 0B9C */ lw     $t3, 0x0($t2)
-/* 0BA0 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 0BA0 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 0BA4 */ jalr   $t9
 /* 0BA8 */ nop
 /* 0BAC */ lw     $gp, 0x18($sp)
@@ -889,11 +889,11 @@ glabel BossDrakor_func_BC8
 /* 0BE8 */ lw     $v1, 0xB8($a0)
 /* 0BEC */ beqz   $t6, .LC18
 /* 0BF0 */ lw     $v0, 0x3F4($v1)
-/* 0BF4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0BF4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0BF8 */ or     $a2, $zero, $zero
 /* 0BFC */ lw     $t7, 0x0($t7)
 /* 0C00 */ lw     $t8, 0x0($t7)
-/* 0C04 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 0C04 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ b      .LC40
@@ -929,11 +929,11 @@ glabel BossDrakor_func_C54
 /* 0C74 */ lw     $v0, 0xB8($a0)
 /* 0C78 */ beqz   $t6, .LCA4
 /* 0C7C */ lw     $v1, 0x3F4($v0)
-/* 0C80 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0C80 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0C84 */ addiu  $a2, $zero, 0x1
 /* 0C88 */ lw     $t7, 0x0($t7)
 /* 0C8C */ lw     $t8, 0x0($t7)
-/* 0C90 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 0C90 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 0C94 */ jalr   $t9
 /* 0C98 */ nop
 /* 0C9C */ b      .LCF4

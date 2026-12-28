@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import sqrtf, 0x14
-got_import D_8008C9A0, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C980, 0x20
+got_import gDLL_amseq2, 0x18
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_newday, 0x20
 got_import func_80025F40, 0x24
 got_import func_80035000, 0x28
 got_import func_80021150, 0x2C
@@ -173,7 +173,7 @@ glabel SC_totempole_control
 /* 01E4 */ nop
 /* 01E8 */ bnez   $v0, .L220
 /* 01EC */ lw     $gp, 0x30($sp)
-/* 01F0 */ lw     $t4, GOT_D_8008C9A0($gp)
+/* 01F0 */ lw     $t4, GOT_gDLL_amseq2($gp)
 /* 01F4 */ sw     $zero, 0x10($sp)
 /* 01F8 */ or     $a0, $s1, $zero
 /* 01FC */ lw     $t4, 0x0($t4)
@@ -181,7 +181,7 @@ glabel SC_totempole_control
 /* 0204 */ or     $a2, $zero, $zero
 /* 0208 */ lw     $t5, 0x0($t4)
 /* 020C */ or     $a3, $zero, $zero
-/* 0210 */ lw     $t9, 0x4($t5)  # D_8008C9A0[0]
+/* 0210 */ lw     $t9, 0x4($t5)  # gDLL_amseq2[0]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x30($sp)
@@ -192,7 +192,7 @@ glabel SC_totempole_control
 /* 022C */ lw     $t7, 0x14($t6)
 /* 0230 */ bnel   $t7, $at, .L360
 /* 0234 */ lw     $t3, 0x58($sp)
-/* 0238 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0238 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 023C */ sw     $zero, 0x10($sp)
 /* 0240 */ sw     $zero, 0x14($sp)
 /* 0244 */ lw     $t8, 0x0($t8)
@@ -201,7 +201,7 @@ glabel SC_totempole_control
 /* 0250 */ lw     $t0, 0x0($t8)
 /* 0254 */ addiu  $a1, $zero, 0x786
 /* 0258 */ addiu  $a2, $zero, 0x7F
-/* 025C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 025C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0260 */ or     $a3, $zero, $zero
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -221,16 +221,16 @@ glabel SC_totempole_control
 /* 029C */ nop
 /* 02A0 */ bnez   $v0, .L330
 /* 02A4 */ lw     $gp, 0x30($sp)
-/* 02A8 */ lw     $t4, GOT_D_8008C980($gp)
+/* 02A8 */ lw     $t4, GOT_gDLL_newday($gp)
 /* 02AC */ addiu  $a0, $sp, 0x3C
 /* 02B0 */ lw     $t4, 0x0($t4)
 /* 02B4 */ lw     $t5, 0x0($t4)
-/* 02B8 */ lw     $t9, 0x24($t5)  # D_8008C980[8]
+/* 02B8 */ lw     $t9, 0x24($t5)  # gDLL_newday[8]
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ beqz   $v0, .L300
 /* 02C8 */ lw     $gp, 0x30($sp)
-/* 02CC */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 02CC */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 02D0 */ sw     $zero, 0x10($sp)
 /* 02D4 */ or     $a0, $s1, $zero
 /* 02D8 */ lw     $t6, 0x0($t6)
@@ -238,13 +238,13 @@ glabel SC_totempole_control
 /* 02E0 */ or     $a2, $zero, $zero
 /* 02E4 */ lw     $t7, 0x0($t6)
 /* 02E8 */ or     $a3, $zero, $zero
-/* 02EC */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 02EC */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ b      .L330
 /* 02FC */ lw     $gp, 0x30($sp)
 .L300:
-/* 0300 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0300 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 0304 */ sw     $zero, 0x10($sp)
 /* 0308 */ or     $a0, $s1, $zero
 /* 030C */ lw     $t8, 0x0($t8)
@@ -252,7 +252,7 @@ glabel SC_totempole_control
 /* 0314 */ or     $a2, $zero, $zero
 /* 0318 */ lw     $t0, 0x0($t8)
 /* 031C */ or     $a3, $zero, $zero
-/* 0320 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 0320 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x30($sp)
@@ -260,10 +260,10 @@ glabel SC_totempole_control
 /* 0330 */ lw     $a0, 0x8($s0)
 /* 0334 */ beql   $a0, $zero, .L360
 /* 0338 */ lw     $t3, 0x58($sp)
-/* 033C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 033C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0340 */ lw     $t1, 0x0($t1)
 /* 0344 */ lw     $t2, 0x0($t1)
-/* 0348 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0348 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x30($sp)
@@ -349,12 +349,12 @@ glabel SC_totempole_free
 /* 045C */ lw     $a1, 0x8($v0)
 /* 0460 */ beql   $a1, $zero, .L498
 /* 0464 */ lw     $ra, 0x1C($sp)
-/* 0468 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0468 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 046C */ sw     $v0, 0x24($sp)
 /* 0470 */ or     $a0, $a1, $zero
 /* 0474 */ lw     $t6, 0x0($t6)
 /* 0478 */ lw     $t7, 0x0($t6)
-/* 047C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 047C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
 /* 0488 */ lw     $v0, 0x24($sp)

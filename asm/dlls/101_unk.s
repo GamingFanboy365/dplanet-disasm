@@ -13,9 +13,9 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_800160E0, 0x14
-got_import func_80016110, 0x18
-got_import func_80016144, 0x1C
+got_import arctan2f, 0x14
+got_import sinCosF_A, 0x18
+got_import sinCosF_B, 0x1C
 got_import sqrtf, 0x20
 got_import mmFree, 0x24
 dll_gp_relocs
@@ -91,7 +91,7 @@ glabel dll101_func_18
 /* 00D4 */ lw     $v0, 0x48($sp)
 /* 00D8 */ swc1   $f0, 0xC($t4)
 /* 00DC */ lw     $a1, 0x0($v1)
-/* 00E0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 00E0 */ lw     $t9, GOT_arctan2f($gp)
 /* 00E4 */ lwc1   $f4, 0xC($v0)
 /* 00E8 */ lwc1   $f8, 0x14($v0)
 /* 00EC */ lwc1   $f6, 0x0($a1)
@@ -104,7 +104,7 @@ glabel dll101_func_18
 /* 0108 */ sw     $v0, 0x2C($sp)
 /* 010C */ lw     $v1, GOT_bss($gp)
 /* 0110 */ lw     $a0, 0xA0($t5)
-/* 0114 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0114 */ lw     $t9, GOT_arctan2f($gp)
 /* 0118 */ addiu  $v1, $v1, %lo(bss_0)
 /* 011C */ lw     $a1, 0x0($v1)
 /* 0120 */ lwc1   $f16, 0xC($a0)
@@ -147,7 +147,7 @@ glabel dll101_func_17C
 /* 01A0 */ lw     $v0, 0xA0($s0)
 /* 01A4 */ beql   $v0, $zero, .L2B4
 /* 01A8 */ lw     $ra, 0x24($sp)
-/* 01AC */ lw     $t9, GOT_func_80016110($gp)
+/* 01AC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 01B0 */ lh     $a0, 0x0($v0)
 /* 01B4 */ sw     $v0, 0x28($sp)
 /* 01B8 */ jalr   $t9
@@ -155,7 +155,7 @@ glabel dll101_func_17C
 /* 01C0 */ lw     $gp, 0x20($sp)
 /* 01C4 */ lw     $v0, 0x28($sp)
 /* 01C8 */ mov.s  $f20, $f0
-/* 01CC */ lw     $t9, GOT_func_80016144($gp)
+/* 01CC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 01D0 */ lh     $a0, 0x0($v0)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
@@ -184,7 +184,7 @@ glabel dll101_func_17C
 /* 0234 */ swc1   $f16, 0x14($s0)
 /* 0238 */ lwc1   $f4, 0x10($v0)
 /* 023C */ lwc1   $f6, 0xC($v0)
-/* 0240 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0240 */ lw     $t9, GOT_arctan2f($gp)
 /* 0244 */ sub.s  $f10, $f8, $f4
 /* 0248 */ sub.s  $f20, $f18, $f6
 /* 024C */ swc1   $f10, 0x2C($sp)
@@ -207,7 +207,7 @@ glabel dll101_func_17C
 /* 0290 */ lw     $gp, 0x20($sp)
 /* 0294 */ lwc1   $f12, 0x2C($sp)
 /* 0298 */ mov.s  $f14, $f0
-/* 029C */ lw     $t9, GOT_func_800160E0($gp)
+/* 029C */ lw     $t9, GOT_arctan2f($gp)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x20($sp)

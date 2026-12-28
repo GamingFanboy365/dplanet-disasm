@@ -18,10 +18,10 @@ dll_header_end
 
 dll_got
 got_import func_8005D6C8, 0x10
-got_import func_8000DAA4, 0x14
+got_import fontSetWindowCoords, 0x14
 got_import func_8000E7D8, 0x18
 got_import func_8000DB50, 0x1C
-got_import func_8000DC54, 0x20
+got_import fontSetWindowTextColour, 0x20
 got_import func_8000E49C, 0x24
 got_func   dll73_func_6D0, 0x28
 got_import D_8008C958, 0x2C
@@ -95,7 +95,7 @@ glabel dll73_func_6C
 /* 00A8 */ lw     $gp, 0x20($sp)
 /* 00AC */ lw     $a3, 0x28($sp)
 /* 00B0 */ srl    $t7, $v0, 16
-/* 00B4 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 00B4 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 00B8 */ andi   $t6, $a3, 0xFFFF
 /* 00BC */ or     $a3, $t6, $zero
 /* 00C0 */ sw     $t7, 0x10($sp)
@@ -151,7 +151,7 @@ glabel dll73_func_118
 /* 017C */ lw     $gp, 0x20($sp)
 /* 0180 */ lw     $t0, 0x2C($sp)
 /* 0184 */ lw     $a1, 0x34($sp)
-/* 0188 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 0188 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 018C */ srl    $t2, $v0, 16
 /* 0190 */ andi   $t1, $t0, 0xFFFF
 /* 0194 */ sw     $t2, 0x10($sp)
@@ -257,7 +257,7 @@ glabel dll73_func_204
 /* 0314 */ cvt.s.w $f12, $f10
 .L318:
 /* 0318 */ trunc.w.s $f18, $f12
-/* 031C */ lw     $t9, GOT_func_8000DC54($gp)
+/* 031C */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 0320 */ addiu  $a2, $zero, 0xFF
 /* 0324 */ addiu  $a3, $zero, 0xFF
 /* 0328 */ mfc1   $t6, $f18
@@ -286,7 +286,7 @@ glabel dll73_func_204
 /* 0384 */ lw     $gp, 0x20($sp)
 /* 0388 */ addiu  $a0, $zero, 0x1
 /* 038C */ trunc.w.s $f6, $f4
-/* 0390 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 0390 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 0394 */ addiu  $a1, $zero, 0xFF
 /* 0398 */ addiu  $a2, $zero, 0xFF
 /* 039C */ mfc1   $t0, $f6
@@ -303,7 +303,7 @@ glabel dll73_func_204
 /* 03C8 */ b      .L404
 /* 03CC */ lw     $gp, 0x20($sp)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 03D0 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 03D4 */ addiu  $a0, $zero, 0x1
 /* 03D8 */ addiu  $a3, $zero, 0xFF
 /* 03DC */ sw     $zero, 0x10($sp)
@@ -525,7 +525,7 @@ glabel dll73_func_6D0
 /* 06E0 */ sw     $ra, 0x24($sp)
 /* 06E4 */ sw     $gp, 0x20($sp)
 /* 06E8 */ sw     $a0, 0x28($sp)
-/* 06EC */ lw     $t9, GOT_func_8000DC54($gp)
+/* 06EC */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 06F0 */ addiu  $t6, $zero, 0xFF
 /* 06F4 */ sw     $t6, 0x14($sp)
 /* 06F8 */ addiu  $a0, $zero, 0x1

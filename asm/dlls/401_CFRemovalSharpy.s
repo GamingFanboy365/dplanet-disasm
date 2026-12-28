@@ -18,7 +18,7 @@ dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
 got_import func_80023914, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_8001621C, 0x20
 got_import func_80014670, 0x24
 got_import func_800267A4, 0x28
@@ -27,21 +27,21 @@ got_import func_80022274, 0x30
 got_import D_8008C950, 0x34
 got_import func_80024108, 0x38
 got_import func_80025F40, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_amsfx, 0x40
 got_import func_80023D30, 0x44
 got_import func_8003168C, 0x48
 got_import func_80035000, 0x4C
 got_import D_80092A74, 0x50
 got_import D_80092A70, 0x54
-got_import D_8008CA08, 0x58
+got_import gDLL_scaledump, 0x58
 got_import func_80031238, 0x5C
 got_import func_8002493C, 0x60
-got_import func_800160E0, 0x64
+got_import arctan2f, 0x64
 got_import func_80016298, 0x68
-got_import func_80016110, 0x6C
-got_import func_80016144, 0x70
+got_import sinCosF_A, 0x6C
+got_import sinCosF_B, 0x70
 got_import sqrtf, 0x74
-got_import D_8008C9E4, 0x78
+got_import gDLL_curves, 0x78
 got_import func_800053B0, 0x7C
 got_import func_8007F220, 0x80
 dll_gp_relocs
@@ -179,13 +179,13 @@ glabel CFRemovalSharpy_control
 /* 0190 */ jr     $t7
 /* 0194 */ nop
 .L198:
-/* 0198 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0198 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 019C */ or     $a0, $zero, $zero
 /* 01A0 */ or     $a1, $s1, $zero
 /* 01A4 */ lw     $t8, 0x0($t8)
 /* 01A8 */ addiu  $a2, $zero, -0x1
 /* 01AC */ lw     $t9, 0x0($t8)
-/* 01B0 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 01B0 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x28($sp)
@@ -418,7 +418,7 @@ glabel CFRemovalSharpy_update
 /* 0508 */ lw     $ra, 0x2C($sp)
 /* 050C */ lbu    $t8, 0xAF($a0)
 /* 0510 */ addiu  $t0, $zero, 0x5
-/* 0514 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0514 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0518 */ andi   $t9, $t8, 0x8
 /* 051C */ sb     $t9, 0xAF($a0)
 /* 0520 */ sb     $t0, 0x13A($s0)
@@ -430,7 +430,7 @@ glabel CFRemovalSharpy_update
 /* 0538 */ lw     $t2, 0x0($t1)
 /* 053C */ addiu  $a1, $zero, 0x23A
 /* 0540 */ addiu  $a2, $zero, 0x7F
-/* 0544 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0544 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0548 */ or     $a3, $zero, $zero
 /* 054C */ jalr   $t9
 /* 0550 */ nop
@@ -560,14 +560,14 @@ glabel CFRemovalSharpy_print
 /* 0728 */ nop
 /* 072C */ bc1f   .L768
 /* 0730 */ nop
-/* 0734 */ lw     $t8, GOT_D_8008CA08($gp)
+/* 0734 */ lw     $t8, GOT_gDLL_scaledump($gp)
 /* 0738 */ sw     $t0, 0x44($sp)
 /* 073C */ or     $a0, $s0, $zero
 /* 0740 */ lw     $t8, 0x0($t8)
 /* 0744 */ addiu  $a1, $zero, 0x32F
 /* 0748 */ addiu  $a2, $t0, 0x4
 /* 074C */ lw     $t9, 0x0($t8)
-/* 0750 */ lw     $t9, 0xC($t9)  # D_8008CA08[2]
+/* 0750 */ lw     $t9, 0xC($t9)  # gDLL_scaledump[2]
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
 /* 075C */ lw     $t0, 0x44($sp)
@@ -580,24 +580,24 @@ glabel CFRemovalSharpy_print
 /* 0774 */ nop
 /* 0778 */ bc1fl  .L7D8
 /* 077C */ lw     $ra, 0x24($sp)
-/* 0780 */ lw     $t3, GOT_D_8008CA08($gp)
+/* 0780 */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 0784 */ addiu  $a2, $t0, 0x4
 /* 0788 */ sw     $a2, 0x28($sp)
 /* 078C */ lw     $t3, 0x0($t3)
 /* 0790 */ or     $a0, $s0, $zero
 /* 0794 */ addiu  $a1, $zero, 0x330
 /* 0798 */ lw     $t4, 0x0($t3)
-/* 079C */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 079C */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ lw     $gp, 0x20($sp)
 /* 07AC */ lw     $a2, 0x28($sp)
 /* 07B0 */ or     $a0, $s0, $zero
-/* 07B4 */ lw     $t5, GOT_D_8008CA08($gp)
+/* 07B4 */ lw     $t5, GOT_gDLL_scaledump($gp)
 /* 07B8 */ addiu  $a1, $zero, 0x330
 /* 07BC */ lw     $t5, 0x0($t5)
 /* 07C0 */ lw     $t6, 0x0($t5)
-/* 07C4 */ lw     $t9, 0xC($t6)  # D_8008CA08[2]
+/* 07C4 */ lw     $t9, 0xC($t6)  # gDLL_scaledump[2]
 /* 07C8 */ jalr   $t9
 /* 07CC */ nop
 /* 07D0 */ lw     $gp, 0x20($sp)
@@ -825,7 +825,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0AE0 */ lw     $gp, 0x20($sp)
 /* 0AE4 */ sub.s  $f14, $f18, $f2
 /* 0AE8 */ mul.s  $f4, $f12, $f12
-/* 0AEC */ lw     $t9, GOT_func_800160E0($gp)
+/* 0AEC */ lw     $t9, GOT_arctan2f($gp)
 /* 0AF0 */ mul.s  $f6, $f14, $f14
 /* 0AF4 */ add.s  $f8, $f4, $f6
 /* 0AF8 */ swc1   $f8, 0x4C($sp)
@@ -950,7 +950,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0CB0 */ swc1   $f0, 0x50($sp)
 /* 0CB4 */ lw     $gp, 0x20($sp)
 /* 0CB8 */ lwc1   $f6, 0xC($s1)
-/* 0CBC */ lw     $t9, GOT_func_80016110($gp)
+/* 0CBC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0CC0 */ swc1   $f6, 0x58($sp)
 /* 0CC4 */ lwc1   $f14, 0x14($s1)
 /* 0CC8 */ lh     $a0, 0x138($s0)
@@ -963,7 +963,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0CE4 */ lwc1   $f16, 0xC($t5)
 /* 0CE8 */ add.s  $f18, $f10, $f16
 /* 0CEC */ swc1   $f18, 0xC($s1)
-/* 0CF0 */ lw     $t9, GOT_func_80016144($gp)
+/* 0CF0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0CF4 */ lh     $a0, 0x138($s0)
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ nop
@@ -1000,7 +1000,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0D78 */ lw     $gp, 0x20($sp)
 /* 0D7C */ lwc1   $f14, 0x54($sp)
 /* 0D80 */ lwc1   $f12, 0x58($sp)
-/* 0D84 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D84 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D88 */ jalr   $t9
 /* 0D8C */ nop
 /* 0D90 */ lh     $v1, 0x46($sp)
@@ -1216,7 +1216,7 @@ glabel CFRemovalSharpy_func_1040
 /* 1088 */ sw     $t8, 0x28($sp)
 /* 108C */ sw     $t9, 0x2C($sp)
 .L1090:
-/* 1090 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 1090 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 1094 */ lw     $t0, 0x3C($sp)
 /* 1098 */ lw     $a0, 0x34($sp)
 /* 109C */ lw     $t1, 0x0($t1)
@@ -1225,7 +1225,7 @@ glabel CFRemovalSharpy_func_1040
 /* 10A8 */ lw     $t2, 0x0($t1)
 /* 10AC */ lw     $a2, 0x40($sp)
 /* 10B0 */ addiu  $a3, $sp, 0x28
-/* 10B4 */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 10B4 */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 10B8 */ jalr   $t9
 /* 10BC */ nop
 /* 10C0 */ lw     $gp, 0x20($sp)
@@ -1260,12 +1260,12 @@ glabel CFRemovalSharpy_func_10D4
 /* 112C */ beql   $t6, $zero, .L1168
 /* 1130 */ lwc1   $f4, 0x68($a2)
 .L1134:
-/* 1134 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 1134 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 1138 */ sw     $a2, 0x2C($sp)
 /* 113C */ or     $a0, $a2, $zero
 /* 1140 */ lw     $t7, 0x0($t7)
 /* 1144 */ lw     $t8, 0x0($t7)
-/* 1148 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 1148 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 114C */ jalr   $t9
 /* 1150 */ nop
 /* 1154 */ lw     $gp, 0x18($sp)
@@ -1380,7 +1380,7 @@ glabel CFRemovalSharpy_func_118C
 /* 12F0 */ mul.s  $f18, $f6, $f10
 /* 12F4 */ add.s  $f4, $f16, $f18
 /* 12F8 */ swc1   $f4, 0x14($a3)
-/* 12FC */ lw     $t9, GOT_func_800160E0($gp)
+/* 12FC */ lw     $t9, GOT_arctan2f($gp)
 /* 1300 */ lwc1   $f14, 0x3C($sp)
 /* 1304 */ lwc1   $f12, 0x44($sp)
 /* 1308 */ jalr   $t9
@@ -1497,7 +1497,7 @@ glabel CFRemovalSharpy_func_1460
 /* 14A4 */ sw     $t8, 0x2C($sp)
 /* 14A8 */ sw     $t9, 0x30($sp)
 .L14AC:
-/* 14AC */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 14AC */ lw     $t1, GOT_gDLL_curves($gp)
 /* 14B0 */ lwc1   $f12, 0xC($a0)
 /* 14B4 */ lwc1   $f14, 0x10($a0)
 /* 14B8 */ lw     $t1, 0x0($t1)
@@ -1506,16 +1506,16 @@ glabel CFRemovalSharpy_func_1460
 /* 14C4 */ sw     $t0, 0x10($sp)
 /* 14C8 */ lw     $t2, 0x0($t1)
 /* 14CC */ addiu  $a3, $sp, 0x2C
-/* 14D0 */ lw     $t9, 0x14($t2)  # D_8008C9E4[4]
+/* 14D0 */ lw     $t9, 0x14($t2)  # gDLL_curves[4]
 /* 14D4 */ jalr   $t9
 /* 14D8 */ nop
 /* 14DC */ lw     $gp, 0x20($sp)
 /* 14E0 */ bltz   $v0, .L1520
 /* 14E4 */ or     $a0, $v0, $zero
-/* 14E8 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 14E8 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 14EC */ lw     $t3, 0x0($t3)
 /* 14F0 */ lw     $t4, 0x0($t3)
-/* 14F4 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 14F4 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 14F8 */ jalr   $t9
 /* 14FC */ nop
 /* 1500 */ lw     $v1, 0x40($sp)
@@ -1592,7 +1592,7 @@ glabel CFRemovalSharpy_func_1530
 /* 1608 */ addiu  $t7, $zero, -0x1
 /* 160C */ sw     $t7, 0xDC($s0)
 .L1610:
-/* 1610 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1610 */ lw     $t9, GOT_arctan2f($gp)
 /* 1614 */ lwc1   $f8, 0xC($s0)
 /* 1618 */ lwc1   $f10, 0x80($s0)
 /* 161C */ lwc1   $f16, 0x14($s0)

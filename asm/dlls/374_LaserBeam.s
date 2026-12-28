@@ -17,11 +17,11 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9A4, 0x18
-got_import func_80016144, 0x1C
-got_import func_80016110, 0x20
+got_import gDLL_amsfx, 0x18
+got_import sinCosF_B, 0x1C
+got_import sinCosF_A, 0x20
 got_import func_800311E4, 0x24
-got_import func_80014ED0, 0x28
+got_import mtxfTransformPoint, 0x28
 got_import sqrtf, 0x2C
 got_import func_80023914, 0x30
 got_import D_8008C950, 0x34
@@ -131,10 +131,10 @@ glabel LaserBeam_control
 /* 0130 */ sb     $zero, 0x23($s4)
 /* 0134 */ beql   $a0, $zero, .L678
 /* 0138 */ lw     $ra, 0x6C($sp)
-/* 013C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 013C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0140 */ lw     $t7, 0x0($t7)
 /* 0144 */ lw     $t8, 0x0($t7)
-/* 0148 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0148 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x68($sp)
@@ -144,7 +144,7 @@ glabel LaserBeam_control
 .L164:
 /* 0164 */ bnel   $t0, $zero, .L1A8
 /* 0168 */ lh     $t3, 0x1A($s0)
-/* 016C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 016C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0170 */ sw     $zero, 0x10($sp)
 /* 0174 */ sw     $zero, 0x14($sp)
 /* 0178 */ lw     $t1, 0x0($t1)
@@ -153,14 +153,14 @@ glabel LaserBeam_control
 /* 0184 */ lw     $t2, 0x0($t1)
 /* 0188 */ addiu  $a1, $zero, 0x135
 /* 018C */ addiu  $a2, $zero, 0x7F
-/* 0190 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0190 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0194 */ addiu  $a3, $s4, 0x4
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x68($sp)
 /* 01A4 */ lh     $t3, 0x1A($s0)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_80016144($gp)
+/* 01A8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 01AC */ lh     $a0, 0x0($s3)
 /* 01B0 */ mtc1   $t3, $f4
 /* 01B4 */ nop
@@ -171,7 +171,7 @@ glabel LaserBeam_control
 /* 01C8 */ lw     $gp, 0x68($sp)
 /* 01CC */ mov.s  $f28, $f0
 /* 01D0 */ lh     $a0, 0x0($s3)
-/* 01D4 */ lw     $t9, GOT_func_80016110($gp)
+/* 01D4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ swc1   $f0, 0xE8($sp)
@@ -277,7 +277,7 @@ glabel LaserBeam_control
 /* 0368 */ addiu  $t4, $sp, 0xA4
 /* 036C */ lbu    $t1, 0x10C($v0)
 /* 0370 */ sw     $t9, 0x10($sp)
-/* 0374 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0374 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0378 */ sll    $t2, $t1, 6
 /* 037C */ addu   $s0, $v0, $t2
 /* 0380 */ mfc1   $a1, $f16
@@ -290,7 +290,7 @@ glabel LaserBeam_control
 /* 039C */ lw     $gp, 0x68($sp)
 /* 03A0 */ addiu  $t5, $sp, 0x90
 /* 03A4 */ addiu  $t6, $sp, 0x94
-/* 03A8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 03A8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 03AC */ addiu  $t7, $sp, 0x98
 /* 03B0 */ sw     $t7, 0x18($sp)
 /* 03B4 */ sw     $t6, 0x14($sp)
@@ -459,11 +459,11 @@ glabel LaserBeam_control
 /* 0610 */ mtc1   $zero, $f20
 /* 0614 */ beql   $a0, $zero, .L640
 /* 0618 */ addiu  $t1, $zero, 0xFF
-/* 061C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 061C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0620 */ andi   $a1, $s0, 0xFF
 /* 0624 */ lw     $t8, 0x0($t8)
 /* 0628 */ lw     $t0, 0x0($t8)
-/* 062C */ lw     $t9, 0x14($t0)  # D_8008C9A4[4]
+/* 062C */ lw     $t9, 0x14($t0)  # gDLL_amsfx[4]
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ lw     $gp, 0x68($sp)
@@ -733,11 +733,11 @@ glabel LaserBeam_free
 /* 0A24 */ lw     $a1, 0x4($v0)
 /* 0A28 */ beql   $a1, $zero, .LA54
 /* 0A2C */ lw     $ra, 0x1C($sp)
-/* 0A30 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0A30 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0A34 */ or     $a0, $a1, $zero
 /* 0A38 */ lw     $t6, 0x0($t6)
 /* 0A3C */ lw     $t7, 0x0($t6)
-/* 0A40 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0A40 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0A44 */ jalr   $t9
 /* 0A48 */ nop
 /* 0A4C */ lw     $gp, 0x18($sp)

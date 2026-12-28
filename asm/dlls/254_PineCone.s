@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80035000, 0x10
-got_import D_8008C9B4, 0x14
+got_import gDLL_expgfx, 0x14
 dll_gp_relocs
     .word PineCone_print
     .word PineCone_free
@@ -89,10 +89,10 @@ glabel PineCone_free
 /* 00A8 */ sw     $ra, 0x1C($sp)
 /* 00AC */ sw     $gp, 0x18($sp)
 /* 00B0 */ sw     $a1, 0x24($sp)
-/* 00B4 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 00B4 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 00B8 */ lw     $t6, 0x0($t6)
 /* 00BC */ lw     $t7, 0x0($t6)
-/* 00C0 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 00C0 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $gp, 0x18($sp)

@@ -20,11 +20,11 @@ got_import func_80000450, 0x14
 got_import func_80023914, 0x18
 got_import func_80016298, 0x1C
 got_import D_8008C958, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import func_80014670, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import func_80035000, 0x30
-got_import D_8008C9B4, 0x34
+got_import gDLL_expgfx, 0x34
 got_import func_80060B20, 0x38
 got_import func_8001621C, 0x3C
 dll_gp_relocs
@@ -350,14 +350,14 @@ glabel VFP_stepstone_control
 /* 0484 */ lw     $gp, 0x28($sp)
 /* 0488 */ bnez   $v0, .L4D8
 /* 048C */ lw     $t0, 0x38($sp)
-/* 0490 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0490 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0494 */ sw     $t0, 0x38($sp)
 /* 0498 */ or     $a0, $zero, $zero
 /* 049C */ lw     $t9, 0x0($t9)
 /* 04A0 */ or     $a1, $s0, $zero
 /* 04A4 */ addiu  $a2, $zero, -0x1
 /* 04A8 */ lw     $t1, 0x0($t9)
-/* 04AC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 04AC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ lw     $gp, 0x28($sp)
@@ -458,7 +458,7 @@ glabel VFP_stepstone_control
 /* 0624 */ sh     $t3, 0xE($t0)
 /* 0628 */ bnez   $t4, .LA38
 /* 062C */ nop
-/* 0630 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0630 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0634 */ sw     $zero, 0x10($sp)
 /* 0638 */ sw     $zero, 0x14($sp)
 /* 063C */ lw     $t5, 0x0($t5)
@@ -467,7 +467,7 @@ glabel VFP_stepstone_control
 /* 0648 */ lw     $t6, 0x0($t5)
 /* 064C */ or     $a0, $s0, $zero
 /* 0650 */ addiu  $a1, $zero, 0x6EC
-/* 0654 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0654 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0658 */ addiu  $a2, $zero, 0x43
 /* 065C */ addiu  $a3, $t0, 0x8
 /* 0660 */ jalr   $t9
@@ -490,7 +490,7 @@ glabel VFP_stepstone_control
 /* 06A0 */ sh     $t8, 0xE($t0)
 /* 06A4 */ bnel   $t1, $zero, .LA3C
 /* 06A8 */ lw     $ra, 0x2C($sp)
-/* 06AC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 06AC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 06B0 */ sw     $zero, 0x10($sp)
 /* 06B4 */ sw     $zero, 0x14($sp)
 /* 06B8 */ lw     $t2, 0x0($t2)
@@ -499,7 +499,7 @@ glabel VFP_stepstone_control
 /* 06C4 */ lw     $t3, 0x0($t2)
 /* 06C8 */ or     $a0, $s0, $zero
 /* 06CC */ addiu  $a1, $zero, 0x6EC
-/* 06D0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 06D0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 06D4 */ addiu  $a2, $zero, 0x43
 /* 06D8 */ addiu  $a3, $t0, 0x8
 /* 06DC */ jalr   $t9
@@ -562,12 +562,12 @@ glabel VFP_stepstone_control
 /* 07B4 */ sh     $t1, 0xE($t0)
 /* 07B8 */ beql   $a0, $zero, .L7F4
 /* 07BC */ addiu  $t4, $zero, 0x64
-/* 07C0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 07C0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 07C4 */ sw     $a3, 0x34($sp)
 /* 07C8 */ sw     $t0, 0x38($sp)
 /* 07CC */ lw     $t2, 0x0($t2)
 /* 07D0 */ lw     $t3, 0x0($t2)
-/* 07D4 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 07D4 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 07D8 */ jalr   $t9
 /* 07DC */ nop
 /* 07E0 */ lw     $t0, 0x38($sp)
@@ -601,12 +601,12 @@ glabel VFP_stepstone_control
 .L848:
 /* 0848 */ beqz   $a0, .L880
 /* 084C */ nop
-/* 0850 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0850 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0854 */ sw     $a3, 0x34($sp)
 /* 0858 */ sw     $t0, 0x38($sp)
 /* 085C */ lw     $t6, 0x0($t6)
 /* 0860 */ lw     $t7, 0x0($t6)
-/* 0864 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0864 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0868 */ jalr   $t9
 /* 086C */ nop
 /* 0870 */ lw     $t0, 0x38($sp)
@@ -661,12 +661,12 @@ glabel VFP_stepstone_control
 /* 0928 */ sh     $t2, 0xE($t0)
 /* 092C */ beqz   $a0, .L964
 /* 0930 */ sh     $t3, 0x14($t0)
-/* 0934 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0934 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0938 */ sw     $a3, 0x34($sp)
 /* 093C */ sw     $t0, 0x38($sp)
 /* 0940 */ lw     $t4, 0x0($t4)
 /* 0944 */ lw     $t5, 0x0($t4)
-/* 0948 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0948 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $t0, 0x38($sp)
@@ -699,12 +699,12 @@ glabel VFP_stepstone_control
 /* 09B8 */ sh     $t7, 0xE($t0)
 /* 09BC */ beqz   $a0, .L9F4
 /* 09C0 */ sh     $t8, 0x14($t0)
-/* 09C4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09C4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09C8 */ sw     $a3, 0x34($sp)
 /* 09CC */ sw     $t0, 0x38($sp)
 /* 09D0 */ lw     $t1, 0x0($t1)
 /* 09D4 */ lw     $t2, 0x0($t1)
-/* 09D8 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 09D8 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ lw     $t0, 0x38($sp)
@@ -777,13 +777,13 @@ glabel VFP_stepstone_free
 /* 0ABC */ sw     $ra, 0x24($sp)
 /* 0AC0 */ sw     $gp, 0x20($sp)
 /* 0AC4 */ sw     $a1, 0x34($sp)
-/* 0AC8 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0AC8 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0ACC */ lw     $t6, 0xB8($a0)
 /* 0AD0 */ sw     $a0, 0x30($sp)
 /* 0AD4 */ lw     $t7, 0x0($t7)
 /* 0AD8 */ sw     $t6, 0x2C($sp)
 /* 0ADC */ lw     $t8, 0x0($t7)
-/* 0AE0 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0AE0 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0AE4 */ jalr   $t9
 /* 0AE8 */ nop
 /* 0AEC */ lw     $t0, 0x2C($sp)
@@ -791,10 +791,10 @@ glabel VFP_stepstone_free
 /* 0AF4 */ lw     $a0, 0x8($t0)
 /* 0AF8 */ beqz   $a0, .LB24
 /* 0AFC */ nop
-/* 0B00 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0B00 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0B04 */ lw     $t1, 0x0($t1)
 /* 0B08 */ lw     $t2, 0x0($t1)
-/* 0B0C */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0B0C */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
 /* 0B18 */ lw     $t3, 0x2C($sp)
@@ -897,13 +897,13 @@ glabel VFP_stepstone_func_B7C
 /* 0C74 */ nop
 /* 0C78 */ bnez   $v0, .LCC0
 /* 0C7C */ lw     $gp, 0x30($sp)
-/* 0C80 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0C80 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0C84 */ addiu  $a0, $zero, 0x4
 /* 0C88 */ or     $a1, $s1, $zero
 /* 0C8C */ lw     $t9, 0x0($t9)
 /* 0C90 */ addiu  $a2, $zero, -0x1
 /* 0C94 */ lw     $t0, 0x0($t9)
-/* 0C98 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0C98 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0C9C */ jalr   $t9
 /* 0CA0 */ nop
 /* 0CA4 */ lw     $gp, 0x30($sp)
@@ -1023,7 +1023,7 @@ glabel VFP_stepstone_func_B7C
 /* 0E4C */ sh     $t6, 0xE($s0)
 /* 0E50 */ bnel   $t7, $zero, .L119C
 /* 0E54 */ lw     $ra, 0x34($sp)
-/* 0E58 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0E58 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0E5C */ sw     $zero, 0x10($sp)
 /* 0E60 */ sw     $zero, 0x14($sp)
 /* 0E64 */ lw     $t8, 0x0($t8)
@@ -1032,7 +1032,7 @@ glabel VFP_stepstone_func_B7C
 /* 0E70 */ lw     $t0, 0x0($t8)
 /* 0E74 */ addiu  $a1, $zero, 0x6EC
 /* 0E78 */ addiu  $a2, $zero, 0x43
-/* 0E7C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0E7C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0E80 */ addiu  $a3, $s0, 0x8
 /* 0E84 */ jalr   $t9
 /* 0E88 */ nop
@@ -1053,7 +1053,7 @@ glabel VFP_stepstone_func_B7C
 /* 0EC0 */ sh     $t1, 0xE($s0)
 /* 0EC4 */ bnel   $t2, $zero, .L119C
 /* 0EC8 */ lw     $ra, 0x34($sp)
-/* 0ECC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0ECC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0ED0 */ sw     $zero, 0x10($sp)
 /* 0ED4 */ sw     $zero, 0x14($sp)
 /* 0ED8 */ lw     $t3, 0x0($t3)
@@ -1062,7 +1062,7 @@ glabel VFP_stepstone_func_B7C
 /* 0EE4 */ lw     $t4, 0x0($t3)
 /* 0EE8 */ addiu  $a1, $zero, 0x6EC
 /* 0EEC */ addiu  $a2, $zero, 0x43
-/* 0EF0 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0EF0 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0EF4 */ addiu  $a3, $s0, 0x8
 /* 0EF8 */ jalr   $t9
 /* 0EFC */ nop
@@ -1086,7 +1086,7 @@ glabel VFP_stepstone_func_B7C
 /* 0F40 */ sh     $t5, 0xE($s0)
 /* 0F44 */ bnel   $t6, $zero, .L119C
 /* 0F48 */ lw     $ra, 0x34($sp)
-/* 0F4C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0F4C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0F50 */ sw     $zero, 0x10($sp)
 /* 0F54 */ sw     $zero, 0x14($sp)
 /* 0F58 */ lw     $t7, 0x0($t7)
@@ -1095,7 +1095,7 @@ glabel VFP_stepstone_func_B7C
 /* 0F64 */ lw     $t8, 0x0($t7)
 /* 0F68 */ addiu  $a1, $zero, 0x6EC
 /* 0F6C */ addiu  $a2, $zero, 0x43
-/* 0F70 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0F70 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0F74 */ addiu  $a3, $s0, 0x8
 /* 0F78 */ jalr   $t9
 /* 0F7C */ nop
@@ -1112,7 +1112,7 @@ glabel VFP_stepstone_func_B7C
 /* 0FA4 */ sh     $t0, 0xE($s0)
 /* 0FA8 */ bnel   $t1, $zero, .L119C
 /* 0FAC */ lw     $ra, 0x34($sp)
-/* 0FB0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0FB0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0FB4 */ sw     $zero, 0x10($sp)
 /* 0FB8 */ sw     $zero, 0x14($sp)
 /* 0FBC */ lw     $t2, 0x0($t2)
@@ -1121,20 +1121,20 @@ glabel VFP_stepstone_func_B7C
 /* 0FC8 */ lw     $t3, 0x0($t2)
 /* 0FCC */ addiu  $a1, $zero, 0x6EC
 /* 0FD0 */ addiu  $a2, $zero, 0x43
-/* 0FD4 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0FD4 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0FD8 */ addiu  $a3, $s0, 0x8
 /* 0FDC */ jalr   $t9
 /* 0FE0 */ nop
 /* 0FE4 */ b      .L1198
 /* 0FE8 */ lw     $gp, 0x30($sp)
 .LFEC:
-/* 0FEC */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0FEC */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0FF0 */ or     $a0, $zero, $zero
 /* 0FF4 */ or     $a1, $s1, $zero
 /* 0FF8 */ lw     $t4, 0x0($t4)
 /* 0FFC */ addiu  $a2, $zero, -0x1
 /* 1000 */ lw     $t5, 0x0($t4)
-/* 1004 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 1004 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 1008 */ jalr   $t9
 /* 100C */ nop
 /* 1010 */ lw     $a0, 0x8($s0)
@@ -1146,23 +1146,23 @@ glabel VFP_stepstone_func_B7C
 /* 1028 */ sh     $t7, 0xE($s0)
 /* 102C */ beqz   $a0, .L1198
 /* 1030 */ sh     $t8, 0x14($s0)
-/* 1034 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1034 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1038 */ lw     $t0, 0x0($t0)
 /* 103C */ lw     $t1, 0x0($t0)
-/* 1040 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 1040 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1044 */ jalr   $t9
 /* 1048 */ nop
 /* 104C */ lw     $gp, 0x30($sp)
 /* 1050 */ b      .L1198
 /* 1054 */ sw     $zero, 0x8($s0)
 .L1058:
-/* 1058 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 1058 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 105C */ addiu  $a0, $zero, 0x1
 /* 1060 */ or     $a1, $s1, $zero
 /* 1064 */ lw     $t2, 0x0($t2)
 /* 1068 */ addiu  $a2, $zero, -0x1
 /* 106C */ lw     $t3, 0x0($t2)
-/* 1070 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 1070 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 1074 */ jalr   $t9
 /* 1078 */ nop
 /* 107C */ lw     $a0, 0x8($s0)
@@ -1174,23 +1174,23 @@ glabel VFP_stepstone_func_B7C
 /* 1094 */ sh     $t5, 0xE($s0)
 /* 1098 */ beqz   $a0, .L1198
 /* 109C */ sh     $t6, 0x14($s0)
-/* 10A0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 10A0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 10A4 */ lw     $t7, 0x0($t7)
 /* 10A8 */ lw     $t8, 0x0($t7)
-/* 10AC */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 10AC */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 10B0 */ jalr   $t9
 /* 10B4 */ nop
 /* 10B8 */ lw     $gp, 0x30($sp)
 /* 10BC */ b      .L1198
 /* 10C0 */ sw     $zero, 0x8($s0)
 .L10C4:
-/* 10C4 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 10C4 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 10C8 */ addiu  $a0, $zero, 0x2
 /* 10CC */ or     $a1, $s1, $zero
 /* 10D0 */ lw     $t0, 0x0($t0)
 /* 10D4 */ addiu  $a2, $zero, -0x1
 /* 10D8 */ lw     $t1, 0x0($t0)
-/* 10DC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 10DC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 10E0 */ jalr   $t9
 /* 10E4 */ nop
 /* 10E8 */ lw     $a0, 0x8($s0)
@@ -1202,23 +1202,23 @@ glabel VFP_stepstone_func_B7C
 /* 1100 */ sh     $t3, 0xE($s0)
 /* 1104 */ beqz   $a0, .L1198
 /* 1108 */ sh     $t4, 0x14($s0)
-/* 110C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 110C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1110 */ lw     $t5, 0x0($t5)
 /* 1114 */ lw     $t6, 0x0($t5)
-/* 1118 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 1118 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 111C */ jalr   $t9
 /* 1120 */ nop
 /* 1124 */ lw     $gp, 0x30($sp)
 /* 1128 */ b      .L1198
 /* 112C */ sw     $zero, 0x8($s0)
 .L1130:
-/* 1130 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 1130 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 1134 */ addiu  $a0, $zero, 0x3
 /* 1138 */ or     $a1, $s1, $zero
 /* 113C */ lw     $t7, 0x0($t7)
 /* 1140 */ addiu  $a2, $zero, -0x1
 /* 1144 */ lw     $t8, 0x0($t7)
-/* 1148 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 1148 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 114C */ jalr   $t9
 /* 1150 */ nop
 /* 1154 */ lw     $a0, 0x8($s0)
@@ -1230,10 +1230,10 @@ glabel VFP_stepstone_func_B7C
 /* 116C */ sh     $t1, 0xE($s0)
 /* 1170 */ beqz   $a0, .L1198
 /* 1174 */ sh     $t2, 0x14($s0)
-/* 1178 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1178 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 117C */ lw     $t3, 0x0($t3)
 /* 1180 */ lw     $t4, 0x0($t3)
-/* 1184 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 1184 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 1188 */ jalr   $t9
 /* 118C */ nop
 /* 1190 */ lw     $gp, 0x30($sp)
@@ -1385,7 +1385,7 @@ glabel VFP_stepstone_func_11AC
 /* 13A4 */ sh     $t7, 0xE($v1)
 /* 13A8 */ bnel   $t8, $zero, .L1720
 /* 13AC */ lw     $ra, 0x2C($sp)
-/* 13B0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 13B0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 13B4 */ sw     $zero, 0x10($sp)
 /* 13B8 */ sw     $zero, 0x14($sp)
 /* 13BC */ lw     $t9, 0x0($t9)
@@ -1394,7 +1394,7 @@ glabel VFP_stepstone_func_11AC
 /* 13C8 */ lw     $t1, 0x0($t9)
 /* 13CC */ addiu  $a2, $zero, 0x43
 /* 13D0 */ addiu  $a3, $v1, 0x8
-/* 13D4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 13D4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 13D8 */ jalr   $t9
 /* 13DC */ nop
 /* 13E0 */ b      .L171C
@@ -1414,7 +1414,7 @@ glabel VFP_stepstone_func_11AC
 /* 1414 */ sh     $t2, 0xE($v1)
 /* 1418 */ bnel   $t3, $zero, .L1720
 /* 141C */ lw     $ra, 0x2C($sp)
-/* 1420 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 1420 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1424 */ sw     $zero, 0x10($sp)
 /* 1428 */ sw     $zero, 0x14($sp)
 /* 142C */ lw     $t4, 0x0($t4)
@@ -1423,7 +1423,7 @@ glabel VFP_stepstone_func_11AC
 /* 1438 */ lw     $t5, 0x0($t4)
 /* 143C */ addiu  $a2, $zero, 0x43
 /* 1440 */ addiu  $a3, $v1, 0x8
-/* 1444 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1444 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1448 */ jalr   $t9
 /* 144C */ nop
 /* 1450 */ b      .L171C
@@ -1445,7 +1445,7 @@ glabel VFP_stepstone_func_11AC
 /* 148C */ sh     $t6, 0xE($v1)
 /* 1490 */ bnel   $t7, $zero, .L1720
 /* 1494 */ lw     $ra, 0x2C($sp)
-/* 1498 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1498 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 149C */ sw     $zero, 0x10($sp)
 /* 14A0 */ sw     $zero, 0x14($sp)
 /* 14A4 */ lw     $t8, 0x0($t8)
@@ -1454,7 +1454,7 @@ glabel VFP_stepstone_func_11AC
 /* 14B0 */ lw     $t1, 0x0($t8)
 /* 14B4 */ addiu  $a2, $zero, 0x43
 /* 14B8 */ addiu  $a3, $v1, 0x8
-/* 14BC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 14BC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 14C0 */ jalr   $t9
 /* 14C4 */ nop
 /* 14C8 */ b      .L171C
@@ -1470,7 +1470,7 @@ glabel VFP_stepstone_func_11AC
 /* 14EC */ sh     $t2, 0xE($v1)
 /* 14F0 */ bnel   $t3, $zero, .L1720
 /* 14F4 */ lw     $ra, 0x2C($sp)
-/* 14F8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 14F8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 14FC */ sw     $zero, 0x10($sp)
 /* 1500 */ sw     $zero, 0x14($sp)
 /* 1504 */ lw     $t4, 0x0($t4)
@@ -1479,20 +1479,20 @@ glabel VFP_stepstone_func_11AC
 /* 1510 */ lw     $t5, 0x0($t4)
 /* 1514 */ addiu  $a2, $zero, 0x43
 /* 1518 */ addiu  $a3, $v1, 0x8
-/* 151C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 151C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1520 */ jalr   $t9
 /* 1524 */ nop
 /* 1528 */ b      .L171C
 /* 152C */ lw     $gp, 0x28($sp)
 .L1530:
-/* 1530 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 1530 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 1534 */ sw     $v1, 0x40($sp)
 /* 1538 */ or     $a0, $zero, $zero
 /* 153C */ lw     $t6, 0x0($t6)
 /* 1540 */ lw     $a1, 0x48($sp)
 /* 1544 */ addiu  $a2, $zero, -0x1
 /* 1548 */ lw     $t7, 0x0($t6)
-/* 154C */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 154C */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 1550 */ jalr   $t9
 /* 1554 */ nop
 /* 1558 */ lw     $v1, 0x40($sp)
@@ -1505,11 +1505,11 @@ glabel VFP_stepstone_func_11AC
 /* 1574 */ sh     $t1, 0xE($v1)
 /* 1578 */ beqz   $a0, .L171C
 /* 157C */ sh     $t2, 0x14($v1)
-/* 1580 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1580 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1584 */ sw     $v1, 0x40($sp)
 /* 1588 */ lw     $t3, 0x0($t3)
 /* 158C */ lw     $t4, 0x0($t3)
-/* 1590 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 1590 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 1594 */ jalr   $t9
 /* 1598 */ nop
 /* 159C */ lw     $v1, 0x40($sp)
@@ -1517,14 +1517,14 @@ glabel VFP_stepstone_func_11AC
 /* 15A4 */ b      .L171C
 /* 15A8 */ sw     $zero, 0x8($v1)
 .L15AC:
-/* 15AC */ lw     $t5, GOT_D_8008C97C($gp)
+/* 15AC */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 15B0 */ sw     $v1, 0x40($sp)
 /* 15B4 */ addiu  $a0, $zero, 0x1
 /* 15B8 */ lw     $t5, 0x0($t5)
 /* 15BC */ lw     $a1, 0x48($sp)
 /* 15C0 */ addiu  $a2, $zero, -0x1
 /* 15C4 */ lw     $t6, 0x0($t5)
-/* 15C8 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 15C8 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 15CC */ jalr   $t9
 /* 15D0 */ nop
 /* 15D4 */ lw     $v1, 0x40($sp)
@@ -1537,11 +1537,11 @@ glabel VFP_stepstone_func_11AC
 /* 15F0 */ sh     $t8, 0xE($v1)
 /* 15F4 */ beqz   $a0, .L171C
 /* 15F8 */ sh     $t1, 0x14($v1)
-/* 15FC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 15FC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1600 */ sw     $v1, 0x40($sp)
 /* 1604 */ lw     $t2, 0x0($t2)
 /* 1608 */ lw     $t3, 0x0($t2)
-/* 160C */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 160C */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 1610 */ jalr   $t9
 /* 1614 */ nop
 /* 1618 */ lw     $v1, 0x40($sp)
@@ -1549,14 +1549,14 @@ glabel VFP_stepstone_func_11AC
 /* 1620 */ b      .L171C
 /* 1624 */ sw     $zero, 0x8($v1)
 .L1628:
-/* 1628 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 1628 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 162C */ sw     $v1, 0x40($sp)
 /* 1630 */ addiu  $a0, $zero, 0x2
 /* 1634 */ lw     $t4, 0x0($t4)
 /* 1638 */ lw     $a1, 0x48($sp)
 /* 163C */ addiu  $a2, $zero, -0x1
 /* 1640 */ lw     $t5, 0x0($t4)
-/* 1644 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 1644 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 1648 */ jalr   $t9
 /* 164C */ nop
 /* 1650 */ lw     $v1, 0x40($sp)
@@ -1569,11 +1569,11 @@ glabel VFP_stepstone_func_11AC
 /* 166C */ sh     $t7, 0xE($v1)
 /* 1670 */ beqz   $a0, .L171C
 /* 1674 */ sh     $t8, 0x14($v1)
-/* 1678 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1678 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 167C */ sw     $v1, 0x40($sp)
 /* 1680 */ lw     $t1, 0x0($t1)
 /* 1684 */ lw     $t2, 0x0($t1)
-/* 1688 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 1688 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 168C */ jalr   $t9
 /* 1690 */ nop
 /* 1694 */ lw     $v1, 0x40($sp)
@@ -1581,14 +1581,14 @@ glabel VFP_stepstone_func_11AC
 /* 169C */ b      .L171C
 /* 16A0 */ sw     $zero, 0x8($v1)
 .L16A4:
-/* 16A4 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 16A4 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 16A8 */ sw     $v1, 0x40($sp)
 /* 16AC */ addiu  $a0, $zero, 0x3
 /* 16B0 */ lw     $t3, 0x0($t3)
 /* 16B4 */ lw     $a1, 0x48($sp)
 /* 16B8 */ addiu  $a2, $zero, -0x1
 /* 16BC */ lw     $t4, 0x0($t3)
-/* 16C0 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 16C0 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 16C4 */ jalr   $t9
 /* 16C8 */ nop
 /* 16CC */ lw     $v1, 0x40($sp)
@@ -1601,11 +1601,11 @@ glabel VFP_stepstone_func_11AC
 /* 16E8 */ sh     $t6, 0xE($v1)
 /* 16EC */ beqz   $a0, .L171C
 /* 16F0 */ sh     $t7, 0x14($v1)
-/* 16F4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 16F4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 16F8 */ sw     $v1, 0x40($sp)
 /* 16FC */ lw     $t8, 0x0($t8)
 /* 1700 */ lw     $t1, 0x0($t8)
-/* 1704 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 1704 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1708 */ jalr   $t9
 /* 170C */ nop
 /* 1710 */ lw     $v1, 0x40($sp)
@@ -1651,13 +1651,13 @@ glabel VFP_stepstone_func_172C
 /* 17A0 */ nop
 /* 17A4 */ bnez   $v0, .L17D4
 /* 17A8 */ lw     $gp, 0x18($sp)
-/* 17AC */ lw     $t7, GOT_D_8008C97C($gp)
+/* 17AC */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 17B0 */ or     $a0, $zero, $zero
 /* 17B4 */ or     $a1, $s0, $zero
 /* 17B8 */ lw     $t7, 0x0($t7)
 /* 17BC */ addiu  $a2, $zero, -0x1
 /* 17C0 */ lw     $t8, 0x0($t7)
-/* 17C4 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 17C4 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 17C8 */ jalr   $t9
 /* 17CC */ nop
 /* 17D0 */ lw     $gp, 0x18($sp)

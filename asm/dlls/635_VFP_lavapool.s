@@ -15,13 +15,13 @@ dll_export VFP_lavapool_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80036F6C, 0x14
 got_import func_80035000, 0x18
 got_import D_8008C950, 0x1C
-got_import D_8008C9A4, 0x20
-got_import func_80016110, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_amsfx, 0x20
+got_import sinCosF_A, 0x24
+got_import gDLL_partfx, 0x28
 got_import func_800348A0, 0x2C
 dll_gp_relocs
     .word VFP_lavapool_setup
@@ -70,7 +70,7 @@ glabel VFP_lavapool_setup
 /* 0070 */ addiu  $a1, $zero, 0x3E8
 /* 0074 */ sh     $t0, 0x1A($a3)
 .L78:
-/* 0078 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0078 */ lw     $t9, GOT_mathRnd($gp)
 /* 007C */ sw     $v1, 0x24($sp)
 /* 0080 */ sw     $a2, 0x28($sp)
 /* 0084 */ jalr   $t9
@@ -93,7 +93,7 @@ glabel VFP_lavapool_setup
 /* 00C8 */ swc1   $f4, 0x8($a2)
 /* 00CC */ lwc1   $f8, 0x8($a2)
 /* 00D0 */ swc1   $f8, 0x8($v1)
-/* 00D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ mtc1   $v0, $f6
@@ -239,7 +239,7 @@ glabel VFP_lavapool_func_224
 /* 02B0 */ nop
 /* 02B4 */ bc1fl  .L374
 /* 02B8 */ trunc.w.s $f8, $f2
-/* 02BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 02BC */ lw     $t9, GOT_mathRnd($gp)
 /* 02C0 */ addiu  $a0, $zero, 0x32
 /* 02C4 */ addiu  $a1, $zero, 0x64
 /* 02C8 */ jalr   $t9
@@ -250,7 +250,7 @@ glabel VFP_lavapool_func_224
 /* 02DC */ cvt.s.w $f16, $f4
 /* 02E0 */ addiu  $a1, $zero, 0x3E8
 /* 02E4 */ swc1   $f16, 0x10($s0)
-/* 02E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $t8, 0x5C($sp)
@@ -263,7 +263,7 @@ glabel VFP_lavapool_func_224
 /* 0310 */ lw     $gp, 0x30($sp)
 /* 0314 */ mtc1   $zero, $f18
 /* 0318 */ cvt.s.w $f8, $f10
-/* 031C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0320 */ swc1   $f18, 0xC($s0)
 /* 0324 */ or     $a0, $s1, $zero
 /* 0328 */ addiu  $a1, $zero, 0xB53
@@ -277,7 +277,7 @@ glabel VFP_lavapool_func_224
 /* 0348 */ sw     $zero, 0x14($sp)
 /* 034C */ sw     $zero, 0x10($sp)
 /* 0350 */ lw     $t1, 0x0($t0)
-/* 0354 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0354 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x30($sp)
@@ -286,7 +286,7 @@ glabel VFP_lavapool_func_224
 /* 036C */ lwc1   $f2, 0xC($s0)
 /* 0370 */ trunc.w.s $f8, $f2
 .L374:
-/* 0374 */ lw     $t9, GOT_func_80016110($gp)
+/* 0374 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0378 */ mfc1   $a0, $f8
 /* 037C */ nop
 /* 0380 */ sll    $t4, $a0, 16
@@ -322,14 +322,14 @@ glabel VFP_lavapool_func_224
 /* 03F8 */ nop
 /* 03FC */ bc1f   .L458
 /* 0400 */ nop
-/* 0404 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0404 */ lw     $t9, GOT_mathRnd($gp)
 /* 0408 */ lwc1   $f18, 0x8($s0)
 /* 040C */ addiu  $a1, $zero, 0xA
 /* 0410 */ jalr   $t9
 /* 0414 */ swc1   $f18, 0x4C($sp)
 /* 0418 */ beqz   $v0, .L458
 /* 041C */ lw     $gp, 0x30($sp)
-/* 0420 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0420 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0424 */ addiu  $t6, $zero, -0x1
 /* 0428 */ sw     $t6, 0x10($sp)
 /* 042C */ lw     $t7, 0x0($t7)
@@ -338,7 +338,7 @@ glabel VFP_lavapool_func_224
 /* 0438 */ lw     $t8, 0x0($t7)
 /* 043C */ addiu  $a1, $zero, 0x3A2
 /* 0440 */ addiu  $a2, $sp, 0x44
-/* 0444 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0444 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0448 */ addiu  $a3, $zero, 0x2
 /* 044C */ jalr   $t9
 /* 0450 */ nop

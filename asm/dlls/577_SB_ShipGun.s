@@ -21,13 +21,13 @@ got_import func_80021150, 0x18
 got_import func_80023D30, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80024108, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80025F40, 0x2C
-got_import D_8008C9C4, 0x30
-got_import func_800160E0, 0x34
+got_import gDLL_partfx, 0x30
+got_import arctan2f, 0x34
 got_import sqrtf, 0x38
 got_import func_80004464, 0x3C
-got_import func_80015DAC, 0x40
+got_import vec3fRotate, 0x40
 got_import func_800233F4, 0x44
 got_import func_800213EC, 0x48
 got_import func_800013BC, 0x4C
@@ -36,7 +36,7 @@ got_import func_80014670, 0x54
 got_import func_80022338, 0x58
 got_import func_80036F6C, 0x5C
 got_import func_80035000, 0x60
-got_import D_8008C9B4, 0x64
+got_import gDLL_expgfx, 0x64
 dll_gp_relocs
     .word SB_ShipGun_control
     .word SB_ShipGun_update
@@ -242,7 +242,7 @@ glabel SB_ShipGun_control
 /* 02A0 */ addiu  $at, $zero, 0x1
 /* 02A4 */ bnel   $t6, $at, .L2E8
 /* 02A8 */ lw     $v0, 0x54($s2)
-/* 02AC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02AC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 02B0 */ sw     $zero, 0x10($sp)
 /* 02B4 */ sw     $zero, 0x14($sp)
 /* 02B8 */ lw     $t7, 0x0($t7)
@@ -251,7 +251,7 @@ glabel SB_ShipGun_control
 /* 02C4 */ lw     $t8, 0x0($t7)
 /* 02C8 */ addiu  $a1, $zero, 0x174
 /* 02CC */ addiu  $a2, $zero, 0x7F
-/* 02D0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 02D0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02D4 */ or     $a3, $zero, $zero
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
@@ -346,7 +346,7 @@ glabel SB_ShipGun_control
 /* 041C */ nop
 /* 0420 */ beqz   $v0, .L568
 /* 0424 */ lw     $gp, 0x30($sp)
-/* 0428 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0428 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 042C */ addiu  $t7, $zero, 0xFF
 /* 0430 */ sh     $t7, 0xA($s1)
 /* 0434 */ lw     $t8, 0x0($t8)
@@ -356,7 +356,7 @@ glabel SB_ShipGun_control
 /* 0444 */ lw     $t1, 0x0($t8)
 /* 0448 */ or     $a0, $zero, $zero
 /* 044C */ addiu  $a1, $zero, 0x176
-/* 0450 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0450 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0454 */ addiu  $a2, $zero, 0x7F
 /* 0458 */ or     $a3, $zero, $zero
 /* 045C */ jalr   $t9
@@ -384,7 +384,7 @@ glabel SB_ShipGun_control
 .L4B4:
 /* 04B4 */ bnel   $v1, $at, .L56C
 /* 04B8 */ lw     $a0, 0xD8($sp)
-/* 04BC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 04BC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 04C0 */ sw     $zero, 0x10($sp)
 /* 04C4 */ sw     $zero, 0x14($sp)
 /* 04C8 */ lw     $t7, 0x0($t7)
@@ -393,7 +393,7 @@ glabel SB_ShipGun_control
 /* 04D4 */ lw     $t8, 0x0($t7)
 /* 04D8 */ addiu  $a1, $zero, 0x177
 /* 04DC */ addiu  $a2, $zero, 0x7F
-/* 04E0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 04E0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 04E4 */ or     $a3, $zero, $zero
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
@@ -402,7 +402,7 @@ glabel SB_ShipGun_control
 /* 04F8 */ sb     $t1, 0xC($s1)
 /* 04FC */ addiu  $s0, $zero, 0x5
 .L500:
-/* 0500 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0500 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0504 */ addiu  $t2, $zero, -0x1
 /* 0508 */ sw     $t2, 0x10($sp)
 /* 050C */ lw     $t3, 0x0($t3)
@@ -411,7 +411,7 @@ glabel SB_ShipGun_control
 /* 0518 */ lw     $t4, 0x0($t3)
 /* 051C */ addiu  $a1, $zero, 0x9B
 /* 0520 */ or     $a2, $zero, $zero
-/* 0524 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0524 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0528 */ addiu  $a3, $zero, 0x2
 /* 052C */ jalr   $t9
 /* 0530 */ nop
@@ -449,7 +449,7 @@ glabel SB_ShipGun_control
 /* 05A0 */ lwc1   $f6, 0x18($s2)
 /* 05A4 */ lwc1   $f8, 0x20($v0)
 /* 05A8 */ lwc1   $f4, 0x18($v0)
-/* 05AC */ lw     $t9, GOT_func_800160E0($gp)
+/* 05AC */ lw     $t9, GOT_arctan2f($gp)
 /* 05B0 */ sub.s  $f2, $f8, $f10
 /* 05B4 */ sub.s  $f14, $f4, $f6
 /* 05B8 */ swc1   $f2, 0x9C($sp)
@@ -474,7 +474,7 @@ glabel SB_ShipGun_control
 /* 0604 */ lw     $gp, 0x30($sp)
 /* 0608 */ lwc1   $f16, 0xA0($sp)
 /* 060C */ mov.s  $f14, $f0
-/* 0610 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0610 */ lw     $t9, GOT_arctan2f($gp)
 /* 0614 */ neg.s  $f12, $f16
 /* 0618 */ jalr   $t9
 /* 061C */ nop
@@ -522,7 +522,7 @@ glabel SB_ShipGun_control
 /* 06BC */ lh     $t3, 0x0($s2)
 /* 06C0 */ lui    $at, 0x42C8
 /* 06C4 */ mtc1   $at, $f6
-/* 06C8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 06C8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 06CC */ lui    $at, 0x4307
 /* 06D0 */ mtc1   $at, $f8
 /* 06D4 */ sh     $zero, 0x4A($sp)
@@ -632,7 +632,7 @@ glabel SB_ShipGun_control
 /* 0874 */ swc1   $f6, 0x10($s0)
 /* 0878 */ add.s  $f6, $f10, $f4
 /* 087C */ swc1   $f6, 0x14($s0)
-/* 0880 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0880 */ lw     $t9, GOT_arctan2f($gp)
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x30($sp)
@@ -652,7 +652,7 @@ glabel SB_ShipGun_control
 /* 08C4 */ lw     $gp, 0x30($sp)
 /* 08C8 */ sw     $zero, 0x10($sp)
 /* 08CC */ sw     $zero, 0x14($sp)
-/* 08D0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 08D0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 08D4 */ sw     $zero, 0x18($sp)
 /* 08D8 */ or     $a0, $zero, $zero
 /* 08DC */ lw     $t9, 0x0($t9)
@@ -660,7 +660,7 @@ glabel SB_ShipGun_control
 /* 08E4 */ addiu  $a2, $zero, 0x7F
 /* 08E8 */ lw     $t2, 0x0($t9)
 /* 08EC */ or     $a3, $zero, $zero
-/* 08F0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 08F0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 08F4 */ jalr   $t9
 /* 08F8 */ nop
 /* 08FC */ lbu    $t3, 0x10($s1)
@@ -731,7 +731,7 @@ glabel SB_ShipGun_control
 /* 09F4 */ nop
 /* 09F8 */ lw     $gp, 0x30($sp)
 .L9FC:
-/* 09FC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 09FC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0A00 */ addiu  $t3, $zero, -0x1
 /* 0A04 */ sw     $t3, 0x10($sp)
 /* 0A08 */ lw     $t4, 0x0($t4)
@@ -740,7 +740,7 @@ glabel SB_ShipGun_control
 /* 0A14 */ lw     $t5, 0x0($t4)
 /* 0A18 */ addiu  $a1, $zero, 0x9B
 /* 0A1C */ or     $a2, $zero, $zero
-/* 0A20 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0A20 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0A24 */ addiu  $a3, $zero, 0x2
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
@@ -769,7 +769,7 @@ glabel SB_ShipGun_control
 /* 0A84 */ lw     $gp, 0x30($sp)
 /* 0A88 */ sw     $zero, 0x10($sp)
 /* 0A8C */ sw     $zero, 0x14($sp)
-/* 0A90 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0A90 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0A94 */ sw     $zero, 0x18($sp)
 /* 0A98 */ or     $a0, $zero, $zero
 /* 0A9C */ lw     $t8, 0x0($t8)
@@ -777,7 +777,7 @@ glabel SB_ShipGun_control
 /* 0AA4 */ addiu  $a2, $zero, 0x7F
 /* 0AA8 */ lw     $t1, 0x0($t8)
 /* 0AAC */ or     $a3, $zero, $zero
-/* 0AB0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0AB0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ lw     $gp, 0x30($sp)
@@ -914,10 +914,10 @@ glabel SB_ShipGun_free
 /* 0C80 */ sw     $ra, 0x1C($sp)
 /* 0C84 */ sw     $gp, 0x18($sp)
 /* 0C88 */ sw     $a1, 0x24($sp)
-/* 0C8C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0C8C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0C90 */ lw     $t6, 0x0($t6)
 /* 0C94 */ lw     $t7, 0x0($t6)
-/* 0C98 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0C98 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0C9C */ jalr   $t9
 /* 0CA0 */ nop
 /* 0CA4 */ lw     $gp, 0x18($sp)

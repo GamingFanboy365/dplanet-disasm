@@ -15,17 +15,17 @@ got_import func_8003DA40, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
 got_import func_8003CD7C, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import D_8008C950, 0x24
-got_import func_80016110, 0x28
+got_import sinCosF_A, 0x28
 got_import func_80003800, 0x2C
-got_import func_80001B18, 0x30
+got_import camSetActive, 0x30
 got_import func_800013F0, 0x34
 got_import func_80001400, 0x38
 got_import func_80001520, 0x3C
 got_import func_800014C0, 0x40
 got_import func_80037F9C, 0x44
-got_import func_80015DAC, 0x48
+got_import vec3fRotate, 0x48
 got_import func_800032C4, 0x4C
 got_import func_80041328, 0x50
 got_import func_80041480, 0x54
@@ -653,7 +653,7 @@ glabel dll76_func_148
 /* 08D0 */ andi   $t4, $t3, 0x4000
 /* 08D4 */ beql   $t4, $zero, .L984
 /* 08D8 */ lw     $t2, 0x4($a0)
-/* 08DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 08DC */ lw     $t9, GOT_mathRnd($gp)
 /* 08E0 */ or     $a0, $zero, $zero
 /* 08E4 */ addiu  $a1, $zero, 0x14
 /* 08E8 */ jalr   $t9
@@ -667,7 +667,7 @@ glabel dll76_func_148
 /* 0908 */ addu   $t1, $t2, $t6
 /* 090C */ addu   $t7, $t1, $s5
 /* 0910 */ sb     $t5, 0xC($t7)
-/* 0914 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0914 */ lw     $t9, GOT_mathRnd($gp)
 /* 0918 */ addiu  $a1, $zero, 0x14
 /* 091C */ jalr   $t9
 /* 0920 */ nop
@@ -680,7 +680,7 @@ glabel dll76_func_148
 /* 093C */ addu   $t2, $t4, $t8
 /* 0940 */ addu   $t6, $t2, $s5
 /* 0944 */ sb     $t9, 0xD($t6)
-/* 0948 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0948 */ lw     $t9, GOT_mathRnd($gp)
 /* 094C */ addiu  $a1, $zero, 0x14
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
@@ -1169,7 +1169,7 @@ glabel dll76_func_DA4
 /* 105C */ bnez   $t6, .L1238
 /* 1060 */ nop
 /* 1064 */ lw     $a1, GOT_data($gp)
-/* 1068 */ lw     $t9, GOT_func_80016110($gp)
+/* 1068 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 106C */ sll    $s0, $s4, 4
 /* 1070 */ lw     $a1, %lo(data_2AC)($a1)
 /* 1074 */ sw     $t5, 0x74($sp)
@@ -1298,7 +1298,7 @@ glabel dll76_func_DA4
 /* 1244 */ addu   $a0, $t5, $a1
 /* 1248 */ sll    $t9, $a0, 16
 /* 124C */ sra    $a0, $t9, 16
-/* 1250 */ lw     $t9, GOT_func_80016110($gp)
+/* 1250 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1254 */ jalr   $t9
 /* 1258 */ nop
 /* 125C */ add.s  $f16, $f0, $f20
@@ -1460,7 +1460,7 @@ glabel dll76_func_DA4
 /* 14A4 */ bnez   $t8, .L1648
 /* 14A8 */ nop
 /* 14AC */ lw     $a1, GOT_data($gp)
-/* 14B0 */ lw     $t9, GOT_func_80016110($gp)
+/* 14B0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 14B4 */ sw     $t5, 0x74($sp)
 /* 14B8 */ lw     $a1, %lo(data_2AC)($a1)
 /* 14BC */ addu   $a0, $t5, $a1
@@ -1571,7 +1571,7 @@ glabel dll76_func_DA4
 /* 1644 */ addiu  $s2, $s2, 0x5
 .L1648:
 /* 1648 */ lw     $a1, GOT_data($gp)
-/* 164C */ lw     $t9, GOT_func_80016110($gp)
+/* 164C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1650 */ sw     $t5, 0x74($sp)
 /* 1654 */ lw     $a1, %lo(data_2AC)($a1)
 /* 1658 */ addu   $a0, $t5, $a1
@@ -1770,7 +1770,7 @@ glabel dll76_func_18A8
 /* 1924 */ or     $v0, $zero, $zero
 /* 1928 */ sb     $t7, 0x0($v1)
 .L192C:
-/* 192C */ lw     $t9, GOT_func_80001B18($gp)
+/* 192C */ lw     $t9, GOT_camSetActive($gp)
 /* 1930 */ or     $a0, $zero, $zero
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
@@ -1825,7 +1825,7 @@ glabel dll76_func_18A8
 /* 19FC */ swc1   $f16, 0x10($v0)
 /* 1A00 */ lwc1   $f18, 0x4C($v1)
 /* 1A04 */ swc1   $f18, 0x14($v0)
-/* 1A08 */ lw     $t9, GOT_func_80001B18($gp)
+/* 1A08 */ lw     $t9, GOT_camSetActive($gp)
 /* 1A0C */ jalr   $t9
 /* 1A10 */ nop
 /* 1A14 */ lw     $gp, 0x54($sp)
@@ -2201,7 +2201,7 @@ glabel dll76_func_18A8
 /* 1F50 */ lh     $t7, 0x0($t6)
 /* 1F54 */ subu   $t9, $t8, $t7
 /* 1F58 */ sh     $t9, 0x144($sp)
-/* 1F5C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1F5C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1F60 */ jalr   $t9
 /* 1F64 */ nop
 /* 1F68 */ lw     $v0, 0x12C($sp)
@@ -2747,7 +2747,7 @@ glabel dll76_func_18A8
 /* 27A0 */ sh     $t5, 0x0($v0)
 /* 27A4 */ lw     $t7, 0x114($sp)
 /* 27A8 */ sh     $t7, 0x4($v0)
-/* 27AC */ lw     $t9, GOT_func_80001B18($gp)
+/* 27AC */ lw     $t9, GOT_camSetActive($gp)
 /* 27B0 */ jalr   $t9
 /* 27B4 */ nop
 /* 27B8 */ lw     $gp, 0x54($sp)

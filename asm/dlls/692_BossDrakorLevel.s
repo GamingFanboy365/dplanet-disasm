@@ -17,11 +17,11 @@ dll_header_end
 
 dll_got
 got_import func_80014670, 0x10
-got_import D_8008C978, 0x14
+got_import gDLL_camcontrol, 0x14
 got_import D_8008C958, 0x18
 got_import func_80035000, 0x1C
 got_func   BossDrakorLevel_control, 0x20
-got_import func_80015DAC, 0x24
+got_import vec3fRotate, 0x24
 got_import func_800233F4, 0x28
 got_import func_800213EC, 0x2C
 got_import func_80016620, 0x30
@@ -31,7 +31,7 @@ got_import func_8002674C, 0x3C
 got_import func_80021150, 0x40
 got_import func_80023914, 0x44
 got_import func_80000860, 0x48
-got_import func_800155C4, 0x4C
+got_import mathRnd, 0x4C
 dll_gp_relocs
     .word BossDrakorLevel_setup
     .word BossDrakorLevel_control
@@ -112,10 +112,10 @@ glabel BossDrakorLevel_control
 /* 00CC */ andi   $t7, $v0, 0x20
 /* 00D0 */ bnez   $t7, .L140
 /* 00D4 */ nop
-/* 00D8 */ lw     $t8, GOT_D_8008C978($gp)
+/* 00D8 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 00DC */ lw     $t8, 0x0($t8)
 /* 00E0 */ lw     $t9, 0x0($t8)
-/* 00E4 */ lw     $t9, 0x10($t9)  # D_8008C978[3]
+/* 00E4 */ lw     $t9, 0x10($t9)  # gDLL_camcontrol[3]
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ addiu  $at, $zero, 0x66
@@ -407,7 +407,7 @@ glabel BossDrakorLevel_func_4AC
 /* 04E4 */ lh     $t8, 0x5E($sp)
 /* 04E8 */ swc1   $f0, 0x34($sp)
 /* 04EC */ sh     $t9, 0x2E($sp)
-/* 04F0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 04F0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 04F4 */ swc1   $f0, 0x38($sp)
 /* 04F8 */ swc1   $f12, 0x3C($sp)
 /* 04FC */ sh     $a3, 0x30($sp)
@@ -506,7 +506,7 @@ glabel BossDrakorLevel_func_600
 /* 0664 */ lw     $at, 0x8($t1)
 /* 0668 */ sw     $t4, 0x4($t0)
 /* 066C */ sw     $at, 0x8($t0)
-/* 0670 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0670 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0674 */ lh     $t5, 0x82($sp)
 /* 0678 */ swc1   $f0, 0x5C($sp)
 /* 067C */ swc1   $f0, 0x60($sp)
@@ -862,7 +862,7 @@ glabel BossDrakorLevel_func_A00
 /* 0BA4 */ addiu  $s0, $s0, %lo(data_C)
 /* 0BA8 */ addiu  $s4, $s4, %lo(data_1C)
 .LBAC:
-/* 0BAC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BAC */ lw     $t9, GOT_mathRnd($gp)
 /* 0BB0 */ addiu  $a0, $zero, 0xC8
 /* 0BB4 */ addiu  $a1, $zero, 0x1F4
 /* 0BB8 */ jalr   $t9
@@ -870,21 +870,21 @@ glabel BossDrakorLevel_func_A00
 /* 0BC0 */ lw     $gp, 0x40($sp)
 /* 0BC4 */ or     $s1, $v0, $zero
 /* 0BC8 */ addiu  $a0, $zero, -0x3E80
-/* 0BCC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BCC */ lw     $t9, GOT_mathRnd($gp)
 /* 0BD0 */ addiu  $a1, $zero, 0x3E80
 /* 0BD4 */ jalr   $t9
 /* 0BD8 */ nop
 /* 0BDC */ lw     $gp, 0x40($sp)
 /* 0BE0 */ or     $s2, $v0, $zero
 /* 0BE4 */ addiu  $a0, $zero, -0x3E80
-/* 0BE8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BE8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BEC */ addiu  $a1, $zero, 0x3E80
 /* 0BF0 */ jalr   $t9
 /* 0BF4 */ nop
 /* 0BF8 */ lw     $gp, 0x40($sp)
 /* 0BFC */ or     $s3, $v0, $zero
 /* 0C00 */ addiu  $a0, $zero, -0x7FFF
-/* 0C04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C04 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C08 */ addiu  $a1, $zero, 0x7FFF
 /* 0C0C */ jalr   $t9
 /* 0C10 */ nop
@@ -917,7 +917,7 @@ glabel BossDrakorLevel_func_A00
 /* 0C78 */ andi   $t8, $v1, 0x8
 /* 0C7C */ bnel   $t8, $zero, .LCD0
 /* 0C80 */ lw     $ra, 0x44($sp)
-/* 0C84 */ lw     $t0, GOT_D_8008C978($gp)
+/* 0C84 */ lw     $t0, GOT_gDLL_camcontrol($gp)
 /* 0C88 */ addiu  $t9, $zero, 0xFF
 /* 0C8C */ sw     $t9, 0x18($sp)
 /* 0C90 */ lw     $t0, 0x0($t0)
@@ -926,7 +926,7 @@ glabel BossDrakorLevel_func_A00
 /* 0C9C */ lw     $t1, 0x0($t0)
 /* 0CA0 */ addiu  $a0, $zero, 0x66
 /* 0CA4 */ addiu  $a1, $zero, 0x1
-/* 0CA8 */ lw     $t9, 0x1C($t1)  # D_8008C978[6]
+/* 0CA8 */ lw     $t9, 0x1C($t1)  # gDLL_camcontrol[6]
 /* 0CAC */ or     $a2, $zero, $zero
 /* 0CB0 */ or     $a3, $zero, $zero
 /* 0CB4 */ jalr   $t9

@@ -19,12 +19,12 @@ dll_got
 got_import func_80031620, 0x10
 got_import func_80030EF0, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C9F0, 0x1C
+got_import gDLL_objcollide, 0x1C
 got_import func_8002674C, 0x20
 got_import menuSet, 0x24
 got_import D_8008CA24, 0x28
 got_import func_80035000, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_amsfx, 0x30
 got_import func_80022338, 0x34
 got_import func_80031080, 0x38
 got_import func_80014A80, 0x3C
@@ -34,33 +34,33 @@ got_import func_80023914, 0x48
 got_import func_80023D30, 0x4C
 got_import func_80014670, 0x50
 got_import func_8001621C, 0x54
-got_import D_8008C97C, 0x58
+got_import gDLL_animseq, 0x58
 got_import D_8008C958, 0x5C
 got_import func_80058680, 0x60
 got_import func_80024D74, 0x64
 got_import func_80031238, 0x68
 got_import func_80016298, 0x6C
 got_import func_80022274, 0x70
-got_import D_8008C978, 0x74
+got_import gDLL_camcontrol, 0x74
 got_import func_80031980, 0x78
 got_import func_8001125C, 0x7C
-got_import D_8008C994, 0x80
+got_import gDLL_hud, 0x80
 got_import D_8008C950, 0x84
 got_import func_80024108, 0x88
-got_import func_800155C4, 0x8C
+got_import mathRnd, 0x8C
 got_import func_80034B54, 0x90
 got_import func_80034BC0, 0x94
 got_import func_80032A08, 0x98
 got_import func_800233F4, 0x9C
 got_import func_800213EC, 0xA0
-got_import func_80015DAC, 0xA4
-got_import D_8008C9C4, 0xA8
-got_import D_8008C9E4, 0xAC
+got_import vec3fRotate, 0xA4
+got_import gDLL_partfx, 0xA8
+got_import gDLL_curves, 0xAC
 got_import sqrtf, 0xB0
 got_import func_8007F220, 0xB4
 got_import func_800239C0, 0xB8
 got_import func_8002493C, 0xBC
-got_import func_800160E0, 0xC0
+got_import arctan2f, 0xC0
 got_import func_800053B0, 0xC4
 dll_gp_relocs
     .word CFGuardian_setup
@@ -155,7 +155,7 @@ glabel CFGuardian_setup
 /* 0100 */ sw     $t4, 0xBC($s1)
 /* 0104 */ swc1   $f8, 0x14($s1)
 /* 0108 */ lb     $t5, 0x18($v1)
-/* 010C */ lw     $t9, GOT_D_8008C9F0($gp)
+/* 010C */ lw     $t9, GOT_gDLL_objcollide($gp)
 /* 0110 */ addiu  $t0, $zero, 0x6
 /* 0114 */ sll    $t6, $t5, 8
 /* 0118 */ sh     $t6, 0x0($s1)
@@ -169,7 +169,7 @@ glabel CFGuardian_setup
 /* 0138 */ lw     $t7, 0x0($t9)
 /* 013C */ lui    $a2, 0x4
 /* 0140 */ ori    $a2, $a2, 0x2083
-/* 0144 */ lw     $t9, 0x4($t7)  # D_8008C9F0[0]
+/* 0144 */ lw     $t9, 0x4($t7)  # gDLL_objcollide[0]
 /* 0148 */ lui    $a1, 0x200
 /* 014C */ addiu  $a3, $zero, 0x1
 /* 0150 */ jalr   $t9
@@ -177,7 +177,7 @@ glabel CFGuardian_setup
 /* 0158 */ lw     $gp, 0x28($sp)
 /* 015C */ addiu  $t8, $sp, 0x38
 /* 0160 */ sw     $t8, 0x10($sp)
-/* 0164 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0164 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0168 */ lw     $a2, GOT_data($gp)
 /* 016C */ lw     $a3, GOT_data($gp)
 /* 0170 */ lw     $t1, 0x0($t1)
@@ -186,13 +186,13 @@ glabel CFGuardian_setup
 /* 017C */ lw     $t2, 0x0($t1)
 /* 0180 */ addiu  $a2, $a2, %lo(data_1C)
 /* 0184 */ addiu  $a3, $a3, %lo(data_4C)
-/* 0188 */ lw     $t9, 0xC($t2)  # D_8008C9F0[2]
+/* 0188 */ lw     $t9, 0xC($t2)  # gDLL_objcollide[2]
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x28($sp)
 /* 0198 */ addiu  $t3, $zero, 0x8
 /* 019C */ sw     $t3, 0x10($sp)
-/* 01A0 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 01A0 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 01A4 */ lw     $a2, GOT_data($gp)
 /* 01A8 */ lw     $a3, GOT_data($gp)
 /* 01AC */ lw     $t4, 0x0($t4)
@@ -201,7 +201,7 @@ glabel CFGuardian_setup
 /* 01B8 */ lw     $t5, 0x0($t4)
 /* 01BC */ addiu  $a2, $a2, %lo(data_1C)
 /* 01C0 */ addiu  $a3, $a3, %lo(data_4C)
-/* 01C4 */ lw     $t9, 0x8($t5)  # D_8008C9F0[1]
+/* 01C4 */ lw     $t9, 0x8($t5)  # gDLL_objcollide[1]
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x28($sp)
@@ -363,11 +363,11 @@ glabel CFGuardian_free
 /* 0400 */ lw     $a2, 0x500($s2)
 /* 0404 */ beqz   $a2, .L430
 /* 0408 */ nop
-/* 040C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 040C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0410 */ or     $a0, $a2, $zero
 /* 0414 */ lw     $t7, 0x0($t7)
 /* 0418 */ lw     $t8, 0x0($t7)
-/* 041C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 041C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $gp, 0x20($sp)
@@ -675,13 +675,13 @@ glabel CFGuardian_func_678
 /* 0870 */ nop
 /* 0874 */ bc1f   .L15A8
 /* 0878 */ nop
-/* 087C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 087C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0880 */ addiu  $a0, $zero, 0x2
 /* 0884 */ or     $a1, $s0, $zero
 /* 0888 */ lw     $t0, 0x0($t0)
 /* 088C */ addiu  $a2, $zero, -0x1
 /* 0890 */ lw     $t1, 0x0($t0)
-/* 0894 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0894 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x28($sp)
@@ -916,7 +916,7 @@ glabel CFGuardian_func_678
 /* 0C0C */ lwc1   $f8, 0x24($s0)
 /* 0C10 */ lwc1   $f18, 0xC($s0)
 /* 0C14 */ lwc1   $f10, 0x0($v0)
-/* 0C18 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 0C18 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 0C1C */ addiu  $a1, $s1, 0x680
 /* 0C20 */ mul.s  $f16, $f10, $f8
 /* 0C24 */ lwc1   $f10, 0x2C($s0)
@@ -932,27 +932,27 @@ glabel CFGuardian_func_678
 /* 0C4C */ sw     $a1, 0x38($sp)
 /* 0C50 */ lw     $a2, 0x0($v0)
 /* 0C54 */ lw     $t6, 0x0($t5)
-/* 0C58 */ lw     $t9, 0x10($t6)  # D_8008C9F0[3]
+/* 0C58 */ lw     $t9, 0x10($t6)  # gDLL_objcollide[3]
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ lw     $gp, 0x28($sp)
 /* 0C68 */ or     $a0, $s0, $zero
 /* 0C6C */ lw     $a1, 0x38($sp)
-/* 0C70 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 0C70 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 0C74 */ lw     $t7, 0x0($t7)
 /* 0C78 */ lw     $t8, 0x0($t7)
-/* 0C7C */ lw     $t9, 0x14($t8)  # D_8008C9F0[4]
+/* 0C7C */ lw     $t9, 0x14($t8)  # gDLL_objcollide[4]
 /* 0C80 */ jalr   $t9
 /* 0C84 */ nop
 /* 0C88 */ lw     $gp, 0x28($sp)
 /* 0C8C */ or     $a0, $s0, $zero
 /* 0C90 */ lw     $a1, 0x38($sp)
-/* 0C94 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0C94 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0C98 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0C9C */ lw     $t0, 0x0($t0)
 /* 0CA0 */ lw     $a2, 0x0($a2)
 /* 0CA4 */ lw     $t1, 0x0($t0)
-/* 0CA8 */ lw     $t9, 0x18($t1)  # D_8008C9F0[5]
+/* 0CA8 */ lw     $t9, 0x18($t1)  # gDLL_objcollide[5]
 /* 0CAC */ jalr   $t9
 /* 0CB0 */ nop
 /* 0CB4 */ lbu    $t2, 0x8DA($s1)
@@ -1479,21 +1479,21 @@ glabel CFGuardian_func_678
 /* 1468 */ nop
 /* 146C */ beqz   $v0, .L14D4
 /* 1470 */ lw     $gp, 0x28($sp)
-/* 1474 */ lw     $t5, GOT_D_8008C978($gp)
+/* 1474 */ lw     $t5, GOT_gDLL_camcontrol($gp)
 /* 1478 */ or     $a0, $s0, $zero
 /* 147C */ lw     $t5, 0x0($t5)
 /* 1480 */ lw     $t0, 0x0($t5)
-/* 1484 */ lw     $t9, 0x48($t0)  # D_8008C978[17]
+/* 1484 */ lw     $t9, 0x48($t0)  # gDLL_camcontrol[17]
 /* 1488 */ jalr   $t9
 /* 148C */ nop
 /* 1490 */ lw     $gp, 0x28($sp)
 /* 1494 */ addiu  $a0, $zero, 0xB
 /* 1498 */ or     $a1, $s0, $zero
-/* 149C */ lw     $t7, GOT_D_8008C97C($gp)
+/* 149C */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 14A0 */ addiu  $a2, $zero, -0x1
 /* 14A4 */ lw     $t7, 0x0($t7)
 /* 14A8 */ lw     $t1, 0x0($t7)
-/* 14AC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 14AC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 14B0 */ jalr   $t9
 /* 14B4 */ nop
 /* 14B8 */ lw     $gp, 0x28($sp)
@@ -1527,21 +1527,21 @@ glabel CFGuardian_func_678
 /* 151C */ nop
 /* 1520 */ beqz   $v0, .L1588
 /* 1524 */ lw     $gp, 0x28($sp)
-/* 1528 */ lw     $t4, GOT_D_8008C978($gp)
+/* 1528 */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 152C */ or     $a0, $s0, $zero
 /* 1530 */ lw     $t4, 0x0($t4)
 /* 1534 */ lw     $t6, 0x0($t4)
-/* 1538 */ lw     $t9, 0x48($t6)  # D_8008C978[17]
+/* 1538 */ lw     $t9, 0x48($t6)  # gDLL_camcontrol[17]
 /* 153C */ jalr   $t9
 /* 1540 */ nop
 /* 1544 */ lw     $gp, 0x28($sp)
 /* 1548 */ addiu  $a0, $zero, 0xA
 /* 154C */ or     $a1, $s0, $zero
-/* 1550 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 1550 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 1554 */ addiu  $a2, $zero, -0x1
 /* 1558 */ lw     $t8, 0x0($t8)
 /* 155C */ lw     $t5, 0x0($t8)
-/* 1560 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 1560 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
 /* 156C */ lw     $gp, 0x28($sp)
@@ -1665,10 +1665,10 @@ glabel CFGuardian_func_678
 /* 1728 */ nop
 /* 172C */ lw     $gp, 0x28($sp)
 /* 1730 */ addiu  $a0, $zero, 0x2E8
-/* 1734 */ lw     $t3, GOT_D_8008C994($gp)
+/* 1734 */ lw     $t3, GOT_gDLL_hud($gp)
 /* 1738 */ lw     $t3, 0x0($t3)
 /* 173C */ lw     $t4, 0x0($t3)
-/* 1740 */ lw     $t9, 0x20($t4)  # D_8008C994[7]
+/* 1740 */ lw     $t9, 0x20($t4)  # gDLL_hud[7]
 /* 1744 */ jalr   $t9
 /* 1748 */ nop
 /* 174C */ beqz   $v0, .L1770
@@ -1698,14 +1698,14 @@ glabel CFGuardian_func_678
 /* 17A8 */ lw     $gp, 0x28($sp)
 /* 17AC */ beq    $v0, $at, .L17E0
 /* 17B0 */ or     $a0, $v0, $zero
-/* 17B4 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 17B4 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 17B8 */ addiu  $t8, $zero, 0x2
 /* 17BC */ sb     $t8, 0x910($s1)
 /* 17C0 */ lw     $t5, 0x0($t5)
 /* 17C4 */ or     $a1, $s0, $zero
 /* 17C8 */ addiu  $a2, $zero, -0x1
 /* 17CC */ lw     $t0, 0x0($t5)
-/* 17D0 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 17D0 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 17D4 */ jalr   $t9
 /* 17D8 */ nop
 /* 17DC */ lw     $gp, 0x28($sp)
@@ -1729,14 +1729,14 @@ glabel CFGuardian_func_678
 /* 1820 */ lw     $gp, 0x28($sp)
 /* 1824 */ beq    $v0, $at, .L1870
 /* 1828 */ or     $a0, $v0, $zero
-/* 182C */ lw     $t1, GOT_D_8008C97C($gp)
+/* 182C */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 1830 */ addiu  $t7, $zero, 0x2
 /* 1834 */ sb     $t7, 0x910($s1)
 /* 1838 */ lw     $t1, 0x0($t1)
 /* 183C */ or     $a1, $s0, $zero
 /* 1840 */ addiu  $a2, $zero, -0x1
 /* 1844 */ lw     $t2, 0x0($t1)
-/* 1848 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 1848 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 184C */ jalr   $t9
 /* 1850 */ nop
 /* 1854 */ lw     $gp, 0x28($sp)
@@ -1808,7 +1808,7 @@ glabel CFGuardian_func_678
 /* 1950 */ b      .L1A44
 /* 1954 */ sb     $t9, 0x912($s1)
 .L1958:
-/* 1958 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1958 */ lw     $t9, GOT_mathRnd($gp)
 /* 195C */ or     $a0, $zero, $zero
 /* 1960 */ addiu  $a1, $zero, 0x6
 /* 1964 */ jalr   $t9
@@ -1818,7 +1818,7 @@ glabel CFGuardian_func_678
 /* 1974 */ lw     $t3, 0x6C($sp)
 /* 1978 */ beqz   $t3, .L1A44
 /* 197C */ nop
-/* 1980 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1980 */ lw     $t9, GOT_mathRnd($gp)
 /* 1984 */ or     $a0, $zero, $zero
 /* 1988 */ addiu  $a1, $zero, 0x1
 /* 198C */ jalr   $t9
@@ -1879,12 +1879,12 @@ glabel CFGuardian_func_678
 /* 1A60 */ lw     $gp, 0x28($sp)
 /* 1A64 */ or     $a0, $zero, $zero
 /* 1A68 */ addiu  $a1, $zero, 0x3C
-/* 1A6C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A6C */ lw     $t9, GOT_mathRnd($gp)
 /* 1A70 */ jalr   $t9
 /* 1A74 */ nop
 /* 1A78 */ bnez   $v0, .L1AC0
 /* 1A7C */ lw     $gp, 0x28($sp)
-/* 1A80 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A80 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A84 */ or     $a0, $zero, $zero
 /* 1A88 */ addiu  $a1, $zero, 0x4
 /* 1A8C */ jalr   $t9
@@ -2155,7 +2155,7 @@ glabel CFGuardian_func_1D84
 /* 1E8C */ lwc1   $f8, 0xC($s0)
 .L1E90:
 /* 1E90 */ lwc1   $f10, 0xC($s3)
-/* 1E94 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1E94 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1E98 */ sll    $t6, $s4, 2
 /* 1E9C */ sub.s  $f16, $f8, $f10
 /* 1EA0 */ subu   $t6, $t6, $s4
@@ -2204,7 +2204,7 @@ glabel CFGuardian_func_1D84
 /* 1F4C */ lwc1   $f6, 0xAC($sp)
 .L1F50:
 /* 1F50 */ lwc1   $f8, 0x14($s3)
-/* 1F54 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 1F54 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1F58 */ addiu  $t4, $zero, -0x1
 /* 1F5C */ add.s  $f10, $f6, $f8
 /* 1F60 */ addiu  $a1, $zero, 0x357
@@ -2222,7 +2222,7 @@ glabel CFGuardian_func_1D84
 /* 1F90 */ sw     $zero, 0x14($sp)
 /* 1F94 */ sw     $t4, 0x10($sp)
 /* 1F98 */ lw     $t6, 0x0($t5)
-/* 1F9C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1F9C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1FA0 */ jalr   $t9
 /* 1FA4 */ nop
 /* 1FA8 */ lw     $gp, 0x44($sp)
@@ -2281,7 +2281,7 @@ glabel CFGuardian_func_2020
 /* 205C */ sw     $t6, 0x2C($sp)
 /* 2060 */ sw     $t7, 0x30($sp)
 .L2064:
-/* 2064 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 2064 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 2068 */ lwc1   $f12, 0xC($a0)
 /* 206C */ lwc1   $f14, 0x10($a0)
 /* 2070 */ lw     $a2, 0x14($a0)
@@ -2292,17 +2292,17 @@ glabel CFGuardian_func_2020
 /* 2084 */ sw     $a1, 0x14($sp)
 /* 2088 */ lw     $t1, 0x0($t9)
 /* 208C */ addiu  $a3, $sp, 0x2C
-/* 2090 */ lw     $t9, 0x14($t1)  # D_8008C9E4[4]
+/* 2090 */ lw     $t9, 0x14($t1)  # gDLL_curves[4]
 /* 2094 */ jalr   $t9
 /* 2098 */ nop
 /* 209C */ lw     $gp, 0x20($sp)
 /* 20A0 */ lw     $t0, 0x28($sp)
 /* 20A4 */ bltz   $v0, .L20F0
 /* 20A8 */ or     $a0, $v0, $zero
-/* 20AC */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 20AC */ lw     $t2, GOT_gDLL_curves($gp)
 /* 20B0 */ lw     $t2, 0x0($t2)
 /* 20B4 */ lw     $t3, 0x0($t2)
-/* 20B8 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 20B8 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 20BC */ jalr   $t9
 /* 20C0 */ nop
 /* 20C4 */ lw     $v1, 0x40($sp)
@@ -2588,7 +2588,7 @@ glabel CFGuardian_func_2348
 /* 24E4 */ bc1tl  .L256C
 /* 24E8 */ lh     $t1, 0xA0($s0)
 .L24EC:
-/* 24EC */ lw     $t9, GOT_func_800160E0($gp)
+/* 24EC */ lw     $t9, GOT_arctan2f($gp)
 /* 24F0 */ lwc1   $f6, 0x14($s0)
 /* 24F4 */ lwc1   $f8, 0x88($s0)
 /* 24F8 */ sub.s  $f12, $f0, $f2
@@ -2662,7 +2662,7 @@ glabel CFGuardian_func_25AC
 /* 25EC */ sw     $t6, 0x28($sp)
 /* 25F0 */ sw     $t7, 0x2C($sp)
 .L25F4:
-/* 25F4 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 25F4 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 25F8 */ lw     $t8, 0x3C($sp)
 /* 25FC */ lw     $a0, 0x34($sp)
 /* 2600 */ lw     $t9, 0x0($t9)
@@ -2671,7 +2671,7 @@ glabel CFGuardian_func_25AC
 /* 260C */ lw     $t0, 0x0($t9)
 /* 2610 */ lw     $a2, 0x40($sp)
 /* 2614 */ addiu  $a3, $sp, 0x28
-/* 2618 */ lw     $t9, 0x8C($t0)  # D_8008C9E4[34]
+/* 2618 */ lw     $t9, 0x8C($t0)  # gDLL_curves[34]
 /* 261C */ jalr   $t9
 /* 2620 */ nop
 /* 2624 */ lw     $gp, 0x20($sp)
@@ -2706,12 +2706,12 @@ glabel CFGuardian_func_2638
 /* 2690 */ beql   $t6, $zero, .L26CC
 /* 2694 */ lwc1   $f4, 0x68($a2)
 .L2698:
-/* 2698 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 2698 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 269C */ sw     $a2, 0x2C($sp)
 /* 26A0 */ or     $a0, $a2, $zero
 /* 26A4 */ lw     $t7, 0x0($t7)
 /* 26A8 */ lw     $t8, 0x0($t7)
-/* 26AC */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 26AC */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 26B0 */ jalr   $t9
 /* 26B4 */ nop
 /* 26B8 */ lw     $gp, 0x18($sp)
@@ -2805,7 +2805,7 @@ glabel CFGuardian_func_2790
 /* 27D4 */ or     $s1, $s0, $zero
 /* 27D8 */ blez   $v1, .L2924
 /* 27DC */ nop
-/* 27E0 */ lw     $s4, GOT_D_8008C9A4($gp)
+/* 27E0 */ lw     $s4, GOT_gDLL_amsfx($gp)
 /* 27E4 */ lbu    $t6, 0x13($s1)
 .L27E8:
 /* 27E8 */ sltiu  $at, $t6, 0xA
@@ -2829,7 +2829,7 @@ glabel CFGuardian_func_2790
 /* 282C */ lw     $t8, 0x0($t7)
 /* 2830 */ or     $a0, $s5, $zero
 /* 2834 */ addiu  $a2, $zero, 0x7F
-/* 2838 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 2838 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 283C */ or     $a3, $zero, $zero
 /* 2840 */ jalr   $t9
 /* 2844 */ nop
@@ -2849,7 +2849,7 @@ glabel CFGuardian_func_2790
 /* 2874 */ lw     $t1, 0x0($t0)
 /* 2878 */ or     $a0, $s5, $zero
 /* 287C */ addiu  $a2, $zero, 0x7F
-/* 2880 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 2880 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 2884 */ or     $a3, $zero, $zero
 /* 2888 */ jalr   $t9
 /* 288C */ nop
@@ -2882,7 +2882,7 @@ glabel CFGuardian_func_2790
 /* 28E0 */ lw     $t3, 0x0($t2)
 /* 28E4 */ or     $a0, $s5, $zero
 /* 28E8 */ addiu  $a1, $zero, 0x8EB
-/* 28EC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 28EC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 28F0 */ addiu  $a2, $zero, 0x7F
 /* 28F4 */ or     $a3, $zero, $zero
 /* 28F8 */ jalr   $t9
@@ -2900,7 +2900,7 @@ glabel CFGuardian_func_2790
 /* 2920 */ lbu    $t6, 0x13($s1)
 .L2924:
 /* 2924 */ beqz   $s2, .L2968
-/* 2928 */ lw     $s4, GOT_D_8008C9A4($gp)
+/* 2928 */ lw     $s4, GOT_gDLL_amsfx($gp)
 /* 292C */ beql   $s3, $zero, .L296C
 /* 2930 */ or     $v0, $s2, $zero
 /* 2934 */ lhu    $a1, 0x4($s3)
@@ -2911,7 +2911,7 @@ glabel CFGuardian_func_2790
 /* 2948 */ lw     $t5, 0x0($t4)
 /* 294C */ or     $a0, $s5, $zero
 /* 2950 */ addiu  $a2, $zero, 0x7F
-/* 2954 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 2954 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 2958 */ or     $a3, $zero, $zero
 /* 295C */ jalr   $t9
 /* 2960 */ nop

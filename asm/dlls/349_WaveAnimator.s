@@ -21,9 +21,9 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_8004454C, 0x14
 got_import func_80044BB0, 0x18
-got_import D_8008C9AC, 0x1C
+got_import gDLL_dll57, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 got_import func_8004A284, 0x28
 got_import func_8004A2CC, 0x2C
 got_import D_8008C950, 0x30
@@ -31,7 +31,7 @@ got_import func_80035000, 0x34
 got_import mmFree, 0x38
 got_import func_80031080, 0x3C
 got_import mmAlloc, 0x40
-got_import func_80016110, 0x44
+got_import sinCosF_A, 0x44
 dll_gp_relocs
     .word WaveAnimator_setup
     .word WaveAnimator_control
@@ -173,7 +173,7 @@ glabel WaveAnimator_control
 /* 01D0 */ andi   $t9, $t8, 0x8
 /* 01D4 */ beql   $t9, $zero, .L9E4
 /* 01D8 */ lw     $ra, 0x74($sp)
-/* 01DC */ lw     $t2, GOT_D_8008C9AC($gp)
+/* 01DC */ lw     $t2, GOT_gDLL_dll57($gp)
 /* 01E0 */ addiu  $t0, $sp, 0xB0
 /* 01E4 */ addiu  $t1, $sp, 0xAC
 /* 01E8 */ lw     $t2, 0x0($t2)
@@ -182,7 +182,7 @@ glabel WaveAnimator_control
 /* 01F4 */ lw     $t3, 0x0($t2)
 /* 01F8 */ addiu  $a0, $sp, 0xC0
 /* 01FC */ addiu  $a1, $sp, 0xBC
-/* 0200 */ lw     $t9, 0xC($t3)  # D_8008C9AC[2]
+/* 0200 */ lw     $t9, 0xC($t3)  # gDLL_dll57[2]
 /* 0204 */ addiu  $a2, $sp, 0xB8
 /* 0208 */ addiu  $a3, $sp, 0xB4
 /* 020C */ jalr   $t9
@@ -311,7 +311,7 @@ glabel WaveAnimator_control
 /* 03D4 */ add.s  $f10, $f4, $f6
 /* 03D8 */ bnez   $t1, .L3FC
 /* 03DC */ add.s  $f20, $f10, $f8
-/* 03E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 03E4 */ addiu  $a0, $zero, 0x1
 /* 03E8 */ addiu  $a1, $zero, 0x5
 /* 03EC */ jalr   $t9
@@ -1022,7 +1022,7 @@ glabel WaveAnimator_func_C98
 /* 0DEC */ sw     $a1, 0x64($sp)
 /* 0DF0 */ sw     $a3, 0x6C($sp)
 .LDF4:
-/* 0DF4 */ lw     $t9, GOT_func_80016110($gp)
+/* 0DF4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0DF8 */ sll    $a0, $s7, 16
 /* 0DFC */ sra    $t4, $a0, 16
 /* 0E00 */ jalr   $t9
@@ -1030,7 +1030,7 @@ glabel WaveAnimator_func_C98
 /* 0E08 */ lw     $gp, 0x54($sp)
 /* 0E0C */ sll    $a0, $s4, 16
 /* 0E10 */ sra    $t5, $a0, 16
-/* 0E14 */ lw     $t9, GOT_func_80016110($gp)
+/* 0E14 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0E18 */ or     $a0, $t5, $zero
 /* 0E1C */ mov.s  $f20, $f0
 /* 0E20 */ jalr   $t9

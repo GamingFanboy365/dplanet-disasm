@@ -19,7 +19,7 @@ got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80022274, 0x18
 got_import func_80028D2C, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import func_80023D30, 0x24
 got_import menuSet, 0x28
 got_import D_8008CA24, 0x2C
@@ -38,13 +38,13 @@ got_import func_80031080, 0x5C
 got_import func_80023914, 0x60
 got_import func_8002674C, 0x64
 got_import func_800267A4, 0x68
-got_import D_8008C97C, 0x6C
+got_import gDLL_animseq, 0x6C
 got_import func_8001125C, 0x70
-got_import D_8008C994, 0x74
+got_import gDLL_hud, 0x74
 got_import func_8002394C, 0x78
 got_import func_80016298, 0x7C
 got_import func_80026128, 0x80
-got_import D_8008C9A4, 0x84
+got_import gDLL_amsfx, 0x84
 dll_gp_relocs
     .word DR_NiceSharpy_setup
     .word DR_NiceSharpy_control
@@ -170,7 +170,7 @@ glabel DR_NiceSharpy_setup
 /* 0188 */ addiu  $a1, $zero, 0x1
 /* 018C */ lwc1   $f4, %lo(ro_74)($at)
 /* 0190 */ swc1   $f4, 0x550($s0)
-/* 0194 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0194 */ lw     $t9, GOT_mathRnd($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $t2, 0x54C($s0)
@@ -347,7 +347,7 @@ glabel DR_NiceSharpy_control
 /* 0424 */ addiu  $a1, $zero, 0x1
 /* 0428 */ sll    $t8, $t6, 8
 /* 042C */ sh     $t8, 0x0($s1)
-/* 0430 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0430 */ lw     $t9, GOT_mathRnd($gp)
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ lw     $t7, 0x54C($s0)
@@ -373,7 +373,7 @@ glabel DR_NiceSharpy_control
 /* 0488 */ lh     $t5, 0x554($s0)
 /* 048C */ bgez   $t5, .L4EC
 /* 0490 */ nop
-/* 0494 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0494 */ lw     $t9, GOT_mathRnd($gp)
 /* 0498 */ addiu  $a0, $zero, 0x32
 /* 049C */ addiu  $a1, $zero, 0x1F4
 /* 04A0 */ jalr   $t9
@@ -381,7 +381,7 @@ glabel DR_NiceSharpy_control
 /* 04A8 */ lw     $gp, 0x20($sp)
 /* 04AC */ sh     $v0, 0x554($s0)
 /* 04B0 */ or     $a0, $zero, $zero
-/* 04B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 04B8 */ addiu  $a1, $zero, 0x1
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
@@ -408,7 +408,7 @@ glabel DR_NiceSharpy_control
 /* 0510 */ lw     $a2, 0x0($a2)
 /* 0514 */ beqz   $v0, .L5C8
 /* 0518 */ lw     $gp, 0x20($sp)
-/* 051C */ lw     $t9, GOT_func_800155C4($gp)
+/* 051C */ lw     $t9, GOT_mathRnd($gp)
 /* 0520 */ or     $a0, $zero, $zero
 /* 0524 */ addiu  $a1, $zero, 0x7
 /* 0528 */ jalr   $t9
@@ -418,7 +418,7 @@ glabel DR_NiceSharpy_control
 /* 0538 */ b      .L574
 /* 053C */ or     $v1, $zero, $zero
 .L540:
-/* 0540 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0540 */ lw     $t9, GOT_mathRnd($gp)
 /* 0544 */ or     $a0, $zero, $zero
 /* 0548 */ addiu  $a1, $zero, 0x1
 /* 054C */ jalr   $t9
@@ -711,10 +711,10 @@ glabel DR_NiceSharpy_func_7B4
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x38($sp)
 /* 0958 */ lh     $a0, 0xB4($s2)
-/* 095C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 095C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0960 */ lw     $t8, 0x0($t8)
 /* 0964 */ lw     $t0, 0x0($t8)
-/* 0968 */ lw     $t9, 0x4C($t0)  # D_8008C97C[18]
+/* 0968 */ lw     $t9, 0x4C($t0)  # gDLL_animseq[18]
 /* 096C */ jalr   $t9
 /* 0970 */ nop
 /* 0974 */ lw     $gp, 0x38($sp)
@@ -766,21 +766,21 @@ glabel DR_NiceSharpy_func_9C8
 /* 0A18 */ jalr   $t9
 /* 0A1C */ nop
 /* 0A20 */ lw     $gp, 0x18($sp)
-/* 0A24 */ lw     $t9, GOT_D_8008C994($gp)
+/* 0A24 */ lw     $t9, GOT_gDLL_hud($gp)
 /* 0A28 */ lw     $t9, 0x0($t9)
 /* 0A2C */ lw     $t0, 0x0($t9)
-/* 0A30 */ lw     $t9, 0x1C($t0)  # D_8008C994[6]
+/* 0A30 */ lw     $t9, 0x1C($t0)  # gDLL_hud[6]
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ bnez   $v0, .LA6C
 /* 0A40 */ lw     $gp, 0x18($sp)
-/* 0A44 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0A44 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0A48 */ or     $a0, $zero, $zero
 /* 0A4C */ lw     $a1, 0x28($sp)
 /* 0A50 */ lw     $t1, 0x0($t1)
 /* 0A54 */ addiu  $a2, $zero, -0x1
 /* 0A58 */ lw     $t2, 0x0($t1)
-/* 0A5C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0A5C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0A60 */ jalr   $t9
 /* 0A64 */ nop
 /* 0A68 */ lw     $gp, 0x18($sp)
@@ -866,10 +866,10 @@ glabel DR_NiceSharpy_func_B04
 /* 0B84 */ andi   $t1, $t0, 0x1
 /* 0B88 */ beql   $t1, $zero, .LC24
 /* 0B8C */ lw     $t1, 0x28($sp)
-/* 0B90 */ lw     $t2, GOT_D_8008C994($gp)
+/* 0B90 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 0B94 */ lw     $t2, 0x0($t2)
 /* 0B98 */ lw     $t3, 0x0($t2)
-/* 0B9C */ lw     $t9, 0x1C($t3)  # D_8008C994[6]
+/* 0B9C */ lw     $t9, 0x1C($t3)  # gDLL_hud[6]
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ bnez   $v0, .LC20
@@ -887,18 +887,18 @@ glabel DR_NiceSharpy_func_B04
 /* 0BD8 */ addiu  $t6, $zero, 0x4
 /* 0BDC */ or     $a0, $zero, $zero
 /* 0BE0 */ sb     $t6, 0x60($t7)
-/* 0BE4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BE4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BE8 */ addiu  $a1, $zero, 0x1
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
 /* 0BF4 */ lw     $gp, 0x18($sp)
 /* 0BF8 */ or     $a0, $v0, $zero
 /* 0BFC */ or     $a1, $s0, $zero
-/* 0C00 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0C00 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0C04 */ addiu  $a2, $zero, -0x1
 /* 0C08 */ lw     $t8, 0x0($t8)
 /* 0C0C */ lw     $t0, 0x0($t8)
-/* 0C10 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0C10 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0C14 */ jalr   $t9
 /* 0C18 */ nop
 /* 0C1C */ lw     $gp, 0x18($sp)
@@ -1016,7 +1016,7 @@ glabel DR_NiceSharpy_func_D78
 /* 0DBC */ or     $s2, $s0, $zero
 /* 0DC0 */ blez   $v1, .LEDC
 /* 0DC4 */ nop
-/* 0DC8 */ lw     $s5, GOT_D_8008C9A4($gp)
+/* 0DC8 */ lw     $s5, GOT_gDLL_amsfx($gp)
 /* 0DCC */ lbu    $t6, 0x13($s2)
 .LDD0:
 /* 0DD0 */ sltiu  $at, $t6, 0x8
@@ -1040,7 +1040,7 @@ glabel DR_NiceSharpy_func_D78
 /* 0E14 */ lw     $t8, 0x0($t7)
 /* 0E18 */ or     $a0, $s4, $zero
 /* 0E1C */ addiu  $a2, $zero, 0x7F
-/* 0E20 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0E20 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0E24 */ or     $a3, $zero, $zero
 /* 0E28 */ jalr   $t9
 /* 0E2C */ nop
@@ -1060,7 +1060,7 @@ glabel DR_NiceSharpy_func_D78
 /* 0E5C */ lw     $t1, 0x0($t0)
 /* 0E60 */ or     $a0, $s4, $zero
 /* 0E64 */ addiu  $a2, $zero, 0x7F
-/* 0E68 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0E68 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0E6C */ or     $a3, $zero, $zero
 /* 0E70 */ jalr   $t9
 /* 0E74 */ nop
@@ -1098,7 +1098,7 @@ glabel DR_NiceSharpy_func_D78
 /* 0ED8 */ lbu    $t6, 0x13($s2)
 .LEDC:
 /* 0EDC */ beqz   $s1, .LF20
-/* 0EE0 */ lw     $s5, GOT_D_8008C9A4($gp)
+/* 0EE0 */ lw     $s5, GOT_gDLL_amsfx($gp)
 /* 0EE4 */ beql   $s3, $zero, .LF24
 /* 0EE8 */ lw     $ra, 0x44($sp)
 /* 0EEC */ lhu    $a1, 0x6($s3)
@@ -1109,7 +1109,7 @@ glabel DR_NiceSharpy_func_D78
 /* 0F00 */ lw     $t9, 0x0($t1)
 /* 0F04 */ or     $a0, $s4, $zero
 /* 0F08 */ addiu  $a2, $zero, 0x7F
-/* 0F0C */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0F0C */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0F10 */ or     $a3, $zero, $zero
 /* 0F14 */ jalr   $t9
 /* 0F18 */ nop

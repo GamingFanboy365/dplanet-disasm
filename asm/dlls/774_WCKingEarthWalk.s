@@ -23,8 +23,8 @@ got_import func_80014670, 0x20
 got_import D_8008C958, 0x24
 got_import func_80024108, 0x28
 got_import func_80035000, 0x2C
-got_import func_800156B8, 0x30
-got_import func_80014ED0, 0x34
+got_import mtxfFromTransform, 0x30
+got_import mtxfTransformPoint, 0x34
 got_import func_8004D844, 0x38
 dll_gp_relocs
     .word WCKingEarthWalk_setup
@@ -273,7 +273,7 @@ glabel WCKingEarthWalk_func_318
 /* 0330 */ sw     $ra, 0x2C($sp)
 /* 0334 */ sw     $gp, 0x28($sp)
 /* 0338 */ lwc1   $f4, 0xC($s0)
-/* 033C */ lw     $t9, GOT_func_800156B8($gp)
+/* 033C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0340 */ lui    $at, 0x3F80
 /* 0344 */ swc1   $f4, 0x8C($sp)
 /* 0348 */ lwc1   $f6, 0x10($s0)
@@ -295,7 +295,7 @@ glabel WCKingEarthWalk_func_318
 /* 0388 */ mtc1   $zero, $f0
 /* 038C */ addiu  $t9, $sp, 0x3C
 /* 0390 */ sw     $t9, 0x10($sp)
-/* 0394 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0394 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0398 */ addiu  $t0, $sp, 0x38
 /* 039C */ addiu  $t1, $sp, 0x34
 /* 03A0 */ mfc1   $a1, $f0

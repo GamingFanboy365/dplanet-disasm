@@ -15,14 +15,14 @@ dll_export SC_totempuzzle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80023914, 0x1C
 got_import func_80014670, 0x20
 got_import D_8008C958, 0x24
 got_import func_80025F40, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import func_80035000, 0x30
 got_import func_80021150, 0x34
 dll_gp_relocs
@@ -79,7 +79,7 @@ glabel SC_totempuzzle_setup
 /* 007C */ sra    $t9, $at, 13
 .L80:
 /* 0080 */ sh     $t9, 0x8($a3)
-/* 0084 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0084 */ lw     $t9, GOT_mathRnd($gp)
 /* 0088 */ sw     $a3, 0x24($sp)
 /* 008C */ sw     $a2, 0x28($sp)
 /* 0090 */ jalr   $t9
@@ -97,7 +97,7 @@ glabel SC_totempuzzle_setup
 /* 00C0 */ or     $a0, $zero, $zero
 /* 00C4 */ addiu  $a1, $zero, 0x1
 /* 00C8 */ swc1   $f6, 0x4($a3)
-/* 00CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 00CC */ lw     $t9, GOT_mathRnd($gp)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)
@@ -139,13 +139,13 @@ glabel SC_totempuzzle_control
 /* 0158 */ nop
 /* 015C */ bnez   $v0, .L190
 /* 0160 */ lw     $gp, 0x28($sp)
-/* 0164 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0164 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0168 */ or     $a0, $zero, $zero
 /* 016C */ lw     $a1, 0x50($sp)
 /* 0170 */ lw     $t8, 0x0($t8)
 /* 0174 */ addiu  $a2, $zero, -0x1
 /* 0178 */ lw     $t9, 0x0($t8)
-/* 017C */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 017C */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ b      .L584
@@ -200,7 +200,7 @@ glabel SC_totempuzzle_control
 /* 0240 */ nop
 /* 0244 */ beqz   $v0, .L2D4
 /* 0248 */ lw     $gp, 0x28($sp)
-/* 024C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 024C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0250 */ sw     $zero, 0x10($sp)
 /* 0254 */ sw     $zero, 0x14($sp)
 /* 0258 */ lw     $t2, 0x0($t2)
@@ -209,7 +209,7 @@ glabel SC_totempuzzle_control
 /* 0264 */ lw     $t3, 0x0($t2)
 /* 0268 */ addiu  $a1, $zero, 0x797
 /* 026C */ addiu  $a2, $zero, 0x7F
-/* 0270 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0270 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0274 */ or     $a3, $zero, $zero
 /* 0278 */ jalr   $t9
 /* 027C */ nop
@@ -261,7 +261,7 @@ glabel SC_totempuzzle_control
 /* 032C */ swc1   $f4, 0x4($s0)
 /* 0330 */ sh     $zero, 0x8($s0)
 .L334:
-/* 0334 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0334 */ lw     $t9, GOT_mathRnd($gp)
 /* 0338 */ addiu  $a0, $zero, 0x40
 /* 033C */ addiu  $a1, $zero, 0x7F
 /* 0340 */ jalr   $t9
@@ -269,7 +269,7 @@ glabel SC_totempuzzle_control
 /* 0348 */ lw     $gp, 0x28($sp)
 /* 034C */ sw     $zero, 0x10($sp)
 /* 0350 */ sw     $zero, 0x14($sp)
-/* 0354 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0354 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0358 */ sw     $zero, 0x18($sp)
 /* 035C */ lw     $a0, 0x50($sp)
 /* 0360 */ lw     $t4, 0x0($t4)
@@ -277,13 +277,13 @@ glabel SC_totempuzzle_control
 /* 0368 */ andi   $a2, $v0, 0xFF
 /* 036C */ lw     $t5, 0x0($t4)
 /* 0370 */ or     $a3, $zero, $zero
-/* 0374 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0374 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ sw     $v0, 0xC($s0)
 /* 0388 */ addiu  $a0, $zero, -0x32
-/* 038C */ lw     $t9, GOT_func_800155C4($gp)
+/* 038C */ lw     $t9, GOT_mathRnd($gp)
 /* 0390 */ addiu  $a1, $zero, 0x32
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
@@ -294,12 +294,12 @@ glabel SC_totempuzzle_control
 /* 03AC */ lw     $gp, 0x28($sp)
 /* 03B0 */ lui    $at, 0x3F80
 /* 03B4 */ mtc1   $at, $f18
-/* 03B8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 03B8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 03BC */ lw     $a0, 0xC($s0)
 /* 03C0 */ div.s  $f16, $f8, $f10
 /* 03C4 */ lw     $t6, 0x0($t6)
 /* 03C8 */ lw     $t7, 0x0($t6)
-/* 03CC */ lw     $t9, 0x18($t7)  # D_8008C9A4[5]
+/* 03CC */ lw     $t9, 0x18($t7)  # gDLL_amsfx[5]
 /* 03D0 */ add.s  $f4, $f16, $f18
 /* 03D4 */ mfc1   $a1, $f4
 /* 03D8 */ jalr   $t9
@@ -348,7 +348,7 @@ glabel SC_totempuzzle_control
 /* 0478 */ swc1   $f10, 0x4($s0)
 /* 047C */ sh     $t1, 0x8($s0)
 .L480:
-/* 0480 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0480 */ lw     $t9, GOT_mathRnd($gp)
 /* 0484 */ addiu  $a0, $zero, 0x40
 /* 0488 */ addiu  $a1, $zero, 0x7F
 /* 048C */ jalr   $t9
@@ -356,7 +356,7 @@ glabel SC_totempuzzle_control
 /* 0494 */ lw     $gp, 0x28($sp)
 /* 0498 */ sw     $zero, 0x10($sp)
 /* 049C */ sw     $zero, 0x14($sp)
-/* 04A0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 04A0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 04A4 */ sw     $zero, 0x18($sp)
 /* 04A8 */ lw     $a0, 0x50($sp)
 /* 04AC */ lw     $t0, 0x0($t0)
@@ -364,13 +364,13 @@ glabel SC_totempuzzle_control
 /* 04B4 */ andi   $a2, $v0, 0xFF
 /* 04B8 */ lw     $t2, 0x0($t0)
 /* 04BC */ or     $a3, $zero, $zero
-/* 04C0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 04C0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
 /* 04CC */ lw     $gp, 0x28($sp)
 /* 04D0 */ sw     $v0, 0xC($s0)
 /* 04D4 */ addiu  $a0, $zero, -0x32
-/* 04D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 04DC */ addiu  $a1, $zero, 0x32
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
@@ -381,12 +381,12 @@ glabel SC_totempuzzle_control
 /* 04F8 */ lw     $gp, 0x28($sp)
 /* 04FC */ lui    $at, 0x3F80
 /* 0500 */ mtc1   $at, $f18
-/* 0504 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0504 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0508 */ lw     $a0, 0xC($s0)
 /* 050C */ div.s  $f16, $f6, $f8
 /* 0510 */ lw     $t3, 0x0($t3)
 /* 0514 */ lw     $t4, 0x0($t3)
-/* 0518 */ lw     $t9, 0x18($t4)  # D_8008C9A4[5]
+/* 0518 */ lw     $t9, 0x18($t4)  # gDLL_amsfx[5]
 /* 051C */ add.s  $f10, $f16, $f18
 /* 0520 */ mfc1   $a1, $f10
 /* 0524 */ jalr   $t9
@@ -466,12 +466,12 @@ glabel SC_totempuzzle_free
 /* 0618 */ lw     $a1, 0xC($v0)
 /* 061C */ beql   $a1, $zero, .L654
 /* 0620 */ lw     $ra, 0x1C($sp)
-/* 0624 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0624 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0628 */ sw     $v0, 0x24($sp)
 /* 062C */ or     $a0, $a1, $zero
 /* 0630 */ lw     $t6, 0x0($t6)
 /* 0634 */ lw     $t7, 0x0($t6)
-/* 0638 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0638 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 063C */ jalr   $t9
 /* 0640 */ nop
 /* 0644 */ lw     $v0, 0x24($sp)
@@ -528,7 +528,7 @@ glabel SC_totempuzzle_func_684
 /* 06EC */ addiu  $s5, $zero, 0x3
 /* 06F0 */ addiu  $s4, $zero, 0x4
 /* 06F4 */ addiu  $s3, $zero, 0x3C1
-/* 06F8 */ lw     $s2, GOT_D_8008C9A4($gp)
+/* 06F8 */ lw     $s2, GOT_gDLL_amsfx($gp)
 .L6FC:
 /* 06FC */ lw     $t8, 0x5C($sp)
 /* 0700 */ sll    $t9, $t8, 2
@@ -556,7 +556,7 @@ glabel SC_totempuzzle_func_684
 /* 0758 */ lw     $t6, 0x0($t5)
 /* 075C */ or     $a0, $s0, $zero
 /* 0760 */ addiu  $a1, $zero, 0x798
-/* 0764 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0764 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0768 */ addiu  $a2, $zero, 0x7F
 /* 076C */ or     $a3, $zero, $zero
 /* 0770 */ jalr   $t9
@@ -576,7 +576,7 @@ glabel SC_totempuzzle_func_684
 /* 07A4 */ lw     $t0, 0x0($t8)
 /* 07A8 */ or     $a0, $s0, $zero
 /* 07AC */ addiu  $a1, $zero, 0x798
-/* 07B0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 07B0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 07B4 */ addiu  $a2, $zero, 0x7F
 /* 07B8 */ or     $a3, $zero, $zero
 /* 07BC */ jalr   $t9

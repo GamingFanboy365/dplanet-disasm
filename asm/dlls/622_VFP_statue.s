@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9B4, 0x14
+got_import gDLL_expgfx, 0x14
 dll_gp_relocs
     .word VFP_statue_control
     .word VFP_statue_free
@@ -163,10 +163,10 @@ glabel VFP_statue_free
 /* 01C4 */ sw     $ra, 0x1C($sp)
 /* 01C8 */ sw     $gp, 0x18($sp)
 /* 01CC */ sw     $a1, 0x24($sp)
-/* 01D0 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 01D0 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 01D4 */ lw     $t6, 0x0($t6)
 /* 01D8 */ lw     $t7, 0x0($t6)
-/* 01DC */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 01DC */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x18($sp)

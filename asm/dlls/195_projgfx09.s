@@ -9,7 +9,7 @@ dll_export projgfx09_func_18  # 0
 dll_header_end
 
 dll_got
-got_import D_8008C9BC, 0x10
+got_import gDLL_projgfx, 0x10
 dll_gp_relocs
     .word projgfx09_func_18
 dll_data_relocs
@@ -202,7 +202,7 @@ glabel projgfx09_func_18
 /* 02B4 */ sh     $t1, 0x7E($sp)
 /* 02B8 */ sh     $t2, 0x80($sp)
 .L2BC:
-/* 02BC */ lw     $t4, GOT_D_8008C9BC($gp)
+/* 02BC */ lw     $t4, GOT_gDLL_projgfx($gp)
 /* 02C0 */ addiu  $t3, $zero, 0x15C
 /* 02C4 */ sb     $zero, 0x90($sp)
 /* 02C8 */ lw     $t4, 0x0($t4)
@@ -214,7 +214,7 @@ glabel projgfx09_func_18
 /* 02E0 */ lw     $t5, 0x0($t4)
 /* 02E4 */ addiu  $a0, $sp, 0x24
 /* 02E8 */ or     $a1, $s0, $zero
-/* 02EC */ lw     $t9, 0x8($t5)  # D_8008C9BC[1]
+/* 02EC */ lw     $t9, 0x8($t5)  # gDLL_projgfx[1]
 /* 02F0 */ or     $a2, $zero, $zero
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop

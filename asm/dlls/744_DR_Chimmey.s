@@ -28,7 +28,7 @@ got_import D_8008C950, 0x30
 got_import func_80022338, 0x34
 got_import func_80035000, 0x38
 got_import func_80031080, 0x3C
-got_import D_8008C978, 0x40
+got_import gDLL_camcontrol, 0x40
 dll_gp_relocs
     .word DR_Chimmey_setup
     .word DR_Chimmey_control
@@ -348,7 +348,7 @@ glabel DR_Chimmey_func_3F4
 /* 0434 */ lw     $ra, 0x2C($sp)
 /* 0438 */ bnez   $t8, .L480
 /* 043C */ lw     $t2, 0x40($sp)
-/* 0440 */ lw     $t0, GOT_D_8008C978($gp)
+/* 0440 */ lw     $t0, GOT_gDLL_camcontrol($gp)
 /* 0444 */ addiu  $t9, $zero, 0xFF
 /* 0448 */ sw     $t9, 0x18($sp)
 /* 044C */ lw     $t0, 0x0($t0)
@@ -357,7 +357,7 @@ glabel DR_Chimmey_func_3F4
 /* 0458 */ lw     $t1, 0x0($t0)
 /* 045C */ addiu  $a0, $zero, 0x54
 /* 0460 */ or     $a1, $zero, $zero
-/* 0464 */ lw     $t9, 0x1C($t1)  # D_8008C978[6]
+/* 0464 */ lw     $t9, 0x1C($t1)  # gDLL_camcontrol[6]
 /* 0468 */ addiu  $a2, $zero, 0x3
 /* 046C */ or     $a3, $zero, $zero
 /* 0470 */ jalr   $t9
@@ -365,7 +365,7 @@ glabel DR_Chimmey_func_3F4
 /* 0478 */ b      .L4CC
 /* 047C */ lw     $gp, 0x28($sp)
 .L480:
-/* 0480 */ lw     $t6, GOT_D_8008C978($gp)
+/* 0480 */ lw     $t6, GOT_gDLL_camcontrol($gp)
 /* 0484 */ addiu  $t3, $zero, 0x1
 /* 0488 */ addiu  $t4, $sp, 0x38
 /* 048C */ lw     $t6, 0x0($t6)
@@ -378,7 +378,7 @@ glabel DR_Chimmey_func_3F4
 /* 04A8 */ lw     $t7, 0x0($t6)
 /* 04AC */ addiu  $a0, $zero, 0x5A
 /* 04B0 */ addiu  $a1, $zero, 0x1
-/* 04B4 */ lw     $t9, 0x1C($t7)  # D_8008C978[6]
+/* 04B4 */ lw     $t9, 0x1C($t7)  # gDLL_camcontrol[6]
 /* 04B8 */ addiu  $a2, $zero, 0x3
 /* 04BC */ addiu  $a3, $zero, 0x8
 /* 04C0 */ jalr   $t9

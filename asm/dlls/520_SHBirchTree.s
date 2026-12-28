@@ -20,12 +20,12 @@ got_import func_80024108, 0x14
 got_import func_8002683C, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80025F40, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_8002635C, 0x28
 got_import func_80023914, 0x2C
 got_import sqrtf, 0x30
-got_import func_800155C4, 0x34
-got_import D_8008C9C4, 0x38
+got_import mathRnd, 0x34
+got_import gDLL_partfx, 0x38
 got_import func_80036F6C, 0x3C
 got_import func_80035000, 0x40
 got_import func_80031F6C, 0x44
@@ -241,7 +241,7 @@ glabel SHBirchTree_control
 /* 02CC */ b      .L388
 /* 02D0 */ lw     $gp, 0x38($sp)
 .L2D4:
-/* 02D4 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 02D4 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 02D8 */ sw     $zero, 0x10($sp)
 /* 02DC */ sw     $zero, 0x14($sp)
 /* 02E0 */ lw     $t4, 0x0($s0)
@@ -250,7 +250,7 @@ glabel SHBirchTree_control
 /* 02EC */ lw     $t5, 0x0($t4)
 /* 02F0 */ addiu  $a1, $zero, 0x544
 /* 02F4 */ addiu  $a2, $zero, 0x7F
-/* 02F8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 02F8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 02FC */ or     $a3, $zero, $zero
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
@@ -261,7 +261,7 @@ glabel SHBirchTree_control
 /* 0318 */ lw     $t7, 0x0($t6)
 /* 031C */ lw     $gp, 0x38($sp)
 /* 0320 */ or     $a0, $s3, $zero
-/* 0324 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0324 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0328 */ addiu  $a1, $zero, 0x5D7
 /* 032C */ addiu  $a2, $zero, 0x7F
 /* 0330 */ jalr   $t9
@@ -436,7 +436,7 @@ glabel SHBirchTree_control
 /* 05B0 */ sll    $t9, $s0, 16
 /* 05B4 */ trunc.w.s $f18, $f16
 /* 05B8 */ sra    $a1, $t9, 16
-/* 05BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05BC */ lw     $t9, GOT_mathRnd($gp)
 /* 05C0 */ negu   $a0, $a1
 /* 05C4 */ mfc1   $s1, $f18
 /* 05C8 */ or     $s0, $a1, $zero
@@ -448,7 +448,7 @@ glabel SHBirchTree_control
 /* 05E0 */ lw     $gp, 0x38($sp)
 /* 05E4 */ negu   $a0, $s1
 /* 05E8 */ cvt.s.w $f6, $f4
-/* 05EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05EC */ lw     $t9, GOT_mathRnd($gp)
 /* 05F0 */ or     $a1, $s1, $zero
 /* 05F4 */ jalr   $t9
 /* 05F8 */ swc1   $f6, 0x98($sp)
@@ -459,7 +459,7 @@ glabel SHBirchTree_control
 /* 060C */ lw     $gp, 0x38($sp)
 /* 0610 */ mul.s  $f16, $f8, $f10
 /* 0614 */ lw     $a0, 0x4C($sp)
-/* 0618 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0618 */ lw     $t9, GOT_mathRnd($gp)
 /* 061C */ or     $a1, $s0, $zero
 /* 0620 */ cvt.s.w $f4, $f18
 /* 0624 */ add.s  $f6, $f4, $f16
@@ -472,7 +472,7 @@ glabel SHBirchTree_control
 /* 0640 */ lbu    $s0, 0x7C($sp)
 /* 0644 */ swc1   $f10, 0xA0($sp)
 .L648:
-/* 0648 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0648 */ lw     $t9, GOT_mathRnd($gp)
 /* 064C */ addiu  $a0, $zero, 0x1
 /* 0650 */ addiu  $a1, $zero, 0xF
 /* 0654 */ jalr   $t9
@@ -491,7 +491,7 @@ glabel SHBirchTree_control
 /* 0688 */ b      .L744
 /* 068C */ nop
 .L690:
-/* 0690 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0690 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0694 */ addiu  $t1, $zero, -0x1
 /* 0698 */ sw     $t1, 0x10($sp)
 /* 069C */ lw     $t2, 0x0($t2)
@@ -500,14 +500,14 @@ glabel SHBirchTree_control
 /* 06A8 */ lw     $t3, 0x0($t2)
 /* 06AC */ addiu  $a1, $zero, 0x41A
 /* 06B0 */ addiu  $a2, $sp, 0x8C
-/* 06B4 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 06B4 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 06B8 */ addiu  $a3, $zero, 0x2
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ b      .L77C
 /* 06C8 */ lw     $gp, 0x38($sp)
 .L6CC:
-/* 06CC */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 06CC */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 06D0 */ addiu  $t4, $zero, -0x1
 /* 06D4 */ sw     $t4, 0x10($sp)
 /* 06D8 */ lw     $t5, 0x0($t5)
@@ -516,14 +516,14 @@ glabel SHBirchTree_control
 /* 06E4 */ lw     $t6, 0x0($t5)
 /* 06E8 */ addiu  $a1, $zero, 0x41B
 /* 06EC */ addiu  $a2, $sp, 0x8C
-/* 06F0 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 06F0 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 06F4 */ addiu  $a3, $zero, 0x2
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ b      .L77C
 /* 0704 */ lw     $gp, 0x38($sp)
 .L708:
-/* 0708 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0708 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 070C */ addiu  $t7, $zero, -0x1
 /* 0710 */ sw     $t7, 0x10($sp)
 /* 0714 */ lw     $t8, 0x0($t8)
@@ -532,14 +532,14 @@ glabel SHBirchTree_control
 /* 0720 */ lw     $t0, 0x0($t8)
 /* 0724 */ addiu  $a1, $zero, 0x41C
 /* 0728 */ addiu  $a2, $sp, 0x8C
-/* 072C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 072C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0730 */ addiu  $a3, $zero, 0x2
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ b      .L77C
 /* 0740 */ lw     $gp, 0x38($sp)
 .L744:
-/* 0744 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0744 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0748 */ addiu  $t1, $zero, -0x1
 /* 074C */ sw     $t1, 0x10($sp)
 /* 0750 */ lw     $t2, 0x0($t2)
@@ -548,7 +548,7 @@ glabel SHBirchTree_control
 /* 075C */ lw     $t3, 0x0($t2)
 /* 0760 */ addiu  $a1, $zero, 0x41D
 /* 0764 */ addiu  $a2, $sp, 0x8C
-/* 0768 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0768 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 076C */ addiu  $a3, $zero, 0x2
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
@@ -702,7 +702,7 @@ glabel SHBirchTree_func_914
 /* 0968 */ sw     $a2, 0x80($sp)
 /* 096C */ or     $s0, $a3, $zero
 .L970:
-/* 0970 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0970 */ lw     $t9, GOT_mathRnd($gp)
 /* 0974 */ addiu  $a0, $zero, 0x1
 /* 0978 */ addiu  $a1, $zero, 0xF
 /* 097C */ jalr   $t9
@@ -741,9 +741,9 @@ glabel SHBirchTree_func_914
 /* 09FC */ sh     $t5, 0x66($sp)
 /* 0A00 */ negu   $s5, $s6
 /* 0A04 */ or     $s2, $a0, $zero
-/* 0A08 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0A08 */ lw     $s1, GOT_gDLL_partfx($gp)
 .LA0C:
-/* 0A0C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A0C */ lw     $t9, GOT_mathRnd($gp)
 /* 0A10 */ or     $a0, $s5, $zero
 /* 0A14 */ or     $a1, $s6, $zero
 /* 0A18 */ jalr   $t9
@@ -752,7 +752,7 @@ glabel SHBirchTree_func_914
 /* 0A24 */ lw     $gp, 0x3C($sp)
 /* 0A28 */ lh     $a0, 0x8A($sp)
 /* 0A2C */ cvt.s.w $f6, $f4
-/* 0A30 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A30 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A34 */ or     $a1, $s7, $zero
 /* 0A38 */ jalr   $t9
 /* 0A3C */ swc1   $f6, 0x6C($sp)
@@ -760,7 +760,7 @@ glabel SHBirchTree_func_914
 /* 0A44 */ lw     $gp, 0x3C($sp)
 /* 0A48 */ or     $a0, $s5, $zero
 /* 0A4C */ cvt.s.w $f10, $f8
-/* 0A50 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A50 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A54 */ or     $a1, $s6, $zero
 /* 0A58 */ jalr   $t9
 /* 0A5C */ swc1   $f10, 0x70($sp)
@@ -786,7 +786,7 @@ glabel SHBirchTree_func_914
 /* 0AA8 */ lw     $t8, 0x0($t7)
 /* 0AAC */ or     $a0, $s3, $zero
 /* 0AB0 */ addiu  $a1, $zero, 0x41A
-/* 0AB4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0AB4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0AB8 */ or     $a2, $s0, $zero
 /* 0ABC */ addiu  $a3, $zero, 0x2
 /* 0AC0 */ jalr   $t9
@@ -800,7 +800,7 @@ glabel SHBirchTree_func_914
 /* 0ADC */ lw     $t2, 0x0($t1)
 /* 0AE0 */ or     $a0, $s3, $zero
 /* 0AE4 */ addiu  $a1, $zero, 0x41B
-/* 0AE8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0AE8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0AEC */ or     $a2, $s0, $zero
 /* 0AF0 */ addiu  $a3, $zero, 0x2
 /* 0AF4 */ jalr   $t9
@@ -814,7 +814,7 @@ glabel SHBirchTree_func_914
 /* 0B10 */ lw     $t5, 0x0($t4)
 /* 0B14 */ or     $a0, $s3, $zero
 /* 0B18 */ addiu  $a1, $zero, 0x41C
-/* 0B1C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0B1C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0B20 */ or     $a2, $s0, $zero
 /* 0B24 */ addiu  $a3, $zero, 0x2
 /* 0B28 */ jalr   $t9
@@ -828,7 +828,7 @@ glabel SHBirchTree_func_914
 /* 0B44 */ lw     $t8, 0x0($t7)
 /* 0B48 */ or     $a0, $s3, $zero
 /* 0B4C */ addiu  $a1, $zero, 0x41D
-/* 0B50 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0B50 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0B54 */ or     $a2, $s0, $zero
 /* 0B58 */ addiu  $a3, $zero, 0x2
 /* 0B5C */ jalr   $t9
@@ -883,7 +883,7 @@ glabel SHBirchTree_func_BAC
 /* 0C10 */ b      .LE48
 /* 0C14 */ lw     $a1, 0x34($sp)
 .LC18:
-/* 0C18 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0C18 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0C1C */ sw     $zero, 0x10($sp)
 /* 0C20 */ sw     $zero, 0x14($sp)
 /* 0C24 */ lw     $t6, 0x0($t6)
@@ -892,14 +892,14 @@ glabel SHBirchTree_func_BAC
 /* 0C30 */ lw     $t7, 0x0($t6)
 /* 0C34 */ addiu  $a1, $zero, 0x544
 /* 0C38 */ addiu  $a2, $zero, 0x7F
-/* 0C3C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0C3C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0C40 */ or     $a3, $zero, $zero
 /* 0C44 */ jalr   $t9
 /* 0C48 */ nop
 /* 0C4C */ lw     $gp, 0x28($sp)
 /* 0C50 */ sw     $zero, 0x10($sp)
 /* 0C54 */ sw     $zero, 0x14($sp)
-/* 0C58 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0C58 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0C5C */ sw     $zero, 0x18($sp)
 /* 0C60 */ or     $a0, $s0, $zero
 /* 0C64 */ lw     $t8, 0x0($t8)
@@ -907,7 +907,7 @@ glabel SHBirchTree_func_BAC
 /* 0C6C */ addiu  $a2, $zero, 0x7F
 /* 0C70 */ lw     $t0, 0x0($t8)
 /* 0C74 */ or     $a3, $zero, $zero
-/* 0C78 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0C78 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0C7C */ jalr   $t9
 /* 0C80 */ nop
 /* 0C84 */ lw     $gp, 0x28($sp)
@@ -919,7 +919,7 @@ glabel SHBirchTree_func_BAC
 /* 0C9C */ b      .LE44
 /* 0CA0 */ lw     $gp, 0x28($sp)
 .LCA4:
-/* 0CA4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0CA4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0CA8 */ sw     $zero, 0x10($sp)
 /* 0CAC */ sw     $zero, 0x14($sp)
 /* 0CB0 */ lw     $t1, 0x0($t1)
@@ -928,14 +928,14 @@ glabel SHBirchTree_func_BAC
 /* 0CBC */ lw     $t2, 0x0($t1)
 /* 0CC0 */ addiu  $a1, $zero, 0x609
 /* 0CC4 */ addiu  $a2, $zero, 0x7F
-/* 0CC8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0CC8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0CCC */ or     $a3, $zero, $zero
 /* 0CD0 */ jalr   $t9
 /* 0CD4 */ nop
 /* 0CD8 */ lw     $gp, 0x28($sp)
 /* 0CDC */ sw     $zero, 0x10($sp)
 /* 0CE0 */ sw     $zero, 0x14($sp)
-/* 0CE4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0CE4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0CE8 */ sw     $zero, 0x18($sp)
 /* 0CEC */ or     $a0, $s0, $zero
 /* 0CF0 */ lw     $t3, 0x0($t3)
@@ -943,7 +943,7 @@ glabel SHBirchTree_func_BAC
 /* 0CF8 */ addiu  $a2, $zero, 0x7F
 /* 0CFC */ lw     $t4, 0x0($t3)
 /* 0D00 */ or     $a3, $zero, $zero
-/* 0D04 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0D04 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0D08 */ jalr   $t9
 /* 0D0C */ nop
 /* 0D10 */ lw     $gp, 0x28($sp)
@@ -955,7 +955,7 @@ glabel SHBirchTree_func_BAC
 /* 0D28 */ b      .LE44
 /* 0D2C */ lw     $gp, 0x28($sp)
 .LD30:
-/* 0D30 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0D30 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0D34 */ sw     $zero, 0x10($sp)
 /* 0D38 */ sw     $zero, 0x14($sp)
 /* 0D3C */ lw     $t5, 0x0($t5)
@@ -964,14 +964,14 @@ glabel SHBirchTree_func_BAC
 /* 0D48 */ lw     $t6, 0x0($t5)
 /* 0D4C */ addiu  $a1, $zero, 0x60A
 /* 0D50 */ addiu  $a2, $zero, 0x7F
-/* 0D54 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0D54 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0D58 */ or     $a3, $zero, $zero
 /* 0D5C */ jalr   $t9
 /* 0D60 */ nop
 /* 0D64 */ lw     $gp, 0x28($sp)
 /* 0D68 */ sw     $zero, 0x10($sp)
 /* 0D6C */ sw     $zero, 0x14($sp)
-/* 0D70 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0D70 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0D74 */ sw     $zero, 0x18($sp)
 /* 0D78 */ or     $a0, $s0, $zero
 /* 0D7C */ lw     $t7, 0x0($t7)
@@ -979,7 +979,7 @@ glabel SHBirchTree_func_BAC
 /* 0D84 */ addiu  $a2, $zero, 0x7F
 /* 0D88 */ lw     $t8, 0x0($t7)
 /* 0D8C */ or     $a3, $zero, $zero
-/* 0D90 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0D90 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0D94 */ jalr   $t9
 /* 0D98 */ nop
 /* 0D9C */ lw     $gp, 0x28($sp)
@@ -991,7 +991,7 @@ glabel SHBirchTree_func_BAC
 /* 0DB4 */ b      .LE44
 /* 0DB8 */ lw     $gp, 0x28($sp)
 .LDBC:
-/* 0DBC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0DBC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0DC0 */ sw     $zero, 0x10($sp)
 /* 0DC4 */ sw     $zero, 0x14($sp)
 /* 0DC8 */ lw     $t0, 0x0($t0)
@@ -1000,14 +1000,14 @@ glabel SHBirchTree_func_BAC
 /* 0DD4 */ lw     $t1, 0x0($t0)
 /* 0DD8 */ addiu  $a1, $zero, 0x60B
 /* 0DDC */ addiu  $a2, $zero, 0x7F
-/* 0DE0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0DE0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0DE4 */ or     $a3, $zero, $zero
 /* 0DE8 */ jalr   $t9
 /* 0DEC */ nop
 /* 0DF0 */ lw     $gp, 0x28($sp)
 /* 0DF4 */ sw     $zero, 0x10($sp)
 /* 0DF8 */ sw     $zero, 0x14($sp)
-/* 0DFC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0DFC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0E00 */ sw     $zero, 0x18($sp)
 /* 0E04 */ or     $a0, $s0, $zero
 /* 0E08 */ lw     $t2, 0x0($t2)
@@ -1015,7 +1015,7 @@ glabel SHBirchTree_func_BAC
 /* 0E10 */ addiu  $a2, $zero, 0x7F
 /* 0E14 */ lw     $t3, 0x0($t2)
 /* 0E18 */ or     $a3, $zero, $zero
-/* 0E1C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0E1C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0E20 */ jalr   $t9
 /* 0E24 */ nop
 /* 0E28 */ lw     $gp, 0x28($sp)
@@ -1172,7 +1172,7 @@ glabel SHBirchTree_func_FB4
 /* 1058 */ swc1   $f6, 0xC($v0)
 /* 105C */ lwc1   $f8, 0x2C($v1)
 /* 1060 */ swc1   $f8, 0x10($v0)
-/* 1064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1064 */ lw     $t9, GOT_mathRnd($gp)
 /* 1068 */ jalr   $t9
 /* 106C */ nop
 /* 1070 */ lw     $gp, 0x20($sp)

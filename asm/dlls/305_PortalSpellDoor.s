@@ -22,9 +22,9 @@ got_import func_80023914, 0x1C
 got_import func_80022338, 0x20
 got_import func_80014670, 0x24
 got_import D_8008C950, 0x28
-got_import func_80016110, 0x2C
-got_import func_80016144, 0x30
-got_import D_8008C97C, 0x34
+got_import sinCosF_A, 0x2C
+got_import sinCosF_B, 0x30
+got_import gDLL_animseq, 0x34
 got_import func_80035000, 0x38
 got_import func_800233F4, 0x3C
 got_import func_800213EC, 0x40
@@ -270,36 +270,36 @@ glabel PortalSpellDoor_control
 /* 0344 */ lw     $gp, 0x20($sp)
 /* 0348 */ sw     $v0, 0x0($s0)
 /* 034C */ lh     $a0, 0x0($s1)
-/* 0350 */ lw     $t9, GOT_func_80016110($gp)
+/* 0350 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x20($sp)
 /* 0360 */ swc1   $f0, 0x2C($sp)
 /* 0364 */ lh     $a0, 0x0($s1)
-/* 0368 */ lw     $t9, GOT_func_80016144($gp)
+/* 0368 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x20($sp)
 /* 0378 */ lwc1   $f2, 0x4($s0)
 /* 037C */ lwc1   $f10, 0x2C($sp)
-/* 0380 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0380 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0384 */ mtc1   $zero, $f14
 /* 0388 */ mul.s  $f12, $f10, $f2
 /* 038C */ lw     $t7, 0x0($t7)
 /* 0390 */ mul.s  $f16, $f0, $f2
 /* 0394 */ lw     $t8, 0x0($t7)
-/* 0398 */ lw     $t9, 0x80($t8)  # D_8008C97C[31]
+/* 0398 */ lw     $t9, 0x80($t8)  # gDLL_animseq[31]
 /* 039C */ mfc1   $a2, $f16
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lw     $gp, 0x20($sp)
 /* 03AC */ or     $a0, $zero, $zero
 /* 03B0 */ or     $a1, $s1, $zero
-/* 03B4 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 03B4 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 03B8 */ addiu  $a2, $zero, -0x1
 /* 03BC */ lw     $t0, 0x0($t0)
 /* 03C0 */ lw     $t1, 0x0($t0)
-/* 03C4 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 03C4 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lbu    $t3, 0xC($s0)

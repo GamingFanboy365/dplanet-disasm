@@ -19,8 +19,8 @@ got_import dllLoad, 0x10
 got_import func_80023914, 0x14
 got_import sqrtf, 0x18
 got_import D_8008C950, 0x1C
-got_import D_8008C9BC, 0x20
-got_import D_8008C9B4, 0x24
+got_import gDLL_projgfx, 0x20
+got_import gDLL_expgfx, 0x24
 got_import dllFree, 0x28
 dll_gp_relocs
     .word WL_Wallpower_setup
@@ -341,21 +341,21 @@ glabel WL_Wallpower_free
 /* 0454 */ sw     $ra, 0x1C($sp)
 /* 0458 */ sw     $gp, 0x18($sp)
 /* 045C */ sw     $a1, 0x2C($sp)
-/* 0460 */ lw     $t7, GOT_D_8008C9BC($gp)
+/* 0460 */ lw     $t7, GOT_gDLL_projgfx($gp)
 /* 0464 */ lw     $t6, 0xB8($a0)
 /* 0468 */ sw     $a0, 0x28($sp)
 /* 046C */ lw     $t7, 0x0($t7)
 /* 0470 */ sw     $t6, 0x24($sp)
 /* 0474 */ lw     $t8, 0x0($t7)
-/* 0478 */ lw     $t9, 0x14($t8)  # D_8008C9BC[4]
+/* 0478 */ lw     $t9, 0x14($t8)  # gDLL_projgfx[4]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x18($sp)
 /* 0488 */ lw     $a0, 0x28($sp)
-/* 048C */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 048C */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 0490 */ lw     $t0, 0x0($t0)
 /* 0494 */ lw     $t1, 0x0($t0)
-/* 0498 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 0498 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ lw     $gp, 0x18($sp)

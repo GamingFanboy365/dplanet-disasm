@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import dllLoadActual, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_8002601C, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80023A18, 0x24
 got_import D_80092A70, 0x28
 got_import D_80092A74, 0x2C
@@ -30,7 +30,7 @@ got_import func_80031238, 0x3C
 got_import D_8008C958, 0x40
 got_import func_80036FBC, 0x44
 got_import func_80035000, 0x48
-got_import D_8008C9B8, 0x4C
+got_import gDLL_modgfx, 0x4C
 got_import dllFree, 0x50
 got_import func_80031080, 0x54
 dll_gp_relocs
@@ -116,11 +116,11 @@ glabel Crate_setup
 /* 00FC */ lb     $t5, 0xB($s1)
 /* 0100 */ bnel   $t5, $zero, .L14C
 /* 0104 */ lw     $ra, 0x24($sp)
-/* 0108 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0108 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 010C */ lw     $a0, 0x14($v0)
 /* 0110 */ lw     $t6, 0x0($t6)
 /* 0114 */ lw     $t7, 0x0($t6)
-/* 0118 */ lw     $t9, 0x68($t7)  # D_8008C9F4[25]
+/* 0118 */ lw     $t9, 0x68($t7)  # gDLL_gameplay[25]
 /* 011C */ jalr   $t9
 /* 0120 */ nop
 /* 0124 */ bnez   $v0, .L148
@@ -174,11 +174,11 @@ glabel Crate_control
 /* 01D0 */ lw     $t0, 0x4C($s0)
 /* 01D4 */ bnel   $t4, $zero, .L238
 /* 01D8 */ lbu    $t5, 0xAF($s0)
-/* 01DC */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 01DC */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 01E0 */ lw     $a0, 0x14($t0)
 /* 01E4 */ lw     $t5, 0x0($t5)
 /* 01E8 */ lw     $t9, 0x0($t5)
-/* 01EC */ lw     $t9, 0x68($t9)  # D_8008C9F4[25]
+/* 01EC */ lw     $t9, 0x68($t9)  # gDLL_gameplay[25]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ beqz   $v0, .L234
@@ -219,7 +219,7 @@ glabel Crate_control
 /* 0278 */ lb     $t5, 0xA($s1)
 /* 027C */ blezl  $t5, .L36C
 /* 0280 */ lb     $t8, 0xA($s1)
-/* 0284 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0284 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0288 */ sw     $zero, 0x10($sp)
 /* 028C */ sw     $zero, 0x14($sp)
 /* 0290 */ lw     $t9, 0x0($t9)
@@ -228,7 +228,7 @@ glabel Crate_control
 /* 029C */ lw     $t8, 0x0($t9)
 /* 02A0 */ addiu  $a1, $zero, 0x372
 /* 02A4 */ addiu  $a2, $zero, 0x7F
-/* 02A8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 02A8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02AC */ or     $a3, $zero, $zero
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
@@ -285,20 +285,20 @@ glabel Crate_control
 /* 0378 */ lw     $t0, 0x4C($s0)
 /* 037C */ bnel   $t7, $zero, .L3B4
 /* 0380 */ addiu  $t3, $zero, 0x1
-/* 0384 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0384 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0388 */ lw     $a0, 0x14($t0)
 /* 038C */ sw     $t0, 0x74($sp)
 /* 0390 */ lw     $t6, 0x0($t6)
 /* 0394 */ lui    $a1, 0x4496
 /* 0398 */ lw     $t2, 0x0($t6)
-/* 039C */ lw     $t9, 0x64($t2)  # D_8008C9F4[24]
+/* 039C */ lw     $t9, 0x64($t2)  # gDLL_gameplay[24]
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lw     $gp, 0x30($sp)
 /* 03AC */ lw     $t0, 0x74($sp)
 /* 03B0 */ addiu  $t3, $zero, 0x1
 .L3B4:
-/* 03B4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 03B4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 03B8 */ sb     $t3, 0x9($s1)
 /* 03BC */ sb     $zero, 0x8($s1)
 /* 03C0 */ lw     $t4, 0x0($t4)
@@ -309,7 +309,7 @@ glabel Crate_control
 /* 03D4 */ lw     $t5, 0x0($t4)
 /* 03D8 */ or     $a0, $s0, $zero
 /* 03DC */ addiu  $a1, $zero, 0x371
-/* 03E0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 03E0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 03E4 */ addiu  $a2, $zero, 0x7F
 /* 03E8 */ or     $a3, $zero, $zero
 /* 03EC */ jalr   $t9
@@ -548,11 +548,11 @@ glabel Crate_free
 /* 073C */ sw     $gp, 0x18($sp)
 /* 0740 */ sw     $a0, 0x20($sp)
 /* 0744 */ sw     $a1, 0x24($sp)
-/* 0748 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0748 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 074C */ lw     $a0, 0x20($sp)
 /* 0750 */ lw     $t6, 0x0($t6)
 /* 0754 */ lw     $t7, 0x0($t6)
-/* 0758 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0758 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x18($sp)

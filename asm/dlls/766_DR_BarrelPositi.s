@@ -18,8 +18,8 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80023914, 0x18
-got_import D_8008C994, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_hud, 0x1C
+got_import gDLL_animseq, 0x20
 got_import func_80014670, 0x24
 got_import func_80036438, 0x28
 got_import func_80035000, 0x2C
@@ -176,10 +176,10 @@ glabel DR_BarrelPositi_control
 /* 01EC */ addiu  $at, $zero, -0x1
 /* 01F0 */ beql   $a0, $at, .L21C
 /* 01F4 */ lb     $t0, 0x20($s1)
-/* 01F8 */ lw     $t7, GOT_D_8008C994($gp)
+/* 01F8 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 01FC */ lw     $t7, 0x0($t7)
 /* 0200 */ lw     $t8, 0x0($t7)
-/* 0204 */ lw     $t9, 0x20($t8)  # D_8008C994[7]
+/* 0204 */ lw     $t9, 0x20($t8)  # gDLL_hud[7]
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ beqz   $v0, .L308
@@ -199,20 +199,20 @@ glabel DR_BarrelPositi_control
 /* 0244 */ lw     $gp, 0x20($sp)
 /* 0248 */ or     $a0, $s0, $zero
 /* 024C */ or     $a1, $zero, $zero
-/* 0250 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0250 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0254 */ lw     $t3, 0x0($t3)
 /* 0258 */ lw     $t4, 0x0($t3)
-/* 025C */ lw     $t9, 0x84($t4)  # D_8008C97C[32]
+/* 025C */ lw     $t9, 0x84($t4)  # gDLL_animseq[32]
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x20($sp)
 /* 026C */ lb     $a0, 0x20($s1)
 /* 0270 */ or     $a1, $s0, $zero
-/* 0274 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0274 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0278 */ addiu  $a2, $zero, -0x1
 /* 027C */ lw     $t5, 0x0($t5)
 /* 0280 */ lw     $t6, 0x0($t5)
-/* 0284 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0284 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
@@ -382,12 +382,12 @@ glabel DR_BarrelPositi_func_42C
 /* 04B4 */ lh     $a1, 0x24($v1)
 /* 04B8 */ beql   $a1, $zero, .L4EC
 /* 04BC */ sb     $zero, 0x8D($a2)
-/* 04C0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 04C0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 04C4 */ sw     $a2, 0x30($sp)
 /* 04C8 */ or     $a0, $a2, $zero
 /* 04CC */ lw     $t0, 0x0($t0)
 /* 04D0 */ lw     $t1, 0x0($t0)
-/* 04D4 */ lw     $t9, 0x58($t1)  # D_8008C97C[21]
+/* 04D4 */ lw     $t9, 0x58($t1)  # gDLL_animseq[21]
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x18($sp)

@@ -361,7 +361,8 @@ glabel func_80000DA4
     /* 1C3C 8000103C 27BD0038 */   addiu     $sp, $sp, 0x38
 endlabel func_80000DA4
 
-glabel func_80001040
+/* Create and start the main thread. DKR 100%. */
+glabel mainproc
     /* 1C40 80001040 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 1C44 80001044 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 1C48 80001048 0C01F204 */  jal        osInitialize
@@ -369,8 +370,8 @@ glabel func_80001040
     /* 1C50 80001050 3C0E800A */  lui        $t6, %hi(D_800A3E70)
     /* 1C54 80001054 25CE3E70 */  addiu      $t6, $t6, %lo(D_800A3E70)
     /* 1C58 80001058 3C04800A */  lui        $a0, %hi(D_800A5DC0)
-    /* 1C5C 8000105C 3C068000 */  lui        $a2, %hi(func_80001098)
-    /* 1C60 80001060 24C61098 */  addiu      $a2, $a2, %lo(func_80001098)
+    /* 1C5C 8000105C 3C068000 */  lui        $a2, %hi(thread1Main)
+    /* 1C60 80001060 24C61098 */  addiu      $a2, $a2, %lo(thread1Main)
     /* 1C64 80001064 24845DC0 */  addiu      $a0, $a0, %lo(D_800A5DC0)
     /* 1C68 80001068 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 1C6C 8000106C 24050001 */  addiu      $a1, $zero, 0x1
@@ -384,9 +385,10 @@ glabel func_80001040
     /* 1C8C 8000108C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1C90 80001090 03E00008 */  jr         $ra
     /* 1C94 80001094 00000000 */   nop
-endlabel func_80001040
+endlabel mainproc
 
-glabel func_80001098
+/* DKR 97%. */
+glabel thread1Main
     /* 1C98 80001098 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 1C9C 8000109C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 1CA0 800010A0 AFA40020 */  sw         $a0, 0x20($sp)
@@ -426,7 +428,7 @@ glabel func_80001098
     /* 1D24 80001124 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1D28 80001128 03E00008 */  jr         $ra
     /* 1D2C 8000112C 00000000 */   nop
-endlabel func_80001098
+endlabel thread1Main
 
 glabel func_80001130
     /* 1D30 80001130 3C02800A */  lui        $v0, %hi(D_800A3DB8)

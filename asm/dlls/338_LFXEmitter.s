@@ -17,7 +17,7 @@ dll_export LFXEmitter_func_6DC  # 8
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
+got_import gDLL_curves, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80023914, 0x18
 got_import func_800053B0, 0x1C
@@ -27,7 +27,7 @@ got_import D_8008C950, 0x28
 got_import func_80022338, 0x2C
 got_import mmAlloc, 0x30
 got_import func_800126E0, 0x34
-got_import D_8008C9A8, 0x38
+got_import gDLL_newlfx, 0x38
 got_import mmFree, 0x3C
 got_import func_80031080, 0x40
 dll_gp_relocs
@@ -115,7 +115,7 @@ glabel LFXEmitter_setup
 /* 0100 */ ori    $t9, $t8, 0x1
 /* 0104 */ sb     $t9, 0x120($s0)
 /* 0108 */ lb     $t0, 0x25($s1)
-/* 010C */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 010C */ lw     $t2, GOT_gDLL_curves($gp)
 /* 0110 */ addiu  $t1, $zero, -0x1
 /* 0114 */ mtc1   $t0, $f16
 /* 0118 */ or     $a0, $s0, $zero
@@ -128,7 +128,7 @@ glabel LFXEmitter_setup
 /* 0134 */ lw     $t2, 0x0($t2)
 /* 0138 */ sw     $t1, 0x10($sp)
 /* 013C */ lw     $t3, 0x0($t2)
-/* 0140 */ lw     $t9, 0x8C($t3)  # D_8008C9E4[34]
+/* 0140 */ lw     $t9, 0x8C($t3)  # gDLL_curves[34]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x28($sp)
@@ -190,11 +190,11 @@ glabel LFXEmitter_control
 /* 021C */ beql   $t7, $zero, .L248
 /* 0220 */ lwc1   $f4, 0x68($s0)
 .L224:
-/* 0224 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0224 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0228 */ or     $a0, $s0, $zero
 /* 022C */ lw     $t8, 0x0($t8)
 /* 0230 */ lw     $t9, 0x0($t8)
-/* 0234 */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 0234 */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x28($sp)
@@ -339,7 +339,7 @@ glabel LFXEmitter_control
 /* 0448 */ ori    $t4, $zero, 0xFFFE
 /* 044C */ beql   $v0, $zero, .L490
 /* 0450 */ addiu  $t7, $zero, 0x1
-/* 0454 */ lw     $t5, GOT_D_8008C9A8($gp)
+/* 0454 */ lw     $t5, GOT_gDLL_newlfx($gp)
 /* 0458 */ sh     $t4, 0x10($v0)
 /* 045C */ lw     $a2, 0x108($s0)
 /* 0460 */ lw     $t5, 0x0($t5)
@@ -348,7 +348,7 @@ glabel LFXEmitter_control
 /* 046C */ lw     $t6, 0x0($t5)
 /* 0470 */ or     $a0, $s1, $zero
 /* 0474 */ or     $a1, $s1, $zero
-/* 0478 */ lw     $t9, 0x4($t6)  # D_8008C9A8[0]
+/* 0478 */ lw     $t9, 0x4($t6)  # gDLL_newlfx[0]
 /* 047C */ or     $a3, $zero, $zero
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
@@ -395,7 +395,7 @@ glabel LFXEmitter_free
 /* 04F8 */ nop
 /* 04FC */ sb     $t6, 0x12($v1)
 /* 0500 */ lw     $t7, 0x108($v0)
-/* 0504 */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 0504 */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 0508 */ or     $a1, $a0, $zero
 /* 050C */ sh     $zero, 0xE($t7)
 /* 0510 */ lw     $t8, 0x108($v0)
@@ -408,7 +408,7 @@ glabel LFXEmitter_free
 /* 052C */ sw     $zero, 0x14($sp)
 /* 0530 */ sw     $zero, 0x10($sp)
 /* 0534 */ lw     $t0, 0x0($t9)
-/* 0538 */ lw     $t9, 0x4($t0)  # D_8008C9A8[0]
+/* 0538 */ lw     $t9, 0x4($t0)  # gDLL_newlfx[0]
 /* 053C */ jalr   $t9
 /* 0540 */ nop
 /* 0544 */ lw     $gp, 0x20($sp)
@@ -541,7 +541,7 @@ glabel LFXEmitter_func_6DC
 /* 0700 */ or     $v0, $zero, $zero
 /* 0704 */ beqz   $v1, .L748
 /* 0708 */ nop
-/* 070C */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 070C */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 0710 */ trunc.w.s $f4, $f12
 /* 0714 */ lhu    $a0, 0x10($v1)
 /* 0718 */ lw     $t9, 0x0($t9)
@@ -549,7 +549,7 @@ glabel LFXEmitter_func_6DC
 /* 0720 */ mfc1   $a2, $f4
 /* 0724 */ lw     $t0, 0x0($t9)
 /* 0728 */ sll    $t7, $a2, 16
-/* 072C */ lw     $t9, 0x1C($t0)  # D_8008C9A8[6]
+/* 072C */ lw     $t9, 0x1C($t0)  # gDLL_newlfx[6]
 /* 0730 */ sra    $a2, $t7, 16
 /* 0734 */ jalr   $t9
 /* 0738 */ nop

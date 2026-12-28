@@ -16,44 +16,44 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9F0, 0x14
+got_import gDLL_objcollide, 0x14
 got_import func_80023914, 0x18
 got_import func_800162C8, 0x1C
 got_import func_800328F0, 0x20
 got_import func_80032A08, 0x24
 got_import func_80026DF4, 0x28
-got_import D_8008C9F4, 0x2C
-got_import D_8008C980, 0x30
+got_import gDLL_gameplay, 0x2C
+got_import gDLL_newday, 0x30
 got_import func_8001621C, 0x34
 got_import D_8008C958, 0x38
 got_import func_80023D30, 0x3C
 got_import func_80024108, 0x40
 got_import func_80025780, 0x44
-got_import func_800155C4, 0x48
-got_import D_8008C97C, 0x4C
+got_import mathRnd, 0x48
+got_import gDLL_animseq, 0x4C
 got_import func_8001125C, 0x50
 got_import func_80035000, 0x54
 got_import func_80031F6C, 0x58
 got_import func_80014670, 0x5C
 got_import func_800348A0, 0x60
-got_import D_8008C9A4, 0x64
+got_import gDLL_amsfx, 0x64
 got_import D_8008C950, 0x68
 got_import func_8001625C, 0x6C
 got_import func_800147EC, 0x70
-got_import D_8008C994, 0x74
+got_import gDLL_hud, 0x74
 got_import func_800149AC, 0x78
-got_import func_80015DAC, 0x7C
+got_import vec3fRotate, 0x7C
 got_import func_80034804, 0x80
-got_import func_800160E0, 0x84
-got_import func_80016110, 0x88
-got_import func_80016144, 0x8C
-got_import D_8008C9E4, 0x90
+got_import arctan2f, 0x84
+got_import sinCosF_A, 0x88
+got_import sinCosF_B, 0x8C
+got_import gDLL_curves, 0x90
 got_import func_80031BBC, 0x94
 got_import func_800053B0, 0x98
 got_import sqrtf, 0x9C
 got_import D_8008C960, 0xA0
 got_import func_8002493C, 0xA4
-got_import D_8008C9D4, 0xA8
+got_import gDLL_subtitles, 0xA8
 got_import func_80032538, 0xAC
 got_import func_80031238, 0xB0
 got_import func_80060B20, 0xB4
@@ -191,7 +191,7 @@ glabel NWmammothhelp_setup
 /* 0188 */ andi   $t7, $t6, 0x1
 /* 018C */ beql   $t7, $zero, .L22C
 /* 0190 */ lw     $v0, 0x64($s1)
-/* 0194 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 0194 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 0198 */ addiu  $a0, $s0, 0x170
 /* 019C */ sw     $a0, 0x30($sp)
 /* 01A0 */ lw     $t8, 0x0($t8)
@@ -199,13 +199,13 @@ glabel NWmammothhelp_setup
 /* 01A8 */ or     $a2, $zero, $zero
 /* 01AC */ lw     $t9, 0x0($t8)
 /* 01B0 */ addiu  $a3, $zero, 0x1
-/* 01B4 */ lw     $t9, 0x4($t9)  # D_8008C9F0[0]
+/* 01B4 */ lw     $t9, 0x4($t9)  # gDLL_objcollide[0]
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x28($sp)
 /* 01C4 */ addiu  $t0, $sp, 0x34
 /* 01C8 */ sw     $t0, 0x10($sp)
-/* 01CC */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 01CC */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 01D0 */ lw     $s0, 0x30($sp)
 /* 01D4 */ lw     $a2, GOT_data($gp)
 /* 01D8 */ lw     $t1, 0x0($t1)
@@ -214,17 +214,17 @@ glabel NWmammothhelp_setup
 /* 01E4 */ lw     $t2, 0x0($t1)
 /* 01E8 */ or     $a0, $s0, $zero
 /* 01EC */ addiu  $a2, $a2, %lo(data_230)
-/* 01F0 */ lw     $t9, 0xC($t2)  # D_8008C9F0[2]
+/* 01F0 */ lw     $t9, 0xC($t2)  # gDLL_objcollide[2]
 /* 01F4 */ addiu  $a3, $a3, %lo(data_260)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x28($sp)
 /* 0204 */ or     $a0, $s1, $zero
 /* 0208 */ or     $a1, $s0, $zero
-/* 020C */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 020C */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0210 */ lw     $t3, 0x0($t3)
 /* 0214 */ lw     $t4, 0x0($t3)
-/* 0218 */ lw     $t9, 0x20($t4)  # D_8008C9F0[7]
+/* 0218 */ lw     $t9, 0x20($t4)  # gDLL_objcollide[7]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
@@ -340,22 +340,22 @@ glabel NWmammothhelp_control
 /* 03B4 */ sh     $t7, 0xC($s0)
 .L3B8:
 /* 03B8 */ lhu    $t8, 0xC($s0)
-/* 03BC */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 03BC */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 03C0 */ andi   $t9, $t8, 0xBFFF
 /* 03C4 */ sh     $t9, 0xC($s0)
 /* 03C8 */ lw     $t0, 0x0($t0)
 /* 03CC */ lb     $a0, 0xAC($s1)
 /* 03D0 */ lw     $t1, 0x0($t0)
-/* 03D4 */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 03D4 */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ lw     $gp, 0x28($sp)
 /* 03E4 */ sb     $v0, 0x427($s0)
 /* 03E8 */ addiu  $a0, $sp, 0x68
-/* 03EC */ lw     $t2, GOT_D_8008C980($gp)
+/* 03EC */ lw     $t2, GOT_gDLL_newday($gp)
 /* 03F0 */ lw     $t2, 0x0($t2)
 /* 03F4 */ lw     $t3, 0x0($t2)
-/* 03F8 */ lw     $t9, 0x24($t3)  # D_8008C980[8]
+/* 03F8 */ lw     $t9, 0x24($t3)  # gDLL_newday[8]
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
 /* 0404 */ lw     $gp, 0x28($sp)
@@ -442,7 +442,7 @@ glabel NWmammothhelp_control
 /* 0528 */ andi   $t8, $t7, 0x1
 /* 052C */ beql   $t8, $zero, .L5B8
 /* 0530 */ lw     $v0, 0x44($s0)
-/* 0534 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0534 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0538 */ addiu  $a1, $s0, 0x170
 /* 053C */ sw     $a1, 0x34($sp)
 /* 0540 */ lw     $t0, 0x0($t0)
@@ -450,27 +450,27 @@ glabel NWmammothhelp_control
 /* 0548 */ or     $a0, $s1, $zero
 /* 054C */ lw     $t1, 0x0($t0)
 /* 0550 */ lw     $a2, 0x0($a2)
-/* 0554 */ lw     $t9, 0x10($t1)  # D_8008C9F0[3]
+/* 0554 */ lw     $t9, 0x10($t1)  # gDLL_objcollide[3]
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lw     $gp, 0x28($sp)
 /* 0564 */ or     $a0, $s1, $zero
 /* 0568 */ lw     $a1, 0x34($sp)
-/* 056C */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 056C */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 0570 */ lw     $t2, 0x0($t2)
 /* 0574 */ lw     $t3, 0x0($t2)
-/* 0578 */ lw     $t9, 0x14($t3)  # D_8008C9F0[4]
+/* 0578 */ lw     $t9, 0x14($t3)  # gDLL_objcollide[4]
 /* 057C */ jalr   $t9
 /* 0580 */ nop
 /* 0584 */ lw     $gp, 0x28($sp)
 /* 0588 */ or     $a0, $s1, $zero
 /* 058C */ lw     $a1, 0x34($sp)
-/* 0590 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 0590 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 0594 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0598 */ lw     $t4, 0x0($t4)
 /* 059C */ lw     $a2, 0x0($a2)
 /* 05A0 */ lw     $t5, 0x0($t4)
-/* 05A4 */ lw     $t9, 0x18($t5)  # D_8008C9F0[5]
+/* 05A4 */ lw     $t9, 0x18($t5)  # gDLL_objcollide[5]
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
 /* 05B0 */ lw     $gp, 0x28($sp)
@@ -549,7 +549,7 @@ glabel NWmammothhelp_control
 /* 06BC */ andi   $t4, $t3, 0x20
 /* 06C0 */ beql   $t4, $zero, .L6F0
 /* 06C4 */ lbu    $v1, 0x425($s0)
-/* 06C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06CC */ lbu    $a1, 0x426($s0)
 /* 06D0 */ or     $a0, $zero, $zero
 /* 06D4 */ jalr   $t9
@@ -570,7 +570,7 @@ glabel NWmammothhelp_control
 /* 0708 */ sb     $t5, 0x425($s0)
 /* 070C */ sb     $zero, 0x425($s0)
 .L710:
-/* 0710 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0710 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0714 */ lw     $t7, 0x4C($s0)
 /* 0718 */ sll    $t8, $a3, 2
 /* 071C */ lw     $t1, 0x0($t1)
@@ -579,7 +579,7 @@ glabel NWmammothhelp_control
 /* 0728 */ lw     $t2, 0x0($t1)
 /* 072C */ or     $a1, $s1, $zero
 /* 0730 */ addiu  $a2, $zero, -0x1
-/* 0734 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0734 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $gp, 0x28($sp)
@@ -702,12 +702,12 @@ glabel NWmammothhelp_func_84C
 /* 08C0 */ andi   $t1, $t0, 0x1
 /* 08C4 */ beql   $t1, $zero, .L8F4
 /* 08C8 */ lbu    $t4, 0xAF($s0)
-/* 08CC */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 08CC */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 08D0 */ addiu  $a1, $t9, 0x170
 /* 08D4 */ or     $a0, $s0, $zero
 /* 08D8 */ lw     $t2, 0x0($t2)
 /* 08DC */ lw     $t3, 0x0($t2)
-/* 08E0 */ lw     $t9, 0x20($t3)  # D_8008C9F0[7]
+/* 08E0 */ lw     $t9, 0x20($t3)  # gDLL_objcollide[7]
 /* 08E4 */ jalr   $t9
 /* 08E8 */ nop
 /* 08EC */ lw     $gp, 0x20($sp)
@@ -815,7 +815,7 @@ glabel NWmammothhelp_func_980
 .LA64:
 /* 0A64 */ beql   $a3, $zero, .LAB0
 /* 0A68 */ lw     $t4, 0x3C($sp)
-/* 0A6C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0A6C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0A70 */ sw     $zero, 0x10($sp)
 /* 0A74 */ sw     $zero, 0x14($sp)
 /* 0A78 */ lw     $t2, 0x0($t2)
@@ -824,7 +824,7 @@ glabel NWmammothhelp_func_980
 /* 0A84 */ lw     $t3, 0x0($t2)
 /* 0A88 */ or     $a0, $s0, $zero
 /* 0A8C */ addiu  $a1, $zero, 0x129
-/* 0A90 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0A90 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0A94 */ addiu  $a2, $zero, 0x7F
 /* 0A98 */ or     $a3, $zero, $zero
 /* 0A9C */ jalr   $t9
@@ -853,7 +853,7 @@ glabel NWmammothhelp_func_980
 /* 0AF0 */ addiu  $t6, $zero, 0x200
 /* 0AF4 */ sw     $t6, 0x0($t0)
 .LAF8:
-/* 0AF8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AF8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AFC */ or     $a0, $zero, $zero
 /* 0B00 */ addiu  $a1, $zero, 0x12C
 /* 0B04 */ jalr   $t9
@@ -865,7 +865,7 @@ glabel NWmammothhelp_func_980
 .LB1C:
 /* 0B1C */ beql   $a3, $zero, .LB68
 /* 0B20 */ lw     $v0, 0x48($sp)
-/* 0B24 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0B24 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0B28 */ sw     $zero, 0x10($sp)
 /* 0B2C */ sw     $zero, 0x14($sp)
 /* 0B30 */ lw     $t8, 0x0($t8)
@@ -874,7 +874,7 @@ glabel NWmammothhelp_func_980
 /* 0B3C */ lw     $t1, 0x0($t8)
 /* 0B40 */ or     $a0, $s0, $zero
 /* 0B44 */ addiu  $a1, $zero, 0x12A
-/* 0B48 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0B48 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0B4C */ addiu  $a2, $zero, 0x7F
 /* 0B50 */ or     $a3, $zero, $zero
 /* 0B54 */ jalr   $t9
@@ -916,7 +916,7 @@ glabel NWmammothhelp_func_980
 .LBDC:
 /* 0BDC */ beql   $a3, $zero, .LC20
 /* 0BE0 */ lw     $t1, 0x3C($sp)
-/* 0BE4 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0BE4 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0BE8 */ sw     $zero, 0x10($sp)
 /* 0BEC */ sw     $zero, 0x14($sp)
 /* 0BF0 */ lw     $t7, 0x0($t7)
@@ -925,7 +925,7 @@ glabel NWmammothhelp_func_980
 /* 0BFC */ lw     $t8, 0x0($t7)
 /* 0C00 */ addiu  $a1, $zero, 0x12B
 /* 0C04 */ addiu  $a2, $zero, 0x7F
-/* 0C08 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0C08 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0C0C */ or     $a3, $zero, $zero
 /* 0C10 */ jalr   $t9
 /* 0C14 */ nop
@@ -1046,7 +1046,7 @@ glabel NWmammothhelp_func_D80
 /* 0DB0 */ lbu    $t6, %lo(data_270)($t6)
 /* 0DB4 */ beql   $t6, $zero, .LE00
 /* 0DB8 */ lhu    $t3, 0xC($s1)
-/* 0DBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DBC */ lw     $t9, GOT_mathRnd($gp)
 /* 0DC0 */ or     $a0, $zero, $zero
 /* 0DC4 */ addiu  $a1, $zero, 0x12C
 /* 0DC8 */ jalr   $t9
@@ -1124,19 +1124,19 @@ glabel NWmammothhelp_func_D80
 /* 0EDC */ slti   $at, $t1, 0x385
 /* 0EE0 */ bnel   $at, $zero, .L11B4
 /* 0EE4 */ lw     $ra, 0x24($sp)
-/* 0EE8 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0EE8 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0EEC */ addiu  $a0, $zero, 0x7
 /* 0EF0 */ or     $a1, $s0, $zero
 /* 0EF4 */ lw     $t2, 0x0($t2)
 /* 0EF8 */ addiu  $a2, $zero, -0x1
 /* 0EFC */ lw     $t3, 0x0($t2)
-/* 0F00 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0F00 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0F04 */ jalr   $t9
 /* 0F08 */ nop
 /* 0F0C */ lw     $gp, 0x20($sp)
 /* 0F10 */ or     $a0, $zero, $zero
 /* 0F14 */ addiu  $a1, $zero, 0x32
-/* 0F18 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F18 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x20($sp)
@@ -1211,11 +1211,11 @@ glabel NWmammothhelp_func_D80
 /* 1014 */ andi   $t9, $t3, 0x4
 /* 1018 */ beqz   $t9, .L10A4
 /* 101C */ nop
-/* 1020 */ lw     $t4, GOT_D_8008C994($gp)
+/* 1020 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 1024 */ addiu  $a0, $zero, 0x576
 /* 1028 */ lw     $t4, 0x0($t4)
 /* 102C */ lw     $t5, 0x0($t4)
-/* 1030 */ lw     $t9, 0x20($t5)  # D_8008C994[7]
+/* 1030 */ lw     $t9, 0x20($t5)  # gDLL_hud[7]
 /* 1034 */ jalr   $t9
 /* 1038 */ nop
 /* 103C */ beqz   $v0, .L10A4
@@ -1233,11 +1233,11 @@ glabel NWmammothhelp_func_D80
 /* 106C */ lw     $gp, 0x20($sp)
 /* 1070 */ addiu  $a0, $zero, 0x3
 /* 1074 */ or     $a1, $s0, $zero
-/* 1078 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 1078 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 107C */ addiu  $a2, $zero, -0x1
 /* 1080 */ lw     $t6, 0x0($t6)
 /* 1084 */ lw     $t7, 0x0($t6)
-/* 1088 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 1088 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 108C */ jalr   $t9
 /* 1090 */ nop
 /* 1094 */ lw     $gp, 0x20($sp)
@@ -1252,11 +1252,11 @@ glabel NWmammothhelp_func_D80
 /* 10B0 */ andi   $t1, $t0, 0x4
 /* 10B4 */ beqz   $t1, .L1140
 /* 10B8 */ nop
-/* 10BC */ lw     $t2, GOT_D_8008C994($gp)
+/* 10BC */ lw     $t2, GOT_gDLL_hud($gp)
 /* 10C0 */ addiu  $a0, $zero, 0x576
 /* 10C4 */ lw     $t2, 0x0($t2)
 /* 10C8 */ lw     $t3, 0x0($t2)
-/* 10CC */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 10CC */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 10D0 */ jalr   $t9
 /* 10D4 */ nop
 /* 10D8 */ beqz   $v0, .L1140
@@ -1274,11 +1274,11 @@ glabel NWmammothhelp_func_D80
 /* 1108 */ lw     $gp, 0x20($sp)
 /* 110C */ addiu  $a0, $zero, 0x5
 /* 1110 */ or     $a1, $s0, $zero
-/* 1114 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 1114 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 1118 */ addiu  $a2, $zero, -0x1
 /* 111C */ lw     $t4, 0x0($t4)
 /* 1120 */ lw     $t5, 0x0($t4)
-/* 1124 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 1124 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 1128 */ jalr   $t9
 /* 112C */ nop
 /* 1130 */ lw     $gp, 0x20($sp)
@@ -1302,12 +1302,12 @@ glabel NWmammothhelp_func_D80
 /* 1168 */ slti   $at, $a0, 0x7
 /* 116C */ beql   $at, $zero, .L11B4
 /* 1170 */ lw     $ra, 0x24($sp)
-/* 1174 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 1174 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 1178 */ or     $a1, $s0, $zero
 /* 117C */ addiu  $a2, $zero, -0x1
 /* 1180 */ lw     $t0, 0x0($t0)
 /* 1184 */ lw     $t1, 0x0($t0)
-/* 1188 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 1188 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 118C */ jalr   $t9
 /* 1190 */ nop
 /* 1194 */ lw     $gp, 0x20($sp)
@@ -1383,7 +1383,7 @@ glabel NWmammothhelp_func_11E0
 /* 128C */ mtc1   $at, $f8
 /* 1290 */ lui    $at, 0xC1C8
 /* 1294 */ mtc1   $at, $f10
-/* 1298 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1298 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 129C */ sh     $zero, 0x60($sp)
 /* 12A0 */ sh     $zero, 0x5E($sp)
 /* 12A4 */ swc1   $f0, 0x50($sp)
@@ -1429,7 +1429,7 @@ glabel NWmammothhelp_func_11E0
 /* 1340 */ mtc1   $at, $f10
 /* 1344 */ lui    $at, 0xC1A0
 /* 1348 */ mtc1   $at, $f16
-/* 134C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 134C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1350 */ sh     $zero, 0x60($sp)
 /* 1354 */ sh     $zero, 0x5E($sp)
 /* 1358 */ swc1   $f0, 0x50($sp)
@@ -1472,7 +1472,7 @@ glabel NWmammothhelp_func_11E0
 /* 13E8 */ lw     $ra, 0x24($sp)
 /* 13EC */ mtc1   $zero, $f0
 /* 13F0 */ mtc1   $at, $f16
-/* 13F4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 13F4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 13F8 */ sh     $zero, 0x60($sp)
 /* 13FC */ sh     $zero, 0x5E($sp)
 /* 1400 */ swc1   $f0, 0x50($sp)
@@ -1507,7 +1507,7 @@ glabel NWmammothhelp_func_11E0
 /* 1470 */ mtc1   $zero, $f0
 /* 1474 */ lui    $at, 0xC270
 /* 1478 */ mtc1   $at, $f10
-/* 147C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 147C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1480 */ sh     $zero, 0x60($sp)
 /* 1484 */ sh     $zero, 0x5E($sp)
 /* 1488 */ swc1   $f0, 0x50($sp)
@@ -1601,7 +1601,7 @@ glabel NWmammothhelp_func_11E0
 /* 15DC */ lwc1   $f16, 0x2C($v0)
 /* 15E0 */ lwc1   $f6, 0x18($s0)
 /* 15E4 */ lwc1   $f8, 0x20($v0)
-/* 15E8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 15E8 */ lw     $t9, GOT_arctan2f($gp)
 /* 15EC */ add.s  $f4, $f10, $f18
 /* 15F0 */ mul.s  $f10, $f16, $f0
 /* 15F4 */ sub.s  $f12, $f4, $f6
@@ -1661,7 +1661,7 @@ glabel NWmammothhelp_func_11E0
 .L16C0:
 /* 16C0 */ lh     $t9, 0x2($t8)
 /* 16C4 */ addu   $v0, $t7, $t9
-/* 16C8 */ lw     $t9, GOT_func_80016110($gp)
+/* 16C8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 16CC */ sll    $a0, $v0, 16
 /* 16D0 */ sra    $t2, $a0, 16
 /* 16D4 */ or     $a0, $t2, $zero
@@ -1677,7 +1677,7 @@ glabel NWmammothhelp_func_11E0
 /* 16FC */ swc1   $f6, 0x38($s1)
 /* 1700 */ lwc1   $f16, 0x10($s0)
 /* 1704 */ swc1   $f16, 0x3C($s1)
-/* 1708 */ lw     $t9, GOT_func_80016144($gp)
+/* 1708 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 170C */ jalr   $t9
 /* 1710 */ nop
 /* 1714 */ lui    $at, 0x437A
@@ -1715,7 +1715,7 @@ glabel NWmammothhelp_func_174C
 /* 1780 */ lbu    $t7, 0x424($s0)
 /* 1784 */ lw     $t9, GOT_data($gp)
 /* 1788 */ lw     $t0, GOT_data($gp)
-/* 178C */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 178C */ lw     $t2, GOT_gDLL_curves($gp)
 /* 1790 */ ori    $t8, $t7, 0x45
 /* 1794 */ addiu  $t9, $t9, %lo(data_27C)
 /* 1798 */ addiu  $t0, $t0, %lo(data_280)
@@ -1729,7 +1729,7 @@ glabel NWmammothhelp_func_174C
 /* 17B8 */ lw     $t3, 0x0($t2)
 /* 17BC */ addiu  $a0, $s0, 0x60
 /* 17C0 */ lui    $a2, 0x447A
-/* 17C4 */ lw     $t9, 0x8C($t3)  # D_8008C9E4[34]
+/* 17C4 */ lw     $t9, 0x8C($t3)  # gDLL_curves[34]
 /* 17C8 */ addiu  $a3, $sp, 0x2C
 /* 17CC */ jalr   $t9
 /* 17D0 */ nop
@@ -1886,7 +1886,7 @@ glabel NWmammothhelp_func_1980
 /* 19F8 */ ori    $t8, $t7, 0x8000
 /* 19FC */ sh     $t8, 0xC($s0)
 /* 1A00 */ swc1   $f10, 0x58($s0)
-/* 1A04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A04 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A08 */ addiu  $a1, $zero, 0x12C
 /* 1A0C */ jalr   $t9
 /* 1A10 */ nop
@@ -1948,13 +1948,13 @@ glabel NWmammothhelp_func_1980
 /* 1AE0 */ addiu  $at, $zero, 0xA
 /* 1AE4 */ bne    $v0, $at, .L1B18
 /* 1AE8 */ lw     $gp, 0x20($sp)
-/* 1AEC */ lw     $t2, GOT_D_8008C97C($gp)
+/* 1AEC */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 1AF0 */ addiu  $a0, $zero, 0x10
 /* 1AF4 */ or     $a1, $s1, $zero
 /* 1AF8 */ lw     $t2, 0x0($t2)
 /* 1AFC */ addiu  $a2, $zero, -0x1
 /* 1B00 */ lw     $t3, 0x0($t2)
-/* 1B04 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 1B04 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 1B08 */ jalr   $t9
 /* 1B0C */ nop
 /* 1B10 */ b      .L1C8C
@@ -1985,12 +1985,12 @@ glabel NWmammothhelp_func_1980
 /* 1B68 */ beql   $t6, $zero, .L1B9C
 /* 1B6C */ lwc1   $f16, 0x68($a3)
 .L1B70:
-/* 1B70 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 1B70 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 1B74 */ sw     $a3, 0x28($sp)
 /* 1B78 */ or     $a0, $a3, $zero
 /* 1B7C */ lw     $t7, 0x0($t7)
 /* 1B80 */ lw     $t8, 0x0($t7)
-/* 1B84 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 1B84 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 1B88 */ jalr   $t9
 /* 1B8C */ nop
 /* 1B90 */ lw     $gp, 0x20($sp)
@@ -2021,7 +2021,7 @@ glabel NWmammothhelp_func_1980
 /* 1BF0 */ nop
 /* 1BF4 */ lw     $gp, 0x20($sp)
 /* 1BF8 */ lw     $a3, 0x28($sp)
-/* 1BFC */ lw     $t9, GOT_func_800160E0($gp)
+/* 1BFC */ lw     $t9, GOT_arctan2f($gp)
 /* 1C00 */ lwc1   $f12, 0x74($a3)
 /* 1C04 */ lwc1   $f14, 0x7C($a3)
 /* 1C08 */ jalr   $t9
@@ -2153,7 +2153,7 @@ glabel NWmammothhelp_func_1D68
 /* 1DDC */ slti   $at, $t2, 0x3E9
 /* 1DE0 */ bnel   $at, $zero, .L1E4C
 /* 1DE4 */ lbu    $t7, 0xAF($a0)
-/* 1DE8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1DE8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1DEC */ sw     $zero, 0x10($sp)
 /* 1DF0 */ sw     $zero, 0x14($sp)
 /* 1DF4 */ lw     $t3, 0x0($t3)
@@ -2162,16 +2162,16 @@ glabel NWmammothhelp_func_1D68
 /* 1E00 */ lw     $t4, 0x0($t3)
 /* 1E04 */ addiu  $a1, $zero, 0x1E2
 /* 1E08 */ addiu  $a2, $zero, 0x7F
-/* 1E0C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1E0C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1E10 */ or     $a3, $zero, $zero
 /* 1E14 */ jalr   $t9
 /* 1E18 */ nop
 /* 1E1C */ lw     $gp, 0x28($sp)
 /* 1E20 */ addiu  $a0, $zero, 0xA
-/* 1E24 */ lw     $t5, GOT_D_8008C9D4($gp)
+/* 1E24 */ lw     $t5, GOT_gDLL_subtitles($gp)
 /* 1E28 */ lw     $t5, 0x0($t5)
 /* 1E2C */ lw     $t6, 0x0($t5)
-/* 1E30 */ lw     $t9, 0x10($t6)  # D_8008C9D4[3]
+/* 1E30 */ lw     $t9, 0x10($t6)  # gDLL_subtitles[3]
 /* 1E34 */ jalr   $t9
 /* 1E38 */ nop
 /* 1E3C */ lw     $gp, 0x28($sp)
@@ -2194,13 +2194,13 @@ glabel NWmammothhelp_func_1D68
 /* 1E74 */ nop
 /* 1E78 */ beqz   $v0, .L1EC8
 /* 1E7C */ lw     $gp, 0x28($sp)
-/* 1E80 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 1E80 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 1E84 */ or     $a0, $zero, $zero
 /* 1E88 */ lw     $a1, 0x38($sp)
 /* 1E8C */ lw     $t1, 0x0($t1)
 /* 1E90 */ addiu  $a2, $zero, -0x1
 /* 1E94 */ lw     $t2, 0x0($t1)
-/* 1E98 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 1E98 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 1E9C */ jalr   $t9
 /* 1EA0 */ nop
 /* 1EA4 */ lw     $gp, 0x28($sp)
@@ -2222,13 +2222,13 @@ glabel NWmammothhelp_func_1D68
 /* 1EDC */ nop
 /* 1EE0 */ beqz   $v0, .L1F10
 /* 1EE4 */ lw     $gp, 0x28($sp)
-/* 1EE8 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 1EE8 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 1EEC */ addiu  $a0, $zero, 0x1
 /* 1EF0 */ lw     $a1, 0x38($sp)
 /* 1EF4 */ lw     $t4, 0x0($t4)
 /* 1EF8 */ addiu  $a2, $zero, -0x1
 /* 1EFC */ lw     $t5, 0x0($t4)
-/* 1F00 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 1F00 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 1F04 */ jalr   $t9
 /* 1F08 */ nop
 /* 1F0C */ lw     $gp, 0x28($sp)
@@ -2357,7 +2357,7 @@ glabel NWmammothhelp_func_1D68
 /* 20DC */ mfhi   $t3
 /* 20E0 */ bnel   $t3, $zero, .L2140
 /* 20E4 */ addiu  $t6, $zero, 0x2
-/* 20E8 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 20E8 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 20EC */ sw     $zero, 0x10($sp)
 /* 20F0 */ sw     $zero, 0x14($sp)
 /* 20F4 */ lw     $t9, 0x0($t9)
@@ -2366,15 +2366,15 @@ glabel NWmammothhelp_func_1D68
 /* 2100 */ lw     $t4, 0x0($t9)
 /* 2104 */ addiu  $a2, $zero, 0x7F
 /* 2108 */ or     $a3, $zero, $zero
-/* 210C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 210C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 2110 */ jalr   $t9
 /* 2114 */ nop
 /* 2118 */ lw     $gp, 0x28($sp)
 /* 211C */ addiu  $a0, $zero, 0x2
-/* 2120 */ lw     $t5, GOT_D_8008C9D4($gp)
+/* 2120 */ lw     $t5, GOT_gDLL_subtitles($gp)
 /* 2124 */ lw     $t5, 0x0($t5)
 /* 2128 */ lw     $t7, 0x0($t5)
-/* 212C */ lw     $t9, 0x10($t7)  # D_8008C9D4[3]
+/* 212C */ lw     $t9, 0x10($t7)  # gDLL_subtitles[3]
 /* 2130 */ jalr   $t9
 /* 2134 */ nop
 /* 2138 */ lw     $gp, 0x28($sp)
@@ -2399,25 +2399,25 @@ glabel NWmammothhelp_func_1D68
 .L217C:
 /* 217C */ beqz   $t0, .L21B0
 /* 2180 */ nop
-/* 2184 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 2184 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 2188 */ addiu  $a0, $zero, 0x3
 /* 218C */ lw     $a1, 0x38($sp)
 /* 2190 */ lw     $t1, 0x0($t1)
 /* 2194 */ addiu  $a2, $zero, -0x1
 /* 2198 */ lw     $t2, 0x0($t1)
-/* 219C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 219C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 21A0 */ jalr   $t9
 /* 21A4 */ nop
 /* 21A8 */ b      .L21D8
 /* 21AC */ lw     $gp, 0x28($sp)
 .L21B0:
-/* 21B0 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 21B0 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 21B4 */ addiu  $a0, $zero, 0x2
 /* 21B8 */ lw     $a1, 0x38($sp)
 /* 21BC */ lw     $t3, 0x0($t3)
 /* 21C0 */ addiu  $a2, $zero, -0x1
 /* 21C4 */ lw     $t4, 0x0($t3)
-/* 21C8 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 21C8 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 21CC */ jalr   $t9
 /* 21D0 */ nop
 /* 21D4 */ lw     $gp, 0x28($sp)
@@ -2435,23 +2435,23 @@ glabel NWmammothhelp_func_1D68
 /* 21F8 */ nop
 /* 21FC */ beqz   $v0, .L2230
 /* 2200 */ lw     $gp, 0x28($sp)
-/* 2204 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 2204 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 2208 */ addiu  $a0, $zero, 0x4
 /* 220C */ lw     $a1, 0x38($sp)
 /* 2210 */ lw     $t6, 0x0($t6)
 /* 2214 */ addiu  $a2, $zero, -0x1
 /* 2218 */ lw     $t8, 0x0($t6)
-/* 221C */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 221C */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 2220 */ jalr   $t9
 /* 2224 */ nop
 /* 2228 */ b      .L228C
 /* 222C */ lw     $gp, 0x28($sp)
 .L2230:
-/* 2230 */ lw     $t0, GOT_D_8008C994($gp)
+/* 2230 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 2234 */ addiu  $a0, $zero, 0x123
 /* 2238 */ lw     $t0, 0x0($t0)
 /* 223C */ lw     $t1, 0x0($t0)
-/* 2240 */ lw     $t9, 0x20($t1)  # D_8008C994[7]
+/* 2240 */ lw     $t9, 0x20($t1)  # gDLL_hud[7]
 /* 2244 */ jalr   $t9
 /* 2248 */ nop
 /* 224C */ beqz   $v0, .L228C

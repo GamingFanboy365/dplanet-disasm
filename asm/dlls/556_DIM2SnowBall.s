@@ -20,14 +20,14 @@ got_import D_8008C950, 0x14
 got_import func_80004C5C, 0x18
 got_import func_80004CE8, 0x1C
 got_import func_80005094, 0x20
-got_import D_8008C9A4, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_amsfx, 0x24
+got_import gDLL_partfx, 0x28
 got_import func_80022338, 0x2C
 got_import D_8008C958, 0x30
 got_import func_800239C0, 0x34
 got_import func_80059C40, 0x38
 got_import func_800053B0, 0x3C
-got_import func_800160E0, 0x40
+got_import arctan2f, 0x40
 got_import D_8008C960, 0x44
 got_import func_800147EC, 0x48
 got_import func_80057F1C, 0x4C
@@ -236,7 +236,7 @@ glabel DIM2SnowBall_control
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x38($sp)
 .L2B4:
-/* 02B4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 02B4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 02B8 */ sw     $zero, 0x10($sp)
 /* 02BC */ sw     $zero, 0x14($sp)
 /* 02C0 */ lw     $t1, 0x0($t1)
@@ -245,14 +245,14 @@ glabel DIM2SnowBall_control
 /* 02CC */ lw     $t3, 0x0($t1)
 /* 02D0 */ addiu  $a1, $zero, 0x3E0
 /* 02D4 */ addiu  $a2, $zero, 0x7F
-/* 02D8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02D8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02DC */ or     $a3, $zero, $zero
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x38($sp)
 /* 02EC */ lwc1   $f18, 0xC($s0)
 .L2F0:
-/* 02F0 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 02F0 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 02F4 */ addiu  $t2, $zero, -0x1
 /* 02F8 */ swc1   $f18, 0x60($sp)
 /* 02FC */ lwc1   $f4, 0x10($s0)
@@ -266,7 +266,7 @@ glabel DIM2SnowBall_control
 /* 031C */ lw     $t5, 0x0($t4)
 /* 0320 */ addiu  $a1, $zero, 0x206
 /* 0324 */ addiu  $a2, $sp, 0x54
-/* 0328 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0328 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 032C */ addiu  $a3, $zero, 0x4
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
@@ -381,7 +381,7 @@ glabel DIM2SnowBall_control
 /* 04DC */ swc1   $f16, 0x10($s0)
 /* 04E0 */ lwc1   $f18, 0x70($s1)
 /* 04E4 */ swc1   $f18, 0x14($s0)
-/* 04E8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 04E8 */ lw     $t9, GOT_arctan2f($gp)
 /* 04EC */ lwc1   $f14, 0x7C($s1)
 /* 04F0 */ lwc1   $f12, 0x74($s1)
 /* 04F4 */ jalr   $t9
@@ -532,7 +532,7 @@ glabel DIM2SnowBall_control
 /* 0718 */ lb     $t4, 0xB1($s1)
 /* 071C */ bgtzl  $t4, .L768
 /* 0720 */ lw     $ra, 0x3C($sp)
-/* 0724 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0724 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0728 */ sw     $zero, 0x10($sp)
 /* 072C */ sw     $zero, 0x14($sp)
 /* 0730 */ lw     $t9, 0x0($t9)
@@ -541,7 +541,7 @@ glabel DIM2SnowBall_control
 /* 073C */ lw     $t5, 0x0($t9)
 /* 0740 */ addiu  $a1, $zero, 0x111
 /* 0744 */ addiu  $a2, $zero, 0x7F
-/* 0748 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0748 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 074C */ or     $a3, $zero, $zero
 /* 0750 */ jalr   $t9
 /* 0754 */ nop

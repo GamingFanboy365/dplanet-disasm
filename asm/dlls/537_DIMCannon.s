@@ -24,8 +24,8 @@ got_import func_8002394C, 0x24
 got_import func_80023914, 0x28
 got_import func_80023D30, 0x2C
 got_import D_8008C950, 0x30
-got_import D_8008C978, 0x34
-got_import D_8008C97C, 0x38
+got_import gDLL_camcontrol, 0x34
+got_import gDLL_animseq, 0x38
 got_import func_800162C8, 0x3C
 got_import func_80014670, 0x40
 got_import D_8008C958, 0x44
@@ -35,22 +35,22 @@ got_import func_80031F6C, 0x50
 got_import dllFree, 0x54
 got_import func_80031080, 0x58
 got_import func_80034804, 0x5C
-got_import func_80010F78, 0x60
+got_import joyClampStickX, 0x60
 got_import func_80010C44, 0x64
 got_import func_80010E7C, 0x68
 got_import func_80010D50, 0x6C
 got_import sqrtf, 0x70
-got_import func_800160E0, 0x74
-got_import func_80016110, 0x78
-got_import func_80016144, 0x7C
+got_import arctan2f, 0x74
+got_import sinCosF_A, 0x78
+got_import sinCosF_B, 0x7C
 got_import func_800233F4, 0x80
 got_import func_800213EC, 0x84
-got_import func_800155C4, 0x88
+got_import mathRnd, 0x88
 got_import func_800239C0, 0x8C
 got_import func_80026128, 0x90
 got_import func_80022338, 0x94
-got_import D_8008C9B8, 0x98
-got_import D_8008C9B4, 0x9C
+got_import gDLL_modgfx, 0x98
+got_import gDLL_expgfx, 0x9C
 dll_gp_relocs
     .word DIMCannon_setup
     .word DIMCannon_control
@@ -349,7 +349,7 @@ glabel DIMCannon_control
 /* 03F4 */ andi   $t8, $t0, 0x1
 /* 03F8 */ beqz   $t8, .L484
 /* 03FC */ addiu  $t1, $zero, 0xFF
-/* 0400 */ lw     $t5, GOT_D_8008C978($gp)
+/* 0400 */ lw     $t5, GOT_gDLL_camcontrol($gp)
 /* 0404 */ sw     $t7, 0x3C($sp)
 /* 0408 */ sw     $t2, 0x10($sp)
 /* 040C */ lw     $t5, 0x0($t5)
@@ -358,7 +358,7 @@ glabel DIMCannon_control
 /* 0418 */ lw     $t6, 0x0($t5)
 /* 041C */ addiu  $a0, $zero, 0x63
 /* 0420 */ addiu  $a1, $zero, 0x1
-/* 0424 */ lw     $t9, 0x1C($t6)  # D_8008C978[6]
+/* 0424 */ lw     $t9, 0x1C($t6)  # gDLL_camcontrol[6]
 /* 0428 */ or     $a2, $zero, $zero
 /* 042C */ addiu  $a3, $zero, 0x4
 /* 0430 */ jalr   $t9
@@ -366,13 +366,13 @@ glabel DIMCannon_control
 /* 0438 */ lw     $gp, 0x28($sp)
 /* 043C */ addiu  $t4, $zero, 0x3
 /* 0440 */ sb     $t4, 0x24($s0)
-/* 0444 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0444 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0448 */ lw     $a1, 0x58($sp)
 /* 044C */ or     $a0, $zero, $zero
 /* 0450 */ lw     $t0, 0x0($t0)
 /* 0454 */ addiu  $a2, $zero, -0x1
 /* 0458 */ lw     $t8, 0x0($t0)
-/* 045C */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 045C */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0460 */ jalr   $t9
 /* 0464 */ nop
 /* 0468 */ lw     $gp, 0x28($sp)
@@ -853,7 +853,7 @@ glabel DIMCannon_func_A94
 /* 0B1C */ lw     $gp, 0x28($sp)
 /* 0B20 */ sw     $v0, 0x38($sp)
 /* 0B24 */ lh     $v1, 0x0($v0)
-/* 0B28 */ lw     $t9, GOT_func_80010F78($gp)
+/* 0B28 */ lw     $t9, GOT_joyClampStickX($gp)
 /* 0B2C */ or     $a0, $zero, $zero
 /* 0B30 */ negu   $v1, $v1
 /* 0B34 */ jalr   $t9
@@ -941,7 +941,7 @@ glabel DIMCannon_func_A94
 /* 0C60 */ lw     $v1, 0x34($sp)
 /* 0C64 */ beqz   $t5, .LCE8
 /* 0C68 */ lw     $t0, 0x44($sp)
-/* 0C6C */ lw     $t7, GOT_D_8008C978($gp)
+/* 0C6C */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 0C70 */ addiu  $t6, $zero, 0xFF
 /* 0C74 */ sw     $t6, 0x18($sp)
 /* 0C78 */ lw     $t7, 0x0($t7)
@@ -952,7 +952,7 @@ glabel DIMCannon_func_A94
 /* 0C8C */ lw     $t8, 0x0($t7)
 /* 0C90 */ addiu  $a0, $zero, 0x54
 /* 0C94 */ or     $a1, $zero, $zero
-/* 0C98 */ lw     $t9, 0x1C($t8)  # D_8008C978[6]
+/* 0C98 */ lw     $t9, 0x1C($t8)  # gDLL_camcontrol[6]
 /* 0C9C */ addiu  $a2, $zero, 0x1
 /* 0CA0 */ or     $a3, $zero, $zero
 /* 0CA4 */ jalr   $t9
@@ -1087,7 +1087,7 @@ glabel DIMCannon_func_DAC
 /* 0E84 */ lw     $gp, 0x50($sp)
 /* 0E88 */ mov.s  $f12, $f22
 /* 0E8C */ mov.s  $f14, $f0
-/* 0E90 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0E90 */ lw     $t9, GOT_arctan2f($gp)
 /* 0E94 */ jalr   $t9
 /* 0E98 */ nop
 /* 0E9C */ lw     $gp, 0x50($sp)
@@ -1129,7 +1129,7 @@ glabel DIMCannon_func_DAC
 /* 0F1C */ sll    $a0, $t8, 16
 /* 0F20 */ sra    $t9, $a0, 16
 /* 0F24 */ or     $a0, $t9, $zero
-/* 0F28 */ lw     $t9, GOT_func_80016110($gp)
+/* 0F28 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0F2C */ or     $s0, $t8, $zero
 /* 0F30 */ jalr   $t9
 /* 0F34 */ nop
@@ -1152,7 +1152,7 @@ glabel DIMCannon_func_DAC
 /* 0F78 */ lw     $gp, 0x50($sp)
 /* 0F7C */ mov.s  $f22, $f0
 .LF80:
-/* 0F80 */ lw     $t9, GOT_func_80016144($gp)
+/* 0F80 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0F84 */ sll    $a0, $s0, 16
 /* 0F88 */ sra    $t0, $a0, 16
 /* 0F8C */ jalr   $t9
@@ -1215,7 +1215,7 @@ glabel DIMCannon_func_DAC
 /* 1054 */ sra    $t2, $s1, 2
 /* 1058 */ addu   $t3, $v0, $t2
 /* 105C */ sh     $t3, 0x0($a0)
-/* 1060 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1060 */ lw     $t9, GOT_arctan2f($gp)
 /* 1064 */ lwc1   $f8, 0xC($v1)
 /* 1068 */ lwc1   $f10, 0x14($v1)
 /* 106C */ sub.s  $f12, $f12, $f8
@@ -1333,7 +1333,7 @@ glabel DIMCannon_func_1150
 /* 1208 */ lh     $t2, 0x0($s2)
 /* 120C */ sra    $t3, $t2, 8
 /* 1210 */ sb     $t3, 0x18($v0)
-/* 1214 */ lw     $t9, GOT_func_80016110($gp)
+/* 1214 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1218 */ lw     $t4, 0x34($sp)
 /* 121C */ jalr   $t9
 /* 1220 */ lh     $a0, 0x0($t4)
@@ -1346,7 +1346,7 @@ glabel DIMCannon_func_1150
 /* 123C */ mfc1   $t6, $f18
 /* 1240 */ nop
 /* 1244 */ sh     $t6, 0x1A($t7)
-/* 1248 */ lw     $t9, GOT_func_80016144($gp)
+/* 1248 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 124C */ lw     $t8, 0x34($sp)
 /* 1250 */ jalr   $t9
 /* 1254 */ lh     $a0, 0x0($t8)
@@ -1378,7 +1378,7 @@ glabel DIMCannon_func_1150
 /* 12BC */ b      .L12E0
 /* 12C0 */ sh     $t3, 0x20($s0)
 .L12C4:
-/* 12C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 12C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 12C8 */ lbu    $a0, 0x29($s1)
 /* 12CC */ lbu    $a1, 0x2A($s1)
 /* 12D0 */ jalr   $t9
@@ -1422,7 +1422,7 @@ glabel DIMCannon_func_1314
 /* 1358 */ swc1   $f8, 0x24($sp)
 /* 135C */ lh     $t9, 0x1C($a1)
 /* 1360 */ mtc1   $t9, $f10
-/* 1364 */ lw     $t9, GOT_func_80016110($gp)
+/* 1364 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1368 */ cvt.s.w $f16, $f10
 /* 136C */ mul.s  $f18, $f16, $f0
 /* 1370 */ swc1   $f18, 0x20($sp)
@@ -1438,7 +1438,7 @@ glabel DIMCannon_func_1314
 /* 1398 */ lwc1   $f8, 0x24($sp)
 /* 139C */ neg.s  $f10, $f8
 /* 13A0 */ swc1   $f10, 0x28($a2)
-/* 13A4 */ lw     $t9, GOT_func_80016144($gp)
+/* 13A4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 13A8 */ jalr   $t9
 /* 13AC */ nop
 /* 13B0 */ lwc1   $f16, 0x20($sp)
@@ -1582,7 +1582,7 @@ glabel DIMCannon_func_1430
 /* 15B8 */ lw     $gp, 0x20($sp)
 /* 15BC */ lwc1   $f12, 0x28($s0)
 /* 15C0 */ mov.s  $f14, $f0
-/* 15C4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 15C4 */ lw     $t9, GOT_arctan2f($gp)
 /* 15C8 */ jalr   $t9
 /* 15CC */ nop
 /* 15D0 */ lw     $gp, 0x20($sp)
@@ -1623,19 +1623,19 @@ glabel DIMCannon_func_1640
 /* 1650 */ sw     $ra, 0x1C($sp)
 /* 1654 */ sw     $gp, 0x18($sp)
 /* 1658 */ sw     $a0, 0x20($sp)
-/* 165C */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 165C */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 1660 */ lw     $a0, 0x20($sp)
 /* 1664 */ lw     $t6, 0x0($t6)
 /* 1668 */ lw     $t7, 0x0($t6)
-/* 166C */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 166C */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 1670 */ jalr   $t9
 /* 1674 */ nop
 /* 1678 */ lw     $gp, 0x18($sp)
 /* 167C */ lw     $a0, 0x20($sp)
-/* 1680 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 1680 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 1684 */ lw     $t8, 0x0($t8)
 /* 1688 */ lw     $t0, 0x0($t8)
-/* 168C */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 168C */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 1690 */ jalr   $t9
 /* 1694 */ nop
 /* 1698 */ lw     $gp, 0x18($sp)

@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import D_8008C958, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80014670, 0x1C
 got_import func_80035000, 0x20
 got_import func_8004454C, 0x24
@@ -201,7 +201,7 @@ glabel WCTempleDial_control
 /* 0244 */ lwc1   $f16, 0x0($v0)
 /* 0248 */ or     $s0, $zero, $zero
 /* 024C */ mul.s  $f10, $f6, $f8
-/* 0250 */ lw     $s5, GOT_D_8008C9A4($gp)
+/* 0250 */ lw     $s5, GOT_gDLL_amsfx($gp)
 /* 0254 */ addiu  $s4, $zero, 0x1
 /* 0258 */ mul.s  $f18, $f10, $f16
 /* 025C */ add.s  $f4, $f0, $f18
@@ -269,7 +269,7 @@ glabel WCTempleDial_control
 /* 0340 */ lw     $t3, 0x0($t2)
 /* 0344 */ or     $a0, $s3, $zero
 /* 0348 */ addiu  $a1, $zero, 0x912
-/* 034C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 034C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0350 */ addiu  $a2, $zero, 0x7F
 /* 0354 */ or     $a3, $zero, $zero
 /* 0358 */ jalr   $t9
@@ -289,7 +289,7 @@ glabel WCTempleDial_control
 /* 038C */ lw     $t6, 0x0($t5)
 /* 0390 */ or     $a0, $s3, $zero
 /* 0394 */ addiu  $a1, $zero, 0x798
-/* 0398 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0398 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 039C */ addiu  $a2, $zero, 0x7F
 /* 03A0 */ or     $a3, $zero, $zero
 /* 03A4 */ jalr   $t9

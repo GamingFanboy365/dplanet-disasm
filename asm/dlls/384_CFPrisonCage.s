@@ -18,11 +18,11 @@ dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
 got_import func_80023D30, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031980, 0x24
 got_import func_80014670, 0x28
-got_import D_8008C994, 0x2C
+got_import gDLL_hud, 0x2C
 dll_gp_relocs
     .word CFPrisonCage_setup
     .word CFPrisonCage_control
@@ -104,12 +104,12 @@ glabel CFPrisonCage_setup
 /* 00F0 */ nop
 /* 00F4 */ beqz   $v0, .L120
 /* 00F8 */ lw     $gp, 0x18($sp)
-/* 00FC */ lw     $t1, GOT_D_8008C97C($gp)
+/* 00FC */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ addiu  $a1, $zero, 0x3C
 /* 0108 */ lw     $t1, 0x0($t1)
 /* 010C */ lw     $t2, 0x0($t1)
-/* 0110 */ lw     $t9, 0x54($t2)  # D_8008C97C[20]
+/* 0110 */ lw     $t9, 0x54($t2)  # gDLL_animseq[20]
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
 /* 011C */ lw     $gp, 0x18($sp)
@@ -145,12 +145,12 @@ glabel CFPrisonCage_control
 /* 0180 */ b      .L188
 /* 0184 */ or     $a0, $zero, $zero
 .L188:
-/* 0188 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0188 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 018C */ sw     $a1, 0x20($sp)
 /* 0190 */ addiu  $a2, $zero, -0x1
 /* 0194 */ lw     $t7, 0x0($t7)
 /* 0198 */ lw     $t8, 0x0($t7)
-/* 019C */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 019C */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $a1, 0x20($sp)
@@ -312,17 +312,17 @@ glabel CFPrisonCage_func_26C
 /* 03AC */ andi   $t7, $t6, 0x1
 /* 03B0 */ beql   $t7, $zero, .L414
 /* 03B4 */ or     $v0, $zero, $zero
-/* 03B8 */ lw     $t8, GOT_D_8008C994($gp)
+/* 03B8 */ lw     $t8, GOT_gDLL_hud($gp)
 /* 03BC */ addiu  $a0, $zero, 0x44
 /* 03C0 */ lw     $t8, 0x0($t8)
 /* 03C4 */ lw     $t9, 0x0($t8)
-/* 03C8 */ lw     $t9, 0x20($t9)  # D_8008C994[7]
+/* 03C8 */ lw     $t9, 0x20($t9)  # gDLL_hud[7]
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ beqz   $v0, .L410
 /* 03D8 */ lw     $gp, 0x30($sp)
 /* 03DC */ lbu    $t0, 0xAF($s1)
-/* 03E0 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 03E0 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 03E4 */ or     $a0, $zero, $zero
 /* 03E8 */ ori    $t1, $t0, 0x8
 /* 03EC */ sb     $t1, 0xAF($s1)
@@ -330,7 +330,7 @@ glabel CFPrisonCage_func_26C
 /* 03F4 */ or     $a1, $s1, $zero
 /* 03F8 */ addiu  $a2, $zero, -0x1
 /* 03FC */ lw     $t3, 0x0($t2)
-/* 0400 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0400 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x30($sp)

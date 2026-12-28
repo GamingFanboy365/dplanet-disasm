@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80060B20, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_80021150, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80023914, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80014670, 0x2C
 got_import func_80035000, 0x30
-got_import D_8008C9B4, 0x34
+got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word DFP_floorbar_setup
     .word DFP_floorbar_control
@@ -134,11 +134,11 @@ glabel DFP_floorbar_control
 /* 0150 */ addiu  $a0, $a0, %lo(ro_0)
 /* 0154 */ lw     $gp, 0x28($sp)
 /* 0158 */ lw     $t8, 0x68($sp)
-/* 015C */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 015C */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0160 */ lb     $a0, 0xAC($t8)
 /* 0164 */ lw     $t9, 0x0($t9)
 /* 0168 */ lw     $t1, 0x0($t9)
-/* 016C */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 016C */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ addiu  $at, $zero, 0x1
@@ -382,7 +382,7 @@ glabel DFP_floorbar_control
 /* 04E4 */ lbu    $t7, 0x6($t0)
 /* 04E8 */ bne    $t6, $t7, .L538
 /* 04EC */ nop
-/* 04F0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04F0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04F4 */ sw     $zero, 0x10($sp)
 /* 04F8 */ sw     $zero, 0x14($sp)
 /* 04FC */ lw     $t8, 0x0($t8)
@@ -391,7 +391,7 @@ glabel DFP_floorbar_control
 /* 0508 */ lw     $t1, 0x0($t8)
 /* 050C */ addiu  $a1, $zero, 0x999
 /* 0510 */ addiu  $a2, $zero, 0x7F
-/* 0514 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0514 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0518 */ or     $a3, $zero, $zero
 /* 051C */ jalr   $t9
 /* 0520 */ nop
@@ -488,10 +488,10 @@ glabel DFP_floorbar_free
 /* 0650 */ sw     $ra, 0x1C($sp)
 /* 0654 */ sw     $gp, 0x18($sp)
 /* 0658 */ sw     $a1, 0x24($sp)
-/* 065C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 065C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0660 */ lw     $t6, 0x0($t6)
 /* 0664 */ lw     $t7, 0x0($t6)
-/* 0668 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0668 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ lw     $gp, 0x18($sp)

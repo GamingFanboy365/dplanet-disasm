@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800267A4, 0x10
 got_import func_8002674C, 0x14
-got_import D_8008C980, 0x18
+got_import gDLL_newday, 0x18
 got_import func_800037D8, 0x1C
 got_import sqrtf, 0x20
 got_import func_80023914, 0x24
@@ -29,11 +29,11 @@ got_import func_8005DD4C, 0x38
 got_import func_800036A4, 0x3C
 got_import func_8005DE94, 0x40
 got_import func_80000450, 0x44
-got_import D_8008C9A4, 0x48
+got_import gDLL_amsfx, 0x48
 got_import func_80036F6C, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008C9C4, 0x54
-got_import D_8008C9B4, 0x58
+got_import gDLL_partfx, 0x54
+got_import gDLL_expgfx, 0x58
 dll_gp_relocs
     .word SC_Lantern_setup
     .word SC_Lantern_control
@@ -191,7 +191,7 @@ glabel SC_Lantern_control
 /* 01F8 */ sw     $s0, 0x28($sp)
 /* 01FC */ lw     $t6, 0x4C($s1)
 /* 0200 */ lw     $s0, 0xB8($s1)
-/* 0204 */ lw     $t9, GOT_D_8008C980($gp)
+/* 0204 */ lw     $t9, GOT_gDLL_newday($gp)
 /* 0208 */ sw     $t6, 0x4C($sp)
 /* 020C */ lbu    $t7, 0xB($s0)
 /* 0210 */ addiu  $a0, $sp, 0x80
@@ -199,7 +199,7 @@ glabel SC_Lantern_control
 /* 0218 */ sb     $t8, 0xB($s0)
 /* 021C */ lw     $t9, 0x0($t9)
 /* 0220 */ lw     $t0, 0x0($t9)
-/* 0224 */ lw     $t9, 0x24($t0)  # D_8008C980[8]
+/* 0224 */ lw     $t9, 0x24($t0)  # gDLL_newday[8]
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ bnez   $v0, .L24C
@@ -506,7 +506,7 @@ glabel SC_Lantern_control
 /* 06AC */ andi   $t9, $t0, 0x8
 /* 06B0 */ bnez   $t9, .L6FC
 /* 06B4 */ nop
-/* 06B8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 06B8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 06BC */ sw     $zero, 0x10($sp)
 /* 06C0 */ sw     $zero, 0x14($sp)
 /* 06C4 */ lw     $t1, 0x0($t1)
@@ -515,7 +515,7 @@ glabel SC_Lantern_control
 /* 06D0 */ lw     $t2, 0x0($t1)
 /* 06D4 */ addiu  $a1, $zero, 0x612
 /* 06D8 */ addiu  $a2, $zero, 0x7F
-/* 06DC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 06DC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 06E0 */ or     $a3, $zero, $zero
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
@@ -530,11 +530,11 @@ glabel SC_Lantern_control
 /* 0708 */ andi   $t4, $t3, 0x8
 /* 070C */ beql   $t4, $zero, .L73C
 /* 0710 */ sb     $a0, 0xC($s0)
-/* 0714 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0714 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0718 */ lw     $a0, 0x10($s0)
 /* 071C */ lw     $t5, 0x0($t5)
 /* 0720 */ lw     $t6, 0x0($t5)
-/* 0724 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0724 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0728 */ jalr   $t9
 /* 072C */ nop
 /* 0730 */ lw     $gp, 0x30($sp)
@@ -663,7 +663,7 @@ glabel SC_Lantern_print
 /* 08E8 */ sh     $t4, 0x2E($sp)
 /* 08EC */ sh     $t6, 0x2E($sp)
 .L8F0:
-/* 08F0 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 08F0 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 08F4 */ addiu  $t7, $zero, -0x1
 /* 08F8 */ addiu  $t8, $sp, 0x2E
 /* 08FC */ lw     $t9, 0x0($t9)
@@ -672,7 +672,7 @@ glabel SC_Lantern_print
 /* 0908 */ lw     $t0, 0x0($t9)
 /* 090C */ lw     $a0, 0x38($sp)
 /* 0910 */ addiu  $a1, $zero, 0x422
-/* 0914 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0914 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0918 */ or     $a2, $zero, $zero
 /* 091C */ addiu  $a3, $zero, 0x12
 /* 0920 */ jalr   $t9
@@ -710,10 +710,10 @@ glabel SC_Lantern_free
 /* 098C */ lw     $gp, 0x20($sp)
 /* 0990 */ lw     $a0, 0x28($sp)
 .L994:
-/* 0994 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0994 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0998 */ lw     $t8, 0x0($t8)
 /* 099C */ lw     $t9, 0x0($t8)
-/* 09A0 */ lw     $t9, 0x18($t9)  # D_8008C9B4[5]
+/* 09A0 */ lw     $t9, 0x18($t9)  # gDLL_expgfx[5]
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
 /* 09AC */ lw     $gp, 0x20($sp)

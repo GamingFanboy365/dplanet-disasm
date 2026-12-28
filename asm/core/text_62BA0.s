@@ -104,7 +104,7 @@ glabel diThreadMain
     /* 62CF0 800620F0 5300FFF7 */  beql       $t8, $zero, .L800620D0
     /* 62CF4 800620F4 02602025 */   or        $a0, $s3, $zero
   .L800620F8:
-    /* 62CF8 800620F8 0C01884F */  jal        func_8006213C
+    /* 62CF8 800620F8 0C01884F */  jal        diStopThreads
     /* 62CFC 800620FC 02128024 */   and       $s0, $s0, $s2
     /* 62D00 80062100 0C018B2E */  jal        func_80062CB8
     /* 62D04 80062104 00000000 */   nop
@@ -123,7 +123,8 @@ glabel diThreadMain
     /* 62D38 80062138 27BD0030 */   addiu     $sp, $sp, 0x30
 endlabel diThreadMain
 
-glabel func_8006213C
+/* DKR 75%. */
+glabel diStopThreads
     /* 62D3C 8006213C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 62D40 80062140 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 62D44 80062144 AFB10018 */  sw         $s1, 0x18($sp)
@@ -154,7 +155,7 @@ glabel func_8006213C
     /* 62D98 80062198 8FB10018 */  lw         $s1, 0x18($sp)
     /* 62D9C 8006219C 03E00008 */  jr         $ra
     /* 62DA0 800621A0 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8006213C
+endlabel diStopThreads
 
 glabel func_800621A4
     /* 62DA4 800621A4 27BDFFE0 */  addiu      $sp, $sp, -0x20
@@ -198,7 +199,7 @@ glabel func_800621A4
     /* 62E30 80062230 24060018 */   addiu     $a2, $zero, 0x18
     /* 62E34 80062234 27A4001C */  addiu      $a0, $sp, 0x1C
     /* 62E38 80062238 24050001 */  addiu      $a1, $zero, 0x1
-    /* 62E3C 8006223C 0C018895 */  jal        func_80062254
+    /* 62E3C 8006223C 0C018895 */  jal        diShowCpuInfo
     /* 62E40 80062240 00003025 */   or        $a2, $zero, $zero
     /* 62E44 80062244 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 62E48 80062248 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -206,7 +207,8 @@ glabel func_800621A4
     /* 62E50 80062250 00000000 */   nop
 endlabel func_800621A4
 
-glabel func_80062254
+/* First crash page, "CPU + DLL INFO". */
+glabel diShowCpuInfo
     /* 62E54 80062254 27BDFF70 */  addiu      $sp, $sp, -0x90
     /* 62E58 80062258 AFB7003C */  sw         $s7, 0x3C($sp)
     /* 62E5C 8006225C AFB50034 */  sw         $s5, 0x34($sp)
@@ -517,7 +519,7 @@ glabel func_80062254
     /* 632F4 800626F4 16810006 */  bne        $s4, $at, .L80062710
     /* 632F8 800626F8 02E02025 */   or        $a0, $s7, $zero
     /* 632FC 800626FC 02802825 */  or         $a1, $s4, $zero
-    /* 63300 80062700 0C0189DC */  jal        func_80062770
+    /* 63300 80062700 0C0189DC */  jal        diShowStackTrace
     /* 63304 80062704 02A03025 */   or        $a2, $s5, $zero
     /* 63308 80062708 1000FFF3 */  b          .L800626D8
     /* 6330C 8006270C 00000000 */   nop
@@ -546,9 +548,10 @@ glabel func_80062254
     /* 63364 80062764 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 63368 80062768 03E00008 */  jr         $ra
     /* 6336C 8006276C 27BD0090 */   addiu     $sp, $sp, 0x90
-endlabel func_80062254
+endlabel diShowCpuInfo
 
-glabel func_80062770
+/* Second crash page, "STACK TRACE". */
+glabel diShowStackTrace
     /* 63370 80062770 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 63374 80062774 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 63378 80062778 AFB60038 */  sw         $s6, 0x38($sp)
@@ -752,7 +755,7 @@ glabel func_80062770
     /* 63660 80062A60 00000000 */   nop
     /* 63664 80062A64 8FA40078 */  lw         $a0, 0x78($sp)
     /* 63668 80062A68 8FA5007C */  lw         $a1, 0x7C($sp)
-    /* 6366C 80062A6C 0C018AAA */  jal        func_80062AA8
+    /* 6366C 80062A6C 0C018AAA */  jal        diShowFpuInfo
     /* 63670 80062A70 8FA60080 */   lw        $a2, 0x80($sp)
     /* 63674 80062A74 1000FFF6 */  b          .L80062A50
     /* 63678 80062A78 00000000 */   nop
@@ -767,9 +770,10 @@ glabel func_80062770
     /* 6369C 80062A9C 8FB60038 */  lw         $s6, 0x38($sp)
     /* 636A0 80062AA0 03E00008 */  jr         $ra
     /* 636A4 80062AA4 27BD0078 */   addiu     $sp, $sp, 0x78
-endlabel func_80062770
+endlabel diShowStackTrace
 
-glabel func_80062AA8
+/* Third crash page, "FPU INFO". Its register dump is switched off ("diabled"). */
+glabel diShowFpuInfo
     /* 636A8 80062AA8 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 636AC 80062AAC AFB30020 */  sw         $s3, 0x20($sp)
     /* 636B0 80062AB0 AFB2001C */  sw         $s2, 0x1C($sp)
@@ -842,7 +846,7 @@ glabel func_80062AA8
     /* 637B8 80062BB8 00000000 */   nop
     /* 637BC 80062BBC 02202025 */  or         $a0, $s1, $zero
     /* 637C0 80062BC0 02602825 */  or         $a1, $s3, $zero
-    /* 637C4 80062BC4 0C018895 */  jal        func_80062254
+    /* 637C4 80062BC4 0C018895 */  jal        diShowCpuInfo
     /* 637C8 80062BC8 02403025 */   or        $a2, $s2, $zero
     /* 637CC 80062BCC 1000FFF6 */  b          .L80062BA8
     /* 637D0 80062BD0 00000000 */   nop
@@ -856,7 +860,7 @@ glabel func_80062AA8
     /* 637F0 80062BF0 8FB30020 */  lw         $s3, 0x20($sp)
     /* 637F4 80062BF4 03E00008 */  jr         $ra
     /* 637F8 80062BF8 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80062AA8
+endlabel diShowFpuInfo
 
 glabel func_80062BFC
     /* 637FC 80062BFC 27BDFFE8 */  addiu      $sp, $sp, -0x18

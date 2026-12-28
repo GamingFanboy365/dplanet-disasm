@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_80016298, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80035000, 0x1C
 got_import func_8002394C, 0x20
 got_import func_800147EC, 0x24
@@ -127,13 +127,13 @@ glabel CFSlideDoor1_control
 /* 0144 */ lbu    $t7, 0x0($v1)
 /* 0148 */ beql   $t7, $zero, .L184
 /* 014C */ lb     $a0, 0x1E($v0)
-/* 0150 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0150 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0154 */ sw     $v0, 0x20($sp)
 /* 0158 */ sw     $a3, 0x28($sp)
 /* 015C */ lw     $t8, 0x0($t8)
 /* 0160 */ or     $a0, $a3, $zero
 /* 0164 */ lw     $t9, 0x0($t8)
-/* 0168 */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 0168 */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
@@ -144,13 +144,13 @@ glabel CFSlideDoor1_control
 /* 0184 */ addiu  $at, $zero, -0x1
 /* 0188 */ beql   $a0, $at, .L1C0
 /* 018C */ addiu  $t2, $zero, 0x1
-/* 0190 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0190 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0194 */ sw     $a3, 0x28($sp)
 /* 0198 */ or     $a1, $a3, $zero
 /* 019C */ lw     $t0, 0x0($t0)
 /* 01A0 */ addiu  $a2, $zero, -0x1
 /* 01A4 */ lw     $t1, 0x0($t0)
-/* 01A8 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01A8 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ lw     $gp, 0x18($sp)

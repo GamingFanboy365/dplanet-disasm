@@ -21,20 +21,20 @@ got_import func_80026724, 0x18
 got_import func_80014670, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80022274, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_8002394C, 0x2C
-got_import D_8008C9B4, 0x30
+got_import gDLL_expgfx, 0x30
 got_import func_800233F4, 0x34
 got_import func_800213EC, 0x38
 got_import func_8007F220, 0x3C
-got_import func_800155C4, 0x40
-got_import D_8008C9C4, 0x44
+got_import mathRnd, 0x40
+got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
-got_import func_80016110, 0x4C
-got_import func_80016144, 0x50
+got_import sinCosF_A, 0x4C
+got_import sinCosF_B, 0x50
 got_import D_8008C950, 0x54
 got_import sqrtf, 0x58
-got_import func_800160E0, 0x5C
+got_import arctan2f, 0x5C
 dll_gp_relocs
     .word CFForceFieldCon_setup
     .word CFForceFieldCon_control
@@ -182,7 +182,7 @@ glabel CFForceFieldCon_control
 /* 01D4 */ lw     $gp, 0x30($sp)
 /* 01D8 */ sw     $zero, 0x10($sp)
 /* 01DC */ sw     $zero, 0x14($sp)
-/* 01E0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 01E0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 01E4 */ sw     $zero, 0x18($sp)
 /* 01E8 */ or     $a0, $s1, $zero
 /* 01EC */ lw     $t6, 0x0($t6)
@@ -190,17 +190,17 @@ glabel CFForceFieldCon_control
 /* 01F4 */ addiu  $a2, $zero, 0x7F
 /* 01F8 */ lw     $t7, 0x0($t6)
 /* 01FC */ or     $a3, $zero, $zero
-/* 0200 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0200 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ lw     $a0, 0x54($s0)
 /* 0210 */ lw     $gp, 0x30($sp)
 /* 0214 */ beql   $a0, $zero, .L314
 /* 0218 */ lw     $ra, 0x34($sp)
-/* 021C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 021C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0220 */ lw     $t8, 0x0($t8)
 /* 0224 */ lw     $t0, 0x0($t8)
-/* 0228 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0228 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ b      .L310
@@ -234,7 +234,7 @@ glabel CFForceFieldCon_control
 .L298:
 /* 0298 */ bnez   $t4, .L2D8
 /* 029C */ nop
-/* 02A0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 02A0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 02A4 */ sw     $zero, 0x10($sp)
 /* 02A8 */ sw     $zero, 0x14($sp)
 /* 02AC */ lw     $t5, 0x0($t5)
@@ -243,7 +243,7 @@ glabel CFForceFieldCon_control
 /* 02B8 */ lw     $t6, 0x0($t5)
 /* 02BC */ addiu  $a1, $zero, 0x5B7
 /* 02C0 */ addiu  $a2, $zero, 0x7F
-/* 02C4 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 02C4 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 02C8 */ addiu  $a3, $s0, 0x54
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
@@ -329,7 +329,7 @@ glabel CFForceFieldCon_update
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x28($sp)
 .L400:
-/* 0400 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0400 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0404 */ sw     $zero, 0x10($sp)
 /* 0408 */ sw     $zero, 0x14($sp)
 /* 040C */ lw     $t9, 0x0($t9)
@@ -338,7 +338,7 @@ glabel CFForceFieldCon_update
 /* 0418 */ lw     $t0, 0x0($t9)
 /* 041C */ addiu  $a1, $zero, 0x5B8
 /* 0420 */ addiu  $a2, $zero, 0x7F
-/* 0424 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0424 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0428 */ or     $a3, $zero, $zero
 /* 042C */ jalr   $t9
 /* 0430 */ nop
@@ -386,22 +386,22 @@ glabel CFForceFieldCon_free
 /* 04BC */ lw     $a1, 0x54($v0)
 /* 04C0 */ beqz   $a1, .L4F0
 /* 04C4 */ nop
-/* 04C8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 04C8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 04CC */ sw     $a2, 0x20($sp)
 /* 04D0 */ or     $a0, $a1, $zero
 /* 04D4 */ lw     $t6, 0x0($t6)
 /* 04D8 */ lw     $t7, 0x0($t6)
-/* 04DC */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 04DC */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ lw     $gp, 0x18($sp)
 /* 04EC */ lw     $a2, 0x20($sp)
 .L4F0:
-/* 04F0 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 04F0 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 04F4 */ or     $a0, $a2, $zero
 /* 04F8 */ lw     $t8, 0x0($t8)
 /* 04FC */ lw     $t0, 0x0($t8)
-/* 0500 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 0500 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0504 */ jalr   $t9
 /* 0508 */ nop
 /* 050C */ lw     $gp, 0x18($sp)
@@ -528,7 +528,7 @@ glabel CFForceFieldCon_func_638
 .L6BC:
 /* 06BC */ bnel   $t6, $zero, .L764
 /* 06C0 */ lwc1   $f0, 0x5C($sp)
-/* 06C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06C8 */ addiu  $a0, $zero, 0x3
 /* 06CC */ addiu  $a1, $zero, 0x9
 /* 06D0 */ jalr   $t9
@@ -575,7 +575,7 @@ glabel CFForceFieldCon_func_638
 /* 0768 */ lwc1   $f18, 0x54($sp)
 /* 076C */ lwc1   $f6, 0x58($sp)
 /* 0770 */ mul.s  $f16, $f10, $f0
-/* 0774 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0774 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0778 */ addiu  $t5, $zero, -0x1
 /* 077C */ mul.s  $f4, $f18, $f0
 /* 0780 */ lw     $t6, 0x0($t6)
@@ -590,7 +590,7 @@ glabel CFForceFieldCon_func_638
 /* 07A4 */ swc1   $f8, 0x40($sp)
 /* 07A8 */ lw     $t7, 0x0($t6)
 /* 07AC */ or     $a3, $zero, $zero
-/* 07B0 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 07B0 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
 /* 07BC */ lw     $gp, 0x20($sp)
@@ -641,7 +641,7 @@ glabel CFForceFieldCon_func_7D4
 /* 0868 */ mtc1   $at, $f24
 /* 086C */ lui    $at, 0x4414
 /* 0870 */ mtc1   $at, $f22
-/* 0874 */ lw     $fp, GOT_D_8008C9C4($gp)
+/* 0874 */ lw     $fp, GOT_gDLL_partfx($gp)
 /* 0878 */ lh     $v0, 0x4($s4)
 .L87C:
 /* 087C */ or     $s2, $zero, $zero
@@ -675,7 +675,7 @@ glabel CFForceFieldCon_func_7D4
 /* 08E0 */ lw     $t3, 0x0($t2)
 /* 08E4 */ lw     $gp, 0x54($sp)
 /* 08E8 */ or     $a0, $s5, $zero
-/* 08EC */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 08EC */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 08F0 */ addiu  $a1, $zero, 0x35A
 /* 08F4 */ or     $a2, $s7, $zero
 /* 08F8 */ jalr   $t9
@@ -698,7 +698,7 @@ glabel CFForceFieldCon_func_7D4
 /* 0938 */ break  6
 .L93C:
 /* 093C */ multu  $t6, $s2
-/* 0940 */ lw     $t9, GOT_func_80016110($gp)
+/* 0940 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0944 */ mflo   $t7
 /* 0948 */ addu   $s1, $t7, $t8
 /* 094C */ sll    $t0, $s1, 16
@@ -711,7 +711,7 @@ glabel CFForceFieldCon_func_7D4
 /* 0968 */ lw     $gp, 0x54($sp)
 /* 096C */ mov.s  $f20, $f0
 /* 0970 */ or     $a0, $zero, $zero
-/* 0974 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0974 */ lw     $t9, GOT_mathRnd($gp)
 /* 0978 */ addiu  $a1, $zero, 0x350
 /* 097C */ jalr   $t9
 /* 0980 */ nop
@@ -729,13 +729,13 @@ glabel CFForceFieldCon_func_7D4
 /* 09B0 */ nop
 /* 09B4 */ sll    $t9, $s3, 16
 /* 09B8 */ sra    $s3, $t9, 16
-/* 09BC */ lw     $t9, GOT_func_80016144($gp)
+/* 09BC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $gp, 0x54($sp)
 /* 09CC */ mov.s  $f20, $f0
 /* 09D0 */ or     $a0, $zero, $zero
-/* 09D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 09D8 */ addiu  $a1, $zero, 0x350
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
@@ -833,14 +833,14 @@ glabel CFForceFieldCon_func_AF4
 /* 0B3C */ lw     $gp, 0x18($sp)
 /* 0B40 */ swc1   $f0, 0x24($sp)
 /* 0B44 */ lwc1   $f12, 0x30($sp)
-/* 0B48 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0B48 */ lw     $t9, GOT_arctan2f($gp)
 /* 0B4C */ lwc1   $f14, 0x28($sp)
 /* 0B50 */ jalr   $t9
 /* 0B54 */ nop
 /* 0B58 */ lw     $t6, 0x34($sp)
 /* 0B5C */ lw     $gp, 0x18($sp)
 /* 0B60 */ sh     $v0, 0x0($t6)
-/* 0B64 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0B64 */ lw     $t9, GOT_arctan2f($gp)
 /* 0B68 */ lwc1   $f14, 0x2C($sp)
 /* 0B6C */ lwc1   $f12, 0x24($sp)
 /* 0B70 */ jalr   $t9
@@ -868,7 +868,7 @@ glabel CFForceFieldCon_func_B90
 /* 0BC0 */ sw     $a0, 0x30($sp)
 /* 0BC4 */ sw     $a1, 0x34($sp)
 /* 0BC8 */ sw     $a2, 0x38($sp)
-/* 0BCC */ lw     $t9, GOT_func_80016110($gp)
+/* 0BCC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0BD0 */ sll    $a0, $s0, 16
 /* 0BD4 */ sra    $t7, $a0, 16
 /* 0BD8 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel CFForceFieldCon_func_B90
 /* 0BE0 */ lw     $gp, 0x20($sp)
 /* 0BE4 */ swc1   $f0, 0x2C($sp)
 /* 0BE8 */ lh     $a0, 0x32($sp)
-/* 0BEC */ lw     $t9, GOT_func_80016144($gp)
+/* 0BEC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0BF0 */ jalr   $t9
 /* 0BF4 */ nop
 /* 0BF8 */ lwc1   $f4, 0x2C($sp)
@@ -888,7 +888,7 @@ glabel CFForceFieldCon_func_B90
 /* 0C10 */ or     $a0, $t9, $zero
 /* 0C14 */ mul.s  $f8, $f6, $f20
 /* 0C18 */ swc1   $f8, 0x0($t8)
-/* 0C1C */ lw     $t9, GOT_func_80016144($gp)
+/* 0C1C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
 /* 0C28 */ mul.s  $f10, $f0, $f20
@@ -898,7 +898,7 @@ glabel CFForceFieldCon_func_B90
 /* 0C38 */ nop
 /* 0C3C */ bc1f   .LC6C
 /* 0C40 */ nop
-/* 0C44 */ lw     $t9, GOT_func_80016144($gp)
+/* 0C44 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C48 */ sll    $a0, $s0, 16
 /* 0C4C */ sra    $t0, $a0, 16
 /* 0C50 */ jalr   $t9
@@ -909,7 +909,7 @@ glabel CFForceFieldCon_func_B90
 /* 0C64 */ b      .LC94
 /* 0C68 */ swc1   $f18, 0x4($t1)
 .LC6C:
-/* 0C6C */ lw     $t9, GOT_func_80016144($gp)
+/* 0C6C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C70 */ sll    $a0, $s0, 16
 /* 0C74 */ sra    $t2, $a0, 16
 /* 0C78 */ jalr   $t9
@@ -920,7 +920,7 @@ glabel CFForceFieldCon_func_B90
 /* 0C8C */ neg.s  $f6, $f4
 /* 0C90 */ swc1   $f6, 0x4($t3)
 .LC94:
-/* 0C94 */ lw     $t9, GOT_func_80016110($gp)
+/* 0C94 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0C98 */ sll    $a0, $s0, 16
 /* 0C9C */ sra    $t4, $a0, 16
 /* 0CA0 */ jalr   $t9
@@ -928,7 +928,7 @@ glabel CFForceFieldCon_func_B90
 /* 0CA8 */ lw     $gp, 0x20($sp)
 /* 0CAC */ swc1   $f0, 0x2C($sp)
 /* 0CB0 */ lh     $a0, 0x32($sp)
-/* 0CB4 */ lw     $t9, GOT_func_80016110($gp)
+/* 0CB4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0CB8 */ jalr   $t9
 /* 0CBC */ nop
 /* 0CC0 */ lwc1   $f8, 0x2C($sp)
@@ -990,13 +990,13 @@ glabel CFForceFieldCon_func_CF0
 /* 0D98 */ sh     $t7, 0x1E($v0)
 /* 0D9C */ add.s  $f16, $f8, $f18
 /* 0DA0 */ swc1   $f16, 0x10($v0)
-/* 0DA4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DA4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DA8 */ jalr   $t9
 /* 0DAC */ nop
 /* 0DB0 */ lw     $gp, 0x28($sp)
 /* 0DB4 */ sh     $v0, 0x18($s0)
 /* 0DB8 */ sh     $zero, 0x1A($s0)
-/* 0DBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DBC */ lw     $t9, GOT_mathRnd($gp)
 /* 0DC0 */ addiu  $a0, $zero, -0xFA0
 /* 0DC4 */ addiu  $a1, $zero, 0xFA0
 /* 0DC8 */ jalr   $t9

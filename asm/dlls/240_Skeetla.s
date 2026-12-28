@@ -15,24 +15,24 @@ dll_export Skeetla_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9C8, 0x10
-got_import D_8008CA0C, 0x14
+got_import gDLL_objfsa, 0x10
+got_import gDLL_baddiecontrol, 0x14
 got_import bzero, 0x18
 got_import func_80023D30, 0x1C
 got_import func_800267A4, 0x20
 got_import func_80023914, 0x24
 got_import func_800323C4, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 got_import func_800325C0, 0x30
 got_import D_8008C958, 0x34
 got_import func_80024108, 0x38
 got_import sqrtf, 0x3C
-got_import D_8008C9C4, 0x40
+got_import gDLL_partfx, 0x40
 got_import func_80059C40, 0x44
-got_import func_800155C4, 0x48
+got_import mathRnd, 0x48
 got_import func_80016708, 0x4C
 got_import func_80016620, 0x50
-got_import func_80015FC8, 0x54
+got_import mtxfFromScale, 0x54
 got_import func_800150E4, 0x58
 got_import D_80092A70, 0x5C
 got_import D_80092A74, 0x60
@@ -50,7 +50,7 @@ got_import func_800162F8, 0x8C
 got_import func_800162F4, 0x90
 got_import func_80026128, 0x94
 got_import func_80028D2C, 0x98
-got_import D_8008C9F0, 0x9C
+got_import gDLL_objcollide, 0x9C
 got_import D_8008C950, 0xA0
 got_import func_800147EC, 0xA4
 got_import func_80031700, 0xA8
@@ -140,12 +140,12 @@ glabel Skeetla_func_B4
 /* 00C4 */ sw     $ra, 0x1C($sp)
 /* 00C8 */ sw     $gp, 0x18($sp)
 /* 00CC */ sw     $a1, 0x24($sp)
-/* 00D0 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 00D0 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 00D4 */ lw     $a1, 0xB8($a0)
 /* 00D8 */ addiu  $a2, $zero, 0x2
 /* 00DC */ lw     $t6, 0x0($t6)
 /* 00E0 */ lw     $t7, 0x0($t6)
-/* 00E4 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 00E4 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ lw     $gp, 0x18($sp)
@@ -172,7 +172,7 @@ glabel Skeetla_setup
 /* 0138 */ addiu  $v0, $zero, 0x6
 /* 013C */ addiu  $v0, $zero, 0x7
 .L140:
-/* 0140 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0140 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0144 */ lui    $at, 0x41A0
 /* 0148 */ mtc1   $at, $f4
 /* 014C */ lw     $t8, 0x0($t8)
@@ -185,7 +185,7 @@ glabel Skeetla_setup
 /* 0168 */ lw     $t9, 0x0($t8)
 /* 016C */ or     $a0, $s2, $zero
 /* 0170 */ lw     $a1, 0x3C($sp)
-/* 0174 */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 0174 */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 0178 */ or     $a2, $s1, $zero
 /* 017C */ addiu  $a3, $zero, 0x5
 /* 0180 */ jalr   $t9
@@ -339,7 +339,7 @@ glabel Skeetla_control
 /* 03B4 */ bnez   $t3, .L408
 /* 03B8 */ nop
 /* 03BC */ lwc1   $f6, 0x8($v1)
-/* 03C0 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 03C0 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 03C4 */ or     $a1, $s0, $zero
 /* 03C8 */ swc1   $f6, 0xC($s0)
 /* 03CC */ lwc1   $f8, 0xC($v1)
@@ -350,7 +350,7 @@ glabel Skeetla_control
 /* 03E0 */ lw     $t4, 0x0($t4)
 /* 03E4 */ lb     $a0, 0x2E($v1)
 /* 03E8 */ lw     $t5, 0x0($t4)
-/* 03EC */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 03EC */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x38($sp)
@@ -358,13 +358,13 @@ glabel Skeetla_control
 /* 0400 */ b      .L958
 /* 0404 */ sw     $t6, 0xE0($s0)
 .L408:
-/* 0408 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0408 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 040C */ or     $a0, $s0, $zero
 /* 0410 */ or     $a1, $s1, $zero
 /* 0414 */ lw     $t8, 0x0($t8)
 /* 0418 */ or     $a2, $zero, $zero
 /* 041C */ lw     $t7, 0x0($t8)
-/* 0420 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0420 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ beqz   $v0, .L958
@@ -408,18 +408,18 @@ glabel Skeetla_control
 /* 04C0 */ nop
 /* 04C4 */ add.s  $f16, $f16, $f18
 .L4C8:
-/* 04C8 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 04C8 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 04CC */ mfc1   $a2, $f16
 /* 04D0 */ ori    $a3, $zero, 0x8000
 /* 04D4 */ lw     $t2, 0x0($t2)
 /* 04D8 */ lw     $t3, 0x0($t2)
-/* 04DC */ lw     $t9, 0x48($t3)  # D_8008CA0C[17]
+/* 04DC */ lw     $t9, 0x48($t3)  # gDLL_baddiecontrol[17]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ beqz   $v0, .L558
 /* 04EC */ lw     $gp, 0x38($sp)
 /* 04F0 */ lh     $a3, 0x39E($s1)
-/* 04F4 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 04F4 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 04F8 */ addiu  $t4, $zero, 0x1
 /* 04FC */ addiu  $t5, $zero, -0x1
 /* 0500 */ lw     $t6, 0x0($t6)
@@ -432,7 +432,7 @@ glabel Skeetla_control
 /* 051C */ lw     $t8, 0x0($t6)
 /* 0520 */ or     $a0, $s0, $zero
 /* 0524 */ or     $a1, $s1, $zero
-/* 0528 */ lw     $t9, 0x28($t8)  # D_8008CA0C[9]
+/* 0528 */ lw     $t9, 0x28($t8)  # gDLL_baddiecontrol[9]
 /* 052C */ addiu  $a2, $s1, 0x34C
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
@@ -501,7 +501,7 @@ glabel Skeetla_control
 /* 0624 */ lw     $gp, 0x38($sp)
 /* 0628 */ swc1   $f0, 0x2B8($s1)
 .L62C:
-/* 062C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 062C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0630 */ lh     $a3, 0x39E($s1)
 /* 0634 */ sw     $zero, 0x1C($sp)
 /* 0638 */ lw     $t2, 0x0($t2)
@@ -511,7 +511,7 @@ glabel Skeetla_control
 /* 0648 */ lw     $t3, 0x0($t2)
 /* 064C */ or     $a0, $s0, $zero
 /* 0650 */ or     $a1, $s1, $zero
-/* 0654 */ lw     $t9, 0x54($t3)  # D_8008CA0C[20]
+/* 0654 */ lw     $t9, 0x54($t3)  # gDLL_baddiecontrol[20]
 /* 0658 */ lw     $a2, 0x44($sp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
@@ -521,7 +521,7 @@ glabel Skeetla_control
 /* 0670 */ blez   $v1, .L824
 /* 0674 */ nop
 /* 0678 */ lh     $a3, 0x39E($s1)
-/* 067C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 067C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0680 */ lw     $t4, GOT_data($gp)
 /* 0684 */ lw     $t5, GOT_data($gp)
 /* 0688 */ lw     $t8, GOT_bss($gp)
@@ -538,7 +538,7 @@ glabel Skeetla_control
 /* 06B4 */ lw     $t2, 0x0($t7)
 /* 06B8 */ or     $a0, $s0, $zero
 /* 06BC */ or     $a1, $s1, $zero
-/* 06C0 */ lw     $t9, 0x50($t2)  # D_8008CA0C[19]
+/* 06C0 */ lw     $t9, 0x50($t2)  # gDLL_baddiecontrol[19]
 /* 06C4 */ lw     $a2, 0x44($sp)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
@@ -565,7 +565,7 @@ glabel Skeetla_control
 /* 071C */ addiu  $t7, $sp, 0xD0
 /* 0720 */ addu   $t1, $t8, $t7
 /* 0724 */ lh     $t2, 0x0($t1)
-/* 0728 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0728 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 072C */ lw     $at, GOT_bss($gp)
 /* 0730 */ mtc1   $t2, $f10
 /* 0734 */ lw     $t4, 0x0($t4)
@@ -580,7 +580,7 @@ glabel Skeetla_control
 /* 0758 */ lw     $t5, 0x0($t4)
 /* 075C */ ori    $a3, $a3, 0x1
 /* 0760 */ or     $a0, $s0, $zero
-/* 0764 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0764 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0768 */ addiu  $a1, $zero, 0x323
 /* 076C */ addiu  $a2, $a2, %lo(bss_18)
 /* 0770 */ jalr   $t9
@@ -610,7 +610,7 @@ glabel Skeetla_control
 /* 07D0 */ cvt.s.w $f10, $f18
 /* 07D4 */ swc1   $f10, %lo(bss_20)($at)
 .L7D8:
-/* 07D8 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 07D8 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 07DC */ addiu  $t8, $zero, -0x1
 /* 07E0 */ sw     $t8, 0x10($sp)
 /* 07E4 */ lw     $t7, 0x0($t7)
@@ -619,7 +619,7 @@ glabel Skeetla_control
 /* 07F0 */ lw     $t2, 0x0($t7)
 /* 07F4 */ lw     $a2, GOT_bss($gp)
 /* 07F8 */ or     $a0, $s0, $zero
-/* 07FC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 07FC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0800 */ addiu  $a1, $zero, 0x324
 /* 0804 */ addiu  $a3, $zero, 0x2
 /* 0808 */ jalr   $t9
@@ -630,20 +630,20 @@ glabel Skeetla_control
 /* 081C */ bnez   $t0, .L7D8
 /* 0820 */ addiu  $t0, $t0, -0x1
 .L824:
-/* 0824 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 0824 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0828 */ or     $a0, $s0, $zero
 /* 082C */ or     $a1, $s1, $zero
 /* 0830 */ lw     $t3, 0x0($t3)
 /* 0834 */ addiu  $a2, $zero, 0x0
 /* 0838 */ addiu  $a3, $zero, -0x1
 /* 083C */ lw     $t4, 0x0($t3)
-/* 0840 */ lw     $t9, 0x2C($t4)  # D_8008CA0C[10]
+/* 0840 */ lw     $t9, 0x2C($t4)  # gDLL_baddiecontrol[10]
 /* 0844 */ jalr   $t9
 /* 0848 */ nop
 /* 084C */ lw     $gp, 0x38($sp)
 /* 0850 */ lw     $t5, 0xC0($s0)
 /* 0854 */ or     $a0, $s0, $zero
-/* 0858 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0858 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 085C */ lw     $t6, GOT_bss($gp)
 /* 0860 */ lw     $t8, GOT_bss($gp)
 /* 0864 */ sw     $t5, 0x3AC($s1)
@@ -657,7 +657,7 @@ glabel Skeetla_control
 /* 0884 */ lw     $t2, 0x0($t7)
 /* 0888 */ lwc1   $f0, 0x0($at)
 /* 088C */ or     $a1, $s1, $zero
-/* 0890 */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 0890 */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 0894 */ mfc1   $a2, $f0
 /* 0898 */ mfc1   $a3, $f0
 /* 089C */ jalr   $t9
@@ -699,7 +699,7 @@ glabel Skeetla_control
 /* 092C */ addiu  $a1, $zero, 0xF
 /* 0930 */ ori    $t6, $t5, 0x1
 /* 0934 */ sb     $t6, 0x92($s2)
-/* 0938 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0938 */ lw     $t9, GOT_mathRnd($gp)
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ sll    $t8, $v0, 4
@@ -839,7 +839,7 @@ glabel Skeetla_print
 /* 0B34 */ lw     $v1, 0x78($sp)
 .LB38:
 /* 0B38 */ lwc1   $f0, 0x8($s0)
-/* 0B3C */ lw     $t9, GOT_func_80015FC8($gp)
+/* 0B3C */ lw     $t9, GOT_mtxfFromScale($gp)
 /* 0B40 */ addiu  $t3, $v1, 0x4
 /* 0B44 */ mfc1   $a1, $f0
 /* 0B48 */ mfc1   $a2, $f0
@@ -938,13 +938,13 @@ glabel Skeetla_free
 /* 0CA4 */ lw     $gp, 0x18($sp)
 /* 0CA8 */ sw     $zero, 0xC8($a3)
 .LCAC:
-/* 0CAC */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0CAC */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0CB0 */ or     $a0, $a3, $zero
 /* 0CB4 */ lw     $a1, 0x24($sp)
 /* 0CB8 */ lw     $t7, 0x0($t7)
 /* 0CBC */ or     $a2, $zero, $zero
 /* 0CC0 */ lw     $t8, 0x0($t7)
-/* 0CC4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0CC4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0CC8 */ jalr   $t9
 /* 0CCC */ nop
 /* 0CD0 */ lw     $gp, 0x18($sp)
@@ -2611,12 +2611,12 @@ glabel Skeetla_func_23E8
 /* 2520 */ lw     $gp, 0x20($sp)
 /* 2524 */ or     $a0, $s0, $zero
 /* 2528 */ addiu  $a1, $s2, 0x4
-/* 252C */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 252C */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 2530 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2534 */ lw     $t4, 0x0($t4)
 /* 2538 */ lw     $a2, 0x0($a2)
 /* 253C */ lw     $t5, 0x0($t4)
-/* 2540 */ lw     $t9, 0x18($t5)  # D_8008C9F0[5]
+/* 2540 */ lw     $t9, 0x18($t5)  # gDLL_objcollide[5]
 /* 2544 */ jalr   $t9
 /* 2548 */ nop
 /* 254C */ lb     $t6, 0x272($s2)
@@ -2732,13 +2732,13 @@ glabel Skeetla_func_2594
 /* 26F4 */ lw     $gp, 0x28($sp)
 /* 26F8 */ lw     $a1, 0x54($sp)
 /* 26FC */ or     $a0, $s1, $zero
-/* 2700 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 2700 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 2704 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2708 */ addiu  $a1, $a1, 0x4
 /* 270C */ lw     $t6, 0x0($t6)
 /* 2710 */ lw     $a2, 0x0($a2)
 /* 2714 */ lw     $t7, 0x0($t6)
-/* 2718 */ lw     $t9, 0x18($t7)  # D_8008C9F0[5]
+/* 2718 */ lw     $t9, 0x18($t7)  # gDLL_objcollide[5]
 /* 271C */ jalr   $t9
 /* 2720 */ nop
 /* 2724 */ lbu    $t8, 0x90($s0)
@@ -2846,7 +2846,7 @@ glabel Skeetla_func_2594
 /* 28A4 */ subu   $t1, $v1, $v0
 /* 28A8 */ lwc1   $f18, 0x48($s0)
 /* 28AC */ lwc1   $f6, 0x4C($s0)
-/* 28B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 28B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 28B4 */ trunc.w.s $f4, $f18
 /* 28B8 */ trunc.w.s $f8, $f6
 /* 28BC */ mfc1   $a0, $f4
@@ -2860,7 +2860,7 @@ glabel Skeetla_func_2594
 /* 28DC */ lw     $gp, 0x28($sp)
 /* 28E0 */ trunc.w.s $f4, $f18
 /* 28E4 */ swc1   $f16, 0x64($s0)
-/* 28E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 28E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 28EC */ trunc.w.s $f8, $f6
 /* 28F0 */ mfc1   $a0, $f4
 /* 28F4 */ mfc1   $a1, $f8
@@ -2873,7 +2873,7 @@ glabel Skeetla_func_2594
 /* 2910 */ lw     $gp, 0x28($sp)
 /* 2914 */ trunc.w.s $f4, $f18
 /* 2918 */ swc1   $f16, 0x68($s0)
-/* 291C */ lw     $t9, GOT_func_800155C4($gp)
+/* 291C */ lw     $t9, GOT_mathRnd($gp)
 /* 2920 */ trunc.w.s $f8, $f6
 /* 2924 */ mfc1   $a0, $f4
 /* 2928 */ mfc1   $a1, $f8
@@ -2885,7 +2885,7 @@ glabel Skeetla_func_2594
 /* 2940 */ cvt.s.w $f16, $f10
 /* 2944 */ addiu  $a1, $zero, 0x258
 /* 2948 */ swc1   $f16, 0x6C($s0)
-/* 294C */ lw     $t9, GOT_func_800155C4($gp)
+/* 294C */ lw     $t9, GOT_mathRnd($gp)
 /* 2950 */ jalr   $t9
 /* 2954 */ nop
 /* 2958 */ lw     $gp, 0x28($sp)
@@ -3297,7 +3297,7 @@ glabel Skeetla_func_2F1C
 /* 2F44 */ lb     $t7, 0x272($t6)
 /* 2F48 */ beql   $t7, $zero, .L2FD8
 /* 2F4C */ or     $v0, $zero, $zero
-/* 2F50 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 2F50 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 2F54 */ lh     $a1, 0x3E0($v0)
 /* 2F58 */ sw     $a0, 0x30($sp)
 /* 2F5C */ lw     $t8, 0x0($t8)
@@ -3305,19 +3305,19 @@ glabel Skeetla_func_2F1C
 /* 2F64 */ addiu  $a2, $zero, -0x1
 /* 2F68 */ lw     $t9, 0x0($t8)
 /* 2F6C */ or     $a3, $zero, $zero
-/* 2F70 */ lw     $t9, 0x4C($t9)  # D_8008CA0C[18]
+/* 2F70 */ lw     $t9, 0x4C($t9)  # gDLL_baddiecontrol[18]
 /* 2F74 */ jalr   $t9
 /* 2F78 */ nop
 /* 2F7C */ lw     $gp, 0x20($sp)
 /* 2F80 */ sw     $zero, 0x10($sp)
 /* 2F84 */ lw     $a0, 0x30($sp)
-/* 2F88 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 2F88 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 2F8C */ lw     $a1, 0x34($sp)
 /* 2F90 */ addiu  $a2, $zero, 0x3C
 /* 2F94 */ lw     $t0, 0x0($t0)
 /* 2F98 */ addiu  $a3, $zero, 0xA
 /* 2F9C */ lw     $t1, 0x0($t0)
-/* 2FA0 */ lw     $t9, 0x58($t1)  # D_8008C9C8[21]
+/* 2FA0 */ lw     $t9, 0x58($t1)  # gDLL_objfsa[21]
 /* 2FA4 */ jalr   $t9
 /* 2FA8 */ nop
 /* 2FAC */ lw     $gp, 0x20($sp)

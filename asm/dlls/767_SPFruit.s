@@ -17,11 +17,11 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_80031238, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_8001125C, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80024108, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 got_import func_80035000, 0x2C
 dll_gp_relocs
     .word SPFruit_setup
@@ -192,25 +192,25 @@ glabel SPFruit_control
 /* 0238 */ addiu  $at, $zero, 0x1F
 /* 023C */ bne    $t7, $at, .L270
 /* 0240 */ nop
-/* 0244 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0244 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0248 */ or     $a0, $zero, $zero
 /* 024C */ or     $a1, $s1, $zero
 /* 0250 */ lw     $t8, 0x0($t8)
 /* 0254 */ addiu  $a2, $zero, -0x1
 /* 0258 */ lw     $t0, 0x0($t8)
-/* 025C */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 025C */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ b      .L300
 /* 026C */ lw     $gp, 0x20($sp)
 .L270:
-/* 0270 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0270 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0274 */ addiu  $a0, $zero, 0x2
 /* 0278 */ or     $a1, $s1, $zero
 /* 027C */ lw     $t1, 0x0($t1)
 /* 0280 */ addiu  $a2, $zero, -0x1
 /* 0284 */ lw     $t2, 0x0($t1)
-/* 0288 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0288 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ b      .L300
@@ -220,25 +220,25 @@ glabel SPFruit_control
 /* 02A0 */ addiu  $at, $zero, 0x1F
 /* 02A4 */ bne    $t3, $at, .L2D8
 /* 02A8 */ nop
-/* 02AC */ lw     $t4, GOT_D_8008C97C($gp)
+/* 02AC */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 02B0 */ addiu  $a0, $zero, 0x1
 /* 02B4 */ or     $a1, $s1, $zero
 /* 02B8 */ lw     $t4, 0x0($t4)
 /* 02BC */ addiu  $a2, $zero, -0x1
 /* 02C0 */ lw     $t5, 0x0($t4)
-/* 02C4 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 02C4 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ b      .L300
 /* 02D4 */ lw     $gp, 0x20($sp)
 .L2D8:
-/* 02D8 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 02D8 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 02DC */ addiu  $a0, $zero, 0x3
 /* 02E0 */ or     $a1, $s1, $zero
 /* 02E4 */ lw     $t6, 0x0($t6)
 /* 02E8 */ addiu  $a2, $zero, -0x1
 /* 02EC */ lw     $t7, 0x0($t6)
-/* 02F0 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 02F0 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x20($sp)
@@ -302,7 +302,7 @@ glabel SPFruit_print
 /* 03C0 */ sh     $t1, 0x2C($sp)
 /* 03C4 */ sh     $t2, 0x2A($sp)
 .L3C8:
-/* 03C8 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 03C8 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 03CC */ addiu  $t3, $zero, -0x1
 /* 03D0 */ sw     $t3, 0x10($sp)
 /* 03D4 */ lw     $t4, 0x0($t4)
@@ -311,7 +311,7 @@ glabel SPFruit_print
 /* 03E0 */ lw     $t5, 0x0($t4)
 /* 03E4 */ addiu  $a1, $zero, 0x136
 /* 03E8 */ addiu  $a2, $sp, 0x28
-/* 03EC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 03EC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 03F0 */ addiu  $a3, $zero, 0x4
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop

@@ -22,7 +22,7 @@ got_import func_80023914, 0x1C
 got_import func_8001621C, 0x20
 got_import func_800147EC, 0x24
 got_import D_8008C950, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import D_8008C958, 0x30
 got_import func_80035000, 0x34
 got_import func_80057F1C, 0x38
@@ -384,7 +384,7 @@ glabel IMIcicle_control
 /* 04E4 */ addiu  $v0, $zero, 0x10
 /* 04E8 */ mtc1   $zero, $f4
 /* 04EC */ sb     $t2, 0xD($v1)
-/* 04F0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 04F0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 04F4 */ swc1   $f4, 0x28($s0)
 /* 04F8 */ sw     $t0, 0x4C($sp)
 /* 04FC */ lw     $t3, 0x0($t3)
@@ -395,7 +395,7 @@ glabel IMIcicle_control
 /* 0510 */ lw     $t4, 0x0($t3)
 /* 0514 */ or     $a0, $s0, $zero
 /* 0518 */ addiu  $a1, $zero, 0x50E
-/* 051C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 051C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0520 */ addiu  $a2, $zero, 0x7F
 /* 0524 */ or     $a3, $zero, $zero
 /* 0528 */ jalr   $t9
@@ -406,19 +406,19 @@ glabel IMIcicle_control
 /* 053C */ lw     $a0, 0x8($v1)
 /* 0540 */ beqz   $a0, .L574
 /* 0544 */ nop
-/* 0548 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0548 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 054C */ sw     $v1, 0x50($sp)
 /* 0550 */ sw     $t0, 0x4C($sp)
 /* 0554 */ lw     $t5, 0x0($t5)
 /* 0558 */ lw     $t6, 0x0($t5)
-/* 055C */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 055C */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x28($sp)
 /* 056C */ lw     $v1, 0x50($sp)
 /* 0570 */ lw     $t0, 0x4C($sp)
 .L574:
-/* 0574 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0574 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0578 */ sw     $zero, 0x10($sp)
 /* 057C */ sw     $zero, 0x14($sp)
 /* 0580 */ lw     $t7, 0x0($t7)
@@ -428,7 +428,7 @@ glabel IMIcicle_control
 /* 0590 */ lw     $t8, 0x0($t7)
 /* 0594 */ or     $a0, $s0, $zero
 /* 0598 */ addiu  $a1, $zero, 0x50F
-/* 059C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 059C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 05A0 */ addiu  $a2, $zero, 0x7F
 /* 05A4 */ addiu  $a3, $v1, 0x8
 /* 05A8 */ jalr   $t9
@@ -494,17 +494,17 @@ glabel IMIcicle_control
 /* 0688 */ sb     $t2, 0xC($v1)
 /* 068C */ beqz   $a0, .L6B8
 /* 0690 */ nop
-/* 0694 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0694 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0698 */ sw     $a3, 0x30($sp)
 /* 069C */ lw     $t3, 0x0($t3)
 /* 06A0 */ lw     $t4, 0x0($t3)
-/* 06A4 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 06A4 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop
 /* 06B0 */ lw     $gp, 0x28($sp)
 /* 06B4 */ lw     $a3, 0x30($sp)
 .L6B8:
-/* 06B8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 06B8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 06BC */ sw     $zero, 0x10($sp)
 /* 06C0 */ sw     $zero, 0x14($sp)
 /* 06C4 */ lw     $t5, 0x0($t5)
@@ -513,7 +513,7 @@ glabel IMIcicle_control
 /* 06D0 */ lw     $t6, 0x0($t5)
 /* 06D4 */ addiu  $a1, $zero, 0x510
 /* 06D8 */ addiu  $a2, $zero, 0x7F
-/* 06DC */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 06DC */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x28($sp)
@@ -594,11 +594,11 @@ glabel IMIcicle_free
 /* 07DC */ lw     $a1, 0x8($v0)
 /* 07E0 */ beql   $a1, $zero, .L80C
 /* 07E4 */ lw     $ra, 0x1C($sp)
-/* 07E8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 07E8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 07EC */ or     $a0, $a1, $zero
 /* 07F0 */ lw     $t6, 0x0($t6)
 /* 07F4 */ lw     $t7, 0x0($t6)
-/* 07F8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 07F8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
 /* 0804 */ lw     $gp, 0x18($sp)

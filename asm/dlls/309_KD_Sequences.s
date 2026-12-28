@@ -18,7 +18,7 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 got_import func_8004D1D4, 0x28
@@ -203,12 +203,12 @@ glabel KD_Sequences_control
 /* 0254 */ addiu  $at, $zero, -0x1
 /* 0258 */ beql   $a0, $at, .L288
 /* 025C */ lbu    $v0, 0x1D($s0)
-/* 0260 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0260 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0264 */ lw     $a1, 0x28($sp)
 /* 0268 */ addiu  $a2, $zero, -0x1
 /* 026C */ lw     $t8, 0x0($t8)
 /* 0270 */ lw     $t9, 0x0($t8)
-/* 0274 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0274 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x18($sp)
@@ -229,13 +229,13 @@ glabel KD_Sequences_control
 .L2B8:
 /* 02B8 */ beql   $t2, $zero, .L36C
 /* 02BC */ lbu    $t4, 0x1D($s0)
-/* 02C0 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 02C0 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 02C4 */ lh     $a1, 0x20($s0)
 /* 02C8 */ sw     $a3, 0x24($sp)
 /* 02CC */ lw     $t3, 0x0($t3)
 /* 02D0 */ lw     $a0, 0x28($sp)
 /* 02D4 */ lw     $t4, 0x0($t3)
-/* 02D8 */ lw     $t9, 0x54($t4)  # D_8008C97C[20]
+/* 02D8 */ lw     $t9, 0x54($t4)  # gDLL_animseq[20]
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lbu    $t5, 0x1D($s0)
@@ -243,14 +243,14 @@ glabel KD_Sequences_control
 /* 02EC */ lw     $a3, 0x24($sp)
 /* 02F0 */ andi   $t6, $t5, 0x10
 /* 02F4 */ beqz   $t6, .L32C
-/* 02F8 */ lw     $v0, GOT_D_8008C97C($gp)
+/* 02F8 */ lw     $v0, GOT_gDLL_animseq($gp)
 /* 02FC */ lw     $t7, 0x0($v0)
 /* 0300 */ lb     $a0, 0x1E($s0)
 /* 0304 */ lhu    $a2, 0x22($s0)
 /* 0308 */ sw     $a3, 0x24($sp)
 /* 030C */ lw     $t8, 0x0($t7)
 /* 0310 */ lw     $a1, 0x28($sp)
-/* 0314 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0314 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x18($sp)
@@ -263,7 +263,7 @@ glabel KD_Sequences_control
 /* 0338 */ lw     $t1, 0x0($t0)
 /* 033C */ lw     $a1, 0x28($sp)
 /* 0340 */ addiu  $a2, $zero, 0x1
-/* 0344 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0344 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ lw     $gp, 0x18($sp)

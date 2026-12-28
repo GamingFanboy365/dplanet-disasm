@@ -15,18 +15,18 @@ dll_export WG_Tentacle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import sqrtf, 0x30
-got_import D_8008C9C4, 0x34
-got_import D_8008C9A4, 0x38
-got_import D_8008C9C8, 0x3C
+got_import gDLL_partfx, 0x34
+got_import gDLL_amsfx, 0x38
+got_import gDLL_objfsa, 0x3C
 got_import func_80035000, 0x40
 got_import func_80031080, 0x44
 got_import func_80022338, 0x48
@@ -124,7 +124,7 @@ glabel WG_Tentacle_setup
 /* 00F4 */ ori    $t8, $v0, 0x8
 /* 00F8 */ andi   $v0, $t8, 0xFF
 .LFC:
-/* 00FC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 00FC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0100 */ mtc1   $at, $f4
 /* 0104 */ sw     $t0, 0x10($sp)
 /* 0108 */ lw     $t2, 0x0($t2)
@@ -134,7 +134,7 @@ glabel WG_Tentacle_setup
 /* 0118 */ lw     $t3, 0x0($t2)
 /* 011C */ or     $a0, $s1, $zero
 /* 0120 */ or     $a2, $s0, $zero
-/* 0124 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0124 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0128 */ addiu  $a3, $zero, 0x4
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -216,7 +216,7 @@ glabel WG_Tentacle_control
 /* 0254 */ bnez   $t5, .L2A8
 /* 0258 */ nop
 /* 025C */ lwc1   $f4, 0x8($v1)
-/* 0260 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0260 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0264 */ or     $a1, $s0, $zero
 /* 0268 */ swc1   $f4, 0xC($s0)
 /* 026C */ lwc1   $f6, 0xC($v1)
@@ -227,7 +227,7 @@ glabel WG_Tentacle_control
 /* 0280 */ lw     $t9, 0x0($t9)
 /* 0284 */ lb     $a0, 0x2E($v1)
 /* 0288 */ lw     $t8, 0x0($t9)
-/* 028C */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 028C */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x38($sp)
@@ -235,13 +235,13 @@ glabel WG_Tentacle_control
 /* 02A0 */ b      .L6E8
 /* 02A4 */ sw     $t6, 0xE0($s0)
 .L2A8:
-/* 02A8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 02A8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 02AC */ or     $a0, $s0, $zero
 /* 02B0 */ or     $a1, $s1, $zero
 /* 02B4 */ lw     $t7, 0x0($t7)
 /* 02B8 */ or     $a2, $zero, $zero
 /* 02BC */ lw     $t2, 0x0($t7)
-/* 02C0 */ lw     $t9, 0x30($t2)  # D_8008CA0C[11]
+/* 02C0 */ lw     $t9, 0x30($t2)  # gDLL_baddiecontrol[11]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ beqz   $v0, .L6E8
@@ -314,7 +314,7 @@ glabel WG_Tentacle_control
 /* 03CC */ nop
 /* 03D0 */ sw     $t7, 0x10($sp)
 /* 03D4 */ lh     $t2, 0x3A6($s1)
-/* 03D8 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 03D8 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 03DC */ or     $a0, $s0, $zero
 /* 03E0 */ sw     $t2, 0x14($sp)
 /* 03E4 */ lh     $t9, 0x3A4($s1)
@@ -324,12 +324,12 @@ glabel WG_Tentacle_control
 /* 03F4 */ lw     $t4, 0x0($t3)
 /* 03F8 */ addiu  $a2, $s1, 0x3B2
 /* 03FC */ addiu  $a3, $zero, -0x1
-/* 0400 */ lw     $t9, 0x3C($t4)  # D_8008CA0C[14]
+/* 0400 */ lw     $t9, 0x3C($t4)  # gDLL_baddiecontrol[14]
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x38($sp)
 .L410:
-/* 0410 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0410 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0414 */ lh     $a3, 0x39E($s1)
 /* 0418 */ addiu  $a2, $s1, 0x34C
 /* 041C */ lw     $t5, 0x0($t5)
@@ -341,7 +341,7 @@ glabel WG_Tentacle_control
 /* 0434 */ lw     $t8, 0x0($t5)
 /* 0438 */ or     $a0, $s0, $zero
 /* 043C */ or     $a1, $s1, $zero
-/* 0440 */ lw     $t9, 0x54($t8)  # D_8008CA0C[20]
+/* 0440 */ lw     $t9, 0x54($t8)  # gDLL_baddiecontrol[20]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lb     $t6, 0x348($s1)
@@ -349,7 +349,7 @@ glabel WG_Tentacle_control
 /* 0454 */ lw     $a2, 0x44($sp)
 /* 0458 */ blez   $t6, .L5D8
 /* 045C */ addiu  $t2, $s1, 0x3A8
-/* 0460 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0460 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0464 */ lh     $a3, 0x39E($s1)
 /* 0468 */ lw     $t7, GOT_data($gp)
 /* 046C */ lw     $t4, 0x0($t4)
@@ -363,7 +363,7 @@ glabel WG_Tentacle_control
 /* 048C */ lw     $t5, 0x0($t4)
 /* 0490 */ or     $a0, $s0, $zero
 /* 0494 */ or     $a1, $s1, $zero
-/* 0498 */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 0498 */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ beqz   $v0, .L65C
@@ -385,7 +385,7 @@ glabel WG_Tentacle_control
 /* 04E0 */ addiu  $t3, $sp, 0x90
 /* 04E4 */ addu   $t1, $t2, $t3
 /* 04E8 */ lh     $t4, 0x0($t1)
-/* 04EC */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 04EC */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 04F0 */ addiu  $t5, $zero, -0x1
 /* 04F4 */ mtc1   $t4, $f4
 /* 04F8 */ lw     $t8, 0x0($t8)
@@ -400,7 +400,7 @@ glabel WG_Tentacle_control
 /* 051C */ lw     $t6, 0x0($t8)
 /* 0520 */ addiu  $a1, $zero, 0x323
 /* 0524 */ addiu  $a2, $sp, 0x58
-/* 0528 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0528 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 052C */ jalr   $t9
 /* 0530 */ nop
 /* 0534 */ lwc1   $f18, 0x64($sp)
@@ -424,7 +424,7 @@ glabel WG_Tentacle_control
 /* 057C */ cvt.s.w $f4, $f8
 /* 0580 */ swc1   $f4, 0x60($sp)
 .L584:
-/* 0584 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0584 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0588 */ addiu  $t2, $zero, -0x1
 /* 058C */ sw     $t2, 0x10($sp)
 /* 0590 */ lw     $t3, 0x0($t3)
@@ -433,7 +433,7 @@ glabel WG_Tentacle_control
 /* 059C */ lw     $t4, 0x0($t3)
 /* 05A0 */ or     $a0, $s0, $zero
 /* 05A4 */ addiu  $a1, $zero, 0x324
-/* 05A8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 05A8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 05AC */ addiu  $a2, $sp, 0x58
 /* 05B0 */ addiu  $a3, $zero, 0x2
 /* 05B4 */ jalr   $t9
@@ -452,7 +452,7 @@ glabel WG_Tentacle_control
 /* 05E4 */ addiu  $at, $zero, 0x2
 /* 05E8 */ beq    $v0, $at, .L65C
 /* 05EC */ nop
-/* 05F0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 05F4 */ sw     $zero, 0x10($sp)
 /* 05F8 */ sw     $zero, 0x14($sp)
 /* 05FC */ lw     $t5, 0x0($t5)
@@ -461,18 +461,18 @@ glabel WG_Tentacle_control
 /* 0608 */ lw     $t8, 0x0($t5)
 /* 060C */ addiu  $a1, $zero, 0xB05
 /* 0610 */ addiu  $a2, $zero, 0x7F
-/* 0614 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0614 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0618 */ or     $a3, $zero, $zero
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $gp, 0x38($sp)
 /* 0628 */ or     $a0, $s0, $zero
 /* 062C */ or     $a1, $s1, $zero
-/* 0630 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0630 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0634 */ addiu  $a2, $zero, 0x2
 /* 0638 */ lw     $t6, 0x0($t6)
 /* 063C */ lw     $t7, 0x0($t6)
-/* 0640 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 0640 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $t3, 0x80($sp)
@@ -480,20 +480,20 @@ glabel WG_Tentacle_control
 /* 0654 */ addiu  $t2, $zero, 0x1
 /* 0658 */ sb     $t2, 0x4($t3)
 .L65C:
-/* 065C */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 065C */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0660 */ or     $a0, $s0, $zero
 /* 0664 */ or     $a1, $s1, $zero
 /* 0668 */ lw     $t4, 0x0($t4)
 /* 066C */ addiu  $a2, $zero, 0x0
 /* 0670 */ addiu  $a3, $zero, -0x1
 /* 0674 */ lw     $t5, 0x0($t4)
-/* 0678 */ lw     $t9, 0x2C($t5)  # D_8008CA0C[10]
+/* 0678 */ lw     $t9, 0x2C($t5)  # gDLL_baddiecontrol[10]
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ lw     $gp, 0x38($sp)
 /* 0688 */ lw     $t8, 0xC0($s0)
 /* 068C */ or     $a0, $s0, $zero
-/* 0690 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 0690 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 0694 */ lw     $t6, GOT_bss($gp)
 /* 0698 */ lw     $t7, GOT_bss($gp)
 /* 069C */ sw     $t8, 0x3AC($s1)
@@ -507,7 +507,7 @@ glabel WG_Tentacle_control
 /* 06BC */ lw     $t3, 0x0($t2)
 /* 06C0 */ lwc1   $f0, 0x0($at)
 /* 06C4 */ or     $a1, $s1, $zero
-/* 06C8 */ lw     $t9, 0x8($t3)  # D_8008C9C8[1]
+/* 06C8 */ lw     $t9, 0x8($t3)  # gDLL_objfsa[1]
 /* 06CC */ mfc1   $a2, $f0
 /* 06D0 */ mfc1   $a3, $f0
 /* 06D4 */ jalr   $t9
@@ -587,13 +587,13 @@ glabel WG_Tentacle_free
 /* 07CC */ lw     $gp, 0x18($sp)
 /* 07D0 */ sw     $zero, 0xC8($a3)
 .L7D4:
-/* 07D4 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 07D4 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 07D8 */ or     $a0, $a3, $zero
 /* 07DC */ lw     $a1, 0x24($sp)
 /* 07E0 */ lw     $t7, 0x0($t7)
 /* 07E4 */ addiu  $a2, $zero, 0x20
 /* 07E8 */ lw     $t8, 0x0($t7)
-/* 07EC */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 07EC */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $gp, 0x18($sp)
@@ -674,13 +674,13 @@ glabel WG_Tentacle_func_830
 /* 0900 */ lw     $t3, 0x2C8($t2)
 /* 0904 */ beql   $t3, $zero, .L940
 /* 0908 */ or     $v0, $zero, $zero
-/* 090C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 090C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0910 */ or     $a0, $s0, $zero
 /* 0914 */ or     $a1, $t2, $zero
 /* 0918 */ lw     $t4, 0x0($t4)
 /* 091C */ addiu  $a2, $zero, 0x1
 /* 0920 */ lw     $t5, 0x0($t4)
-/* 0924 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 0924 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 0928 */ jalr   $t9
 /* 092C */ nop
 /* 0930 */ lw     $gp, 0x20($sp)
@@ -727,7 +727,7 @@ glabel WG_Tentacle_func_954
 /* 09C8 */ lw     $gp, 0x30($sp)
 /* 09CC */ sw     $zero, 0x10($sp)
 /* 09D0 */ sw     $zero, 0x14($sp)
-/* 09D4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 09D4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 09D8 */ sw     $zero, 0x18($sp)
 /* 09DC */ or     $a0, $s0, $zero
 /* 09E0 */ lw     $t8, 0x0($t8)
@@ -735,7 +735,7 @@ glabel WG_Tentacle_func_954
 /* 09E8 */ addiu  $a2, $zero, 0x7F
 /* 09EC */ lw     $t9, 0x0($t8)
 /* 09F0 */ or     $a3, $zero, $zero
-/* 09F4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 09F4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 09F8 */ jalr   $t9
 /* 09FC */ nop
 /* 0A00 */ lw     $gp, 0x30($sp)
@@ -773,13 +773,13 @@ glabel WG_Tentacle_func_954
 /* 0A7C */ nop
 /* 0A80 */ bc1fl  .LABC
 /* 0A84 */ or     $v0, $zero, $zero
-/* 0A88 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 0A88 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 0A8C */ or     $a0, $s0, $zero
 /* 0A90 */ lw     $a1, 0x3C($sp)
 /* 0A94 */ lw     $t5, 0x0($t5)
 /* 0A98 */ or     $a2, $zero, $zero
 /* 0A9C */ lw     $t6, 0x0($t5)
-/* 0AA0 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 0AA0 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x30($sp)
@@ -842,13 +842,13 @@ glabel WG_Tentacle_func_AD0
 /* 0B80 */ nop
 /* 0B84 */ bc1fl  .LBC4
 /* 0B88 */ or     $v0, $zero, $zero
-/* 0B8C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0B8C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0B90 */ sw     $v1, 0x20($sp)
 /* 0B94 */ lw     $a1, 0x2C($sp)
 /* 0B98 */ lw     $t0, 0x0($t0)
 /* 0B9C */ addiu  $a2, $zero, 0x3
 /* 0BA0 */ lw     $t1, 0x0($t0)
-/* 0BA4 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0BA4 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0BA8 */ jalr   $t9
 /* 0BAC */ nop
 /* 0BB0 */ lw     $v1, 0x20($sp)
@@ -892,25 +892,25 @@ glabel WG_Tentacle_func_BD4
 /* 0C3C */ lw     $gp, 0x20($sp)
 /* 0C40 */ lw     $t8, 0x2C($sp)
 /* 0C44 */ or     $a0, $s0, $zero
-/* 0C48 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 0C48 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0C4C */ addiu  $a2, $zero, -0x1
 /* 0C50 */ or     $a3, $zero, $zero
 /* 0C54 */ lw     $t9, 0x0($t9)
 /* 0C58 */ lh     $a1, 0x3E0($t8)
 /* 0C5C */ lw     $t0, 0x0($t9)
-/* 0C60 */ lw     $t9, 0x4C($t0)  # D_8008CA0C[18]
+/* 0C60 */ lw     $t9, 0x4C($t0)  # gDLL_baddiecontrol[18]
 /* 0C64 */ jalr   $t9
 /* 0C68 */ nop
 /* 0C6C */ lw     $gp, 0x20($sp)
 /* 0C70 */ sw     $zero, 0x10($sp)
 /* 0C74 */ or     $a0, $s0, $zero
-/* 0C78 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0C78 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0C7C */ lw     $a1, 0x34($sp)
 /* 0C80 */ addiu  $a2, $zero, 0x3C
 /* 0C84 */ lw     $t1, 0x0($t1)
 /* 0C88 */ addiu  $a3, $zero, 0xA
 /* 0C8C */ lw     $t2, 0x0($t1)
-/* 0C90 */ lw     $t9, 0x58($t2)  # D_8008C9C8[21]
+/* 0C90 */ lw     $t9, 0x58($t2)  # gDLL_objfsa[21]
 /* 0C94 */ jalr   $t9
 /* 0C98 */ nop
 /* 0C9C */ lw     $t3, 0x2C($sp)

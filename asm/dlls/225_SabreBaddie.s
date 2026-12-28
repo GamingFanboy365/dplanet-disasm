@@ -15,11 +15,11 @@ dll_export SabreBaddie_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import mmAlloc, 0x18
 got_import func_80030EF0, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_animseq, 0x20
 got_import func_80035000, 0x24
 got_import func_80031080, 0x28
 got_import func_80022338, 0x2C
@@ -31,14 +31,14 @@ got_import D_8008C958, 0x40
 got_import func_80023D30, 0x44
 got_import func_8002493C, 0x48
 got_import func_80028D2C, 0x4C
-got_import D_8008C9A4, 0x50
-got_import func_800155C4, 0x54
+got_import gDLL_amsfx, 0x50
+got_import mathRnd, 0x54
 got_import func_80014670, 0x58
 got_import D_8008C950, 0x5C
 got_import func_8003168C, 0x60
 got_import bcopy, 0x64
 got_import func_80009024, 0x68
-got_import D_8008C978, 0x6C
+got_import gDLL_camcontrol, 0x6C
 dll_gp_relocs
     .word SabreBaddie_func_0
     .word SabreBaddie_ctor
@@ -201,7 +201,7 @@ glabel SabreBaddie_setup
 /* 01C4 */ ori    $t8, $v0, 0x8
 /* 01C8 */ andi   $v0, $t8, 0xFF
 .L1CC:
-/* 01CC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 01CC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 01D0 */ mtc1   $at, $f4
 /* 01D4 */ sw     $t0, 0x10($sp)
 /* 01D8 */ lw     $t2, 0x0($t2)
@@ -211,7 +211,7 @@ glabel SabreBaddie_setup
 /* 01E8 */ lw     $t3, 0x0($t2)
 /* 01EC */ or     $a0, $s1, $zero
 /* 01F0 */ or     $a2, $s0, $zero
-/* 01F4 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 01F4 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 01F8 */ addiu  $a3, $zero, 0xE
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -219,13 +219,13 @@ glabel SabreBaddie_setup
 /* 0208 */ or     $a0, $s1, $zero
 /* 020C */ or     $a1, $s0, $zero
 /* 0210 */ lw     $t4, GOT_text($gp)
-/* 0214 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 0214 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 0218 */ or     $a2, $zero, $zero
 /* 021C */ addiu  $t4, $t4, %lo(SabreBaddie_func_5C8)
 /* 0220 */ sw     $t4, 0xBC($s1)
 /* 0224 */ lw     $t5, 0x0($t5)
 /* 0228 */ lw     $t6, 0x0($t5)
-/* 022C */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 022C */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $t7, 0x0($s0)
@@ -278,7 +278,7 @@ glabel SabreBaddie_control
 /* 02E4 */ bnel   $t7, $zero, .L33C
 /* 02E8 */ lhu    $t1, 0x3B2($s0)
 /* 02EC */ lwc1   $f4, 0x8($v0)
-/* 02F0 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 02F0 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 02F4 */ or     $a1, $s1, $zero
 /* 02F8 */ swc1   $f4, 0xC($s1)
 /* 02FC */ lwc1   $f6, 0xC($v0)
@@ -289,7 +289,7 @@ glabel SabreBaddie_control
 /* 0310 */ lw     $t8, 0x0($t8)
 /* 0314 */ lb     $a0, 0x2E($v0)
 /* 0318 */ lw     $t9, 0x0($t8)
-/* 031C */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 031C */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $gp, 0x38($sp)
@@ -303,7 +303,7 @@ glabel SabreBaddie_control
 /* 0344 */ andi   $t2, $t1, 0x2
 /* 0348 */ beqz   $t2, .L39C
 /* 034C */ nop
-/* 0350 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0350 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0354 */ lh     $a3, 0x39E($s0)
 /* 0358 */ sw     $t4, 0x20($sp)
 /* 035C */ lw     $t5, 0x0($t5)
@@ -314,7 +314,7 @@ glabel SabreBaddie_control
 /* 0370 */ lw     $t6, 0x0($t5)
 /* 0374 */ or     $a0, $s1, $zero
 /* 0378 */ or     $a1, $s0, $zero
-/* 037C */ lw     $t9, 0x28($t6)  # D_8008CA0C[9]
+/* 037C */ lw     $t9, 0x28($t6)  # gDLL_baddiecontrol[9]
 /* 0380 */ addiu  $a2, $s0, 0x34C
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
@@ -323,13 +323,13 @@ glabel SabreBaddie_control
 /* 0394 */ andi   $t8, $t7, 0xFFFD
 /* 0398 */ sh     $t8, 0x3B2($s0)
 .L39C:
-/* 039C */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 039C */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 03A0 */ or     $a0, $s1, $zero
 /* 03A4 */ or     $a1, $s0, $zero
 /* 03A8 */ lw     $t0, 0x0($t0)
 /* 03AC */ addiu  $a2, $zero, 0x1
 /* 03B0 */ lw     $t1, 0x0($t0)
-/* 03B4 */ lw     $t9, 0x30($t1)  # D_8008CA0C[11]
+/* 03B4 */ lw     $t9, 0x30($t1)  # gDLL_baddiecontrol[11]
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ beqz   $v0, .L43C
@@ -381,13 +381,13 @@ glabel SabreBaddie_update
 /* 045C */ addiu  $sp, $sp, -0x20
 /* 0460 */ sw     $ra, 0x1C($sp)
 /* 0464 */ sw     $gp, 0x18($sp)
-/* 0468 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0468 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 046C */ lw     $a2, GOT_bss($gp)
 /* 0470 */ lw     $a1, 0xB8($a0)
 /* 0474 */ lw     $t6, 0x0($t6)
 /* 0478 */ addiu  $a2, $a2, %lo(bss_0)
 /* 047C */ lw     $t7, 0x0($t6)
-/* 0480 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0480 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x18($sp)
@@ -454,13 +454,13 @@ glabel SabreBaddie_free
 /* 0564 */ lw     $gp, 0x18($sp)
 /* 0568 */ sw     $zero, 0xC8($a3)
 .L56C:
-/* 056C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 056C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0570 */ or     $a0, $a3, $zero
 /* 0574 */ lw     $a1, 0x24($sp)
 /* 0578 */ lw     $t7, 0x0($t7)
 /* 057C */ addiu  $a2, $zero, 0x1
 /* 0580 */ lw     $t8, 0x0($t7)
-/* 0584 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0584 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ lw     $gp, 0x18($sp)
@@ -510,13 +510,13 @@ glabel SabreBaddie_func_5C8
 /* 061C */ addiu  $at, $zero, -0x1
 /* 0620 */ beql   $v0, $at, .L828
 /* 0624 */ addiu  $at, $zero, -0x1
-/* 0628 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0628 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 062C */ or     $a0, $s1, $zero
 /* 0630 */ or     $a1, $s0, $zero
 /* 0634 */ lw     $t8, 0x0($t8)
 /* 0638 */ addiu  $a2, $zero, 0x1
 /* 063C */ lw     $t9, 0x0($t8)
-/* 0640 */ lw     $t9, 0x30($t9)  # D_8008CA0C[11]
+/* 0640 */ lw     $t9, 0x30($t9)  # gDLL_baddiecontrol[11]
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ bnez   $v0, .L65C
@@ -540,13 +540,13 @@ glabel SabreBaddie_func_5C8
 /* 0690 */ nop
 /* 0694 */ beqz   $v0, .L6CC
 /* 0698 */ lw     $gp, 0x28($sp)
-/* 069C */ lw     $t1, GOT_D_8008C97C($gp)
+/* 069C */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 06A0 */ lw     $t0, 0x34($sp)
 /* 06A4 */ lw     $a0, 0x40($sp)
 /* 06A8 */ lw     $t1, 0x0($t1)
 /* 06AC */ lh     $a1, 0x2C($t0)
 /* 06B0 */ lw     $t2, 0x0($t1)
-/* 06B4 */ lw     $t9, 0x58($t2)  # D_8008C97C[21]
+/* 06B4 */ lw     $t9, 0x58($t2)  # gDLL_animseq[21]
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $gp, 0x28($sp)
@@ -575,7 +575,7 @@ glabel SabreBaddie_func_5C8
 /* 0714 */ lw     $gp, 0x28($sp)
 /* 0718 */ bne    $t4, $at, .L774
 /* 071C */ addiu  $t5, $zero, 0x6
-/* 0720 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0720 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0724 */ lw     $t6, GOT_bss($gp)
 /* 0728 */ lw     $t7, GOT_bss($gp)
 /* 072C */ sh     $t5, 0x268($s0)
@@ -587,7 +587,7 @@ glabel SabreBaddie_func_5C8
 /* 0744 */ lw     $t0, 0x0($t8)
 /* 0748 */ lui    $at, 0x3F80
 /* 074C */ mtc1   $at, $f0
-/* 0750 */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 0750 */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0754 */ or     $a0, $s1, $zero
 /* 0758 */ mfc1   $a2, $f0
 /* 075C */ mfc1   $a3, $f0
@@ -600,7 +600,7 @@ glabel SabreBaddie_func_5C8
 /* 0774 */ b      .L824
 /* 0778 */ lh     $v0, 0xB4($s1)
 .L77C:
-/* 077C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 077C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0780 */ lw     $t2, GOT_bss($gp)
 /* 0784 */ sw     $zero, 0x14($sp)
 /* 0788 */ lw     $t3, 0x0($t3)
@@ -609,14 +609,14 @@ glabel SabreBaddie_func_5C8
 /* 0794 */ lw     $t4, 0x0($t3)
 /* 0798 */ lw     $a3, GOT_bss($gp)
 /* 079C */ or     $a0, $s1, $zero
-/* 07A0 */ lw     $t9, 0x34($t4)  # D_8008CA0C[12]
+/* 07A0 */ lw     $t9, 0x34($t4)  # gDLL_baddiecontrol[12]
 /* 07A4 */ lw     $a1, 0x40($sp)
 /* 07A8 */ or     $a2, $s0, $zero
 /* 07AC */ jalr   $t9
 /* 07B0 */ addiu  $a3, $a3, %lo(bss_0)
 /* 07B4 */ beqz   $v0, .L7EC
 /* 07B8 */ lw     $gp, 0x28($sp)
-/* 07BC */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 07BC */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 07C0 */ lui    $a2, 0x3E2E
 /* 07C4 */ ori    $a2, $a2, 0x147B
 /* 07C8 */ lw     $t5, 0x0($t5)
@@ -624,7 +624,7 @@ glabel SabreBaddie_func_5C8
 /* 07D0 */ or     $a1, $s0, $zero
 /* 07D4 */ lw     $t6, 0x0($t5)
 /* 07D8 */ addiu  $a3, $zero, 0x1
-/* 07DC */ lw     $t9, 0x2C($t6)  # D_8008CA0C[10]
+/* 07DC */ lw     $t9, 0x2C($t6)  # gDLL_baddiecontrol[10]
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $gp, 0x28($sp)
@@ -727,7 +727,7 @@ glabel SabreBaddie_func_864
 /* 0944 */ nop
 /* 0948 */ sw     $t1, 0x10($sp)
 /* 094C */ lh     $t2, 0x3A6($s1)
-/* 0950 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0950 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0954 */ or     $a0, $s0, $zero
 /* 0958 */ sw     $t2, 0x14($sp)
 /* 095C */ lh     $t3, 0x3A4($s1)
@@ -737,23 +737,23 @@ glabel SabreBaddie_func_864
 /* 096C */ lw     $t5, 0x0($t4)
 /* 0970 */ addiu  $a2, $s1, 0x3B2
 /* 0974 */ addiu  $a3, $zero, 0x4
-/* 0978 */ lw     $t9, 0x3C($t5)  # D_8008CA0C[14]
+/* 0978 */ lw     $t9, 0x3C($t5)  # gDLL_baddiecontrol[14]
 /* 097C */ jalr   $t9
 /* 0980 */ nop
 /* 0984 */ lw     $gp, 0x38($sp)
 .L988:
-/* 0988 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0988 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 098C */ or     $a0, $s0, $zero
 /* 0990 */ or     $a1, $s1, $zero
 /* 0994 */ lw     $t6, 0x0($t6)
 /* 0998 */ lw     $t7, 0x0($t6)
-/* 099C */ lw     $t9, 0x5C($t7)  # D_8008CA0C[22]
+/* 099C */ lw     $t9, 0x5C($t7)  # gDLL_baddiecontrol[22]
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
 /* 09A8 */ lw     $gp, 0x38($sp)
 /* 09AC */ lh     $a3, 0x39E($s1)
 /* 09B0 */ addiu  $a2, $s1, 0x34C
-/* 09B4 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 09B4 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 09B8 */ addiu  $t8, $s1, 0x3B4
 /* 09BC */ sw     $t8, 0x10($sp)
 /* 09C0 */ lw     $t0, 0x0($t0)
@@ -764,13 +764,13 @@ glabel SabreBaddie_func_864
 /* 09D4 */ lw     $t1, 0x0($t0)
 /* 09D8 */ or     $a0, $s0, $zero
 /* 09DC */ or     $a1, $s2, $zero
-/* 09E0 */ lw     $t9, 0x54($t1)  # D_8008CA0C[20]
+/* 09E0 */ lw     $t9, 0x54($t1)  # gDLL_baddiecontrol[20]
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
 /* 09EC */ lw     $gp, 0x38($sp)
 /* 09F0 */ lh     $a3, 0x39E($s1)
 /* 09F4 */ addiu  $t4, $zero, 0x1
-/* 09F8 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 09F8 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 09FC */ lw     $t2, GOT_data($gp)
 /* 0A00 */ lw     $t3, GOT_data($gp)
 /* 0A04 */ lw     $t6, 0x0($t6)
@@ -785,7 +785,7 @@ glabel SabreBaddie_func_864
 /* 0A28 */ lw     $t7, 0x0($t6)
 /* 0A2C */ lw     $a2, 0x44($sp)
 /* 0A30 */ or     $a0, $s0, $zero
-/* 0A34 */ lw     $t9, 0x50($t7)  # D_8008CA0C[19]
+/* 0A34 */ lw     $t9, 0x50($t7)  # gDLL_baddiecontrol[19]
 /* 0A38 */ or     $a1, $s2, $zero
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
@@ -822,7 +822,7 @@ glabel SabreBaddie_func_A84
 /* 0AB0 */ sw     $gp, 0x28($sp)
 /* 0AB4 */ sw     $a1, 0x3C($sp)
 /* 0AB8 */ lw     $t6, 0x4C($s0)
-/* 0ABC */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0ABC */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0AC0 */ or     $a0, $s0, $zero
 /* 0AC4 */ sw     $t6, 0x34($sp)
 /* 0AC8 */ lw     $v0, 0x54($s0)
@@ -837,7 +837,7 @@ glabel SabreBaddie_func_A84
 /* 0AEC */ mtc1   $t0, $f4
 /* 0AF0 */ lw     $t2, 0x0($t1)
 /* 0AF4 */ cvt.s.w $f4, $f4
-/* 0AF8 */ lw     $t9, 0x44($t2)  # D_8008CA0C[16]
+/* 0AF8 */ lw     $t9, 0x44($t2)  # gDLL_baddiecontrol[16]
 /* 0AFC */ mfc1   $a2, $f4
 /* 0B00 */ jalr   $t9
 /* 0B04 */ nop
@@ -854,10 +854,10 @@ glabel SabreBaddie_func_A84
 /* 0B30 */ sw     $zero, 0x2C8($s1)
 /* 0B34 */ beql   $a0, $zero, .LB5C
 /* 0B38 */ addiu  $t7, $zero, 0x1
-/* 0B3C */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0B3C */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0B40 */ lw     $t5, 0x0($t5)
 /* 0B44 */ lw     $t6, 0x0($t5)
-/* 0B48 */ lw     $t9, 0x58($t6)  # D_8008C97C[21]
+/* 0B48 */ lw     $t9, 0x58($t6)  # gDLL_animseq[21]
 /* 0B4C */ jalr   $t9
 /* 0B50 */ nop
 /* 0B54 */ lw     $gp, 0x28($sp)
@@ -867,7 +867,7 @@ glabel SabreBaddie_func_A84
 /* 0B60 */ sb     $t7, 0x3B4($s2)
 /* 0B64 */ sw     $zero, 0x2C8($s1)
 .LB68:
-/* 0B68 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0B68 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0B6C */ lui    $a2, 0x3E2E
 /* 0B70 */ ori    $a2, $a2, 0x147B
 /* 0B74 */ lw     $t8, 0x0($t8)
@@ -875,13 +875,13 @@ glabel SabreBaddie_func_A84
 /* 0B7C */ or     $a1, $s1, $zero
 /* 0B80 */ lw     $t0, 0x0($t8)
 /* 0B84 */ addiu  $a3, $zero, 0x1
-/* 0B88 */ lw     $t9, 0x2C($t0)  # D_8008CA0C[10]
+/* 0B88 */ lw     $t9, 0x2C($t0)  # gDLL_baddiecontrol[10]
 /* 0B8C */ jalr   $t9
 /* 0B90 */ nop
 /* 0B94 */ lw     $gp, 0x28($sp)
 /* 0B98 */ lw     $t1, 0xC0($s0)
 /* 0B9C */ or     $a0, $s0, $zero
-/* 0BA0 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 0BA0 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0BA4 */ lw     $t2, GOT_bss($gp)
 /* 0BA8 */ lw     $t3, GOT_bss($gp)
 /* 0BAC */ sw     $t1, 0x3AC($s2)
@@ -895,7 +895,7 @@ glabel SabreBaddie_func_A84
 /* 0BCC */ lw     $t5, 0x0($t4)
 /* 0BD0 */ lwc1   $f0, 0x0($at)
 /* 0BD4 */ or     $a1, $s1, $zero
-/* 0BD8 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0BD8 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0BDC */ mfc1   $a2, $f0
 /* 0BE0 */ mfc1   $a3, $f0
 /* 0BE4 */ jalr   $t9
@@ -936,18 +936,18 @@ glabel SabreBaddie_func_C10
 /* 0C68 */ nop
 /* 0C6C */ add.s  $f4, $f4, $f6
 .LC70:
-/* 0C70 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 0C70 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0C74 */ mfc1   $a2, $f4
 /* 0C78 */ ori    $a3, $zero, 0x8000
 /* 0C7C */ lw     $t9, 0x0($t9)
 /* 0C80 */ lw     $t0, 0x0($t9)
-/* 0C84 */ lw     $t9, 0x48($t0)  # D_8008CA0C[17]
+/* 0C84 */ lw     $t9, 0x48($t0)  # gDLL_baddiecontrol[17]
 /* 0C88 */ jalr   $t9
 /* 0C8C */ nop
 /* 0C90 */ beqz   $v0, .LCF4
 /* 0C94 */ lw     $gp, 0x30($sp)
 /* 0C98 */ lh     $a3, 0x39E($s0)
-/* 0C9C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 0C9C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0CA0 */ addiu  $t1, $s0, 0x3B4
 /* 0CA4 */ addiu  $t2, $zero, 0x1
 /* 0CA8 */ lw     $t3, 0x0($t3)
@@ -960,7 +960,7 @@ glabel SabreBaddie_func_C10
 /* 0CC4 */ lw     $t4, 0x0($t3)
 /* 0CC8 */ lw     $a0, 0x40($sp)
 /* 0CCC */ lw     $a1, 0x48($sp)
-/* 0CD0 */ lw     $t9, 0x28($t4)  # D_8008CA0C[9]
+/* 0CD0 */ lw     $t9, 0x28($t4)  # gDLL_baddiecontrol[9]
 /* 0CD4 */ addiu  $a2, $s0, 0x34C
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
@@ -989,7 +989,7 @@ glabel SabreBaddie_func_D08
 /* 0D28 */ sw     $ra, 0x1C($sp)
 /* 0D2C */ sw     $gp, 0x18($sp)
 /* 0D30 */ sw     $a0, 0x20($sp)
-/* 0D34 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0D34 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0D38 */ swc1   $f0, 0x278($s0)
 /* 0D3C */ swc1   $f0, 0x27C($s0)
 /* 0D40 */ lw     $t6, 0x0($t6)
@@ -998,7 +998,7 @@ glabel SabreBaddie_func_D08
 /* 0D4C */ lw     $t7, 0x0($t6)
 /* 0D50 */ or     $a1, $s0, $zero
 /* 0D54 */ addiu  $a3, $zero, 0x5
-/* 0D58 */ lw     $t9, 0x30($t7)  # D_8008C9C8[11]
+/* 0D58 */ lw     $t9, 0x30($t7)  # gDLL_objfsa[11]
 /* 0D5C */ jalr   $t9
 /* 0D60 */ nop
 /* 0D64 */ lb     $t8, 0x272($s0)
@@ -1034,7 +1034,7 @@ glabel SabreBaddie_func_DB4
 /* 0DD0 */ sw     $gp, 0x20($sp)
 /* 0DD4 */ sw     $a1, 0x2C($sp)
 /* 0DD8 */ sw     $a2, 0x30($sp)
-/* 0DDC */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0DDC */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0DE0 */ lui    $at, 0x4140
 /* 0DE4 */ mtc1   $at, $f4
 /* 0DE8 */ lw     $t6, 0x0($t6)
@@ -1043,7 +1043,7 @@ glabel SabreBaddie_func_DB4
 /* 0DF4 */ lw     $t7, 0x0($t6)
 /* 0DF8 */ or     $a0, $s0, $zero
 /* 0DFC */ lw     $a1, 0x2C($sp)
-/* 0E00 */ lw     $t9, 0x10($t7)  # D_8008CA0C[3]
+/* 0E00 */ lw     $t9, 0x10($t7)  # gDLL_baddiecontrol[3]
 /* 0E04 */ lui    $a3, 0x3F80
 /* 0E08 */ jalr   $t9
 /* 0E0C */ nop
@@ -1197,7 +1197,7 @@ glabel SabreBaddie_func_F38
 /* 1028 */ addiu  $t0, $zero, 0x1
 /* 102C */ bc1f   .L107C
 /* 1030 */ nop
-/* 1034 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 1034 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1038 */ lw     $t1, GOT_bss($gp)
 /* 103C */ lw     $t2, GOT_bss($gp)
 /* 1040 */ sb     $t0, 0x33A($s0)
@@ -1209,32 +1209,32 @@ glabel SabreBaddie_func_F38
 /* 1058 */ lw     $t4, 0x0($t3)
 /* 105C */ mtc1   $at, $f0
 /* 1060 */ or     $a0, $s1, $zero
-/* 1064 */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 1064 */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 1068 */ mfc1   $a2, $f0
 /* 106C */ mfc1   $a3, $f0
 /* 1070 */ jalr   $t9
 /* 1074 */ or     $a1, $s0, $zero
 /* 1078 */ lw     $gp, 0x28($sp)
 .L107C:
-/* 107C */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 107C */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 1080 */ or     $a0, $s1, $zero
 /* 1084 */ or     $a1, $s0, $zero
 /* 1088 */ lw     $t5, 0x0($t5)
 /* 108C */ lw     $a2, 0x48($sp)
 /* 1090 */ addiu  $a3, $zero, 0x4
 /* 1094 */ lw     $t6, 0x0($t5)
-/* 1098 */ lw     $t9, 0x30($t6)  # D_8008C9C8[11]
+/* 1098 */ lw     $t9, 0x30($t6)  # gDLL_objfsa[11]
 /* 109C */ jalr   $t9
 /* 10A0 */ nop
 /* 10A4 */ lw     $gp, 0x28($sp)
 /* 10A8 */ or     $a0, $s1, $zero
 /* 10AC */ or     $a1, $s0, $zero
-/* 10B0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 10B0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 10B4 */ lw     $a2, 0x48($sp)
 /* 10B8 */ addiu  $a3, $zero, 0x1
 /* 10BC */ lw     $t7, 0x0($t7)
 /* 10C0 */ lw     $t8, 0x0($t7)
-/* 10C4 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 10C4 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 10C8 */ jalr   $t9
 /* 10CC */ nop
 /* 10D0 */ lw     $gp, 0x28($sp)
@@ -1274,7 +1274,7 @@ glabel SabreBaddie_func_10EC
 /* 114C */ lwc1   $f4, %lo(ro_8)($at)
 /* 1150 */ lui    $at, 0x3F80
 /* 1154 */ mtc1   $at, $f6
-/* 1158 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1158 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 115C */ swc1   $f4, 0x298($s0)
 /* 1160 */ swc1   $f6, 0x278($s0)
 /* 1164 */ lw     $t8, 0x0($t8)
@@ -1283,7 +1283,7 @@ glabel SabreBaddie_func_10EC
 /* 1170 */ lw     $t9, 0x0($t8)
 /* 1174 */ or     $a1, $s0, $zero
 /* 1178 */ addiu  $a3, $zero, 0x1
-/* 117C */ lw     $t9, 0x20($t9)  # D_8008C9C8[7]
+/* 117C */ lw     $t9, 0x20($t9)  # gDLL_objfsa[7]
 /* 1180 */ jalr   $t9
 /* 1184 */ nop
 /* 1188 */ lw     $gp, 0x18($sp)
@@ -1324,7 +1324,7 @@ glabel SabreBaddie_func_11A4
 /* 1208 */ lui    $at, 0xBF80
 /* 120C */ mtc1   $at, $f6
 /* 1210 */ mtc1   $zero, $f8
-/* 1214 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1214 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1218 */ swc1   $f4, 0x298($s0)
 /* 121C */ swc1   $f6, 0x278($s0)
 /* 1220 */ swc1   $f8, 0x27C($s0)
@@ -1334,7 +1334,7 @@ glabel SabreBaddie_func_11A4
 /* 1230 */ lw     $t9, 0x0($t8)
 /* 1234 */ or     $a1, $s0, $zero
 /* 1238 */ addiu  $a3, $zero, 0x1
-/* 123C */ lw     $t9, 0x20($t9)  # D_8008C9C8[7]
+/* 123C */ lw     $t9, 0x20($t9)  # gDLL_objfsa[7]
 /* 1240 */ jalr   $t9
 /* 1244 */ nop
 /* 1248 */ lw     $gp, 0x18($sp)
@@ -1374,7 +1374,7 @@ glabel SabreBaddie_func_1264
 /* 12C4 */ mtc1   $zero, $f6
 /* 12C8 */ mtc1   $zero, $f8
 /* 12CC */ lwc1   $f4, %lo(ro_10)($at)
-/* 12D0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 12D0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 12D4 */ swc1   $f6, 0x278($s0)
 /* 12D8 */ swc1   $f4, 0x298($s0)
 /* 12DC */ swc1   $f8, 0x27C($s0)
@@ -1384,18 +1384,18 @@ glabel SabreBaddie_func_1264
 /* 12EC */ lw     $t9, 0x0($t8)
 /* 12F0 */ or     $a1, $s0, $zero
 /* 12F4 */ addiu  $a3, $zero, 0x4
-/* 12F8 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 12F8 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 12FC */ jalr   $t9
 /* 1300 */ nop
 /* 1304 */ lw     $gp, 0x18($sp)
 /* 1308 */ lw     $a0, 0x20($sp)
 /* 130C */ or     $a1, $s0, $zero
-/* 1310 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1310 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 1314 */ lw     $a2, 0x28($sp)
 /* 1318 */ addiu  $a3, $zero, 0x3
 /* 131C */ lw     $t0, 0x0($t0)
 /* 1320 */ lw     $t1, 0x0($t0)
-/* 1324 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 1324 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 1328 */ jalr   $t9
 /* 132C */ nop
 /* 1330 */ lw     $gp, 0x18($sp)
@@ -1435,7 +1435,7 @@ glabel SabreBaddie_func_134C
 /* 13AC */ mtc1   $zero, $f6
 /* 13B0 */ mtc1   $zero, $f8
 /* 13B4 */ lwc1   $f4, %lo(ro_14)($at)
-/* 13B8 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 13B8 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 13BC */ swc1   $f6, 0x278($s0)
 /* 13C0 */ swc1   $f4, 0x298($s0)
 /* 13C4 */ swc1   $f8, 0x27C($s0)
@@ -1445,18 +1445,18 @@ glabel SabreBaddie_func_134C
 /* 13D4 */ lw     $t9, 0x0($t8)
 /* 13D8 */ or     $a1, $s0, $zero
 /* 13DC */ addiu  $a3, $zero, 0x4
-/* 13E0 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 13E0 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 13E4 */ jalr   $t9
 /* 13E8 */ nop
 /* 13EC */ lw     $gp, 0x18($sp)
 /* 13F0 */ lw     $a0, 0x20($sp)
 /* 13F4 */ or     $a1, $s0, $zero
-/* 13F8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 13F8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 13FC */ lw     $a2, 0x28($sp)
 /* 1400 */ addiu  $a3, $zero, 0x3
 /* 1404 */ lw     $t0, 0x0($t0)
 /* 1408 */ lw     $t1, 0x0($t0)
-/* 140C */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 140C */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 1410 */ jalr   $t9
 /* 1414 */ nop
 /* 1418 */ lw     $gp, 0x18($sp)
@@ -1496,7 +1496,7 @@ glabel SabreBaddie_func_1434
 /* 1494 */ mtc1   $zero, $f6
 /* 1498 */ mtc1   $zero, $f8
 /* 149C */ lwc1   $f4, %lo(ro_18)($at)
-/* 14A0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 14A0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 14A4 */ swc1   $f6, 0x278($s0)
 /* 14A8 */ swc1   $f4, 0x298($s0)
 /* 14AC */ swc1   $f8, 0x27C($s0)
@@ -1506,18 +1506,18 @@ glabel SabreBaddie_func_1434
 /* 14BC */ lw     $t9, 0x0($t8)
 /* 14C0 */ or     $a1, $s0, $zero
 /* 14C4 */ addiu  $a3, $zero, 0x8
-/* 14C8 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 14C8 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 14CC */ jalr   $t9
 /* 14D0 */ nop
 /* 14D4 */ lw     $gp, 0x18($sp)
 /* 14D8 */ lw     $a0, 0x20($sp)
 /* 14DC */ or     $a1, $s0, $zero
-/* 14E0 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 14E0 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 14E4 */ lw     $a2, 0x28($sp)
 /* 14E8 */ addiu  $a3, $zero, 0x2
 /* 14EC */ lw     $t0, 0x0($t0)
 /* 14F0 */ lw     $t1, 0x0($t0)
-/* 14F4 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 14F4 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 14F8 */ jalr   $t9
 /* 14FC */ nop
 /* 1500 */ lw     $gp, 0x18($sp)
@@ -1557,7 +1557,7 @@ glabel SabreBaddie_func_151C
 /* 157C */ mtc1   $zero, $f6
 /* 1580 */ mtc1   $zero, $f8
 /* 1584 */ lwc1   $f4, %lo(ro_1C)($at)
-/* 1588 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1588 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 158C */ swc1   $f6, 0x278($s0)
 /* 1590 */ swc1   $f4, 0x298($s0)
 /* 1594 */ swc1   $f8, 0x27C($s0)
@@ -1567,18 +1567,18 @@ glabel SabreBaddie_func_151C
 /* 15A4 */ lw     $t9, 0x0($t8)
 /* 15A8 */ or     $a1, $s0, $zero
 /* 15AC */ addiu  $a3, $zero, 0x8
-/* 15B0 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 15B0 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 15B4 */ jalr   $t9
 /* 15B8 */ nop
 /* 15BC */ lw     $gp, 0x18($sp)
 /* 15C0 */ lw     $a0, 0x20($sp)
 /* 15C4 */ or     $a1, $s0, $zero
-/* 15C8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 15C8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 15CC */ lw     $a2, 0x28($sp)
 /* 15D0 */ addiu  $a3, $zero, 0x2
 /* 15D4 */ lw     $t0, 0x0($t0)
 /* 15D8 */ lw     $t1, 0x0($t0)
-/* 15DC */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 15DC */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 15E0 */ jalr   $t9
 /* 15E4 */ nop
 /* 15E8 */ lw     $gp, 0x18($sp)
@@ -1662,7 +1662,7 @@ glabel SabreBaddie_func_1604
 /* 170C */ nop
 /* 1710 */ bc1fl  .L1778
 /* 1714 */ andi   $t5, $a0, 0x2
-/* 1718 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1718 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 171C */ sw     $zero, 0x10($sp)
 /* 1720 */ sw     $zero, 0x14($sp)
 /* 1724 */ lw     $t9, 0x0($t9)
@@ -1671,7 +1671,7 @@ glabel SabreBaddie_func_1604
 /* 1730 */ lw     $t2, 0x0($t9)
 /* 1734 */ or     $a0, $s1, $zero
 /* 1738 */ lhu    $a1, 0x2C($v0)
-/* 173C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 173C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1740 */ addiu  $a2, $zero, 0x7F
 /* 1744 */ or     $a3, $zero, $zero
 /* 1748 */ jalr   $t9
@@ -1698,7 +1698,7 @@ glabel SabreBaddie_func_1604
 /* 1798 */ nop
 /* 179C */ bc1fl  .L1814
 /* 17A0 */ mtc1   $zero, $f16
-/* 17A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 17A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 17A8 */ or     $a0, $zero, $zero
 /* 17AC */ addiu  $a1, $zero, 0x2
 /* 17B0 */ jalr   $t9
@@ -1707,7 +1707,7 @@ glabel SabreBaddie_func_1604
 /* 17BC */ sll    $t8, $v0, 1
 /* 17C0 */ or     $a0, $s1, $zero
 /* 17C4 */ lw     $t2, GOT_data($gp)
-/* 17C8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 17C8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 17CC */ addiu  $a2, $zero, 0x7F
 /* 17D0 */ addiu  $t2, $t2, %lo(data_20C)
 /* 17D4 */ addu   $t9, $t8, $t2
@@ -1718,7 +1718,7 @@ glabel SabreBaddie_func_1604
 /* 17E8 */ sw     $zero, 0x10($sp)
 /* 17EC */ lw     $t4, 0x0($t3)
 /* 17F0 */ or     $a3, $zero, $zero
-/* 17F4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 17F4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 17F8 */ jalr   $t9
 /* 17FC */ nop
 /* 1800 */ lbu    $t5, 0x34A($s0)
@@ -1735,7 +1735,7 @@ glabel SabreBaddie_func_1604
 /* 1824 */ swc1   $f16, 0x278($s0)
 /* 1828 */ swc1   $f18, 0x27C($s0)
 /* 182C */ lwc1   $f4, %lo(ro_20)($at)
-/* 1830 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1830 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1834 */ or     $a0, $s1, $zero
 /* 1838 */ swc1   $f4, 0x298($s0)
 /* 183C */ lw     $t8, 0x0($t8)
@@ -1743,7 +1743,7 @@ glabel SabreBaddie_func_1604
 /* 1844 */ or     $a1, $s0, $zero
 /* 1848 */ lw     $t2, 0x0($t8)
 /* 184C */ addiu  $a3, $zero, 0x1
-/* 1850 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 1850 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 1854 */ jalr   $t9
 /* 1858 */ nop
 /* 185C */ lw     $gp, 0x30($sp)
@@ -1827,7 +1827,7 @@ glabel SabreBaddie_func_1878
 /* 1980 */ nop
 /* 1984 */ bc1fl  .L19EC
 /* 1988 */ andi   $t5, $a0, 0x2
-/* 198C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 198C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 1990 */ sw     $zero, 0x10($sp)
 /* 1994 */ sw     $zero, 0x14($sp)
 /* 1998 */ lw     $t9, 0x0($t9)
@@ -1836,7 +1836,7 @@ glabel SabreBaddie_func_1878
 /* 19A4 */ lw     $t2, 0x0($t9)
 /* 19A8 */ or     $a0, $s1, $zero
 /* 19AC */ lhu    $a1, 0x2C($v0)
-/* 19B0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 19B0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 19B4 */ addiu  $a2, $zero, 0x7F
 /* 19B8 */ or     $a3, $zero, $zero
 /* 19BC */ jalr   $t9
@@ -1863,7 +1863,7 @@ glabel SabreBaddie_func_1878
 /* 1A0C */ nop
 /* 1A10 */ bc1fl  .L1A88
 /* 1A14 */ mtc1   $zero, $f16
-/* 1A18 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A18 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A1C */ or     $a0, $zero, $zero
 /* 1A20 */ addiu  $a1, $zero, 0x2
 /* 1A24 */ jalr   $t9
@@ -1872,7 +1872,7 @@ glabel SabreBaddie_func_1878
 /* 1A30 */ sll    $t8, $v0, 1
 /* 1A34 */ or     $a0, $s1, $zero
 /* 1A38 */ lw     $t2, GOT_data($gp)
-/* 1A3C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1A3C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1A40 */ addiu  $a2, $zero, 0x7F
 /* 1A44 */ addiu  $t2, $t2, %lo(data_20C)
 /* 1A48 */ addu   $t9, $t8, $t2
@@ -1883,7 +1883,7 @@ glabel SabreBaddie_func_1878
 /* 1A5C */ sw     $zero, 0x10($sp)
 /* 1A60 */ lw     $t4, 0x0($t3)
 /* 1A64 */ or     $a3, $zero, $zero
-/* 1A68 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1A68 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1A6C */ jalr   $t9
 /* 1A70 */ nop
 /* 1A74 */ lbu    $t5, 0x34A($s0)
@@ -1900,7 +1900,7 @@ glabel SabreBaddie_func_1878
 /* 1A98 */ swc1   $f16, 0x278($s0)
 /* 1A9C */ swc1   $f18, 0x27C($s0)
 /* 1AA0 */ lwc1   $f4, %lo(ro_24)($at)
-/* 1AA4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1AA4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1AA8 */ or     $a0, $s1, $zero
 /* 1AAC */ swc1   $f4, 0x298($s0)
 /* 1AB0 */ lw     $t8, 0x0($t8)
@@ -1908,7 +1908,7 @@ glabel SabreBaddie_func_1878
 /* 1AB8 */ or     $a1, $s0, $zero
 /* 1ABC */ lw     $t2, 0x0($t8)
 /* 1AC0 */ addiu  $a3, $zero, 0x1
-/* 1AC4 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 1AC4 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 1AC8 */ jalr   $t9
 /* 1ACC */ nop
 /* 1AD0 */ lw     $gp, 0x30($sp)
@@ -1992,7 +1992,7 @@ glabel SabreBaddie_func_1AEC
 /* 1BF4 */ nop
 /* 1BF8 */ bc1fl  .L1C60
 /* 1BFC */ andi   $t5, $a0, 0x2
-/* 1C00 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1C00 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 1C04 */ sw     $zero, 0x10($sp)
 /* 1C08 */ sw     $zero, 0x14($sp)
 /* 1C0C */ lw     $t9, 0x0($t9)
@@ -2001,7 +2001,7 @@ glabel SabreBaddie_func_1AEC
 /* 1C18 */ lw     $t2, 0x0($t9)
 /* 1C1C */ or     $a0, $s1, $zero
 /* 1C20 */ lhu    $a1, 0x2C($v0)
-/* 1C24 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1C24 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1C28 */ addiu  $a2, $zero, 0x7F
 /* 1C2C */ or     $a3, $zero, $zero
 /* 1C30 */ jalr   $t9
@@ -2028,7 +2028,7 @@ glabel SabreBaddie_func_1AEC
 /* 1C80 */ nop
 /* 1C84 */ bc1fl  .L1CFC
 /* 1C88 */ mtc1   $zero, $f16
-/* 1C8C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1C8C */ lw     $t9, GOT_mathRnd($gp)
 /* 1C90 */ or     $a0, $zero, $zero
 /* 1C94 */ addiu  $a1, $zero, 0x2
 /* 1C98 */ jalr   $t9
@@ -2037,7 +2037,7 @@ glabel SabreBaddie_func_1AEC
 /* 1CA4 */ sll    $t8, $v0, 1
 /* 1CA8 */ or     $a0, $s1, $zero
 /* 1CAC */ lw     $t2, GOT_data($gp)
-/* 1CB0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1CB0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1CB4 */ addiu  $a2, $zero, 0x7F
 /* 1CB8 */ addiu  $t2, $t2, %lo(data_20C)
 /* 1CBC */ addu   $t9, $t8, $t2
@@ -2048,7 +2048,7 @@ glabel SabreBaddie_func_1AEC
 /* 1CD0 */ sw     $zero, 0x10($sp)
 /* 1CD4 */ lw     $t4, 0x0($t3)
 /* 1CD8 */ or     $a3, $zero, $zero
-/* 1CDC */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1CDC */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1CE0 */ jalr   $t9
 /* 1CE4 */ nop
 /* 1CE8 */ lbu    $t5, 0x34A($s0)
@@ -2065,7 +2065,7 @@ glabel SabreBaddie_func_1AEC
 /* 1D0C */ swc1   $f16, 0x278($s0)
 /* 1D10 */ swc1   $f18, 0x27C($s0)
 /* 1D14 */ lwc1   $f4, %lo(ro_28)($at)
-/* 1D18 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1D18 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1D1C */ or     $a0, $s1, $zero
 /* 1D20 */ swc1   $f4, 0x298($s0)
 /* 1D24 */ lw     $t8, 0x0($t8)
@@ -2073,7 +2073,7 @@ glabel SabreBaddie_func_1AEC
 /* 1D2C */ or     $a1, $s0, $zero
 /* 1D30 */ lw     $t2, 0x0($t8)
 /* 1D34 */ addiu  $a3, $zero, 0x1
-/* 1D38 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 1D38 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 1D3C */ jalr   $t9
 /* 1D40 */ nop
 /* 1D44 */ lw     $gp, 0x30($sp)
@@ -2110,7 +2110,7 @@ glabel SabreBaddie_func_1D60
 .L1DB8:
 /* 1DB8 */ beqz   $v0, .L1DF8
 /* 1DBC */ nop
-/* 1DC0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1DC0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 1DC4 */ sw     $zero, 0x10($sp)
 /* 1DC8 */ sw     $zero, 0x14($sp)
 /* 1DCC */ lw     $t6, 0x0($t6)
@@ -2119,7 +2119,7 @@ glabel SabreBaddie_func_1D60
 /* 1DD8 */ lw     $t7, 0x0($t6)
 /* 1DDC */ addiu  $a1, $zero, 0x66B
 /* 1DE0 */ addiu  $a2, $zero, 0x7F
-/* 1DE4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1DE4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1DE8 */ or     $a3, $zero, $zero
 /* 1DEC */ jalr   $t9
 /* 1DF0 */ nop
@@ -2131,7 +2131,7 @@ glabel SabreBaddie_func_1D60
 /* 1E04 */ mtc1   $zero, $f6
 /* 1E08 */ mtc1   $zero, $f8
 /* 1E0C */ lwc1   $f4, %lo(ro_2C)($at)
-/* 1E10 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1E10 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 1E14 */ swc1   $f6, 0x278($s0)
 /* 1E18 */ swc1   $f4, 0x298($s0)
 /* 1E1C */ swc1   $f8, 0x27C($s0)
@@ -2141,7 +2141,7 @@ glabel SabreBaddie_func_1D60
 /* 1E2C */ lw     $t1, 0x0($t0)
 /* 1E30 */ or     $a1, $s0, $zero
 /* 1E34 */ or     $a3, $zero, $zero
-/* 1E38 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 1E38 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 1E3C */ jalr   $t9
 /* 1E40 */ nop
 /* 1E44 */ lw     $gp, 0x28($sp)
@@ -2247,7 +2247,7 @@ glabel SabreBaddie_func_1F38
 /* 1FB0 */ or     $v0, $zero, $zero
 /* 1FB4 */ beqz   $t7, .L2000
 /* 1FB8 */ nop
-/* 1FBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 1FBC */ lw     $t9, GOT_mathRnd($gp)
 /* 1FC0 */ addiu  $a1, $zero, 0x4
 /* 1FC4 */ sw     $v1, 0x24($sp)
 /* 1FC8 */ jalr   $t9
@@ -2290,11 +2290,11 @@ glabel SabreBaddie_func_2028
 /* 2044 */ lb     $t6, 0x273($a1)
 /* 2048 */ beql   $t6, $zero, .L2078
 /* 204C */ lb     $t0, 0x33A($a1)
-/* 2050 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2050 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2054 */ addiu  $a2, $zero, 0x4
 /* 2058 */ lw     $t7, 0x0($t7)
 /* 205C */ lw     $t8, 0x0($t7)
-/* 2060 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2060 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2064 */ jalr   $t9
 /* 2068 */ nop
 /* 206C */ b      .L2088
@@ -2326,13 +2326,13 @@ glabel SabreBaddie_func_209C
 /* 20C0 */ lb     $t6, 0x273($a1)
 /* 20C4 */ beqz   $t6, .L2124
 /* 20C8 */ nop
-/* 20CC */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 20CC */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 20D0 */ sw     $a1, 0x24($sp)
 /* 20D4 */ or     $a0, $s0, $zero
 /* 20D8 */ lw     $t7, 0x0($t7)
 /* 20DC */ addiu  $a2, $zero, 0xD
 /* 20E0 */ lw     $t8, 0x0($t7)
-/* 20E4 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 20E4 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 20E8 */ jalr   $t9
 /* 20EC */ nop
 /* 20F0 */ lw     $a1, 0x24($sp)
@@ -2391,13 +2391,13 @@ glabel SabreBaddie_func_2190
 /* 21B0 */ lw     $v0, 0xB8($a0)
 /* 21B4 */ beql   $t6, $zero, .L21E8
 /* 21B8 */ or     $v0, $zero, $zero
-/* 21BC */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 21BC */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 21C0 */ lh     $a1, 0x3E0($v0)
 /* 21C4 */ addiu  $a2, $zero, -0x1
 /* 21C8 */ lw     $t7, 0x0($t7)
 /* 21CC */ or     $a3, $zero, $zero
 /* 21D0 */ lw     $t8, 0x0($t7)
-/* 21D4 */ lw     $t9, 0x4C($t8)  # D_8008CA0C[18]
+/* 21D4 */ lw     $t9, 0x4C($t8)  # gDLL_baddiecontrol[18]
 /* 21D8 */ jalr   $t9
 /* 21DC */ nop
 /* 21E0 */ lw     $gp, 0x18($sp)
@@ -2426,13 +2426,13 @@ glabel SabreBaddie_func_21F8
 /* 2230 */ lw     $s2, 0xB8($s3)
 /* 2234 */ beqz   $t6, .L23B8
 /* 2238 */ nop
-/* 223C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 223C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2240 */ or     $a0, $s3, $zero
 /* 2244 */ or     $a1, $s1, $zero
 /* 2248 */ lw     $t7, 0x0($t7)
 /* 224C */ addiu  $a2, $zero, 0x1
 /* 2250 */ lw     $t8, 0x0($t7)
-/* 2254 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2254 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2258 */ jalr   $t9
 /* 225C */ nop
 /* 2260 */ mtc1   $zero, $f0
@@ -2485,7 +2485,7 @@ glabel SabreBaddie_func_21F8
 /* 2314 */ lui    $at, 0x4170
 /* 2318 */ bnel   $t2, $zero, .L236C
 /* 231C */ mtc1   $at, $f18
-/* 2320 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2320 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 2324 */ mtc1   $zero, $f0
 /* 2328 */ lui    $at, 0x4270
 /* 232C */ mtc1   $at, $f16
@@ -2498,7 +2498,7 @@ glabel SabreBaddie_func_21F8
 /* 2348 */ lw     $t4, 0x0($t3)
 /* 234C */ or     $a0, $s3, $zero
 /* 2350 */ or     $a1, $s1, $zero
-/* 2354 */ lw     $t9, 0x1C($t4)  # D_8008C9C8[6]
+/* 2354 */ lw     $t9, 0x1C($t4)  # gDLL_objfsa[6]
 /* 2358 */ jalr   $t9
 /* 235C */ nop
 /* 2360 */ b      .L23E4
@@ -2507,7 +2507,7 @@ glabel SabreBaddie_func_21F8
 .L236C:
 /* 236C */ lui    $at, 0x41F0
 /* 2370 */ mtc1   $at, $f6
-/* 2374 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 2374 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 2378 */ lui    $at, 0x4270
 /* 237C */ mtc1   $at, $f10
 /* 2380 */ lw     $a2, 0x18($s0)
@@ -2519,19 +2519,19 @@ glabel SabreBaddie_func_21F8
 /* 2398 */ lw     $t6, 0x0($t5)
 /* 239C */ or     $a0, $s3, $zero
 /* 23A0 */ or     $a1, $s1, $zero
-/* 23A4 */ lw     $t9, 0x1C($t6)  # D_8008C9C8[6]
+/* 23A4 */ lw     $t9, 0x1C($t6)  # gDLL_objfsa[6]
 /* 23A8 */ jalr   $t9
 /* 23AC */ nop
 /* 23B0 */ b      .L23E4
 /* 23B4 */ lw     $gp, 0x38($sp)
 .L23B8:
-/* 23B8 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 23B8 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 23BC */ or     $a0, $s3, $zero
 /* 23C0 */ or     $a1, $s1, $zero
 /* 23C4 */ lw     $t7, 0x0($t7)
 /* 23C8 */ or     $a2, $zero, $zero
 /* 23CC */ lw     $t8, 0x0($t7)
-/* 23D0 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 23D0 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 23D4 */ jalr   $t9
 /* 23D8 */ nop
 /* 23DC */ lw     $gp, 0x38($sp)
@@ -2569,11 +2569,11 @@ glabel SabreBaddie_func_2404
 /* 244C */ beql   $t1, $zero, .L2A40
 /* 2450 */ or     $v0, $zero, $zero
 .L2454:
-/* 2454 */ lw     $t2, GOT_D_8008C978($gp)
+/* 2454 */ lw     $t2, GOT_gDLL_camcontrol($gp)
 /* 2458 */ sw     $a1, 0x54($sp)
 /* 245C */ lw     $t2, 0x0($t2)
 /* 2460 */ lw     $t3, 0x0($t2)
-/* 2464 */ lw     $t9, 0x3C($t3)  # D_8008C978[14]
+/* 2464 */ lw     $t9, 0x3C($t3)  # gDLL_camcontrol[14]
 /* 2468 */ jalr   $t9
 /* 246C */ nop
 /* 2470 */ lw     $a0, 0x50($sp)
@@ -2594,12 +2594,12 @@ glabel SabreBaddie_func_2404
 /* 24A8 */ addiu  $t5, $v0, 0x1
 /* 24AC */ sb     $t5, 0x0($v1)
 .L24B0:
-/* 24B0 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 24B0 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 24B4 */ lw     $a1, 0x54($sp)
 /* 24B8 */ lui    $a2, 0x4296
 /* 24BC */ lw     $t6, 0x0($t6)
 /* 24C0 */ lw     $t7, 0x0($t6)
-/* 24C4 */ lw     $t9, 0x18($t7)  # D_8008CA0C[5]
+/* 24C4 */ lw     $t9, 0x18($t7)  # gDLL_baddiecontrol[5]
 /* 24C8 */ jalr   $t9
 /* 24CC */ nop
 /* 24D0 */ lw     $gp, 0x20($sp)
@@ -2610,7 +2610,7 @@ glabel SabreBaddie_func_2404
 /* 24E4 */ lw     $gp, 0x20($sp)
 /* 24E8 */ addiu  $t8, $sp, 0x3C
 /* 24EC */ addiu  $t1, $sp, 0x3A
-/* 24F0 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 24F0 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 24F4 */ sw     $t1, 0x14($sp)
 /* 24F8 */ sw     $t8, 0x10($sp)
 /* 24FC */ lw     $t2, 0x0($t2)
@@ -2619,7 +2619,7 @@ glabel SabreBaddie_func_2404
 /* 2508 */ lw     $t3, 0x0($t2)
 /* 250C */ addiu  $a2, $zero, 0x10
 /* 2510 */ addiu  $a3, $sp, 0x3E
-/* 2514 */ lw     $t9, 0x14($t3)  # D_8008CA0C[4]
+/* 2514 */ lw     $t9, 0x14($t3)  # gDLL_baddiecontrol[4]
 /* 2518 */ jalr   $t9
 /* 251C */ nop
 /* 2520 */ lw     $t0, 0x4C($sp)
@@ -2664,13 +2664,13 @@ glabel SabreBaddie_func_2404
 /* 25AC */ slti   $at, $v0, 0x56
 /* 25B0 */ bnel   $at, $zero, .L25E8
 /* 25B4 */ slti   $at, $v0, 0x27
-/* 25B8 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 25B8 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 25BC */ or     $a0, $a3, $zero
 /* 25C0 */ lw     $a1, 0x54($sp)
 /* 25C4 */ lw     $t2, 0x0($t2)
 /* 25C8 */ addiu  $a2, $zero, 0x3
 /* 25CC */ lw     $t3, 0x0($t2)
-/* 25D0 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 25D0 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 25D4 */ jalr   $t9
 /* 25D8 */ nop
 /* 25DC */ b      .L2A34
@@ -2679,13 +2679,13 @@ glabel SabreBaddie_func_2404
 .L25E8:
 /* 25E8 */ bnel   $at, $zero, .L2620
 /* 25EC */ slti   $at, $v0, 0x14
-/* 25F0 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 25F0 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 25F4 */ or     $a0, $a3, $zero
 /* 25F8 */ lw     $a1, 0x54($sp)
 /* 25FC */ lw     $t5, 0x0($t5)
 /* 2600 */ addiu  $a2, $zero, 0x2
 /* 2604 */ lw     $t6, 0x0($t5)
-/* 2608 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 2608 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 260C */ jalr   $t9
 /* 2610 */ nop
 /* 2614 */ b      .L2A34
@@ -2698,13 +2698,13 @@ glabel SabreBaddie_func_2404
 /* 262C */ andi   $t4, $a2, 0x8
 /* 2630 */ beql   $t4, $zero, .L2668
 /* 2634 */ andi   $t1, $a2, 0x2
-/* 2638 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2638 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 263C */ or     $a0, $a3, $zero
 /* 2640 */ lw     $a1, 0x54($sp)
 /* 2644 */ lw     $t7, 0x0($t7)
 /* 2648 */ addiu  $a2, $zero, 0x5
 /* 264C */ lw     $t8, 0x0($t7)
-/* 2650 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2650 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2654 */ jalr   $t9
 /* 2658 */ nop
 /* 265C */ b      .L2A34
@@ -2714,13 +2714,13 @@ glabel SabreBaddie_func_2404
 .L2668:
 /* 2668 */ beqz   $t1, .L269C
 /* 266C */ andi   $t5, $a2, 0x4
-/* 2670 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 2670 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 2674 */ or     $a0, $a3, $zero
 /* 2678 */ lw     $a1, 0x54($sp)
 /* 267C */ lw     $t2, 0x0($t2)
 /* 2680 */ addiu  $a2, $zero, 0x6
 /* 2684 */ lw     $t3, 0x0($t2)
-/* 2688 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 2688 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 268C */ jalr   $t9
 /* 2690 */ nop
 /* 2694 */ b      .L2A34
@@ -2728,25 +2728,25 @@ glabel SabreBaddie_func_2404
 .L269C:
 /* 269C */ beqz   $t5, .L26D0
 /* 26A0 */ nop
-/* 26A4 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 26A4 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 26A8 */ or     $a0, $a3, $zero
 /* 26AC */ lw     $a1, 0x54($sp)
 /* 26B0 */ lw     $t6, 0x0($t6)
 /* 26B4 */ addiu  $a2, $zero, 0x4
 /* 26B8 */ lw     $t4, 0x0($t6)
-/* 26BC */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 26BC */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 26C0 */ jalr   $t9
 /* 26C4 */ nop
 /* 26C8 */ b      .L2A34
 /* 26CC */ lw     $gp, 0x20($sp)
 .L26D0:
-/* 26D0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 26D0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 26D4 */ or     $a0, $a3, $zero
 /* 26D8 */ lw     $a1, 0x54($sp)
 /* 26DC */ lw     $t7, 0x0($t7)
 /* 26E0 */ addiu  $a2, $zero, 0xA
 /* 26E4 */ lw     $t8, 0x0($t7)
-/* 26E8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 26E8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 26EC */ jalr   $t9
 /* 26F0 */ nop
 /* 26F4 */ b      .L2A34
@@ -2758,7 +2758,7 @@ glabel SabreBaddie_func_2404
 /* 2708 */ bne    $v1, $at, .L2730
 /* 270C */ nop
 .L2710:
-/* 2710 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2710 */ lw     $t9, GOT_mathRnd($gp)
 /* 2714 */ or     $a0, $zero, $zero
 /* 2718 */ addiu  $a1, $zero, 0x1
 /* 271C */ jalr   $t9
@@ -2767,7 +2767,7 @@ glabel SabreBaddie_func_2404
 /* 2728 */ b      .L274C
 /* 272C */ lw     $a3, 0x50($sp)
 .L2730:
-/* 2730 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2730 */ lw     $t9, GOT_mathRnd($gp)
 /* 2734 */ or     $a0, $zero, $zero
 /* 2738 */ addiu  $a1, $zero, 0x2
 /* 273C */ jalr   $t9
@@ -2782,37 +2782,37 @@ glabel SabreBaddie_func_2404
 /* 275C */ b      .L27BC
 /* 2760 */ nop
 .L2764:
-/* 2764 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2764 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2768 */ or     $a0, $a3, $zero
 /* 276C */ lw     $a1, 0x54($sp)
 /* 2770 */ lw     $t1, 0x0($t1)
 /* 2774 */ addiu  $a2, $zero, 0x9
 /* 2778 */ lw     $t2, 0x0($t1)
-/* 277C */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 277C */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 2780 */ jalr   $t9
 /* 2784 */ nop
 /* 2788 */ b      .L27E4
 /* 278C */ lw     $gp, 0x20($sp)
 .L2790:
-/* 2790 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2790 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 2794 */ or     $a0, $a3, $zero
 /* 2798 */ lw     $a1, 0x54($sp)
 /* 279C */ lw     $t3, 0x0($t3)
 /* 27A0 */ addiu  $a2, $zero, 0xA
 /* 27A4 */ lw     $t5, 0x0($t3)
-/* 27A8 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 27A8 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 27AC */ jalr   $t9
 /* 27B0 */ nop
 /* 27B4 */ b      .L27E4
 /* 27B8 */ lw     $gp, 0x20($sp)
 .L27BC:
-/* 27BC */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 27BC */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 27C0 */ or     $a0, $a3, $zero
 /* 27C4 */ lw     $a1, 0x54($sp)
 /* 27C8 */ lw     $t6, 0x0($t6)
 /* 27CC */ addiu  $a2, $zero, 0xB
 /* 27D0 */ lw     $t4, 0x0($t6)
-/* 27D4 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 27D4 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 27D8 */ jalr   $t9
 /* 27DC */ nop
 /* 27E0 */ lw     $gp, 0x20($sp)
@@ -2824,7 +2824,7 @@ glabel SabreBaddie_func_2404
 /* 27F4 */ b      .L2A34
 /* 27F8 */ sh     $t8, 0x3B6($t1)
 .L27FC:
-/* 27FC */ lw     $t9, GOT_func_800155C4($gp)
+/* 27FC */ lw     $t9, GOT_mathRnd($gp)
 /* 2800 */ or     $a0, $zero, $zero
 /* 2804 */ addiu  $a1, $zero, 0x1
 /* 2808 */ jalr   $t9
@@ -2841,13 +2841,13 @@ glabel SabreBaddie_func_2404
 /* 2834 */ nop
 /* 2838 */ beqz   $t3, .L286C
 /* 283C */ nop
-/* 2840 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 2840 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 2844 */ or     $a0, $a3, $zero
 /* 2848 */ lw     $a1, 0x54($sp)
 /* 284C */ lw     $t5, 0x0($t5)
 /* 2850 */ addiu  $a2, $zero, 0x5
 /* 2854 */ lw     $t6, 0x0($t5)
-/* 2858 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 2858 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 285C */ jalr   $t9
 /* 2860 */ nop
 /* 2864 */ b      .L2A34
@@ -2855,13 +2855,13 @@ glabel SabreBaddie_func_2404
 .L286C:
 /* 286C */ beqz   $t4, .L28A0
 /* 2870 */ andi   $t1, $a2, 0x4
-/* 2874 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2874 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2878 */ or     $a0, $a3, $zero
 /* 287C */ lw     $a1, 0x54($sp)
 /* 2880 */ lw     $t7, 0x0($t7)
 /* 2884 */ addiu  $a2, $zero, 0x6
 /* 2888 */ lw     $t8, 0x0($t7)
-/* 288C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 288C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2890 */ jalr   $t9
 /* 2894 */ nop
 /* 2898 */ b      .L2A34
@@ -2869,31 +2869,31 @@ glabel SabreBaddie_func_2404
 .L28A0:
 /* 28A0 */ beqz   $t1, .L28D4
 /* 28A4 */ nop
-/* 28A8 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 28A8 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 28AC */ or     $a0, $a3, $zero
 /* 28B0 */ lw     $a1, 0x54($sp)
 /* 28B4 */ lw     $t2, 0x0($t2)
 /* 28B8 */ addiu  $a2, $zero, 0x4
 /* 28BC */ lw     $t3, 0x0($t2)
-/* 28C0 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 28C0 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 28C4 */ jalr   $t9
 /* 28C8 */ nop
 /* 28CC */ b      .L2A34
 /* 28D0 */ lw     $gp, 0x20($sp)
 .L28D4:
-/* 28D4 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 28D4 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 28D8 */ or     $a0, $a3, $zero
 /* 28DC */ lw     $a1, 0x54($sp)
 /* 28E0 */ lw     $t5, 0x0($t5)
 /* 28E4 */ addiu  $a2, $zero, 0xA
 /* 28E8 */ lw     $t6, 0x0($t5)
-/* 28EC */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 28EC */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 28F0 */ jalr   $t9
 /* 28F4 */ nop
 /* 28F8 */ b      .L2A34
 /* 28FC */ lw     $gp, 0x20($sp)
 .L2900:
-/* 2900 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2900 */ lw     $t9, GOT_mathRnd($gp)
 /* 2904 */ or     $a0, $zero, $zero
 /* 2908 */ addiu  $a1, $zero, 0x2
 /* 290C */ jalr   $t9
@@ -2907,37 +2907,37 @@ glabel SabreBaddie_func_2404
 /* 292C */ b      .L298C
 /* 2930 */ nop
 .L2934:
-/* 2934 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2934 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2938 */ or     $a0, $a3, $zero
 /* 293C */ lw     $a1, 0x54($sp)
 /* 2940 */ lw     $t4, 0x0($t4)
 /* 2944 */ addiu  $a2, $zero, 0x9
 /* 2948 */ lw     $t7, 0x0($t4)
-/* 294C */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 294C */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 2950 */ jalr   $t9
 /* 2954 */ nop
 /* 2958 */ b      .L29B4
 /* 295C */ lw     $gp, 0x20($sp)
 .L2960:
-/* 2960 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 2960 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 2964 */ or     $a0, $a3, $zero
 /* 2968 */ lw     $a1, 0x54($sp)
 /* 296C */ lw     $t8, 0x0($t8)
 /* 2970 */ addiu  $a2, $zero, 0xA
 /* 2974 */ lw     $t1, 0x0($t8)
-/* 2978 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 2978 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 297C */ jalr   $t9
 /* 2980 */ nop
 /* 2984 */ b      .L29B4
 /* 2988 */ lw     $gp, 0x20($sp)
 .L298C:
-/* 298C */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 298C */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 2990 */ or     $a0, $a3, $zero
 /* 2994 */ lw     $a1, 0x54($sp)
 /* 2998 */ lw     $t2, 0x0($t2)
 /* 299C */ addiu  $a2, $zero, 0xB
 /* 29A0 */ lw     $t3, 0x0($t2)
-/* 29A4 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 29A4 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 29A8 */ jalr   $t9
 /* 29AC */ nop
 /* 29B0 */ lw     $gp, 0x20($sp)
@@ -2954,25 +2954,25 @@ glabel SabreBaddie_func_2404
 /* 29D4 */ slti   $at, $v1, 0x7
 /* 29D8 */ beqz   $at, .L2A0C
 /* 29DC */ nop
-/* 29E0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 29E0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 29E4 */ or     $a0, $a3, $zero
 /* 29E8 */ lw     $a1, 0x54($sp)
 /* 29EC */ lw     $t7, 0x0($t7)
 /* 29F0 */ addiu  $a2, $zero, 0x7
 /* 29F4 */ lw     $t8, 0x0($t7)
-/* 29F8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 29F8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 29FC */ jalr   $t9
 /* 2A00 */ nop
 /* 2A04 */ b      .L2A34
 /* 2A08 */ lw     $gp, 0x20($sp)
 .L2A0C:
-/* 2A0C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2A0C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2A10 */ or     $a0, $a3, $zero
 /* 2A14 */ lw     $a1, 0x54($sp)
 /* 2A18 */ lw     $t1, 0x0($t1)
 /* 2A1C */ addiu  $a2, $zero, 0x8
 /* 2A20 */ lw     $t2, 0x0($t1)
-/* 2A24 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 2A24 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 2A28 */ jalr   $t9
 /* 2A2C */ nop
 /* 2A30 */ lw     $gp, 0x20($sp)

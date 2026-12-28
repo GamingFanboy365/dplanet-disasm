@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800894F0
+/* DKR 100%. */
+glabel bcmp
     /* 8A0F0 800894F0 28C10010 */  slti       $at, $a2, 0x10
     /* 8A0F4 800894F4 14200037 */  bnez       $at, .L800895D4
     /* 8A0F8 800894F8 00851026 */   xor       $v0, $a0, $a1
@@ -88,5 +89,5 @@ glabel func_800894F0
   .L80089604:
     /* 8A204 80089604 03E00008 */  jr         $ra
     /* 8A208 80089608 24020001 */   addiu     $v0, $zero, 0x1
-endlabel func_800894F0
+endlabel bcmp
     /* 8A20C 8008960C 00000000 */  nop

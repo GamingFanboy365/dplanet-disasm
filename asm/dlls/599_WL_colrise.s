@@ -18,8 +18,8 @@ dll_got
 got_import dllLoad, 0x10
 got_import func_800147EC, 0x14
 got_import D_8008C958, 0x18
-got_import D_8008C9A4, 0x1C
-got_import func_800155C4, 0x20
+got_import gDLL_amsfx, 0x1C
+got_import mathRnd, 0x20
 got_import func_80035000, 0x24
 got_import dllFree, 0x28
 dll_gp_relocs
@@ -216,7 +216,7 @@ glabel WL_colrise_control
 /* 0280 */ lw     $t3, 0x4($t0)
 /* 0284 */ bnel   $t3, $zero, .L374
 /* 0288 */ lw     $ra, 0x2C($sp)
-/* 028C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 028C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0290 */ sw     $zero, 0x10($sp)
 /* 0294 */ sw     $zero, 0x14($sp)
 /* 0298 */ lw     $t4, 0x0($t4)
@@ -225,14 +225,14 @@ glabel WL_colrise_control
 /* 02A4 */ lw     $t5, 0x0($t4)
 /* 02A8 */ addiu  $a1, $zero, 0x1E1
 /* 02AC */ addiu  $a2, $zero, 0x7F
-/* 02B0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 02B0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 02B4 */ addiu  $a3, $t0, 0x4
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ b      .L370
 /* 02C4 */ lw     $gp, 0x28($sp)
 .L2C8:
-/* 02C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02CC */ or     $a0, $zero, $zero
 /* 02D0 */ addiu  $a1, $zero, 0x28
 /* 02D4 */ jalr   $t9
@@ -240,7 +240,7 @@ glabel WL_colrise_control
 /* 02DC */ lw     $gp, 0x28($sp)
 /* 02E0 */ bnez   $v0, .L33C
 /* 02E4 */ lw     $t0, 0x38($sp)
-/* 02E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02EC */ or     $a0, $zero, $zero
 /* 02F0 */ addiu  $a1, $zero, 0x5
 /* 02F4 */ jalr   $t9
@@ -265,11 +265,11 @@ glabel WL_colrise_control
 /* 033C */ lw     $a0, 0x4($t0)
 /* 0340 */ beql   $a0, $zero, .L374
 /* 0344 */ lw     $ra, 0x2C($sp)
-/* 0348 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0348 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 034C */ sw     $t0, 0x38($sp)
 /* 0350 */ lw     $t2, 0x0($t2)
 /* 0354 */ lw     $t3, 0x0($t2)
-/* 0358 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0358 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $t0, 0x38($sp)
@@ -339,10 +339,10 @@ glabel WL_colrise_free
 .L434:
 /* 0434 */ beql   $a0, $zero, .L45C
 /* 0438 */ lw     $ra, 0x1C($sp)
-/* 043C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 043C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0440 */ lw     $t6, 0x0($t6)
 /* 0444 */ lw     $t7, 0x0($t6)
-/* 0448 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0448 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 044C */ jalr   $t9
 /* 0450 */ nop
 /* 0454 */ lw     $gp, 0x18($sp)

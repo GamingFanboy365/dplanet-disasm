@@ -19,8 +19,8 @@ got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80014670, 0x18
 got_import func_80031080, 0x1C
-got_import D_8008C9C4, 0x20
-got_import func_800155C4, 0x24
+got_import gDLL_partfx, 0x20
+got_import mathRnd, 0x24
 dll_gp_relocs
     .word ExplodeAnimator_setup
     .word ExplodeAnimator_control
@@ -196,11 +196,11 @@ glabel ExplodeAnimator_func_1C8
 /* 0210 */ blezl  $t6, .L320
 /* 0214 */ lw     $ra, 0x44($sp)
 /* 0218 */ lw     $at, GOT_ro($gp)
-/* 021C */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 021C */ lw     $s5, GOT_gDLL_partfx($gp)
 /* 0220 */ addiu  $s3, $sp, 0x54
 /* 0224 */ lwc1   $f20, %lo(ro_0)($at)
 .L228:
-/* 0228 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0228 */ lw     $t9, GOT_mathRnd($gp)
 /* 022C */ lh     $a0, 0x2E($s0)
 /* 0230 */ lh     $a1, 0x28($s0)
 /* 0234 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel ExplodeAnimator_func_1C8
 /* 023C */ mtc1   $v0, $f4
 /* 0240 */ lw     $gp, 0x40($sp)
 /* 0244 */ cvt.s.w $f6, $f4
-/* 0248 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0248 */ lw     $t9, GOT_mathRnd($gp)
 /* 024C */ mul.s  $f8, $f6, $f20
 /* 0250 */ swc1   $f8, 0x4C($sp)
 /* 0254 */ lh     $a1, 0x2A($s0)
@@ -217,7 +217,7 @@ glabel ExplodeAnimator_func_1C8
 /* 0260 */ mtc1   $v0, $f10
 /* 0264 */ lw     $gp, 0x40($sp)
 /* 0268 */ cvt.s.w $f16, $f10
-/* 026C */ lw     $t9, GOT_func_800155C4($gp)
+/* 026C */ lw     $t9, GOT_mathRnd($gp)
 /* 0270 */ mul.s  $f18, $f16, $f20
 /* 0274 */ swc1   $f18, 0x50($sp)
 /* 0278 */ lh     $a1, 0x1E($s0)
@@ -226,7 +226,7 @@ glabel ExplodeAnimator_func_1C8
 /* 0284 */ mtc1   $v0, $f4
 /* 0288 */ lw     $gp, 0x40($sp)
 /* 028C */ cvt.s.w $f6, $f4
-/* 0290 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0290 */ lw     $t9, GOT_mathRnd($gp)
 /* 0294 */ swc1   $f6, 0x60($sp)
 /* 0298 */ lh     $a1, 0x20($s0)
 /* 029C */ jalr   $t9
@@ -234,7 +234,7 @@ glabel ExplodeAnimator_func_1C8
 /* 02A4 */ mtc1   $v0, $f8
 /* 02A8 */ lw     $gp, 0x40($sp)
 /* 02AC */ cvt.s.w $f10, $f8
-/* 02B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02B4 */ swc1   $f10, 0x64($sp)
 /* 02B8 */ lh     $a1, 0x22($s0)
 /* 02BC */ jalr   $t9
@@ -252,7 +252,7 @@ glabel ExplodeAnimator_func_1C8
 /* 02EC */ sw     $s4, 0x14($sp)
 /* 02F0 */ sw     $t7, 0x10($sp)
 /* 02F4 */ lw     $t9, 0x0($t8)
-/* 02F8 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 02F8 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lbu    $t0, 0x2C($s0)

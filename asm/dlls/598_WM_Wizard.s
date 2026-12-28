@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80026DF4, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_80035000, 0x1C
 got_import func_80023914, 0x20
 got_import func_80014670, 0x24
@@ -26,11 +26,11 @@ got_import D_8008C950, 0x2C
 got_import func_80024108, 0x30
 got_import func_8001125C, 0x34
 got_import D_8008C958, 0x38
-got_import func_800155C4, 0x3C
-got_import D_8008C9A4, 0x40
-got_import D_8008C97C, 0x44
-got_import D_8008C994, 0x48
-got_import func_800160E0, 0x4C
+got_import mathRnd, 0x3C
+got_import gDLL_amsfx, 0x40
+got_import gDLL_animseq, 0x44
+got_import gDLL_hud, 0x48
+got_import arctan2f, 0x4C
 got_import func_80060B20, 0x50
 got_import sqrtf, 0x54
 got_import func_8002493C, 0x58
@@ -152,13 +152,13 @@ glabel WM_Wizard_control
 /* 0164 */ sb     $t0, 0x24($v1)
 .L168:
 /* 0168 */ lbu    $t1, 0x24($v1)
-/* 016C */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 016C */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 0170 */ andi   $t2, $t1, 0xFF7F
 /* 0174 */ sb     $t2, 0x24($v1)
 /* 0178 */ lw     $t3, 0x0($t3)
 /* 017C */ lb     $a0, 0xAC($s0)
 /* 0180 */ lw     $t4, 0x0($t3)
-/* 0184 */ lw     $t9, 0x40($t4)  # D_8008C9F4[15]
+/* 0184 */ lw     $t9, 0x40($t4)  # gDLL_gameplay[15]
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ sltiu  $at, $v0, 0x7
@@ -230,12 +230,12 @@ glabel WM_Wizard_print
 /* 026C */ lb     $t6, 0x3F($sp)
 /* 0270 */ beql   $t6, $zero, .L324
 /* 0274 */ lw     $ra, 0x24($sp)
-/* 0278 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0278 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 027C */ lw     $t7, 0x28($sp)
 /* 0280 */ lw     $t8, 0x0($t8)
 /* 0284 */ lb     $a0, 0xAC($t7)
 /* 0288 */ lw     $t9, 0x0($t8)
-/* 028C */ lw     $t9, 0x40($t9)  # D_8008C9F4[15]
+/* 028C */ lw     $t9, 0x40($t9)  # gDLL_gameplay[15]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ addiu  $at, $zero, 0x4
@@ -314,14 +314,14 @@ glabel WM_Wizard_func_364
 /* 0384 */ or     $s0, $a0, $zero
 /* 0388 */ sw     $ra, 0x1C($sp)
 /* 038C */ sw     $gp, 0x18($sp)
-/* 0390 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0390 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0394 */ lb     $a0, 0xAC($s0)
 /* 0398 */ sb     $a3, 0x2F($sp)
 /* 039C */ lw     $t8, 0x0($t8)
 /* 03A0 */ sw     $a2, 0x28($sp)
 /* 03A4 */ sw     $a1, 0x24($sp)
 /* 03A8 */ lw     $t9, 0x0($t8)
-/* 03AC */ lw     $t9, 0x40($t9)  # D_8008C9F4[15]
+/* 03AC */ lw     $t9, 0x40($t9)  # gDLL_gameplay[15]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ sltiu  $at, $v0, 0x7
@@ -647,7 +647,7 @@ glabel WM_Wizard_func_72C
 /* 0844 */ lbu    $t9, 0x26($s1)
 /* 0848 */ bnel   $t9, $zero, .LA10
 /* 084C */ lw     $ra, 0x34($sp)
-/* 0850 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0850 */ lw     $t9, GOT_mathRnd($gp)
 /* 0854 */ or     $a0, $zero, $zero
 /* 0858 */ addiu  $a1, $zero, 0x258
 /* 085C */ jalr   $t9
@@ -655,7 +655,7 @@ glabel WM_Wizard_func_72C
 /* 0864 */ lw     $gp, 0x30($sp)
 /* 0868 */ addiu  $t0, $v0, 0x320
 /* 086C */ sh     $t0, 0x22($s1)
-/* 0870 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0870 */ lw     $t9, GOT_mathRnd($gp)
 /* 0874 */ or     $a0, $zero, $zero
 /* 0878 */ addiu  $a1, $zero, 0x2
 /* 087C */ jalr   $t9
@@ -663,14 +663,14 @@ glabel WM_Wizard_func_72C
 /* 0884 */ lw     $gp, 0x30($sp)
 /* 0888 */ or     $s0, $v0, $zero
 /* 088C */ or     $a0, $zero, $zero
-/* 0890 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0890 */ lw     $t9, GOT_mathRnd($gp)
 /* 0894 */ addiu  $a1, $zero, 0x28
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x30($sp)
 /* 08A4 */ sw     $zero, 0x10($sp)
 /* 08A8 */ sw     $zero, 0x14($sp)
-/* 08AC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 08AC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 08B0 */ sw     $zero, 0x18($sp)
 /* 08B4 */ addiu  $a1, $s0, 0xBA8
 /* 08B8 */ lw     $t4, 0x0($t4)
@@ -679,7 +679,7 @@ glabel WM_Wizard_func_72C
 /* 08C4 */ lw     $t5, 0x0($t4)
 /* 08C8 */ andi   $t1, $a1, 0xFFFF
 /* 08CC */ or     $a1, $t1, $zero
-/* 08D0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 08D0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 08D4 */ or     $a2, $t3, $zero
 /* 08D8 */ or     $a0, $zero, $zero
 /* 08DC */ jalr   $t9
@@ -704,7 +704,7 @@ glabel WM_Wizard_func_72C
 /* 0924 */ nop
 /* 0928 */ blez   $v0, .L97C
 /* 092C */ lw     $gp, 0x30($sp)
-/* 0930 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0930 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0934 */ addiu  $t3, $zero, 0x2
 /* 0938 */ sb     $t3, 0x27($s1)
 /* 093C */ lw     $t4, 0x0($t4)
@@ -712,7 +712,7 @@ glabel WM_Wizard_func_72C
 /* 0944 */ or     $a1, $s0, $zero
 /* 0948 */ lw     $t5, 0x0($t4)
 /* 094C */ addiu  $a2, $zero, -0x1
-/* 0950 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0950 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0954 */ jalr   $t9
 /* 0958 */ nop
 /* 095C */ lw     $gp, 0x30($sp)
@@ -743,7 +743,7 @@ glabel WM_Wizard_func_72C
 /* 09BC */ bnez   $v0, .LA0C
 /* 09C0 */ lw     $gp, 0x30($sp)
 .L9C4:
-/* 09C4 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 09C4 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 09C8 */ addiu  $t2, $zero, 0x1
 /* 09CC */ sb     $t2, 0x27($s1)
 /* 09D0 */ lw     $t6, 0x0($t6)
@@ -751,7 +751,7 @@ glabel WM_Wizard_func_72C
 /* 09D8 */ or     $a1, $s0, $zero
 /* 09DC */ lw     $t7, 0x0($t6)
 /* 09E0 */ addiu  $a2, $zero, -0x1
-/* 09E4 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 09E4 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $gp, 0x30($sp)
@@ -807,10 +807,10 @@ glabel WM_Wizard_func_A20
 /* 0AA8 */ andi   $t5, $t4, 0x1
 /* 0AAC */ beqz   $t5, .L1110
 /* 0AB0 */ sb     $t4, 0xAF($s0)
-/* 0AB4 */ lw     $s0, GOT_D_8008C994($gp)
+/* 0AB4 */ lw     $s0, GOT_gDLL_hud($gp)
 /* 0AB8 */ lw     $t9, 0x0($s0)
 /* 0ABC */ lw     $t8, 0x0($t9)
-/* 0AC0 */ lw     $t9, 0x2C($t8)  # D_8008C994[10]
+/* 0AC0 */ lw     $t9, 0x2C($t8)  # gDLL_hud[10]
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop
 /* 0ACC */ addiu  $at, $zero, 0x387
@@ -820,7 +820,7 @@ glabel WM_Wizard_func_A20
 /* 0ADC */ addiu  $a0, $sp, 0x5C
 /* 0AE0 */ addiu  $a1, $zero, 0x3
 /* 0AE4 */ lw     $t7, 0x0($t6)
-/* 0AE8 */ lw     $t9, 0x24($t7)  # D_8008C994[8]
+/* 0AE8 */ lw     $t9, 0x24($t7)  # gDLL_hud[8]
 /* 0AEC */ jalr   $t9
 /* 0AF0 */ nop
 /* 0AF4 */ lw     $gp, 0x20($sp)
@@ -873,7 +873,7 @@ glabel WM_Wizard_func_A20
 /* 0BAC */ lh     $t2, 0x20($s1)
 /* 0BB0 */ bgtzl  $t2, .LC88
 /* 0BB4 */ lbu    $v1, 0x24($s1)
-/* 0BB8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BB8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BBC */ addiu  $a0, $zero, 0x1
 /* 0BC0 */ addiu  $a1, $zero, 0x4
 /* 0BC4 */ jalr   $t9
@@ -936,7 +936,7 @@ glabel WM_Wizard_func_A20
 /* 0C90 */ addiu  $at, $zero, 0xD
 /* 0C94 */ lbu    $t1, 0x25($s1)
 /* 0C98 */ lw     $t4, GOT_data($gp)
-/* 0C9C */ lw     $t9, GOT_func_800160E0($gp)
+/* 0C9C */ lw     $t9, GOT_arctan2f($gp)
 /* 0CA0 */ sll    $t2, $t1, 2
 /* 0CA4 */ addu   $t2, $t2, $t1
 /* 0CA8 */ sll    $t3, $t2, 2
@@ -1102,7 +1102,7 @@ glabel WM_Wizard_func_A20
 /* 0F10 */ lw     $gp, 0x20($sp)
 /* 0F14 */ swc1   $f0, 0x50($sp)
 /* 0F18 */ lwc1   $f12, 0x58($sp)
-/* 0F1C */ lw     $t9, GOT_func_800160E0($gp)
+/* 0F1C */ lw     $t9, GOT_arctan2f($gp)
 /* 0F20 */ lwc1   $f14, 0x54($sp)
 /* 0F24 */ jalr   $t9
 /* 0F28 */ nop
@@ -1419,10 +1419,10 @@ glabel WM_Wizard_func_11C8
 /* 13A4 */ andi   $t2, $t1, 0x1
 /* 13A8 */ beql   $t2, $zero, .L1488
 /* 13AC */ lw     $ra, 0x1C($sp)
-/* 13B0 */ lw     $s0, GOT_D_8008C994($gp)
+/* 13B0 */ lw     $s0, GOT_gDLL_hud($gp)
 /* 13B4 */ lw     $t3, 0x0($s0)
 /* 13B8 */ lw     $t4, 0x0($t3)
-/* 13BC */ lw     $t9, 0x2C($t4)  # D_8008C994[10]
+/* 13BC */ lw     $t9, 0x2C($t4)  # gDLL_hud[10]
 /* 13C0 */ jalr   $t9
 /* 13C4 */ nop
 /* 13C8 */ addiu  $at, $zero, 0x387
@@ -1432,7 +1432,7 @@ glabel WM_Wizard_func_11C8
 /* 13D8 */ addiu  $a0, $sp, 0x24
 /* 13DC */ addiu  $a1, $zero, 0x3
 /* 13E0 */ lw     $t6, 0x0($t5)
-/* 13E4 */ lw     $t9, 0x24($t6)  # D_8008C994[8]
+/* 13E4 */ lw     $t9, 0x24($t6)  # gDLL_hud[8]
 /* 13E8 */ jalr   $t9
 /* 13EC */ nop
 /* 13F0 */ lw     $gp, 0x18($sp)

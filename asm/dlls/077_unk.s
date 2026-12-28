@@ -14,16 +14,16 @@ dll_got
 got_import func_8003CD7C, 0x10
 got_import func_8003DA40, 0x14
 got_import D_800A7D94, 0x18
-got_import func_8000FB2C, 0x1C
+got_import fontFormatNumber, 0x1C
 got_import func_80023914, 0x20
 got_import func_80031238, 0x24
 got_import func_8003825C, 0x28
 got_import func_8005F6DC, 0x2C
 got_import func_8005D6C8, 0x30
-got_import func_8000DAA4, 0x34
+got_import fontSetWindowCoords, 0x34
 got_import func_8000E7D8, 0x38
 got_import func_8000DB50, 0x3C
-got_import func_8000DC54, 0x40
+got_import fontSetWindowTextColour, 0x40
 got_import func_8000E49C, 0x44
 got_import func_8000EF18, 0x48
 dll_gp_relocs
@@ -103,7 +103,7 @@ glabel dll77_func_98
 /* 00D4 */ sw     $zero, 0x3C($sp)
 /* 00D8 */ beqz   $t6, .LF4
 /* 00DC */ swc1   $f4, 0x48($sp)
-/* 00E0 */ lw     $t9, GOT_func_8000FB2C($gp)
+/* 00E0 */ lw     $t9, GOT_fontFormatNumber($gp)
 /* 00E4 */ lw     $a0, 0x50($sp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -172,7 +172,7 @@ glabel dll77_func_98
 /* 01DC */ lw     $gp, 0x28($sp)
 /* 01E0 */ lw     $a3, 0x30($sp)
 /* 01E4 */ srl    $t5, $v0, 16
-/* 01E8 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 01E8 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 01EC */ andi   $t4, $a3, 0xFFFF
 /* 01F0 */ or     $a3, $t4, $zero
 /* 01F4 */ sw     $t5, 0x10($sp)
@@ -194,7 +194,7 @@ glabel dll77_func_98
 /* 0234 */ lw     $gp, 0x28($sp)
 /* 0238 */ addiu  $t6, $zero, 0xFF
 /* 023C */ addiu  $t7, $zero, 0xFF
-/* 0240 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 0240 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 0244 */ sw     $t7, 0x14($sp)
 /* 0248 */ sw     $t6, 0x10($sp)
 /* 024C */ addiu  $a0, $zero, 0x1

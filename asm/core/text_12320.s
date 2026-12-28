@@ -27,8 +27,8 @@ glabel func_80011720
     /* 12364 80011764 AFB9005C */  sw         $t9, 0x5C($sp)
     /* 12368 80011768 0C01F71C */  jal        osAiSetFrequency
     /* 1236C 8001176C 24045604 */   addiu     $a0, $zero, 0x5604
-    /* 12370 80011770 3C088001 */  lui        $t0, %hi(func_80012084)
-    /* 12374 80011774 25082084 */  addiu      $t0, $t0, %lo(func_80012084)
+    /* 12370 80011770 3C088001 */  lui        $t0, %hi(amDmaNew)
+    /* 12374 80011774 25082084 */  addiu      $t0, $t0, %lo(amDmaNew)
     /* 12378 80011778 AFA20068 */  sw         $v0, 0x68($sp)
     /* 1237C 8001177C AFA80060 */  sw         $t0, 0x60($sp)
     /* 12380 80011780 AFA00064 */  sw         $zero, 0x64($sp)
@@ -152,7 +152,7 @@ glabel func_80011720
     /* 12548 80011948 00002025 */  or         $a0, $zero, $zero
     /* 1254C 8001194C 00002825 */  or         $a1, $zero, $zero
     /* 12550 80011950 8FA60064 */  lw         $a2, 0x64($sp)
-    /* 12554 80011954 0C005EEA */  jal        func_80017BA8
+    /* 12554 80011954 0C005EEA */  jal        mmAudioHeapReset
     /* 12558 80011958 24070001 */   addiu     $a3, $zero, 0x1
     /* 1255C 8001195C 26100004 */  addiu      $s0, $s0, 0x4
     /* 12560 80011960 0211082B */  sltu       $at, $s0, $s1
@@ -171,7 +171,7 @@ glabel func_80011720
     /* 12590 80011990 00084880 */  sll        $t1, $t0, 2
     /* 12594 80011994 AFA90010 */  sw         $t1, 0x10($sp)
     /* 12598 80011998 8FA60064 */  lw         $a2, 0x64($sp)
-    /* 1259C 8001199C 0C005EEA */  jal        func_80017BA8
+    /* 1259C 8001199C 0C005EEA */  jal        mmAudioHeapReset
     /* 125A0 800119A0 24070001 */   addiu     $a3, $zero, 0x1
     /* 125A4 800119A4 26100002 */  addiu      $s0, $s0, 0x2
     /* 125A8 800119A8 0212082B */  sltu       $at, $s0, $s2
@@ -198,7 +198,7 @@ glabel func_80011720
     /* 125F8 800119F8 00002025 */  or         $a0, $zero, $zero
     /* 125FC 800119FC 00002825 */  or         $a1, $zero, $zero
     /* 12600 80011A00 8FA60064 */  lw         $a2, 0x64($sp)
-    /* 12604 80011A04 0C005EEA */  jal        func_80017BA8
+    /* 12604 80011A04 0C005EEA */  jal        mmAudioHeapReset
     /* 12608 80011A08 24070001 */   addiu     $a3, $zero, 0x1
     /* 1260C 80011A0C 26100014 */  addiu      $s0, $s0, 0x14
     /* 12610 80011A10 26310014 */  addiu      $s1, $s1, 0x14
@@ -209,7 +209,7 @@ glabel func_80011720
     /* 12624 80011A24 00002025 */  or         $a0, $zero, $zero
     /* 12628 80011A28 00002825 */  or         $a1, $zero, $zero
     /* 1262C 80011A2C 8FA60064 */  lw         $a2, 0x64($sp)
-    /* 12630 80011A30 0C005EEA */  jal        func_80017BA8
+    /* 12630 80011A30 0C005EEA */  jal        mmAudioHeapReset
     /* 12634 80011A34 24070001 */   addiu     $a3, $zero, 0x1
     /* 12638 80011A38 8FAB0078 */  lw         $t3, 0x78($sp)
     /* 1263C 80011A3C AE220010 */  sw         $v0, 0x10($s1)
@@ -284,7 +284,7 @@ glabel func_80011AFC
     /* 12744 80011B44 24A58698 */  addiu      $a1, $a1, %lo(D_800A8698)
     /* 12748 80011B48 8C848690 */  lw         $a0, %lo(D_800A8690)($a0)
     /* 1274C 80011B4C 02E03025 */  or         $a2, $s7, $zero
-    /* 12750 80011B50 0C00EDB8 */  jal        func_8003B6E0
+    /* 12750 80011B50 0C00EDB8 */  jal        osScAddClient
     /* 12754 80011B54 24070001 */   addiu     $a3, $zero, 0x1
     /* 12758 80011B58 3C15800B */  lui        $s5, %hi(D_800AA9D0)
     /* 1275C 80011B5C 26B5A9D0 */  addiu      $s5, $s5, %lo(D_800AA9D0)
@@ -372,7 +372,7 @@ glabel func_80011C70
     /* 12870 80011C70 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 12874 80011C74 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 12878 80011C78 AFB00018 */  sw         $s0, 0x18($sp)
-    /* 1287C 80011C7C 0C004830 */  jal        func_800120C0
+    /* 1287C 80011C7C 0C004830 */  jal        amClearDma
     /* 12880 80011C80 00000000 */   nop
     /* 12884 80011C84 3C108009 */  lui        $s0, %hi(D_8008C8C4)
     /* 12888 80011C88 2610C8C4 */  addiu      $s0, $s0, %lo(D_8008C8C4)
@@ -527,7 +527,8 @@ glabel func_80011EC0
     /* 12AC4 80011EC4 00000000 */   nop
 endlabel func_80011EC0
 
-glabel func_80011EC8
+/* DKR 72% (__amDMA). */
+glabel amDmaCallback
     /* 12AC8 80011EC8 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 12ACC 80011ECC 3C09800B */  lui        $t1, %hi(D_800AAA28)
     /* 12AD0 80011ED0 2529AA28 */  addiu      $t1, $t1, %lo(D_800AAA28)
@@ -649,16 +650,17 @@ glabel func_80011EC8
     /* 12C78 80012078 27BD0050 */  addiu      $sp, $sp, 0x50
     /* 12C7C 8001207C 03E00008 */  jr         $ra
     /* 12C80 80012080 00000000 */   nop
-endlabel func_80011EC8
+endlabel amDmaCallback
 
-glabel func_80012084
+/* DKR 79% (__amDmaNew). */
+glabel amDmaNew
     /* 12C84 80012084 3C03800B */  lui        $v1, %hi(D_800AAA28)
     /* 12C88 80012088 2463AA28 */  addiu      $v1, $v1, %lo(D_800AAA28)
     /* 12C8C 8001208C 906E0000 */  lbu        $t6, 0x0($v1)
-    /* 12C90 80012090 3C028001 */  lui        $v0, %hi(func_80011EC8)
+    /* 12C90 80012090 3C028001 */  lui        $v0, %hi(amDmaCallback)
     /* 12C94 80012094 3C0F800B */  lui        $t7, %hi(D_800AAA38)
     /* 12C98 80012098 15C00006 */  bnez       $t6, .L800120B4
-    /* 12C9C 8001209C 24421EC8 */   addiu     $v0, $v0, %lo(func_80011EC8)
+    /* 12C9C 8001209C 24421EC8 */   addiu     $v0, $v0, %lo(amDmaCallback)
     /* 12CA0 800120A0 25EFAA38 */  addiu      $t7, $t7, %lo(D_800AAA38)
     /* 12CA4 800120A4 24180001 */  addiu      $t8, $zero, 0x1
     /* 12CA8 800120A8 AC600004 */  sw         $zero, 0x4($v1)
@@ -668,9 +670,10 @@ glabel func_80012084
     /* 12CB4 800120B4 AC830000 */  sw         $v1, 0x0($a0)
     /* 12CB8 800120B8 03E00008 */  jr         $ra
     /* 12CBC 800120BC 00000000 */   nop
-endlabel func_80012084
+endlabel amDmaNew
 
-glabel func_800120C0
+/* DKR 78% (__clearAudioDMA). */
+glabel amClearDma
     /* 12CC0 800120C0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 12CC4 800120C4 AFB40028 */  sw         $s4, 0x28($sp)
     /* 12CC8 800120C8 3C148009 */  lui        $s4, %hi(D_8008C8D0)
@@ -749,19 +752,19 @@ glabel func_800120C0
     /* 12DD0 800121D0 8FB40028 */  lw         $s4, 0x28($sp)
     /* 12DD4 800121D4 03E00008 */  jr         $ra
     /* 12DD8 800121D8 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800120C0
+endlabel amClearDma
 
 glabel func_800121DC
     /* 12DDC 800121DC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 12DE0 800121E0 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 12DE4 800121E4 3C0E8009 */  lui        $t6, %hi(D_8008C9A0)
-    /* 12DE8 800121E8 8DCEC9A0 */  lw         $t6, %lo(D_8008C9A0)($t6)
+    /* 12DE4 800121E4 3C0E8009 */  lui        $t6, %hi(gDLL_amseq2)
+    /* 12DE8 800121E8 8DCEC9A0 */  lw         $t6, %lo(gDLL_amseq2)($t6)
     /* 12DEC 800121EC 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 12DF0 800121F0 8DF9004C */  lw         $t9, 0x4C($t7)
     /* 12DF4 800121F4 0320F809 */  jalr       $t9
     /* 12DF8 800121F8 00000000 */   nop
-    /* 12DFC 800121FC 3C188009 */  lui        $t8, %hi(D_8008C9A4)
-    /* 12E00 80012200 8F18C9A4 */  lw         $t8, %lo(D_8008C9A4)($t8)
+    /* 12DFC 800121FC 3C188009 */  lui        $t8, %hi(gDLL_amsfx)
+    /* 12E00 80012200 8F18C9A4 */  lw         $t8, %lo(gDLL_amsfx)($t8)
     /* 12E04 80012204 8F080000 */  lw         $t0, 0x0($t8)
     /* 12E08 80012208 8D190004 */  lw         $t9, 0x4($t0)
     /* 12E0C 8001220C 0320F809 */  jalr       $t9
@@ -796,8 +799,8 @@ glabel func_80012230
     /* 12E68 80012268 13000017 */  beqz       $t8, .L800122C8
     /* 12E6C 8001226C A0440000 */   sb        $a0, 0x0($v0)
     /* 12E70 80012270 3C128009 */  lui        $s2, %hi(D_8008C8DC)
-    /* 12E74 80012274 3C118009 */  lui        $s1, %hi(D_8008C99C)
-    /* 12E78 80012278 2631C99C */  addiu      $s1, $s1, %lo(D_8008C99C)
+    /* 12E74 80012274 3C118009 */  lui        $s1, %hi(gDLL_amseq)
+    /* 12E78 80012278 2631C99C */  addiu      $s1, $s1, %lo(gDLL_amseq)
     /* 12E7C 8001227C 2652C8DC */  addiu      $s2, $s2, %lo(D_8008C8DC)
     /* 12E80 80012280 00008025 */  or         $s0, $zero, $zero
   .L80012284:
@@ -821,8 +824,8 @@ glabel func_80012230
     /* 12EC4 800122C4 8FBF0024 */   lw        $ra, 0x24($sp)
   .L800122C8:
     /* 12EC8 800122C8 3C128009 */  lui        $s2, %hi(D_8008C8DC)
-    /* 12ECC 800122CC 3C118009 */  lui        $s1, %hi(D_8008C99C)
-    /* 12ED0 800122D0 2631C99C */  addiu      $s1, $s1, %lo(D_8008C99C)
+    /* 12ECC 800122CC 3C118009 */  lui        $s1, %hi(gDLL_amseq)
+    /* 12ED0 800122D0 2631C99C */  addiu      $s1, $s1, %lo(gDLL_amseq)
     /* 12ED4 800122D4 2652C8DC */  addiu      $s2, $s2, %lo(D_8008C8DC)
     /* 12ED8 800122D8 00008025 */  or         $s0, $zero, $zero
   .L800122DC:

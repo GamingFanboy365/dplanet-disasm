@@ -1,7 +1,9 @@
 # ROM file system: id, name  # contents
 # The ROM stores no file names.  These are the names of the matching files on
 # the Star Fox Adventures discs (same engine, same order), checked against the
-# contents and the code that loads them.  unk* = no counterpart identified.
+# contents and the code that loads them.  The disc cuts names to eight
+# letters: CACHEFON.bin, CACHEFON2.bin, SAVEGAME, OBJEVENT and ENVFXACT are
+# CACHEFONTSTAB, CACHEFONTSTEX, SAVEGAMES, OBJEVENTS and ENVFXACTIONS in full.
 00 AUDIO.tab         # offsets of the banks in AUDIO.bin
 01 AUDIO.bin         # instrument banks, sound effect tables and samples
 02 SFX.tab
@@ -28,8 +30,8 @@
 17 TABLES.tab
 18 SCREENS.bin       # two 320x240 16-bit pictures
 19 SCREENS.tab
-1A unk1A.bin         # 2816 RGB triples
-1B unk1B.bin         # 6 bytes
+1A SKYANIM.bin       # sky colours: 2816 RGB triples; same bytes as on the disc
+1B SKYANIM.tab       # 6 bytes
 1C VOXMAP.tab
 1D VOXMAP.bin
 1E WARPTAB.bin       # warp destinations, 16 bytes each: x, y, z, ...

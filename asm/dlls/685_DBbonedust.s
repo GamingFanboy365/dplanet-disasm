@@ -17,14 +17,14 @@ dll_export DBbonedust_func_544  # 8
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80023914, 0x14
 got_import func_800239C0, 0x18
-got_import D_8008C9C4, 0x1C
-got_import func_80016110, 0x20
+got_import gDLL_partfx, 0x1C
+got_import sinCosF_A, 0x20
 got_import func_8001621C, 0x24
 got_import func_80016298, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import func_8007F220, 0x30
 got_import D_8008C950, 0x34
 got_import func_80035000, 0x38
@@ -78,7 +78,7 @@ glabel DBbonedust_setup
 /* 007C */ swc1   $f0, 0x2C($a2)
 /* 0080 */ swc1   $f16, 0x28($a2)
 /* 0084 */ swc1   $f10, 0x14($a2)
-/* 0088 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0088 */ lw     $t9, GOT_mathRnd($gp)
 /* 008C */ sw     $v1, 0x24($sp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
@@ -173,7 +173,7 @@ glabel DBbonedust_control
 /* 01E0 */ addiu  $at, $zero, 0x500
 /* 01E4 */ lw     $gp, 0x30($sp)
 /* 01E8 */ div    $zero, $t8, $at
-/* 01EC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 01EC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 01F0 */ mfhi   $t9
 /* 01F4 */ addiu  $t0, $zero, 0xFF
 /* 01F8 */ lw     $t4, 0x0($t4)
@@ -187,7 +187,7 @@ glabel DBbonedust_control
 /* 0218 */ lw     $t5, 0x0($t4)
 /* 021C */ or     $a0, $s0, $zero
 /* 0220 */ addiu  $a1, $zero, 0x357
-/* 0224 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0224 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0228 */ addiu  $a2, $sp, 0x48
 /* 022C */ or     $a3, $zero, $zero
 /* 0230 */ jalr   $t9
@@ -195,7 +195,7 @@ glabel DBbonedust_control
 /* 0238 */ b      .L454
 /* 023C */ lw     $gp, 0x30($sp)
 .L240:
-/* 0240 */ lw     $t9, GOT_func_80016110($gp)
+/* 0240 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0244 */ lh     $a0, 0x6($s1)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
@@ -252,7 +252,7 @@ glabel DBbonedust_control
 /* 0314 */ lw     $gp, 0x30($sp)
 /* 0318 */ sw     $zero, 0x10($sp)
 /* 031C */ sw     $zero, 0x14($sp)
-/* 0320 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0320 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0324 */ sw     $zero, 0x18($sp)
 /* 0328 */ or     $a0, $s0, $zero
 /* 032C */ lw     $t0, 0x0($t0)
@@ -260,7 +260,7 @@ glabel DBbonedust_control
 /* 0334 */ addiu  $a2, $zero, 0x7F
 /* 0338 */ lw     $t1, 0x0($t0)
 /* 033C */ or     $a3, $zero, $zero
-/* 0340 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0340 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x30($sp)
@@ -314,7 +314,7 @@ glabel DBbonedust_control
 /* 0404 */ lw     $gp, 0x30($sp)
 /* 0408 */ addiu  $t2, $zero, 0xFF
 /* 040C */ addiu  $t3, $zero, 0xFF
-/* 0410 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0410 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0414 */ addiu  $t4, $zero, -0x1
 /* 0418 */ sh     $t2, 0x4C($sp)
 /* 041C */ lw     $t5, 0x0($t5)
@@ -325,7 +325,7 @@ glabel DBbonedust_control
 /* 0430 */ lw     $t6, 0x0($t5)
 /* 0434 */ or     $a0, $s0, $zero
 /* 0438 */ addiu  $a1, $zero, 0x357
-/* 043C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 043C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0440 */ addiu  $a2, $sp, 0x48
 /* 0444 */ or     $a3, $zero, $zero
 /* 0448 */ jalr   $t9

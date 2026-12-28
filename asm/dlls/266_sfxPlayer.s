@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80023914, 0x18
 got_import func_8001625C, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word sfxPlayer_setup
@@ -148,7 +148,7 @@ glabel sfxPlayer_control
 /* 0198 */ sltiu  $t3, $t3, 0x1
 /* 019C */ beql   $t3, $v0, .L1E8
 /* 01A0 */ lw     $a0, 0xC($s0)
-/* 01A4 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01A4 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01A8 */ lhu    $a1, 0x1A($t0)
 /* 01AC */ sw     $zero, 0x18($sp)
 /* 01B0 */ lw     $t5, 0x0($t5)
@@ -157,7 +157,7 @@ glabel sfxPlayer_control
 /* 01BC */ lw     $t6, 0x0($t5)
 /* 01C0 */ lw     $a0, 0x40($sp)
 /* 01C4 */ addiu  $a2, $zero, 0x7F
-/* 01C8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 01C8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 01CC */ or     $a3, $zero, $zero
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
@@ -168,10 +168,10 @@ glabel sfxPlayer_control
 .L1E8:
 /* 01E8 */ beql   $a0, $zero, .L444
 /* 01EC */ lbu    $t8, 0x37($sp)
-/* 01F0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 01F0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 01F4 */ lw     $t7, 0x0($t7)
 /* 01F8 */ lw     $t8, 0x0($t7)
-/* 01FC */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 01FC */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x28($sp)
@@ -201,7 +201,7 @@ glabel sfxPlayer_control
 /* 0264 */ nop
 /* 0268 */ bc1fl  .L2B0
 /* 026C */ lwc1   $f6, 0x4($s0)
-/* 0270 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0270 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0274 */ lhu    $a1, 0x1A($t0)
 /* 0278 */ sw     $zero, 0x18($sp)
 /* 027C */ lw     $t2, 0x0($t2)
@@ -210,7 +210,7 @@ glabel sfxPlayer_control
 /* 0288 */ lw     $t3, 0x0($t2)
 /* 028C */ lw     $a0, 0x40($sp)
 /* 0290 */ addiu  $a2, $zero, 0x7F
-/* 0294 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0294 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0298 */ addiu  $a3, $s0, 0xC
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
@@ -224,10 +224,10 @@ glabel sfxPlayer_control
 /* 02BC */ lbu    $t8, 0x37($sp)
 /* 02C0 */ beql   $a0, $zero, .L444
 /* 02C4 */ lbu    $t8, 0x37($sp)
-/* 02C8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 02C8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 02CC */ lw     $t4, 0x0($t4)
 /* 02D0 */ lw     $t5, 0x0($t4)
-/* 02D4 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 02D4 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
@@ -250,7 +250,7 @@ glabel sfxPlayer_control
 /* 0320 */ lw     $gp, 0x28($sp)
 /* 0324 */ swc1   $f0, 0x30($sp)
 /* 0328 */ or     $a0, $zero, $zero
-/* 032C */ lw     $t9, GOT_func_800155C4($gp)
+/* 032C */ lw     $t9, GOT_mathRnd($gp)
 /* 0330 */ addiu  $a1, $zero, 0x12C
 /* 0334 */ jalr   $t9
 /* 0338 */ nop
@@ -263,7 +263,7 @@ glabel sfxPlayer_control
 /* 0354 */ nop
 /* 0358 */ bc1fl  .L444
 /* 035C */ lbu    $t8, 0x37($sp)
-/* 0360 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0360 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0364 */ lhu    $a1, 0x1A($t0)
 /* 0368 */ sw     $zero, 0x18($sp)
 /* 036C */ lw     $t7, 0x0($t7)
@@ -272,7 +272,7 @@ glabel sfxPlayer_control
 /* 0378 */ lw     $t8, 0x0($t7)
 /* 037C */ lw     $a0, 0x40($sp)
 /* 0380 */ addiu  $a2, $zero, 0x7F
-/* 0384 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0384 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0388 */ or     $a3, $zero, $zero
 /* 038C */ jalr   $t9
 /* 0390 */ nop
@@ -287,7 +287,7 @@ glabel sfxPlayer_control
 /* 03B0 */ andi   $t2, $v1, 0x2
 /* 03B4 */ beqz   $t2, .L3F8
 /* 03B8 */ nop
-/* 03BC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 03BC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 03C0 */ lhu    $a1, 0x1A($t0)
 /* 03C4 */ sw     $zero, 0x18($sp)
 /* 03C8 */ lw     $t3, 0x0($t3)
@@ -296,7 +296,7 @@ glabel sfxPlayer_control
 /* 03D4 */ lw     $t4, 0x0($t3)
 /* 03D8 */ lw     $a0, 0x40($sp)
 /* 03DC */ addiu  $a2, $zero, 0x7F
-/* 03E0 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 03E0 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 03E4 */ or     $a3, $zero, $zero
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
@@ -307,7 +307,7 @@ glabel sfxPlayer_control
 /* 03FC */ andi   $t5, $v1, 0x4
 /* 0400 */ beql   $t5, $zero, .L444
 /* 0404 */ lbu    $t8, 0x37($sp)
-/* 0408 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0408 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 040C */ lhu    $a1, 0x1A($t0)
 /* 0410 */ sw     $zero, 0x18($sp)
 /* 0414 */ lw     $t6, 0x0($t6)
@@ -316,7 +316,7 @@ glabel sfxPlayer_control
 /* 0420 */ lw     $t7, 0x0($t6)
 /* 0424 */ lw     $a0, 0x40($sp)
 /* 0428 */ addiu  $a2, $zero, 0x7F
-/* 042C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 042C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0430 */ or     $a3, $zero, $zero
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
@@ -376,11 +376,11 @@ glabel sfxPlayer_free
 /* 04E0 */ lw     $a1, 0xC($v0)
 /* 04E4 */ beql   $a1, $zero, .L510
 /* 04E8 */ lw     $ra, 0x1C($sp)
-/* 04EC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 04EC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 04F0 */ or     $a0, $a1, $zero
 /* 04F4 */ lw     $t6, 0x0($t6)
 /* 04F8 */ lw     $t7, 0x0($t6)
-/* 04FC */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 04FC */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x18($sp)

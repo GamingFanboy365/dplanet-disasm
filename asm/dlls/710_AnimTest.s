@@ -15,7 +15,7 @@ dll_export AnimTest_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9A4, 0x10
+got_import gDLL_amsfx, 0x10
 got_import func_8002394C, 0x14
 got_import func_80031700, 0x18
 got_import func_80035000, 0x1C
@@ -54,10 +54,10 @@ glabel AnimTest_control
 /* 003C */ sw     $ra, 0x24($sp)
 /* 0040 */ sw     $gp, 0x20($sp)
 /* 0044 */ sw     $a0, 0x28($sp)
-/* 0048 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0048 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 004C */ lw     $t6, 0x0($t6)
 /* 0050 */ lw     $t7, 0x0($t6)
-/* 0054 */ lw     $t9, 0x4C($t7)  # D_8008C9A4[18]
+/* 0054 */ lw     $t9, 0x4C($t7)  # gDLL_amsfx[18]
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x20($sp)

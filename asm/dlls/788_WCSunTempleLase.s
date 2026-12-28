@@ -16,19 +16,19 @@ dll_header_end
 
 dll_got
 got_import func_80031620, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import dllLoad, 0x18
 got_import func_8003CD7C, 0x1C
 got_import D_8008C958, 0x20
 got_import func_800147EC, 0x24
 got_import func_80014670, 0x28
-got_import D_8008C9A4, 0x2C
-got_import D_8008C9B8, 0x30
-got_import func_80016110, 0x34
-got_import func_80016144, 0x38
+got_import gDLL_amsfx, 0x2C
+got_import gDLL_modgfx, 0x30
+got_import sinCosF_A, 0x34
+got_import sinCosF_B, 0x38
 got_import func_80023914, 0x3C
 got_import D_8008C950, 0x40
-got_import D_8008C9C4, 0x44
+got_import gDLL_partfx, 0x44
 got_import func_8003168C, 0x48
 got_import dllFree, 0x4C
 got_import func_8003DA40, 0x50
@@ -78,7 +78,7 @@ glabel WCSunTempleLase_setup
 /* 0070 */ addiu  $a1, $zero, 0x50
 /* 0074 */ sll    $t8, $t7, 8
 /* 0078 */ sh     $t8, 0x0($a2)
-/* 007C */ lw     $t9, GOT_func_800155C4($gp)
+/* 007C */ lw     $t9, GOT_mathRnd($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ addiu  $t9, $v0, 0x190
@@ -106,7 +106,7 @@ glabel WCSunTempleLase_setup
 /* 00E0 */ lw     $gp, 0x18($sp)
 /* 00E4 */ sw     $v0, 0x0($s0)
 .LE8:
-/* 00E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00EC */ lw     $t2, 0x24($sp)
 /* 00F0 */ or     $a0, $zero, $zero
 /* 00F4 */ jalr   $t9
@@ -116,7 +116,7 @@ glabel WCSunTempleLase_setup
 /* 0104 */ or     $a0, $zero, $zero
 /* 0108 */ cvt.s.w $f10, $f8
 /* 010C */ swc1   $f10, 0x8($s0)
-/* 0110 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0110 */ lw     $t9, GOT_mathRnd($gp)
 /* 0114 */ lw     $t3, 0x24($sp)
 /* 0118 */ jalr   $t9
 /* 011C */ lh     $a1, 0x1A($t3)
@@ -202,26 +202,26 @@ glabel WCSunTempleLase_control
 /* 0248 */ cvt.s.w $f6, $f4
 /* 024C */ beqz   $a0, .L274
 /* 0250 */ swc1   $f6, 0xC($s0)
-/* 0254 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0254 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0258 */ lw     $t9, 0x0($t9)
 /* 025C */ lw     $t0, 0x0($t9)
-/* 0260 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0260 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x28($sp)
 /* 0270 */ sw     $zero, 0x10($s0)
 .L274:
-/* 0274 */ lw     $t1, GOT_D_8008C9B8($gp)
+/* 0274 */ lw     $t1, GOT_gDLL_modgfx($gp)
 /* 0278 */ lw     $a0, 0x90($sp)
 /* 027C */ lw     $t1, 0x0($t1)
 /* 0280 */ lw     $t2, 0x0($t1)
-/* 0284 */ lw     $t9, 0x18($t2)  # D_8008C9B8[5]
+/* 0284 */ lw     $t9, 0x18($t2)  # gDLL_modgfx[5]
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x28($sp)
 /* 0294 */ sw     $zero, 0x10($sp)
 /* 0298 */ sw     $zero, 0x14($sp)
-/* 029C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 029C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 02A0 */ sw     $zero, 0x18($sp)
 /* 02A4 */ lw     $a0, 0x90($sp)
 /* 02A8 */ lw     $t3, 0x0($t3)
@@ -229,7 +229,7 @@ glabel WCSunTempleLase_control
 /* 02B0 */ addiu  $a2, $zero, 0x7F
 /* 02B4 */ lw     $t4, 0x0($t3)
 /* 02B8 */ or     $a3, $zero, $zero
-/* 02BC */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 02BC */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ b      .L59C
@@ -262,7 +262,7 @@ glabel WCSunTempleLase_control
 /* 032C */ lw     $t6, 0x10($s0)
 /* 0330 */ bnel   $t6, $zero, .L374
 /* 0334 */ lbu    $t1, 0x56($s0)
-/* 0338 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0338 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 033C */ sw     $zero, 0x10($sp)
 /* 0340 */ sw     $zero, 0x14($sp)
 /* 0344 */ lw     $t8, 0x0($t8)
@@ -271,7 +271,7 @@ glabel WCSunTempleLase_control
 /* 0350 */ lw     $t0, 0x0($t8)
 /* 0354 */ addiu  $a1, $zero, 0x9FA
 /* 0358 */ addiu  $a2, $zero, 0x7F
-/* 035C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 035C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0360 */ addiu  $a3, $s0, 0x10
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
@@ -281,7 +281,7 @@ glabel WCSunTempleLase_control
 /* 0374 */ addiu  $t2, $zero, 0x1
 /* 0378 */ bnez   $t1, .L3BC
 /* 037C */ nop
-/* 0380 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0380 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0384 */ sb     $t2, 0x56($s0)
 /* 0388 */ sw     $zero, 0x18($sp)
 /* 038C */ lw     $t3, 0x0($t3)
@@ -290,7 +290,7 @@ glabel WCSunTempleLase_control
 /* 0398 */ lw     $t4, 0x0($t3)
 /* 039C */ lw     $a0, 0x90($sp)
 /* 03A0 */ addiu  $a1, $zero, 0x9F9
-/* 03A4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 03A4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 03A8 */ addiu  $a2, $zero, 0x7F
 /* 03AC */ or     $a3, $zero, $zero
 /* 03B0 */ jalr   $t9
@@ -435,25 +435,25 @@ glabel WCSunTempleLase_control
 /* 05B4 */ nop
 /* 05B8 */ lwc1   $f6, 0x2C($s0)
 /* 05BC */ mtc1   $at, $f8
-/* 05C0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 05C0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 05C4 */ mul.s  $f10, $f6, $f8
 /* 05C8 */ lw     $t0, 0x0($t0)
 /* 05CC */ lw     $t1, 0x0($t0)
 /* 05D0 */ trunc.w.s $f4, $f10
-/* 05D4 */ lw     $t9, 0x14($t1)  # D_8008C9A4[4]
+/* 05D4 */ lw     $t9, 0x14($t1)  # gDLL_amsfx[4]
 /* 05D8 */ mfc1   $t6, $f4
 /* 05DC */ jalr   $t9
 /* 05E0 */ andi   $a1, $t6, 0xFF
 /* 05E4 */ lw     $gp, 0x28($sp)
 .L5E8:
-/* 05E8 */ lw     $t9, GOT_func_80016110($gp)
+/* 05E8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 05EC */ lw     $t2, 0x90($sp)
 /* 05F0 */ jalr   $t9
 /* 05F4 */ lh     $a0, 0x0($t2)
 /* 05F8 */ lw     $gp, 0x28($sp)
 /* 05FC */ lw     $t3, 0x90($sp)
 /* 0600 */ swc1   $f0, 0x78($sp)
-/* 0604 */ lw     $t9, GOT_func_80016144($gp)
+/* 0604 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0608 */ lh     $a0, 0x0($t3)
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -605,7 +605,7 @@ glabel WCSunTempleLase_control
 /* 0844 */ addiu  $at, $zero, 0x1D7
 /* 0848 */ beq    $v0, $at, .L9A8
 /* 084C */ lw     $gp, 0x28($sp)
-/* 0850 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0850 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0854 */ sw     $zero, 0x10($sp)
 /* 0858 */ sw     $zero, 0x14($sp)
 /* 085C */ lw     $t6, 0x0($t6)
@@ -614,7 +614,7 @@ glabel WCSunTempleLase_control
 /* 0868 */ lw     $t8, 0x0($t6)
 /* 086C */ addiu  $a1, $zero, 0x228
 /* 0870 */ addiu  $a2, $zero, 0x7F
-/* 0874 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0874 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0878 */ or     $a3, $zero, $zero
 /* 087C */ jalr   $t9
 /* 0880 */ nop
@@ -628,7 +628,7 @@ glabel WCSunTempleLase_control
 /* 089C */ lw     $gp, 0x28($sp)
 /* 08A0 */ addiu  $t0, $zero, -0x1
 /* 08A4 */ sw     $t0, 0x10($sp)
-/* 08A8 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 08A8 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 08AC */ sw     $zero, 0x14($sp)
 /* 08B0 */ or     $a0, $v0, $zero
 /* 08B4 */ lw     $t1, 0x0($t1)
@@ -636,7 +636,7 @@ glabel WCSunTempleLase_control
 /* 08BC */ or     $a2, $zero, $zero
 /* 08C0 */ lw     $t2, 0x0($t1)
 /* 08C4 */ addiu  $a3, $zero, 0x4
-/* 08C8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 08C8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ lw     $v1, 0x54($sp)
@@ -741,22 +741,22 @@ glabel WCSunTempleLase_free
 /* 0A20 */ lw     $a1, 0x10($t6)
 /* 0A24 */ beqz   $a1, .LA54
 /* 0A28 */ nop
-/* 0A2C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0A2C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0A30 */ sw     $a2, 0x28($sp)
 /* 0A34 */ or     $a0, $a1, $zero
 /* 0A38 */ lw     $t8, 0x0($t8)
 /* 0A3C */ lw     $t9, 0x0($t8)
-/* 0A40 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0A40 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0A44 */ jalr   $t9
 /* 0A48 */ nop
 /* 0A4C */ lw     $gp, 0x18($sp)
 /* 0A50 */ lw     $a2, 0x28($sp)
 .LA54:
-/* 0A54 */ lw     $t0, GOT_D_8008C9B8($gp)
+/* 0A54 */ lw     $t0, GOT_gDLL_modgfx($gp)
 /* 0A58 */ or     $a0, $a2, $zero
 /* 0A5C */ lw     $t0, 0x0($t0)
 /* 0A60 */ lw     $t1, 0x0($t0)
-/* 0A64 */ lw     $t9, 0x18($t1)  # D_8008C9B8[5]
+/* 0A64 */ lw     $t9, 0x18($t1)  # gDLL_modgfx[5]
 /* 0A68 */ jalr   $t9
 /* 0A6C */ nop
 /* 0A70 */ lw     $gp, 0x18($sp)

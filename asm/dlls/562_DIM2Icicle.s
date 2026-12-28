@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
-got_import func_800155C4, 0x18
-got_import D_8008C9A4, 0x1C
+got_import mathRnd, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import func_80057F1C, 0x20
 got_import D_8008C950, 0x24
 got_import D_8008C958, 0x28
 got_import func_80014670, 0x2C
-got_import D_8008C9DC, 0x30
+got_import gDLL_waterfx, 0x30
 got_import func_80035000, 0x34
 dll_gp_relocs
     .word DIM2Icicle_setup
@@ -125,7 +125,7 @@ glabel DIM2Icicle_control
 /* 0130 */ lw     $gp, 0x28($sp)
 /* 0134 */ bne    $v0, $at, .L524
 /* 0138 */ lw     $t0, 0x4C($sp)
-/* 013C */ lw     $t9, GOT_func_800155C4($gp)
+/* 013C */ lw     $t9, GOT_mathRnd($gp)
 /* 0140 */ addiu  $a0, $zero, 0x320
 /* 0144 */ addiu  $a1, $zero, 0x4B0
 /* 0148 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel DIM2Icicle_control
 /* 015C */ sh     $v0, 0x8($t0)
 /* 0160 */ sb     $t7, 0xA($t0)
 /* 0164 */ lw     $v1, 0x54($s0)
-/* 0168 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0168 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 016C */ or     $a0, $s0, $zero
 /* 0170 */ lh     $t8, 0x58($v1)
 /* 0174 */ addiu  $a1, $zero, 0x3D6
@@ -149,7 +149,7 @@ glabel DIM2Icicle_control
 /* 0190 */ sw     $zero, 0x10($sp)
 /* 0194 */ lw     $t2, 0x0($t1)
 /* 0198 */ or     $a3, $zero, $zero
-/* 019C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 019C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ b      .L524
@@ -237,7 +237,7 @@ glabel DIM2Icicle_control
 /* 02D8 */ lh     $t2, 0xC($t0)
 /* 02DC */ bgtzl  $t2, .L328
 /* 02E0 */ lui    $at, 0xC120
-/* 02E4 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 02E4 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 02E8 */ sw     $zero, 0x10($sp)
 /* 02EC */ sw     $zero, 0x14($sp)
 /* 02F0 */ lw     $t9, 0x0($t9)
@@ -246,7 +246,7 @@ glabel DIM2Icicle_control
 /* 02FC */ lw     $t3, 0x0($t9)
 /* 0300 */ or     $a0, $s0, $zero
 /* 0304 */ addiu  $a1, $zero, 0x3D7
-/* 0308 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0308 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 030C */ addiu  $a2, $zero, 0x7F
 /* 0310 */ or     $a3, $zero, $zero
 /* 0314 */ jalr   $t9
@@ -292,7 +292,7 @@ glabel DIM2Icicle_control
 /* 03AC */ lw     $gp, 0x28($sp)
 /* 03B0 */ lw     $t0, 0x4C($sp)
 /* 03B4 */ addiu  $t5, $zero, 0x2
-/* 03B8 */ lw     $t6, GOT_D_8008C9DC($gp)
+/* 03B8 */ lw     $t6, GOT_gDLL_waterfx($gp)
 /* 03BC */ sb     $t5, 0xA($t0)
 /* 03C0 */ lw     $a2, 0x14($s0)
 /* 03C4 */ lw     $t6, 0x0($t6)
@@ -300,13 +300,13 @@ glabel DIM2Icicle_control
 /* 03CC */ lui    $a3, 0x4120
 /* 03D0 */ lw     $t7, 0x0($t6)
 /* 03D4 */ lwc1   $f14, 0x0($t0)
-/* 03D8 */ lw     $t9, 0x10($t7)  # D_8008C9DC[3]
+/* 03D8 */ lw     $t9, 0x10($t7)  # gDLL_waterfx[3]
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ lw     $gp, 0x28($sp)
 /* 03E8 */ lw     $t0, 0x4C($sp)
 /* 03EC */ mtc1   $zero, $f6
-/* 03F0 */ lw     $t1, GOT_D_8008C9DC($gp)
+/* 03F0 */ lw     $t1, GOT_gDLL_waterfx($gp)
 /* 03F4 */ lwc1   $f12, 0xC($s0)
 /* 03F8 */ lw     $a2, 0x14($s0)
 /* 03FC */ lw     $t1, 0x0($t1)
@@ -316,13 +316,13 @@ glabel DIM2Icicle_control
 /* 040C */ swc1   $f6, 0x10($sp)
 /* 0410 */ lw     $t2, 0x0($t1)
 /* 0414 */ or     $a3, $zero, $zero
-/* 0418 */ lw     $t9, 0x14($t2)  # D_8008C9DC[4]
+/* 0418 */ lw     $t9, 0x14($t2)  # gDLL_waterfx[4]
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lw     $gp, 0x28($sp)
 /* 0428 */ sw     $zero, 0x10($sp)
 /* 042C */ sw     $zero, 0x14($sp)
-/* 0430 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0430 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0434 */ sw     $zero, 0x18($sp)
 /* 0438 */ or     $a0, $s0, $zero
 /* 043C */ lw     $t3, 0x0($t3)
@@ -330,7 +330,7 @@ glabel DIM2Icicle_control
 /* 0444 */ addiu  $a2, $zero, 0x7F
 /* 0448 */ lw     $t4, 0x0($t3)
 /* 044C */ or     $a3, $zero, $zero
-/* 0450 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0450 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $t0, 0x4C($sp)
@@ -349,7 +349,7 @@ glabel DIM2Icicle_control
 /* 048C */ lh     $t8, 0xC($t0)
 /* 0490 */ bgtz   $t8, .L4D0
 /* 0494 */ nop
-/* 0498 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0498 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 049C */ sw     $zero, 0x10($sp)
 /* 04A0 */ sw     $zero, 0x14($sp)
 /* 04A4 */ lw     $t1, 0x0($t1)
@@ -358,7 +358,7 @@ glabel DIM2Icicle_control
 /* 04B0 */ lw     $t2, 0x0($t1)
 /* 04B4 */ addiu  $a1, $zero, 0x3E3
 /* 04B8 */ addiu  $a2, $zero, 0x7F
-/* 04BC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 04BC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 04C0 */ or     $a3, $zero, $zero
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop

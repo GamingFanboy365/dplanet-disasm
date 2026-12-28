@@ -20,14 +20,14 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import D_8008C950, 0x18
 got_import func_800147EC, 0x1C
 got_import func_8002394C, 0x20
 got_import func_80014670, 0x24
 got_import func_80035000, 0x28
 got_import func_80031080, 0x2C
-got_import func_800155C4, 0x30
+got_import mathRnd, 0x30
 got_import D_8008C958, 0x34
 got_import func_80023914, 0x38
 got_import sqrtf, 0x3C
@@ -128,12 +128,12 @@ glabel RestPerch_control
 /* 0114 */ b      .L278
 /* 0118 */ nop
 .L11C:
-/* 011C */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 011C */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 0120 */ lhu    $a1, 0x1A($a2)
 /* 0124 */ sw     $v1, 0x24($sp)
 /* 0128 */ lw     $t6, 0x0($t6)
 /* 012C */ lw     $t7, 0x0($t6)
-/* 0130 */ lw     $t9, 0x34($t7)  # D_8008C9E0[12]
+/* 0130 */ lw     $t9, 0x34($t7)  # gDLL_walkgroups[12]
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $v1, 0x24($sp)
@@ -307,7 +307,7 @@ glabel RestPerch_func_364
 /* 0380 */ lw     $v1, 0xB8($a0)
 /* 0384 */ bne    $a1, $at, .L3E4
 /* 0388 */ or     $a2, $zero, $zero
-/* 038C */ lw     $t9, GOT_func_800155C4($gp)
+/* 038C */ lw     $t9, GOT_mathRnd($gp)
 /* 0390 */ or     $a0, $zero, $zero
 /* 0394 */ addiu  $a1, $zero, 0x3E8
 /* 0398 */ jalr   $t9

@@ -9,8 +9,8 @@ dll_export modgfx27_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9B8, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_modgfx, 0x14
 dll_gp_relocs
     .word modgfx27_func_18
 dll_data_relocs
@@ -71,7 +71,7 @@ glabel modgfx27_func_18
 /* 00B0 */ sh     $t6, 0x64($sp)
 /* 00B4 */ sw     $t7, 0x50($sp)
 /* 00B8 */ sw     $t9, 0xC8($sp)
-/* 00BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 00BC */ lw     $t9, GOT_mathRnd($gp)
 /* 00C0 */ addiu  $t1, $zero, 0x124
 /* 00C4 */ lui    $t2, 0x2
 /* 00C8 */ addiu  $t3, $zero, 0x1
@@ -178,7 +178,7 @@ glabel modgfx27_func_18
 /* 025C */ sh     $a2, 0x14($v1)
 /* 0260 */ sw     $t0, 0x10($v1)
 /* 0264 */ sw     $t9, 0x0($v1)
-/* 0268 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0268 */ lw     $t9, GOT_mathRnd($gp)
 /* 026C */ sw     $v1, 0x4C($sp)
 /* 0270 */ addiu  $a0, $zero, 0x64
 /* 0274 */ jalr   $t9
@@ -351,7 +351,7 @@ glabel modgfx27_func_18
 /* 050C */ add.s  $f16, $f8, $f10
 /* 0510 */ swc1   $f16, 0x384($sp)
 .L514:
-/* 0514 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0514 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0518 */ lw     $t4, GOT_data($gp)
 /* 051C */ addiu  $t3, $zero, 0x18
 /* 0520 */ lw     $t6, 0x0($t6)
@@ -364,7 +364,7 @@ glabel modgfx27_func_18
 /* 053C */ lw     $t7, 0x0($t6)
 /* 0540 */ lw     $a3, GOT_data($gp)
 /* 0544 */ addiu  $a0, $sp, 0x350
-/* 0548 */ lw     $t9, 0x8($t7)  # D_8008C9B8[1]
+/* 0548 */ lw     $t9, 0x8($t7)  # gDLL_modgfx[1]
 /* 054C */ or     $a1, $zero, $zero
 /* 0550 */ addiu  $a2, $zero, 0x15
 /* 0554 */ jalr   $t9

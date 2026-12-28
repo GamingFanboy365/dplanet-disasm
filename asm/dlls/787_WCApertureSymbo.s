@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
-got_import D_8008C978, 0x18
+got_import gDLL_camcontrol, 0x18
 got_import func_8001621C, 0x1C
-got_import D_8008C980, 0x20
+got_import gDLL_newday, 0x20
 got_import func_80014670, 0x24
 got_import D_8008C950, 0x28
 got_import func_80035000, 0x2C
@@ -149,11 +149,11 @@ glabel WCApertureSymbo_control
 /* 0170 */ b      .L2DC
 /* 0174 */ lbu    $v0, 0x36($s1)
 .L178:
-/* 0178 */ lw     $t8, GOT_D_8008C978($gp)
+/* 0178 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 017C */ sw     $a2, 0x3C($sp)
 /* 0180 */ lw     $t8, 0x0($t8)
 /* 0184 */ lw     $t9, 0x0($t8)
-/* 0188 */ lw     $t9, 0x10($t9)  # D_8008C978[3]
+/* 0188 */ lw     $t9, 0x10($t9)  # gDLL_camcontrol[3]
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ addiu  $at, $zero, 0x56
@@ -183,11 +183,11 @@ glabel WCApertureSymbo_control
 /* 01F4 */ nop
 /* 01F8 */ bc1fl  .L2DC
 /* 01FC */ lbu    $v0, 0x36($s1)
-/* 0200 */ lw     $t2, GOT_D_8008C980($gp)
+/* 0200 */ lw     $t2, GOT_gDLL_newday($gp)
 /* 0204 */ addiu  $a0, $sp, 0x48
 /* 0208 */ lw     $t2, 0x0($t2)
 /* 020C */ lw     $t3, 0x0($t2)
-/* 0210 */ lw     $t9, 0x14($t3)  # D_8008C980[4]
+/* 0210 */ lw     $t9, 0x14($t3)  # gDLL_newday[4]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $t4, 0x4C($sp)

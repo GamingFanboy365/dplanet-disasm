@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80031238, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80025F40, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80014670, 0x28
 got_import func_80024108, 0x2C
 got_import func_80035000, 0x30
-got_import func_80015E64, 0x34
-got_import D_8008C9C4, 0x38
+got_import vec3fRotateYpr, 0x34
+got_import gDLL_partfx, 0x38
 got_import func_80023914, 0x3C
 dll_gp_relocs
     .word CCcage_setup
@@ -210,13 +210,13 @@ glabel CCcage_control
 /* 0264 */ slti   $at, $s0, 0x2
 /* 0268 */ bnez   $at, .L240
 /* 026C */ lw     $gp, 0x30($sp)
-/* 0270 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0270 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0274 */ or     $a0, $zero, $zero
 /* 0278 */ lw     $a1, 0x14($s2)
 /* 027C */ lw     $t1, 0x0($t1)
 /* 0280 */ addiu  $a2, $zero, -0x1
 /* 0284 */ lw     $t2, 0x0($t1)
-/* 0288 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0288 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x30($sp)
@@ -479,7 +479,7 @@ glabel CCcage_control
 /* 0640 */ addiu  $at, $zero, 0xF
 /* 0644 */ bne    $v0, $at, .L6D8
 /* 0648 */ lw     $gp, 0x30($sp)
-/* 064C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 064C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0650 */ sw     $zero, 0x10($sp)
 /* 0654 */ sw     $zero, 0x14($sp)
 /* 0658 */ lw     $t1, 0x0($t1)
@@ -488,7 +488,7 @@ glabel CCcage_control
 /* 0664 */ lw     $t2, 0x0($t1)
 /* 0668 */ addiu  $a1, $zero, 0x4B7
 /* 066C */ addiu  $a2, $zero, 0x7F
-/* 0670 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0670 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0674 */ or     $a3, $zero, $zero
 /* 0678 */ jalr   $t9
 /* 067C */ nop
@@ -572,11 +572,11 @@ glabel CCcage_control
 /* 07A0 */ lw     $gp, 0x30($sp)
 /* 07A4 */ or     $a0, $zero, $zero
 /* 07A8 */ lw     $a1, 0x14($s2)
-/* 07AC */ lw     $t1, GOT_D_8008C97C($gp)
+/* 07AC */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 07B0 */ addiu  $a2, $zero, -0x1
 /* 07B4 */ lw     $t1, 0x0($t1)
 /* 07B8 */ lw     $t2, 0x0($t1)
-/* 07BC */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 07BC */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
 /* 07C8 */ lw     $gp, 0x30($sp)
@@ -714,7 +714,7 @@ glabel CCcage_func_938
 /* 0980 */ addu   $v0, $v1, $t9
 /* 0984 */ sh     $t7, 0x38($sp)
 /* 0988 */ lwc1   $f4, 0x1C($v0)
-/* 098C */ lw     $t9, GOT_func_80015E64($gp)
+/* 098C */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 0990 */ addiu  $a1, $sp, 0x28
 /* 0994 */ swc1   $f4, 0x28($sp)
 /* 0998 */ lwc1   $f6, 0x20($v0)
@@ -788,7 +788,7 @@ glabel CCcage_func_A34
 /* 0AA0 */ lwc1   $f16, 0x10($s4)
 /* 0AA4 */ addiu  $s5, $zero, -0x1
 /* 0AA8 */ lwc1   $f10, 0x10($t6)
-/* 0AAC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0AAC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0AB0 */ addiu  $s2, $sp, 0x60
 /* 0AB4 */ sub.s  $f18, $f10, $f16
 /* 0AB8 */ addiu  $s1, $zero, 0x2
@@ -814,7 +814,7 @@ glabel CCcage_func_A34
 /* 0B00 */ or     $a3, $zero, $zero
 /* 0B04 */ swc1   $f16, 0x74($sp)
 /* 0B08 */ lw     $t9, 0x0($t8)
-/* 0B0C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0B0C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
 /* 0B18 */ addiu  $s0, $s0, 0x1

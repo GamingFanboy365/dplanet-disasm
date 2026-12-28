@@ -18,11 +18,11 @@ dll_got
 got_import func_80023914, 0x10
 got_import D_8008C950, 0x14
 got_import func_800147EC, 0x18
-got_import func_80015DAC, 0x1C
-got_import D_8008C9C4, 0x20
+got_import vec3fRotate, 0x1C
+got_import gDLL_partfx, 0x20
 got_import D_8008C958, 0x24
-got_import D_8008C9B8, 0x28
-got_import D_8008C9B4, 0x2C
+got_import gDLL_modgfx, 0x28
+got_import gDLL_expgfx, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
 dll_gp_relocs
@@ -213,7 +213,7 @@ glabel LaserEmitter_control
 /* 0278 */ swc1   $f0, 0x48($sp)
 /* 027C */ swc1   $f4, 0x3C($sp)
 /* 0280 */ lh     $t7, 0x4($s0)
-/* 0284 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0284 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0288 */ addiu  $a0, $sp, 0x34
 /* 028C */ sh     $t7, 0x38($sp)
 /* 0290 */ lh     $t1, 0x2($s0)
@@ -225,7 +225,7 @@ glabel LaserEmitter_control
 /* 02A8 */ lw     $gp, 0x28($sp)
 /* 02AC */ lui    $at, 0x3F80
 /* 02B0 */ lwc1   $f6, 0x4C($sp)
-/* 02B4 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 02B4 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 02B8 */ lwc1   $f8, 0x50($sp)
 /* 02BC */ lwc1   $f10, 0x54($sp)
 /* 02C0 */ mtc1   $at, $f16
@@ -243,7 +243,7 @@ glabel LaserEmitter_control
 /* 02F0 */ lw     $t5, 0x0($t3)
 /* 02F4 */ or     $a0, $s0, $zero
 /* 02F8 */ addiu  $a1, $zero, 0x534
-/* 02FC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 02FC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0300 */ addiu  $a2, $sp, 0x34
 /* 0304 */ addiu  $a3, $zero, 0x1
 /* 0308 */ jalr   $t9
@@ -251,7 +251,7 @@ glabel LaserEmitter_control
 /* 0310 */ lw     $gp, 0x28($sp)
 /* 0314 */ addiu  $t4, $zero, -0x1
 /* 0318 */ sw     $t4, 0x10($sp)
-/* 031C */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 031C */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0320 */ sw     $zero, 0x14($sp)
 /* 0324 */ or     $a0, $s0, $zero
 /* 0328 */ lw     $t8, 0x0($t8)
@@ -259,13 +259,13 @@ glabel LaserEmitter_control
 /* 0330 */ addiu  $a2, $sp, 0x34
 /* 0334 */ lw     $t6, 0x0($t8)
 /* 0338 */ addiu  $a3, $zero, 0x1
-/* 033C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 033C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x28($sp)
 /* 034C */ addiu  $t7, $zero, -0x1
 /* 0350 */ sw     $t7, 0x10($sp)
-/* 0354 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0354 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0358 */ sw     $zero, 0x14($sp)
 /* 035C */ or     $a0, $s0, $zero
 /* 0360 */ lw     $t1, 0x0($t1)
@@ -273,13 +273,13 @@ glabel LaserEmitter_control
 /* 0368 */ addiu  $a2, $sp, 0x34
 /* 036C */ lw     $t0, 0x0($t1)
 /* 0370 */ addiu  $a3, $zero, 0x1
-/* 0374 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0374 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
 /* 0384 */ addiu  $t2, $zero, -0x1
 /* 0388 */ sw     $t2, 0x10($sp)
-/* 038C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 038C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0390 */ sw     $zero, 0x14($sp)
 /* 0394 */ or     $a0, $s0, $zero
 /* 0398 */ lw     $t3, 0x0($t3)
@@ -287,7 +287,7 @@ glabel LaserEmitter_control
 /* 03A0 */ addiu  $a2, $sp, 0x34
 /* 03A4 */ lw     $t5, 0x0($t3)
 /* 03A8 */ addiu  $a3, $zero, 0x1
-/* 03AC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 03AC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lh     $v1, 0xC($s1)
@@ -304,12 +304,12 @@ glabel LaserEmitter_control
 /* 03E4 */ lh     $t0, 0xC($s1)
 /* 03E8 */ bgtzl  $t0, .L418
 /* 03EC */ lh     $v0, 0xA($s1)
-/* 03F0 */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 03F0 */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 03F4 */ sh     $zero, 0xC($s1)
 /* 03F8 */ or     $a0, $s0, $zero
 /* 03FC */ lw     $t2, 0x0($t2)
 /* 0400 */ lw     $t3, 0x0($t2)
-/* 0404 */ lw     $t9, 0x2C($t3)  # D_8008C9B8[10]
+/* 0404 */ lw     $t9, 0x2C($t3)  # gDLL_modgfx[10]
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x28($sp)
@@ -328,13 +328,13 @@ glabel LaserEmitter_control
 /* 0440 */ lh     $t1, 0xA($s1)
 /* 0444 */ bgtzl  $t1, .L478
 /* 0448 */ lw     $ra, 0x2C($sp)
-/* 044C */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 044C */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 0450 */ sh     $zero, 0xA($s1)
 /* 0454 */ sh     $t0, 0xC($s1)
 /* 0458 */ lw     $t2, 0x0($t2)
 /* 045C */ or     $a0, $s0, $zero
 /* 0460 */ lw     $t3, 0x0($t2)
-/* 0464 */ lw     $t9, 0x2C($t3)  # D_8008C9B8[10]
+/* 0464 */ lw     $t9, 0x2C($t3)  # gDLL_modgfx[10]
 /* 0468 */ jalr   $t9
 /* 046C */ nop
 /* 0470 */ lw     $gp, 0x28($sp)
@@ -371,19 +371,19 @@ glabel LaserEmitter_free
 /* 04C0 */ sw     $gp, 0x18($sp)
 /* 04C4 */ sw     $a0, 0x20($sp)
 /* 04C8 */ sw     $a1, 0x24($sp)
-/* 04CC */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 04CC */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 04D0 */ lw     $a0, 0x20($sp)
 /* 04D4 */ lw     $t6, 0x0($t6)
 /* 04D8 */ lw     $t7, 0x0($t6)
-/* 04DC */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 04DC */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ lw     $gp, 0x18($sp)
 /* 04EC */ lw     $a0, 0x20($sp)
-/* 04F0 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 04F0 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 04F4 */ lw     $t8, 0x0($t8)
 /* 04F8 */ lw     $t0, 0x0($t8)
-/* 04FC */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 04FC */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x18($sp)

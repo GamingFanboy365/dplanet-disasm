@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80022338, 0x14
-got_import func_800155C4, 0x18
-got_import D_8008C9A8, 0x1C
+got_import mathRnd, 0x18
+got_import gDLL_newlfx, 0x1C
 got_import func_800233F4, 0x20
 got_import func_800213EC, 0x24
 dll_gp_relocs
@@ -241,7 +241,7 @@ glabel KT_Lazerlight_control
 /* 02E8 */ lw     $ra, 0x1C($sp)
 /* 02EC */ lwc1   $f16, 0x8($v1)
 /* 02F0 */ lwc1   $f4, 0xC($v1)
-/* 02F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 02F8 */ trunc.w.s $f18, $f16
 /* 02FC */ sw     $a3, 0x24($sp)
 /* 0300 */ trunc.w.s $f6, $f4
@@ -253,7 +253,7 @@ glabel KT_Lazerlight_control
 /* 0318 */ lw     $gp, 0x18($sp)
 /* 031C */ lw     $a3, 0x24($sp)
 /* 0320 */ cvt.s.w $f10, $f8
-/* 0324 */ lw     $t3, GOT_D_8008C9A8($gp)
+/* 0324 */ lw     $t3, GOT_gDLL_newlfx($gp)
 /* 0328 */ lw     $t9, 0x108($a3)
 /* 032C */ or     $a1, $zero, $zero
 /* 0330 */ lw     $t3, 0x0($t3)
@@ -261,7 +261,7 @@ glabel KT_Lazerlight_control
 /* 0338 */ trunc.w.s $f16, $f10
 /* 033C */ lw     $t4, 0x0($t3)
 /* 0340 */ mfc1   $a2, $f16
-/* 0344 */ lw     $t9, 0x1C($t4)  # D_8008C9A8[6]
+/* 0344 */ lw     $t9, 0x1C($t4)  # gDLL_newlfx[6]
 /* 0348 */ sll    $t1, $a2, 16
 /* 034C */ jalr   $t9
 /* 0350 */ sra    $a2, $t1, 16
@@ -398,7 +398,7 @@ glabel KT_Lazerlight_func_40C
 /* 0508 */ lw     $ra, 0x24($sp)
 /* 050C */ lwc1   $f10, 0x8($t0)
 /* 0510 */ lwc1   $f18, 0xC($t0)
-/* 0514 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0514 */ lw     $t9, GOT_mathRnd($gp)
 /* 0518 */ trunc.w.s $f16, $f10
 /* 051C */ sw     $v1, 0x28($sp)
 /* 0520 */ trunc.w.s $f4, $f18
@@ -410,7 +410,7 @@ glabel KT_Lazerlight_func_40C
 /* 0538 */ lw     $gp, 0x20($sp)
 /* 053C */ lw     $v1, 0x28($sp)
 /* 0540 */ cvt.s.w $f8, $f6
-/* 0544 */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 0544 */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 0548 */ lw     $t5, 0x108($v1)
 /* 054C */ or     $a1, $zero, $zero
 /* 0550 */ lw     $t9, 0x0($t9)
@@ -418,7 +418,7 @@ glabel KT_Lazerlight_func_40C
 /* 0558 */ trunc.w.s $f10, $f8
 /* 055C */ lw     $t1, 0x0($t9)
 /* 0560 */ mfc1   $a2, $f10
-/* 0564 */ lw     $t9, 0x1C($t1)  # D_8008C9A8[6]
+/* 0564 */ lw     $t9, 0x1C($t1)  # gDLL_newlfx[6]
 /* 0568 */ sll    $t7, $a2, 16
 /* 056C */ jalr   $t9
 /* 0570 */ sra    $a2, $t7, 16

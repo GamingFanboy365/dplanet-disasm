@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80031238, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80035000, 0x1C
 got_import D_80092A70, 0x20
 got_import D_80092A74, 0x24
@@ -27,10 +27,10 @@ got_import func_8005DD4C, 0x30
 got_import func_800036A4, 0x34
 got_import D_8008C950, 0x38
 got_import func_8005DE94, 0x3C
-got_import D_8008C9C4, 0x40
-got_import func_800155C4, 0x44
+got_import gDLL_partfx, 0x40
+got_import mathRnd, 0x44
 got_import func_80022338, 0x48
-got_import D_8008C9B4, 0x4C
+got_import gDLL_expgfx, 0x4C
 dll_gp_relocs
     .word DR_Light_setup
     .word DR_Light_control
@@ -171,7 +171,7 @@ glabel DR_Light_control
 /* 01C4 */ lbu    $t1, 0x13($v1)
 /* 01C8 */ beql   $t1, $zero, .L24C
 /* 01CC */ lw     $ra, 0x2C($sp)
-/* 01D0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 01D0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ sw     $zero, 0x14($sp)
 /* 01DC */ lw     $t2, 0x0($t2)
@@ -180,7 +180,7 @@ glabel DR_Light_control
 /* 01E8 */ lw     $t3, 0x0($t2)
 /* 01EC */ andi   $a1, $t0, 0xFFFF
 /* 01F0 */ addiu  $a2, $zero, 0x7F
-/* 01F4 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01F4 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01F8 */ addiu  $a3, $v1, 0x8
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -192,11 +192,11 @@ glabel DR_Light_control
 /* 0214 */ lbu    $t4, 0x13($v1)
 /* 0218 */ beql   $t4, $zero, .L24C
 /* 021C */ lw     $ra, 0x2C($sp)
-/* 0220 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0220 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0224 */ sw     $v1, 0x4C($sp)
 /* 0228 */ lw     $t5, 0x0($t5)
 /* 022C */ lw     $t7, 0x0($t5)
-/* 0230 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0230 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $v1, 0x4C($sp)
@@ -376,7 +376,7 @@ glabel DR_Light_print
 /* 04C0 */ beqz   $at, .L51C
 /* 04C4 */ nop
 /* 04C8 */ mtc1   $zero, $f0
-/* 04CC */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 04CC */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 04D0 */ addiu  $t2, $zero, -0x1
 /* 04D4 */ swc1   $f0, 0x44($sp)
 /* 04D8 */ swc1   $f0, 0x48($sp)
@@ -392,12 +392,12 @@ glabel DR_Light_print
 /* 0500 */ sw     $zero, 0x14($sp)
 /* 0504 */ sw     $t2, 0x10($sp)
 /* 0508 */ lw     $t4, 0x0($t3)
-/* 050C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 050C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ lw     $gp, 0x28($sp)
 .L51C:
-/* 051C */ lw     $t9, GOT_func_800155C4($gp)
+/* 051C */ lw     $t9, GOT_mathRnd($gp)
 /* 0520 */ addiu  $a0, $zero, -0xA
 /* 0524 */ addiu  $a1, $zero, 0xA
 /* 0528 */ jalr   $t9
@@ -427,12 +427,12 @@ glabel DR_Light_free
 /* 0578 */ lw     $a2, 0x8($v0)
 /* 057C */ beql   $a2, $zero, .L5B0
 /* 0580 */ lw     $t0, 0x2C($sp)
-/* 0584 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0584 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0588 */ sw     $v0, 0x24($sp)
 /* 058C */ or     $a0, $a2, $zero
 /* 0590 */ lw     $t7, 0x0($t7)
 /* 0594 */ lw     $t8, 0x0($t7)
-/* 0598 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0598 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
 /* 05A4 */ lw     $gp, 0x18($sp)
@@ -449,11 +449,11 @@ glabel DR_Light_free
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x18($sp)
 .L5D4:
-/* 05D4 */ lw     $t1, GOT_D_8008C9B4($gp)
+/* 05D4 */ lw     $t1, GOT_gDLL_expgfx($gp)
 /* 05D8 */ lw     $a0, 0x28($sp)
 /* 05DC */ lw     $t1, 0x0($t1)
 /* 05E0 */ lw     $t2, 0x0($t1)
-/* 05E4 */ lw     $t9, 0x18($t2)  # D_8008C9B4[5]
+/* 05E4 */ lw     $t9, 0x18($t2)  # gDLL_expgfx[5]
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x18($sp)

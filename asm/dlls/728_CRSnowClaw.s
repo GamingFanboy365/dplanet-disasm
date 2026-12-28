@@ -21,13 +21,13 @@ got_import func_800147EC, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001621C, 0x20
 got_import func_80025F40, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_800267A4, 0x2C
 got_import func_80031238, 0x30
-got_import D_8008C97C, 0x34
-got_import func_80016110, 0x38
-got_import func_800155C4, 0x3C
-got_import func_80016144, 0x40
+got_import gDLL_animseq, 0x34
+got_import sinCosF_A, 0x38
+got_import mathRnd, 0x3C
+got_import sinCosF_B, 0x40
 got_import D_8008C950, 0x44
 got_import func_800456AC, 0x48
 got_import func_80035000, 0x4C
@@ -350,7 +350,7 @@ glabel CRSnowClaw_update
 /* 0428 */ bgezl  $t6, .L5E8
 /* 042C */ lw     $a0, 0x0($s0)
 /* 0430 */ lb     $t7, 0x34($s0)
-/* 0434 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0434 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0438 */ or     $a0, $s1, $zero
 /* 043C */ addiu  $t8, $t7, -0x1
 /* 0440 */ sb     $t8, 0x34($s0)
@@ -361,14 +361,14 @@ glabel CRSnowClaw_update
 /* 0454 */ lw     $t0, 0x0($t9)
 /* 0458 */ addiu  $a1, $zero, 0x292
 /* 045C */ addiu  $a2, $zero, 0x7F
-/* 0460 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0460 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0464 */ or     $a3, $zero, $zero
 /* 0468 */ jalr   $t9
 /* 046C */ nop
 /* 0470 */ lw     $gp, 0x38($sp)
 /* 0474 */ sw     $zero, 0x10($sp)
 /* 0478 */ sw     $zero, 0x14($sp)
-/* 047C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 047C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0480 */ sw     $zero, 0x18($sp)
 /* 0484 */ or     $a0, $s1, $zero
 /* 0488 */ lw     $t1, 0x0($t1)
@@ -376,7 +376,7 @@ glabel CRSnowClaw_update
 /* 0490 */ addiu  $a2, $zero, 0x7F
 /* 0494 */ lw     $t2, 0x0($t1)
 /* 0498 */ or     $a3, $zero, $zero
-/* 049C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 049C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ lb     $t4, 0x34($s0)
@@ -420,18 +420,18 @@ glabel CRSnowClaw_update
 /* 053C */ nop
 /* 0540 */ lw     $gp, 0x38($sp)
 .L544:
-/* 0544 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0544 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0548 */ or     $a0, $zero, $zero
 /* 054C */ or     $a1, $s1, $zero
 /* 0550 */ lw     $t1, 0x0($t1)
 /* 0554 */ addiu  $a2, $zero, 0x3
 /* 0558 */ lw     $t2, 0x0($t1)
-/* 055C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 055C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x38($sp)
 /* 056C */ lh     $a0, 0x0($s1)
-/* 0570 */ lw     $t9, GOT_func_80016110($gp)
+/* 0570 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x38($sp)
@@ -441,7 +441,7 @@ glabel CRSnowClaw_update
 /* 058C */ lwc1   $f6, %lo(ro_60)($at)
 /* 0590 */ mul.s  $f8, $f0, $f6
 /* 0594 */ swc1   $f8, 0x24($s0)
-/* 0598 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0598 */ lw     $t9, GOT_mathRnd($gp)
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
 /* 05A4 */ lw     $gp, 0x38($sp)
@@ -451,7 +451,7 @@ glabel CRSnowClaw_update
 /* 05B4 */ lwc1   $f18, %lo(ro_64)($at)
 /* 05B8 */ mul.s  $f4, $f16, $f18
 /* 05BC */ swc1   $f4, 0x28($s0)
-/* 05C0 */ lw     $t9, GOT_func_80016144($gp)
+/* 05C0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 05C4 */ lh     $a0, 0x0($s1)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop

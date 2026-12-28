@@ -26,10 +26,10 @@ got_import func_80023914, 0x2C
 got_import func_80031F6C, 0x30
 got_import func_8000F44C, 0x34
 got_import func_8000F404, 0x38
-got_import D_8008C9F4, 0x3C
+got_import gDLL_gameplay, 0x3C
 got_import func_8004D1D4, 0x40
 got_import func_8000F45C, 0x44
-got_import D_8008C9CC, 0x48
+got_import gDLL_screen, 0x48
 got_import func_80011180, 0x4C
 dll_gp_relocs
     .word SHswapstone_setup
@@ -430,7 +430,7 @@ glabel SHswapstone_func_448
 /* 0550 */ or     $s4, $s1, $zero
 /* 0554 */ blezl  $v0, .LA40
 /* 0558 */ lbu    $t6, 0x1($s2)
-/* 055C */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 055C */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0560 */ lbu    $t7, 0x8E($s4)
 .L564:
 /* 0564 */ addiu  $t8, $t7, -0x3
@@ -458,7 +458,7 @@ glabel SHswapstone_func_448
 .L5B4:
 /* 05B4 */ lw     $t0, 0x0($s0)
 /* 05B8 */ lw     $t1, 0x0($t0)
-/* 05BC */ lw     $t9, 0x74($t1)  # D_8008C9F4[28]
+/* 05BC */ lw     $t9, 0x74($t1)  # gDLL_gameplay[28]
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop
 /* 05C8 */ lw     $t3, 0x0($s0)
@@ -467,7 +467,7 @@ glabel SHswapstone_func_448
 /* 05D4 */ lw     $t4, 0x0($t3)
 /* 05D8 */ lw     $gp, 0x28($sp)
 /* 05DC */ andi   $a0, $s3, 0xFF
-/* 05E0 */ lw     $t9, 0x78($t4)  # D_8008C9F4[29]
+/* 05E0 */ lw     $t9, 0x78($t4)  # gDLL_gameplay[29]
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lbu    $t5, 0x2($s2)
@@ -480,7 +480,7 @@ glabel SHswapstone_func_448
 /* 0608 */ or     $a1, $zero, $zero
 /* 060C */ lw     $t8, 0x0($t7)
 /* 0610 */ addiu  $a2, $zero, 0x1
-/* 0614 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 0614 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lw     $t0, 0x0($s0)
@@ -489,7 +489,7 @@ glabel SHswapstone_func_448
 /* 062C */ lw     $t1, 0x0($t0)
 /* 0630 */ addiu  $a1, $zero, 0x7
 /* 0634 */ addiu  $a2, $zero, 0x1
-/* 0638 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 0638 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 063C */ jalr   $t9
 /* 0640 */ nop
 /* 0644 */ lw     $t2, 0x0($s0)
@@ -497,7 +497,7 @@ glabel SHswapstone_func_448
 /* 064C */ addiu  $a0, $zero, 0x7
 /* 0650 */ lw     $t3, 0x0($t2)
 /* 0654 */ addiu  $a1, $zero, 0x1
-/* 0658 */ lw     $t9, 0x44($t3)  # D_8008C9F4[16]
+/* 0658 */ lw     $t9, 0x44($t3)  # gDLL_gameplay[16]
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ lw     $gp, 0x28($sp)
@@ -534,7 +534,7 @@ glabel SHswapstone_func_448
 /* 06D8 */ or     $a1, $zero, $zero
 /* 06DC */ lw     $t5, 0x0($t4)
 /* 06E0 */ addiu  $a2, $zero, 0x1
-/* 06E4 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 06E4 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 06E8 */ jalr   $t9
 /* 06EC */ nop
 /* 06F0 */ lw     $t6, 0x0($s0)
@@ -542,7 +542,7 @@ glabel SHswapstone_func_448
 /* 06F8 */ addiu  $a0, $zero, 0xE
 /* 06FC */ lw     $t7, 0x0($t6)
 /* 0700 */ addiu  $a1, $zero, 0x2
-/* 0704 */ lw     $t9, 0x44($t7)  # D_8008C9F4[16]
+/* 0704 */ lw     $t9, 0x44($t7)  # gDLL_gameplay[16]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x28($sp)
@@ -568,7 +568,7 @@ glabel SHswapstone_func_448
 .L75C:
 /* 075C */ lw     $t2, 0x0($s0)
 /* 0760 */ lw     $t3, 0x0($t2)
-/* 0764 */ lw     $t9, 0x74($t3)  # D_8008C9F4[28]
+/* 0764 */ lw     $t9, 0x74($t3)  # gDLL_gameplay[28]
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ lw     $gp, 0x28($sp)
@@ -611,7 +611,7 @@ glabel SHswapstone_func_448
 /* 07F4 */ addiu  $a0, $zero, 0x17
 /* 07F8 */ addiu  $a1, $zero, 0x1
 /* 07FC */ lw     $t6, 0x0($t5)
-/* 0800 */ lw     $t9, 0x44($t6)  # D_8008C9F4[16]
+/* 0800 */ lw     $t9, 0x44($t6)  # gDLL_gameplay[16]
 /* 0804 */ jalr   $t9
 /* 0808 */ nop
 /* 080C */ lw     $t7, 0x0($s0)
@@ -619,7 +619,7 @@ glabel SHswapstone_func_448
 /* 0814 */ addiu  $a0, $zero, 0xA
 /* 0818 */ lw     $t8, 0x0($t7)
 /* 081C */ addiu  $a1, $zero, 0x1
-/* 0820 */ lw     $t9, 0x44($t8)  # D_8008C9F4[16]
+/* 0820 */ lw     $t9, 0x44($t8)  # gDLL_gameplay[16]
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
 /* 082C */ lw     $t0, 0x0($s0)
@@ -627,7 +627,7 @@ glabel SHswapstone_func_448
 /* 0834 */ addiu  $a0, $zero, 0xB
 /* 0838 */ lw     $t1, 0x0($t0)
 /* 083C */ addiu  $a1, $zero, 0x3
-/* 0840 */ lw     $t9, 0x44($t1)  # D_8008C9F4[16]
+/* 0840 */ lw     $t9, 0x44($t1)  # gDLL_gameplay[16]
 /* 0844 */ jalr   $t9
 /* 0848 */ nop
 /* 084C */ b      .L8B4
@@ -638,7 +638,7 @@ glabel SHswapstone_func_448
 /* 0858 */ addiu  $a0, $zero, 0x17
 /* 085C */ addiu  $a1, $zero, 0x1
 /* 0860 */ lw     $t3, 0x0($t2)
-/* 0864 */ lw     $t9, 0x44($t3)  # D_8008C9F4[16]
+/* 0864 */ lw     $t9, 0x44($t3)  # gDLL_gameplay[16]
 /* 0868 */ jalr   $t9
 /* 086C */ nop
 /* 0870 */ lw     $t4, 0x0($s0)
@@ -646,7 +646,7 @@ glabel SHswapstone_func_448
 /* 0878 */ addiu  $a0, $zero, 0xA
 /* 087C */ lw     $t5, 0x0($t4)
 /* 0880 */ addiu  $a1, $zero, 0x1
-/* 0884 */ lw     $t9, 0x44($t5)  # D_8008C9F4[16]
+/* 0884 */ lw     $t9, 0x44($t5)  # gDLL_gameplay[16]
 /* 0888 */ jalr   $t9
 /* 088C */ nop
 /* 0890 */ lw     $t6, 0x0($s0)
@@ -654,7 +654,7 @@ glabel SHswapstone_func_448
 /* 0898 */ addiu  $a0, $zero, 0xB
 /* 089C */ lw     $t7, 0x0($t6)
 /* 08A0 */ addiu  $a1, $zero, 0x2
-/* 08A4 */ lw     $t9, 0x44($t7)  # D_8008C9F4[16]
+/* 08A4 */ lw     $t9, 0x44($t7)  # gDLL_gameplay[16]
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ lw     $gp, 0x28($sp)
@@ -681,7 +681,7 @@ glabel SHswapstone_func_448
 .L8FC:
 /* 08FC */ lw     $t4, 0x0($s0)
 /* 0900 */ lw     $t5, 0x0($t4)
-/* 0904 */ lw     $t9, 0x74($t5)  # D_8008C9F4[28]
+/* 0904 */ lw     $t9, 0x74($t5)  # gDLL_gameplay[28]
 /* 0908 */ jalr   $t9
 /* 090C */ nop
 /* 0910 */ lw     $t8, 0x0($s0)
@@ -690,7 +690,7 @@ glabel SHswapstone_func_448
 /* 091C */ lw     $t0, 0x0($t8)
 /* 0920 */ andi   $t7, $a0, 0xFF
 /* 0924 */ lw     $gp, 0x28($sp)
-/* 0928 */ lw     $t9, 0x78($t0)  # D_8008C9F4[29]
+/* 0928 */ lw     $t9, 0x78($t0)  # gDLL_gameplay[29]
 /* 092C */ or     $a0, $t7, $zero
 /* 0930 */ jalr   $t9
 /* 0934 */ nop
@@ -699,7 +699,7 @@ glabel SHswapstone_func_448
 /* 0940 */ addiu  $a0, $zero, 0x17
 /* 0944 */ lw     $t2, 0x0($t1)
 /* 0948 */ addiu  $a1, $zero, 0x1
-/* 094C */ lw     $t9, 0x44($t2)  # D_8008C9F4[16]
+/* 094C */ lw     $t9, 0x44($t2)  # gDLL_gameplay[16]
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lw     $t3, 0x0($s0)
@@ -707,7 +707,7 @@ glabel SHswapstone_func_448
 /* 0960 */ addiu  $a0, $zero, 0xE
 /* 0964 */ lw     $t4, 0x0($t3)
 /* 0968 */ addiu  $a1, $zero, 0x2
-/* 096C */ lw     $t9, 0x44($t4)  # D_8008C9F4[16]
+/* 096C */ lw     $t9, 0x44($t4)  # gDLL_gameplay[16]
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x28($sp)
@@ -768,11 +768,11 @@ glabel SHswapstone_func_448
 .LA40:
 /* 0A40 */ beql   $t6, $zero, .LA6C
 /* 0A44 */ or     $v0, $zero, $zero
-/* 0A48 */ lw     $t7, GOT_D_8008C9CC($gp)
+/* 0A48 */ lw     $t7, GOT_gDLL_screen($gp)
 /* 0A4C */ or     $a0, $zero, $zero
 /* 0A50 */ lw     $t7, 0x0($t7)
 /* 0A54 */ lw     $t8, 0x0($t7)
-/* 0A58 */ lw     $t9, 0x4($t8)  # D_8008C9CC[0]
+/* 0A58 */ lw     $t9, 0x4($t8)  # gDLL_screen[0]
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
 /* 0A64 */ lw     $gp, 0x28($sp)
@@ -898,10 +898,10 @@ glabel SHswapstone_func_C04
 /* 0C10 */ addiu  $sp, $sp, -0x28
 /* 0C14 */ sw     $ra, 0x1C($sp)
 /* 0C18 */ sw     $gp, 0x18($sp)
-/* 0C1C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0C1C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0C20 */ lw     $t6, 0x0($t6)
 /* 0C24 */ lw     $t7, 0x0($t6)
-/* 0C28 */ lw     $t9, 0x74($t7)  # D_8008C9F4[28]
+/* 0C28 */ lw     $t9, 0x74($t7)  # gDLL_gameplay[28]
 /* 0C2C */ jalr   $t9
 /* 0C30 */ nop
 /* 0C34 */ lw     $gp, 0x18($sp)

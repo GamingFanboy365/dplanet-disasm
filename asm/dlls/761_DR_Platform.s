@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
-got_import D_8008C97C, 0x1C
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80014670, 0x24
 got_import func_800037D8, 0x28
@@ -109,7 +109,7 @@ glabel DR_Platform_setup
 /* 0104 */ sb     $v0, 0xC($v1)
 /* 0108 */ sb     $zero, 0xC($v1)
 .L10C:
-/* 010C */ lw     $t9, GOT_func_80016110($gp)
+/* 010C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0110 */ lh     $a0, 0x0($s0)
 /* 0114 */ sw     $v1, 0x24($sp)
 /* 0118 */ jalr   $t9
@@ -117,7 +117,7 @@ glabel DR_Platform_setup
 /* 0120 */ lw     $v1, 0x24($sp)
 /* 0124 */ lw     $gp, 0x18($sp)
 /* 0128 */ swc1   $f0, 0x0($v1)
-/* 012C */ lw     $t9, GOT_func_80016144($gp)
+/* 012C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0130 */ lh     $a0, 0x0($s0)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -159,7 +159,7 @@ glabel DR_Platform_control
 /* 01BC */ lbu    $t7, 0xC($v1)
 /* 01C0 */ beqz   $t7, .L210
 /* 01C4 */ nop
-/* 01C8 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 01C8 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 01CC */ lbu    $a2, 0x20($v0)
 /* 01D0 */ sw     $a3, 0x30($sp)
 /* 01D4 */ lw     $t8, 0x0($t8)
@@ -168,7 +168,7 @@ glabel DR_Platform_control
 /* 01E0 */ sw     $a2, 0x24($sp)
 /* 01E4 */ lw     $t9, 0x0($t8)
 /* 01E8 */ or     $a0, $a3, $zero
-/* 01EC */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 01EC */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x18($sp)
@@ -182,12 +182,12 @@ glabel DR_Platform_control
 /* 0214 */ addiu  $at, $zero, -0x1
 /* 0218 */ beql   $a0, $at, .L24C
 /* 021C */ sb     $zero, 0xD($v1)
-/* 0220 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0220 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0224 */ sw     $v1, 0x2C($sp)
 /* 0228 */ or     $a1, $a3, $zero
 /* 022C */ lw     $t0, 0x0($t0)
 /* 0230 */ lw     $t1, 0x0($t0)
-/* 0234 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0234 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x18($sp)

@@ -9,9 +9,9 @@ dll_export modgfx02_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import func_80015DAC, 0x14
-got_import D_8008C9B8, 0x18
+got_import mathRnd, 0x10
+got_import vec3fRotate, 0x14
+got_import gDLL_modgfx, 0x18
 dll_gp_relocs
     .word modgfx02_func_18
 dll_data_relocs
@@ -80,7 +80,7 @@ glabel modgfx02_func_18
 .LCC:
 /* 00CC */ bnel   $s2, $zero, .L198
 /* 00D0 */ mtc1   $s5, $f4
-/* 00D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D8 */ addiu  $a0, $zero, -0x1B
 /* 00DC */ addiu  $a1, $zero, 0x1B
 /* 00E0 */ jalr   $t9
@@ -98,7 +98,7 @@ glabel modgfx02_func_18
 /* 010C */ nop
 /* 0110 */ or     $s5, $zero, $zero
 .L114:
-/* 0114 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0114 */ lw     $t9, GOT_mathRnd($gp)
 /* 0118 */ addiu  $a0, $zero, -0x1B
 /* 011C */ addiu  $a1, $zero, 0x1B
 /* 0120 */ jalr   $t9
@@ -116,7 +116,7 @@ glabel modgfx02_func_18
 /* 014C */ nop
 /* 0150 */ or     $s6, $zero, $zero
 .L154:
-/* 0154 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0154 */ lw     $t9, GOT_mathRnd($gp)
 /* 0158 */ addiu  $a0, $zero, -0x1B
 /* 015C */ addiu  $a1, $zero, 0x1B
 /* 0160 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel modgfx02_func_18
 /* 01E4 */ addiu  $t6, $t6, %lo(data_5C)
 /* 01E8 */ sw     $t6, 0xD8($sp)
 .L1EC:
-/* 01EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 01EC */ lw     $t9, GOT_mathRnd($gp)
 /* 01F0 */ sw     $t7, 0xC8($sp)
 /* 01F4 */ swc1   $f0, 0xCC($sp)
 /* 01F8 */ swc1   $f2, 0xD0($sp)
@@ -173,7 +173,7 @@ glabel modgfx02_func_18
 /* 0210 */ lw     $gp, 0x5C($sp)
 /* 0214 */ mtc1   $v0, $f10
 /* 0218 */ addiu  $a0, $zero, -0xBB8
-/* 021C */ lw     $t9, GOT_func_800155C4($gp)
+/* 021C */ lw     $t9, GOT_mathRnd($gp)
 /* 0220 */ addiu  $a1, $zero, -0x2EE0
 /* 0224 */ cvt.s.w $f20, $f10
 /* 0228 */ jalr   $t9
@@ -233,7 +233,7 @@ glabel modgfx02_func_18
 /* 02F0 */ swc1   $f6, 0x24($s0)
 /* 02F4 */ trunc.w.s $f8, $f2
 /* 02F8 */ sh     $t9, 0x8C($sp)
-/* 02FC */ lw     $t9, GOT_func_80015DAC($gp)
+/* 02FC */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0300 */ swc1   $f22, 0x98($sp)
 /* 0304 */ mfc1   $t7, $f8
 /* 0308 */ swc1   $f22, 0x9C($sp)
@@ -382,7 +382,7 @@ glabel modgfx02_func_18
 /* 051C */ lw     $v0, GOT_data($gp)
 /* 0520 */ addiu  $v0, $v0, %lo(data_48)
 .L524:
-/* 0524 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 0524 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 0528 */ sw     $v1, 0x10($sp)
 /* 052C */ sw     $v0, 0x14($sp)
 /* 0530 */ lw     $t7, 0x0($t7)
@@ -391,7 +391,7 @@ glabel modgfx02_func_18
 /* 053C */ lw     $t8, 0x0($t7)
 /* 0540 */ or     $a0, $s1, $zero
 /* 0544 */ or     $a1, $zero, $zero
-/* 0548 */ lw     $t9, 0x8($t8)  # D_8008C9B8[1]
+/* 0548 */ lw     $t9, 0x8($t8)  # gDLL_modgfx[1]
 /* 054C */ jalr   $t9
 /* 0550 */ nop
 /* 0554 */ lw     $t1, 0xB0($sp)

@@ -23,9 +23,9 @@ got_import func_80030EF0, 0x10
 got_import func_80023A00, 0x14
 got_import func_80023D30, 0x18
 got_import func_80031620, 0x1C
-got_import func_80014ED0, 0x20
+got_import mtxfTransformPoint, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_80014670, 0x2C
 got_import func_80025F40, 0x30
 got_import func_8004B984, 0x34
@@ -35,14 +35,14 @@ got_import func_80004500, 0x40
 got_import func_80053438, 0x44
 got_import func_80053750, 0x48
 got_import func_80057F1C, 0x4C
-got_import func_800160E0, 0x50
+got_import arctan2f, 0x50
 got_import func_80036FBC, 0x54
 got_import func_80035000, 0x58
-got_import D_8008C9A4, 0x5C
+got_import gDLL_amsfx, 0x5C
 got_import func_80031080, 0x60
 got_import func_80023914, 0x64
-got_import func_800155C4, 0x68
-got_import func_800156B8, 0x6C
+got_import mathRnd, 0x68
+got_import mtxfFromTransform, 0x6C
 got_import func_800239C0, 0x70
 got_import func_80024108, 0x74
 got_import func_8003168C, 0x78
@@ -55,7 +55,7 @@ got_import func_800348A0, 0x90
 got_import func_80031238, 0x94
 got_import dllLoad, 0x98
 got_import dllFree, 0x9C
-got_import func_80015DAC, 0xA0
+got_import vec3fRotate, 0xA0
 dll_gp_relocs
     .word DIMPushBlock_setup
     .word DIMPushBlock_control
@@ -333,7 +333,7 @@ glabel DIMPushBlock_setup
 /* 039C */ swc1   $f10, 0x20($s0)
 /* 03A0 */ sb     $t1, 0xD6($s1)
 .L3A4:
-/* 03A4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 03A4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 03A8 */ lw     $a1, 0x18($s0)
 /* 03AC */ lw     $a2, 0x1C($s0)
 /* 03B0 */ lw     $a3, 0x20($s0)
@@ -547,13 +547,13 @@ glabel DIMPushBlock_control
 /* 06AC */ nop
 /* 06B0 */ bnez   $v0, .L6FC
 /* 06B4 */ lw     $gp, 0x28($sp)
-/* 06B8 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 06B8 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 06BC */ or     $a0, $zero, $zero
 /* 06C0 */ or     $a1, $s0, $zero
 /* 06C4 */ lw     $t2, 0x0($t2)
 /* 06C8 */ addiu  $a2, $zero, -0x1
 /* 06CC */ lw     $t3, 0x0($t2)
-/* 06D0 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 06D0 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 06D4 */ jalr   $t9
 /* 06D8 */ nop
 /* 06DC */ lw     $gp, 0x28($sp)
@@ -1010,7 +1010,7 @@ glabel DIMPushBlock_update
 /* 0D4C */ sll    $t9, $s0, 2
 /* 0D50 */ addu   $t8, $s1, $t9
 /* 0D54 */ lwc1   $f10, 0x0($t8)
-/* 0D58 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D58 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D5C */ swc1   $f10, 0xFC($sp)
 /* 0D60 */ mflo   $t6
 /* 0D64 */ addu   $t7, $s4, $t6
@@ -1049,7 +1049,7 @@ glabel DIMPushBlock_update
 /* 0DE8 */ mflo   $t5
 /* 0DEC */ addu   $t9, $s4, $t5
 /* 0DF0 */ lwc1   $f10, 0x18($t9)
-/* 0DF4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0DF4 */ lw     $t9, GOT_arctan2f($gp)
 /* 0DF8 */ swc1   $f10, 0x104($sp)
 /* 0DFC */ lwc1   $f8, 0x104($sp)
 /* 0E00 */ lwc1   $f10, 0xF8($sp)
@@ -1274,10 +1274,10 @@ glabel DIMPushBlock_free
 .L1114:
 /* 1114 */ beqz   $a0, .L113C
 /* 1118 */ nop
-/* 111C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 111C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1120 */ lw     $t7, 0x0($t7)
 /* 1124 */ lw     $t8, 0x0($t7)
-/* 1128 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 1128 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 112C */ jalr   $t9
 /* 1130 */ nop
 /* 1134 */ lw     $gp, 0x28($sp)
@@ -1406,7 +1406,7 @@ glabel DIMPushBlock_func_1190
 /* 12E0 */ andi   $t8, $t7, 0x20
 /* 12E4 */ beql   $t8, $zero, .L1394
 /* 12E8 */ lwc1   $f18, 0x8($s1)
-/* 12EC */ lw     $s2, GOT_D_8008C9A4($gp)
+/* 12EC */ lw     $s2, GOT_gDLL_amsfx($gp)
 /* 12F0 */ sw     $zero, 0x10($sp)
 /* 12F4 */ sw     $zero, 0x14($sp)
 /* 12F8 */ lw     $t9, 0x0($s2)
@@ -1415,14 +1415,14 @@ glabel DIMPushBlock_func_1190
 /* 1304 */ lw     $t0, 0x0($t9)
 /* 1308 */ addiu  $a1, $zero, 0x43E
 /* 130C */ addiu  $a2, $zero, 0x7F
-/* 1310 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 1310 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 1314 */ or     $a3, $zero, $zero
 /* 1318 */ jalr   $t9
 /* 131C */ nop
 /* 1320 */ lw     $gp, 0x40($sp)
 /* 1324 */ beqz   $v0, .L1384
 /* 1328 */ or     $s0, $v0, $zero
-/* 132C */ lw     $t9, GOT_func_800155C4($gp)
+/* 132C */ lw     $t9, GOT_mathRnd($gp)
 /* 1330 */ addiu  $a0, $zero, -0x32
 /* 1334 */ addiu  $a1, $zero, 0x32
 /* 1338 */ jalr   $t9
@@ -1437,7 +1437,7 @@ glabel DIMPushBlock_func_1190
 /* 135C */ lw     $t2, 0x0($t1)
 /* 1360 */ lw     $gp, 0x40($sp)
 /* 1364 */ div.s  $f8, $f4, $f6
-/* 1368 */ lw     $t9, 0x18($t2)  # D_8008C9A4[5]
+/* 1368 */ lw     $t9, 0x18($t2)  # gDLL_amsfx[5]
 /* 136C */ or     $a0, $s0, $zero
 /* 1370 */ add.s  $f16, $f8, $f10
 /* 1374 */ mfc1   $a1, $f16
@@ -1476,7 +1476,7 @@ glabel DIMPushBlock_func_1190
 /* 13EC */ addiu  $a1, $sp, 0xCC
 /* 13F0 */ swc1   $f6, 0x8($s5)
 /* 13F4 */ lh     $t8, 0x0($s1)
-/* 13F8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 13F8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 13FC */ sh     $zero, 0xCE($sp)
 /* 1400 */ sh     $zero, 0xD0($sp)
 /* 1404 */ swc1   $f0, 0xD8($sp)
@@ -1488,7 +1488,7 @@ glabel DIMPushBlock_func_1190
 /* 141C */ lw     $gp, 0x40($sp)
 /* 1420 */ mtc1   $zero, $f0
 /* 1424 */ addiu  $t0, $s5, 0x24
-/* 1428 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1428 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 142C */ addiu  $t1, $sp, 0x138
 /* 1430 */ addiu  $t2, $s5, 0x2C
 /* 1434 */ mfc1   $a1, $f0
@@ -1622,7 +1622,7 @@ glabel DIMPushBlock_func_1190
 /* 1620 */ addiu  $s4, $s6, 0x50
 /* 1624 */ sw     $a0, 0xF0($sp)
 .L1628:
-/* 1628 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1628 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 162C */ lw     $a1, 0x18($s0)
 /* 1630 */ lw     $a2, 0x1C($s0)
 /* 1634 */ lw     $a3, 0x20($s0)
@@ -2167,7 +2167,7 @@ glabel DIMPushBlock_func_1D18
 /* 1DE4 */ lw     $gp, 0x54($sp)
 /* 1DE8 */ lw     $a1, 0x0($s1)
 /* 1DEC */ lw     $a2, 0x4($s1)
-/* 1DF0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1DF0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1DF4 */ lw     $a3, 0x8($s1)
 /* 1DF8 */ sw     $s6, 0x18($sp)
 /* 1DFC */ sw     $s5, 0x14($sp)
@@ -2232,7 +2232,7 @@ glabel DIMPushBlock_func_1D18
 /* 1EE4 */ lw     $gp, 0x54($sp)
 /* 1EE8 */ sw     $zero, 0x10($sp)
 /* 1EEC */ sw     $zero, 0x14($sp)
-/* 1EF0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1EF0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1EF4 */ sw     $zero, 0x18($sp)
 /* 1EF8 */ or     $a0, $s2, $zero
 /* 1EFC */ lw     $t5, 0x0($t5)
@@ -2240,7 +2240,7 @@ glabel DIMPushBlock_func_1D18
 /* 1F04 */ addiu  $a2, $zero, 0x7F
 /* 1F08 */ lw     $t6, 0x0($t5)
 /* 1F0C */ or     $a3, $zero, $zero
-/* 1F10 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1F10 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1F14 */ jalr   $t9
 /* 1F18 */ nop
 /* 1F1C */ lw     $gp, 0x54($sp)
@@ -2255,7 +2255,7 @@ glabel DIMPushBlock_func_1D18
 /* 1F3C */ lw     $t4, 0x68($sp)
 /* 1F40 */ swc1   $f4, 0x170($sp)
 /* 1F44 */ lwc1   $f6, 0x4($s0)
-/* 1F48 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1F48 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1F4C */ addiu  $a0, $sp, 0x140
 /* 1F50 */ swc1   $f6, 0x174($sp)
 /* 1F54 */ lwc1   $f8, 0x8($s0)
@@ -2327,7 +2327,7 @@ glabel DIMPushBlock_func_2020
 /* 2048 */ mtc1   $at, $f4
 /* 204C */ sh     $t6, 0x20($sp)
 /* 2050 */ lh     $t7, 0x2($a2)
-/* 2054 */ lw     $t9, GOT_func_800156B8($gp)
+/* 2054 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 2058 */ or     $a0, $a3, $zero
 /* 205C */ sh     $t7, 0x22($sp)
 /* 2060 */ lh     $t8, 0x4($a2)
@@ -2369,7 +2369,7 @@ glabel DIMPushBlock_func_20A0
 /* 20E8 */ swc1   $f0, 0xA4($s0)
 /* 20EC */ swc1   $f0, 0xA8($s0)
 /* 20F0 */ swc1   $f4, 0xA0($s0)
-/* 20F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 20F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 20F8 */ jalr   $t9
 /* 20FC */ nop
 /* 2100 */ lw     $gp, 0x18($sp)
@@ -2381,7 +2381,7 @@ glabel DIMPushBlock_func_20A0
 /* 2118 */ lwc1   $f10, %lo(ro_54)($at)
 /* 211C */ mul.s  $f16, $f8, $f10
 /* 2120 */ swc1   $f16, 0xB8($s0)
-/* 2124 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2124 */ lw     $t9, GOT_mathRnd($gp)
 /* 2128 */ jalr   $t9
 /* 212C */ nop
 /* 2130 */ mtc1   $v0, $f4
@@ -2658,7 +2658,7 @@ glabel DIMPushBlock_func_225C
 /* 2520 */ addiu  $a0, $zero, 0x19
 /* 2524 */ bc1f   .L259C
 /* 2528 */ nop
-/* 252C */ lw     $t9, GOT_func_800155C4($gp)
+/* 252C */ lw     $t9, GOT_mathRnd($gp)
 /* 2530 */ addiu  $a1, $zero, 0x4B
 /* 2534 */ sw     $v1, 0x5C($sp)
 /* 2538 */ jalr   $t9
@@ -2673,7 +2673,7 @@ glabel DIMPushBlock_func_225C
 /* 255C */ addiu  $a1, $zero, 0x46
 /* 2560 */ mul.s  $f6, $f10, $f18
 /* 2564 */ swc1   $f6, 0xB8($a3)
-/* 2568 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2568 */ lw     $t9, GOT_mathRnd($gp)
 /* 256C */ jalr   $t9
 /* 2570 */ nop
 /* 2574 */ mtc1   $v0, $f8
@@ -2753,7 +2753,7 @@ glabel DIMPushBlock_func_225C
 /* 2694 */ lw     $gp, 0x28($sp)
 /* 2698 */ sw     $zero, 0x10($sp)
 /* 269C */ sw     $zero, 0x14($sp)
-/* 26A0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 26A0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 26A4 */ sw     $zero, 0x18($sp)
 /* 26A8 */ or     $a0, $zero, $zero
 /* 26AC */ lw     $t5, 0x0($t5)
@@ -2761,7 +2761,7 @@ glabel DIMPushBlock_func_225C
 /* 26B4 */ addiu  $a2, $zero, 0x64
 /* 26B8 */ lw     $t6, 0x0($t5)
 /* 26BC */ or     $a3, $zero, $zero
-/* 26C0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 26C0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 26C4 */ jalr   $t9
 /* 26C8 */ nop
 /* 26CC */ b      .L27B0
@@ -2869,10 +2869,10 @@ glabel DIMPushBlock_func_27C8
 /* 2838 */ lw     $a0, 0x78($s0)
 /* 283C */ beqz   $a0, .L2864
 /* 2840 */ nop
-/* 2844 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 2844 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 2848 */ lw     $t3, 0x0($t3)
 /* 284C */ lw     $t4, 0x0($t3)
-/* 2850 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 2850 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 2854 */ jalr   $t9
 /* 2858 */ nop
 /* 285C */ lw     $gp, 0x30($sp)
@@ -2892,10 +2892,10 @@ glabel DIMPushBlock_func_27C8
 /* 288C */ lw     $a0, 0x78($s0)
 /* 2890 */ beqz   $a0, .L28B8
 /* 2894 */ nop
-/* 2898 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 2898 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 289C */ lw     $t6, 0x0($t6)
 /* 28A0 */ lw     $t7, 0x0($t6)
-/* 28A4 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 28A4 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 28A8 */ jalr   $t9
 /* 28AC */ nop
 /* 28B0 */ lw     $gp, 0x30($sp)
@@ -2907,7 +2907,7 @@ glabel DIMPushBlock_func_27C8
 /* 28C0 */ lw     $t0, 0x78($s0)
 /* 28C4 */ bnel   $t0, $zero, .L2908
 /* 28C8 */ lhu    $t3, 0xD4($s0)
-/* 28CC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 28CC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 28D0 */ sw     $zero, 0x10($sp)
 /* 28D4 */ sw     $zero, 0x14($sp)
 /* 28D8 */ lw     $t1, 0x0($t1)
@@ -2916,7 +2916,7 @@ glabel DIMPushBlock_func_27C8
 /* 28E4 */ lw     $t2, 0x0($t1)
 /* 28E8 */ addiu  $a1, $zero, 0xA87
 /* 28EC */ addiu  $a2, $zero, 0x7F
-/* 28F0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 28F0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 28F4 */ addiu  $a3, $s0, 0x78
 /* 28F8 */ jalr   $t9
 /* 28FC */ nop
@@ -2928,7 +2928,7 @@ glabel DIMPushBlock_func_27C8
 /* 2910 */ ori    $t4, $t3, 0x2
 /* 2914 */ sh     $t4, 0xD4($s0)
 /* 2918 */ lh     $t5, 0x0($s1)
-/* 291C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 291C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 2920 */ mtc1   $at, $f4
 /* 2924 */ sh     $zero, 0x52($sp)
 /* 2928 */ sh     $zero, 0x54($sp)
@@ -2996,7 +2996,7 @@ glabel DIMPushBlock_func_27C8
 /* 2A20 */ lw     $gp, 0x30($sp)
 /* 2A24 */ sw     $zero, 0x10($sp)
 /* 2A28 */ sw     $zero, 0x14($sp)
-/* 2A2C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 2A2C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 2A30 */ sw     $zero, 0x18($sp)
 /* 2A34 */ or     $a0, $s1, $zero
 /* 2A38 */ lw     $t1, 0x0($t1)
@@ -3004,7 +3004,7 @@ glabel DIMPushBlock_func_27C8
 /* 2A40 */ addiu  $a2, $zero, 0x7F
 /* 2A44 */ lw     $t2, 0x0($t1)
 /* 2A48 */ or     $a3, $zero, $zero
-/* 2A4C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 2A4C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 2A50 */ jalr   $t9
 /* 2A54 */ nop
 /* 2A58 */ lw     $gp, 0x30($sp)
@@ -3034,7 +3034,7 @@ glabel DIMPushBlock_func_2A74
 /* 2AAC */ nop
 /* 2AB0 */ bc1fl  .L2B08
 /* 2AB4 */ or     $v0, $zero, $zero
-/* 2AB8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 2AB8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 2ABC */ sw     $zero, 0x10($sp)
 /* 2AC0 */ sw     $zero, 0x14($sp)
 /* 2AC4 */ lw     $t6, 0x0($t6)
@@ -3043,7 +3043,7 @@ glabel DIMPushBlock_func_2A74
 /* 2AD0 */ lw     $t7, 0x0($t6)
 /* 2AD4 */ addiu  $a2, $zero, 0x7F
 /* 2AD8 */ or     $a3, $zero, $zero
-/* 2ADC */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2ADC */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 2AE0 */ jalr   $t9
 /* 2AE4 */ nop
 /* 2AE8 */ lw     $gp, 0x28($sp)

@@ -15,17 +15,17 @@ dll_export ECSH_Cup_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80031238, 0x14
 got_import func_80023914, 0x18
 got_import D_8008C950, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import D_8008C958, 0x24
-got_import D_8008C9A4, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_amsfx, 0x28
+got_import gDLL_animseq, 0x2C
 got_import func_8001621C, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9B4, 0x38
+got_import gDLL_expgfx, 0x38
 dll_gp_relocs
     .word ECSH_Cup_setup
     .word ECSH_Cup_control
@@ -84,7 +84,7 @@ glabel ECSH_Cup_setup
 /* 009C */ swc1   $f0, 0x14($v1)
 /* 00A0 */ lh     $t6, 0x1A($a2)
 /* 00A4 */ sw     $t6, 0x20($v1)
-/* 00A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00AC */ sw     $a3, 0x28($sp)
 /* 00B0 */ sw     $v1, 0x24($sp)
 /* 00B4 */ jalr   $t9
@@ -93,7 +93,7 @@ glabel ECSH_Cup_setup
 /* 00C0 */ lw     $gp, 0x18($sp)
 /* 00C4 */ addiu  $a0, $zero, -0x320
 /* 00C8 */ sh     $v0, 0x28($v1)
-/* 00CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 00CC */ lw     $t9, GOT_mathRnd($gp)
 /* 00D0 */ addiu  $a1, $zero, 0x320
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
@@ -213,7 +213,7 @@ glabel ECSH_Cup_control
 /* 028C */ addiu  $at, $zero, 0x7
 /* 0290 */ beq    $t8, $at, .L2E4
 /* 0294 */ nop
-/* 0298 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0298 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 029C */ addiu  $t6, $zero, -0x1
 /* 02A0 */ sw     $t6, 0x10($sp)
 /* 02A4 */ lw     $t7, 0x0($t7)
@@ -222,7 +222,7 @@ glabel ECSH_Cup_control
 /* 02B0 */ lw     $t9, 0x0($t7)
 /* 02B4 */ or     $a0, $s0, $zero
 /* 02B8 */ addiu  $a1, $zero, 0x270
-/* 02BC */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 02BC */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 02C0 */ or     $a2, $zero, $zero
 /* 02C4 */ or     $a3, $zero, $zero
 /* 02C8 */ jalr   $t9
@@ -319,7 +319,7 @@ glabel ECSH_Cup_control
 /* 0418 */ lh     $t9, 0x24($t0)
 /* 041C */ bgtzl  $t9, .L8D8
 /* 0420 */ lw     $ra, 0x2C($sp)
-/* 0424 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0424 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0428 */ sh     $t4, 0x24($t0)
 /* 042C */ addiu  $t8, $zero, -0x1
 /* 0430 */ lw     $t6, 0x0($t6)
@@ -328,7 +328,7 @@ glabel ECSH_Cup_control
 /* 043C */ lw     $t7, 0x0($t6)
 /* 0440 */ or     $a0, $s0, $zero
 /* 0444 */ addiu  $a1, $zero, 0x271
-/* 0448 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0448 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 044C */ or     $a2, $zero, $zero
 /* 0450 */ or     $a3, $zero, $zero
 /* 0454 */ jalr   $t9
@@ -364,7 +364,7 @@ glabel ECSH_Cup_control
 /* 04C8 */ lw     $t8, 0x50($sp)
 /* 04CC */ beql   $t8, $t5, .L514
 /* 04D0 */ lbu    $v1, 0x37($s0)
-/* 04D4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 04D4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 04D8 */ addiu  $t6, $zero, -0x1
 /* 04DC */ sw     $t6, 0x10($sp)
 /* 04E0 */ lw     $t7, 0x0($t7)
@@ -373,7 +373,7 @@ glabel ECSH_Cup_control
 /* 04EC */ lw     $t9, 0x0($t7)
 /* 04F0 */ addiu  $a1, $zero, 0x271
 /* 04F4 */ or     $a2, $zero, $zero
-/* 04F8 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 04F8 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 04FC */ or     $a3, $zero, $zero
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
@@ -393,11 +393,11 @@ glabel ECSH_Cup_control
 /* 0538 */ or     $v0, $zero, $zero
 /* 053C */ sb     $v0, 0x37($s0)
 .L540:
-/* 0540 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0540 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0544 */ or     $a0, $s0, $zero
 /* 0548 */ lw     $t6, 0x0($t6)
 /* 054C */ lw     $t7, 0x0($t6)
-/* 0550 */ lw     $t9, 0x44($t7)  # D_8008C9A4[16]
+/* 0550 */ lw     $t9, 0x44($t7)  # gDLL_amsfx[16]
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ b      .L8D4
@@ -413,20 +413,20 @@ glabel ECSH_Cup_control
 /* 0580 */ lw     $t9, 0x20($t0)
 /* 0584 */ bne    $t7, $t9, .L630
 /* 0588 */ nop
-/* 058C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 058C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0590 */ sw     $t0, 0x54($sp)
 /* 0594 */ or     $a0, $zero, $zero
 /* 0598 */ lw     $t8, 0x0($t8)
 /* 059C */ or     $a1, $s0, $zero
 /* 05A0 */ addiu  $a2, $zero, -0x1
 /* 05A4 */ lw     $t6, 0x0($t8)
-/* 05A8 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 05A8 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x28($sp)
 /* 05B8 */ sw     $zero, 0x10($sp)
 /* 05BC */ sw     $zero, 0x14($sp)
-/* 05C0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 05C0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 05C4 */ sw     $zero, 0x18($sp)
 /* 05C8 */ or     $a0, $zero, $zero
 /* 05CC */ lw     $t7, 0x0($t7)
@@ -434,13 +434,13 @@ glabel ECSH_Cup_control
 /* 05D4 */ addiu  $a2, $zero, 0x57
 /* 05D8 */ lw     $t8, 0x0($t7)
 /* 05DC */ or     $a3, $zero, $zero
-/* 05E0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 05E0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x28($sp)
 /* 05F0 */ sw     $zero, 0x10($sp)
 /* 05F4 */ sw     $zero, 0x14($sp)
-/* 05F8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05F8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05FC */ sw     $zero, 0x18($sp)
 /* 0600 */ or     $a0, $s0, $zero
 /* 0604 */ lw     $t6, 0x0($t6)
@@ -448,14 +448,14 @@ glabel ECSH_Cup_control
 /* 060C */ addiu  $a2, $zero, 0x7F
 /* 0610 */ lw     $t7, 0x0($t6)
 /* 0614 */ or     $a3, $zero, $zero
-/* 0618 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0618 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $gp, 0x28($sp)
 /* 0628 */ b      .L670
 /* 062C */ lw     $t0, 0x54($sp)
 .L630:
-/* 0630 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0630 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0634 */ sw     $zero, 0x10($sp)
 /* 0638 */ sw     $zero, 0x14($sp)
 /* 063C */ lw     $t8, 0x0($t8)
@@ -464,7 +464,7 @@ glabel ECSH_Cup_control
 /* 0648 */ lw     $t6, 0x0($t8)
 /* 064C */ or     $a0, $s0, $zero
 /* 0650 */ addiu  $a1, $zero, 0x33F
-/* 0654 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0654 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0658 */ addiu  $a2, $zero, 0x1E
 /* 065C */ or     $a3, $zero, $zero
 /* 0660 */ jalr   $t9
@@ -623,13 +623,13 @@ glabel ECSH_Cup_control
 /* 08A0 */ lw     $t8, 0x20($t0)
 /* 08A4 */ bnel   $t6, $t8, .L8D8
 /* 08A8 */ lw     $ra, 0x2C($sp)
-/* 08AC */ lw     $t7, GOT_D_8008C97C($gp)
+/* 08AC */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 08B0 */ addiu  $a0, $zero, 0x1
 /* 08B4 */ or     $a1, $s0, $zero
 /* 08B8 */ lw     $t7, 0x0($t7)
 /* 08BC */ addiu  $a2, $zero, -0x1
 /* 08C0 */ lw     $t9, 0x0($t7)
-/* 08C4 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 08C4 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lw     $gp, 0x28($sp)
@@ -681,10 +681,10 @@ glabel ECSH_Cup_free
 /* 0958 */ sw     $ra, 0x1C($sp)
 /* 095C */ sw     $gp, 0x18($sp)
 /* 0960 */ sw     $a1, 0x24($sp)
-/* 0964 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0964 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0968 */ lw     $t6, 0x0($t6)
 /* 096C */ lw     $t7, 0x0($t6)
-/* 0970 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0970 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0974 */ jalr   $t9
 /* 0978 */ nop
 /* 097C */ lw     $gp, 0x18($sp)

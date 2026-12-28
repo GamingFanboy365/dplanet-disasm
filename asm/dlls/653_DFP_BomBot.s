@@ -20,16 +20,16 @@ got_import func_80023914, 0x14
 got_import D_8008C958, 0x18
 got_import func_80022338, 0x1C
 got_import func_8001621C, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80060B20, 0x28
-got_import D_8008C9C4, 0x2C
+got_import gDLL_partfx, 0x2C
 got_import func_80016298, 0x30
 got_import func_80025F40, 0x34
 got_import func_80014670, 0x38
 got_import func_800147EC, 0x3C
 got_import func_80035000, 0x40
-got_import D_8008C9B8, 0x44
-got_import D_8008C9B4, 0x48
+got_import gDLL_modgfx, 0x44
+got_import gDLL_expgfx, 0x48
 dll_gp_relocs
     .word DFP_BomBot_setup
     .word DFP_BomBot_control
@@ -151,7 +151,7 @@ glabel DFP_BomBot_control
 /* 0188 */ nop
 /* 018C */ bc1f   .L208
 /* 0190 */ nop
-/* 0194 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0194 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0198 */ sw     $zero, 0x10($sp)
 /* 019C */ sw     $zero, 0x14($sp)
 /* 01A0 */ lw     $t3, 0x0($t3)
@@ -160,7 +160,7 @@ glabel DFP_BomBot_control
 /* 01AC */ lw     $t4, 0x0($t3)
 /* 01B0 */ addiu  $a1, $zero, 0x424
 /* 01B4 */ addiu  $a2, $zero, 0x7F
-/* 01B8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 01B8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 01BC */ or     $a3, $s1, $zero
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
@@ -173,10 +173,10 @@ glabel DFP_BomBot_control
 /* 01DC */ nop
 /* 01E0 */ bc1f   .L208
 /* 01E4 */ nop
-/* 01E8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01E8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01EC */ lw     $t5, 0x0($t5)
 /* 01F0 */ lw     $t6, 0x0($t5)
-/* 01F4 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 01F4 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x30($sp)
@@ -191,7 +191,7 @@ glabel DFP_BomBot_control
 /* 0220 */ lw     $gp, 0x30($sp)
 /* 0224 */ addiu  $t7, $zero, -0x1
 /* 0228 */ sw     $t7, 0x10($sp)
-/* 022C */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 022C */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0230 */ sw     $zero, 0x14($sp)
 /* 0234 */ or     $a0, $s0, $zero
 /* 0238 */ lw     $t8, 0x0($t8)
@@ -199,7 +199,7 @@ glabel DFP_BomBot_control
 /* 0240 */ or     $a2, $zero, $zero
 /* 0244 */ lw     $t0, 0x0($t8)
 /* 0248 */ addiu  $a3, $zero, 0x4
-/* 024C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 024C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $t1, 0xDC($s0)
@@ -265,7 +265,7 @@ glabel DFP_BomBot_control
 /* 0340 */ lw     $gp, 0x30($sp)
 /* 0344 */ sw     $zero, 0x10($sp)
 /* 0348 */ sw     $zero, 0x14($sp)
-/* 034C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 034C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0350 */ sw     $zero, 0x18($sp)
 /* 0354 */ or     $a0, $s0, $zero
 /* 0358 */ lw     $t6, 0x0($t6)
@@ -273,7 +273,7 @@ glabel DFP_BomBot_control
 /* 0360 */ addiu  $a2, $zero, 0x7F
 /* 0364 */ lw     $t7, 0x0($t6)
 /* 0368 */ or     $a3, $zero, $zero
-/* 036C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 036C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $gp, 0x30($sp)
@@ -319,7 +319,7 @@ glabel DFP_BomBot_control
 /* 0410 */ lw     $gp, 0x30($sp)
 /* 0414 */ sw     $zero, 0x10($sp)
 /* 0418 */ sw     $zero, 0x14($sp)
-/* 041C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 041C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0420 */ sw     $zero, 0x18($sp)
 /* 0424 */ or     $a0, $s0, $zero
 /* 0428 */ lw     $t3, 0x0($t3)
@@ -327,7 +327,7 @@ glabel DFP_BomBot_control
 /* 0430 */ addiu  $a2, $zero, 0x7F
 /* 0434 */ lw     $t4, 0x0($t3)
 /* 0438 */ or     $a3, $zero, $zero
-/* 043C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 043C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
 /* 0448 */ lw     $gp, 0x30($sp)
@@ -418,31 +418,31 @@ glabel DFP_BomBot_free
 /* 0564 */ lw     $a1, 0x0($v0)
 /* 0568 */ beqz   $a1, .L59C
 /* 056C */ nop
-/* 0570 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0570 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0574 */ sw     $v0, 0x24($sp)
 /* 0578 */ or     $a0, $a1, $zero
 /* 057C */ lw     $t7, 0x0($t7)
 /* 0580 */ lw     $t8, 0x0($t7)
-/* 0584 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0584 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ lw     $v0, 0x24($sp)
 /* 0594 */ lw     $gp, 0x18($sp)
 /* 0598 */ sw     $zero, 0x0($v0)
 .L59C:
-/* 059C */ lw     $t0, GOT_D_8008C9B8($gp)
+/* 059C */ lw     $t0, GOT_gDLL_modgfx($gp)
 /* 05A0 */ lw     $a0, 0x28($sp)
 /* 05A4 */ lw     $t0, 0x0($t0)
 /* 05A8 */ lw     $t1, 0x0($t0)
-/* 05AC */ lw     $t9, 0x18($t1)  # D_8008C9B8[5]
+/* 05AC */ lw     $t9, 0x18($t1)  # gDLL_modgfx[5]
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x18($sp)
 /* 05BC */ lw     $a0, 0x28($sp)
-/* 05C0 */ lw     $t2, GOT_D_8008C9B4($gp)
+/* 05C0 */ lw     $t2, GOT_gDLL_expgfx($gp)
 /* 05C4 */ lw     $t2, 0x0($t2)
 /* 05C8 */ lw     $t3, 0x0($t2)
-/* 05CC */ lw     $t9, 0x18($t3)  # D_8008C9B4[5]
+/* 05CC */ lw     $t9, 0x18($t3)  # gDLL_expgfx[5]
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x18($sp)

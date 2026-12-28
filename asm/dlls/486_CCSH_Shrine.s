@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_80014670, 0x14
-got_import D_8008C99C, 0x18
+got_import gDLL_amseq, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import func_80023914, 0x24
@@ -25,10 +25,10 @@ got_import D_8008C950, 0x28
 got_import func_80031238, 0x2C
 got_import func_800147EC, 0x30
 got_import func_8001621C, 0x34
-got_import D_8008C97C, 0x38
-got_import D_8008C9B8, 0x3C
+got_import gDLL_animseq, 0x38
+got_import gDLL_modgfx, 0x3C
 got_import func_80022338, 0x40
-got_import D_8008C9F4, 0x44
+got_import gDLL_gameplay, 0x44
 got_import func_80035000, 0x48
 got_import func_80000860, 0x4C
 got_import D_80092A7C, 0x50
@@ -129,7 +129,7 @@ glabel CCSH_Shrine_setup
 /* 0120 */ lw     $gp, 0x28($sp)
 /* 0124 */ addiu  $t9, $zero, 0xC
 /* 0128 */ addiu  $t0, $zero, 0x1E
-/* 012C */ lw     $t2, GOT_D_8008C99C($gp)
+/* 012C */ lw     $t2, GOT_gDLL_amseq($gp)
 /* 0130 */ addiu  $t1, $zero, 0xC8
 /* 0134 */ sh     $t9, 0x4($s0)
 /* 0138 */ sh     $t0, 0x8($s0)
@@ -140,7 +140,7 @@ glabel CCSH_Shrine_setup
 /* 014C */ lw     $t3, 0x0($t2)
 /* 0150 */ addiu  $a1, $zero, 0x2B
 /* 0154 */ addiu  $a2, $zero, 0x50
-/* 0158 */ lw     $t9, 0x18($t3)  # D_8008C99C[5]
+/* 0158 */ lw     $t9, 0x18($t3)  # gDLL_amseq[5]
 /* 015C */ addiu  $a3, $zero, 0x1
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
@@ -237,12 +237,12 @@ glabel CCSH_Shrine_control
 /* 02C0 */ lh     $v0, 0x4($s0)
 /* 02C4 */ sh     $zero, 0x6($s0)
 .L2C8:
-/* 02C8 */ lw     $t1, GOT_D_8008C99C($gp)
+/* 02C8 */ lw     $t1, GOT_gDLL_amseq($gp)
 /* 02CC */ addiu  $a0, $zero, 0x2
 /* 02D0 */ andi   $a1, $v0, 0xFF
 /* 02D4 */ lw     $t1, 0x0($t1)
 /* 02D8 */ lw     $t2, 0x0($t1)
-/* 02DC */ lw     $t9, 0x38($t2)  # D_8008C99C[13]
+/* 02DC */ lw     $t9, 0x38($t2)  # gDLL_amseq[13]
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x20($sp)
@@ -274,12 +274,12 @@ glabel CCSH_Shrine_control
 /* 0344 */ lh     $v1, 0x8($s0)
 /* 0348 */ sh     $zero, 0xA($s0)
 .L34C:
-/* 034C */ lw     $t7, GOT_D_8008C99C($gp)
+/* 034C */ lw     $t7, GOT_gDLL_amseq($gp)
 /* 0350 */ addiu  $a0, $zero, 0x3
 /* 0354 */ andi   $a1, $v1, 0xFF
 /* 0358 */ lw     $t7, 0x0($t7)
 /* 035C */ lw     $t8, 0x0($t7)
-/* 0360 */ lw     $t9, 0x38($t8)  # D_8008C99C[13]
+/* 0360 */ lw     $t9, 0x38($t8)  # gDLL_amseq[13]
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lw     $gp, 0x20($sp)
@@ -298,7 +298,7 @@ glabel CCSH_Shrine_control
 /* 039C */ sh     $zero, 0x2($s0)
 /* 03A0 */ bnel   $t3, $zero, .LC6C
 /* 03A4 */ lw     $ra, 0x24($sp)
-/* 03A8 */ lw     $t4, GOT_D_8008C99C($gp)
+/* 03A8 */ lw     $t4, GOT_gDLL_amseq($gp)
 /* 03AC */ lh     $a3, 0x8($s0)
 /* 03B0 */ sw     $zero, 0x10($sp)
 /* 03B4 */ lw     $t4, 0x0($t4)
@@ -306,7 +306,7 @@ glabel CCSH_Shrine_control
 /* 03BC */ addiu  $a1, $zero, 0x2C
 /* 03C0 */ lw     $t5, 0x0($t4)
 /* 03C4 */ addiu  $a2, $zero, 0x50
-/* 03C8 */ lw     $t9, 0x18($t5)  # D_8008C99C[5]
+/* 03C8 */ lw     $t9, 0x18($t5)  # gDLL_amseq[5]
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x20($sp)
@@ -374,13 +374,13 @@ glabel CCSH_Shrine_control
 /* 04C0 */ nop
 /* 04C4 */ addiu  $v0, $zero, 0x1
 .L4C8:
-/* 04C8 */ lw     $t2, GOT_D_8008C99C($gp)
+/* 04C8 */ lw     $t2, GOT_gDLL_amseq($gp)
 /* 04CC */ swc1   $f2, 0x2C($sp)
 /* 04D0 */ addiu  $a0, $zero, 0x3
 /* 04D4 */ lw     $t2, 0x0($t2)
 /* 04D8 */ andi   $a1, $v0, 0xFF
 /* 04DC */ lw     $t3, 0x0($t2)
-/* 04E0 */ lw     $t9, 0x38($t3)  # D_8008C99C[13]
+/* 04E0 */ lw     $t9, 0x38($t3)  # gDLL_amseq[13]
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lui    $at, 0x4348
@@ -402,12 +402,12 @@ glabel CCSH_Shrine_control
 /* 052C */ nop
 /* 0530 */ addiu  $v0, $zero, 0x1
 .L534:
-/* 0534 */ lw     $t8, GOT_D_8008C99C($gp)
+/* 0534 */ lw     $t8, GOT_gDLL_amseq($gp)
 /* 0538 */ addiu  $a0, $zero, 0x2
 /* 053C */ andi   $a1, $v0, 0xFF
 /* 0540 */ lw     $t8, 0x0($t8)
 /* 0544 */ lw     $t0, 0x0($t8)
-/* 0548 */ lw     $t9, 0x38($t0)  # D_8008C99C[13]
+/* 0548 */ lw     $t9, 0x38($t0)  # gDLL_amseq[13]
 /* 054C */ jalr   $t9
 /* 0550 */ nop
 /* 0554 */ lw     $gp, 0x20($sp)
@@ -476,11 +476,11 @@ glabel CCSH_Shrine_control
 /* 0640 */ lw     $gp, 0x20($sp)
 /* 0644 */ or     $a0, $zero, $zero
 /* 0648 */ lw     $a1, 0x50($sp)
-/* 064C */ lw     $t4, GOT_D_8008C97C($gp)
+/* 064C */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0650 */ addiu  $a2, $zero, -0x1
 /* 0654 */ lw     $t4, 0x0($t4)
 /* 0658 */ lw     $t5, 0x0($t4)
-/* 065C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 065C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x20($sp)
@@ -537,10 +537,10 @@ glabel CCSH_Shrine_control
 /* 0734 */ nop
 /* 0738 */ lw     $gp, 0x20($sp)
 /* 073C */ addiu  $a0, $s0, 0xC
-/* 0740 */ lw     $t1, GOT_D_8008C9B8($gp)
+/* 0740 */ lw     $t1, GOT_gDLL_modgfx($gp)
 /* 0744 */ lw     $t1, 0x0($t1)
 /* 0748 */ lw     $t2, 0x0($t1)
-/* 074C */ lw     $t9, 0x20($t2)  # D_8008C9B8[7]
+/* 074C */ lw     $t9, 0x20($t2)  # gDLL_modgfx[7]
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ b      .LC68
@@ -585,25 +585,25 @@ glabel CCSH_Shrine_control
 /* 07E8 */ sb     $t8, 0xE($s0)
 /* 07EC */ bne    $t1, $at, .LC68
 /* 07F0 */ sh     $t0, 0x2($s0)
-/* 07F4 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 07F4 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 07F8 */ addiu  $a0, $zero, 0x3
 /* 07FC */ lw     $a1, 0x50($sp)
 /* 0800 */ lw     $t2, 0x0($t2)
 /* 0804 */ addiu  $a2, $zero, -0x1
 /* 0808 */ lw     $t9, 0x0($t2)
-/* 080C */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 080C */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
 /* 0818 */ b      .LC68
 /* 081C */ lw     $gp, 0x20($sp)
 .L820:
-/* 0820 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0820 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0824 */ addiu  $a0, $zero, 0x5
 /* 0828 */ lw     $a1, 0x50($sp)
 /* 082C */ lw     $t3, 0x0($t3)
 /* 0830 */ addiu  $a2, $zero, -0x1
 /* 0834 */ lw     $t4, 0x0($t3)
-/* 0838 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 0838 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 083C */ jalr   $t9
 /* 0840 */ nop
 /* 0844 */ lw     $gp, 0x20($sp)
@@ -614,13 +614,13 @@ glabel CCSH_Shrine_control
 /* 0858 */ b      .LC68
 /* 085C */ sh     $t6, 0xA($s0)
 .L860:
-/* 0860 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0860 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0864 */ addiu  $a0, $zero, 0x4
 /* 0868 */ lw     $a1, 0x50($sp)
 /* 086C */ lw     $t7, 0x0($t7)
 /* 0870 */ addiu  $a2, $zero, -0x1
 /* 0874 */ lw     $t8, 0x0($t7)
-/* 0878 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0878 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 087C */ jalr   $t9
 /* 0880 */ nop
 /* 0884 */ lw     $gp, 0x20($sp)
@@ -631,7 +631,7 @@ glabel CCSH_Shrine_control
 /* 0898 */ b      .LC68
 /* 089C */ sh     $t1, 0xA($s0)
 .L8A0:
-/* 08A0 */ lw     $t4, GOT_D_8008C99C($gp)
+/* 08A0 */ lw     $t4, GOT_gDLL_amseq($gp)
 /* 08A4 */ lbu    $a3, 0x9($s0)
 /* 08A8 */ sw     $zero, 0x10($sp)
 /* 08AC */ lw     $t4, 0x0($t4)
@@ -640,20 +640,20 @@ glabel CCSH_Shrine_control
 /* 08B8 */ lw     $t5, 0x0($t4)
 /* 08BC */ addiu  $a0, $zero, 0x3
 /* 08C0 */ addiu  $a1, $zero, 0x35
-/* 08C4 */ lw     $t9, 0x18($t5)  # D_8008C99C[5]
+/* 08C4 */ lw     $t9, 0x18($t5)  # gDLL_amseq[5]
 /* 08C8 */ addiu  $a2, $zero, 0x50
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ lw     $gp, 0x20($sp)
 /* 08D8 */ addiu  $t6, $zero, 0x1
 /* 08DC */ sh     $t6, 0xA($s0)
-/* 08E0 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 08E0 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 08E4 */ lw     $a1, 0x50($sp)
 /* 08E8 */ addiu  $a0, $zero, 0x2
 /* 08EC */ lw     $t7, 0x0($t7)
 /* 08F0 */ addiu  $a2, $zero, -0x1
 /* 08F4 */ lw     $t8, 0x0($t7)
-/* 08F8 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 08F8 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
 /* 0904 */ lw     $gp, 0x20($sp)
@@ -762,7 +762,7 @@ glabel CCSH_Shrine_control
 /* 0A94 */ nop
 /* 0A98 */ beqz   $v0, .LB08
 /* 0A9C */ lw     $gp, 0x20($sp)
-/* 0AA0 */ lw     $t6, GOT_D_8008C99C($gp)
+/* 0AA0 */ lw     $t6, GOT_gDLL_amseq($gp)
 /* 0AA4 */ addiu  $t3, $zero, 0x1
 /* 0AA8 */ sh     $t3, 0x8($s0)
 /* 0AAC */ lw     $t6, 0x0($t6)
@@ -771,7 +771,7 @@ glabel CCSH_Shrine_control
 /* 0AB8 */ lw     $t7, 0x0($t6)
 /* 0ABC */ sll    $t4, $a3, 16
 /* 0AC0 */ sra    $a3, $t4, 16
-/* 0AC4 */ lw     $t9, 0x18($t7)  # D_8008C99C[5]
+/* 0AC4 */ lw     $t9, 0x18($t7)  # gDLL_amseq[5]
 /* 0AC8 */ addiu  $a0, $zero, 0x3
 /* 0ACC */ addiu  $a1, $zero, 0x2C
 /* 0AD0 */ jalr   $t9
@@ -797,7 +797,7 @@ glabel CCSH_Shrine_control
 /* 0B1C */ lw     $gp, 0x20($sp)
 /* 0B20 */ lbu    $a3, 0x9($s0)
 /* 0B24 */ sw     $zero, 0x10($sp)
-/* 0B28 */ lw     $t3, GOT_D_8008C99C($gp)
+/* 0B28 */ lw     $t3, GOT_gDLL_amseq($gp)
 /* 0B2C */ sll    $t1, $a3, 16
 /* 0B30 */ sra    $a3, $t1, 16
 /* 0B34 */ lw     $t3, 0x0($t3)
@@ -805,19 +805,19 @@ glabel CCSH_Shrine_control
 /* 0B3C */ addiu  $a1, $zero, 0x2A
 /* 0B40 */ lw     $t4, 0x0($t3)
 /* 0B44 */ addiu  $a2, $zero, 0x50
-/* 0B48 */ lw     $t9, 0x18($t4)  # D_8008C99C[5]
+/* 0B48 */ lw     $t9, 0x18($t4)  # gDLL_amseq[5]
 /* 0B4C */ jalr   $t9
 /* 0B50 */ nop
 /* 0B54 */ lw     $gp, 0x20($sp)
 /* 0B58 */ addiu  $t5, $zero, 0x1
 /* 0B5C */ sh     $t5, 0xA($s0)
-/* 0B60 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0B60 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0B64 */ lw     $a1, 0x50($sp)
 /* 0B68 */ addiu  $a0, $zero, 0x1
 /* 0B6C */ lw     $t6, 0x0($t6)
 /* 0B70 */ addiu  $a2, $zero, -0x1
 /* 0B74 */ lw     $t7, 0x0($t6)
-/* 0B78 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0B78 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ b      .LC68
@@ -850,7 +850,7 @@ glabel CCSH_Shrine_control
 /* 0BE8 */ lw     $gp, 0x20($sp)
 /* 0BEC */ addiu  $t8, $zero, 0x5
 /* 0BF0 */ sb     $t8, 0xF($s0)
-/* 0BF4 */ lw     $t2, GOT_D_8008C99C($gp)
+/* 0BF4 */ lw     $t2, GOT_gDLL_amseq($gp)
 /* 0BF8 */ lbu    $a3, 0x9($s0)
 /* 0BFC */ sw     $zero, 0x10($sp)
 /* 0C00 */ lw     $t2, 0x0($t2)
@@ -859,7 +859,7 @@ glabel CCSH_Shrine_control
 /* 0C0C */ lw     $t3, 0x0($t2)
 /* 0C10 */ addiu  $a0, $zero, 0x3
 /* 0C14 */ addiu  $a1, $zero, 0x2C
-/* 0C18 */ lw     $t9, 0x18($t3)  # D_8008C99C[5]
+/* 0C18 */ lw     $t9, 0x18($t3)  # gDLL_amseq[5]
 /* 0C1C */ addiu  $a2, $zero, 0x50
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
@@ -872,10 +872,10 @@ glabel CCSH_Shrine_control
 /* 0C40 */ lw     $gp, 0x20($sp)
 /* 0C44 */ addiu  $a0, $zero, 0xB
 /* 0C48 */ addiu  $a1, $zero, 0x6
-/* 0C4C */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0C4C */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0C50 */ lw     $t4, 0x0($t4)
 /* 0C54 */ lw     $t5, 0x0($t4)
-/* 0C58 */ lw     $t9, 0x44($t5)  # D_8008C9F4[16]
+/* 0C58 */ lw     $t9, 0x44($t5)  # gDLL_gameplay[16]
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ lw     $gp, 0x20($sp)
@@ -927,28 +927,28 @@ glabel CCSH_Shrine_free
 /* 0CEC */ sw     $ra, 0x1C($sp)
 /* 0CF0 */ sw     $gp, 0x18($sp)
 /* 0CF4 */ sw     $a1, 0x24($sp)
-/* 0CF8 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0CF8 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0CFC */ lw     $t6, 0x0($t6)
 /* 0D00 */ lw     $t7, 0x0($t6)
-/* 0D04 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0D04 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 0D08 */ jalr   $t9
 /* 0D0C */ nop
 /* 0D10 */ lw     $gp, 0x18($sp)
 /* 0D14 */ addiu  $a0, $zero, 0x3
 /* 0D18 */ or     $a1, $zero, $zero
-/* 0D1C */ lw     $t8, GOT_D_8008C99C($gp)
+/* 0D1C */ lw     $t8, GOT_gDLL_amseq($gp)
 /* 0D20 */ lw     $t8, 0x0($t8)
 /* 0D24 */ lw     $t0, 0x0($t8)
-/* 0D28 */ lw     $t9, 0x38($t0)  # D_8008C99C[13]
+/* 0D28 */ lw     $t9, 0x38($t0)  # gDLL_amseq[13]
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
 /* 0D34 */ lw     $gp, 0x18($sp)
 /* 0D38 */ addiu  $a0, $zero, 0x2
 /* 0D3C */ or     $a1, $zero, $zero
-/* 0D40 */ lw     $t1, GOT_D_8008C99C($gp)
+/* 0D40 */ lw     $t1, GOT_gDLL_amseq($gp)
 /* 0D44 */ lw     $t1, 0x0($t1)
 /* 0D48 */ lw     $t2, 0x0($t1)
-/* 0D4C */ lw     $t9, 0x38($t2)  # D_8008C99C[13]
+/* 0D4C */ lw     $t9, 0x38($t2)  # gDLL_amseq[13]
 /* 0D50 */ jalr   $t9
 /* 0D54 */ nop
 /* 0D58 */ lw     $gp, 0x18($sp)
@@ -1021,12 +1021,12 @@ glabel CCSH_Shrine_func_D90
 /* 0E3C */ lh     $v1, 0x8($s0)
 /* 0E40 */ sh     $zero, 0xA($s0)
 .LE44:
-/* 0E44 */ lw     $t1, GOT_D_8008C99C($gp)
+/* 0E44 */ lw     $t1, GOT_gDLL_amseq($gp)
 /* 0E48 */ addiu  $a0, $zero, 0x3
 /* 0E4C */ andi   $a1, $v1, 0xFF
 /* 0E50 */ lw     $t1, 0x0($t1)
 /* 0E54 */ lw     $t2, 0x0($t1)
-/* 0E58 */ lw     $t9, 0x38($t2)  # D_8008C99C[13]
+/* 0E58 */ lw     $t9, 0x38($t2)  # gDLL_amseq[13]
 /* 0E5C */ jalr   $t9
 /* 0E60 */ nop
 /* 0E64 */ lw     $gp, 0x38($sp)
@@ -1172,7 +1172,7 @@ glabel CCSH_Shrine_func_D90
 /* 1060 */ b      .L10A8
 /* 1064 */ lw     $gp, 0x38($sp)
 .L1068:
-/* 1068 */ lw     $t4, GOT_D_8008C99C($gp)
+/* 1068 */ lw     $t4, GOT_gDLL_amseq($gp)
 /* 106C */ addiu  $t2, $zero, 0x64
 /* 1070 */ sh     $t2, 0x8($s0)
 /* 1074 */ lbu    $a3, 0x9($s0)
@@ -1182,7 +1182,7 @@ glabel CCSH_Shrine_func_D90
 /* 1084 */ lw     $t5, 0x0($t4)
 /* 1088 */ sra    $a3, $t9, 16
 /* 108C */ addiu  $a0, $zero, 0x3
-/* 1090 */ lw     $t9, 0x18($t5)  # D_8008C99C[5]
+/* 1090 */ lw     $t9, 0x18($t5)  # gDLL_amseq[5]
 /* 1094 */ addiu  $a1, $zero, 0x2D
 /* 1098 */ addiu  $a2, $zero, 0x50
 /* 109C */ jalr   $t9
@@ -1209,11 +1209,11 @@ glabel CCSH_Shrine_func_D90
 /* 10E4 */ andi   $t8, $v0, 0x8000
 /* 10E8 */ beqz   $t8, .L1120
 /* 10EC */ lw     $gp, 0x38($sp)
-/* 10F0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 10F0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 10F4 */ lb     $a0, 0x63($s6)
 /* 10F8 */ lw     $t0, 0x0($t0)
 /* 10FC */ lw     $t1, 0x0($t0)
-/* 1100 */ lw     $t9, 0x4C($t1)  # D_8008C97C[18]
+/* 1100 */ lw     $t9, 0x4C($t1)  # gDLL_animseq[18]
 /* 1104 */ jalr   $t9
 /* 1108 */ nop
 /* 110C */ lw     $gp, 0x38($sp)
@@ -1229,11 +1229,11 @@ glabel CCSH_Shrine_func_D90
 /* 1130 */ andi   $t3, $v0, 0x4000
 /* 1134 */ beqz   $t3, .L1168
 /* 1138 */ lw     $gp, 0x38($sp)
-/* 113C */ lw     $t4, GOT_D_8008C97C($gp)
+/* 113C */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 1140 */ lb     $a0, 0x63($s6)
 /* 1144 */ lw     $t4, 0x0($t4)
 /* 1148 */ lw     $t5, 0x0($t4)
-/* 114C */ lw     $t9, 0x4C($t5)  # D_8008C97C[18]
+/* 114C */ lw     $t9, 0x4C($t5)  # gDLL_animseq[18]
 /* 1150 */ jalr   $t9
 /* 1154 */ nop
 /* 1158 */ lw     $gp, 0x38($sp)

@@ -18,10 +18,10 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80014670, 0x14
 got_import D_8008C950, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_80023A18, 0x20
 got_import func_80023914, 0x24
-got_import D_8008C9A0, 0x28
+got_import gDLL_amseq2, 0x28
 got_import func_800311E4, 0x2C
 got_import func_80035000, 0x30
 got_import func_80016298, 0x34
@@ -202,7 +202,7 @@ glabel CFWindLift_control
 /* 0244 */ lw     $a0, 0x10($s3)
 /* 0248 */ bnel   $a0, $zero, .L290
 /* 024C */ lw     $t8, 0x18($s3)
-/* 0250 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0250 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0254 */ sw     $zero, 0x10($sp)
 /* 0258 */ sw     $zero, 0x14($sp)
 /* 025C */ lw     $t6, 0x0($t6)
@@ -211,7 +211,7 @@ glabel CFWindLift_control
 /* 0268 */ lw     $t7, 0x0($t6)
 /* 026C */ addiu  $a1, $zero, 0x124
 /* 0270 */ addiu  $a2, $zero, 0x7F
-/* 0274 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0274 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0278 */ addiu  $a3, $s3, 0x10
 /* 027C */ jalr   $t9
 /* 0280 */ nop
@@ -222,14 +222,14 @@ glabel CFWindLift_control
 /* 0290 */ lui    $at, 0x4270
 /* 0294 */ mtc1   $at, $f8
 /* 0298 */ mtc1   $t8, $f4
-/* 029C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 029C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 02A0 */ lui    $at, 0x3F80
 /* 02A4 */ cvt.s.w $f6, $f4
 /* 02A8 */ lw     $t0, 0x0($t0)
 /* 02AC */ mtc1   $at, $f16
 /* 02B0 */ lw     $t1, 0x0($t0)
 /* 02B4 */ div.s  $f10, $f6, $f8
-/* 02B8 */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 02B8 */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 02BC */ add.s  $f18, $f10, $f16
 /* 02C0 */ mfc1   $a1, $f18
 /* 02C4 */ jalr   $t9
@@ -285,7 +285,7 @@ glabel CFWindLift_control
 /* 037C */ lw     $t9, 0x10($s3)
 /* 0380 */ bnez   $t9, .L3C4
 /* 0384 */ nop
-/* 0388 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0388 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 038C */ sw     $zero, 0x10($sp)
 /* 0390 */ sw     $zero, 0x14($sp)
 /* 0394 */ lw     $t3, 0x0($t3)
@@ -294,7 +294,7 @@ glabel CFWindLift_control
 /* 03A0 */ lw     $t2, 0x0($t3)
 /* 03A4 */ addiu  $a1, $zero, 0x124
 /* 03A8 */ addiu  $a2, $zero, 0x7F
-/* 03AC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 03AC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 03B0 */ addiu  $a3, $s3, 0x10
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
@@ -323,12 +323,12 @@ glabel CFWindLift_control
 /* 040C */ add.s  $f10, $f0, $f8
 /* 0410 */ swc1   $f10, 0x14($s3)
 .L414:
-/* 0414 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0414 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0418 */ lw     $a0, 0x10($s3)
 /* 041C */ lw     $a1, 0x14($s3)
 /* 0420 */ lw     $t4, 0x0($t4)
 /* 0424 */ lw     $t5, 0x0($t4)
-/* 0428 */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 0428 */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ lw     $gp, 0x40($sp)
@@ -353,7 +353,7 @@ glabel CFWindLift_control
 /* 047C */ bnez   $t0, .L4C0
 /* 0480 */ nop
 /* 0484 */ lbu    $t6, 0x170($s3)
-/* 0488 */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 0488 */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 048C */ or     $a0, $s0, $zero
 /* 0490 */ ori    $t3, $t6, 0x80
 /* 0494 */ sb     $t3, 0x170($s3)
@@ -363,7 +363,7 @@ glabel CFWindLift_control
 /* 04A4 */ lw     $t4, 0x0($t2)
 /* 04A8 */ or     $a2, $zero, $zero
 /* 04AC */ or     $a3, $zero, $zero
-/* 04B0 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 04B0 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ lw     $gp, 0x40($sp)
@@ -389,7 +389,7 @@ glabel CFWindLift_control
 /* 0504 */ srl    $t1, $t0, 31
 /* 0508 */ beql   $t1, $zero, .L550
 /* 050C */ lbu    $t5, 0x2C($s3)
-/* 0510 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 0510 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 0514 */ sw     $zero, 0x10($sp)
 /* 0518 */ or     $a0, $s0, $zero
 /* 051C */ lw     $t6, 0x0($t6)
@@ -397,7 +397,7 @@ glabel CFWindLift_control
 /* 0524 */ or     $a2, $zero, $zero
 /* 0528 */ lw     $t3, 0x0($t6)
 /* 052C */ or     $a3, $zero, $zero
-/* 0530 */ lw     $t9, 0x4($t3)  # D_8008C9A0[0]
+/* 0530 */ lw     $t9, 0x4($t3)  # gDLL_amseq2[0]
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
 /* 053C */ lbu    $t2, 0x170($s3)
@@ -619,11 +619,11 @@ glabel CFWindLift_free
 /* 0820 */ lw     $a1, 0x10($v0)
 /* 0824 */ beql   $a1, $zero, .L850
 /* 0828 */ lw     $ra, 0x1C($sp)
-/* 082C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 082C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0830 */ or     $a0, $a1, $zero
 /* 0834 */ lw     $t6, 0x0($t6)
 /* 0838 */ lw     $t7, 0x0($t6)
-/* 083C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 083C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ lw     $gp, 0x18($sp)

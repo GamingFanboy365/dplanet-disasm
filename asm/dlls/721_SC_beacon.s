@@ -24,21 +24,21 @@ got_import func_80023914, 0x14
 got_import func_800162C8, 0x18
 got_import func_80014670, 0x1C
 got_import func_800147EC, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import func_8002394C, 0x28
-got_import D_8008C994, 0x2C
-got_import D_8008C9C4, 0x30
+got_import gDLL_hud, 0x2C
+got_import gDLL_partfx, 0x30
 got_import func_80000450, 0x34
 got_import func_80035000, 0x38
-got_import D_8008C9B8, 0x3C
-got_import D_8008C9B4, 0x40
+got_import gDLL_modgfx, 0x3C
+got_import gDLL_expgfx, 0x40
 got_import func_80031080, 0x44
-got_import D_8008C9F4, 0x48
+got_import gDLL_gameplay, 0x48
 got_import func_8004D1D4, 0x4C
-got_import D_8008C9A4, 0x50
+got_import gDLL_amsfx, 0x50
 got_import dllLoad, 0x54
 got_import dllFree, 0x58
-got_import D_8008C9E0, 0x5C
+got_import gDLL_walkgroups, 0x5C
 dll_gp_relocs
     .word SC_beacon_setup
     .word SC_beacon_control
@@ -243,13 +243,13 @@ glabel SC_beacon_control
 /* 02A4 */ addiu  $at, $zero, 0x40A
 /* 02A8 */ bne    $v0, $at, .L2D8
 /* 02AC */ lw     $gp, 0x28($sp)
-/* 02B0 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 02B0 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 02B4 */ lw     $a0, 0x4($s0)
 /* 02B8 */ or     $a1, $s1, $zero
 /* 02BC */ lw     $t4, 0x0($t4)
 /* 02C0 */ addiu  $a2, $zero, -0x1
 /* 02C4 */ lw     $t5, 0x0($t4)
-/* 02C8 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 02C8 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x28($sp)
@@ -272,10 +272,10 @@ glabel SC_beacon_control
 /* 0314 */ nop
 /* 0318 */ lw     $gp, 0x28($sp)
 /* 031C */ addiu  $a0, $zero, 0x4
-/* 0320 */ lw     $t1, GOT_D_8008C994($gp)
+/* 0320 */ lw     $t1, GOT_gDLL_hud($gp)
 /* 0324 */ lw     $t1, 0x0($t1)
 /* 0328 */ lw     $t2, 0x0($t1)
-/* 032C */ lw     $t9, 0x20($t2)  # D_8008C994[7]
+/* 032C */ lw     $t9, 0x20($t2)  # gDLL_hud[7]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ beqz   $v0, .L4D4
@@ -304,7 +304,7 @@ glabel SC_beacon_control
 /* 0390 */ nop
 /* 0394 */ bc1fl  .L4D8
 /* 0398 */ lbu    $t0, 0x1($s0)
-/* 039C */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 039C */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 03A0 */ addiu  $t4, $zero, -0x1
 /* 03A4 */ sw     $t4, 0x10($sp)
 /* 03A8 */ lw     $t5, 0x0($t5)
@@ -313,14 +313,14 @@ glabel SC_beacon_control
 /* 03B4 */ lw     $t6, 0x0($t5)
 /* 03B8 */ addiu  $a1, $zero, 0x425
 /* 03BC */ or     $a2, $zero, $zero
-/* 03C0 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 03C0 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 03C4 */ addiu  $a3, $zero, 0x2
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lw     $gp, 0x28($sp)
 /* 03D4 */ addiu  $t7, $zero, -0x1
 /* 03D8 */ sw     $t7, 0x10($sp)
-/* 03DC */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 03DC */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 03E0 */ sw     $zero, 0x14($sp)
 /* 03E4 */ or     $a0, $s1, $zero
 /* 03E8 */ lw     $t8, 0x0($t8)
@@ -328,7 +328,7 @@ glabel SC_beacon_control
 /* 03F0 */ or     $a2, $zero, $zero
 /* 03F4 */ lw     $t0, 0x0($t8)
 /* 03F8 */ addiu  $a3, $zero, 0x2
-/* 03FC */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 03FC */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ b      .L4D4
@@ -372,7 +372,7 @@ glabel SC_beacon_control
 /* 0494 */ sw     $zero, 0x14($sp)
 /* 0498 */ lw     $gp, 0x28($sp)
 .L49C:
-/* 049C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 049C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 04A0 */ addiu  $t6, $zero, -0x1
 /* 04A4 */ sw     $t6, 0x10($sp)
 /* 04A8 */ lw     $t7, 0x0($t7)
@@ -381,7 +381,7 @@ glabel SC_beacon_control
 /* 04B4 */ lw     $t8, 0x0($t7)
 /* 04B8 */ addiu  $a1, $zero, 0x425
 /* 04BC */ or     $a2, $zero, $zero
-/* 04C0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04C0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04C4 */ addiu  $a3, $zero, 0x2
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
@@ -437,19 +437,19 @@ glabel SC_beacon_free
 /* 0564 */ sw     $gp, 0x18($sp)
 /* 0568 */ sw     $a0, 0x20($sp)
 /* 056C */ sw     $a1, 0x24($sp)
-/* 0570 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0570 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0574 */ lw     $a0, 0x20($sp)
 /* 0578 */ lw     $t6, 0x0($t6)
 /* 057C */ lw     $t7, 0x0($t6)
-/* 0580 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0580 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x18($sp)
 /* 0590 */ lw     $a0, 0x20($sp)
-/* 0594 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0594 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0598 */ lw     $t8, 0x0($t8)
 /* 059C */ lw     $t0, 0x0($t8)
-/* 05A0 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 05A0 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
 /* 05AC */ lw     $gp, 0x18($sp)
@@ -491,14 +491,14 @@ glabel SC_beacon_func_5FC
 /* 0618 */ lw     $v1, 0xB8($a3)
 /* 061C */ bnez   $a1, .L668
 /* 0620 */ sw     $zero, 0x20($sp)
-/* 0624 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0624 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0628 */ lw     $a0, 0x8($v1)
 /* 062C */ sw     $v1, 0x24($sp)
 /* 0630 */ lw     $t6, 0x0($t6)
 /* 0634 */ or     $a1, $a3, $zero
 /* 0638 */ addiu  $a2, $zero, -0x1
 /* 063C */ lw     $t7, 0x0($t6)
-/* 0640 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0640 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $v1, 0x24($sp)
@@ -569,11 +569,11 @@ glabel SC_beacon_func_5FC
 /* 0748 */ lw     $gp, 0x18($sp)
 /* 074C */ addiu  $a0, $zero, 0xE
 /* 0750 */ or     $a1, $zero, $zero
-/* 0754 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 0754 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 0758 */ addiu  $a2, $zero, 0x1
 /* 075C */ lw     $t3, 0x0($t3)
 /* 0760 */ lw     $t4, 0x0($t3)
-/* 0764 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 0764 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ lw     $gp, 0x18($sp)
@@ -585,11 +585,11 @@ glabel SC_beacon_func_5FC
 /* 0788 */ lw     $gp, 0x18($sp)
 /* 078C */ addiu  $a0, $zero, 0xE
 /* 0790 */ addiu  $a1, $zero, 0x3
-/* 0794 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0794 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 0798 */ or     $a2, $zero, $zero
 /* 079C */ lw     $t5, 0x0($t5)
 /* 07A0 */ lw     $t6, 0x0($t5)
-/* 07A4 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 07A4 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 07A8 */ jalr   $t9
 /* 07AC */ nop
 /* 07B0 */ b      .L7C0
@@ -649,7 +649,7 @@ glabel SC_beacon_func_814
 /* 0850 */ nop
 /* 0854 */ beqz   $v0, .L9CC
 /* 0858 */ lw     $gp, 0x30($sp)
-/* 085C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 085C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0860 */ sw     $zero, 0x10($sp)
 /* 0864 */ sw     $zero, 0x14($sp)
 /* 0868 */ lw     $t7, 0x0($t7)
@@ -658,14 +658,14 @@ glabel SC_beacon_func_814
 /* 0874 */ lw     $t8, 0x0($t7)
 /* 0878 */ addiu  $a1, $zero, 0x50A
 /* 087C */ addiu  $a2, $zero, 0x7F
-/* 0880 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0880 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0884 */ or     $a3, $zero, $zero
 /* 0888 */ jalr   $t9
 /* 088C */ nop
 /* 0890 */ lw     $gp, 0x30($sp)
 /* 0894 */ sw     $zero, 0x10($sp)
 /* 0898 */ sw     $zero, 0x14($sp)
-/* 089C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 089C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 08A0 */ sw     $zero, 0x18($sp)
 /* 08A4 */ or     $a0, $s0, $zero
 /* 08A8 */ lw     $t0, 0x0($t0)
@@ -673,15 +673,15 @@ glabel SC_beacon_func_814
 /* 08B0 */ addiu  $a2, $zero, 0x7F
 /* 08B4 */ lw     $t1, 0x0($t0)
 /* 08B8 */ or     $a3, $zero, $zero
-/* 08BC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 08BC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $gp, 0x30($sp)
 /* 08CC */ or     $a0, $s0, $zero
-/* 08D0 */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 08D0 */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 08D4 */ lw     $t2, 0x0($t2)
 /* 08D8 */ lw     $t3, 0x0($t2)
-/* 08DC */ lw     $t9, 0x2C($t3)  # D_8008C9B8[10]
+/* 08DC */ lw     $t9, 0x2C($t3)  # gDLL_modgfx[10]
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
 /* 08E8 */ lw     $gp, 0x30($sp)
@@ -720,13 +720,13 @@ glabel SC_beacon_func_814
 /* 096C */ lw     $gp, 0x30($sp)
 /* 0970 */ addiu  $t8, $zero, 0x4
 /* 0974 */ sb     $t8, 0x0($s1)
-/* 0978 */ lw     $t1, GOT_D_8008C9E0($gp)
+/* 0978 */ lw     $t1, GOT_gDLL_walkgroups($gp)
 /* 097C */ lw     $t0, 0x40($sp)
 /* 0980 */ or     $a0, $s0, $zero
 /* 0984 */ lw     $t1, 0x0($t1)
 /* 0988 */ lhu    $a1, 0x1A($t0)
 /* 098C */ lw     $t2, 0x0($t1)
-/* 0990 */ lw     $t9, 0x38($t2)  # D_8008C9E0[13]
+/* 0990 */ lw     $t9, 0x38($t2)  # gDLL_walkgroups[13]
 /* 0994 */ jalr   $t9
 /* 0998 */ nop
 /* 099C */ lw     $gp, 0x30($sp)
@@ -820,7 +820,7 @@ glabel SC_beacon_func_9E0
 /* 0AE4 */ nop
 /* 0AE8 */ bc1fl  .LC30
 /* 0AEC */ lbu    $t8, 0x1($s1)
-/* 0AF0 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0AF0 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0AF4 */ addiu  $t2, $zero, -0x1
 /* 0AF8 */ sw     $t2, 0x10($sp)
 /* 0AFC */ lw     $t3, 0x0($t3)
@@ -829,14 +829,14 @@ glabel SC_beacon_func_9E0
 /* 0B08 */ lw     $t4, 0x0($t3)
 /* 0B0C */ addiu  $a1, $zero, 0x425
 /* 0B10 */ or     $a2, $zero, $zero
-/* 0B14 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0B14 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0B18 */ addiu  $a3, $zero, 0x2
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop
 /* 0B24 */ lw     $gp, 0x28($sp)
 /* 0B28 */ addiu  $t5, $zero, -0x1
 /* 0B2C */ sw     $t5, 0x10($sp)
-/* 0B30 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0B30 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0B34 */ sw     $zero, 0x14($sp)
 /* 0B38 */ or     $a0, $s0, $zero
 /* 0B3C */ lw     $t6, 0x0($t6)
@@ -844,7 +844,7 @@ glabel SC_beacon_func_9E0
 /* 0B44 */ or     $a2, $zero, $zero
 /* 0B48 */ lw     $t7, 0x0($t6)
 /* 0B4C */ addiu  $a3, $zero, 0x2
-/* 0B50 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0B50 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
 /* 0B5C */ b      .LC2C
@@ -889,7 +889,7 @@ glabel SC_beacon_func_9E0
 /* 0BEC */ sw     $zero, 0x14($sp)
 /* 0BF0 */ lw     $gp, 0x28($sp)
 .LBF4:
-/* 0BF4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0BF4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0BF8 */ addiu  $t6, $zero, -0x1
 /* 0BFC */ sw     $t6, 0x10($sp)
 /* 0C00 */ lw     $t7, 0x0($t7)
@@ -898,7 +898,7 @@ glabel SC_beacon_func_9E0
 /* 0C0C */ lw     $t9, 0x0($t7)
 /* 0C10 */ addiu  $a1, $zero, 0x425
 /* 0C14 */ or     $a2, $zero, $zero
-/* 0C18 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0C18 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0C1C */ addiu  $a3, $zero, 0x2
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop

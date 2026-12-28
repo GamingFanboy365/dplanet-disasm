@@ -18,8 +18,8 @@ dll_got
 got_import dllLoad, 0x10
 got_import func_80031620, 0x14
 got_import func_80035000, 0x18
-got_import D_8008C9B4, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_expgfx, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import dllFree, 0x24
 got_import func_80023914, 0x28
 got_import func_800147EC, 0x2C
@@ -31,8 +31,8 @@ got_import func_800013BC, 0x40
 got_import func_80031980, 0x44
 got_import func_80000860, 0x48
 got_import func_80031700, 0x4C
-got_import func_800155C4, 0x50
-got_import D_8008C9C4, 0x54
+got_import mathRnd, 0x50
+got_import gDLL_partfx, 0x54
 got_import func_8003168C, 0x58
 dll_gp_relocs
     .word CFMainCrystal_setup
@@ -189,12 +189,12 @@ glabel CFMainCrystal_free
 /* 01D0 */ sw     $ra, 0x1C($sp)
 /* 01D4 */ sw     $gp, 0x18($sp)
 /* 01D8 */ sw     $a1, 0x2C($sp)
-/* 01DC */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 01DC */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 01E0 */ lw     $t6, 0xB8($a0)
 /* 01E4 */ lw     $t7, 0x0($t7)
 /* 01E8 */ sw     $t6, 0x24($sp)
 /* 01EC */ lw     $t8, 0x0($t7)
-/* 01F0 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 01F0 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ lw     $t0, 0x24($sp)
@@ -202,10 +202,10 @@ glabel CFMainCrystal_free
 /* 0204 */ lw     $a0, 0x154($t0)
 /* 0208 */ beqz   $a0, .L22C
 /* 020C */ nop
-/* 0210 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0210 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0214 */ lw     $t1, 0x0($t1)
 /* 0218 */ lw     $t2, 0x0($t1)
-/* 021C */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 021C */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lw     $gp, 0x18($sp)
@@ -687,7 +687,7 @@ glabel CFMainCrystal_func_288
 /* 0924 */ bnel   $at, $zero, .L9F0
 /* 0928 */ lwc1   $f10, 0x0($s0)
 /* 092C */ lwc1   $f4, 0x0($s0)
-/* 0930 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0930 */ lw     $t9, GOT_mathRnd($gp)
 /* 0934 */ or     $a0, $zero, $zero
 /* 0938 */ swc1   $f4, 0x70($sp)
 /* 093C */ lwc1   $f6, 0x10($s0)
@@ -699,7 +699,7 @@ glabel CFMainCrystal_func_288
 /* 0954 */ swc1   $f8, 0x78($sp)
 /* 0958 */ bnez   $v0, .L998
 /* 095C */ lw     $gp, 0x40($sp)
-/* 0960 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0960 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0964 */ addiu  $t5, $zero, -0x1
 /* 0968 */ sw     $t5, 0x10($sp)
 /* 096C */ lw     $t6, 0x0($t6)
@@ -708,20 +708,20 @@ glabel CFMainCrystal_func_288
 /* 0978 */ lw     $t7, 0x0($t6)
 /* 097C */ addiu  $a1, $zero, 0x7F
 /* 0980 */ addiu  $a2, $sp, 0x64
-/* 0984 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0984 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0988 */ addiu  $a3, $zero, 0x1
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x40($sp)
 .L998:
-/* 0998 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0998 */ lw     $t9, GOT_mathRnd($gp)
 /* 099C */ or     $a0, $zero, $zero
 /* 09A0 */ addiu  $a1, $zero, 0x4
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
 /* 09AC */ bnez   $v0, .L9EC
 /* 09B0 */ lw     $gp, 0x40($sp)
-/* 09B4 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 09B4 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 09B8 */ addiu  $t8, $zero, -0x1
 /* 09BC */ sw     $t8, 0x10($sp)
 /* 09C0 */ lw     $t0, 0x0($t0)
@@ -730,7 +730,7 @@ glabel CFMainCrystal_func_288
 /* 09CC */ lw     $t1, 0x0($t0)
 /* 09D0 */ addiu  $a1, $zero, 0x7F
 /* 09D4 */ addiu  $a2, $sp, 0x64
-/* 09D8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 09D8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 09DC */ addiu  $a3, $zero, 0x1
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
@@ -738,7 +738,7 @@ glabel CFMainCrystal_func_288
 .L9EC:
 /* 09EC */ lwc1   $f10, 0x0($s0)
 .L9F0:
-/* 09F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 09F4 */ or     $a0, $zero, $zero
 /* 09F8 */ swc1   $f10, 0x70($sp)
 /* 09FC */ lwc1   $f16, 0x10($s0)
@@ -750,7 +750,7 @@ glabel CFMainCrystal_func_288
 /* 0A14 */ swc1   $f18, 0x78($sp)
 /* 0A18 */ bnez   $v0, .LA58
 /* 0A1C */ lw     $gp, 0x40($sp)
-/* 0A20 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0A20 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0A24 */ addiu  $t2, $zero, -0x1
 /* 0A28 */ sw     $t2, 0x10($sp)
 /* 0A2C */ lw     $t3, 0x0($t3)
@@ -759,7 +759,7 @@ glabel CFMainCrystal_func_288
 /* 0A38 */ lw     $t4, 0x0($t3)
 /* 0A3C */ addiu  $a1, $zero, 0x7E
 /* 0A40 */ addiu  $a2, $sp, 0x64
-/* 0A44 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0A44 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0A48 */ addiu  $a3, $zero, 0x1
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
@@ -786,14 +786,14 @@ glabel CFMainCrystal_func_288
 /* 0A9C */ slti   $at, $v0, 0x101
 /* 0AA0 */ bnel   $at, $zero, .LB04
 /* 0AA4 */ slti   $at, $v0, 0x81
-/* 0AA8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AA8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AAC */ or     $a0, $zero, $zero
 /* 0AB0 */ addiu  $a1, $zero, 0x9
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ bnez   $v0, .LBB8
 /* 0AC0 */ lw     $gp, 0x40($sp)
-/* 0AC4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0AC4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0AC8 */ addiu  $t3, $zero, -0x1
 /* 0ACC */ sw     $t3, 0x10($sp)
 /* 0AD0 */ lw     $t4, 0x0($t4)
@@ -802,7 +802,7 @@ glabel CFMainCrystal_func_288
 /* 0ADC */ lw     $t9, 0x0($t4)
 /* 0AE0 */ addiu  $a1, $zero, 0x83
 /* 0AE4 */ or     $a2, $zero, $zero
-/* 0AE8 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0AE8 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0AEC */ or     $a3, $zero, $zero
 /* 0AF0 */ jalr   $t9
 /* 0AF4 */ nop
@@ -812,14 +812,14 @@ glabel CFMainCrystal_func_288
 .LB04:
 /* 0B04 */ bnez   $at, .LB64
 /* 0B08 */ nop
-/* 0B0C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B0C */ lw     $t9, GOT_mathRnd($gp)
 /* 0B10 */ or     $a0, $zero, $zero
 /* 0B14 */ addiu  $a1, $zero, 0x6
 /* 0B18 */ jalr   $t9
 /* 0B1C */ nop
 /* 0B20 */ bnez   $v0, .LBB8
 /* 0B24 */ lw     $gp, 0x40($sp)
-/* 0B28 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0B28 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0B2C */ addiu  $t5, $zero, -0x1
 /* 0B30 */ sw     $t5, 0x10($sp)
 /* 0B34 */ lw     $t6, 0x0($t6)
@@ -828,21 +828,21 @@ glabel CFMainCrystal_func_288
 /* 0B40 */ lw     $t7, 0x0($t6)
 /* 0B44 */ addiu  $a1, $zero, 0x82
 /* 0B48 */ or     $a2, $zero, $zero
-/* 0B4C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0B4C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0B50 */ or     $a3, $zero, $zero
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
 /* 0B5C */ b      .LBB8
 /* 0B60 */ lw     $gp, 0x40($sp)
 .LB64:
-/* 0B64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B68 */ or     $a0, $zero, $zero
 /* 0B6C */ addiu  $a1, $zero, 0x3
 /* 0B70 */ jalr   $t9
 /* 0B74 */ nop
 /* 0B78 */ bnez   $v0, .LBB8
 /* 0B7C */ lw     $gp, 0x40($sp)
-/* 0B80 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0B80 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0B84 */ addiu  $t8, $zero, -0x1
 /* 0B88 */ sw     $t8, 0x10($sp)
 /* 0B8C */ lw     $t0, 0x0($t0)
@@ -851,7 +851,7 @@ glabel CFMainCrystal_func_288
 /* 0B98 */ lw     $t1, 0x0($t0)
 /* 0B9C */ addiu  $a1, $zero, 0x81
 /* 0BA0 */ or     $a2, $zero, $zero
-/* 0BA4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0BA4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0BA8 */ or     $a3, $zero, $zero
 /* 0BAC */ jalr   $t9
 /* 0BB0 */ nop
@@ -895,7 +895,7 @@ glabel CFMainCrystal_func_288
 /* 0C40 */ b      .LC80
 /* 0C44 */ lw     $gp, 0x40($sp)
 .LC48:
-/* 0C48 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0C48 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0C4C */ addiu  $t1, $zero, -0x1
 /* 0C50 */ sw     $t1, 0x10($sp)
 /* 0C54 */ lw     $t2, 0x0($t2)
@@ -904,7 +904,7 @@ glabel CFMainCrystal_func_288
 /* 0C60 */ lw     $t3, 0x0($t2)
 /* 0C64 */ addiu  $a1, $zero, 0x7B
 /* 0C68 */ or     $a2, $zero, $zero
-/* 0C6C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0C6C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0C70 */ or     $a3, $zero, $zero
 /* 0C74 */ jalr   $t9
 /* 0C78 */ nop
@@ -980,14 +980,14 @@ glabel CFMainCrystal_func_288
 /* 0D78 */ b      .LDD4
 /* 0D7C */ sb     $t4, 0x16B($s3)
 .LD80:
-/* 0D80 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D80 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D84 */ or     $a0, $zero, $zero
 /* 0D88 */ addiu  $a1, $zero, 0x14
 /* 0D8C */ jalr   $t9
 /* 0D90 */ nop
 /* 0D94 */ bnez   $v0, .LDD4
 /* 0D98 */ lw     $gp, 0x40($sp)
-/* 0D9C */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0D9C */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0DA0 */ addiu  $t5, $zero, -0x1
 /* 0DA4 */ sw     $t5, 0x10($sp)
 /* 0DA8 */ lw     $t6, 0x0($t6)
@@ -996,7 +996,7 @@ glabel CFMainCrystal_func_288
 /* 0DB4 */ lw     $t7, 0x0($t6)
 /* 0DB8 */ addiu  $a1, $zero, 0x7B
 /* 0DBC */ or     $a2, $zero, $zero
-/* 0DC0 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0DC0 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0DC4 */ or     $a3, $zero, $zero
 /* 0DC8 */ jalr   $t9
 /* 0DCC */ nop
@@ -1009,7 +1009,7 @@ glabel CFMainCrystal_func_288
 /* 0DE4 */ lh     $v1, 0x150($s3)
 /* 0DE8 */ bnez   $v1, .LE2C
 /* 0DEC */ nop
-/* 0DF0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0DF0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0DF4 */ sw     $zero, 0x10($sp)
 /* 0DF8 */ sw     $zero, 0x14($sp)
 /* 0DFC */ lw     $t0, 0x0($t0)
@@ -1018,7 +1018,7 @@ glabel CFMainCrystal_func_288
 /* 0E08 */ lw     $t1, 0x0($t0)
 /* 0E0C */ addiu  $a1, $zero, 0x798
 /* 0E10 */ addiu  $a2, $zero, 0x7F
-/* 0E14 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0E14 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0E18 */ or     $a3, $zero, $zero
 /* 0E1C */ jalr   $t9
 /* 0E20 */ nop
@@ -1102,20 +1102,20 @@ glabel CFMainCrystal_func_288
 .LF48:
 /* 0F48 */ beql   $t3, $zero, .L1064
 /* 0F4C */ or     $s2, $zero, $zero
-/* 0F50 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0F50 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0F54 */ lw     $a0, 0x154($s3)
 /* 0F58 */ lw     $t4, 0x0($t4)
 /* 0F5C */ lw     $t5, 0x0($t4)
-/* 0F60 */ lw     $t9, 0x24($t5)  # D_8008C9A4[8]
+/* 0F60 */ lw     $t9, 0x24($t5)  # gDLL_amsfx[8]
 /* 0F64 */ jalr   $t9
 /* 0F68 */ nop
 /* 0F6C */ bnez   $v0, .LF98
 /* 0F70 */ lw     $gp, 0x40($sp)
-/* 0F74 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0F74 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0F78 */ lw     $a0, 0x154($s3)
 /* 0F7C */ lw     $t6, 0x0($t6)
 /* 0F80 */ lw     $t7, 0x0($t6)
-/* 0F84 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0F84 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0F88 */ jalr   $t9
 /* 0F8C */ nop
 /* 0F90 */ lw     $gp, 0x40($sp)
@@ -1125,7 +1125,7 @@ glabel CFMainCrystal_func_288
 /* 0F9C */ lw     $t2, 0x8C($sp)
 /* 0FA0 */ bnel   $t8, $zero, .LFF4
 /* 0FA4 */ mtc1   $t2, $f10
-/* 0FA8 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0FA8 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0FAC */ sw     $zero, 0x10($sp)
 /* 0FB0 */ sw     $zero, 0x14($sp)
 /* 0FB4 */ lw     $t0, 0x0($t0)
@@ -1134,7 +1134,7 @@ glabel CFMainCrystal_func_288
 /* 0FC0 */ lw     $t1, 0x0($t0)
 /* 0FC4 */ addiu  $a1, $zero, 0x12D
 /* 0FC8 */ addiu  $a2, $zero, 0x7F
-/* 0FCC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0FCC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0FD0 */ addiu  $a3, $s3, 0x154
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
@@ -1164,12 +1164,12 @@ glabel CFMainCrystal_func_288
 /* 1034 */ swc1   $f16, 0x160($s3)
 /* 1038 */ swc1   $f2, 0x160($s3)
 .L103C:
-/* 103C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 103C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1040 */ lw     $a0, 0x154($s3)
 /* 1044 */ lw     $a1, 0x160($s3)
 /* 1048 */ lw     $t4, 0x0($t4)
 /* 104C */ lw     $t5, 0x0($t4)
-/* 1050 */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 1050 */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 1054 */ jalr   $t9
 /* 1058 */ nop
 /* 105C */ lw     $gp, 0x40($sp)
@@ -1197,7 +1197,7 @@ glabel CFMainCrystal_func_288
 /* 10A8 */ lw     $t0, 0x158($s3)
 /* 10AC */ bnel   $t0, $zero, .L10F8
 /* 10B0 */ slti   $at, $s0, 0x1E
-/* 10B4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 10B4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 10B8 */ sw     $zero, 0x10($sp)
 /* 10BC */ sw     $zero, 0x14($sp)
 /* 10C0 */ lw     $t1, 0x0($t1)
@@ -1206,7 +1206,7 @@ glabel CFMainCrystal_func_288
 /* 10CC */ lw     $t2, 0x0($t1)
 /* 10D0 */ or     $a0, $s4, $zero
 /* 10D4 */ addiu  $a1, $zero, 0x12E
-/* 10D8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 10D8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 10DC */ addiu  $a2, $zero, 0x7F
 /* 10E0 */ addiu  $a3, $s3, 0x158
 /* 10E4 */ jalr   $t9
@@ -1225,7 +1225,7 @@ glabel CFMainCrystal_func_288
 /* 1110 */ lw     $t4, 0x15C($s3)
 /* 1114 */ bnel   $t4, $zero, .L1160
 /* 1118 */ addiu  $s2, $s2, 0x2
-/* 111C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 111C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1120 */ sw     $zero, 0x10($sp)
 /* 1124 */ sw     $zero, 0x14($sp)
 /* 1128 */ lw     $t5, 0x0($t5)
@@ -1234,7 +1234,7 @@ glabel CFMainCrystal_func_288
 /* 1134 */ lw     $t6, 0x0($t5)
 /* 1138 */ or     $a0, $s4, $zero
 /* 113C */ addiu  $a1, $zero, 0x12F
-/* 1140 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1140 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1144 */ addiu  $a2, $zero, 0x7F
 /* 1148 */ addiu  $a3, $s3, 0x15C
 /* 114C */ jalr   $t9

@@ -17,24 +17,24 @@ dll_export Lunaimar_func_6EC  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_80023D30, 0x14
-got_import D_8008C9C8, 0x18
+got_import gDLL_objfsa, 0x18
 got_import func_800267A4, 0x1C
-got_import func_800155C4, 0x20
-got_import D_8008C9F4, 0x24
-got_import D_8008C9A4, 0x28
+got_import mathRnd, 0x20
+got_import gDLL_gameplay, 0x24
+got_import gDLL_amsfx, 0x28
 got_import func_80036FBC, 0x2C
 got_import func_80035000, 0x30
-got_import D_8008CA08, 0x34
+got_import gDLL_scaledump, 0x34
 got_import func_80031080, 0x38
 got_import func_80023914, 0x3C
 got_import sqrtf, 0x40
-got_import D_8008C9C4, 0x44
+got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
 got_import func_8002394C, 0x4C
 got_import func_800348A0, 0x50
-got_import func_80016110, 0x54
+got_import sinCosF_A, 0x54
 got_import func_800233F4, 0x58
 got_import func_800213EC, 0x5C
 got_import func_80014670, 0x60
@@ -158,7 +158,7 @@ glabel Lunaimar_setup
 /* 0130 */ addiu  $v0, $zero, 0x6
 /* 0134 */ addiu  $v0, $zero, 0x7
 .L138:
-/* 0138 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0138 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 013C */ lui    $at, 0x41A0
 /* 0140 */ mtc1   $at, $f4
 /* 0144 */ lw     $t7, 0x0($t7)
@@ -170,7 +170,7 @@ glabel Lunaimar_setup
 /* 015C */ lw     $t8, 0x0($t7)
 /* 0160 */ or     $a0, $s0, $zero
 /* 0164 */ or     $a2, $s1, $zero
-/* 0168 */ lw     $t9, 0x58($t8)  # D_8008CA0C[21]
+/* 0168 */ lw     $t9, 0x58($t8)  # gDLL_baddiecontrol[21]
 /* 016C */ addiu  $a3, $zero, 0x6
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -186,14 +186,14 @@ glabel Lunaimar_setup
 /* 019C */ lw     $gp, 0x30($sp)
 /* 01A0 */ lbu    $t0, 0xAF($s0)
 /* 01A4 */ or     $a0, $s0, $zero
-/* 01A8 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 01A8 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 01AC */ ori    $t1, $t0, 0x8
 /* 01B0 */ sb     $t1, 0xAF($s0)
 /* 01B4 */ lw     $t2, 0x0($t2)
 /* 01B8 */ or     $a1, $s1, $zero
 /* 01BC */ or     $a2, $zero, $zero
 /* 01C0 */ lw     $t3, 0x0($t2)
-/* 01C4 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 01C4 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x30($sp)
@@ -206,7 +206,7 @@ glabel Lunaimar_setup
 /* 01EC */ lw     $gp, 0x30($sp)
 /* 01F0 */ addiu  $a0, $zero, 0xA0
 /* 01F4 */ addiu  $a1, $zero, 0x12C
-/* 01F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ mtc1   $v0, $f6
@@ -215,7 +215,7 @@ glabel Lunaimar_setup
 /* 0210 */ cvt.s.w $f8, $f6
 /* 0214 */ addiu  $a1, $zero, 0x1F4
 /* 0218 */ swc1   $f8, 0x0($s2)
-/* 021C */ lw     $t9, GOT_func_800155C4($gp)
+/* 021C */ lw     $t9, GOT_mathRnd($gp)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ mtc1   $v0, $f10
@@ -255,18 +255,18 @@ glabel Lunaimar_control
 /* 02A4 */ addiu  $at, $zero, 0x3
 /* 02A8 */ beql   $t7, $at, .L43C
 /* 02AC */ lw     $ra, 0x34($sp)
-/* 02B0 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 02B0 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 02B4 */ lw     $a0, 0x14($a1)
 /* 02B8 */ sw     $a1, 0x38($sp)
 /* 02BC */ lw     $t8, 0x0($t8)
 /* 02C0 */ lw     $t9, 0x0($t8)
-/* 02C4 */ lw     $t9, 0x68($t9)  # D_8008C9F4[25]
+/* 02C4 */ lw     $t9, 0x68($t9)  # gDLL_gameplay[25]
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x30($sp)
 /* 02D4 */ beqz   $v0, .L438
 /* 02D8 */ lw     $a1, 0x38($sp)
-/* 02DC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 02DC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 02E0 */ lui    $at, 0x41A0
 /* 02E4 */ mtc1   $at, $f4
 /* 02E8 */ lw     $t2, 0x0($t2)
@@ -279,14 +279,14 @@ glabel Lunaimar_control
 /* 0304 */ lw     $t3, 0x0($t2)
 /* 0308 */ or     $a0, $s1, $zero
 /* 030C */ or     $a2, $s0, $zero
-/* 0310 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0310 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0314 */ addiu  $a3, $zero, 0x6
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
 /* 0324 */ sh     $zero, 0x3B6($s0)
 /* 0328 */ sw     $zero, 0x18($sp)
-/* 032C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 032C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0330 */ sw     $zero, 0x14($sp)
 /* 0334 */ sw     $zero, 0x10($sp)
 /* 0338 */ lw     $t4, 0x0($t4)
@@ -295,7 +295,7 @@ glabel Lunaimar_control
 /* 0344 */ lw     $t5, 0x0($t4)
 /* 0348 */ addiu  $a2, $zero, 0x7F
 /* 034C */ or     $a3, $zero, $zero
-/* 0350 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0350 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x30($sp)
@@ -316,13 +316,13 @@ glabel Lunaimar_control
 /* 0398 */ b      .L438
 /* 039C */ sb     $t8, 0xAF($s1)
 .L3A0:
-/* 03A0 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 03A0 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 03A4 */ or     $a0, $s1, $zero
 /* 03A8 */ or     $a1, $s0, $zero
 /* 03AC */ lw     $t0, 0x0($t0)
 /* 03B0 */ or     $a2, $zero, $zero
 /* 03B4 */ lw     $t1, 0x0($t0)
-/* 03B8 */ lw     $t9, 0x30($t1)  # D_8008CA0C[11]
+/* 03B8 */ lw     $t9, 0x30($t1)  # gDLL_baddiecontrol[11]
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ bnez   $v0, .L3D4
@@ -463,35 +463,35 @@ glabel Lunaimar_print
 /* 05A8 */ andi   $t3, $v0, 0x20
 /* 05AC */ beqz   $t3, .L608
 /* 05B0 */ nop
-/* 05B4 */ lw     $t4, GOT_D_8008CA08($gp)
+/* 05B4 */ lw     $t4, GOT_gDLL_scaledump($gp)
 /* 05B8 */ addiu  $a2, $s0, 0x3E8
 /* 05BC */ sw     $a2, 0x30($sp)
 /* 05C0 */ lw     $t4, 0x0($t4)
 /* 05C4 */ or     $a0, $s1, $zero
 /* 05C8 */ addiu  $a1, $zero, 0x330
 /* 05CC */ lw     $t5, 0x0($t4)
-/* 05D0 */ lw     $t9, 0xC($t5)  # D_8008CA08[2]
+/* 05D0 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lw     $gp, 0x28($sp)
 /* 05E0 */ lw     $a2, 0x30($sp)
 /* 05E4 */ or     $a0, $s1, $zero
-/* 05E8 */ lw     $t6, GOT_D_8008CA08($gp)
+/* 05E8 */ lw     $t6, GOT_gDLL_scaledump($gp)
 /* 05EC */ addiu  $a1, $zero, 0x330
 /* 05F0 */ lw     $t6, 0x0($t6)
 /* 05F4 */ lw     $t7, 0x0($t6)
-/* 05F8 */ lw     $t9, 0xC($t7)  # D_8008CA08[2]
+/* 05F8 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ lw     $gp, 0x28($sp)
 .L608:
-/* 0608 */ lw     $t8, GOT_D_8008CA08($gp)
+/* 0608 */ lw     $t8, GOT_gDLL_scaledump($gp)
 /* 060C */ or     $a0, $s1, $zero
 /* 0610 */ addiu  $a1, $zero, 0x32F
 /* 0614 */ lw     $t8, 0x0($t8)
 /* 0618 */ addiu  $a2, $s0, 0x3E8
 /* 061C */ lw     $t0, 0x0($t8)
-/* 0620 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 0620 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lw     $gp, 0x28($sp)
@@ -521,11 +521,11 @@ glabel Lunaimar_free
 /* 0678 */ lw     $gp, 0x18($sp)
 /* 067C */ lw     $a0, 0x28($sp)
 /* 0680 */ lw     $a1, 0x24($sp)
-/* 0684 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0684 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0688 */ addiu  $a2, $zero, 0x20
 /* 068C */ lw     $t7, 0x0($t7)
 /* 0690 */ lw     $t8, 0x0($t7)
-/* 0694 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0694 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lw     $gp, 0x18($sp)
@@ -631,7 +631,7 @@ glabel Lunaimar_func_700
 /* 07F8 */ lw     $gp, 0x48($sp)
 /* 07FC */ swc1   $f0, 0x2B8($s1)
 .L800:
-/* 0800 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0800 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0804 */ lh     $a3, 0x39E($s0)
 /* 0808 */ addiu  $t6, $zero, 0x4
 /* 080C */ lw     $t7, 0x0($t7)
@@ -642,7 +642,7 @@ glabel Lunaimar_func_700
 /* 0820 */ lw     $t0, 0x0($t7)
 /* 0824 */ addiu  $s2, $s0, 0x34C
 /* 0828 */ or     $a2, $s2, $zero
-/* 082C */ lw     $t9, 0x54($t0)  # D_8008CA0C[20]
+/* 082C */ lw     $t9, 0x54($t0)  # gDLL_baddiecontrol[20]
 /* 0830 */ or     $a0, $s3, $zero
 /* 0834 */ or     $a1, $s1, $zero
 /* 0838 */ jalr   $t9
@@ -650,7 +650,7 @@ glabel Lunaimar_func_700
 /* 0840 */ lw     $gp, 0x48($sp)
 /* 0844 */ addiu  $t4, $sp, 0x60
 /* 0848 */ addiu  $t3, $sp, 0x5E
-/* 084C */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 084C */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0850 */ sw     $t3, 0x14($sp)
 /* 0854 */ sw     $t4, 0x10($sp)
 /* 0858 */ lw     $t1, 0x0($t1)
@@ -659,14 +659,14 @@ glabel Lunaimar_func_700
 /* 0864 */ lw     $t2, 0x0($t1)
 /* 0868 */ addiu  $a2, $zero, 0x4
 /* 086C */ addiu  $a3, $sp, 0x62
-/* 0870 */ lw     $t9, 0x14($t2)  # D_8008CA0C[4]
+/* 0870 */ lw     $t9, 0x14($t2)  # gDLL_baddiecontrol[4]
 /* 0874 */ jalr   $t9
 /* 0878 */ nop
 /* 087C */ lhu    $v0, 0x62($sp)
 /* 0880 */ lw     $gp, 0x48($sp)
 /* 0884 */ addiu  $at, $zero, 0x1
 /* 0888 */ beq    $v0, $at, .L89C
-/* 088C */ lw     $v1, GOT_D_8008CA0C($gp)
+/* 088C */ lw     $v1, GOT_gDLL_baddiecontrol($gp)
 /* 0890 */ addiu  $at, $zero, 0x2
 /* 0894 */ bne    $v0, $at, .LAA4
 /* 0898 */ addiu  $t5, $zero, 0x1
@@ -689,14 +689,14 @@ glabel Lunaimar_func_700
 /* 08D8 */ lw     $t4, 0x0($t0)
 /* 08DC */ or     $a0, $s3, $zero
 /* 08E0 */ or     $a1, $s1, $zero
-/* 08E4 */ lw     $t9, 0x50($t4)  # D_8008CA0C[19]
+/* 08E4 */ lw     $t9, 0x50($t4)  # gDLL_baddiecontrol[19]
 /* 08E8 */ or     $a2, $s2, $zero
 /* 08EC */ jalr   $t9
 /* 08F0 */ nop
 /* 08F4 */ beqz   $v0, .LB0C
 /* 08F8 */ lw     $gp, 0x48($sp)
 /* 08FC */ addiu  $s0, $zero, 0x32
-/* 0900 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0900 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L904:
 /* 0904 */ lw     $t1, 0x0($s1)
 /* 0908 */ addiu  $t3, $zero, -0x1
@@ -705,7 +705,7 @@ glabel Lunaimar_func_700
 /* 0914 */ lw     $t2, 0x0($t1)
 /* 0918 */ or     $a0, $s3, $zero
 /* 091C */ addiu  $a1, $zero, 0x711
-/* 0920 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0920 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0924 */ or     $a2, $zero, $zero
 /* 0928 */ addiu  $a3, $zero, 0x4
 /* 092C */ jalr   $t9
@@ -720,7 +720,7 @@ glabel Lunaimar_func_700
 /* 0950 */ lw     $t6, 0x0($t8)
 /* 0954 */ or     $a0, $s3, $zero
 /* 0958 */ addiu  $a1, $zero, 0x713
-/* 095C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 095C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0960 */ or     $a2, $zero, $zero
 /* 0964 */ addiu  $a3, $zero, 0x2
 /* 0968 */ jalr   $t9
@@ -757,7 +757,7 @@ glabel Lunaimar_func_700
 /* 09E0 */ swc1   $f16, %lo(bss_38)($at)
 /* 09E4 */ lw     $t8, 0x0($s1)
 /* 09E8 */ lw     $t6, 0x0($t8)
-/* 09EC */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 09EC */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 09F0 */ jalr   $t9
 /* 09F4 */ nop
 /* 09F8 */ lw     $gp, 0x48($sp)
@@ -794,7 +794,7 @@ glabel Lunaimar_func_700
 /* 0A70 */ lw     $t2, 0x0($t1)
 /* 0A74 */ or     $a0, $s3, $zero
 /* 0A78 */ addiu  $a1, $zero, 0x324
-/* 0A7C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0A7C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0A80 */ or     $a2, $s4, $zero
 /* 0A84 */ addiu  $a3, $zero, 0x2
 /* 0A88 */ jalr   $t9
@@ -818,7 +818,7 @@ glabel Lunaimar_func_700
 /* 0ACC */ lw     $t7, 0x0($t6)
 /* 0AD0 */ or     $a0, $s3, $zero
 /* 0AD4 */ or     $a1, $s1, $zero
-/* 0AD8 */ lw     $t9, 0x50($t7)  # D_8008CA0C[19]
+/* 0AD8 */ lw     $t9, 0x50($t7)  # gDLL_baddiecontrol[19]
 /* 0ADC */ or     $a2, $s2, $zero
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ nop
@@ -881,7 +881,7 @@ glabel Lunaimar_func_700
 /* 0BB4 */ bltz   $a1, .LBA4
 /* 0BB8 */ nop
 .LBBC:
-/* 0BBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BBC */ lw     $t9, GOT_mathRnd($gp)
 /* 0BC0 */ ctc1   $t0, $31
 /* 0BC4 */ andi   $t4, $a1, 0xFF
 /* 0BC8 */ jalr   $t9
@@ -950,7 +950,7 @@ glabel Lunaimar_func_C44
 /* 0CB4 */ lh     $t6, 0x12($v1)
 /* 0CB8 */ addiu  $t7, $t6, 0x1000
 /* 0CBC */ sh     $t7, 0x12($v1)
-/* 0CC0 */ lw     $t9, GOT_func_80016110($gp)
+/* 0CC0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0CC4 */ lh     $a0, 0x12($v1)
 /* 0CC8 */ jalr   $t9
 /* 0CCC */ nop
@@ -1044,30 +1044,30 @@ glabel Lunaimar_func_C44
 /* 0E14 */ lw     $gp, 0x30($sp)
 /* 0E18 */ or     $a0, $s0, $zero
 /* 0E1C */ or     $a1, $s3, $zero
-/* 0E20 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0E20 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0E24 */ addiu  $a2, $zero, 0x0
 /* 0E28 */ addiu  $a3, $zero, -0x1
 /* 0E2C */ lw     $t1, 0x0($t1)
 /* 0E30 */ lw     $t2, 0x0($t1)
-/* 0E34 */ lw     $t9, 0x2C($t2)  # D_8008CA0C[10]
+/* 0E34 */ lw     $t9, 0x2C($t2)  # gDLL_baddiecontrol[10]
 /* 0E38 */ jalr   $t9
 /* 0E3C */ nop
 /* 0E40 */ lw     $gp, 0x30($sp)
 /* 0E44 */ or     $a0, $s0, $zero
 /* 0E48 */ or     $a1, $s3, $zero
-/* 0E4C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0E4C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0E50 */ lw     $s1, GOT_D_8008C958($gp)
 /* 0E54 */ addiu  $a3, $zero, 0x5
 /* 0E58 */ lw     $t3, 0x0($t3)
 /* 0E5C */ lw     $a2, 0x0($s1)
 /* 0E60 */ lw     $t4, 0x0($t3)
-/* 0E64 */ lw     $t9, 0x30($t4)  # D_8008C9C8[11]
+/* 0E64 */ lw     $t9, 0x30($t4)  # gDLL_objfsa[11]
 /* 0E68 */ jalr   $t9
 /* 0E6C */ nop
 /* 0E70 */ lw     $gp, 0x30($sp)
 /* 0E74 */ lw     $t5, 0xC0($s0)
 /* 0E78 */ or     $a0, $s0, $zero
-/* 0E7C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0E7C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0E80 */ lw     $t6, GOT_bss($gp)
 /* 0E84 */ lw     $t7, GOT_bss($gp)
 /* 0E88 */ sw     $t5, 0x3AC($s2)
@@ -1080,7 +1080,7 @@ glabel Lunaimar_func_C44
 /* 0EA4 */ lw     $t0, 0x0($t8)
 /* 0EA8 */ lwc1   $f0, 0x0($s1)
 /* 0EAC */ or     $a1, $s3, $zero
-/* 0EB0 */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 0EB0 */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0EB4 */ mfc1   $a2, $f0
 /* 0EB8 */ mfc1   $a3, $f0
 /* 0EBC */ jalr   $t9
@@ -1120,7 +1120,7 @@ glabel Lunaimar_func_EEC
 /* 0F3C */ nop
 /* 0F40 */ bc1f   .LFCC
 /* 0F44 */ nop
-/* 0F48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F48 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F4C */ addiu  $a0, $zero, 0x2
 /* 0F50 */ addiu  $a1, $zero, 0x3
 /* 0F54 */ jalr   $t9
@@ -1129,7 +1129,7 @@ glabel Lunaimar_func_EEC
 /* 0F60 */ sll    $t6, $v0, 1
 /* 0F64 */ lw     $a0, 0x40($sp)
 /* 0F68 */ lw     $t7, GOT_data($gp)
-/* 0F6C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0F6C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0F70 */ addiu  $a2, $zero, 0x30
 /* 0F74 */ addiu  $t7, $t7, %lo(data_0)
 /* 0F78 */ addu   $t8, $t6, $t7
@@ -1140,13 +1140,13 @@ glabel Lunaimar_func_EEC
 /* 0F8C */ sw     $zero, 0x10($sp)
 /* 0F90 */ lw     $t0, 0x0($t9)
 /* 0F94 */ addiu  $a3, $s1, 0x3A8
-/* 0F98 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0F98 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0F9C */ jalr   $t9
 /* 0FA0 */ nop
 /* 0FA4 */ lw     $gp, 0x38($sp)
 /* 0FA8 */ addiu  $a0, $zero, 0xA0
 /* 0FAC */ addiu  $a1, $zero, 0x12C
-/* 0FB0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FB0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FB4 */ jalr   $t9
 /* 0FB8 */ nop
 /* 0FBC */ mtc1   $v0, $f18
@@ -1165,7 +1165,7 @@ glabel Lunaimar_func_EEC
 /* 0FEC */ nop
 /* 0FF0 */ bc1fl  .L10A4
 /* 0FF4 */ lwc1   $f0, 0x8($s0)
-/* 0FF8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FF8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FFC */ or     $a0, $zero, $zero
 /* 1000 */ addiu  $a1, $zero, 0x1
 /* 1004 */ jalr   $t9
@@ -1174,7 +1174,7 @@ glabel Lunaimar_func_EEC
 /* 1010 */ sll    $t1, $v0, 1
 /* 1014 */ lw     $a0, 0x40($sp)
 /* 1018 */ lw     $t2, GOT_data($gp)
-/* 101C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 101C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1020 */ addiu  $a2, $zero, 0x7F
 /* 1024 */ addiu  $t2, $t2, %lo(data_8)
 /* 1028 */ addu   $t3, $t1, $t2
@@ -1185,13 +1185,13 @@ glabel Lunaimar_func_EEC
 /* 103C */ sw     $zero, 0x10($sp)
 /* 1040 */ lw     $t5, 0x0($t4)
 /* 1044 */ or     $a3, $zero, $zero
-/* 1048 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1048 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 104C */ jalr   $t9
 /* 1050 */ nop
 /* 1054 */ lw     $gp, 0x38($sp)
 /* 1058 */ addiu  $a0, $zero, 0xFA
 /* 105C */ addiu  $a1, $zero, 0x1F4
-/* 1060 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1060 */ lw     $t9, GOT_mathRnd($gp)
 /* 1064 */ jalr   $t9
 /* 1068 */ nop
 /* 106C */ mtc1   $v0, $f4
@@ -1200,7 +1200,7 @@ glabel Lunaimar_func_EEC
 /* 1078 */ cvt.s.w $f6, $f4
 /* 107C */ addiu  $a1, $zero, 0x46
 /* 1080 */ swc1   $f6, 0x4($s0)
-/* 1084 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1084 */ lw     $t9, GOT_mathRnd($gp)
 /* 1088 */ jalr   $t9
 /* 108C */ nop
 /* 1090 */ mtc1   $v0, $f8
@@ -1216,7 +1216,7 @@ glabel Lunaimar_func_EEC
 /* 10B4 */ bc1fl  .L110C
 /* 10B8 */ lhu    $t1, 0x3E2($s1)
 /* 10BC */ lw     $at, GOT_D_8008C958($gp)
-/* 10C0 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 10C0 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 10C4 */ addiu  $t6, $zero, -0x1
 /* 10C8 */ lwc1   $f18, 0x0($at)
 /* 10CC */ addiu  $t7, $s0, 0x8
@@ -1230,13 +1230,13 @@ glabel Lunaimar_func_EEC
 /* 10EC */ sw     $t6, 0x10($sp)
 /* 10F0 */ lw     $t0, 0x0($t8)
 /* 10F4 */ lw     $a0, 0x40($sp)
-/* 10F8 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 10F8 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 10FC */ jalr   $t9
 /* 1100 */ nop
 /* 1104 */ lw     $gp, 0x38($sp)
 /* 1108 */ lhu    $t1, 0x3E2($s1)
 .L110C:
-/* 110C */ lw     $s0, GOT_D_8008CA0C($gp)
+/* 110C */ lw     $s0, GOT_gDLL_baddiecontrol($gp)
 /* 1110 */ lw     $a0, 0x40($sp)
 /* 1114 */ mtc1   $t1, $f6
 /* 1118 */ lw     $a1, 0x48($sp)
@@ -1251,7 +1251,7 @@ glabel Lunaimar_func_EEC
 /* 1138 */ mfc1   $a2, $f6
 /* 113C */ ori    $a3, $zero, 0x8000
 /* 1140 */ lw     $t3, 0x0($t2)
-/* 1144 */ lw     $t9, 0x48($t3)  # D_8008CA0C[17]
+/* 1144 */ lw     $t9, 0x48($t3)  # gDLL_baddiecontrol[17]
 /* 1148 */ jalr   $t9
 /* 114C */ nop
 /* 1150 */ beqz   $v0, .L11AC
@@ -1268,7 +1268,7 @@ glabel Lunaimar_func_EEC
 /* 117C */ lw     $t7, 0x0($t6)
 /* 1180 */ lw     $a0, 0x40($sp)
 /* 1184 */ lw     $a1, 0x48($sp)
-/* 1188 */ lw     $t9, 0x28($t7)  # D_8008CA0C[9]
+/* 1188 */ lw     $t9, 0x28($t7)  # gDLL_baddiecontrol[9]
 /* 118C */ addiu  $a2, $s1, 0x34C
 /* 1190 */ jalr   $t9
 /* 1194 */ nop
@@ -1307,7 +1307,7 @@ glabel Lunaimar_func_11C0
 /* 120C */ andi   $t8, $s0, 0x1
 /* 1210 */ beql   $t8, $zero, .L1260
 /* 1214 */ andi   $t2, $s0, 0x80
-/* 1218 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1218 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 121C */ and    $t9, $s0, $at
 /* 1220 */ sw     $t9, 0x308($s3)
 /* 1224 */ lw     $t0, 0x0($t0)
@@ -1317,7 +1317,7 @@ glabel Lunaimar_func_11C0
 /* 1234 */ lw     $t1, 0x0($t0)
 /* 1238 */ lw     $a3, 0x4C($sp)
 /* 123C */ lw     $a1, GOT_data($gp)
-/* 1240 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1240 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1244 */ addiu  $a2, $zero, 0x7F
 /* 1248 */ addiu  $a3, $a3, 0x3A8
 /* 124C */ jalr   $t9
@@ -1328,7 +1328,7 @@ glabel Lunaimar_func_11C0
 .L1260:
 /* 1260 */ beqz   $t2, .L134C
 /* 1264 */ or     $a0, $zero, $zero
-/* 1268 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1268 */ lw     $t9, GOT_mathRnd($gp)
 /* 126C */ lw     $s0, 0x4C($sp)
 /* 1270 */ addiu  $a1, $zero, 0x2
 /* 1274 */ jalr   $t9
@@ -1339,7 +1339,7 @@ glabel Lunaimar_func_11C0
 /* 1288 */ sb     $v0, 0x10($t3)
 /* 128C */ lw     $t4, 0x308($s3)
 /* 1290 */ lw     $t0, GOT_data($gp)
-/* 1294 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1294 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 1298 */ and    $t5, $t4, $at
 /* 129C */ sw     $t5, 0x308($s3)
 /* 12A0 */ lw     $t6, 0x44($sp)
@@ -1356,7 +1356,7 @@ glabel Lunaimar_func_11C0
 /* 12CC */ sw     $zero, 0x10($sp)
 /* 12D0 */ lw     $t2, 0x0($t9)
 /* 12D4 */ or     $a3, $s0, $zero
-/* 12D8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 12D8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 12DC */ jalr   $t9
 /* 12E0 */ nop
 /* 12E4 */ lw     $t3, 0x44($sp)
@@ -1369,7 +1369,7 @@ glabel Lunaimar_func_11C0
 /* 1300 */ addiu  $s0, $t4, 0x14
 /* 1304 */ beql   $s0, $zero, .L1350
 /* 1308 */ lw     $s0, 0x308($s3)
-/* 130C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 130C */ lw     $s1, GOT_gDLL_partfx($gp)
 .L1310:
 /* 1310 */ lw     $t6, 0x0($s1)
 /* 1314 */ addiu  $t5, $zero, -0x1
@@ -1378,7 +1378,7 @@ glabel Lunaimar_func_11C0
 /* 1320 */ lw     $t7, 0x0($t6)
 /* 1324 */ or     $a0, $s2, $zero
 /* 1328 */ addiu  $a1, $zero, 0x711
-/* 132C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 132C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1330 */ or     $a2, $zero, $zero
 /* 1334 */ addiu  $a3, $zero, 0x4
 /* 1338 */ jalr   $t9
@@ -1390,7 +1390,7 @@ glabel Lunaimar_func_11C0
 /* 134C */ lw     $s0, 0x308($s3)
 .L1350:
 /* 1350 */ addiu  $at, $zero, -0x41
-/* 1354 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 1354 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 1358 */ andi   $t8, $s0, 0x40
 /* 135C */ beqz   $t8, .L1384
 /* 1360 */ and    $t0, $s0, $at
@@ -1419,7 +1419,7 @@ glabel Lunaimar_func_11C0
 /* 13B4 */ andi   $t3, $s0, 0x200
 /* 13B8 */ beqz   $t3, .L1404
 /* 13BC */ addiu  $at, $zero, -0x201
-/* 13C0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 13C0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 13C4 */ and    $t4, $s0, $at
 /* 13C8 */ sw     $t4, 0x308($s3)
 /* 13CC */ lw     $t5, 0x0($t5)
@@ -1429,7 +1429,7 @@ glabel Lunaimar_func_11C0
 /* 13DC */ lw     $t6, 0x0($t5)
 /* 13E0 */ or     $a0, $s2, $zero
 /* 13E4 */ addiu  $a1, $zero, 0xAA4
-/* 13E8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 13E8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 13EC */ addiu  $a2, $zero, 0x7F
 /* 13F0 */ or     $a3, $zero, $zero
 /* 13F4 */ jalr   $t9
@@ -1451,7 +1451,7 @@ glabel Lunaimar_func_11C0
 /* 142C */ lw     $t3, 0x0($t2)
 /* 1430 */ or     $a0, $s2, $zero
 /* 1434 */ addiu  $a1, $zero, 0x710
-/* 1438 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1438 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 143C */ or     $a2, $zero, $zero
 /* 1440 */ addiu  $a3, $zero, 0x4
 /* 1444 */ jalr   $t9
@@ -1539,7 +1539,7 @@ glabel Lunaimar_func_1484
 /* 157C */ mul.s  $f0, $f10, $f16
 /* 1580 */ div.s  $f6, $f18, $f0
 /* 1584 */ swc1   $f6, 0x24($v1)
-/* 1588 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1588 */ lw     $t9, GOT_mathRnd($gp)
 /* 158C */ swc1   $f0, 0x2C($sp)
 /* 1590 */ sw     $v1, 0x30($sp)
 /* 1594 */ jalr   $t9
@@ -1591,7 +1591,7 @@ glabel Lunaimar_func_1614
 /* 1640 */ lui    $at, 0x437F
 /* 1644 */ mtc1   $at, $f4
 /* 1648 */ lw     $t6, 0x3C($sp)
-/* 164C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 164C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1650 */ or     $a0, $s1, $zero
 /* 1654 */ swc1   $f4, 0xC($t6)
 /* 1658 */ lw     $t7, 0x0($t7)
@@ -1601,13 +1601,13 @@ glabel Lunaimar_func_1614
 /* 1668 */ lw     $t8, 0x0($t7)
 /* 166C */ addiu  $a1, $zero, 0xAB4
 /* 1670 */ addiu  $a2, $zero, 0x7F
-/* 1674 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1674 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1678 */ or     $a3, $zero, $zero
 /* 167C */ jalr   $t9
 /* 1680 */ nop
 /* 1684 */ lw     $gp, 0x30($sp)
 /* 1688 */ addiu  $s0, $zero, 0x14
-/* 168C */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 168C */ lw     $s2, GOT_gDLL_partfx($gp)
 .L1690:
 /* 1690 */ lw     $t1, 0x0($s2)
 /* 1694 */ addiu  $t0, $zero, -0x1
@@ -1616,7 +1616,7 @@ glabel Lunaimar_func_1614
 /* 16A0 */ lw     $t2, 0x0($t1)
 /* 16A4 */ or     $a0, $s1, $zero
 /* 16A8 */ addiu  $a1, $zero, 0x717
-/* 16AC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 16AC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 16B0 */ or     $a2, $zero, $zero
 /* 16B4 */ addiu  $a3, $zero, 0x4
 /* 16B8 */ jalr   $t9
@@ -1860,7 +1860,7 @@ glabel Lunaimar_func_19F8
 /* 1A38 */ nop
 /* 1A3C */ beqz   $v1, .L1A94
 /* 1A40 */ nop
-/* 1A44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A44 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A48 */ or     $a0, $zero, $zero
 /* 1A4C */ addiu  $a1, $zero, 0x4
 /* 1A50 */ jalr   $t9
@@ -1949,7 +1949,7 @@ glabel Lunaimar_func_1B40
 /* 1B8C */ lw     $gp, 0x20($sp)
 /* 1B90 */ beqz   $t7, .L1BD4
 /* 1B94 */ nop
-/* 1B98 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B98 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B9C */ addiu  $a0, $zero, 0x6
 /* 1BA0 */ addiu  $a1, $zero, 0x7
 /* 1BA4 */ jalr   $t9
@@ -2023,7 +2023,7 @@ glabel Lunaimar_func_1C48
 /* 1CA8 */ lw     $v1, 0x34($sp)
 /* 1CAC */ sb     $zero, 0x33A($s0)
 .L1CB0:
-/* 1CB0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1CB0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1CB4 */ addiu  $a3, $v1, 0x3A8
 /* 1CB8 */ sw     $a3, 0x30($sp)
 /* 1CBC */ lw     $t7, 0x0($t7)
@@ -2033,14 +2033,14 @@ glabel Lunaimar_func_1C48
 /* 1CCC */ lw     $t8, 0x0($t7)
 /* 1CD0 */ lw     $a0, 0x38($sp)
 /* 1CD4 */ addiu  $a1, $zero, 0xA83
-/* 1CD8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1CD8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1CDC */ addiu  $a2, $zero, 0x7F
 /* 1CE0 */ jalr   $t9
 /* 1CE4 */ nop
 /* 1CE8 */ lw     $gp, 0x28($sp)
 /* 1CEC */ sw     $zero, 0x10($sp)
 /* 1CF0 */ sw     $zero, 0x14($sp)
-/* 1CF4 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1CF4 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1CF8 */ sw     $zero, 0x18($sp)
 /* 1CFC */ lw     $a3, 0x30($sp)
 /* 1D00 */ lw     $t0, 0x0($t0)
@@ -2048,7 +2048,7 @@ glabel Lunaimar_func_1C48
 /* 1D08 */ addiu  $a1, $zero, 0xAA5
 /* 1D0C */ lw     $t1, 0x0($t0)
 /* 1D10 */ addiu  $a2, $zero, 0x7F
-/* 1D14 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1D14 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1D18 */ jalr   $t9
 /* 1D1C */ nop
 /* 1D20 */ lw     $gp, 0x28($sp)
@@ -2105,7 +2105,7 @@ glabel Lunaimar_func_1D58
 /* 1DDC */ andi   $t9, $v0, 0x1
 /* 1DE0 */ bnez   $t9, .L1ED0
 /* 1DE4 */ addiu  $a3, $a3, 0x3A8
-/* 1DE8 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1DE8 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1DEC */ sw     $zero, 0x10($sp)
 /* 1DF0 */ sw     $zero, 0x14($sp)
 /* 1DF4 */ lw     $t0, 0x0($t0)
@@ -2114,14 +2114,14 @@ glabel Lunaimar_func_1D58
 /* 1E00 */ lw     $t1, 0x0($t0)
 /* 1E04 */ or     $a0, $s1, $zero
 /* 1E08 */ addiu  $a1, $zero, 0xA83
-/* 1E0C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1E0C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1E10 */ addiu  $a2, $zero, 0x7F
 /* 1E14 */ jalr   $t9
 /* 1E18 */ nop
 /* 1E1C */ lw     $gp, 0x30($sp)
 /* 1E20 */ sw     $zero, 0x10($sp)
 /* 1E24 */ sw     $zero, 0x14($sp)
-/* 1E28 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1E28 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1E2C */ sw     $zero, 0x18($sp)
 /* 1E30 */ lw     $a3, 0x38($sp)
 /* 1E34 */ lw     $t2, 0x0($t2)
@@ -2129,13 +2129,13 @@ glabel Lunaimar_func_1D58
 /* 1E3C */ addiu  $a1, $zero, 0xAA5
 /* 1E40 */ lw     $t3, 0x0($t2)
 /* 1E44 */ addiu  $a2, $zero, 0x7F
-/* 1E48 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1E48 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1E4C */ jalr   $t9
 /* 1E50 */ nop
 /* 1E54 */ lw     $gp, 0x30($sp)
 /* 1E58 */ sw     $zero, 0x10($sp)
 /* 1E5C */ sw     $zero, 0x14($sp)
-/* 1E60 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 1E60 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1E64 */ sw     $zero, 0x18($sp)
 /* 1E68 */ or     $a0, $s1, $zero
 /* 1E6C */ lw     $t4, 0x0($t4)
@@ -2143,13 +2143,13 @@ glabel Lunaimar_func_1D58
 /* 1E74 */ addiu  $a2, $zero, 0x7F
 /* 1E78 */ lw     $t5, 0x0($t4)
 /* 1E7C */ or     $a3, $zero, $zero
-/* 1E80 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1E80 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1E84 */ jalr   $t9
 /* 1E88 */ nop
 /* 1E8C */ lw     $gp, 0x30($sp)
 /* 1E90 */ lbu    $t6, 0x34A($s0)
 /* 1E94 */ or     $a0, $s1, $zero
-/* 1E98 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 1E98 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 1E9C */ ori    $t7, $t6, 0x1
 /* 1EA0 */ sb     $t7, 0x34A($s0)
 /* 1EA4 */ lw     $t0, 0x0($t0)
@@ -2158,7 +2158,7 @@ glabel Lunaimar_func_1D58
 /* 1EB0 */ lw     $t1, 0x0($t0)
 /* 1EB4 */ or     $a3, $zero, $zero
 /* 1EB8 */ lh     $a1, 0x3E0($t8)
-/* 1EBC */ lw     $t9, 0x4C($t1)  # D_8008CA0C[18]
+/* 1EBC */ lw     $t9, 0x4C($t1)  # gDLL_baddiecontrol[18]
 /* 1EC0 */ jalr   $t9
 /* 1EC4 */ nop
 /* 1EC8 */ lw     $gp, 0x30($sp)
@@ -2174,7 +2174,7 @@ glabel Lunaimar_func_1D58
 /* 1EEC */ nop
 /* 1EF0 */ bc1fl  .L1F40
 /* 1EF4 */ or     $v0, $zero, $zero
-/* 1EF8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1EF8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1EFC */ sw     $zero, 0x10($sp)
 /* 1F00 */ sw     $zero, 0x14($sp)
 /* 1F04 */ lw     $t3, 0x0($t3)
@@ -2183,7 +2183,7 @@ glabel Lunaimar_func_1D58
 /* 1F10 */ lw     $t4, 0x0($t3)
 /* 1F14 */ addiu  $a1, $zero, 0xB1F
 /* 1F18 */ addiu  $a2, $zero, 0x7F
-/* 1F1C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1F1C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1F20 */ or     $a3, $zero, $zero
 /* 1F24 */ jalr   $t9
 /* 1F28 */ nop
@@ -2214,14 +2214,14 @@ glabel Lunaimar_func_1F54
 /* 1F80 */ beql   $t7, $zero, .L1FC0
 /* 1F84 */ lb     $t0, 0x33A($a1)
 /* 1F88 */ mtc1   $zero, $f0
-/* 1F8C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1F8C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1F90 */ or     $a2, $zero, $zero
 /* 1F94 */ swc1   $f0, 0x27C($a1)
 /* 1F98 */ swc1   $f0, 0x278($a1)
 /* 1F9C */ lw     $t8, 0x0($t8)
 /* 1FA0 */ sw     $a1, 0x24($sp)
 /* 1FA4 */ lw     $t9, 0x0($t8)
-/* 1FA8 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 1FA8 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 1FAC */ jalr   $t9
 /* 1FB0 */ nop
 /* 1FB4 */ lw     $gp, 0x18($sp)
@@ -2269,13 +2269,13 @@ glabel Lunaimar_func_2020
 /* 203C */ lb     $t6, 0x273($a1)
 /* 2040 */ beql   $t6, $zero, .L20AC
 /* 2044 */ lb     $t2, 0x33A($a1)
-/* 2048 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2048 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 204C */ sw     $a0, 0x20($sp)
 /* 2050 */ sw     $a1, 0x24($sp)
 /* 2054 */ lw     $t7, 0x0($t7)
 /* 2058 */ addiu  $a2, $zero, 0x5
 /* 205C */ lw     $t8, 0x0($t7)
-/* 2060 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2060 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2064 */ jalr   $t9
 /* 2068 */ nop
 /* 206C */ lw     $a1, 0x24($sp)
@@ -2362,11 +2362,11 @@ glabel Lunaimar_func_2170
 /* 218C */ lb     $t6, 0x273($a1)
 /* 2190 */ beql   $t6, $zero, .L21BC
 /* 2194 */ or     $v0, $zero, $zero
-/* 2198 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2198 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 219C */ addiu  $a2, $zero, 0x1
 /* 21A0 */ lw     $t7, 0x0($t7)
 /* 21A4 */ lw     $t8, 0x0($t7)
-/* 21A8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 21A8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 21AC */ jalr   $t9
 /* 21B0 */ nop
 /* 21B4 */ lw     $gp, 0x18($sp)
@@ -2448,13 +2448,13 @@ glabel Lunaimar_func_21CC
 /* 22C4 */ nop
 /* 22C8 */ add.s  $f10, $f10, $f16
 .L22CC:
-/* 22CC */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 22CC */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 22D0 */ sw     $v1, 0x28($sp)
 /* 22D4 */ mfc1   $a2, $f10
 /* 22D8 */ lw     $t5, 0x0($t5)
 /* 22DC */ addiu  $a3, $zero, 0x1
 /* 22E0 */ lw     $t6, 0x0($t5)
-/* 22E4 */ lw     $t9, 0x44($t6)  # D_8008CA0C[16]
+/* 22E4 */ lw     $t9, 0x44($t6)  # gDLL_baddiecontrol[16]
 /* 22E8 */ jalr   $t9
 /* 22EC */ nop
 /* 22F0 */ lw     $gp, 0x18($sp)
@@ -2465,7 +2465,7 @@ glabel Lunaimar_func_21CC
 .L2304:
 /* 2304 */ lw     $t7, 0x30($sp)
 .L2308:
-/* 2308 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2308 */ lw     $t9, GOT_mathRnd($gp)
 /* 230C */ or     $a0, $zero, $zero
 /* 2310 */ lw     $t8, 0x4C($t7)
 /* 2314 */ sw     $v1, 0x28($sp)
@@ -2479,19 +2479,19 @@ glabel Lunaimar_func_21CC
 /* 2334 */ slt    $at, $v0, $t1
 /* 2338 */ beqz   $at, .L236C
 /* 233C */ nop
-/* 2340 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 2340 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 2344 */ lw     $a0, 0x30($sp)
 /* 2348 */ or     $a1, $s0, $zero
 /* 234C */ lw     $t2, 0x0($t2)
 /* 2350 */ addiu  $a2, $zero, 0x3
 /* 2354 */ lw     $t3, 0x0($t2)
-/* 2358 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 2358 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 235C */ jalr   $t9
 /* 2360 */ nop
 /* 2364 */ b      .L23BC
 /* 2368 */ lw     $gp, 0x18($sp)
 .L236C:
-/* 236C */ lw     $t9, GOT_func_800155C4($gp)
+/* 236C */ lw     $t9, GOT_mathRnd($gp)
 /* 2370 */ addiu  $a0, $zero, 0xA0
 /* 2374 */ addiu  $a1, $zero, 0x12C
 /* 2378 */ jalr   $t9
@@ -2500,14 +2500,14 @@ glabel Lunaimar_func_21CC
 /* 2384 */ lw     $gp, 0x18($sp)
 /* 2388 */ lw     $v1, 0x28($sp)
 /* 238C */ cvt.s.w $f6, $f18
-/* 2390 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2390 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2394 */ or     $a1, $s0, $zero
 /* 2398 */ addiu  $a2, $zero, 0x2
 /* 239C */ swc1   $f6, 0x0($v1)
 /* 23A0 */ lw     $t4, 0x0($t4)
 /* 23A4 */ lw     $a0, 0x30($sp)
 /* 23A8 */ lw     $t5, 0x0($t4)
-/* 23AC */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 23AC */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 23B0 */ jalr   $t9
 /* 23B4 */ nop
 /* 23B8 */ lw     $gp, 0x18($sp)

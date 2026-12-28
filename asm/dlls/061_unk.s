@@ -11,17 +11,17 @@ dll_export dll61_func_2D8  # 2
 dll_header_end
 
 dll_got
-got_import func_800379D0, 0x10
+got_import rcpSetFillColour, 0x10
 got_import func_80010018, 0x14
 got_import func_8003CD7C, 0x18
 got_import func_8003DA40, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80014670, 0x24
 got_import func_8000F404, 0x28
-got_import D_8008C974, 0x2C
+got_import gDLL_screenfade, 0x2C
 got_import D_8008C958, 0x30
 got_import func_80037A14, 0x34
-got_import D_8008CA04, 0x38
+got_import gDLL_dll76, 0x38
 got_import func_8003825C, 0x3C
 dll_gp_relocs
     .word dll61_ctor
@@ -42,7 +42,7 @@ glabel dll61_ctor
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x28($sp)
 /* 001C */ lw     $t6, GOT_data($gp)
-/* 0020 */ lw     $t9, GOT_func_800379D0($gp)
+/* 0020 */ lw     $t9, GOT_rcpSetFillColour($gp)
 /* 0024 */ or     $a0, $zero, $zero
 /* 0028 */ lw     $t6, %lo(data_8)($t6)
 /* 002C */ or     $a1, $zero, $zero
@@ -182,12 +182,12 @@ glabel dll61_func_164
 /* 0220 */ lb     $t2, %lo(bss_0)($t2)
 /* 0224 */ beqz   $t2, .L268
 /* 0228 */ nop
-/* 022C */ lw     $t3, GOT_D_8008C974($gp)
+/* 022C */ lw     $t3, GOT_gDLL_screenfade($gp)
 /* 0230 */ addiu  $a0, $zero, 0x1E
 /* 0234 */ addiu  $a1, $zero, 0x1
 /* 0238 */ lw     $t3, 0x0($t3)
 /* 023C */ lw     $t4, 0x0($t3)
-/* 0240 */ lw     $t9, 0x8($t4)  # D_8008C974[1]
+/* 0240 */ lw     $t9, 0x8($t4)  # gDLL_screenfade[1]
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x18($sp)
@@ -261,10 +261,10 @@ glabel dll61_func_2D8
 /* 0334 */ lw     $gp, 0x28($sp)
 /* 0338 */ lw     $a0, 0x40($sp)
 /* 033C */ lw     $a1, 0x44($sp)
-/* 0340 */ lw     $t8, GOT_D_8008CA04($gp)
+/* 0340 */ lw     $t8, GOT_gDLL_dll76($gp)
 /* 0344 */ lw     $t8, 0x0($t8)
 /* 0348 */ lw     $t9, 0x0($t8)
-/* 034C */ lw     $t9, 0xC($t9)  # D_8008CA04[2]
+/* 034C */ lw     $t9, 0xC($t9)  # gDLL_dll76[2]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x28($sp)

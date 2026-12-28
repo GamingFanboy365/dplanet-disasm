@@ -15,16 +15,16 @@ dll_export SB_Debris_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import func_80015DAC, 0x14
+got_import mathRnd, 0x10
+got_import vec3fRotate, 0x14
 got_import D_8008C958, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80022338, 0x24
 got_import func_8003E9B4, 0x28
 got_import func_80035000, 0x2C
 got_import func_8003E9D0, 0x30
-got_import D_8008C9B4, 0x34
+got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word SB_Debris_setup
     .word SB_Debris_control
@@ -68,7 +68,7 @@ glabel SB_Debris_setup
 /* 0060 */ lw     $at, 0x8($t7)
 /* 0064 */ sw     $t0, 0x4($t6)
 /* 0068 */ sw     $at, 0x8($t6)
-/* 006C */ lw     $t9, GOT_func_800155C4($gp)
+/* 006C */ lw     $t9, GOT_mathRnd($gp)
 /* 0070 */ lw     $t1, 0xB8($s0)
 /* 0074 */ jalr   $t9
 /* 0078 */ sw     $t1, 0x28($sp)
@@ -89,7 +89,7 @@ glabel SB_Debris_setup
 /* 00B4 */ sw     $t2, 0xDC($s0)
 /* 00B8 */ lw     $t3, 0x28($sp)
 /* 00BC */ swc1   $f16, 0x0($t3)
-/* 00C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00C4 */ sh     $zero, 0x3C($sp)
 /* 00C8 */ swc1   $f0, 0x44($sp)
 /* 00CC */ swc1   $f0, 0x48($sp)
@@ -99,14 +99,14 @@ glabel SB_Debris_setup
 /* 00DC */ lw     $gp, 0x18($sp)
 /* 00E0 */ sh     $v0, 0x3A($sp)
 /* 00E4 */ or     $a0, $zero, $zero
-/* 00E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00EC */ ori    $a1, $zero, 0xFFFE
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ lw     $gp, 0x18($sp)
 /* 00FC */ sh     $v0, 0x38($sp)
 /* 0100 */ addiu  $a0, $sp, 0x38
-/* 0104 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0104 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0108 */ addiu  $a1, $sp, 0x2C
 /* 010C */ jalr   $t9
 /* 0110 */ nop
@@ -119,7 +119,7 @@ glabel SB_Debris_setup
 /* 012C */ swc1   $f4, 0x28($s0)
 /* 0130 */ lwc1   $f8, 0x34($sp)
 /* 0134 */ swc1   $f8, 0x2C($s0)
-/* 0138 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0138 */ lw     $t9, GOT_mathRnd($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lui    $at, 0x40A0
@@ -160,7 +160,7 @@ glabel SB_Debris_control
 /* 01C4 */ lwc1   $f16, 0xC($s0)
 /* 01C8 */ lwc1   $f4, 0x28($s0)
 /* 01CC */ mul.s  $f10, $f6, $f8
-/* 01D0 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 01D0 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 01D4 */ addiu  $t6, $zero, -0x1
 /* 01D8 */ or     $a0, $s0, $zero
 /* 01DC */ addiu  $a1, $zero, 0x9F
@@ -183,7 +183,7 @@ glabel SB_Debris_control
 /* 0220 */ sw     $zero, 0x14($sp)
 /* 0224 */ sw     $t6, 0x10($sp)
 /* 0228 */ lw     $t8, 0x0($t7)
-/* 022C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 022C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lwc1   $f10, 0xC($s0)
@@ -198,7 +198,7 @@ glabel SB_Debris_control
 /* 025C */ lw     $gp, 0x20($sp)
 /* 0260 */ addiu  $t0, $zero, -0x1
 /* 0264 */ sub.s  $f2, $f4, $f16
-/* 0268 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0268 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 026C */ sw     $t0, 0x10($sp)
 /* 0270 */ sub.s  $f12, $f6, $f8
 /* 0274 */ lw     $t1, 0x0($t1)
@@ -214,14 +214,14 @@ glabel SB_Debris_control
 /* 029C */ swc1   $f18, 0x40($sp)
 /* 02A0 */ swc1   $f4, 0x44($sp)
 /* 02A4 */ lw     $t2, 0x0($t1)
-/* 02A8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02A8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ lw     $gp, 0x20($sp)
 /* 02B8 */ lwc1   $f16, 0x3C($sp)
 /* 02BC */ lwc1   $f8, 0x40($sp)
 /* 02C0 */ lwc1   $f18, 0x44($sp)
-/* 02C4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 02C4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 02C8 */ add.s  $f6, $f16, $f16
 /* 02CC */ addiu  $t3, $zero, -0x1
 /* 02D0 */ lw     $t4, 0x0($t4)
@@ -236,7 +236,7 @@ glabel SB_Debris_control
 /* 02F4 */ lw     $t5, 0x0($t4)
 /* 02F8 */ addiu  $a1, $zero, 0x9F
 /* 02FC */ addiu  $a2, $sp, 0x30
-/* 0300 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0300 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0304 */ addiu  $a3, $zero, 0x1
 /* 0308 */ jalr   $t9
 /* 030C */ nop
@@ -373,10 +373,10 @@ glabel SB_Debris_free
 /* 04E0 */ sw     $ra, 0x1C($sp)
 /* 04E4 */ sw     $gp, 0x18($sp)
 /* 04E8 */ sw     $a1, 0x24($sp)
-/* 04EC */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 04EC */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 04F0 */ lw     $t6, 0x0($t6)
 /* 04F4 */ lw     $t7, 0x0($t6)
-/* 04F8 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 04F8 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lw     $gp, 0x18($sp)

@@ -9,8 +9,8 @@ dll_export modgfx08_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9B8, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_modgfx, 0x14
 dll_gp_relocs
     .word modgfx08_func_18
 dll_data_relocs
@@ -49,7 +49,7 @@ glabel modgfx08_func_18
 /* 0058 */ lwc1   $f0, %lo(ro_0)($at)
 /* 005C */ addiu  $t9, $zero, 0x2
 /* 0060 */ sw     $t9, 0x68($sp)
-/* 0064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0064 */ lw     $t9, GOT_mathRnd($gp)
 /* 0068 */ addiu  $t6, $zero, 0xE
 /* 006C */ addiu  $t7, $zero, 0x4
 /* 0070 */ addiu  $t8, $zero, 0xE
@@ -82,7 +82,7 @@ glabel modgfx08_func_18
 /* 00DC */ lw     $gp, 0x30($sp)
 /* 00E0 */ or     $a0, $zero, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x69
-/* 00E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00EC */ add.s  $f10, $f6, $f8
 /* 00F0 */ jalr   $t9
 /* 00F4 */ swc1   $f10, 0x84($sp)
@@ -93,7 +93,7 @@ glabel modgfx08_func_18
 /* 0108 */ lw     $gp, 0x30($sp)
 /* 010C */ or     $a0, $zero, $zero
 /* 0110 */ addiu  $a1, $zero, 0x69
-/* 0114 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0114 */ lw     $t9, GOT_mathRnd($gp)
 /* 0118 */ add.s  $f6, $f18, $f4
 /* 011C */ jalr   $t9
 /* 0120 */ swc1   $f6, 0x88($sp)
@@ -104,7 +104,7 @@ glabel modgfx08_func_18
 /* 0134 */ lw     $gp, 0x30($sp)
 /* 0138 */ addiu  $t4, $zero, 0x1D8
 /* 013C */ lui    $t5, 0x1
-/* 0140 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0140 */ lw     $t9, GOT_mathRnd($gp)
 /* 0144 */ addiu  $v1, $sp, 0xB0
 /* 0148 */ add.s  $f18, $f10, $f16
 /* 014C */ sb     $zero, 0xAE($sp)
@@ -298,7 +298,7 @@ glabel modgfx08_func_18
 /* 0438 */ add.s  $f10, $f6, $f8
 /* 043C */ swc1   $f10, 0x384($sp)
 .L440:
-/* 0440 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0440 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0444 */ lw     $t6, GOT_data($gp)
 /* 0448 */ addiu  $t5, $zero, 0xC
 /* 044C */ lw     $t8, 0x0($t8)
@@ -311,7 +311,7 @@ glabel modgfx08_func_18
 /* 0468 */ lw     $t9, 0x0($t8)
 /* 046C */ lw     $a3, GOT_data($gp)
 /* 0470 */ or     $a0, $s0, $zero
-/* 0474 */ lw     $t9, 0x8($t9)  # D_8008C9B8[1]
+/* 0474 */ lw     $t9, 0x8($t9)  # gDLL_modgfx[1]
 /* 0478 */ or     $a1, $zero, $zero
 /* 047C */ addiu  $a2, $zero, 0xE
 /* 0480 */ jalr   $t9

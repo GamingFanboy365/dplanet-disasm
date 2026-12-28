@@ -20,18 +20,18 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_800147EC, 0x18
 got_import func_8002394C, 0x1C
 got_import func_80023914, 0x20
 got_import func_800162C8, 0x24
-got_import D_8008C994, 0x28
+got_import gDLL_hud, 0x28
 got_import func_80014670, 0x2C
-got_import func_800155C4, 0x30
-got_import func_80015DAC, 0x34
-got_import D_8008C9C4, 0x38
+got_import mathRnd, 0x30
+got_import vec3fRotate, 0x34
+got_import gDLL_partfx, 0x38
 got_import D_8008C958, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_amsfx, 0x40
 got_import func_80031080, 0x44
 dll_gp_relocs
     .word CCvines_setup
@@ -104,12 +104,12 @@ glabel CCvines_control
 /* 00C4 */ jr     $t6
 /* 00C8 */ nop
 .LCC:
-/* 00CC */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 00CC */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 00D0 */ or     $a0, $s1, $zero
 /* 00D4 */ lhu    $a1, 0x1A($s2)
 /* 00D8 */ lw     $t7, 0x0($t7)
 /* 00DC */ lw     $t8, 0x0($t7)
-/* 00E0 */ lw     $t9, 0x38($t8)  # D_8008C9E0[13]
+/* 00E0 */ lw     $t9, 0x38($t8)  # gDLL_walkgroups[13]
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x30($sp)
@@ -168,10 +168,10 @@ glabel CCvines_control
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x30($sp)
 /* 01BC */ addiu  $a0, $zero, 0x4
-/* 01C0 */ lw     $t6, GOT_D_8008C994($gp)
+/* 01C0 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 01C4 */ lw     $t6, 0x0($t6)
 /* 01C8 */ lw     $t7, 0x0($t6)
-/* 01CC */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 01CC */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ beqz   $v0, .L394
@@ -223,14 +223,14 @@ glabel CCvines_control
 /* 0284 */ mtc1   $zero, $f20
 /* 0288 */ nop
 .L28C:
-/* 028C */ lw     $t9, GOT_func_800155C4($gp)
+/* 028C */ lw     $t9, GOT_mathRnd($gp)
 /* 0290 */ lbu    $a1, 0x1E($s2)
 /* 0294 */ jalr   $t9
 /* 0298 */ negu   $a0, $a1
 /* 029C */ lw     $gp, 0x30($sp)
 /* 02A0 */ swc1   $f20, 0x5C($sp)
 /* 02A4 */ swc1   $f20, 0x58($sp)
-/* 02A8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 02A8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 02AC */ swc1   $f20, 0x54($sp)
 /* 02B0 */ or     $a0, $s1, $zero
 /* 02B4 */ jalr   $t9
@@ -238,7 +238,7 @@ glabel CCvines_control
 /* 02BC */ lw     $gp, 0x30($sp)
 /* 02C0 */ addiu  $t1, $zero, -0x1
 /* 02C4 */ sw     $t1, 0x10($sp)
-/* 02C8 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 02C8 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 02CC */ sw     $zero, 0x14($sp)
 /* 02D0 */ or     $a0, $s1, $zero
 /* 02D4 */ lw     $t2, 0x0($t2)
@@ -246,7 +246,7 @@ glabel CCvines_control
 /* 02DC */ addiu  $a2, $sp, 0x48
 /* 02E0 */ lw     $t3, 0x0($t2)
 /* 02E4 */ or     $a3, $zero, $zero
-/* 02E8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 02E8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lbu    $t4, 0x1C($s2)
@@ -270,11 +270,11 @@ glabel CCvines_control
 /* 0338 */ nop
 /* 033C */ bc1fl  .L398
 /* 0340 */ lw     $ra, 0x34($sp)
-/* 0344 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0344 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0348 */ lw     $a0, 0x8($s0)
 /* 034C */ lw     $t5, 0x0($t5)
 /* 0350 */ lw     $t6, 0x0($t5)
-/* 0354 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0354 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $t7, 0x4($s0)
@@ -362,7 +362,7 @@ glabel CCvines_func_438
 /* 0454 */ bnez   $a1, .L4AC
 /* 0458 */ or     $a2, $zero, $zero
 /* 045C */ addiu  $t6, $zero, 0x2
-/* 0460 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0460 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0464 */ sb     $t6, 0x0($v1)
 /* 0468 */ sw     $v1, 0x34($sp)
 /* 046C */ lw     $t7, 0x0($t7)
@@ -372,7 +372,7 @@ glabel CCvines_func_438
 /* 047C */ lw     $t8, 0x0($t7)
 /* 0480 */ addiu  $a1, $zero, 0x591
 /* 0484 */ addiu  $a2, $zero, 0x7F
-/* 0488 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0488 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 048C */ or     $a3, $zero, $zero
 /* 0490 */ jalr   $t9
 /* 0494 */ nop

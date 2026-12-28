@@ -21,18 +21,18 @@ got_import dllLoad, 0x18
 got_import menuSet, 0x1C
 got_import func_80031980, 0x20
 got_import D_8008CA24, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80031080, 0x2C
 got_import func_80026128, 0x30
-got_import func_80016144, 0x34
-got_import func_80016110, 0x38
+got_import sinCosF_B, 0x34
+got_import sinCosF_A, 0x38
 got_import D_8008C950, 0x3C
 got_import D_8008C958, 0x40
 got_import func_80059C40, 0x44
 got_import func_80025F40, 0x48
 got_import func_80035000, 0x4C
 got_import func_80014A80, 0x50
-got_import D_8008C9B4, 0x54
+got_import gDLL_expgfx, 0x54
 dll_gp_relocs
     .word CFChuckObj1_setup
     .word CFChuckObj1_control
@@ -238,7 +238,7 @@ glabel CFChuckObj1_control
 /* 02B0 */ nop
 /* 02B4 */ beqz   $v0, .L350
 /* 02B8 */ lw     $gp, 0x48($sp)
-/* 02BC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02BC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02C0 */ sw     $zero, 0x10($sp)
 /* 02C4 */ sw     $zero, 0x14($sp)
 /* 02C8 */ lw     $t2, 0x0($t2)
@@ -247,7 +247,7 @@ glabel CFChuckObj1_control
 /* 02D4 */ lw     $t3, 0x0($t2)
 /* 02D8 */ addiu  $a1, $zero, 0xB26
 /* 02DC */ addiu  $a2, $zero, 0x7F
-/* 02E0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02E0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02E4 */ or     $a3, $zero, $zero
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
@@ -301,14 +301,14 @@ glabel CFChuckObj1_control
 /* 03A4 */ lh     $t1, 0x58($v0)
 /* 03A8 */ ori    $t2, $t1, 0x1
 /* 03AC */ sh     $t2, 0x58($v0)
-/* 03B0 */ lw     $t9, GOT_func_80016144($gp)
+/* 03B0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 03B4 */ lh     $a0, 0x2($s0)
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x48($sp)
 /* 03C4 */ lui    $at, 0x420C
 /* 03C8 */ mtc1   $at, $f8
-/* 03CC */ lw     $t9, GOT_func_80016110($gp)
+/* 03CC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 03D0 */ lh     $a0, 0x2($s0)
 /* 03D4 */ mul.s  $f20, $f0, $f8
 /* 03D8 */ jalr   $t9
@@ -365,7 +365,7 @@ glabel CFChuckObj1_control
 /* 0498 */ nop
 /* 049C */ bc1fl  .L4E4
 /* 04A0 */ mtc1   $zero, $f8
-/* 04A4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 04A4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 04A8 */ sw     $zero, 0x10($sp)
 /* 04AC */ sw     $zero, 0x14($sp)
 /* 04B0 */ lw     $t3, 0x0($t3)
@@ -374,7 +374,7 @@ glabel CFChuckObj1_control
 /* 04BC */ lw     $t9, 0x0($t3)
 /* 04C0 */ addiu  $a1, $zero, 0xB28
 /* 04C4 */ addiu  $a2, $zero, 0x7F
-/* 04C8 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 04C8 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 04CC */ or     $a3, $zero, $zero
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
@@ -541,14 +541,14 @@ glabel CFChuckObj1_control
 /* 0730 */ subu   $t4, $v1, $t9
 /* 0734 */ sb     $t4, 0x36($s0)
 .L738:
-/* 0738 */ lw     $t9, GOT_func_80016144($gp)
+/* 0738 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 073C */ lh     $a0, 0x2($s0)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
 /* 0748 */ lw     $gp, 0x48($sp)
 /* 074C */ lui    $at, 0x420C
 /* 0750 */ mtc1   $at, $f16
-/* 0754 */ lw     $t9, GOT_func_80016110($gp)
+/* 0754 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0758 */ lh     $a0, 0x2($s0)
 /* 075C */ mul.s  $f20, $f0, $f16
 /* 0760 */ jalr   $t9
@@ -693,10 +693,10 @@ glabel CFChuckObj1_free
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x18($sp)
 /* 094C */ lw     $a0, 0x20($sp)
-/* 0950 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0950 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0954 */ lw     $t6, 0x0($t6)
 /* 0958 */ lw     $t7, 0x0($t6)
-/* 095C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 095C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0960 */ jalr   $t9
 /* 0964 */ nop
 /* 0968 */ lw     $gp, 0x18($sp)
@@ -780,7 +780,7 @@ glabel CFChuckObj1_func_9A0
 /* 0A74 */ b      .LAF0
 /* 0A78 */ sb     $t1, 0x16($t0)
 .LA7C:
-/* 0A7C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0A7C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0A80 */ sb     $t2, 0x16($t0)
 /* 0A84 */ sw     $zero, 0x18($sp)
 /* 0A88 */ lw     $t3, 0x0($t3)
@@ -789,7 +789,7 @@ glabel CFChuckObj1_func_9A0
 /* 0A94 */ lw     $t4, 0x0($t3)
 /* 0A98 */ or     $a0, $s0, $zero
 /* 0A9C */ addiu  $a1, $zero, 0xB27
-/* 0AA0 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0AA0 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0AA4 */ addiu  $a2, $zero, 0x7F
 /* 0AA8 */ or     $a3, $zero, $zero
 /* 0AAC */ jalr   $t9

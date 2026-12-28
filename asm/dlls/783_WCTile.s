@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80031238, 0x10
 got_import D_8008C958, 0x14
-got_import D_8008C980, 0x18
+got_import gDLL_newday, 0x18
 got_import func_800147EC, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80035000, 0x24
@@ -117,11 +117,11 @@ glabel WCTile_control
 /* 0124 */ lh     $t3, 0xE($s0)
 /* 0128 */ beql   $t3, $at, .L1DC
 /* 012C */ lhu    $t4, 0xE($s0)
-/* 0130 */ lw     $t4, GOT_D_8008C980($gp)
+/* 0130 */ lw     $t4, GOT_gDLL_newday($gp)
 /* 0134 */ addiu  $a0, $sp, 0x40
 /* 0138 */ lw     $t4, 0x0($t4)
 /* 013C */ lw     $t5, 0x0($t4)
-/* 0140 */ lw     $t9, 0x24($t5)  # D_8008C980[8]
+/* 0140 */ lw     $t9, 0x24($t5)  # gDLL_newday[8]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ sb     $v0, 0x3B($sp)

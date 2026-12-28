@@ -20,22 +20,22 @@ got_import func_80023914, 0x14
 got_import func_80016298, 0x18
 got_import dllLoad, 0x1C
 got_import D_800B4A5E, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_80092A78, 0x28
 got_import func_800147EC, 0x2C
 got_import func_80014670, 0x30
 got_import func_80000860, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import D_8008C950, 0x3C
 got_import func_80003800, 0x40
 got_import sqrtf, 0x44
-got_import D_8008C9C4, 0x48
+got_import gDLL_partfx, 0x48
 got_import func_80003B70, 0x4C
-got_import D_8008C9A4, 0x50
+got_import gDLL_amsfx, 0x50
 got_import dllFree, 0x54
 got_import D_80092A7C, 0x58
 got_import func_8004D1D4, 0x5C
-got_import D_8008C9B4, 0x60
+got_import gDLL_expgfx, 0x60
 dll_gp_relocs
     .word dll335_setup
     .word dll335_control
@@ -159,14 +159,14 @@ glabel dll335_control
 /* 0194 */ nop
 /* 0198 */ sb     $zero, 0x25($s2)
 /* 019C */ lw     $t1, 0x7C($sp)
-/* 01A0 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 01A0 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x1
 /* 01A8 */ sb     $zero, 0x36($t1)
 /* 01AC */ lw     $t2, 0x0($t2)
 /* 01B0 */ or     $a1, $s3, $zero
 /* 01B4 */ addiu  $a2, $zero, -0x1
 /* 01B8 */ lw     $t3, 0x0($t2)
-/* 01BC */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 01BC */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lh     $t4, 0x1C($s2)
@@ -224,11 +224,11 @@ glabel dll335_control
 /* 028C */ lw     $gp, 0x38($sp)
 /* 0290 */ or     $a0, $zero, $zero
 /* 0294 */ or     $a1, $s3, $zero
-/* 0298 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0298 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 029C */ addiu  $a2, $zero, -0x1
 /* 02A0 */ lw     $t8, 0x0($t8)
 /* 02A4 */ lw     $t0, 0x0($t8)
-/* 02A8 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 02A8 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ lh     $t1, 0x1C($s2)
@@ -261,14 +261,14 @@ glabel dll335_control
 .L31C:
 /* 031C */ sb     $s0, 0x26($s2)
 .L320:
-/* 0320 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0320 */ lw     $t9, GOT_mathRnd($gp)
 /* 0324 */ or     $a0, $zero, $zero
 /* 0328 */ addiu  $a1, $zero, 0x28
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ bnez   $v0, .L388
 /* 0338 */ lw     $gp, 0x38($sp)
-/* 033C */ lw     $t9, GOT_func_800155C4($gp)
+/* 033C */ lw     $t9, GOT_mathRnd($gp)
 /* 0340 */ or     $a0, $zero, $zero
 /* 0344 */ addiu  $a1, $zero, 0x5
 /* 0348 */ jalr   $t9
@@ -415,7 +415,7 @@ glabel dll335_control
 /* 0568 */ or     $s0, $zero, $zero
 /* 056C */ blez   $t6, .L5C4
 /* 0570 */ nop
-/* 0574 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0574 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L578:
 /* 0578 */ lw     $t8, 0x0($s1)
 /* 057C */ addiu  $t7, $zero, -0x1
@@ -424,7 +424,7 @@ glabel dll335_control
 /* 0588 */ lw     $t0, 0x0($t8)
 /* 058C */ or     $a0, $s3, $zero
 /* 0590 */ addiu  $a1, $zero, 0x79
-/* 0594 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0594 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0598 */ addiu  $a2, $sp, 0x50
 /* 059C */ addiu  $a3, $zero, 0x1
 /* 05A0 */ jalr   $t9
@@ -437,7 +437,7 @@ glabel dll335_control
 /* 05BC */ bnez   $at, .L578
 /* 05C0 */ lw     $gp, 0x38($sp)
 .L5C4:
-/* 05C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 05C8 */ or     $a0, $zero, $zero
 /* 05CC */ addiu  $a1, $zero, 0xA
 /* 05D0 */ jalr   $t9
@@ -460,7 +460,7 @@ glabel dll335_control
 /* 0610 */ slti   $at, $t4, 0xC8
 /* 0614 */ beql   $at, $zero, .L65C
 /* 0618 */ lwc1   $f6, 0x70($sp)
-/* 061C */ lw     $t9, GOT_func_800155C4($gp)
+/* 061C */ lw     $t9, GOT_mathRnd($gp)
 /* 0620 */ or     $a0, $zero, $zero
 /* 0624 */ addiu  $a1, $zero, 0xA
 /* 0628 */ jalr   $t9
@@ -516,7 +516,7 @@ glabel dll335_control
 /* 06E4 */ lw     $gp, 0x38($sp)
 /* 06E8 */ addiu  $t0, $zero, -0x1
 /* 06EC */ sw     $t0, 0x10($sp)
-/* 06F0 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 06F0 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 06F4 */ sw     $zero, 0x14($sp)
 /* 06F8 */ or     $a0, $s3, $zero
 /* 06FC */ lw     $t9, 0x0($s1)
@@ -524,7 +524,7 @@ glabel dll335_control
 /* 0704 */ addiu  $a2, $sp, 0x50
 /* 0708 */ lw     $t1, 0x0($t9)
 /* 070C */ addiu  $a3, $zero, 0x1
-/* 0710 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0710 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0714 */ jalr   $t9
 /* 0718 */ nop
 /* 071C */ lw     $gp, 0x38($sp)
@@ -565,7 +565,7 @@ glabel dll335_control
 /* 07A0 */ lw     $gp, 0x38($sp)
 /* 07A4 */ addiu  $t8, $zero, -0x1
 /* 07A8 */ sw     $t8, 0x10($sp)
-/* 07AC */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 07AC */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 07B0 */ sw     $zero, 0x14($sp)
 /* 07B4 */ or     $a0, $s3, $zero
 /* 07B8 */ lw     $t0, 0x0($s1)
@@ -573,7 +573,7 @@ glabel dll335_control
 /* 07C0 */ addiu  $a2, $sp, 0x50
 /* 07C4 */ lw     $t1, 0x0($t0)
 /* 07C8 */ addiu  $a3, $zero, 0x1
-/* 07CC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 07CC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
 /* 07D8 */ lw     $gp, 0x38($sp)
@@ -586,7 +586,7 @@ glabel dll335_control
 /* 07F0 */ lw     $t4, 0x0($t3)
 /* 07F4 */ lw     $a0, 0x7C($sp)
 /* 07F8 */ addiu  $a1, $zero, 0x77
-/* 07FC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 07FC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0800 */ or     $a2, $zero, $zero
 /* 0804 */ or     $a3, $zero, $zero
 /* 0808 */ jalr   $t9
@@ -600,7 +600,7 @@ glabel dll335_control
 /* 0828 */ b      .L8B8
 /* 082C */ nop
 .L830:
-/* 0830 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0830 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0834 */ sw     $zero, 0x10($sp)
 /* 0838 */ sw     $zero, 0x14($sp)
 /* 083C */ lw     $t7, 0x0($t7)
@@ -609,13 +609,13 @@ glabel dll335_control
 /* 0848 */ lw     $t8, 0x0($t7)
 /* 084C */ addiu  $a1, $zero, 0x9B
 /* 0850 */ addiu  $a2, $zero, 0x7F
-/* 0854 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0854 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0858 */ or     $a3, $zero, $zero
 /* 085C */ jalr   $t9
 /* 0860 */ nop
 /* 0864 */ lw     $gp, 0x38($sp)
 /* 0868 */ or     $s0, $zero, $zero
-/* 086C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 086C */ lw     $s1, GOT_gDLL_partfx($gp)
 .L870:
 /* 0870 */ lw     $t1, 0x0($s1)
 /* 0874 */ addiu  $t0, $zero, -0x1
@@ -624,7 +624,7 @@ glabel dll335_control
 /* 0880 */ lw     $t2, 0x0($t1)
 /* 0884 */ or     $a0, $s3, $zero
 /* 0888 */ addiu  $a1, $zero, 0x7A
-/* 088C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 088C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0890 */ or     $a2, $zero, $zero
 /* 0894 */ or     $a3, $zero, $zero
 /* 0898 */ jalr   $t9
@@ -771,12 +771,12 @@ glabel dll335_free
 /* 0A84 */ sw     $ra, 0x1C($sp)
 /* 0A88 */ sw     $gp, 0x18($sp)
 /* 0A8C */ sw     $a1, 0x2C($sp)
-/* 0A90 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0A90 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0A94 */ lw     $t6, 0xB8($a0)
 /* 0A98 */ lw     $t7, 0x0($t7)
 /* 0A9C */ sw     $t6, 0x24($sp)
 /* 0AA0 */ lw     $t8, 0x0($t7)
-/* 0AA4 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0AA4 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ lw     $t0, 0x24($sp)

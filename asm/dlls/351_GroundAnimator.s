@@ -24,19 +24,19 @@ got_import dllLoad, 0x18
 got_import dllFree, 0x1C
 got_import func_80023914, 0x20
 got_import func_80016298, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_8004454C, 0x2C
 got_import func_8004A528, 0x30
 got_import mmAlloc, 0x34
 got_import func_80031238, 0x38
 got_import func_80044BB0, 0x3C
 got_import func_80014670, 0x40
-got_import D_8008C9A4, 0x44
+got_import gDLL_amsfx, 0x44
 got_import func_8002394C, 0x48
 got_import func_8001625C, 0x4C
 got_import mmFree, 0x50
 got_import func_80031080, 0x54
-got_import D_8008C9B8, 0x58
+got_import gDLL_modgfx, 0x58
 got_import D_80092A70, 0x5C
 got_import func_8001647C, 0x60
 got_import D_80092A74, 0x64
@@ -245,13 +245,13 @@ glabel GroundAnimator_control
 /* 02BC */ nop
 /* 02C0 */ bc1fl  .L2F4
 /* 02C4 */ lw     $t7, 0x94($sp)
-/* 02C8 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 02C8 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 02CC */ or     $a0, $zero, $zero
 /* 02D0 */ lw     $a1, 0xA0($sp)
 /* 02D4 */ lw     $t9, 0x0($t9)
 /* 02D8 */ addiu  $a2, $zero, -0x1
 /* 02DC */ lw     $t6, 0x0($t9)
-/* 02E0 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 02E0 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ lw     $gp, 0x38($sp)
@@ -445,7 +445,7 @@ glabel GroundAnimator_control
 /* 05B4 */ addiu  $t6, $t6, %lo(data_0)
 /* 05B8 */ or     $a3, $zero, $zero
 /* 05BC */ sll    $t8, $t7, 1
-/* 05C0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 05C0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 05C4 */ addu   $t9, $t8, $t6
 /* 05C8 */ lhu    $a1, 0x0($t9)
 /* 05CC */ lw     $t7, 0x0($t7)
@@ -453,7 +453,7 @@ glabel GroundAnimator_control
 /* 05D4 */ sw     $zero, 0x14($sp)
 /* 05D8 */ sw     $zero, 0x10($sp)
 /* 05DC */ lw     $t8, 0x0($t7)
-/* 05E0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 05E0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x38($sp)
@@ -738,10 +738,10 @@ glabel GroundAnimator_free
 /* 09CC */ nop
 /* 09D0 */ lw     $gp, 0x18($sp)
 /* 09D4 */ lw     $a0, 0x20($sp)
-/* 09D8 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 09D8 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 09DC */ lw     $t7, 0x0($t7)
 /* 09E0 */ lw     $t8, 0x0($t7)
-/* 09E4 */ lw     $t9, 0x14($t8)  # D_8008C9B8[4]
+/* 09E4 */ lw     $t9, 0x14($t8)  # gDLL_modgfx[4]
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $gp, 0x18($sp)

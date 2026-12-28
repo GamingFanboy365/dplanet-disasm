@@ -18,9 +18,9 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
 got_import func_80014670, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_80035000, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_800348A0, 0x28
 got_import func_80060B20, 0x2C
 dll_gp_relocs
@@ -226,7 +226,7 @@ glabel DRProjectileSwi_control
 /* 02B8 */ sb     $t4, 0x0($s0)
 /* 02BC */ sb     $t5, 0x2B($sp)
 .L2C0:
-/* 02C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02C4 */ or     $a0, $zero, $zero
 /* 02C8 */ addiu  $a1, $zero, 0x6
 /* 02CC */ jalr   $t9
@@ -332,7 +332,7 @@ glabel DRProjectileSwi_func_3DC
 /* 040C */ b      .L414
 /* 0410 */ addiu  $v0, $zero, 0x9F6
 .L414:
-/* 0414 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0414 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0418 */ sw     $zero, 0x10($sp)
 /* 041C */ sw     $zero, 0x14($sp)
 /* 0420 */ lw     $t7, 0x0($t7)
@@ -341,7 +341,7 @@ glabel DRProjectileSwi_func_3DC
 /* 042C */ lw     $t8, 0x0($t7)
 /* 0430 */ andi   $a1, $v0, 0xFFFF
 /* 0434 */ addiu  $a2, $zero, 0x7F
-/* 0438 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0438 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 043C */ or     $a3, $zero, $zero
 /* 0440 */ jalr   $t9
 /* 0444 */ nop

@@ -20,10 +20,10 @@ got_import func_80026160, 0x14
 got_import func_80022338, 0x18
 got_import D_8008C958, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80016110, 0x24
-got_import func_80016144, 0x28
-got_import D_8008C9B4, 0x2C
-got_import func_800160E0, 0x30
+got_import sinCosF_A, 0x24
+got_import sinCosF_B, 0x28
+got_import gDLL_expgfx, 0x2C
+got_import arctan2f, 0x30
 got_import sqrtf, 0x34
 dll_gp_relocs
     .word icebeam_setup
@@ -207,7 +207,7 @@ glabel icebeam_control
 /* 0264 */ lwc1   $f18, 0x10($a1)
 /* 0268 */ beqz   $a2, .L2D0
 /* 026C */ swc1   $f18, 0x14($s0)
-/* 0270 */ lw     $t9, GOT_func_80016110($gp)
+/* 0270 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0274 */ lh     $a0, 0x34($a1)
 /* 0278 */ sw     $a1, 0x24($sp)
 /* 027C */ jalr   $t9
@@ -220,7 +220,7 @@ glabel icebeam_control
 /* 0298 */ lw     $a1, 0x24($sp)
 /* 029C */ add.s  $f8, $f10, $f6
 /* 02A0 */ swc1   $f8, 0xC($s0)
-/* 02A4 */ lw     $t9, GOT_func_80016144($gp)
+/* 02A4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 02A8 */ lh     $a0, 0x34($a1)
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
@@ -289,10 +289,10 @@ glabel icebeam_free
 /* 0378 */ ori    $t7, $v1, 0x2
 /* 037C */ sb     $t7, 0x36($v0)
 .L380:
-/* 0380 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0380 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0384 */ lw     $t8, 0x0($t8)
 /* 0388 */ lw     $t9, 0x0($t8)
-/* 038C */ lw     $t9, 0x18($t9)  # D_8008C9B4[5]
+/* 038C */ lw     $t9, 0x18($t9)  # gDLL_expgfx[5]
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x18($sp)
@@ -338,7 +338,7 @@ glabel icebeam_func_3D0
 /* 0418 */ lui    $at, 0x4100
 /* 041C */ mtc1   $at, $f16
 /* 0420 */ sub.s  $f8, $f4, $f6
-/* 0424 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0424 */ lw     $t9, GOT_arctan2f($gp)
 /* 0428 */ swc1   $f8, 0x3C($sp)
 /* 042C */ lwc1   $f10, 0x10($v0)
 /* 0430 */ lwc1   $f4, 0xC($a1)
@@ -364,13 +364,13 @@ glabel icebeam_func_3D0
 /* 0480 */ lw     $gp, 0x18($sp)
 /* 0484 */ lwc1   $f12, 0x28($s0)
 /* 0488 */ mov.s  $f14, $f0
-/* 048C */ lw     $t9, GOT_func_800160E0($gp)
+/* 048C */ lw     $t9, GOT_arctan2f($gp)
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
 /* 0498 */ lw     $gp, 0x18($sp)
 /* 049C */ sh     $v0, 0x22($sp)
 /* 04A0 */ lwc1   $f12, 0x3C($sp)
-/* 04A4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 04A4 */ lw     $t9, GOT_arctan2f($gp)
 /* 04A8 */ lwc1   $f14, 0x34($sp)
 /* 04AC */ jalr   $t9
 /* 04B0 */ nop
@@ -387,7 +387,7 @@ glabel icebeam_func_3D0
 /* 04DC */ lw     $gp, 0x18($sp)
 /* 04E0 */ lwc1   $f12, 0x38($sp)
 /* 04E4 */ mov.s  $f14, $f0
-/* 04E8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 04E8 */ lw     $t9, GOT_arctan2f($gp)
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lh     $a1, 0x24($sp)
@@ -466,7 +466,7 @@ glabel icebeam_func_3D0
 /* 05F8 */ multu  $v0, $v1
 /* 05FC */ sra    $t9, $a0, 16
 /* 0600 */ or     $a0, $t9, $zero
-/* 0604 */ lw     $t9, GOT_func_80016110($gp)
+/* 0604 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0608 */ sh     $t5, 0x26($sp)
 /* 060C */ mflo   $t7
 /* 0610 */ addu   $t8, $a3, $t7
@@ -475,19 +475,19 @@ glabel icebeam_func_3D0
 /* 061C */ lw     $gp, 0x18($sp)
 /* 0620 */ swc1   $f0, 0x24($s0)
 /* 0624 */ lh     $a0, 0x26($sp)
-/* 0628 */ lw     $t9, GOT_func_80016144($gp)
+/* 0628 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $gp, 0x18($sp)
 /* 0638 */ swc1   $f0, 0x2C($s0)
 /* 063C */ lh     $a0, 0x22($sp)
-/* 0640 */ lw     $t9, GOT_func_80016110($gp)
+/* 0640 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $gp, 0x18($sp)
 /* 0650 */ lh     $a0, 0x22($sp)
 /* 0654 */ swc1   $f0, 0x2C($sp)
-/* 0658 */ lw     $t9, GOT_func_80016144($gp)
+/* 0658 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ mtc1   $zero, $f18

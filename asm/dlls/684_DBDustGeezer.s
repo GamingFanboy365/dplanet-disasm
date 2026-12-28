@@ -21,10 +21,10 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80023D30, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C9A4, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import func_80014670, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 got_import func_80023914, 0x2C
 got_import func_8002394C, 0x30
 got_import func_8001625C, 0x34
@@ -175,7 +175,7 @@ glabel DBDustGeezer_control
 /* 01AC */ andi   $t7, $t6, 0x1
 /* 01B0 */ beqz   $t7, .L3A0
 /* 01B4 */ nop
-/* 01B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01BC */ addiu  $a1, $zero, 0x5
 /* 01C0 */ sw     $v1, 0x60($sp)
 /* 01C4 */ jalr   $t9
@@ -191,29 +191,29 @@ glabel DBDustGeezer_control
 /* 01EC */ nop
 /* 01F0 */ lw     $gp, 0x28($sp)
 /* 01F4 */ lw     $v1, 0x60($sp)
-/* 01F8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01F8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01FC */ lw     $a0, 0x2C($v1)
 /* 0200 */ sw     $v1, 0x60($sp)
 /* 0204 */ lw     $t8, 0x0($t8)
 /* 0208 */ lw     $t9, 0x0($t8)
-/* 020C */ lw     $t9, 0x24($t9)  # D_8008C9A4[8]
+/* 020C */ lw     $t9, 0x24($t9)  # gDLL_amsfx[8]
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x28($sp)
 /* 021C */ beqz   $v0, .L24C
 /* 0220 */ lw     $v1, 0x60($sp)
-/* 0224 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0224 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0228 */ lw     $a0, 0x2C($v1)
 /* 022C */ sw     $v1, 0x60($sp)
 /* 0230 */ lw     $t0, 0x0($t0)
 /* 0234 */ lw     $t1, 0x0($t0)
-/* 0238 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0238 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x28($sp)
 /* 0248 */ lw     $v1, 0x60($sp)
 .L24C:
-/* 024C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 024C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0250 */ sw     $zero, 0x10($sp)
 /* 0254 */ sw     $zero, 0x14($sp)
 /* 0258 */ lw     $t2, 0x0($t2)
@@ -222,7 +222,7 @@ glabel DBDustGeezer_control
 /* 0264 */ lw     $t3, 0x0($t2)
 /* 0268 */ or     $a0, $s0, $zero
 /* 026C */ addiu  $a1, $zero, 0xA21
-/* 0270 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0270 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0274 */ addiu  $a2, $zero, 0x7F
 /* 0278 */ or     $a3, $zero, $zero
 /* 027C */ jalr   $t9
@@ -250,7 +250,7 @@ glabel DBDustGeezer_control
 /* 02D4 */ lh     $t3, 0x1A($t2)
 /* 02D8 */ sw     $t3, 0x28($v1)
 .L2DC:
-/* 02DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 02DC */ lw     $t9, GOT_mathRnd($gp)
 /* 02E0 */ addiu  $a0, $zero, -0x14
 /* 02E4 */ addiu  $a1, $zero, 0x14
 /* 02E8 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel DBDustGeezer_control
 /* 02F8 */ addiu  $a0, $zero, 0x14
 /* 02FC */ lw     $at, GOT_ro($gp)
 /* 0300 */ cvt.s.w $f6, $f4
-/* 0304 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0304 */ lw     $t9, GOT_mathRnd($gp)
 /* 0308 */ lwc1   $f8, %lo(ro_58)($at)
 /* 030C */ addiu  $a1, $zero, 0x50
 /* 0310 */ mul.s  $f10, $f6, $f8
@@ -271,7 +271,7 @@ glabel DBDustGeezer_control
 /* 0324 */ addiu  $a0, $zero, -0x14
 /* 0328 */ lw     $at, GOT_ro($gp)
 /* 032C */ cvt.s.w $f18, $f16
-/* 0330 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0330 */ lw     $t9, GOT_mathRnd($gp)
 /* 0334 */ lwc1   $f4, %lo(ro_5C)($at)
 /* 0338 */ addiu  $a1, $zero, 0x14
 /* 033C */ mul.s  $f6, $f18, $f4
@@ -282,7 +282,7 @@ glabel DBDustGeezer_control
 /* 0350 */ addiu  $t9, $zero, -0x1
 /* 0354 */ lw     $at, GOT_ro($gp)
 /* 0358 */ cvt.s.w $f10, $f8
-/* 035C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 035C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0360 */ lwc1   $f16, %lo(ro_60)($at)
 /* 0364 */ sw     $t9, 0x10($sp)
 /* 0368 */ lw     $t4, 0x0($t4)
@@ -294,7 +294,7 @@ glabel DBDustGeezer_control
 /* 0380 */ or     $a3, $zero, $zero
 /* 0384 */ swc1   $f18, 0x50($sp)
 /* 0388 */ lw     $t5, 0x0($t4)
-/* 038C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 038C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ b      .L4D4
@@ -407,7 +407,7 @@ glabel DBDustGeezer_control
 /* 0530 */ lw     $gp, 0x28($sp)
 /* 0534 */ sw     $zero, 0x10($sp)
 /* 0538 */ sw     $zero, 0x14($sp)
-/* 053C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 053C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0540 */ sw     $zero, 0x18($sp)
 /* 0544 */ or     $a0, $s0, $zero
 /* 0548 */ lw     $t9, 0x0($t9)
@@ -415,19 +415,19 @@ glabel DBDustGeezer_control
 /* 0550 */ addiu  $a2, $zero, 0x7F
 /* 0554 */ lw     $t8, 0x0($t9)
 /* 0558 */ or     $a3, $zero, $zero
-/* 055C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 055C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x28($sp)
 .L56C:
-/* 056C */ lw     $t9, GOT_func_800155C4($gp)
+/* 056C */ lw     $t9, GOT_mathRnd($gp)
 /* 0570 */ or     $a0, $zero, $zero
 /* 0574 */ addiu  $a1, $zero, 0xA
 /* 0578 */ jalr   $t9
 /* 057C */ nop
 /* 0580 */ bnez   $v0, .L5C0
 /* 0584 */ lw     $gp, 0x28($sp)
-/* 0588 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0588 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 058C */ addiu  $t0, $zero, -0x1
 /* 0590 */ sw     $t0, 0x10($sp)
 /* 0594 */ lw     $t1, 0x0($t1)
@@ -436,7 +436,7 @@ glabel DBDustGeezer_control
 /* 05A0 */ lw     $t2, 0x0($t1)
 /* 05A4 */ addiu  $a1, $zero, 0x3BE
 /* 05A8 */ or     $a2, $zero, $zero
-/* 05AC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 05AC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 05B0 */ or     $a3, $zero, $zero
 /* 05B4 */ jalr   $t9
 /* 05B8 */ nop
@@ -511,10 +511,10 @@ glabel DBDustGeezer_free
 /* 06A0 */ lw     $gp, 0x20($sp)
 /* 06A4 */ beql   $a0, $zero, .L6CC
 /* 06A8 */ lw     $a0, 0x30($s2)
-/* 06AC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 06AC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 06B0 */ lw     $t6, 0x0($t6)
 /* 06B4 */ lw     $t7, 0x0($t6)
-/* 06B8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 06B8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ lw     $gp, 0x20($sp)
@@ -522,10 +522,10 @@ glabel DBDustGeezer_free
 .L6CC:
 /* 06CC */ beqz   $a0, .L6F0
 /* 06D0 */ nop
-/* 06D4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 06D4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 06D8 */ lw     $t8, 0x0($t8)
 /* 06DC */ lw     $t0, 0x0($t8)
-/* 06E0 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 06E0 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lw     $gp, 0x20($sp)
@@ -604,7 +604,7 @@ glabel DBDustGeezer_func_774
 /* 07E0 */ lw     $gp, 0x28($sp)
 /* 07E4 */ sw     $zero, 0x10($sp)
 /* 07E8 */ sw     $zero, 0x14($sp)
-/* 07EC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 07EC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 07F0 */ sw     $zero, 0x18($sp)
 /* 07F4 */ lw     $a0, 0x38($sp)
 /* 07F8 */ lw     $t1, 0x0($t1)
@@ -612,7 +612,7 @@ glabel DBDustGeezer_func_774
 /* 0800 */ addiu  $a2, $zero, 0x7F
 /* 0804 */ lw     $t2, 0x0($t1)
 /* 0808 */ or     $a3, $zero, $zero
-/* 080C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 080C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
 /* 0818 */ lw     $a0, 0x38($sp)
@@ -694,7 +694,7 @@ glabel DBDustGeezer_func_880
 /* 091C */ or     $v0, $zero, $zero
 .L920:
 /* 0920 */ lw     $s1, 0x20($s2)
-/* 0924 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0924 */ lw     $t9, GOT_mathRnd($gp)
 /* 0928 */ addu   $t5, $s2, $t4
 /* 092C */ lw     $s3, 0x0($t5)
 /* 0930 */ negu   $a0, $s1
@@ -708,7 +708,7 @@ glabel DBDustGeezer_func_880
 /* 0950 */ mtc1   $at, $f18
 /* 0954 */ lw     $gp, 0x30($sp)
 /* 0958 */ add.s  $f10, $f6, $f8
-/* 095C */ lw     $t9, GOT_func_800155C4($gp)
+/* 095C */ lw     $t9, GOT_mathRnd($gp)
 /* 0960 */ swc1   $f10, 0x64($sp)
 /* 0964 */ lwc1   $f16, 0x10($v1)
 /* 0968 */ add.s  $f4, $f16, $f18
@@ -722,7 +722,7 @@ glabel DBDustGeezer_func_880
 /* 0988 */ lw     $gp, 0x30($sp)
 /* 098C */ cvt.s.w $f8, $f6
 /* 0990 */ lwc1   $f10, 0x14($t6)
-/* 0994 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0994 */ lw     $t9, GOT_mathRnd($gp)
 /* 0998 */ add.s  $f16, $f8, $f10
 /* 099C */ swc1   $f16, 0x6C($sp)
 /* 09A0 */ lw     $s1, 0x20($s2)
@@ -733,7 +733,7 @@ glabel DBDustGeezer_func_880
 /* 09B4 */ mtc1   $v0, $f18
 /* 09B8 */ lw     $at, GOT_ro($gp)
 /* 09BC */ cvt.s.w $f4, $f18
-/* 09C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 09C4 */ lwc1   $f6, %lo(ro_6C)($at)
 /* 09C8 */ mul.s  $f8, $f4, $f6
 /* 09CC */ swc1   $f8, 0x58($sp)
@@ -746,7 +746,7 @@ glabel DBDustGeezer_func_880
 /* 09E8 */ addiu  $a0, $zero, 0x32
 /* 09EC */ lw     $at, GOT_ro($gp)
 /* 09F0 */ cvt.s.w $f16, $f10
-/* 09F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 09F8 */ lwc1   $f18, %lo(ro_70)($at)
 /* 09FC */ addiu  $a1, $zero, 0x64
 /* 0A00 */ mul.s  $f4, $f16, $f18
@@ -776,7 +776,7 @@ glabel DBDustGeezer_func_880
 /* 0A60 */ lw     $gp, 0x30($sp)
 /* 0A64 */ lwc1   $f8, 0x58($sp)
 /* 0A68 */ lwc1   $f10, 0x5C($sp)
-/* 0A6C */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 0A6C */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 0A70 */ lwc1   $f16, 0x60($sp)
 /* 0A74 */ addiu  $t1, $zero, -0x1
 /* 0A78 */ lw     $t2, 0x0($s0)
@@ -788,7 +788,7 @@ glabel DBDustGeezer_func_880
 /* 0A90 */ lw     $t3, 0x0($t2)
 /* 0A94 */ or     $a0, $s3, $zero
 /* 0A98 */ addiu  $a1, $zero, 0x3C3
-/* 0A9C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0A9C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0AA0 */ addiu  $a2, $sp, 0x40
 /* 0AA4 */ or     $a3, $zero, $zero
 /* 0AA8 */ jalr   $t9
@@ -813,7 +813,7 @@ glabel DBDustGeezer_func_880
 /* 0AF4 */ or     $a3, $zero, $zero
 /* 0AF8 */ swc1   $f16, 0x54($sp)
 /* 0AFC */ lw     $t6, 0x0($t5)
-/* 0B00 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0B00 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0B04 */ jalr   $t9
 /* 0B08 */ nop
 /* 0B0C */ lw     $gp, 0x30($sp)
@@ -836,7 +836,7 @@ glabel DBDustGeezer_func_880
 /* 0B50 */ or     $a3, $zero, $zero
 /* 0B54 */ swc1   $f16, 0x54($sp)
 /* 0B58 */ lw     $t0, 0x0($t8)
-/* 0B5C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0B5C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0B60 */ jalr   $t9
 /* 0B64 */ nop
 /* 0B68 */ lw     $gp, 0x30($sp)

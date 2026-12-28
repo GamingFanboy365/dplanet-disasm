@@ -15,11 +15,11 @@ dll_export MMP_gyservent_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800147EC, 0x14
 got_import D_8008C950, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_partfx, 0x20
 dll_gp_relocs
     .word MMP_gyservent_setup
     .word MMP_gyservent_control
@@ -55,7 +55,7 @@ glabel MMP_gyservent_setup
 /* 0048 */ addiu  $a0, $zero, 0xA
 /* 004C */ ori    $t7, $t6, 0x6000
 /* 0050 */ sh     $t7, 0xB0($a2)
-/* 0054 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0054 */ lw     $t9, GOT_mathRnd($gp)
 /* 0058 */ sw     $a2, 0x20($sp)
 /* 005C */ addiu  $a1, $zero, 0xC8
 /* 0060 */ jalr   $t9
@@ -89,7 +89,7 @@ glabel MMP_gyservent_control
 /* 00C4 */ subu   $t9, $t6, $t7
 /* 00C8 */ bgez   $t9, .L168
 /* 00CC */ sw     $t9, 0xDC($s0)
-/* 00D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D4 */ addiu  $a0, $zero, 0x46
 /* 00D8 */ addiu  $a1, $zero, 0xF0
 /* 00DC */ jalr   $t9
@@ -97,14 +97,14 @@ glabel MMP_gyservent_control
 /* 00E4 */ lw     $gp, 0x28($sp)
 /* 00E8 */ sw     $v0, 0xDC($s0)
 /* 00EC */ addiu  $a0, $zero, 0x1E
-/* 00F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00F4 */ addiu  $a1, $zero, 0x3C
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ sw     $v0, 0xE0($s0)
 /* 0108 */ or     $a0, $zero, $zero
-/* 010C */ lw     $t9, GOT_func_800155C4($gp)
+/* 010C */ lw     $t9, GOT_mathRnd($gp)
 /* 0110 */ addiu  $a1, $zero, 0x1
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
@@ -112,7 +112,7 @@ glabel MMP_gyservent_control
 /* 0120 */ sll    $t0, $v0, 1
 /* 0124 */ or     $a0, $s0, $zero
 /* 0128 */ lw     $t1, GOT_data($gp)
-/* 012C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 012C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0130 */ addiu  $a2, $zero, 0x7F
 /* 0134 */ addiu  $t1, $t1, %lo(data_0)
 /* 0138 */ addu   $t2, $t0, $t1
@@ -123,7 +123,7 @@ glabel MMP_gyservent_control
 /* 014C */ sw     $zero, 0x10($sp)
 /* 0150 */ lw     $t4, 0x0($t3)
 /* 0154 */ or     $a3, $zero, $zero
-/* 0158 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0158 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x28($sp)
@@ -139,7 +139,7 @@ glabel MMP_gyservent_control
 /* 0188 */ b      .L1C8
 /* 018C */ sw     $zero, 0xE0($s0)
 .L190:
-/* 0190 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0190 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0194 */ addiu  $t8, $zero, -0x1
 /* 0198 */ sw     $t8, 0x10($sp)
 /* 019C */ lw     $t0, 0x0($t0)
@@ -148,7 +148,7 @@ glabel MMP_gyservent_control
 /* 01A8 */ lw     $t1, 0x0($t0)
 /* 01AC */ addiu  $a1, $zero, 0x724
 /* 01B0 */ or     $a2, $zero, $zero
-/* 01B4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 01B4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 01B8 */ addiu  $a3, $zero, 0x2
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop

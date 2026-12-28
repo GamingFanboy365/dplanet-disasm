@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import D_8008C958, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_gameplay, 0x20
 got_import func_8004454C, 0x24
 got_import func_80044BB0, 0x28
 got_import func_8004A284, 0x2C
@@ -264,7 +264,7 @@ glabel CCkrazoabright_func_2F8
 /* 0308 */ sw     $s1, 0x1C($sp)
 /* 030C */ sw     $s0, 0x18($sp)
 /* 0310 */ or     $s0, $a0, $zero
-/* 0314 */ lw     $s1, GOT_D_8008C97C($gp)
+/* 0314 */ lw     $s1, GOT_gDLL_animseq($gp)
 /* 0318 */ sw     $ra, 0x34($sp)
 /* 031C */ sw     $gp, 0x30($sp)
 /* 0320 */ sw     $s5, 0x2C($sp)
@@ -276,7 +276,7 @@ glabel CCkrazoabright_func_2F8
 /* 0338 */ or     $a0, $s0, $zero
 /* 033C */ lw     $t7, 0x0($t6)
 /* 0340 */ addiu  $a1, $zero, 0x258
-/* 0344 */ lw     $t9, 0x54($t7)  # D_8008C97C[20]
+/* 0344 */ lw     $t9, 0x54($t7)  # gDLL_animseq[20]
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ lw     $t8, 0x0($s1)
@@ -285,7 +285,7 @@ glabel CCkrazoabright_func_2F8
 /* 035C */ lw     $t0, 0x0($t8)
 /* 0360 */ or     $a1, $s0, $zero
 /* 0364 */ addiu  $a2, $zero, 0x78
-/* 0368 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0368 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x30($sp)
@@ -497,13 +497,13 @@ glabel CCkrazoabright_func_420
 .L680:
 /* 0680 */ bne    $v1, $at, .L6E4
 /* 0684 */ nop
-/* 0688 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0688 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 068C */ or     $a0, $zero, $zero
 /* 0690 */ lw     $a1, 0x20($sp)
 /* 0694 */ lw     $t3, 0x0($t3)
 /* 0698 */ addiu  $a2, $zero, -0x1
 /* 069C */ lw     $t4, 0x0($t3)
-/* 06A0 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 06A0 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x18($sp)
@@ -521,13 +521,13 @@ glabel CCkrazoabright_func_420
 /* 06DC */ b      .L714
 /* 06E0 */ sb     $zero, 0x10($v0)
 .L6E4:
-/* 06E4 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 06E4 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 06E8 */ addiu  $a0, $zero, 0x2
 /* 06EC */ lw     $a1, 0x20($sp)
 /* 06F0 */ lw     $t6, 0x0($t6)
 /* 06F4 */ addiu  $a2, $zero, -0x1
 /* 06F8 */ lw     $t7, 0x0($t6)
-/* 06FC */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 06FC */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0700 */ jalr   $t9
 /* 0704 */ nop
 /* 0708 */ mtc1   $zero, $f4
@@ -550,13 +550,13 @@ glabel CCkrazoabright_func_728
 /* 073C */ sw     $gp, 0x18($sp)
 /* 0740 */ sw     $a0, 0x20($sp)
 /* 0744 */ sw     $a1, 0x24($sp)
-/* 0748 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0748 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 074C */ lw     $t6, 0x20($sp)
 /* 0750 */ addiu  $a1, $zero, 0x5
 /* 0754 */ lw     $t7, 0x0($t7)
 /* 0758 */ lb     $a0, 0xAC($t6)
 /* 075C */ lw     $t8, 0x0($t7)
-/* 0760 */ lw     $t9, 0x4C($t8)  # D_8008C9F4[18]
+/* 0760 */ lw     $t9, 0x4C($t8)  # gDLL_gameplay[18]
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ beqz   $v0, .L7F8
@@ -581,13 +581,13 @@ glabel CCkrazoabright_func_728
 /* 07B8 */ lw     $gp, 0x18($sp)
 /* 07BC */ lw     $t0, 0x24($sp)
 /* 07C0 */ addiu  $a0, $zero, 0x1
-/* 07C4 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 07C4 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 07C8 */ sb     $zero, 0x8($t0)
 /* 07CC */ lw     $a1, 0x20($sp)
 /* 07D0 */ lw     $t1, 0x0($t1)
 /* 07D4 */ addiu  $a2, $zero, -0x1
 /* 07D8 */ lw     $t2, 0x0($t1)
-/* 07DC */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 07DC */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $t4, 0x24($sp)
@@ -636,14 +636,14 @@ glabel CCkrazoabright_func_808
 /* 0888 */ bc1fl  .LA84
 /* 088C */ lw     $ra, 0x3C($sp)
 /* 0890 */ mtc1   $at, $f18
-/* 0894 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0894 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0898 */ addiu  $a0, $zero, 0x3
 /* 089C */ swc1   $f18, 0x0($s2)
 /* 08A0 */ lw     $t7, 0x0($t7)
 /* 08A4 */ or     $a1, $a3, $zero
 /* 08A8 */ addiu  $a2, $zero, -0x1
 /* 08AC */ lw     $t8, 0x0($t7)
-/* 08B0 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 08B0 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 08B4 */ jalr   $t9
 /* 08B8 */ nop
 /* 08BC */ lw     $gp, 0x38($sp)
@@ -962,13 +962,13 @@ glabel CCkrazoabright_func_AAC
 .LD3C:
 /* 0D3C */ bne    $v1, $at, .LDA0
 /* 0D40 */ nop
-/* 0D44 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0D44 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0D48 */ addiu  $a0, $zero, 0x5
 /* 0D4C */ lw     $a1, 0x20($sp)
 /* 0D50 */ lw     $t1, 0x0($t1)
 /* 0D54 */ addiu  $a2, $zero, -0x1
 /* 0D58 */ lw     $t2, 0x0($t1)
-/* 0D5C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0D5C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x18($sp)
@@ -986,13 +986,13 @@ glabel CCkrazoabright_func_AAC
 /* 0D98 */ b      .LDD0
 /* 0D9C */ sb     $zero, 0x10($v0)
 .LDA0:
-/* 0DA0 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0DA0 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0DA4 */ addiu  $a0, $zero, 0x2
 /* 0DA8 */ lw     $a1, 0x20($sp)
 /* 0DAC */ lw     $t4, 0x0($t4)
 /* 0DB0 */ addiu  $a2, $zero, -0x1
 /* 0DB4 */ lw     $t5, 0x0($t4)
-/* 0DB8 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0DB8 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0DBC */ jalr   $t9
 /* 0DC0 */ nop
 /* 0DC4 */ mtc1   $zero, $f4

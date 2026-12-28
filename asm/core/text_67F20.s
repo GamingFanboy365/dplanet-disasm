@@ -37,7 +37,7 @@ glabel func_80067350
     /* 67F74 80067374 00002025 */  or         $a0, $zero, $zero
     /* 67F78 80067378 00002825 */  or         $a1, $zero, $zero
     /* 67F7C 8006737C 8FA60020 */  lw         $a2, 0x20($sp)
-    /* 67F80 80067380 0C005EEA */  jal        func_80017BA8
+    /* 67F80 80067380 0C005EEA */  jal        mmAudioHeapReset
     /* 67F84 80067384 3407A410 */   ori       $a3, $zero, 0xA410
     /* 67F88 80067388 3C01800C */  lui        $at, %hi(D_800C01C0)
     /* 67F8C 8006738C AC2201C0 */  sw         $v0, %lo(D_800C01C0)($at)
@@ -46,7 +46,7 @@ glabel func_80067350
     /* 67F98 80067398 00002025 */  or         $a0, $zero, $zero
     /* 67F9C 8006739C 00002825 */  or         $a1, $zero, $zero
     /* 67FA0 800673A0 8FA60020 */  lw         $a2, 0x20($sp)
-    /* 67FA4 800673A4 0C005EEA */  jal        func_80017BA8
+    /* 67FA4 800673A4 0C005EEA */  jal        mmAudioHeapReset
     /* 67FA8 800673A8 34078000 */   ori       $a3, $zero, 0x8000
     /* 67FAC 800673AC 3C01800C */  lui        $at, %hi(D_800C01C4)
     /* 67FB0 800673B0 AC2201C4 */  sw         $v0, %lo(D_800C01C4)($at)
@@ -57,7 +57,7 @@ glabel func_80067350
     /* 67FC4 800673C4 00002025 */  or         $a0, $zero, $zero
     /* 67FC8 800673C8 00002825 */  or         $a1, $zero, $zero
     /* 67FCC 800673CC 8FA60020 */  lw         $a2, 0x20($sp)
-    /* 67FD0 800673D0 0C005EEA */  jal        func_80017BA8
+    /* 67FD0 800673D0 0C005EEA */  jal        mmAudioHeapReset
     /* 67FD4 800673D4 24070001 */   addiu     $a3, $zero, 0x1
     /* 67FD8 800673D8 3C01800C */  lui        $at, %hi(D_800BFF08)
     /* 67FDC 800673DC AC22FF08 */  sw         $v0, %lo(D_800BFF08)($at)
@@ -66,7 +66,7 @@ glabel func_80067350
     /* 67FE8 800673E8 00002025 */  or         $a0, $zero, $zero
     /* 67FEC 800673EC 00002825 */  or         $a1, $zero, $zero
     /* 67FF0 800673F0 8FA60020 */  lw         $a2, 0x20($sp)
-    /* 67FF4 800673F4 0C005EEA */  jal        func_80017BA8
+    /* 67FF4 800673F4 0C005EEA */  jal        mmAudioHeapReset
     /* 67FF8 800673F8 24070001 */   addiu     $a3, $zero, 0x1
     /* 67FFC 800673FC 3C08800C */  lui        $t0, %hi(D_800BFF00)
     /* 68000 80067400 2508FF00 */  addiu      $t0, $t0, %lo(D_800BFF00)

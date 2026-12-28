@@ -15,9 +15,9 @@ dll_export CCfloor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C978, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import gDLL_camcontrol, 0x10
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 dll_gp_relocs
     .word CCfloor_setup
     .word CCfloor_print
@@ -83,10 +83,10 @@ glabel CCfloor_print
 /* 009C */ sw     $a1, 0x2C($sp)
 /* 00A0 */ sw     $a2, 0x30($sp)
 /* 00A4 */ sw     $a3, 0x34($sp)
-/* 00A8 */ lw     $t6, GOT_D_8008C978($gp)
+/* 00A8 */ lw     $t6, GOT_gDLL_camcontrol($gp)
 /* 00AC */ lw     $t6, 0x0($t6)
 /* 00B0 */ lw     $t7, 0x0($t6)
-/* 00B4 */ lw     $t9, 0xC($t7)  # D_8008C978[2]
+/* 00B4 */ lw     $t9, 0xC($t7)  # gDLL_camcontrol[2]
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ lh     $t8, 0x0($v0)
@@ -95,7 +95,7 @@ glabel CCfloor_print
 /* 00CC */ negu   $t0, $t8
 /* 00D0 */ addu   $t1, $t0, $at
 /* 00D4 */ sh     $t1, 0x0($s0)
-/* 00D8 */ lw     $t9, GOT_func_80016110($gp)
+/* 00D8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 00DC */ lw     $a1, 0x4C($s0)
 /* 00E0 */ lh     $a0, 0x0($v0)
 /* 00E4 */ sw     $v0, 0x24($sp)
@@ -125,7 +125,7 @@ glabel CCfloor_print
 .L144:
 /* 0144 */ sub.s  $f10, $f18, $f8
 /* 0148 */ swc1   $f10, 0x10($s0)
-/* 014C */ lw     $t9, GOT_func_80016144($gp)
+/* 014C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0150 */ lh     $a0, 0x0($v1)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop

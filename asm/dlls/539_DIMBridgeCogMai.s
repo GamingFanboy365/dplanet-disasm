@@ -18,7 +18,7 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 dll_gp_relocs
@@ -192,12 +192,12 @@ glabel DIMBridgeCogMai_control
 /* 023C */ ori    $t8, $a3, 0x10
 /* 0240 */ or     $a3, $t8, $zero
 .L244:
-/* 0244 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0244 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0248 */ lw     $a1, 0x38($sp)
 /* 024C */ or     $a2, $a3, $zero
 /* 0250 */ lw     $t1, 0x0($t1)
 /* 0254 */ lw     $t2, 0x0($t1)
-/* 0258 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0258 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x18($sp)

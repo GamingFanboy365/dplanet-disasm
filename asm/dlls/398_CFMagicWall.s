@@ -19,7 +19,7 @@ got_import func_80030EF0, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
 got_import func_8002394C, 0x1C
-got_import func_80001884, 0x20
+got_import camDistanceToActive, 0x20
 got_import func_80035000, 0x24
 got_import func_80031080, 0x28
 got_import func_8004454C, 0x2C
@@ -135,7 +135,7 @@ glabel CFMagicWall_control
 /* 0158 */ lw     $gp, 0x18($sp)
 /* 015C */ mov.s  $f2, $f0
 .L160:
-/* 0160 */ lw     $t9, GOT_func_80001884($gp)
+/* 0160 */ lw     $t9, GOT_camDistanceToActive($gp)
 /* 0164 */ lwc1   $f12, 0xC($s0)
 /* 0168 */ lwc1   $f14, 0x10($s0)
 /* 016C */ lw     $a2, 0x14($s0)
@@ -147,7 +147,7 @@ glabel CFMagicWall_control
 /* 0184 */ nop
 /* 0188 */ bc1fl  .L1B0
 /* 018C */ lwc1   $f0, 0x34($sp)
-/* 0190 */ lw     $t9, GOT_func_80001884($gp)
+/* 0190 */ lw     $t9, GOT_camDistanceToActive($gp)
 /* 0194 */ lwc1   $f12, 0xC($s0)
 /* 0198 */ lwc1   $f14, 0x10($s0)
 /* 019C */ jalr   $t9

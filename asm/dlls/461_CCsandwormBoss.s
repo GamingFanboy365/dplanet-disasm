@@ -19,11 +19,11 @@ got_import func_800267A4, 0x10
 got_import func_80030EF0, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_gameplay, 0x20
 got_import func_80023914, 0x24
 got_import func_8002394C, 0x28
 got_import func_80031238, 0x2C
-got_import D_8008C97C, 0x30
+got_import gDLL_animseq, 0x30
 got_import func_8002674C, 0x34
 got_import func_80026128, 0x38
 got_import D_8008C958, 0x3C
@@ -32,20 +32,20 @@ got_import func_80060B20, 0x44
 got_import func_800162C8, 0x48
 got_import func_80023D30, 0x4C
 got_import func_8002493C, 0x50
-got_import func_800155C4, 0x54
-got_import D_8008C9A4, 0x58
-got_import D_8008CA14, 0x5C
+got_import mathRnd, 0x54
+got_import gDLL_amsfx, 0x58
+got_import gDLL_dll54, 0x5C
 got_import func_80026160, 0x60
 got_import func_80024108, 0x64
-got_import func_800160E0, 0x68
+got_import arctan2f, 0x68
 got_import sqrtf, 0x6C
 got_import func_80025F40, 0x70
-got_import D_8008C9C4, 0x74
+got_import gDLL_partfx, 0x74
 got_import func_80036FBC, 0x78
 got_import func_80035000, 0x7C
 got_import func_80031F6C, 0x80
-got_import func_80016110, 0x84
-got_import func_80016144, 0x88
+got_import sinCosF_A, 0x84
+got_import sinCosF_B, 0x88
 got_import func_80031080, 0x8C
 dll_gp_relocs
     .word CCsandwormBoss_setup
@@ -171,13 +171,13 @@ glabel CCsandwormBoss_setup
 /* 016C */ lw     $gp, 0x18($sp)
 /* 0170 */ lw     $t8, 0x24($sp)
 /* 0174 */ addiu  $a1, $zero, 0xC
-/* 0178 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0178 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 017C */ sb     $zero, 0x0($t8)
 /* 0180 */ lb     $a0, 0xAC($s0)
 /* 0184 */ lw     $t9, 0x0($t9)
 /* 0188 */ addiu  $a2, $zero, 0x1
 /* 018C */ lw     $t0, 0x0($t9)
-/* 0190 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 0190 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ b      .L2B4
@@ -203,13 +203,13 @@ glabel CCsandwormBoss_setup
 /* 01E8 */ lw     $gp, 0x18($sp)
 /* 01EC */ lw     $t1, 0x24($sp)
 /* 01F0 */ addiu  $a1, $zero, 0xC
-/* 01F4 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 01F4 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 01F8 */ sb     $zero, 0x0($t1)
 /* 01FC */ lb     $a0, 0xAC($s0)
 /* 0200 */ lw     $t2, 0x0($t2)
 /* 0204 */ addiu  $a2, $zero, 0x1
 /* 0208 */ lw     $t3, 0x0($t2)
-/* 020C */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 020C */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ b      .L2B4
@@ -229,27 +229,27 @@ glabel CCsandwormBoss_setup
 /* 024C */ lw     $gp, 0x18($sp)
 /* 0250 */ lw     $t4, 0x24($sp)
 /* 0254 */ addiu  $a1, $zero, 0xC
-/* 0258 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0258 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 025C */ sb     $zero, 0x0($t4)
 /* 0260 */ lb     $a0, 0xAC($s0)
 /* 0264 */ lw     $t5, 0x0($t5)
 /* 0268 */ addiu  $a2, $zero, 0x1
 /* 026C */ lw     $t6, 0x0($t5)
-/* 0270 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 0270 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ b      .L2B4
 /* 0280 */ lw     $gp, 0x18($sp)
 .L284:
 /* 0284 */ lw     $t7, 0x24($sp)
-/* 0288 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0288 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 028C */ addiu  $a1, $zero, 0xC
 /* 0290 */ sb     $zero, 0x0($t7)
 /* 0294 */ lw     $t8, 0x0($t8)
 /* 0298 */ lb     $a0, 0xAC($s0)
 /* 029C */ addiu  $a2, $zero, 0x1
 /* 02A0 */ lw     $t0, 0x0($t8)
-/* 02A4 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 02A4 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x18($sp)
@@ -349,25 +349,25 @@ glabel CCsandwormBoss_func_330
 /* 03F8 */ nop
 /* 03FC */ beqz   $v0, .L550
 /* 0400 */ lw     $gp, 0x18($sp)
-/* 0404 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 0404 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 0408 */ lw     $t9, 0x20($sp)
 /* 040C */ addiu  $a1, $zero, 0xB
 /* 0410 */ lw     $t0, 0x0($t0)
 /* 0414 */ lb     $a0, 0xAC($t9)
 /* 0418 */ addiu  $a2, $zero, 0x1
 /* 041C */ lw     $t1, 0x0($t0)
-/* 0420 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 0420 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x18($sp)
 /* 0430 */ lw     $t2, 0x20($sp)
 /* 0434 */ addiu  $a1, $zero, 0xC
-/* 0438 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 0438 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 043C */ or     $a2, $zero, $zero
 /* 0440 */ lb     $a0, 0xAC($t2)
 /* 0444 */ lw     $t3, 0x0($t3)
 /* 0448 */ lw     $t4, 0x0($t3)
-/* 044C */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 044C */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x18($sp)
@@ -387,14 +387,14 @@ glabel CCsandwormBoss_func_330
 /* 048C */ nop
 /* 0490 */ beqz   $v0, .L550
 /* 0494 */ lw     $gp, 0x18($sp)
-/* 0498 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0498 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 049C */ lw     $t6, 0x20($sp)
 /* 04A0 */ addiu  $a1, $zero, 0xB
 /* 04A4 */ lw     $t7, 0x0($t7)
 /* 04A8 */ or     $a2, $zero, $zero
 /* 04AC */ lb     $a0, 0xAC($t6)
 /* 04B0 */ lw     $t8, 0x0($t7)
-/* 04B4 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 04B4 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $gp, 0x18($sp)
@@ -407,11 +407,11 @@ glabel CCsandwormBoss_func_330
 /* 04DC */ lw     $gp, 0x18($sp)
 /* 04E0 */ addiu  $a0, $zero, 0x4
 /* 04E4 */ lw     $a1, 0xC($s0)
-/* 04E8 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 04E8 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 04EC */ addiu  $a2, $zero, -0x1
 /* 04F0 */ lw     $t0, 0x0($t0)
 /* 04F4 */ lw     $t1, 0x0($t0)
-/* 04F8 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 04F8 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ b      .L550
@@ -426,11 +426,11 @@ glabel CCsandwormBoss_func_330
 /* 0524 */ lw     $gp, 0x18($sp)
 /* 0528 */ addiu  $a0, $zero, 0x4
 /* 052C */ lw     $a1, 0xC($s0)
-/* 0530 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0530 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0534 */ addiu  $a2, $zero, 0x2
 /* 0538 */ lw     $t2, 0x0($t2)
 /* 053C */ lw     $t3, 0x0($t2)
-/* 0540 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0540 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ lw     $gp, 0x18($sp)
@@ -905,14 +905,14 @@ glabel CCsandwormBoss_func_5E0
 /* 0C44 */ nop
 /* 0C48 */ bc1f   .LC80
 /* 0C4C */ nop
-/* 0C50 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0C50 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0C54 */ sb     $zero, 0x3($s0)
 /* 0C58 */ addiu  $a0, $zero, 0x8
 /* 0C5C */ lw     $t7, 0x0($t7)
 /* 0C60 */ lw     $a1, 0xC($s0)
 /* 0C64 */ addiu  $a2, $zero, -0x1
 /* 0C68 */ lw     $t8, 0x0($t7)
-/* 0C6C */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0C6C */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
 /* 0C78 */ b      .LFE0
@@ -942,14 +942,14 @@ glabel CCsandwormBoss_func_5E0
 /* 0CD4 */ lw     $gp, 0x30($sp)
 /* 0CD8 */ or     $a0, $zero, $zero
 /* 0CDC */ addiu  $a1, $zero, 0x3
-/* 0CE0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0CE0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0CE4 */ jalr   $t9
 /* 0CE8 */ nop
 /* 0CEC */ lw     $gp, 0x30($sp)
 /* 0CF0 */ sll    $t2, $v0, 2
 /* 0CF4 */ or     $a0, $s1, $zero
 /* 0CF8 */ lw     $t1, GOT_data($gp)
-/* 0CFC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0CFC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0D00 */ addiu  $a2, $zero, 0x7F
 /* 0D04 */ addiu  $t1, $t1, %lo(data_C)
 /* 0D08 */ addu   $t3, $t2, $t1
@@ -960,7 +960,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0D1C */ sw     $zero, 0x10($sp)
 /* 0D20 */ lw     $t6, 0x0($t4)
 /* 0D24 */ or     $a3, $zero, $zero
-/* 0D28 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0D28 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
 /* 0D34 */ lw     $gp, 0x30($sp)
@@ -977,17 +977,17 @@ glabel CCsandwormBoss_func_5E0
 /* 0D5C */ lw     $gp, 0x30($sp)
 /* 0D60 */ beqz   $v0, .LDCC
 /* 0D64 */ sw     $v0, 0x10($s0)
-/* 0D68 */ lw     $t8, GOT_D_8008CA14($gp)
+/* 0D68 */ lw     $t8, GOT_gDLL_dll54($gp)
 /* 0D6C */ lw     $a0, 0xB8($v0)
 /* 0D70 */ lw     $t8, 0x0($t8)
 /* 0D74 */ lw     $t0, 0x0($t8)
-/* 0D78 */ lw     $t9, 0x14($t0)  # D_8008CA14[4]
+/* 0D78 */ lw     $t9, 0x14($t0)  # gDLL_dll54[4]
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
 /* 0D84 */ bnez   $v0, .LDCC
 /* 0D88 */ lw     $gp, 0x30($sp)
 /* 0D8C */ mtc1   $zero, $f18
-/* 0D90 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0D90 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0D94 */ addiu  $t2, $zero, 0xD
 /* 0D98 */ sb     $t2, 0x0($s0)
 /* 0D9C */ sb     $zero, 0x3($s0)
@@ -997,7 +997,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0DAC */ lw     $a1, 0xC($s0)
 /* 0DB0 */ lw     $t3, 0x0($t1)
 /* 0DB4 */ addiu  $a2, $zero, -0x1
-/* 0DB8 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0DB8 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0DBC */ jalr   $t9
 /* 0DC0 */ nop
 /* 0DC4 */ b      .LFE0
@@ -1232,14 +1232,14 @@ glabel CCsandwormBoss_func_1090
 /* 1120 */ lw     $gp, 0x28($sp)
 /* 1124 */ or     $a0, $zero, $zero
 /* 1128 */ addiu  $a1, $zero, 0x3
-/* 112C */ lw     $t9, GOT_func_800155C4($gp)
+/* 112C */ lw     $t9, GOT_mathRnd($gp)
 /* 1130 */ jalr   $t9
 /* 1134 */ nop
 /* 1138 */ lw     $gp, 0x28($sp)
 /* 113C */ sll    $t6, $v0, 2
 /* 1140 */ or     $a0, $s0, $zero
 /* 1144 */ lw     $t7, GOT_data($gp)
-/* 1148 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1148 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 114C */ addiu  $a2, $zero, 0x7F
 /* 1150 */ addiu  $t7, $t7, %lo(data_C)
 /* 1154 */ addu   $t8, $t6, $t7
@@ -1250,7 +1250,7 @@ glabel CCsandwormBoss_func_1090
 /* 1168 */ sw     $zero, 0x10($sp)
 /* 116C */ lw     $t0, 0x0($t9)
 /* 1170 */ or     $a3, $zero, $zero
-/* 1174 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 1174 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 1178 */ jalr   $t9
 /* 117C */ nop
 /* 1180 */ b      .L123C
@@ -1262,7 +1262,7 @@ glabel CCsandwormBoss_func_1090
 /* 1194 */ lwc1   $f8, %lo(ro_208)($at)
 /* 1198 */ addiu  $a1, $zero, 0x2
 /* 119C */ swc1   $f8, 0x14($v0)
-/* 11A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 11A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x28($sp)
@@ -1279,14 +1279,14 @@ glabel CCsandwormBoss_func_1090
 /* 11D8 */ lw     $gp, 0x28($sp)
 /* 11DC */ or     $a0, $zero, $zero
 /* 11E0 */ addiu  $a1, $zero, 0x3
-/* 11E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 11E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 11E8 */ jalr   $t9
 /* 11EC */ nop
 /* 11F0 */ lw     $gp, 0x28($sp)
 /* 11F4 */ sll    $t4, $v0, 2
 /* 11F8 */ or     $a0, $s0, $zero
 /* 11FC */ lw     $t5, GOT_data($gp)
-/* 1200 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1200 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1204 */ addiu  $a2, $zero, 0x7F
 /* 1208 */ addiu  $t5, $t5, %lo(data_C)
 /* 120C */ addu   $t6, $t4, $t5
@@ -1297,7 +1297,7 @@ glabel CCsandwormBoss_func_1090
 /* 1220 */ sw     $zero, 0x10($sp)
 /* 1224 */ lw     $t8, 0x0($t7)
 /* 1228 */ or     $a3, $zero, $zero
-/* 122C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 122C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1230 */ jalr   $t9
 /* 1234 */ nop
 /* 1238 */ lw     $gp, 0x28($sp)
@@ -1343,7 +1343,7 @@ glabel CCsandwormBoss_func_12B0
 /* 12C4 */ sw     $gp, 0x18($sp)
 /* 12C8 */ or     $a2, $a0, $zero
 /* 12CC */ lwc1   $f18, 0xC($a2)
-/* 12D0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 12D0 */ lw     $t9, GOT_arctan2f($gp)
 /* 12D4 */ lwc1   $f16, 0xC($a1)
 /* 12D8 */ lwc1   $f10, 0x14($a2)
 /* 12DC */ lwc1   $f8, 0x14($a1)
@@ -1490,14 +1490,14 @@ glabel CCsandwormBoss_func_14B0
 /* 14EC */ bne    $v0, $at, .L1530
 /* 14F0 */ lw     $gp, 0x18($sp)
 /* 14F4 */ lw     $t6, 0x24($sp)
-/* 14F8 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 14F8 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 14FC */ or     $a0, $zero, $zero
 /* 1500 */ sb     $zero, 0x3($t6)
 /* 1504 */ lw     $t7, 0x0($t7)
 /* 1508 */ lw     $a1, 0x20($sp)
 /* 150C */ addiu  $a2, $zero, -0x1
 /* 1510 */ lw     $t8, 0x0($t7)
-/* 1514 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 1514 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 1518 */ jalr   $t9
 /* 151C */ nop
 /* 1520 */ lw     $t1, 0x24($sp)
@@ -1523,7 +1523,7 @@ glabel CCsandwormBoss_func_1540
 /* 1564 */ addiu  $a0, $zero, -0x28
 /* 1568 */ bnel   $t6, $zero, .L1628
 /* 156C */ lw     $ra, 0x24($sp)
-/* 1570 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1570 */ lw     $t9, GOT_mathRnd($gp)
 /* 1574 */ mtc1   $at, $f4
 /* 1578 */ addiu  $a1, $zero, 0x28
 /* 157C */ jalr   $t9
@@ -1532,7 +1532,7 @@ glabel CCsandwormBoss_func_1540
 /* 1588 */ lw     $gp, 0x20($sp)
 /* 158C */ addiu  $a0, $zero, -0x28
 /* 1590 */ cvt.s.w $f8, $f6
-/* 1594 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1594 */ lw     $t9, GOT_mathRnd($gp)
 /* 1598 */ addiu  $a1, $zero, 0x28
 /* 159C */ jalr   $t9
 /* 15A0 */ swc1   $f8, 0x34($sp)
@@ -1540,7 +1540,7 @@ glabel CCsandwormBoss_func_1540
 /* 15A8 */ lw     $gp, 0x20($sp)
 /* 15AC */ addiu  $t7, $zero, -0x1
 /* 15B0 */ cvt.s.w $f16, $f10
-/* 15B4 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 15B4 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 15B8 */ sw     $t7, 0x10($sp)
 /* 15BC */ sw     $zero, 0x14($sp)
 /* 15C0 */ lw     $t8, 0x0($t8)
@@ -1549,14 +1549,14 @@ glabel CCsandwormBoss_func_1540
 /* 15CC */ lw     $t9, 0x0($t8)
 /* 15D0 */ addiu  $a1, $zero, 0x3DE
 /* 15D4 */ addiu  $a2, $sp, 0x28
-/* 15D8 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 15D8 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 15DC */ or     $a3, $zero, $zero
 /* 15E0 */ jalr   $t9
 /* 15E4 */ nop
 /* 15E8 */ lw     $gp, 0x20($sp)
 /* 15EC */ addiu  $t0, $zero, -0x1
 /* 15F0 */ sw     $t0, 0x10($sp)
-/* 15F4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 15F4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 15F8 */ sw     $zero, 0x14($sp)
 /* 15FC */ lw     $a0, 0x40($sp)
 /* 1600 */ lw     $t1, 0x0($t1)
@@ -1564,7 +1564,7 @@ glabel CCsandwormBoss_func_1540
 /* 1608 */ addiu  $a2, $sp, 0x28
 /* 160C */ lw     $t2, 0x0($t1)
 /* 1610 */ or     $a3, $zero, $zero
-/* 1614 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1614 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1618 */ jalr   $t9
 /* 161C */ nop
 /* 1620 */ lw     $gp, 0x20($sp)
@@ -1741,7 +1741,7 @@ glabel CCsandwormBoss_print
 /* 188C */ lui    $at, 0x4170
 /* 1890 */ mtc1   $at, $f6
 /* 1894 */ lwc1   $f4, 0x10($s1)
-/* 1898 */ lw     $t9, GOT_func_80016110($gp)
+/* 1898 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 189C */ add.s  $f10, $f4, $f6
 /* 18A0 */ swc1   $f10, 0x48($sp)
 /* 18A4 */ jalr   $t9
@@ -1751,7 +1751,7 @@ glabel CCsandwormBoss_print
 /* 18B4 */ lwc1   $f8, 0x44($sp)
 /* 18B8 */ lw     $gp, 0x28($sp)
 /* 18BC */ mul.s  $f18, $f0, $f16
-/* 18C0 */ lw     $t9, GOT_func_80016144($gp)
+/* 18C0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 18C4 */ sub.s  $f4, $f8, $f18
 /* 18C8 */ swc1   $f4, 0x44($sp)
 /* 18CC */ jalr   $t9
@@ -1762,7 +1762,7 @@ glabel CCsandwormBoss_print
 /* 18E0 */ lwc1   $f6, 0x4C($sp)
 /* 18E4 */ mul.s  $f16, $f0, $f10
 /* 18E8 */ lw     $at, GOT_ro($gp)
-/* 18EC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 18EC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 18F0 */ addiu  $t2, $zero, -0x1
 /* 18F4 */ lwc1   $f18, %lo(ro_214)($at)
 /* 18F8 */ lw     $t4, 0x0($t4)
@@ -1775,7 +1775,7 @@ glabel CCsandwormBoss_print
 /* 1914 */ lw     $t5, 0x0($t4)
 /* 1918 */ lui    $a3, 0x20
 /* 191C */ ori    $a3, $a3, 0x1
-/* 1920 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1920 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1924 */ or     $a0, $s1, $zero
 /* 1928 */ addiu  $a1, $zero, 0x56
 /* 192C */ jalr   $t9
@@ -1783,7 +1783,7 @@ glabel CCsandwormBoss_print
 /* 1934 */ lw     $gp, 0x28($sp)
 /* 1938 */ addiu  $t8, $zero, -0x1
 /* 193C */ addiu  $t6, $sp, 0x50
-/* 1940 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 1940 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 1944 */ sw     $t6, 0x14($sp)
 /* 1948 */ sw     $t8, 0x10($sp)
 /* 194C */ lw     $t7, 0x0($t7)
@@ -1792,14 +1792,14 @@ glabel CCsandwormBoss_print
 /* 1958 */ lw     $t0, 0x0($t7)
 /* 195C */ or     $a0, $s1, $zero
 /* 1960 */ addiu  $a1, $zero, 0x56
-/* 1964 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 1964 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 1968 */ addiu  $a2, $sp, 0x38
 /* 196C */ jalr   $t9
 /* 1970 */ nop
 /* 1974 */ lw     $gp, 0x28($sp)
 /* 1978 */ addiu  $t1, $zero, -0x1
 /* 197C */ addiu  $t2, $sp, 0x50
-/* 1980 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 1980 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 1984 */ sw     $t2, 0x14($sp)
 /* 1988 */ sw     $t1, 0x10($sp)
 /* 198C */ lw     $t3, 0x0($t3)
@@ -1808,7 +1808,7 @@ glabel CCsandwormBoss_print
 /* 1998 */ lw     $t4, 0x0($t3)
 /* 199C */ or     $a0, $s1, $zero
 /* 19A0 */ addiu  $a1, $zero, 0x57
-/* 19A4 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 19A4 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 19A8 */ addiu  $a2, $sp, 0x38
 /* 19AC */ jalr   $t9
 /* 19B0 */ nop
@@ -1816,7 +1816,7 @@ glabel CCsandwormBoss_print
 /* 19B8 */ lw     $gp, 0x28($sp)
 /* 19BC */ beql   $t5, $zero, .L1A10
 /* 19C0 */ lw     $ra, 0x2C($sp)
-/* 19C4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 19C4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 19C8 */ addiu  $t8, $zero, -0x1
 /* 19CC */ addiu  $t6, $sp, 0x50
 /* 19D0 */ lw     $t7, 0x0($t7)
@@ -1825,7 +1825,7 @@ glabel CCsandwormBoss_print
 /* 19DC */ lw     $t0, 0x0($t7)
 /* 19E0 */ lui    $a3, 0x20
 /* 19E4 */ ori    $a3, $a3, 0x1
-/* 19E8 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 19E8 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 19EC */ or     $a0, $s1, $zero
 /* 19F0 */ addiu  $a1, $zero, 0x58
 /* 19F4 */ jalr   $t9
@@ -1851,25 +1851,25 @@ glabel CCsandwormBoss_free
 /* 1A34 */ sw     $gp, 0x18($sp)
 /* 1A38 */ sw     $a0, 0x20($sp)
 /* 1A3C */ sw     $a1, 0x24($sp)
-/* 1A40 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 1A40 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 1A44 */ lw     $t6, 0x20($sp)
 /* 1A48 */ addiu  $a1, $zero, 0xB
 /* 1A4C */ lw     $t7, 0x0($t7)
 /* 1A50 */ or     $a2, $zero, $zero
 /* 1A54 */ lb     $a0, 0xAC($t6)
 /* 1A58 */ lw     $t8, 0x0($t7)
-/* 1A5C */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 1A5C */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 1A60 */ jalr   $t9
 /* 1A64 */ nop
 /* 1A68 */ lw     $gp, 0x18($sp)
 /* 1A6C */ lw     $t0, 0x20($sp)
 /* 1A70 */ addiu  $a1, $zero, 0xC
-/* 1A74 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 1A74 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 1A78 */ or     $a2, $zero, $zero
 /* 1A7C */ lb     $a0, 0xAC($t0)
 /* 1A80 */ lw     $t1, 0x0($t1)
 /* 1A84 */ lw     $t2, 0x0($t1)
-/* 1A88 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 1A88 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 1A8C */ jalr   $t9
 /* 1A90 */ nop
 /* 1A94 */ lw     $gp, 0x18($sp)

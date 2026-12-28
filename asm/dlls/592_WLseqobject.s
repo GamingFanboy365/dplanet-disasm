@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800311E4, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C974, 0x20
+got_import gDLL_screenfade, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word WLseqobject_setup
@@ -164,13 +164,13 @@ glabel WLseqobject_control
 /* 01BC */ lw     $t3, 0xE0($a3)
 /* 01C0 */ bnez   $t3, .L218
 /* 01C4 */ nop
-/* 01C8 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 01C8 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 01CC */ or     $a0, $zero, $zero
 /* 01D0 */ or     $a1, $a3, $zero
 /* 01D4 */ lw     $t4, 0x0($t4)
 /* 01D8 */ addiu  $a2, $zero, -0x1
 /* 01DC */ lw     $t5, 0x0($t4)
-/* 01E0 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 01E0 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lw     $t7, 0x48($sp)
@@ -185,25 +185,25 @@ glabel WLseqobject_control
 /* 0210 */ b      .L26C
 /* 0214 */ lw     $gp, 0x18($sp)
 .L218:
-/* 0218 */ lw     $t8, GOT_D_8008C974($gp)
+/* 0218 */ lw     $t8, GOT_gDLL_screenfade($gp)
 /* 021C */ addiu  $a0, $zero, 0x50
 /* 0220 */ addiu  $a1, $zero, 0x1
 /* 0224 */ lw     $t8, 0x0($t8)
 /* 0228 */ lw     $t0, 0x0($t8)
-/* 022C */ lw     $t9, 0xC($t0)  # D_8008C974[2]
+/* 022C */ lw     $t9, 0xC($t0)  # gDLL_screenfade[2]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ b      .L26C
 /* 023C */ lw     $gp, 0x18($sp)
 .L240:
-/* 0240 */ lw     $t3, GOT_D_8008C974($gp)
+/* 0240 */ lw     $t3, GOT_gDLL_screenfade($gp)
 /* 0244 */ addiu  $t1, $zero, 0x14
 /* 0248 */ sw     $t1, 0xE0($t2)
 /* 024C */ lw     $t3, 0x0($t3)
 /* 0250 */ addiu  $a0, $zero, 0x50
 /* 0254 */ addiu  $a1, $zero, 0x1
 /* 0258 */ lw     $t4, 0x0($t3)
-/* 025C */ lw     $t9, 0xC($t4)  # D_8008C974[2]
+/* 025C */ lw     $t9, 0xC($t4)  # gDLL_screenfade[2]
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x18($sp)

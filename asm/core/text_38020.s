@@ -23,7 +23,7 @@ glabel func_80037420
     /* 38054 80037454 00000000 */   nop
     /* 38058 80037458 24070001 */  addiu      $a3, $zero, 0x1
   .L8003745C:
-    /* 3805C 8003745C 0C017504 */  jal        func_8005D410
+    /* 3805C 8003745C 0C017504 */  jal        viInit
     /* 38060 80037460 00E02025 */   or        $a0, $a3, $zero
     /* 38064 80037464 3C19800B */  lui        $t9, %hi(D_800B3510)
     /* 38068 80037468 27393510 */  addiu      $t9, $t9, %lo(D_800B3510)
@@ -71,7 +71,7 @@ glabel func_800374B0
     /* 38104 80037504 24C63758 */  addiu      $a2, $a2, %lo(D_800B3758)
     /* 38108 80037508 24A53748 */  addiu      $a1, $a1, %lo(D_800B3748)
     /* 3810C 8003750C 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 38110 80037510 0C00EDB8 */  jal        func_8003B6E0
+    /* 38110 80037510 0C00EDB8 */  jal        osScAddClient
     /* 38114 80037514 24070003 */   addiu     $a3, $zero, 0x3
     /* 38118 80037518 3C098000 */  lui        $t1, %hi(osResetType)
     /* 3811C 8003751C 8D29030C */  lw         $t1, %lo(osResetType)($t1)
@@ -104,7 +104,7 @@ glabel func_800374B0
     /* 38184 80037584 87380000 */  lh         $t8, 0x0($t9)
     /* 38188 80037588 17010007 */  bne        $t8, $at, .L800375A8
     /* 3818C 8003758C 00000000 */   nop
-    /* 38190 80037590 0C00DD84 */  jal        func_80037610
+    /* 38190 80037590 0C00DD84 */  jal        threadsStopAllButMain
     /* 38194 80037594 00000000 */   nop
     /* 38198 80037598 0C00DD9E */  jal        func_80037678
     /* 3819C 8003759C 00000000 */   nop
@@ -117,7 +117,7 @@ glabel func_800374B0
     /* 381B0 800375B0 3C04800C */  lui        $a0, %hi(D_800BCCAC)
     /* 381B4 800375B4 0C01FA00 */  jal        osViSwapBuffer
     /* 381B8 800375B8 8C84CCAC */   lw        $a0, %lo(D_800BCCAC)($a0)
-    /* 381BC 800375BC 0C01884F */  jal        func_8006213C
+    /* 381BC 800375BC 0C01884F */  jal        diStopThreads
     /* 381C0 800375C0 00000000 */   nop
     /* 381C4 800375C4 0C018B2E */  jal        func_80062CB8
     /* 381C8 800375C8 00000000 */   nop
@@ -128,7 +128,7 @@ glabel func_800374B0
     /* 381DC 800375DC 8C450004 */   lw        $a1, 0x4($v0)
     /* 381E0 800375E0 27A40020 */  addiu      $a0, $sp, 0x20
     /* 381E4 800375E4 24050002 */  addiu      $a1, $zero, 0x2
-    /* 381E8 800375E8 0C018895 */  jal        func_80062254
+    /* 381E8 800375E8 0C018895 */  jal        diShowCpuInfo
     /* 381EC 800375EC 00003025 */   or        $a2, $zero, $zero
   .L800375F0:
     /* 381F0 800375F0 1000FFFF */  b          .L800375F0
@@ -141,7 +141,8 @@ glabel func_800374B0
     /* 3820C 8003760C 00000000 */   nop
 endlabel func_800374B0
 
-glabel func_80037610
+/* DKR 75%. */
+glabel threadsStopAllButMain
     /* 38210 80037610 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 38214 80037614 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 38218 80037618 AFB10018 */  sw         $s1, 0x18($sp)
@@ -172,7 +173,7 @@ glabel func_80037610
     /* 3826C 8003766C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 38270 80037670 03E00008 */  jr         $ra
     /* 38274 80037674 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80037610
+endlabel threadsStopAllButMain
 
 glabel func_80037678
     /* 38278 80037678 27BDFFC0 */  addiu      $sp, $sp, -0x40

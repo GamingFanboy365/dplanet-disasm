@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import func_80001884, 0x14
-got_import D_8008C9F4, 0x18
+got_import camDistanceToActive, 0x14
+got_import gDLL_gameplay, 0x18
 got_import func_80014670, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80024108, 0x24
@@ -81,7 +81,7 @@ glabel CFCheapGalleon_control
 /* 00A0 */ b      .L23C
 /* 00A4 */ sb     $t6, 0x36($s1)
 .LA8:
-/* 00A8 */ lw     $t9, GOT_func_80001884($gp)
+/* 00A8 */ lw     $t9, GOT_camDistanceToActive($gp)
 /* 00AC */ lwc1   $f12, 0xC($s1)
 /* 00B0 */ lwc1   $f14, 0x10($s1)
 /* 00B4 */ jalr   $t9
@@ -112,14 +112,14 @@ glabel CFCheapGalleon_control
 /* 0118 */ bne    $t9, $at, .L1A8
 /* 011C */ nop
 .L120:
-/* 0120 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 0120 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 0124 */ lw     $t0, 0x34($sp)
 /* 0128 */ lb     $a0, 0xAC($s1)
 /* 012C */ lw     $t1, 0x0($t1)
 /* 0130 */ addiu  $a2, $zero, 0x1
 /* 0134 */ lb     $a1, 0x19($t0)
 /* 0138 */ lw     $t2, 0x0($t1)
-/* 013C */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 013C */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x20($sp)
@@ -174,14 +174,14 @@ glabel CFCheapGalleon_control
 /* 0204 */ andi   $t9, $t2, 0x4
 /* 0208 */ beqz   $t9, .L23C
 /* 020C */ sb     $t2, 0x0($s0)
-/* 0210 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0210 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0214 */ lw     $t3, 0x34($sp)
 /* 0218 */ lb     $a0, 0xAC($s1)
 /* 021C */ lw     $t4, 0x0($t4)
 /* 0220 */ or     $a2, $zero, $zero
 /* 0224 */ lb     $a1, 0x19($t3)
 /* 0228 */ lw     $t5, 0x0($t4)
-/* 022C */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 022C */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x20($sp)

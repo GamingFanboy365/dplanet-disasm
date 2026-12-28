@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import D_8008C958, 0x14
 got_import func_80035000, 0x18
-got_import D_8008C9B4, 0x1C
+got_import gDLL_expgfx, 0x1C
 dll_gp_relocs
     .word DFP_Platform1_setup
     .word DFP_Platform1_control
@@ -214,10 +214,10 @@ glabel DFP_Platform1_free
 /* 0278 */ sw     $ra, 0x1C($sp)
 /* 027C */ sw     $gp, 0x18($sp)
 /* 0280 */ sw     $a1, 0x24($sp)
-/* 0284 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0284 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0288 */ lw     $t6, 0x0($t6)
 /* 028C */ lw     $t7, 0x0($t6)
-/* 0290 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0290 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x18($sp)

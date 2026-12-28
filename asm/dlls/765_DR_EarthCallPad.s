@@ -20,8 +20,8 @@ got_import func_80030EF0, 0x10
 got_import func_80022338, 0x14
 got_import func_80031080, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9F4, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_gameplay, 0x20
+got_import gDLL_animseq, 0x24
 got_import func_800233F4, 0x28
 got_import func_800213EC, 0x2C
 dll_gp_relocs
@@ -162,13 +162,13 @@ glabel DR_EarthCallPad_func_144
 /* 0184 */ b      .L214
 /* 0188 */ addiu  $v0, $zero, 0x1
 .L18C:
-/* 018C */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 018C */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0190 */ addiu  $a0, $zero, 0x34
 /* 0194 */ addiu  $a1, $zero, 0x2
 /* 0198 */ lw     $t7, 0x0($t7)
 /* 019C */ addiu  $a2, $zero, 0x1
 /* 01A0 */ lw     $t8, 0x0($t7)
-/* 01A4 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 01A4 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $t0, 0x20($sp)
@@ -186,13 +186,13 @@ glabel DR_EarthCallPad_func_144
 /* 01E0 */ lw     $gp, 0x18($sp)
 /* 01E4 */ sw     $v0, 0x0($t2)
 .L1E8:
-/* 01E8 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 01E8 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 01EC */ or     $a0, $zero, $zero
 /* 01F0 */ lw     $a1, 0x28($sp)
 /* 01F4 */ lw     $t3, 0x0($t3)
 /* 01F8 */ addiu  $a2, $zero, -0x1
 /* 01FC */ lw     $t4, 0x0($t3)
-/* 0200 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 0200 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ lw     $gp, 0x18($sp)

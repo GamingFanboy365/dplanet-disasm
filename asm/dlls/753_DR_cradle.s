@@ -15,14 +15,14 @@ dll_export DR_cradle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
+got_import gDLL_curves, 0x10
 got_import mmAlloc, 0x14
 got_import func_80004C5C, 0x18
 got_import func_80004CE8, 0x1C
 got_import func_80005094, 0x20
 got_import func_800147EC, 0x24
-got_import func_800155C4, 0x28
-got_import D_8008C9A4, 0x2C
+got_import mathRnd, 0x28
+got_import gDLL_amsfx, 0x2C
 got_import func_80023914, 0x30
 got_import func_800311E4, 0x34
 got_import func_8001621C, 0x38
@@ -30,7 +30,7 @@ got_import D_8008C958, 0x3C
 got_import func_80060B20, 0x40
 got_import func_800053B0, 0x44
 got_import func_80014670, 0x48
-got_import func_800160E0, 0x4C
+got_import arctan2f, 0x4C
 got_import func_800211B4, 0x50
 got_import func_80035000, 0x54
 dll_gp_relocs
@@ -78,7 +78,7 @@ glabel DR_cradle_setup
 /* 006C */ sll    $t2, $t1, 8
 /* 0070 */ bnez   $a2, .LB0
 /* 0074 */ sh     $t2, 0x0($a0)
-/* 0078 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 0078 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 007C */ lwc1   $f12, 0xC($a0)
 /* 0080 */ lwc1   $f14, 0x10($a0)
 /* 0084 */ lw     $t5, 0x0($t5)
@@ -87,7 +87,7 @@ glabel DR_cradle_setup
 /* 0090 */ sw     $t3, 0x10($sp)
 /* 0094 */ lw     $t6, 0x0($t5)
 /* 0098 */ addiu  $a3, $sp, 0x38
-/* 009C */ lw     $t9, 0x14($t6)  # D_8008C9E4[4]
+/* 009C */ lw     $t9, 0x14($t6)  # gDLL_curves[4]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x20($sp)
@@ -95,20 +95,20 @@ glabel DR_cradle_setup
 .LB0:
 /* 00B0 */ beqz   $a3, .L1A8
 /* 00B4 */ nop
-/* 00B8 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 00B8 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 00BC */ or     $a0, $a3, $zero
 /* 00C0 */ lw     $t7, 0x0($t7)
 /* 00C4 */ lw     $t8, 0x0($t7)
-/* 00C8 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 00C8 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x20($sp)
 /* 00D8 */ sw     $v0, 0x2C($sp)
 /* 00DC */ or     $a0, $v0, $zero
-/* 00E0 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 00E0 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 00E4 */ lw     $t0, 0x0($t0)
 /* 00E8 */ lw     $t1, 0x0($t0)
-/* 00EC */ lw     $t9, 0x74($t1)  # D_8008C9E4[28]
+/* 00EC */ lw     $t9, 0x74($t1)  # gDLL_curves[28]
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ lw     $gp, 0x20($sp)
@@ -130,7 +130,7 @@ glabel DR_cradle_setup
 /* 0138 */ lw     $t6, GOT_func_80004CE8($gp)
 /* 013C */ sll    $t4, $v1, 2
 /* 0140 */ addu   $a2, $v0, $t4
-/* 0144 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 0144 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 0148 */ addu   $a3, $a2, $t4
 /* 014C */ sw     $a2, 0xA4($s0)
 /* 0150 */ sw     $a3, 0xA8($s0)
@@ -145,7 +145,7 @@ glabel DR_cradle_setup
 /* 0174 */ lw     $a0, 0x2C($sp)
 /* 0178 */ lw     $t8, 0x0($t7)
 /* 017C */ or     $a1, $v0, $zero
-/* 0180 */ lw     $t9, 0x78($t8)  # D_8008C9E4[29]
+/* 0180 */ lw     $t9, 0x78($t8)  # gDLL_curves[29]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x20($sp)
@@ -195,7 +195,7 @@ glabel DR_cradle_control
 /* 022C */ addiu  $t7, $v0, -0x1
 /* 0230 */ bgez   $v0, .L2B4
 /* 0234 */ sb     $t7, 0xB8($s2)
-/* 0238 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0238 */ lw     $t9, GOT_mathRnd($gp)
 /* 023C */ or     $a0, $zero, $zero
 /* 0240 */ addiu  $a1, $zero, 0x2
 /* 0244 */ jalr   $t9
@@ -204,7 +204,7 @@ glabel DR_cradle_control
 /* 0250 */ sll    $t8, $v0, 1
 /* 0254 */ or     $a0, $s3, $zero
 /* 0258 */ lw     $t9, GOT_data($gp)
-/* 025C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 025C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0260 */ addiu  $a2, $zero, 0x7F
 /* 0264 */ addiu  $t9, $t9, %lo(data_0)
 /* 0268 */ addu   $t0, $t8, $t9
@@ -215,13 +215,13 @@ glabel DR_cradle_control
 /* 027C */ sw     $zero, 0x10($sp)
 /* 0280 */ lw     $t2, 0x0($t1)
 /* 0284 */ or     $a3, $zero, $zero
-/* 0288 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0288 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x38($sp)
 /* 0298 */ addiu  $a0, $zero, 0x28
 /* 029C */ addiu  $a1, $zero, 0x3C
-/* 02A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x38($sp)
@@ -494,7 +494,7 @@ glabel DR_cradle_control
 /* 068C */ bc1tl  .L6B8
 /* 0690 */ lwc1   $f16, 0x68($s2)
 .L694:
-/* 0694 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0694 */ lw     $t9, GOT_arctan2f($gp)
 /* 0698 */ lwc1   $f14, 0x7C($s2)
 /* 069C */ jalr   $t9
 /* 06A0 */ nop

@@ -21,15 +21,15 @@ got_import func_8002674C, 0x18
 got_import D_8008C950, 0x1C
 got_import func_80022338, 0x20
 got_import func_80035000, 0x24
-got_import D_8008C9B4, 0x28
+got_import gDLL_expgfx, 0x28
 got_import func_800233F4, 0x2C
 got_import func_800213EC, 0x30
 got_import D_8008C958, 0x34
 got_import func_800239C0, 0x38
-got_import D_8008C9C4, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_partfx, 0x3C
+got_import gDLL_amsfx, 0x40
 got_import func_80003B70, 0x44
-got_import D_8008C9A8, 0x48
+got_import gDLL_newlfx, 0x48
 dll_gp_relocs
     .word DIM_BossSpit_setup
     .word DIM_BossSpit_control
@@ -217,11 +217,11 @@ glabel DIM_BossSpit_free
 /* 0250 */ lw     $gp, 0x18($sp)
 /* 0254 */ lw     $a3, 0x20($sp)
 .L258:
-/* 0258 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0258 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 025C */ or     $a0, $a3, $zero
 /* 0260 */ lw     $t6, 0x0($t6)
 /* 0264 */ lw     $t7, 0x0($t6)
-/* 0268 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0268 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x18($sp)
@@ -375,7 +375,7 @@ glabel DIM_BossSpit_func_360
 /* 049C */ lwc1   $f6, 0x14($s1)
 /* 04A0 */ swc1   $f6, 0x14($t3)
 .L4A4:
-/* 04A4 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 04A4 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 04A8 */ addiu  $t4, $zero, -0x1
 /* 04AC */ sw     $t4, 0x10($sp)
 /* 04B0 */ lw     $t5, 0x0($s2)
@@ -384,7 +384,7 @@ glabel DIM_BossSpit_func_360
 /* 04BC */ lw     $t6, 0x0($t5)
 /* 04C0 */ addiu  $a1, $zero, 0x4B5
 /* 04C4 */ or     $a2, $zero, $zero
-/* 04C8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 04C8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 04CC */ addiu  $a3, $zero, 0x1
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
@@ -399,7 +399,7 @@ glabel DIM_BossSpit_func_360
 /* 04F4 */ lw     $t0, 0x0($t8)
 /* 04F8 */ or     $a0, $s1, $zero
 /* 04FC */ addiu  $a1, $zero, 0x4BA
-/* 0500 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0500 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0504 */ or     $a2, $zero, $zero
 /* 0508 */ addiu  $a3, $zero, 0x1
 /* 050C */ jalr   $t9
@@ -448,7 +448,7 @@ glabel DIM_BossSpit_func_53C
 /* 05B0 */ or     $s0, $zero, $zero
 /* 05B4 */ bne    $v0, $at, .L6B4
 /* 05B8 */ addiu  $s1, $zero, 0x12
-/* 05BC */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 05BC */ lw     $s4, GOT_gDLL_partfx($gp)
 .L5C0:
 /* 05C0 */ lw     $t3, 0x0($s4)
 /* 05C4 */ addiu  $t2, $zero, -0x1
@@ -457,7 +457,7 @@ glabel DIM_BossSpit_func_53C
 /* 05D0 */ lw     $t4, 0x0($t3)
 /* 05D4 */ or     $a0, $s2, $zero
 /* 05D8 */ addiu  $a1, $zero, 0x340
-/* 05DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 05DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 05E0 */ or     $a2, $zero, $zero
 /* 05E4 */ addiu  $a3, $zero, 0x1
 /* 05E8 */ jalr   $t9
@@ -472,7 +472,7 @@ glabel DIM_BossSpit_func_53C
 /* 060C */ lw     $t7, 0x0($t6)
 /* 0610 */ or     $a0, $s2, $zero
 /* 0614 */ addiu  $a1, $zero, 0x4BB
-/* 0618 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0618 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 061C */ or     $a2, $zero, $zero
 /* 0620 */ addiu  $a3, $zero, 0x1
 /* 0624 */ jalr   $t9
@@ -480,7 +480,7 @@ glabel DIM_BossSpit_func_53C
 /* 062C */ lw     $gp, 0x38($sp)
 /* 0630 */ sw     $zero, 0x10($sp)
 /* 0634 */ sw     $zero, 0x14($sp)
-/* 0638 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0638 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 063C */ sw     $zero, 0x18($sp)
 /* 0640 */ or     $a0, $s2, $zero
 /* 0644 */ lw     $t8, 0x0($s0)
@@ -488,7 +488,7 @@ glabel DIM_BossSpit_func_53C
 /* 064C */ addiu  $a2, $zero, 0x7F
 /* 0650 */ lw     $t0, 0x0($t8)
 /* 0654 */ or     $a3, $zero, $zero
-/* 0658 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0658 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ lw     $t1, 0x0($s0)
@@ -498,7 +498,7 @@ glabel DIM_BossSpit_func_53C
 /* 0674 */ lw     $t2, 0x0($t1)
 /* 0678 */ lw     $gp, 0x38($sp)
 /* 067C */ or     $a0, $s2, $zero
-/* 0680 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0680 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0684 */ addiu  $a1, $zero, 0x386
 /* 0688 */ addiu  $a2, $zero, 0x7F
 /* 068C */ jalr   $t9
@@ -513,7 +513,7 @@ glabel DIM_BossSpit_func_53C
 /* 06B0 */ lh     $v0, 0x0($s3)
 .L6B4:
 /* 06B4 */ lw     $t3, GOT_D_8008C950($gp)
-/* 06B8 */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 06B8 */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 06BC */ lbu    $t3, 0x0($t3)
 /* 06C0 */ addu   $t4, $v0, $t3
 /* 06C4 */ sh     $t4, 0x0($s3)
@@ -575,7 +575,7 @@ glabel DIM_BossSpit_func_53C
 /* 07A0 */ lw     $a3, 0x4($s3)
 /* 07A4 */ beqz   $a3, .L888
 /* 07A8 */ nop
-/* 07AC */ lw     $t0, GOT_D_8008C9A8($gp)
+/* 07AC */ lw     $t0, GOT_gDLL_newlfx($gp)
 /* 07B0 */ lw     $v0, 0xB8($a3)
 /* 07B4 */ sll    $a2, $s0, 16
 /* 07B8 */ lw     $t0, 0x0($t0)
@@ -584,7 +584,7 @@ glabel DIM_BossSpit_func_53C
 /* 07C4 */ lw     $t8, 0x0($t0)
 /* 07C8 */ or     $a2, $t6, $zero
 /* 07CC */ or     $a1, $zero, $zero
-/* 07D0 */ lw     $t9, 0x1C($t8)  # D_8008C9A8[6]
+/* 07D0 */ lw     $t9, 0x1C($t8)  # gDLL_newlfx[6]
 /* 07D4 */ lhu    $a0, 0x10($t7)
 /* 07D8 */ jalr   $t9
 /* 07DC */ nop
@@ -642,7 +642,7 @@ glabel DIM_BossSpit_func_53C
 /* 08A0 */ lw     $t9, 0x0($t8)
 /* 08A4 */ or     $a0, $s2, $zero
 /* 08A8 */ addiu  $a1, $zero, 0x4BC
-/* 08AC */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 08AC */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 08B0 */ or     $a2, $zero, $zero
 /* 08B4 */ addiu  $a3, $zero, 0x1
 /* 08B8 */ jalr   $t9

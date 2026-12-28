@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80035000, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_expgfx, 0x18
 got_import D_8008C958, 0x1C
-got_import D_8008C9A4, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_amsfx, 0x20
+got_import gDLL_partfx, 0x24
 got_import dllLoad, 0x28
 got_import dllFree, 0x2C
 got_import func_80023A18, 0x30
@@ -184,10 +184,10 @@ glabel VFP_DoorSwitch_free
 /* 01E0 */ sw     $ra, 0x1C($sp)
 /* 01E4 */ sw     $gp, 0x18($sp)
 /* 01E8 */ sw     $a1, 0x24($sp)
-/* 01EC */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 01EC */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 01F0 */ lw     $t6, 0x0($t6)
 /* 01F4 */ lw     $t7, 0x0($t6)
-/* 01F8 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 01F8 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ lw     $gp, 0x18($sp)
@@ -246,7 +246,7 @@ glabel VFP_DoorSwitch_func_23C
 /* 02B8 */ nop
 /* 02BC */ beqz   $v0, .L3B8
 /* 02C0 */ lw     $gp, 0x38($sp)
-/* 02C4 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 02C4 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 02C8 */ sw     $zero, 0x10($sp)
 /* 02CC */ sw     $zero, 0x14($sp)
 /* 02D0 */ lw     $t5, 0x0($t5)
@@ -255,7 +255,7 @@ glabel VFP_DoorSwitch_func_23C
 /* 02DC */ lw     $t7, 0x0($t5)
 /* 02E0 */ addiu  $a1, $zero, 0xB55
 /* 02E4 */ addiu  $a2, $zero, 0x7F
-/* 02E8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 02E8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 02EC */ or     $a3, $zero, $zero
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
@@ -263,7 +263,7 @@ glabel VFP_DoorSwitch_func_23C
 /* 02FC */ lw     $gp, 0x38($sp)
 /* 0300 */ beqz   $v1, .L34C
 /* 0304 */ addiu  $s0, $zero, 0x27
-/* 0308 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0308 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L30C:
 /* 030C */ lw     $t6, 0x0($s1)
 /* 0310 */ addiu  $t8, $zero, -0x1
@@ -272,7 +272,7 @@ glabel VFP_DoorSwitch_func_23C
 /* 031C */ lw     $t0, 0x0($t6)
 /* 0320 */ or     $a0, $s2, $zero
 /* 0324 */ addiu  $a1, $zero, 0x551
-/* 0328 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0328 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 032C */ or     $a2, $zero, $zero
 /* 0330 */ addiu  $a3, $zero, 0x2
 /* 0334 */ jalr   $t9
@@ -339,7 +339,7 @@ glabel VFP_DoorSwitch_func_3D4
 /* 0414 */ nop
 /* 0418 */ beqz   $v0, .L47C
 /* 041C */ lw     $gp, 0x28($sp)
-/* 0420 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0420 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0424 */ sw     $zero, 0x10($sp)
 /* 0428 */ sw     $zero, 0x14($sp)
 /* 042C */ lw     $t8, 0x0($t8)
@@ -348,7 +348,7 @@ glabel VFP_DoorSwitch_func_3D4
 /* 0438 */ lw     $t9, 0x0($t8)
 /* 043C */ addiu  $a1, $zero, 0xB55
 /* 0440 */ addiu  $a2, $zero, 0x7F
-/* 0444 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0444 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0448 */ or     $a3, $zero, $zero
 /* 044C */ jalr   $t9
 /* 0450 */ nop

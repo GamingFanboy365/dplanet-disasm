@@ -25,8 +25,8 @@ got_import func_8004B984, 0x28
 got_import func_80025F40, 0x2C
 got_import func_80023914, 0x30
 got_import func_8001621C, 0x34
-got_import D_8008C9A4, 0x38
-got_import func_800155C4, 0x3C
+got_import gDLL_amsfx, 0x38
+got_import mathRnd, 0x3C
 got_import func_80035000, 0x40
 dll_gp_relocs
     .word DIM2PuzzleRock_setup
@@ -370,7 +370,7 @@ glabel DIM2PuzzleRock_update
 /* 04D0 */ lw     $gp, 0x28($sp)
 /* 04D4 */ or     $a0, $s0, $zero
 /* 04D8 */ mul.s  $f6, $f4, $f0
-/* 04DC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04DC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04E0 */ addiu  $a1, $zero, 0x43F
 /* 04E4 */ addiu  $a2, $zero, 0x7F
 /* 04E8 */ or     $a3, $zero, $zero
@@ -384,13 +384,13 @@ glabel DIM2PuzzleRock_update
 /* 0508 */ sw     $zero, 0x14($sp)
 /* 050C */ sw     $zero, 0x10($sp)
 /* 0510 */ lw     $t9, 0x0($t8)
-/* 0514 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0514 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0518 */ jalr   $t9
 /* 051C */ nop
 /* 0520 */ lw     $gp, 0x28($sp)
 /* 0524 */ beqz   $v0, .L588
 /* 0528 */ or     $s0, $v0, $zero
-/* 052C */ lw     $t9, GOT_func_800155C4($gp)
+/* 052C */ lw     $t9, GOT_mathRnd($gp)
 /* 0530 */ addiu  $a0, $zero, -0x32
 /* 0534 */ addiu  $a1, $zero, 0x32
 /* 0538 */ jalr   $t9
@@ -402,12 +402,12 @@ glabel DIM2PuzzleRock_update
 /* 0550 */ lw     $gp, 0x28($sp)
 /* 0554 */ lui    $at, 0x3F80
 /* 0558 */ mtc1   $at, $f8
-/* 055C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 055C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0560 */ or     $a0, $s0, $zero
 /* 0564 */ div.s  $f6, $f18, $f4
 /* 0568 */ lw     $t0, 0x0($t0)
 /* 056C */ lw     $t1, 0x0($t0)
-/* 0570 */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 0570 */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 0574 */ add.s  $f10, $f6, $f8
 /* 0578 */ mfc1   $a1, $f10
 /* 057C */ jalr   $t9

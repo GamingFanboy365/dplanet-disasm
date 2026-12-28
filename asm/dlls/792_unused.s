@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import D_8008C9C4, 0x14
-got_import func_800155C4, 0x18
-got_import D_8008C9B4, 0x1C
-got_import D_8008C9B8, 0x20
+got_import gDLL_partfx, 0x14
+got_import mathRnd, 0x18
+got_import gDLL_expgfx, 0x1C
+got_import gDLL_modgfx, 0x20
 got_import dllFree, 0x24
 dll_gp_relocs
     .word dll792_setup
@@ -67,7 +67,7 @@ glabel dll792_setup
 /* 0070 */ lw     $gp, 0x20($sp)
 /* 0074 */ addiu  $t9, $zero, -0x1
 /* 0078 */ sw     $t9, 0x10($sp)
-/* 007C */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 007C */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0080 */ lw     $at, GOT_data($gp)
 /* 0084 */ sw     $zero, 0x14($sp)
 /* 0088 */ lw     $t0, 0x0($t0)
@@ -76,14 +76,14 @@ glabel dll792_setup
 /* 0094 */ lw     $t1, 0x0($t0)
 /* 0098 */ addiu  $a1, $zero, 0x545
 /* 009C */ or     $a2, $zero, $zero
-/* 00A0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 00A0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 00A4 */ addiu  $a3, $zero, 0x802
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x20($sp)
 /* 00B4 */ addiu  $t2, $zero, -0x1
 /* 00B8 */ sw     $t2, 0x10($sp)
-/* 00BC */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 00BC */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 00C0 */ sw     $zero, 0x14($sp)
 /* 00C4 */ or     $a0, $s0, $zero
 /* 00C8 */ lw     $t3, 0x0($t3)
@@ -91,13 +91,13 @@ glabel dll792_setup
 /* 00D0 */ or     $a2, $zero, $zero
 /* 00D4 */ lw     $t4, 0x0($t3)
 /* 00D8 */ addiu  $a3, $zero, 0x802
-/* 00DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 00DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $gp, 0x20($sp)
 /* 00EC */ addiu  $t5, $zero, -0x1
 /* 00F0 */ sw     $t5, 0x10($sp)
-/* 00F4 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 00F4 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 00F8 */ sw     $zero, 0x14($sp)
 /* 00FC */ or     $a0, $s0, $zero
 /* 0100 */ lw     $t6, 0x0($t6)
@@ -105,13 +105,13 @@ glabel dll792_setup
 /* 0108 */ or     $a2, $zero, $zero
 /* 010C */ lw     $t7, 0x0($t6)
 /* 0110 */ addiu  $a3, $zero, 0x802
-/* 0114 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0114 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x20($sp)
 /* 0124 */ addiu  $t8, $zero, -0x1
 /* 0128 */ sw     $t8, 0x10($sp)
-/* 012C */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 012C */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0130 */ sw     $zero, 0x14($sp)
 /* 0134 */ or     $a0, $s0, $zero
 /* 0138 */ lw     $t0, 0x0($t0)
@@ -119,7 +119,7 @@ glabel dll792_setup
 /* 0140 */ or     $a2, $zero, $zero
 /* 0144 */ lw     $t1, 0x0($t0)
 /* 0148 */ addiu  $a3, $zero, 0x802
-/* 014C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 014C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x20($sp)
@@ -138,7 +138,7 @@ glabel dll792_control
 /* 0180 */ sw     $ra, 0x24($sp)
 /* 0184 */ sw     $gp, 0x20($sp)
 /* 0188 */ sw     $a0, 0x28($sp)
-/* 018C */ lw     $t9, GOT_func_800155C4($gp)
+/* 018C */ lw     $t9, GOT_mathRnd($gp)
 /* 0190 */ or     $a0, $zero, $zero
 /* 0194 */ addiu  $a1, $zero, 0x2
 /* 0198 */ jalr   $t9
@@ -160,7 +160,7 @@ glabel dll792_control
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x20($sp)
 .L1E0:
-/* 01E0 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 01E0 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 01E4 */ addiu  $t0, $zero, -0x1
 /* 01E8 */ sw     $t0, 0x10($sp)
 /* 01EC */ lw     $t1, 0x0($t1)
@@ -169,14 +169,14 @@ glabel dll792_control
 /* 01F8 */ lw     $t2, 0x0($t1)
 /* 01FC */ addiu  $a1, $zero, 0x547
 /* 0200 */ or     $a2, $zero, $zero
-/* 0204 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0204 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0208 */ addiu  $a3, $zero, 0x4
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x20($sp)
 /* 0218 */ addiu  $t3, $zero, -0x1
 /* 021C */ sw     $t3, 0x10($sp)
-/* 0220 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0220 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0224 */ sw     $zero, 0x14($sp)
 /* 0228 */ lw     $a0, 0x28($sp)
 /* 022C */ lw     $t4, 0x0($t4)
@@ -184,13 +184,13 @@ glabel dll792_control
 /* 0234 */ or     $a2, $zero, $zero
 /* 0238 */ lw     $t5, 0x0($t4)
 /* 023C */ addiu  $a3, $zero, 0x4
-/* 0240 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0240 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x20($sp)
 /* 0250 */ addiu  $t6, $zero, -0x1
 /* 0254 */ sw     $t6, 0x10($sp)
-/* 0258 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0258 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 025C */ sw     $zero, 0x14($sp)
 /* 0260 */ lw     $a0, 0x28($sp)
 /* 0264 */ lw     $t7, 0x0($t7)
@@ -198,7 +198,7 @@ glabel dll792_control
 /* 026C */ or     $a2, $zero, $zero
 /* 0270 */ lw     $t8, 0x0($t7)
 /* 0274 */ addiu  $a3, $zero, 0x4
-/* 0278 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0278 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lw     $gp, 0x20($sp)
@@ -232,19 +232,19 @@ glabel dll792_free
 /* 02D0 */ sw     $gp, 0x18($sp)
 /* 02D4 */ sw     $a0, 0x20($sp)
 /* 02D8 */ sw     $a1, 0x24($sp)
-/* 02DC */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 02DC */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 02E0 */ lw     $a0, 0x20($sp)
 /* 02E4 */ lw     $t6, 0x0($t6)
 /* 02E8 */ lw     $t7, 0x0($t6)
-/* 02EC */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 02EC */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x18($sp)
 /* 02FC */ lw     $a0, 0x20($sp)
-/* 0300 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0300 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0304 */ lw     $t8, 0x0($t8)
 /* 0308 */ lw     $t0, 0x0($t8)
-/* 030C */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 030C */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
 /* 0318 */ lw     $gp, 0x18($sp)

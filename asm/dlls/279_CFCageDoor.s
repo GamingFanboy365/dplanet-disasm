@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_80030EF0, 0x14
-got_import func_80016110, 0x18
-got_import func_80016144, 0x1C
+got_import sinCosF_A, 0x18
+got_import sinCosF_B, 0x1C
 got_import func_800147EC, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import func_80035000, 0x28
 got_import func_80021150, 0x2C
 got_import func_80023914, 0x30
@@ -117,13 +117,13 @@ glabel CFCageDoor_setup
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x20($sp)
 /* 0104 */ lh     $a0, 0x0($s0)
-/* 0108 */ lw     $t9, GOT_func_80016110($gp)
+/* 0108 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x20($sp)
 /* 0118 */ swc1   $f0, 0x0($s1)
 /* 011C */ lh     $a0, 0x0($s0)
-/* 0120 */ lw     $t9, GOT_func_80016144($gp)
+/* 0120 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
 /* 012C */ lw     $gp, 0x20($sp)
@@ -178,25 +178,25 @@ glabel CFCageDoor_control
 /* 01E4 */ nop
 /* 01E8 */ beqz   $v0, .L21C
 /* 01EC */ lw     $gp, 0x20($sp)
-/* 01F0 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 01F0 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 01F4 */ or     $a0, $s0, $zero
 /* 01F8 */ addiu  $a1, $zero, 0x82
 /* 01FC */ lw     $t9, 0x0($t9)
 /* 0200 */ lw     $t0, 0x0($t9)
-/* 0204 */ lw     $t9, 0x54($t0)  # D_8008C97C[20]
+/* 0204 */ lw     $t9, 0x54($t0)  # gDLL_animseq[20]
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x20($sp)
 /* 0214 */ addiu  $t1, $zero, 0x1
 /* 0218 */ sb     $t1, 0x19($s1)
 .L21C:
-/* 021C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 021C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0220 */ or     $a0, $zero, $zero
 /* 0224 */ or     $a1, $s0, $zero
 /* 0228 */ lw     $t2, 0x0($t2)
 /* 022C */ addiu  $a2, $zero, -0x1
 /* 0230 */ lw     $t3, 0x0($t2)
-/* 0234 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0234 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ b      .L2EC
@@ -211,37 +211,37 @@ glabel CFCageDoor_control
 /* 0260 */ nop
 /* 0264 */ beqz   $v0, .L298
 /* 0268 */ lw     $gp, 0x20($sp)
-/* 026C */ lw     $t4, GOT_D_8008C97C($gp)
+/* 026C */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0270 */ or     $a0, $s0, $zero
 /* 0274 */ addiu  $a1, $zero, 0x75
 /* 0278 */ lw     $t4, 0x0($t4)
 /* 027C */ lw     $t5, 0x0($t4)
-/* 0280 */ lw     $t9, 0x54($t5)  # D_8008C97C[20]
+/* 0280 */ lw     $t9, 0x54($t5)  # gDLL_animseq[20]
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x20($sp)
 /* 0290 */ addiu  $t6, $zero, 0x1
 /* 0294 */ sb     $t6, 0x19($s1)
 .L298:
-/* 0298 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0298 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 029C */ or     $a0, $zero, $zero
 /* 02A0 */ or     $a1, $s0, $zero
 /* 02A4 */ lw     $t7, 0x0($t7)
 /* 02A8 */ addiu  $a2, $zero, -0x1
 /* 02AC */ lw     $t8, 0x0($t7)
-/* 02B0 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 02B0 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ b      .L2EC
 /* 02C0 */ lw     $gp, 0x20($sp)
 .L2C4:
-/* 02C4 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 02C4 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 02C8 */ or     $a0, $zero, $zero
 /* 02CC */ or     $a1, $s0, $zero
 /* 02D0 */ lw     $t0, 0x0($t0)
 /* 02D4 */ addiu  $a2, $zero, -0x1
 /* 02D8 */ lw     $t1, 0x0($t0)
-/* 02DC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 02DC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x20($sp)
@@ -429,7 +429,7 @@ glabel CFCageDoor_func_39C
 /* 054C */ beqz   $s0, .L5FC
 /* 0550 */ nop
 /* 0554 */ lb     $t6, 0x18($s4)
-/* 0558 */ lw     $t9, GOT_func_80016110($gp)
+/* 0558 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 055C */ sll    $a0, $t6, 24
 /* 0560 */ sra    $t7, $a0, 16
 /* 0564 */ or     $a0, $t7, $zero
@@ -438,7 +438,7 @@ glabel CFCageDoor_func_39C
 /* 0570 */ lw     $gp, 0x40($sp)
 /* 0574 */ lw     $a0, 0x54($sp)
 /* 0578 */ swc1   $f0, 0x88($sp)
-/* 057C */ lw     $t9, GOT_func_80016144($gp)
+/* 057C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lwc1   $f2, 0x88($sp)
@@ -485,7 +485,7 @@ glabel CFCageDoor_func_39C
 /* 0624 */ nop
 /* 0628 */ lb     $t9, 0x18($s4)
 /* 062C */ sll    $a0, $t9, 24
-/* 0630 */ lw     $t9, GOT_func_80016110($gp)
+/* 0630 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0634 */ sra    $t0, $a0, 16
 /* 0638 */ or     $a0, $t0, $zero
 /* 063C */ jalr   $t9
@@ -493,7 +493,7 @@ glabel CFCageDoor_func_39C
 /* 0644 */ lw     $gp, 0x40($sp)
 /* 0648 */ lw     $a0, 0x54($sp)
 /* 064C */ swc1   $f0, 0x88($sp)
-/* 0650 */ lw     $t9, GOT_func_80016144($gp)
+/* 0650 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lwc1   $f2, 0x88($sp)
@@ -629,7 +629,7 @@ glabel CFCageDoor_func_39C
 /* 083C */ lb     $t9, 0x18($s4)
 /* 0840 */ sw     $v1, 0x50($sp)
 /* 0844 */ sll    $a0, $t9, 24
-/* 0848 */ lw     $t9, GOT_func_80016110($gp)
+/* 0848 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 084C */ sra    $t0, $a0, 16
 /* 0850 */ or     $a0, $t0, $zero
 /* 0854 */ jalr   $t9
@@ -637,7 +637,7 @@ glabel CFCageDoor_func_39C
 /* 085C */ lw     $gp, 0x40($sp)
 /* 0860 */ lw     $a0, 0x54($sp)
 /* 0864 */ swc1   $f0, 0x88($sp)
-/* 0868 */ lw     $t9, GOT_func_80016144($gp)
+/* 0868 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ lwc1   $f2, 0x88($sp)
@@ -748,7 +748,7 @@ glabel CFCageDoor_func_39C
 /* 09F0 */ beqz   $s0, .LAA0
 /* 09F4 */ nop
 /* 09F8 */ lb     $t3, 0x18($s4)
-/* 09FC */ lw     $t9, GOT_func_80016110($gp)
+/* 09FC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A00 */ sll    $a0, $t3, 24
 /* 0A04 */ sra    $t4, $a0, 16
 /* 0A08 */ or     $a0, $t4, $zero
@@ -757,7 +757,7 @@ glabel CFCageDoor_func_39C
 /* 0A14 */ lw     $gp, 0x40($sp)
 /* 0A18 */ lw     $a0, 0x54($sp)
 /* 0A1C */ swc1   $f0, 0x88($sp)
-/* 0A20 */ lw     $t9, GOT_func_80016144($gp)
+/* 0A20 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
 /* 0A2C */ lwc1   $f2, 0x88($sp)
@@ -818,11 +818,11 @@ glabel CFCageDoor_func_39C
 /* 0B00 */ lw     $gp, 0x40($sp)
 /* 0B04 */ addiu  $a0, $zero, 0x1
 /* 0B08 */ or     $a1, $s2, $zero
-/* 0B0C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0B0C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0B10 */ addiu  $a2, $zero, -0x1
 /* 0B14 */ lw     $t0, 0x0($t0)
 /* 0B18 */ lw     $t3, 0x0($t0)
-/* 0B1C */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0B1C */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ lw     $gp, 0x40($sp)

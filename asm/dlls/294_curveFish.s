@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import func_80058B1C, 0x10
-got_import D_8008C9E4, 0x14
+got_import gDLL_curves, 0x14
 got_import func_80026940, 0x18
 got_import func_80023914, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80025F40, 0x24
 got_import D_8008C958, 0x28
-got_import func_800155C4, 0x2C
+got_import mathRnd, 0x2C
 got_import func_800053B0, 0x30
-got_import func_800160E0, 0x34
+got_import arctan2f, 0x34
 got_import func_80023D30, 0x38
 got_import func_80024D74, 0x3C
 got_import func_80024108, 0x40
@@ -116,7 +116,7 @@ glabel curveFish_func_6C
 /* 0100 */ add.s  $f16, $f16, $f18
 .L104:
 /* 0104 */ sub.s  $f4, $f8, $f16
-/* 0108 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 0108 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 010C */ addiu  $t8, $zero, -0x1
 /* 0110 */ addiu  $a0, $v1, 0x4
 /* 0114 */ swc1   $f4, 0x0($v1)
@@ -127,7 +127,7 @@ glabel curveFish_func_6C
 /* 0128 */ lw     $t1, 0x0($t9)
 /* 012C */ or     $a1, $s0, $zero
 /* 0130 */ lui    $a2, 0x42C8
-/* 0134 */ lw     $t9, 0x8C($t1)  # D_8008C9E4[34]
+/* 0134 */ lw     $t9, 0x8C($t1)  # gDLL_curves[34]
 /* 0138 */ addiu  $a3, $sp, 0x2C
 /* 013C */ jalr   $t9
 /* 0140 */ nop
@@ -310,7 +310,7 @@ glabel curveFish_control
 /* 03CC */ addiu  $a1, $zero, 0x64
 /* 03D0 */ add.s  $f8, $f4, $f6
 /* 03D4 */ swc1   $f8, 0x124($s0)
-/* 03D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ sll    $t6, $v0, 24
@@ -375,10 +375,10 @@ glabel curveFish_control
 /* 04C4 */ lw     $a0, 0x28($sp)
 /* 04C8 */ beql   $t8, $zero, .L510
 /* 04CC */ lwc1   $f8, 0x6C($s0)
-/* 04D0 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 04D0 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 04D4 */ lw     $t9, 0x0($t9)
 /* 04D8 */ lw     $t0, 0x0($t9)
-/* 04DC */ lw     $t9, 0x90($t0)  # D_8008C9E4[35]
+/* 04DC */ lw     $t9, 0x90($t0)  # gDLL_curves[35]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ mtc1   $zero, $f16
@@ -396,7 +396,7 @@ glabel curveFish_control
 /* 0510 */ swc1   $f8, 0xC($s1)
 /* 0514 */ lwc1   $f10, 0x74($s0)
 /* 0518 */ swc1   $f10, 0x14($s1)
-/* 051C */ lw     $t9, GOT_func_800160E0($gp)
+/* 051C */ lw     $t9, GOT_arctan2f($gp)
 /* 0520 */ lwc1   $f14, 0x80($s0)
 /* 0524 */ lwc1   $f12, 0x78($s0)
 /* 0528 */ jalr   $t9

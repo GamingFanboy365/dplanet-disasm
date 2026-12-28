@@ -33,25 +33,25 @@ got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
-got_import D_8008C9C8, 0x20
+got_import gDLL_objfsa, 0x20
 got_import func_8003CD7C, 0x24
 got_import func_80023914, 0x28
 got_import D_8008C950, 0x2C
 got_import func_80028D2C, 0x30
 got_import D_8008C958, 0x34
-got_import D_8008C9F0, 0x38
+got_import gDLL_objcollide, 0x38
 got_import func_80034BC0, 0x3C
 got_import func_800328F0, 0x40
 got_import func_80032A08, 0x44
 got_import func_8001125C, 0x48
-got_import D_8008C97C, 0x4C
-got_import D_8008C9A0, 0x50
-got_import D_8008C994, 0x54
+got_import gDLL_animseq, 0x4C
+got_import gDLL_amseq2, 0x50
+got_import gDLL_hud, 0x54
 got_import func_80031DD8, 0x58
-got_import func_800155C4, 0x5C
+got_import mathRnd, 0x5C
 got_import func_80034B54, 0x60
 got_import func_80016298, 0x64
-got_import D_8008C9F4, 0x68
+got_import gDLL_gameplay, 0x68
 got_import func_800588D4, 0x6C
 got_import func_800037D8, 0x70
 got_import func_80010FC8, 0x74
@@ -61,7 +61,7 @@ got_import func_80010C98, 0x80
 got_import func_80025F40, 0x84
 got_import func_80035000, 0x88
 got_import func_80031F6C, 0x8C
-got_import D_8008C9A4, 0x90
+got_import gDLL_amsfx, 0x90
 got_import func_80014670, 0x94
 got_import func_80031080, 0x98
 got_import func_8003DA40, 0x9C
@@ -69,8 +69,8 @@ got_import func_80014A80, 0xA0
 got_import func_8001621C, 0xA4
 got_import func_80010D50, 0xA8
 got_import func_80031238, 0xAC
-got_import func_800156B8, 0xB0
-got_import func_80014ED0, 0xB4
+got_import mtxfFromTransform, 0xB0
+got_import mtxfTransformPoint, 0xB4
 got_import func_80032170, 0xB8
 got_import func_800321E4, 0xBC
 got_import func_800150E4, 0xC0
@@ -80,13 +80,13 @@ got_import func_800267A4, 0xCC
 got_import func_80058680, 0xD0
 got_import func_80023D30, 0xD4
 got_import sqrtf, 0xD8
-got_import func_80015DAC, 0xDC
+got_import vec3fRotate, 0xDC
 got_import func_80016708, 0xE0
-got_import func_800160E0, 0xE4
+got_import arctan2f, 0xE4
 got_import func_800239C0, 0xE8
 got_import func_800233F4, 0xEC
 got_import func_800213EC, 0xF0
-got_import D_8008C9C4, 0xF4
+got_import gDLL_partfx, 0xF4
 got_import func_80007EE0, 0xF8
 got_import func_80008048, 0xFC
 got_import func_80007E2C, 0x100
@@ -269,14 +269,14 @@ glabel DR_CloudRunner_setup
 /* 0208 */ lh     $t8, 0x34($sp)
 /* 020C */ sh     $t8, 0x0($s0)
 .L210:
-/* 0210 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0210 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0214 */ or     $a0, $s0, $zero
 /* 0218 */ or     $a1, $s1, $zero
 /* 021C */ lw     $t0, 0x0($t0)
 /* 0220 */ addiu  $a2, $zero, 0x8
 /* 0224 */ addiu  $a3, $zero, 0x1
 /* 0228 */ lw     $t1, 0x0($t0)
-/* 022C */ lw     $t9, 0x4($t1)  # D_8008C9C8[0]
+/* 022C */ lw     $t9, 0x4($t1)  # gDLL_objfsa[0]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x28($sp)
@@ -421,7 +421,7 @@ glabel DR_CloudRunner_control
 /* 044C */ nop
 /* 0450 */ sb     $zero, 0x922($s2)
 .L454:
-/* 0454 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0454 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0458 */ lw     $s0, 0x54($sp)
 /* 045C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0460 */ lw     $t1, 0x0($t1)
@@ -430,27 +430,27 @@ glabel DR_CloudRunner_control
 /* 046C */ lw     $t2, 0x0($t1)
 /* 0470 */ or     $a0, $s1, $zero
 /* 0474 */ lw     $a2, 0x0($a2)
-/* 0478 */ lw     $t9, 0x10($t2)  # D_8008C9F0[3]
+/* 0478 */ lw     $t9, 0x10($t2)  # gDLL_objcollide[3]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x28($sp)
 /* 0488 */ or     $a0, $s1, $zero
 /* 048C */ or     $a1, $s0, $zero
-/* 0490 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0490 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0494 */ lw     $t3, 0x0($t3)
 /* 0498 */ lw     $t4, 0x0($t3)
-/* 049C */ lw     $t9, 0x14($t4)  # D_8008C9F0[4]
+/* 049C */ lw     $t9, 0x14($t4)  # gDLL_objcollide[4]
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ lw     $gp, 0x28($sp)
 /* 04AC */ or     $a0, $s1, $zero
 /* 04B0 */ or     $a1, $s0, $zero
-/* 04B4 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 04B4 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 04B8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 04BC */ lw     $t5, 0x0($t5)
 /* 04C0 */ lw     $a2, 0x0($a2)
 /* 04C4 */ lw     $t6, 0x0($t5)
-/* 04C8 */ lw     $t9, 0x18($t6)  # D_8008C9F0[5]
+/* 04C8 */ lw     $t9, 0x18($t6)  # gDLL_objcollide[5]
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
 /* 04D4 */ lw     $gp, 0x28($sp)
@@ -531,19 +531,19 @@ glabel DR_CloudRunner_control
 /* 05F8 */ bnez   $at, .L600
 /* 05FC */ nop
 .L600:
-/* 0600 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0600 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0604 */ addiu  $a0, $zero, 0x4
 /* 0608 */ or     $a1, $s1, $zero
 /* 060C */ lw     $t0, 0x0($t0)
 /* 0610 */ addiu  $a2, $zero, -0x1
 /* 0614 */ lw     $t1, 0x0($t0)
-/* 0618 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0618 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $gp, 0x28($sp)
 /* 0628 */ lbu    $t3, 0x916($s2)
 /* 062C */ lbu    $t2, 0x83D($s2)
-/* 0630 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0630 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0634 */ ori    $t4, $t3, 0x4
 /* 0638 */ ori    $t5, $t2, 0x1
 /* 063C */ sw     $zero, 0x868($s2)
@@ -554,19 +554,19 @@ glabel DR_CloudRunner_control
 /* 0650 */ or     $a0, $s1, $zero
 /* 0654 */ lw     $t7, 0x0($t6)
 /* 0658 */ addiu  $a2, $zero, 0x4
-/* 065C */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 065C */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x28($sp)
 /* 066C */ sw     $zero, 0x10($sp)
 /* 0670 */ or     $a0, $s1, $zero
-/* 0674 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0674 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 0678 */ addiu  $a1, $zero, 0xF9
 /* 067C */ or     $a2, $zero, $zero
 /* 0680 */ lw     $t8, 0x0($t8)
 /* 0684 */ or     $a3, $zero, $zero
 /* 0688 */ lw     $t0, 0x0($t8)
-/* 068C */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 068C */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ b      .L844
@@ -579,10 +579,10 @@ glabel DR_CloudRunner_control
 /* 06B0 */ nop
 /* 06B4 */ lw     $gp, 0x28($sp)
 /* 06B8 */ addiu  $a0, $zero, 0xC1
-/* 06BC */ lw     $t1, GOT_D_8008C994($gp)
+/* 06BC */ lw     $t1, GOT_gDLL_hud($gp)
 /* 06C0 */ lw     $t1, 0x0($t1)
 /* 06C4 */ lw     $t3, 0x0($t1)
-/* 06C8 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 06C8 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 06CC */ jalr   $t9
 /* 06D0 */ nop
 /* 06D4 */ beqz   $v0, .L784
@@ -592,13 +592,13 @@ glabel DR_CloudRunner_control
 /* 06E4 */ lh     $t2, 0x26C($t4)
 /* 06E8 */ bne    $t2, $at, .L71C
 /* 06EC */ nop
-/* 06F0 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 06F0 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 06F4 */ addiu  $a0, $zero, 0x5
 /* 06F8 */ or     $a1, $s1, $zero
 /* 06FC */ lw     $t5, 0x0($t5)
 /* 0700 */ addiu  $a2, $zero, -0x1
 /* 0704 */ lw     $t6, 0x0($t5)
-/* 0708 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0708 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 070C */ jalr   $t9
 /* 0710 */ nop
 /* 0714 */ b      .L768
@@ -612,14 +612,14 @@ glabel DR_CloudRunner_control
 /* 0730 */ lw     $gp, 0x28($sp)
 /* 0734 */ lh     $t7, 0x0($s1)
 /* 0738 */ addiu  $a0, $zero, 0x6
-/* 073C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 073C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0740 */ addu   $t8, $t7, $v0
 /* 0744 */ sh     $t8, 0x0($s1)
 /* 0748 */ lw     $t0, 0x0($t0)
 /* 074C */ or     $a1, $s1, $zero
 /* 0750 */ addiu  $a2, $zero, -0x1
 /* 0754 */ lw     $t1, 0x0($t0)
-/* 0758 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0758 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x28($sp)
@@ -636,24 +636,24 @@ glabel DR_CloudRunner_control
 /* 0788 */ addiu  $at, $zero, -0x1
 /* 078C */ beq    $a0, $at, .L7B8
 /* 0790 */ nop
-/* 0794 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0794 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0798 */ or     $a1, $s1, $zero
 /* 079C */ addiu  $a2, $zero, -0x1
 /* 07A0 */ lw     $t7, 0x0($t7)
 /* 07A4 */ lw     $t8, 0x0($t7)
-/* 07A8 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 07A8 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 07AC */ jalr   $t9
 /* 07B0 */ nop
 /* 07B4 */ lw     $gp, 0x28($sp)
 .L7B8:
-/* 07B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07BC */ or     $a0, $zero, $zero
 /* 07C0 */ addiu  $a1, $zero, 0x3C
 /* 07C4 */ jalr   $t9
 /* 07C8 */ nop
 /* 07CC */ bnez   $v0, .L814
 /* 07D0 */ lw     $gp, 0x28($sp)
-/* 07D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07D8 */ or     $a0, $zero, $zero
 /* 07DC */ addiu  $a1, $zero, 0x3
 /* 07E0 */ jalr   $t9
@@ -715,14 +715,14 @@ glabel DR_CloudRunner_func_85C
 /* 08B0 */ nop
 /* 08B4 */ bc1fl  .L8EC
 /* 08B8 */ lw     $ra, 0x1C($sp)
-/* 08BC */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 08BC */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 08C0 */ lw     $t6, 0x20($sp)
 /* 08C4 */ addiu  $a1, $zero, 0xC
 /* 08C8 */ lw     $t7, 0x0($t7)
 /* 08CC */ or     $a2, $zero, $zero
 /* 08D0 */ lb     $a0, 0xAC($t6)
 /* 08D4 */ lw     $t8, 0x0($t7)
-/* 08D8 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 08D8 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 08DC */ jalr   $t9
 /* 08E0 */ nop
 /* 08E4 */ lw     $gp, 0x18($sp)
@@ -867,7 +867,7 @@ glabel DR_CloudRunner_func_984
 /* 0AE8 */ sw     $t0, 0x0($s0)
 .LAEC:
 /* 0AEC */ lw     $t1, 0x44($sp)
-/* 0AF0 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 0AF0 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0AF4 */ lw     $t2, GOT_bss($gp)
 /* 0AF8 */ lw     $t3, GOT_bss($gp)
 /* 0AFC */ mtc1   $t1, $f16
@@ -880,7 +880,7 @@ glabel DR_CloudRunner_func_984
 /* 0B18 */ lw     $t5, 0x0($t4)
 /* 0B1C */ lw     $a3, GOT_D_8008C958($gp)
 /* 0B20 */ lw     $a0, 0x40($sp)
-/* 0B24 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0B24 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0B28 */ mfc1   $a2, $f16
 /* 0B2C */ or     $a1, $s0, $zero
 /* 0B30 */ jalr   $t9
@@ -965,12 +965,12 @@ glabel DR_CloudRunner_update
 /* 0C50 */ ori    $t2, $t1, 0x40
 /* 0C54 */ sb     $t2, 0x920($v1)
 .LC58:
-/* 0C58 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0C58 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0C5C */ lw     $a1, 0x30($sp)
 /* 0C60 */ addiu  $a2, $zero, 0x6
 /* 0C64 */ lw     $t3, 0x0($t3)
 /* 0C68 */ lw     $t4, 0x0($t3)
-/* 0C6C */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 0C6C */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
 /* 0C78 */ lw     $gp, 0x18($sp)
@@ -1119,12 +1119,12 @@ glabel DR_CloudRunner_free
 /* 0E88 */ lw     $a1, 0x908($v0)
 /* 0E8C */ beqz   $a1, .LEBC
 /* 0E90 */ nop
-/* 0E94 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0E94 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0E98 */ sw     $v0, 0x24($sp)
 /* 0E9C */ or     $a0, $a1, $zero
 /* 0EA0 */ lw     $t7, 0x0($t7)
 /* 0EA4 */ lw     $t8, 0x0($t7)
-/* 0EA8 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0EA8 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0EAC */ jalr   $t9
 /* 0EB0 */ nop
 /* 0EB4 */ lw     $gp, 0x18($sp)
@@ -1224,7 +1224,7 @@ glabel DR_CloudRunner_func_F74
 /* 0FF4 */ or     $v0, $zero, $zero
 /* 0FF8 */ bc1f   .L10A8
 /* 0FFC */ nop
-/* 1000 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 1000 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 1004 */ sw     $zero, 0x10($sp)
 /* 1008 */ sw     $v1, 0x28($sp)
 /* 100C */ lw     $t8, 0x0($t8)
@@ -1233,7 +1233,7 @@ glabel DR_CloudRunner_func_F74
 /* 1018 */ lw     $t9, 0x0($t8)
 /* 101C */ or     $a2, $zero, $zero
 /* 1020 */ or     $a3, $zero, $zero
-/* 1024 */ lw     $t9, 0x4($t9)  # D_8008C9A0[0]
+/* 1024 */ lw     $t9, 0x4($t9)  # gDLL_amseq2[0]
 /* 1028 */ jalr   $t9
 /* 102C */ nop
 /* 1030 */ lw     $t1, 0x34($sp)
@@ -1329,7 +1329,7 @@ glabel DR_CloudRunner_func_1108
 /* 1158 */ lh     $t9, 0x26C($t8)
 /* 115C */ bnel   $t9, $at, .L11A0
 /* 1160 */ lh     $t2, 0x910($s0)
-/* 1164 */ lw     $t0, GOT_D_8008C9A0($gp)
+/* 1164 */ lw     $t0, GOT_gDLL_amseq2($gp)
 /* 1168 */ sw     $zero, 0x10($sp)
 /* 116C */ lw     $a0, 0x38($sp)
 /* 1170 */ lw     $t0, 0x0($t0)
@@ -1337,7 +1337,7 @@ glabel DR_CloudRunner_func_1108
 /* 1178 */ or     $a2, $zero, $zero
 /* 117C */ lw     $t1, 0x0($t0)
 /* 1180 */ or     $a3, $zero, $zero
-/* 1184 */ lw     $t9, 0x4($t1)  # D_8008C9A0[0]
+/* 1184 */ lw     $t9, 0x4($t1)  # gDLL_amseq2[0]
 /* 1188 */ jalr   $t9
 /* 118C */ nop
 /* 1190 */ lw     $gp, 0x20($sp)
@@ -1348,7 +1348,7 @@ glabel DR_CloudRunner_func_1108
 .L11A0:
 /* 11A0 */ bnel   $t2, $zero, .L1204
 /* 11A4 */ lw     $t7, 0x868($s0)
-/* 11A8 */ lw     $t3, GOT_D_8008C9A0($gp)
+/* 11A8 */ lw     $t3, GOT_gDLL_amseq2($gp)
 /* 11AC */ sw     $zero, 0x10($sp)
 /* 11B0 */ lw     $a0, 0x38($sp)
 /* 11B4 */ lw     $t3, 0x0($t3)
@@ -1356,17 +1356,17 @@ glabel DR_CloudRunner_func_1108
 /* 11BC */ or     $a2, $zero, $zero
 /* 11C0 */ lw     $t4, 0x0($t3)
 /* 11C4 */ or     $a3, $zero, $zero
-/* 11C8 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 11C8 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 11CC */ jalr   $t9
 /* 11D0 */ nop
 /* 11D4 */ lw     $a0, 0x908($s0)
 /* 11D8 */ lw     $gp, 0x20($sp)
 /* 11DC */ beql   $a0, $zero, .L1204
 /* 11E0 */ lw     $t7, 0x868($s0)
-/* 11E4 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 11E4 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 11E8 */ lw     $t5, 0x0($t5)
 /* 11EC */ lw     $t6, 0x0($t5)
-/* 11F0 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 11F0 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 11F4 */ jalr   $t9
 /* 11F8 */ nop
 /* 11FC */ lw     $gp, 0x20($sp)
@@ -1395,15 +1395,15 @@ glabel DR_CloudRunner_func_1108
 /* 1254 */ lw     $a0, 0x908($s0)
 /* 1258 */ beqz   $a0, .L127C
 /* 125C */ nop
-/* 1260 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1260 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1264 */ lw     $t0, 0x0($t0)
 /* 1268 */ lw     $t1, 0x0($t0)
-/* 126C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 126C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1270 */ jalr   $t9
 /* 1274 */ nop
 /* 1278 */ lw     $gp, 0x20($sp)
 .L127C:
-/* 127C */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 127C */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 1280 */ sw     $zero, 0x10($sp)
 /* 1284 */ lw     $a0, 0x38($sp)
 /* 1288 */ lw     $t2, 0x0($t2)
@@ -1411,17 +1411,17 @@ glabel DR_CloudRunner_func_1108
 /* 1290 */ or     $a2, $zero, $zero
 /* 1294 */ lw     $t3, 0x0($t2)
 /* 1298 */ or     $a3, $zero, $zero
-/* 129C */ lw     $t9, 0x4($t3)  # D_8008C9A0[0]
+/* 129C */ lw     $t9, 0x4($t3)  # gDLL_amseq2[0]
 /* 12A0 */ jalr   $t9
 /* 12A4 */ nop
 /* 12A8 */ lw     $gp, 0x20($sp)
 /* 12AC */ lw     $a0, 0x38($sp)
 /* 12B0 */ lw     $a1, 0x2C($sp)
-/* 12B4 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 12B4 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 12B8 */ addiu  $a2, $zero, 0x2
 /* 12BC */ lw     $t4, 0x0($t4)
 /* 12C0 */ lw     $t5, 0x0($t4)
-/* 12C4 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 12C4 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 12C8 */ jalr   $t9
 /* 12CC */ nop
 /* 12D0 */ lw     $a0, 0x868($s0)
@@ -1475,7 +1475,7 @@ glabel DR_CloudRunner_func_1340
 /* 1364 */ sw     $a2, 0x90($sp)
 /* 1368 */ sw     $a3, 0x94($sp)
 /* 136C */ lwc1   $f4, 0xC($s0)
-/* 1370 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1370 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1374 */ lui    $at, 0x3F80
 /* 1378 */ swc1   $f4, 0x3C($sp)
 /* 137C */ lwc1   $f6, 0x10($s0)
@@ -1497,7 +1497,7 @@ glabel DR_CloudRunner_func_1340
 /* 13BC */ lw     $gp, 0x28($sp)
 /* 13C0 */ lw     $t0, 0x90($sp)
 /* 13C4 */ sw     $t9, 0x10($sp)
-/* 13C8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 13C8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 13CC */ lw     $t1, 0x94($sp)
 /* 13D0 */ addiu  $a0, $sp, 0x48
 /* 13D4 */ addiu  $a1, $zero, 0x0
@@ -1538,10 +1538,10 @@ glabel DR_CloudRunner_func_1414
 /* 1448 */ addiu  $at, $zero, -0x1
 /* 144C */ beql   $a0, $at, .L147C
 /* 1450 */ lw     $ra, 0x1C($sp)
-/* 1454 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 1454 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 1458 */ lw     $t6, 0x0($t6)
 /* 145C */ lw     $t7, 0x0($t6)
-/* 1460 */ lw     $t9, 0x4C($t7)  # D_8008C97C[18]
+/* 1460 */ lw     $t9, 0x4C($t7)  # gDLL_animseq[18]
 /* 1464 */ jalr   $t9
 /* 1468 */ nop
 /* 146C */ b      .L1478
@@ -1634,7 +1634,7 @@ glabel DR_CloudRunner_func_14F4
 /* 1580 */ lw     $gp, 0x20($sp)
 /* 1584 */ lwc1   $f16, 0x4($t8)
 /* 1588 */ addiu  $a1, $sp, 0x28
-/* 158C */ lw     $t9, GOT_func_800156B8($gp)
+/* 158C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1590 */ div.s  $f18, $f10, $f16
 /* 1594 */ lw     $a0, GOT_bss($gp)
 /* 1598 */ addiu  $a0, $a0, %lo(bss_28)
@@ -1718,10 +1718,10 @@ glabel DR_CloudRunner_func_15E8
 /* 16C0 */ lw     $gp, 0x44($sp)
 /* 16C4 */ or     $a0, $s0, $zero
 /* 16C8 */ or     $a1, $s3, $zero
-/* 16CC */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 16CC */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 16D0 */ lw     $t8, 0x0($t8)
 /* 16D4 */ lw     $t9, 0x0($t8)
-/* 16D8 */ lw     $t9, 0x20($t9)  # D_8008C9F0[7]
+/* 16D8 */ lw     $t9, 0x20($t9)  # gDLL_objcollide[7]
 /* 16DC */ jalr   $t9
 /* 16E0 */ nop
 /* 16E4 */ lbu    $v1, 0x98($s2)
@@ -1763,7 +1763,7 @@ glabel DR_CloudRunner_func_15E8
 .L1768:
 /* 1768 */ mul.s  $f16, $f0, $f8
 /* 176C */ lw     $at, GOT_ro($gp)
-/* 1770 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 1770 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 1774 */ addiu  $s3, $s4, 0x4
 /* 1778 */ or     $a1, $s3, $zero
 /* 177C */ or     $a0, $s0, $zero
@@ -1776,26 +1776,26 @@ glabel DR_CloudRunner_func_15E8
 /* 1798 */ lw     $t2, 0x0($t2)
 /* 179C */ lw     $a2, 0x0($s1)
 /* 17A0 */ lw     $t3, 0x0($t2)
-/* 17A4 */ lw     $t9, 0x10($t3)  # D_8008C9F0[3]
+/* 17A4 */ lw     $t9, 0x10($t3)  # gDLL_objcollide[3]
 /* 17A8 */ jalr   $t9
 /* 17AC */ nop
 /* 17B0 */ lw     $gp, 0x44($sp)
 /* 17B4 */ or     $a0, $s0, $zero
 /* 17B8 */ or     $a1, $s3, $zero
-/* 17BC */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 17BC */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 17C0 */ lw     $t4, 0x0($t4)
 /* 17C4 */ lw     $t5, 0x0($t4)
-/* 17C8 */ lw     $t9, 0x14($t5)  # D_8008C9F0[4]
+/* 17C8 */ lw     $t9, 0x14($t5)  # gDLL_objcollide[4]
 /* 17CC */ jalr   $t9
 /* 17D0 */ nop
 /* 17D4 */ lw     $gp, 0x44($sp)
 /* 17D8 */ or     $a0, $s0, $zero
 /* 17DC */ or     $a1, $s3, $zero
-/* 17E0 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 17E0 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 17E4 */ lw     $a2, 0x0($s1)
 /* 17E8 */ lw     $t6, 0x0($t6)
 /* 17EC */ lw     $t7, 0x0($t6)
-/* 17F0 */ lw     $t9, 0x18($t7)  # D_8008C9F0[5]
+/* 17F0 */ lw     $t9, 0x18($t7)  # gDLL_objcollide[5]
 /* 17F4 */ jalr   $t9
 /* 17F8 */ nop
 /* 17FC */ lb     $t8, 0x260($s4)
@@ -1924,7 +1924,7 @@ glabel DR_CloudRunner_func_1968
 /* 19C4 */ b      .L1B0C
 /* 19C8 */ sb     $zero, 0x25B($a1)
 .L19CC:
-/* 19CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 19CC */ lw     $t9, GOT_mathRnd($gp)
 /* 19D0 */ lw     $t8, 0xB8($s0)
 /* 19D4 */ addiu  $a1, $zero, 0x78
 /* 19D8 */ jalr   $t9
@@ -1941,7 +1941,7 @@ glabel DR_CloudRunner_func_1968
 /* 1A04 */ addiu  $at, $zero, 0x472
 /* 1A08 */ bne    $t9, $at, .L1AC0
 /* 1A0C */ nop
-/* 1A10 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A10 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A14 */ or     $a0, $zero, $zero
 /* 1A18 */ addiu  $a1, $zero, 0x1
 /* 1A1C */ jalr   $t9
@@ -1949,11 +1949,11 @@ glabel DR_CloudRunner_func_1968
 /* 1A24 */ lw     $gp, 0x18($sp)
 /* 1A28 */ or     $a0, $v0, $zero
 /* 1A2C */ or     $a1, $s0, $zero
-/* 1A30 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 1A30 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 1A34 */ addiu  $a2, $zero, -0x1
 /* 1A38 */ lw     $t0, 0x0($t0)
 /* 1A3C */ lw     $t1, 0x0($t0)
-/* 1A40 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 1A40 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 1A44 */ jalr   $t9
 /* 1A48 */ nop
 /* 1A4C */ b      .L1AC0
@@ -1976,13 +1976,13 @@ glabel DR_CloudRunner_func_1968
 /* 1A8C */ nop
 /* 1A90 */ beqz   $v0, .L1AC0
 /* 1A94 */ lw     $gp, 0x18($sp)
-/* 1A98 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 1A98 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 1A9C */ addiu  $a0, $zero, 0x2
 /* 1AA0 */ or     $a1, $s0, $zero
 /* 1AA4 */ lw     $t5, 0x0($t5)
 /* 1AA8 */ addiu  $a2, $zero, -0x1
 /* 1AAC */ lw     $t6, 0x0($t5)
-/* 1AB0 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 1AB0 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 1AB4 */ jalr   $t9
 /* 1AB8 */ nop
 /* 1ABC */ lw     $gp, 0x18($sp)
@@ -2071,11 +2071,11 @@ glabel DR_CloudRunner_func_1B20
 .L1BF0:
 /* 1BF0 */ beqz   $a0, .L1C20
 /* 1BF4 */ nop
-/* 1BF8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1BF8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1BFC */ sw     $v1, 0x24($sp)
 /* 1C00 */ lw     $t5, 0x0($t5)
 /* 1C04 */ lw     $t6, 0x0($t5)
-/* 1C08 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 1C08 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 1C0C */ jalr   $t9
 /* 1C10 */ nop
 /* 1C14 */ lw     $v1, 0x24($sp)
@@ -2314,7 +2314,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 1F7C */ lw     $gp, 0x30($sp)
 /* 1F80 */ sw     $zero, 0x10($sp)
 /* 1F84 */ sw     $zero, 0x14($sp)
-/* 1F88 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1F88 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1F8C */ sw     $zero, 0x18($sp)
 /* 1F90 */ or     $a0, $s0, $zero
 /* 1F94 */ lw     $t1, 0x0($t1)
@@ -2322,7 +2322,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 1F9C */ addiu  $a2, $zero, 0x7F
 /* 1FA0 */ lw     $t7, 0x0($t1)
 /* 1FA4 */ addiu  $a3, $s1, 0x908
-/* 1FA8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1FA8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1FAC */ jalr   $t9
 /* 1FB0 */ nop
 /* 1FB4 */ lbu    $t6, 0x920($s1)
@@ -2437,7 +2437,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2148 */ mtc1   $at, $f10
 /* 214C */ sh     $t8, 0x7C($sp)
 /* 2150 */ lh     $t6, 0x91C($s1)
-/* 2154 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 2154 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 2158 */ lui    $at, 0xBF80
 /* 215C */ addiu  $t5, $t6, -0x3FFF
 /* 2160 */ sh     $t5, 0x7A($sp)
@@ -2457,7 +2457,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2198 */ lw     $gp, 0x30($sp)
 /* 219C */ addiu  $a0, $sp, 0x78
 /* 21A0 */ addiu  $a1, $sp, 0x90
-/* 21A4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 21A4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 21A8 */ jalr   $t9
 /* 21AC */ nop
 /* 21B0 */ lwc1   $f0, 0x48($sp)
@@ -2483,7 +2483,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2200 */ swc1   $f8, 0x2C($s0)
 .L2204:
 /* 2204 */ lh     $t2, 0x4($s0)
-/* 2208 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 2208 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 220C */ lui    $at, 0x3F80
 /* 2210 */ sh     $t2, 0x7C($sp)
 /* 2214 */ lh     $t3, 0x91C($s1)
@@ -2603,7 +2603,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 23D4 */ mul.s  $f8, $f4, $f10
 /* 23D8 */ addiu  $t5, $t5, %lo(data_104)
 /* 23DC */ addu   $t4, $t9, $t5
-/* 23E0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 23E0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 23E4 */ addiu  $a1, $sp, 0xA8
 /* 23E8 */ swc1   $f8, 0xA8($sp)
 /* 23EC */ lwc1   $f4, 0x284($s2)
@@ -2651,7 +2651,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 248C */ beql   $t8, $zero, .L2518
 /* 2490 */ lwc1   $f0, 0x24($s0)
 /* 2494 */ lh     $t6, 0x4($s0)
-/* 2498 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 2498 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 249C */ mtc1   $at, $f4
 /* 24A0 */ sh     $t6, 0x7C($sp)
 /* 24A4 */ lh     $t5, 0x91C($s1)
@@ -2861,7 +2861,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 27BC */ slti   $at, $t0, 0x4
 /* 27C0 */ bnel   $at, $zero, .L2870
 /* 27C4 */ lw     $t4, 0x48($sp)
-/* 27C8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 27C8 */ lw     $t9, GOT_arctan2f($gp)
 /* 27CC */ lwc1   $f12, 0x24($s0)
 /* 27D0 */ lwc1   $f14, 0x2C($s0)
 /* 27D4 */ jalr   $t9
@@ -2967,7 +2967,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 293C */ andi   $t1, $t8, 0x4000
 /* 2940 */ beql   $t1, $zero, .L29AC
 /* 2944 */ lw     $t7, 0x0($s2)
-/* 2948 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 2948 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 294C */ sw     $zero, 0x10($sp)
 /* 2950 */ sw     $zero, 0x14($sp)
 /* 2954 */ lw     $t5, 0x0($t5)
@@ -2978,7 +2978,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2968 */ lw     $t6, 0x0($t5)
 /* 296C */ lw     $a1, GOT_data($gp)
 /* 2970 */ or     $a0, $s0, $zero
-/* 2974 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 2974 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 2978 */ addiu  $a2, $zero, 0x7F
 /* 297C */ or     $a3, $zero, $zero
 /* 2980 */ jalr   $t9
@@ -3276,12 +3276,12 @@ glabel DR_CloudRunner_func_1DE0
 .L2DC8:
 /* 2DC8 */ or     $v0, $v1, $zero
 .L2DCC:
-/* 2DCC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 2DCC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 2DD0 */ lw     $a0, 0x908($s1)
 /* 2DD4 */ andi   $a1, $v0, 0xFF
 /* 2DD8 */ lw     $t4, 0x0($t4)
 /* 2DDC */ lw     $t7, 0x0($t4)
-/* 2DE0 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 2DE0 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 2DE4 */ jalr   $t9
 /* 2DE8 */ nop
 /* 2DEC */ lw     $gp, 0x30($sp)
@@ -3334,7 +3334,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2E9C */ lw     $t4, 0x7C($sp)
 /* 2EA0 */ or     $a0, $s1, $zero
 /* 2EA4 */ lw     $at, GOT_ro($gp)
-/* 2EA8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 2EA8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 2EAC */ addiu  $a1, $zero, 0x17D
 /* 2EB0 */ lwc1   $f4, %lo(ro_58)($at)
 /* 2EB4 */ addiu  $a2, $zero, 0x7F
@@ -3345,7 +3345,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2EC8 */ sw     $zero, 0x14($sp)
 /* 2ECC */ sw     $zero, 0x10($sp)
 /* 2ED0 */ lw     $t7, 0x0($t5)
-/* 2ED4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2ED4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 2ED8 */ jalr   $t9
 /* 2EDC */ nop
 /* 2EE0 */ lw     $gp, 0x38($sp)
@@ -3386,7 +3386,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2F6C */ swc1   $f20, 0x64($sp)
 /* 2F70 */ swc1   $f16, 0x58($sp)
 /* 2F74 */ lh     $t0, 0x0($s1)
-/* 2F78 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 2F78 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 2F7C */ lui    $at, 0xC180
 /* 2F80 */ sh     $t0, 0x50($sp)
 /* 2F84 */ lh     $t1, 0x2($s1)
@@ -3406,7 +3406,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2FBC */ addiu  $t4, $zero, 0xB4
 /* 2FC0 */ swc1   $f4, 0x24($s0)
 /* 2FC4 */ lwc1   $f6, 0x48($sp)
-/* 2FC8 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 2FC8 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 2FCC */ addiu  $t5, $zero, -0x1
 /* 2FD0 */ swc1   $f6, 0x28($s0)
 /* 2FD4 */ lwc1   $f8, 0x4C($sp)
@@ -3422,7 +3422,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2FFC */ lw     $t9, 0x0($t7)
 /* 3000 */ or     $a0, $s0, $zero
 /* 3004 */ addiu  $a1, $zero, 0x66
-/* 3008 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 3008 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 300C */ or     $a2, $zero, $zero
 /* 3010 */ addiu  $a3, $zero, 0x2
 /* 3014 */ jalr   $t9
@@ -3482,7 +3482,7 @@ glabel DR_CloudRunner_func_303C
 .L30DC:
 /* 30DC */ lw     $at, GOT_ro($gp)
 /* 30E0 */ lw     $t9, 0x3C($sp)
-/* 30E4 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 30E4 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 30E8 */ lwc1   $f4, %lo(ro_5C)($at)
 /* 30EC */ or     $a0, $s0, $zero
 /* 30F0 */ addiu  $a1, $zero, 0x253
@@ -3494,7 +3494,7 @@ glabel DR_CloudRunner_func_303C
 /* 3108 */ lw     $t1, 0x0($t0)
 /* 310C */ addiu  $a2, $zero, 0x7F
 /* 3110 */ or     $a3, $zero, $zero
-/* 3114 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 3114 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 3118 */ jalr   $t9
 /* 311C */ nop
 /* 3120 */ lw     $gp, 0x30($sp)
@@ -3522,11 +3522,11 @@ glabel DR_CloudRunner_func_303C
 /* 3174 */ lw     $gp, 0x30($sp)
 /* 3178 */ addiu  $a0, $zero, 0x7
 /* 317C */ or     $a1, $s0, $zero
-/* 3180 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 3180 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 3184 */ addiu  $a2, $zero, -0x1
 /* 3188 */ lw     $t5, 0x0($t5)
 /* 318C */ lw     $t6, 0x0($t5)
-/* 3190 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 3190 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 3194 */ jalr   $t9
 /* 3198 */ nop
 /* 319C */ lw     $gp, 0x30($sp)
@@ -3564,7 +3564,7 @@ glabel DR_CloudRunner_func_31CC
 /* 320C */ subu   $v0, $v0, $t7
 /* 3210 */ bgezl  $v0, .L3254
 /* 3214 */ sb     $v0, 0x36($a3)
-/* 3218 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 3218 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 321C */ lb     $a0, 0xAC($a3)
 /* 3220 */ sw     $a3, 0x28($sp)
 /* 3224 */ lw     $t8, 0x0($t8)
@@ -3572,7 +3572,7 @@ glabel DR_CloudRunner_func_31CC
 /* 322C */ addiu  $a1, $zero, 0xC
 /* 3230 */ lw     $t9, 0x0($t8)
 /* 3234 */ or     $a2, $zero, $zero
-/* 3238 */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 3238 */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 323C */ jalr   $t9
 /* 3240 */ nop
 /* 3244 */ lw     $gp, 0x18($sp)
@@ -3605,7 +3605,7 @@ glabel DR_CloudRunner_func_3280
 /* 3298 */ sw     $ra, 0x34($sp)
 /* 329C */ sw     $gp, 0x30($sp)
 /* 32A0 */ sw     $s0, 0x28($sp)
-/* 32A4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 32A4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 32A8 */ lw     $s0, 0xB8($s1)
 /* 32AC */ sw     $zero, 0x18($sp)
 /* 32B0 */ lw     $t6, 0x0($t6)
@@ -3614,7 +3614,7 @@ glabel DR_CloudRunner_func_3280
 /* 32BC */ lw     $t7, 0x0($t6)
 /* 32C0 */ or     $a0, $s1, $zero
 /* 32C4 */ addiu  $a1, $zero, 0x17D
-/* 32C8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 32C8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 32CC */ addiu  $a2, $zero, 0x7F
 /* 32D0 */ or     $a3, $zero, $zero
 /* 32D4 */ jalr   $t9
@@ -3658,7 +3658,7 @@ glabel DR_CloudRunner_func_3280
 /* 336C */ swc1   $f0, 0x90($sp)
 /* 3370 */ swc1   $f10, 0x84($sp)
 /* 3374 */ lh     $t1, 0x0($s1)
-/* 3378 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3378 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 337C */ lui    $at, 0xC180
 /* 3380 */ sh     $t1, 0x7C($sp)
 /* 3384 */ lh     $t2, 0x2($s1)
@@ -3757,7 +3757,7 @@ glabel DR_CloudRunner_func_3280
 /* 34F4 */ nop
 .L34F8:
 /* 34F8 */ trunc.w.s $f16, $f2
-/* 34FC */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 34FC */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 3500 */ sw     $s1, 0xE0($s0)
 /* 3504 */ sh     $zero, 0x4($s0)
 /* 3508 */ mfc1   $t6, $f16
@@ -3771,7 +3771,7 @@ glabel DR_CloudRunner_func_3280
 /* 3528 */ lw     $t8, 0x0($t9)
 /* 352C */ or     $a0, $s0, $zero
 /* 3530 */ addiu  $a1, $zero, 0x66
-/* 3534 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 3534 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 3538 */ or     $a2, $zero, $zero
 /* 353C */ addiu  $a3, $zero, 0x2
 /* 3540 */ jalr   $t9
@@ -3814,7 +3814,7 @@ glabel DR_CloudRunner_func_3574
 /* 35BC */ sw     $t7, 0x3C($sp)
 /* 35C0 */ bne    $v1, $a2, .L3668
 /* 35C4 */ sb     $v1, 0x25B($s2)
-/* 35C8 */ lw     $s1, GOT_D_8008C9F0($gp)
+/* 35C8 */ lw     $s1, GOT_gDLL_objcollide($gp)
 /* 35CC */ addiu  $s0, $s2, 0x4
 /* 35D0 */ lui    $a2, 0x4
 /* 35D4 */ lw     $t8, 0x0($s1)
@@ -3823,7 +3823,7 @@ glabel DR_CloudRunner_func_3574
 /* 35E0 */ lw     $t9, 0x0($t8)
 /* 35E4 */ or     $a1, $zero, $zero
 /* 35E8 */ or     $a3, $zero, $zero
-/* 35EC */ lw     $t9, 0x4($t9)  # D_8008C9F0[0]
+/* 35EC */ lw     $t9, 0x4($t9)  # gDLL_objcollide[0]
 /* 35F0 */ jalr   $t9
 /* 35F4 */ nop
 /* 35F8 */ lw     $t1, 0x0($s1)
@@ -3833,7 +3833,7 @@ glabel DR_CloudRunner_func_3574
 /* 3608 */ lw     $t2, 0x0($t1)
 /* 360C */ or     $a0, $s0, $zero
 /* 3610 */ lw     $a2, GOT_data($gp)
-/* 3614 */ lw     $t9, 0x8($t2)  # D_8008C9F0[1]
+/* 3614 */ lw     $t9, 0x8($t2)  # gDLL_objcollide[1]
 /* 3618 */ lw     $a3, GOT_data($gp)
 /* 361C */ addiu  $a1, $zero, 0x1
 /* 3620 */ addiu  $a2, $a2, %lo(data_30)
@@ -3846,7 +3846,7 @@ glabel DR_CloudRunner_func_3574
 /* 363C */ lw     $t5, 0x0($t4)
 /* 3640 */ or     $a0, $s0, $zero
 /* 3644 */ lw     $a2, GOT_data($gp)
-/* 3648 */ lw     $t9, 0xC($t5)  # D_8008C9F0[2]
+/* 3648 */ lw     $t9, 0xC($t5)  # gDLL_objcollide[2]
 /* 364C */ lw     $a3, GOT_data($gp)
 /* 3650 */ addiu  $a1, $zero, 0x1
 /* 3654 */ addiu  $a2, $a2, %lo(data_20)
@@ -3858,7 +3858,7 @@ glabel DR_CloudRunner_func_3574
 /* 3668 */ addiu  $at, $zero, 0x2
 /* 366C */ bne    $v0, $at, .L3714
 /* 3670 */ nop
-/* 3674 */ lw     $s1, GOT_D_8008C9F0($gp)
+/* 3674 */ lw     $s1, GOT_gDLL_objcollide($gp)
 /* 3678 */ addiu  $s0, $s2, 0x4
 /* 367C */ lui    $a2, 0x4
 /* 3680 */ lw     $t6, 0x0($s1)
@@ -3867,7 +3867,7 @@ glabel DR_CloudRunner_func_3574
 /* 368C */ lw     $t7, 0x0($t6)
 /* 3690 */ lui    $a1, 0x600
 /* 3694 */ or     $a3, $zero, $zero
-/* 3698 */ lw     $t9, 0x4($t7)  # D_8008C9F0[0]
+/* 3698 */ lw     $t9, 0x4($t7)  # gDLL_objcollide[0]
 /* 369C */ jalr   $t9
 /* 36A0 */ nop
 /* 36A4 */ lw     $t0, 0x0($s1)
@@ -3877,7 +3877,7 @@ glabel DR_CloudRunner_func_3574
 /* 36B4 */ lw     $t1, 0x0($t0)
 /* 36B8 */ or     $a0, $s0, $zero
 /* 36BC */ lw     $a2, GOT_data($gp)
-/* 36C0 */ lw     $t9, 0x8($t1)  # D_8008C9F0[1]
+/* 36C0 */ lw     $t9, 0x8($t1)  # gDLL_objcollide[1]
 /* 36C4 */ lw     $a3, GOT_data($gp)
 /* 36C8 */ addiu  $a1, $zero, 0x2
 /* 36CC */ addiu  $a2, $a2, %lo(data_50)
@@ -3890,7 +3890,7 @@ glabel DR_CloudRunner_func_3574
 /* 36E8 */ lw     $t4, 0x0($t3)
 /* 36EC */ or     $a0, $s0, $zero
 /* 36F0 */ lw     $a2, GOT_data($gp)
-/* 36F4 */ lw     $t9, 0xC($t4)  # D_8008C9F0[2]
+/* 36F4 */ lw     $t9, 0xC($t4)  # gDLL_objcollide[2]
 /* 36F8 */ lw     $a3, GOT_data($gp)
 /* 36FC */ addiu  $a1, $zero, 0x1
 /* 3700 */ addiu  $a2, $a2, %lo(data_40)
@@ -3901,7 +3901,7 @@ glabel DR_CloudRunner_func_3574
 .L3714:
 /* 3714 */ bnez   $v0, .L37B8
 /* 3718 */ nop
-/* 371C */ lw     $s1, GOT_D_8008C9F0($gp)
+/* 371C */ lw     $s1, GOT_gDLL_objcollide($gp)
 /* 3720 */ addiu  $s0, $s2, 0x4
 /* 3724 */ lui    $a2, 0x4
 /* 3728 */ lw     $t5, 0x0($s1)
@@ -3910,7 +3910,7 @@ glabel DR_CloudRunner_func_3574
 /* 3734 */ lw     $t6, 0x0($t5)
 /* 3738 */ lui    $a1, 0x600
 /* 373C */ or     $a3, $zero, $zero
-/* 3740 */ lw     $t9, 0x4($t6)  # D_8008C9F0[0]
+/* 3740 */ lw     $t9, 0x4($t6)  # gDLL_objcollide[0]
 /* 3744 */ jalr   $t9
 /* 3748 */ nop
 /* 374C */ lw     $t8, 0x0($s1)
@@ -3920,7 +3920,7 @@ glabel DR_CloudRunner_func_3574
 /* 375C */ lw     $t0, 0x0($t8)
 /* 3760 */ or     $a0, $s0, $zero
 /* 3764 */ lw     $a2, GOT_data($gp)
-/* 3768 */ lw     $t9, 0x8($t0)  # D_8008C9F0[1]
+/* 3768 */ lw     $t9, 0x8($t0)  # gDLL_objcollide[1]
 /* 376C */ lw     $a3, GOT_data($gp)
 /* 3770 */ addiu  $a1, $zero, 0x2
 /* 3774 */ addiu  $a2, $a2, %lo(data_70)
@@ -3933,7 +3933,7 @@ glabel DR_CloudRunner_func_3574
 /* 3790 */ lw     $t3, 0x0($t2)
 /* 3794 */ or     $a0, $s0, $zero
 /* 3798 */ lw     $a2, GOT_data($gp)
-/* 379C */ lw     $t9, 0xC($t3)  # D_8008C9F0[2]
+/* 379C */ lw     $t9, 0xC($t3)  # gDLL_objcollide[2]
 /* 37A0 */ lw     $a3, GOT_data($gp)
 /* 37A4 */ addiu  $a1, $zero, 0x1
 /* 37A8 */ addiu  $a2, $a2, %lo(data_60)
@@ -3941,12 +3941,12 @@ glabel DR_CloudRunner_func_3574
 /* 37B0 */ addiu  $a3, $a3, %lo(data_6C)
 /* 37B4 */ lw     $gp, 0x28($sp)
 .L37B8:
-/* 37B8 */ lw     $s1, GOT_D_8008C9F0($gp)
+/* 37B8 */ lw     $s1, GOT_gDLL_objcollide($gp)
 /* 37BC */ lw     $a0, 0x40($sp)
 /* 37C0 */ addiu  $a1, $s2, 0x4
 /* 37C4 */ lw     $t4, 0x0($s1)
 /* 37C8 */ lw     $t5, 0x0($t4)
-/* 37CC */ lw     $t9, 0x20($t5)  # D_8008C9F0[7]
+/* 37CC */ lw     $t9, 0x20($t5)  # gDLL_objcollide[7]
 /* 37D0 */ jalr   $t9
 /* 37D4 */ nop
 /* 37D8 */ lw     $gp, 0x28($sp)

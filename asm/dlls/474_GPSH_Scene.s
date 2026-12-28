@@ -18,10 +18,10 @@ dll_got
 got_import func_80023914, 0x10
 got_import func_80031238, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_80014670, 0x20
 got_import func_80022338, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 dll_gp_relocs
     .word GPSH_Scene_control
 dll_data_relocs
@@ -132,7 +132,7 @@ glabel GPSH_Scene_control
 /* 0168 */ nop
 /* 016C */ bnez   $v0, .L224
 /* 0170 */ lw     $gp, 0x38($sp)
-/* 0174 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0174 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0178 */ sw     $zero, 0x10($sp)
 /* 017C */ sw     $zero, 0x14($sp)
 /* 0180 */ lw     $t1, 0x0($t1)
@@ -141,7 +141,7 @@ glabel GPSH_Scene_control
 /* 018C */ lw     $t2, 0x0($t1)
 /* 0190 */ addiu  $a1, $zero, 0x424
 /* 0194 */ addiu  $a2, $zero, 0x7F
-/* 0198 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0198 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 019C */ or     $a3, $zero, $zero
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
@@ -160,7 +160,7 @@ glabel GPSH_Scene_control
 /* 01D8 */ lw     $gp, 0x38($sp)
 /* 01DC */ or     $s0, $zero, $zero
 /* 01E0 */ addiu  $s2, $zero, 0xC8
-/* 01E4 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 01E4 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L1E8:
 /* 01E8 */ lw     $t4, 0x0($s1)
 /* 01EC */ addiu  $t3, $zero, -0x1
@@ -169,7 +169,7 @@ glabel GPSH_Scene_control
 /* 01F8 */ lw     $t5, 0x0($t4)
 /* 01FC */ or     $a0, $s3, $zero
 /* 0200 */ addiu  $a1, $zero, 0x289
-/* 0204 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0204 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0208 */ or     $a2, $zero, $zero
 /* 020C */ or     $a3, $zero, $zero
 /* 0210 */ jalr   $t9

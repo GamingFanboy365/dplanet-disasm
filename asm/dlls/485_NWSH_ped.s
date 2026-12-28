@@ -15,16 +15,16 @@ dll_export NWSH_ped_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800348A0, 0x14
 got_import func_80023914, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import D_8008C950, 0x24
 got_import func_80010C44, 0x28
 got_import func_8001621C, 0x2C
 got_import func_80014670, 0x30
-got_import D_8008C9C4, 0x34
+got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
 got_import func_80035000, 0x3C
 dll_gp_relocs
@@ -67,7 +67,7 @@ glabel NWSH_ped_setup
 /* 0058 */ swc1   $f0, 0x4($v1)
 /* 005C */ swc1   $f0, 0x8($v1)
 /* 0060 */ swc1   $f4, 0x0($v1)
-/* 0064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0064 */ lw     $t9, GOT_mathRnd($gp)
 /* 0068 */ addiu  $a1, $zero, 0x4B
 /* 006C */ sw     $v1, 0x24($sp)
 /* 0070 */ jalr   $t9
@@ -82,7 +82,7 @@ glabel NWSH_ped_setup
 /* 0094 */ addiu  $a1, $zero, 0x46
 /* 0098 */ mul.s  $f16, $f8, $f10
 /* 009C */ swc1   $f16, 0x18($v1)
-/* 00A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ mtc1   $v0, $f4
@@ -195,7 +195,7 @@ glabel NWSH_ped_control
 /* 0234 */ lh     $v1, %lo(data_4)($v1)
 /* 0238 */ bgtz   $v1, .L27C
 /* 023C */ nop
-/* 0240 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0240 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0244 */ sw     $zero, 0x10($sp)
 /* 0248 */ sw     $zero, 0x14($sp)
 /* 024C */ lw     $t6, 0x0($t6)
@@ -204,7 +204,7 @@ glabel NWSH_ped_control
 /* 0258 */ lw     $t7, 0x0($t6)
 /* 025C */ addiu  $a1, $zero, 0x777
 /* 0260 */ addiu  $a2, $zero, 0x44
-/* 0264 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0264 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0268 */ or     $a3, $zero, $zero
 /* 026C */ jalr   $t9
 /* 0270 */ nop
@@ -244,7 +244,7 @@ glabel NWSH_ped_control
 .L2F4:
 /* 02F4 */ addiu  $s0, $zero, 0x5
 .L2F8:
-/* 02F8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 02F8 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L2FC:
 /* 02FC */ lw     $t4, 0x0($s1)
 /* 0300 */ addiu  $t3, $zero, -0x1
@@ -253,7 +253,7 @@ glabel NWSH_ped_control
 /* 030C */ lw     $t5, 0x0($t4)
 /* 0310 */ or     $a0, $s2, $zero
 /* 0314 */ addiu  $a1, $zero, 0x2AA
-/* 0318 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0318 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 031C */ or     $a2, $zero, $zero
 /* 0320 */ or     $a3, $zero, $zero
 /* 0324 */ jalr   $t9
@@ -265,7 +265,7 @@ glabel NWSH_ped_control
 /* 033C */ lw     $t8, 0x0($t7)
 /* 0340 */ lw     $gp, 0x38($sp)
 /* 0344 */ or     $a0, $s2, $zero
-/* 0348 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0348 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 034C */ addiu  $a1, $zero, 0x2AB
 /* 0350 */ or     $a2, $zero, $zero
 /* 0354 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel NWSH_ped_control
 /* 03CC */ nop
 /* 03D0 */ bc1fl  .L440
 /* 03D4 */ lw     $v0, 0x40($sp)
-/* 03D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03DC */ addiu  $a0, $zero, 0x19
 /* 03E0 */ addiu  $a1, $zero, 0x4B
 /* 03E4 */ jalr   $t9
@@ -316,7 +316,7 @@ glabel NWSH_ped_control
 /* 0404 */ lwc1   $f10, %lo(ro_C)($at)
 /* 0408 */ mul.s  $f16, $f6, $f10
 /* 040C */ swc1   $f16, 0x18($s3)
-/* 0410 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0410 */ lw     $t9, GOT_mathRnd($gp)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ mtc1   $v0, $f4

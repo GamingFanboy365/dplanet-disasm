@@ -15,12 +15,12 @@ dll_export SB_Propeller_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9A4, 0x10
+got_import gDLL_amsfx, 0x10
 got_import D_8008C950, 0x14
 got_import func_80025F40, 0x18
 got_import func_80023914, 0x1C
-got_import D_8008C9C4, 0x20
-got_import func_80016110, 0x24
+got_import gDLL_partfx, 0x20
+got_import sinCosF_A, 0x24
 got_import func_80036F6C, 0x28
 got_import func_80035000, 0x2C
 dll_gp_relocs
@@ -90,7 +90,7 @@ glabel SB_Propeller_control
 /* 00B0 */ lbu    $t5, 0xF($s1)
 /* 00B4 */ bnez   $at, .L430
 /* 00B8 */ nop
-/* 00BC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 00BC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 00C0 */ sw     $zero, 0x10($sp)
 /* 00C4 */ sw     $zero, 0x14($sp)
 /* 00C8 */ lw     $t0, 0x0($t0)
@@ -99,17 +99,17 @@ glabel SB_Propeller_control
 /* 00D4 */ lw     $t1, 0x0($t0)
 /* 00D8 */ addiu  $a1, $zero, 0x290
 /* 00DC */ addiu  $a2, $zero, 0x7F
-/* 00E0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 00E0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 00E4 */ or     $a3, $s1, $zero
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ lw     $gp, 0x30($sp)
 /* 00F4 */ lw     $a0, 0x0($s1)
 /* 00F8 */ addiu  $a1, $zero, 0x1
-/* 00FC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 00FC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0100 */ lw     $t2, 0x0($t2)
 /* 0104 */ lw     $t3, 0x0($t2)
-/* 0108 */ lw     $t9, 0x14($t3)  # D_8008C9A4[4]
+/* 0108 */ lw     $t9, 0x14($t3)  # gDLL_amsfx[4]
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x30($sp)
@@ -127,11 +127,11 @@ glabel SB_Propeller_control
 /* 0140 */ sb     $t7, 0xF($s1)
 /* 0144 */ andi   $a1, $t7, 0xFF
 .L148:
-/* 0148 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0148 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 014C */ lw     $a0, 0x0($s1)
 /* 0150 */ lw     $t8, 0x0($t8)
 /* 0154 */ lw     $t0, 0x0($t8)
-/* 0158 */ lw     $t9, 0x14($t0)  # D_8008C9A4[4]
+/* 0158 */ lw     $t9, 0x14($t0)  # gDLL_amsfx[4]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ b      .L430
@@ -197,10 +197,10 @@ glabel SB_Propeller_control
 .L244:
 /* 0244 */ beqz   $a0, .L268
 /* 0248 */ nop
-/* 024C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 024C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0250 */ lw     $t0, 0x0($t0)
 /* 0254 */ lw     $t1, 0x0($t0)
-/* 0258 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0258 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x30($sp)
@@ -256,7 +256,7 @@ glabel SB_Propeller_control
 /* 0320 */ bnel   $t2, $at, .L3F4
 /* 0324 */ lw     $t4, 0xDC($s0)
 .L328:
-/* 0328 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0328 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 032C */ sw     $zero, 0x10($sp)
 /* 0330 */ sw     $zero, 0x14($sp)
 /* 0334 */ lw     $t3, 0x0($t3)
@@ -265,7 +265,7 @@ glabel SB_Propeller_control
 /* 0340 */ lw     $t4, 0x0($t3)
 /* 0344 */ addiu  $a1, $zero, 0x177
 /* 0348 */ addiu  $a2, $zero, 0x7F
-/* 034C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 034C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0350 */ or     $a3, $zero, $zero
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
@@ -285,7 +285,7 @@ glabel SB_Propeller_control
 /* 0390 */ lw     $gp, 0x30($sp)
 /* 0394 */ addiu  $v1, $zero, 0xA
 .L398:
-/* 0398 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0398 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 039C */ addiu  $t0, $zero, -0x1
 /* 03A0 */ sw     $t0, 0x10($sp)
 /* 03A4 */ lw     $t1, 0x0($t1)
@@ -294,7 +294,7 @@ glabel SB_Propeller_control
 /* 03B0 */ lw     $t2, 0x0($t1)
 /* 03B4 */ or     $a0, $s0, $zero
 /* 03B8 */ addiu  $a1, $zero, 0xAB
-/* 03BC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 03BC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 03C0 */ or     $a2, $zero, $zero
 /* 03C4 */ addiu  $a3, $zero, 0x2
 /* 03C8 */ jalr   $t9
@@ -402,7 +402,7 @@ glabel SB_Propeller_print
 /* 0534 */ nop
 /* 0538 */ beqz   $v0, .L674
 /* 053C */ nop
-/* 0540 */ lw     $t9, GOT_func_80016110($gp)
+/* 0540 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0544 */ lh     $a0, 0xC($v1)
 /* 0548 */ sw     $v0, 0x30($sp)
 /* 054C */ jalr   $t9
@@ -518,11 +518,11 @@ glabel SB_Propeller_free
 /* 06D8 */ lw     $a1, 0x0($v0)
 /* 06DC */ beql   $a1, $zero, .L708
 /* 06E0 */ lw     $ra, 0x1C($sp)
-/* 06E4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 06E4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 06E8 */ or     $a0, $a1, $zero
 /* 06EC */ lw     $t6, 0x0($t6)
 /* 06F0 */ lw     $t7, 0x0($t6)
-/* 06F4 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 06F4 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ lw     $gp, 0x18($sp)

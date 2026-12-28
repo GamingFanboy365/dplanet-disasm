@@ -18,14 +18,14 @@ dll_header_end
 dll_got
 got_import func_800015C0, 0x10
 got_import func_800016B8, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80023914, 0x1C
 got_import func_80022338, 0x20
 got_import D_8008C950, 0x24
 got_import func_80060B20, 0x28
 got_import func_800037D8, 0x2C
 got_import func_800013F0, 0x30
-got_import func_80001B18, 0x34
+got_import camSetActive, 0x34
 got_import D_80092A70, 0x38
 got_import D_80092A74, 0x3C
 got_import func_80001400, 0x40
@@ -102,7 +102,7 @@ glabel SpellOverlay_setup
 /* 00BC */ addiu  $at, $zero, -0x1
 /* 00C0 */ beql   $t0, $at, .L114
 /* 00C4 */ lh     $t0, 0x6($v1)
-/* 00C8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 00C8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 00CC */ sw     $zero, 0x10($sp)
 /* 00D0 */ sw     $zero, 0x14($sp)
 /* 00D4 */ lw     $t7, 0x0($t7)
@@ -112,7 +112,7 @@ glabel SpellOverlay_setup
 /* 00E4 */ lw     $t8, 0x0($t7)
 /* 00E8 */ andi   $a1, $t0, 0xFFFF
 /* 00EC */ addiu  $a2, $zero, 0x7F
-/* 00F0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 00F0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 00F4 */ or     $a3, $zero, $zero
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
@@ -125,7 +125,7 @@ glabel SpellOverlay_setup
 /* 0114 */ addiu  $at, $zero, -0x1
 /* 0118 */ beql   $t0, $at, .L160
 /* 011C */ lw     $t3, 0x3C($sp)
-/* 0120 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0120 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0124 */ sw     $zero, 0x10($sp)
 /* 0128 */ sw     $zero, 0x14($sp)
 /* 012C */ lw     $t1, 0x0($t1)
@@ -134,7 +134,7 @@ glabel SpellOverlay_setup
 /* 0138 */ lw     $t2, 0x0($t1)
 /* 013C */ andi   $a1, $t0, 0xFFFF
 /* 0140 */ addiu  $a2, $zero, 0x7F
-/* 0144 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0144 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0148 */ addiu  $a3, $v0, 0x8
 /* 014C */ jalr   $t9
 /* 0150 */ nop
@@ -277,7 +277,7 @@ glabel SpellOverlay_print
 /* 032C */ lw     $gp, 0x20($sp)
 /* 0330 */ swc1   $f0, 0x38($sp)
 /* 0334 */ addiu  $a0, $zero, 0x2
-/* 0338 */ lw     $t9, GOT_func_80001B18($gp)
+/* 0338 */ lw     $t9, GOT_camSetActive($gp)
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ lw     $gp, 0x20($sp)
@@ -344,7 +344,7 @@ glabel SpellOverlay_print
 /* 0438 */ sw     $t7, 0x10($sp)
 /* 043C */ lw     $gp, 0x20($sp)
 /* 0440 */ or     $a0, $zero, $zero
-/* 0444 */ lw     $t9, GOT_func_80001B18($gp)
+/* 0444 */ lw     $t9, GOT_camSetActive($gp)
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ lw     $gp, 0x20($sp)
@@ -379,11 +379,11 @@ glabel SpellOverlay_free
 /* 04B4 */ lw     $a1, 0x8($v0)
 /* 04B8 */ beql   $a1, $zero, .L4E4
 /* 04BC */ lw     $ra, 0x1C($sp)
-/* 04C0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 04C0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 04C4 */ or     $a0, $a1, $zero
 /* 04C8 */ lw     $t6, 0x0($t6)
 /* 04CC */ lw     $t7, 0x0($t6)
-/* 04D0 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 04D0 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)
@@ -431,7 +431,7 @@ glabel SpellOverlay_func_514
 /* 0558 */ lh     $t0, 0x4($v0)
 /* 055C */ beql   $t0, $at, .L59C
 /* 0560 */ addiu  $v0, $zero, 0x1
-/* 0564 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0564 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0568 */ sw     $zero, 0x10($sp)
 /* 056C */ sw     $zero, 0x14($sp)
 /* 0570 */ lw     $t9, 0x0($t9)
@@ -440,7 +440,7 @@ glabel SpellOverlay_func_514
 /* 057C */ lw     $t1, 0x0($t9)
 /* 0580 */ addiu  $a2, $zero, 0x7F
 /* 0584 */ or     $a3, $zero, $zero
-/* 0588 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0588 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ lw     $gp, 0x28($sp)

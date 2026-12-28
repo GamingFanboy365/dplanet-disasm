@@ -19,7 +19,7 @@ got_import func_8001AF04, 0x10
 got_import func_8001AFCC, 0x14
 got_import mmAlloc, 0x18
 got_import func_800126E0, 0x1C
-got_import D_8008C9A8, 0x20
+got_import gDLL_newlfx, 0x20
 got_import D_8008C950, 0x24
 got_import func_800348A0, 0x28
 got_import func_80035000, 0x2C
@@ -240,7 +240,7 @@ glabel IMSpaceThruster_control
 /* 02EC */ lw     $a2, 0x4($t0)
 /* 02F0 */ beql   $a2, $zero, .L338
 /* 02F4 */ addiu  $t1, $zero, 0x1
-/* 02F8 */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 02F8 */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 02FC */ lw     $s0, 0x30($s1)
 /* 0300 */ sw     $t0, 0x34($sp)
 /* 0304 */ lw     $t9, 0x0($t9)
@@ -249,7 +249,7 @@ glabel IMSpaceThruster_control
 /* 0310 */ lw     $t8, 0x0($t9)
 /* 0314 */ or     $a3, $zero, $zero
 /* 0318 */ or     $a0, $s0, $zero
-/* 031C */ lw     $t9, 0x4($t8)  # D_8008C9A8[0]
+/* 031C */ lw     $t9, 0x4($t8)  # gDLL_newlfx[0]
 /* 0320 */ or     $a1, $s0, $zero
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
@@ -296,7 +296,7 @@ glabel IMSpaceThruster_control
 /* 03BC */ sh     $t3, 0x2($t0)
 /* 03C0 */ beql   $a2, $zero, .L408
 /* 03C4 */ addiu  $t6, $zero, 0xA4
-/* 03C8 */ lw     $t4, GOT_D_8008C9A8($gp)
+/* 03C8 */ lw     $t4, GOT_gDLL_newlfx($gp)
 /* 03CC */ lw     $s0, 0x30($s1)
 /* 03D0 */ sw     $t0, 0x34($sp)
 /* 03D4 */ lw     $t4, 0x0($t4)
@@ -305,7 +305,7 @@ glabel IMSpaceThruster_control
 /* 03E0 */ lw     $t5, 0x0($t4)
 /* 03E4 */ or     $a3, $zero, $zero
 /* 03E8 */ or     $a0, $s0, $zero
-/* 03EC */ lw     $t9, 0x4($t5)  # D_8008C9A8[0]
+/* 03EC */ lw     $t9, 0x4($t5)  # gDLL_newlfx[0]
 /* 03F0 */ or     $a1, $s0, $zero
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
@@ -477,7 +477,7 @@ glabel IMSpaceThruster_free
 /* 0634 */ lbu    $t7, 0x1($v0)
 /* 0638 */ bnel   $t7, $at, .L680
 /* 063C */ lw     $a0, 0x4($v0)
-/* 0640 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 0640 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 0644 */ lw     $a0, 0x30($t6)
 /* 0648 */ lw     $a2, 0x8($v0)
 /* 064C */ lw     $t8, 0x0($t8)
@@ -487,7 +487,7 @@ glabel IMSpaceThruster_free
 /* 065C */ lw     $t9, 0x0($t8)
 /* 0660 */ or     $a3, $zero, $zero
 /* 0664 */ or     $a1, $a0, $zero
-/* 0668 */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 0668 */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ lw     $gp, 0x20($sp)

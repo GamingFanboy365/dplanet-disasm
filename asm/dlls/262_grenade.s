@@ -16,20 +16,20 @@ dll_header_end
 
 dll_got
 got_import func_80026128, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import func_80000450, 0x18
 got_import func_80026940, 0x1C
 got_import D_8008C958, 0x20
-got_import D_8008C9C4, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_partfx, 0x24
+got_import gDLL_amsfx, 0x28
 got_import func_80003B70, 0x2C
 got_import func_80022338, 0x30
 got_import func_800013BC, 0x34
 got_import D_8008C950, 0x38
 got_import func_80058680, 0x3C
 got_import func_80035000, 0x40
-got_import D_8008C9B8, 0x44
-got_import D_8008C9B4, 0x48
+got_import gDLL_modgfx, 0x44
+got_import gDLL_expgfx, 0x48
 got_import func_80014670, 0x4C
 got_import func_80023914, 0x50
 dll_gp_relocs
@@ -90,13 +90,13 @@ glabel grenade_setup
 /* 0094 */ nop
 /* 0098 */ cvt.s.w $f6, $f4
 /* 009C */ swc1   $f6, 0x278($s1)
-/* 00A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x28($sp)
 /* 00B0 */ sh     $v0, 0x298($s1)
 /* 00B4 */ addiu  $a0, $zero, -0x258
-/* 00B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00BC */ addiu  $a1, $zero, 0x258
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
@@ -198,7 +198,7 @@ glabel grenade_control
 .L228:
 /* 0228 */ bnel   $t2, $zero, .L26C
 /* 022C */ lw     $t6, 0x0($s3)
-/* 0230 */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 0230 */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 0234 */ addiu  $t3, $zero, -0x1
 /* 0238 */ sw     $t3, 0x10($sp)
 /* 023C */ lw     $t4, 0x0($s4)
@@ -207,17 +207,17 @@ glabel grenade_control
 /* 0248 */ lw     $t5, 0x0($t4)
 /* 024C */ addiu  $a1, $zero, 0x527
 /* 0250 */ or     $a2, $zero, $zero
-/* 0254 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0254 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0258 */ addiu  $a3, $zero, 0x2
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x38($sp)
 /* 0268 */ lw     $t6, 0x0($s3)
 .L26C:
-/* 026C */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 026C */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 0270 */ bnel   $t6, $zero, .L2B4
 /* 0274 */ lh     $t0, 0x2A0($s3)
-/* 0278 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0278 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 027C */ sw     $zero, 0x10($sp)
 /* 0280 */ sw     $zero, 0x14($sp)
 /* 0284 */ lw     $t7, 0x0($s0)
@@ -226,7 +226,7 @@ glabel grenade_control
 /* 0290 */ lw     $t8, 0x0($t7)
 /* 0294 */ addiu  $a1, $zero, 0x937
 /* 0298 */ addiu  $a2, $zero, 0x7F
-/* 029C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 029C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02A0 */ or     $a3, $s3, $zero
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
@@ -243,7 +243,7 @@ glabel grenade_control
 /* 02D0 */ mtc1   $at, $f18
 /* 02D4 */ lui    $at, 0x3E80
 /* 02D8 */ mtc1   $at, $f6
-/* 02DC */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 02DC */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 02E0 */ div.s  $f4, $f10, $f18
 /* 02E4 */ add.s  $f0, $f4, $f6
 /* 02E8 */ c.le.s $f16, $f0
@@ -258,7 +258,7 @@ glabel grenade_control
 /* 0308 */ lw     $t3, 0x0($s0)
 /* 030C */ lw     $a1, 0x27C($s3)
 /* 0310 */ lw     $t4, 0x0($t3)
-/* 0314 */ lw     $t9, 0x18($t4)  # D_8008C9A4[5]
+/* 0314 */ lw     $t9, 0x18($t4)  # gDLL_amsfx[5]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x38($sp)
@@ -273,7 +273,7 @@ glabel grenade_control
 /* 0340 */ lw     $t7, 0x0($t6)
 /* 0344 */ or     $a0, $s2, $zero
 /* 0348 */ addiu  $a1, $zero, 0x6C3
-/* 034C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 034C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0350 */ addiu  $a2, $zero, 0x7F
 /* 0354 */ or     $a3, $zero, $zero
 /* 0358 */ jalr   $t9
@@ -289,7 +289,7 @@ glabel grenade_control
 /* 0380 */ lw     $t2, 0x0($t0)
 /* 0384 */ or     $a0, $s2, $zero
 /* 0388 */ addiu  $a1, $zero, 0x528
-/* 038C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 038C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0390 */ or     $a2, $zero, $zero
 /* 0394 */ addiu  $a3, $zero, 0x2
 /* 0398 */ jalr   $t9
@@ -306,7 +306,7 @@ glabel grenade_control
 /* 03C4 */ lw     $ra, 0x3C($sp)
 /* 03C8 */ lw     $t3, 0x0($s0)
 /* 03CC */ lw     $t4, 0x0($t3)
-/* 03D0 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 03D0 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $gp, 0x38($sp)
@@ -403,7 +403,7 @@ glabel grenade_control
 /* 0534 */ lb     $t9, 0x9D($t4)
 /* 0538 */ beql   $t9, $zero, .L594
 /* 053C */ lwc1   $f18, 0xC($s2)
-/* 0540 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0540 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0544 */ sw     $zero, 0x10($sp)
 /* 0548 */ sw     $zero, 0x14($sp)
 /* 054C */ lw     $t5, 0x0($s0)
@@ -412,7 +412,7 @@ glabel grenade_control
 /* 0558 */ lw     $t7, 0x0($t5)
 /* 055C */ addiu  $a1, $zero, 0x936
 /* 0560 */ addiu  $a2, $zero, 0x7F
-/* 0564 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0564 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0568 */ or     $a3, $zero, $zero
 /* 056C */ jalr   $t9
 /* 0570 */ nop
@@ -436,7 +436,7 @@ glabel grenade_control
 /* 05B4 */ lh     $t2, 0x0($s2)
 /* 05B8 */ lh     $t9, 0x4($s2)
 /* 05BC */ multu  $t1, $t6
-/* 05C0 */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 05C0 */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 05C4 */ addiu  $t1, $zero, -0x1
 /* 05C8 */ or     $a0, $s2, $zero
 /* 05CC */ addiu  $a1, $zero, 0x521
@@ -455,13 +455,13 @@ glabel grenade_control
 /* 0600 */ sw     $zero, 0x14($sp)
 /* 0604 */ sw     $t1, 0x10($sp)
 /* 0608 */ lw     $t2, 0x0($t6)
-/* 060C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 060C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x38($sp)
 /* 061C */ or     $a0, $zero, $zero
 /* 0620 */ addiu  $a1, $zero, 0x1
-/* 0624 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0624 */ lw     $t9, GOT_mathRnd($gp)
 /* 0628 */ jalr   $t9
 /* 062C */ nop
 /* 0630 */ beqz   $v0, .L66C
@@ -473,7 +473,7 @@ glabel grenade_control
 /* 0648 */ lw     $t4, 0x0($t3)
 /* 064C */ lui    $a3, 0x8
 /* 0650 */ ori    $a3, $a3, 0x1
-/* 0654 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0654 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0658 */ or     $a0, $s2, $zero
 /* 065C */ addiu  $a1, $zero, 0x522
 /* 0660 */ jalr   $t9
@@ -557,7 +557,7 @@ glabel grenade_control
 /* 078C */ lw     $t4, 0x0($t3)
 /* 0790 */ addiu  $a1, $zero, 0x521
 /* 0794 */ or     $a2, $s1, $zero
-/* 0798 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0798 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 079C */ addiu  $a3, $zero, 0x1
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
@@ -568,7 +568,7 @@ glabel grenade_control
 /* 07B8 */ lw     $t8, 0x0($t7)
 /* 07BC */ lw     $gp, 0x38($sp)
 /* 07C0 */ or     $a0, $s2, $zero
-/* 07C4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 07C4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 07C8 */ addiu  $a1, $zero, 0x523
 /* 07CC */ or     $a2, $s1, $zero
 /* 07D0 */ jalr   $t9
@@ -698,11 +698,11 @@ glabel grenade_update
 /* 09A0 */ sh     $t0, 0x29E($v0)
 /* 09A4 */ beql   $a0, $zero, .L9D8
 /* 09A8 */ lw     $ra, 0x1C($sp)
-/* 09AC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09AC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09B0 */ sw     $v0, 0x24($sp)
 /* 09B4 */ lw     $t1, 0x0($t1)
 /* 09B8 */ lw     $t2, 0x0($t1)
-/* 09BC */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 09BC */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $v0, 0x24($sp)
@@ -769,19 +769,19 @@ glabel grenade_free
 /* 0A9C */ ori    $t9, $t8, 0x2
 /* 0AA0 */ sb     $t9, 0x2A4($s0)
 .LAA4:
-/* 0AA4 */ lw     $t0, GOT_D_8008C9B8($gp)
+/* 0AA4 */ lw     $t0, GOT_gDLL_modgfx($gp)
 /* 0AA8 */ sw     $a0, 0x28($sp)
 /* 0AAC */ lw     $t0, 0x0($t0)
 /* 0AB0 */ lw     $t1, 0x0($t0)
-/* 0AB4 */ lw     $t9, 0x18($t1)  # D_8008C9B8[5]
+/* 0AB4 */ lw     $t9, 0x18($t1)  # gDLL_modgfx[5]
 /* 0AB8 */ jalr   $t9
 /* 0ABC */ nop
 /* 0AC0 */ lw     $gp, 0x20($sp)
 /* 0AC4 */ lw     $a0, 0x28($sp)
-/* 0AC8 */ lw     $t2, GOT_D_8008C9B4($gp)
+/* 0AC8 */ lw     $t2, GOT_gDLL_expgfx($gp)
 /* 0ACC */ lw     $t2, 0x0($t2)
 /* 0AD0 */ lw     $t3, 0x0($t2)
-/* 0AD4 */ lw     $t9, 0x18($t3)  # D_8008C9B4[5]
+/* 0AD4 */ lw     $t9, 0x18($t3)  # gDLL_expgfx[5]
 /* 0AD8 */ jalr   $t9
 /* 0ADC */ nop
 /* 0AE0 */ lw     $gp, 0x20($sp)
@@ -812,10 +812,10 @@ glabel grenade_free
 /* 0B44 */ lw     $gp, 0x20($sp)
 /* 0B48 */ beqz   $a0, .LB70
 /* 0B4C */ nop
-/* 0B50 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0B50 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0B54 */ lw     $t4, 0x0($t4)
 /* 0B58 */ lw     $t5, 0x0($t4)
-/* 0B5C */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0B5C */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0B60 */ jalr   $t9
 /* 0B64 */ nop
 /* 0B68 */ lw     $gp, 0x20($sp)

@@ -15,22 +15,22 @@ dll_export DR_CaveIn_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
+got_import gDLL_curves, 0x10
 got_import func_800147EC, 0x14
 got_import func_800267A4, 0x18
 got_import func_8002674C, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80026128, 0x24
-got_import func_800160E0, 0x28
+got_import arctan2f, 0x28
 got_import func_800053B0, 0x2C
 got_import func_80035000, 0x30
 got_import func_800348A0, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import func_800013BC, 0x3C
 got_import func_80023914, 0x40
 got_import func_80016298, 0x44
 got_import func_80003B70, 0x48
-got_import D_8008C9C4, 0x4C
+got_import gDLL_partfx, 0x4C
 got_import func_80060B20, 0x50
 got_import func_80014670, 0x54
 got_import func_80023A18, 0x58
@@ -83,7 +83,7 @@ glabel DR_CaveIn_setup
 /* 0054 */ addiu  $t7, $t7, %lo(DR_CaveIn_func_828)
 /* 0058 */ sw     $t7, 0xBC($s0)
 /* 005C */ lw     $t8, 0x3C($sp)
-/* 0060 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0060 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 0064 */ addiu  $t1, $zero, -0x1
 /* 0068 */ lb     $t9, 0x18($t8)
 /* 006C */ or     $a1, $s0, $zero
@@ -95,7 +95,7 @@ glabel DR_CaveIn_setup
 /* 0084 */ addiu  $a3, $sp, 0x30
 /* 0088 */ lw     $t3, 0x0($t2)
 /* 008C */ or     $a0, $s1, $zero
-/* 0090 */ lw     $t9, 0x8C($t3)  # D_8008C9E4[34]
+/* 0090 */ lw     $t9, 0x8C($t3)  # gDLL_curves[34]
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $v1, 0x3C($sp)
@@ -179,7 +179,7 @@ glabel DR_CaveIn_control
 /* 01BC */ lw     $gp, 0x30($sp)
 /* 01C0 */ sw     $zero, 0x10($sp)
 /* 01C4 */ sw     $zero, 0x14($sp)
-/* 01C8 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 01C8 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 01CC */ sw     $zero, 0x18($sp)
 /* 01D0 */ or     $a0, $s0, $zero
 /* 01D4 */ lw     $t9, 0x0($t9)
@@ -187,13 +187,13 @@ glabel DR_CaveIn_control
 /* 01DC */ addiu  $a2, $zero, 0x7F
 /* 01E0 */ lw     $t0, 0x0($t9)
 /* 01E4 */ addiu  $a3, $s1, 0x10C
-/* 01E8 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 01E8 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ lw     $gp, 0x30($sp)
 /* 01F8 */ sw     $zero, 0x10($sp)
 /* 01FC */ sw     $zero, 0x14($sp)
-/* 0200 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0200 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0204 */ sw     $zero, 0x18($sp)
 /* 0208 */ or     $a0, $s0, $zero
 /* 020C */ lw     $t1, 0x0($t1)
@@ -201,7 +201,7 @@ glabel DR_CaveIn_control
 /* 0214 */ addiu  $a2, $zero, 0x7F
 /* 0218 */ lw     $t2, 0x0($t1)
 /* 021C */ addiu  $a3, $s1, 0x110
-/* 0220 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0220 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ b      .L39C
@@ -216,7 +216,7 @@ glabel DR_CaveIn_control
 /* 024C */ lw     $gp, 0x30($sp)
 /* 0250 */ lwc1   $f12, 0x74($s1)
 /* 0254 */ lwc1   $f14, 0x7C($s1)
-/* 0258 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0258 */ lw     $t9, GOT_arctan2f($gp)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $v1, 0x3C($sp)
@@ -263,11 +263,11 @@ glabel DR_CaveIn_control
 /* 0300 */ lb     $t7, 0x18($t6)
 /* 0304 */ beq    $t7, $at, .L330
 /* 0308 */ nop
-/* 030C */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 030C */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0310 */ or     $a0, $s1, $zero
 /* 0314 */ lw     $t8, 0x0($t8)
 /* 0318 */ lw     $t0, 0x0($t8)
-/* 031C */ lw     $t9, 0x90($t0)  # D_8008C9E4[35]
+/* 031C */ lw     $t9, 0x90($t0)  # gDLL_curves[35]
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ beqz   $v0, .L348
@@ -463,7 +463,7 @@ glabel DR_CaveIn_func_598
 /* 05A8 */ sw     $ra, 0x1C($sp)
 /* 05AC */ sw     $gp, 0x18($sp)
 /* 05B0 */ sw     $a0, 0x20($sp)
-/* 05B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 05B8 */ or     $a0, $zero, $zero
 /* 05BC */ addiu  $a1, $zero, 0xA
 /* 05C0 */ jalr   $t9
@@ -550,7 +550,7 @@ glabel DR_CaveIn_func_68C
 /* 06F0 */ swc1   $f10, 0x38($sp)
 /* 06F4 */ bnez   $a2, .L72C
 /* 06F8 */ swc1   $f8, 0x44($sp)
-/* 06FC */ lw     $t9, GOT_func_800155C4($gp)
+/* 06FC */ lw     $t9, GOT_mathRnd($gp)
 /* 0700 */ or     $a0, $zero, $zero
 /* 0704 */ addiu  $a1, $zero, 0x32
 /* 0708 */ jalr   $t9
@@ -570,7 +570,7 @@ glabel DR_CaveIn_func_68C
 /* 0738 */ lwc1   $f10, 0x40($sp)
 /* 073C */ lwc1   $f18, 0x44($sp)
 /* 0740 */ mul.s  $f8, $f6, $f0
-/* 0744 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0744 */ lw     $t9, GOT_mathRnd($gp)
 /* 0748 */ or     $a0, $zero, $zero
 /* 074C */ mul.s  $f16, $f10, $f0
 /* 0750 */ addiu  $a1, $zero, 0x5
@@ -590,7 +590,7 @@ glabel DR_CaveIn_func_68C
 /* 0788 */ swc1   $f10, 0x44($sp)
 /* 078C */ bnez   $v0, .L7D0
 /* 0790 */ lw     $gp, 0x20($sp)
-/* 0794 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0794 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0798 */ addiu  $t6, $zero, -0x1
 /* 079C */ sw     $t6, 0x10($sp)
 /* 07A0 */ lw     $t7, 0x0($t7)
@@ -599,7 +599,7 @@ glabel DR_CaveIn_func_68C
 /* 07AC */ lw     $t8, 0x0($t7)
 /* 07B0 */ ori    $a3, $a3, 0x1
 /* 07B4 */ or     $a0, $s0, $zero
-/* 07B8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 07B8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 07BC */ addiu  $a1, $zero, 0x67A
 /* 07C0 */ addiu  $a2, $sp, 0x30
 /* 07C4 */ jalr   $t9
@@ -607,7 +607,7 @@ glabel DR_CaveIn_func_68C
 /* 07CC */ lw     $gp, 0x20($sp)
 .L7D0:
 /* 07D0 */ lw     $at, GOT_ro($gp)
-/* 07D4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 07D4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 07D8 */ addiu  $t0, $zero, -0x1
 /* 07DC */ lwc1   $f16, %lo(ro_24)($at)
 /* 07E0 */ lw     $t1, 0x0($t1)
@@ -617,7 +617,7 @@ glabel DR_CaveIn_func_68C
 /* 07F0 */ lw     $t2, 0x0($t1)
 /* 07F4 */ lui    $a3, 0x20
 /* 07F8 */ ori    $a3, $a3, 0x1
-/* 07FC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 07FC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0800 */ or     $a0, $s0, $zero
 /* 0804 */ addiu  $a1, $zero, 0x67B
 /* 0808 */ jalr   $t9
@@ -784,18 +784,18 @@ glabel DR_CaveIn_func_970
 /* 0A6C */ nop
 /* 0A70 */ lw     $gp, 0x20($sp)
 /* 0A74 */ lw     $a0, 0x10C($s1)
-/* 0A78 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0A78 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0A7C */ lw     $t6, 0x0($t6)
 /* 0A80 */ lw     $t7, 0x0($t6)
-/* 0A84 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0A84 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop
 /* 0A90 */ lw     $gp, 0x20($sp)
 /* 0A94 */ lw     $a0, 0x110($s1)
-/* 0A98 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0A98 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0A9C */ lw     $t8, 0x0($t8)
 /* 0AA0 */ lw     $t0, 0x0($t8)
-/* 0AA4 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0AA4 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ lw     $gp, 0x20($sp)

@@ -33,9 +33,9 @@ got_import func_80041328, 0x44
 got_import func_800032C4, 0x48
 got_import func_800418E8, 0x4C
 got_import func_8003DB5C, 0x50
-got_import func_800155C4, 0x54
-got_import func_80016110, 0x58
-got_import func_80016144, 0x5C
+got_import mathRnd, 0x54
+got_import sinCosF_A, 0x58
+got_import sinCosF_B, 0x5C
 dll_gp_relocs
     .word waterfx_ctor
     .word waterfx_dtor
@@ -1381,7 +1381,7 @@ glabel waterfx_func_135C
 /* 13AC */ sdc1   $f20, 0x10($sp)
 /* 13B0 */ sw     $a0, 0xA0($sp)
 /* 13B4 */ sw     $a1, 0xA4($sp)
-/* 13B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 13B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 13BC */ addiu  $a0, $zero, 0x2
 /* 13C0 */ addiu  $a1, $zero, 0x4
 /* 13C4 */ jalr   $t9
@@ -1444,7 +1444,7 @@ glabel waterfx_func_135C
 /* 1498 */ multu  $s0, $s3
 /* 149C */ lw     $t4, 0x94($sp)
 /* 14A0 */ ori    $t5, $zero, 0xFFFF
-/* 14A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 14A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 14A8 */ addiu  $a0, $zero, -0x7D0
 /* 14AC */ addiu  $a1, $zero, 0x7D0
 /* 14B0 */ mflo   $t3
@@ -1472,7 +1472,7 @@ glabel waterfx_func_135C
 /* 1500 */ sll    $s4, $v0, 16
 /* 1504 */ sra    $t9, $s4, 16
 /* 1508 */ or     $s4, $t9, $zero
-/* 150C */ lw     $t9, GOT_func_80016110($gp)
+/* 150C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1510 */ addu   $a0, $s5, $v0
 /* 1514 */ sll    $t2, $a0, 16
 /* 1518 */ jalr   $t9
@@ -1480,7 +1480,7 @@ glabel waterfx_func_135C
 /* 1520 */ lw     $gp, 0x64($sp)
 /* 1524 */ addu   $a0, $s5, $s4
 /* 1528 */ sll    $t5, $a0, 16
-/* 152C */ lw     $t9, GOT_func_80016144($gp)
+/* 152C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1530 */ mov.s  $f20, $f0
 /* 1534 */ sra    $a0, $t5, 16
 /* 1538 */ jalr   $t9
@@ -1510,7 +1510,7 @@ glabel waterfx_func_135C
 /* 1598 */ swc1   $f4, 0x0($s1)
 /* 159C */ swc1   $f8, 0x4($s1)
 .L15A0:
-/* 15A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 15A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 15A4 */ addiu  $a0, $zero, 0x258
 /* 15A8 */ addiu  $a1, $zero, 0x320
 /* 15AC */ jalr   $t9
@@ -1522,7 +1522,7 @@ glabel waterfx_func_135C
 /* 15C4 */ addiu  $a1, $zero, 0x258
 /* 15C8 */ mul.s  $f4, $f18, $f26
 /* 15CC */ swc1   $f4, 0x8($s1)
-/* 15D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 15D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 15D4 */ jalr   $t9
 /* 15D8 */ nop
 /* 15DC */ mtc1   $v0, $f6
@@ -1742,7 +1742,7 @@ glabel waterfx_func_174C
 /* 1908 */ sw     $a1, 0x74($sp)
 /* 190C */ sw     $a2, 0x7C($sp)
 .L1910:
-/* 1910 */ lw     $t9, GOT_func_80016144($gp)
+/* 1910 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1914 */ sll    $a0, $s4, 16
 /* 1918 */ sra    $t5, $a0, 16
 /* 191C */ jalr   $t9
@@ -1750,7 +1750,7 @@ glabel waterfx_func_174C
 /* 1924 */ lw     $gp, 0x64($sp)
 /* 1928 */ sll    $a0, $s4, 16
 /* 192C */ sra    $t6, $a0, 16
-/* 1930 */ lw     $t9, GOT_func_80016110($gp)
+/* 1930 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1934 */ mov.s  $f20, $f0
 /* 1938 */ or     $a0, $t6, $zero
 /* 193C */ jalr   $t9

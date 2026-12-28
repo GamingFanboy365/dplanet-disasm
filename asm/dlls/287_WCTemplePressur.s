@@ -19,7 +19,7 @@ got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import D_8008C958, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80023914, 0x24
 got_import func_8002394C, 0x28
 got_import func_8001625C, 0x2C
@@ -314,7 +314,7 @@ glabel WCTemplePressur_control
 /* 03E4 */ lw     $t9, 0x0($t8)
 /* 03E8 */ bnez   $t9, .L45C
 /* 03EC */ nop
-/* 03F0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 03F0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 03F4 */ sw     $zero, 0x10($sp)
 /* 03F8 */ sw     $zero, 0x14($sp)
 /* 03FC */ lw     $t7, 0x0($t7)
@@ -323,7 +323,7 @@ glabel WCTemplePressur_control
 /* 0408 */ lw     $t0, 0x0($t7)
 /* 040C */ addiu  $a1, $zero, 0x1E1
 /* 0410 */ addiu  $a2, $zero, 0x7F
-/* 0414 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0414 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0418 */ or     $a3, $t8, $zero
 /* 041C */ jalr   $t9
 /* 0420 */ nop
@@ -333,10 +333,10 @@ glabel WCTemplePressur_control
 /* 042C */ lw     $a0, 0x0($t1)
 /* 0430 */ beqz   $a0, .L45C
 /* 0434 */ nop
-/* 0438 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0438 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 043C */ lw     $t2, 0x0($t2)
 /* 0440 */ lw     $t3, 0x0($t2)
-/* 0444 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0444 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ lw     $t4, 0x4C($sp)
@@ -441,12 +441,12 @@ glabel WCTemplePressur_free
 /* 05A8 */ lw     $a1, 0x0($v0)
 /* 05AC */ beqz   $a1, .L5DC
 /* 05B0 */ nop
-/* 05B4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05B4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05B8 */ sw     $a2, 0x20($sp)
 /* 05BC */ or     $a0, $a1, $zero
 /* 05C0 */ lw     $t6, 0x0($t6)
 /* 05C4 */ lw     $t7, 0x0($t6)
-/* 05C8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 05C8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ lw     $gp, 0x18($sp)

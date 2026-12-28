@@ -15,12 +15,12 @@ dll_export SPDrape_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80016110, 0x10
-got_import func_80016144, 0x14
-got_import func_800155C4, 0x18
+got_import sinCosF_A, 0x10
+got_import sinCosF_B, 0x14
+got_import mathRnd, 0x18
 got_import func_80023914, 0x1C
 got_import D_8008C950, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_800162C8, 0x28
 got_import func_80023D30, 0x2C
 got_import D_8008C958, 0x30
@@ -73,7 +73,7 @@ glabel SPDrape_setup
 /* 0064 */ sh     $t1, 0x0($a2)
 /* 0068 */ lwc1   $f4, %lo(ro_0)($at)
 /* 006C */ swc1   $f4, 0x0($s0)
-/* 0070 */ lw     $t9, GOT_func_80016110($gp)
+/* 0070 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0074 */ lh     $a0, 0x0($a2)
 /* 0078 */ sw     $a2, 0x20($sp)
 /* 007C */ jalr   $t9
@@ -81,7 +81,7 @@ glabel SPDrape_setup
 /* 0084 */ lw     $gp, 0x18($sp)
 /* 0088 */ lw     $a2, 0x20($sp)
 /* 008C */ swc1   $f0, 0x4($s0)
-/* 0090 */ lw     $t9, GOT_func_80016144($gp)
+/* 0090 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0094 */ lh     $a0, 0x0($a2)
 /* 0098 */ jalr   $t9
 /* 009C */ nop
@@ -98,7 +98,7 @@ glabel SPDrape_setup
 /* 00C8 */ add.s  $f4, $f10, $f18
 /* 00CC */ neg.s  $f6, $f4
 /* 00D0 */ swc1   $f6, 0xC($s0)
-/* 00D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lw     $gp, 0x18($sp)
@@ -159,7 +159,7 @@ glabel SPDrape_control
 /* 01AC */ lh     $t1, 0x18($s0)
 /* 01B0 */ bgtz   $t1, .L20C
 /* 01B4 */ nop
-/* 01B8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 01B8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 01BC */ sw     $zero, 0x10($sp)
 /* 01C0 */ sw     $zero, 0x14($sp)
 /* 01C4 */ lw     $t2, 0x0($t2)
@@ -168,14 +168,14 @@ glabel SPDrape_control
 /* 01D0 */ lw     $t3, 0x0($t2)
 /* 01D4 */ addiu  $a1, $zero, 0x89B
 /* 01D8 */ addiu  $a2, $zero, 0x7F
-/* 01DC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01DC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01E0 */ or     $a3, $zero, $zero
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lw     $gp, 0x30($sp)
 /* 01F0 */ addiu  $a0, $zero, 0xB4
 /* 01F4 */ addiu  $a1, $zero, 0x12C
-/* 01F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ lw     $gp, 0x30($sp)
@@ -211,7 +211,7 @@ glabel SPDrape_control
 /* 0278 */ or     $a0, $s1, $zero
 /* 027C */ addiu  $a1, $zero, 0x899
 /* 0280 */ lw     $at, GOT_ro($gp)
-/* 0284 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0284 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0288 */ addiu  $a2, $zero, 0x7F
 /* 028C */ lwc1   $f6, %lo(ro_24)($at)
 /* 0290 */ or     $a3, $zero, $zero
@@ -221,7 +221,7 @@ glabel SPDrape_control
 /* 02A0 */ sw     $zero, 0x14($sp)
 /* 02A4 */ sw     $zero, 0x10($sp)
 /* 02A8 */ lw     $t6, 0x0($t5)
-/* 02AC */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 02AC */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x30($sp)
@@ -261,7 +261,7 @@ glabel SPDrape_control
 /* 033C */ lw     $gp, 0x30($sp)
 /* 0340 */ sw     $zero, 0x10($sp)
 /* 0344 */ sw     $zero, 0x14($sp)
-/* 0348 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0348 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 034C */ sw     $zero, 0x18($sp)
 /* 0350 */ or     $a0, $s1, $zero
 /* 0354 */ lw     $t0, 0x0($t0)
@@ -269,7 +269,7 @@ glabel SPDrape_control
 /* 035C */ addiu  $a2, $zero, 0x7F
 /* 0360 */ lw     $t1, 0x0($t0)
 /* 0364 */ or     $a3, $zero, $zero
-/* 0368 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0368 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x30($sp)
@@ -292,7 +292,7 @@ glabel SPDrape_control
 /* 03B0 */ lw     $t3, 0x10($s0)
 /* 03B4 */ bnez   $t3, .L3F4
 /* 03B8 */ nop
-/* 03BC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 03BC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 03C0 */ sw     $zero, 0x10($sp)
 /* 03C4 */ sw     $zero, 0x14($sp)
 /* 03C8 */ lw     $t4, 0x0($t4)
@@ -301,7 +301,7 @@ glabel SPDrape_control
 /* 03D4 */ lw     $t5, 0x0($t4)
 /* 03D8 */ addiu  $a1, $zero, 0x89A
 /* 03DC */ addiu  $a2, $zero, 0x7F
-/* 03E0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 03E0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 03E4 */ addiu  $a3, $s0, 0x10
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
@@ -330,16 +330,16 @@ glabel SPDrape_control
 /* 0444 */ lw     $gp, 0x30($sp)
 /* 0448 */ beqz   $a0, .L470
 /* 044C */ nop
-/* 0450 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0450 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0454 */ lw     $t7, 0x0($t7)
 /* 0458 */ lw     $t8, 0x0($t7)
-/* 045C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 045C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0460 */ jalr   $t9
 /* 0464 */ nop
 /* 0468 */ lw     $gp, 0x30($sp)
 /* 046C */ sw     $zero, 0x10($s0)
 .L470:
-/* 0470 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0470 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0474 */ sw     $zero, 0x10($sp)
 /* 0478 */ sw     $zero, 0x14($sp)
 /* 047C */ lw     $t0, 0x0($t0)
@@ -348,7 +348,7 @@ glabel SPDrape_control
 /* 0488 */ lw     $t1, 0x0($t0)
 /* 048C */ addiu  $a1, $zero, 0x899
 /* 0490 */ addiu  $a2, $zero, 0x7F
-/* 0494 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0494 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0498 */ or     $a3, $zero, $zero
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
@@ -394,7 +394,7 @@ glabel SPDrape_control
 /* 053C */ lw     $gp, 0x30($sp)
 /* 0540 */ sw     $zero, 0x10($sp)
 /* 0544 */ sw     $zero, 0x14($sp)
-/* 0548 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0548 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 054C */ sw     $zero, 0x18($sp)
 /* 0550 */ or     $a0, $s1, $zero
 /* 0554 */ lw     $t3, 0x0($t3)
@@ -402,7 +402,7 @@ glabel SPDrape_control
 /* 055C */ addiu  $a2, $zero, 0x7F
 /* 0560 */ lw     $t4, 0x0($t3)
 /* 0564 */ or     $a3, $zero, $zero
-/* 0568 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0568 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 056C */ jalr   $t9
 /* 0570 */ nop
 /* 0574 */ lw     $gp, 0x30($sp)
@@ -474,12 +474,12 @@ glabel SPDrape_free
 /* 0650 */ lw     $a1, 0x10($v0)
 /* 0654 */ beql   $a1, $zero, .L68C
 /* 0658 */ lw     $ra, 0x1C($sp)
-/* 065C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 065C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0660 */ sw     $v0, 0x24($sp)
 /* 0664 */ or     $a0, $a1, $zero
 /* 0668 */ lw     $t6, 0x0($t6)
 /* 066C */ lw     $t7, 0x0($t6)
-/* 0670 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0670 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $v0, 0x24($sp)

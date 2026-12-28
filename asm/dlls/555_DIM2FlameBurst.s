@@ -20,14 +20,14 @@ got_import func_8001AFCC, 0x14
 got_import func_800147EC, 0x18
 got_import mmAlloc, 0x1C
 got_import func_800126E0, 0x20
-got_import func_800155C4, 0x24
-got_import D_8008C9A8, 0x28
+got_import mathRnd, 0x24
+got_import gDLL_newlfx, 0x28
 got_import D_8008C950, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_amsfx, 0x30
 got_import func_800348A0, 0x34
 got_import func_80023914, 0x38
-got_import func_800158FC, 0x3C
-got_import func_80014ED0, 0x40
+got_import mtxfFromInverseTransform, 0x3C
+got_import mtxfTransformPoint, 0x40
 got_import func_8002635C, 0x44
 got_import D_8008C958, 0x48
 got_import func_80035000, 0x4C
@@ -266,7 +266,7 @@ glabel DIM2FlameBurst_control
 /* 0324 */ bnez   $t8, .L3B8
 /* 0328 */ ori    $t9, $v0, 0x4
 /* 032C */ sb     $t9, 0x21($s0)
-/* 0330 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0330 */ lw     $t9, GOT_mathRnd($gp)
 /* 0334 */ addiu  $a0, $zero, 0x14
 /* 0338 */ addiu  $a1, $zero, 0x28
 /* 033C */ jalr   $t9
@@ -277,7 +277,7 @@ glabel DIM2FlameBurst_control
 /* 0350 */ cvt.s.w $f6, $f4
 /* 0354 */ addiu  $a1, $zero, 0xA
 /* 0358 */ swc1   $f6, 0x10($s0)
-/* 035C */ lw     $t9, GOT_func_800155C4($gp)
+/* 035C */ lw     $t9, GOT_mathRnd($gp)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ mtc1   $v0, $f8
@@ -287,7 +287,7 @@ glabel DIM2FlameBurst_control
 /* 0378 */ lw     $gp, 0x30($sp)
 /* 037C */ lw     $a2, 0x0($s0)
 /* 0380 */ or     $a0, $s1, $zero
-/* 0384 */ lw     $t0, GOT_D_8008C9A8($gp)
+/* 0384 */ lw     $t0, GOT_gDLL_newlfx($gp)
 /* 0388 */ or     $a1, $s1, $zero
 /* 038C */ div.s  $f18, $f10, $f16
 /* 0390 */ or     $a3, $zero, $zero
@@ -296,7 +296,7 @@ glabel DIM2FlameBurst_control
 /* 039C */ sw     $zero, 0x14($sp)
 /* 03A0 */ sw     $zero, 0x10($sp)
 /* 03A4 */ lw     $t1, 0x0($t0)
-/* 03A8 */ lw     $t9, 0x4($t1)  # D_8008C9A8[0]
+/* 03A8 */ lw     $t9, 0x4($t1)  # gDLL_newlfx[0]
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ lw     $gp, 0x30($sp)
@@ -316,7 +316,7 @@ glabel DIM2FlameBurst_control
 /* 03E8 */ lw     $t0, 0x18($s0)
 /* 03EC */ bnel   $t0, $zero, .L430
 /* 03F0 */ lh     $t2, 0x1E($s0)
-/* 03F4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 03F4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 03F8 */ sw     $zero, 0x10($sp)
 /* 03FC */ sw     $zero, 0x14($sp)
 /* 0400 */ lw     $t1, 0x0($t1)
@@ -325,7 +325,7 @@ glabel DIM2FlameBurst_control
 /* 040C */ lw     $t9, 0x0($t1)
 /* 0410 */ addiu  $a1, $zero, 0x3C6
 /* 0414 */ addiu  $a2, $zero, 0x7F
-/* 0418 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0418 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 041C */ addiu  $a3, $s0, 0x18
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
@@ -363,16 +363,16 @@ glabel DIM2FlameBurst_control
 /* 049C */ andi   $t4, $t2, 0xFFFE
 /* 04A0 */ beqz   $a0, .L4C8
 /* 04A4 */ sb     $t4, 0x21($s0)
-/* 04A8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 04A8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 04AC */ lw     $t3, 0x0($t3)
 /* 04B0 */ lw     $t5, 0x0($t3)
-/* 04B4 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 04B4 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $gp, 0x30($sp)
 /* 04C4 */ sw     $zero, 0x18($s0)
 .L4C8:
-/* 04C8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 04C8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 04CC */ sw     $zero, 0x10($sp)
 /* 04D0 */ sw     $zero, 0x14($sp)
 /* 04D4 */ lw     $t6, 0x0($t6)
@@ -381,7 +381,7 @@ glabel DIM2FlameBurst_control
 /* 04E0 */ lw     $t7, 0x0($t6)
 /* 04E4 */ addiu  $a1, $zero, 0x3C7
 /* 04E8 */ addiu  $a2, $zero, 0x7F
-/* 04EC */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 04EC */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 04F0 */ or     $a3, $zero, $zero
 /* 04F4 */ jalr   $t9
 /* 04F8 */ nop
@@ -405,7 +405,7 @@ glabel DIM2FlameBurst_control
 /* 053C */ nop
 /* 0540 */ bc1f   .L580
 /* 0544 */ nop
-/* 0548 */ lw     $t7, GOT_D_8008C9A8($gp)
+/* 0548 */ lw     $t7, GOT_gDLL_newlfx($gp)
 /* 054C */ sb     $t6, 0x21($s0)
 /* 0550 */ lw     $a2, 0x4($s0)
 /* 0554 */ lw     $t7, 0x0($t7)
@@ -414,7 +414,7 @@ glabel DIM2FlameBurst_control
 /* 0560 */ lw     $t9, 0x0($t7)
 /* 0564 */ or     $a0, $s1, $zero
 /* 0568 */ or     $a1, $s1, $zero
-/* 056C */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 056C */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 0570 */ or     $a3, $zero, $zero
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
@@ -450,7 +450,7 @@ glabel DIM2FlameBurst_control
 /* 05EC */ sh     $t7, 0x1E($s0)
 /* 05F0 */ lbu    $t9, 0x21($s0)
 .L5F4:
-/* 05F4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 05F4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 05F8 */ or     $a0, $s1, $zero
 /* 05FC */ ori    $t0, $t9, 0x1
 /* 0600 */ sb     $t0, 0x21($s0)
@@ -461,7 +461,7 @@ glabel DIM2FlameBurst_control
 /* 0614 */ lw     $t1, 0x0($t8)
 /* 0618 */ addiu  $a1, $zero, 0x3C5
 /* 061C */ addiu  $a2, $zero, 0x7F
-/* 0620 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0620 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0624 */ or     $a3, $zero, $zero
 /* 0628 */ jalr   $t9
 /* 062C */ nop
@@ -519,7 +519,7 @@ glabel DIM2FlameBurst_control
 /* 06F0 */ lw     $gp, 0x30($sp)
 /* 06F4 */ addiu  $a0, $sp, 0x50
 /* 06F8 */ neg.s  $f10, $f8
-/* 06FC */ lw     $t9, GOT_func_800158FC($gp)
+/* 06FC */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 0700 */ swc1   $f10, 0x9C($sp)
 /* 0704 */ lwc1   $f16, 0x10($s1)
 /* 0708 */ addiu  $a1, $sp, 0x90
@@ -541,7 +541,7 @@ glabel DIM2FlameBurst_control
 /* 0748 */ lw     $a2, 0x10($v0)
 /* 074C */ lw     $a3, 0x14($v0)
 /* 0750 */ sw     $t9, 0x18($sp)
-/* 0754 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0754 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0758 */ addiu  $t8, $sp, 0x4C
 /* 075C */ addiu  $t1, $sp, 0x48
 /* 0760 */ sw     $t1, 0x14($sp)
@@ -634,7 +634,7 @@ glabel DIM2FlameBurst_control
 /* 08B0 */ nop
 /* 08B4 */ bc1fl  .L908
 /* 08B8 */ mtc1   $at, $f4
-/* 08BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 08BC */ lw     $t9, GOT_mathRnd($gp)
 /* 08C0 */ addiu  $a0, $zero, 0x6
 /* 08C4 */ addiu  $a1, $zero, 0xA
 /* 08C8 */ jalr   $t9
@@ -659,7 +659,7 @@ glabel DIM2FlameBurst_control
 /* 0910 */ nop
 /* 0914 */ bc1f   .L958
 /* 0918 */ nop
-/* 091C */ lw     $t9, GOT_func_800155C4($gp)
+/* 091C */ lw     $t9, GOT_mathRnd($gp)
 /* 0920 */ addiu  $a0, $zero, 0x6
 /* 0924 */ addiu  $a1, $zero, 0xA
 /* 0928 */ jalr   $t9
@@ -750,7 +750,7 @@ glabel DIM2FlameBurst_free
 /* 0A44 */ andi   $t6, $v0, 0x4
 /* 0A48 */ beqz   $t6, .LA84
 /* 0A4C */ andi   $t7, $v0, 0xFFFB
-/* 0A50 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 0A50 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 0A54 */ sb     $t7, 0x21($s0)
 /* 0A58 */ lw     $a2, 0x4($s0)
 /* 0A5C */ lw     $t8, 0x0($t8)
@@ -759,7 +759,7 @@ glabel DIM2FlameBurst_free
 /* 0A68 */ lw     $t9, 0x0($t8)
 /* 0A6C */ or     $a1, $a0, $zero
 /* 0A70 */ or     $a3, $zero, $zero
-/* 0A74 */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 0A74 */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 0A78 */ jalr   $t9
 /* 0A7C */ nop
 /* 0A80 */ lw     $gp, 0x20($sp)
@@ -767,10 +767,10 @@ glabel DIM2FlameBurst_free
 /* 0A84 */ lw     $a0, 0x18($s0)
 /* 0A88 */ beqz   $a0, .LAB0
 /* 0A8C */ nop
-/* 0A90 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0A90 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0A94 */ lw     $t0, 0x0($t0)
 /* 0A98 */ lw     $t1, 0x0($t0)
-/* 0A9C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0A9C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0AA0 */ jalr   $t9
 /* 0AA4 */ nop
 /* 0AA8 */ lw     $gp, 0x20($sp)
@@ -824,7 +824,7 @@ glabel DIM2FlameBurst_func_B20
 /* 0B44 */ trunc.w.s $f4, $f12
 /* 0B48 */ lbu    $t6, 0x12($a2)
 /* 0B4C */ lbu    $t8, 0x13($a2)
-/* 0B50 */ lw     $t2, GOT_D_8008C9A8($gp)
+/* 0B50 */ lw     $t2, GOT_gDLL_newlfx($gp)
 /* 0B54 */ mfc1   $t1, $f4
 /* 0B58 */ ori    $t7, $t6, 0x1
 /* 0B5C */ ori    $t9, $t8, 0x8
@@ -839,7 +839,7 @@ glabel DIM2FlameBurst_func_B20
 /* 0B80 */ lw     $t3, 0x0($t2)
 /* 0B84 */ or     $a1, $a0, $zero
 /* 0B88 */ or     $a3, $zero, $zero
-/* 0B8C */ lw     $t9, 0x4($t3)  # D_8008C9A8[0]
+/* 0B8C */ lw     $t9, 0x4($t3)  # gDLL_newlfx[0]
 /* 0B90 */ jalr   $t9
 /* 0B94 */ nop
 /* 0B98 */ lw     $a2, 0x2C($sp)

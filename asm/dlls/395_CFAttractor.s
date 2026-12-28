@@ -22,7 +22,7 @@ got_import func_8004B984, 0x14
 got_import func_80035000, 0x18
 got_import func_80031080, 0x1C
 got_import func_80023914, 0x20
-got_import func_80015FFC, 0x24
+got_import atan2s, 0x24
 dll_gp_relocs
     .word CFAttractor_setup
     .word CFAttractor_control
@@ -210,7 +210,7 @@ glabel CFAttractor_func_1B4
 /* 022C */ lwc1   $f10, 0x14($a2)
 /* 0230 */ lw     $gp, 0x18($sp)
 /* 0234 */ sub.s  $f0, $f4, $f6
-/* 0238 */ lw     $t9, GOT_func_80015FFC($gp)
+/* 0238 */ lw     $t9, GOT_atan2s($gp)
 /* 023C */ sub.s  $f2, $f8, $f10
 /* 0240 */ trunc.w.s $f16, $f0
 /* 0244 */ trunc.w.s $f18, $f2

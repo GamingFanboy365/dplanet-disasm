@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import D_8008C950, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_80023A18, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
@@ -150,7 +150,7 @@ glabel DIMWoodDoor_control
 /* 0194 */ lw     $gp, 0x28($sp)
 /* 0198 */ sw     $zero, 0x10($sp)
 /* 019C */ sw     $zero, 0x14($sp)
-/* 01A0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01A0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01A4 */ sw     $zero, 0x18($sp)
 /* 01A8 */ or     $a0, $s0, $zero
 /* 01AC */ lw     $t8, 0x0($t8)
@@ -158,14 +158,14 @@ glabel DIMWoodDoor_control
 /* 01B4 */ addiu  $a2, $zero, 0x7F
 /* 01B8 */ lw     $t9, 0x0($t8)
 /* 01BC */ or     $a3, $zero, $zero
-/* 01C0 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 01C0 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x28($sp)
 /* 01D0 */ b      .L218
 /* 01D4 */ lw     $t1, 0x34($sp)
 .L1D8:
-/* 01D8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01D8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01DC */ sw     $zero, 0x10($sp)
 /* 01E0 */ sw     $zero, 0x14($sp)
 /* 01E4 */ lw     $t5, 0x0($t5)
@@ -174,7 +174,7 @@ glabel DIMWoodDoor_control
 /* 01F0 */ lw     $t7, 0x0($t5)
 /* 01F4 */ or     $a0, $s0, $zero
 /* 01F8 */ addiu  $a1, $zero, 0x387
-/* 01FC */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 01FC */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0200 */ addiu  $a2, $zero, 0x7F
 /* 0204 */ or     $a3, $zero, $zero
 /* 0208 */ jalr   $t9

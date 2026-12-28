@@ -20,16 +20,16 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_8002394C, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001625C, 0x20
-got_import D_8008C994, 0x24
+got_import gDLL_hud, 0x24
 got_import func_80014670, 0x28
 got_import func_80022338, 0x2C
 got_import func_80031080, 0x30
 got_import func_800233F4, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import func_800213EC, 0x3C
 dll_gp_relocs
     .word kyteFireFlys_setup
@@ -120,13 +120,13 @@ glabel kyteFireFlys_control
 /* 0100 */ lbu    $t6, 0x36($v1)
 /* 0104 */ bnel   $t6, $zero, .L174
 /* 0108 */ lbu    $t4, 0x34($v1)
-/* 010C */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 010C */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 0110 */ lhu    $a1, 0x1A($v0)
 /* 0114 */ sw     $a0, 0x30($sp)
 /* 0118 */ lw     $t7, 0x0($t7)
 /* 011C */ sw     $v1, 0x2C($sp)
 /* 0120 */ lw     $t8, 0x0($t7)
-/* 0124 */ lw     $t9, 0x34($t8)  # D_8008C9E0[12]
+/* 0124 */ lw     $t9, 0x34($t8)  # gDLL_walkgroups[12]
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $v1, 0x2C($sp)
@@ -191,10 +191,10 @@ glabel kyteFireFlys_control
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x18($sp)
 /* 0220 */ addiu  $a0, $zero, 0x1
-/* 0224 */ lw     $t0, GOT_D_8008C994($gp)
+/* 0224 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 0228 */ lw     $t0, 0x0($t0)
 /* 022C */ lw     $t1, 0x0($t0)
-/* 0230 */ lw     $t9, 0x20($t1)  # D_8008C994[7]
+/* 0230 */ lw     $t9, 0x20($t1)  # gDLL_hud[7]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ beqz   $v0, .L25C
@@ -431,7 +431,7 @@ glabel kyteFireFlys_func_4DC
 /* 0544 */ or     $s0, $v0, $zero
 /* 0548 */ or     $a1, $s1, $zero
 /* 054C */ sb     $t9, 0x5($v0)
-/* 0550 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0550 */ lw     $t9, GOT_mathRnd($gp)
 /* 0554 */ sw     $a0, 0x34($sp)
 /* 0558 */ jalr   $t9
 /* 055C */ nop
@@ -446,7 +446,7 @@ glabel kyteFireFlys_func_4DC
 /* 0580 */ swc1   $f10, 0x8($s0)
 /* 0584 */ lwc1   $f16, 0x10($v1)
 /* 0588 */ swc1   $f16, 0xC($s0)
-/* 058C */ lw     $t9, GOT_func_800155C4($gp)
+/* 058C */ lw     $t9, GOT_mathRnd($gp)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ mtc1   $v0, $f18

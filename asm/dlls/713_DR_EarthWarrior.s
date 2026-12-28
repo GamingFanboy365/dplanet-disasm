@@ -30,8 +30,8 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9C8, 0x14
-got_import D_8008C9F0, 0x18
+got_import gDLL_objfsa, 0x14
+got_import gDLL_objcollide, 0x18
 got_import func_8002674C, 0x1C
 got_import menuSet, 0x20
 got_import D_8008CA24, 0x24
@@ -44,39 +44,39 @@ got_import func_80014670, 0x3C
 got_import func_80028D2C, 0x40
 got_import func_80032A08, 0x44
 got_import func_80034BC0, 0x48
-got_import D_8008C9E4, 0x4C
+got_import gDLL_curves, 0x4C
 got_import func_8001125C, 0x50
-got_import D_8008C97C, 0x54
-got_import D_8008C9A0, 0x58
-got_import D_8008C994, 0x5C
+got_import gDLL_animseq, 0x54
+got_import gDLL_amseq2, 0x58
+got_import gDLL_hud, 0x5C
 got_import func_80016298, 0x60
-got_import D_8008C9F4, 0x64
+got_import gDLL_gameplay, 0x64
 got_import func_800037D8, 0x68
 got_import func_80010FC8, 0x6C
 got_import func_800110CC, 0x70
 got_import func_80010DCC, 0x74
 got_import func_80010C98, 0x78
 got_import sqrtf, 0x7C
-got_import D_8008C9A8, 0x80
+got_import gDLL_newlfx, 0x80
 got_import func_800053B0, 0x84
-got_import func_800160E0, 0x88
-got_import func_80016110, 0x8C
-got_import func_80016144, 0x90
+got_import arctan2f, 0x88
+got_import sinCosF_A, 0x8C
+got_import sinCosF_B, 0x90
 got_import D_8008C958, 0x94
 got_import func_80025F40, 0x98
-got_import func_800155C4, 0x9C
+got_import mathRnd, 0x9C
 got_import func_80034B54, 0xA0
-got_import D_8008C9A4, 0xA4
+got_import gDLL_amsfx, 0xA4
 got_import func_80035000, 0xA8
 got_import func_80031F6C, 0xAC
 got_import func_80032238, 0xB0
 got_import func_80031080, 0xB4
 got_import func_80014A80, 0xB8
-got_import D_8008C9C4, 0xBC
+got_import gDLL_partfx, 0xBC
 got_import func_80010D50, 0xC0
 got_import func_80059C40, 0xC4
-got_import func_800156B8, 0xC8
-got_import func_80014ED0, 0xCC
+got_import mtxfFromTransform, 0xC8
+got_import mtxfTransformPoint, 0xCC
 got_import func_80032170, 0xD0
 got_import func_800321E4, 0xD4
 got_import func_800150E4, 0xD8
@@ -87,7 +87,7 @@ got_import func_80023D30, 0xE8
 got_import func_80024D74, 0xEC
 got_import func_8002493C, 0xF0
 got_import func_80034804, 0xF4
-got_import D_8008C9D4, 0xF8
+got_import gDLL_subtitles, 0xF8
 got_import func_80000450, 0xFC
 dll_gp_relocs
     .word DR_EarthWarrior_func_0
@@ -252,21 +252,21 @@ glabel DR_EarthWarrior_setup
 /* 01D8 */ mul.s  $f8, $f4, $f6
 /* 01DC */ swc1   $f8, 0x2C($v0)
 .L1E0:
-/* 01E0 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 01E0 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 01E4 */ or     $a0, $s1, $zero
 /* 01E8 */ or     $a1, $s0, $zero
 /* 01EC */ lw     $t0, 0x0($t0)
 /* 01F0 */ addiu  $a2, $zero, 0x8
 /* 01F4 */ addiu  $a3, $zero, 0x1
 /* 01F8 */ lw     $t9, 0x0($t0)
-/* 01FC */ lw     $t9, 0x4($t9)  # D_8008C9C8[0]
+/* 01FC */ lw     $t9, 0x4($t9)  # gDLL_objfsa[0]
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x28($sp)
 /* 020C */ addiu  $s2, $s0, 0x4
 /* 0210 */ lui    $a1, 0x600
 /* 0214 */ lw     $at, GOT_ro($gp)
-/* 0218 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 0218 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 021C */ ori    $a1, $a1, 0x4
 /* 0220 */ lwc1   $f10, %lo(ro_28)($at)
 /* 0224 */ sb     $zero, 0x25B($s0)
@@ -276,13 +276,13 @@ glabel DR_EarthWarrior_setup
 /* 0234 */ or     $a2, $zero, $zero
 /* 0238 */ or     $a3, $zero, $zero
 /* 023C */ lw     $t8, 0x0($t7)
-/* 0240 */ lw     $t9, 0x4($t8)  # D_8008C9F0[0]
+/* 0240 */ lw     $t9, 0x4($t8)  # gDLL_objcollide[0]
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x28($sp)
 /* 0250 */ addiu  $t1, $zero, 0x8
 /* 0254 */ sw     $t1, 0x10($sp)
-/* 0258 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 0258 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 025C */ lw     $a2, GOT_data($gp)
 /* 0260 */ lw     $a3, GOT_data($gp)
 /* 0264 */ lw     $t5, 0x0($t5)
@@ -291,13 +291,13 @@ glabel DR_EarthWarrior_setup
 /* 0270 */ lw     $t4, 0x0($t5)
 /* 0274 */ addiu  $a2, $a2, %lo(data_70)
 /* 0278 */ addiu  $a3, $a3, %lo(data_88)
-/* 027C */ lw     $t9, 0x8($t4)  # D_8008C9F0[1]
+/* 027C */ lw     $t9, 0x8($t4)  # gDLL_objcollide[1]
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x28($sp)
 /* 028C */ addiu  $t2, $sp, 0x50
 /* 0290 */ sw     $t2, 0x10($sp)
-/* 0294 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0294 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0298 */ lw     $a2, GOT_data($gp)
 /* 029C */ lw     $a3, GOT_data($gp)
 /* 02A0 */ lw     $t3, 0x0($t3)
@@ -306,16 +306,16 @@ glabel DR_EarthWarrior_setup
 /* 02AC */ lw     $t6, 0x0($t3)
 /* 02B0 */ addiu  $a2, $a2, %lo(data_30)
 /* 02B4 */ addiu  $a3, $a3, %lo(data_60)
-/* 02B8 */ lw     $t9, 0xC($t6)  # D_8008C9F0[2]
+/* 02B8 */ lw     $t9, 0xC($t6)  # gDLL_objcollide[2]
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ or     $a0, $s1, $zero
 /* 02CC */ or     $a1, $s2, $zero
-/* 02D0 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 02D0 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 02D4 */ lw     $t0, 0x0($t0)
 /* 02D8 */ lw     $t7, 0x0($t0)
-/* 02DC */ lw     $t9, 0x20($t7)  # D_8008C9F0[7]
+/* 02DC */ lw     $t9, 0x20($t7)  # gDLL_objcollide[7]
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x28($sp)
@@ -507,14 +507,14 @@ glabel DR_EarthWarrior_control
 .L5B4:
 /* 05B4 */ lw     $t6, 0x50($sp)
 .L5B8:
-/* 05B8 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 05B8 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 05BC */ addiu  $t5, $zero, 0x1
 /* 05C0 */ sb     $t5, 0x25B($t6)
 /* 05C4 */ lw     $t7, 0x0($t7)
 /* 05C8 */ or     $a0, $s1, $zero
 /* 05CC */ addiu  $a1, $t6, 0x4
 /* 05D0 */ lw     $t8, 0x0($t7)
-/* 05D4 */ lw     $t9, 0x20($t8)  # D_8008C9F0[7]
+/* 05D4 */ lw     $t9, 0x20($t8)  # gDLL_objcollide[7]
 /* 05D8 */ jalr   $t9
 /* 05DC */ nop
 /* 05E0 */ lw     $t0, 0x54($s1)
@@ -586,7 +586,7 @@ glabel DR_EarthWarrior_control
 /* 06DC */ lw     $gp, 0x28($sp)
 /* 06E0 */ lhu    $t0, 0xA58($s0)
 /* 06E4 */ lbu    $t5, 0x861($s0)
-/* 06E8 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 06E8 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 06EC */ ori    $t3, $t0, 0x40
 /* 06F0 */ sh     $t3, 0xA58($s0)
 /* 06F4 */ addiu  $t2, $zero, 0x2
@@ -601,7 +601,7 @@ glabel DR_EarthWarrior_control
 /* 0718 */ lw     $t9, 0x0($t8)
 /* 071C */ addiu  $a0, $s0, 0x870
 /* 0720 */ or     $a1, $s1, $zero
-/* 0724 */ lw     $t9, 0x8C($t9)  # D_8008C9E4[34]
+/* 0724 */ lw     $t9, 0x8C($t9)  # gDLL_curves[34]
 /* 0728 */ lui    $a2, 0x447A
 /* 072C */ addiu  $a3, $sp, 0x4C
 /* 0730 */ jalr   $t9
@@ -663,20 +663,20 @@ glabel DR_EarthWarrior_control
 .L808:
 /* 0808 */ blez   $v0, .L840
 /* 080C */ nop
-/* 0810 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0810 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0814 */ sb     $zero, 0xA5F($s0)
 /* 0818 */ addiu  $a0, $zero, 0x5
 /* 081C */ lw     $t4, 0x0($t4)
 /* 0820 */ or     $a1, $s1, $zero
 /* 0824 */ addiu  $a2, $zero, -0x1
 /* 0828 */ lw     $t5, 0x0($t4)
-/* 082C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 082C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ b      .L870
 /* 083C */ lw     $gp, 0x28($sp)
 .L840:
-/* 0840 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0840 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0844 */ addiu  $t3, $zero, 0x1
 /* 0848 */ sb     $t3, 0xA5F($s0)
 /* 084C */ lw     $t6, 0x0($t6)
@@ -684,12 +684,12 @@ glabel DR_EarthWarrior_control
 /* 0854 */ or     $a1, $s1, $zero
 /* 0858 */ lw     $t7, 0x0($t6)
 /* 085C */ addiu  $a2, $zero, -0x1
-/* 0860 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0860 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0864 */ jalr   $t9
 /* 0868 */ nop
 /* 086C */ lw     $gp, 0x28($sp)
 .L870:
-/* 0870 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0870 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 0874 */ sw     $zero, 0x10($sp)
 /* 0878 */ or     $a0, $s1, $zero
 /* 087C */ lw     $t8, 0x0($t8)
@@ -697,7 +697,7 @@ glabel DR_EarthWarrior_control
 /* 0884 */ or     $a2, $zero, $zero
 /* 0888 */ lw     $t0, 0x0($t8)
 /* 088C */ or     $a3, $zero, $zero
-/* 0890 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 0890 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 0894 */ jalr   $t9
 /* 0898 */ nop
 /* 089C */ lhu    $t1, 0xA58($s0)
@@ -708,11 +708,11 @@ glabel DR_EarthWarrior_control
 /* 08B0 */ sh     $t2, 0xA58($s0)
 /* 08B4 */ sb     $t5, 0x861($s0)
 .L8B8:
-/* 08B8 */ lw     $t3, GOT_D_8008C994($gp)
+/* 08B8 */ lw     $t3, GOT_gDLL_hud($gp)
 /* 08BC */ addiu  $a0, $zero, 0xC1
 /* 08C0 */ lw     $t3, 0x0($t3)
 /* 08C4 */ lw     $t6, 0x0($t3)
-/* 08C8 */ lw     $t9, 0x20($t6)  # D_8008C994[7]
+/* 08C8 */ lw     $t9, 0x20($t6)  # gDLL_hud[7]
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ beqz   $v0, .L9B0
@@ -722,13 +722,13 @@ glabel DR_EarthWarrior_control
 /* 08E4 */ lh     $t8, 0x26C($t7)
 /* 08E8 */ bne    $t8, $at, .L934
 /* 08EC */ nop
-/* 08F0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 08F0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 08F4 */ or     $a0, $zero, $zero
 /* 08F8 */ or     $a1, $s1, $zero
 /* 08FC */ lw     $t0, 0x0($t0)
 /* 0900 */ addiu  $a2, $zero, -0x1
 /* 0904 */ lw     $t1, 0x0($t0)
-/* 0908 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0908 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x28($sp)
@@ -740,13 +740,13 @@ glabel DR_EarthWarrior_control
 /* 092C */ b      .L974
 /* 0930 */ lw     $gp, 0x28($sp)
 .L934:
-/* 0934 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0934 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0938 */ addiu  $a0, $zero, 0x1
 /* 093C */ or     $a1, $s1, $zero
 /* 0940 */ lw     $t2, 0x0($t2)
 /* 0944 */ addiu  $a2, $zero, -0x1
 /* 0948 */ lw     $t4, 0x0($t2)
-/* 094C */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 094C */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lw     $gp, 0x28($sp)
@@ -777,10 +777,10 @@ glabel DR_EarthWarrior_control
 /* 09B4 */ addiu  $at, $zero, -0x1
 /* 09B8 */ beql   $t6, $at, .LA44
 /* 09BC */ lb     $t8, 0xA61($s0)
-/* 09C0 */ lw     $t7, GOT_D_8008C994($gp)
+/* 09C0 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 09C4 */ lw     $t7, 0x0($t7)
 /* 09C8 */ lw     $t8, 0x0($t7)
-/* 09CC */ lw     $t9, 0x1C($t8)  # D_8008C994[6]
+/* 09CC */ lw     $t9, 0x1C($t8)  # gDLL_hud[6]
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ bnez   $v0, .LA40
@@ -789,13 +789,13 @@ glabel DR_EarthWarrior_control
 /* 09E4 */ sll    $t2, $t0, 4
 /* 09E8 */ bltzl  $t2, .LA38
 /* 09EC */ lbu    $t6, 0xA60($s0)
-/* 09F0 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 09F0 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 09F4 */ lb     $a0, 0xA62($s0)
 /* 09F8 */ or     $a1, $s1, $zero
 /* 09FC */ lw     $t4, 0x0($t4)
 /* 0A00 */ addiu  $a2, $zero, -0x1
 /* 0A04 */ lw     $t5, 0x0($t4)
-/* 0A08 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0A08 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0A0C */ jalr   $t9
 /* 0A10 */ nop
 /* 0A14 */ lw     $gp, 0x28($sp)
@@ -872,13 +872,13 @@ glabel DR_EarthWarrior_func_ABC
 /* 0B10 */ nop
 /* 0B14 */ bc1fl  .LB48
 /* 0B18 */ lw     $ra, 0x1C($sp)
-/* 0B1C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0B1C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0B20 */ addiu  $a0, $zero, 0x34
 /* 0B24 */ addiu  $a1, $zero, 0x2
 /* 0B28 */ lw     $t6, 0x0($t6)
 /* 0B2C */ or     $a2, $zero, $zero
 /* 0B30 */ lw     $t7, 0x0($t6)
-/* 0B34 */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 0B34 */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 0B38 */ jalr   $t9
 /* 0B3C */ nop
 /* 0B40 */ lw     $gp, 0x18($sp)
@@ -1007,14 +1007,14 @@ glabel DR_EarthWarrior_func_B54
 /* 0D14 */ andi   $t5, $t4, 0x80
 /* 0D18 */ beql   $t5, $zero, .LD7C
 /* 0D1C */ addiu  $v0, $s0, 0x870
-/* 0D20 */ lw     $t6, GOT_D_8008C9A8($gp)
+/* 0D20 */ lw     $t6, GOT_gDLL_newlfx($gp)
 /* 0D24 */ sw     $v1, 0x2C($sp)
 /* 0D28 */ lw     $a0, 0x60($sp)
 /* 0D2C */ lw     $t6, 0x0($t6)
 /* 0D30 */ lui    $a1, 0x4300
 /* 0D34 */ addiu  $a0, $a0, 0xC
 /* 0D38 */ lw     $t7, 0x0($t6)
-/* 0D3C */ lw     $t9, 0x14($t7)  # D_8008C9A8[4]
+/* 0D3C */ lw     $t9, 0x14($t7)  # gDLL_newlfx[4]
 /* 0D40 */ jalr   $t9
 /* 0D44 */ nop
 /* 0D48 */ mtc1   $zero, $f18
@@ -1099,18 +1099,18 @@ glabel DR_EarthWarrior_func_B54
 /* 0E74 */ lbu    $a1, 0x18($t5)
 /* 0E78 */ beqz   $v0, .LEE8
 /* 0E7C */ lw     $gp, 0x20($sp)
-/* 0E80 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0E80 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0E84 */ lw     $a0, 0x28($sp)
 /* 0E88 */ lw     $t6, 0x0($t6)
 /* 0E8C */ lw     $t7, 0x0($t6)
-/* 0E90 */ lw     $t9, 0x90($t7)  # D_8008C9E4[35]
+/* 0E90 */ lw     $t9, 0x90($t7)  # gDLL_curves[35]
 /* 0E94 */ jalr   $t9
 /* 0E98 */ nop
 /* 0E9C */ beqz   $v0, .LF1C
 /* 0EA0 */ lw     $gp, 0x20($sp)
 /* 0EA4 */ lhu    $t8, 0xA58($s0)
 /* 0EA8 */ lbu    $t1, 0x861($s0)
-/* 0EAC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0EAC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0EB0 */ andi   $t0, $t8, 0xFEBF
 /* 0EB4 */ andi   $t2, $t1, 0xFFFD
 /* 0EB8 */ sh     $t0, 0xA58($s0)
@@ -1120,7 +1120,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0EC8 */ or     $a1, $s0, $zero
 /* 0ECC */ lw     $t4, 0x0($t3)
 /* 0ED0 */ addiu  $a2, $zero, 0x7
-/* 0ED4 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 0ED4 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 0ED8 */ jalr   $t9
 /* 0EDC */ nop
 /* 0EE0 */ b      .LF1C
@@ -1145,7 +1145,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0F1C */ lw     $t5, 0x60($sp)
 .LF20:
 /* 0F20 */ lw     $t6, 0x28($sp)
-/* 0F24 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0F24 */ lw     $t9, GOT_arctan2f($gp)
 /* 0F28 */ lwc1   $f16, 0xC($t5)
 /* 0F2C */ lwc1   $f4, 0x14($t5)
 /* 0F30 */ lwc1   $f18, 0x68($t6)
@@ -1156,7 +1156,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0F44 */ lw     $gp, 0x20($sp)
 /* 0F48 */ negu   $a0, $v0
 /* 0F4C */ sll    $t8, $a0, 16
-/* 0F50 */ lw     $t9, GOT_func_80016110($gp)
+/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0F54 */ sh     $v0, 0x3A($sp)
 /* 0F58 */ sra    $a0, $t8, 16
 /* 0F5C */ jalr   $t9
@@ -1167,7 +1167,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0F70 */ mul.s  $f16, $f8, $f10
 /* 0F74 */ swc1   $f16, 0x288($s0)
 /* 0F78 */ lh     $a0, 0x3A($sp)
-/* 0F7C */ lw     $t9, GOT_func_80016144($gp)
+/* 0F7C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0F80 */ negu   $a0, $a0
 /* 0F84 */ sll    $t1, $a0, 16
 /* 0F88 */ jalr   $t9
@@ -1202,7 +1202,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0FF4 */ sw     $t6, 0x0($s0)
 .LFF8:
 /* 0FF8 */ lw     $t7, 0x64($sp)
-/* 0FFC */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0FFC */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1000 */ lw     $t8, GOT_bss($gp)
 /* 1004 */ lw     $t0, GOT_bss($gp)
 /* 1008 */ mtc1   $t7, $f16
@@ -1215,7 +1215,7 @@ glabel DR_EarthWarrior_func_B54
 /* 1024 */ lw     $t2, 0x0($t1)
 /* 1028 */ lw     $a3, GOT_D_8008C958($gp)
 /* 102C */ lw     $a0, 0x60($sp)
-/* 1030 */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 1030 */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 1034 */ mfc1   $a2, $f16
 /* 1038 */ or     $a1, $s0, $zero
 /* 103C */ jalr   $t9
@@ -1280,7 +1280,7 @@ glabel DR_EarthWarrior_update
 /* 111C */ addiu  $at, $zero, 0x23
 /* 1120 */ beql   $t1, $at, .L137C
 /* 1124 */ lw     $ra, 0x2C($sp)
-/* 1128 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1128 */ lw     $t9, GOT_mathRnd($gp)
 /* 112C */ or     $a0, $zero, $zero
 /* 1130 */ addiu  $a1, $zero, 0x2
 /* 1134 */ jalr   $t9
@@ -1337,14 +1337,14 @@ glabel DR_EarthWarrior_update
 /* 11F0 */ ori    $t1, $t9, 0x80
 /* 11F4 */ sb     $t1, 0xA60($t0)
 .L11F8:
-/* 11F8 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 11F8 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 11FC */ sw     $t0, 0x54($sp)
 /* 1200 */ lw     $a0, 0x58($sp)
 /* 1204 */ lw     $t2, 0x0($t2)
 /* 1208 */ or     $a1, $s0, $zero
 /* 120C */ addiu  $a2, $zero, 0x6
 /* 1210 */ lw     $t3, 0x0($t2)
-/* 1214 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 1214 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 1218 */ jalr   $t9
 /* 121C */ nop
 /* 1220 */ lw     $gp, 0x28($sp)
@@ -1405,7 +1405,7 @@ glabel DR_EarthWarrior_update
 /* 12EC */ addiu  $at, $zero, 0x14
 /* 12F0 */ bnel   $t3, $at, .L1378
 /* 12F4 */ sw     $zero, 0x140($v1)
-/* 12F8 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 12F8 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 12FC */ sw     $zero, 0x10($sp)
 /* 1300 */ sw     $zero, 0x14($sp)
 /* 1304 */ lw     $t9, 0x0($t9)
@@ -1416,7 +1416,7 @@ glabel DR_EarthWarrior_update
 /* 1318 */ lw     $t4, 0x0($t9)
 /* 131C */ lw     $a1, GOT_data($gp)
 /* 1320 */ addiu  $a2, $zero, 0x7F
-/* 1324 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1324 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1328 */ or     $a3, $zero, $zero
 /* 132C */ lhu    $a1, %lo(data_28+2)($a1)
 /* 1330 */ jalr   $t9
@@ -1705,7 +1705,7 @@ glabel DR_EarthWarrior_func_1684
 /* 173C */ addiu  $s7, $zero, 0x1
 .L1740:
 /* 1740 */ lw     $t9, GOT_data($gp)
-/* 1744 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1744 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1748 */ sll    $t8, $s7, 1
 /* 174C */ addiu  $t9, $t9, %lo(data_0)
 /* 1750 */ addu   $t0, $t8, $t9
@@ -1717,7 +1717,7 @@ glabel DR_EarthWarrior_func_1684
 /* 1768 */ lw     $t2, 0x0($t1)
 /* 176C */ or     $a0, $s4, $zero
 /* 1770 */ addiu  $a2, $zero, 0x7F
-/* 1774 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1774 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1778 */ or     $a3, $zero, $zero
 /* 177C */ jalr   $t9
 /* 1780 */ nop
@@ -1732,7 +1732,7 @@ glabel DR_EarthWarrior_func_1684
 /* 17A0 */ lui    $at, 0x3F80
 /* 17A4 */ mtc1   $at, $f24
 /* 17A8 */ lw     $at, GOT_ro($gp)
-/* 17AC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 17AC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 17B0 */ addiu  $s1, $sp, 0x7C
 /* 17B4 */ lwc1   $f22, %lo(ro_34)($at)
 /* 17B8 */ lw     $at, GOT_ro($gp)
@@ -1749,7 +1749,7 @@ glabel DR_EarthWarrior_func_1684
 /* 17E0 */ addiu  $s7, $zero, 0x1
 .L17E4:
 /* 17E4 */ lw     $t5, GOT_data($gp)
-/* 17E8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 17E8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 17EC */ sll    $t4, $s7, 1
 /* 17F0 */ addiu  $t5, $t5, %lo(data_4)
 /* 17F4 */ addu   $t6, $t4, $t5
@@ -1761,7 +1761,7 @@ glabel DR_EarthWarrior_func_1684
 /* 180C */ lw     $t8, 0x0($t7)
 /* 1810 */ or     $a0, $s4, $zero
 /* 1814 */ addiu  $a2, $zero, 0x7F
-/* 1818 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1818 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 181C */ or     $a3, $zero, $zero
 /* 1820 */ jalr   $t9
 /* 1824 */ nop
@@ -1799,7 +1799,7 @@ glabel DR_EarthWarrior_func_1684
 .L18A0:
 /* 18A0 */ swc1   $f0, 0x84($sp)
 .L18A4:
-/* 18A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 18A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 18A8 */ addiu  $a0, $zero, 0x2
 /* 18AC */ addiu  $a1, $zero, 0x6
 /* 18B0 */ jalr   $t9
@@ -1809,7 +1809,7 @@ glabel DR_EarthWarrior_func_1684
 /* 18C0 */ beqz   $t2, .L1920
 /* 18C4 */ andi   $s0, $v0, 0xFF
 .L18C8:
-/* 18C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 18C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 18CC */ or     $a0, $zero, $zero
 /* 18D0 */ or     $a1, $zero, $zero
 /* 18D4 */ jalr   $t9
@@ -1821,7 +1821,7 @@ glabel DR_EarthWarrior_func_1684
 /* 18EC */ lw     $t5, 0x0($t4)
 /* 18F0 */ lw     $gp, 0x64($sp)
 /* 18F4 */ or     $a0, $s4, $zero
-/* 18F8 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 18F8 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 18FC */ addiu  $a1, $v0, 0x676
 /* 1900 */ or     $a2, $s1, $zero
 /* 1904 */ jalr   $t9
@@ -1914,7 +1914,7 @@ glabel DR_EarthWarrior_func_19DC
 /* 1A24 */ andi   $t7, $v0, 0x4000
 /* 1A28 */ beqz   $t7, .L1B60
 /* 1A2C */ lw     $gp, 0x38($sp)
-/* 1A30 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 1A30 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 1A34 */ sw     $zero, 0x10($sp)
 /* 1A38 */ or     $a0, $s0, $zero
 /* 1A3C */ lw     $t8, 0x0($t8)
@@ -1922,14 +1922,14 @@ glabel DR_EarthWarrior_func_19DC
 /* 1A44 */ or     $a2, $zero, $zero
 /* 1A48 */ lw     $t9, 0x0($t8)
 /* 1A4C */ or     $a3, $zero, $zero
-/* 1A50 */ lw     $t9, 0x4($t9)  # D_8008C9A0[0]
+/* 1A50 */ lw     $t9, 0x4($t9)  # gDLL_amseq2[0]
 /* 1A54 */ jalr   $t9
 /* 1A58 */ nop
 /* 1A5C */ lwc1   $f4, 0xC($s0)
 /* 1A60 */ lw     $gp, 0x38($sp)
 /* 1A64 */ swc1   $f4, 0x48($sp)
 /* 1A68 */ lwc1   $f6, 0x10($s0)
-/* 1A6C */ lw     $t9, GOT_func_80016110($gp)
+/* 1A6C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1A70 */ swc1   $f6, 0x4C($sp)
 /* 1A74 */ lwc1   $f8, 0x14($s0)
 /* 1A78 */ swc1   $f8, 0x50($sp)
@@ -1943,7 +1943,7 @@ glabel DR_EarthWarrior_func_19DC
 /* 1A98 */ lwc1   $f10, 0x48($sp)
 /* 1A9C */ lw     $gp, 0x38($sp)
 /* 1AA0 */ mul.s  $f18, $f0, $f16
-/* 1AA4 */ lw     $t9, GOT_func_80016144($gp)
+/* 1AA4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1AA8 */ add.s  $f4, $f10, $f18
 /* 1AAC */ swc1   $f4, 0x48($sp)
 /* 1AB0 */ lh     $a0, 0x0($s0)
@@ -1981,14 +1981,14 @@ glabel DR_EarthWarrior_func_19DC
 .L1B30:
 /* 1B30 */ sb     $zero, 0xA5E($s1)
 .L1B34:
-/* 1B34 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 1B34 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 1B38 */ lbu    $a0, 0xA5E($s1)
 /* 1B3C */ or     $a1, $s0, $zero
 /* 1B40 */ lw     $t8, 0x0($t8)
 /* 1B44 */ addiu  $a2, $zero, -0x1
 /* 1B48 */ addiu  $a0, $a0, 0x7
 /* 1B4C */ lw     $t9, 0x0($t8)
-/* 1B50 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 1B50 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 1B54 */ jalr   $t9
 /* 1B58 */ nop
 /* 1B5C */ lw     $gp, 0x38($sp)
@@ -1997,7 +1997,7 @@ glabel DR_EarthWarrior_func_19DC
 .L1B64:
 /* 1B64 */ bnel   $v1, $zero, .L1BA4
 /* 1B68 */ sltiu  $v0, $v1, 0x1
-/* 1B6C */ lw     $t0, GOT_D_8008C9A0($gp)
+/* 1B6C */ lw     $t0, GOT_gDLL_amseq2($gp)
 /* 1B70 */ sw     $zero, 0x10($sp)
 /* 1B74 */ or     $a0, $s0, $zero
 /* 1B78 */ lw     $t0, 0x0($t0)
@@ -2005,7 +2005,7 @@ glabel DR_EarthWarrior_func_19DC
 /* 1B80 */ or     $a2, $zero, $zero
 /* 1B84 */ lw     $t1, 0x0($t0)
 /* 1B88 */ or     $a3, $zero, $zero
-/* 1B8C */ lw     $t9, 0x4($t1)  # D_8008C9A0[0]
+/* 1B8C */ lw     $t9, 0x4($t1)  # gDLL_amseq2[0]
 /* 1B90 */ jalr   $t9
 /* 1B94 */ nop
 /* 1B98 */ lw     $gp, 0x38($sp)
@@ -2046,7 +2046,7 @@ glabel DR_EarthWarrior_func_1BE0
 /* 1C04 */ sw     $a2, 0x90($sp)
 /* 1C08 */ sw     $a3, 0x94($sp)
 /* 1C0C */ lwc1   $f4, 0xC($s0)
-/* 1C10 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1C10 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1C14 */ lui    $at, 0x3F80
 /* 1C18 */ swc1   $f4, 0x3C($sp)
 /* 1C1C */ lwc1   $f6, 0x10($s0)
@@ -2068,7 +2068,7 @@ glabel DR_EarthWarrior_func_1BE0
 /* 1C5C */ lw     $gp, 0x28($sp)
 /* 1C60 */ lw     $t0, 0x90($sp)
 /* 1C64 */ sw     $t9, 0x10($sp)
-/* 1C68 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1C68 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1C6C */ lw     $t1, 0x94($sp)
 /* 1C70 */ addiu  $a0, $sp, 0x48
 /* 1C74 */ addiu  $a1, $zero, 0x0
@@ -2217,7 +2217,7 @@ glabel DR_EarthWarrior_func_1DC8
 /* 1E54 */ lw     $gp, 0x20($sp)
 /* 1E58 */ lwc1   $f16, 0x4($t8)
 /* 1E5C */ addiu  $a1, $sp, 0x28
-/* 1E60 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1E60 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1E64 */ div.s  $f18, $f10, $f16
 /* 1E68 */ lw     $a0, GOT_bss($gp)
 /* 1E6C */ addiu  $a0, $a0, %lo(bss_28)
@@ -2327,8 +2327,8 @@ glabel DR_EarthWarrior_func_1EBC
 /* 1FF0 */ addiu  $s7, $zero, 0xE
 /* 1FF4 */ blez   $a0, .L2140
 /* 1FF8 */ addiu  $s1, $zero, 0xA
-/* 1FFC */ lw     $s6, GOT_D_8008C9A4($gp)
-/* 2000 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1FFC */ lw     $s6, GOT_gDLL_amsfx($gp)
+/* 2000 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 2004 */ lbu    $v0, 0x8E($s4)
 .L2008:
 /* 2008 */ beq    $v0, $s1, .L2020
@@ -2348,7 +2348,7 @@ glabel DR_EarthWarrior_func_1EBC
 /* 2038 */ lw     $t4, 0x0($t3)
 /* 203C */ or     $a0, $s3, $zero
 /* 2040 */ addiu  $a1, $zero, 0x57
-/* 2044 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 2044 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 2048 */ addiu  $a2, $zero, 0x7F
 /* 204C */ or     $a3, $zero, $zero
 /* 2050 */ jalr   $t9
@@ -2360,7 +2360,7 @@ glabel DR_EarthWarrior_func_1EBC
 /* 2068 */ lw     $t6, 0x0($t5)
 /* 206C */ lw     $gp, 0x50($sp)
 /* 2070 */ or     $a0, $s3, $zero
-/* 2074 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 2074 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 2078 */ addiu  $a1, $zero, 0x9E
 /* 207C */ addiu  $a2, $zero, 0x7F
 /* 2080 */ jalr   $t9
@@ -2375,7 +2375,7 @@ glabel DR_EarthWarrior_func_1EBC
 /* 20A0 */ lw     $t0, 0x0($t8)
 /* 20A4 */ or     $a0, $s3, $zero
 /* 20A8 */ addiu  $a1, $zero, 0x3C
-/* 20AC */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 20AC */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 20B0 */ or     $a2, $zero, $zero
 /* 20B4 */ addiu  $a3, $zero, 0x2
 /* 20B8 */ jalr   $t9
@@ -2481,14 +2481,14 @@ glabel DR_EarthWarrior_func_21DC
 /* 2220 */ lw     $gp, 0x18($sp)
 /* 2224 */ beqz   $t7, .L22D8
 /* 2228 */ nop
-/* 222C */ lw     $t9, GOT_func_800155C4($gp)
+/* 222C */ lw     $t9, GOT_mathRnd($gp)
 /* 2230 */ or     $a0, $zero, $zero
 /* 2234 */ addiu  $a1, $zero, 0x5
 /* 2238 */ jalr   $t9
 /* 223C */ nop
 /* 2240 */ bnez   $v0, .L2290
 /* 2244 */ lw     $gp, 0x18($sp)
-/* 2248 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2248 */ lw     $t9, GOT_mathRnd($gp)
 /* 224C */ or     $a0, $zero, $zero
 /* 2250 */ addiu  $a1, $zero, 0x1
 /* 2254 */ jalr   $t9
@@ -2597,14 +2597,14 @@ glabel DR_EarthWarrior_func_21DC
 /* 23D4 */ b      .L2440
 /* 23D8 */ addiu  $v0, $zero, 0x6
 .L23DC:
-/* 23DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 23DC */ lw     $t9, GOT_mathRnd($gp)
 /* 23E0 */ or     $a0, $zero, $zero
 /* 23E4 */ addiu  $a1, $zero, 0x3C
 /* 23E8 */ jalr   $t9
 /* 23EC */ nop
 /* 23F0 */ bnez   $v0, .L243C
 /* 23F4 */ lw     $gp, 0x18($sp)
-/* 23F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 23F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 23FC */ or     $a0, $zero, $zero
 /* 2400 */ addiu  $a1, $zero, 0x2
 /* 2404 */ jalr   $t9
@@ -2782,7 +2782,7 @@ glabel DR_EarthWarrior_func_2454
 /* 2680 */ lwc1   $f4, %lo(ro_7C)($at)
 /* 2684 */ swc1   $f4, 0x298($s0)
 .L2688:
-/* 2688 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2688 */ lw     $t9, GOT_mathRnd($gp)
 /* 268C */ or     $a0, $zero, $zero
 /* 2690 */ addiu  $a1, $zero, 0x1E
 /* 2694 */ jalr   $t9
@@ -2790,7 +2790,7 @@ glabel DR_EarthWarrior_func_2454
 /* 269C */ lw     $gp, 0x18($sp)
 /* 26A0 */ bnez   $v0, .L26EC
 /* 26A4 */ lw     $v1, 0x24($sp)
-/* 26A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 26A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 26AC */ or     $a0, $zero, $zero
 /* 26B0 */ addiu  $a1, $zero, 0x4
 /* 26B4 */ jalr   $t9
@@ -3066,7 +3066,7 @@ glabel DR_EarthWarrior_func_2860
 /* 2A94 */ lh     $a0, 0x2($t8)
 /* 2A98 */ blez   $a0, .L2AD4
 /* 2A9C */ nop
-/* 2AA0 */ lw     $t9, GOT_func_80016110($gp)
+/* 2AA0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2AA4 */ sw     $t1, 0x20($sp)
 /* 2AA8 */ swc1   $f12, 0x38($sp)
 /* 2AAC */ jalr   $t9
@@ -3080,7 +3080,7 @@ glabel DR_EarthWarrior_func_2860
 /* 2ACC */ b      .L2B04
 /* 2AD0 */ sub.s  $f12, $f12, $f10
 .L2AD4:
-/* 2AD4 */ lw     $t9, GOT_func_80016110($gp)
+/* 2AD4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2AD8 */ sw     $t1, 0x20($sp)
 /* 2ADC */ swc1   $f12, 0x38($sp)
 /* 2AE0 */ jalr   $t9
@@ -3131,7 +3131,7 @@ glabel DR_EarthWarrior_func_2860
 .L2B88:
 /* 2B88 */ lw     $at, GOT_ro($gp)
 /* 2B8C */ lwc1   $f8, 0x28C($s0)
-/* 2B90 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2B90 */ lw     $t9, GOT_mathRnd($gp)
 /* 2B94 */ lwc1   $f10, %lo(ro_A0)($at)
 /* 2B98 */ lui    $at, 0x4248
 /* 2B9C */ mtc1   $at, $f6
@@ -3154,7 +3154,7 @@ glabel DR_EarthWarrior_func_2860
 /* 2BE0 */ lw     $t1, 0x20($sp)
 /* 2BE4 */ bnez   $v0, .L2C54
 /* 2BE8 */ lwc1   $f2, 0x34($sp)
-/* 2BEC */ lw     $t9, GOT_func_800155C4($gp)
+/* 2BEC */ lw     $t9, GOT_mathRnd($gp)
 /* 2BF0 */ or     $a0, $zero, $zero
 /* 2BF4 */ addiu  $a1, $zero, 0x3
 /* 2BF8 */ sw     $v1, 0x44($sp)
@@ -3387,13 +3387,13 @@ glabel DR_EarthWarrior_func_2D80
 /* 2F44 */ addiu  $at, $zero, 0x14
 /* 2F48 */ bnel   $t4, $at, .L2F7C
 /* 2F4C */ or     $v0, $zero, $zero
-/* 2F50 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 2F50 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 2F54 */ or     $a1, $s0, $zero
 /* 2F58 */ lw     $a2, 0x30($sp)
 /* 2F5C */ lw     $t5, 0x0($t5)
 /* 2F60 */ addiu  $a3, $zero, 0x1
 /* 2F64 */ lw     $t6, 0x0($t5)
-/* 2F68 */ lw     $t9, 0x20($t6)  # D_8008C9C8[7]
+/* 2F68 */ lw     $t9, 0x20($t6)  # gDLL_objfsa[7]
 /* 2F6C */ jalr   $t9
 /* 2F70 */ nop
 /* 2F74 */ lw     $gp, 0x18($sp)
@@ -3667,7 +3667,7 @@ glabel DR_EarthWarrior_func_32EC
 /* 3334 */ bnel   $a1, $at, .L340C
 /* 3338 */ addiu  $v0, $zero, 0x1
 /* 333C */ lhu    $t7, 0xA58($v1)
-/* 3340 */ lw     $t0, GOT_D_8008C9D4($gp)
+/* 3340 */ lw     $t0, GOT_gDLL_subtitles($gp)
 /* 3344 */ addiu  $t9, $zero, 0xA
 /* 3348 */ ori    $t8, $t7, 0x80
 /* 334C */ sh     $t8, 0xA58($v1)
@@ -3677,7 +3677,7 @@ glabel DR_EarthWarrior_func_32EC
 /* 335C */ sw     $v1, 0x2C($sp)
 /* 3360 */ lw     $t1, 0x0($t0)
 /* 3364 */ addiu  $a1, $zero, 0xCF
-/* 3368 */ lw     $t9, 0x24($t1)  # D_8008C9D4[8]
+/* 3368 */ lw     $t9, 0x24($t1)  # gDLL_subtitles[8]
 /* 336C */ jalr   $t9
 /* 3370 */ nop
 /* 3374 */ lw     $gp, 0x20($sp)
@@ -3709,13 +3709,13 @@ glabel DR_EarthWarrior_func_32EC
 /* 33D4 */ lw     $gp, 0x20($sp)
 /* 33D8 */ addiu  $a1, $zero, 0xD0
 /* 33DC */ lhu    $t3, 0xA58($v1)
-/* 33E0 */ lw     $t5, GOT_D_8008C9D4($gp)
+/* 33E0 */ lw     $t5, GOT_gDLL_subtitles($gp)
 /* 33E4 */ andi   $t4, $t3, 0xFF7F
 /* 33E8 */ sh     $t4, 0xA58($v1)
 /* 33EC */ lw     $t5, 0x0($t5)
 /* 33F0 */ lh     $a0, 0x46($s0)
 /* 33F4 */ lw     $t6, 0x0($t5)
-/* 33F8 */ lw     $t9, 0x24($t6)  # D_8008C9D4[8]
+/* 33F8 */ lw     $t9, 0x24($t6)  # gDLL_subtitles[8]
 /* 33FC */ jalr   $t9
 /* 3400 */ nop
 /* 3404 */ lw     $gp, 0x20($sp)

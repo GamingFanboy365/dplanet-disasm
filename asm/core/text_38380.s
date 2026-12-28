@@ -126,7 +126,8 @@ glabel func_80037910
     /* 38520 80037920 00000000 */   nop
 endlabel func_80037910
 
-glabel func_80037924
+/* DKR 68% (gfxtask_wait). */
+glabel rcpWaitGfxTask
     /* 38524 80037924 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 38528 80037928 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3852C 8003792C 3C0E8009 */  lui        $t6, %hi(D_800917C8)
@@ -150,7 +151,7 @@ glabel func_80037924
     /* 3856C 8003796C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 38570 80037970 03E00008 */  jr         $ra
     /* 38574 80037974 00000000 */   nop
-endlabel func_80037924
+endlabel rcpWaitGfxTask
 
 glabel func_80037978
     /* 38578 80037978 AFA40000 */  sw         $a0, 0x0($sp)
@@ -180,7 +181,8 @@ glabel func_8003798C
     /* 385CC 800379CC 00000000 */   nop
 endlabel func_8003798C
 
-glabel func_800379D0
+/* DKR 81% (bgdraw_fillcolour). */
+glabel rcpSetFillColour
     /* 385D0 800379D0 3C038009 */  lui        $v1, %hi(D_800917AC)
     /* 385D4 800379D4 246317AC */  addiu      $v1, $v1, %lo(D_800917AC)
     /* 385D8 800379D8 00047200 */  sll        $t6, $a0, 8
@@ -198,7 +200,7 @@ glabel func_800379D0
     /* 38608 80037A08 AC6E0000 */  sw         $t6, 0x0($v1)
     /* 3860C 80037A0C 03E00008 */  jr         $ra
     /* 38610 80037A10 00000000 */   nop
-endlabel func_800379D0
+endlabel rcpSetFillColour
 
 glabel func_80037A14
     /* 38614 80037A14 27BDFF88 */  addiu      $sp, $sp, -0x78
@@ -539,7 +541,8 @@ glabel func_80037EC8
     /* 38B18 80037F18 00000000 */   nop
 endlabel func_80037EC8
 
-glabel func_80037F1C
+/* DKR 100% (gfxtask_init). */
+glabel rcpInitGfxTask
     /* 38B1C 80037F1C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 38B20 80037F20 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 38B24 80037F24 0C00EDF5 */  jal        func_8003B7D4
@@ -568,7 +571,7 @@ glabel func_80037F1C
     /* 38B80 80037F80 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 38B84 80037F84 03E00008 */  jr         $ra
     /* 38B88 80037F88 00000000 */   nop
-endlabel func_80037F1C
+endlabel rcpInitGfxTask
 
 glabel func_80037F8C
     /* 38B8C 80037F8C 3C018009 */  lui        $at, %hi(D_800917BC)
@@ -2402,8 +2405,8 @@ glabel func_8003997C
     /* 3A5F0 800399F0 0480008E */  bltz       $a0, .L80039C2C
     /* 3A5F4 800399F4 03D94024 */   and       $t0, $fp, $t9
     /* 3A5F8 800399F8 1100008C */  beqz       $t0, .L80039C2C
-    /* 3A5FC 800399FC 3C098009 */   lui       $t1, %hi(D_8008C9E4)
-    /* 3A600 80039A00 8D29C9E4 */  lw         $t1, %lo(D_8008C9E4)($t1)
+    /* 3A5FC 800399FC 3C098009 */   lui       $t1, %hi(gDLL_curves)
+    /* 3A600 80039A00 8D29C9E4 */  lw         $t1, %lo(gDLL_curves)($t1)
     /* 3A604 80039A04 8D2A0000 */  lw         $t2, 0x0($t1)
     /* 3A608 80039A08 8D59001C */  lw         $t9, 0x1C($t2)
     /* 3A60C 80039A0C 0320F809 */  jalr       $t9
@@ -3108,7 +3111,8 @@ glabel func_8003A298
     /* 3AFAC 8003A3AC 00000000 */   nop
 endlabel func_8003A298
 
-glabel func_8003A3B0
+/* DKR gzip_init; allocates the tables of the inflate routines. */
+glabel rzipInit
     /* 3AFB0 8003A3B0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3AFB4 8003A3B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3AFB8 8003A3B8 3C057F7F */  lui        $a1, (0x7F7F7FFF >> 16)
@@ -3135,9 +3139,10 @@ glabel func_8003A3B0
     /* 3B00C 8003A40C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3B010 8003A410 03E00008 */  jr         $ra
     /* 3B014 8003A414 00000000 */   nop
-endlabel func_8003A3B0
+endlabel rzipInit
 
-glabel func_8003A418
+/* Little-endian 32-bit read. DKR 92% (byteswap32). */
+glabel rzipReadSize
     /* 3B018 8003A418 908E0001 */  lbu        $t6, 0x1($a0)
     /* 3B01C 8003A41C 90830000 */  lbu        $v1, 0x0($a0)
     /* 3B020 8003A420 90980002 */  lbu        $t8, 0x2($a0)
@@ -3151,7 +3156,7 @@ glabel func_8003A418
     /* 3B040 8003A440 00691025 */  or         $v0, $v1, $t1
     /* 3B044 8003A444 03E00008 */  jr         $ra
     /* 3B048 8003A448 00000000 */   nop
-endlabel func_8003A418
+endlabel rzipReadSize
 
 glabel func_8003A44C
     /* 3B04C 8003A44C 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -3176,7 +3181,7 @@ glabel func_8003A44C
     /* 3B094 8003A494 24070008 */   addiu     $a3, $zero, 0x8
   .L8003A498:
     /* 3B098 8003A498 3C048009 */  lui        $a0, %hi(D_800918B4)
-    /* 3B09C 8003A49C 0C00E906 */  jal        func_8003A418
+    /* 3B09C 8003A49C 0C00E906 */  jal        rzipReadSize
     /* 3B0A0 8003A4A0 8C8418B4 */   lw        $a0, %lo(D_800918B4)($a0)
     /* 3B0A4 8003A4A4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 3B0A8 8003A4A8 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -3201,12 +3206,12 @@ glabel func_8003A4B4
     /* 3B0E8 8003A4E8 3C01800B */  lui        $at, %hi(D_800B4934)
     /* 3B0EC 8003A4EC AC204934 */  sw         $zero, %lo(D_800B4934)($at)
     /* 3B0F0 8003A4F0 3C01800B */  lui        $at, %hi(D_800B4930)
-    /* 3B0F4 8003A4F4 0C00EAD4 */  jal        func_8003AB50
+    /* 3B0F4 8003A4F4 0C00EAD4 */  jal        rzipInflateBlock
     /* 3B0F8 8003A4F8 AC204930 */   sw        $zero, %lo(D_800B4930)($at)
     /* 3B0FC 8003A4FC 50400006 */  beql       $v0, $zero, .L8003A518
     /* 3B100 8003A500 8FA40028 */   lw        $a0, 0x28($sp)
   .L8003A504:
-    /* 3B104 8003A504 0C00EAD4 */  jal        func_8003AB50
+    /* 3B104 8003A504 0C00EAD4 */  jal        rzipInflateBlock
     /* 3B108 8003A508 00000000 */   nop
     /* 3B10C 8003A50C 1440FFFD */  bnez       $v0, .L8003A504
     /* 3B110 8003A510 00000000 */   nop
@@ -3222,7 +3227,8 @@ glabel func_8003A4B4
     /* 3B130 8003A530 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel func_8003A4B4
 
-glabel func_8003A534
+/* DKR 85% (gzip_huft_build). */
+glabel rzipHuftBuild
     /* 3B134 8003A534 27BDFA08 */  addiu      $sp, $sp, -0x5F8
     /* 3B138 8003A538 AFB20020 */  sw         $s2, 0x20($sp)
     /* 3B13C 8003A53C AFB1001C */  sw         $s1, 0x1C($sp)
@@ -3653,5 +3659,5 @@ glabel func_8003A534
     /* 3B740 8003AB40 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 3B744 8003AB44 03E00008 */  jr         $ra
     /* 3B748 8003AB48 27BD05F8 */   addiu     $sp, $sp, 0x5F8
-endlabel func_8003A534
+endlabel rzipHuftBuild
     /* 3B74C 8003AB4C 00000000 */  nop

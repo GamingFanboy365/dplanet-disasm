@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import D_8008C958, 0x18
 got_import func_80023914, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import D_8008C950, 0x24
 got_import sqrtf, 0x28
-got_import D_8008C9B4, 0x2C
-got_import D_8008C9B8, 0x30
-got_import D_8008C9C4, 0x34
+got_import gDLL_expgfx, 0x2C
+got_import gDLL_modgfx, 0x30
+got_import gDLL_partfx, 0x34
 got_import dllLoad, 0x38
 got_import dllFree, 0x3C
 dll_gp_relocs
@@ -130,7 +130,7 @@ glabel FXEmit_setup
 /* 013C */ sh     $t2, 0x1A($v1)
 /* 0140 */ lwc1   $f10, 0xC($a2)
 /* 0144 */ swc1   $f10, 0x4($v1)
-/* 0148 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0148 */ lw     $t9, GOT_mathRnd($gp)
 /* 014C */ sw     $v1, 0x24($sp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
@@ -230,7 +230,7 @@ glabel FXEmit_control
 /* 02BC */ lh     $v0, 0x2A($t0)
 /* 02C0 */ beqz   $v0, .L320
 /* 02C4 */ nop
-/* 02C8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02C8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 02CC */ sw     $zero, 0x10($sp)
 /* 02D0 */ sw     $zero, 0x14($sp)
 /* 02D4 */ lw     $t7, 0x0($t7)
@@ -241,7 +241,7 @@ glabel FXEmit_control
 /* 02E8 */ lw     $t8, 0x0($t7)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ andi   $a1, $v0, 0xFFFF
-/* 02F4 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 02F4 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02F8 */ addiu  $a2, $zero, 0x7F
 /* 02FC */ or     $a3, $zero, $zero
 /* 0300 */ jalr   $t9
@@ -483,19 +483,19 @@ glabel FXEmit_free
 /* 0640 */ sw     $gp, 0x18($sp)
 /* 0644 */ sw     $a0, 0x20($sp)
 /* 0648 */ sw     $a1, 0x24($sp)
-/* 064C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 064C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0650 */ lw     $a0, 0x20($sp)
 /* 0654 */ lw     $t6, 0x0($t6)
 /* 0658 */ lw     $t7, 0x0($t6)
-/* 065C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 065C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x18($sp)
 /* 066C */ lw     $a0, 0x20($sp)
-/* 0670 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0670 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0674 */ lw     $t8, 0x0($t8)
 /* 0678 */ lw     $t0, 0x0($t8)
-/* 067C */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 067C */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
 /* 0688 */ lw     $gp, 0x18($sp)
@@ -768,7 +768,7 @@ glabel FXEmit_func_8E8
 /* 0A34 */ nop
 /* 0A38 */ blez   $v1, .LD3C
 /* 0A3C */ or     $s0, $zero, $zero
-/* 0A40 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0A40 */ lw     $s1, GOT_gDLL_partfx($gp)
 .LA44:
 /* 0A44 */ lw     $t1, 0x0($s1)
 /* 0A48 */ lh     $a1, 0xA($s2)
@@ -778,7 +778,7 @@ glabel FXEmit_func_8E8
 /* 0A58 */ lw     $t2, 0x0($t1)
 /* 0A5C */ or     $a0, $s4, $zero
 /* 0A60 */ addiu  $a2, $sp, 0x48
-/* 0A64 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0A64 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0A68 */ or     $a3, $s3, $zero
 /* 0A6C */ jalr   $t9
 /* 0A70 */ nop
@@ -792,7 +792,7 @@ glabel FXEmit_func_8E8
 /* 0A90 */ b      .LD40
 /* 0A94 */ lw     $ra, 0x3C($sp)
 .LA98:
-/* 0A98 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0A98 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0A9C */ lh     $a1, 0xC($s2)
 /* 0AA0 */ addiu  $t6, $zero, -0x1
 /* 0AA4 */ lw     $t7, 0x0($s1)
@@ -801,7 +801,7 @@ glabel FXEmit_func_8E8
 /* 0AB0 */ lw     $t8, 0x0($t7)
 /* 0AB4 */ or     $a0, $s4, $zero
 /* 0AB8 */ addiu  $a2, $sp, 0x48
-/* 0ABC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0ABC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0AC0 */ or     $a3, $s3, $zero
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop
@@ -816,7 +816,7 @@ glabel FXEmit_func_8E8
 /* 0AE8 */ nop
 /* 0AEC */ blez   $v1, .LD3C
 /* 0AF0 */ or     $s0, $zero, $zero
-/* 0AF4 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0AF4 */ lw     $s1, GOT_gDLL_partfx($gp)
 .LAF8:
 /* 0AF8 */ lw     $t1, 0x0($s1)
 /* 0AFC */ lh     $a1, 0xA($s2)
@@ -826,7 +826,7 @@ glabel FXEmit_func_8E8
 /* 0B0C */ lw     $t2, 0x0($t1)
 /* 0B10 */ or     $a0, $s4, $zero
 /* 0B14 */ or     $a2, $zero, $zero
-/* 0B18 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0B18 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0B1C */ or     $a3, $s3, $zero
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
@@ -840,7 +840,7 @@ glabel FXEmit_func_8E8
 /* 0B44 */ b      .LD40
 /* 0B48 */ lw     $ra, 0x3C($sp)
 .LB4C:
-/* 0B4C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0B4C */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0B50 */ lh     $a1, 0xA($s2)
 /* 0B54 */ addiu  $t6, $zero, -0x1
 /* 0B58 */ lw     $t7, 0x0($s1)
@@ -849,7 +849,7 @@ glabel FXEmit_func_8E8
 /* 0B64 */ lw     $t8, 0x0($t7)
 /* 0B68 */ or     $a0, $s4, $zero
 /* 0B6C */ or     $a2, $zero, $zero
-/* 0B70 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0B70 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0B74 */ or     $a3, $s3, $zero
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop

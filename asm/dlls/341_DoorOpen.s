@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9C4, 0x18
-got_import D_8008C9B4, 0x1C
-got_import D_8008C9B8, 0x20
+got_import gDLL_partfx, 0x18
+got_import gDLL_expgfx, 0x1C
+got_import gDLL_modgfx, 0x20
 got_import dllFree, 0x24
 dll_gp_relocs
     .word DoorOpen_setup
@@ -134,7 +134,7 @@ glabel DoorOpen_control
 /* 0168 */ lw     $gp, 0x20($sp)
 /* 016C */ beqz   $v0, .L1F4
 /* 0170 */ lw     $v1, 0x2C($sp)
-/* 0174 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0174 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0178 */ addiu  $t8, $zero, 0x1
 /* 017C */ sb     $t8, 0xA($v1)
 /* 0180 */ lw     $t0, 0x0($t0)
@@ -145,7 +145,7 @@ glabel DoorOpen_control
 /* 0194 */ lw     $t1, 0x0($t0)
 /* 0198 */ lw     $a0, 0x30($sp)
 /* 019C */ addiu  $a1, $zero, 0x28A
-/* 01A0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 01A0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 01A4 */ or     $a2, $zero, $zero
 /* 01A8 */ addiu  $a3, $zero, 0x4
 /* 01AC */ jalr   $t9
@@ -198,19 +198,19 @@ glabel DoorOpen_free
 /* 023C */ sw     $gp, 0x18($sp)
 /* 0240 */ sw     $a0, 0x20($sp)
 /* 0244 */ sw     $a1, 0x24($sp)
-/* 0248 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0248 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 024C */ lw     $a0, 0x20($sp)
 /* 0250 */ lw     $t6, 0x0($t6)
 /* 0254 */ lw     $t7, 0x0($t6)
-/* 0258 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0258 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x18($sp)
 /* 0268 */ lw     $a0, 0x20($sp)
-/* 026C */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 026C */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0270 */ lw     $t8, 0x0($t8)
 /* 0274 */ lw     $t0, 0x0($t8)
-/* 0278 */ lw     $t9, 0x18($t0)  # D_8008C9B8[5]
+/* 0278 */ lw     $t9, 0x18($t0)  # gDLL_modgfx[5]
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lw     $gp, 0x18($sp)

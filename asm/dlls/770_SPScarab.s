@@ -15,18 +15,18 @@ dll_export SPScarab_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80016110, 0x10
-got_import func_80016144, 0x14
-got_import func_800155C4, 0x18
+got_import sinCosF_A, 0x10
+got_import sinCosF_B, 0x14
+got_import mathRnd, 0x18
 got_import D_8008C958, 0x1C
 got_import func_800239C0, 0x20
 got_import func_80059C40, 0x24
 got_import func_80016820, 0x28
-got_import func_800160E0, 0x2C
+got_import arctan2f, 0x2C
 got_import func_80023914, 0x30
 got_import func_800162C8, 0x34
-got_import D_8008C9A4, 0x38
-got_import D_8008C9C4, 0x3C
+got_import gDLL_amsfx, 0x38
+got_import gDLL_partfx, 0x3C
 dll_gp_relocs
     .word SPScarab_setup
     .word SPScarab_control
@@ -66,7 +66,7 @@ glabel SPScarab_setup
 /* 0058 */ lb     $t9, 0x18($s0)
 /* 005C */ sll    $t0, $t9, 8
 /* 0060 */ sh     $t0, 0x0($a2)
-/* 0064 */ lw     $t9, GOT_func_80016110($gp)
+/* 0064 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0068 */ lh     $a0, 0x0($a2)
 /* 006C */ sw     $a2, 0x28($sp)
 /* 0070 */ jalr   $t9
@@ -76,7 +76,7 @@ glabel SPScarab_setup
 /* 0080 */ neg.s  $f4, $f0
 /* 0084 */ lh     $a0, 0x0($a2)
 /* 0088 */ swc1   $f4, 0x24($a2)
-/* 008C */ lw     $t9, GOT_func_80016144($gp)
+/* 008C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $a2, 0x28($sp)
@@ -93,7 +93,7 @@ glabel SPScarab_setup
 /* 00C4 */ nop
 /* 00C8 */ cvt.s.w $f10, $f8
 /* 00CC */ swc1   $f10, 0x0($t3)
-/* 00D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ mtc1   $v0, $f16
@@ -202,7 +202,7 @@ glabel SPScarab_control
 /* 0264 */ lwc1   $f4, 0x54($sp)
 /* 0268 */ lwc1   $f12, 0x24($s0)
 /* 026C */ swc1   $f4, 0x2C($s0)
-/* 0270 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0270 */ lw     $t9, GOT_arctan2f($gp)
 /* 0274 */ lwc1   $f14, 0x2C($s0)
 /* 0278 */ neg.s  $f12, $f12
 /* 027C */ jalr   $t9
@@ -226,7 +226,7 @@ glabel SPScarab_control
 /* 02C0 */ nop
 /* 02C4 */ bc1fl  .L40C
 /* 02C8 */ lw     $ra, 0x34($sp)
-/* 02CC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 02CC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 02D0 */ sw     $zero, 0x10($sp)
 /* 02D4 */ sw     $zero, 0x14($sp)
 /* 02D8 */ lw     $t1, 0x0($t1)
@@ -235,14 +235,14 @@ glabel SPScarab_control
 /* 02E4 */ lw     $t2, 0x0($t1)
 /* 02E8 */ addiu  $a1, $zero, 0x6CA
 /* 02EC */ addiu  $a2, $zero, 0x7F
-/* 02F0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 02F0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 02F4 */ or     $a3, $zero, $zero
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x30($sp)
 /* 0304 */ addiu  $t3, $zero, -0x1
 /* 0308 */ sw     $t3, 0x10($sp)
-/* 030C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 030C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0310 */ sw     $zero, 0x14($sp)
 /* 0314 */ or     $a0, $s0, $zero
 /* 0318 */ lw     $t4, 0x0($t4)
@@ -250,13 +250,13 @@ glabel SPScarab_control
 /* 0320 */ or     $a2, $zero, $zero
 /* 0324 */ lw     $t5, 0x0($t4)
 /* 0328 */ addiu  $a3, $zero, 0x1
-/* 032C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 032C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x30($sp)
 /* 033C */ addiu  $t6, $zero, -0x1
 /* 0340 */ sw     $t6, 0x10($sp)
-/* 0344 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0344 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0348 */ sw     $zero, 0x14($sp)
 /* 034C */ or     $a0, $s0, $zero
 /* 0350 */ lw     $t7, 0x0($t7)
@@ -264,13 +264,13 @@ glabel SPScarab_control
 /* 0358 */ or     $a2, $zero, $zero
 /* 035C */ lw     $t8, 0x0($t7)
 /* 0360 */ addiu  $a3, $zero, 0x1
-/* 0364 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0364 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x30($sp)
 /* 0374 */ addiu  $t0, $zero, -0x1
 /* 0378 */ sw     $t0, 0x10($sp)
-/* 037C */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 037C */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0380 */ sw     $zero, 0x14($sp)
 /* 0384 */ or     $a0, $s0, $zero
 /* 0388 */ lw     $t1, 0x0($t1)
@@ -278,7 +278,7 @@ glabel SPScarab_control
 /* 0390 */ or     $a2, $zero, $zero
 /* 0394 */ lw     $t2, 0x0($t1)
 /* 0398 */ addiu  $a3, $zero, 0x1
-/* 039C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 039C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lhu    $t3, 0xB0($s0)

@@ -20,9 +20,9 @@ got_import func_80035000, 0x14
 got_import func_80022338, 0x18
 got_import func_800233F4, 0x1C
 got_import func_800213EC, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 got_import func_80023914, 0x28
-got_import D_8008C9E4, 0x2C
+got_import gDLL_curves, 0x2C
 got_import sqrtf, 0x30
 dll_gp_relocs
     .word EWTrobotpatrolB_update
@@ -351,7 +351,7 @@ glabel EWTrobotpatrolB_func_3A4
 /* 0414 */ bnel   $a1, $t7, .L3F8
 /* 0418 */ addiu  $a3, $a3, 0x1
 .L41C:
-/* 041C */ lw     $t9, GOT_func_800155C4($gp)
+/* 041C */ lw     $t9, GOT_mathRnd($gp)
 /* 0420 */ or     $a0, $zero, $zero
 /* 0424 */ or     $a1, $a3, $zero
 /* 0428 */ jalr   $t9
@@ -692,7 +692,7 @@ glabel EWTrobotpatrolB_func_88C
 /* 08EC */ addu   $t1, $s1, $t0
 /* 08F0 */ bnez   $at, .L8D8
 /* 08F4 */ sw     $zero, 0x30($t1)
-/* 08F8 */ lw     $s0, GOT_D_8008C9E4($gp)
+/* 08F8 */ lw     $s0, GOT_gDLL_curves($gp)
 /* 08FC */ lwc1   $f12, 0xC($a0)
 /* 0900 */ lwc1   $f14, 0x10($a0)
 /* 0904 */ lw     $t8, 0x0($s0)
@@ -700,7 +700,7 @@ glabel EWTrobotpatrolB_func_88C
 /* 090C */ sw     $t5, 0x14($sp)
 /* 0910 */ sw     $t4, 0x10($sp)
 /* 0914 */ lw     $t7, 0x0($t8)
-/* 0918 */ lw     $t9, 0x14($t7)  # D_8008C9E4[4]
+/* 0918 */ lw     $t9, 0x14($t7)  # gDLL_curves[4]
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $t6, 0x0($s0)
@@ -708,7 +708,7 @@ glabel EWTrobotpatrolB_func_88C
 /* 092C */ or     $s2, $v0, $zero
 /* 0930 */ lw     $t0, 0x0($t6)
 /* 0934 */ or     $a0, $v0, $zero
-/* 0938 */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 0938 */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x30($sp)
@@ -810,11 +810,11 @@ glabel EWTrobotpatrolB_func_A60
 /* 0AA0 */ sw     $s2, 0x24($sp)
 /* 0AA4 */ sw     $s1, 0x20($sp)
 /* 0AA8 */ sw     $s0, 0x1C($sp)
-/* 0AAC */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0AAC */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0AB0 */ or     $a0, $s7, $zero
 /* 0AB4 */ lw     $t6, 0x0($t6)
 /* 0AB8 */ lw     $t7, 0x0($t6)
-/* 0ABC */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 0ABC */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 0AC0 */ jalr   $t9
 /* 0AC4 */ nop
 /* 0AC8 */ lw     $gp, 0x3C($sp)

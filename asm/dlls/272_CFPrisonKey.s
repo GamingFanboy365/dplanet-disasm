@@ -26,29 +26,29 @@ got_import func_80030EF0, 0x10
 got_import func_80031620, 0x14
 got_import bzero, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9A4, 0x20
-got_import D_8008C9C4, 0x24
-got_import D_8008C9A8, 0x28
+got_import gDLL_amsfx, 0x20
+got_import gDLL_partfx, 0x24
+got_import gDLL_newlfx, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80022338, 0x30
-got_import D_8008C980, 0x34
+got_import gDLL_newday, 0x34
 got_import D_8008C950, 0x38
 got_import func_80031980, 0x3C
 got_import func_80023914, 0x40
 got_import func_80016298, 0x44
-got_import D_8008C9B4, 0x48
-got_import D_8008C97C, 0x4C
+got_import gDLL_expgfx, 0x48
+got_import gDLL_animseq, 0x4C
 got_import func_8003168C, 0x50
 got_import func_80014670, 0x54
 got_import func_80036F6C, 0x58
 got_import func_80035000, 0x5C
 got_import func_80031080, 0x60
-got_import func_80016110, 0x64
-got_import func_80016144, 0x68
+got_import sinCosF_A, 0x64
+got_import sinCosF_B, 0x68
 got_func   CFPrisonKey_func_1824, 0x6C
 got_import func_8004D974, 0x70
 got_import func_8004E540, 0x74
-got_import func_800155C4, 0x78
+got_import mathRnd, 0x78
 got_import func_80057F1C, 0x7C
 got_import sqrtf, 0x80
 got_import func_800239C0, 0x84
@@ -195,7 +195,7 @@ glabel CFPrisonKey_setup
 /* 01C0 */ lw     $t7, 0x78($sp)
 /* 01C4 */ bnel   $t1, $zero, .L208
 /* 01C8 */ addiu  $v1, $zero, 0xA
-/* 01CC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 01CC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 01D0 */ sw     $zero, 0x10($sp)
 /* 01D4 */ sw     $zero, 0x14($sp)
 /* 01D8 */ lw     $t2, 0x0($t2)
@@ -204,14 +204,14 @@ glabel CFPrisonKey_setup
 /* 01E4 */ lw     $t3, 0x0($t2)
 /* 01E8 */ addiu  $a1, $zero, 0x8E
 /* 01EC */ addiu  $a2, $zero, 0x7F
-/* 01F0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01F0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01F4 */ or     $a3, $zero, $zero
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x30($sp)
 /* 0204 */ addiu  $v1, $zero, 0xA
 .L208:
-/* 0208 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0208 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 020C */ addiu  $t4, $zero, -0x1
 /* 0210 */ sw     $t4, 0x10($sp)
 /* 0214 */ lw     $t5, 0x0($t5)
@@ -220,7 +220,7 @@ glabel CFPrisonKey_setup
 /* 0220 */ lw     $t6, 0x0($t5)
 /* 0224 */ or     $a0, $s0, $zero
 /* 0228 */ addiu  $a1, $zero, 0x42
-/* 022C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 022C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0230 */ or     $a2, $zero, $zero
 /* 0234 */ addiu  $a3, $zero, 0x4
 /* 0238 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel CFPrisonKey_setup
 /* 0354 */ sb     $zero, 0x6E($sp)
 /* 0358 */ sb     $t0, 0x6A($sp)
 /* 035C */ lw     $t5, 0x50($s0)
-/* 0360 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 0360 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 0364 */ lbu    $t6, 0x8D($t5)
 /* 0368 */ lw     $t8, 0x0($t8)
 /* 036C */ sb     $t6, 0x6F($sp)
@@ -313,7 +313,7 @@ glabel CFPrisonKey_setup
 /* 0380 */ sw     $zero, 0x10($sp)
 /* 0384 */ sb     $t7, 0x70($sp)
 /* 0388 */ lw     $t0, 0x0($t8)
-/* 038C */ lw     $t9, 0x4($t0)  # D_8008C9A8[0]
+/* 038C */ lw     $t9, 0x4($t0)  # gDLL_newlfx[0]
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lhu    $t1, 0x60($sp)
@@ -403,11 +403,11 @@ glabel CFPrisonKey_control
 /* 04CC */ b      .L980
 /* 04D0 */ swc1   $f2, 0xC($s1)
 .L4D4:
-/* 04D4 */ lw     $t9, GOT_D_8008C980($gp)
+/* 04D4 */ lw     $t9, GOT_gDLL_newday($gp)
 /* 04D8 */ addiu  $a0, $sp, 0x38
 /* 04DC */ lw     $t9, 0x0($t9)
 /* 04E0 */ lw     $t0, 0x0($t9)
-/* 04E4 */ lw     $t9, 0x18($t0)  # D_8008C980[5]
+/* 04E4 */ lw     $t9, 0x18($t0)  # gDLL_newday[5]
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lbu    $t1, 0xAF($s0)
@@ -605,19 +605,19 @@ glabel CFPrisonKey_control
 /* 07C8 */ lbu    $t0, 0xAF($s0)
 .L7CC:
 /* 07CC */ lbu    $t5, 0x3B($s1)
-/* 07D0 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 07D0 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 07D4 */ or     $a0, $s0, $zero
 /* 07D8 */ ori    $t6, $t5, 0x1
 /* 07DC */ sb     $t6, 0x3B($s1)
 /* 07E0 */ lw     $t7, 0x0($t7)
 /* 07E4 */ lw     $t8, 0x0($t7)
-/* 07E8 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 07E8 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 07EC */ jalr   $t9
 /* 07F0 */ nop
 /* 07F4 */ lw     $gp, 0x28($sp)
 /* 07F8 */ addiu  $v1, $zero, 0xA
 .L7FC:
-/* 07FC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 07FC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0800 */ addiu  $t0, $zero, -0x1
 /* 0804 */ sw     $t0, 0x10($sp)
 /* 0808 */ lw     $t1, 0x0($t1)
@@ -626,7 +626,7 @@ glabel CFPrisonKey_control
 /* 0814 */ lw     $t2, 0x0($t1)
 /* 0818 */ or     $a0, $s0, $zero
 /* 081C */ addiu  $a1, $zero, 0x549
-/* 0820 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0820 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0824 */ or     $a2, $zero, $zero
 /* 0828 */ addiu  $a3, $zero, 0x1
 /* 082C */ jalr   $t9
@@ -642,14 +642,14 @@ glabel CFPrisonKey_control
 /* 0854 */ nop
 /* 0858 */ bnez   $v0, .L8CC
 /* 085C */ lw     $gp, 0x28($sp)
-/* 0860 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0860 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0864 */ lw     $t3, 0x4C($sp)
 /* 0868 */ or     $a1, $zero, $zero
 /* 086C */ lw     $t4, 0x0($t4)
 /* 0870 */ or     $a2, $zero, $zero
 /* 0874 */ lh     $a0, 0x6($t3)
 /* 0878 */ lw     $t5, 0x0($t4)
-/* 087C */ lw     $t9, 0x7C($t5)  # D_8008C97C[30]
+/* 087C */ lw     $t9, 0x7C($t5)  # gDLL_animseq[30]
 /* 0880 */ jalr   $t9
 /* 0884 */ nop
 /* 0888 */ lw     $gp, 0x28($sp)
@@ -696,7 +696,7 @@ glabel CFPrisonKey_control
 /* 091C */ andi   $t1, $t0, 0x1
 /* 0920 */ beqz   $t1, .L978
 /* 0924 */ lh     $a3, 0x1E($t8)
-/* 0928 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0928 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 092C */ lw     $t2, 0x4C($sp)
 /* 0930 */ or     $a1, $zero, $zero
 /* 0934 */ lw     $t3, 0x0($t3)
@@ -704,7 +704,7 @@ glabel CFPrisonKey_control
 /* 093C */ sw     $a3, 0x40($sp)
 /* 0940 */ lw     $t4, 0x0($t3)
 /* 0944 */ or     $a2, $zero, $zero
-/* 0948 */ lw     $t9, 0x7C($t4)  # D_8008C97C[30]
+/* 0948 */ lw     $t9, 0x7C($t4)  # gDLL_animseq[30]
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x28($sp)
@@ -817,10 +817,10 @@ glabel CFPrisonKey_free
 /* 0AC0 */ lw     $a0, 0x0($t7)
 /* 0AC4 */ beql   $a0, $zero, .LAF4
 /* 0AC8 */ lw     $ra, 0x1C($sp)
-/* 0ACC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0ACC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0AD0 */ lw     $t8, 0x0($t8)
 /* 0AD4 */ lw     $t9, 0x0($t8)
-/* 0AD8 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0AD8 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
 /* 0AE4 */ lw     $t0, 0x24($sp)
@@ -861,7 +861,7 @@ glabel CFPrisonKey_func_B24
 /* 0B4C */ sb     $zero, 0x62($a2)
 /* 0B50 */ bnel   $t6, $at, .LBE8
 /* 0B54 */ or     $v0, $zero, $zero
-/* 0B58 */ lw     $t9, GOT_func_80016110($gp)
+/* 0B58 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B5C */ addiu  $a0, $zero, 0x6900
 /* 0B60 */ sw     $a2, 0x30($sp)
 /* 0B64 */ jalr   $t9
@@ -869,7 +869,7 @@ glabel CFPrisonKey_func_B24
 /* 0B6C */ lw     $gp, 0x18($sp)
 /* 0B70 */ swc1   $f0, 0x20($sp)
 /* 0B74 */ addiu  $a0, $zero, 0x6900
-/* 0B78 */ lw     $t9, GOT_func_80016144($gp)
+/* 0B78 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lui    $at, 0x4100
@@ -1000,7 +1000,7 @@ glabel CFPrisonKey_func_BF8
 /* 0D60 */ sra    $t1, $t9, 8
 /* 0D64 */ sb     $t1, 0x40($a1)
 .LD68:
-/* 0D68 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D68 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D6C */ or     $a0, $zero, $zero
 /* 0D70 */ addiu  $a1, $zero, 0x50
 /* 0D74 */ jalr   $t9
@@ -1008,7 +1008,7 @@ glabel CFPrisonKey_func_BF8
 /* 0D7C */ lw     $gp, 0x28($sp)
 /* 0D80 */ bnez   $v0, .LDC8
 /* 0D84 */ lw     $t0, 0x38($sp)
-/* 0D88 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0D88 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0D8C */ addiu  $t2, $zero, -0x1
 /* 0D90 */ sw     $t2, 0x10($sp)
 /* 0D94 */ lw     $t3, 0x0($t3)
@@ -1017,7 +1017,7 @@ glabel CFPrisonKey_func_BF8
 /* 0DA0 */ lw     $t4, 0x0($t3)
 /* 0DA4 */ or     $a0, $s0, $zero
 /* 0DA8 */ addiu  $a1, $zero, 0x47
-/* 0DAC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0DAC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0DB0 */ or     $a2, $zero, $zero
 /* 0DB4 */ addiu  $a3, $zero, 0x4
 /* 0DB8 */ jalr   $t9
@@ -1055,7 +1055,7 @@ glabel CFPrisonKey_func_BF8
 /* 0E2C */ lh     $t8, 0x38($t0)
 /* 0E30 */ bgtzl  $t8, .LEC0
 /* 0E34 */ lwc1   $f16, 0x34($t0)
-/* 0E38 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E38 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E3C */ addiu  $a0, $zero, 0x258
 /* 0E40 */ addiu  $a1, $zero, 0x320
 /* 0E44 */ jalr   $t9
@@ -1067,13 +1067,13 @@ glabel CFPrisonKey_func_BF8
 /* 0E5C */ addiu  $a0, $zero, 0xB4
 /* 0E60 */ addiu  $a1, $zero, 0xF0
 /* 0E64 */ swc1   $f10, 0x34($t0)
-/* 0E68 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E68 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E6C */ jalr   $t9
 /* 0E70 */ nop
 /* 0E74 */ lw     $gp, 0x28($sp)
 /* 0E78 */ lw     $t0, 0x38($sp)
 /* 0E7C */ or     $a0, $s0, $zero
-/* 0E80 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0E80 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0E84 */ sh     $v0, 0x38($t0)
 /* 0E88 */ sw     $zero, 0x18($sp)
 /* 0E8C */ lw     $t1, 0x0($t1)
@@ -1082,7 +1082,7 @@ glabel CFPrisonKey_func_BF8
 /* 0E98 */ lw     $t2, 0x0($t1)
 /* 0E9C */ addiu  $a1, $zero, 0x8FC
 /* 0EA0 */ addiu  $a2, $zero, 0x7F
-/* 0EA4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0EA4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0EA8 */ or     $a3, $zero, $zero
 /* 0EAC */ jalr   $t9
 /* 0EB0 */ nop
@@ -1127,14 +1127,14 @@ glabel CFPrisonKey_func_BF8
 /* 0F40 */ nop
 /* 0F44 */ bc1fl  .L10B8
 /* 0F48 */ lw     $ra, 0x2C($sp)
-/* 0F4C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F4C */ lw     $t9, GOT_mathRnd($gp)
 /* 0F50 */ or     $a0, $zero, $zero
 /* 0F54 */ addiu  $a1, $zero, 0xA
 /* 0F58 */ jalr   $t9
 /* 0F5C */ nop
 /* 0F60 */ bnez   $v0, .LFA0
 /* 0F64 */ lw     $gp, 0x28($sp)
-/* 0F68 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0F68 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0F6C */ addiu  $t1, $zero, -0x1
 /* 0F70 */ sw     $t1, 0x10($sp)
 /* 0F74 */ lw     $t2, 0x0($t2)
@@ -1143,7 +1143,7 @@ glabel CFPrisonKey_func_BF8
 /* 0F80 */ lw     $t9, 0x0($t2)
 /* 0F84 */ addiu  $a1, $zero, 0x423
 /* 0F88 */ or     $a2, $zero, $zero
-/* 0F8C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0F8C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0F90 */ addiu  $a3, $zero, 0x2
 /* 0F94 */ jalr   $t9
 /* 0F98 */ nop
@@ -1169,7 +1169,7 @@ glabel CFPrisonKey_func_BF8
 /* 0FE0 */ nop
 /* 0FE4 */ bc1fl  .L10B8
 /* 0FE8 */ lw     $ra, 0x2C($sp)
-/* 0FEC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FEC */ lw     $t9, GOT_mathRnd($gp)
 /* 0FF0 */ or     $a0, $zero, $zero
 /* 0FF4 */ addiu  $a1, $zero, 0xA
 /* 0FF8 */ jalr   $t9
@@ -1179,7 +1179,7 @@ glabel CFPrisonKey_func_BF8
 /* 1008 */ lb     $t1, 0xAD($s0)
 /* 100C */ bnez   $t1, .L1050
 /* 1010 */ nop
-/* 1014 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 1014 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 1018 */ addiu  $t2, $zero, -0x1
 /* 101C */ sw     $t2, 0x10($sp)
 /* 1020 */ lw     $t9, 0x0($t9)
@@ -1188,14 +1188,14 @@ glabel CFPrisonKey_func_BF8
 /* 102C */ lw     $t3, 0x0($t9)
 /* 1030 */ addiu  $a1, $zero, 0x73D
 /* 1034 */ or     $a2, $zero, $zero
-/* 1038 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1038 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 103C */ addiu  $a3, $zero, 0x2
 /* 1040 */ jalr   $t9
 /* 1044 */ nop
 /* 1048 */ b      .L1088
 /* 104C */ lw     $gp, 0x28($sp)
 .L1050:
-/* 1050 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 1050 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1054 */ addiu  $t4, $zero, -0x1
 /* 1058 */ sw     $t4, 0x10($sp)
 /* 105C */ lw     $t5, 0x0($t5)
@@ -1204,7 +1204,7 @@ glabel CFPrisonKey_func_BF8
 /* 1068 */ lw     $t7, 0x0($t5)
 /* 106C */ addiu  $a1, $zero, 0x73E
 /* 1070 */ or     $a2, $zero, $zero
-/* 1074 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 1074 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1078 */ addiu  $a3, $zero, 0x2
 /* 107C */ jalr   $t9
 /* 1080 */ nop
@@ -1473,7 +1473,7 @@ glabel CFPrisonKey_func_1304
 /* 1458 */ b      .L1700
 /* 145C */ lw     $v1, 0x50($s0)
 .L1460:
-/* 1460 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1460 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1464 */ sw     $zero, 0x10($sp)
 /* 1468 */ sw     $zero, 0x14($sp)
 /* 146C */ lw     $t1, 0x0($t1)
@@ -1482,7 +1482,7 @@ glabel CFPrisonKey_func_1304
 /* 1478 */ lw     $t2, 0x0($t1)
 /* 147C */ addiu  $a1, $zero, 0x506
 /* 1480 */ addiu  $a2, $zero, 0x7F
-/* 1484 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1484 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1488 */ or     $a3, $zero, $zero
 /* 148C */ jalr   $t9
 /* 1490 */ nop
@@ -1617,16 +1617,16 @@ glabel CFPrisonKey_func_1304
 /* 1670 */ nop
 /* 1674 */ lw     $gp, 0x28($sp)
 /* 1678 */ or     $a0, $s0, $zero
-/* 167C */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 167C */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 1680 */ lw     $t8, 0x0($t8)
 /* 1684 */ lw     $t1, 0x0($t8)
-/* 1688 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 1688 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 168C */ jalr   $t9
 /* 1690 */ nop
 /* 1694 */ lw     $gp, 0x28($sp)
 /* 1698 */ sw     $zero, 0x10($sp)
 /* 169C */ sw     $zero, 0x14($sp)
-/* 16A0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 16A0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 16A4 */ sw     $zero, 0x18($sp)
 /* 16A8 */ or     $a0, $s0, $zero
 /* 16AC */ lw     $t2, 0x0($t2)
@@ -1634,7 +1634,7 @@ glabel CFPrisonKey_func_1304
 /* 16B4 */ addiu  $a2, $zero, 0x7F
 /* 16B8 */ lw     $t3, 0x0($t2)
 /* 16BC */ or     $a3, $zero, $zero
-/* 16C0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 16C0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 16C4 */ jalr   $t9
 /* 16C8 */ nop
 /* 16CC */ lw     $gp, 0x28($sp)
@@ -1661,7 +1661,7 @@ glabel CFPrisonKey_func_1304
 /* 1718 */ andi   $t8, $t7, 0x10
 /* 171C */ beql   $t8, $zero, .L1770
 /* 1720 */ lw     $ra, 0x2C($sp)
-/* 1724 */ lw     $t3, GOT_D_8008C9A8($gp)
+/* 1724 */ lw     $t3, GOT_gDLL_newlfx($gp)
 /* 1728 */ sb     $t1, 0x52($sp)
 /* 172C */ sh     $zero, 0x4E($sp)
 /* 1730 */ sb     $zero, 0x5B($sp)
@@ -1673,7 +1673,7 @@ glabel CFPrisonKey_func_1304
 /* 1748 */ lw     $t9, 0x0($t3)
 /* 174C */ or     $a0, $s0, $zero
 /* 1750 */ or     $a1, $s0, $zero
-/* 1754 */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 1754 */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 1758 */ addiu  $a2, $sp, 0x40
 /* 175C */ or     $a3, $zero, $zero
 /* 1760 */ jalr   $t9

@@ -15,31 +15,31 @@ dll_export SHthorntail_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F0, 0x10
+got_import gDLL_objcollide, 0x10
 got_import menuSet, 0x14
 got_import D_8008CA24, 0x18
 got_import func_80030EF0, 0x1C
 got_import func_80023914, 0x20
 got_import func_80026DF4, 0x24
-got_import D_8008C9F4, 0x28
+got_import gDLL_gameplay, 0x28
 got_import func_8001621C, 0x2C
 got_import D_8008C958, 0x30
 got_import func_80032A08, 0x34
 got_import func_80035000, 0x38
 got_import func_80014A80, 0x3C
 got_import func_80031080, 0x40
-got_import func_800156B8, 0x44
-got_import func_80014ED0, 0x48
-got_import D_8008C9E4, 0x4C
+got_import mtxfFromTransform, 0x44
+got_import mtxfTransformPoint, 0x48
+got_import gDLL_curves, 0x4C
 got_import func_80024108, 0x50
 got_import func_800147EC, 0x54
-got_import func_800155C4, 0x58
-got_import D_8008C97C, 0x5C
+got_import mathRnd, 0x58
+got_import gDLL_animseq, 0x5C
 got_import D_8008C950, 0x60
-got_import D_8008C980, 0x64
+got_import gDLL_newday, 0x64
 got_import func_80010D50, 0x68
 got_import func_80016298, 0x6C
-got_import func_800160E0, 0x70
+got_import arctan2f, 0x70
 got_import func_800239C0, 0x74
 got_import func_8002493C, 0x78
 got_import func_80023D30, 0x7C
@@ -135,7 +135,7 @@ glabel SHthorntail_setup
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x28($sp)
 .LD4:
-/* 00D4 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 00D4 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 00D8 */ addiu  $a0, $s1, 0x4E4
 /* 00DC */ sw     $a0, 0x34($sp)
 /* 00E0 */ lw     $t7, 0x0($t7)
@@ -143,13 +143,13 @@ glabel SHthorntail_setup
 /* 00E8 */ addiu  $a2, $zero, 0x400
 /* 00EC */ lw     $t8, 0x0($t7)
 /* 00F0 */ addiu  $a3, $zero, 0x1
-/* 00F4 */ lw     $t9, 0x4($t8)  # D_8008C9F0[0]
+/* 00F4 */ lw     $t9, 0x4($t8)  # gDLL_objcollide[0]
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ addiu  $t0, $sp, 0x3C
 /* 0108 */ sw     $t0, 0x10($sp)
-/* 010C */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 010C */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0110 */ lw     $a2, GOT_data($gp)
 /* 0114 */ lw     $a3, GOT_data($gp)
 /* 0118 */ lw     $t1, 0x0($t1)
@@ -158,16 +158,16 @@ glabel SHthorntail_setup
 /* 0124 */ lw     $t2, 0x0($t1)
 /* 0128 */ addiu  $a2, $a2, %lo(data_0)
 /* 012C */ addiu  $a3, $a3, %lo(data_30)
-/* 0130 */ lw     $t9, 0xC($t2)  # D_8008C9F0[2]
+/* 0130 */ lw     $t9, 0xC($t2)  # gDLL_objcollide[2]
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x28($sp)
 /* 0140 */ or     $a0, $s0, $zero
 /* 0144 */ lw     $a1, 0x34($sp)
-/* 0148 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0148 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 014C */ lw     $t3, 0x0($t3)
 /* 0150 */ lw     $t4, 0x0($t3)
-/* 0154 */ lw     $t9, 0x20($t4)  # D_8008C9F0[7]
+/* 0154 */ lw     $t9, 0x20($t4)  # gDLL_objcollide[7]
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ lw     $v0, 0x64($s0)
@@ -261,12 +261,12 @@ glabel SHthorntail_control
 /* 02B4 */ addiu  $a1, $a1, %lo(data_40)
 /* 02B8 */ bnez   $v0, .L460
 /* 02BC */ lw     $gp, 0x28($sp)
-/* 02C0 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 02C0 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 02C4 */ sb     $zero, 0x874($s1)
 /* 02C8 */ lb     $a0, 0xAC($s0)
 /* 02CC */ lw     $t0, 0x0($t0)
 /* 02D0 */ lw     $t1, 0x0($t0)
-/* 02D4 */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 02D4 */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
@@ -325,33 +325,33 @@ glabel SHthorntail_control
 /* 03A4 */ lw     $gp, 0x28($sp)
 /* 03A8 */ addiu  $a1, $s1, 0x4E4
 /* 03AC */ sw     $a1, 0x34($sp)
-/* 03B0 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 03B0 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 03B4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 03B8 */ or     $a0, $s0, $zero
 /* 03BC */ lw     $t2, 0x0($t2)
 /* 03C0 */ lw     $a2, 0x0($a2)
 /* 03C4 */ lw     $t3, 0x0($t2)
-/* 03C8 */ lw     $t9, 0x10($t3)  # D_8008C9F0[3]
+/* 03C8 */ lw     $t9, 0x10($t3)  # gDLL_objcollide[3]
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x28($sp)
 /* 03D8 */ or     $a0, $s0, $zero
 /* 03DC */ lw     $a1, 0x34($sp)
-/* 03E0 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 03E0 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 03E4 */ lw     $t4, 0x0($t4)
 /* 03E8 */ lw     $t5, 0x0($t4)
-/* 03EC */ lw     $t9, 0x14($t5)  # D_8008C9F0[4]
+/* 03EC */ lw     $t9, 0x14($t5)  # gDLL_objcollide[4]
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x28($sp)
 /* 03FC */ or     $a0, $s0, $zero
 /* 0400 */ lw     $a1, 0x34($sp)
-/* 0404 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 0404 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 0408 */ lw     $a2, GOT_D_8008C958($gp)
 /* 040C */ lw     $t6, 0x0($t6)
 /* 0410 */ lw     $a2, 0x0($a2)
 /* 0414 */ lw     $t7, 0x0($t6)
-/* 0418 */ lw     $t9, 0x18($t7)  # D_8008C9F0[5]
+/* 0418 */ lw     $t9, 0x18($t7)  # gDLL_objcollide[5]
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lw     $gp, 0x28($sp)
@@ -469,7 +469,7 @@ glabel SHthorntail_func_584
 /* 0594 */ sw     $ra, 0x2C($sp)
 /* 0598 */ sw     $gp, 0x28($sp)
 /* 059C */ sw     $a0, 0x70($sp)
-/* 05A0 */ lw     $t9, GOT_func_800156B8($gp)
+/* 05A0 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 05A4 */ addiu  $a0, $sp, 0x30
 /* 05A8 */ lw     $a1, 0x70($sp)
 /* 05AC */ jalr   $t9
@@ -482,7 +482,7 @@ glabel SHthorntail_func_584
 /* 05C8 */ mfc1   $a1, $f0
 /* 05CC */ addiu  $t9, $v0, 0x28
 /* 05D0 */ sw     $t9, 0x18($sp)
-/* 05D4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 05D4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 05D8 */ addiu  $t7, $v0, 0x20
 /* 05DC */ addiu  $t8, $v0, 0x24
 /* 05E0 */ mfc1   $a2, $f0
@@ -511,11 +511,11 @@ glabel SHthorntail_func_608
 /* 0634 */ or     $s0, $a3, $zero
 /* 0638 */ sw     $ra, 0x34($sp)
 /* 063C */ sw     $gp, 0x30($sp)
-/* 0640 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0640 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0644 */ addiu  $a0, $sp, 0x4C
 /* 0648 */ lw     $t6, 0x0($t6)
 /* 064C */ lw     $t7, 0x0($t6)
-/* 0650 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 0650 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lw     $gp, 0x30($sp)
@@ -823,20 +823,20 @@ glabel SHthorntail_func_A04
 /* 0AC0 */ lb     $t5, 0x2C($t4)
 /* 0AC4 */ sll    $t6, $t5, 8
 /* 0AC8 */ sh     $t6, 0x0($s1)
-/* 0ACC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0ACC */ lw     $t9, GOT_mathRnd($gp)
 /* 0AD0 */ jalr   $t9
 /* 0AD4 */ nop
 /* 0AD8 */ lw     $gp, 0x20($sp)
 /* 0ADC */ sh     $v0, 0x4D0($s0)
 /* 0AE0 */ addiu  $a0, $zero, 0x7D0
-/* 0AE4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AE4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AE8 */ addiu  $a1, $zero, 0xBB8
 /* 0AEC */ jalr   $t9
 /* 0AF0 */ nop
 /* 0AF4 */ lw     $gp, 0x20($sp)
 /* 0AF8 */ sh     $v0, 0x4D2($s0)
 /* 0AFC */ addiu  $a0, $zero, 0x1
-/* 0B00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B00 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B04 */ addiu  $a1, $zero, 0x2
 /* 0B08 */ jalr   $t9
 /* 0B0C */ nop
@@ -922,7 +922,7 @@ glabel SHthorntail_func_BEC
 /* 0C28 */ andi   $t2, $t9, 0x1
 /* 0C2C */ beql   $t2, $zero, .LCA0
 /* 0C30 */ lbu    $v1, 0x4BA($s0)
-/* 0C34 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0C34 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0C38 */ lw     $t3, 0x4C0($s0)
 /* 0C3C */ lbu    $t4, 0x4BD($s0)
 /* 0C40 */ lw     $t6, 0x0($t6)
@@ -931,7 +931,7 @@ glabel SHthorntail_func_BEC
 /* 0C4C */ lw     $t7, 0x0($t6)
 /* 0C50 */ lbu    $a0, 0x0($t5)
 /* 0C54 */ addiu  $a2, $zero, -0x1
-/* 0C58 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0C58 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ lbu    $t2, 0x4BA($s0)
@@ -966,11 +966,11 @@ glabel SHthorntail_func_BEC
 /* 0CD4 */ lw     $a1, 0x14($v0)
 /* 0CD8 */ lw     $a0, 0x760($s0)
 .LCDC:
-/* 0CDC */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0CDC */ lw     $t2, GOT_gDLL_curves($gp)
 /* 0CE0 */ addiu  $a2, $sp, 0x80
 /* 0CE4 */ lw     $t2, 0x0($t2)
 /* 0CE8 */ lw     $t3, 0x0($t2)
-/* 0CEC */ lw     $t9, 0x58($t3)  # D_8008C9E4[21]
+/* 0CEC */ lw     $t9, 0x58($t3)  # gDLL_curves[21]
 /* 0CF0 */ jalr   $t9
 /* 0CF4 */ nop
 /* 0CF8 */ lw     $gp, 0x18($sp)
@@ -981,7 +981,7 @@ glabel SHthorntail_func_BEC
 /* 0D0C */ sll    $t5, $v0, 2
 /* 0D10 */ addu   $t1, $t5, $a1
 .LD14:
-/* 0D14 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0D14 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0D18 */ lw     $a0, 0x0($a1)
 /* 0D1C */ sw     $t1, 0x28($sp)
 /* 0D20 */ lw     $t8, 0x0($t8)
@@ -989,7 +989,7 @@ glabel SHthorntail_func_BEC
 /* 0D28 */ sw     $a2, 0x90($sp)
 /* 0D2C */ sw     $a1, 0x2C($sp)
 /* 0D30 */ lw     $t6, 0x0($t8)
-/* 0D34 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 0D34 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 0D38 */ jalr   $t9
 /* 0D3C */ nop
 /* 0D40 */ lw     $gp, 0x18($sp)
@@ -1042,7 +1042,7 @@ glabel SHthorntail_func_BEC
 .LDE8:
 /* 0DE8 */ beqz   $a2, .LE34
 /* 0DEC */ lw     $t3, 0xA0($sp)
-/* 0DF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DF4 */ or     $a0, $zero, $zero
 /* 0DF8 */ addiu  $a1, $a2, -0x1
 /* 0DFC */ jalr   $t9
@@ -1102,11 +1102,11 @@ glabel SHthorntail_func_BEC
 /* 0EC4 */ andi   $t2, $t7, 0x2
 /* 0EC8 */ bnel   $t2, $zero, .LF08
 /* 0ECC */ lb     $a0, 0x4B8($s0)
-/* 0ED0 */ lw     $t3, GOT_D_8008C980($gp)
+/* 0ED0 */ lw     $t3, GOT_gDLL_newday($gp)
 /* 0ED4 */ addiu  $a0, $sp, 0x58
 /* 0ED8 */ lw     $t3, 0x0($t3)
 /* 0EDC */ lw     $t5, 0x0($t3)
-/* 0EE0 */ lw     $t9, 0x24($t5)  # D_8008C980[8]
+/* 0EE0 */ lw     $t9, 0x24($t5)  # gDLL_newday[8]
 /* 0EE4 */ jalr   $t9
 /* 0EE8 */ nop
 /* 0EEC */ lw     $gp, 0x18($sp)
@@ -1205,7 +1205,7 @@ glabel SHthorntail_func_BEC
 /* 1034 */ addiu  $a0, $zero, 0x1F4
 /* 1038 */ addiu  $t6, $t8, -0x1
 /* 103C */ sb     $t6, 0x4BC($s0)
-/* 1040 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1040 */ lw     $t9, GOT_mathRnd($gp)
 /* 1044 */ addiu  $a1, $zero, 0x320
 /* 1048 */ jalr   $t9
 /* 104C */ nop
@@ -1219,7 +1219,7 @@ glabel SHthorntail_func_BEC
 /* 1068 */ beql   $t2, $zero, .L1800
 /* 106C */ addiu  $at, $zero, -0x1
 /* 1070 */ sb     $zero, 0x4B8($s0)
-/* 1074 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1074 */ lw     $t9, GOT_mathRnd($gp)
 /* 1078 */ addiu  $a0, $zero, 0x1
 /* 107C */ addiu  $a1, $zero, 0x2
 /* 1080 */ jalr   $t9
@@ -1227,7 +1227,7 @@ glabel SHthorntail_func_BEC
 /* 1088 */ lw     $gp, 0x18($sp)
 /* 108C */ sb     $v0, 0x4BC($s0)
 /* 1090 */ addiu  $a0, $zero, 0x1F4
-/* 1094 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1094 */ lw     $t9, GOT_mathRnd($gp)
 /* 1098 */ addiu  $a1, $zero, 0x320
 /* 109C */ jalr   $t9
 /* 10A0 */ nop
@@ -1242,7 +1242,7 @@ glabel SHthorntail_func_BEC
 /* 10C0 */ beql   $t5, $zero, .L1800
 /* 10C4 */ addiu  $at, $zero, -0x1
 /* 10C8 */ sb     $t9, 0x4B8($s0)
-/* 10CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 10CC */ lw     $t9, GOT_mathRnd($gp)
 /* 10D0 */ addiu  $a0, $zero, 0x3E8
 /* 10D4 */ addiu  $a1, $zero, 0x7D0
 /* 10D8 */ jalr   $t9
@@ -1328,11 +1328,11 @@ glabel SHthorntail_func_BEC
 /* 11F4 */ b      .L17FC
 /* 11F8 */ lb     $a0, 0x4B8($s0)
 .L11FC:
-/* 11FC */ lw     $t4, GOT_D_8008C980($gp)
+/* 11FC */ lw     $t4, GOT_gDLL_newday($gp)
 /* 1200 */ addiu  $a0, $sp, 0x58
 /* 1204 */ lw     $t4, 0x0($t4)
 /* 1208 */ lw     $t8, 0x0($t4)
-/* 120C */ lw     $t9, 0x24($t8)  # D_8008C980[8]
+/* 120C */ lw     $t9, 0x24($t8)  # gDLL_newday[8]
 /* 1210 */ jalr   $t9
 /* 1214 */ nop
 /* 1218 */ bnez   $v0, .L1228
@@ -1361,11 +1361,11 @@ glabel SHthorntail_func_BEC
 /* 1264 */ b      .L12D8
 /* 1268 */ sb     $t8, 0x4B8($s0)
 .L126C:
-/* 126C */ lw     $t9, GOT_D_8008C980($gp)
+/* 126C */ lw     $t9, GOT_gDLL_newday($gp)
 /* 1270 */ addiu  $a0, $sp, 0x58
 /* 1274 */ lw     $t9, 0x0($t9)
 /* 1278 */ lw     $t6, 0x0($t9)
-/* 127C */ lw     $t9, 0x24($t6)  # D_8008C980[8]
+/* 127C */ lw     $t9, 0x24($t6)  # gDLL_newday[8]
 /* 1280 */ jalr   $t9
 /* 1284 */ nop
 /* 1288 */ beqz   $v0, .L129C
@@ -1375,7 +1375,7 @@ glabel SHthorntail_func_BEC
 /* 1298 */ sb     $t7, 0x4B8($s0)
 .L129C:
 /* 129C */ sb     $zero, 0x4B8($s0)
-/* 12A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 12A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 12A4 */ addiu  $a0, $zero, 0x1F4
 /* 12A8 */ addiu  $a1, $zero, 0x320
 /* 12AC */ jalr   $t9
@@ -1383,7 +1383,7 @@ glabel SHthorntail_func_BEC
 /* 12B4 */ lw     $gp, 0x18($sp)
 /* 12B8 */ sh     $v0, 0x4D0($s0)
 /* 12BC */ addiu  $a0, $zero, 0x7D0
-/* 12C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 12C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 12C4 */ addiu  $a1, $zero, 0xBB8
 /* 12C8 */ jalr   $t9
 /* 12CC */ nop
@@ -1449,7 +1449,7 @@ glabel SHthorntail_func_BEC
 /* 13A0 */ lw     $v1, 0x764($s0)
 .L13A4:
 /* 13A4 */ lw     $v0, 0x75C($s0)
-/* 13A8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 13A8 */ lw     $t9, GOT_arctan2f($gp)
 /* 13AC */ lwc1   $f6, 0x8($v1)
 /* 13B0 */ lwc1   $f10, 0x10($v1)
 /* 13B4 */ lwc1   $f8, 0x8($v0)
@@ -1984,20 +1984,20 @@ glabel SHthorntail_func_1A58
 /* 1B1C */ lb     $t6, 0x2C($t5)
 /* 1B20 */ sll    $t7, $t6, 8
 /* 1B24 */ sh     $t7, 0x0($s1)
-/* 1B28 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B28 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B2C */ jalr   $t9
 /* 1B30 */ nop
 /* 1B34 */ lw     $gp, 0x20($sp)
 /* 1B38 */ sh     $v0, 0x4D0($s0)
 /* 1B3C */ addiu  $a0, $zero, 0x7D0
-/* 1B40 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B40 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B44 */ addiu  $a1, $zero, 0xBB8
 /* 1B48 */ jalr   $t9
 /* 1B4C */ nop
 /* 1B50 */ lw     $gp, 0x20($sp)
 /* 1B54 */ sh     $v0, 0x4D2($s0)
 /* 1B58 */ addiu  $a0, $zero, 0x1
-/* 1B5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B5C */ lw     $t9, GOT_mathRnd($gp)
 /* 1B60 */ addiu  $a1, $zero, 0x2
 /* 1B64 */ jalr   $t9
 /* 1B68 */ nop

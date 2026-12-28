@@ -17,23 +17,23 @@ dll_export SnowWormSmall_func_7C4  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import func_800155C4, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import mathRnd, 0x14
 got_import func_80023D30, 0x18
-got_import D_8008C9C8, 0x1C
+got_import gDLL_objfsa, 0x1C
 got_import func_800267A4, 0x20
-got_import D_8008C9F4, 0x24
-got_import D_8008C9A4, 0x28
-got_import D_8008C97C, 0x2C
-got_import D_8008C980, 0x30
+got_import gDLL_gameplay, 0x24
+got_import gDLL_amsfx, 0x28
+got_import gDLL_animseq, 0x2C
+got_import gDLL_newday, 0x30
 got_import func_80036FBC, 0x34
 got_import func_80035000, 0x38
-got_import D_8008CA08, 0x3C
+got_import gDLL_scaledump, 0x3C
 got_import func_80031080, 0x40
 got_import func_80022338, 0x44
 got_import func_80023914, 0x48
 got_import sqrtf, 0x4C
-got_import D_8008C9C4, 0x50
+got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
 got_import func_800233F4, 0x58
 got_import func_800213EC, 0x5C
@@ -174,7 +174,7 @@ glabel SnowWormSmall_setup
 /* 0158 */ ori    $t8, $v0, 0x8
 /* 015C */ andi   $v0, $t8, 0xFF
 .L160:
-/* 0160 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0160 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0164 */ mtc1   $at, $f4
 /* 0168 */ sw     $t0, 0x10($sp)
 /* 016C */ lw     $t2, 0x0($t2)
@@ -184,14 +184,14 @@ glabel SnowWormSmall_setup
 /* 017C */ lw     $t3, 0x0($t2)
 /* 0180 */ or     $a0, $s0, $zero
 /* 0184 */ or     $a2, $s1, $zero
-/* 0188 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0188 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 018C */ addiu  $a3, $zero, 0x7
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x30($sp)
 /* 019C */ sw     $zero, 0xBC($s0)
 /* 01A0 */ lw     $t4, 0x3F4($s1)
-/* 01A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 01A8 */ addiu  $a0, $zero, 0xA
 /* 01AC */ addiu  $a1, $zero, 0x12C
 /* 01B0 */ jalr   $t9
@@ -211,14 +211,14 @@ glabel SnowWormSmall_setup
 /* 01E8 */ lw     $gp, 0x30($sp)
 /* 01EC */ lbu    $t6, 0xAF($s0)
 /* 01F0 */ or     $a0, $s0, $zero
-/* 01F4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 01F4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 01F8 */ ori    $t7, $t6, 0x8
 /* 01FC */ sb     $t7, 0xAF($s0)
 /* 0200 */ lw     $t8, 0x0($t8)
 /* 0204 */ or     $a1, $s1, $zero
 /* 0208 */ or     $a2, $zero, $zero
 /* 020C */ lw     $t0, 0x0($t8)
-/* 0210 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 0210 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x30($sp)
@@ -261,16 +261,16 @@ glabel SnowWormSmall_control
 /* 02A4 */ beql   $t9, $zero, .L4DC
 /* 02A8 */ lw     $ra, 0x34($sp)
 .L2AC:
-/* 02AC */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 02AC */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 02B0 */ lw     $a0, 0x14($s2)
 /* 02B4 */ lw     $t0, 0x0($t0)
 /* 02B8 */ lw     $t1, 0x0($t0)
-/* 02BC */ lw     $t9, 0x68($t1)  # D_8008C9F4[25]
+/* 02BC */ lw     $t9, 0x68($t1)  # gDLL_gameplay[25]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ beqz   $v0, .L4D8
 /* 02CC */ lw     $gp, 0x30($sp)
-/* 02D0 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 02D0 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 02D4 */ lui    $at, 0x41A0
 /* 02D8 */ mtc1   $at, $f4
 /* 02DC */ lw     $t5, 0x0($t5)
@@ -284,7 +284,7 @@ glabel SnowWormSmall_control
 /* 02FC */ lw     $t6, 0x0($t5)
 /* 0300 */ or     $a0, $s0, $zero
 /* 0304 */ or     $a1, $s2, $zero
-/* 0308 */ lw     $t9, 0x58($t6)  # D_8008CA0C[21]
+/* 0308 */ lw     $t9, 0x58($t6)  # gDLL_baddiecontrol[21]
 /* 030C */ or     $a2, $s1, $zero
 /* 0310 */ addiu  $a3, $zero, 0x7
 /* 0314 */ jalr   $t9
@@ -292,7 +292,7 @@ glabel SnowWormSmall_control
 /* 031C */ lw     $gp, 0x30($sp)
 /* 0320 */ sh     $zero, 0x3B6($s1)
 /* 0324 */ sw     $zero, 0x18($sp)
-/* 0328 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0328 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 032C */ sw     $zero, 0x14($sp)
 /* 0330 */ sw     $zero, 0x10($sp)
 /* 0334 */ lw     $t7, 0x0($t7)
@@ -301,7 +301,7 @@ glabel SnowWormSmall_control
 /* 0340 */ lw     $t8, 0x0($t7)
 /* 0344 */ addiu  $a2, $zero, 0x7F
 /* 0348 */ or     $a3, $zero, $zero
-/* 034C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 034C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x30($sp)
@@ -325,7 +325,7 @@ glabel SnowWormSmall_control
 /* 039C */ bnez   $t3, .L3F0
 /* 03A0 */ nop
 /* 03A4 */ lwc1   $f6, 0x8($s2)
-/* 03A8 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 03A8 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 03AC */ or     $a1, $s0, $zero
 /* 03B0 */ swc1   $f6, 0xC($s0)
 /* 03B4 */ lwc1   $f8, 0xC($s2)
@@ -336,7 +336,7 @@ glabel SnowWormSmall_control
 /* 03C8 */ lw     $t4, 0x0($t4)
 /* 03CC */ lb     $a0, 0x2E($s2)
 /* 03D0 */ lw     $t5, 0x0($t4)
-/* 03D4 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 03D4 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ lw     $gp, 0x30($sp)
@@ -344,13 +344,13 @@ glabel SnowWormSmall_control
 /* 03E8 */ b      .L4D8
 /* 03EC */ sw     $t6, 0xE0($s0)
 .L3F0:
-/* 03F0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 03F0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 03F4 */ or     $a0, $s0, $zero
 /* 03F8 */ or     $a1, $s1, $zero
 /* 03FC */ lw     $t7, 0x0($t7)
 /* 0400 */ or     $a2, $zero, $zero
 /* 0404 */ lw     $t8, 0x0($t7)
-/* 0408 */ lw     $t9, 0x30($t8)  # D_8008CA0C[11]
+/* 0408 */ lw     $t9, 0x30($t8)  # gDLL_baddiecontrol[11]
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ bnez   $v0, .L424
@@ -362,11 +362,11 @@ glabel SnowWormSmall_control
 /* 0428 */ andi   $t1, $t0, 0x10
 /* 042C */ beqz   $t1, .L460
 /* 0430 */ nop
-/* 0434 */ lw     $t2, GOT_D_8008C980($gp)
+/* 0434 */ lw     $t2, GOT_gDLL_newday($gp)
 /* 0438 */ addiu  $a0, $sp, 0x38
 /* 043C */ lw     $t2, 0x0($t2)
 /* 0440 */ lw     $t3, 0x0($t2)
-/* 0444 */ lw     $t9, 0x24($t3)  # D_8008C980[8]
+/* 0444 */ lw     $t9, 0x24($t3)  # gDLL_newday[8]
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ bnez   $v0, .L460
@@ -514,35 +514,35 @@ glabel SnowWormSmall_print
 /* 064C */ andi   $t3, $v0, 0x20
 /* 0650 */ beqz   $t3, .L6AC
 /* 0654 */ nop
-/* 0658 */ lw     $t4, GOT_D_8008CA08($gp)
+/* 0658 */ lw     $t4, GOT_gDLL_scaledump($gp)
 /* 065C */ addiu  $a2, $s0, 0x3E8
 /* 0660 */ sw     $a2, 0x30($sp)
 /* 0664 */ lw     $t4, 0x0($t4)
 /* 0668 */ or     $a0, $s1, $zero
 /* 066C */ addiu  $a1, $zero, 0x330
 /* 0670 */ lw     $t5, 0x0($t4)
-/* 0674 */ lw     $t9, 0xC($t5)  # D_8008CA08[2]
+/* 0674 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
 /* 0678 */ jalr   $t9
 /* 067C */ nop
 /* 0680 */ lw     $gp, 0x28($sp)
 /* 0684 */ lw     $a2, 0x30($sp)
 /* 0688 */ or     $a0, $s1, $zero
-/* 068C */ lw     $t6, GOT_D_8008CA08($gp)
+/* 068C */ lw     $t6, GOT_gDLL_scaledump($gp)
 /* 0690 */ addiu  $a1, $zero, 0x330
 /* 0694 */ lw     $t6, 0x0($t6)
 /* 0698 */ lw     $t7, 0x0($t6)
-/* 069C */ lw     $t9, 0xC($t7)  # D_8008CA08[2]
+/* 069C */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lw     $gp, 0x28($sp)
 .L6AC:
-/* 06AC */ lw     $t8, GOT_D_8008CA08($gp)
+/* 06AC */ lw     $t8, GOT_gDLL_scaledump($gp)
 /* 06B0 */ or     $a0, $s1, $zero
 /* 06B4 */ addiu  $a1, $zero, 0x32F
 /* 06B8 */ lw     $t8, 0x0($t8)
 /* 06BC */ addiu  $a2, $s0, 0x3E8
 /* 06C0 */ lw     $t0, 0x0($t8)
-/* 06C4 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 06C4 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x28($sp)
@@ -584,13 +584,13 @@ glabel SnowWormSmall_free
 /* 074C */ lw     $gp, 0x18($sp)
 /* 0750 */ sw     $zero, 0xC8($a3)
 .L754:
-/* 0754 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0754 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0758 */ or     $a0, $a3, $zero
 /* 075C */ lw     $a1, 0x24($sp)
 /* 0760 */ lw     $t7, 0x0($t7)
 /* 0764 */ addiu  $a2, $zero, 0x20
 /* 0768 */ lw     $t8, 0x0($t7)
-/* 076C */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 076C */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
 /* 0778 */ lw     $gp, 0x18($sp)
@@ -645,7 +645,7 @@ glabel SnowWormSmall_func_7C4
 /* 080C */ lw     $ra, 0x2C($sp)
 .L810:
 /* 0810 */ lw     $v0, 0x3F4($s0)
-/* 0814 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0814 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0818 */ lw     $a1, GOT_data($gp)
 /* 081C */ lbu    $t7, 0x9($v0)
 /* 0820 */ addiu  $a2, $zero, 0x7F
@@ -659,17 +659,17 @@ glabel SnowWormSmall_func_7C4
 /* 0840 */ sw     $zero, 0x10($sp)
 /* 0844 */ lw     $t0, 0x0($t9)
 /* 0848 */ lhu    $a1, %lo(data_20+2)($a1)
-/* 084C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 084C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x28($sp)
 /* 085C */ lw     $a0, 0x30($sp)
 /* 0860 */ or     $a1, $s0, $zero
-/* 0864 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0864 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0868 */ addiu  $a2, $zero, 0x1
 /* 086C */ lw     $t1, 0x0($t1)
 /* 0870 */ lw     $t2, 0x0($t1)
-/* 0874 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 0874 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $gp, 0x28($sp)
@@ -761,7 +761,7 @@ glabel SnowWormSmall_func_8B8
 /* 09C0 */ nop
 /* 09C4 */ sw     $t0, 0x10($sp)
 /* 09C8 */ lh     $t4, 0x3A4($s0)
-/* 09CC */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 09CC */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 09D0 */ or     $a0, $s3, $zero
 /* 09D4 */ sw     $t4, 0x14($sp)
 /* 09D8 */ lh     $t3, 0x3A6($s0)
@@ -771,12 +771,12 @@ glabel SnowWormSmall_func_8B8
 /* 09E8 */ lw     $t2, 0x0($t1)
 /* 09EC */ addiu  $a2, $s0, 0x3B2
 /* 09F0 */ addiu  $a3, $zero, 0x2
-/* 09F4 */ lw     $t9, 0x3C($t2)  # D_8008CA0C[14]
+/* 09F4 */ lw     $t9, 0x3C($t2)  # gDLL_baddiecontrol[14]
 /* 09F8 */ jalr   $t9
 /* 09FC */ nop
 /* 0A00 */ lw     $gp, 0x40($sp)
 .LA04:
-/* 0A04 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0A04 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0A08 */ lh     $a3, 0x39E($s0)
 /* 0A0C */ addiu  $t5, $zero, 0x8
 /* 0A10 */ lw     $t8, 0x0($t8)
@@ -787,7 +787,7 @@ glabel SnowWormSmall_func_8B8
 /* 0A24 */ lw     $t6, 0x0($t8)
 /* 0A28 */ addiu  $s2, $s0, 0x34C
 /* 0A2C */ or     $a2, $s2, $zero
-/* 0A30 */ lw     $t9, 0x54($t6)  # D_8008CA0C[20]
+/* 0A30 */ lw     $t9, 0x54($t6)  # gDLL_baddiecontrol[20]
 /* 0A34 */ or     $a0, $s3, $zero
 /* 0A38 */ or     $a1, $s1, $zero
 /* 0A3C */ jalr   $t9
@@ -795,7 +795,7 @@ glabel SnowWormSmall_func_8B8
 /* 0A44 */ lw     $gp, 0x40($sp)
 /* 0A48 */ lh     $a3, 0x39E($s0)
 /* 0A4C */ addiu  $t4, $zero, 0x1
-/* 0A50 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0A50 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0A54 */ lw     $s4, GOT_bss($gp)
 /* 0A58 */ lw     $t7, GOT_data($gp)
 /* 0A5C */ lw     $t0, GOT_data($gp)
@@ -812,7 +812,7 @@ glabel SnowWormSmall_func_8B8
 /* 0A88 */ lw     $t2, 0x0($t1)
 /* 0A8C */ or     $a0, $s3, $zero
 /* 0A90 */ or     $a1, $s1, $zero
-/* 0A94 */ lw     $t9, 0x50($t2)  # D_8008CA0C[19]
+/* 0A94 */ lw     $t9, 0x50($t2)  # gDLL_baddiecontrol[19]
 /* 0A98 */ or     $a2, $s2, $zero
 /* 0A9C */ jalr   $t9
 /* 0AA0 */ nop
@@ -836,7 +836,7 @@ glabel SnowWormSmall_func_8B8
 /* 0AE4 */ addu   $t0, $s2, $t7
 /* 0AE8 */ lh     $t4, 0x0($t0)
 /* 0AEC */ lw     $at, GOT_bss($gp)
-/* 0AF0 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0AF0 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0AF4 */ mtc1   $t4, $f18
 /* 0AF8 */ addiu  $t3, $zero, -0x1
 /* 0AFC */ sw     $t3, 0x10($sp)
@@ -850,7 +850,7 @@ glabel SnowWormSmall_func_8B8
 /* 0B1C */ lw     $t1, 0x0($s1)
 /* 0B20 */ or     $a2, $s4, $zero
 /* 0B24 */ lw     $t2, 0x0($t1)
-/* 0B28 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0B28 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0B2C */ jalr   $t9
 /* 0B30 */ nop
 /* 0B34 */ lw     $gp, 0x40($sp)
@@ -887,7 +887,7 @@ glabel SnowWormSmall_func_8B8
 /* 0BAC */ lw     $t4, 0x0($t0)
 /* 0BB0 */ or     $a0, $s3, $zero
 /* 0BB4 */ addiu  $a1, $zero, 0x324
-/* 0BB8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0BB8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0BBC */ or     $a2, $s4, $zero
 /* 0BC0 */ addiu  $a3, $zero, 0x2
 /* 0BC4 */ jalr   $t9
@@ -925,30 +925,30 @@ glabel SnowWormSmall_func_BF8
 /* 0C38 */ lw     $gp, 0x20($sp)
 /* 0C3C */ or     $a0, $s0, $zero
 /* 0C40 */ lw     $a1, 0x30($sp)
-/* 0C44 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0C44 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0C48 */ addiu  $a2, $zero, 0x0
 /* 0C4C */ addiu  $a3, $zero, -0x1
 /* 0C50 */ lw     $t6, 0x0($t6)
 /* 0C54 */ lw     $t7, 0x0($t6)
-/* 0C58 */ lw     $t9, 0x2C($t7)  # D_8008CA0C[10]
+/* 0C58 */ lw     $t9, 0x2C($t7)  # gDLL_baddiecontrol[10]
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ lw     $gp, 0x20($sp)
 /* 0C68 */ or     $a0, $s0, $zero
 /* 0C6C */ lw     $a1, 0x30($sp)
-/* 0C70 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0C70 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0C74 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0C78 */ addiu  $a3, $zero, 0x4
 /* 0C7C */ lw     $t8, 0x0($t8)
 /* 0C80 */ lw     $a2, 0x0($a2)
 /* 0C84 */ lw     $t0, 0x0($t8)
-/* 0C88 */ lw     $t9, 0x30($t0)  # D_8008C9C8[11]
+/* 0C88 */ lw     $t9, 0x30($t0)  # gDLL_objfsa[11]
 /* 0C8C */ jalr   $t9
 /* 0C90 */ nop
 /* 0C94 */ lw     $gp, 0x20($sp)
 /* 0C98 */ lw     $t1, 0xC0($s0)
 /* 0C9C */ lw     $t2, 0x2C($sp)
-/* 0CA0 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 0CA0 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 0CA4 */ lw     $t3, GOT_bss($gp)
 /* 0CA8 */ lw     $t4, GOT_bss($gp)
 /* 0CAC */ sw     $t1, 0x3AC($t2)
@@ -962,7 +962,7 @@ glabel SnowWormSmall_func_BF8
 /* 0CCC */ lw     $t6, 0x0($t5)
 /* 0CD0 */ lwc1   $f0, 0x0($at)
 /* 0CD4 */ lw     $a1, 0x30($sp)
-/* 0CD8 */ lw     $t9, 0x8($t6)  # D_8008C9C8[1]
+/* 0CD8 */ lw     $t9, 0x8($t6)  # gDLL_objfsa[1]
 /* 0CDC */ mfc1   $a2, $f0
 /* 0CE0 */ mfc1   $a3, $f0
 /* 0CE4 */ jalr   $t9
@@ -1001,12 +1001,12 @@ glabel SnowWormSmall_func_D0C
 /* 0D60 */ nop
 /* 0D64 */ add.s  $f4, $f4, $f6
 .LD68:
-/* 0D68 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0D68 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0D6C */ mfc1   $a2, $f4
 /* 0D70 */ ori    $a3, $zero, 0x8000
 /* 0D74 */ lw     $t7, 0x0($t7)
 /* 0D78 */ lw     $t8, 0x0($t7)
-/* 0D7C */ lw     $t9, 0x48($t8)  # D_8008CA0C[17]
+/* 0D7C */ lw     $t9, 0x48($t8)  # gDLL_baddiecontrol[17]
 /* 0D80 */ jalr   $t9
 /* 0D84 */ nop
 /* 0D88 */ beqz   $v0, .LE08
@@ -1018,7 +1018,7 @@ glabel SnowWormSmall_func_D0C
 /* 0DA0 */ bnez   $t1, .LE08
 /* 0DA4 */ nop
 /* 0DA8 */ lh     $a3, 0x39E($s0)
-/* 0DAC */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0DAC */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0DB0 */ sw     $v0, 0x50($sp)
 /* 0DB4 */ sw     $t3, 0x20($sp)
 /* 0DB8 */ lw     $t4, 0x0($t4)
@@ -1029,7 +1029,7 @@ glabel SnowWormSmall_func_D0C
 /* 0DCC */ lw     $t5, 0x0($t4)
 /* 0DD0 */ or     $a0, $s1, $zero
 /* 0DD4 */ lw     $a1, 0x60($sp)
-/* 0DD8 */ lw     $t9, 0x28($t5)  # D_8008CA0C[9]
+/* 0DD8 */ lw     $t9, 0x28($t5)  # gDLL_baddiecontrol[9]
 /* 0DDC */ addiu  $a2, $s0, 0x34C
 /* 0DE0 */ jalr   $t9
 /* 0DE4 */ nop
@@ -1089,7 +1089,7 @@ glabel SnowWormSmall_func_D0C
 /* 0EB0 */ nop
 /* 0EB4 */ bc1f   .LF28
 /* 0EB8 */ nop
-/* 0EBC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0EBC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0EC0 */ sw     $zero, 0x10($sp)
 /* 0EC4 */ sw     $zero, 0x14($sp)
 /* 0EC8 */ lw     $t8, 0x0($t8)
@@ -1098,7 +1098,7 @@ glabel SnowWormSmall_func_D0C
 /* 0ED4 */ lw     $t0, 0x0($t8)
 /* 0ED8 */ or     $a0, $s1, $zero
 /* 0EDC */ addiu  $a2, $zero, 0x1E
-/* 0EE0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0EE0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0EE4 */ or     $a3, $zero, $zero
 /* 0EE8 */ lhu    $a1, %lo(data_20+2)($a1)
 /* 0EEC */ jalr   $t9
@@ -1106,7 +1106,7 @@ glabel SnowWormSmall_func_D0C
 /* 0EF4 */ lw     $gp, 0x38($sp)
 /* 0EF8 */ addiu  $a0, $zero, 0x32
 /* 0EFC */ addiu  $a1, $zero, 0xFA
-/* 0F00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F00 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F04 */ jalr   $t9
 /* 0F08 */ nop
 /* 0F0C */ mtc1   $v0, $f16
@@ -1158,7 +1158,7 @@ glabel SnowWormSmall_func_F50
 .LFB4:
 /* 0FB4 */ beql   $t7, $zero, .LFFC
 /* 0FB8 */ andi   $t1, $v0, 0x4
-/* 0FBC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0FBC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0FC0 */ addiu  $t8, $zero, -0x1
 /* 0FC4 */ sw     $t8, 0x10($sp)
 /* 0FC8 */ lw     $t9, 0x0($s3)
@@ -1167,7 +1167,7 @@ glabel SnowWormSmall_func_F50
 /* 0FD4 */ lw     $t0, 0x0($t9)
 /* 0FD8 */ addiu  $a1, $zero, 0x345
 /* 0FDC */ or     $a2, $zero, $zero
-/* 0FE0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0FE0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0FE4 */ addiu  $a3, $zero, 0x1
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
@@ -1176,7 +1176,7 @@ glabel SnowWormSmall_func_F50
 /* 0FF8 */ andi   $t1, $v0, 0x4
 .LFFC:
 /* 0FFC */ beqz   $t1, .L1048
-/* 1000 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 1000 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 1004 */ or     $s0, $zero, $zero
 /* 1008 */ addiu  $s1, $zero, 0xA
 .L100C:
@@ -1187,7 +1187,7 @@ glabel SnowWormSmall_func_F50
 /* 101C */ lw     $t4, 0x0($t3)
 /* 1020 */ or     $a0, $s2, $zero
 /* 1024 */ addiu  $a1, $zero, 0x343
-/* 1028 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 1028 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 102C */ or     $a2, $zero, $zero
 /* 1030 */ addiu  $a3, $zero, 0x1
 /* 1034 */ jalr   $t9
@@ -1567,7 +1567,7 @@ glabel SnowWormSmall_func_13F8
 /* 15A4 */ ori    $t9, $t8, 0x2
 /* 15A8 */ sb     $t9, 0x8($v1)
 .L15AC:
-/* 15AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 15AC */ lw     $t9, GOT_mathRnd($gp)
 /* 15B0 */ or     $a0, $zero, $zero
 /* 15B4 */ addiu  $a1, $zero, 0x1
 /* 15B8 */ jalr   $t9
@@ -1575,7 +1575,7 @@ glabel SnowWormSmall_func_13F8
 /* 15C0 */ lw     $gp, 0x28($sp)
 /* 15C4 */ or     $a0, $s0, $zero
 /* 15C8 */ or     $a1, $s1, $zero
-/* 15CC */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 15CC */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 15D0 */ lw     $t0, GOT_data($gp)
 /* 15D4 */ or     $a2, $zero, $zero
 /* 15D8 */ lw     $t1, 0x0($t1)
@@ -1583,13 +1583,13 @@ glabel SnowWormSmall_func_13F8
 /* 15E0 */ sw     $t0, 0x10($sp)
 /* 15E4 */ lw     $t2, 0x0($t1)
 /* 15E8 */ or     $a3, $v0, $zero
-/* 15EC */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 15EC */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 15F0 */ jalr   $t9
 /* 15F4 */ nop
 /* 15F8 */ lw     $gp, 0x28($sp)
 /* 15FC */ or     $a0, $s0, $zero
 /* 1600 */ or     $a1, $s1, $zero
-/* 1604 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1604 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1608 */ lw     $t3, GOT_data($gp)
 /* 160C */ addiu  $a2, $zero, 0x7
 /* 1610 */ lw     $t4, 0x0($t4)
@@ -1597,7 +1597,7 @@ glabel SnowWormSmall_func_13F8
 /* 1618 */ sw     $t3, 0x10($sp)
 /* 161C */ lw     $t5, 0x0($t4)
 /* 1620 */ or     $a3, $zero, $zero
-/* 1624 */ lw     $t9, 0x34($t5)  # D_8008C9C8[12]
+/* 1624 */ lw     $t9, 0x34($t5)  # gDLL_objfsa[12]
 /* 1628 */ jalr   $t9
 /* 162C */ nop
 /* 1630 */ lw     $gp, 0x28($sp)
@@ -1693,7 +1693,7 @@ glabel SnowWormSmall_func_164C
 /* 1784 */ ori    $t1, $t0, 0x8
 /* 1788 */ sb     $t1, 0xAF($s1)
 .L178C:
-/* 178C */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 178C */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1790 */ lw     $t9, GOT_data($gp)
 /* 1794 */ or     $a0, $s1, $zero
 /* 1798 */ lw     $t2, 0x0($t2)
@@ -1702,7 +1702,7 @@ glabel SnowWormSmall_func_164C
 /* 17A4 */ lw     $t3, 0x0($t2)
 /* 17A8 */ or     $a1, $s0, $zero
 /* 17AC */ addiu  $a2, $zero, 0x7
-/* 17B0 */ lw     $t9, 0x34($t3)  # D_8008C9C8[12]
+/* 17B0 */ lw     $t9, 0x34($t3)  # gDLL_objfsa[12]
 /* 17B4 */ or     $a3, $zero, $zero
 /* 17B8 */ jalr   $t9
 /* 17BC */ nop
@@ -1766,7 +1766,7 @@ glabel SnowWormSmall_func_17DC
 /* 1898 */ lw     $gp, 0x28($sp)
 /* 189C */ or     $a0, $zero, $zero
 /* 18A0 */ addiu  $a1, $zero, 0x1
-/* 18A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 18A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 18A8 */ jalr   $t9
 /* 18AC */ nop
 /* 18B0 */ beqz   $v0, .L18E8
@@ -1821,13 +1821,13 @@ glabel SnowWormSmall_func_17DC
 /* 1960 */ or     $a0, $zero, $zero
 /* 1964 */ addiu  $a1, $zero, 0x2
 /* 1968 */ swc1   $f8, 0x278($s1)
-/* 196C */ lw     $t9, GOT_func_800155C4($gp)
+/* 196C */ lw     $t9, GOT_mathRnd($gp)
 /* 1970 */ jalr   $t9
 /* 1974 */ nop
 /* 1978 */ lw     $gp, 0x28($sp)
 /* 197C */ or     $a0, $s0, $zero
 /* 1980 */ or     $a1, $s1, $zero
-/* 1984 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 1984 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 1988 */ lw     $t8, GOT_data($gp)
 /* 198C */ or     $a2, $zero, $zero
 /* 1990 */ lw     $t9, 0x0($t9)
@@ -1835,19 +1835,19 @@ glabel SnowWormSmall_func_17DC
 /* 1998 */ sw     $t8, 0x10($sp)
 /* 199C */ lw     $t0, 0x0($t9)
 /* 19A0 */ or     $a3, $v0, $zero
-/* 19A4 */ lw     $t9, 0x34($t0)  # D_8008C9C8[12]
+/* 19A4 */ lw     $t9, 0x34($t0)  # gDLL_objfsa[12]
 /* 19A8 */ jalr   $t9
 /* 19AC */ nop
 /* 19B0 */ lw     $gp, 0x28($sp)
 /* 19B4 */ or     $a0, $zero, $zero
 /* 19B8 */ addiu  $a1, $zero, 0x2
-/* 19BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 19BC */ lw     $t9, GOT_mathRnd($gp)
 /* 19C0 */ jalr   $t9
 /* 19C4 */ nop
 /* 19C8 */ lw     $gp, 0x28($sp)
 /* 19CC */ or     $a0, $s0, $zero
 /* 19D0 */ or     $a1, $s1, $zero
-/* 19D4 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 19D4 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 19D8 */ lw     $t1, GOT_data($gp)
 /* 19DC */ addiu  $a2, $zero, 0x7
 /* 19E0 */ lw     $t2, 0x0($t2)
@@ -1855,7 +1855,7 @@ glabel SnowWormSmall_func_17DC
 /* 19E8 */ sw     $t1, 0x10($sp)
 /* 19EC */ lw     $t3, 0x0($t2)
 /* 19F0 */ or     $a3, $v0, $zero
-/* 19F4 */ lw     $t9, 0x34($t3)  # D_8008C9C8[12]
+/* 19F4 */ lw     $t9, 0x34($t3)  # gDLL_objfsa[12]
 /* 19F8 */ jalr   $t9
 /* 19FC */ nop
 /* 1A00 */ lw     $gp, 0x28($sp)
@@ -2004,7 +2004,7 @@ glabel SnowWormSmall_func_1B04
 /* 1C18 */ and    $t5, $v1, $at
 /* 1C1C */ sw     $t5, 0x308($s1)
 /* 1C20 */ lbu    $t6, 0x8($v0)
-/* 1C24 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1C24 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 1C28 */ lw     $a1, GOT_data($gp)
 /* 1C2C */ ori    $t7, $t6, 0x1
 /* 1C30 */ sb     $t7, 0x8($v0)
@@ -2015,7 +2015,7 @@ glabel SnowWormSmall_func_1B04
 /* 1C44 */ lw     $t9, 0x0($t8)
 /* 1C48 */ or     $a0, $s0, $zero
 /* 1C4C */ addiu  $a2, $zero, 0x7F
-/* 1C50 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 1C50 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 1C54 */ or     $a3, $zero, $zero
 /* 1C58 */ lhu    $a1, %lo(data_18+2)($a1)
 /* 1C5C */ jalr   $t9
@@ -2073,7 +2073,7 @@ glabel SnowWormSmall_func_1C80
 /* 1D1C */ nop
 /* 1D20 */ beqz   $v0, .L1D8C
 /* 1D24 */ lw     $gp, 0x28($sp)
-/* 1D28 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D28 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D2C */ addiu  $a0, $zero, 0x3
 /* 1D30 */ addiu  $a1, $zero, 0x4
 /* 1D34 */ jalr   $t9
@@ -2082,7 +2082,7 @@ glabel SnowWormSmall_func_1C80
 /* 1D40 */ sll    $t8, $v0, 2
 /* 1D44 */ lw     $a0, 0x30($sp)
 /* 1D48 */ lw     $t0, GOT_data($gp)
-/* 1D4C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1D4C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1D50 */ addiu  $a2, $zero, 0x7F
 /* 1D54 */ addiu  $t0, $t0, %lo(data_2C)
 /* 1D58 */ addu   $t1, $t8, $t0
@@ -2093,13 +2093,13 @@ glabel SnowWormSmall_func_1C80
 /* 1D6C */ sw     $zero, 0x10($sp)
 /* 1D70 */ lw     $t3, 0x0($t2)
 /* 1D74 */ or     $a3, $zero, $zero
-/* 1D78 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1D78 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1D7C */ jalr   $t9
 /* 1D80 */ nop
 /* 1D84 */ b      .L1DEC
 /* 1D88 */ lw     $gp, 0x28($sp)
 .L1D8C:
-/* 1D8C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D8C */ lw     $t9, GOT_mathRnd($gp)
 /* 1D90 */ or     $a0, $zero, $zero
 /* 1D94 */ addiu  $a1, $zero, 0x2
 /* 1D98 */ jalr   $t9
@@ -2108,7 +2108,7 @@ glabel SnowWormSmall_func_1C80
 /* 1DA4 */ sll    $t4, $v0, 2
 /* 1DA8 */ lw     $a0, 0x30($sp)
 /* 1DAC */ lw     $t5, GOT_data($gp)
-/* 1DB0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1DB0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1DB4 */ addiu  $a2, $zero, 0x7F
 /* 1DB8 */ addiu  $t5, $t5, %lo(data_2C)
 /* 1DBC */ addu   $t6, $t4, $t5
@@ -2119,12 +2119,12 @@ glabel SnowWormSmall_func_1C80
 /* 1DD0 */ sw     $zero, 0x10($sp)
 /* 1DD4 */ lw     $t8, 0x0($t7)
 /* 1DD8 */ or     $a3, $zero, $zero
-/* 1DDC */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1DDC */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1DE0 */ jalr   $t9
 /* 1DE4 */ nop
 /* 1DE8 */ lw     $gp, 0x28($sp)
 .L1DEC:
-/* 1DEC */ lw     $t9, GOT_func_800155C4($gp)
+/* 1DEC */ lw     $t9, GOT_mathRnd($gp)
 /* 1DF0 */ or     $a0, $zero, $zero
 /* 1DF4 */ addiu  $a1, $zero, 0x1
 /* 1DF8 */ jalr   $t9
@@ -2133,7 +2133,7 @@ glabel SnowWormSmall_func_1C80
 /* 1E04 */ sll    $t0, $v0, 2
 /* 1E08 */ lw     $a0, 0x30($sp)
 /* 1E0C */ lw     $t1, GOT_data($gp)
-/* 1E10 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1E10 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1E14 */ addiu  $a2, $zero, 0x7F
 /* 1E18 */ addiu  $t1, $t1, %lo(data_0)
 /* 1E1C */ addu   $t2, $t0, $t1
@@ -2144,7 +2144,7 @@ glabel SnowWormSmall_func_1C80
 /* 1E30 */ sw     $zero, 0x10($sp)
 /* 1E34 */ lw     $t4, 0x0($t3)
 /* 1E38 */ or     $a3, $zero, $zero
-/* 1E3C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1E3C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1E40 */ jalr   $t9
 /* 1E44 */ nop
 /* 1E48 */ lw     $gp, 0x28($sp)
@@ -2200,7 +2200,7 @@ glabel SnowWormSmall_func_1E80
 /* 1F00 */ andi   $t9, $v1, 0x1
 /* 1F04 */ bnel   $t9, $zero, .L1FF4
 /* 1F08 */ andi   $t2, $v1, 0x2
-/* 1F0C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1F0C */ lw     $t9, GOT_mathRnd($gp)
 /* 1F10 */ or     $a0, $zero, $zero
 /* 1F14 */ addiu  $a1, $zero, 0x2
 /* 1F18 */ jalr   $t9
@@ -2209,7 +2209,7 @@ glabel SnowWormSmall_func_1E80
 /* 1F24 */ sll    $t0, $v0, 2
 /* 1F28 */ or     $a0, $s1, $zero
 /* 1F2C */ lw     $t1, GOT_data($gp)
-/* 1F30 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1F30 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1F34 */ addiu  $a2, $zero, 0x7F
 /* 1F38 */ addiu  $t1, $t1, %lo(data_2C)
 /* 1F3C */ addu   $t2, $t0, $t1
@@ -2220,13 +2220,13 @@ glabel SnowWormSmall_func_1E80
 /* 1F50 */ sw     $zero, 0x10($sp)
 /* 1F54 */ lw     $t4, 0x0($t3)
 /* 1F58 */ or     $a3, $zero, $zero
-/* 1F5C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1F5C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 1F60 */ jalr   $t9
 /* 1F64 */ nop
 /* 1F68 */ lw     $gp, 0x30($sp)
 /* 1F6C */ sw     $zero, 0x10($sp)
 /* 1F70 */ sw     $zero, 0x14($sp)
-/* 1F74 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1F74 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1F78 */ sw     $zero, 0x18($sp)
 /* 1F7C */ or     $a0, $s1, $zero
 /* 1F80 */ lw     $t5, 0x0($t5)
@@ -2234,13 +2234,13 @@ glabel SnowWormSmall_func_1E80
 /* 1F88 */ addiu  $a2, $zero, 0x7F
 /* 1F8C */ lw     $t6, 0x0($t5)
 /* 1F90 */ or     $a3, $zero, $zero
-/* 1F94 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1F94 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1F98 */ jalr   $t9
 /* 1F9C */ nop
 /* 1FA0 */ lw     $gp, 0x30($sp)
 /* 1FA4 */ sw     $zero, 0x10($sp)
 /* 1FA8 */ sw     $zero, 0x14($sp)
-/* 1FAC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1FAC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1FB0 */ sw     $zero, 0x18($sp)
 /* 1FB4 */ lw     $a1, GOT_data($gp)
 /* 1FB8 */ lw     $t7, 0x0($t7)
@@ -2249,7 +2249,7 @@ glabel SnowWormSmall_func_1E80
 /* 1FC4 */ lw     $t8, 0x0($t7)
 /* 1FC8 */ or     $a3, $zero, $zero
 /* 1FCC */ lhu    $a1, %lo(data_8+2)($a1)
-/* 1FD0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1FD0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1FD4 */ jalr   $t9
 /* 1FD8 */ nop
 /* 1FDC */ lbu    $t0, 0x34A($s0)
@@ -2268,7 +2268,7 @@ glabel SnowWormSmall_func_1E80
 /* 200C */ nop
 /* 2010 */ bc1fl  .L2090
 /* 2014 */ or     $v0, $zero, $zero
-/* 2018 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 2018 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 201C */ sw     $zero, 0x10($sp)
 /* 2020 */ sw     $zero, 0x14($sp)
 /* 2024 */ lw     $t3, 0x0($t3)
@@ -2277,14 +2277,14 @@ glabel SnowWormSmall_func_1E80
 /* 2030 */ lw     $t4, 0x0($t3)
 /* 2034 */ addiu  $a1, $zero, 0xB1F
 /* 2038 */ addiu  $a2, $zero, 0x7F
-/* 203C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 203C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 2040 */ or     $a3, $zero, $zero
 /* 2044 */ jalr   $t9
 /* 2048 */ nop
 /* 204C */ lw     $gp, 0x30($sp)
 /* 2050 */ lbu    $t5, 0x34A($s0)
 /* 2054 */ or     $a0, $s1, $zero
-/* 2058 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 2058 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 205C */ ori    $t6, $t5, 0x2
 /* 2060 */ sb     $t6, 0x34A($s0)
 /* 2064 */ lw     $t8, 0x0($t8)
@@ -2293,7 +2293,7 @@ glabel SnowWormSmall_func_1E80
 /* 2070 */ lw     $t0, 0x0($t8)
 /* 2074 */ or     $a3, $zero, $zero
 /* 2078 */ lh     $a1, 0x3E0($t7)
-/* 207C */ lw     $t9, 0x4C($t0)  # D_8008CA0C[18]
+/* 207C */ lw     $t9, 0x4C($t0)  # gDLL_baddiecontrol[18]
 /* 2080 */ jalr   $t9
 /* 2084 */ nop
 /* 2088 */ lw     $gp, 0x30($sp)
@@ -2320,14 +2320,14 @@ glabel SnowWormSmall_func_20A4
 /* 20D0 */ beql   $t7, $zero, .L2110
 /* 20D4 */ lb     $t0, 0x33A($a1)
 /* 20D8 */ mtc1   $zero, $f0
-/* 20DC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 20DC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 20E0 */ or     $a2, $zero, $zero
 /* 20E4 */ swc1   $f0, 0x27C($a1)
 /* 20E8 */ swc1   $f0, 0x278($a1)
 /* 20EC */ lw     $t8, 0x0($t8)
 /* 20F0 */ sw     $a1, 0x24($sp)
 /* 20F4 */ lw     $t9, 0x0($t8)
-/* 20F8 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 20F8 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 20FC */ jalr   $t9
 /* 2100 */ nop
 /* 2104 */ lw     $gp, 0x18($sp)
@@ -2380,7 +2380,7 @@ glabel SnowWormSmall_func_2170
 /* 21A0 */ lb     $t2, 0x33A($a1)
 /* 21A4 */ mtc1   $zero, $f0
 /* 21A8 */ lw     $v0, 0x3F4($v1)
-/* 21AC */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 21AC */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 21B0 */ or     $a0, $s0, $zero
 /* 21B4 */ swc1   $f0, 0x0($v0)
 /* 21B8 */ swc1   $f0, 0x4($v0)
@@ -2388,7 +2388,7 @@ glabel SnowWormSmall_func_2170
 /* 21C0 */ sw     $a1, 0x2C($sp)
 /* 21C4 */ addiu  $a2, $zero, 0x6
 /* 21C8 */ lw     $t8, 0x0($t7)
-/* 21CC */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 21CC */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 21D0 */ jalr   $t9
 /* 21D4 */ nop
 /* 21D8 */ lw     $a1, 0x2C($sp)
@@ -2492,12 +2492,12 @@ glabel SnowWormSmall_func_2318
 /* 2338 */ lw     $v1, 0xB8($a0)
 /* 233C */ beql   $t6, $zero, .L2380
 /* 2340 */ or     $v0, $zero, $zero
-/* 2344 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2344 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2348 */ sw     $v1, 0x24($sp)
 /* 234C */ addiu  $a2, $zero, 0x1
 /* 2350 */ lw     $t7, 0x0($t7)
 /* 2354 */ lw     $t8, 0x0($t7)
-/* 2358 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2358 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 235C */ jalr   $t9
 /* 2360 */ nop
 /* 2364 */ lw     $v1, 0x24($sp)
@@ -2545,14 +2545,14 @@ glabel SnowWormSmall_func_2390
 /* 23FC */ nop
 /* 2400 */ add.s  $f4, $f4, $f6
 .L2404:
-/* 2404 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 2404 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 2408 */ sw     $v0, 0x3C($sp)
 /* 240C */ sw     $v1, 0x38($sp)
 /* 2410 */ lw     $t9, 0x0($t9)
 /* 2414 */ mfc1   $a2, $f4
 /* 2418 */ addiu  $a3, $zero, 0x1
 /* 241C */ lw     $t0, 0x0($t9)
-/* 2420 */ lw     $t9, 0x44($t0)  # D_8008CA0C[16]
+/* 2420 */ lw     $t9, 0x44($t0)  # gDLL_baddiecontrol[16]
 /* 2424 */ jalr   $t9
 /* 2428 */ nop
 /* 242C */ lw     $gp, 0x20($sp)
@@ -2575,7 +2575,7 @@ glabel SnowWormSmall_func_2390
 /* 246C */ lw     $gp, 0x20($sp)
 /* 2470 */ lw     $t3, 0x3C($sp)
 /* 2474 */ or     $a0, $zero, $zero
-/* 2478 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2478 */ lw     $t9, GOT_mathRnd($gp)
 /* 247C */ lbu    $a1, 0x3B8($t3)
 /* 2480 */ jalr   $t9
 /* 2484 */ nop
@@ -2599,13 +2599,13 @@ glabel SnowWormSmall_func_2390
 /* 24C8 */ ori    $t1, $t9, 0x1
 /* 24CC */ sb     $t1, 0x9($v1)
 .L24D0:
-/* 24D0 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 24D0 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 24D4 */ or     $a0, $s0, $zero
 /* 24D8 */ or     $a1, $s1, $zero
 /* 24DC */ lw     $t2, 0x0($t2)
 /* 24E0 */ addiu  $a2, $zero, 0x4
 /* 24E4 */ lw     $t3, 0x0($t2)
-/* 24E8 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 24E8 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 24EC */ jalr   $t9
 /* 24F0 */ nop
 /* 24F4 */ b      .L25C8
@@ -2616,25 +2616,25 @@ glabel SnowWormSmall_func_2390
 /* 2504 */ slti   $at, $t4, 0x2
 /* 2508 */ bnez   $at, .L253C
 /* 250C */ nop
-/* 2510 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 2510 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 2514 */ or     $a0, $s0, $zero
 /* 2518 */ or     $a1, $s1, $zero
 /* 251C */ lw     $t5, 0x0($t5)
 /* 2520 */ addiu  $a2, $zero, 0x2
 /* 2524 */ lw     $t6, 0x0($t5)
-/* 2528 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 2528 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 252C */ jalr   $t9
 /* 2530 */ nop
 /* 2534 */ b      .L25C8
 /* 2538 */ lw     $gp, 0x20($sp)
 .L253C:
-/* 253C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 253C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2540 */ or     $a0, $s0, $zero
 /* 2544 */ or     $a1, $s1, $zero
 /* 2548 */ lw     $t7, 0x0($t7)
 /* 254C */ addiu  $a2, $zero, 0x4
 /* 2550 */ lw     $t8, 0x0($t7)
-/* 2554 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 2554 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 2558 */ jalr   $t9
 /* 255C */ nop
 /* 2560 */ b      .L25C8
@@ -2643,25 +2643,25 @@ glabel SnowWormSmall_func_2390
 /* 2568 */ slti   $at, $v0, 0x11
 /* 256C */ bnez   $at, .L25A0
 /* 2570 */ nop
-/* 2574 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 2574 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 2578 */ or     $a0, $s0, $zero
 /* 257C */ or     $a1, $s1, $zero
 /* 2580 */ lw     $t0, 0x0($t0)
 /* 2584 */ addiu  $a2, $zero, 0x2
 /* 2588 */ lw     $t1, 0x0($t0)
-/* 258C */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 258C */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 2590 */ jalr   $t9
 /* 2594 */ nop
 /* 2598 */ b      .L25C8
 /* 259C */ lw     $gp, 0x20($sp)
 .L25A0:
-/* 25A0 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 25A0 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 25A4 */ or     $a0, $s0, $zero
 /* 25A8 */ or     $a1, $s1, $zero
 /* 25AC */ lw     $t2, 0x0($t2)
 /* 25B0 */ addiu  $a2, $zero, 0x3
 /* 25B4 */ lw     $t3, 0x0($t2)
-/* 25B8 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 25B8 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 25BC */ jalr   $t9
 /* 25C0 */ nop
 /* 25C4 */ lw     $gp, 0x20($sp)

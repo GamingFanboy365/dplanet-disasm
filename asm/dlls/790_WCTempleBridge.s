@@ -22,7 +22,7 @@ got_import D_8008C950, 0x1C
 got_import func_8002674C, 0x20
 got_import func_80035000, 0x24
 got_import func_800348A0, 0x28
-got_import func_80016110, 0x2C
+got_import sinCosF_A, 0x2C
 dll_gp_relocs
     .word WCTempleBridge_setup
     .word WCTempleBridge_control
@@ -693,7 +693,7 @@ glabel WCTempleBridge_func_7A4
 /* 0908 */ addu   $v0, $t9, $t0
 /* 090C */ blez   $t3, .L95C
 /* 0910 */ nop
-/* 0914 */ lw     $t9, GOT_func_80016110($gp)
+/* 0914 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0918 */ sll    $a0, $v0, 16
 /* 091C */ sra    $t4, $a0, 16
 /* 0920 */ jalr   $t9
@@ -712,7 +712,7 @@ glabel WCTempleBridge_func_7A4
 /* 0954 */ b      .L9A4
 /* 0958 */ sh     $t9, 0x0($s0)
 .L95C:
-/* 095C */ lw     $t9, GOT_func_80016110($gp)
+/* 095C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0960 */ sll    $a0, $v0, 16
 /* 0964 */ sra    $t0, $a0, 16
 /* 0968 */ jalr   $t9

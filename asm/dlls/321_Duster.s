@@ -15,20 +15,20 @@ dll_export Duster_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800147EC, 0x14
 got_import func_800267A4, 0x18
 got_import func_80023914, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80057F1C, 0x24
 got_import func_80024108, 0x28
-got_import D_8008C9A4, 0x2C
-got_import D_8008C9C4, 0x30
-got_import func_80015DAC, 0x34
+got_import gDLL_amsfx, 0x2C
+got_import gDLL_partfx, 0x30
+got_import vec3fRotate, 0x34
 got_import func_80025F40, 0x38
 got_import func_80016298, 0x3C
 got_import func_80014670, 0x40
-got_import D_8008C9F4, 0x44
+got_import gDLL_gameplay, 0x44
 got_import func_80059C40, 0x48
 got_import func_80035000, 0x4C
 dll_gp_relocs
@@ -63,7 +63,7 @@ glabel Duster_setup
 /* 0034 */ sw     $a0, 0x20($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0040 */ lw     $t9, GOT_mathRnd($gp)
 /* 0044 */ lw     $t6, 0x20($sp)
 /* 0048 */ or     $a0, $zero, $zero
 /* 004C */ addiu  $a1, $zero, 0x32
@@ -237,7 +237,7 @@ glabel Duster_control
 /* 02B4 */ beqz   $t0, .L44C
 /* 02B8 */ nop
 .L2BC:
-/* 02BC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 02BC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 02C0 */ sw     $zero, 0x10($sp)
 /* 02C4 */ sw     $zero, 0x14($sp)
 /* 02C8 */ lw     $t1, 0x0($t1)
@@ -246,14 +246,14 @@ glabel Duster_control
 /* 02D4 */ lw     $t2, 0x0($t1)
 /* 02D8 */ addiu  $a1, $zero, 0x87B
 /* 02DC */ addiu  $a2, $zero, 0x25
-/* 02E0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 02E0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 02E4 */ or     $a3, $zero, $zero
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ lw     $gp, 0x30($sp)
 /* 02F4 */ addiu  $t3, $zero, -0x1
 /* 02F8 */ sw     $t3, 0x10($sp)
-/* 02FC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 02FC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0300 */ sw     $zero, 0x14($sp)
 /* 0304 */ or     $a0, $s0, $zero
 /* 0308 */ lw     $t4, 0x0($t4)
@@ -261,13 +261,13 @@ glabel Duster_control
 /* 0310 */ or     $a2, $zero, $zero
 /* 0314 */ lw     $t5, 0x0($t4)
 /* 0318 */ addiu  $a3, $zero, 0x2
-/* 031C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 031C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $gp, 0x30($sp)
 /* 032C */ addiu  $t6, $zero, -0x1
 /* 0330 */ sw     $t6, 0x10($sp)
-/* 0334 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0334 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0338 */ sw     $zero, 0x14($sp)
 /* 033C */ or     $a0, $s0, $zero
 /* 0340 */ lw     $t7, 0x0($t7)
@@ -275,13 +275,13 @@ glabel Duster_control
 /* 0348 */ or     $a2, $zero, $zero
 /* 034C */ lw     $t8, 0x0($t7)
 /* 0350 */ addiu  $a3, $zero, 0x2
-/* 0354 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0354 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x30($sp)
 /* 0364 */ or     $a0, $zero, $zero
 /* 0368 */ addiu  $a1, $zero, 0x4
-/* 036C */ lw     $t9, GOT_func_800155C4($gp)
+/* 036C */ lw     $t9, GOT_mathRnd($gp)
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $gp, 0x30($sp)
@@ -289,7 +289,7 @@ glabel Duster_control
 /* 0380 */ addiu  $at, $zero, 0x4
 /* 0384 */ bne    $t0, $at, .L3C4
 /* 0388 */ sb     $v0, 0xC($s1)
-/* 038C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 038C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0390 */ sw     $zero, 0x10($sp)
 /* 0394 */ sw     $zero, 0x14($sp)
 /* 0398 */ lw     $t1, 0x0($t1)
@@ -298,7 +298,7 @@ glabel Duster_control
 /* 03A4 */ lw     $t2, 0x0($t1)
 /* 03A8 */ addiu  $a1, $zero, 0x87E
 /* 03AC */ addiu  $a2, $zero, 0x25
-/* 03B0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 03B0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 03B4 */ or     $a3, $zero, $zero
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
@@ -315,7 +315,7 @@ glabel Duster_control
 /* 03E4 */ lui    $at, 0x3F80
 /* 03E8 */ swc1   $f6, 0x24($s0)
 /* 03EC */ mtc1   $at, $f8
-/* 03F0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 03F0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 03F4 */ sh     $zero, 0x5C($sp)
 /* 03F8 */ sh     $zero, 0x5A($sp)
 /* 03FC */ swc1   $f0, 0x64($sp)
@@ -365,7 +365,7 @@ glabel Duster_control
 /* 049C */ addiu  $at, $zero, 0xF
 /* 04A0 */ bne    $v0, $at, .L55C
 /* 04A4 */ lw     $gp, 0x30($sp)
-/* 04A8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04A8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04AC */ addiu  $t7, $zero, 0x1
 /* 04B0 */ sb     $t7, 0xD($s1)
 /* 04B4 */ lw     $t8, 0x0($t8)
@@ -375,7 +375,7 @@ glabel Duster_control
 /* 04C4 */ lw     $t0, 0x0($t8)
 /* 04C8 */ or     $a0, $s0, $zero
 /* 04CC */ addiu  $a1, $zero, 0x6BC
-/* 04D0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 04D0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 04D4 */ addiu  $a2, $zero, 0x7F
 /* 04D8 */ or     $a3, $zero, $zero
 /* 04DC */ jalr   $t9
@@ -454,7 +454,7 @@ glabel Duster_control
 /* 05E8 */ nop
 /* 05EC */ bc1fl  .L734
 /* 05F0 */ lwc1   $f8, 0x10($s0)
-/* 05F4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 05F4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 05F8 */ sw     $zero, 0x10($sp)
 /* 05FC */ sw     $zero, 0x14($sp)
 /* 0600 */ lw     $t4, 0x0($t4)
@@ -463,14 +463,14 @@ glabel Duster_control
 /* 060C */ lw     $t5, 0x0($t4)
 /* 0610 */ addiu  $a1, $zero, 0x6CA
 /* 0614 */ addiu  $a2, $zero, 0x7F
-/* 0618 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0618 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 061C */ or     $a3, $zero, $zero
 /* 0620 */ jalr   $t9
 /* 0624 */ nop
 /* 0628 */ lw     $gp, 0x30($sp)
 /* 062C */ addiu  $t6, $zero, -0x1
 /* 0630 */ sw     $t6, 0x10($sp)
-/* 0634 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0634 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0638 */ sw     $zero, 0x14($sp)
 /* 063C */ or     $a0, $s0, $zero
 /* 0640 */ lw     $t8, 0x0($t8)
@@ -478,13 +478,13 @@ glabel Duster_control
 /* 0648 */ or     $a2, $zero, $zero
 /* 064C */ lw     $t0, 0x0($t8)
 /* 0650 */ addiu  $a3, $zero, 0x1
-/* 0654 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0654 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $gp, 0x30($sp)
 /* 0664 */ addiu  $t1, $zero, -0x1
 /* 0668 */ sw     $t1, 0x10($sp)
-/* 066C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 066C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0670 */ sw     $zero, 0x14($sp)
 /* 0674 */ or     $a0, $s0, $zero
 /* 0678 */ lw     $t7, 0x0($t7)
@@ -492,13 +492,13 @@ glabel Duster_control
 /* 0680 */ or     $a2, $zero, $zero
 /* 0684 */ lw     $t2, 0x0($t7)
 /* 0688 */ addiu  $a3, $zero, 0x1
-/* 068C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 068C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ lw     $gp, 0x30($sp)
 /* 069C */ addiu  $t3, $zero, -0x1
 /* 06A0 */ sw     $t3, 0x10($sp)
-/* 06A4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 06A4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 06A8 */ sw     $zero, 0x14($sp)
 /* 06AC */ or     $a0, $s0, $zero
 /* 06B0 */ lw     $t4, 0x0($t4)
@@ -506,7 +506,7 @@ glabel Duster_control
 /* 06B8 */ or     $a2, $zero, $zero
 /* 06BC */ lw     $t5, 0x0($t4)
 /* 06C0 */ addiu  $a3, $zero, 0x1
-/* 06C4 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 06C4 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x30($sp)
@@ -523,10 +523,10 @@ glabel Duster_control
 /* 06FC */ jalr   $t9
 /* 0700 */ nop
 /* 0704 */ lw     $gp, 0x30($sp)
-/* 0708 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0708 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 070C */ lw     $t8, 0x0($t8)
 /* 0710 */ lw     $t0, 0x0($t8)
-/* 0714 */ lw     $t9, 0x8C($t0)  # D_8008C9F4[34]
+/* 0714 */ lw     $t9, 0x8C($t0)  # gDLL_gameplay[34]
 /* 0718 */ jalr   $t9
 /* 071C */ nop
 /* 0720 */ lb     $t1, 0xB($v0)

@@ -22,11 +22,11 @@ got_import func_80023914, 0x18
 got_import func_80016298, 0x1C
 got_import D_8008C958, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_8002635C, 0x2C
 got_import func_80031238, 0x30
 got_import func_800311E4, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import func_80035000, 0x3C
 got_import dllFree, 0x40
 got_import func_80031080, 0x44
@@ -215,19 +215,19 @@ glabel EneryCoil_control
 /* 0270 */ bnez   $v0, .L2E0
 /* 0274 */ lw     $gp, 0x40($sp)
 .L278:
-/* 0278 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0278 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 027C */ addiu  $t1, $zero, 0x1
 /* 0280 */ sb     $t1, 0x8($s4)
 /* 0284 */ lw     $t2, 0x0($t2)
 /* 0288 */ lw     $a0, 0x14($s4)
 /* 028C */ lw     $t3, 0x0($t2)
-/* 0290 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0290 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x40($sp)
 /* 02A0 */ sw     $zero, 0x10($sp)
 /* 02A4 */ sw     $zero, 0x14($sp)
-/* 02A8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 02A8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 02AC */ sw     $zero, 0x18($sp)
 /* 02B0 */ or     $a0, $s3, $zero
 /* 02B4 */ lw     $t4, 0x0($t4)
@@ -235,7 +235,7 @@ glabel EneryCoil_control
 /* 02BC */ addiu  $a2, $zero, 0x7F
 /* 02C0 */ lw     $t5, 0x0($t4)
 /* 02C4 */ or     $a3, $zero, $zero
-/* 02C8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 02C8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x40($sp)
@@ -250,19 +250,19 @@ glabel EneryCoil_control
 /* 02F0 */ nop
 /* 02F4 */ bc1fl  .LFF8
 /* 02F8 */ lw     $ra, 0x44($sp)
-/* 02FC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02FC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0300 */ sb     $t6, 0x8($s4)
 /* 0304 */ sh     $zero, 0xC($s4)
 /* 0308 */ lw     $t7, 0x0($t7)
 /* 030C */ lw     $a0, 0x14($s4)
 /* 0310 */ lw     $t8, 0x0($t7)
-/* 0314 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0314 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x40($sp)
 /* 0324 */ sw     $zero, 0x10($sp)
 /* 0328 */ sw     $zero, 0x14($sp)
-/* 032C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 032C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0330 */ sw     $zero, 0x18($sp)
 /* 0334 */ or     $a0, $s3, $zero
 /* 0338 */ lw     $t0, 0x0($t0)
@@ -270,7 +270,7 @@ glabel EneryCoil_control
 /* 0340 */ addiu  $a2, $zero, 0x7F
 /* 0344 */ lw     $t1, 0x0($t0)
 /* 0348 */ or     $a3, $zero, $zero
-/* 034C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 034C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x40($sp)
@@ -331,18 +331,18 @@ glabel EneryCoil_control
 /* 0428 */ beqz   $v0, .L494
 /* 042C */ lw     $gp, 0x40($sp)
 .L430:
-/* 0430 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0430 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0434 */ sb     $zero, 0x8($s4)
 /* 0438 */ lw     $a0, 0x14($s4)
 /* 043C */ lw     $t4, 0x0($t4)
 /* 0440 */ lw     $t5, 0x0($t4)
-/* 0444 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0444 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ lw     $gp, 0x40($sp)
 /* 0454 */ sw     $zero, 0x10($sp)
 /* 0458 */ sw     $zero, 0x14($sp)
-/* 045C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 045C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0460 */ sw     $zero, 0x18($sp)
 /* 0464 */ or     $a0, $s3, $zero
 /* 0468 */ lw     $t6, 0x0($t6)
@@ -350,7 +350,7 @@ glabel EneryCoil_control
 /* 0470 */ addiu  $a2, $zero, 0x7F
 /* 0474 */ lw     $t7, 0x0($t6)
 /* 0478 */ or     $a3, $zero, $zero
-/* 047C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 047C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
 /* 0488 */ lw     $gp, 0x40($sp)
@@ -374,13 +374,13 @@ glabel EneryCoil_control
 /* 04C4 */ nop
 /* 04C8 */ bc1fl  .LFF8
 /* 04CC */ lw     $ra, 0x44($sp)
-/* 04D0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 04D0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 04D4 */ addiu  $t0, $zero, 0x2
 /* 04D8 */ sb     $t0, 0x8($s4)
 /* 04DC */ lw     $t1, 0x0($t1)
 /* 04E0 */ lw     $a0, 0x14($s4)
 /* 04E4 */ lw     $t2, 0x0($t1)
-/* 04E8 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 04E8 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ b      .LFF4
@@ -409,7 +409,7 @@ glabel EneryCoil_control
 /* 0548 */ beqz   $v0, .LFF4
 /* 054C */ lw     $gp, 0x40($sp)
 .L550:
-/* 0550 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0550 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0554 */ sb     $zero, 0x8($s4)
 /* 0558 */ sw     $zero, 0x18($sp)
 /* 055C */ lw     $t4, 0x0($t4)
@@ -418,7 +418,7 @@ glabel EneryCoil_control
 /* 0568 */ lw     $t5, 0x0($t4)
 /* 056C */ or     $a0, $s3, $zero
 /* 0570 */ addiu  $a1, $zero, 0x57A
-/* 0574 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0574 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0578 */ addiu  $a2, $zero, 0x7F
 /* 057C */ or     $a3, $zero, $zero
 /* 0580 */ jalr   $t9
@@ -664,7 +664,7 @@ glabel EneryCoil_control
 /* 08FC */ bltz   $t7, .L8EC
 /* 0900 */ nop
 .L904:
-/* 0904 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0904 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0908 */ sh     $t7, 0xC($s4)
 /* 090C */ sb     $t8, 0xA($s4)
 /* 0910 */ lw     $t9, 0x0($t9)
@@ -674,7 +674,7 @@ glabel EneryCoil_control
 /* 0920 */ lw     $t0, 0x0($t9)
 /* 0924 */ ctc1   $t6, $31
 /* 0928 */ or     $a0, $s3, $zero
-/* 092C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 092C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0930 */ addiu  $a1, $zero, 0x57D
 /* 0934 */ addiu  $a2, $zero, 0x7F
 /* 0938 */ jalr   $t9
@@ -885,7 +885,7 @@ glabel EneryCoil_control
 /* 0C34 */ or     $s1, $v0, $zero
 /* 0C38 */ or     $s2, $zero, $zero
 .LC3C:
-/* 0C3C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C3C */ lw     $t9, GOT_mathRnd($gp)
 /* 0C40 */ lw     $a1, 0x54($sp)
 /* 0C44 */ or     $a0, $zero, $zero
 /* 0C48 */ jalr   $t9
@@ -956,19 +956,19 @@ glabel EneryCoil_control
 /* 0D3C */ bnez   $v0, .LFF4
 /* 0D40 */ lw     $gp, 0x40($sp)
 .LD44:
-/* 0D44 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0D44 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0D48 */ addiu  $t4, $zero, 0x1
 /* 0D4C */ sb     $t4, 0x8($s4)
 /* 0D50 */ lw     $t6, 0x0($t6)
 /* 0D54 */ lw     $a0, 0x14($s4)
 /* 0D58 */ lw     $t7, 0x0($t6)
-/* 0D5C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0D5C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x40($sp)
 /* 0D6C */ sw     $zero, 0x10($sp)
 /* 0D70 */ sw     $zero, 0x14($sp)
-/* 0D74 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0D74 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0D78 */ sw     $zero, 0x18($sp)
 /* 0D7C */ or     $a0, $s3, $zero
 /* 0D80 */ lw     $t8, 0x0($t8)
@@ -976,7 +976,7 @@ glabel EneryCoil_control
 /* 0D88 */ addiu  $a2, $zero, 0x7F
 /* 0D8C */ lw     $t5, 0x0($t8)
 /* 0D90 */ or     $a3, $zero, $zero
-/* 0D94 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0D94 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0D98 */ jalr   $t9
 /* 0D9C */ nop
 /* 0DA0 */ lw     $gp, 0x40($sp)
@@ -1110,7 +1110,7 @@ glabel EneryCoil_control
 /* 0F7C */ lw     $gp, 0x40($sp)
 /* 0F80 */ sw     $zero, 0x10($sp)
 /* 0F84 */ sw     $zero, 0x14($sp)
-/* 0F88 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0F88 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0F8C */ sw     $zero, 0x18($sp)
 /* 0F90 */ or     $a0, $s3, $zero
 /* 0F94 */ lw     $t0, 0x0($t0)
@@ -1118,7 +1118,7 @@ glabel EneryCoil_control
 /* 0F9C */ addiu  $a2, $zero, 0x7F
 /* 0FA0 */ lw     $t1, 0x0($t0)
 /* 0FA4 */ or     $a3, $zero, $zero
-/* 0FA8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0FA8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0FAC */ jalr   $t9
 /* 0FB0 */ nop
 /* 0FB4 */ lw     $gp, 0x40($sp)

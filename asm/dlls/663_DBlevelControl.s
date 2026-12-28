@@ -18,8 +18,8 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_gameplay, 0x20
 got_import func_80023914, 0x24
 got_import func_80031080, 0x28
 dll_gp_relocs
@@ -187,10 +187,10 @@ glabel DBlevelControl_control
 /* 0230 */ addiu  $t7, $t6, 0x1
 /* 0234 */ sb     $t7, 0x2($s2)
 .L238:
-/* 0238 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0238 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 023C */ lw     $t8, 0x0($t8)
 /* 0240 */ lw     $t9, 0x0($t8)
-/* 0244 */ lw     $t9, 0x4C($t9)  # D_8008C9A4[18]
+/* 0244 */ lw     $t9, 0x4C($t9)  # gDLL_amsfx[18]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x28($sp)
@@ -217,12 +217,12 @@ glabel DBlevelControl_control
 /* 02A0 */ bnez   $v0, .L27C
 /* 02A4 */ lw     $gp, 0x28($sp)
 .L2A8:
-/* 02A8 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 02A8 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 02AC */ lw     $t8, 0x30($sp)
 /* 02B0 */ lw     $t9, 0x0($s0)
 /* 02B4 */ lb     $a0, 0xAC($t8)
 /* 02B8 */ lw     $t0, 0x0($t9)
-/* 02BC */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 02BC */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lbu    $a1, 0x0($s2)
@@ -233,7 +233,7 @@ glabel DBlevelControl_control
 /* 02DC */ lw     $t1, 0x30($sp)
 /* 02E0 */ lw     $t3, 0x0($t2)
 /* 02E4 */ lb     $a0, 0xAC($t1)
-/* 02E8 */ lw     $t9, 0x44($t3)  # D_8008C9F4[16]
+/* 02E8 */ lw     $t9, 0x44($t3)  # gDLL_gameplay[16]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x28($sp)

@@ -9,8 +9,8 @@ dll_export projgfx11_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_80015DAC, 0x10
-got_import D_8008C9BC, 0x14
+got_import vec3fRotate, 0x10
+got_import gDLL_projgfx, 0x14
 dll_gp_relocs
     .word projgfx11_func_18
 dll_data_relocs
@@ -69,7 +69,7 @@ glabel projgfx11_func_18
 /* 00A8 */ bgez   $t1, .L110
 /* 00AC */ swc1   $f6, 0x128($sp)
 /* 00B0 */ mtc1   $at, $f10
-/* 00B4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 00B4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 00B8 */ swc1   $f2, 0xDC($sp)
 /* 00BC */ swc1   $f2, 0xE0($sp)
 /* 00C0 */ swc1   $f2, 0xE4($sp)
@@ -216,7 +216,7 @@ glabel projgfx11_func_18
 /* 02E8 */ addiu  $t1, $zero, 0xFF
 /* 02EC */ lw     $at, GOT_ro($gp)
 /* 02F0 */ sb     $t1, 0xD5($sp)
-/* 02F4 */ lw     $t1, GOT_D_8008C9BC($gp)
+/* 02F4 */ lw     $t1, GOT_gDLL_projgfx($gp)
 /* 02F8 */ sb     $t5, 0xC3($sp)
 /* 02FC */ sw     $t6, 0xA4($sp)
 /* 0300 */ sb     $t7, 0xC7($sp)
@@ -277,7 +277,7 @@ glabel projgfx11_func_18
 /* 03DC */ lw     $t2, 0x0($t1)
 /* 03E0 */ addiu  $a0, $sp, 0x60
 /* 03E4 */ or     $a1, $s0, $zero
-/* 03E8 */ lw     $t9, 0x8($t2)  # D_8008C9BC[1]
+/* 03E8 */ lw     $t9, 0x8($t2)  # gDLL_projgfx[1]
 /* 03EC */ or     $a2, $zero, $zero
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop

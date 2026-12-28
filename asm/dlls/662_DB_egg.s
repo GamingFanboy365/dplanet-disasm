@@ -22,15 +22,15 @@ got_import func_800239C0, 0x1C
 got_import func_800147EC, 0x20
 got_import D_8008C958, 0x24
 got_import D_8008C960, 0x28
-got_import func_800155C4, 0x2C
-got_import D_8008C9DC, 0x30
+got_import mathRnd, 0x2C
+got_import gDLL_waterfx, 0x30
 got_import func_80014670, 0x34
 got_import func_80016298, 0x38
 got_import func_80010D50, 0x3C
 got_import func_8003168C, 0x40
 got_import func_80060B20, 0x44
-got_import D_8008C9C4, 0x48
-got_import D_8008C9E4, 0x4C
+got_import gDLL_partfx, 0x48
+got_import gDLL_curves, 0x4C
 got_import func_800053B0, 0x50
 got_import sqrtf, 0x54
 got_import func_80016708, 0x58
@@ -39,8 +39,8 @@ got_import func_80059C40, 0x60
 got_import func_80035000, 0x64
 got_import func_80031080, 0x68
 got_import func_800311E4, 0x6C
-got_import func_80016110, 0x70
-got_import func_80016144, 0x74
+got_import sinCosF_A, 0x70
+got_import sinCosF_B, 0x74
 got_import func_80057F1C, 0x78
 got_import func_80030EF0, 0x7C
 got_import func_80031980, 0x80
@@ -377,7 +377,7 @@ glabel DB_egg_control
 /* 0494 */ nop
 /* 0498 */ swc1   $f8, 0x28($s0)
 .L49C:
-/* 049C */ lw     $t9, GOT_func_800155C4($gp)
+/* 049C */ lw     $t9, GOT_mathRnd($gp)
 /* 04A0 */ addiu  $a0, $zero, 0x64
 /* 04A4 */ addiu  $a1, $zero, 0x1388
 /* 04A8 */ jalr   $t9
@@ -387,7 +387,7 @@ glabel DB_egg_control
 /* 04B8 */ lw     $gp, 0x20($sp)
 /* 04BC */ cvt.s.w $f4, $f18
 /* 04C0 */ addiu  $a0, $zero, 0x64
-/* 04C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 04C8 */ addiu  $a1, $zero, 0x1388
 /* 04CC */ mul.s  $f6, $f4, $f2
 /* 04D0 */ trunc.w.s $f16, $f6
@@ -425,7 +425,7 @@ glabel DB_egg_control
 /* 0550 */ lw     $gp, 0x20($sp)
 /* 0554 */ or     $a0, $zero, $zero
 /* 0558 */ addiu  $a1, $zero, 0xA
-/* 055C */ lw     $t9, GOT_func_800155C4($gp)
+/* 055C */ lw     $t9, GOT_mathRnd($gp)
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ bnez   $v0, .L610
@@ -447,7 +447,7 @@ glabel DB_egg_control
 .L5A4:
 /* 05A4 */ beqz   $v1, .L610
 /* 05A8 */ nop
-/* 05AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05AC */ lw     $t9, GOT_mathRnd($gp)
 /* 05B0 */ addiu  $a0, $zero, 0x1
 /* 05B4 */ addiu  $a1, $zero, 0xA
 /* 05B8 */ jalr   $t9
@@ -456,7 +456,7 @@ glabel DB_egg_control
 /* 05C4 */ lw     $gp, 0x20($sp)
 /* 05C8 */ lw     $t8, 0x60($sp)
 /* 05CC */ cvt.s.w $f4, $f18
-/* 05D0 */ lw     $t4, GOT_D_8008C9DC($gp)
+/* 05D0 */ lw     $t4, GOT_gDLL_waterfx($gp)
 /* 05D4 */ lwc1   $f10, 0x10($s0)
 /* 05D8 */ lwc1   $f8, 0x0($t8)
 /* 05DC */ lw     $t4, 0x0($t4)
@@ -468,7 +468,7 @@ glabel DB_egg_control
 /* 05F4 */ swc1   $f4, 0x10($sp)
 /* 05F8 */ lw     $t5, 0x0($t4)
 /* 05FC */ sub.s  $f14, $f10, $f8
-/* 0600 */ lw     $t9, 0x14($t5)  # D_8008C9DC[4]
+/* 0600 */ lw     $t9, 0x14($t5)  # gDLL_waterfx[4]
 /* 0604 */ jalr   $t9
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x20($sp)
@@ -710,14 +710,14 @@ glabel DB_egg_control
 /* 0984 */ b      .LC24
 /* 0988 */ lw     $gp, 0x20($sp)
 .L98C:
-/* 098C */ lw     $t9, GOT_func_800155C4($gp)
+/* 098C */ lw     $t9, GOT_mathRnd($gp)
 /* 0990 */ or     $a0, $zero, $zero
 /* 0994 */ addiu  $a1, $zero, 0xA
 /* 0998 */ jalr   $t9
 /* 099C */ nop
 /* 09A0 */ bnez   $v0, .L9E0
 /* 09A4 */ lw     $gp, 0x20($sp)
-/* 09A8 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 09A8 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 09AC */ addiu  $t6, $zero, -0x1
 /* 09B0 */ sw     $t6, 0x10($sp)
 /* 09B4 */ lw     $t2, 0x0($t2)
@@ -726,7 +726,7 @@ glabel DB_egg_control
 /* 09C0 */ lw     $t7, 0x0($t2)
 /* 09C4 */ addiu  $a1, $zero, 0x3BE
 /* 09C8 */ or     $a2, $zero, $zero
-/* 09CC */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 09CC */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 09D0 */ or     $a3, $zero, $zero
 /* 09D4 */ jalr   $t9
 /* 09D8 */ nop
@@ -735,7 +735,7 @@ glabel DB_egg_control
 /* 09E0 */ b      .LC28
 /* 09E4 */ lbu    $t4, 0xAF($s0)
 .L9E8:
-/* 09E8 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 09E8 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 09EC */ addiu  $t8, $zero, 0x2
 /* 09F0 */ sw     $t8, 0x10($sp)
 /* 09F4 */ lw     $t3, 0x0($t3)
@@ -744,7 +744,7 @@ glabel DB_egg_control
 /* 0A00 */ lw     $t4, 0x0($t3)
 /* 0A04 */ lui    $a2, 0x4396
 /* 0A08 */ addiu  $a3, $sp, 0x3C
-/* 0A0C */ lw     $t9, 0x8C($t4)  # D_8008C9E4[34]
+/* 0A0C */ lw     $t9, 0x8C($t4)  # gDLL_curves[34]
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
 /* 0A18 */ beqz   $v0, .LA30
@@ -783,10 +783,10 @@ glabel DB_egg_control
 /* 0A90 */ beql   $t9, $zero, .LAD0
 /* 0A94 */ lwc1   $f6, 0x6C($v0)
 .LA98:
-/* 0A98 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 0A98 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 0A9C */ lw     $t5, 0x0($t5)
 /* 0AA0 */ lw     $t6, 0x0($t5)
-/* 0AA4 */ lw     $t9, 0x90($t6)  # D_8008C9E4[35]
+/* 0AA4 */ lw     $t9, 0x90($t6)  # gDLL_curves[35]
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ beqz   $v0, .LAC4
@@ -1224,7 +1224,7 @@ glabel DB_egg_func_FA8
 /* 10E4 */ mtc1   $at, $f8
 /* 10E8 */ lwc1   $f4, 0x8($s0)
 /* 10EC */ div.s  $f20, $f10, $f2
-/* 10F0 */ lw     $t9, GOT_func_80016110($gp)
+/* 10F0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 10F4 */ lh     $a0, 0x0($s0)
 /* 10F8 */ mul.s  $f6, $f4, $f8
 /* 10FC */ nop
@@ -1234,7 +1234,7 @@ glabel DB_egg_func_FA8
 /* 110C */ mul.s  $f10, $f0, $f20
 /* 1110 */ lw     $gp, 0x58($sp)
 /* 1114 */ lh     $a0, 0x0($s0)
-/* 1118 */ lw     $t9, GOT_func_80016144($gp)
+/* 1118 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 111C */ jalr   $t9
 /* 1120 */ add.s  $f22, $f22, $f10
 /* 1124 */ mul.s  $f4, $f0, $f20
@@ -1867,14 +1867,14 @@ glabel DB_egg_func_1954
 /* 1A14 */ b      .L1AEC
 /* 1A18 */ sb     $s5, 0x10C($s2)
 .L1A1C:
-/* 1A1C */ lw     $t9, GOT_func_80016110($gp)
+/* 1A1C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1A20 */ lw     $t7, 0x58($sp)
 /* 1A24 */ jalr   $t9
 /* 1A28 */ lh     $a0, 0x0($t7)
 /* 1A2C */ lw     $gp, 0x44($sp)
 /* 1A30 */ mov.s  $f20, $f0
 /* 1A34 */ addiu  $a0, $zero, 0x11
-/* 1A38 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A38 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A3C */ addiu  $a1, $zero, 0x1B
 /* 1A40 */ jalr   $t9
 /* 1A44 */ nop
@@ -1886,14 +1886,14 @@ glabel DB_egg_func_1954
 /* 1A5C */ nop
 /* 1A60 */ mul.s  $f16, $f10, $f22
 /* 1A64 */ swc1   $f16, 0x24($s0)
-/* 1A68 */ lw     $t9, GOT_func_80016144($gp)
+/* 1A68 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1A6C */ lw     $t8, 0x58($sp)
 /* 1A70 */ jalr   $t9
 /* 1A74 */ lh     $a0, 0x0($t8)
 /* 1A78 */ lw     $gp, 0x44($sp)
 /* 1A7C */ mov.s  $f20, $f0
 /* 1A80 */ addiu  $a0, $zero, 0x11
-/* 1A84 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A84 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A88 */ addiu  $a1, $zero, 0x1B
 /* 1A8C */ jalr   $t9
 /* 1A90 */ nop
@@ -1907,7 +1907,7 @@ glabel DB_egg_func_1954
 /* 1AB0 */ nop
 /* 1AB4 */ mul.s  $f10, $f8, $f22
 /* 1AB8 */ swc1   $f10, 0x2C($s0)
-/* 1ABC */ lw     $t9, GOT_func_800155C4($gp)
+/* 1ABC */ lw     $t9, GOT_mathRnd($gp)
 /* 1AC0 */ jalr   $t9
 /* 1AC4 */ nop
 /* 1AC8 */ mtc1   $v0, $f16

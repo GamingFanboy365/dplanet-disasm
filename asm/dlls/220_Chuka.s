@@ -18,14 +18,14 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
-got_import func_800155C4, 0x18
+got_import mathRnd, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80023914, 0x20
 got_import sqrtf, 0x24
-got_import func_800160E0, 0x28
-got_import D_8008C9A4, 0x2C
+got_import arctan2f, 0x28
+got_import gDLL_amsfx, 0x2C
 got_import func_80025F40, 0x30
-got_import D_8008CA0C, 0x34
+got_import gDLL_baddiecontrol, 0x34
 got_import func_80014670, 0x38
 got_import func_80035000, 0x3C
 got_import func_800233F4, 0x40
@@ -181,7 +181,7 @@ glabel Chuka_control
 /* 01EC */ nop
 /* 01F0 */ bc1f   .L264
 /* 01F4 */ nop
-/* 01F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01FC */ addiu  $a0, $zero, 0x10
 /* 0200 */ addiu  $a1, $zero, 0xF5
 /* 0204 */ jalr   $t9
@@ -286,7 +286,7 @@ glabel Chuka_control
 /* 0370 */ lhu    $t1, 0x66($sp)
 /* 0374 */ lwc1   $f10, 0x18($a0)
 /* 0378 */ lwc1   $f16, 0x18($s1)
-/* 037C */ lw     $t9, GOT_func_800160E0($gp)
+/* 037C */ lw     $t9, GOT_arctan2f($gp)
 /* 0380 */ sub.s  $f18, $f10, $f16
 /* 0384 */ swc1   $f18, 0x40($sp)
 /* 0388 */ lwc1   $f6, 0x1C($s1)
@@ -327,7 +327,7 @@ glabel Chuka_control
 /* 040C */ beqz   $at, .L4E4
 /* 0410 */ nop
 .L414:
-/* 0414 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0414 */ lw     $t9, GOT_mathRnd($gp)
 /* 0418 */ or     $a0, $zero, $zero
 /* 041C */ addiu  $a1, $zero, 0x63
 /* 0420 */ jalr   $t9
@@ -342,7 +342,7 @@ glabel Chuka_control
 /* 0444 */ beqz   $t9, .L4A4
 /* 0448 */ nop
 .L44C:
-/* 044C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 044C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0450 */ sw     $zero, 0x10($sp)
 /* 0454 */ sw     $zero, 0x14($sp)
 /* 0458 */ lw     $t0, 0x0($t0)
@@ -351,7 +351,7 @@ glabel Chuka_control
 /* 0464 */ lw     $t1, 0x0($t0)
 /* 0468 */ or     $a0, $s1, $zero
 /* 046C */ addiu  $a2, $zero, 0x7F
-/* 0470 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0470 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0474 */ or     $a3, $zero, $zero
 /* 0478 */ lhu    $a1, %lo(data_18+2)($a1)
 /* 047C */ jalr   $t9
@@ -365,7 +365,7 @@ glabel Chuka_control
 /* 049C */ b      .L570
 /* 04A0 */ lw     $gp, 0x30($sp)
 .L4A4:
-/* 04A4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 04A4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 04A8 */ sw     $zero, 0x10($sp)
 /* 04AC */ sw     $zero, 0x14($sp)
 /* 04B0 */ lw     $t2, 0x0($t2)
@@ -374,7 +374,7 @@ glabel Chuka_control
 /* 04BC */ lw     $t3, 0x0($t2)
 /* 04C0 */ or     $a0, $s1, $zero
 /* 04C4 */ addiu  $a2, $zero, 0x7F
-/* 04C8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 04C8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 04CC */ or     $a3, $zero, $zero
 /* 04D0 */ lhu    $a1, %lo(data_10+2)($a1)
 /* 04D4 */ jalr   $t9
@@ -382,7 +382,7 @@ glabel Chuka_control
 /* 04DC */ b      .L570
 /* 04E0 */ lw     $gp, 0x30($sp)
 .L4E4:
-/* 04E4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 04E4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 04E8 */ sw     $zero, 0x10($sp)
 /* 04EC */ sw     $zero, 0x14($sp)
 /* 04F0 */ lw     $t4, 0x0($t4)
@@ -391,7 +391,7 @@ glabel Chuka_control
 /* 04FC */ lw     $t5, 0x0($t4)
 /* 0500 */ or     $a0, $s1, $zero
 /* 0504 */ addiu  $a2, $zero, 0x7F
-/* 0508 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0508 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 050C */ or     $a3, $zero, $zero
 /* 0510 */ lhu    $a1, %lo(data_10+2)($a1)
 /* 0514 */ jalr   $t9
@@ -403,7 +403,7 @@ glabel Chuka_control
 /* 0528 */ andi   $t7, $t6, 0x1
 /* 052C */ beql   $t7, $zero, .L574
 /* 0530 */ lhu    $t1, 0x66($sp)
-/* 0534 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0534 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0538 */ sw     $zero, 0x10($sp)
 /* 053C */ sw     $zero, 0x14($sp)
 /* 0540 */ lw     $t8, 0x0($t8)
@@ -412,7 +412,7 @@ glabel Chuka_control
 /* 054C */ lw     $t0, 0x0($t8)
 /* 0550 */ or     $a0, $s1, $zero
 /* 0554 */ addiu  $a2, $zero, 0x7F
-/* 0558 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0558 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 055C */ or     $a3, $zero, $zero
 /* 0560 */ lhu    $a1, %lo(data_10+2)($a1)
 /* 0564 */ jalr   $t9
@@ -446,18 +446,18 @@ glabel Chuka_control
 /* 05CC */ lw     $gp, 0x30($sp)
 /* 05D0 */ or     $a0, $s1, $zero
 /* 05D4 */ lh     $a1, 0xA($s0)
-/* 05D8 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 05D8 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 05DC */ addiu  $a2, $zero, -0x1
 /* 05E0 */ addiu  $a3, $zero, 0x1
 /* 05E4 */ lw     $t5, 0x0($t5)
 /* 05E8 */ lw     $t6, 0x0($t5)
-/* 05EC */ lw     $t9, 0x4C($t6)  # D_8008CA0C[18]
+/* 05EC */ lw     $t9, 0x4C($t6)  # gDLL_baddiecontrol[18]
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ lw     $gp, 0x30($sp)
 /* 05FC */ sw     $zero, 0x10($sp)
 /* 0600 */ sw     $zero, 0x14($sp)
-/* 0604 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0604 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0608 */ sw     $zero, 0x18($sp)
 /* 060C */ lw     $a1, GOT_data($gp)
 /* 0610 */ lw     $t7, 0x0($t7)
@@ -466,7 +466,7 @@ glabel Chuka_control
 /* 061C */ lw     $t8, 0x0($t7)
 /* 0620 */ or     $a3, $zero, $zero
 /* 0624 */ lhu    $a1, %lo(data_1C+2)($a1)
-/* 0628 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0628 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $gp, 0x30($sp)
@@ -554,7 +554,7 @@ glabel Chuka_func_704
 /* 0728 */ addiu  $at, $zero, 0x80
 /* 072C */ bnel   $a1, $at, .L76C
 /* 0730 */ lw     $ra, 0x2C($sp)
-/* 0734 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0734 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0738 */ sw     $zero, 0x10($sp)
 /* 073C */ sw     $zero, 0x14($sp)
 /* 0740 */ lw     $t7, 0x0($t7)
@@ -563,7 +563,7 @@ glabel Chuka_func_704
 /* 074C */ lw     $t8, 0x0($t7)
 /* 0750 */ addiu  $a2, $zero, 0x7F
 /* 0754 */ or     $a3, $zero, $zero
-/* 0758 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0758 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x28($sp)

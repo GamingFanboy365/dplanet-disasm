@@ -29,35 +29,35 @@ dll_export CRSnow_func_4B30  # 20
 dll_header_end
 
 dll_got
-got_import D_8008C998, 0x10
-got_import func_800155C4, 0x14
+got_import gDLL_race, 0x10
+got_import mathRnd, 0x14
 got_import bzero, 0x18
-got_import D_8008C9F0, 0x1C
+got_import gDLL_objcollide, 0x1C
 got_import func_80023D30, 0x20
 got_import func_80030EF0, 0x24
 got_import func_8003CD7C, 0x28
 got_import func_800147EC, 0x2C
 got_import func_80023914, 0x30
 got_import func_8001621C, 0x34
-got_import func_80014ED0, 0x38
-got_import D_8008C9A4, 0x3C
+got_import mtxfTransformPoint, 0x38
+got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
 got_func   CRSnow_func_1C38, 0x44
 got_import func_8004454C, 0x48
 got_import D_8008C958, 0x4C
-got_import func_800160E0, 0x50
+got_import arctan2f, 0x50
 got_import func_80058680, 0x54
 got_import D_8008C950, 0x58
 got_import sqrtf, 0x5C
 got_import func_80060B20, 0x60
-got_import D_8008C994, 0x64
-got_import D_8008C97C, 0x68
+got_import gDLL_hud, 0x64
+got_import gDLL_animseq, 0x68
 got_import func_800013BC, 0x6C
 got_import func_80003B70, 0x70
-got_import D_8008C9C4, 0x74
-got_import func_800158FC, 0x78
+got_import gDLL_partfx, 0x74
+got_import mtxfFromInverseTransform, 0x78
 got_import D_8008C960, 0x7C
-got_import D_8008C9B4, 0x80
+got_import gDLL_expgfx, 0x80
 got_import func_80035000, 0x84
 got_import func_80031F6C, 0x88
 got_import func_80031080, 0x8C
@@ -65,7 +65,7 @@ got_import func_8003DA40, 0x90
 got_import func_80010D50, 0x94
 got_import func_80044448, 0x98
 got_import func_80041328, 0x9C
-got_import func_800156B8, 0xA0
+got_import mtxfFromTransform, 0xA0
 got_import func_800239C0, 0xA4
 got_import func_80010FC8, 0xA8
 got_import func_800110CC, 0xAC
@@ -115,7 +115,7 @@ glabel CRSnow_func_0
 /* 001C */ sw     $gp, 0x20($sp)
 /* 0020 */ sw     $a0, 0x38($sp)
 /* 0024 */ sw     $a1, 0x3C($sp)
-/* 0028 */ lw     $t7, GOT_D_8008C998($gp)
+/* 0028 */ lw     $t7, GOT_gDLL_race($gp)
 /* 002C */ lw     $t6, 0x3C($sp)
 /* 0030 */ lw     $v1, 0xB8($a2)
 /* 0034 */ lw     $t7, 0x0($t7)
@@ -123,7 +123,7 @@ glabel CRSnow_func_0
 /* 003C */ sw     $v1, 0x2C($sp)
 /* 0040 */ lw     $t8, 0x0($t7)
 /* 0044 */ addiu  $a1, $sp, 0x30
-/* 0048 */ lw     $t9, 0x24($t8)  # D_8008C998[8]
+/* 0048 */ lw     $t9, 0x24($t8)  # gDLL_race[8]
 /* 004C */ jalr   $t9
 /* 0050 */ nop
 /* 0054 */ lw     $t0, 0x24($v0)
@@ -131,7 +131,7 @@ glabel CRSnow_func_0
 /* 005C */ lw     $gp, 0x20($sp)
 /* 0060 */ bne    $t0, $at, .L98
 /* 0064 */ lw     $v1, 0x2C($sp)
-/* 0068 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0068 */ lw     $t9, GOT_mathRnd($gp)
 /* 006C */ or     $a0, $zero, $zero
 /* 0070 */ addiu  $a1, $zero, 0x1
 /* 0074 */ jalr   $t9
@@ -144,7 +144,7 @@ glabel CRSnow_func_0
 /* 0090 */ or     $t6, $t3, $t5
 /* 0094 */ sb     $t6, 0x3F4($v1)
 .L98:
-/* 0098 */ lw     $t9, GOT_D_8008C998($gp)
+/* 0098 */ lw     $t9, GOT_gDLL_race($gp)
 /* 009C */ sw     $zero, 0x10($sp)
 /* 00A0 */ lw     $t7, 0x3F4($v1)
 /* 00A4 */ lw     $t9, 0x0($t9)
@@ -154,7 +154,7 @@ glabel CRSnow_func_0
 /* 00B4 */ lw     $t0, 0x0($t9)
 /* 00B8 */ lw     $a2, 0x40($sp)
 /* 00BC */ addiu  $a3, $zero, 0x1
-/* 00C0 */ lw     $t9, 0x18($t0)  # D_8008C998[5]
+/* 00C0 */ lw     $t9, 0x18($t0)  # gDLL_race[5]
 /* 00C4 */ addiu  $a1, $a0, 0x18
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -205,7 +205,7 @@ glabel CRSnow_setup
 /* 0164 */ lw     $t2, GOT_text($gp)
 /* 0168 */ sh     $t0, 0x3E0($s0)
 /* 016C */ lh     $t1, 0x3E0($s0)
-/* 0170 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0170 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0174 */ sw     $zero, 0x2F8($s0)
 /* 0178 */ addiu  $t2, $t2, %lo(CRSnow_func_3860)
 /* 017C */ sw     $t2, 0xBC($s1)
@@ -216,7 +216,7 @@ glabel CRSnow_setup
 /* 0190 */ lw     $t4, 0x0($t3)
 /* 0194 */ lui    $a2, 0x104
 /* 0198 */ ori    $a2, $a2, 0x7
-/* 019C */ lw     $t9, 0x4($t4)  # D_8008C9F0[0]
+/* 019C */ lw     $t9, 0x4($t4)  # gDLL_objcollide[0]
 /* 01A0 */ or     $a1, $zero, $zero
 /* 01A4 */ addiu  $a3, $zero, 0x1
 /* 01A8 */ jalr   $t9
@@ -224,7 +224,7 @@ glabel CRSnow_setup
 /* 01B0 */ lw     $gp, 0x28($sp)
 /* 01B4 */ addiu  $t5, $sp, 0x3C
 /* 01B8 */ sw     $t5, 0x10($sp)
-/* 01BC */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 01BC */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 01C0 */ lw     $a2, GOT_data($gp)
 /* 01C4 */ lw     $a3, GOT_data($gp)
 /* 01C8 */ lw     $t6, 0x0($t6)
@@ -233,7 +233,7 @@ glabel CRSnow_setup
 /* 01D4 */ lw     $t7, 0x0($t6)
 /* 01D8 */ addiu  $a2, $a2, %lo(data_24)
 /* 01DC */ addiu  $a3, $a3, %lo(data_54)
-/* 01E0 */ lw     $t9, 0xC($t7)  # D_8008C9F0[2]
+/* 01E0 */ lw     $t9, 0xC($t7)  # gDLL_objcollide[2]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lbu    $t8, 0x19($s2)
@@ -501,7 +501,7 @@ glabel CRSnow_control
 /* 05C8 */ addiu  $t5, $sp, 0x7C
 /* 05CC */ addiu  $t6, $sp, 0x78
 /* 05D0 */ lw     $s0, GOT_data($gp)
-/* 05D4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 05D4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 05D8 */ addiu  $t7, $sp, 0x74
 /* 05DC */ addiu  $s0, $s0, %lo(data_F0)
 /* 05E0 */ lw     $a1, 0x0($s0)
@@ -541,7 +541,7 @@ glabel CRSnow_control
 /* 0668 */ b      .L6EC
 /* 066C */ sb     $t1, 0x3ED($s1)
 .L670:
-/* 0670 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0670 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0674 */ lw     $a1, 0xC($s0)
 /* 0678 */ lw     $a2, 0x10($s0)
 /* 067C */ lw     $a3, 0x14($s0)
@@ -577,22 +577,22 @@ glabel CRSnow_control
 .L6F0:
 /* 06F0 */ beql   $a0, $zero, .L71C
 /* 06F4 */ lw     $a0, 0x3C0($s1)
-/* 06F8 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 06F8 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 06FC */ lw     $t9, 0x0($s0)
 /* 0700 */ lw     $t1, 0x0($t9)
-/* 0704 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0704 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x30($sp)
 /* 0714 */ sw     $zero, 0x3BC($s1)
 /* 0718 */ lw     $a0, 0x3C0($s1)
 .L71C:
-/* 071C */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 071C */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0720 */ beql   $a0, $zero, .L748
 /* 0724 */ lw     $a0, 0x3C4($s1)
 /* 0728 */ lw     $t2, 0x0($s0)
 /* 072C */ lw     $t3, 0x0($t2)
-/* 0730 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0730 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ lw     $gp, 0x30($sp)
@@ -603,7 +603,7 @@ glabel CRSnow_control
 /* 074C */ lw     $a0, 0x2F4($s1)
 /* 0750 */ lw     $t4, 0x0($s0)
 /* 0754 */ lw     $t5, 0x0($t4)
-/* 0758 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0758 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x30($sp)
@@ -668,7 +668,7 @@ glabel CRSnow_control
 /* 0838 */ b      .L870
 /* 083C */ addiu  $s0, $s1, 0x18
 .L840:
-/* 0840 */ lw     $t7, GOT_D_8008C998($gp)
+/* 0840 */ lw     $t7, GOT_gDLL_race($gp)
 /* 0844 */ lw     $t6, 0xCC($sp)
 /* 0848 */ addiu  $s0, $s1, 0x18
 /* 084C */ lw     $t7, 0x0($t7)
@@ -676,16 +676,16 @@ glabel CRSnow_control
 /* 0854 */ or     $a0, $s2, $zero
 /* 0858 */ lw     $t8, 0x0($t7)
 /* 085C */ lbu    $a2, 0x1C($t6)
-/* 0860 */ lw     $t9, 0x10($t8)  # D_8008C998[3]
+/* 0860 */ lw     $t9, 0x10($t8)  # gDLL_race[3]
 /* 0864 */ jalr   $t9
 /* 0868 */ nop
 /* 086C */ lw     $gp, 0x30($sp)
 .L870:
-/* 0870 */ lw     $t1, GOT_D_8008C998($gp)
+/* 0870 */ lw     $t1, GOT_gDLL_race($gp)
 /* 0874 */ or     $a0, $s0, $zero
 /* 0878 */ lw     $t1, 0x0($t1)
 /* 087C */ lw     $t2, 0x0($t1)
-/* 0880 */ lw     $t9, 0x28($t2)  # D_8008C998[9]
+/* 0880 */ lw     $t9, 0x28($t2)  # gDLL_race[9]
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ b      .L8B8
@@ -742,19 +742,19 @@ glabel CRSnow_control
 /* 0950 */ lw     $gp, 0x30($sp)
 /* 0954 */ sw     $v0, 0x5C($sp)
 /* 0958 */ or     $a0, $s2, $zero
-/* 095C */ lw     $t2, GOT_D_8008C998($gp)
+/* 095C */ lw     $t2, GOT_gDLL_race($gp)
 /* 0960 */ or     $a1, $s0, $zero
 /* 0964 */ lw     $t2, 0x0($t2)
 /* 0968 */ lw     $t9, 0x0($t2)
-/* 096C */ lw     $t9, 0x14($t9)  # D_8008C998[4]
+/* 096C */ lw     $t9, 0x14($t9)  # gDLL_race[4]
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x30($sp)
 /* 097C */ or     $a0, $s0, $zero
-/* 0980 */ lw     $t3, GOT_D_8008C998($gp)
+/* 0980 */ lw     $t3, GOT_gDLL_race($gp)
 /* 0984 */ lw     $t3, 0x0($t3)
 /* 0988 */ lw     $t4, 0x0($t3)
-/* 098C */ lw     $t9, 0x2C($t4)  # D_8008C998[10]
+/* 098C */ lw     $t9, 0x2C($t4)  # gDLL_race[10]
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ lw     $t5, 0x5C($sp)
@@ -762,7 +762,7 @@ glabel CRSnow_control
 /* 09A0 */ addiu  $t6, $s1, 0x2AC
 /* 09A4 */ bnel   $t5, $zero, .L1228
 /* 09A8 */ lw     $ra, 0x34($sp)
-/* 09AC */ lw     $t9, GOT_func_800160E0($gp)
+/* 09AC */ lw     $t9, GOT_arctan2f($gp)
 /* 09B0 */ lwc1   $f6, 0xC($s2)
 /* 09B4 */ lwc1   $f8, 0xC($s1)
 /* 09B8 */ lwc1   $f10, 0x14($s2)
@@ -850,26 +850,26 @@ glabel CRSnow_control
 /* 0AF8 */ lw     $gp, 0x30($sp)
 /* 0AFC */ sw     $v0, 0x5C($sp)
 /* 0B00 */ or     $a0, $s2, $zero
-/* 0B04 */ lw     $t5, GOT_D_8008C998($gp)
+/* 0B04 */ lw     $t5, GOT_gDLL_race($gp)
 /* 0B08 */ or     $a1, $s0, $zero
 /* 0B0C */ lw     $t5, 0x0($t5)
 /* 0B10 */ lw     $t6, 0x0($t5)
-/* 0B14 */ lw     $t9, 0x14($t6)  # D_8008C998[4]
+/* 0B14 */ lw     $t9, 0x14($t6)  # gDLL_race[4]
 /* 0B18 */ jalr   $t9
 /* 0B1C */ nop
 /* 0B20 */ lw     $gp, 0x30($sp)
 /* 0B24 */ or     $a0, $s0, $zero
-/* 0B28 */ lw     $t7, GOT_D_8008C998($gp)
+/* 0B28 */ lw     $t7, GOT_gDLL_race($gp)
 /* 0B2C */ lw     $t7, 0x0($t7)
 /* 0B30 */ lw     $t8, 0x0($t7)
-/* 0B34 */ lw     $t9, 0x2C($t8)  # D_8008C998[10]
+/* 0B34 */ lw     $t9, 0x2C($t8)  # gDLL_race[10]
 /* 0B38 */ jalr   $t9
 /* 0B3C */ nop
 /* 0B40 */ lw     $t1, 0x5C($sp)
 /* 0B44 */ lw     $gp, 0x30($sp)
 /* 0B48 */ bnel   $t1, $zero, .L1228
 /* 0B4C */ lw     $ra, 0x34($sp)
-/* 0B50 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0B50 */ lw     $t9, GOT_arctan2f($gp)
 /* 0B54 */ lwc1   $f18, 0xC($s2)
 /* 0B58 */ lwc1   $f4, 0xC($s1)
 /* 0B5C */ lwc1   $f6, 0x14($s2)
@@ -902,29 +902,29 @@ glabel CRSnow_control
 /* 0BC0 */ andi   $t6, $v1, 0x8
 /* 0BC4 */ beqz   $t6, .LC38
 /* 0BC8 */ nop
-/* 0BCC */ lw     $t7, GOT_D_8008C998($gp)
+/* 0BCC */ lw     $t7, GOT_gDLL_race($gp)
 /* 0BD0 */ addiu  $s0, $s1, 0x18
 /* 0BD4 */ or     $a1, $s0, $zero
 /* 0BD8 */ lw     $t7, 0x0($t7)
 /* 0BDC */ or     $a0, $s2, $zero
 /* 0BE0 */ lw     $t8, 0x0($t7)
-/* 0BE4 */ lw     $t9, 0x14($t8)  # D_8008C998[4]
+/* 0BE4 */ lw     $t9, 0x14($t8)  # gDLL_race[4]
 /* 0BE8 */ jalr   $t9
 /* 0BEC */ nop
 /* 0BF0 */ lw     $gp, 0x30($sp)
 /* 0BF4 */ or     $a0, $s0, $zero
-/* 0BF8 */ lw     $t1, GOT_D_8008C998($gp)
+/* 0BF8 */ lw     $t1, GOT_gDLL_race($gp)
 /* 0BFC */ lw     $t1, 0x0($t1)
 /* 0C00 */ lw     $t2, 0x0($t1)
-/* 0C04 */ lw     $t9, 0x2C($t2)  # D_8008C998[10]
+/* 0C04 */ lw     $t9, 0x2C($t2)  # gDLL_race[10]
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ lw     $gp, 0x30($sp)
 /* 0C14 */ or     $a0, $s0, $zero
-/* 0C18 */ lw     $t3, GOT_D_8008C998($gp)
+/* 0C18 */ lw     $t3, GOT_gDLL_race($gp)
 /* 0C1C */ lw     $t3, 0x0($t3)
 /* 0C20 */ lw     $t4, 0x0($t3)
-/* 0C24 */ lw     $t9, 0x34($t4)  # D_8008C998[12]
+/* 0C24 */ lw     $t9, 0x34($t4)  # gDLL_race[12]
 /* 0C28 */ jalr   $t9
 /* 0C2C */ nop
 /* 0C30 */ lw     $gp, 0x30($sp)
@@ -1052,10 +1052,10 @@ glabel CRSnow_control
 /* 0E0C */ nop
 /* 0E10 */ lw     $gp, 0x30($sp)
 /* 0E14 */ lw     $a0, 0x3C8($s1)
-/* 0E18 */ lw     $t4, GOT_D_8008C994($gp)
+/* 0E18 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 0E1C */ lw     $t4, 0x0($t4)
 /* 0E20 */ lw     $t9, 0x0($t4)
-/* 0E24 */ lw     $t9, 0x58($t9)  # D_8008C994[21]
+/* 0E24 */ lw     $t9, 0x58($t9)  # gDLL_hud[21]
 /* 0E28 */ jalr   $t9
 /* 0E2C */ nop
 /* 0E30 */ b      .LF64
@@ -1075,12 +1075,12 @@ glabel CRSnow_control
 /* 0E64 */ lw     $gp, 0x30($sp)
 /* 0E68 */ or     $a0, $zero, $zero
 /* 0E6C */ addiu  $a1, $zero, 0xA
-/* 0E70 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E70 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E74 */ jalr   $t9
 /* 0E78 */ nop
 /* 0E7C */ bnez   $v0, .LEBC
 /* 0E80 */ lw     $gp, 0x30($sp)
-/* 0E84 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0E84 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0E88 */ sw     $zero, 0x10($sp)
 /* 0E8C */ sw     $zero, 0x14($sp)
 /* 0E90 */ lw     $t5, 0x0($s0)
@@ -1089,7 +1089,7 @@ glabel CRSnow_control
 /* 0E9C */ lw     $t7, 0x0($t5)
 /* 0EA0 */ addiu  $a1, $zero, 0xB38
 /* 0EA4 */ addiu  $a2, $zero, 0x7F
-/* 0EA8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0EA8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0EAC */ or     $a3, $zero, $zero
 /* 0EB0 */ jalr   $t9
 /* 0EB4 */ nop
@@ -1115,20 +1115,20 @@ glabel CRSnow_control
 /* 0F00 */ nop
 /* 0F04 */ bc1f   .LF64
 /* 0F08 */ nop
-/* 0F0C */ lw     $t6, GOT_D_8008C994($gp)
+/* 0F0C */ lw     $t6, GOT_gDLL_hud($gp)
 /* 0F10 */ lw     $t6, 0x0($t6)
 /* 0F14 */ lw     $t8, 0x0($t6)
-/* 0F18 */ lw     $t9, 0x5C($t8)  # D_8008C994[22]
+/* 0F18 */ lw     $t9, 0x5C($t8)  # gDLL_hud[22]
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x30($sp)
 /* 0F28 */ or     $a0, $zero, $zero
 /* 0F2C */ or     $a1, $s2, $zero
-/* 0F30 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0F30 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0F34 */ addiu  $a2, $zero, -0x1
 /* 0F38 */ lw     $t1, 0x0($t1)
 /* 0F3C */ lw     $t2, 0x0($t1)
-/* 0F40 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0F40 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0F44 */ jalr   $t9
 /* 0F48 */ nop
 /* 0F4C */ lw     $gp, 0x30($sp)
@@ -1216,7 +1216,7 @@ glabel CRSnow_control
 /* 1084 */ or     $v0, $t8, $zero
 .L1088:
 /* 1088 */ bnez   $v0, .L10CC
-/* 108C */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 108C */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 1090 */ addiu  $t1, $s1, 0x2E0
 /* 1094 */ lw     $a2, 0x2C0($s1)
 /* 1098 */ sw     $t1, 0x44($sp)
@@ -1238,7 +1238,7 @@ glabel CRSnow_control
 /* 10D4 */ lw     $a0, 0x3BC($s1)
 /* 10D8 */ lw     $t4, 0x0($s0)
 /* 10DC */ lw     $t5, 0x0($t4)
-/* 10E0 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 10E0 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 10E4 */ jalr   $t9
 /* 10E8 */ nop
 /* 10EC */ lw     $gp, 0x30($sp)
@@ -1249,7 +1249,7 @@ glabel CRSnow_control
 /* 10FC */ lw     $a0, 0x3C0($s1)
 /* 1100 */ lw     $t7, 0x0($s0)
 /* 1104 */ lw     $t6, 0x0($t7)
-/* 1108 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 1108 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 110C */ jalr   $t9
 /* 1110 */ nop
 /* 1114 */ lw     $gp, 0x30($sp)
@@ -1260,7 +1260,7 @@ glabel CRSnow_control
 /* 1124 */ lw     $a0, 0x3C4($s1)
 /* 1128 */ lw     $t8, 0x0($s0)
 /* 112C */ lw     $t1, 0x0($t8)
-/* 1130 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 1130 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1134 */ jalr   $t9
 /* 1138 */ nop
 /* 113C */ lw     $gp, 0x30($sp)
@@ -1271,7 +1271,7 @@ glabel CRSnow_control
 /* 114C */ lbu    $v0, 0x3EF($s1)
 /* 1150 */ lw     $t2, 0x0($s0)
 /* 1154 */ lw     $t3, 0x0($t2)
-/* 1158 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 1158 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 115C */ jalr   $t9
 /* 1160 */ nop
 /* 1164 */ lw     $gp, 0x30($sp)
@@ -1373,7 +1373,7 @@ glabel CRSnow_update
 /* 12B8 */ lw     $gp, 0x38($sp)
 /* 12BC */ addiu  $t6, $zero, -0x1
 /* 12C0 */ sw     $t6, 0x10($sp)
-/* 12C4 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 12C4 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 12C8 */ sw     $zero, 0x14($sp)
 /* 12CC */ or     $a0, $s1, $zero
 /* 12D0 */ lw     $t7, 0x0($s2)
@@ -1381,7 +1381,7 @@ glabel CRSnow_update
 /* 12D8 */ or     $a2, $zero, $zero
 /* 12DC */ lw     $t8, 0x0($t7)
 /* 12E0 */ addiu  $a3, $zero, 0x4
-/* 12E4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 12E4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 12E8 */ jalr   $t9
 /* 12EC */ nop
 /* 12F0 */ lw     $t1, 0x0($s2)
@@ -1391,7 +1391,7 @@ glabel CRSnow_update
 /* 1300 */ lw     $t2, 0x0($t1)
 /* 1304 */ lw     $gp, 0x38($sp)
 /* 1308 */ or     $a0, $s1, $zero
-/* 130C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 130C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1310 */ addiu  $a1, $zero, 0x552
 /* 1314 */ or     $a2, $zero, $zero
 /* 1318 */ jalr   $t9
@@ -1403,7 +1403,7 @@ glabel CRSnow_update
 /* 1330 */ lw     $t5, 0x0($t4)
 /* 1334 */ lw     $gp, 0x38($sp)
 /* 1338 */ or     $a0, $s1, $zero
-/* 133C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 133C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1340 */ addiu  $a1, $zero, 0x554
 /* 1344 */ or     $a2, $zero, $zero
 /* 1348 */ jalr   $t9
@@ -1418,7 +1418,7 @@ glabel CRSnow_update
 /* 1368 */ lw     $t8, 0x0($t7)
 /* 136C */ or     $a0, $s1, $zero
 /* 1370 */ addiu  $a1, $zero, 0x553
-/* 1374 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1374 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1378 */ or     $a2, $zero, $zero
 /* 137C */ addiu  $a3, $zero, 0x2
 /* 1380 */ jalr   $t9
@@ -1450,7 +1450,7 @@ glabel CRSnow_update
 /* 13E4 */ lh     $t7, 0x3E4($s3)
 /* 13E8 */ negu   $t8, $t7
 /* 13EC */ sh     $t8, 0x4($a1)
-/* 13F0 */ lw     $t9, GOT_func_800158FC($gp)
+/* 13F0 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 13F4 */ jalr   $t9
 /* 13F8 */ nop
 /* 13FC */ lw     $gp, 0x38($sp)
@@ -1490,7 +1490,7 @@ glabel CRSnow_update
 /* 1484 */ swc1   $f6, 0xE0($sp)
 /* 1488 */ lwc1   $f8, 0x2C($s1)
 /* 148C */ sw     $t9, 0x10($sp)
-/* 1490 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1490 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1494 */ mul.s  $f10, $f8, $f0
 /* 1498 */ sw     $t1, 0x18($sp)
 /* 149C */ sw     $t0, 0x14($sp)
@@ -1512,7 +1512,7 @@ glabel CRSnow_update
 /* 14DC */ lw     $gp, 0x38($sp)
 /* 14E0 */ mtc1   $zero, $f0
 /* 14E4 */ addiu  $t2, $s3, 0x3AC
-/* 14E8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 14E8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 14EC */ addiu  $t3, $s3, 0x3B0
 /* 14F0 */ addiu  $t4, $s3, 0x3B4
 /* 14F4 */ mfc1   $a1, $f0
@@ -1556,11 +1556,11 @@ glabel CRSnow_print
 /* 157C */ lw     $ra, 0x34($sp)
 /* 1580 */ bnel   $v0, $at, .L168C
 /* 1584 */ lb     $t0, 0x3F0($s0)
-/* 1588 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 1588 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 158C */ or     $a0, $s1, $zero
 /* 1590 */ lw     $t8, 0x0($t8)
 /* 1594 */ lw     $t9, 0x0($t8)
-/* 1598 */ lw     $t9, 0x2C($t9)  # D_8008C9B4[10]
+/* 1598 */ lw     $t9, 0x2C($t9)  # gDLL_expgfx[10]
 /* 159C */ jalr   $t9
 /* 15A0 */ nop
 /* 15A4 */ sw     $v0, 0x38($sp)
@@ -1606,7 +1606,7 @@ glabel CRSnow_print
 /* 1640 */ lw     $gp, 0x30($sp)
 /* 1644 */ beql   $t6, $zero, .L1714
 /* 1648 */ lw     $ra, 0x34($sp)
-/* 164C */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 164C */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 1650 */ sw     $zero, 0x10($sp)
 /* 1654 */ sw     $zero, 0x14($sp)
 /* 1658 */ lw     $t7, 0x0($t7)
@@ -1615,7 +1615,7 @@ glabel CRSnow_print
 /* 1664 */ lw     $t8, 0x0($t7)
 /* 1668 */ lw     $a1, 0x44($sp)
 /* 166C */ lw     $a2, 0x48($sp)
-/* 1670 */ lw     $t9, 0x1C($t8)  # D_8008C9B4[6]
+/* 1670 */ lw     $t9, 0x1C($t8)  # gDLL_expgfx[6]
 /* 1674 */ or     $a3, $zero, $zero
 /* 1678 */ jalr   $t9
 /* 167C */ nop
@@ -1681,11 +1681,11 @@ glabel CRSnow_free
 /* 1750 */ lw     $a1, 0x3B8($s0)
 /* 1754 */ beql   $a1, $zero, .L1784
 /* 1758 */ lw     $a0, 0x3BC($s0)
-/* 175C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 175C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1760 */ or     $a0, $a1, $zero
 /* 1764 */ lw     $t7, 0x0($t7)
 /* 1768 */ lw     $t8, 0x0($t7)
-/* 176C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 176C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 1770 */ jalr   $t9
 /* 1774 */ nop
 /* 1778 */ lw     $gp, 0x18($sp)
@@ -1694,10 +1694,10 @@ glabel CRSnow_free
 .L1784:
 /* 1784 */ beql   $a0, $zero, .L17B0
 /* 1788 */ lw     $a0, 0x3C0($s0)
-/* 178C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 178C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1790 */ lw     $t0, 0x0($t0)
 /* 1794 */ lw     $t1, 0x0($t0)
-/* 1798 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 1798 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 179C */ jalr   $t9
 /* 17A0 */ nop
 /* 17A4 */ lw     $gp, 0x18($sp)
@@ -1706,10 +1706,10 @@ glabel CRSnow_free
 .L17B0:
 /* 17B0 */ beql   $a0, $zero, .L17DC
 /* 17B4 */ lw     $a0, 0x3C4($s0)
-/* 17B8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 17B8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 17BC */ lw     $t2, 0x0($t2)
 /* 17C0 */ lw     $t3, 0x0($t2)
-/* 17C4 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 17C4 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 17C8 */ jalr   $t9
 /* 17CC */ nop
 /* 17D0 */ lw     $gp, 0x18($sp)
@@ -1718,10 +1718,10 @@ glabel CRSnow_free
 .L17DC:
 /* 17DC */ beql   $a0, $zero, .L1808
 /* 17E0 */ lw     $a0, 0x2F4($s0)
-/* 17E4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 17E4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 17E8 */ lw     $t4, 0x0($t4)
 /* 17EC */ lw     $t5, 0x0($t4)
-/* 17F0 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 17F0 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 17F4 */ jalr   $t9
 /* 17F8 */ nop
 /* 17FC */ lw     $gp, 0x18($sp)
@@ -1755,10 +1755,10 @@ glabel CRSnow_free
 /* 1860 */ andi   $t7, $t6, 0x20
 /* 1864 */ bnez   $t7, .L1888
 /* 1868 */ nop
-/* 186C */ lw     $t8, GOT_D_8008C994($gp)
+/* 186C */ lw     $t8, GOT_gDLL_hud($gp)
 /* 1870 */ lw     $t8, 0x0($t8)
 /* 1874 */ lw     $t0, 0x0($t8)
-/* 1878 */ lw     $t9, 0x5C($t0)  # D_8008C994[22]
+/* 1878 */ lw     $t9, 0x5C($t0)  # gDLL_hud[22]
 /* 187C */ jalr   $t9
 /* 1880 */ nop
 /* 1884 */ lw     $gp, 0x18($sp)
@@ -1943,7 +1943,7 @@ glabel CRSnow_func_1A68
 /* 1ABC */ swc1   $f4, 0x3CC($v0)
 /* 1AC0 */ swc1   $f6, 0x3D0($v0)
 /* 1AC4 */ lwc1   $f8, %lo(ro_D8)($at)
-/* 1AC8 */ lw     $t0, GOT_D_8008C994($gp)
+/* 1AC8 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 1ACC */ addiu  $t9, $zero, 0x1
 /* 1AD0 */ swc1   $f8, 0x3D4($v0)
 /* 1AD4 */ lw     $t0, 0x0($t0)
@@ -1952,7 +1952,7 @@ glabel CRSnow_func_1A68
 /* 1AE0 */ lw     $t1, 0x0($t0)
 /* 1AE4 */ addiu  $a1, $zero, 0x32C8
 /* 1AE8 */ addiu  $a2, $zero, 0x569
-/* 1AEC */ lw     $t9, 0x54($t1)  # D_8008C994[20]
+/* 1AEC */ lw     $t9, 0x54($t1)  # gDLL_hud[20]
 /* 1AF0 */ addiu  $a3, $zero, 0x56A
 /* 1AF4 */ jalr   $t9
 /* 1AF8 */ nop
@@ -2131,12 +2131,12 @@ glabel CRSnow_func_1C38
 /* 1D54 */ lw     $gp, 0x28($sp)
 /* 1D58 */ lw     $t0, 0x30($sp)
 /* 1D5C */ or     $a0, $s0, $zero
-/* 1D60 */ lw     $t2, GOT_D_8008C998($gp)
+/* 1D60 */ lw     $t2, GOT_gDLL_race($gp)
 /* 1D64 */ addiu  $a1, $s1, 0x18
 /* 1D68 */ lbu    $a2, 0x1C($t0)
 /* 1D6C */ lw     $t2, 0x0($t2)
 /* 1D70 */ lw     $t3, 0x0($t2)
-/* 1D74 */ lw     $t9, 0x10($t3)  # D_8008C998[3]
+/* 1D74 */ lw     $t9, 0x10($t3)  # gDLL_race[3]
 /* 1D78 */ jalr   $t9
 /* 1D7C */ nop
 /* 1D80 */ lwc1   $f10, 0xC($s0)
@@ -2233,7 +2233,7 @@ glabel CRSnow_func_1DC8
 /* 1ECC */ nop
 /* 1ED0 */ bc1fl  .L1F20
 /* 1ED4 */ lui    $at, 0xBFC0
-/* 1ED8 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 1ED8 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 1EDC */ addiu  $t6, $zero, -0x1
 /* 1EE0 */ sw     $t6, 0x10($sp)
 /* 1EE4 */ lw     $t7, 0x0($s0)
@@ -2242,7 +2242,7 @@ glabel CRSnow_func_1DC8
 /* 1EF0 */ lw     $t0, 0x0($t7)
 /* 1EF4 */ or     $a0, $s1, $zero
 /* 1EF8 */ addiu  $a1, $zero, 0x12E
-/* 1EFC */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 1EFC */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 1F00 */ addiu  $a2, $sp, 0x6C
 /* 1F04 */ addiu  $a3, $zero, 0x4
 /* 1F08 */ jalr   $t9
@@ -2253,7 +2253,7 @@ glabel CRSnow_func_1DC8
 /* 1F1C */ lui    $at, 0xBFC0
 .L1F20:
 /* 1F20 */ mtc1   $at, $f10
-/* 1F24 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 1F24 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 1F28 */ addiu  $t1, $zero, -0x1
 /* 1F2C */ c.lt.s $f0, $f10
 /* 1F30 */ nop
@@ -2266,7 +2266,7 @@ glabel CRSnow_func_1DC8
 /* 1F4C */ lw     $t3, 0x0($t2)
 /* 1F50 */ or     $a0, $s1, $zero
 /* 1F54 */ addiu  $a1, $zero, 0x12F
-/* 1F58 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1F58 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1F5C */ addiu  $a2, $sp, 0x6C
 /* 1F60 */ addiu  $a3, $zero, 0x4
 /* 1F64 */ jalr   $t9
@@ -2288,7 +2288,7 @@ glabel CRSnow_func_1DC8
 /* 1FA0 */ lw     $t8, 0x0($t5)
 /* 1FA4 */ or     $a0, $s1, $zero
 /* 1FA8 */ addiu  $a1, $zero, 0x130
-/* 1FAC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1FAC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1FB0 */ addiu  $a2, $sp, 0x6C
 /* 1FB4 */ addiu  $a3, $zero, 0x4
 /* 1FB8 */ jalr   $t9
@@ -2313,7 +2313,7 @@ glabel CRSnow_func_1DC8
 /* 1FF8 */ lw     $t2, 0x0($t1)
 /* 1FFC */ or     $a0, $s1, $zero
 /* 2000 */ addiu  $a1, $zero, 0x131
-/* 2004 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 2004 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 2008 */ or     $a2, $zero, $zero
 /* 200C */ addiu  $a3, $zero, 0x4
 /* 2010 */ jalr   $t9
@@ -2338,7 +2338,7 @@ glabel CRSnow_func_1DC8
 /* 2058 */ nop
 /* 205C */ bc1fl  .L2288
 /* 2060 */ lw     $t8, 0xA0($sp)
-/* 2064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2064 */ lw     $t9, GOT_mathRnd($gp)
 /* 2068 */ or     $a0, $zero, $zero
 /* 206C */ addiu  $a1, $zero, 0x9B
 /* 2070 */ jalr   $t9
@@ -2346,7 +2346,7 @@ glabel CRSnow_func_1DC8
 /* 2078 */ lw     $gp, 0x30($sp)
 /* 207C */ lw     $t4, 0x50($sp)
 /* 2080 */ or     $a0, $zero, $zero
-/* 2084 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2084 */ lw     $t9, GOT_mathRnd($gp)
 /* 2088 */ addu   $t5, $t4, $v0
 /* 208C */ sw     $t5, 0x50($sp)
 /* 2090 */ jalr   $t9
@@ -2369,7 +2369,7 @@ glabel CRSnow_func_1DC8
 /* 20D4 */ mfc1   $v1, $f6
 /* 20D8 */ beqz   $t1, .L2168
 /* 20DC */ nop
-/* 20E0 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 20E0 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 20E4 */ sw     $zero, 0x10($sp)
 /* 20E8 */ sw     $zero, 0x14($sp)
 /* 20EC */ lw     $t2, 0x0($s0)
@@ -2378,7 +2378,7 @@ glabel CRSnow_func_1DC8
 /* 20F8 */ lw     $t9, 0x0($t2)
 /* 20FC */ lw     $a3, GOT_bss($gp)
 /* 2100 */ or     $a0, $s1, $zero
-/* 2104 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 2104 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 2108 */ addiu  $a1, $zero, 0x292
 /* 210C */ andi   $a2, $v1, 0xFF
 /* 2110 */ jalr   $t9
@@ -2393,7 +2393,7 @@ glabel CRSnow_func_1DC8
 /* 2134 */ mtc1   $at, $f4
 /* 2138 */ lw     $t4, 0x0($t3)
 /* 213C */ lw     $gp, 0x30($sp)
-/* 2140 */ lw     $t9, 0x18($t4)  # D_8008C9A4[5]
+/* 2140 */ lw     $t9, 0x18($t4)  # gDLL_amsfx[5]
 /* 2144 */ div.s  $f18, $f10, $f16
 /* 2148 */ lw     $a0, GOT_bss($gp)
 /* 214C */ lw     $a0, %lo(bss_28)($a0)
@@ -2406,7 +2406,7 @@ glabel CRSnow_func_1DC8
 .L2168:
 /* 2168 */ beqz   $t5, .L21F8
 /* 216C */ andi   $t1, $a0, 0x4
-/* 2170 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 2170 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 2174 */ sw     $zero, 0x10($sp)
 /* 2178 */ sw     $zero, 0x14($sp)
 /* 217C */ lw     $t8, 0x0($s0)
@@ -2415,7 +2415,7 @@ glabel CRSnow_func_1DC8
 /* 2188 */ lw     $t6, 0x0($t8)
 /* 218C */ lw     $a3, GOT_bss($gp)
 /* 2190 */ or     $a0, $s1, $zero
-/* 2194 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 2194 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 2198 */ addiu  $a1, $zero, 0x292
 /* 219C */ andi   $a2, $v1, 0xFF
 /* 21A0 */ jalr   $t9
@@ -2430,7 +2430,7 @@ glabel CRSnow_func_1DC8
 /* 21C4 */ mtc1   $at, $f4
 /* 21C8 */ lw     $t7, 0x0($t0)
 /* 21CC */ lw     $gp, 0x30($sp)
-/* 21D0 */ lw     $t9, 0x18($t7)  # D_8008C9A4[5]
+/* 21D0 */ lw     $t9, 0x18($t7)  # gDLL_amsfx[5]
 /* 21D4 */ div.s  $f18, $f10, $f16
 /* 21D8 */ lw     $a0, GOT_bss($gp)
 /* 21DC */ lw     $a0, %lo(bss_28)($a0)
@@ -2443,7 +2443,7 @@ glabel CRSnow_func_1DC8
 .L21F8:
 /* 21F8 */ beql   $t1, $zero, .L2288
 /* 21FC */ lw     $t8, 0xA0($sp)
-/* 2200 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 2200 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 2204 */ sw     $zero, 0x10($sp)
 /* 2208 */ sw     $zero, 0x14($sp)
 /* 220C */ lw     $t2, 0x0($s0)
@@ -2452,7 +2452,7 @@ glabel CRSnow_func_1DC8
 /* 2218 */ lw     $t3, 0x0($t2)
 /* 221C */ lw     $a3, GOT_bss($gp)
 /* 2220 */ or     $a0, $s1, $zero
-/* 2224 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 2224 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2228 */ addiu  $a1, $zero, 0x292
 /* 222C */ andi   $a2, $v1, 0xFF
 /* 2230 */ jalr   $t9
@@ -2467,7 +2467,7 @@ glabel CRSnow_func_1DC8
 /* 2254 */ mtc1   $at, $f4
 /* 2258 */ lw     $t5, 0x0($t4)
 /* 225C */ lw     $gp, 0x30($sp)
-/* 2260 */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 2260 */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 2264 */ div.s  $f18, $f10, $f16
 /* 2268 */ lw     $a0, GOT_bss($gp)
 /* 226C */ lw     $a0, %lo(bss_28)($a0)
@@ -2633,7 +2633,7 @@ glabel CRSnow_func_2340
 /* 24AC */ sh     $t3, 0x2($a1)
 /* 24B0 */ lh     $t4, 0x3E4($s1)
 /* 24B4 */ sh     $t4, 0x4($a1)
-/* 24B8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 24B8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 24BC */ jalr   $t9
 /* 24C0 */ nop
 /* 24C4 */ lw     $gp, 0x30($sp)
@@ -2649,7 +2649,7 @@ glabel CRSnow_func_2340
 /* 24EC */ lh     $t9, 0x3E4($s1)
 /* 24F0 */ negu   $t2, $t9
 /* 24F4 */ sh     $t2, 0x4($a1)
-/* 24F8 */ lw     $t9, GOT_func_800158FC($gp)
+/* 24F8 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 24FC */ jalr   $t9
 /* 2500 */ nop
 /* 2504 */ lbu    $t3, 0x3EF($s1)
@@ -2710,7 +2710,7 @@ glabel CRSnow_func_2340
 /* 25D0 */ addiu  $t9, $sp, 0x8C
 /* 25D4 */ sw     $t9, 0x18($sp)
 /* 25D8 */ mul.s  $f6, $f10, $f4
-/* 25DC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 25DC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 25E0 */ mfc1   $a1, $f16
 /* 25E4 */ mfc1   $a3, $f16
 /* 25E8 */ addiu  $t7, $sp, 0x84
@@ -2954,7 +2954,7 @@ glabel CRSnow_func_2340
 /* 2940 */ lw     $a3, 0x14($s0)
 /* 2944 */ addiu  $t9, $v0, 0x2C
 /* 2948 */ sw     $t9, 0x18($sp)
-/* 294C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 294C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2950 */ addiu  $t7, $v0, 0x24
 /* 2954 */ addiu  $t8, $v0, 0x28
 /* 2958 */ sw     $t8, 0x14($sp)
@@ -2998,31 +2998,31 @@ glabel CRSnow_func_2340
 /* 29F0 */ lw     $gp, 0x30($sp)
 /* 29F4 */ lw     $a0, 0x170($sp)
 /* 29F8 */ lw     $a1, 0x44($sp)
-/* 29FC */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 29FC */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 2A00 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2A04 */ lw     $t4, 0x0($t4)
 /* 2A08 */ lw     $a2, 0x0($a2)
 /* 2A0C */ lw     $t5, 0x0($t4)
-/* 2A10 */ lw     $t9, 0x10($t5)  # D_8008C9F0[3]
+/* 2A10 */ lw     $t9, 0x10($t5)  # gDLL_objcollide[3]
 /* 2A14 */ jalr   $t9
 /* 2A18 */ nop
 /* 2A1C */ lw     $gp, 0x30($sp)
 /* 2A20 */ lw     $a0, 0x170($sp)
 /* 2A24 */ lw     $a1, 0x44($sp)
-/* 2A28 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 2A28 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 2A2C */ lw     $t6, 0x0($t6)
 /* 2A30 */ lw     $t7, 0x0($t6)
-/* 2A34 */ lw     $t9, 0x14($t7)  # D_8008C9F0[4]
+/* 2A34 */ lw     $t9, 0x14($t7)  # gDLL_objcollide[4]
 /* 2A38 */ jalr   $t9
 /* 2A3C */ nop
 /* 2A40 */ lw     $gp, 0x30($sp)
 /* 2A44 */ lw     $a0, 0x170($sp)
 /* 2A48 */ lw     $a1, 0x44($sp)
-/* 2A4C */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 2A4C */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 2A50 */ lw     $a2, 0x17C($sp)
 /* 2A54 */ lw     $t8, 0x0($t8)
 /* 2A58 */ lw     $t3, 0x0($t8)
-/* 2A5C */ lw     $t9, 0x18($t3)  # D_8008C9F0[5]
+/* 2A5C */ lw     $t9, 0x18($t3)  # gDLL_objcollide[5]
 /* 2A60 */ jalr   $t9
 /* 2A64 */ nop
 /* 2A68 */ lw     $v0, 0x170($sp)
@@ -3051,7 +3051,7 @@ glabel CRSnow_func_2340
 /* 2AC4 */ nop
 /* 2AC8 */ mul.s  $f4, $f0, $f2
 /* 2ACC */ swc1   $f10, 0x2C($v0)
-/* 2AD0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2AD0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2AD4 */ swc1   $f4, 0x60($sp)
 /* 2AD8 */ lwc1   $f6, 0x28($v0)
 /* 2ADC */ lw     $a1, 0x60($sp)
@@ -3152,14 +3152,14 @@ glabel CRSnow_func_2340
 /* 2C40 */ sh     $t9, 0x0($a1)
 /* 2C44 */ sh     $zero, 0x2($a1)
 /* 2C48 */ sh     $zero, 0x4($a1)
-/* 2C4C */ lw     $t9, GOT_func_800158FC($gp)
+/* 2C4C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 2C50 */ or     $a0, $s0, $zero
 /* 2C54 */ jalr   $t9
 /* 2C58 */ nop
 /* 2C5C */ lw     $gp, 0x30($sp)
 /* 2C60 */ lwc1   $f14, 0x6C($sp)
 /* 2C64 */ addiu  $t2, $sp, 0x6C
-/* 2C68 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2C68 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2C6C */ addiu  $t5, $sp, 0x70
 /* 2C70 */ addiu  $t4, $sp, 0x74
 /* 2C74 */ mfc1   $a1, $f14
@@ -3173,13 +3173,13 @@ glabel CRSnow_func_2340
 /* 2C94 */ lw     $gp, 0x30($sp)
 /* 2C98 */ lwc1   $f12, 0x70($sp)
 /* 2C9C */ lwc1   $f14, 0x74($sp)
-/* 2CA0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2CA0 */ lw     $t9, GOT_arctan2f($gp)
 /* 2CA4 */ jalr   $t9
 /* 2CA8 */ nop
 /* 2CAC */ lw     $gp, 0x30($sp)
 /* 2CB0 */ addiu  $s0, $zero, 0x4000
 /* 2CB4 */ subu   $v1, $s0, $v0
-/* 2CB8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2CB8 */ lw     $t9, GOT_arctan2f($gp)
 /* 2CBC */ lwc1   $f14, 0x6C($sp)
 /* 2CC0 */ sw     $v1, 0x54($sp)
 /* 2CC4 */ jalr   $t9
@@ -3368,7 +3368,7 @@ glabel CRSnow_func_2E64
 /* 2F5C */ sh     $t7, 0x2($a1)
 /* 2F60 */ lh     $t8, 0x3E4($s3)
 /* 2F64 */ sh     $t8, 0x4($a1)
-/* 2F68 */ lw     $t9, GOT_func_800156B8($gp)
+/* 2F68 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 2F6C */ jalr   $t9
 /* 2F70 */ nop
 /* 2F74 */ lw     $gp, 0x38($sp)
@@ -3384,7 +3384,7 @@ glabel CRSnow_func_2E64
 /* 2F9C */ lh     $t4, 0x3E4($s3)
 /* 2FA0 */ negu   $t5, $t4
 /* 2FA4 */ sh     $t5, 0x4($a1)
-/* 2FA8 */ lw     $t9, GOT_func_800158FC($gp)
+/* 2FA8 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 2FAC */ jalr   $t9
 /* 2FB0 */ nop
 /* 2FB4 */ lwc1   $f4, 0x28($s0)
@@ -3392,7 +3392,7 @@ glabel CRSnow_func_2E64
 /* 2FBC */ lw     $gp, 0x38($sp)
 /* 2FC0 */ mtc1   $zero, $f18
 /* 2FC4 */ mul.s  $f8, $f4, $f6
-/* 2FC8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2FC8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2FCC */ addiu  $t6, $sp, 0x80
 /* 2FD0 */ addiu  $t7, $sp, 0x84
 /* 2FD4 */ addiu  $t8, $sp, 0x88
@@ -3501,7 +3501,7 @@ glabel CRSnow_func_2E64
 .L3158:
 /* 3158 */ swc1   $f0, 0x14($s0)
 .L315C:
-/* 315C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 315C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 3160 */ lw     $a1, 0xC($s0)
 /* 3164 */ lw     $a2, 0x10($s0)
 /* 3168 */ lw     $a3, 0x14($s0)
@@ -3534,7 +3534,7 @@ glabel CRSnow_func_2E64
 /* 31D4 */ beqz   $t5, .L35A0
 /* 31D8 */ lwc1   $f10, 0x16C($sp)
 /* 31DC */ mtc1   $at, $f8
-/* 31E0 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 31E0 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 31E4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 31E8 */ div.s  $f4, $f8, $f10
 /* 31EC */ lw     $t6, 0x0($t6)
@@ -3543,26 +3543,26 @@ glabel CRSnow_func_2E64
 /* 31F8 */ lw     $a2, 0x0($a2)
 /* 31FC */ swc1   $f4, 0x90($sp)
 /* 3200 */ lw     $t7, 0x0($t6)
-/* 3204 */ lw     $t9, 0x10($t7)  # D_8008C9F0[3]
+/* 3204 */ lw     $t9, 0x10($t7)  # gDLL_objcollide[3]
 /* 3208 */ jalr   $t9
 /* 320C */ nop
 /* 3210 */ lw     $gp, 0x38($sp)
 /* 3214 */ or     $a0, $s2, $zero
 /* 3218 */ or     $a1, $s1, $zero
-/* 321C */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 321C */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 3220 */ lw     $t8, 0x0($t8)
 /* 3224 */ lw     $t1, 0x0($t8)
-/* 3228 */ lw     $t9, 0x14($t1)  # D_8008C9F0[4]
+/* 3228 */ lw     $t9, 0x14($t1)  # gDLL_objcollide[4]
 /* 322C */ jalr   $t9
 /* 3230 */ nop
 /* 3234 */ lw     $gp, 0x38($sp)
 /* 3238 */ or     $a0, $s2, $zero
 /* 323C */ or     $a1, $s1, $zero
-/* 3240 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 3240 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 3244 */ lw     $a2, 0x16C($sp)
 /* 3248 */ lw     $t2, 0x0($t2)
 /* 324C */ lw     $t3, 0x0($t2)
-/* 3250 */ lw     $t9, 0x18($t3)  # D_8008C9F0[5]
+/* 3250 */ lw     $t9, 0x18($t3)  # gDLL_objcollide[5]
 /* 3254 */ jalr   $t9
 /* 3258 */ nop
 /* 325C */ lwc1   $f6, 0xC($s2)
@@ -3589,7 +3589,7 @@ glabel CRSnow_func_2E64
 /* 32B0 */ addiu  $a0, $sp, 0xE0
 /* 32B4 */ mul.s  $f4, $f0, $f2
 /* 32B8 */ swc1   $f10, 0x2C($s2)
-/* 32BC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 32BC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 32C0 */ swc1   $f4, 0x68($sp)
 /* 32C4 */ lwc1   $f6, 0x28($s2)
 /* 32C8 */ lw     $a1, 0x68($sp)
@@ -3679,14 +3679,14 @@ glabel CRSnow_func_2E64
 /* 3400 */ sh     $t2, 0x0($a1)
 /* 3404 */ sh     $zero, 0x2($a1)
 /* 3408 */ sh     $zero, 0x4($a1)
-/* 340C */ lw     $t9, GOT_func_800158FC($gp)
+/* 340C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 3410 */ or     $a0, $s0, $zero
 /* 3414 */ jalr   $t9
 /* 3418 */ nop
 /* 341C */ lw     $gp, 0x38($sp)
 /* 3420 */ addiu  $t9, $sp, 0x78
 /* 3424 */ sw     $t9, 0x14($sp)
-/* 3428 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3428 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 342C */ addiu  $t3, $sp, 0x74
 /* 3430 */ addiu  $t5, $sp, 0x7C
 /* 3434 */ sw     $t5, 0x18($sp)
@@ -3699,13 +3699,13 @@ glabel CRSnow_func_2E64
 /* 3450 */ lw     $gp, 0x38($sp)
 /* 3454 */ lwc1   $f12, 0x78($sp)
 /* 3458 */ lwc1   $f14, 0x7C($sp)
-/* 345C */ lw     $t9, GOT_func_800160E0($gp)
+/* 345C */ lw     $t9, GOT_arctan2f($gp)
 /* 3460 */ jalr   $t9
 /* 3464 */ nop
 /* 3468 */ lw     $gp, 0x38($sp)
 /* 346C */ addiu  $s1, $zero, 0x4000
 /* 3470 */ subu   $s0, $s1, $v0
-/* 3474 */ lw     $t9, GOT_func_800160E0($gp)
+/* 3474 */ lw     $t9, GOT_arctan2f($gp)
 /* 3478 */ lwc1   $f12, 0x78($sp)
 /* 347C */ lwc1   $f14, 0x74($sp)
 /* 3480 */ jalr   $t9
@@ -3893,7 +3893,7 @@ glabel CRSnow_func_3694
 /* 3718 */ addu   $t3, $t1, $t2
 /* 371C */ sh     $t3, 0x20($sp)
 .L3720:
-/* 3720 */ lw     $t9, GOT_func_800156B8($gp)
+/* 3720 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 3724 */ or     $a0, $a2, $zero
 /* 3728 */ addiu  $a1, $sp, 0x20
 /* 372C */ jalr   $t9
@@ -4004,7 +4004,7 @@ glabel CRSnow_func_3860
 /* 38AC */ or     $s0, $s1, $zero
 /* 38B0 */ blez   $v1, .L3930
 /* 38B4 */ addiu  $s5, $zero, 0x2
-/* 38B8 */ lw     $s3, GOT_D_8008C994($gp)
+/* 38B8 */ lw     $s3, GOT_gDLL_hud($gp)
 /* 38BC */ addiu  $s2, $zero, 0x3
 /* 38C0 */ lbu    $v0, 0x8E($s0)
 .L38C4:
@@ -4027,7 +4027,7 @@ glabel CRSnow_func_3860
 /* 3900 */ lw     $t6, 0x0($s3)
 .L3904:
 /* 3904 */ lw     $t7, 0x0($t6)
-/* 3908 */ lw     $t9, 0x5C($t7)  # D_8008C994[22]
+/* 3908 */ lw     $t9, 0x5C($t7)  # gDLL_hud[22]
 /* 390C */ jalr   $t9
 /* 3910 */ nop
 /* 3914 */ lbu    $v1, 0x98($s1)
@@ -4052,7 +4052,7 @@ glabel CRSnow_func_3860
 /* 3958 */ mtc1   $zero, $f12
 /* 395C */ lwc1   $f0, 0x0($at)
 /* 3960 */ lui    $at, 0x3F80
-/* 3964 */ lw     $t9, GOT_func_800158FC($gp)
+/* 3964 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 3968 */ mul.s  $f10, $f8, $f0
 /* 396C */ addiu  $s1, $sp, 0x5C
 /* 3970 */ or     $a0, $s1, $zero
@@ -4094,7 +4094,7 @@ glabel CRSnow_func_3860
 /* 3A00 */ addiu  $s0, $s4, 0x2AC
 /* 3A04 */ addiu  $t9, $s0, 0x14
 /* 3A08 */ sw     $t9, 0x18($sp)
-/* 3A0C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3A0C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 3A10 */ addiu  $t6, $s0, 0xC
 /* 3A14 */ addiu  $t7, $s0, 0x10
 /* 3A18 */ sw     $t7, 0x14($sp)
@@ -4221,7 +4221,7 @@ glabel CRSnow_func_3AF8
 /* 3BE4 */ lw     $gp, 0x4C($sp)
 /* 3BE8 */ lw     $t0, 0x6C($sp)
 /* 3BEC */ addiu  $a0, $sp, 0xDC
-/* 3BF0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3BF0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 3BF4 */ lw     $a1, 0x0($s0)
 /* 3BF8 */ lw     $a2, 0x4($s0)
 /* 3BFC */ lw     $a3, 0x8($s0)
@@ -4270,7 +4270,7 @@ glabel CRSnow_func_3AF8
 /* 3CA4 */ swc1   $f6, 0x10C($sp)
 /* 3CA8 */ lwc1   $f8, 0x4($s1)
 /* 3CAC */ lwc1   $f4, 0x4($s0)
-/* 3CB0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3CB0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 3CB4 */ swc1   $f8, 0x110($sp)
 /* 3CB8 */ lwc1   $f10, 0x8($s1)
 /* 3CBC */ lwc1   $f8, 0x8($s0)
@@ -4384,20 +4384,20 @@ glabel CRSnow_func_3DAC
 /* 3E50 */ lw     $gp, 0x20($sp)
 /* 3E54 */ addiu  $a1, $s1, 0x18
 /* 3E58 */ sw     $v0, 0x3C($sp)
-/* 3E5C */ lw     $t7, GOT_D_8008C998($gp)
+/* 3E5C */ lw     $t7, GOT_gDLL_race($gp)
 /* 3E60 */ sw     $a1, 0x28($sp)
 /* 3E64 */ or     $a0, $s0, $zero
 /* 3E68 */ lw     $t7, 0x0($t7)
 /* 3E6C */ lw     $t8, 0x0($t7)
-/* 3E70 */ lw     $t9, 0x14($t8)  # D_8008C998[4]
+/* 3E70 */ lw     $t9, 0x14($t8)  # gDLL_race[4]
 /* 3E74 */ jalr   $t9
 /* 3E78 */ nop
 /* 3E7C */ lw     $gp, 0x20($sp)
 /* 3E80 */ lw     $a0, 0x28($sp)
-/* 3E84 */ lw     $t0, GOT_D_8008C998($gp)
+/* 3E84 */ lw     $t0, GOT_gDLL_race($gp)
 /* 3E88 */ lw     $t0, 0x0($t0)
 /* 3E8C */ lw     $t1, 0x0($t0)
-/* 3E90 */ lw     $t9, 0x2C($t1)  # D_8008C998[10]
+/* 3E90 */ lw     $t9, 0x2C($t1)  # gDLL_race[10]
 /* 3E94 */ jalr   $t9
 /* 3E98 */ nop
 /* 3E9C */ lw     $t2, 0x3C($sp)
@@ -4409,7 +4409,7 @@ glabel CRSnow_func_3DAC
 /* 3EB4 */ b      .L3FCC
 /* 3EB8 */ sb     $zero, 0xF($v1)
 .L3EBC:
-/* 3EBC */ lw     $t9, GOT_func_800160E0($gp)
+/* 3EBC */ lw     $t9, GOT_arctan2f($gp)
 /* 3EC0 */ lwc1   $f4, 0xC($s0)
 /* 3EC4 */ lwc1   $f6, 0xC($s1)
 /* 3EC8 */ lwc1   $f8, 0x14($s0)
@@ -4507,12 +4507,12 @@ glabel CRSnow_func_3FE0
 /* 4010 */ sw     $s3, 0x30($sp)
 /* 4014 */ sw     $s2, 0x2C($sp)
 /* 4018 */ sw     $s1, 0x28($sp)
-/* 401C */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 401C */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 4020 */ or     $a0, $s0, $zero
 /* 4024 */ addiu  $a1, $s6, 0x4C
 /* 4028 */ lw     $t6, 0x0($t6)
 /* 402C */ lw     $t7, 0x0($t6)
-/* 4030 */ lw     $t9, 0x20($t7)  # D_8008C9F0[7]
+/* 4030 */ lw     $t9, 0x20($t7)  # gDLL_objcollide[7]
 /* 4034 */ jalr   $t9
 /* 4038 */ nop
 /* 403C */ lw     $gp, 0x40($sp)
@@ -4536,7 +4536,7 @@ glabel CRSnow_func_3FE0
 /* 4084 */ addiu  $s4, $s6, 0x338
 /* 4088 */ addiu  $s0, $s0, %lo(data_64)
 .L408C:
-/* 408C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 408C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 4090 */ or     $a0, $s5, $zero
 /* 4094 */ lw     $a1, 0x0($s0)
 /* 4098 */ lw     $a2, 0x4($s0)
@@ -4588,7 +4588,7 @@ glabel CRSnow_func_40FC
 /* 4144 */ lw     $a0, 0x3B8($s0)
 /* 4148 */ bnez   $a0, .L418C
 /* 414C */ nop
-/* 4150 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 4150 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 4154 */ sw     $zero, 0x10($sp)
 /* 4158 */ sw     $zero, 0x14($sp)
 /* 415C */ lw     $t8, 0x0($t8)
@@ -4597,7 +4597,7 @@ glabel CRSnow_func_40FC
 /* 4168 */ lw     $t9, 0x0($t8)
 /* 416C */ addiu  $a1, $zero, 0x289
 /* 4170 */ addiu  $a2, $zero, 0x7F
-/* 4174 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 4174 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 4178 */ addiu  $a3, $s0, 0x3B8
 /* 417C */ jalr   $t9
 /* 4180 */ nop
@@ -4637,13 +4637,13 @@ glabel CRSnow_func_40FC
 /* 41FC */ div.s  $f18, $f0, $f16
 .L4200:
 /* 4200 */ lw     $at, GOT_ro($gp)
-/* 4204 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 4204 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 4208 */ lwc1   $f4, %lo(ro_134)($at)
 /* 420C */ lw     $at, GOT_bss($gp)
 /* 4210 */ lw     $t0, 0x0($t0)
 /* 4214 */ swc1   $f0, %lo(bss_2C)($at)
 /* 4218 */ lw     $t1, 0x0($t0)
-/* 421C */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 421C */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 4220 */ add.s  $f6, $f18, $f4
 /* 4224 */ mfc1   $a1, $f6
 /* 4228 */ jalr   $t9
@@ -4669,23 +4669,23 @@ glabel CRSnow_func_40FC
 /* 4274 */ nop
 /* 4278 */ addiu  $v0, $zero, 0x7F
 .L427C:
-/* 427C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 427C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 4280 */ lw     $a0, 0x3B8($s0)
 /* 4284 */ andi   $a1, $v0, 0xFF
 /* 4288 */ lw     $t4, 0x0($t4)
 /* 428C */ lw     $t5, 0x0($t4)
-/* 4290 */ lw     $t9, 0x14($t5)  # D_8008C9A4[4]
+/* 4290 */ lw     $t9, 0x14($t5)  # gDLL_amsfx[4]
 /* 4294 */ jalr   $t9
 /* 4298 */ nop
 /* 429C */ b      .L42C8
 /* 42A0 */ lw     $gp, 0x28($sp)
 .L42A4:
-/* 42A4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 42A4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 42A8 */ lw     $a0, 0x3B8($s0)
 /* 42AC */ or     $a1, $zero, $zero
 /* 42B0 */ lw     $t6, 0x0($t6)
 /* 42B4 */ lw     $t7, 0x0($t6)
-/* 42B8 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 42B8 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 42BC */ jalr   $t9
 /* 42C0 */ nop
 /* 42C4 */ lw     $gp, 0x28($sp)
@@ -4698,7 +4698,7 @@ glabel CRSnow_func_40FC
 /* 42D8 */ lw     $a0, 0x3C0($s0)
 /* 42DC */ bnez   $a0, .L4320
 /* 42E0 */ nop
-/* 42E4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 42E4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 42E8 */ sw     $zero, 0x10($sp)
 /* 42EC */ sw     $zero, 0x14($sp)
 /* 42F0 */ lw     $t1, 0x0($t1)
@@ -4707,7 +4707,7 @@ glabel CRSnow_func_40FC
 /* 42FC */ lw     $t2, 0x0($t1)
 /* 4300 */ addiu  $a1, $zero, 0x28F
 /* 4304 */ addiu  $a2, $zero, 0x7F
-/* 4308 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 4308 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 430C */ addiu  $a3, $s0, 0x3C0
 /* 4310 */ jalr   $t9
 /* 4314 */ nop
@@ -4749,7 +4749,7 @@ glabel CRSnow_func_40FC
 /* 4398 */ nop
 .L439C:
 /* 439C */ lw     $at, GOT_ro($gp)
-/* 43A0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 43A0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 43A4 */ lwc1   $f6, %lo(ro_13C)($at)
 /* 43A8 */ lw     $at, GOT_bss($gp)
 /* 43AC */ lw     $t5, 0x0($t5)
@@ -4757,7 +4757,7 @@ glabel CRSnow_func_40FC
 /* 43B4 */ swc1   $f0, %lo(bss_2C)($at)
 /* 43B8 */ lw     $t6, 0x0($t5)
 /* 43BC */ mfc1   $a1, $f8
-/* 43C0 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 43C0 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 43C4 */ jalr   $t9
 /* 43C8 */ nop
 /* 43CC */ lb     $t7, 0x3F2($s0)
@@ -4822,7 +4822,7 @@ glabel CRSnow_func_40FC
 /* 44A4 */ bltz   $a1, .L4494
 /* 44A8 */ nop
 .L44AC:
-/* 44AC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 44AC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 44B0 */ lw     $at, GOT_bss($gp)
 /* 44B4 */ ctc1   $t8, $31
 /* 44B8 */ lw     $t1, 0x0($t1)
@@ -4830,17 +4830,17 @@ glabel CRSnow_func_40FC
 /* 44C0 */ andi   $t0, $a1, 0xFF
 /* 44C4 */ lw     $t2, 0x0($t1)
 /* 44C8 */ or     $a1, $t0, $zero
-/* 44CC */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 44CC */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 44D0 */ jalr   $t9
 /* 44D4 */ nop
 /* 44D8 */ b      .L4504
 /* 44DC */ lw     $gp, 0x28($sp)
 .L44E0:
-/* 44E0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 44E0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 44E4 */ lw     $a0, 0x3C0($s0)
 /* 44E8 */ lw     $t3, 0x0($t3)
 /* 44EC */ lw     $t4, 0x0($t3)
-/* 44F0 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 44F0 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 44F4 */ jalr   $t9
 /* 44F8 */ nop
 /* 44FC */ lw     $gp, 0x28($sp)
@@ -4857,7 +4857,7 @@ glabel CRSnow_func_40FC
 /* 4520 */ lw     $t8, 0x3BC($s0)
 /* 4524 */ bnel   $t8, $zero, .L45A0
 /* 4528 */ lw     $t4, 0x3C4($s0)
-/* 452C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 452C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 4530 */ sw     $zero, 0x10($sp)
 /* 4534 */ sw     $zero, 0x14($sp)
 /* 4538 */ lw     $t0, 0x0($t0)
@@ -4866,14 +4866,14 @@ glabel CRSnow_func_40FC
 /* 4544 */ lw     $t1, 0x0($t0)
 /* 4548 */ addiu  $a1, $zero, 0x50D
 /* 454C */ addiu  $a2, $zero, 0x7F
-/* 4550 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 4550 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 4554 */ addiu  $a3, $s0, 0x3BC
 /* 4558 */ jalr   $t9
 /* 455C */ nop
 /* 4560 */ lw     $gp, 0x28($sp)
 /* 4564 */ sw     $zero, 0x10($sp)
 /* 4568 */ sw     $zero, 0x14($sp)
-/* 456C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 456C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 4570 */ sw     $zero, 0x18($sp)
 /* 4574 */ lw     $a0, 0x58($sp)
 /* 4578 */ lw     $t2, 0x0($t2)
@@ -4881,7 +4881,7 @@ glabel CRSnow_func_40FC
 /* 4580 */ addiu  $a2, $zero, 0x7F
 /* 4584 */ lw     $t3, 0x0($t2)
 /* 4588 */ or     $a3, $zero, $zero
-/* 458C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 458C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 4590 */ jalr   $t9
 /* 4594 */ nop
 /* 4598 */ lw     $gp, 0x28($sp)
@@ -4889,7 +4889,7 @@ glabel CRSnow_func_40FC
 .L45A0:
 /* 45A0 */ bnel   $t4, $zero, .L45E4
 /* 45A4 */ lw     $a0, 0x3BC($s0)
-/* 45A8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 45A8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 45AC */ sw     $zero, 0x10($sp)
 /* 45B0 */ sw     $zero, 0x14($sp)
 /* 45B4 */ lw     $t5, 0x0($t5)
@@ -4898,7 +4898,7 @@ glabel CRSnow_func_40FC
 /* 45C0 */ lw     $t6, 0x0($t5)
 /* 45C4 */ addiu  $a1, $zero, 0x50C
 /* 45C8 */ addiu  $a2, $zero, 0x7F
-/* 45CC */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 45CC */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 45D0 */ addiu  $a3, $s0, 0x3C4
 /* 45D4 */ jalr   $t9
 /* 45D8 */ nop
@@ -4910,14 +4910,14 @@ glabel CRSnow_func_40FC
 /* 45EC */ lw     $a0, 0x3C4($s0)
 /* 45F0 */ lwc1   $f16, 0x398($s0)
 /* 45F4 */ mtc1   $at, $f18
-/* 45F8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 45F8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 45FC */ lui    $at, 0x3F00
 /* 4600 */ mul.s  $f6, $f16, $f18
 /* 4604 */ lw     $t7, 0x0($t7)
 /* 4608 */ mtc1   $at, $f8
 /* 460C */ lw     $t8, 0x0($t7)
 /* 4610 */ add.s  $f4, $f6, $f8
-/* 4614 */ lw     $t9, 0x18($t8)  # D_8008C9A4[5]
+/* 4614 */ lw     $t9, 0x18($t8)  # gDLL_amsfx[5]
 /* 4618 */ mfc1   $a1, $f4
 /* 461C */ jalr   $t9
 /* 4620 */ nop
@@ -5002,13 +5002,13 @@ glabel CRSnow_func_40FC
 /* 4744 */ bltz   $a1, .L4734
 /* 4748 */ nop
 .L474C:
-/* 474C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 474C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 4750 */ ctc1   $t1, $31
 /* 4754 */ andi   $t2, $a1, 0xFF
 /* 4758 */ lw     $t3, 0x0($t3)
 /* 475C */ or     $a1, $t2, $zero
 /* 4760 */ lw     $t4, 0x0($t3)
-/* 4764 */ lw     $t9, 0x14($t4)  # D_8008C9A4[4]
+/* 4764 */ lw     $t9, 0x14($t4)  # gDLL_amsfx[4]
 /* 4768 */ jalr   $t9
 /* 476C */ nop
 /* 4770 */ lw     $gp, 0x28($sp)
@@ -5019,13 +5019,13 @@ glabel CRSnow_func_40FC
 /* 4780 */ lw     $t3, 0x2F4($s0)
 /* 4784 */ lwc1   $f16, 0x394($s0)
 /* 4788 */ mtc1   $at, $f18
-/* 478C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 478C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 4790 */ lw     $at, GOT_ro($gp)
 /* 4794 */ div.s  $f6, $f16, $f18
 /* 4798 */ lw     $t5, 0x0($t5)
 /* 479C */ lwc1   $f8, %lo(ro_144)($at)
 /* 47A0 */ lw     $t6, 0x0($t5)
-/* 47A4 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 47A4 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 47A8 */ add.s  $f4, $f6, $f8
 /* 47AC */ mfc1   $a1, $f4
 /* 47B0 */ jalr   $t9
@@ -5112,13 +5112,13 @@ glabel CRSnow_func_40FC
 /* 48DC */ bltz   $a1, .L48CC
 /* 48E0 */ nop
 .L48E4:
-/* 48E4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 48E4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 48E8 */ ctc1   $t8, $31
 /* 48EC */ andi   $t0, $a1, 0xFF
 /* 48F0 */ lw     $t1, 0x0($t1)
 /* 48F4 */ or     $a1, $t0, $zero
 /* 48F8 */ lw     $t2, 0x0($t1)
-/* 48FC */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 48FC */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 4900 */ jalr   $t9
 /* 4904 */ nop
 /* 4908 */ lw     $gp, 0x28($sp)

@@ -20,8 +20,8 @@ dll_got
 got_import D_8008C958, 0x10
 got_import func_80035000, 0x14
 got_import func_80031F6C, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C9C4, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_partfx, 0x20
 dll_gp_relocs
     .word BossDrakorNebul_setup
     .word BossDrakorNebul_control
@@ -382,7 +382,7 @@ glabel BossDrakorNebul_func_448
 /* 04AC */ andi   $t8, $t7, 0x1
 /* 04B0 */ beqz   $t8, .L56C
 /* 04B4 */ swc1   $f18, 0x144($s0)
-/* 04B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 04BC */ addiu  $a0, $zero, 0x1
 /* 04C0 */ addiu  $a1, $zero, 0x6
 /* 04C4 */ jalr   $t9
@@ -399,7 +399,7 @@ glabel BossDrakorNebul_func_448
 /* 04F0 */ lw     $gp, 0x18($sp)
 /* 04F4 */ addiu  $a0, $zero, 0x1
 /* 04F8 */ addiu  $a1, $zero, 0x3
-/* 04FC */ lw     $t9, GOT_func_800155C4($gp)
+/* 04FC */ lw     $t9, GOT_mathRnd($gp)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x18($sp)
@@ -414,7 +414,7 @@ glabel BossDrakorNebul_func_448
 /* 052C */ lw     $gp, 0x18($sp)
 /* 0530 */ addiu  $a0, $zero, 0x1
 /* 0534 */ addiu  $a1, $zero, 0x6
-/* 0538 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0538 */ lw     $t9, GOT_mathRnd($gp)
 /* 053C */ jalr   $t9
 /* 0540 */ nop
 /* 0544 */ lw     $gp, 0x18($sp)
@@ -470,7 +470,7 @@ glabel BossDrakorNebul_func_580
 /* 05FC */ addu   $v1, $s0, $t8
 /* 0600 */ lwc1   $f20, 0x0($v1)
 /* 0604 */ lwc1   $f24, 0x8($v1)
-/* 0608 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0608 */ lw     $t9, GOT_mathRnd($gp)
 /* 060C */ swc1   $f4, 0x60($sp)
 /* 0610 */ lwc1   $f6, 0x20($t0)
 /* 0614 */ sw     $s0, 0x8C($sp)
@@ -483,7 +483,7 @@ glabel BossDrakorNebul_func_580
 /* 0630 */ lw     $gp, 0x40($sp)
 /* 0634 */ lui    $at, 0x42C8
 /* 0638 */ cvt.s.w $f10, $f8
-/* 063C */ lw     $t9, GOT_func_800155C4($gp)
+/* 063C */ lw     $t9, GOT_mathRnd($gp)
 /* 0640 */ sll    $s0, $s1, 16
 /* 0644 */ mtc1   $at, $f16
 /* 0648 */ sra    $a1, $s0, 16
@@ -497,7 +497,7 @@ glabel BossDrakorNebul_func_580
 /* 0668 */ lw     $gp, 0x40($sp)
 /* 066C */ sub.s  $f8, $f6, $f20
 /* 0670 */ lw     $a0, 0x48($sp)
-/* 0674 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0674 */ lw     $t9, GOT_mathRnd($gp)
 /* 0678 */ cvt.s.w $f4, $f18
 /* 067C */ mul.s  $f10, $f8, $f22
 /* 0680 */ or     $a1, $s0, $zero
@@ -510,7 +510,7 @@ glabel BossDrakorNebul_func_580
 /* 069C */ lw     $gp, 0x40($sp)
 /* 06A0 */ lw     $a0, 0x48($sp)
 /* 06A4 */ cvt.s.w $f8, $f6
-/* 06A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06AC */ or     $a1, $s0, $zero
 /* 06B0 */ jalr   $t9
 /* 06B4 */ swc1   $f8, 0x7C($sp)
@@ -519,7 +519,7 @@ glabel BossDrakorNebul_func_580
 /* 06C0 */ lw     $gp, 0x40($sp)
 /* 06C4 */ sub.s  $f18, $f16, $f24
 /* 06C8 */ addiu  $t3, $zero, -0x1
-/* 06CC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 06CC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 06D0 */ cvt.s.w $f4, $f10
 /* 06D4 */ mul.s  $f6, $f18, $f22
 /* 06D8 */ lw     $t4, 0x0($t4)
@@ -533,7 +533,7 @@ glabel BossDrakorNebul_func_580
 /* 06F8 */ add.s  $f10, $f4, $f8
 /* 06FC */ swc1   $f10, 0x80($sp)
 /* 0700 */ lw     $t5, 0x0($t4)
-/* 0704 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0704 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $a2, 0x54($sp)
@@ -553,7 +553,7 @@ glabel BossDrakorNebul_func_580
 /* 0748 */ addu   $v1, $a3, $t8
 /* 074C */ lwc1   $f20, 0x0($v1)
 /* 0750 */ lwc1   $f24, 0x8($v1)
-/* 0754 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0754 */ lw     $t9, GOT_mathRnd($gp)
 /* 0758 */ swc1   $f16, 0x60($sp)
 /* 075C */ lwc1   $f18, 0x20($t0)
 /* 0760 */ sll    $s0, $s1, 16
@@ -567,7 +567,7 @@ glabel BossDrakorNebul_func_580
 /* 0780 */ lw     $gp, 0x40($sp)
 /* 0784 */ lui    $at, 0x42C8
 /* 0788 */ cvt.s.w $f4, $f6
-/* 078C */ lw     $t9, GOT_func_800155C4($gp)
+/* 078C */ lw     $t9, GOT_mathRnd($gp)
 /* 0790 */ mtc1   $at, $f8
 /* 0794 */ negu   $a0, $s0
 /* 0798 */ sw     $a0, 0x54($sp)
@@ -579,7 +579,7 @@ glabel BossDrakorNebul_func_580
 /* 07B0 */ lw     $gp, 0x40($sp)
 /* 07B4 */ sub.s  $f6, $f18, $f20
 /* 07B8 */ lw     $s1, 0x54($sp)
-/* 07BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 07BC */ lw     $t9, GOT_mathRnd($gp)
 /* 07C0 */ cvt.s.w $f16, $f10
 /* 07C4 */ mul.s  $f4, $f6, $f22
 /* 07C8 */ or     $a1, $s0, $zero
@@ -593,7 +593,7 @@ glabel BossDrakorNebul_func_580
 /* 07E8 */ lw     $gp, 0x40($sp)
 /* 07EC */ or     $a0, $s1, $zero
 /* 07F0 */ cvt.s.w $f6, $f18
-/* 07F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07F8 */ or     $a1, $s0, $zero
 /* 07FC */ jalr   $t9
 /* 0800 */ swc1   $f6, 0x7C($sp)
@@ -602,7 +602,7 @@ glabel BossDrakorNebul_func_580
 /* 080C */ lw     $gp, 0x40($sp)
 /* 0810 */ sub.s  $f10, $f8, $f24
 /* 0814 */ addiu  $t3, $zero, -0x1
-/* 0818 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0818 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 081C */ cvt.s.w $f16, $f4
 /* 0820 */ mul.s  $f18, $f10, $f22
 /* 0824 */ lw     $t4, 0x0($t4)
@@ -616,7 +616,7 @@ glabel BossDrakorNebul_func_580
 /* 0844 */ add.s  $f4, $f16, $f6
 /* 0848 */ swc1   $f4, 0x80($sp)
 /* 084C */ lw     $t5, 0x0($t4)
-/* 0850 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0850 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0854 */ jalr   $t9
 /* 0858 */ nop
 /* 085C */ lw     $gp, 0x40($sp)

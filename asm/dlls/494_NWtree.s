@@ -18,10 +18,10 @@ dll_got
 got_import func_80023A00, 0x10
 got_import func_800147EC, 0x14
 got_import func_80031238, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031F6C, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 dll_gp_relocs
     .word NWtree_setup
     .word NWtree_control
@@ -133,26 +133,26 @@ glabel NWtree_control
 /* 0158 */ lh     $a1, 0x4($v1)
 /* 015C */ beqz   $a1, .L194
 /* 0160 */ nop
-/* 0164 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0164 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0168 */ sw     $v1, 0x2C($sp)
 /* 016C */ sw     $a3, 0x30($sp)
 /* 0170 */ lw     $t0, 0x0($t0)
 /* 0174 */ or     $a0, $a3, $zero
 /* 0178 */ lw     $t1, 0x0($t0)
-/* 017C */ lw     $t9, 0x54($t1)  # D_8008C97C[20]
+/* 017C */ lw     $t9, 0x54($t1)  # gDLL_animseq[20]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x18($sp)
 /* 018C */ lw     $v1, 0x2C($sp)
 /* 0190 */ lw     $a3, 0x30($sp)
 .L194:
-/* 0194 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0194 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0198 */ lh     $a0, 0x2($v1)
 /* 019C */ or     $a1, $a3, $zero
 /* 01A0 */ lw     $t2, 0x0($t2)
 /* 01A4 */ addiu  $a2, $zero, -0x1
 /* 01A8 */ lw     $t3, 0x0($t2)
-/* 01AC */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 01AC */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x18($sp)
@@ -286,7 +286,7 @@ glabel NWtree_func_2CC
 /* 0358 */ addiu  $s7, $zero, 0x5D
 /* 035C */ blez   $v1, .L5D8
 /* 0360 */ addiu  $s5, $zero, 0x1
-/* 0364 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0364 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0368 */ lbu    $v0, 0x8E($s4)
 .L36C:
 /* 036C */ addiu  $at, $zero, 0x2
@@ -307,7 +307,7 @@ glabel NWtree_func_2CC
 /* 03A4 */ lw     $t0, 0x0($t9)
 /* 03A8 */ or     $a0, $s2, $zero
 /* 03AC */ addiu  $a1, $zero, 0xCC
-/* 03B0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 03B0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 03B4 */ or     $a2, $zero, $zero
 /* 03B8 */ addiu  $a3, $zero, 0x1
 /* 03BC */ jalr   $t9
@@ -331,7 +331,7 @@ glabel NWtree_func_2CC
 /* 03FC */ lw     $t4, 0x0($t3)
 /* 0400 */ or     $a0, $s2, $zero
 /* 0404 */ addiu  $a1, $zero, 0xD3
-/* 0408 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0408 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 040C */ or     $a2, $zero, $zero
 /* 0410 */ addiu  $a3, $zero, 0x1
 /* 0414 */ jalr   $t9
@@ -354,7 +354,7 @@ glabel NWtree_func_2CC
 /* 0450 */ lw     $t7, 0x0($t6)
 /* 0454 */ or     $a0, $s2, $zero
 /* 0458 */ addiu  $a1, $zero, 0xCD
-/* 045C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 045C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0460 */ or     $a2, $zero, $zero
 /* 0464 */ addiu  $a3, $zero, 0x1
 /* 0468 */ jalr   $t9
@@ -376,7 +376,7 @@ glabel NWtree_func_2CC
 /* 04A0 */ lw     $t1, 0x0($t0)
 /* 04A4 */ or     $a0, $s2, $zero
 /* 04A8 */ addiu  $a1, $zero, 0xCF
-/* 04AC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 04AC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 04B0 */ or     $a2, $zero, $zero
 /* 04B4 */ addiu  $a3, $zero, 0x1
 /* 04B8 */ jalr   $t9
@@ -401,7 +401,7 @@ glabel NWtree_func_2CC
 /* 04F8 */ lw     $t5, 0x0($t4)
 /* 04FC */ or     $a0, $s2, $zero
 /* 0500 */ addiu  $a1, $zero, 0xD4
-/* 0504 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0504 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0508 */ or     $a2, $zero, $zero
 /* 050C */ addiu  $a3, $zero, 0x1
 /* 0510 */ jalr   $t9
@@ -423,7 +423,7 @@ glabel NWtree_func_2CC
 /* 0548 */ lw     $t8, 0x0($t7)
 /* 054C */ or     $a0, $s2, $zero
 /* 0550 */ addiu  $a1, $zero, 0xCE
-/* 0554 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0554 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0558 */ or     $a2, $zero, $zero
 /* 055C */ addiu  $a3, $zero, 0x1
 /* 0560 */ jalr   $t9
@@ -444,7 +444,7 @@ glabel NWtree_func_2CC
 /* 0594 */ lw     $t2, 0x0($t1)
 /* 0598 */ or     $a0, $s2, $zero
 /* 059C */ addiu  $a1, $zero, 0xD0
-/* 05A0 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 05A0 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 05A4 */ or     $a2, $zero, $zero
 /* 05A8 */ addiu  $a3, $zero, 0x1
 /* 05AC */ jalr   $t9

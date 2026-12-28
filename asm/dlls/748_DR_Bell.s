@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_800323C4, 0x10
 got_import func_80034804, 0x14
-got_import func_80016110, 0x18
-got_import D_8008C9A4, 0x1C
+got_import sinCosF_A, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80025F40, 0x24
 got_import func_80014670, 0x28
@@ -134,7 +134,7 @@ glabel DR_Bell_control
 /* 0164 */ beqz   $v0, .L1BC
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ lh     $t6, 0x0($s0)
-/* 0170 */ lw     $t9, GOT_func_80016110($gp)
+/* 0170 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0174 */ sw     $v0, 0x44($sp)
 /* 0178 */ sll    $t7, $t6, 25
 /* 017C */ jalr   $t9
@@ -154,7 +154,7 @@ glabel DR_Bell_control
 /* 01B4 */ nop
 /* 01B8 */ sh     $t2, 0x0($v1)
 .L1BC:
-/* 01BC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 01BC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 01C0 */ lh     $t3, 0x2($s0)
 /* 01C4 */ lw     $t5, GOT_data($gp)
 /* 01C8 */ lw     $t7, 0x0($t7)
@@ -163,7 +163,7 @@ glabel DR_Bell_control
 /* 01D4 */ lw     $t8, 0x0($t7)
 /* 01D8 */ addu   $t6, $t4, $t5
 /* 01DC */ lw     $a0, 0x0($t6)
-/* 01E0 */ lw     $t9, 0x24($t8)  # D_8008C9A4[8]
+/* 01E0 */ lw     $t9, 0x24($t8)  # gDLL_amsfx[8]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ bnez   $v0, .L308
@@ -225,7 +225,7 @@ glabel DR_Bell_control
 /* 02C4 */ bltz   $a2, .L2B4
 /* 02C8 */ nop
 .L2CC:
-/* 02CC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 02CC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 02D0 */ lw     $t9, GOT_data($gp)
 /* 02D4 */ sw     $zero, 0x10($sp)
 /* 02D8 */ lw     $t0, 0x0($t0)
@@ -234,7 +234,7 @@ glabel DR_Bell_control
 /* 02E4 */ lw     $t1, 0x0($t0)
 /* 02E8 */ addiu  $t9, $t9, %lo(data_8)
 /* 02EC */ addu   $a3, $t8, $t9
-/* 02F0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 02F0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 02F4 */ ctc1   $t6, $31
 /* 02F8 */ andi   $t7, $a2, 0xFF
 /* 02FC */ jalr   $t9
@@ -274,10 +274,10 @@ glabel DR_Bell_control
 /* 0378 */ lw     $a0, 0x0($t4)
 /* 037C */ beqz   $a0, .L3B8
 /* 0380 */ nop
-/* 0384 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0384 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0388 */ lw     $t5, 0x0($t5)
 /* 038C */ lw     $t6, 0x0($t5)
-/* 0390 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0390 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x28($sp)
@@ -364,7 +364,7 @@ glabel DR_Bell_update
 /* 04BC */ sb     $t9, 0x0($t0)
 /* 04C0 */ lh     $v0, 0x2($t1)
 /* 04C4 */ lw     $t3, GOT_data($gp)
-/* 04C8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 04C8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 04CC */ sll    $t2, $v0, 1
 /* 04D0 */ addiu  $t3, $t3, %lo(data_0)
 /* 04D4 */ addu   $t4, $t2, $t3
@@ -376,7 +376,7 @@ glabel DR_Bell_update
 /* 04EC */ lw     $t8, 0x0($t7)
 /* 04F0 */ lw     $t6, GOT_data($gp)
 /* 04F4 */ sll    $t5, $v0, 2
-/* 04F8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 04F8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 04FC */ addiu  $t6, $t6, %lo(data_8)
 /* 0500 */ addu   $a3, $t5, $t6
 /* 0504 */ jalr   $t9
@@ -407,7 +407,7 @@ glabel DR_Bell_update
 /* 0564 */ b      .L5B0
 /* 0568 */ sb     $t8, 0xAF($v0)
 .L56C:
-/* 056C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 056C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0570 */ lw     $at, GOT_data($gp)
 /* 0574 */ addiu  $t9, $zero, 0x4
 /* 0578 */ lw     $t2, 0x0($t2)
@@ -418,7 +418,7 @@ glabel DR_Bell_update
 /* 058C */ lw     $t3, 0x0($t2)
 /* 0590 */ or     $a0, $s0, $zero
 /* 0594 */ addiu  $a1, $zero, 0x82E
-/* 0598 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0598 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 059C */ addiu  $a2, $zero, 0x7F
 /* 05A0 */ or     $a3, $zero, $zero
 /* 05A4 */ jalr   $t9

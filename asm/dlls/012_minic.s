@@ -19,17 +19,17 @@ dll_header_end
 
 dll_got
 got_import D_80092A84, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_8003DA40, 0x18
 got_import func_8003CD7C, 0x1C
 got_import mmAlloc, 0x20
-got_import func_800155C4, 0x24
-got_import func_80016110, 0x28
-got_import func_80016144, 0x2C
+got_import mathRnd, 0x24
+got_import sinCosF_A, 0x28
+got_import sinCosF_B, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C980, 0x34
+got_import gDLL_newday, 0x34
 got_import func_8001F81C, 0x38
-got_import D_8008C984, 0x3C
+got_import gDLL_newfog, 0x3C
 got_import func_80003800, 0x40
 got_import func_8003E18C, 0x44
 got_import func_80041328, 0x48
@@ -97,10 +97,10 @@ glabel minic_func_34
 /* 006C */ sw     $a0, 0x90($sp)
 /* 0070 */ sw     $a1, 0x94($sp)
 /* 0074 */ sw     $a3, 0x9C($sp)
-/* 0078 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0078 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 007C */ lw     $t6, 0x0($t6)
 /* 0080 */ lw     $t7, 0x0($t6)
-/* 0084 */ lw     $t9, 0x9C($t7)  # D_8008C9F4[38]
+/* 0084 */ lw     $t9, 0x9C($t7)  # gDLL_gameplay[38]
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x38($sp)
@@ -610,7 +610,7 @@ glabel minic_func_34
 /* 0808 */ addiu  $a1, $zero, 0x7
 /* 080C */ addu   $t8, $t3, $s0
 /* 0810 */ sw     $s4, 0x0($t8)
-/* 0814 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0814 */ lw     $t9, GOT_mathRnd($gp)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ lw     $t2, 0x0($s2)
@@ -667,7 +667,7 @@ glabel minic_func_34
 /* 08EC */ sh     $s5, 0x20($t6)
 /* 08F0 */ lwc1   $f6, %lo(ro_20)($at)
 /* 08F4 */ lw     $at, GOT_data($gp)
-/* 08F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 08FC */ lwc1   $f4, %lo(data_1C0)($at)
 /* 0900 */ mul.s  $f18, $f6, $f4
 /* 0904 */ trunc.w.s $f8, $f18
@@ -1243,14 +1243,14 @@ glabel minic_func_DA4
 /* 1190 */ subu   $t7, $s2, $t8
 /* 1194 */ bnez   $at, .L1098
 /* 1198 */ sw     $t7, 0x98($a3)
-/* 119C */ lw     $t9, GOT_func_80016110($gp)
+/* 119C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 11A0 */ addiu  $a0, $zero, -0x7FF
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x64($sp)
 /* 11B0 */ swc1   $f0, 0xD8($sp)
 /* 11B4 */ addiu  $a0, $zero, -0x7FF
-/* 11B8 */ lw     $t9, GOT_func_80016144($gp)
+/* 11B8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 11BC */ jalr   $t9
 /* 11C0 */ nop
 /* 11C4 */ lw     $gp, 0x64($sp)
@@ -1951,7 +1951,7 @@ glabel minic_func_1824
 /* 1C28 */ lw     $a0, 0x0($t0)
 .L1C2C:
 /* 1C2C */ lw     $at, GOT_data($gp)
-/* 1C30 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1C30 */ lw     $t9, GOT_mathRnd($gp)
 /* 1C34 */ or     $a0, $zero, $zero
 /* 1C38 */ lwc1   $f4, %lo(data_1C0)($at)
 /* 1C3C */ sw     $a2, 0x20($sp)
@@ -2229,7 +2229,7 @@ glabel minic_func_1F70
 /* 2028 */ beql   $t6, $zero, .L339C
 /* 202C */ lw     $ra, 0x4C($sp)
 .L2030:
-/* 2030 */ lw     $s0, GOT_D_8008C980($gp)
+/* 2030 */ lw     $s0, GOT_gDLL_newday($gp)
 /* 2034 */ lw     $s5, GOT_data($gp)
 /* 2038 */ addiu  $a0, $sp, 0x8D
 /* 203C */ lw     $t7, 0x0($s0)
@@ -2237,7 +2237,7 @@ glabel minic_func_1F70
 /* 2044 */ addiu  $a2, $sp, 0x8B
 /* 2048 */ lw     $t2, 0x0($t7)
 /* 204C */ addiu  $s5, $s5, %lo(data_1BC)
-/* 2050 */ lw     $t9, 0x3C($t2)  # D_8008C980[14]
+/* 2050 */ lw     $t9, 0x3C($t2)  # gDLL_newday[14]
 /* 2054 */ jalr   $t9
 /* 2058 */ nop
 /* 205C */ lw     $t5, 0x0($s0)
@@ -2248,7 +2248,7 @@ glabel minic_func_1F70
 /* 2070 */ lw     $t8, 0x0($t5)
 /* 2074 */ lw     $gp, 0x44($sp)
 /* 2078 */ addiu  $a0, $sp, 0x87
-/* 207C */ lw     $t9, 0x40($t8)  # D_8008C980[15]
+/* 207C */ lw     $t9, 0x40($t8)  # gDLL_newday[15]
 /* 2080 */ addiu  $a1, $sp, 0x86
 /* 2084 */ addiu  $a2, $sp, 0x85
 /* 2088 */ jalr   $t9
@@ -2262,10 +2262,10 @@ glabel minic_func_1F70
 /* 20A8 */ nop
 /* 20AC */ lw     $gp, 0x44($sp)
 /* 20B0 */ or     $a0, $s7, $zero
-/* 20B4 */ lw     $s6, GOT_D_8008C984($gp)
+/* 20B4 */ lw     $s6, GOT_gDLL_newfog($gp)
 /* 20B8 */ lw     $t6, 0x0($s6)
 /* 20BC */ lw     $t7, 0x0($t6)
-/* 20C0 */ lw     $t9, 0x10($t7)  # D_8008C984[3]
+/* 20C0 */ lw     $t9, 0x10($t7)  # gDLL_newfog[3]
 /* 20C4 */ jalr   $t9
 /* 20C8 */ nop
 /* 20CC */ lw     $gp, 0x44($sp)
@@ -2533,7 +2533,7 @@ glabel minic_func_1F70
 /* 249C */ lw     $t5, 0x0($s6)
 /* 24A0 */ sh     $t9, 0xC4($sp)
 /* 24A4 */ lw     $t2, 0x0($t5)
-/* 24A8 */ lw     $t9, 0x34($t2)  # D_8008C984[12]
+/* 24A8 */ lw     $t9, 0x34($t2)  # gDLL_newfog[12]
 /* 24AC */ jalr   $t9
 /* 24B0 */ nop
 /* 24B4 */ sll    $v1, $v0, 16
@@ -3742,10 +3742,10 @@ glabel minic_func_3658
 /* 3668 */ sw     $ra, 0x1C($sp)
 /* 366C */ sw     $gp, 0x18($sp)
 /* 3670 */ sw     $a0, 0x20($sp)
-/* 3674 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 3674 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 3678 */ lw     $t6, 0x0($t6)
 /* 367C */ lw     $t7, 0x0($t6)
-/* 3680 */ lw     $t9, 0x9C($t7)  # D_8008C9F4[38]
+/* 3680 */ lw     $t9, 0x9C($t7)  # gDLL_gameplay[38]
 /* 3684 */ jalr   $t9
 /* 3688 */ nop
 /* 368C */ lw     $gp, 0x18($sp)

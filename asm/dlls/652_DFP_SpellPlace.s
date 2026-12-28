@@ -18,10 +18,10 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
-got_import D_8008C9F4, 0x1C
-got_import D_8008C9B4, 0x20
-got_import D_8008C994, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_gameplay, 0x1C
+got_import gDLL_expgfx, 0x20
+got_import gDLL_hud, 0x24
+got_import gDLL_animseq, 0x28
 got_import func_80014670, 0x2C
 dll_gp_relocs
     .word DFP_SpellPlace_setup
@@ -125,12 +125,12 @@ glabel DFP_SpellPlace_control
 /* 0134 */ nop
 /* 0138 */ bc1tl  .L1B8
 /* 013C */ lw     $ra, 0x1C($sp)
-/* 0140 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0140 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0144 */ lw     $t6, 0x20($sp)
 /* 0148 */ lw     $t7, 0x0($t7)
 /* 014C */ lb     $a0, 0xAC($t6)
 /* 0150 */ lw     $t8, 0x0($t7)
-/* 0154 */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 0154 */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ addiu  $at, $zero, 0x1
@@ -187,10 +187,10 @@ glabel DFP_SpellPlace_free
 /* 01F8 */ sw     $ra, 0x1C($sp)
 /* 01FC */ sw     $gp, 0x18($sp)
 /* 0200 */ sw     $a1, 0x24($sp)
-/* 0204 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0204 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0208 */ lw     $t6, 0x0($t6)
 /* 020C */ lw     $t7, 0x0($t6)
-/* 0210 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0210 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x18($sp)
@@ -248,22 +248,22 @@ glabel DFP_SpellPlace_func_254
 /* 02CC */ andi   $t1, $t0, 0xFFF7
 /* 02D0 */ beqz   $v1, .L350
 /* 02D4 */ sb     $t1, 0xAF($s1)
-/* 02D8 */ lw     $t2, GOT_D_8008C994($gp)
+/* 02D8 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 02DC */ addiu  $a0, $zero, 0x2E8
 /* 02E0 */ lw     $t2, 0x0($t2)
 /* 02E4 */ lw     $t3, 0x0($t2)
-/* 02E8 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 02E8 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ beqz   $v0, .L350
 /* 02F8 */ lw     $gp, 0x20($sp)
-/* 02FC */ lw     $t4, GOT_D_8008C97C($gp)
+/* 02FC */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0300 */ or     $a0, $zero, $zero
 /* 0304 */ or     $a1, $s1, $zero
 /* 0308 */ lw     $t4, 0x0($t4)
 /* 030C */ addiu  $a2, $zero, -0x1
 /* 0310 */ lw     $t5, 0x0($t4)
-/* 0314 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0314 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x20($sp)
@@ -320,22 +320,22 @@ glabel DFP_SpellPlace_func_364
 /* 03DC */ andi   $t1, $t0, 0xFFF7
 /* 03E0 */ beqz   $v1, .L448
 /* 03E4 */ sb     $t1, 0xAF($s0)
-/* 03E8 */ lw     $t2, GOT_D_8008C994($gp)
+/* 03E8 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 03EC */ addiu  $a0, $zero, 0x123
 /* 03F0 */ lw     $t2, 0x0($t2)
 /* 03F4 */ lw     $t3, 0x0($t2)
-/* 03F8 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 03F8 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
 /* 0404 */ beqz   $v0, .L448
 /* 0408 */ lw     $gp, 0x20($sp)
-/* 040C */ lw     $t4, GOT_D_8008C97C($gp)
+/* 040C */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0410 */ addiu  $a0, $zero, 0x1
 /* 0414 */ or     $a1, $s0, $zero
 /* 0418 */ lw     $t4, 0x0($t4)
 /* 041C */ addiu  $a2, $zero, -0x1
 /* 0420 */ lw     $t5, 0x0($t4)
-/* 0424 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0424 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ lw     $gp, 0x20($sp)

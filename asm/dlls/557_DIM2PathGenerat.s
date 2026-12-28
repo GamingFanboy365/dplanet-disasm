@@ -17,7 +17,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9E4, 0x14
+got_import gDLL_curves, 0x14
 got_import D_8008C950, 0x18
 got_import func_800311E4, 0x1C
 got_import func_80031080, 0x20
@@ -98,7 +98,7 @@ glabel DIM2PathGenerat_control
 /* 00DC */ bnez   $t7, .L1FC
 /* 00E0 */ addiu  $t8, $zero, 0x15
 /* 00E4 */ sw     $t8, 0x54($sp)
-/* 00E8 */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 00E8 */ lw     $t4, GOT_gDLL_curves($gp)
 /* 00EC */ lw     $a2, 0x14($s0)
 /* 00F0 */ lwc1   $f14, 0x10($s0)
 /* 00F4 */ lwc1   $f12, 0xC($s0)
@@ -110,7 +110,7 @@ glabel DIM2PathGenerat_control
 /* 010C */ sw     $t0, 0x68($sp)
 /* 0110 */ lw     $t5, 0x0($t4)
 /* 0114 */ addiu  $a3, $sp, 0x54
-/* 0118 */ lw     $t9, 0x14($t5)  # D_8008C9E4[4]
+/* 0118 */ lw     $t9, 0x14($t5)  # gDLL_curves[4]
 /* 011C */ jalr   $t9
 /* 0120 */ nop
 /* 0124 */ addiu  $at, $zero, -0x1
@@ -118,33 +118,33 @@ glabel DIM2PathGenerat_control
 /* 012C */ lw     $t0, 0x68($sp)
 /* 0130 */ beq    $v0, $at, .L1FC
 /* 0134 */ or     $a0, $v0, $zero
-/* 0138 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0138 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 013C */ sw     $t0, 0x68($sp)
 /* 0140 */ lw     $t6, 0x0($t6)
 /* 0144 */ lw     $t7, 0x0($t6)
-/* 0148 */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 0148 */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x28($sp)
 /* 0158 */ sw     $v0, 0x60($sp)
 /* 015C */ or     $a0, $v0, $zero
-/* 0160 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0160 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0164 */ lw     $t8, 0x0($t8)
 /* 0168 */ lw     $t3, 0x0($t8)
-/* 016C */ lw     $t9, 0x74($t3)  # D_8008C9E4[28]
+/* 016C */ lw     $t9, 0x74($t3)  # gDLL_curves[28]
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x28($sp)
 /* 017C */ addiu  $t4, $s1, 0x5AC
 /* 0180 */ sw     $t4, 0x10($sp)
-/* 0184 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 0184 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 0188 */ lw     $a0, 0x60($sp)
 /* 018C */ addiu  $a1, $s1, 0xC
 /* 0190 */ lw     $t5, 0x0($t5)
 /* 0194 */ addiu  $a2, $s1, 0x1EC
 /* 0198 */ addiu  $a3, $s1, 0x3CC
 /* 019C */ lw     $t6, 0x0($t5)
-/* 01A0 */ lw     $t9, 0x78($t6)  # D_8008C9E4[29]
+/* 01A0 */ lw     $t9, 0x78($t6)  # gDLL_curves[29]
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lbu    $t7, 0x5D3($s1)

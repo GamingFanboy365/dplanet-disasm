@@ -21,15 +21,15 @@ dll_export Tumbleweed_func_1840  # 12
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9F0, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_objcollide, 0x14
 got_import func_80021150, 0x18
 got_import func_800147EC, 0x1C
 got_import func_80030EF0, 0x20
 got_import func_800267A4, 0x24
-got_import D_8008C9C4, 0x28
-got_import D_8008C9A4, 0x2C
-got_import D_8008C980, 0x30
+got_import gDLL_partfx, 0x28
+got_import gDLL_amsfx, 0x2C
+got_import gDLL_newday, 0x30
 got_import D_8008C958, 0x34
 got_import func_80023914, 0x38
 got_import sqrtf, 0x3C
@@ -144,7 +144,7 @@ glabel Tumbleweed_setup
 /* 0104 */ addiu  $a0, $zero, 0xC8
 /* 0108 */ addiu  $a1, $zero, 0x1F4
 /* 010C */ swc1   $f16, 0x264($s0)
-/* 0110 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0110 */ lw     $t9, GOT_mathRnd($gp)
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
 /* 011C */ mtc1   $v0, $f4
@@ -188,7 +188,7 @@ glabel Tumbleweed_setup
 /* 01AC */ swc1   $f16, 0x8($s3)
 .L1B0:
 /* 01B0 */ lw     $at, GOT_ro($gp)
-/* 01B4 */ lw     $s1, GOT_D_8008C9F0($gp)
+/* 01B4 */ lw     $s1, GOT_gDLL_objcollide($gp)
 /* 01B8 */ or     $a0, $s0, $zero
 /* 01BC */ lwc1   $f4, %lo(ro_0)($at)
 /* 01C0 */ or     $a1, $zero, $zero
@@ -197,7 +197,7 @@ glabel Tumbleweed_setup
 /* 01CC */ lw     $t5, 0x0($s1)
 /* 01D0 */ addiu  $a3, $zero, 0x1
 /* 01D4 */ lw     $t6, 0x0($t5)
-/* 01D8 */ lw     $t9, 0x4($t6)  # D_8008C9F0[0]
+/* 01D8 */ lw     $t9, 0x4($t6)  # gDLL_objcollide[0]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $t8, 0x0($s1)
@@ -207,7 +207,7 @@ glabel Tumbleweed_setup
 /* 01F4 */ lw     $t0, 0x0($t8)
 /* 01F8 */ or     $a0, $s0, $zero
 /* 01FC */ lw     $a2, GOT_data($gp)
-/* 0200 */ lw     $t9, 0x8($t0)  # D_8008C9F0[1]
+/* 0200 */ lw     $t9, 0x8($t0)  # gDLL_objcollide[1]
 /* 0204 */ lw     $a3, GOT_data($gp)
 /* 0208 */ addiu  $a1, $zero, 0x1
 /* 020C */ addiu  $a2, $a2, %lo(data_0)
@@ -218,7 +218,7 @@ glabel Tumbleweed_setup
 /* 0220 */ or     $a0, $s3, $zero
 /* 0224 */ lw     $t2, 0x0($t1)
 /* 0228 */ or     $a1, $s0, $zero
-/* 022C */ lw     $t9, 0x20($t2)  # D_8008C9F0[7]
+/* 022C */ lw     $t9, 0x20($t2)  # gDLL_objcollide[7]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x30($sp)
@@ -384,7 +384,7 @@ glabel Tumbleweed_func_420
 /* 0484 */ bnel   $v0, $at, .L4D8
 /* 0488 */ addiu  $s0, $zero, 0x14
 .L48C:
-/* 048C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 048C */ lw     $s1, GOT_gDLL_partfx($gp)
 .L490:
 /* 0490 */ lw     $t0, 0x0($s1)
 /* 0494 */ addiu  $t9, $zero, -0x1
@@ -393,7 +393,7 @@ glabel Tumbleweed_func_420
 /* 04A0 */ lw     $t1, 0x0($t0)
 /* 04A4 */ or     $a0, $s2, $zero
 /* 04A8 */ addiu  $a1, $zero, 0x34D
-/* 04AC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 04AC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 04B0 */ or     $a2, $zero, $zero
 /* 04B4 */ addiu  $a3, $zero, 0x2
 /* 04B8 */ jalr   $t9
@@ -405,7 +405,7 @@ glabel Tumbleweed_func_420
 /* 04D0 */ nop
 /* 04D4 */ addiu  $s0, $zero, 0x14
 .L4D8:
-/* 04D8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 04D8 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L4DC:
 /* 04DC */ lw     $t3, 0x0($s1)
 /* 04E0 */ addiu  $t2, $zero, -0x1
@@ -414,7 +414,7 @@ glabel Tumbleweed_func_420
 /* 04EC */ lw     $t4, 0x0($t3)
 /* 04F0 */ or     $a0, $s2, $zero
 /* 04F4 */ addiu  $a1, $zero, 0x32E
-/* 04F8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 04F8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 04FC */ or     $a2, $zero, $zero
 /* 0500 */ addiu  $a3, $zero, 0x2
 /* 0504 */ jalr   $t9
@@ -423,7 +423,7 @@ glabel Tumbleweed_func_420
 /* 0510 */ bnez   $s0, .L4DC
 /* 0514 */ lw     $gp, 0x30($sp)
 .L518:
-/* 0518 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0518 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 051C */ sw     $zero, 0x10($sp)
 /* 0520 */ sw     $zero, 0x14($sp)
 /* 0524 */ lw     $t5, 0x0($t5)
@@ -432,7 +432,7 @@ glabel Tumbleweed_func_420
 /* 0530 */ lw     $t6, 0x0($t5)
 /* 0534 */ addiu  $a1, $zero, 0x5F7
 /* 0538 */ addiu  $a2, $zero, 0x7F
-/* 053C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 053C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0540 */ or     $a3, $zero, $zero
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
@@ -442,7 +442,7 @@ glabel Tumbleweed_func_420
 /* 0558 */ andi   $t8, $v0, 0x2
 .L55C:
 /* 055C */ beqz   $t8, .L604
-/* 0560 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0560 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0564 */ lh     $v0, 0x46($s2)
 /* 0568 */ addiu  $at, $zero, 0x39D
 /* 056C */ addiu  $t0, $zero, -0x1
@@ -461,7 +461,7 @@ glabel Tumbleweed_func_420
 /* 059C */ lw     $t2, 0x0($t1)
 /* 05A0 */ or     $a0, $s2, $zero
 /* 05A4 */ addiu  $a1, $zero, 0x34C
-/* 05A8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 05A8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 05AC */ or     $a2, $zero, $zero
 /* 05B0 */ addiu  $a3, $zero, 0x2
 /* 05B4 */ jalr   $t9
@@ -477,7 +477,7 @@ glabel Tumbleweed_func_420
 /* 05D8 */ lw     $t6, 0x0($t5)
 /* 05DC */ or     $a0, $s2, $zero
 /* 05E0 */ addiu  $a1, $zero, 0x32D
-/* 05E4 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 05E4 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 05E8 */ or     $a2, $zero, $zero
 /* 05EC */ addiu  $a3, $zero, 0x2
 /* 05F0 */ jalr   $t9
@@ -524,11 +524,11 @@ glabel Tumbleweed_func_658
 /* 0684 */ lbu    $v0, 0x270($s1)
 /* 0688 */ bnez   $v0, .L6F4
 /* 068C */ nop
-/* 0690 */ lw     $t6, GOT_D_8008C980($gp)
+/* 0690 */ lw     $t6, GOT_gDLL_newday($gp)
 /* 0694 */ addiu  $a0, $sp, 0x30
 /* 0698 */ lw     $t6, 0x0($t6)
 /* 069C */ lw     $t7, 0x0($t6)
-/* 06A0 */ lw     $t9, 0x24($t7)  # D_8008C980[8]
+/* 06A0 */ lw     $t9, 0x24($t7)  # gDLL_newday[8]
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ beqz   $v0, .LBF0
@@ -553,11 +553,11 @@ glabel Tumbleweed_func_658
 .L6F4:
 /* 06F4 */ bnel   $v0, $at, .L840
 /* 06F8 */ addiu  $at, $zero, 0x2
-/* 06FC */ lw     $t0, GOT_D_8008C980($gp)
+/* 06FC */ lw     $t0, GOT_gDLL_newday($gp)
 /* 0700 */ addiu  $a0, $sp, 0x30
 /* 0704 */ lw     $t0, 0x0($t0)
 /* 0708 */ lw     $t1, 0x0($t0)
-/* 070C */ lw     $t9, 0x24($t1)  # D_8008C980[8]
+/* 070C */ lw     $t9, 0x24($t1)  # gDLL_newday[8]
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ beqz   $v0, .LBF0
@@ -776,12 +776,12 @@ glabel Tumbleweed_func_658
 /* 0A30 */ lw     $gp, 0x20($sp)
 /* 0A34 */ or     $a0, $s0, $zero
 /* 0A38 */ or     $a1, $s1, $zero
-/* 0A3C */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 0A3C */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 0A40 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0A44 */ lw     $t7, 0x0($t7)
 /* 0A48 */ lw     $a2, 0x0($a2)
 /* 0A4C */ lw     $t8, 0x0($t7)
-/* 0A50 */ lw     $t9, 0x18($t8)  # D_8008C9F0[5]
+/* 0A50 */ lw     $t9, 0x18($t8)  # gDLL_objcollide[5]
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
 /* 0A5C */ lw     $gp, 0x20($sp)
@@ -1280,12 +1280,12 @@ glabel Tumbleweed_func_C04
 /* 1188 */ lw     $gp, 0x20($sp)
 /* 118C */ or     $a0, $s0, $zero
 /* 1190 */ or     $a1, $s1, $zero
-/* 1194 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 1194 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 1198 */ lw     $v1, GOT_D_8008C958($gp)
 /* 119C */ lw     $t8, 0x0($t8)
 /* 11A0 */ lw     $a2, 0x0($v1)
 /* 11A4 */ lw     $t0, 0x0($t8)
-/* 11A8 */ lw     $t9, 0x18($t0)  # D_8008C9F0[5]
+/* 11A8 */ lw     $t9, 0x18($t0)  # gDLL_objcollide[5]
 /* 11AC */ jalr   $t9
 /* 11B0 */ nop
 /* 11B4 */ lw     $gp, 0x20($sp)
@@ -1994,7 +1994,7 @@ glabel Tumbleweed_func_1850
 /* 1B88 */ bne    $v0, $at, .L1C04
 /* 1B8C */ nop
 .L1B90:
-/* 1B90 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B90 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B94 */ addiu  $a0, $zero, 0x8C
 /* 1B98 */ addiu  $a1, $zero, 0xB4
 /* 1B9C */ jalr   $t9
@@ -2025,7 +2025,7 @@ glabel Tumbleweed_func_1850
 /* 1BFC */ b      .L1C74
 /* 1C00 */ swc1   $f4, 0x28($s0)
 .L1C04:
-/* 1C04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1C04 */ lw     $t9, GOT_mathRnd($gp)
 /* 1C08 */ addiu  $a0, $zero, 0x14
 /* 1C0C */ addiu  $a1, $zero, 0x28
 /* 1C10 */ jalr   $t9
@@ -2070,7 +2070,7 @@ glabel Tumbleweed_func_1850
 .L1CA4:
 /* 1CA4 */ bnez   $at, .L1D50
 /* 1CA8 */ andi   $a2, $v0, 0xFF
-/* 1CAC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1CAC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1CB0 */ sw     $zero, 0x10($sp)
 /* 1CB4 */ sw     $zero, 0x14($sp)
 /* 1CB8 */ lw     $t7, 0x0($t7)
@@ -2079,19 +2079,19 @@ glabel Tumbleweed_func_1850
 /* 1CC4 */ lw     $t8, 0x0($t7)
 /* 1CC8 */ or     $a0, $s0, $zero
 /* 1CCC */ addiu  $a1, $zero, 0x5F6
-/* 1CD0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1CD0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1CD4 */ or     $a3, $zero, $zero
 /* 1CD8 */ jalr   $t9
 /* 1CDC */ nop
 /* 1CE0 */ lw     $gp, 0x28($sp)
 /* 1CE4 */ or     $a0, $zero, $zero
 /* 1CE8 */ addiu  $a1, $zero, 0x5
-/* 1CEC */ lw     $t9, GOT_func_800155C4($gp)
+/* 1CEC */ lw     $t9, GOT_mathRnd($gp)
 /* 1CF0 */ jalr   $t9
 /* 1CF4 */ nop
 /* 1CF8 */ bnez   $v0, .L1D50
 /* 1CFC */ lw     $gp, 0x28($sp)
-/* 1D00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D00 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D04 */ addiu  $a0, $zero, 0x614
 /* 1D08 */ addiu  $a1, $zero, 0x615
 /* 1D0C */ jalr   $t9
@@ -2099,7 +2099,7 @@ glabel Tumbleweed_func_1850
 /* 1D14 */ lw     $gp, 0x28($sp)
 /* 1D18 */ sw     $zero, 0x10($sp)
 /* 1D1C */ sw     $zero, 0x14($sp)
-/* 1D20 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1D20 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1D24 */ sw     $zero, 0x18($sp)
 /* 1D28 */ or     $a0, $s0, $zero
 /* 1D2C */ lw     $t0, 0x0($t0)
@@ -2107,7 +2107,7 @@ glabel Tumbleweed_func_1850
 /* 1D34 */ lbu    $a2, 0x37($sp)
 /* 1D38 */ lw     $t1, 0x0($t0)
 /* 1D3C */ or     $a3, $zero, $zero
-/* 1D40 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1D40 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1D44 */ jalr   $t9
 /* 1D48 */ nop
 /* 1D4C */ lw     $gp, 0x28($sp)
@@ -2166,7 +2166,7 @@ glabel Tumbleweed_func_1D64
 /* 1E0C */ nop
 /* 1E10 */ bc1f   .L1EB8
 /* 1E14 */ nop
-/* 1E18 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1E18 */ lw     $t9, GOT_mathRnd($gp)
 /* 1E1C */ addiu  $a0, $zero, 0x78
 /* 1E20 */ addiu  $a1, $zero, 0xF0
 /* 1E24 */ jalr   $t9
@@ -2177,20 +2177,20 @@ glabel Tumbleweed_func_1D64
 /* 1E38 */ cvt.s.w $f4, $f18
 /* 1E3C */ addiu  $a1, $zero, 0x615
 /* 1E40 */ swc1   $f4, 0x26C($s0)
-/* 1E44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1E44 */ lw     $t9, GOT_mathRnd($gp)
 /* 1E48 */ jalr   $t9
 /* 1E4C */ nop
 /* 1E50 */ lw     $gp, 0x30($sp)
 /* 1E54 */ sw     $v0, 0x3C($sp)
 /* 1E58 */ addiu  $a0, $zero, 0x5A
-/* 1E5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1E5C */ lw     $t9, GOT_mathRnd($gp)
 /* 1E60 */ addiu  $a1, $zero, 0x64
 /* 1E64 */ jalr   $t9
 /* 1E68 */ nop
 /* 1E6C */ lw     $gp, 0x30($sp)
 /* 1E70 */ sw     $zero, 0x10($sp)
 /* 1E74 */ sw     $zero, 0x14($sp)
-/* 1E78 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1E78 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1E7C */ sw     $zero, 0x18($sp)
 /* 1E80 */ or     $a0, $s1, $zero
 /* 1E84 */ lw     $t1, 0x0($t1)
@@ -2198,7 +2198,7 @@ glabel Tumbleweed_func_1D64
 /* 1E8C */ andi   $a2, $v0, 0xFF
 /* 1E90 */ lw     $t2, 0x0($t1)
 /* 1E94 */ or     $a3, $zero, $zero
-/* 1E98 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1E98 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1E9C */ jalr   $t9
 /* 1EA0 */ nop
 /* 1EA4 */ lw     $gp, 0x30($sp)
@@ -2296,7 +2296,7 @@ glabel Tumbleweed_func_1FA0
 /* 1FF4 */ lw     $gp, 0x18($sp)
 /* 1FF8 */ addiu  $a0, $zero, 0x78
 /* 1FFC */ addiu  $a1, $zero, 0xF0
-/* 2000 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2000 */ lw     $t9, GOT_mathRnd($gp)
 /* 2004 */ jalr   $t9
 /* 2008 */ nop
 /* 200C */ mtc1   $v0, $f4

@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import dllLoadActual, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80003800, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_80023914, 0x20
 got_import func_80025F40, 0x24
 got_import sqrtf, 0x28
 got_import func_80000450, 0x2C
-got_import D_8008C9C4, 0x30
+got_import gDLL_partfx, 0x30
 got_import D_80092A70, 0x34
 got_import D_80092A74, 0x38
 got_import func_80002D14, 0x3C
@@ -32,7 +32,7 @@ got_import func_8005DD4C, 0x44
 got_import func_800036A4, 0x48
 got_import func_8005DE94, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008C9B4, 0x54
+got_import gDLL_expgfx, 0x54
 got_import func_80022338, 0x58
 got_import dllFree, 0x5C
 dll_gp_relocs
@@ -111,13 +111,13 @@ glabel SB_Lamp_control
 /* 00D4 */ lw     $t6, 0xE0($a1)
 /* 00D8 */ bnel   $t6, $zero, .L118
 /* 00DC */ lw     $ra, 0x1C($sp)
-/* 00E0 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 00E0 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 00E4 */ sw     $a1, 0x20($sp)
 /* 00E8 */ or     $a0, $zero, $zero
 /* 00EC */ lw     $t7, 0x0($t7)
 /* 00F0 */ addiu  $a2, $zero, -0x1
 /* 00F4 */ lw     $t8, 0x0($t7)
-/* 00F8 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 00F8 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $a1, 0x20($sp)
@@ -159,7 +159,7 @@ glabel SB_Lamp_func_130
 /* 017C */ lw     $gp, 0x20($sp)
 /* 0180 */ sw     $v0, 0x90($sp)
 /* 0184 */ or     $a0, $zero, $zero
-/* 0188 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0188 */ lw     $t9, GOT_mathRnd($gp)
 /* 018C */ addiu  $a1, $zero, 0x1
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
@@ -315,7 +315,7 @@ glabel SB_Lamp_func_130
 /* 03C8 */ nop
 /* 03CC */ bc1f   .L410
 /* 03D0 */ nop
-/* 03D4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 03D4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 03D8 */ addiu  $t6, $zero, -0x1
 /* 03DC */ sw     $t6, 0x10($sp)
 /* 03E0 */ lw     $t7, 0x0($t7)
@@ -324,7 +324,7 @@ glabel SB_Lamp_func_130
 /* 03EC */ lw     $t8, 0x0($t7)
 /* 03F0 */ ori    $a3, $a3, 0x2
 /* 03F4 */ or     $a0, $s0, $zero
-/* 03F8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 03F8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 03FC */ addiu  $a1, $zero, 0x8C
 /* 0400 */ or     $a2, $zero, $zero
 /* 0404 */ jalr   $t9
@@ -427,7 +427,7 @@ glabel SB_Lamp_func_130
 /* 0584 */ slt    $at, $v0, $t8
 /* 0588 */ beql   $at, $zero, .L5D0
 /* 058C */ or     $v0, $zero, $zero
-/* 0590 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0590 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0594 */ addiu  $t9, $zero, -0x1
 /* 0598 */ sw     $t9, 0x10($sp)
 /* 059C */ lw     $t0, 0x0($t0)
@@ -436,7 +436,7 @@ glabel SB_Lamp_func_130
 /* 05A8 */ lw     $t1, 0x0($t0)
 /* 05AC */ ori    $a3, $a3, 0x2
 /* 05B0 */ or     $a0, $s0, $zero
-/* 05B4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 05B4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 05B8 */ addiu  $a1, $zero, 0x8D
 /* 05BC */ or     $a2, $zero, $zero
 /* 05C0 */ jalr   $t9
@@ -485,12 +485,12 @@ glabel SB_Lamp_free
 /* 0648 */ sw     $ra, 0x1C($sp)
 /* 064C */ sw     $gp, 0x18($sp)
 /* 0650 */ sw     $a1, 0x2C($sp)
-/* 0654 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0654 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0658 */ lw     $t6, 0xB8($a0)
 /* 065C */ lw     $t7, 0x0($t7)
 /* 0660 */ sw     $t6, 0x24($sp)
 /* 0664 */ lw     $t8, 0x0($t7)
-/* 0668 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0668 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ lw     $t0, 0x24($sp)

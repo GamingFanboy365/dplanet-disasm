@@ -71,7 +71,7 @@ got_import func_80075DCC, 0x6C
 got_import func_80075E9C, 0x70
 got_import D_8008C950, 0x74
 got_func   amseq_func_EE4, 0x78
-got_import D_8008C9F4, 0x7C
+got_import gDLL_gameplay, 0x7C
 got_import func_80003860, 0x80
 got_import func_800048D4, 0x84
 got_import sqrtf, 0x88
@@ -79,7 +79,7 @@ got_import D_800967A0, 0x8C
 got_import D_8009699C, 0x90
 got_import func_800683E0, 0x94
 got_import func_8006C6E0, 0x98
-got_import func_80016110, 0x9C
+got_import sinCosF_A, 0x9C
 dll_gp_relocs
     .word amseq_ctor
     .word amseq_dtor
@@ -2297,10 +2297,10 @@ glabel amseq_func_1E8C
 /* 1ED0 */ sw     $s0, 0x20($sp)
 /* 1ED4 */ sw     $a1, 0x8C($sp)
 /* 1ED8 */ sw     $a2, 0x90($sp)
-/* 1EDC */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 1EDC */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 1EE0 */ lw     $t7, 0x0($t7)
 /* 1EE4 */ lw     $t8, 0x0($t7)
-/* 1EE8 */ lw     $t9, 0xA0($t8)  # D_8008C9F4[39]
+/* 1EE8 */ lw     $t9, 0xA0($t8)  # gDLL_gameplay[39]
 /* 1EEC */ jalr   $t9
 /* 1EF0 */ nop
 /* 1EF4 */ addiu  $t0, $zero, -0x1
@@ -3657,7 +3657,7 @@ glabel amseq_func_3038
 .L323C:
 /* 323C */ lui    $at, 0x4780
 /* 3240 */ mtc1   $at, $f4
-/* 3244 */ lw     $t9, GOT_func_80016110($gp)
+/* 3244 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 3248 */ sw     $a2, 0x30($sp)
 /* 324C */ mul.s  $f6, $f2, $f4
 /* 3250 */ swc1   $f12, 0x2C($sp)
@@ -3740,7 +3740,7 @@ glabel amseq_func_3038
 /* 3368 */ lui    $at, 0x4780
 /* 336C */ mtc1   $at, $f18
 /* 3370 */ lwc1   $f10, 0x10($a2)
-/* 3374 */ lw     $t9, GOT_func_80016110($gp)
+/* 3374 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 3378 */ mul.s  $f4, $f14, $f18
 /* 337C */ add.s  $f6, $f10, $f2
 /* 3380 */ swc1   $f12, 0x2C($sp)

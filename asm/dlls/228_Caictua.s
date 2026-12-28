@@ -17,23 +17,23 @@ dll_export Caictua_func_5E8  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_800155C4, 0x18
+got_import mathRnd, 0x18
 got_import func_80023D30, 0x1C
 got_import func_800267A4, 0x20
-got_import D_8008C97C, 0x24
-got_import D_8008C980, 0x28
+got_import gDLL_animseq, 0x24
+got_import gDLL_newday, 0x28
 got_import func_80035000, 0x2C
 got_import func_80031F6C, 0x30
 got_import func_80031080, 0x34
 got_import func_80022338, 0x38
 got_import func_80023914, 0x3C
 got_import sqrtf, 0x40
-got_import D_8008C9C4, 0x44
-got_import func_800160E0, 0x48
+got_import gDLL_partfx, 0x44
+got_import arctan2f, 0x48
 got_import D_8008C958, 0x4C
-got_import D_8008C9C8, 0x50
+got_import gDLL_objfsa, 0x50
 got_import func_800233F4, 0x54
 got_import func_800213EC, 0x58
 got_import func_800162F4, 0x5C
@@ -45,7 +45,7 @@ got_import func_80028D2C, 0x70
 got_import D_8008C950, 0x74
 got_import func_80007EE0, 0x78
 got_import func_80008048, 0x7C
-got_import D_8008C9A4, 0x80
+got_import gDLL_amsfx, 0x80
 got_import func_80014670, 0x84
 got_import func_80031700, 0x88
 dll_gp_relocs
@@ -166,7 +166,7 @@ glabel Caictua_setup
 /* 0138 */ ori    $t8, $v0, 0x8
 /* 013C */ andi   $v0, $t8, 0xFF
 .L140:
-/* 0140 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0140 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0144 */ mtc1   $at, $f4
 /* 0148 */ sw     $t0, 0x10($sp)
 /* 014C */ lw     $t2, 0x0($t2)
@@ -177,7 +177,7 @@ glabel Caictua_setup
 /* 0160 */ lw     $t3, 0x0($t2)
 /* 0164 */ or     $a0, $s2, $zero
 /* 0168 */ or     $a2, $s1, $zero
-/* 016C */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 016C */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0170 */ addiu  $a3, $zero, 0x4
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
@@ -200,7 +200,7 @@ glabel Caictua_setup
 /* 01BC */ cvt.s.w $f8, $f6
 /* 01C0 */ mul.s  $f16, $f8, $f10
 /* 01C4 */ swc1   $f16, 0x4($s0)
-/* 01C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ mtc1   $v0, $f18
@@ -253,7 +253,7 @@ glabel Caictua_control
 /* 0284 */ bnez   $t7, .L2D8
 /* 0288 */ nop
 /* 028C */ lwc1   $f4, 0x8($s2)
-/* 0290 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0290 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0294 */ or     $a1, $s1, $zero
 /* 0298 */ swc1   $f4, 0xC($s1)
 /* 029C */ lwc1   $f6, 0xC($s2)
@@ -264,7 +264,7 @@ glabel Caictua_control
 /* 02B0 */ lw     $t8, 0x0($t8)
 /* 02B4 */ lb     $a0, 0x2E($s2)
 /* 02B8 */ lw     $t9, 0x0($t8)
-/* 02BC */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 02BC */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x20($sp)
@@ -272,13 +272,13 @@ glabel Caictua_control
 /* 02D0 */ b      .L424
 /* 02D4 */ sw     $t0, 0xE0($s1)
 .L2D8:
-/* 02D8 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 02D8 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 02DC */ or     $a0, $s1, $zero
 /* 02E0 */ or     $a1, $s0, $zero
 /* 02E4 */ lw     $t1, 0x0($t1)
 /* 02E8 */ or     $a2, $zero, $zero
 /* 02EC */ lw     $t2, 0x0($t1)
-/* 02F0 */ lw     $t9, 0x30($t2)  # D_8008CA0C[11]
+/* 02F0 */ lw     $t9, 0x30($t2)  # gDLL_baddiecontrol[11]
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ bnez   $v0, .L30C
@@ -290,11 +290,11 @@ glabel Caictua_control
 /* 0310 */ andi   $t4, $t3, 0x10
 /* 0314 */ beqz   $t4, .L348
 /* 0318 */ nop
-/* 031C */ lw     $t5, GOT_D_8008C980($gp)
+/* 031C */ lw     $t5, GOT_gDLL_newday($gp)
 /* 0320 */ addiu  $a0, $sp, 0x28
 /* 0324 */ lw     $t5, 0x0($t5)
 /* 0328 */ lw     $t6, 0x0($t5)
-/* 032C */ lw     $t9, 0x24($t6)  # D_8008C980[8]
+/* 032C */ lw     $t9, 0x24($t6)  # gDLL_newday[8]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ bnez   $v0, .L348
@@ -324,12 +324,12 @@ glabel Caictua_control
 /* 0394 */ nop
 /* 0398 */ add.s  $f10, $f10, $f16
 .L39C:
-/* 039C */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 039C */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 03A0 */ mfc1   $a2, $f10
 /* 03A4 */ addiu  $a3, $zero, 0x1
 /* 03A8 */ lw     $t0, 0x0($t0)
 /* 03AC */ lw     $t1, 0x0($t0)
-/* 03B0 */ lw     $t9, 0x44($t1)  # D_8008CA0C[16]
+/* 03B0 */ lw     $t9, 0x44($t1)  # gDLL_baddiecontrol[16]
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ beqz   $v0, .L3C8
@@ -461,13 +461,13 @@ glabel Caictua_free
 /* 0570 */ lw     $gp, 0x18($sp)
 /* 0574 */ sw     $zero, 0xC8($a3)
 .L578:
-/* 0578 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0578 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 057C */ or     $a0, $a3, $zero
 /* 0580 */ lw     $a1, 0x24($sp)
 /* 0584 */ lw     $t7, 0x0($t7)
 /* 0588 */ addiu  $a2, $zero, 0x20
 /* 058C */ lw     $t8, 0x0($t7)
-/* 0590 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0590 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ lw     $gp, 0x18($sp)
@@ -578,7 +578,7 @@ glabel Caictua_func_618
 /* 0700 */ nop
 /* 0704 */ sw     $t9, 0x10($sp)
 /* 0708 */ lh     $t8, 0x3A6($s1)
-/* 070C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 070C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0710 */ or     $a0, $s3, $zero
 /* 0714 */ sw     $t8, 0x14($sp)
 /* 0718 */ lh     $t6, 0x3A4($s1)
@@ -588,12 +588,12 @@ glabel Caictua_func_618
 /* 0728 */ lw     $t1, 0x0($t7)
 /* 072C */ addiu  $a2, $s1, 0x3B2
 /* 0730 */ addiu  $a3, $zero, 0x2
-/* 0734 */ lw     $t9, 0x3C($t1)  # D_8008CA0C[14]
+/* 0734 */ lw     $t9, 0x3C($t1)  # gDLL_baddiecontrol[14]
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $gp, 0x40($sp)
 .L744:
-/* 0744 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0744 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0748 */ lh     $a3, 0x39E($s1)
 /* 074C */ addiu  $a2, $s1, 0x34C
 /* 0750 */ lw     $t2, 0x0($t2)
@@ -605,7 +605,7 @@ glabel Caictua_func_618
 /* 0768 */ lw     $t3, 0x0($t2)
 /* 076C */ or     $a0, $s3, $zero
 /* 0770 */ or     $a1, $s0, $zero
-/* 0774 */ lw     $t9, 0x54($t3)  # D_8008CA0C[20]
+/* 0774 */ lw     $t9, 0x54($t3)  # gDLL_baddiecontrol[20]
 /* 0778 */ jalr   $t9
 /* 077C */ nop
 /* 0780 */ lb     $t4, 0x348($s0)
@@ -613,7 +613,7 @@ glabel Caictua_func_618
 /* 0788 */ lw     $a2, 0x48($sp)
 /* 078C */ blez   $t4, .L91C
 /* 0790 */ addiu  $t6, $zero, 0x1
-/* 0794 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0794 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0798 */ lh     $a3, 0x39E($s1)
 /* 079C */ lw     $s2, GOT_bss($gp)
 /* 07A0 */ lw     $t5, GOT_data($gp)
@@ -631,7 +631,7 @@ glabel Caictua_func_618
 /* 07D0 */ lw     $t2, 0x0($t1)
 /* 07D4 */ or     $a0, $s3, $zero
 /* 07D8 */ or     $a1, $s0, $zero
-/* 07DC */ lw     $t9, 0x50($t2)  # D_8008CA0C[19]
+/* 07DC */ lw     $t9, 0x50($t2)  # gDLL_baddiecontrol[19]
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ beqz   $v0, .L91C
@@ -654,7 +654,7 @@ glabel Caictua_func_618
 /* 0828 */ addu   $t0, $t8, $t6
 /* 082C */ lh     $t7, 0x0($t0)
 /* 0830 */ lw     $at, GOT_bss($gp)
-/* 0834 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0834 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0838 */ mtc1   $t7, $f18
 /* 083C */ addiu  $t1, $zero, -0x1
 /* 0840 */ sw     $t1, 0x10($sp)
@@ -669,7 +669,7 @@ glabel Caictua_func_618
 /* 0864 */ addiu  $a1, $zero, 0x323
 /* 0868 */ or     $a2, $s2, $zero
 /* 086C */ lw     $t3, 0x0($t2)
-/* 0870 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0870 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0874 */ jalr   $t9
 /* 0878 */ nop
 /* 087C */ lw     $gp, 0x40($sp)
@@ -704,7 +704,7 @@ glabel Caictua_func_618
 /* 08EC */ lw     $t6, 0x0($t8)
 /* 08F0 */ or     $a0, $s3, $zero
 /* 08F4 */ addiu  $a1, $zero, 0x324
-/* 08F8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 08F8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 08FC */ or     $a2, $s2, $zero
 /* 0900 */ addiu  $a3, $zero, 0x2
 /* 0904 */ jalr   $t9
@@ -928,7 +928,7 @@ glabel Caictua_func_AA0
 /* 0C20 */ add.s  $f10, $f14, $f14
 .LC24:
 /* 0C24 */ mul.s  $f6, $f22, $f14
-/* 0C28 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0C28 */ lw     $t9, GOT_arctan2f($gp)
 /* 0C2C */ div.s  $f8, $f20, $f10
 /* 0C30 */ jalr   $t9
 /* 0C34 */ sub.s  $f12, $f6, $f8
@@ -1009,7 +1009,7 @@ glabel Caictua_func_D08
 /* 0D3C */ lw     $gp, 0x20($sp)
 /* 0D40 */ lw     $t6, 0x34($sp)
 /* 0D44 */ lwc1   $f4, 0xC($s0)
-/* 0D48 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D48 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D4C */ lwc1   $f6, 0xC($v0)
 /* 0D50 */ lwc1   $f8, 0x14($s0)
 /* 0D54 */ lwc1   $f10, 0x14($v0)
@@ -1055,7 +1055,7 @@ glabel Caictua_func_D08
 /* 0DEC */ lw     $gp, 0x20($sp)
 /* 0DF0 */ or     $a0, $s0, $zero
 /* 0DF4 */ lh     $t9, 0x10($v1)
-/* 0DF8 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0DF8 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0DFC */ addiu  $a2, $zero, 0x0
 /* 0E00 */ mtc1   $t9, $f18
 /* 0E04 */ addiu  $a3, $zero, -0x1
@@ -1072,13 +1072,13 @@ glabel Caictua_func_D08
 /* 0E30 */ lw     $t4, 0x0($t4)
 /* 0E34 */ lw     $a1, 0x38($sp)
 /* 0E38 */ lw     $t5, 0x0($t4)
-/* 0E3C */ lw     $t9, 0x2C($t5)  # D_8008CA0C[10]
+/* 0E3C */ lw     $t9, 0x2C($t5)  # gDLL_baddiecontrol[10]
 /* 0E40 */ jalr   $t9
 /* 0E44 */ nop
 /* 0E48 */ lw     $gp, 0x20($sp)
 /* 0E4C */ lw     $t6, 0xC0($s0)
 /* 0E50 */ lw     $t7, 0x34($sp)
-/* 0E54 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0E54 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0E58 */ lw     $t8, GOT_bss($gp)
 /* 0E5C */ lw     $t0, GOT_bss($gp)
 /* 0E60 */ sw     $t6, 0x3AC($t7)
@@ -1092,7 +1092,7 @@ glabel Caictua_func_D08
 /* 0E80 */ lw     $t2, 0x0($t1)
 /* 0E84 */ lwc1   $f0, 0x0($at)
 /* 0E88 */ lw     $a1, 0x38($sp)
-/* 0E8C */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 0E8C */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 0E90 */ mfc1   $a2, $f0
 /* 0E94 */ mfc1   $a3, $f0
 /* 0E98 */ jalr   $t9
@@ -1128,20 +1128,20 @@ glabel Caictua_func_EC0
 /* 0F08 */ nop
 /* 0F0C */ add.s  $f4, $f4, $f6
 .LF10:
-/* 0F10 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0F10 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0F14 */ sw     $a0, 0x50($sp)
 /* 0F18 */ sw     $t0, 0x4C($sp)
 /* 0F1C */ lw     $t7, 0x0($t7)
 /* 0F20 */ mfc1   $a2, $f4
 /* 0F24 */ ori    $a3, $zero, 0x8000
 /* 0F28 */ lw     $t8, 0x0($t7)
-/* 0F2C */ lw     $t9, 0x48($t8)  # D_8008CA0C[17]
+/* 0F2C */ lw     $t9, 0x48($t8)  # gDLL_baddiecontrol[17]
 /* 0F30 */ jalr   $t9
 /* 0F34 */ nop
 /* 0F38 */ lw     $gp, 0x38($sp)
 /* 0F3C */ lw     $a0, 0x50($sp)
 /* 0F40 */ lw     $t0, 0x4C($sp)
-/* 0F44 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0F44 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0F48 */ beqz   $v0, .LFB8
 /* 0F4C */ lw     $v1, 0x4C($a0)
 /* 0F50 */ lbu    $t3, 0x3B0($s0)
@@ -1160,7 +1160,7 @@ glabel Caictua_func_EC0
 /* 0F84 */ lw     $t7, 0x0($t6)
 /* 0F88 */ or     $a1, $s1, $zero
 /* 0F8C */ addiu  $a2, $s0, 0x34C
-/* 0F90 */ lw     $t9, 0x28($t7)  # D_8008CA0C[9]
+/* 0F90 */ lw     $t9, 0x28($t7)  # gDLL_baddiecontrol[9]
 /* 0F94 */ jalr   $t9
 /* 0F98 */ nop
 /* 0F9C */ lw     $t1, 0x48($sp)
@@ -1207,7 +1207,7 @@ glabel Caictua_func_EC0
 /* 1034 */ lw     $t9, 0x0($t7)
 /* 1038 */ or     $a1, $s1, $zero
 /* 103C */ addiu  $a2, $s0, 0x34C
-/* 1040 */ lw     $t9, 0x28($t9)  # D_8008CA0C[9]
+/* 1040 */ lw     $t9, 0x28($t9)  # gDLL_baddiecontrol[9]
 /* 1044 */ jalr   $t9
 /* 1048 */ nop
 /* 104C */ lw     $t0, 0x4C($sp)
@@ -1362,7 +1362,7 @@ glabel Caictua_func_10BC
 /* 1280 */ lw     $gp, 0x7C($sp)
 /* 1284 */ sub.s  $f12, $f22, $f26
 /* 1288 */ sh     $v0, 0x2($s0)
-/* 128C */ lw     $t9, GOT_func_800160E0($gp)
+/* 128C */ lw     $t9, GOT_arctan2f($gp)
 /* 1290 */ sub.s  $f14, $f24, $f28
 /* 1294 */ sll    $s1, $v0, 16
 /* 1298 */ sra    $t6, $s1, 16
@@ -1544,7 +1544,7 @@ glabel Caictua_func_1460
 /* 1530 */ lw     $gp, 0x20($sp)
 /* 1534 */ lwc1   $f18, 0xC($s0)
 /* 1538 */ lwc1   $f16, 0xC($v0)
-/* 153C */ lw     $t9, GOT_func_800160E0($gp)
+/* 153C */ lw     $t9, GOT_arctan2f($gp)
 /* 1540 */ lwc1   $f10, 0x14($s0)
 /* 1544 */ lwc1   $f8, 0x14($v0)
 /* 1548 */ sub.s  $f12, $f18, $f16
@@ -1624,7 +1624,7 @@ glabel Caictua_func_1460
 /* 1668 */ bnel   $t4, $at, .L169C
 /* 166C */ or     $v0, $zero, $zero
 .L1670:
-/* 1670 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1670 */ lw     $t9, GOT_mathRnd($gp)
 /* 1674 */ addiu  $a0, $zero, 0x78
 /* 1678 */ addiu  $a1, $zero, 0xF0
 /* 167C */ jalr   $t9
@@ -1688,7 +1688,7 @@ glabel Caictua_func_16B0
 /* 1750 */ lw     $gp, 0x28($sp)
 /* 1754 */ sw     $zero, 0x10($sp)
 /* 1758 */ sw     $zero, 0x14($sp)
-/* 175C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 175C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1760 */ sw     $zero, 0x18($sp)
 /* 1764 */ lw     $a0, 0x38($sp)
 /* 1768 */ lw     $t2, 0x0($t2)
@@ -1696,7 +1696,7 @@ glabel Caictua_func_16B0
 /* 1770 */ addiu  $a2, $zero, 0x7F
 /* 1774 */ lw     $t3, 0x0($t2)
 /* 1778 */ or     $a3, $zero, $zero
-/* 177C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 177C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1780 */ jalr   $t9
 /* 1784 */ nop
 /* 1788 */ lw     $gp, 0x28($sp)
@@ -1750,7 +1750,7 @@ glabel Caictua_func_17B4
 /* 1834 */ lw     $gp, 0x28($sp)
 /* 1838 */ sw     $zero, 0x10($sp)
 /* 183C */ sw     $zero, 0x14($sp)
-/* 1840 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1840 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1844 */ sw     $zero, 0x18($sp)
 /* 1848 */ lw     $a0, 0x30($sp)
 /* 184C */ lw     $t7, 0x0($t7)
@@ -1758,7 +1758,7 @@ glabel Caictua_func_17B4
 /* 1854 */ addiu  $a2, $zero, 0x7F
 /* 1858 */ lw     $t8, 0x0($t7)
 /* 185C */ or     $a3, $zero, $zero
-/* 1860 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1860 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1864 */ jalr   $t9
 /* 1868 */ nop
 /* 186C */ lw     $gp, 0x28($sp)
@@ -1795,7 +1795,7 @@ glabel Caictua_func_1888
 /* 18DC */ sb     $zero, 0x25B($s1)
 /* 18E0 */ sb     $zero, 0x33D($s1)
 /* 18E4 */ lbu    $t8, 0xAF($s0)
-/* 18E8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 18E8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 18EC */ or     $a0, $s0, $zero
 /* 18F0 */ ori    $t9, $t8, 0x8
 /* 18F4 */ sb     $t9, 0xAF($s0)
@@ -1805,13 +1805,13 @@ glabel Caictua_func_1888
 /* 1904 */ lw     $t1, 0x0($t0)
 /* 1908 */ addiu  $a2, $zero, 0x3C
 /* 190C */ addiu  $a3, $zero, 0xA
-/* 1910 */ lw     $t9, 0x58($t1)  # D_8008C9C8[21]
+/* 1910 */ lw     $t9, 0x58($t1)  # gDLL_objfsa[21]
 /* 1914 */ jalr   $t9
 /* 1918 */ nop
 /* 191C */ lw     $gp, 0x30($sp)
 /* 1920 */ sw     $zero, 0x10($sp)
 /* 1924 */ sw     $zero, 0x14($sp)
-/* 1928 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1928 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 192C */ sw     $zero, 0x18($sp)
 /* 1930 */ or     $a0, $s0, $zero
 /* 1934 */ lw     $t2, 0x0($t2)
@@ -1819,7 +1819,7 @@ glabel Caictua_func_1888
 /* 193C */ addiu  $a2, $zero, 0x7F
 /* 1940 */ lw     $t3, 0x0($t2)
 /* 1944 */ or     $a3, $zero, $zero
-/* 1948 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1948 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 194C */ jalr   $t9
 /* 1950 */ nop
 /* 1954 */ lw     $gp, 0x30($sp)
@@ -2003,13 +2003,13 @@ glabel Caictua_func_1BAC
 /* 1BCC */ lw     $v0, 0xB8($a0)
 /* 1BD0 */ beql   $t6, $zero, .L1C04
 /* 1BD4 */ or     $v0, $zero, $zero
-/* 1BD8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1BD8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1BDC */ lh     $a1, 0x3E0($v0)
 /* 1BE0 */ addiu  $a2, $zero, -0x1
 /* 1BE4 */ lw     $t7, 0x0($t7)
 /* 1BE8 */ or     $a3, $zero, $zero
 /* 1BEC */ lw     $t8, 0x0($t7)
-/* 1BF0 */ lw     $t9, 0x4C($t8)  # D_8008CA0C[18]
+/* 1BF0 */ lw     $t9, 0x4C($t8)  # gDLL_baddiecontrol[18]
 /* 1BF4 */ jalr   $t9
 /* 1BF8 */ nop
 /* 1BFC */ lw     $gp, 0x18($sp)
@@ -2065,13 +2065,13 @@ glabel Caictua_func_1C58
 /* 1CA8 */ nop
 /* 1CAC */ add.s  $f4, $f4, $f6
 .L1CB0:
-/* 1CB0 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 1CB0 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 1CB4 */ sw     $a1, 0x24($sp)
 /* 1CB8 */ mfc1   $a2, $f4
 /* 1CBC */ lw     $t9, 0x0($t9)
 /* 1CC0 */ addiu  $a3, $zero, 0x1
 /* 1CC4 */ lw     $t0, 0x0($t9)
-/* 1CC8 */ lw     $t9, 0x44($t0)  # D_8008CA0C[16]
+/* 1CC8 */ lw     $t9, 0x44($t0)  # gDLL_baddiecontrol[16]
 /* 1CCC */ jalr   $t9
 /* 1CD0 */ nop
 /* 1CD4 */ lw     $gp, 0x18($sp)

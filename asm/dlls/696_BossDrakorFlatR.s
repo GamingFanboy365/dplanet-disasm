@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import func_80021150, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80026128, 0x20
 dll_gp_relocs
@@ -135,7 +135,7 @@ glabel BossDrakorFlatR_control
 /* 0170 */ sh     $t7, 0x1E($s0)
 /* 0174 */ sh     $t1, 0x1C($s0)
 /* 0178 */ sh     $t2, 0x0($s1)
-/* 017C */ lw     $t9, GOT_func_80016110($gp)
+/* 017C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0180 */ lh     $a0, 0x1E($s0)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
@@ -148,7 +148,7 @@ glabel BossDrakorFlatR_control
 /* 01A4 */ lh     $a0, 0x4($s0)
 /* 01A8 */ mul.s  $f10, $f6, $f8
 /* 01AC */ swc1   $f10, 0x8($s0)
-/* 01B0 */ lw     $t9, GOT_func_80016110($gp)
+/* 01B0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lui    $at, 0x4391
@@ -165,7 +165,7 @@ glabel BossDrakorFlatR_control
 /* 01E8 */ mul.s  $f10, $f0, $f8
 /* 01EC */ add.s  $f18, $f10, $f16
 /* 01F0 */ swc1   $f18, 0xC($s0)
-/* 01F4 */ lw     $t9, GOT_func_80016110($gp)
+/* 01F4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lwc1   $f6, 0x20($s0)
@@ -178,7 +178,7 @@ glabel BossDrakorFlatR_control
 /* 021C */ mul.s  $f10, $f4, $f8
 /* 0220 */ add.s  $f18, $f10, $f16
 /* 0224 */ swc1   $f18, 0x10($s0)
-/* 0228 */ lw     $t9, GOT_func_80016144($gp)
+/* 0228 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lui    $at, 0x4391

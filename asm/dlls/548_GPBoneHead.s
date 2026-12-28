@@ -19,14 +19,14 @@ got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
 got_import func_80035000, 0x18
 got_import func_80031F6C, 0x1C
-got_import D_8008C9DC, 0x20
-got_import D_8008C9C4, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_waterfx, 0x20
+got_import gDLL_partfx, 0x24
+got_import gDLL_amsfx, 0x28
 got_import func_80022338, 0x2C
 got_import func_80014A80, 0x30
 got_import func_80023914, 0x34
-got_import D_8008C980, 0x38
-got_import func_800155C4, 0x3C
+got_import gDLL_newday, 0x38
+got_import mathRnd, 0x3C
 got_import func_80000450, 0x40
 got_import func_80023D30, 0x44
 got_import func_80024D74, 0x48
@@ -34,7 +34,7 @@ got_import D_8008C950, 0x4C
 got_import func_8001125C, 0x50
 got_import func_800147EC, 0x54
 got_import func_80031DD8, 0x58
-got_import D_8008C97C, 0x5C
+got_import gDLL_animseq, 0x5C
 got_import func_80014670, 0x60
 got_import func_80024108, 0x64
 got_import func_80034B54, 0x68
@@ -42,7 +42,7 @@ got_import func_80034BC0, 0x6C
 got_import func_80032A08, 0x70
 got_import func_800233F4, 0x74
 got_import func_800213EC, 0x78
-got_import func_80015DAC, 0x7C
+got_import vec3fRotate, 0x7C
 dll_gp_relocs
     .word GPBoneHead_setup
     .word GPBoneHead_control
@@ -231,14 +231,14 @@ glabel GPBoneHead_print
 /* 0268 */ lw     $gp, 0x28($sp)
 /* 026C */ bne    $t1, $at, .L2E0
 /* 0270 */ addiu  $t7, $zero, -0x1
-/* 0274 */ lw     $s0, GOT_D_8008C9DC($gp)
+/* 0274 */ lw     $s0, GOT_gDLL_waterfx($gp)
 /* 0278 */ lwc1   $f12, 0x40($sp)
 /* 027C */ lwc1   $f14, 0x44($sp)
 /* 0280 */ lw     $t2, 0x0($s0)
 /* 0284 */ lw     $a2, 0x48($sp)
 /* 0288 */ lui    $a3, 0x4100
 /* 028C */ lw     $t3, 0x0($t2)
-/* 0290 */ lw     $t9, 0x10($t3)  # D_8008C9DC[3]
+/* 0290 */ lw     $t9, 0x10($t3)  # gDLL_waterfx[3]
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x28($sp)
@@ -253,14 +253,14 @@ glabel GPBoneHead_print
 /* 02C0 */ swc1   $f6, 0x10($sp)
 /* 02C4 */ lw     $t6, 0x0($t5)
 /* 02C8 */ or     $a3, $zero, $zero
-/* 02CC */ lw     $t9, 0x14($t6)  # D_8008C9DC[4]
+/* 02CC */ lw     $t9, 0x14($t6)  # gDLL_waterfx[4]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ b      .L320
 /* 02DC */ lw     $gp, 0x28($sp)
 .L2E0:
 /* 02E0 */ lw     $at, GOT_ro($gp)
-/* 02E4 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 02E4 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 02E8 */ sw     $t7, 0x10($sp)
 /* 02EC */ lwc1   $f8, %lo(ro_C4)($at)
 /* 02F0 */ lw     $t8, 0x0($t8)
@@ -269,7 +269,7 @@ glabel GPBoneHead_print
 /* 02FC */ lw     $t0, 0x0($t8)
 /* 0300 */ lui    $a3, 0x20
 /* 0304 */ ori    $a3, $a3, 0x1
-/* 0308 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0308 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 030C */ or     $a0, $s0, $zero
 /* 0310 */ addiu  $a1, $zero, 0x676
 /* 0314 */ jalr   $t9
@@ -300,11 +300,11 @@ glabel GPBoneHead_free
 /* 0364 */ lw     $a2, 0x500($s2)
 /* 0368 */ beqz   $a2, .L394
 /* 036C */ nop
-/* 0370 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0370 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0374 */ or     $a0, $a2, $zero
 /* 0378 */ lw     $t6, 0x0($t6)
 /* 037C */ lw     $t7, 0x0($t6)
-/* 0380 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0380 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
 /* 038C */ lw     $gp, 0x20($sp)
@@ -580,11 +580,11 @@ glabel GPBoneHead_func_6E8
 /* 0744 */ b      .LA8C
 /* 0748 */ nop
 .L74C:
-/* 074C */ lw     $t8, GOT_D_8008C980($gp)
+/* 074C */ lw     $t8, GOT_gDLL_newday($gp)
 /* 0750 */ addiu  $a0, $sp, 0x64
 /* 0754 */ lw     $t8, 0x0($t8)
 /* 0758 */ lw     $t9, 0x0($t8)
-/* 075C */ lw     $t9, 0x24($t9)  # D_8008C980[8]
+/* 075C */ lw     $t9, 0x24($t9)  # gDLL_newday[8]
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ bnez   $v0, .L808
@@ -593,7 +593,7 @@ glabel GPBoneHead_func_6E8
 /* 0774 */ andi   $t1, $t0, 0x4
 /* 0778 */ bnel   $t1, $zero, .L80C
 /* 077C */ lbu    $t2, 0x916($s0)
-/* 0780 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0780 */ lw     $t9, GOT_mathRnd($gp)
 /* 0784 */ or     $a0, $zero, $zero
 /* 0788 */ addiu  $a1, $zero, 0x14
 /* 078C */ jalr   $t9
@@ -672,7 +672,7 @@ glabel GPBoneHead_func_6E8
 /* 08A8 */ addiu  $a0, $zero, 0x64
 /* 08AC */ ori    $t5, $t4, 0x1
 /* 08B0 */ sb     $t5, 0x4A9($s0)
-/* 08B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 08B8 */ addiu  $a1, $zero, 0x258
 /* 08BC */ jalr   $t9
 /* 08C0 */ nop
@@ -849,7 +849,7 @@ glabel GPBoneHead_func_6E8
 /* 0B40 */ b      .LB88
 /* 0B44 */ lw     $a3, 0x0($t5)
 .LB48:
-/* 0B48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B48 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B4C */ or     $a0, $zero, $zero
 /* 0B50 */ addiu  $a1, $zero, 0x1
 /* 0B54 */ jalr   $t9
@@ -873,7 +873,7 @@ glabel GPBoneHead_func_6E8
 /* 0B94 */ addiu  $at, $zero, 0x1
 /* 0B98 */ bne    $a3, $at, .LC9C
 /* 0B9C */ sb     $t1, 0x914($s0)
-/* 0BA0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BA0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BA4 */ or     $a0, $zero, $zero
 /* 0BA8 */ addiu  $a1, $zero, 0x64
 /* 0BAC */ jalr   $t9
@@ -922,7 +922,7 @@ glabel GPBoneHead_func_6E8
 /* 0C4C */ lw     $gp, 0x28($sp)
 /* 0C50 */ lh     $t2, 0x0($s1)
 /* 0C54 */ lw     $v1, 0x70($sp)
-/* 0C58 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0C58 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0C5C */ addu   $t3, $t2, $v0
 /* 0C60 */ sh     $t3, 0x0($s1)
 /* 0C64 */ lw     $t5, GOT_data($gp)
@@ -932,7 +932,7 @@ glabel GPBoneHead_func_6E8
 /* 0C74 */ lw     $t8, 0x0($t6)
 /* 0C78 */ addu   $t9, $t4, $t5
 /* 0C7C */ lw     $a0, 0x0($t9)
-/* 0C80 */ lw     $t9, 0x7C($t8)  # D_8008C97C[30]
+/* 0C80 */ lw     $t9, 0x7C($t8)  # gDLL_animseq[30]
 /* 0C84 */ or     $a1, $zero, $zero
 /* 0C88 */ or     $a2, $zero, $zero
 /* 0C8C */ jalr   $t9
@@ -950,13 +950,13 @@ glabel GPBoneHead_func_6E8
 /* 0CB8 */ b      .LCE8
 /* 0CBC */ lw     $gp, 0x28($sp)
 .LCC0:
-/* 0CC0 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0CC0 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0CC4 */ or     $a0, $a3, $zero
 /* 0CC8 */ or     $a1, $s1, $zero
 /* 0CCC */ lw     $t7, 0x0($t7)
 /* 0CD0 */ addiu  $a2, $zero, -0x1
 /* 0CD4 */ lw     $t0, 0x0($t7)
-/* 0CD8 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0CD8 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0CDC */ jalr   $t9
 /* 0CE0 */ nop
 /* 0CE4 */ lw     $gp, 0x28($sp)
@@ -1011,7 +1011,7 @@ glabel GPBoneHead_func_6E8
 /* 0D94 */ lh     $t6, 0xA0($s1)
 /* 0D98 */ bnez   $t6, .LE50
 /* 0D9C */ nop
-/* 0DA0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DA0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DA4 */ or     $a0, $zero, $zero
 /* 0DA8 */ addiu  $a1, $zero, 0x6
 /* 0DAC */ jalr   $t9
@@ -1067,13 +1067,13 @@ glabel GPBoneHead_func_6E8
 /* 0E6C */ lw     $gp, 0x28($sp)
 /* 0E70 */ sb     $v0, 0x918($s0)
 /* 0E74 */ or     $a0, $zero, $zero
-/* 0E78 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E78 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E7C */ addiu  $a1, $zero, 0x3C
 /* 0E80 */ jalr   $t9
 /* 0E84 */ nop
 /* 0E88 */ bnez   $v0, .LED0
 /* 0E8C */ lw     $gp, 0x28($sp)
-/* 0E90 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E90 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E94 */ or     $a0, $zero, $zero
 /* 0E98 */ addiu  $a1, $zero, 0x5
 /* 0E9C */ jalr   $t9
@@ -1289,7 +1289,7 @@ glabel GPBoneHead_func_1110
 /* 11C4 */ add.s  $f20, $f4, $f6
 /* 11C8 */ or     $s4, $s0, $zero
 /* 11CC */ addiu  $s3, $zero, 0x1E
-/* 11D0 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 11D0 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 11D4 */ addiu  $s1, $sp, 0x7C
 /* 11D8 */ lw     $s0, 0x0($s4)
 .L11DC:
@@ -1307,7 +1307,7 @@ glabel GPBoneHead_func_1110
 /* 1204 */ lw     $t5, 0x0($t4)
 /* 1208 */ or     $a0, $s5, $zero
 /* 120C */ addiu  $a1, $zero, 0x353
-/* 1210 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1210 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1214 */ or     $a2, $s1, $zero
 /* 1218 */ or     $a3, $zero, $zero
 /* 121C */ jalr   $t9
@@ -1320,7 +1320,7 @@ glabel GPBoneHead_func_1110
 /* 1238 */ lwc1   $f8, 0xC($s0)
 .L123C:
 /* 123C */ lwc1   $f10, 0xC($s7)
-/* 1240 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1240 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1244 */ lh     $t7, 0xC2($sp)
 /* 1248 */ sub.s  $f16, $f8, $f10
 /* 124C */ lh     $t0, 0xC6($sp)
@@ -1389,7 +1389,7 @@ glabel GPBoneHead_func_1110
 /* 1344 */ sw     $zero, 0x14($sp)
 /* 1348 */ sw     $t0, 0x10($sp)
 /* 134C */ lw     $t2, 0x0($t1)
-/* 1350 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1350 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1354 */ jalr   $t9
 /* 1358 */ nop
 /* 135C */ lw     $gp, 0x44($sp)
@@ -1493,7 +1493,7 @@ glabel GPBoneHead_func_1460
 /* 14A4 */ or     $s1, $s0, $zero
 /* 14A8 */ blez   $v1, .L15F4
 /* 14AC */ nop
-/* 14B0 */ lw     $s5, GOT_D_8008C9A4($gp)
+/* 14B0 */ lw     $s5, GOT_gDLL_amsfx($gp)
 /* 14B4 */ lbu    $t6, 0x13($s1)
 .L14B8:
 /* 14B8 */ sltiu  $at, $t6, 0xA
@@ -1517,7 +1517,7 @@ glabel GPBoneHead_func_1460
 /* 14FC */ lw     $t8, 0x0($t7)
 /* 1500 */ or     $a0, $s4, $zero
 /* 1504 */ addiu  $a2, $zero, 0x7F
-/* 1508 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1508 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 150C */ or     $a3, $zero, $zero
 /* 1510 */ jalr   $t9
 /* 1514 */ nop
@@ -1537,7 +1537,7 @@ glabel GPBoneHead_func_1460
 /* 1544 */ lw     $t1, 0x0($t0)
 /* 1548 */ or     $a0, $s4, $zero
 /* 154C */ addiu  $a2, $zero, 0x7F
-/* 1550 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1550 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1554 */ or     $a3, $zero, $zero
 /* 1558 */ jalr   $t9
 /* 155C */ nop
@@ -1570,7 +1570,7 @@ glabel GPBoneHead_func_1460
 /* 15B0 */ lw     $t3, 0x0($t2)
 /* 15B4 */ or     $a0, $s4, $zero
 /* 15B8 */ addiu  $a1, $zero, 0x8EB
-/* 15BC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 15BC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 15C0 */ addiu  $a2, $zero, 0x7F
 /* 15C4 */ or     $a3, $zero, $zero
 /* 15C8 */ jalr   $t9
@@ -1588,7 +1588,7 @@ glabel GPBoneHead_func_1460
 /* 15F0 */ lbu    $t6, 0x13($s1)
 .L15F4:
 /* 15F4 */ beqz   $s2, .L1644
-/* 15F8 */ lw     $s5, GOT_D_8008C9A4($gp)
+/* 15F8 */ lw     $s5, GOT_gDLL_amsfx($gp)
 /* 15FC */ slti   $at, $s2, 0x5
 /* 1600 */ beql   $at, $zero, .L1648
 /* 1604 */ or     $v0, $s2, $zero
@@ -1602,7 +1602,7 @@ glabel GPBoneHead_func_1460
 /* 1624 */ lw     $t5, 0x0($t4)
 /* 1628 */ or     $a0, $s4, $zero
 /* 162C */ addiu  $a2, $zero, 0x7F
-/* 1630 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1630 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1634 */ or     $a3, $zero, $zero
 /* 1638 */ jalr   $t9
 /* 163C */ nop

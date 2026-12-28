@@ -28,15 +28,15 @@ got_import func_80023914, 0x2C
 got_import func_8002394C, 0x30
 got_import D_8008C950, 0x34
 got_import func_80014670, 0x38
-got_import D_8008C994, 0x3C
+got_import gDLL_hud, 0x3C
 got_import func_80060B20, 0x40
 got_import func_8001621C, 0x44
-got_import D_8008C97C, 0x48
+got_import gDLL_animseq, 0x48
 got_import D_8008C958, 0x4C
 got_import func_80024108, 0x50
-got_import func_800155C4, 0x54
+got_import mathRnd, 0x54
 got_import func_80023D30, 0x58
-got_import D_8008C9A4, 0x5C
+got_import gDLL_amsfx, 0x5C
 got_import func_80026128, 0x60
 got_import func_80026160, 0x64
 got_import func_80014930, 0x68
@@ -50,11 +50,11 @@ got_import func_80035000, 0x84
 got_import func_80022338, 0x88
 got_import func_80032CF8, 0x8C
 got_import func_80032C0C, 0x90
-got_import D_8008C9E4, 0x94
+got_import gDLL_curves, 0x94
 got_import func_800053B0, 0x98
 got_import func_8007F220, 0x9C
-got_import func_800160E0, 0xA0
-got_import func_80015E64, 0xA4
+got_import arctan2f, 0xA0
+got_import vec3fRotateYpr, 0xA4
 got_import func_80004C5C, 0xA8
 got_import bcopy, 0xAC
 dll_gp_relocs
@@ -291,10 +291,10 @@ glabel CFCloudBaby_control
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x30($sp)
-/* 0320 */ lw     $t9, GOT_D_8008C994($gp)
+/* 0320 */ lw     $t9, GOT_gDLL_hud($gp)
 /* 0324 */ lw     $t9, 0x0($t9)
 /* 0328 */ lw     $t0, 0x0($t9)
-/* 032C */ lw     $t9, 0x60($t0)  # D_8008C994[23]
+/* 032C */ lw     $t9, 0x60($t0)  # gDLL_hud[23]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x30($sp)
@@ -400,14 +400,14 @@ glabel CFCloudBaby_control
 .L4A0:
 /* 04A0 */ beqz   $v1, .L4D4
 /* 04A4 */ nop
-/* 04A8 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 04A8 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 04AC */ lw     $a0, 0xAC($s0)
 /* 04B0 */ or     $a1, $s1, $zero
 /* 04B4 */ lw     $t5, 0x0($t5)
 /* 04B8 */ addiu  $a2, $zero, -0x1
 /* 04BC */ addiu  $a0, $a0, 0x1
 /* 04C0 */ lw     $t6, 0x0($t5)
-/* 04C4 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 04C4 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x30($sp)
@@ -423,13 +423,13 @@ glabel CFCloudBaby_control
 /* 04F4 */ b      .LD30
 /* 04F8 */ sw     $t7, 0x98($s0)
 .L4FC:
-/* 04FC */ lw     $t8, GOT_D_8008C97C($gp)
+/* 04FC */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0500 */ addiu  $a0, $zero, 0x1
 /* 0504 */ or     $a1, $s1, $zero
 /* 0508 */ lw     $t8, 0x0($t8)
 /* 050C */ addiu  $a2, $zero, -0x1
 /* 0510 */ lw     $t0, 0x0($t8)
-/* 0514 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0514 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0518 */ jalr   $t9
 /* 051C */ nop
 /* 0520 */ lw     $gp, 0x30($sp)
@@ -453,7 +453,7 @@ glabel CFCloudBaby_control
 /* 0564 */ b      .L648
 /* 0568 */ sw     $t2, 0xA4($s0)
 .L56C:
-/* 056C */ lw     $t9, GOT_func_800155C4($gp)
+/* 056C */ lw     $t9, GOT_mathRnd($gp)
 /* 0570 */ or     $a0, $zero, $zero
 /* 0574 */ addiu  $a1, $zero, 0xA
 /* 0578 */ jalr   $t9
@@ -486,7 +486,7 @@ glabel CFCloudBaby_control
 /* 05E4 */ lw     $gp, 0x30($sp)
 /* 05E8 */ sw     $zero, 0x10($sp)
 /* 05EC */ sw     $zero, 0x14($sp)
-/* 05F0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 05F4 */ sw     $zero, 0x18($sp)
 /* 05F8 */ or     $a0, $s1, $zero
 /* 05FC */ lw     $t5, 0x0($t5)
@@ -494,7 +494,7 @@ glabel CFCloudBaby_control
 /* 0604 */ addiu  $a2, $zero, 0x7E
 /* 0608 */ lw     $t6, 0x0($t5)
 /* 060C */ or     $a3, $zero, $zero
-/* 0610 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0610 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x30($sp)
@@ -544,7 +544,7 @@ glabel CFCloudBaby_control
 /* 06BC */ b      .LD30
 /* 06C0 */ lw     $gp, 0x30($sp)
 .L6C4:
-/* 06C4 */ lw     $t1, GOT_D_8008C994($gp)
+/* 06C4 */ lw     $t1, GOT_gDLL_hud($gp)
 /* 06C8 */ addiu  $t0, $zero, 0x5
 /* 06CC */ sw     $t0, 0x10($sp)
 /* 06D0 */ lw     $t1, 0x0($t1)
@@ -553,7 +553,7 @@ glabel CFCloudBaby_control
 /* 06DC */ lw     $t2, 0x0($t1)
 /* 06E0 */ addiu  $a2, $zero, 0x571
 /* 06E4 */ addiu  $a3, $zero, 0x572
-/* 06E8 */ lw     $t9, 0x54($t2)  # D_8008C994[20]
+/* 06E8 */ lw     $t9, 0x54($t2)  # gDLL_hud[20]
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ lw     $gp, 0x30($sp)
@@ -569,22 +569,22 @@ glabel CFCloudBaby_control
 /* 071C */ lw     $gp, 0x30($sp)
 /* 0720 */ addiu  $t3, $zero, 0x5
 /* 0724 */ subu   $a0, $t3, $v0
-/* 0728 */ lw     $t4, GOT_D_8008C994($gp)
+/* 0728 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 072C */ lw     $t4, 0x0($t4)
 /* 0730 */ lw     $t5, 0x0($t4)
-/* 0734 */ lw     $t9, 0x58($t5)  # D_8008C994[21]
+/* 0734 */ lw     $t9, 0x58($t5)  # gDLL_hud[21]
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $gp, 0x30($sp)
 /* 0744 */ lh     $t6, 0xB8($s0)
 /* 0748 */ addiu  $a0, $zero, 0x4
-/* 074C */ lw     $t7, GOT_D_8008C97C($gp)
+/* 074C */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0750 */ sh     $t6, 0x0($s1)
 /* 0754 */ or     $a1, $s1, $zero
 /* 0758 */ lw     $t7, 0x0($t7)
 /* 075C */ addiu  $a2, $zero, -0x1
 /* 0760 */ lw     $t8, 0x0($t7)
-/* 0764 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0764 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ lw     $gp, 0x30($sp)
@@ -634,19 +634,19 @@ glabel CFCloudBaby_control
 /* 081C */ lw     $gp, 0x30($sp)
 /* 0820 */ lh     $t8, 0xB8($s0)
 /* 0824 */ addiu  $a0, $zero, 0x4
-/* 0828 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0828 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 082C */ sh     $t8, 0x0($s1)
 /* 0830 */ or     $a1, $s1, $zero
 /* 0834 */ lw     $t9, 0x0($t9)
 /* 0838 */ addiu  $a2, $zero, -0x1
 /* 083C */ lw     $t0, 0x0($t9)
-/* 0840 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0840 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0844 */ jalr   $t9
 /* 0848 */ nop
 /* 084C */ lw     $gp, 0x30($sp)
 /* 0850 */ addiu  $t1, $zero, 0x1
 /* 0854 */ sw     $t1, 0x0($s0)
-/* 0858 */ lw     $t3, GOT_D_8008C994($gp)
+/* 0858 */ lw     $t3, GOT_gDLL_hud($gp)
 /* 085C */ addiu  $t2, $zero, 0x5
 /* 0860 */ sw     $t2, 0x10($sp)
 /* 0864 */ lw     $t3, 0x0($t3)
@@ -655,7 +655,7 @@ glabel CFCloudBaby_control
 /* 0870 */ lw     $t4, 0x0($t3)
 /* 0874 */ addiu  $a2, $zero, 0x571
 /* 0878 */ addiu  $a3, $zero, 0x572
-/* 087C */ lw     $t9, 0x54($t4)  # D_8008C994[20]
+/* 087C */ lw     $t9, 0x54($t4)  # gDLL_hud[20]
 /* 0880 */ jalr   $t9
 /* 0884 */ nop
 /* 0888 */ lw     $gp, 0x30($sp)
@@ -671,10 +671,10 @@ glabel CFCloudBaby_control
 /* 08B0 */ lw     $gp, 0x30($sp)
 /* 08B4 */ addiu  $t5, $zero, 0x5
 /* 08B8 */ subu   $a0, $t5, $v0
-/* 08BC */ lw     $t6, GOT_D_8008C994($gp)
+/* 08BC */ lw     $t6, GOT_gDLL_hud($gp)
 /* 08C0 */ lw     $t6, 0x0($t6)
 /* 08C4 */ lw     $t7, 0x0($t6)
-/* 08C8 */ lw     $t9, 0x58($t7)  # D_8008C994[21]
+/* 08C8 */ lw     $t9, 0x58($t7)  # gDLL_hud[21]
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ lw     $gp, 0x30($sp)
@@ -942,13 +942,13 @@ glabel CFCloudBaby_control
 /* 0CB4 */ b      .LD30
 /* 0CB8 */ lw     $gp, 0x30($sp)
 .LCBC:
-/* 0CBC */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0CBC */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0CC0 */ addiu  $a0, $zero, 0x3
 /* 0CC4 */ or     $a1, $s1, $zero
 /* 0CC8 */ lw     $t3, 0x0($t3)
 /* 0CCC */ addiu  $a2, $zero, -0x1
 /* 0CD0 */ lw     $t4, 0x0($t3)
-/* 0CD4 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 0CD4 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
 /* 0CE0 */ b      .LD30
@@ -974,14 +974,14 @@ glabel CFCloudBaby_control
 /* 0D28 */ or     $a2, $s0, $zero
 /* 0D2C */ lw     $gp, 0x30($sp)
 .LD30:
-/* 0D30 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D30 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D34 */ or     $a0, $zero, $zero
 /* 0D38 */ addiu  $a1, $zero, 0x1E
 /* 0D3C */ jalr   $t9
 /* 0D40 */ nop
 /* 0D44 */ bnez   $v0, .LD8C
 /* 0D48 */ lw     $gp, 0x30($sp)
-/* 0D4C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D4C */ lw     $t9, GOT_mathRnd($gp)
 /* 0D50 */ or     $a0, $zero, $zero
 /* 0D54 */ addiu  $a1, $zero, 0x3
 /* 0D58 */ jalr   $t9
@@ -1144,7 +1144,7 @@ glabel CFCloudBaby_func_E9C
 /* 0F70 */ lb     $t3, 0x3B($sp)
 /* 0F74 */ beql   $t3, $zero, .LFE0
 /* 0F78 */ lw     $t6, 0xAC($s0)
-/* 0F7C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F7C */ lw     $t9, GOT_mathRnd($gp)
 /* 0F80 */ or     $a0, $zero, $zero
 /* 0F84 */ addiu  $a1, $zero, 0xA
 /* 0F88 */ jalr   $t9
@@ -1153,7 +1153,7 @@ glabel CFCloudBaby_func_E9C
 /* 0F94 */ lw     $gp, 0x30($sp)
 /* 0F98 */ bne    $v0, $at, .LFDC
 /* 0F9C */ lw     $t0, 0x58($sp)
-/* 0FA0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0FA0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0FA4 */ sw     $zero, 0x10($sp)
 /* 0FA8 */ sw     $zero, 0x14($sp)
 /* 0FAC */ lw     $t4, 0x0($t4)
@@ -1162,7 +1162,7 @@ glabel CFCloudBaby_func_E9C
 /* 0FB8 */ lw     $t5, 0x0($t4)
 /* 0FBC */ addiu  $a1, $zero, 0x8C
 /* 0FC0 */ addiu  $a2, $zero, 0x7E
-/* 0FC4 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0FC4 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0FC8 */ or     $a3, $zero, $zero
 /* 0FCC */ jalr   $t9
 /* 0FD0 */ nop
@@ -1509,7 +1509,7 @@ glabel CFCloudBaby_func_1464
 /* 14A4 */ sw     $t6, 0x28($sp)
 /* 14A8 */ sw     $t7, 0x2C($sp)
 .L14AC:
-/* 14AC */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 14AC */ lw     $t9, GOT_gDLL_curves($gp)
 /* 14B0 */ lw     $t8, 0x3C($sp)
 /* 14B4 */ lw     $a0, 0x34($sp)
 /* 14B8 */ lw     $t9, 0x0($t9)
@@ -1518,7 +1518,7 @@ glabel CFCloudBaby_func_1464
 /* 14C4 */ lw     $t0, 0x0($t9)
 /* 14C8 */ lw     $a2, 0x40($sp)
 /* 14CC */ addiu  $a3, $sp, 0x28
-/* 14D0 */ lw     $t9, 0x8C($t0)  # D_8008C9E4[34]
+/* 14D0 */ lw     $t9, 0x8C($t0)  # gDLL_curves[34]
 /* 14D4 */ jalr   $t9
 /* 14D8 */ nop
 /* 14DC */ lw     $gp, 0x20($sp)
@@ -1553,12 +1553,12 @@ glabel CFCloudBaby_func_14F0
 /* 1548 */ beql   $t6, $zero, .L1584
 /* 154C */ lwc1   $f4, 0x68($a2)
 .L1550:
-/* 1550 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 1550 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 1554 */ sw     $a2, 0x2C($sp)
 /* 1558 */ or     $a0, $a2, $zero
 /* 155C */ lw     $t7, 0x0($t7)
 /* 1560 */ lw     $t8, 0x0($t7)
-/* 1564 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 1564 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 1568 */ jalr   $t9
 /* 156C */ nop
 /* 1570 */ lw     $gp, 0x18($sp)
@@ -1701,7 +1701,7 @@ glabel CFCloudBaby_func_1730
 /* 176C */ sw     $t6, 0x2C($sp)
 /* 1770 */ sw     $t7, 0x30($sp)
 .L1774:
-/* 1774 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 1774 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 1778 */ lwc1   $f12, 0xC($a0)
 /* 177C */ lwc1   $f14, 0x10($a0)
 /* 1780 */ lw     $a2, 0x14($a0)
@@ -1712,17 +1712,17 @@ glabel CFCloudBaby_func_1730
 /* 1794 */ sw     $a1, 0x14($sp)
 /* 1798 */ lw     $t0, 0x0($t9)
 /* 179C */ addiu  $a3, $sp, 0x2C
-/* 17A0 */ lw     $t9, 0x14($t0)  # D_8008C9E4[4]
+/* 17A0 */ lw     $t9, 0x14($t0)  # gDLL_curves[4]
 /* 17A4 */ jalr   $t9
 /* 17A8 */ nop
 /* 17AC */ lw     $gp, 0x20($sp)
 /* 17B0 */ lw     $v1, 0x28($sp)
 /* 17B4 */ bltz   $v0, .L17F8
 /* 17B8 */ or     $a0, $v0, $zero
-/* 17BC */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 17BC */ lw     $t1, GOT_gDLL_curves($gp)
 /* 17C0 */ lw     $t1, 0x0($t1)
 /* 17C4 */ lw     $t2, 0x0($t1)
-/* 17C8 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 17C8 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 17CC */ jalr   $t9
 /* 17D0 */ nop
 /* 17D4 */ lw     $a1, 0x40($sp)
@@ -1829,7 +1829,7 @@ glabel CFCloudBaby_func_180C
 /* 1950 */ lw     $gp, 0x20($sp)
 /* 1954 */ lwc1   $f14, 0x38($sp)
 /* 1958 */ swc1   $f0, 0x2C($sp)
-/* 195C */ lw     $t9, GOT_func_800160E0($gp)
+/* 195C */ lw     $t9, GOT_arctan2f($gp)
 /* 1960 */ lwc1   $f12, 0x3C($sp)
 /* 1964 */ jalr   $t9
 /* 1968 */ nop
@@ -1837,7 +1837,7 @@ glabel CFCloudBaby_func_180C
 /* 1970 */ ori    $at, $zero, 0x8000
 /* 1974 */ addu   $t8, $v0, $at
 /* 1978 */ sh     $t8, 0x0($s0)
-/* 197C */ lw     $t9, GOT_func_800160E0($gp)
+/* 197C */ lw     $t9, GOT_arctan2f($gp)
 /* 1980 */ lwc1   $f14, 0x2C($sp)
 /* 1984 */ lwc1   $f12, 0x34($sp)
 /* 1988 */ jalr   $t9
@@ -2007,7 +2007,7 @@ glabel CFCloudBaby_func_1B88
 /* 1BE0 */ swc1   $f0, 0x2C($s0)
 /* 1BE4 */ swc1   $f2, 0x18($s0)
 /* 1BE8 */ swc1   $f2, 0x24($s0)
-/* 1BEC */ lw     $t9, GOT_func_80015E64($gp)
+/* 1BEC */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 1BF0 */ addiu  $a1, $s0, 0x18
 /* 1BF4 */ sw     $a1, 0x38($sp)
 /* 1BF8 */ jalr   $t9
@@ -2017,7 +2017,7 @@ glabel CFCloudBaby_func_1B88
 /* 1C08 */ lw     $gp, 0x28($sp)
 /* 1C0C */ lb     $t7, 0x2D($v0)
 /* 1C10 */ addiu  $a3, $s0, 0x24
-/* 1C14 */ lw     $t9, GOT_func_80015E64($gp)
+/* 1C14 */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 1C18 */ sh     $t7, 0x42($sp)
 /* 1C1C */ lb     $t8, 0x2C($v0)
 /* 1C20 */ sw     $a3, 0x34($sp)
@@ -2345,13 +2345,13 @@ glabel CFCloudBaby_func_2050
 /* 20F8 */ lw     $t3, 0x98($a1)
 /* 20FC */ beqz   $t3, .L212C
 /* 2100 */ nop
-/* 2104 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 2104 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 2108 */ addiu  $a0, $zero, 0x5
 /* 210C */ or     $a1, $a3, $zero
 /* 2110 */ lw     $t4, 0x0($t4)
 /* 2114 */ addiu  $a2, $zero, -0x1
 /* 2118 */ lw     $t5, 0x0($t4)
-/* 211C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 211C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 2120 */ jalr   $t9
 /* 2124 */ nop
 /* 2128 */ lw     $gp, 0x18($sp)

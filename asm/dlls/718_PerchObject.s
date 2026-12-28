@@ -20,12 +20,12 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_8002394C, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001625C, 0x20
 got_import func_800162C8, 0x24
-got_import D_8008C994, 0x28
+got_import gDLL_hud, 0x28
 got_import func_80014670, 0x2C
 got_import func_80035000, 0x30
 got_import func_80031080, 0x34
@@ -98,12 +98,12 @@ glabel PerchObject_control
 /* 00AC */ b      .L250
 /* 00B0 */ lw     $ra, 0x1C($sp)
 .LB4:
-/* 00B4 */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 00B4 */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 00B8 */ lhu    $a1, 0x1A($a2)
 /* 00BC */ sw     $v1, 0x2C($sp)
 /* 00C0 */ lw     $t6, 0x0($t6)
 /* 00C4 */ lw     $t7, 0x0($t6)
-/* 00C8 */ lw     $t9, 0x34($t7)  # D_8008C9E0[12]
+/* 00C8 */ lw     $t9, 0x34($t7)  # gDLL_walkgroups[12]
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $v1, 0x2C($sp)
@@ -191,10 +191,10 @@ glabel PerchObject_control
 /* 0208 */ nop
 /* 020C */ lw     $gp, 0x18($sp)
 /* 0210 */ addiu  $a0, $zero, 0x1
-/* 0214 */ lw     $t0, GOT_D_8008C994($gp)
+/* 0214 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 0218 */ lw     $t0, 0x0($t0)
 /* 021C */ lw     $t1, 0x0($t0)
-/* 0220 */ lw     $t9, 0x20($t1)  # D_8008C994[7]
+/* 0220 */ lw     $t9, 0x20($t1)  # gDLL_hud[7]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ beqz   $v0, .L24C
@@ -436,10 +436,10 @@ glabel PerchObject_func_470
 /* 0544 */ nop
 /* 0548 */ lw     $gp, 0x18($sp)
 /* 054C */ addiu  $a0, $zero, 0x1
-/* 0550 */ lw     $t3, GOT_D_8008C994($gp)
+/* 0550 */ lw     $t3, GOT_gDLL_hud($gp)
 /* 0554 */ lw     $t3, 0x0($t3)
 /* 0558 */ lw     $t4, 0x0($t3)
-/* 055C */ lw     $t9, 0x20($t4)  # D_8008C994[7]
+/* 055C */ lw     $t9, 0x20($t4)  # gDLL_hud[7]
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ beqz   $v0, .L588

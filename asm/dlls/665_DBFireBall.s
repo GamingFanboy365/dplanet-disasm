@@ -15,18 +15,18 @@ dll_export DBFireBall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80015DAC, 0x10
+got_import vec3fRotate, 0x10
 got_import sqrtf, 0x14
-got_import func_800160E0, 0x18
+got_import arctan2f, 0x18
 got_import dllLoad, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import func_800239C0, 0x24
 got_import func_80059C40, 0x28
 got_import D_8008C950, 0x2C
 got_import func_80022338, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9B8, 0x38
-got_import D_8008C9B4, 0x3C
+got_import gDLL_modgfx, 0x38
+got_import gDLL_expgfx, 0x3C
 got_import dllFree, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
@@ -121,7 +121,7 @@ glabel DBFireBall_setup
 /* 00EC */ swc1   $f18, 0x2C($s0)
 /* 00F0 */ sh     $t1, 0x40($sp)
 /* 00F4 */ lh     $t2, 0x2($s0)
-/* 00F8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 00F8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 00FC */ negu   $t3, $t2
 /* 0100 */ sh     $t3, 0x42($sp)
 /* 0104 */ lh     $t4, 0x0($s0)
@@ -145,14 +145,14 @@ glabel DBFireBall_setup
 /* 014C */ lw     $gp, 0x28($sp)
 /* 0150 */ swc1   $f0, 0x48($sp)
 /* 0154 */ lwc1   $f14, 0x2C($s0)
-/* 0158 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0158 */ lw     $t9, GOT_arctan2f($gp)
 /* 015C */ lwc1   $f12, 0x24($s0)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ sh     $v0, 0x0($s0)
 /* 0170 */ lwc1   $f14, 0x48($sp)
-/* 0174 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0174 */ lw     $t9, GOT_arctan2f($gp)
 /* 0178 */ lwc1   $f12, 0x28($s0)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
@@ -182,7 +182,7 @@ glabel DBFireBall_setup
 /* 01E0 */ or     $a2, $zero, $zero
 /* 01E4 */ lw     $gp, 0x28($sp)
 .L1E8:
-/* 01E8 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 01E8 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 01EC */ addiu  $t0, $zero, -0x1
 /* 01F0 */ sw     $t0, 0x10($sp)
 /* 01F4 */ lw     $t1, 0x0($t1)
@@ -191,7 +191,7 @@ glabel DBFireBall_setup
 /* 0200 */ lw     $t2, 0x0($t1)
 /* 0204 */ addiu  $a1, $zero, 0xD5
 /* 0208 */ or     $a2, $zero, $zero
-/* 020C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 020C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0210 */ or     $a3, $zero, $zero
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -244,7 +244,7 @@ glabel DBFireBall_control
 /* 02C8 */ addiu  $t7, $t7, %lo(data_C8)
 /* 02CC */ lw     $at, 0x0($t7)
 /* 02D0 */ lw     $t0, 0x4($t7)
-/* 02D4 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 02D4 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 02D8 */ sw     $at, 0x0($t6)
 /* 02DC */ sw     $t0, 0x4($t6)
 /* 02E0 */ lw     $t0, 0xC($t7)
@@ -258,7 +258,7 @@ glabel DBFireBall_control
 /* 0300 */ lw     $t3, 0x0($t2)
 /* 0304 */ or     $a0, $s0, $zero
 /* 0308 */ addiu  $a1, $zero, 0x3B9
-/* 030C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 030C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0310 */ or     $a2, $zero, $zero
 /* 0314 */ or     $a3, $zero, $zero
 /* 0318 */ jalr   $t9
@@ -300,14 +300,14 @@ glabel DBFireBall_control
 /* 03A8 */ lw     $gp, 0x38($sp)
 /* 03AC */ swc1   $f0, 0x58($sp)
 /* 03B0 */ lwc1   $f14, 0x2C($s0)
-/* 03B4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 03B4 */ lw     $t9, GOT_arctan2f($gp)
 /* 03B8 */ lwc1   $f12, 0x24($s0)
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ lw     $gp, 0x38($sp)
 /* 03C8 */ sh     $v0, 0x0($s0)
 /* 03CC */ lwc1   $f14, 0x58($sp)
-/* 03D0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 03D0 */ lw     $t9, GOT_arctan2f($gp)
 /* 03D4 */ lwc1   $f12, 0x28($s0)
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
@@ -353,7 +353,7 @@ glabel DBFireBall_control
 /* 0478 */ lw     $gp, 0x38($sp)
 /* 047C */ addiu  $t7, $zero, -0x1
 /* 0480 */ sw     $t7, 0x10($sp)
-/* 0484 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0484 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0488 */ lw     $at, GOT_data($gp)
 /* 048C */ sw     $zero, 0x14($sp)
 /* 0490 */ lw     $t0, 0x0($t0)
@@ -362,7 +362,7 @@ glabel DBFireBall_control
 /* 049C */ lw     $t1, 0x0($t0)
 /* 04A0 */ addiu  $a1, $zero, 0xD1
 /* 04A4 */ or     $a2, $zero, $zero
-/* 04A8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 04A8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 04AC */ or     $a3, $zero, $zero
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
@@ -468,19 +468,19 @@ glabel DBFireBall_free
 /* 0610 */ sw     $gp, 0x18($sp)
 /* 0614 */ sw     $a0, 0x20($sp)
 /* 0618 */ sw     $a1, 0x24($sp)
-/* 061C */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 061C */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0620 */ lw     $a0, 0x20($sp)
 /* 0624 */ lw     $t6, 0x0($t6)
 /* 0628 */ lw     $t7, 0x0($t6)
-/* 062C */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 062C */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ lw     $gp, 0x18($sp)
 /* 063C */ lw     $a0, 0x20($sp)
-/* 0640 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0640 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0644 */ lw     $t8, 0x0($t8)
 /* 0648 */ lw     $t0, 0x0($t8)
-/* 064C */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 064C */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lw     $gp, 0x18($sp)

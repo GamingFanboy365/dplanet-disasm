@@ -20,21 +20,21 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9F4, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_gameplay, 0x18
+got_import gDLL_animseq, 0x1C
 got_import func_80031238, 0x20
 got_import func_8004B984, 0x24
 got_import func_80035000, 0x28
 got_import func_80031080, 0x2C
-got_import D_8008C994, 0x30
+got_import gDLL_hud, 0x30
 got_import func_80014670, 0x34
 got_import func_80023A18, 0x38
 got_import func_800267A4, 0x3C
 got_import func_8002674C, 0x40
 got_import func_800348A0, 0x44
 got_import D_8008C950, 0x48
-got_import func_80016110, 0x4C
-got_import D_8008C9E4, 0x50
+got_import sinCosF_A, 0x4C
+got_import gDLL_curves, 0x50
 dll_gp_relocs
     .word CFSupTreasureCh_setup
     .word CFSupTreasureCh_control
@@ -103,13 +103,13 @@ glabel CFSupTreasureCh_setup
 /* 00AC */ b      .LEC
 /* 00B0 */ sw     $t0, 0x4($s0)
 .LB4:
-/* 00B4 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 00B4 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 00B8 */ lb     $a0, 0xAC($a3)
 /* 00BC */ addiu  $a1, $zero, 0x4
 /* 00C0 */ lw     $t1, 0x0($t1)
 /* 00C4 */ addiu  $a2, $zero, 0x1
 /* 00C8 */ lw     $t2, 0x0($t1)
-/* 00CC */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 00CC */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)
@@ -156,13 +156,13 @@ glabel CFSupTreasureCh_control
 /* 0168 */ addiu  $at, $zero, -0x1
 /* 016C */ beql   $a0, $at, .L1B4
 /* 0170 */ lw     $t2, 0x4($v1)
-/* 0174 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0174 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0178 */ sw     $v1, 0x34($sp)
 /* 017C */ or     $a1, $s0, $zero
 /* 0180 */ lw     $t8, 0x0($t8)
 /* 0184 */ addiu  $a2, $zero, -0x1
 /* 0188 */ lw     $t9, 0x0($t8)
-/* 018C */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 018C */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $v1, 0x34($sp)
@@ -324,13 +324,13 @@ glabel CFSupTreasureCh_free
 /* 03BC */ lbu    $t8, 0x18($t7)
 /* 03C0 */ beql   $t8, $zero, .L3F4
 /* 03C4 */ lw     $ra, 0x1C($sp)
-/* 03C8 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 03C8 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 03CC */ lb     $a0, 0xAC($a3)
 /* 03D0 */ addiu  $a1, $zero, 0x4
 /* 03D4 */ lw     $t9, 0x0($t9)
 /* 03D8 */ or     $a2, $zero, $zero
 /* 03DC */ lw     $t0, 0x0($t9)
-/* 03E0 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 03E0 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
 /* 03EC */ lw     $gp, 0x18($sp)
@@ -438,13 +438,13 @@ glabel CFSupTreasureCh_func_424
 /* 0554 */ andi   $t1, $t9, 0x1
 /* 0558 */ beqz   $t1, .L64C
 /* 055C */ sb     $t9, 0xAF($s0)
-/* 0560 */ lw     $t2, GOT_D_8008C994($gp)
+/* 0560 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 0564 */ sw     $v1, 0x34($sp)
 /* 0568 */ sw     $a2, 0x30($sp)
 /* 056C */ lw     $t2, 0x0($t2)
 /* 0570 */ addiu  $a0, $zero, 0x336
 /* 0574 */ lw     $t3, 0x0($t2)
-/* 0578 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 0578 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 057C */ jalr   $t9
 /* 0580 */ nop
 /* 0584 */ lw     $gp, 0x20($sp)
@@ -828,7 +828,7 @@ glabel CFSupTreasureCh_func_9B8
 .LAF4:
 /* 0AF4 */ lw     $t7, 0x2C($sp)
 /* 0AF8 */ lw     $t8, 0x30($sp)
-/* 0AFC */ lw     $t9, GOT_func_80016110($gp)
+/* 0AFC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B00 */ lwc1   $f8, 0xC($t7)
 /* 0B04 */ swc1   $f8, 0x24($sp)
 /* 0B08 */ lh     $a0, 0x0($t8)
@@ -891,22 +891,22 @@ glabel CFSupTreasureCh_func_BD8
 /* 0BE4 */ addiu  $sp, $sp, -0x20
 /* 0BE8 */ sw     $ra, 0x1C($sp)
 /* 0BEC */ sw     $gp, 0x18($sp)
-/* 0BF0 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0BF0 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0BF4 */ sw     $a1, 0x24($sp)
 /* 0BF8 */ lw     $t6, 0x0($t6)
 /* 0BFC */ lw     $t7, 0x0($t6)
-/* 0C00 */ lw     $t9, 0x40($t7)  # D_8008C9E4[15]
+/* 0C00 */ lw     $t9, 0x40($t7)  # gDLL_curves[15]
 /* 0C04 */ jalr   $t9
 /* 0C08 */ nop
 /* 0C0C */ lw     $gp, 0x18($sp)
 /* 0C10 */ lw     $a1, 0x24($sp)
 /* 0C14 */ bltz   $v0, .LC6C
 /* 0C18 */ or     $a0, $v0, $zero
-/* 0C1C */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0C1C */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0C20 */ sw     $a1, 0x24($sp)
 /* 0C24 */ lw     $t8, 0x0($t8)
 /* 0C28 */ lw     $t0, 0x0($t8)
-/* 0C2C */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 0C2C */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop
 /* 0C38 */ lw     $a1, 0x24($sp)
@@ -938,21 +938,21 @@ glabel CFSupTreasureCh_func_C80
 /* 0C90 */ sw     $ra, 0x1C($sp)
 /* 0C94 */ sw     $gp, 0x18($sp)
 /* 0C98 */ sw     $a0, 0x20($sp)
-/* 0C9C */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0C9C */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0CA0 */ or     $a0, $a1, $zero
 /* 0CA4 */ lw     $t6, 0x0($t6)
 /* 0CA8 */ lw     $t7, 0x0($t6)
-/* 0CAC */ lw     $t9, 0x40($t7)  # D_8008C9E4[15]
+/* 0CAC */ lw     $t9, 0x40($t7)  # gDLL_curves[15]
 /* 0CB0 */ jalr   $t9
 /* 0CB4 */ nop
 /* 0CB8 */ lw     $gp, 0x18($sp)
 /* 0CBC */ bltz   $v0, .LCE8
 /* 0CC0 */ or     $a1, $v0, $zero
-/* 0CC4 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0CC4 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0CC8 */ lw     $a0, 0x20($sp)
 /* 0CCC */ lw     $t8, 0x0($t8)
 /* 0CD0 */ lw     $t0, 0x0($t8)
-/* 0CD4 */ lw     $t9, 0x24($t0)  # D_8008C9E4[8]
+/* 0CD4 */ lw     $t9, 0x24($t0)  # gDLL_curves[8]
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
 /* 0CE0 */ b      .LCF4

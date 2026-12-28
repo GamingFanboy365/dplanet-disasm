@@ -18,13 +18,13 @@ dll_got
 got_import func_800147EC, 0x10
 got_import D_8008C950, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80035000, 0x24
 got_import func_800348A0, 0x28
-got_import func_800155C4, 0x2C
-got_import func_80016144, 0x30
-got_import func_80016110, 0x34
+got_import mathRnd, 0x2C
+got_import sinCosF_B, 0x30
+got_import sinCosF_A, 0x34
 dll_gp_relocs
     .word DBwaterhole_setup
     .word DBwaterhole_control
@@ -230,7 +230,7 @@ glabel DBwaterhole_control
 /* 02B0 */ lw     $t1, 0x64($sp)
 /* 02B4 */ addiu  $t6, $zero, 0x1
 /* 02B8 */ sb     $t6, 0xC($s0)
-/* 02BC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02BC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 02C0 */ sw     $t1, 0x64($sp)
 /* 02C4 */ sw     $v1, 0x44($sp)
 /* 02C8 */ lw     $t7, 0x0($t7)
@@ -240,7 +240,7 @@ glabel DBwaterhole_control
 /* 02D8 */ lw     $t8, 0x0($t7)
 /* 02DC */ lw     $a0, 0x70($sp)
 /* 02E0 */ addiu  $a1, $zero, 0xA45
-/* 02E4 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 02E4 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02E8 */ addiu  $a2, $zero, 0x7F
 /* 02EC */ or     $a3, $zero, $zero
 /* 02F0 */ jalr   $t9
@@ -282,7 +282,7 @@ glabel DBwaterhole_control
 /* 037C */ lw     $t5, 0x8($s0)
 /* 0380 */ bnel   $t5, $zero, .L3DC
 /* 0384 */ lh     $t8, 0xE($s0)
-/* 0388 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0388 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 038C */ sw     $zero, 0x10($sp)
 /* 0390 */ sw     $zero, 0x14($sp)
 /* 0394 */ lw     $t6, 0x0($t6)
@@ -293,7 +293,7 @@ glabel DBwaterhole_control
 /* 03A8 */ lw     $t7, 0x0($t6)
 /* 03AC */ lw     $a0, 0x70($sp)
 /* 03B0 */ addiu  $a1, $zero, 0xA44
-/* 03B4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 03B4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 03B8 */ addiu  $a2, $zero, 0x7F
 /* 03BC */ addiu  $a3, $s0, 0x8
 /* 03C0 */ jalr   $t9
@@ -475,13 +475,13 @@ glabel DBwaterhole_control
 /* 066C */ bltz   $a1, .L65C
 /* 0670 */ nop
 .L674:
-/* 0674 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0674 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0678 */ andi   $t9, $a1, 0xFF
 /* 067C */ or     $a1, $t9, $zero
 /* 0680 */ lw     $t8, 0x0($t8)
 /* 0684 */ ctc1   $t7, $31
 /* 0688 */ lw     $t2, 0x0($t8)
-/* 068C */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 068C */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ b      .L730
@@ -490,11 +490,11 @@ glabel DBwaterhole_control
 /* 06A0 */ lw     $a0, 0x8($s0)
 /* 06A4 */ beql   $a0, $zero, .L6D8
 /* 06A8 */ lh     $t6, 0x1A($t0)
-/* 06AC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 06AC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 06B0 */ sw     $t0, 0x6C($sp)
 /* 06B4 */ lw     $t3, 0x0($t3)
 /* 06B8 */ lw     $t4, 0x0($t3)
-/* 06BC */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 06BC */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 06C0 */ jalr   $t9
 /* 06C4 */ nop
 /* 06C8 */ lw     $gp, 0x30($sp)
@@ -584,12 +584,12 @@ glabel DBwaterhole_free
 /* 07D8 */ lw     $a1, 0x8($v0)
 /* 07DC */ beql   $a1, $zero, .L814
 /* 07E0 */ lw     $ra, 0x1C($sp)
-/* 07E4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 07E4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 07E8 */ sw     $v0, 0x24($sp)
 /* 07EC */ or     $a0, $a1, $zero
 /* 07F0 */ lw     $t6, 0x0($t6)
 /* 07F4 */ lw     $t7, 0x0($t6)
-/* 07F8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 07F8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
 /* 0804 */ lw     $v0, 0x24($sp)
@@ -736,7 +736,7 @@ glabel DBwaterhole_func_924
 /* 09F8 */ b      .LA30
 /* 09FC */ lwc1   $f28, 0xA4($sp)
 .LA00:
-/* 0A00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A00 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A04 */ or     $a0, $zero, $zero
 /* 0A08 */ addiu  $a1, $zero, 0x14
 /* 0A0C */ jalr   $t9
@@ -896,7 +896,7 @@ glabel DBwaterhole_func_924
 /* 0C40 */ nop
 .LC44:
 /* 0C44 */ sll    $t2, $s0, 16
-/* 0C48 */ lw     $t9, GOT_func_80016144($gp)
+/* 0C48 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C4C */ sra    $a0, $t2, 16
 /* 0C50 */ or     $s0, $a0, $zero
 /* 0C54 */ sll    $t4, $a0, 17
@@ -922,7 +922,7 @@ glabel DBwaterhole_func_924
 /* 0CA4 */ mfc1   $t0, $f6
 /* 0CA8 */ nop
 /* 0CAC */ sh     $t0, 0x2($s1)
-/* 0CB0 */ lw     $t9, GOT_func_80016110($gp)
+/* 0CB0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0CB4 */ jalr   $t9
 /* 0CB8 */ nop
 /* 0CBC */ lw     $t2, 0x4($s3)

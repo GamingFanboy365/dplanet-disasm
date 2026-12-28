@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80023A18, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C994, 0x20
-got_import D_8008C9F4, 0x24
+got_import gDLL_hud, 0x20
+got_import gDLL_gameplay, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 dll_gp_relocs
     .word WL_podium_setup
     .word WL_podium_control
@@ -127,13 +127,13 @@ glabel WL_podium_control
 /* 0140 */ nop
 /* 0144 */ bnez   $v0, .L190
 /* 0148 */ lw     $gp, 0x18($sp)
-/* 014C */ lw     $t9, GOT_D_8008C97C($gp)
+/* 014C */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0150 */ addiu  $a0, $zero, 0x2
 /* 0154 */ or     $a1, $s0, $zero
 /* 0158 */ lw     $t9, 0x0($t9)
 /* 015C */ addiu  $a2, $zero, -0x1
 /* 0160 */ lw     $t0, 0x0($t9)
-/* 0164 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0164 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ lw     $gp, 0x18($sp)
@@ -164,12 +164,12 @@ glabel WL_podium_control
 /* 01C8 */ andi   $t7, $t6, 0x4
 /* 01CC */ beql   $t7, $zero, .L290
 /* 01D0 */ lw     $t0, 0x24($sp)
-/* 01D4 */ lw     $t0, GOT_D_8008C994($gp)
+/* 01D4 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 01D8 */ lw     $t8, 0x24($sp)
 /* 01DC */ lw     $t0, 0x0($t0)
 /* 01E0 */ lh     $a0, 0x4($t8)
 /* 01E4 */ lw     $t9, 0x0($t0)
-/* 01E8 */ lw     $t9, 0x20($t9)  # D_8008C994[7]
+/* 01E8 */ lw     $t9, 0x20($t9)  # gDLL_hud[7]
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ beqz   $v0, .L28C
@@ -177,35 +177,35 @@ glabel WL_podium_control
 /* 01FC */ lw     $t1, 0xDC($s0)
 /* 0200 */ bnel   $t1, $zero, .L290
 /* 0204 */ lw     $t0, 0x24($sp)
-/* 0208 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0208 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 020C */ lb     $a0, 0xAC($s0)
 /* 0210 */ lw     $t2, 0x0($t2)
 /* 0214 */ lw     $t3, 0x0($t2)
-/* 0218 */ lw     $t9, 0x40($t3)  # D_8008C9F4[15]
+/* 0218 */ lw     $t9, 0x40($t3)  # gDLL_gameplay[15]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ addiu  $at, $zero, 0x3
 /* 0228 */ bne    $v0, $at, .L25C
 /* 022C */ lw     $gp, 0x18($sp)
-/* 0230 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0230 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0234 */ addiu  $a0, $zero, 0x1
 /* 0238 */ or     $a1, $s0, $zero
 /* 023C */ lw     $t4, 0x0($t4)
 /* 0240 */ addiu  $a2, $zero, -0x1
 /* 0244 */ lw     $t5, 0x0($t4)
-/* 0248 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0248 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ b      .L284
 /* 0258 */ lw     $gp, 0x18($sp)
 .L25C:
-/* 025C */ lw     $t6, GOT_D_8008C97C($gp)
+/* 025C */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0260 */ or     $a0, $zero, $zero
 /* 0264 */ or     $a1, $s0, $zero
 /* 0268 */ lw     $t6, 0x0($t6)
 /* 026C */ addiu  $a2, $zero, -0x1
 /* 0270 */ lw     $t7, 0x0($t6)
-/* 0274 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0274 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x18($sp)
@@ -285,11 +285,11 @@ glabel WL_podium_free
 /* 036C */ lw     $a1, 0x0($v0)
 /* 0370 */ beql   $a1, $zero, .L39C
 /* 0374 */ lw     $ra, 0x1C($sp)
-/* 0378 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0378 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 037C */ or     $a0, $a1, $zero
 /* 0380 */ lw     $t6, 0x0($t6)
 /* 0384 */ lw     $t7, 0x0($t6)
-/* 0388 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0388 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 038C */ jalr   $t9
 /* 0390 */ nop
 /* 0394 */ lw     $gp, 0x18($sp)

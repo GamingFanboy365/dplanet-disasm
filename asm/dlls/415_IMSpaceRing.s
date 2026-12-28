@@ -15,7 +15,7 @@ dll_export IMSpaceRing_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
 got_import func_800239C0, 0x18
 got_import func_80035000, 0x1C
@@ -55,7 +55,7 @@ glabel IMSpaceRing_setup
 /* 0048 */ or     $a0, $zero, $zero
 /* 004C */ sll    $t7, $t6, 8
 /* 0050 */ sh     $t7, 0x0($t8)
-/* 0054 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0054 */ lw     $t9, GOT_mathRnd($gp)
 /* 0058 */ addiu  $a1, $zero, 0x1
 /* 005C */ jalr   $t9
 /* 0060 */ nop

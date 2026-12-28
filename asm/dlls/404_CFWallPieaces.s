@@ -20,7 +20,7 @@ got_import D_8008C950, 0x10
 got_import D_8008C958, 0x14
 got_import func_80035000, 0x18
 got_import func_800588D4, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 dll_gp_relocs
     .word CFWallPieaces_setup
     .word CFWallPieaces_control
@@ -574,7 +574,7 @@ glabel CFWallPieaces_func_564
 /* 0798 */ lhu    $t4, 0x38($s0)
 /* 079C */ beql   $t4, $zero, .L7F0
 /* 07A0 */ sw     $t9, 0x5C($s1)
-/* 07A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07A8 */ or     $a0, $zero, $zero
 /* 07AC */ addiu  $a1, $zero, 0x64
 /* 07B0 */ jalr   $t9

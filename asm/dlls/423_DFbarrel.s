@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008CA14, 0x14
+got_import gDLL_dll54, 0x14
 got_import func_8004454C, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80022338, 0x20
@@ -24,19 +24,19 @@ got_import func_80035000, 0x24
 got_import func_80031080, 0x28
 got_import func_800311E4, 0x2C
 got_import sqrtf, 0x30
-got_import func_80016110, 0x34
-got_import func_80016144, 0x38
+got_import sinCosF_A, 0x34
+got_import sinCosF_B, 0x38
 got_import D_8008C958, 0x3C
 got_import func_80057F1C, 0x40
 got_import func_800239C0, 0x44
 got_import func_80059C40, 0x48
 got_import func_80025F40, 0x4C
-got_import D_8008C9A4, 0x50
+got_import gDLL_amsfx, 0x50
 got_import func_80026940, 0x54
 got_import func_80026128, 0x58
 got_import func_800233F4, 0x5C
 got_import func_800213EC, 0x60
-got_import D_8008C9C4, 0x64
+got_import gDLL_partfx, 0x64
 got_import func_80031238, 0x68
 got_import func_80014670, 0x6C
 dll_gp_relocs
@@ -81,7 +81,7 @@ glabel DFbarrel_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ lhu    $t9, 0xB0($a0)
 /* 005C */ lbu    $t7, 0x1A($t6)
-/* 0060 */ lw     $t1, GOT_D_8008CA14($gp)
+/* 0060 */ lw     $t1, GOT_gDLL_dll54($gp)
 /* 0064 */ ori    $t0, $t9, 0x2000
 /* 0068 */ sll    $t8, $t7, 8
 /* 006C */ sh     $t8, 0x0($a0)
@@ -90,7 +90,7 @@ glabel DFbarrel_setup
 /* 0078 */ addiu  $a2, $zero, 0x21
 /* 007C */ lw     $a1, 0xB8($a0)
 /* 0080 */ lw     $t2, 0x0($t1)
-/* 0084 */ lw     $t9, 0x4($t2)  # D_8008CA14[0]
+/* 0084 */ lw     $t9, 0x4($t2)  # gDLL_dll54[0]
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x18($sp)
@@ -131,11 +131,11 @@ glabel DFbarrel_control
 /* 0110 */ b      .L1A8
 /* 0114 */ sb     $t2, 0xB($a1)
 .L118:
-/* 0118 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 0118 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 011C */ or     $a0, $s0, $zero
 /* 0120 */ lw     $t6, 0x0($t6)
 /* 0124 */ lw     $t7, 0x0($t6)
-/* 0128 */ lw     $t9, 0x8($t7)  # D_8008CA14[1]
+/* 0128 */ lw     $t9, 0x8($t7)  # gDLL_dll54[1]
 /* 012C */ jalr   $t9
 /* 0130 */ nop
 /* 0134 */ bnez   $v0, .L1BC
@@ -202,12 +202,12 @@ glabel DFbarrel_print
 /* 0204 */ lbu    $t6, 0xB($v0)
 /* 0208 */ bnel   $t6, $zero, .L26C
 /* 020C */ lw     $ra, 0x24($sp)
-/* 0210 */ lw     $t7, GOT_D_8008CA14($gp)
+/* 0210 */ lw     $t7, GOT_gDLL_dll54($gp)
 /* 0214 */ sw     $a0, 0x28($sp)
 /* 0218 */ lb     $a1, 0x3F($sp)
 /* 021C */ lw     $t7, 0x0($t7)
 /* 0220 */ lw     $t8, 0x0($t7)
-/* 0224 */ lw     $t9, 0xC($t8)  # D_8008CA14[2]
+/* 0224 */ lw     $t9, 0xC($t8)  # gDLL_dll54[2]
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x20($sp)
@@ -248,10 +248,10 @@ glabel DFbarrel_free
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x18($sp)
 /* 02B0 */ lw     $a0, 0x20($sp)
-/* 02B4 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 02B4 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 02B8 */ lw     $t6, 0x0($t6)
 /* 02BC */ lw     $t7, 0x0($t6)
-/* 02C0 */ lw     $t9, 0x10($t7)  # D_8008CA14[3]
+/* 02C0 */ lw     $t9, 0x10($t7)  # gDLL_dll54[3]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x18($sp)
@@ -358,7 +358,7 @@ glabel DFbarrel_func_304
 /* 0438 */ mtc1   $at, $f10
 /* 043C */ lwc1   $f4, 0x8($s0)
 /* 0440 */ div.s  $f20, $f8, $f2
-/* 0444 */ lw     $t9, GOT_func_80016110($gp)
+/* 0444 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0448 */ lh     $a0, 0x0($s0)
 /* 044C */ mul.s  $f6, $f4, $f10
 /* 0450 */ nop
@@ -370,7 +370,7 @@ glabel DFbarrel_func_304
 /* 0468 */ lw     $gp, 0x48($sp)
 /* 046C */ add.s  $f10, $f8, $f4
 /* 0470 */ swc1   $f10, 0x10($s4)
-/* 0474 */ lw     $t9, GOT_func_80016144($gp)
+/* 0474 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0478 */ lh     $a0, 0x0($s0)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
@@ -731,7 +731,7 @@ glabel DFbarrel_func_960
 /* 099C */ sw     $t6, 0x4C($sp)
 /* 09A0 */ beqz   $v0, .LB98
 /* 09A4 */ lw     $gp, 0x28($sp)
-/* 09A8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 09A8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 09AC */ sw     $zero, 0x10($sp)
 /* 09B0 */ sw     $zero, 0x14($sp)
 /* 09B4 */ lw     $t7, 0x0($t7)
@@ -740,7 +740,7 @@ glabel DFbarrel_func_960
 /* 09C0 */ lw     $t8, 0x0($t7)
 /* 09C4 */ addiu  $a1, $zero, 0x372
 /* 09C8 */ addiu  $a2, $zero, 0x7F
-/* 09CC */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 09CC */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 09D0 */ or     $a3, $zero, $zero
 /* 09D4 */ jalr   $t9
 /* 09D8 */ nop
@@ -789,7 +789,7 @@ glabel DFbarrel_func_960
 /* 0A84 */ lw     $gp, 0x28($sp)
 /* 0A88 */ addiu  $t5, $zero, -0x1
 /* 0A8C */ sw     $t5, 0x10($sp)
-/* 0A90 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0A90 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0A94 */ sw     $zero, 0x14($sp)
 /* 0A98 */ or     $a0, $s0, $zero
 /* 0A9C */ lw     $t6, 0x0($t6)
@@ -797,13 +797,13 @@ glabel DFbarrel_func_960
 /* 0AA4 */ or     $a2, $zero, $zero
 /* 0AA8 */ lw     $t7, 0x0($t6)
 /* 0AAC */ or     $a3, $zero, $zero
-/* 0AB0 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0AB0 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ lw     $gp, 0x28($sp)
 /* 0AC0 */ addiu  $t8, $zero, -0x1
 /* 0AC4 */ sw     $t8, 0x10($sp)
-/* 0AC8 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0AC8 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0ACC */ sw     $zero, 0x14($sp)
 /* 0AD0 */ or     $a0, $s0, $zero
 /* 0AD4 */ lw     $t0, 0x0($t0)
@@ -811,7 +811,7 @@ glabel DFbarrel_func_960
 /* 0ADC */ or     $a2, $zero, $zero
 /* 0AE0 */ lw     $t1, 0x0($t0)
 /* 0AE4 */ or     $a3, $zero, $zero
-/* 0AE8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0AE8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0AEC */ jalr   $t9
 /* 0AF0 */ nop
 /* 0AF4 */ lw     $gp, 0x28($sp)

@@ -18,8 +18,8 @@ dll_got
 got_import D_8008C950, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C9A4, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import func_800147EC, 0x24
 got_import func_80035000, 0x28
 dll_gp_relocs
@@ -110,7 +110,7 @@ glabel SB_CageKyte_control
 /* 0104 */ lh     $t5, 0x4($s1)
 /* 0108 */ bgtzl  $t5, .L25C
 /* 010C */ lw     $ra, 0x34($sp)
-/* 0110 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0110 */ lw     $t9, GOT_mathRnd($gp)
 /* 0114 */ or     $a0, $zero, $zero
 /* 0118 */ addiu  $a1, $zero, 0xA
 /* 011C */ jalr   $t9
@@ -123,7 +123,7 @@ glabel SB_CageKyte_control
 .L138:
 /* 0138 */ addiu  $v0, $zero, 0x1
 .L13C:
-/* 013C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 013C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0140 */ sll    $t6, $v0, 1
 /* 0144 */ addiu  $t7, $sp, 0x4C
 /* 0148 */ addu   $t8, $t6, $t7
@@ -135,14 +135,14 @@ glabel SB_CageKyte_control
 /* 0160 */ lw     $t0, 0x0($t9)
 /* 0164 */ or     $a0, $s0, $zero
 /* 0168 */ addiu  $a2, $zero, 0x7F
-/* 016C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 016C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0170 */ or     $a3, $zero, $zero
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x30($sp)
 /* 0180 */ addiu  $a0, $zero, 0x190
 /* 0184 */ addiu  $a1, $zero, 0x258
-/* 0188 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0188 */ lw     $t9, GOT_mathRnd($gp)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x30($sp)
@@ -157,7 +157,7 @@ glabel SB_CageKyte_control
 /* 01B4 */ andi   $t4, $t3, 0x1
 /* 01B8 */ beqz   $t4, .L1F8
 /* 01BC */ sb     $t3, 0xAF($s0)
-/* 01C0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01C0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01C4 */ sw     $zero, 0x10($sp)
 /* 01C8 */ sw     $zero, 0x14($sp)
 /* 01CC */ lw     $t5, 0x0($t5)
@@ -166,7 +166,7 @@ glabel SB_CageKyte_control
 /* 01D8 */ lw     $t6, 0x0($t5)
 /* 01DC */ addiu  $a1, $zero, 0x287
 /* 01E0 */ addiu  $a2, $zero, 0x7F
-/* 01E4 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 01E4 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 01E8 */ or     $a3, $s1, $zero
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
@@ -176,22 +176,22 @@ glabel SB_CageKyte_control
 /* 01FC */ beql   $t7, $zero, .L25C
 /* 0200 */ lw     $ra, 0x34($sp)
 /* 0204 */ lbu    $t8, 0xAF($s0)
-/* 0208 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0208 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 020C */ ori    $t0, $t8, 0x8
 /* 0210 */ sb     $t0, 0xAF($s0)
 /* 0214 */ lw     $t1, 0x0($t1)
 /* 0218 */ lw     $a0, 0x0($s1)
 /* 021C */ lw     $t2, 0x0($t1)
-/* 0220 */ lw     $t9, 0x24($t2)  # D_8008C9A4[8]
+/* 0220 */ lw     $t9, 0x24($t2)  # gDLL_amsfx[8]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ bnez   $v0, .L258
 /* 0230 */ lw     $gp, 0x30($sp)
-/* 0234 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0234 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0238 */ lw     $a0, 0x0($s1)
 /* 023C */ lw     $t3, 0x0($t3)
 /* 0240 */ lw     $t4, 0x0($t3)
-/* 0244 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 0244 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x30($sp)
@@ -265,11 +265,11 @@ glabel SB_CageKyte_free
 /* 032C */ lw     $a1, 0x0($v0)
 /* 0330 */ beql   $a1, $zero, .L35C
 /* 0334 */ lw     $ra, 0x1C($sp)
-/* 0338 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0338 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 033C */ or     $a0, $a1, $zero
 /* 0340 */ lw     $t6, 0x0($t6)
 /* 0344 */ lw     $t7, 0x0($t6)
-/* 0348 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0348 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x18($sp)

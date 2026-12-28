@@ -15,25 +15,25 @@ dll_export MagicDust_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import mathRnd, 0x10
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C9F0, 0x24
+got_import gDLL_objcollide, 0x24
 got_import func_80031980, 0x28
-got_import D_8008C9C4, 0x2C
+got_import gDLL_partfx, 0x2C
 got_import D_8008C950, 0x30
-got_import D_8008C9A4, 0x34
+got_import gDLL_amsfx, 0x34
 got_import D_8008C958, 0x38
-got_import D_8008C9B4, 0x3C
+got_import gDLL_expgfx, 0x3C
 got_import func_800239C0, 0x40
 got_import func_80022338, 0x44
 got_import func_80022274, 0x48
 got_import sqrtf, 0x4C
 got_import func_800162C8, 0x50
 got_import func_800147EC, 0x54
-got_import D_8008C97C, 0x58
+got_import gDLL_animseq, 0x58
 got_import func_8003168C, 0x5C
 got_import func_80014670, 0x60
 got_import func_80035000, 0x64
@@ -70,7 +70,7 @@ glabel MagicDust_setup
 /* 0038 */ sw     $s0, 0x20($sp)
 /* 003C */ sw     $a1, 0x5C($sp)
 /* 0040 */ sw     $a2, 0x60($sp)
-/* 0044 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0044 */ lw     $t9, GOT_mathRnd($gp)
 /* 0048 */ lw     $s0, 0xB8($s1)
 /* 004C */ addiu  $t6, $zero, 0x3
 /* 0050 */ sb     $t6, 0x47($sp)
@@ -80,7 +80,7 @@ glabel MagicDust_setup
 /* 0060 */ lw     $gp, 0x28($sp)
 /* 0064 */ sw     $v0, 0x54($sp)
 /* 0068 */ addiu  $a0, $zero, 0x27
-/* 006C */ lw     $t9, GOT_func_800155C4($gp)
+/* 006C */ lw     $t9, GOT_mathRnd($gp)
 /* 0070 */ addiu  $a1, $zero, 0x2C
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
@@ -90,7 +90,7 @@ glabel MagicDust_setup
 /* 0088 */ cvt.s.w $f6, $f4
 /* 008C */ lw     $gp, 0x28($sp)
 /* 0090 */ lh     $a0, 0x56($sp)
-/* 0094 */ lw     $t9, GOT_func_80016110($gp)
+/* 0094 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0098 */ sw     $a0, 0x38($sp)
 /* 009C */ div.s  $f10, $f6, $f8
 /* 00A0 */ jalr   $t9
@@ -100,7 +100,7 @@ glabel MagicDust_setup
 /* 00B0 */ lw     $a0, 0x38($sp)
 /* 00B4 */ mul.s  $f18, $f0, $f16
 /* 00B8 */ swc1   $f18, 0x24($s1)
-/* 00BC */ lw     $t9, GOT_func_80016144($gp)
+/* 00BC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lwc1   $f4, 0x50($sp)
@@ -109,7 +109,7 @@ glabel MagicDust_setup
 /* 00D4 */ mul.s  $f6, $f0, $f4
 /* 00D8 */ addiu  $a1, $zero, 0x32
 /* 00DC */ swc1   $f6, 0x2C($s1)
-/* 00E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ mtc1   $v0, $f8
@@ -260,7 +260,7 @@ glabel MagicDust_setup
 /* 0304 */ andi   $t1, $t0, 0x2000
 /* 0308 */ beql   $t1, $zero, .L3A0
 /* 030C */ lhu    $t0, 0xB0($s1)
-/* 0310 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 0310 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 0314 */ lui    $a2, 0x4
 /* 0318 */ ori    $a2, $a2, 0x7
 /* 031C */ lw     $t2, 0x0($t2)
@@ -268,13 +268,13 @@ glabel MagicDust_setup
 /* 0324 */ or     $a1, $zero, $zero
 /* 0328 */ lw     $t3, 0x0($t2)
 /* 032C */ or     $a3, $zero, $zero
-/* 0330 */ lw     $t9, 0x4($t3)  # D_8008C9F0[0]
+/* 0330 */ lw     $t9, 0x4($t3)  # gDLL_objcollide[0]
 /* 0334 */ jalr   $t9
 /* 0338 */ nop
 /* 033C */ lw     $gp, 0x28($sp)
 /* 0340 */ addiu  $t4, $sp, 0x47
 /* 0344 */ sw     $t4, 0x10($sp)
-/* 0348 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 0348 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 034C */ lw     $a2, GOT_data($gp)
 /* 0350 */ or     $a0, $s0, $zero
 /* 0354 */ lw     $t5, 0x0($t5)
@@ -282,16 +282,16 @@ glabel MagicDust_setup
 /* 035C */ addiu  $a3, $s0, 0x260
 /* 0360 */ lw     $t7, 0x0($t5)
 /* 0364 */ addiu  $a2, $a2, %lo(data_0)
-/* 0368 */ lw     $t9, 0xC($t7)  # D_8008C9F0[2]
+/* 0368 */ lw     $t9, 0xC($t7)  # gDLL_objcollide[2]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x28($sp)
 /* 0378 */ or     $a0, $s1, $zero
 /* 037C */ or     $a1, $s0, $zero
-/* 0380 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 0380 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 0384 */ lw     $t6, 0x0($t6)
 /* 0388 */ lw     $t8, 0x0($t6)
-/* 038C */ lw     $t9, 0x20($t8)  # D_8008C9F0[7]
+/* 038C */ lw     $t9, 0x20($t8)  # gDLL_objcollide[7]
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x28($sp)
@@ -385,7 +385,7 @@ glabel MagicDust_control
 /* 04D0 */ addiu  $t8, $sp, 0x52
 /* 04D4 */ bnel   $t6, $zero, .L5B8
 /* 04D8 */ andi   $t3, $v1, 0x2
-/* 04DC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 04DC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 04E0 */ sb     $zero, 0x52($sp)
 /* 04E4 */ lhu    $a1, 0x26A($s1)
 /* 04E8 */ lw     $t1, 0x0($t1)
@@ -394,7 +394,7 @@ glabel MagicDust_control
 /* 04F4 */ lw     $t9, 0x0($t1)
 /* 04F8 */ lui    $a3, 0x1
 /* 04FC */ ori    $a3, $a3, 0x2
-/* 0500 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0500 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0504 */ or     $a0, $s0, $zero
 /* 0508 */ or     $a2, $zero, $zero
 /* 050C */ jalr   $t9
@@ -402,7 +402,7 @@ glabel MagicDust_control
 /* 0514 */ lw     $gp, 0x30($sp)
 /* 0518 */ addiu  $t0, $zero, 0x1
 /* 051C */ sb     $t0, 0x52($sp)
-/* 0520 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0520 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0524 */ lhu    $a1, 0x26A($s1)
 /* 0528 */ addiu  $t2, $zero, -0x1
 /* 052C */ lw     $t4, 0x0($t4)
@@ -412,7 +412,7 @@ glabel MagicDust_control
 /* 053C */ lw     $t5, 0x0($t4)
 /* 0540 */ lui    $a3, 0x1
 /* 0544 */ ori    $a3, $a3, 0x2
-/* 0548 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0548 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 054C */ or     $a0, $s0, $zero
 /* 0550 */ or     $a2, $zero, $zero
 /* 0554 */ jalr   $t9
@@ -420,7 +420,7 @@ glabel MagicDust_control
 /* 055C */ lw     $gp, 0x30($sp)
 /* 0560 */ addiu  $t6, $zero, 0x2
 /* 0564 */ sb     $t6, 0x52($sp)
-/* 0568 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0568 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 056C */ lhu    $a1, 0x26A($s1)
 /* 0570 */ addiu  $t7, $zero, -0x1
 /* 0574 */ lw     $t1, 0x0($t1)
@@ -430,7 +430,7 @@ glabel MagicDust_control
 /* 0584 */ lw     $t0, 0x0($t1)
 /* 0588 */ lui    $a3, 0x1
 /* 058C */ ori    $a3, $a3, 0x2
-/* 0590 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0590 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0594 */ or     $a0, $s0, $zero
 /* 0598 */ or     $a2, $zero, $zero
 /* 059C */ jalr   $t9
@@ -456,7 +456,7 @@ glabel MagicDust_control
 /* 05E8 */ lh     $t9, 0x270($s1)
 /* 05EC */ bgezl  $t9, .L64C
 /* 05F0 */ lh     $t5, 0x6($s0)
-/* 05F4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 05F4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 05F8 */ sw     $zero, 0x10($sp)
 /* 05FC */ sw     $zero, 0x14($sp)
 /* 0600 */ lw     $t2, 0x0($t2)
@@ -465,14 +465,14 @@ glabel MagicDust_control
 /* 060C */ lw     $t3, 0x0($t2)
 /* 0610 */ addiu  $a1, $zero, 0xBA1
 /* 0614 */ addiu  $a2, $zero, 0x7F
-/* 0618 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0618 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 061C */ or     $a3, $zero, $zero
 /* 0620 */ jalr   $t9
 /* 0624 */ nop
 /* 0628 */ lw     $gp, 0x30($sp)
 /* 062C */ addiu  $a0, $zero, 0xF0
 /* 0630 */ addiu  $a1, $zero, 0x12C
-/* 0634 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0634 */ lw     $t9, GOT_mathRnd($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $gp, 0x30($sp)
@@ -486,7 +486,7 @@ glabel MagicDust_control
 /* 065C */ beql   $t6, $zero, .L6A0
 /* 0660 */ lw     $v0, 0x64($s0)
 /* 0664 */ lw     $v0, 0x64($s0)
-/* 0668 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0668 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 066C */ or     $a0, $s0, $zero
 /* 0670 */ lw     $t7, 0x30($v0)
 /* 0674 */ or     $a1, $s1, $zero
@@ -494,7 +494,7 @@ glabel MagicDust_control
 /* 067C */ sw     $t8, 0x30($v0)
 /* 0680 */ lw     $t1, 0x0($t1)
 /* 0684 */ lw     $t0, 0x0($t1)
-/* 0688 */ lw     $t9, 0x20($t0)  # D_8008C9F0[7]
+/* 0688 */ lw     $t9, 0x20($t0)  # gDLL_objcollide[7]
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ b      .LEE8
@@ -556,7 +556,7 @@ glabel MagicDust_control
 .L76C:
 /* 076C */ bnel   $t9, $zero, .L7E8
 /* 0770 */ lbu    $v1, 0x272($s1)
-/* 0774 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0774 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0778 */ lhu    $a1, 0x268($s1)
 /* 077C */ addiu  $t2, $zero, -0x1
 /* 0780 */ lw     $t3, 0x0($t3)
@@ -565,14 +565,14 @@ glabel MagicDust_control
 /* 078C */ lw     $t5, 0x0($t3)
 /* 0790 */ or     $a0, $s0, $zero
 /* 0794 */ or     $a2, $zero, $zero
-/* 0798 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0798 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 079C */ addiu  $a3, $zero, 0x1
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ lw     $gp, 0x30($sp)
 /* 07AC */ lhu    $a1, 0x268($s1)
 /* 07B0 */ addiu  $t4, $zero, -0x1
-/* 07B4 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 07B4 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 07B8 */ sw     $t4, 0x10($sp)
 /* 07BC */ sw     $zero, 0x14($sp)
 /* 07C0 */ lw     $t6, 0x0($t6)
@@ -580,7 +580,7 @@ glabel MagicDust_control
 /* 07C8 */ or     $a2, $zero, $zero
 /* 07CC */ lw     $t7, 0x0($t6)
 /* 07D0 */ addiu  $a3, $zero, 0x1
-/* 07D4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 07D4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 07D8 */ jalr   $t9
 /* 07DC */ nop
 /* 07E0 */ lw     $gp, 0x30($sp)
@@ -601,14 +601,14 @@ glabel MagicDust_control
 /* 0814 */ bc1f   .L8F0
 /* 0818 */ nop
 /* 081C */ mtc1   $at, $f6
-/* 0820 */ lw     $t5, GOT_D_8008C9B4($gp)
+/* 0820 */ lw     $t5, GOT_gDLL_expgfx($gp)
 /* 0824 */ sb     $t2, 0x272($s1)
 /* 0828 */ sb     $t3, 0x272($s1)
 /* 082C */ swc1   $f6, 0x264($s1)
 /* 0830 */ lw     $t5, 0x0($t5)
 /* 0834 */ or     $a0, $s0, $zero
 /* 0838 */ lw     $t4, 0x0($t5)
-/* 083C */ lw     $t9, 0x18($t4)  # D_8008C9B4[5]
+/* 083C */ lw     $t9, 0x18($t4)  # gDLL_expgfx[5]
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ lw     $t6, 0x30($s0)
@@ -618,7 +618,7 @@ glabel MagicDust_control
 /* 0858 */ nop
 /* 085C */ sb     $v1, 0x53($sp)
 .L860:
-/* 0860 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0860 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0864 */ lhu    $a1, 0x268($s1)
 /* 0868 */ addiu  $t7, $zero, -0x1
 /* 086C */ lw     $t1, 0x0($t1)
@@ -628,7 +628,7 @@ glabel MagicDust_control
 /* 087C */ lw     $t0, 0x0($t1)
 /* 0880 */ or     $a0, $s0, $zero
 /* 0884 */ or     $a2, $zero, $zero
-/* 0888 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0888 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 088C */ addiu  $a3, $zero, 0x1
 /* 0890 */ jalr   $t9
 /* 0894 */ nop
@@ -639,7 +639,7 @@ glabel MagicDust_control
 /* 08A8 */ bnez   $t2, .L860
 /* 08AC */ sb     $t2, 0x53($sp)
 .L8B0:
-/* 08B0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 08B0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 08B4 */ addiu  $t3, $zero, 0x1
 /* 08B8 */ sb     $t3, 0x36($s0)
 /* 08BC */ lw     $t5, 0x0($t5)
@@ -649,7 +649,7 @@ glabel MagicDust_control
 /* 08CC */ lw     $t4, 0x0($t5)
 /* 08D0 */ or     $a0, $s0, $zero
 /* 08D4 */ addiu  $a1, $zero, 0xB2B
-/* 08D8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 08D8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 08DC */ addiu  $a2, $zero, 0x7F
 /* 08E0 */ or     $a3, $zero, $zero
 /* 08E4 */ jalr   $t9
@@ -707,34 +707,34 @@ glabel MagicDust_control
 .L9A8:
 /* 09A8 */ bnel   $v1, $zero, .LD14
 /* 09AC */ lw     $t1, 0x9C($sp)
-/* 09B0 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 09B0 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 09B4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 09B8 */ or     $a0, $s0, $zero
 /* 09BC */ lw     $t2, 0x0($t2)
 /* 09C0 */ or     $a1, $s1, $zero
 /* 09C4 */ lw     $a2, 0x0($a2)
 /* 09C8 */ lw     $t3, 0x0($t2)
-/* 09CC */ lw     $t9, 0x10($t3)  # D_8008C9F0[3]
+/* 09CC */ lw     $t9, 0x10($t3)  # gDLL_objcollide[3]
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x30($sp)
 /* 09DC */ or     $a0, $s0, $zero
 /* 09E0 */ or     $a1, $s1, $zero
-/* 09E4 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 09E4 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 09E8 */ lw     $t5, 0x0($t5)
 /* 09EC */ lw     $t4, 0x0($t5)
-/* 09F0 */ lw     $t9, 0x14($t4)  # D_8008C9F0[4]
+/* 09F0 */ lw     $t9, 0x14($t4)  # gDLL_objcollide[4]
 /* 09F4 */ jalr   $t9
 /* 09F8 */ nop
 /* 09FC */ lw     $gp, 0x30($sp)
 /* 0A00 */ or     $a0, $s0, $zero
 /* 0A04 */ or     $a1, $s1, $zero
-/* 0A08 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 0A08 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 0A0C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0A10 */ lw     $t6, 0x0($t6)
 /* 0A14 */ lw     $a2, 0x0($a2)
 /* 0A18 */ lw     $t7, 0x0($t6)
-/* 0A1C */ lw     $t9, 0x18($t7)  # D_8008C9F0[5]
+/* 0A1C */ lw     $t9, 0x18($t7)  # gDLL_objcollide[5]
 /* 0A20 */ jalr   $t9
 /* 0A24 */ nop
 /* 0A28 */ lb     $t8, 0x25D($s1)
@@ -815,7 +815,7 @@ glabel MagicDust_control
 /* 0B48 */ bltz   $a2, .LB38
 /* 0B4C */ nop
 .LB50:
-/* 0B50 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0B50 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0B54 */ sw     $zero, 0x10($sp)
 /* 0B58 */ sw     $zero, 0x14($sp)
 /* 0B5C */ lw     $t2, 0x0($t2)
@@ -824,7 +824,7 @@ glabel MagicDust_control
 /* 0B68 */ lw     $t3, 0x0($t2)
 /* 0B6C */ ctc1   $t1, $31
 /* 0B70 */ andi   $t0, $a2, 0xFF
-/* 0B74 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0B74 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0B78 */ or     $a2, $t0, $zero
 /* 0B7C */ or     $a3, $zero, $zero
 /* 0B80 */ jalr   $t9
@@ -970,13 +970,13 @@ glabel MagicDust_control
 /* 0D98 */ nop
 /* 0D9C */ bnez   $v0, .LE18
 /* 0DA0 */ lw     $gp, 0x30($sp)
-/* 0DA4 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0DA4 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0DA8 */ lh     $a0, 0x26E($s1)
 /* 0DAC */ or     $a1, $zero, $zero
 /* 0DB0 */ lw     $t0, 0x0($t0)
 /* 0DB4 */ or     $a2, $zero, $zero
 /* 0DB8 */ lw     $t2, 0x0($t0)
-/* 0DBC */ lw     $t9, 0x7C($t2)  # D_8008C97C[30]
+/* 0DBC */ lw     $t9, 0x7C($t2)  # gDLL_animseq[30]
 /* 0DC0 */ jalr   $t9
 /* 0DC4 */ nop
 /* 0DC8 */ lw     $gp, 0x30($sp)
@@ -1008,20 +1008,20 @@ glabel MagicDust_control
 /* 0E2C */ or     $a2, $s1, $zero
 /* 0E30 */ lw     $gp, 0x30($sp)
 .LE34:
-/* 0E34 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0E34 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0E38 */ addiu  $t4, $zero, 0x1
 /* 0E3C */ sb     $t4, 0x36($s0)
 /* 0E40 */ lw     $t6, 0x0($t6)
 /* 0E44 */ or     $a0, $s0, $zero
 /* 0E48 */ lw     $t7, 0x0($t6)
-/* 0E4C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0E4C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0E50 */ jalr   $t9
 /* 0E54 */ nop
 /* 0E58 */ addiu  $v1, $zero, 0xA
 /* 0E5C */ lw     $gp, 0x30($sp)
 /* 0E60 */ sb     $v1, 0x53($sp)
 .LE64:
-/* 0E64 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0E64 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0E68 */ lhu    $a1, 0x268($s1)
 /* 0E6C */ addiu  $t8, $zero, -0x1
 /* 0E70 */ lw     $t1, 0x0($t1)
@@ -1030,7 +1030,7 @@ glabel MagicDust_control
 /* 0E7C */ lw     $t0, 0x0($t1)
 /* 0E80 */ or     $a0, $s0, $zero
 /* 0E84 */ or     $a2, $zero, $zero
-/* 0E88 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0E88 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0E8C */ addiu  $a3, $zero, 0x1
 /* 0E90 */ jalr   $t9
 /* 0E94 */ nop
@@ -1040,7 +1040,7 @@ glabel MagicDust_control
 /* 0EA4 */ andi   $t2, $v1, 0xFF
 /* 0EA8 */ bnez   $t2, .LE64
 /* 0EAC */ sb     $t2, 0x53($sp)
-/* 0EB0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0EB0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0EB4 */ lhu    $a1, 0x26C($s1)
 /* 0EB8 */ sw     $zero, 0x18($sp)
 /* 0EBC */ lw     $t3, 0x0($t3)
@@ -1049,7 +1049,7 @@ glabel MagicDust_control
 /* 0EC8 */ lw     $t5, 0x0($t3)
 /* 0ECC */ or     $a0, $s0, $zero
 /* 0ED0 */ addiu  $a2, $zero, 0x7F
-/* 0ED4 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0ED4 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0ED8 */ or     $a3, $zero, $zero
 /* 0EDC */ jalr   $t9
 /* 0EE0 */ nop

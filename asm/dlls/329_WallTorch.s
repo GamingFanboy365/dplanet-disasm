@@ -20,10 +20,10 @@ got_import dllLoad, 0x14
 got_import dllFree, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001621C, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80031238, 0x28
 got_import func_80035000, 0x2C
-got_import D_8008C9B8, 0x30
+got_import gDLL_modgfx, 0x30
 got_import func_80031080, 0x34
 dll_gp_relocs
     .word WallTorch_setup
@@ -157,7 +157,7 @@ glabel WallTorch_control
 /* 01AC */ nop
 /* 01B0 */ bc1fl  .L230
 /* 01B4 */ lw     $t8, 0x58($sp)
-/* 01B8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 01B8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 01BC */ sw     $zero, 0x10($sp)
 /* 01C0 */ sw     $zero, 0x14($sp)
 /* 01C4 */ lw     $t4, 0x0($t4)
@@ -166,7 +166,7 @@ glabel WallTorch_control
 /* 01D0 */ lw     $t5, 0x0($t4)
 /* 01D4 */ addiu  $a1, $zero, 0x1D3
 /* 01D8 */ addiu  $a2, $zero, 0x7F
-/* 01DC */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 01DC */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 01E0 */ or     $a3, $s0, $zero
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
@@ -179,10 +179,10 @@ glabel WallTorch_control
 /* 0200 */ nop
 /* 0204 */ bc1fl  .L230
 /* 0208 */ lw     $t8, 0x58($sp)
-/* 020C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 020C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0210 */ lw     $t7, 0x0($t7)
 /* 0214 */ lw     $t6, 0x0($t7)
-/* 0218 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0218 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
@@ -289,13 +289,13 @@ glabel WallTorch_free
 /* 0374 */ sw     $ra, 0x1C($sp)
 /* 0378 */ sw     $gp, 0x18($sp)
 /* 037C */ sw     $a1, 0x2C($sp)
-/* 0380 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0380 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0384 */ lw     $v0, 0xB8($a0)
 /* 0388 */ sw     $a0, 0x28($sp)
 /* 038C */ lw     $t6, 0x0($t6)
 /* 0390 */ sw     $v0, 0x24($sp)
 /* 0394 */ lw     $t7, 0x0($t6)
-/* 0398 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0398 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lw     $v0, 0x24($sp)
@@ -314,11 +314,11 @@ glabel WallTorch_free
 .L3D8:
 /* 03D8 */ beqz   $a0, .L408
 /* 03DC */ nop
-/* 03E0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 03E0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 03E4 */ sw     $v0, 0x24($sp)
 /* 03E8 */ lw     $t2, 0x0($t2)
 /* 03EC */ lw     $t3, 0x0($t2)
-/* 03F0 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 03F0 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $v0, 0x24($sp)

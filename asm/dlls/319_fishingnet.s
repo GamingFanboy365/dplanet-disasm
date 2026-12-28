@@ -23,7 +23,7 @@ dll_got
 got_import D_8008C958, 0x10
 got_import func_80024108, 0x14
 got_import func_80035000, 0x18
-got_import func_800160E0, 0x1C
+got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
 got_import func_80031F6C, 0x24
 got_import func_80023914, 0x28
@@ -178,7 +178,7 @@ glabel fishingnet_func_DC
 /* 01B4 */ lw     $gp, 0x30($sp)
 /* 01B8 */ lwc1   $f6, 0x0($s0)
 /* 01BC */ lwc1   $f8, 0x0($s2)
-/* 01C0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 01C0 */ lw     $t9, GOT_arctan2f($gp)
 /* 01C4 */ lwc1   $f10, 0x8($s0)
 /* 01C8 */ lwc1   $f16, 0x8($s2)
 /* 01CC */ sub.s  $f12, $f6, $f8
@@ -202,7 +202,7 @@ glabel fishingnet_func_DC
 /* 0214 */ lw     $gp, 0x30($sp)
 /* 0218 */ lwc1   $f18, 0x4($s0)
 /* 021C */ lwc1   $f4, 0x4($s2)
-/* 0220 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0220 */ lw     $t9, GOT_arctan2f($gp)
 /* 0224 */ mov.s  $f14, $f0
 /* 0228 */ sub.s  $f12, $f18, $f4
 /* 022C */ jalr   $t9

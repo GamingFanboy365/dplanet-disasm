@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80035000, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_expgfx, 0x18
 dll_gp_relocs
     .word VFP_coreplathol_setup
     .word VFP_coreplathol_print
@@ -141,10 +141,10 @@ glabel VFP_coreplathol_free
 /* 0168 */ sw     $ra, 0x1C($sp)
 /* 016C */ sw     $gp, 0x18($sp)
 /* 0170 */ sw     $a1, 0x24($sp)
-/* 0174 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0174 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0178 */ lw     $t6, 0x0($t6)
 /* 017C */ lw     $t7, 0x0($t6)
-/* 0180 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0180 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x18($sp)

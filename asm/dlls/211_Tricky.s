@@ -39,16 +39,16 @@ got_import func_80014670, 0x10
 got_import func_800147EC, 0x14
 got_import func_80030EF0, 0x18
 got_import func_80039590, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_gameplay, 0x20
 got_import func_80023914, 0x24
 got_import func_80045D58, 0x28
-got_import D_8008C9F0, 0x2C
-got_import D_8008C9E0, 0x30
+got_import gDLL_objcollide, 0x2C
+got_import gDLL_walkgroups, 0x30
 got_import func_80044810, 0x34
 got_page   1, 0x38
-got_import D_8008C994, 0x3C
-got_import func_800155C4, 0x40
-got_import D_8008C9A4, 0x44
+got_import gDLL_hud, 0x3C
+got_import mathRnd, 0x40
+got_import gDLL_amsfx, 0x44
 got_import func_80031238, 0x48
 got_import func_800233F4, 0x4C
 got_import func_800213EC, 0x50
@@ -60,31 +60,31 @@ got_import func_80034BC0, 0x64
 got_import func_80035000, 0x68
 got_import func_800395D8, 0x6C
 got_import func_80031080, 0x70
-got_import D_8008C9B4, 0x74
-got_import D_8008C9B8, 0x78
-got_import D_8008C97C, 0x7C
+got_import gDLL_expgfx, 0x74
+got_import gDLL_modgfx, 0x78
+got_import gDLL_animseq, 0x7C
 got_import func_80023D30, 0x80
 got_import func_800162C8, 0x84
-got_import D_8008C9D4, 0x88
-got_import D_8008C9E4, 0x8C
+got_import gDLL_subtitles, 0x88
+got_import gDLL_curves, 0x8C
 got_import func_80016298, 0x90
 got_import func_800053B0, 0x94
 got_import func_80044448, 0x98
 got_import func_800311E4, 0x9C
-got_import func_80016110, 0xA0
-got_import func_80016144, 0xA4
+got_import sinCosF_A, 0xA0
+got_import sinCosF_B, 0xA4
 got_import func_80016348, 0xA8
 got_import func_800162F8, 0xAC
 got_import func_800162F4, 0xB0
-got_import func_800160E0, 0xB4
-got_import func_80015DAC, 0xB8
+got_import arctan2f, 0xB4
+got_import vec3fRotate, 0xB8
 got_import func_80039610, 0xBC
 got_import func_800396B0, 0xC0
 got_import func_8002493C, 0xC4
 got_import sqrtf, 0xC8
 got_import func_800240BC, 0xCC
 got_import func_80031F6C, 0xD0
-got_import D_8008C9C4, 0xD4
+got_import gDLL_partfx, 0xD4
 got_import func_80041328, 0xD8
 got_import func_80041210, 0xDC
 got_import func_80041040, 0xE0
@@ -101,7 +101,7 @@ got_import func_80025F40, 0x108
 got_import dllLoad, 0x10C
 got_import dllFree, 0x110
 got_import func_80022338, 0x114
-got_import D_8008CA0C, 0x118
+got_import gDLL_baddiecontrol, 0x118
 got_import func_8003159C, 0x11C
 got_import func_8001625C, 0x120
 got_import func_800349C0, 0x124
@@ -318,10 +318,10 @@ glabel Tricky_setup
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x38($sp)
-/* 0218 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0218 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 021C */ lw     $t9, 0x0($t9)
 /* 0220 */ lw     $t0, 0x0($t9)
-/* 0224 */ lw     $t9, 0x94($t0)  # D_8008C9F4[36]
+/* 0224 */ lw     $t9, 0x94($t0)  # gDLL_gameplay[36]
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x38($sp)
@@ -338,7 +338,7 @@ glabel Tricky_setup
 /* 025C */ addiu  $a0, $s0, 0xCC
 /* 0260 */ lui    $a1, 0x200
 /* 0264 */ lw     $t1, GOT_data($gp)
-/* 0268 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0268 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 026C */ addiu  $a2, $zero, 0xA7
 /* 0270 */ addiu  $t1, $t1, %lo(data_EC)
 /* 0274 */ addu   $t2, $v0, $t1
@@ -354,13 +354,13 @@ glabel Tricky_setup
 /* 029C */ sw     $a0, 0x40($sp)
 /* 02A0 */ addiu  $a3, $zero, 0x1
 /* 02A4 */ lw     $t4, 0x0($t3)
-/* 02A8 */ lw     $t9, 0x4($t4)  # D_8008C9F0[0]
+/* 02A8 */ lw     $t9, 0x4($t4)  # gDLL_objcollide[0]
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ lw     $gp, 0x38($sp)
 /* 02B8 */ addiu  $t5, $zero, 0x2
 /* 02BC */ sw     $t5, 0x10($sp)
-/* 02C0 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 02C0 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 02C4 */ lw     $s0, 0x40($sp)
 /* 02C8 */ lw     $a2, GOT_data($gp)
 /* 02CC */ lw     $t6, 0x0($t6)
@@ -369,14 +369,14 @@ glabel Tricky_setup
 /* 02D8 */ lw     $t7, 0x0($t6)
 /* 02DC */ or     $a0, $s0, $zero
 /* 02E0 */ addiu  $a2, $a2, %lo(data_94)
-/* 02E4 */ lw     $t9, 0x8($t7)  # D_8008C9F0[1]
+/* 02E4 */ lw     $t9, 0x8($t7)  # gDLL_objcollide[1]
 /* 02E8 */ addiu  $a3, $a3, %lo(data_A0)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x38($sp)
 /* 02F8 */ addiu  $t8, $sp, 0x50
 /* 02FC */ sw     $t8, 0x10($sp)
-/* 0300 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0300 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0304 */ lw     $a2, GOT_data($gp)
 /* 0308 */ lw     $a3, GOT_data($gp)
 /* 030C */ lw     $t0, 0x0($t0)
@@ -385,14 +385,14 @@ glabel Tricky_setup
 /* 0318 */ lw     $t1, 0x0($t0)
 /* 031C */ addiu  $a2, $a2, %lo(data_74)
 /* 0320 */ addiu  $a3, $a3, %lo(data_8C)
-/* 0324 */ lw     $t9, 0xC($t1)  # D_8008C9F0[2]
+/* 0324 */ lw     $t9, 0xC($t1)  # gDLL_objcollide[2]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x38($sp)
-/* 0334 */ lw     $t2, GOT_D_8008C9E0($gp)
+/* 0334 */ lw     $t2, GOT_gDLL_walkgroups($gp)
 /* 0338 */ lw     $t2, 0x0($t2)
 /* 033C */ lw     $t3, 0x0($t2)
-/* 0340 */ lw     $t9, 0x4($t3)  # D_8008C9E0[0]
+/* 0340 */ lw     $t9, 0x4($t3)  # gDLL_walkgroups[0]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x38($sp)
@@ -503,10 +503,10 @@ glabel Tricky_control
 /* 04D4 */ sw     $a0, 0x10($s0)
 /* 04D8 */ sw     $a0, 0xC($s0)
 .L4DC:
-/* 04DC */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 04DC */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 04E0 */ lw     $t6, 0x0($t6)
 /* 04E4 */ lw     $t7, 0x0($t6)
-/* 04E8 */ lw     $t9, 0x4($t7)  # D_8008C9E0[0]
+/* 04E8 */ lw     $t9, 0x4($t7)  # gDLL_walkgroups[0]
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x30($sp)
@@ -518,12 +518,12 @@ glabel Tricky_control
 /* 0504 */ andi   $t1, $v1, 0x4000
 /* 0508 */ bnel   $t1, $zero, .L560
 /* 050C */ addiu  $at, $zero, -0x4201
-/* 0510 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 0510 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 0514 */ or     $a0, $s1, $zero
 /* 0518 */ addiu  $a1, $s0, 0xCC
 /* 051C */ lw     $t2, 0x0($t2)
 /* 0520 */ lw     $t3, 0x0($t2)
-/* 0524 */ lw     $t9, 0x20($t3)  # D_8008C9F0[7]
+/* 0524 */ lw     $t9, 0x20($t3)  # gDLL_objcollide[7]
 /* 0528 */ jalr   $t9
 /* 052C */ nop
 /* 0530 */ lw     $gp, 0x30($sp)
@@ -557,12 +557,12 @@ glabel Tricky_control
 /* 0598 */ lw     $gp, 0x30($sp)
 /* 059C */ sw     $zero, 0x28($s0)
 .L5A0:
-/* 05A0 */ lw     $t6, GOT_D_8008C994($gp)
+/* 05A0 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 05A4 */ addiu  $a0, $sp, 0x50
 /* 05A8 */ addiu  $a1, $zero, 0x6
 /* 05AC */ lw     $t6, 0x0($t6)
 /* 05B0 */ lw     $t7, 0x0($t6)
-/* 05B4 */ lw     $t9, 0x24($t7)  # D_8008C994[8]
+/* 05B4 */ lw     $t9, 0x24($t7)  # gDLL_hud[8]
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
 /* 05C0 */ lbu    $v1, 0x18($s0)
@@ -630,13 +630,13 @@ glabel Tricky_control
 /* 069C */ lw     $gp, 0x30($sp)
 /* 06A0 */ addiu  $a0, $zero, 0x32
 /* 06A4 */ addiu  $a1, $zero, 0x33
-/* 06A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
 /* 06B4 */ lw     $gp, 0x30($sp)
 /* 06B8 */ sw     $zero, 0x10($sp)
 /* 06BC */ sw     $zero, 0x14($sp)
-/* 06C0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 06C0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 06C4 */ sw     $zero, 0x18($sp)
 /* 06C8 */ or     $a0, $s1, $zero
 /* 06CC */ lw     $t7, 0x0($t7)
@@ -644,7 +644,7 @@ glabel Tricky_control
 /* 06D4 */ addiu  $a2, $zero, 0x7F
 /* 06D8 */ lw     $t9, 0x0($t7)
 /* 06DC */ or     $a3, $zero, $zero
-/* 06E0 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 06E0 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lw     $a0, 0x28($s0)
@@ -901,11 +901,11 @@ glabel Tricky_control
 /* 0A80 */ b      .LAC4
 /* 0A84 */ sb     $zero, 0x1A($s0)
 .LA88:
-/* 0A88 */ lw     $t5, GOT_D_8008C994($gp)
+/* 0A88 */ lw     $t5, GOT_gDLL_hud($gp)
 /* 0A8C */ or     $a0, $zero, $zero
 /* 0A90 */ lw     $t5, 0x0($t5)
 /* 0A94 */ lw     $t8, 0x0($t5)
-/* 0A98 */ lw     $t9, 0x20($t8)  # D_8008C994[7]
+/* 0A98 */ lw     $t9, 0x20($t8)  # gDLL_hud[7]
 /* 0A9C */ jalr   $t9
 /* 0AA0 */ nop
 /* 0AA4 */ beqz   $v0, .LAC4
@@ -1263,18 +1263,18 @@ glabel Tricky_free
 /* 0FBC */ nop
 /* 0FC0 */ lw     $gp, 0x20($sp)
 /* 0FC4 */ or     $a0, $s1, $zero
-/* 0FC8 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0FC8 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0FCC */ lw     $t6, 0x0($t6)
 /* 0FD0 */ lw     $t7, 0x0($t6)
-/* 0FD4 */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 0FD4 */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0FD8 */ jalr   $t9
 /* 0FDC */ nop
 /* 0FE0 */ lw     $gp, 0x20($sp)
 /* 0FE4 */ or     $a0, $s1, $zero
-/* 0FE8 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0FE8 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0FEC */ lw     $t8, 0x0($t8)
 /* 0FF0 */ lw     $t0, 0x0($t8)
-/* 0FF4 */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 0FF4 */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0FF8 */ jalr   $t9
 /* 0FFC */ nop
 /* 1000 */ lw     $t1, 0x2C($sp)
@@ -1619,7 +1619,7 @@ glabel Tricky_func_1408
 /* 1420 */ sw     $a0, 0x28($sp)
 /* 1424 */ sw     $a1, 0x2C($sp)
 /* 1428 */ lw     $t6, 0x28($sp)
-/* 142C */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 142C */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 1430 */ lw     $a0, 0x2C($sp)
 /* 1434 */ lw     $a3, 0xB8($t6)
 /* 1438 */ lw     $t7, 0x0($t7)
@@ -1628,7 +1628,7 @@ glabel Tricky_func_1408
 /* 1444 */ lw     $t8, 0x0($t7)
 /* 1448 */ addiu  $a2, $zero, 0x3
 /* 144C */ addiu  $a0, $a0, 0xC
-/* 1450 */ lw     $t9, 0x18($t8)  # D_8008C9E0[5]
+/* 1450 */ lw     $t9, 0x18($t8)  # gDLL_walkgroups[5]
 /* 1454 */ jalr   $t9
 /* 1458 */ nop
 /* 145C */ lw     $a3, 0x24($sp)
@@ -1817,11 +1817,11 @@ glabel Tricky_func_1624
 /* 16D8 */ bnel   $v0, $at, .L1748
 /* 16DC */ lbu    $v1, 0x98($s2)
 .L16E0:
-/* 16E0 */ lw     $t5, GOT_D_8008C994($gp)
+/* 16E0 */ lw     $t5, GOT_gDLL_hud($gp)
 /* 16E4 */ or     $a0, $zero, $zero
 /* 16E8 */ lw     $t5, 0x0($t5)
 /* 16EC */ lw     $t6, 0x0($t5)
-/* 16F0 */ lw     $t9, 0x20($t6)  # D_8008C994[7]
+/* 16F0 */ lw     $t9, 0x20($t6)  # gDLL_hud[7]
 /* 16F4 */ jalr   $t9
 /* 16F8 */ nop
 /* 16FC */ beqz   $v0, .L170C
@@ -1835,11 +1835,11 @@ glabel Tricky_func_1624
 /* 1718 */ lh     $t0, 0xA0($s3)
 /* 171C */ bnel   $t0, $zero, .L1748
 /* 1720 */ lbu    $v1, 0x98($s2)
-/* 1724 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 1724 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 1728 */ lb     $a0, 0x63($s2)
 /* 172C */ lw     $t1, 0x0($t1)
 /* 1730 */ lw     $t2, 0x0($t1)
-/* 1734 */ lw     $t9, 0x4C($t2)  # D_8008C97C[18]
+/* 1734 */ lw     $t9, 0x4C($t2)  # gDLL_animseq[18]
 /* 1738 */ jalr   $t9
 /* 173C */ nop
 /* 1740 */ lw     $gp, 0x38($sp)
@@ -1890,7 +1890,7 @@ glabel Tricky_func_1624
 /* 17DC */ b      .L1820
 /* 17E0 */ or     $v0, $zero, $zero
 .L17E4:
-/* 17E4 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 17E4 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 17E8 */ addiu  $t7, $zero, 0x1
 /* 17EC */ sw     $t7, 0x18($sp)
 /* 17F0 */ lw     $t8, 0x0($t8)
@@ -1899,7 +1899,7 @@ glabel Tricky_func_1624
 /* 17FC */ lw     $t0, 0x0($t8)
 /* 1800 */ or     $a0, $s3, $zero
 /* 1804 */ or     $a1, $s2, $zero
-/* 1808 */ lw     $t9, 0x78($t0)  # D_8008C97C[29]
+/* 1808 */ lw     $t9, 0x78($t0)  # gDLL_animseq[29]
 /* 180C */ addiu  $a2, $zero, 0x2
 /* 1810 */ or     $a3, $zero, $zero
 /* 1814 */ jalr   $t9
@@ -1923,12 +1923,12 @@ glabel Tricky_func_183C
 /* 1850 */ sw     $gp, 0x18($sp)
 /* 1854 */ sw     $a1, 0x24($sp)
 /* 1858 */ or     $a2, $a0, $zero
-/* 185C */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 185C */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 1860 */ addiu  $a0, $a2, 0xC
 /* 1864 */ or     $a1, $zero, $zero
 /* 1868 */ lw     $t6, 0x0($t6)
 /* 186C */ lw     $t7, 0x0($t6)
-/* 1870 */ lw     $t9, 0x8($t7)  # D_8008C9E0[1]
+/* 1870 */ lw     $t9, 0x8($t7)  # gDLL_walkgroups[1]
 /* 1874 */ jalr   $t9
 /* 1878 */ nop
 /* 187C */ lw     $gp, 0x18($sp)
@@ -2034,7 +2034,7 @@ glabel Tricky_func_18C4
 /* 19F4 */ addiu  $a0, $zero, 0xA
 /* 19F8 */ addiu  $a1, $zero, 0xC
 /* 19FC */ swc1   $f4, 0x5F8($s0)
-/* 1A00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A00 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A04 */ jalr   $t9
 /* 1A08 */ nop
 /* 1A0C */ lw     $gp, 0x20($sp)
@@ -2080,7 +2080,7 @@ glabel Tricky_func_18C4
 /* 1AA4 */ nop
 /* 1AA8 */ bc1fl  .L1B08
 /* 1AAC */ lw     $a2, 0x8($s0)
-/* 1AB0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1AB0 */ lw     $t9, GOT_mathRnd($gp)
 /* 1AB4 */ addiu  $a0, $zero, 0xD
 /* 1AB8 */ addiu  $a1, $zero, 0x11
 /* 1ABC */ jalr   $t9
@@ -2137,12 +2137,12 @@ glabel Tricky_func_18C4
 /* 1B7C */ lh     $a0, 0x2A($sp)
 /* 1B80 */ beqz   $t3, .L1C44
 /* 1B84 */ sb     $v0, 0x2E($sp)
-/* 1B88 */ lw     $t4, GOT_D_8008C994($gp)
+/* 1B88 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 1B8C */ sh     $v1, 0x28($sp)
 /* 1B90 */ sh     $a0, 0x2A($sp)
 /* 1B94 */ lw     $t4, 0x0($t4)
 /* 1B98 */ lw     $t5, 0x0($t4)
-/* 1B9C */ lw     $t9, 0x28($t5)  # D_8008C994[9]
+/* 1B9C */ lw     $t9, 0x28($t5)  # gDLL_hud[9]
 /* 1BA0 */ jalr   $t9
 /* 1BA4 */ nop
 /* 1BA8 */ lh     $v1, 0x28($sp)
@@ -2154,10 +2154,10 @@ glabel Tricky_func_18C4
 /* 1BC0 */ andi   $t6, $v0, 0x1
 /* 1BC4 */ beqz   $t6, .L1C3C
 /* 1BC8 */ andi   $t4, $v0, 0xFFF7
-/* 1BCC */ lw     $t7, GOT_D_8008C994($gp)
+/* 1BCC */ lw     $t7, GOT_gDLL_hud($gp)
 /* 1BD0 */ lw     $t7, 0x0($t7)
 /* 1BD4 */ lw     $t8, 0x0($t7)
-/* 1BD8 */ lw     $t9, 0x20($t8)  # D_8008C994[7]
+/* 1BD8 */ lw     $t9, 0x20($t8)  # gDLL_hud[7]
 /* 1BDC */ jalr   $t9
 /* 1BE0 */ nop
 /* 1BE4 */ beqz   $v0, .L1F28
@@ -2252,12 +2252,12 @@ glabel Tricky_func_18C4
 /* 1D34 */ lw     $gp, 0x20($sp)
 /* 1D38 */ or     $a0, $zero, $zero
 /* 1D3C */ addiu  $a1, $zero, 0xA
-/* 1D40 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D40 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D44 */ jalr   $t9
 /* 1D48 */ nop
 /* 1D4C */ bnez   $v0, .L1D9C
 /* 1D50 */ lw     $gp, 0x20($sp)
-/* 1D54 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D54 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D58 */ addiu  $a0, $zero, 0xA
 /* 1D5C */ addiu  $a1, $zero, 0xC
 /* 1D60 */ jalr   $t9
@@ -2348,7 +2348,7 @@ glabel Tricky_func_18C4
 /* 1EA4 */ addiu  $a0, $zero, 0xA
 /* 1EA8 */ swc1   $f10, 0x5F8($s0)
 /* 1EAC */ swc1   $f16, 0x5FC($s0)
-/* 1EB0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1EB0 */ lw     $t9, GOT_mathRnd($gp)
 /* 1EB4 */ addiu  $a1, $zero, 0xC
 /* 1EB8 */ jalr   $t9
 /* 1EBC */ nop
@@ -2410,13 +2410,13 @@ glabel Tricky_func_1F3C
 /* 1F8C */ b      .L23A8
 /* 1F90 */ lw     $ra, 0x2C($sp)
 .L1F94:
-/* 1F94 */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 1F94 */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 1F98 */ addiu  $a0, $v1, 0xC
 /* 1F9C */ addiu  $a1, $zero, -0x1
 /* 1FA0 */ lw     $t6, 0x0($t6)
 /* 1FA4 */ addiu  $a2, $zero, 0x2
 /* 1FA8 */ lw     $t7, 0x0($t6)
-/* 1FAC */ lw     $t9, 0x18($t7)  # D_8008C9E0[5]
+/* 1FAC */ lw     $t9, 0x18($t7)  # gDLL_walkgroups[5]
 /* 1FB0 */ jalr   $t9
 /* 1FB4 */ nop
 /* 1FB8 */ lui    $at, 0x3F80
@@ -2467,7 +2467,7 @@ glabel Tricky_func_1F3C
 /* 205C */ lw     $gp, 0x28($sp)
 /* 2060 */ lw     $t0, 0x4C($s0)
 /* 2064 */ mtc1   $zero, $f10
-/* 2068 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 2068 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 206C */ addiu  $t2, $zero, 0x2
 /* 2070 */ ori    $t1, $t0, 0x10
 /* 2074 */ sw     $t1, 0x4C($s0)
@@ -2480,7 +2480,7 @@ glabel Tricky_func_1F3C
 /* 2090 */ lw     $t4, 0x0($t3)
 /* 2094 */ lw     $a0, 0x40($sp)
 /* 2098 */ addiu  $a1, $zero, 0x48
-/* 209C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 209C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 20A0 */ addiu  $a2, $zero, 0x7F
 /* 20A4 */ or     $a3, $zero, $zero
 /* 20A8 */ jalr   $t9
@@ -2531,11 +2531,11 @@ glabel Tricky_func_1F3C
 /* 2158 */ slt    $at, $t5, $t6
 /* 215C */ beql   $at, $zero, .L21E4
 /* 2160 */ lbu    $t2, 0x0($v0)
-/* 2164 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 2164 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 2168 */ lw     $a0, 0x5E8($s0)
 /* 216C */ lw     $t7, 0x0($t7)
 /* 2170 */ lw     $t8, 0x0($t7)
-/* 2174 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 2174 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 2178 */ jalr   $t9
 /* 217C */ nop
 /* 2180 */ lw     $gp, 0x28($sp)
@@ -2548,10 +2548,10 @@ glabel Tricky_func_1F3C
 /* 219C */ addiu  $a2, $a2, %lo(data_4+2)
 /* 21A0 */ lw     $gp, 0x28($sp)
 /* 21A4 */ addiu  $a0, $zero, 0xBD
-/* 21A8 */ lw     $t0, GOT_D_8008C9D4($gp)
+/* 21A8 */ lw     $t0, GOT_gDLL_subtitles($gp)
 /* 21AC */ lw     $t0, 0x0($t0)
 /* 21B0 */ lw     $t1, 0x0($t0)
-/* 21B4 */ lw     $t9, 0x10($t1)  # D_8008C9D4[3]
+/* 21B4 */ lw     $t9, 0x10($t1)  # gDLL_subtitles[3]
 /* 21B8 */ jalr   $t9
 /* 21BC */ nop
 /* 21C0 */ lw     $gp, 0x28($sp)
@@ -2570,11 +2570,11 @@ glabel Tricky_func_1F3C
 /* 21F0 */ slt    $at, $t2, $t3
 /* 21F4 */ beql   $at, $zero, .L227C
 /* 21F8 */ sb     $t8, 0x1A($s0)
-/* 21FC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 21FC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 2200 */ lw     $a0, 0x5E8($s0)
 /* 2204 */ lw     $t4, 0x0($t4)
 /* 2208 */ lw     $t5, 0x0($t4)
-/* 220C */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 220C */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 2210 */ jalr   $t9
 /* 2214 */ nop
 /* 2218 */ lw     $gp, 0x28($sp)
@@ -2587,10 +2587,10 @@ glabel Tricky_func_1F3C
 /* 2234 */ addiu  $a2, $a2, %lo(data_0)
 /* 2238 */ lw     $gp, 0x28($sp)
 /* 223C */ addiu  $a0, $zero, 0xBC
-/* 2240 */ lw     $t6, GOT_D_8008C9D4($gp)
+/* 2240 */ lw     $t6, GOT_gDLL_subtitles($gp)
 /* 2244 */ lw     $t6, 0x0($t6)
 /* 2248 */ lw     $t7, 0x0($t6)
-/* 224C */ lw     $t9, 0x10($t7)  # D_8008C9D4[3]
+/* 224C */ lw     $t9, 0x10($t7)  # gDLL_subtitles[3]
 /* 2250 */ jalr   $t9
 /* 2254 */ nop
 /* 2258 */ lw     $gp, 0x28($sp)
@@ -2657,7 +2657,7 @@ glabel Tricky_func_1F3C
 /* 2344 */ lw     $gp, 0x28($sp)
 /* 2348 */ lw     $v0, 0x4($s0)
 /* 234C */ lw     $t5, 0x5FC($s0)
-/* 2350 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 2350 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 2354 */ lbu    $t4, 0x0($v0)
 /* 2358 */ subu   $t6, $t4, $t5
 /* 235C */ sb     $t6, 0x0($v0)
@@ -2668,7 +2668,7 @@ glabel Tricky_func_1F3C
 /* 2370 */ lw     $t0, 0x0($t0)
 /* 2374 */ lw     $a0, 0x5E8($s0)
 /* 2378 */ lw     $t1, 0x0($t0)
-/* 237C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 237C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 2380 */ jalr   $t9
 /* 2384 */ nop
 /* 2388 */ lw     $gp, 0x28($sp)
@@ -2708,33 +2708,33 @@ glabel Tricky_func_23B8
 /* 2400 */ jr     $t6
 /* 2404 */ nop
 .L2408:
-/* 2408 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 2408 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 240C */ lw     $a0, 0x2C($s0)
 /* 2410 */ addiu  $a1, $zero, -0x1
 /* 2414 */ lw     $t7, 0x0($t7)
 /* 2418 */ addiu  $a2, $zero, 0x2
 /* 241C */ lw     $t8, 0x0($t7)
-/* 2420 */ lw     $t9, 0x1C($t8)  # D_8008C9E0[6]
+/* 2420 */ lw     $t9, 0x1C($t8)  # gDLL_walkgroups[6]
 /* 2424 */ jalr   $t9
 /* 2428 */ nop
 /* 242C */ lw     $gp, 0x28($sp)
 /* 2430 */ lw     $a0, 0x1C($v0)
 /* 2434 */ sw     $v0, 0x38($sp)
-/* 2438 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 2438 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 243C */ lw     $t1, 0x0($t1)
 /* 2440 */ lw     $t2, 0x0($t1)
-/* 2444 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 2444 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 2448 */ jalr   $t9
 /* 244C */ nop
 /* 2450 */ lw     $gp, 0x28($sp)
 /* 2454 */ lw     $v1, 0x38($sp)
 /* 2458 */ sw     $v0, 0x5EC($s0)
-/* 245C */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 245C */ lw     $t3, GOT_gDLL_curves($gp)
 /* 2460 */ sw     $v1, 0x5E4($s0)
 /* 2464 */ lw     $a0, 0x20($v1)
 /* 2468 */ lw     $t3, 0x0($t3)
 /* 246C */ lw     $t4, 0x0($t3)
-/* 2470 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 2470 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 2474 */ jalr   $t9
 /* 2478 */ nop
 /* 247C */ lw     $gp, 0x28($sp)
@@ -2769,11 +2769,11 @@ glabel Tricky_func_23B8
 /* 24E8 */ lw     $gp, 0x28($sp)
 /* 24EC */ lw     $a0, 0x40($sp)
 /* 24F0 */ or     $a1, $zero, $zero
-/* 24F4 */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 24F4 */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 24F8 */ addiu  $a0, $a0, 0xC
 /* 24FC */ lw     $t4, 0x0($t4)
 /* 2500 */ lw     $t9, 0x0($t4)
-/* 2504 */ lw     $t9, 0x8($t9)  # D_8008C9E0[1]
+/* 2504 */ lw     $t9, 0x8($t9)  # gDLL_walkgroups[1]
 /* 2508 */ jalr   $t9
 /* 250C */ nop
 /* 2510 */ lw     $t5, 0x5EC($s0)
@@ -2822,13 +2822,13 @@ glabel Tricky_func_23B8
 /* 25B8 */ b      .L2914
 /* 25BC */ sb     $t3, 0x1A($s0)
 .L25C0:
-/* 25C0 */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 25C0 */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 25C4 */ lw     $a0, 0x40($sp)
 /* 25C8 */ or     $a1, $zero, $zero
 /* 25CC */ lw     $t4, 0x0($t4)
 /* 25D0 */ addiu  $a0, $a0, 0xC
 /* 25D4 */ lw     $t9, 0x0($t4)
-/* 25D8 */ lw     $t9, 0x8($t9)  # D_8008C9E0[1]
+/* 25D8 */ lw     $t9, 0x8($t9)  # gDLL_walkgroups[1]
 /* 25DC */ jalr   $t9
 /* 25E0 */ nop
 /* 25E4 */ bnez   $v0, .L2914
@@ -2848,7 +2848,7 @@ glabel Tricky_func_23B8
 /* 2618 */ lw     $t0, 0x5E8($s0)
 /* 261C */ lw     $v1, 0x5E4($s0)
 /* 2620 */ lw     $at, GOT_ro($gp)
-/* 2624 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 2624 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 2628 */ addiu  $a1, $zero, 0x48
 /* 262C */ lwc1   $f8, %lo(ro_980)($at)
 /* 2630 */ addiu  $a2, $zero, 0x7F
@@ -2868,7 +2868,7 @@ glabel Tricky_func_23B8
 /* 2668 */ sw     $zero, 0x10($sp)
 /* 266C */ lw     $t8, 0x0($t7)
 /* 2670 */ lw     $a0, 0x40($sp)
-/* 2674 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 2674 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 2678 */ jalr   $t9
 /* 267C */ nop
 /* 2680 */ lw     $gp, 0x28($sp)
@@ -2922,12 +2922,12 @@ glabel Tricky_func_23B8
 /* 2738 */ lw     $t1, 0x14($t8)
 /* 273C */ beq    $t1, $v0, .L2770
 /* 2740 */ nop
-/* 2744 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 2744 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 2748 */ sw     $t0, 0x5E4($s0)
 /* 274C */ lw     $a0, 0x1C($a1)
 /* 2750 */ lw     $t2, 0x0($t2)
 /* 2754 */ lw     $t3, 0x0($t2)
-/* 2758 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 2758 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 275C */ jalr   $t9
 /* 2760 */ nop
 /* 2764 */ lw     $gp, 0x28($sp)
@@ -2937,11 +2937,11 @@ glabel Tricky_func_23B8
 /* 2770 */ bne    $v1, $a0, .L2724
 /* 2774 */ addiu  $a1, $a1, 0x4
 .L2778:
-/* 2778 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 2778 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 277C */ lw     $a0, 0x5F0($s0)
 /* 2780 */ lw     $t4, 0x0($t4)
 /* 2784 */ lw     $t5, 0x0($t4)
-/* 2788 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 2788 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 278C */ jalr   $t9
 /* 2790 */ nop
 /* 2794 */ lw     $gp, 0x28($sp)
@@ -2972,12 +2972,12 @@ glabel Tricky_func_23B8
 /* 27F0 */ lw     $t8, 0x14($t7)
 /* 27F4 */ beq    $t8, $v0, .L2828
 /* 27F8 */ nop
-/* 27FC */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 27FC */ lw     $t1, GOT_gDLL_curves($gp)
 /* 2800 */ sw     $t0, 0x5E4($s0)
 /* 2804 */ lw     $a0, 0x1C($a1)
 /* 2808 */ lw     $t1, 0x0($t1)
 /* 280C */ lw     $t2, 0x0($t1)
-/* 2810 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 2810 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 2814 */ jalr   $t9
 /* 2818 */ nop
 /* 281C */ lw     $gp, 0x28($sp)
@@ -3016,24 +3016,24 @@ glabel Tricky_func_23B8
 /* 2894 */ b      .L2914
 /* 2898 */ sb     $t6, 0x1A($s0)
 .L289C:
-/* 289C */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 289C */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 28A0 */ lw     $a0, 0x40($sp)
 /* 28A4 */ or     $a1, $zero, $zero
 /* 28A8 */ lw     $t7, 0x0($t7)
 /* 28AC */ addiu  $a0, $a0, 0xC
 /* 28B0 */ lw     $t8, 0x0($t7)
-/* 28B4 */ lw     $t9, 0x8($t8)  # D_8008C9E0[1]
+/* 28B4 */ lw     $t9, 0x8($t8)  # gDLL_walkgroups[1]
 /* 28B8 */ jalr   $t9
 /* 28BC */ nop
 /* 28C0 */ lw     $gp, 0x28($sp)
 /* 28C4 */ sw     $v0, 0x30($sp)
 /* 28C8 */ lw     $a0, 0x8($s0)
-/* 28CC */ lw     $t1, GOT_D_8008C9E0($gp)
+/* 28CC */ lw     $t1, GOT_gDLL_walkgroups($gp)
 /* 28D0 */ or     $a1, $zero, $zero
 /* 28D4 */ addiu  $a0, $a0, 0xC
 /* 28D8 */ lw     $t1, 0x0($t1)
 /* 28DC */ lw     $t2, 0x0($t1)
-/* 28E0 */ lw     $t9, 0x8($t2)  # D_8008C9E0[1]
+/* 28E0 */ lw     $t9, 0x8($t2)  # gDLL_walkgroups[1]
 /* 28E4 */ jalr   $t9
 /* 28E8 */ nop
 /* 28EC */ lw     $t3, 0x30($sp)
@@ -3082,12 +3082,12 @@ glabel Tricky_func_2938
 /* 2980 */ jr     $t6
 /* 2984 */ nop
 .L2988:
-/* 2988 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 2988 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 298C */ lw     $t7, 0x5E8($s0)
 /* 2990 */ lw     $t8, 0x0($t8)
 /* 2994 */ lw     $a0, 0x1C($t7)
 /* 2998 */ lw     $t9, 0x0($t8)
-/* 299C */ lw     $t9, 0x1C($t9)  # D_8008C9E4[6]
+/* 299C */ lw     $t9, 0x1C($t9)  # gDLL_curves[6]
 /* 29A0 */ jalr   $t9
 /* 29A4 */ nop
 /* 29A8 */ lw     $gp, 0x18($sp)
@@ -3102,13 +3102,13 @@ glabel Tricky_func_2938
 /* 29CC */ addiu  $t0, $zero, 0x1
 /* 29D0 */ sb     $t0, 0x1A($s0)
 .L29D4:
-/* 29D4 */ lw     $t1, GOT_D_8008C9E0($gp)
+/* 29D4 */ lw     $t1, GOT_gDLL_walkgroups($gp)
 /* 29D8 */ lw     $a0, 0x20($sp)
 /* 29DC */ or     $a1, $zero, $zero
 /* 29E0 */ lw     $t1, 0x0($t1)
 /* 29E4 */ addiu  $a0, $a0, 0xC
 /* 29E8 */ lw     $t2, 0x0($t1)
-/* 29EC */ lw     $t9, 0x8($t2)  # D_8008C9E0[1]
+/* 29EC */ lw     $t9, 0x8($t2)  # gDLL_walkgroups[1]
 /* 29F0 */ jalr   $t9
 /* 29F4 */ nop
 /* 29F8 */ lw     $t3, 0x5EC($s0)
@@ -3148,13 +3148,13 @@ glabel Tricky_func_2938
 /* 2A78 */ b      .L2ABC
 /* 2A7C */ swc1   $f4, 0x5F0($s0)
 .L2A80:
-/* 2A80 */ lw     $t0, GOT_D_8008C9E0($gp)
+/* 2A80 */ lw     $t0, GOT_gDLL_walkgroups($gp)
 /* 2A84 */ lw     $a0, 0x20($sp)
 /* 2A88 */ or     $a1, $zero, $zero
 /* 2A8C */ lw     $t0, 0x0($t0)
 /* 2A90 */ addiu  $a0, $a0, 0xC
 /* 2A94 */ lw     $t1, 0x0($t0)
-/* 2A98 */ lw     $t9, 0x8($t1)  # D_8008C9E0[1]
+/* 2A98 */ lw     $t9, 0x8($t1)  # gDLL_walkgroups[1]
 /* 2A9C */ jalr   $t9
 /* 2AA0 */ nop
 /* 2AA4 */ bnez   $v0, .L2B3C
@@ -3182,11 +3182,11 @@ glabel Tricky_func_2938
 /* 2AF4 */ lw     $gp, 0x18($sp)
 /* 2AF8 */ lw     $a0, 0x20($sp)
 /* 2AFC */ or     $a1, $zero, $zero
-/* 2B00 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 2B00 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 2B04 */ addiu  $a0, $a0, 0xC
 /* 2B08 */ lw     $t7, 0x0($t7)
 /* 2B0C */ lw     $t8, 0x0($t7)
-/* 2B10 */ lw     $t9, 0x8($t8)  # D_8008C9E0[1]
+/* 2B10 */ lw     $t9, 0x8($t8)  # gDLL_walkgroups[1]
 /* 2B14 */ jalr   $t9
 /* 2B18 */ nop
 /* 2B1C */ beqz   $v0, .L2B3C
@@ -3252,7 +3252,7 @@ glabel Tricky_func_2B50
 /* 2BF4 */ swc1   $f4, 0x5F0($s0)
 .L2BF8:
 /* 2BF8 */ lw     $t8, 0x4C($s0)
-/* 2BFC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 2BFC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 2C00 */ addiu  $a0, $zero, 0x4
 /* 2C04 */ ori    $t9, $t8, 0x4010
 /* 2C08 */ sw     $t9, 0x4C($s0)
@@ -3260,7 +3260,7 @@ glabel Tricky_func_2B50
 /* 2C10 */ lw     $a1, 0x20($sp)
 /* 2C14 */ addiu  $a2, $zero, -0x1
 /* 2C18 */ lw     $t1, 0x0($t0)
-/* 2C1C */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 2C1C */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 2C20 */ jalr   $t9
 /* 2C24 */ nop
 /* 2C28 */ lw     $gp, 0x18($sp)
@@ -3302,29 +3302,29 @@ glabel Tricky_func_2C64
 /* 2CA4 */ lw     $t9, 0x3D8($s0)
 /* 2CA8 */ beqz   $t9, .L2D90
 /* 2CAC */ nop
-/* 2CB0 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 2CB0 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 2CB4 */ lw     $a0, 0x46C($s0)
 /* 2CB8 */ or     $a1, $zero, $zero
 /* 2CBC */ lw     $t0, 0x0($t0)
 /* 2CC0 */ lw     $t1, 0x0($t0)
-/* 2CC4 */ lw     $t9, 0x54($t1)  # D_8008C9E4[20]
+/* 2CC4 */ lw     $t9, 0x54($t1)  # gDLL_curves[20]
 /* 2CC8 */ jalr   $t9
 /* 2CCC */ nop
 /* 2CD0 */ lw     $gp, 0x18($sp)
 /* 2CD4 */ or     $a0, $v0, $zero
-/* 2CD8 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 2CD8 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 2CDC */ lw     $t2, 0x0($t2)
 /* 2CE0 */ lw     $t3, 0x0($t2)
-/* 2CE4 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 2CE4 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 2CE8 */ jalr   $t9
 /* 2CEC */ nop
 /* 2CF0 */ lw     $gp, 0x18($sp)
 /* 2CF4 */ addiu  $a0, $s0, 0x3C8
 /* 2CF8 */ or     $a1, $v0, $zero
-/* 2CFC */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 2CFC */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 2D00 */ lw     $t4, 0x0($t4)
 /* 2D04 */ lw     $t5, 0x0($t4)
-/* 2D08 */ lw     $t9, 0x28($t5)  # D_8008C9E0[9]
+/* 2D08 */ lw     $t9, 0x28($t5)  # gDLL_walkgroups[9]
 /* 2D0C */ jalr   $t9
 /* 2D10 */ nop
 /* 2D14 */ b      .L2D90
@@ -3333,29 +3333,29 @@ glabel Tricky_func_2C64
 .L2D20:
 /* 2D20 */ bnez   $t6, .L2D90
 /* 2D24 */ nop
-/* 2D28 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 2D28 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 2D2C */ lw     $a0, 0x46C($s0)
 /* 2D30 */ or     $a1, $zero, $zero
 /* 2D34 */ lw     $t7, 0x0($t7)
 /* 2D38 */ lw     $t8, 0x0($t7)
-/* 2D3C */ lw     $t9, 0x60($t8)  # D_8008C9E4[23]
+/* 2D3C */ lw     $t9, 0x60($t8)  # gDLL_curves[23]
 /* 2D40 */ jalr   $t9
 /* 2D44 */ nop
 /* 2D48 */ lw     $gp, 0x18($sp)
 /* 2D4C */ or     $a0, $v0, $zero
-/* 2D50 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 2D50 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 2D54 */ lw     $t0, 0x0($t0)
 /* 2D58 */ lw     $t1, 0x0($t0)
-/* 2D5C */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 2D5C */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 2D60 */ jalr   $t9
 /* 2D64 */ nop
 /* 2D68 */ lw     $gp, 0x18($sp)
 /* 2D6C */ addiu  $a0, $s0, 0x3C8
 /* 2D70 */ or     $a1, $v0, $zero
-/* 2D74 */ lw     $t2, GOT_D_8008C9E0($gp)
+/* 2D74 */ lw     $t2, GOT_gDLL_walkgroups($gp)
 /* 2D78 */ lw     $t2, 0x0($t2)
 /* 2D7C */ lw     $t3, 0x0($t2)
-/* 2D80 */ lw     $t9, 0x28($t3)  # D_8008C9E0[9]
+/* 2D80 */ lw     $t9, 0x28($t3)  # gDLL_walkgroups[9]
 /* 2D84 */ jalr   $t9
 /* 2D88 */ nop
 /* 2D8C */ lw     $gp, 0x18($sp)
@@ -3388,13 +3388,13 @@ glabel Tricky_func_2C64
 /* 2DF4 */ lw     $gp, 0x18($sp)
 /* 2DF8 */ beqz   $t5, .L2E44
 /* 2DFC */ nop
-/* 2E00 */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 2E00 */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 2E04 */ lw     $a0, 0x48($sp)
 /* 2E08 */ or     $a1, $zero, $zero
 /* 2E0C */ lw     $t6, 0x0($t6)
 /* 2E10 */ addiu  $a0, $a0, 0xC
 /* 2E14 */ lw     $t7, 0x0($t6)
-/* 2E18 */ lw     $t9, 0x8($t7)  # D_8008C9E0[1]
+/* 2E18 */ lw     $t9, 0x8($t7)  # gDLL_walkgroups[1]
 /* 2E1C */ jalr   $t9
 /* 2E20 */ nop
 /* 2E24 */ beqz   $v0, .L2E44
@@ -3417,7 +3417,7 @@ glabel Tricky_func_2C64
 /* 2E64 */ nop
 /* 2E68 */ bc1fl  .L3178
 /* 2E6C */ lw     $ra, 0x1C($sp)
-/* 2E70 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2E70 */ lw     $t9, GOT_mathRnd($gp)
 /* 2E74 */ addiu  $a0, $zero, 0xC8
 /* 2E78 */ addiu  $a1, $zero, 0x258
 /* 2E7C */ jalr   $t9
@@ -3428,7 +3428,7 @@ glabel Tricky_func_2C64
 /* 2E90 */ cvt.s.w $f4, $f18
 /* 2E94 */ addiu  $a1, $zero, 0x5
 /* 2E98 */ swc1   $f4, 0x5F0($s0)
-/* 2E9C */ lw     $t9, GOT_func_800155C4($gp)
+/* 2E9C */ lw     $t9, GOT_mathRnd($gp)
 /* 2EA0 */ jalr   $t9
 /* 2EA4 */ nop
 /* 2EA8 */ lw     $gp, 0x18($sp)
@@ -3455,22 +3455,22 @@ glabel Tricky_func_2C64
 /* 2EF8 */ lw     $gp, 0x18($sp)
 /* 2EFC */ lw     $a0, 0x48($sp)
 /* 2F00 */ or     $a1, $zero, $zero
-/* 2F04 */ lw     $t1, GOT_D_8008C9E0($gp)
+/* 2F04 */ lw     $t1, GOT_gDLL_walkgroups($gp)
 /* 2F08 */ addiu  $a0, $a0, 0xC
 /* 2F0C */ lw     $t1, 0x0($t1)
 /* 2F10 */ lw     $t2, 0x0($t1)
-/* 2F14 */ lw     $t9, 0x8($t2)  # D_8008C9E0[1]
+/* 2F14 */ lw     $t9, 0x8($t2)  # gDLL_walkgroups[1]
 /* 2F18 */ jalr   $t9
 /* 2F1C */ nop
 /* 2F20 */ lw     $gp, 0x18($sp)
 /* 2F24 */ sw     $v0, 0x2C($sp)
 /* 2F28 */ lw     $a0, 0x5E8($s0)
-/* 2F2C */ lw     $t3, GOT_D_8008C9E0($gp)
+/* 2F2C */ lw     $t3, GOT_gDLL_walkgroups($gp)
 /* 2F30 */ or     $a1, $zero, $zero
 /* 2F34 */ addiu  $a0, $a0, 0x8
 /* 2F38 */ lw     $t3, 0x0($t3)
 /* 2F3C */ lw     $t4, 0x0($t3)
-/* 2F40 */ lw     $t9, 0x8($t4)  # D_8008C9E0[1]
+/* 2F40 */ lw     $t9, 0x8($t4)  # gDLL_walkgroups[1]
 /* 2F44 */ jalr   $t9
 /* 2F48 */ nop
 /* 2F4C */ lw     $t5, 0x2C($sp)
@@ -3478,7 +3478,7 @@ glabel Tricky_func_2C64
 /* 2F54 */ bnel   $v0, $t5, .L3178
 /* 2F58 */ lw     $ra, 0x1C($sp)
 /* 2F5C */ lw     $t6, 0x4C($s0)
-/* 2F60 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 2F60 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 2F64 */ lw     $a0, 0x5E8($s0)
 /* 2F68 */ ori    $t7, $t6, 0x10
 /* 2F6C */ sw     $t7, 0x4C($s0)
@@ -3486,33 +3486,33 @@ glabel Tricky_func_2C64
 /* 2F74 */ sw     $a0, 0x44($sp)
 /* 2F78 */ or     $a1, $zero, $zero
 /* 2F7C */ lw     $t0, 0x0($t8)
-/* 2F80 */ lw     $t9, 0x54($t0)  # D_8008C9E4[20]
+/* 2F80 */ lw     $t9, 0x54($t0)  # gDLL_curves[20]
 /* 2F84 */ jalr   $t9
 /* 2F88 */ nop
 /* 2F8C */ lw     $gp, 0x18($sp)
 /* 2F90 */ or     $a0, $v0, $zero
-/* 2F94 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 2F94 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 2F98 */ lw     $t1, 0x0($t1)
 /* 2F9C */ lw     $t2, 0x0($t1)
-/* 2FA0 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 2FA0 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 2FA4 */ jalr   $t9
 /* 2FA8 */ nop
 /* 2FAC */ lw     $gp, 0x18($sp)
 /* 2FB0 */ sw     $v0, 0x38($sp)
 /* 2FB4 */ lw     $a0, 0x44($sp)
-/* 2FB8 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 2FB8 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 2FBC */ or     $a1, $zero, $zero
 /* 2FC0 */ lw     $t3, 0x0($t3)
 /* 2FC4 */ lw     $t4, 0x0($t3)
-/* 2FC8 */ lw     $t9, 0x60($t4)  # D_8008C9E4[23]
+/* 2FC8 */ lw     $t9, 0x60($t4)  # gDLL_curves[23]
 /* 2FCC */ jalr   $t9
 /* 2FD0 */ nop
 /* 2FD4 */ lw     $gp, 0x18($sp)
 /* 2FD8 */ or     $a0, $v0, $zero
-/* 2FDC */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 2FDC */ lw     $t5, GOT_gDLL_curves($gp)
 /* 2FE0 */ lw     $t5, 0x0($t5)
 /* 2FE4 */ lw     $t6, 0x0($t5)
-/* 2FE8 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 2FE8 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 2FEC */ jalr   $t9
 /* 2FF0 */ nop
 /* 2FF4 */ lw     $gp, 0x18($sp)
@@ -3539,21 +3539,21 @@ glabel Tricky_func_2C64
 /* 3048 */ nop
 /* 304C */ bc1f   .L30A8
 /* 3050 */ nop
-/* 3054 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 3054 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 3058 */ lw     $a0, 0x38($sp)
 /* 305C */ or     $a1, $zero, $zero
 /* 3060 */ lw     $t8, 0x0($t8)
 /* 3064 */ sw     $a0, 0x40($sp)
 /* 3068 */ lw     $t0, 0x0($t8)
-/* 306C */ lw     $t9, 0x54($t0)  # D_8008C9E4[20]
+/* 306C */ lw     $t9, 0x54($t0)  # gDLL_curves[20]
 /* 3070 */ jalr   $t9
 /* 3074 */ nop
 /* 3078 */ lw     $gp, 0x18($sp)
 /* 307C */ or     $a0, $v0, $zero
-/* 3080 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 3080 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 3084 */ lw     $t1, 0x0($t1)
 /* 3088 */ lw     $t2, 0x0($t1)
-/* 308C */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 308C */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 3090 */ jalr   $t9
 /* 3094 */ nop
 /* 3098 */ lw     $gp, 0x18($sp)
@@ -3561,20 +3561,20 @@ glabel Tricky_func_2C64
 /* 30A0 */ b      .L30F8
 /* 30A4 */ sw     $zero, 0x448($s0)
 .L30A8:
-/* 30A8 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 30A8 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 30AC */ sw     $a0, 0x40($sp)
 /* 30B0 */ or     $a1, $zero, $zero
 /* 30B4 */ lw     $t3, 0x0($t3)
 /* 30B8 */ lw     $t4, 0x0($t3)
-/* 30BC */ lw     $t9, 0x60($t4)  # D_8008C9E4[23]
+/* 30BC */ lw     $t9, 0x60($t4)  # gDLL_curves[23]
 /* 30C0 */ jalr   $t9
 /* 30C4 */ nop
 /* 30C8 */ lw     $gp, 0x18($sp)
 /* 30CC */ or     $a0, $v0, $zero
-/* 30D0 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 30D0 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 30D4 */ lw     $t5, 0x0($t5)
 /* 30D8 */ lw     $t6, 0x0($t5)
-/* 30DC */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 30DC */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 30E0 */ jalr   $t9
 /* 30E4 */ nop
 /* 30E8 */ lw     $gp, 0x18($sp)
@@ -3582,14 +3582,14 @@ glabel Tricky_func_2C64
 /* 30F0 */ or     $a3, $v0, $zero
 /* 30F4 */ sw     $t7, 0x448($s0)
 .L30F8:
-/* 30F8 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 30F8 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 30FC */ addiu  $a0, $s0, 0x3C8
 /* 3100 */ sw     $a0, 0x24($sp)
 /* 3104 */ lw     $t8, 0x0($t8)
 /* 3108 */ lw     $a1, 0x44($sp)
 /* 310C */ lw     $a2, 0x40($sp)
 /* 3110 */ lw     $t0, 0x0($t8)
-/* 3114 */ lw     $t9, 0x24($t0)  # D_8008C9E0[8]
+/* 3114 */ lw     $t9, 0x24($t0)  # gDLL_walkgroups[8]
 /* 3118 */ jalr   $t9
 /* 311C */ nop
 /* 3120 */ lw     $t1, 0x448($s0)
@@ -3671,14 +3671,14 @@ glabel Tricky_func_3188
 /* 3234 */ bc1f   .L3540
 /* 3238 */ nop
 /* 323C */ mtc1   $at, $f4
-/* 3240 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 3240 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 3244 */ swc1   $f0, 0x5E4($s0)
 /* 3248 */ sb     $t0, 0x1A($s0)
 /* 324C */ swc1   $f4, 0x5F0($s0)
 /* 3250 */ lw     $t1, 0x0($t1)
 /* 3254 */ lw     $a0, 0x5F4($s0)
 /* 3258 */ lw     $t2, 0x0($t1)
-/* 325C */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 325C */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 3260 */ jalr   $t9
 /* 3264 */ nop
 /* 3268 */ lw     $v0, 0x5E8($s0)
@@ -3714,10 +3714,10 @@ glabel Tricky_func_3188
 /* 32DC */ nop
 /* 32E0 */ lw     $gp, 0x30($sp)
 /* 32E4 */ lw     $a0, 0x5F4($s0)
-/* 32E8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 32E8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 32EC */ lw     $t3, 0x0($t3)
 /* 32F0 */ lw     $t4, 0x0($t3)
-/* 32F4 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 32F4 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 32F8 */ jalr   $t9
 /* 32FC */ nop
 /* 3300 */ lw     $v0, 0x64($s1)
@@ -3740,7 +3740,7 @@ glabel Tricky_func_3188
 /* 3340 */ nop
 /* 3344 */ bc1f   .L3540
 /* 3348 */ nop
-/* 334C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 334C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 3350 */ sb     $t7, 0x1A($s0)
 /* 3354 */ sw     $zero, 0x18($sp)
 /* 3358 */ lw     $t8, 0x0($t8)
@@ -3749,7 +3749,7 @@ glabel Tricky_func_3188
 /* 3364 */ lw     $t0, 0x0($t8)
 /* 3368 */ or     $a0, $s1, $zero
 /* 336C */ addiu  $a1, $zero, 0x4BB
-/* 3370 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 3370 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 3374 */ addiu  $a2, $zero, 0x7F
 /* 3378 */ or     $a3, $zero, $zero
 /* 337C */ jalr   $t9
@@ -3826,7 +3826,7 @@ glabel Tricky_func_3188
 /* 3490 */ lw     $gp, 0x30($sp)
 /* 3494 */ lw     $t3, 0x4C($s0)
 /* 3498 */ addiu  $t5, $zero, 0x3
-/* 349C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 349C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 34A0 */ ori    $t4, $t3, 0x10
 /* 34A4 */ sw     $v0, 0x5E8($s0)
 /* 34A8 */ sw     $t4, 0x4C($s0)
@@ -3838,7 +3838,7 @@ glabel Tricky_func_3188
 /* 34C0 */ lw     $t7, 0x0($t6)
 /* 34C4 */ or     $a0, $s1, $zero
 /* 34C8 */ addiu  $a1, $zero, 0x4B9
-/* 34CC */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 34CC */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 34D0 */ addiu  $a2, $zero, 0x7F
 /* 34D4 */ or     $a3, $zero, $zero
 /* 34D8 */ jalr   $t9
@@ -3848,7 +3848,7 @@ glabel Tricky_func_3188
 /* 34E8 */ sw     $v0, 0x5F4($s0)
 .L34EC:
 /* 34EC */ lw     $t8, 0x4C($s0)
-/* 34F0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 34F0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 34F4 */ addiu  $t1, $zero, 0x3
 /* 34F8 */ ori    $t0, $t8, 0x10
 /* 34FC */ sw     $v0, 0x5E8($s0)
@@ -3861,7 +3861,7 @@ glabel Tricky_func_3188
 /* 3518 */ lw     $t3, 0x0($t2)
 /* 351C */ or     $a0, $s1, $zero
 /* 3520 */ addiu  $a1, $zero, 0x4B9
-/* 3524 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 3524 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 3528 */ addiu  $a2, $zero, 0x7F
 /* 352C */ or     $a3, $zero, $zero
 /* 3530 */ jalr   $t9
@@ -3975,14 +3975,14 @@ glabel Tricky_func_3664
 /* 36B0 */ jr     $t6
 /* 36B4 */ nop
 .L36B8:
-/* 36B8 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 36B8 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 36BC */ lw     $a0, 0x8($s0)
 /* 36C0 */ addiu  $a1, $zero, -0x1
 /* 36C4 */ lw     $t7, 0x0($t7)
 /* 36C8 */ addiu  $a2, $zero, 0x4
 /* 36CC */ addiu  $a0, $a0, 0xC
 /* 36D0 */ lw     $t8, 0x0($t7)
-/* 36D4 */ lw     $t9, 0x1C($t8)  # D_8008C9E0[6]
+/* 36D4 */ lw     $t9, 0x1C($t8)  # gDLL_walkgroups[6]
 /* 36D8 */ jalr   $t9
 /* 36DC */ nop
 /* 36E0 */ lw     $gp, 0x20($sp)
@@ -4001,12 +4001,12 @@ glabel Tricky_func_3664
 /* 3714 */ b      .L3768
 /* 3718 */ sb     $t1, 0x1A($s0)
 .L371C:
-/* 371C */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 371C */ lw     $t3, GOT_gDLL_curves($gp)
 /* 3720 */ lw     $t2, 0x5F4($s0)
 /* 3724 */ lw     $t3, 0x0($t3)
 /* 3728 */ lw     $a0, 0x1C($t2)
 /* 372C */ lw     $t4, 0x0($t3)
-/* 3730 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 3730 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 3734 */ jalr   $t9
 /* 3738 */ nop
 /* 373C */ lw     $gp, 0x20($sp)
@@ -4039,10 +4039,10 @@ glabel Tricky_func_3664
 /* 37A0 */ lw     $gp, 0x20($sp)
 /* 37A4 */ addiu  $a0, $s1, 0xC
 /* 37A8 */ or     $a1, $zero, $zero
-/* 37AC */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 37AC */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 37B0 */ lw     $t6, 0x0($t6)
 /* 37B4 */ lw     $t7, 0x0($t6)
-/* 37B8 */ lw     $t9, 0x8($t7)  # D_8008C9E0[1]
+/* 37B8 */ lw     $t9, 0x8($t7)  # gDLL_walkgroups[1]
 /* 37BC */ jalr   $t9
 /* 37C0 */ nop
 /* 37C4 */ lw     $t8, 0x5F8($s0)
@@ -4067,10 +4067,10 @@ glabel Tricky_func_3664
 /* 380C */ lw     $gp, 0x20($sp)
 /* 3810 */ addiu  $a0, $s1, 0xC
 /* 3814 */ or     $a1, $zero, $zero
-/* 3818 */ lw     $t3, GOT_D_8008C9E0($gp)
+/* 3818 */ lw     $t3, GOT_gDLL_walkgroups($gp)
 /* 381C */ lw     $t3, 0x0($t3)
 /* 3820 */ lw     $t4, 0x0($t3)
-/* 3824 */ lw     $t9, 0x8($t4)  # D_8008C9E0[1]
+/* 3824 */ lw     $t9, 0x8($t4)  # gDLL_walkgroups[1]
 /* 3828 */ jalr   $t9
 /* 382C */ nop
 /* 3830 */ bnez   $v0, .L3A64
@@ -4205,10 +4205,10 @@ glabel Tricky_func_3664
 /* 3A20 */ lw     $gp, 0x20($sp)
 /* 3A24 */ addiu  $a0, $s1, 0xC
 /* 3A28 */ or     $a1, $zero, $zero
-/* 3A2C */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 3A2C */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 3A30 */ lw     $t4, 0x0($t4)
 /* 3A34 */ lw     $t9, 0x0($t4)
-/* 3A38 */ lw     $t9, 0x8($t9)  # D_8008C9E0[1]
+/* 3A38 */ lw     $t9, 0x8($t9)  # gDLL_walkgroups[1]
 /* 3A3C */ jalr   $t9
 /* 3A40 */ nop
 /* 3A44 */ beqz   $v0, .L3A64
@@ -4256,7 +4256,7 @@ glabel Tricky_func_3A78
 /* 3ADC */ or     $s1, $zero, $zero
 /* 3AE0 */ addiu  $s6, $s4, 0x5F4
 /* 3AE4 */ lwc1   $f22, 0x58($sp)
-/* 3AE8 */ lw     $s3, GOT_D_8008C9E0($gp)
+/* 3AE8 */ lw     $s3, GOT_gDLL_walkgroups($gp)
 /* 3AEC */ sll    $t7, $s1, 2
 .L3AF0:
 /* 3AF0 */ lw     $t9, GOT_func_800162C8($gp)
@@ -4273,7 +4273,7 @@ glabel Tricky_func_3A78
 /* 3B1C */ or     $a1, $zero, $zero
 /* 3B20 */ lw     $t9, 0x0($t8)
 /* 3B24 */ addiu  $a0, $a0, 0x18
-/* 3B28 */ lw     $t9, 0x8($t9)  # D_8008C9E0[1]
+/* 3B28 */ lw     $t9, 0x8($t9)  # gDLL_walkgroups[1]
 /* 3B2C */ jalr   $t9
 /* 3B30 */ nop
 /* 3B34 */ lw     $t0, 0x608($s4)
@@ -4293,7 +4293,7 @@ glabel Tricky_func_3A78
 /* 3B68 */ or     $a1, $zero, $zero
 /* 3B6C */ lw     $t2, 0x0($t1)
 /* 3B70 */ addiu  $a0, $a0, 0x18
-/* 3B74 */ lw     $t9, 0x8($t2)  # D_8008C9E0[1]
+/* 3B74 */ lw     $t9, 0x8($t2)  # gDLL_walkgroups[1]
 /* 3B78 */ jalr   $t9
 /* 3B7C */ nop
 /* 3B80 */ lw     $t3, 0x608($s4)
@@ -4404,18 +4404,18 @@ glabel Tricky_func_3CAC
 /* 3CF4 */ jr     $t6
 /* 3CF8 */ nop
 .L3CFC:
-/* 3CFC */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 3CFC */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 3D00 */ lw     $a0, 0x2C($s0)
 /* 3D04 */ or     $a1, $zero, $zero
 /* 3D08 */ lw     $t7, 0x0($t7)
 /* 3D0C */ lw     $t8, 0x0($t7)
-/* 3D10 */ lw     $t9, 0x8($t8)  # D_8008C9E0[1]
+/* 3D10 */ lw     $t9, 0x8($t8)  # gDLL_walkgroups[1]
 /* 3D14 */ jalr   $t9
 /* 3D18 */ nop
 /* 3D1C */ lw     $gp, 0x18($sp)
 /* 3D20 */ sw     $v0, 0x608($s0)
 /* 3D24 */ lw     $t0, 0x28($s0)
-/* 3D28 */ lw     $t9, GOT_func_80016110($gp)
+/* 3D28 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 3D2C */ lh     $a0, 0x0($t0)
 /* 3D30 */ jalr   $t9
 /* 3D34 */ nop
@@ -4429,7 +4429,7 @@ glabel Tricky_func_3CAC
 /* 3D54 */ swc1   $f10, 0x5F4($s0)
 /* 3D58 */ lwc1   $f16, 0x1C($v0)
 /* 3D5C */ swc1   $f16, 0x5F8($s0)
-/* 3D60 */ lw     $t9, GOT_func_80016144($gp)
+/* 3D60 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 3D64 */ lh     $a0, 0x0($v0)
 /* 3D68 */ jalr   $t9
 /* 3D6C */ nop
@@ -4455,11 +4455,11 @@ glabel Tricky_func_3CAC
 /* 3DB8 */ lw     $gp, 0x18($sp)
 /* 3DBC */ lw     $a0, 0x20($sp)
 /* 3DC0 */ or     $a1, $zero, $zero
-/* 3DC4 */ lw     $t3, GOT_D_8008C9E0($gp)
+/* 3DC4 */ lw     $t3, GOT_gDLL_walkgroups($gp)
 /* 3DC8 */ addiu  $a0, $a0, 0xC
 /* 3DCC */ lw     $t3, 0x0($t3)
 /* 3DD0 */ lw     $t4, 0x0($t3)
-/* 3DD4 */ lw     $t9, 0x8($t4)  # D_8008C9E0[1]
+/* 3DD4 */ lw     $t9, 0x8($t4)  # gDLL_walkgroups[1]
 /* 3DD8 */ jalr   $t9
 /* 3DDC */ nop
 /* 3DE0 */ lw     $t5, 0x608($s0)
@@ -4579,12 +4579,12 @@ glabel Tricky_func_3CAC
 /* 3F90 */ b      .L3FF0
 /* 3F94 */ swc1   $f16, 0x38($s0)
 .L3F98:
-/* 3F98 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 3F98 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 3F9C */ lw     $a0, 0x2C($s0)
 /* 3FA0 */ or     $a1, $zero, $zero
 /* 3FA4 */ lw     $t7, 0x0($t7)
 /* 3FA8 */ lw     $t8, 0x0($t7)
-/* 3FAC */ lw     $t9, 0x8($t8)  # D_8008C9E0[1]
+/* 3FAC */ lw     $t9, 0x8($t8)  # gDLL_walkgroups[1]
 /* 3FB0 */ jalr   $t9
 /* 3FB4 */ nop
 /* 3FB8 */ lw     $t0, 0x608($s0)
@@ -4675,7 +4675,7 @@ glabel Tricky_func_3CAC
 /* 4100 */ lwc1   $f10, %lo(ro_A0C)($at)
 /* 4104 */ swc1   $f16, 0x600($s0)
 /* 4108 */ swc1   $f10, 0x38($s0)
-/* 410C */ lw     $t9, GOT_func_800155C4($gp)
+/* 410C */ lw     $t9, GOT_mathRnd($gp)
 /* 4110 */ jalr   $t9
 /* 4114 */ nop
 /* 4118 */ lw     $gp, 0x18($sp)
@@ -4710,14 +4710,14 @@ glabel Tricky_func_3CAC
 /* 4188 */ b      .L432C
 /* 418C */ lw     $gp, 0x18($sp)
 .L4190:
-/* 4190 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4190 */ lw     $t9, GOT_mathRnd($gp)
 /* 4194 */ or     $a0, $zero, $zero
 /* 4198 */ addiu  $a1, $zero, 0xA
 /* 419C */ jalr   $t9
 /* 41A0 */ nop
 /* 41A4 */ bnez   $v0, .L41F4
 /* 41A8 */ lw     $gp, 0x18($sp)
-/* 41AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 41AC */ lw     $t9, GOT_mathRnd($gp)
 /* 41B0 */ addiu  $a0, $zero, 0xA
 /* 41B4 */ addiu  $a1, $zero, 0xC
 /* 41B8 */ jalr   $t9
@@ -5040,14 +5040,14 @@ glabel Tricky_func_4418
 /* 465C */ lwc1   $f8, 0x10($s0)
 /* 4660 */ add.s  $f16, $f8, $f10
 /* 4664 */ swc1   $f16, 0x10($s0)
-/* 4668 */ lw     $t9, GOT_func_80016110($gp)
+/* 4668 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 466C */ lh     $a0, 0x0($s2)
 /* 4670 */ jalr   $t9
 /* 4674 */ nop
 /* 4678 */ lw     $gp, 0x28($sp)
 /* 467C */ swc1   $f0, 0x30($sp)
 /* 4680 */ lh     $a0, 0x0($s2)
-/* 4684 */ lw     $t9, GOT_func_80016144($gp)
+/* 4684 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 4688 */ jalr   $t9
 /* 468C */ nop
 /* 4690 */ lw     $s0, 0x5E4($s1)
@@ -5167,7 +5167,7 @@ glabel Tricky_func_47E8
 /* 4838 */ or     $v1, $v0, $zero
 /* 483C */ bnel   $t6, $zero, .L4880
 /* 4840 */ lw     $a0, 0x5E8($s0)
-/* 4844 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4844 */ lw     $t9, GOT_mathRnd($gp)
 /* 4848 */ or     $a0, $zero, $zero
 /* 484C */ addiu  $a1, $zero, 0x1
 /* 4850 */ jalr   $t9
@@ -5368,7 +5368,7 @@ glabel Tricky_func_4974
 /* 4B20 */ nop
 /* 4B24 */ bc1fl  .L4C84
 /* 4B28 */ lw     $ra, 0x1C($sp)
-/* 4B2C */ lw     $t9, GOT_func_800155C4($gp)
+/* 4B2C */ lw     $t9, GOT_mathRnd($gp)
 /* 4B30 */ addiu  $a0, $zero, 0xC8
 /* 4B34 */ addiu  $a1, $zero, 0x258
 /* 4B38 */ jalr   $t9
@@ -5496,7 +5496,7 @@ glabel Tricky_func_4C94
 /* 4D00 */ or     $a2, $s0, $zero
 /* 4D04 */ bnez   $v0, .L4F28
 /* 4D08 */ lw     $gp, 0x20($sp)
-/* 4D0C */ lw     $t9, GOT_func_800155C4($gp)
+/* 4D0C */ lw     $t9, GOT_mathRnd($gp)
 /* 4D10 */ addiu  $a0, $zero, 0xA
 /* 4D14 */ addiu  $a1, $zero, 0xC
 /* 4D18 */ jalr   $t9
@@ -5545,12 +5545,12 @@ glabel Tricky_func_4C94
 /* 4DBC */ lw     $gp, 0x20($sp)
 /* 4DC0 */ or     $a0, $zero, $zero
 /* 4DC4 */ addiu  $a1, $zero, 0xA
-/* 4DC8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4DC8 */ lw     $t9, GOT_mathRnd($gp)
 /* 4DCC */ jalr   $t9
 /* 4DD0 */ nop
 /* 4DD4 */ bnez   $v0, .L4F28
 /* 4DD8 */ lw     $gp, 0x20($sp)
-/* 4DDC */ lw     $t9, GOT_func_800155C4($gp)
+/* 4DDC */ lw     $t9, GOT_mathRnd($gp)
 /* 4DE0 */ addiu  $a0, $zero, 0xA
 /* 4DE4 */ addiu  $a1, $zero, 0xC
 /* 4DE8 */ jalr   $t9
@@ -5759,7 +5759,7 @@ glabel Tricky_func_507C
 /* 50E4 */ lw     $gp, 0x18($sp)
 /* 50E8 */ addiu  $t6, $zero, 0x9
 /* 50EC */ sb     $t6, 0x19($s0)
-/* 50F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 50F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 50F4 */ addiu  $a0, $zero, 0x7
 /* 50F8 */ addiu  $a1, $zero, 0x9
 /* 50FC */ jalr   $t9
@@ -5856,7 +5856,7 @@ glabel Tricky_func_514C
 /* 5258 */ lw     $gp, 0x20($sp)
 /* 525C */ addiu  $a0, $zero, 0x7
 /* 5260 */ addiu  $a1, $zero, 0x9
-/* 5264 */ lw     $t9, GOT_func_800155C4($gp)
+/* 5264 */ lw     $t9, GOT_mathRnd($gp)
 /* 5268 */ jalr   $t9
 /* 526C */ nop
 /* 5270 */ lw     $gp, 0x20($sp)
@@ -5933,7 +5933,7 @@ glabel Tricky_func_52B8
 /* 5384 */ lw     $gp, 0x20($sp)
 /* 5388 */ addiu  $a0, $zero, 0x7
 /* 538C */ addiu  $a1, $zero, 0x9
-/* 5390 */ lw     $t9, GOT_func_800155C4($gp)
+/* 5390 */ lw     $t9, GOT_mathRnd($gp)
 /* 5394 */ jalr   $t9
 /* 5398 */ nop
 /* 539C */ lw     $gp, 0x20($sp)
@@ -5968,14 +5968,14 @@ glabel Tricky_func_53E4
 /* 5408 */ sw     $gp, 0x28($sp)
 /* 540C */ sw     $s1, 0x20($sp)
 /* 5410 */ sw     $a1, 0xCC($sp)
-/* 5414 */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 5414 */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 5418 */ lw     $s1, 0x2C($s0)
 /* 541C */ addiu  $a0, $s2, 0xC
 /* 5420 */ lw     $t6, 0x0($t6)
 /* 5424 */ sw     $a0, 0x3C($sp)
 /* 5428 */ or     $a1, $zero, $zero
 /* 542C */ lw     $t7, 0x0($t6)
-/* 5430 */ lw     $t9, 0x8($t7)  # D_8008C9E0[1]
+/* 5430 */ lw     $t9, 0x8($t7)  # gDLL_walkgroups[1]
 /* 5434 */ jalr   $t9
 /* 5438 */ nop
 /* 543C */ lw     $gp, 0x28($sp)
@@ -5994,12 +5994,12 @@ glabel Tricky_func_53E4
 /* 5470 */ sh     $zero, 0x70($s0)
 /* 5474 */ sh     $zero, 0x72($s0)
 .L5478:
-/* 5478 */ lw     $t5, GOT_D_8008C9E0($gp)
+/* 5478 */ lw     $t5, GOT_gDLL_walkgroups($gp)
 /* 547C */ or     $a0, $s1, $zero
 /* 5480 */ addiu  $a1, $sp, 0x44
 /* 5484 */ lw     $t5, 0x0($t5)
 /* 5488 */ lw     $t6, 0x0($t5)
-/* 548C */ lw     $t9, 0x8($t6)  # D_8008C9E0[1]
+/* 548C */ lw     $t9, 0x8($t6)  # gDLL_walkgroups[1]
 /* 5490 */ jalr   $t9
 /* 5494 */ nop
 /* 5498 */ lw     $gp, 0x28($sp)
@@ -6242,20 +6242,20 @@ glabel Tricky_func_53E4
 /* 5804 */ lwc1   $f6, 0x8($s1)
 /* 5808 */ swc1   $f6, 0xB0($s0)
 .L580C:
-/* 580C */ lw     $t5, GOT_D_8008C9E0($gp)
+/* 580C */ lw     $t5, GOT_gDLL_walkgroups($gp)
 /* 5810 */ or     $a0, $s1, $zero
 /* 5814 */ lw     $t5, 0x0($t5)
 /* 5818 */ lw     $t6, 0x0($t5)
-/* 581C */ lw     $t9, 0xC($t6)  # D_8008C9E0[2]
+/* 581C */ lw     $t9, 0xC($t6)  # gDLL_walkgroups[2]
 /* 5820 */ jalr   $t9
 /* 5824 */ nop
 /* 5828 */ lw     $gp, 0x28($sp)
 /* 582C */ or     $a0, $s1, $zero
 /* 5830 */ lhu    $a1, 0xA4($s0)
-/* 5834 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 5834 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 5838 */ lw     $t7, 0x0($t7)
 /* 583C */ lw     $t8, 0x0($t7)
-/* 5840 */ lw     $t9, 0x10($t8)  # D_8008C9E0[3]
+/* 5840 */ lw     $t9, 0x10($t8)  # gDLL_walkgroups[3]
 /* 5844 */ jalr   $t9
 /* 5848 */ nop
 /* 584C */ lw     $t3, 0x4C($s0)
@@ -6264,12 +6264,12 @@ glabel Tricky_func_53E4
 /* 5858 */ beqz   $t4, .L5860
 /* 585C */ nop
 .L5860:
-/* 5860 */ lw     $t5, GOT_D_8008C9E0($gp)
+/* 5860 */ lw     $t5, GOT_gDLL_walkgroups($gp)
 /* 5864 */ or     $a0, $s1, $zero
 /* 5868 */ lhu    $a1, 0xA4($s0)
 /* 586C */ lw     $t5, 0x0($t5)
 /* 5870 */ lw     $t6, 0x0($t5)
-/* 5874 */ lw     $t9, 0x10($t6)  # D_8008C9E0[3]
+/* 5874 */ lw     $t9, 0x10($t6)  # gDLL_walkgroups[3]
 /* 5878 */ jalr   $t9
 /* 587C */ nop
 /* 5880 */ lbu    $t8, 0x19($s0)
@@ -6289,13 +6289,13 @@ glabel Tricky_func_53E4
 .L58B8:
 /* 58B8 */ beql   $t6, $zero, .L5900
 /* 58BC */ lbu    $v0, 0x19($s0)
-/* 58C0 */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 58C0 */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 58C4 */ lw     $a0, 0x3C($sp)
 /* 58C8 */ lhu    $a1, 0xA4($s0)
 /* 58CC */ lw     $t9, 0x0($t9)
 /* 58D0 */ or     $a2, $a3, $zero
 /* 58D4 */ lw     $t7, 0x0($t9)
-/* 58D8 */ lw     $t9, 0x14($t7)  # D_8008C9E0[4]
+/* 58D8 */ lw     $t9, 0x14($t7)  # gDLL_walkgroups[4]
 /* 58DC */ jalr   $t9
 /* 58E0 */ nop
 /* 58E4 */ beqz   $v0, .L58FC
@@ -6311,12 +6311,12 @@ glabel Tricky_func_53E4
 /* 5900 */ slti   $at, $v0, 0x5
 /* 5904 */ beql   $at, $zero, .L5CDC
 /* 5908 */ sltiu  $at, $v0, 0x10
-/* 590C */ lw     $t4, GOT_D_8008C9E0($gp)
+/* 590C */ lw     $t4, GOT_gDLL_walkgroups($gp)
 /* 5910 */ or     $a0, $s1, $zero
 /* 5914 */ lhu    $a1, 0xA4($s0)
 /* 5918 */ lw     $t4, 0x0($t4)
 /* 591C */ lw     $t3, 0x0($t4)
-/* 5920 */ lw     $t9, 0x10($t3)  # D_8008C9E0[3]
+/* 5920 */ lw     $t9, 0x10($t3)  # gDLL_walkgroups[3]
 /* 5924 */ jalr   $t9
 /* 5928 */ nop
 /* 592C */ sll    $a3, $v0, 16
@@ -6381,12 +6381,12 @@ glabel Tricky_func_53E4
 .L59FC:
 /* 59FC */ bnez   $t7, .L5A90
 /* 5A00 */ nop
-/* 5A04 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 5A04 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 5A08 */ lw     $a0, 0x3C($sp)
 /* 5A0C */ lhu    $a1, 0xA4($s0)
 /* 5A10 */ lw     $t8, 0x0($t8)
 /* 5A14 */ lw     $t4, 0x0($t8)
-/* 5A18 */ lw     $t9, 0x10($t4)  # D_8008C9E0[3]
+/* 5A18 */ lw     $t9, 0x10($t4)  # gDLL_walkgroups[3]
 /* 5A1C */ jalr   $t9
 /* 5A20 */ nop
 /* 5A24 */ sll    $a3, $v0, 16
@@ -6403,14 +6403,14 @@ glabel Tricky_func_53E4
 /* 5A50 */ b      .L5ABC
 /* 5A54 */ sb     $t7, 0x19($s0)
 .L5A58:
-/* 5A58 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 5A58 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 5A5C */ lw     $a0, 0x8($s0)
 /* 5A60 */ addiu  $a1, $s0, 0xC0
 /* 5A64 */ lw     $t8, 0x0($t8)
 /* 5A68 */ or     $a2, $a3, $zero
 /* 5A6C */ addiu  $a0, $a0, 0xC
 /* 5A70 */ lw     $t4, 0x0($t8)
-/* 5A74 */ lw     $t9, 0x20($t4)  # D_8008C9E0[7]
+/* 5A74 */ lw     $t9, 0x20($t4)  # gDLL_walkgroups[7]
 /* 5A78 */ jalr   $t9
 /* 5A7C */ nop
 /* 5A80 */ lw     $gp, 0x28($sp)
@@ -6418,14 +6418,14 @@ glabel Tricky_func_53E4
 /* 5A88 */ b      .L5ABC
 /* 5A8C */ sb     $t3, 0x19($s0)
 .L5A90:
-/* 5A90 */ lw     $t5, GOT_D_8008C9E0($gp)
+/* 5A90 */ lw     $t5, GOT_gDLL_walkgroups($gp)
 /* 5A94 */ sb     $zero, 0x19($s0)
 /* 5A98 */ lw     $a0, 0x3C($sp)
 /* 5A9C */ lw     $t5, 0x0($t5)
 /* 5AA0 */ lhu    $a1, 0xA4($s0)
 /* 5AA4 */ or     $a2, $a3, $zero
 /* 5AA8 */ lw     $t6, 0x0($t5)
-/* 5AAC */ lw     $t9, 0x14($t6)  # D_8008C9E0[4]
+/* 5AAC */ lw     $t9, 0x14($t6)  # gDLL_walkgroups[4]
 /* 5AB0 */ jalr   $t9
 /* 5AB4 */ nop
 /* 5AB8 */ lw     $gp, 0x28($sp)
@@ -6444,7 +6444,7 @@ glabel Tricky_func_53E4
 /* 5AE0 */ beqz   $t8, .L5BB4
 /* 5AE4 */ lw     $t4, 0xBC($sp)
 /* 5AE8 */ multu  $t4, $t8
-/* 5AEC */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 5AEC */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 5AF0 */ lhu    $a1, 0xA4($s0)
 /* 5AF4 */ lw     $a0, 0x3C($sp)
 /* 5AF8 */ lw     $t6, 0x0($t6)
@@ -6454,7 +6454,7 @@ glabel Tricky_func_53E4
 /* 5B08 */ sw     $a2, 0x30($sp)
 /* 5B0C */ lw     $t9, 0x0($t6)
 /* 5B10 */ or     $a3, $a2, $zero
-/* 5B14 */ lw     $t9, 0x14($t9)  # D_8008C9E0[4]
+/* 5B14 */ lw     $t9, 0x14($t9)  # gDLL_walkgroups[4]
 /* 5B18 */ jalr   $t9
 /* 5B1C */ nop
 /* 5B20 */ lw     $gp, 0x28($sp)
@@ -6502,12 +6502,12 @@ glabel Tricky_func_53E4
 /* 5BAC */ b      .L5CD8
 /* 5BB0 */ lbu    $v0, 0x19($s0)
 .L5BB4:
-/* 5BB4 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 5BB4 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 5BB8 */ lw     $a0, 0x3C($sp)
 /* 5BBC */ lhu    $a1, 0xA4($s0)
 /* 5BC0 */ lw     $t7, 0x0($t7)
 /* 5BC4 */ lw     $t4, 0x0($t7)
-/* 5BC8 */ lw     $t9, 0x10($t4)  # D_8008C9E0[3]
+/* 5BC8 */ lw     $t9, 0x10($t4)  # gDLL_walkgroups[3]
 /* 5BCC */ jalr   $t9
 /* 5BD0 */ nop
 /* 5BD4 */ sll    $a3, $v0, 16
@@ -6542,14 +6542,14 @@ glabel Tricky_func_53E4
 /* 5C3C */ addiu  $at, $zero, 0x8
 /* 5C40 */ bne    $a2, $at, .L5CCC
 /* 5C44 */ nop
-/* 5C48 */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 5C48 */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 5C4C */ lw     $a0, 0x8($s0)
 /* 5C50 */ addiu  $a1, $s0, 0xC0
 /* 5C54 */ lw     $t9, 0x0($t9)
 /* 5C58 */ or     $a2, $a3, $zero
 /* 5C5C */ addiu  $a0, $a0, 0xC
 /* 5C60 */ lw     $t8, 0x0($t9)
-/* 5C64 */ lw     $t9, 0x20($t8)  # D_8008C9E0[7]
+/* 5C64 */ lw     $t9, 0x20($t8)  # gDLL_walkgroups[7]
 /* 5C68 */ jalr   $t9
 /* 5C6C */ nop
 /* 5C70 */ lw     $gp, 0x28($sp)
@@ -6564,14 +6564,14 @@ glabel Tricky_func_53E4
 /* 5C90 */ b      .L5CCC
 /* 5C94 */ sb     $t6, 0x19($s0)
 .L5C98:
-/* 5C98 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 5C98 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 5C9C */ lw     $a0, 0x8($s0)
 /* 5CA0 */ addiu  $a1, $s0, 0xC0
 /* 5CA4 */ lw     $t7, 0x0($t7)
 /* 5CA8 */ or     $a2, $a3, $zero
 /* 5CAC */ addiu  $a0, $a0, 0xC
 /* 5CB0 */ lw     $t4, 0x0($t7)
-/* 5CB4 */ lw     $t9, 0x20($t4)  # D_8008C9E0[7]
+/* 5CB4 */ lw     $t9, 0x20($t4)  # gDLL_walkgroups[7]
 /* 5CB8 */ jalr   $t9
 /* 5CBC */ nop
 /* 5CC0 */ lw     $gp, 0x28($sp)
@@ -6702,7 +6702,7 @@ glabel Tricky_func_53E4
 /* 5E80 */ lw     $gp, 0x28($sp)
 /* 5E84 */ lw     $t7, 0x2C($s0)
 /* 5E88 */ lwc1   $f8, 0xC($s2)
-/* 5E8C */ lw     $t9, GOT_func_800160E0($gp)
+/* 5E8C */ lw     $t9, GOT_arctan2f($gp)
 /* 5E90 */ lwc1   $f6, 0x0($t7)
 /* 5E94 */ sub.s  $f10, $f6, $f8
 /* 5E98 */ swc1   $f10, 0x6C($sp)
@@ -6918,13 +6918,13 @@ glabel Tricky_func_53E4
 /* 6198 */ lw     $gp, 0x28($sp)
 /* 619C */ addiu  $a0, $s0, 0x3C8
 /* 61A0 */ sw     $a0, 0x34($sp)
-/* 61A4 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 61A4 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 61A8 */ or     $a1, $s1, $zero
 /* 61AC */ lw     $a2, 0xA0($sp)
 /* 61B0 */ lw     $t8, 0x0($t8)
 /* 61B4 */ or     $a3, $v0, $zero
 /* 61B8 */ lw     $t3, 0x0($t8)
-/* 61BC */ lw     $t9, 0x24($t3)  # D_8008C9E0[8]
+/* 61BC */ lw     $t9, 0x24($t3)  # gDLL_walkgroups[8]
 /* 61C0 */ jalr   $t9
 /* 61C4 */ nop
 /* 61C8 */ lw     $gp, 0x28($sp)
@@ -7064,7 +7064,7 @@ glabel Tricky_func_53E4
 /* 63B4 */ lw     $t9, 0x2C($s0)
 /* 63B8 */ lwc1   $f6, 0x10($s2)
 /* 63BC */ lwc1   $f4, 0x4($t9)
-/* 63C0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 63C0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 63C4 */ sub.s  $f8, $f4, $f6
 /* 63C8 */ swc1   $f8, 0x78($sp)
 /* 63CC */ lw     $t5, 0x2C($s0)
@@ -7225,12 +7225,12 @@ glabel Tricky_func_53E4
 /* 6614 */ lui    $a1, 0xC000
 /* 6618 */ lw     $gp, 0x28($sp)
 .L661C:
-/* 661C */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 661C */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 6620 */ sw     $s1, 0x448($s0)
 /* 6624 */ lw     $a0, 0x34($sp)
 /* 6628 */ lw     $t6, 0x0($t6)
 /* 662C */ lw     $t7, 0x0($t6)
-/* 6630 */ lw     $t9, 0x30($t7)  # D_8008C9E0[11]
+/* 6630 */ lw     $t9, 0x30($t7)  # gDLL_walkgroups[11]
 /* 6634 */ jalr   $t9
 /* 6638 */ nop
 /* 663C */ lw     $gp, 0x28($sp)
@@ -7270,11 +7270,11 @@ glabel Tricky_func_53E4
 /* 66B0 */ lw     $gp, 0x28($sp)
 /* 66B4 */ beqz   $v0, .L6720
 /* 66B8 */ or     $a1, $v0, $zero
-/* 66BC */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 66BC */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 66C0 */ lw     $a0, 0x34($sp)
 /* 66C4 */ lw     $t9, 0x0($t9)
 /* 66C8 */ lw     $t4, 0x0($t9)
-/* 66CC */ lw     $t9, 0x28($t4)  # D_8008C9E0[9]
+/* 66CC */ lw     $t9, 0x28($t4)  # gDLL_walkgroups[9]
 /* 66D0 */ jalr   $t9
 /* 66D4 */ nop
 /* 66D8 */ lw     $t8, 0x464($s0)
@@ -7337,11 +7337,11 @@ glabel Tricky_func_53E4
 /* 67A4 */ or     $a1, $v0, $zero
 /* 67A8 */ beq    $v0, $t6, .L67D0
 /* 67AC */ nop
-/* 67B0 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 67B0 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 67B4 */ lw     $a0, 0x34($sp)
 /* 67B8 */ lw     $t7, 0x0($t7)
 /* 67BC */ lw     $t4, 0x0($t7)
-/* 67C0 */ lw     $t9, 0x2C($t4)  # D_8008C9E0[10]
+/* 67C0 */ lw     $t9, 0x2C($t4)  # gDLL_walkgroups[10]
 /* 67C4 */ jalr   $t9
 /* 67C8 */ nop
 /* 67CC */ lw     $gp, 0x28($sp)
@@ -7432,10 +7432,10 @@ glabel Tricky_func_53E4
 /* 6900 */ lw     $gp, 0x28($sp)
 /* 6904 */ lw     $a0, 0x34($sp)
 /* 6908 */ or     $a1, $v0, $zero
-/* 690C */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 690C */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 6910 */ lw     $t9, 0x0($t9)
 /* 6914 */ lw     $t8, 0x0($t9)
-/* 6918 */ lw     $t9, 0x28($t8)  # D_8008C9E0[9]
+/* 6918 */ lw     $t9, 0x28($t8)  # gDLL_walkgroups[9]
 /* 691C */ jalr   $t9
 /* 6920 */ nop
 /* 6924 */ lw     $gp, 0x28($sp)
@@ -7804,10 +7804,10 @@ glabel Tricky_func_53E4
 /* 6E94 */ lw     $gp, 0x28($sp)
 /* 6E98 */ lw     $a0, 0x34($sp)
 /* 6E9C */ or     $a1, $v0, $zero
-/* 6EA0 */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 6EA0 */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 6EA4 */ lw     $t8, 0x0($t8)
 /* 6EA8 */ lw     $t9, 0x0($t8)
-/* 6EAC */ lw     $t9, 0x28($t9)  # D_8008C9E0[9]
+/* 6EAC */ lw     $t9, 0x28($t9)  # gDLL_walkgroups[9]
 /* 6EB0 */ jalr   $t9
 /* 6EB4 */ nop
 /* 6EB8 */ lw     $gp, 0x28($sp)
@@ -7905,10 +7905,10 @@ glabel Tricky_func_53E4
 /* 7010 */ lw     $gp, 0x28($sp)
 /* 7014 */ lw     $a0, 0x34($sp)
 /* 7018 */ or     $a1, $v0, $zero
-/* 701C */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 701C */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 7020 */ lw     $t7, 0x0($t7)
 /* 7024 */ lw     $t4, 0x0($t7)
-/* 7028 */ lw     $t9, 0x28($t4)  # D_8008C9E0[9]
+/* 7028 */ lw     $t9, 0x28($t4)  # gDLL_walkgroups[9]
 /* 702C */ jalr   $t9
 /* 7030 */ nop
 /* 7034 */ lw     $gp, 0x28($sp)
@@ -7957,11 +7957,11 @@ glabel Tricky_func_53E4
 .L70D4:
 /* 70D4 */ beql   $at, $zero, .L711C
 /* 70D8 */ lwc1   $f6, 0xC($s2)
-/* 70DC */ lw     $t8, GOT_D_8008C9E0($gp)
+/* 70DC */ lw     $t8, GOT_gDLL_walkgroups($gp)
 /* 70E0 */ lw     $a0, 0x3C($sp)
 /* 70E4 */ lw     $t8, 0x0($t8)
 /* 70E8 */ lw     $t3, 0x0($t8)
-/* 70EC */ lw     $t9, 0xC($t3)  # D_8008C9E0[2]
+/* 70EC */ lw     $t9, 0xC($t3)  # gDLL_walkgroups[2]
 /* 70F0 */ jalr   $t9
 /* 70F4 */ nop
 /* 70F8 */ bnez   $v0, .L7118
@@ -8116,7 +8116,7 @@ glabel Tricky_func_726C
 /* 7324 */ sh     $v0, 0x34($sp)
 /* 7328 */ sh     $zero, 0x34($sp)
 .L732C:
-/* 732C */ lw     $t9, GOT_func_800155C4($gp)
+/* 732C */ lw     $t9, GOT_mathRnd($gp)
 /* 7330 */ or     $a0, $zero, $zero
 /* 7334 */ addiu  $a1, $zero, 0x4
 /* 7338 */ jalr   $t9
@@ -8124,7 +8124,7 @@ glabel Tricky_func_726C
 /* 7340 */ lw     $gp, 0x20($sp)
 /* 7344 */ bnez   $v0, .L738C
 /* 7348 */ lw     $v1, 0x4C($sp)
-/* 734C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 734C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 7350 */ addiu  $t2, $zero, -0x1
 /* 7354 */ sw     $t2, 0x10($sp)
 /* 7358 */ lw     $t3, 0x0($t3)
@@ -8133,7 +8133,7 @@ glabel Tricky_func_726C
 /* 7364 */ lw     $t4, 0x0($t3)
 /* 7368 */ or     $a0, $s0, $zero
 /* 736C */ addiu  $a1, $zero, 0xCA
-/* 7370 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 7370 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 7374 */ addiu  $a2, $sp, 0x30
 /* 7378 */ addiu  $a3, $zero, 0x1
 /* 737C */ jalr   $t9
@@ -8141,7 +8141,7 @@ glabel Tricky_func_726C
 /* 7384 */ lw     $gp, 0x20($sp)
 /* 7388 */ lw     $v1, 0x4C($sp)
 .L738C:
-/* 738C */ lw     $t9, GOT_func_800155C4($gp)
+/* 738C */ lw     $t9, GOT_mathRnd($gp)
 /* 7390 */ or     $a0, $zero, $zero
 /* 7394 */ addiu  $a1, $zero, 0x4
 /* 7398 */ jalr   $t9
@@ -8149,7 +8149,7 @@ glabel Tricky_func_726C
 /* 73A0 */ lw     $gp, 0x20($sp)
 /* 73A4 */ bnez   $v0, .L73EC
 /* 73A8 */ lw     $v1, 0x4C($sp)
-/* 73AC */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 73AC */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 73B0 */ addiu  $t5, $zero, -0x1
 /* 73B4 */ sw     $t5, 0x10($sp)
 /* 73B8 */ lw     $t6, 0x0($t6)
@@ -8158,7 +8158,7 @@ glabel Tricky_func_726C
 /* 73C4 */ lw     $t7, 0x0($t6)
 /* 73C8 */ or     $a0, $s0, $zero
 /* 73CC */ addiu  $a1, $zero, 0xCB
-/* 73D0 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 73D0 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 73D4 */ addiu  $a2, $sp, 0x30
 /* 73D8 */ addiu  $a3, $zero, 0x1
 /* 73DC */ jalr   $t9
@@ -8167,7 +8167,7 @@ glabel Tricky_func_726C
 /* 73E8 */ lw     $v1, 0x4C($sp)
 .L73EC:
 /* 73EC */ lwc1   $f10, 0x390($v1)
-/* 73F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 73F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 73F4 */ or     $a0, $zero, $zero
 /* 73F8 */ swc1   $f10, 0x3C($sp)
 /* 73FC */ lwc1   $f16, 0x394($v1)
@@ -8180,7 +8180,7 @@ glabel Tricky_func_726C
 /* 7418 */ sh     $t8, 0x30($sp)
 /* 741C */ bnez   $v0, .L745C
 /* 7420 */ lw     $gp, 0x20($sp)
-/* 7424 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 7424 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 7428 */ addiu  $t0, $zero, -0x1
 /* 742C */ sw     $t0, 0x10($sp)
 /* 7430 */ lw     $t1, 0x0($t1)
@@ -8189,20 +8189,20 @@ glabel Tricky_func_726C
 /* 743C */ lw     $t2, 0x0($t1)
 /* 7440 */ addiu  $a1, $zero, 0xCA
 /* 7444 */ addiu  $a2, $sp, 0x30
-/* 7448 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 7448 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 744C */ addiu  $a3, $zero, 0x1
 /* 7450 */ jalr   $t9
 /* 7454 */ nop
 /* 7458 */ lw     $gp, 0x20($sp)
 .L745C:
-/* 745C */ lw     $t9, GOT_func_800155C4($gp)
+/* 745C */ lw     $t9, GOT_mathRnd($gp)
 /* 7460 */ or     $a0, $zero, $zero
 /* 7464 */ addiu  $a1, $zero, 0x4
 /* 7468 */ jalr   $t9
 /* 746C */ nop
 /* 7470 */ bnez   $v0, .L74B0
 /* 7474 */ lw     $gp, 0x20($sp)
-/* 7478 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 7478 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 747C */ addiu  $t3, $zero, -0x1
 /* 7480 */ sw     $t3, 0x10($sp)
 /* 7484 */ lw     $t4, 0x0($t4)
@@ -8211,7 +8211,7 @@ glabel Tricky_func_726C
 /* 7490 */ lw     $t5, 0x0($t4)
 /* 7494 */ addiu  $a1, $zero, 0xCB
 /* 7498 */ addiu  $a2, $sp, 0x30
-/* 749C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 749C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 74A0 */ addiu  $a3, $zero, 0x1
 /* 74A4 */ jalr   $t9
 /* 74A8 */ nop
@@ -8259,7 +8259,7 @@ glabel Tricky_func_74C4
 .L7544:
 /* 7544 */ lwc1   $f4, 0x14($s2)
 /* 7548 */ lw     $at, GOT_ro($gp)
-/* 754C */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 754C */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 7550 */ swc1   $f2, 0x60($sp)
 /* 7554 */ lwc1   $f6, %lo(ro_B24)($at)
 /* 7558 */ lw     $t9, 0x0($t9)
@@ -8271,7 +8271,7 @@ glabel Tricky_func_74C4
 /* 7570 */ lw     $t0, 0x0($t9)
 /* 7574 */ lui    $a3, 0x20
 /* 7578 */ ori    $a3, $a3, 0x1
-/* 757C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 757C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 7580 */ or     $a0, $s2, $zero
 /* 7584 */ addiu  $a1, $zero, 0x1B6
 /* 7588 */ jalr   $t9
@@ -8433,13 +8433,13 @@ glabel Tricky_func_7794
 /* 77E4 */ sw     $s0, 0x1C($sp)
 /* 77E8 */ sdc1   $f20, 0x10($sp)
 /* 77EC */ sw     $a2, 0x98($sp)
-/* 77F0 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 77F0 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 77F4 */ lw     $t7, 0xB8($fp)
 /* 77F8 */ addiu  $a0, $sp, 0x74
 /* 77FC */ lw     $t8, 0x0($t8)
 /* 7800 */ sw     $t7, 0x64($sp)
 /* 7804 */ lw     $t9, 0x0($t8)
-/* 7808 */ lw     $t9, 0x10($t9)  # D_8008C9E4[3]
+/* 7808 */ lw     $t9, 0x10($t9)  # gDLL_curves[3]
 /* 780C */ jalr   $t9
 /* 7810 */ nop
 /* 7814 */ lw     $gp, 0x3C($sp)
@@ -8951,7 +8951,7 @@ glabel Tricky_func_7EFC
 /* 7F4C */ or     $s0, $zero, $zero
 /* 7F50 */ or     $s2, $zero, $zero
 /* 7F54 */ addiu  $s3, $zero, 0x1
-/* 7F58 */ lw     $fp, GOT_D_8008C9E4($gp)
+/* 7F58 */ lw     $fp, GOT_gDLL_curves($gp)
 /* 7F5C */ addiu  $s7, $zero, -0x1
 .L7F60:
 /* 7F60 */ sll    $t6, $s0, 2
@@ -8968,7 +8968,7 @@ glabel Tricky_func_7EFC
 /* 7F8C */ addiu  $t2, $sp, 0x68
 /* 7F90 */ lw     $t4, 0x0($t3)
 /* 7F94 */ addu   $s1, $t1, $t2
-/* 7F98 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 7F98 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 7F9C */ jalr   $t9
 /* 7FA0 */ nop
 /* 7FA4 */ lw     $gp, 0x3C($sp)
@@ -9562,7 +9562,7 @@ glabel Tricky_func_87E4
 /* 87F8 */ sw     $gp, 0x18($sp)
 /* 87FC */ sw     $a0, 0x20($sp)
 /* 8800 */ lw     $t6, 0x20($sp)
-/* 8804 */ lw     $t9, GOT_func_800160E0($gp)
+/* 8804 */ lw     $t9, GOT_arctan2f($gp)
 /* 8808 */ lw     $v0, 0xB8($t6)
 /* 880C */ lwc1   $f14, 0x34($v0)
 /* 8810 */ lwc1   $f12, 0x30($v0)
@@ -9594,7 +9594,7 @@ glabel Tricky_func_885C
 /* 8870 */ sw     $gp, 0x18($sp)
 /* 8874 */ lw     $v0, 0xB8($a0)
 /* 8878 */ lwc1   $f6, 0xC($a0)
-/* 887C */ lw     $t9, GOT_func_800160E0($gp)
+/* 887C */ lw     $t9, GOT_arctan2f($gp)
 /* 8880 */ lw     $t6, 0x2C($v0)
 /* 8884 */ lwc1   $f4, 0x0($t6)
 /* 8888 */ sub.s  $f8, $f4, $f6
@@ -9821,11 +9821,11 @@ glabel Tricky_func_8B5C
 /* 8BB0 */ lw     $gp, 0x18($sp)
 /* 8BB4 */ lw     $a1, 0x20($sp)
 /* 8BB8 */ lw     $a0, 0x24($sp)
-/* 8BBC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 8BBC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 8BC0 */ addiu  $a2, $zero, -0x1
 /* 8BC4 */ lw     $t0, 0x0($t0)
 /* 8BC8 */ lw     $t1, 0x0($t0)
-/* 8BCC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 8BCC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 8BD0 */ jalr   $t9
 /* 8BD4 */ nop
 /* 8BD8 */ lw     $gp, 0x18($sp)
@@ -9991,34 +9991,34 @@ glabel Tricky_func_8BEC
 /* 8E24 */ lw     $gp, 0x28($sp)
 /* 8E28 */ sw     $v0, 0x334($s0)
 /* 8E2C */ addiu  $a1, $s0, 0xCC
-/* 8E30 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 8E30 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 8E34 */ sw     $a1, 0x30($sp)
 /* 8E38 */ lw     $a2, GOT_D_8008C958($gp)
 /* 8E3C */ lw     $t8, 0x0($t8)
 /* 8E40 */ or     $a0, $s1, $zero
 /* 8E44 */ lw     $a2, 0x0($a2)
 /* 8E48 */ lw     $t9, 0x0($t8)
-/* 8E4C */ lw     $t9, 0x10($t9)  # D_8008C9F0[3]
+/* 8E4C */ lw     $t9, 0x10($t9)  # gDLL_objcollide[3]
 /* 8E50 */ jalr   $t9
 /* 8E54 */ nop
 /* 8E58 */ lw     $gp, 0x28($sp)
 /* 8E5C */ or     $a0, $s1, $zero
 /* 8E60 */ lw     $a1, 0x30($sp)
-/* 8E64 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 8E64 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 8E68 */ lw     $t0, 0x0($t0)
 /* 8E6C */ lw     $t1, 0x0($t0)
-/* 8E70 */ lw     $t9, 0x14($t1)  # D_8008C9F0[4]
+/* 8E70 */ lw     $t9, 0x14($t1)  # gDLL_objcollide[4]
 /* 8E74 */ jalr   $t9
 /* 8E78 */ nop
 /* 8E7C */ lw     $gp, 0x28($sp)
 /* 8E80 */ or     $a0, $s1, $zero
 /* 8E84 */ lw     $a1, 0x30($sp)
-/* 8E88 */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 8E88 */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 8E8C */ lw     $a2, GOT_D_8008C958($gp)
 /* 8E90 */ lw     $t2, 0x0($t2)
 /* 8E94 */ lw     $a2, 0x0($a2)
 /* 8E98 */ lw     $t3, 0x0($t2)
-/* 8E9C */ lw     $t9, 0x18($t3)  # D_8008C9F0[5]
+/* 8E9C */ lw     $t9, 0x18($t3)  # gDLL_objcollide[5]
 /* 8EA0 */ jalr   $t9
 /* 8EA4 */ nop
 /* 8EA8 */ lh     $t4, 0x260($s0)
@@ -10296,7 +10296,7 @@ glabel Tricky_func_9200
 /* 92A8 */ nop
 /* 92AC */ lwc1   $f16, 0x3B4($s4)
 /* 92B0 */ lw     $t3, 0x5F0($s4)
-/* 92B4 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 92B4 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 92B8 */ addiu  $t2, $zero, -0x1
 /* 92BC */ swc1   $f16, 0xC($t3)
 /* 92C0 */ lw     $t4, 0x5F0($s4)
@@ -10323,7 +10323,7 @@ glabel Tricky_func_9200
 /* 9314 */ sw     $zero, 0x14($sp)
 /* 9318 */ sw     $t2, 0x10($sp)
 /* 931C */ lw     $t4, 0x0($t3)
-/* 9320 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 9320 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 9324 */ jalr   $t9
 /* 9328 */ nop
 /* 932C */ lw     $t6, 0x0($s3)
@@ -10333,7 +10333,7 @@ glabel Tricky_func_9200
 /* 933C */ lw     $t7, 0x0($t6)
 /* 9340 */ lw     $gp, 0x30($sp)
 /* 9344 */ or     $a0, $s1, $zero
-/* 9348 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 9348 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 934C */ addiu  $a1, $zero, 0x532
 /* 9350 */ or     $a2, $s2, $zero
 /* 9354 */ jalr   $t9
@@ -10351,7 +10351,7 @@ glabel Tricky_func_9200
 /* 9380 */ lw     $gp, 0x30($sp)
 /* 9384 */ beqz   $v0, .L93DC
 /* 9388 */ addiu  $s0, $zero, 0x13
-/* 938C */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 938C */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 9390 */ addiu  $s2, $sp, 0x40
 .L9394:
 /* 9394 */ lw     $t0, 0x0($s3)
@@ -10361,7 +10361,7 @@ glabel Tricky_func_9200
 /* 93A4 */ lw     $t1, 0x0($t0)
 /* 93A8 */ or     $a0, $s1, $zero
 /* 93AC */ addiu  $a1, $zero, 0x533
-/* 93B0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 93B0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 93B4 */ or     $a2, $s2, $zero
 /* 93B8 */ addiu  $a3, $zero, 0x2
 /* 93BC */ jalr   $t9
@@ -10463,7 +10463,7 @@ glabel Tricky_func_94BC
 /* 951C */ or     $s1, $zero, $zero
 /* 9520 */ mtc1   $zero, $f22
 /* 9524 */ or     $s0, $v0, $zero
-/* 9528 */ lw     $s2, GOT_D_8008CA0C($gp)
+/* 9528 */ lw     $s2, GOT_gDLL_baddiecontrol($gp)
 .L952C:
 /* 952C */ lw     $t9, GOT_func_8003159C($gp)
 /* 9530 */ lw     $a0, 0x0($s0)
@@ -10475,7 +10475,7 @@ glabel Tricky_func_94BC
 /* 9548 */ lw     $t7, 0x0($s2)
 /* 954C */ lw     $a0, 0x0($s0)
 /* 9550 */ lw     $t8, 0x0($t7)
-/* 9554 */ lw     $t9, 0x60($t8)  # D_8008CA0C[23]
+/* 9554 */ lw     $t9, 0x60($t8)  # gDLL_baddiecontrol[23]
 /* 9558 */ jalr   $t9
 /* 955C */ nop
 /* 9560 */ c.lt.s $f22, $f0

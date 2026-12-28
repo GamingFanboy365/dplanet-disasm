@@ -18,7 +18,7 @@ dll_got
 got_import dllLoad, 0x10
 got_import func_80023914, 0x14
 got_import func_800147EC, 0x18
-got_import func_800160E0, 0x1C
+got_import arctan2f, 0x1C
 got_import func_8001621C, 0x20
 got_import func_80060B20, 0x24
 got_import func_800233F4, 0x28
@@ -120,7 +120,7 @@ glabel DBSH_Force_control
 /* 011C */ swc1   $f0, 0x18($s0)
 /* 0120 */ swc1   $f4, 0x1C($s0)
 /* 0124 */ swc1   $f2, 0x20($s0)
-/* 0128 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0128 */ lw     $t9, GOT_arctan2f($gp)
 /* 012C */ lwc1   $f8, 0x14($s2)
 /* 0130 */ lwc1   $f6, 0xC($s2)
 /* 0134 */ sub.s  $f14, $f8, $f2

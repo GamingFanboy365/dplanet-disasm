@@ -29,14 +29,14 @@ got_import func_8003CD7C, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80021150, 0x18
 got_import sqrtf, 0x1C
-got_import func_800160E0, 0x20
+got_import arctan2f, 0x20
 got_import func_800032C4, 0x24
 got_import func_8003E18C, 0x28
 got_import func_8001F81C, 0x2C
 got_import func_80041328, 0x30
 got_import bcopy, 0x34
-got_import func_80016144, 0x38
-got_import func_80016110, 0x3C
+got_import sinCosF_B, 0x38
+got_import sinCosF_A, 0x3C
 got_import func_800418E8, 0x40
 got_import func_8001F848, 0x44
 got_import func_8003DA40, 0x48
@@ -203,7 +203,7 @@ glabel DFropenode_control
 /* 01E8 */ lw     $gp, 0x30($sp)
 /* 01EC */ lwc1   $f12, 0xA8($sp)
 /* 01F0 */ lwc1   $f14, 0xA0($sp)
-/* 01F4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 01F4 */ lw     $t9, GOT_arctan2f($gp)
 /* 01F8 */ swc1   $f0, 0x9C($sp)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -590,7 +590,7 @@ glabel DFropenode_print
 .L7BC:
 /* 07BC */ addu   $s0, $s2, $t9
 /* 07C0 */ lh     $t0, 0x0($s0)
-/* 07C4 */ lw     $t9, GOT_func_80016144($gp)
+/* 07C4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 07C8 */ lh     $a0, 0x18($s3)
 /* 07CC */ mtc1   $t0, $f6
 /* 07D0 */ jalr   $t9
@@ -601,7 +601,7 @@ glabel DFropenode_print
 /* 07E4 */ mfc1   $t2, $f10
 /* 07E8 */ nop
 /* 07EC */ sh     $t2, 0x0($s0)
-/* 07F0 */ lw     $t9, GOT_func_80016110($gp)
+/* 07F0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 07F4 */ lh     $a0, 0x18($s3)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
@@ -842,7 +842,7 @@ glabel DFropenode_func_AD8
 /* 0B4C */ lwc1   $f4, 0xC($t0)
 /* 0B50 */ lwc1   $f6, 0xC($a2)
 /* 0B54 */ sub.s  $f16, $f8, $f10
-/* 0B58 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0B58 */ lw     $t9, GOT_arctan2f($gp)
 /* 0B5C */ sub.s  $f12, $f4, $f6
 /* 0B60 */ swc1   $f16, 0x24($sp)
 /* 0B64 */ lwc1   $f4, 0x14($a2)

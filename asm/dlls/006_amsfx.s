@@ -20,12 +20,12 @@ dll_export amsfx_func_DE8  # 11
 dll_export amsfx_func_EE4  # 12
 dll_export amsfx_func_F2C  # 13
 dll_export amsfx_func_10D0  # 14
-dll_export amsfx_func_1174  # 15
+dll_export amSfxControl  # 15
 dll_export amsfx_func_1218  # 16
 dll_export amsfx_func_1504  # 17
 dll_export amsfx_func_16E0  # 18
 dll_export amsfx_func_1C10  # 19
-dll_export amsfx_func_1320  # 20
+dll_export amSfxSetPitch  # 20
 dll_header_end
 
 dll_got
@@ -43,10 +43,10 @@ got_import func_800663E0, 0x38
 got_func   amsfx_func_DE8, 0x3C
 got_import func_80012464, 0x40
 got_import func_80067650, 0x44
-got_import func_80066410, 0x48
+got_import sndpAllocate, 0x48
 got_import bcopy, 0x4C
 got_import func_80066978, 0x50
-got_import func_800668CC, 0x54
+got_import sndpSetParam, 0x54
 got_import func_80004464, 0x58
 got_import func_80000DA4, 0x5C
 got_import func_80000D50, 0x60
@@ -63,13 +63,13 @@ got_import func_80003800, 0x88
 got_import func_8001621C, 0x8C
 got_import func_80044A20, 0x90
 got_import func_8006758C, 0x94
-got_import func_80066710, 0x98
+got_import sndpStop, 0x98
 got_import func_800676A4, 0x9C
-got_import func_800160E0, 0xA0
-got_import func_8001617C, 0xA4
-got_import func_80016178, 0xA8
-got_import func_800161DC, 0xAC
-got_import func_800161D8, 0xB0
+got_import arctan2f, 0xA0
+got_import sins, 0xA4
+got_import coss, 0xA8
+got_import sins2, 0xAC
+got_import coss2, 0xB0
 dll_gp_relocs
     .word amsfx_ctor
     .word amsfx_dtor
@@ -86,9 +86,9 @@ dll_gp_relocs
     .word amsfx_func_EE4
     .word amsfx_func_F2C
     .word amsfx_func_10D0
-    .word amsfx_func_1174
+    .word amSfxControl
     .word amsfx_func_1218
-    .word amsfx_func_1320
+    .word amSfxSetPitch
     .word amsfx_func_1504
     .word amsfx_func_16E0
     .word amsfx_func_1C10
@@ -596,7 +596,7 @@ glabel amsfx_func_48C
 /* 072C */ addu   $t7, $v1, $t5
 /* 0730 */ addiu  $t9, $t7, 0x1C
 /* 0734 */ sw     $t9, 0x1C($sp)
-/* 0738 */ lw     $t9, GOT_func_80066410($gp)
+/* 0738 */ lw     $t9, GOT_sndpAllocate($gp)
 /* 073C */ mfc1   $t4, $f6
 /* 0740 */ sw     $v1, 0x38($sp)
 /* 0744 */ sw     $t1, 0x3C($sp)
@@ -733,7 +733,7 @@ glabel amsfx_func_860
 /* 0920 */ addiu  $at, $zero, -0x1
 /* 0924 */ beql   $a0, $at, .L948
 /* 0928 */ lw     $ra, 0x1C($sp)
-/* 092C */ lw     $t9, GOT_func_800668CC($gp)
+/* 092C */ lw     $t9, GOT_sndpSetParam($gp)
 /* 0930 */ addiu  $a1, $zero, 0x8
 /* 0934 */ sll    $a2, $v1, 8
 /* 0938 */ jalr   $t9
@@ -789,7 +789,7 @@ glabel amsfx_func_954
 /* 09E8 */ addiu  $at, $zero, -0x1
 /* 09EC */ beql   $a0, $at, .LA10
 /* 09F0 */ lw     $ra, 0x1C($sp)
-/* 09F4 */ lw     $t9, GOT_func_800668CC($gp)
+/* 09F4 */ lw     $t9, GOT_sndpSetParam($gp)
 /* 09F8 */ addiu  $a1, $zero, 0x10
 /* 09FC */ lw     $a2, 0x24($sp)
 /* 0A00 */ jalr   $t9
@@ -1228,7 +1228,7 @@ glabel amsfx_func_F2C
 /* 0FEC */ lw     $t5, %lo(bss_0)($t5)
 /* 0FF0 */ mtc1   $at, $f4
 /* 0FF4 */ addu   $t1, $t8, $t9
-/* 0FF8 */ lw     $t9, GOT_func_80066410($gp)
+/* 0FF8 */ lw     $t9, GOT_sndpAllocate($gp)
 /* 0FFC */ lw     $a0, 0x4($t5)
 /* 1000 */ sll    $a1, $t0, 16
 /* 1004 */ sra    $t6, $a1, 16
@@ -1332,8 +1332,9 @@ glabel amsfx_func_10D0
 /* 116C */ jr     $ra
 /* 1170 */ nop
 
+# "Software bug in object (controlfunc %d)"
 # export 15
-glabel amsfx_func_1174
+glabel amSfxControl
 /* 1174 */ lui    $gp, 0x0
 /* 1178 */ ori    $gp, $gp, 0x0
 /* 117C */ nop
@@ -1451,8 +1452,9 @@ glabel amsfx_func_1218
 /* 1318 */ jr     $ra
 /* 131C */ addiu  $sp, $sp, 0x30
 
+# named by its own warning
 # export 20
-glabel amsfx_func_1320
+glabel amSfxSetPitch
 /* 1320 */ lui    $gp, 0x0
 /* 1324 */ ori    $gp, $gp, 0x0
 /* 1328 */ nop
@@ -1698,7 +1700,7 @@ glabel amsfx_func_1504
 /* 16AC */ addiu  $at, $zero, -0x1
 /* 16B0 */ beql   $a0, $at, .L16D4
 /* 16B4 */ lw     $ra, 0x1C($sp)
-/* 16B8 */ lw     $t9, GOT_func_800668CC($gp)
+/* 16B8 */ lw     $t9, GOT_sndpSetParam($gp)
 /* 16BC */ addiu  $a1, $zero, 0x10
 /* 16C0 */ lw     $a2, 0x40($sp)
 /* 16C4 */ jalr   $t9
@@ -2296,7 +2298,7 @@ glabel amsfx_func_1E64
 /* 1F18 */ b      .L1F48
 /* 1F1C */ addu   $v1, $t0, $a1
 .L1F20:
-/* 1F20 */ lw     $t9, GOT_func_80066710($gp)
+/* 1F20 */ lw     $t9, GOT_sndpStop($gp)
 /* 1F24 */ sw     $a1, 0x24($sp)
 /* 1F28 */ jalr   $t9
 /* 1F2C */ nop
@@ -2417,7 +2419,7 @@ glabel amsfx_func_1F78
 /* 20E0 */ b      .L2108
 /* 20E4 */ addu   $v0, $t7, $s1
 .L20E8:
-/* 20E8 */ lw     $t9, GOT_func_800668CC($gp)
+/* 20E8 */ lw     $t9, GOT_sndpSetParam($gp)
 /* 20EC */ or     $a0, $s0, $zero
 /* 20F0 */ addiu  $a1, $zero, 0x4
 /* 20F4 */ jalr   $t9
@@ -2463,7 +2465,7 @@ glabel amsfx_func_1F78
 /* 2184 */ addiu  $a1, $zero, 0x8
 /* 2188 */ sll    $t9, $a2, 8
 /* 218C */ or     $a2, $t9, $zero
-/* 2190 */ lw     $t9, GOT_func_800668CC($gp)
+/* 2190 */ lw     $t9, GOT_sndpSetParam($gp)
 /* 2194 */ jalr   $t9
 /* 2198 */ nop
 /* 219C */ lw     $t0, 0x0($s3)
@@ -2485,7 +2487,7 @@ glabel amsfx_func_1F78
 /* 21D0 */ nop
 /* 21D4 */ beq    $s0, $s4, .L21F4
 /* 21D8 */ sb     $t3, 0x15($v0)
-/* 21DC */ lw     $t9, GOT_func_800668CC($gp)
+/* 21DC */ lw     $t9, GOT_sndpSetParam($gp)
 /* 21E0 */ or     $a0, $s0, $zero
 /* 21E4 */ addiu  $a1, $zero, 0x100
 /* 21E8 */ jalr   $t9
@@ -2671,7 +2673,7 @@ glabel amsfx_func_2438
 /* 247C */ lw     $gp, 0x18($sp)
 /* 2480 */ lwc1   $f14, 0x3C($sp)
 /* 2484 */ swc1   $f0, 0x34($sp)
-/* 2488 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2488 */ lw     $t9, GOT_arctan2f($gp)
 /* 248C */ lwc1   $f12, 0x38($sp)
 /* 2490 */ jalr   $t9
 /* 2494 */ nop
@@ -2702,7 +2704,7 @@ glabel amsfx_func_2438
 /* 24F0 */ nop
 /* 24F4 */ bc1f   .L25A8
 /* 24F8 */ nop
-/* 24FC */ lw     $t9, GOT_func_8001617C($gp)
+/* 24FC */ lw     $t9, GOT_sins($gp)
 /* 2500 */ sll    $a0, $v1, 16
 /* 2504 */ sra    $t8, $a0, 16
 /* 2508 */ or     $a0, $t8, $zero
@@ -2720,7 +2722,7 @@ glabel amsfx_func_2438
 /* 2538 */ sra    $t9, $at, 10
 .L253C:
 /* 253C */ mtc1   $t9, $f6
-/* 2540 */ lw     $t9, GOT_func_80016178($gp)
+/* 2540 */ lw     $t9, GOT_coss($gp)
 /* 2544 */ swc1   $f0, 0x20($sp)
 /* 2548 */ cvt.s.w $f8, $f6
 /* 254C */ mul.s  $f10, $f8, $f0
@@ -2748,7 +2750,7 @@ glabel amsfx_func_2438
 /* 25A0 */ b      .L2604
 /* 25A4 */ sra    $v1, $t4, 24
 .L25A8:
-/* 25A8 */ lw     $t9, GOT_func_800161DC($gp)
+/* 25A8 */ lw     $t9, GOT_sins2($gp)
 /* 25AC */ sra    $t6, $a0, 16
 /* 25B0 */ or     $a0, $t6, $zero
 /* 25B4 */ jalr   $t9
@@ -2756,7 +2758,7 @@ glabel amsfx_func_2438
 /* 25BC */ lw     $gp, 0x18($sp)
 /* 25C0 */ negu   $t7, $v0
 /* 25C4 */ lw     $a0, 0x24($sp)
-/* 25C8 */ lw     $t9, GOT_func_800161D8($gp)
+/* 25C8 */ lw     $t9, GOT_coss2($gp)
 /* 25CC */ bgez   $t7, .L25DC
 /* 25D0 */ sra    $t8, $t7, 10
 /* 25D4 */ addiu  $at, $t7, 0x3FF

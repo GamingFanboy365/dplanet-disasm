@@ -15,13 +15,13 @@ dll_export VFP_lavastar_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9C4, 0x18
+got_import gDLL_partfx, 0x18
 got_import D_8008C958, 0x1C
-got_import D_8008C9A4, 0x20
-got_import D_8008C9B4, 0x24
-got_import D_8008C9B8, 0x28
+got_import gDLL_amsfx, 0x20
+got_import gDLL_expgfx, 0x24
+got_import gDLL_modgfx, 0x28
 got_import dllFree, 0x2C
 dll_gp_relocs
     .word VFP_lavastar_setup
@@ -60,7 +60,7 @@ glabel VFP_lavastar_setup
 /* 004C */ addiu  $a0, $zero, 0x5
 /* 0050 */ addiu  $a1, $zero, 0x14
 /* 0054 */ sh     $t6, 0x4($v1)
-/* 0058 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0058 */ lw     $t9, GOT_mathRnd($gp)
 /* 005C */ sw     $a2, 0x34($sp)
 /* 0060 */ sw     $v1, 0x2C($sp)
 /* 0064 */ jalr   $t9
@@ -91,7 +91,7 @@ glabel VFP_lavastar_setup
 /* 00C8 */ lw     $gp, 0x20($sp)
 /* 00CC */ addiu  $t0, $zero, -0x1
 /* 00D0 */ sw     $t0, 0x10($sp)
-/* 00D4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 00D4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 00D8 */ lw     $at, GOT_data($gp)
 /* 00DC */ sw     $zero, 0x14($sp)
 /* 00E0 */ lw     $t1, 0x0($t1)
@@ -100,14 +100,14 @@ glabel VFP_lavastar_setup
 /* 00EC */ lw     $t2, 0x0($t1)
 /* 00F0 */ addiu  $a1, $zero, 0x3A3
 /* 00F4 */ or     $a2, $zero, $zero
-/* 00F8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 00F8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 00FC */ addiu  $a3, $zero, 0x802
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ lw     $gp, 0x20($sp)
 /* 010C */ addiu  $t3, $zero, -0x1
 /* 0110 */ sw     $t3, 0x10($sp)
-/* 0114 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0114 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0118 */ sw     $zero, 0x14($sp)
 /* 011C */ or     $a0, $s0, $zero
 /* 0120 */ lw     $t4, 0x0($t4)
@@ -115,7 +115,7 @@ glabel VFP_lavastar_setup
 /* 0128 */ or     $a2, $zero, $zero
 /* 012C */ lw     $t5, 0x0($t4)
 /* 0130 */ addiu  $a3, $zero, 0x802
-/* 0134 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0134 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x20($sp)
@@ -154,7 +154,7 @@ glabel VFP_lavastar_control
 /* 01B8 */ nop
 /* 01BC */ bc1f   .L204
 /* 01C0 */ nop
-/* 01C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 01C8 */ addiu  $a1, $zero, 0x14
 /* 01CC */ sw     $v1, 0x30($sp)
 /* 01D0 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel VFP_lavastar_control
 /* 01FC */ lwc1   $f6, 0xC($a2)
 /* 0200 */ swc1   $f6, 0x10($s0)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0204 */ lw     $t9, GOT_mathRnd($gp)
 /* 0208 */ or     $a0, $zero, $zero
 /* 020C */ addiu  $a1, $zero, 0x3
 /* 0210 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel VFP_lavastar_control
 /* 0264 */ lw     $t0, 0x8($v1)
 /* 0268 */ bnel   $t0, $zero, .L2AC
 /* 026C */ lw     $ra, 0x2C($sp)
-/* 0270 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0270 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0274 */ sw     $zero, 0x10($sp)
 /* 0278 */ sw     $zero, 0x14($sp)
 /* 027C */ lw     $t1, 0x0($t1)
@@ -208,7 +208,7 @@ glabel VFP_lavastar_control
 /* 0288 */ lw     $t2, 0x0($t1)
 /* 028C */ addiu  $a1, $zero, 0xAAE
 /* 0290 */ addiu  $a2, $zero, 0x7F
-/* 0294 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0294 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0298 */ addiu  $a3, $v1, 0x8
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
@@ -244,21 +244,21 @@ glabel VFP_lavastar_free
 /* 02F0 */ sw     $ra, 0x1C($sp)
 /* 02F4 */ sw     $gp, 0x18($sp)
 /* 02F8 */ sw     $a1, 0x2C($sp)
-/* 02FC */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 02FC */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0300 */ lw     $t6, 0xB8($a0)
 /* 0304 */ sw     $a0, 0x28($sp)
 /* 0308 */ lw     $t7, 0x0($t7)
 /* 030C */ sw     $t6, 0x24($sp)
 /* 0310 */ lw     $t8, 0x0($t7)
-/* 0314 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0314 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x18($sp)
 /* 0324 */ lw     $a0, 0x28($sp)
-/* 0328 */ lw     $t0, GOT_D_8008C9B8($gp)
+/* 0328 */ lw     $t0, GOT_gDLL_modgfx($gp)
 /* 032C */ lw     $t0, 0x0($t0)
 /* 0330 */ lw     $t1, 0x0($t0)
-/* 0334 */ lw     $t9, 0x14($t1)  # D_8008C9B8[4]
+/* 0334 */ lw     $t9, 0x14($t1)  # gDLL_modgfx[4]
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lw     $gp, 0x18($sp)
@@ -268,11 +268,11 @@ glabel VFP_lavastar_free
 /* 0350 */ lw     $a0, %lo(data_0)($a0)
 /* 0354 */ lw     $gp, 0x18($sp)
 /* 0358 */ lw     $t2, 0x24($sp)
-/* 035C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 035C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0360 */ lw     $a0, 0x8($t2)
 /* 0364 */ lw     $t3, 0x0($t3)
 /* 0368 */ lw     $t4, 0x0($t3)
-/* 036C */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 036C */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $t5, 0x24($sp)

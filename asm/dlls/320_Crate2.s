@@ -18,7 +18,7 @@ dll_got
 got_import dllLoad, 0x10
 got_import func_800147EC, 0x14
 got_import func_80025F40, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_80023A18, 0x20
 got_import func_80014670, 0x24
 got_import func_80031238, 0x28
@@ -191,7 +191,7 @@ glabel Crate2_control
 /* 0230 */ lb     $t1, 0x1($v1)
 /* 0234 */ blezl  $t1, .L2A0
 /* 0238 */ lb     $t6, 0x1($v1)
-/* 023C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 023C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0240 */ sw     $zero, 0x10($sp)
 /* 0244 */ sw     $zero, 0x14($sp)
 /* 0248 */ lw     $t2, 0x0($t2)
@@ -200,7 +200,7 @@ glabel Crate2_control
 /* 0254 */ lw     $t3, 0x0($t2)
 /* 0258 */ or     $a0, $s0, $zero
 /* 025C */ addiu  $a1, $zero, 0x372
-/* 0260 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0260 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0264 */ addiu  $a2, $zero, 0x7F
 /* 0268 */ or     $a3, $zero, $zero
 /* 026C */ jalr   $t9
@@ -222,7 +222,7 @@ glabel Crate2_control
 /* 02A4 */ lw     $ra, 0x2C($sp)
 /* 02A8 */ lw     $t7, 0x4C($s0)
 /* 02AC */ addiu  $t8, $zero, 0x1
-/* 02B0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02B0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02B4 */ sw     $t7, 0x40($sp)
 /* 02B8 */ sb     $t8, 0x0($v1)
 /* 02BC */ lw     $v0, 0x54($s0)
@@ -238,7 +238,7 @@ glabel Crate2_control
 /* 02E4 */ sw     $zero, 0x14($sp)
 /* 02E8 */ sw     $zero, 0x10($sp)
 /* 02EC */ lw     $t3, 0x0($t2)
-/* 02F0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02F0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $t5, 0x40($sp)

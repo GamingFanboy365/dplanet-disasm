@@ -25,15 +25,15 @@ got_import func_8002394C, 0x28
 got_import func_80023914, 0x2C
 got_import func_8001625C, 0x30
 got_import D_8008C950, 0x34
-got_import D_8008C9A4, 0x38
+got_import gDLL_amsfx, 0x38
 got_import func_80022338, 0x3C
 got_import func_80025F40, 0x40
 got_import func_80014670, 0x44
 got_import func_80026128, 0x48
 got_import func_80035000, 0x4C
 got_import D_8008CA24, 0x50
-got_import D_8008C9C4, 0x54
-got_import func_800155C4, 0x58
+got_import gDLL_partfx, 0x54
+got_import mathRnd, 0x58
 got_import func_80031080, 0x5C
 got_import func_80014A80, 0x60
 got_import func_800233F4, 0x64
@@ -188,12 +188,12 @@ glabel DR_Vines_control
 /* 01EC */ slt    $at, $v0, $v1
 /* 01F0 */ beqz   $at, .L278
 /* 01F4 */ subu   $t8, $v0, $v1
-/* 01F8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 01F8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 01FC */ lw     $t2, 0x24($sp)
 /* 0200 */ lw     $t3, 0x0($t3)
 /* 0204 */ lw     $a0, 0x8($t2)
 /* 0208 */ lw     $t4, 0x0($t3)
-/* 020C */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 020C */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x18($sp)
@@ -266,7 +266,7 @@ glabel DR_Vines_update
 /* 030C */ lw     $gp, 0x28($sp)
 /* 0310 */ sw     $zero, 0x10($sp)
 /* 0314 */ sw     $zero, 0x14($sp)
-/* 0318 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0318 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 031C */ sw     $zero, 0x18($sp)
 /* 0320 */ lw     $a3, 0x30($sp)
 /* 0324 */ lw     $t0, 0x0($t0)
@@ -275,7 +275,7 @@ glabel DR_Vines_update
 /* 0330 */ lw     $t1, 0x0($t0)
 /* 0334 */ addiu  $a2, $zero, 0x7F
 /* 0338 */ addiu  $a3, $a3, 0x8
-/* 033C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 033C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x28($sp)
@@ -353,9 +353,9 @@ glabel DR_Vines_print
 /* 0454 */ blez   $t9, .L544
 /* 0458 */ swc1   $f10, 0x5C($sp)
 /* 045C */ lw     $s7, GOT_D_8008CA24($gp)
-/* 0460 */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 0460 */ lw     $s4, GOT_gDLL_partfx($gp)
 .L464:
-/* 0464 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0464 */ lw     $t9, GOT_mathRnd($gp)
 /* 0468 */ lw     $a1, 0x4($fp)
 /* 046C */ or     $a0, $zero, $zero
 /* 0470 */ jalr   $t9
@@ -376,7 +376,7 @@ glabel DR_Vines_print
 /* 04AC */ lw     $t4, 0x0($t3)
 /* 04B0 */ lw     $gp, 0x3C($sp)
 /* 04B4 */ or     $a0, $s0, $zero
-/* 04B8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 04B8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 04BC */ addiu  $a1, $zero, 0x672
 /* 04C0 */ or     $a2, $s2, $zero
 /* 04C4 */ jalr   $t9
@@ -388,7 +388,7 @@ glabel DR_Vines_print
 /* 04DC */ lw     $t7, 0x0($t6)
 /* 04E0 */ lw     $gp, 0x3C($sp)
 /* 04E4 */ or     $a0, $s0, $zero
-/* 04E8 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 04E8 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 04EC */ addiu  $a1, $zero, 0x673
 /* 04F0 */ or     $a2, $s2, $zero
 /* 04F4 */ jalr   $t9
@@ -400,7 +400,7 @@ glabel DR_Vines_print
 /* 050C */ lw     $t1, 0x0($t0)
 /* 0510 */ lw     $gp, 0x3C($sp)
 /* 0514 */ or     $a0, $s0, $zero
-/* 0518 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0518 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 051C */ addiu  $a1, $zero, 0x674
 /* 0520 */ or     $a2, $s2, $zero
 /* 0524 */ jalr   $t9
@@ -437,23 +437,23 @@ glabel DR_Vines_free
 /* 058C */ sw     $a0, 0x28($sp)
 /* 0590 */ sw     $a1, 0x2C($sp)
 /* 0594 */ lw     $t6, 0x28($sp)
-/* 0598 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0598 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 059C */ lw     $v1, 0xB8($t6)
 /* 05A0 */ lw     $t7, 0x0($t7)
 /* 05A4 */ lw     $a0, 0x8($v1)
 /* 05A8 */ sw     $v1, 0x24($sp)
 /* 05AC */ lw     $t8, 0x0($t7)
-/* 05B0 */ lw     $t9, 0x24($t8)  # D_8008C9A4[8]
+/* 05B0 */ lw     $t9, 0x24($t8)  # gDLL_amsfx[8]
 /* 05B4 */ jalr   $t9
 /* 05B8 */ nop
 /* 05BC */ lw     $gp, 0x18($sp)
 /* 05C0 */ beqz   $v0, .L5E8
 /* 05C4 */ lw     $v1, 0x24($sp)
-/* 05C8 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 05C8 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 05CC */ lw     $a0, 0x8($v1)
 /* 05D0 */ lw     $t0, 0x0($t0)
 /* 05D4 */ lw     $t1, 0x0($t0)
-/* 05D8 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 05D8 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop
 /* 05E4 */ lw     $gp, 0x18($sp)

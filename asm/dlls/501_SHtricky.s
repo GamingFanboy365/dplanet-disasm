@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80014670, 0x14
 got_import func_8002394C, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 dll_gp_relocs
     .word SHtricky_setup
     .word SHtricky_control
@@ -115,13 +115,13 @@ glabel SHtricky_control
 /* 0124 */ lw     $gp, 0x18($sp)
 /* 0128 */ beqz   $v0, .L194
 /* 012C */ lw     $a3, 0x20($sp)
-/* 0130 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0130 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0134 */ addiu  $a0, $zero, 0x3
 /* 0138 */ or     $a1, $a3, $zero
 /* 013C */ lw     $t7, 0x0($t7)
 /* 0140 */ addiu  $a2, $zero, -0x1
 /* 0144 */ lw     $t8, 0x0($t7)
-/* 0148 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0148 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x18($sp)

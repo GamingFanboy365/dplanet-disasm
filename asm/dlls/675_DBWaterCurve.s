@@ -20,11 +20,11 @@ got_import func_800147EC, 0x14
 got_import D_8008C950, 0x18
 got_import func_80014670, 0x1C
 got_import func_80010D50, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_partfx, 0x24
 got_import func_80035000, 0x28
-got_import func_800155C4, 0x2C
-got_import func_80016144, 0x30
-got_import func_80016110, 0x34
+got_import mathRnd, 0x2C
+got_import sinCosF_B, 0x30
+got_import sinCosF_A, 0x34
 dll_gp_relocs
     .word DBWaterCurve_setup
     .word DBWaterCurve_control
@@ -311,7 +311,7 @@ glabel DBWaterCurve_control
 /* 03F0 */ lw     $gp, 0x38($sp)
 /* 03F4 */ addiu  $t4, $zero, -0x1
 /* 03F8 */ sw     $t4, 0x10($sp)
-/* 03FC */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 03FC */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 0400 */ sw     $zero, 0x14($sp)
 /* 0404 */ or     $a0, $s1, $zero
 /* 0408 */ lw     $t5, 0x0($s0)
@@ -319,7 +319,7 @@ glabel DBWaterCurve_control
 /* 0410 */ addiu  $a2, $sp, 0x4C
 /* 0414 */ lw     $t6, 0x0($t5)
 /* 0418 */ or     $a3, $zero, $zero
-/* 041C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 041C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $t8, 0x0($s0)
@@ -329,7 +329,7 @@ glabel DBWaterCurve_control
 /* 0438 */ lw     $t2, 0x0($t8)
 /* 043C */ lw     $gp, 0x38($sp)
 /* 0440 */ or     $a0, $s1, $zero
-/* 0444 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0444 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0448 */ addiu  $a1, $zero, 0x3C9
 /* 044C */ addiu  $a2, $sp, 0x4C
 /* 0450 */ jalr   $t9
@@ -366,7 +366,7 @@ glabel DBWaterCurve_control
 /* 04C8 */ lw     $gp, 0x38($sp)
 /* 04CC */ addiu  $t6, $zero, -0x1
 /* 04D0 */ sw     $t6, 0x10($sp)
-/* 04D4 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 04D4 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 04D8 */ sw     $zero, 0x14($sp)
 /* 04DC */ or     $a0, $s1, $zero
 /* 04E0 */ lw     $t7, 0x0($s0)
@@ -374,7 +374,7 @@ glabel DBWaterCurve_control
 /* 04E8 */ addiu  $a2, $sp, 0x4C
 /* 04EC */ lw     $t8, 0x0($t7)
 /* 04F0 */ or     $a3, $zero, $zero
-/* 04F4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04F4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
 /* 0500 */ lw     $t3, 0x0($s0)
@@ -384,7 +384,7 @@ glabel DBWaterCurve_control
 /* 0510 */ lw     $t4, 0x0($t3)
 /* 0514 */ lw     $gp, 0x38($sp)
 /* 0518 */ or     $a0, $s1, $zero
-/* 051C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 051C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0520 */ addiu  $a1, $zero, 0x3C9
 /* 0524 */ addiu  $a2, $sp, 0x4C
 /* 0528 */ jalr   $t9
@@ -396,7 +396,7 @@ glabel DBWaterCurve_control
 /* 0540 */ lw     $t7, 0x0($t6)
 /* 0544 */ lw     $gp, 0x38($sp)
 /* 0548 */ or     $a0, $s1, $zero
-/* 054C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 054C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0550 */ addiu  $a1, $zero, 0x3C9
 /* 0554 */ addiu  $a2, $sp, 0x4C
 /* 0558 */ jalr   $t9
@@ -408,7 +408,7 @@ glabel DBWaterCurve_control
 /* 0570 */ lw     $t3, 0x0($t2)
 /* 0574 */ lw     $gp, 0x38($sp)
 /* 0578 */ or     $a0, $s1, $zero
-/* 057C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 057C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0580 */ addiu  $a1, $zero, 0x3C9
 /* 0584 */ addiu  $a2, $sp, 0x4C
 /* 0588 */ jalr   $t9
@@ -446,7 +446,7 @@ glabel DBWaterCurve_control
 /* 0604 */ lw     $gp, 0x38($sp)
 /* 0608 */ addiu  $t7, $zero, -0x1
 /* 060C */ sw     $t7, 0x10($sp)
-/* 0610 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 0610 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 0614 */ sw     $zero, 0x14($sp)
 /* 0618 */ or     $a0, $s1, $zero
 /* 061C */ lw     $t8, 0x0($s0)
@@ -454,7 +454,7 @@ glabel DBWaterCurve_control
 /* 0624 */ addiu  $a2, $sp, 0x4C
 /* 0628 */ lw     $t2, 0x0($t8)
 /* 062C */ or     $a3, $zero, $zero
-/* 0630 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0630 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ b      .L66C
@@ -642,7 +642,7 @@ glabel DBWaterCurve_func_7F4
 /* 08A4 */ b      .L8DC
 /* 08A8 */ lwc1   $f28, 0x9C($sp)
 .L8AC:
-/* 08AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 08AC */ lw     $t9, GOT_mathRnd($gp)
 /* 08B0 */ or     $a0, $zero, $zero
 /* 08B4 */ addiu  $a1, $zero, 0x14
 /* 08B8 */ jalr   $t9
@@ -808,7 +808,7 @@ glabel DBWaterCurve_func_7F4
 /* 0B04 */ nop
 .LB08:
 /* 0B08 */ sll    $t2, $s0, 16
-/* 0B0C */ lw     $t9, GOT_func_80016144($gp)
+/* 0B0C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0B10 */ sra    $a0, $t2, 16
 /* 0B14 */ or     $s0, $a0, $zero
 /* 0B18 */ sll    $t4, $a0, 17
@@ -834,7 +834,7 @@ glabel DBWaterCurve_func_7F4
 /* 0B68 */ mfc1   $t0, $f18
 /* 0B6C */ nop
 /* 0B70 */ sh     $t0, 0x2($s1)
-/* 0B74 */ lw     $t9, GOT_func_80016110($gp)
+/* 0B74 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ lw     $t2, 0x4($s5)

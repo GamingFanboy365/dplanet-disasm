@@ -18,7 +18,7 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 dll_gp_relocs
@@ -180,12 +180,12 @@ glabel IMMultiSeq_control
 /* 0208 */ lb     $a0, 0x2C($t5)
 /* 020C */ beql   $s4, $a0, .L23C
 /* 0210 */ lbu    $v1, 0x0($s2)
-/* 0214 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0214 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0218 */ or     $a1, $s1, $zero
 /* 021C */ or     $a2, $s4, $zero
 /* 0220 */ lw     $t6, 0x0($t6)
 /* 0224 */ lw     $t7, 0x0($t6)
-/* 0228 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0228 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x28($sp)
@@ -340,12 +340,12 @@ glabel IMMultiSeq_func_37C
 /* 0428 */ lw     $a1, 0x30($sp)
 /* 042C */ bne    $v0, $t5, .L45C
 /* 0430 */ lw     $a3, 0x28($sp)
-/* 0434 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0434 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0438 */ lh     $a0, 0xB4($a1)
 /* 043C */ sw     $a3, 0x28($sp)
 /* 0440 */ lw     $t6, 0x0($t6)
 /* 0444 */ lw     $t7, 0x0($t6)
-/* 0448 */ lw     $t9, 0x4C($t7)  # D_8008C97C[18]
+/* 0448 */ lw     $t9, 0x4C($t7)  # gDLL_animseq[18]
 /* 044C */ jalr   $t9
 /* 0450 */ nop
 /* 0454 */ lw     $gp, 0x18($sp)

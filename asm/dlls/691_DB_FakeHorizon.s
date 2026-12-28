@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800037D8, 0x10
-got_import func_80015FC8, 0x14
+got_import mtxfFromScale, 0x14
 got_import D_80092A70, 0x18
 got_import D_80092A74, 0x1C
 got_import func_80034FF0, 0x20
@@ -125,7 +125,7 @@ glabel DB_FakeHorizon_print
 /* 0130 */ lw     $ra, 0x24($sp)
 /* 0134 */ mtc1   $v0, $f10
 /* 0138 */ lwc1   $f0, 0x8($s0)
-/* 013C */ lw     $t9, GOT_func_80015FC8($gp)
+/* 013C */ lw     $t9, GOT_mtxfFromScale($gp)
 /* 0140 */ cvt.s.w $f16, $f10
 /* 0144 */ mfc1   $a1, $f0
 /* 0148 */ mfc1   $a3, $f0

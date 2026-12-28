@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800348A0, 0x10
-got_import D_8008C9AC, 0x14
-got_import func_800156B8, 0x18
-got_import func_80014ED0, 0x1C
+got_import gDLL_dll57, 0x14
+got_import mtxfFromTransform, 0x18
+got_import mtxfTransformPoint, 0x1C
 got_import D_80092A70, 0x20
 got_import D_80092A74, 0x24
 got_import func_80002D14, 0x28
@@ -27,8 +27,8 @@ got_import func_8005DD4C, 0x30
 got_import func_800036A4, 0x34
 got_import D_8008C950, 0x38
 got_import func_8005DE94, 0x3C
-got_import D_8008C9C4, 0x40
-got_import func_800155C4, 0x44
+got_import gDLL_partfx, 0x40
+got_import mathRnd, 0x44
 got_import func_80023914, 0x48
 got_import func_8001625C, 0x4C
 got_import D_8008C958, 0x50
@@ -128,7 +128,7 @@ glabel DIM2Crystal_control
 /* 011C */ sw     $t6, 0xE0($sp)
 /* 0120 */ beqz   $v0, .L520
 /* 0124 */ lw     $gp, 0x28($sp)
-/* 0128 */ lw     $t9, GOT_D_8008C9AC($gp)
+/* 0128 */ lw     $t9, GOT_gDLL_dll57($gp)
 /* 012C */ addiu  $t7, $sp, 0xCC
 /* 0130 */ addiu  $t8, $sp, 0xC8
 /* 0134 */ lw     $t9, 0x0($t9)
@@ -138,7 +138,7 @@ glabel DIM2Crystal_control
 /* 0144 */ lw     $t0, 0x0($t9)
 /* 0148 */ addiu  $a0, $sp, 0xDC
 /* 014C */ addiu  $a1, $sp, 0xD8
-/* 0150 */ lw     $t9, 0xC($t0)  # D_8008C9AC[2]
+/* 0150 */ lw     $t9, 0xC($t0)  # gDLL_dll57[2]
 /* 0154 */ addiu  $a2, $sp, 0xD4
 /* 0158 */ addiu  $a3, $sp, 0xD0
 /* 015C */ jalr   $t9
@@ -446,7 +446,7 @@ glabel DIM2Crystal_control
 /* 05C0 */ mul.s  $f8, $f4, $f6
 /* 05C4 */ swc1   $f8, 0xB8($sp)
 .L5C8:
-/* 05C8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 05C8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 05CC */ addiu  $a0, $sp, 0x70
 /* 05D0 */ or     $a1, $s0, $zero
 /* 05D4 */ jalr   $t9
@@ -454,7 +454,7 @@ glabel DIM2Crystal_control
 /* 05DC */ lw     $gp, 0x28($sp)
 /* 05E0 */ addiu  $t1, $sp, 0xBC
 /* 05E4 */ addiu  $t2, $sp, 0xC0
-/* 05E8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 05E8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 05EC */ addiu  $t3, $sp, 0xC4
 /* 05F0 */ sw     $t3, 0x18($sp)
 /* 05F4 */ sw     $t2, 0x14($sp)
@@ -570,7 +570,7 @@ glabel DIM2Crystal_control
 /* 07A8 */ slt    $at, $v0, $t5
 /* 07AC */ beqz   $at, .L7F0
 /* 07B0 */ nop
-/* 07B4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 07B4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 07B8 */ addiu  $t6, $zero, -0x1
 /* 07BC */ sw     $t6, 0x10($sp)
 /* 07C0 */ lw     $t7, 0x0($t7)
@@ -579,14 +579,14 @@ glabel DIM2Crystal_control
 /* 07CC */ lw     $t8, 0x0($t7)
 /* 07D0 */ ori    $a3, $a3, 0x11
 /* 07D4 */ or     $a0, $s0, $zero
-/* 07D8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 07D8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 07DC */ addiu  $a1, $zero, 0x1F8
 /* 07E0 */ addiu  $a2, $sp, 0xB0
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ lw     $gp, 0x28($sp)
 .L7F0:
-/* 07F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 07F4 */ addiu  $a0, $zero, -0xA
 /* 07F8 */ addiu  $a1, $zero, 0xA
 /* 07FC */ jalr   $t9
@@ -624,7 +624,7 @@ glabel DIM2Crystal_control
 /* 0878 */ nop
 /* 087C */ bc1fl  .L8D0
 /* 0880 */ lw     $ra, 0x2C($sp)
-/* 0884 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0884 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0888 */ addiu  $t3, $zero, -0x1
 /* 088C */ sw     $t3, 0x10($sp)
 /* 0890 */ lw     $t4, 0x0($t4)
@@ -633,7 +633,7 @@ glabel DIM2Crystal_control
 /* 089C */ lw     $t2, 0x0($t4)
 /* 08A0 */ addiu  $a1, $zero, 0x20D
 /* 08A4 */ or     $a2, $zero, $zero
-/* 08A8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 08A8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 08AC */ addiu  $a3, $zero, 0x2
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop

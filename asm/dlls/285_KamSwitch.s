@@ -21,7 +21,7 @@ got_import func_80014670, 0x18
 got_import func_80025F40, 0x1C
 got_import func_80036F6C, 0x20
 got_import func_80035000, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_800348A0, 0x2C
 dll_gp_relocs
     .word KamSwitch_setup
@@ -388,7 +388,7 @@ glabel KamSwitch_func_49C
 /* 04D0 */ b      .L4D8
 /* 04D4 */ addiu  $v0, $zero, 0x7AE
 .L4D8:
-/* 04D8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04D8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04DC */ sw     $zero, 0x10($sp)
 /* 04E0 */ sw     $zero, 0x14($sp)
 /* 04E4 */ lw     $t8, 0x0($t8)
@@ -397,7 +397,7 @@ glabel KamSwitch_func_49C
 /* 04F0 */ lw     $t9, 0x0($t8)
 /* 04F4 */ andi   $a1, $v0, 0xFFFF
 /* 04F8 */ addiu  $a2, $zero, 0x7F
-/* 04FC */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 04FC */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0500 */ or     $a3, $zero, $zero
 /* 0504 */ jalr   $t9
 /* 0508 */ nop

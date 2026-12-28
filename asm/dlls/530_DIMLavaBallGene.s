@@ -24,7 +24,7 @@ got_import func_800233F4, 0x1C
 got_import func_800213EC, 0x20
 got_import D_8008C950, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C9A8, 0x2C
+got_import gDLL_newlfx, 0x2C
 got_import mmFree, 0x30
 got_import func_80022338, 0x34
 dll_gp_relocs
@@ -335,7 +335,7 @@ glabel DIMLavaBallGene_free
 /* 0414 */ lh     $t7, 0x12($v0)
 /* 0418 */ beql   $t7, $zero, .L4A4
 /* 041C */ lw     $t0, 0x34($sp)
-/* 0420 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 0420 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 0424 */ lw     $a2, 0x4($v0)
 /* 0428 */ sw     $v0, 0x2C($sp)
 /* 042C */ lw     $t8, 0x0($t8)
@@ -344,7 +344,7 @@ glabel DIMLavaBallGene_free
 /* 0438 */ lw     $t9, 0x0($t8)
 /* 043C */ or     $a1, $a0, $zero
 /* 0440 */ or     $a3, $zero, $zero
-/* 0444 */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 0444 */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ lw     $v0, 0x2C($sp)
@@ -420,7 +420,7 @@ glabel DIMLavaBallGene_func_4FC
 /* 0534 */ or     $v0, $zero, $zero
 /* 0538 */ bnez   $t7, .L58C
 /* 053C */ nop
-/* 0540 */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 0540 */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 0544 */ lw     $a2, 0x0($v1)
 /* 0548 */ sw     $v1, 0x2C($sp)
 /* 054C */ lw     $t9, 0x0($t9)
@@ -429,7 +429,7 @@ glabel DIMLavaBallGene_func_4FC
 /* 0558 */ lw     $t0, 0x0($t9)
 /* 055C */ lw     $a1, 0x34($sp)
 /* 0560 */ or     $a3, $zero, $zero
-/* 0564 */ lw     $t9, 0x4($t0)  # D_8008C9A8[0]
+/* 0564 */ lw     $t9, 0x4($t0)  # gDLL_newlfx[0]
 /* 0568 */ or     $a0, $a1, $zero
 /* 056C */ jalr   $t9
 /* 0570 */ nop
@@ -461,7 +461,7 @@ glabel DIMLavaBallGene_func_59C
 /* 05C8 */ lh     $t7, 0x12($v0)
 /* 05CC */ beql   $t7, $zero, .L618
 /* 05D0 */ lw     $ra, 0x24($sp)
-/* 05D4 */ lw     $t9, GOT_D_8008C9A8($gp)
+/* 05D4 */ lw     $t9, GOT_gDLL_newlfx($gp)
 /* 05D8 */ lw     $a2, 0x4($v0)
 /* 05DC */ sw     $v0, 0x2C($sp)
 /* 05E0 */ lw     $t9, 0x0($t9)
@@ -470,7 +470,7 @@ glabel DIMLavaBallGene_func_59C
 /* 05EC */ lw     $t0, 0x0($t9)
 /* 05F0 */ lw     $a1, 0x34($sp)
 /* 05F4 */ or     $a3, $zero, $zero
-/* 05F8 */ lw     $t9, 0x4($t0)  # D_8008C9A8[0]
+/* 05F8 */ lw     $t9, 0x4($t0)  # gDLL_newlfx[0]
 /* 05FC */ or     $a0, $a1, $zero
 /* 0600 */ jalr   $t9
 /* 0604 */ nop

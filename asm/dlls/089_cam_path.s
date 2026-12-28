@@ -14,12 +14,12 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
-got_import D_8008C9E4, 0x18
+got_import gDLL_curves, 0x18
 got_import func_80004A60, 0x1C
-got_import func_800160E0, 0x20
+got_import arctan2f, 0x20
 got_import func_80004E90, 0x24
 got_import sqrtf, 0x28
-got_import D_8008C978, 0x2C
+got_import gDLL_camcontrol, 0x2C
 got_import func_80010D50, 0x30
 got_import D_8008C950, 0x34
 got_import mmFree, 0x38
@@ -91,7 +91,7 @@ glabel cam_path_func_18
 /* 00A0 */ sw     $t8, 0x4($t9)
 /* 00A4 */ lw     $t1, 0x0($s1)
 /* 00A8 */ addiu  $t3, $zero, 0x1B
-/* 00AC */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 00AC */ lw     $t7, GOT_gDLL_curves($gp)
 /* 00B0 */ sb     $t0, 0x64($t1)
 /* 00B4 */ sw     $t2, 0xE0($sp)
 /* 00B8 */ sw     $t3, 0xE4($sp)
@@ -106,7 +106,7 @@ glabel cam_path_func_18
 /* 00DC */ addiu  $a3, $sp, 0xE0
 /* 00E0 */ sw     $t6, 0x14($sp)
 /* 00E4 */ lw     $t8, 0x0($t7)
-/* 00E8 */ lw     $t9, 0x14($t8)  # D_8008C9E4[4]
+/* 00E8 */ lw     $t9, 0x14($t8)  # gDLL_curves[4]
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ lw     $t0, 0x0($s1)
@@ -117,7 +117,7 @@ glabel cam_path_func_18
 /* 0108 */ sw     $t1, 0xE0($sp)
 /* 010C */ sw     $t2, 0xE4($sp)
 /* 0110 */ lw     $t4, 0x0($s1)
-/* 0114 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0114 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0118 */ lw     $a2, 0x14($s0)
 /* 011C */ lwc1   $f14, 0x10($s0)
 /* 0120 */ lwc1   $f12, 0xC($s0)
@@ -128,7 +128,7 @@ glabel cam_path_func_18
 /* 0134 */ addiu  $a3, $sp, 0xE0
 /* 0138 */ sw     $t5, 0x14($sp)
 /* 013C */ lw     $t7, 0x0($t6)
-/* 0140 */ lw     $t9, 0x14($t7)  # D_8008C9E4[4]
+/* 0140 */ lw     $t9, 0x14($t7)  # gDLL_curves[4]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $t8, 0x0($s1)
@@ -148,21 +148,21 @@ glabel cam_path_func_18
 /* 0184 */ sw     $t0, 0x14($sp)
 /* 0188 */ lw     $gp, 0x38($sp)
 /* 018C */ lw     $t1, 0x0($s1)
-/* 0190 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0190 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 0194 */ lw     $a0, 0x8($t1)
 /* 0198 */ lw     $t2, 0x0($t2)
 /* 019C */ lw     $t3, 0x0($t2)
-/* 01A0 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 01A0 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x38($sp)
 /* 01B0 */ sw     $v0, 0x118($sp)
 /* 01B4 */ lw     $t4, 0x0($s1)
-/* 01B8 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 01B8 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 01BC */ lw     $a0, 0xC($t4)
 /* 01C0 */ lw     $t5, 0x0($t5)
 /* 01C4 */ lw     $t6, 0x0($t5)
-/* 01C8 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 01C8 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x38($sp)
@@ -265,7 +265,7 @@ glabel cam_path_func_18
 /* 0350 */ andi   $t6, $t5, 0x1
 /* 0354 */ beqz   $t6, .L384
 /* 0358 */ nop
-/* 035C */ lw     $t9, GOT_func_800160E0($gp)
+/* 035C */ lw     $t9, GOT_arctan2f($gp)
 /* 0360 */ mov.s  $f12, $f10
 /* 0364 */ lwc1   $f14, 0x12C($sp)
 /* 0368 */ jalr   $t9
@@ -323,7 +323,7 @@ glabel cam_path_func_18
 /* 0428 */ lw     $gp, 0x38($sp)
 /* 042C */ lwc1   $f12, 0x130($sp)
 /* 0430 */ mov.s  $f14, $f0
-/* 0434 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0434 */ lw     $t9, GOT_arctan2f($gp)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
 /* 0440 */ lw     $gp, 0x38($sp)
@@ -430,7 +430,7 @@ glabel cam_path_func_588
 /* 05B8 */ lbu    $t7, 0x65($t6)
 /* 05BC */ beqz   $t7, .L604
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_D_8008C978($gp)
+/* 05C4 */ lw     $t9, GOT_gDLL_camcontrol($gp)
 /* 05C8 */ addiu  $t8, $zero, 0xFF
 /* 05CC */ sw     $t8, 0x18($sp)
 /* 05D0 */ lw     $t9, 0x0($t9)
@@ -439,7 +439,7 @@ glabel cam_path_func_588
 /* 05DC */ lw     $t0, 0x0($t9)
 /* 05E0 */ addiu  $a0, $zero, 0x54
 /* 05E4 */ or     $a1, $zero, $zero
-/* 05E8 */ lw     $t9, 0x1C($t0)  # D_8008C978[6]
+/* 05E8 */ lw     $t9, 0x1C($t0)  # gDLL_camcontrol[6]
 /* 05EC */ addiu  $a2, $zero, 0x1
 /* 05F0 */ or     $a3, $zero, $zero
 /* 05F4 */ jalr   $t9
@@ -455,21 +455,21 @@ glabel cam_path_func_588
 /* 0618 */ lw     $gp, 0x30($sp)
 /* 061C */ sw     $v0, 0x50($sp)
 /* 0620 */ lw     $t2, 0x0($s0)
-/* 0624 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 0624 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 0628 */ lw     $a0, 0xC($t2)
 /* 062C */ lw     $t3, 0x0($t3)
 /* 0630 */ lw     $t4, 0x0($t3)
-/* 0634 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 0634 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $gp, 0x30($sp)
 /* 0644 */ sw     $v0, 0xD4($sp)
 /* 0648 */ lw     $t5, 0x0($s0)
-/* 064C */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 064C */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0650 */ lw     $a0, 0x8($t5)
 /* 0654 */ lw     $t6, 0x0($t6)
 /* 0658 */ lw     $t7, 0x0($t6)
-/* 065C */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 065C */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x30($sp)
@@ -526,13 +526,13 @@ glabel cam_path_func_588
 /* 0734 */ bltzl  $t5, .L87C
 /* 0738 */ swc1   $f12, 0x104($sp)
 /* 073C */ lw     $t6, 0x0($s0)
-/* 0740 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 0740 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 0744 */ sw     $t5, 0xC($t6)
 /* 0748 */ lw     $t9, 0x0($t9)
 /* 074C */ lw     $t7, 0x0($s0)
 /* 0750 */ lw     $t8, 0x0($t9)
 /* 0754 */ lw     $a0, 0xC($t7)
-/* 0758 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 0758 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x30($sp)
@@ -549,13 +549,13 @@ glabel cam_path_func_588
 /* 0790 */ bltzl  $t1, .L870
 /* 0794 */ mtc1   $zero, $f10
 /* 0798 */ lw     $t2, 0x0($s0)
-/* 079C */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 079C */ lw     $t4, GOT_gDLL_curves($gp)
 /* 07A0 */ sw     $t1, 0x8($t2)
 /* 07A4 */ lw     $t4, 0x0($t4)
 /* 07A8 */ lw     $t3, 0x0($s0)
 /* 07AC */ lw     $t5, 0x0($t4)
 /* 07B0 */ lw     $a0, 0x8($t3)
-/* 07B4 */ lw     $t9, 0x1C($t5)  # D_8008C9E4[6]
+/* 07B4 */ lw     $t9, 0x1C($t5)  # gDLL_curves[6]
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x30($sp)
@@ -625,13 +625,13 @@ glabel cam_path_func_588
 /* 08B4 */ bltzl  $t3, .LA10
 /* 08B8 */ swc1   $f12, 0x104($sp)
 /* 08BC */ lw     $t4, 0x0($s0)
-/* 08C0 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 08C0 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 08C4 */ sw     $t2, 0xC($t4)
 /* 08C8 */ lw     $t9, 0x0($t9)
 /* 08CC */ lw     $t5, 0x0($s0)
 /* 08D0 */ lw     $t6, 0x0($t9)
 /* 08D4 */ lw     $a0, 0xC($t5)
-/* 08D8 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 08D8 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 08DC */ jalr   $t9
 /* 08E0 */ nop
 /* 08E4 */ lw     $gp, 0x30($sp)
@@ -651,13 +651,13 @@ glabel cam_path_func_588
 /* 091C */ bltzl  $t0, .L9FC
 /* 0920 */ mtc1   $at, $f6
 /* 0924 */ lw     $t1, 0x0($s0)
-/* 0928 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0928 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 092C */ sw     $t8, 0x8($t1)
 /* 0930 */ lw     $t2, 0x0($t2)
 /* 0934 */ lw     $t3, 0x0($s0)
 /* 0938 */ lw     $t4, 0x0($t2)
 /* 093C */ lw     $a0, 0x8($t3)
-/* 0940 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 0940 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 0944 */ jalr   $t9
 /* 0948 */ nop
 /* 094C */ lw     $gp, 0x30($sp)
@@ -750,11 +750,11 @@ glabel cam_path_func_588
 /* 0A90 */ lw     $gp, 0x30($sp)
 /* 0A94 */ swc1   $f0, 0x14($s1)
 /* 0A98 */ lw     $t3, 0x0($s0)
-/* 0A9C */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0A9C */ lw     $t2, GOT_gDLL_curves($gp)
 /* 0AA0 */ lw     $a0, 0x8($t3)
 /* 0AA4 */ lw     $t2, 0x0($t2)
 /* 0AA8 */ lw     $t4, 0x0($t2)
-/* 0AAC */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 0AAC */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
 /* 0AB8 */ lbu    $t5, 0x3B($v0)
@@ -847,7 +847,7 @@ glabel cam_path_func_588
 /* 0C00 */ lwc1   $f10, 0x14($a0)
 /* 0C04 */ beqz   $t5, .LC38
 /* 0C08 */ sub.s  $f14, $f8, $f10
-/* 0C0C */ lw     $t9, GOT_func_800160E0($gp)
+/* 0C0C */ lw     $t9, GOT_arctan2f($gp)
 /* 0C10 */ lwc1   $f12, 0x100($sp)
 /* 0C14 */ swc1   $f14, 0xF8($sp)
 /* 0C18 */ jalr   $t9
@@ -871,7 +871,7 @@ glabel cam_path_func_588
 /* 0C5C */ lw     $gp, 0x30($sp)
 /* 0C60 */ lwc1   $f12, 0xFC($sp)
 /* 0C64 */ mov.s  $f14, $f0
-/* 0C68 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0C68 */ lw     $t9, GOT_arctan2f($gp)
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop
 /* 0C74 */ lw     $gp, 0x30($sp)
@@ -1097,7 +1097,7 @@ glabel cam_path_func_E40
 /* 0F9C */ lui    $a2, 0x42C8
 /* 0FA0 */ lw     $v0, GOT_bss($gp)
 /* 0FA4 */ lw     $at, GOT_ro($gp)
-/* 0FA8 */ lw     $t7, GOT_D_8008C978($gp)
+/* 0FA8 */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 0FAC */ addiu  $v0, $v0, %lo(bss_0)
 /* 0FB0 */ lw     $t6, 0x0($v0)
 /* 0FB4 */ lwc1   $f2, %lo(ro_38)($at)
@@ -1112,7 +1112,7 @@ glabel cam_path_func_E40
 /* 0FD8 */ lw     $t8, 0x0($t7)
 /* 0FDC */ mfc1   $a3, $f2
 /* 0FE0 */ addiu  $a1, $v1, 0x48
-/* 0FE4 */ lw     $t9, 0x34($t8)  # D_8008C978[12]
+/* 0FE4 */ lw     $t9, 0x34($t8)  # gDLL_camcontrol[12]
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
 /* 0FF0 */ lw     $gp, 0x20($sp)
@@ -1471,12 +1471,12 @@ glabel cam_path_func_14D8
 /* 1510 */ or     $s1, $a3, $zero
 /* 1514 */ addiu  $s0, $sp, 0x4C
 /* 1518 */ addiu  $s3, $sp, 0x5C
-/* 151C */ lw     $s2, GOT_D_8008C9E4($gp)
+/* 151C */ lw     $s2, GOT_gDLL_curves($gp)
 .L1520:
 /* 1520 */ lw     $t6, 0x0($s2)
 /* 1524 */ lw     $a0, 0x0($s1)
 /* 1528 */ lw     $t7, 0x0($t6)
-/* 152C */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 152C */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 1530 */ jalr   $t9
 /* 1534 */ nop
 /* 1538 */ lw     $gp, 0x30($sp)
@@ -1665,7 +1665,7 @@ glabel cam_path_func_17A0
 /* 17EC */ lw     $t6, 0x14($a3)
 /* 17F0 */ or     $s0, $zero, $zero
 /* 17F4 */ or     $v1, $a3, $zero
-/* 17F8 */ lw     $s3, GOT_D_8008C9E4($gp)
+/* 17F8 */ lw     $s3, GOT_gDLL_curves($gp)
 /* 17FC */ sw     $t6, 0x4($s2)
 .L1800:
 /* 1800 */ lw     $a0, 0x1C($v1)
@@ -1675,7 +1675,7 @@ glabel cam_path_func_17A0
 /* 1810 */ sw     $v1, 0x30($sp)
 /* 1814 */ sw     $a3, 0x40($sp)
 /* 1818 */ lw     $t8, 0x0($t7)
-/* 181C */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 181C */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 1820 */ jalr   $t9
 /* 1824 */ nop
 /* 1828 */ lw     $gp, 0x28($sp)
@@ -1717,7 +1717,7 @@ glabel cam_path_func_17A0
 /* 18A8 */ lw     $t4, 0x4($s2)
 /* 18AC */ lw     $t8, 0x0($s3)
 /* 18B0 */ lw     $t9, 0x0($t8)
-/* 18B4 */ lw     $t9, 0x1C($t9)  # D_8008C9E4[6]
+/* 18B4 */ lw     $t9, 0x1C($t9)  # gDLL_curves[6]
 /* 18B8 */ jalr   $t9
 /* 18BC */ nop
 /* 18C0 */ lw     $gp, 0x28($sp)
@@ -1748,7 +1748,7 @@ glabel cam_path_func_17A0
 /* 1920 */ sw     $v1, 0x30($sp)
 /* 1924 */ sw     $a1, 0x38($sp)
 /* 1928 */ lw     $t8, 0x0($t7)
-/* 192C */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 192C */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 1930 */ jalr   $t9
 /* 1934 */ nop
 /* 1938 */ lw     $gp, 0x28($sp)
@@ -1812,13 +1812,13 @@ glabel cam_path_func_19AC
 /* 19FC */ or     $s2, $a0, $zero
 /* 1A00 */ addiu  $s1, $sp, 0x5C
 /* 1A04 */ addiu  $fp, $sp, 0x6C
-/* 1A08 */ lw     $s7, GOT_D_8008C9E4($gp)
+/* 1A08 */ lw     $s7, GOT_gDLL_curves($gp)
 /* 1A0C */ lw     $s6, 0x94($sp)
 .L1A10:
 /* 1A10 */ lw     $t6, 0x0($s7)
 /* 1A14 */ lw     $a0, 0x0($s2)
 /* 1A18 */ lw     $t7, 0x0($t6)
-/* 1A1C */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 1A1C */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 1A20 */ jalr   $t9
 /* 1A24 */ nop
 /* 1A28 */ lw     $gp, 0x3C($sp)
@@ -2127,7 +2127,7 @@ glabel cam_path_func_1E5C
 /* 1EA0 */ sw     $zero, 0x0($s5)
 /* 1EA4 */ addiu  $s7, $zero, 0x1A
 /* 1EA8 */ addiu  $s6, $zero, 0x1B
-/* 1EAC */ lw     $s4, GOT_D_8008C9E4($gp)
+/* 1EAC */ lw     $s4, GOT_gDLL_curves($gp)
 /* 1EB0 */ lb     $v0, 0x19($s1)
 .L1EB4:
 /* 1EB4 */ addiu  $s3, $zero, 0x1
@@ -2149,7 +2149,7 @@ glabel cam_path_func_1E5C
 /* 1EF0 */ addiu  $s0, $s0, 0x1
 /* 1EF4 */ lw     $t2, 0x0($s4)
 /* 1EF8 */ lw     $t3, 0x0($t2)
-/* 1EFC */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 1EFC */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 1F00 */ jalr   $t9
 /* 1F04 */ nop
 /* 1F08 */ beqz   $v0, .L1F40
@@ -2204,7 +2204,7 @@ glabel cam_path_func_1F9C
 /* 1FB0 */ sw     $s5, 0x28($sp)
 /* 1FB4 */ sw     $s2, 0x1C($sp)
 /* 1FB8 */ or     $s2, $a0, $zero
-/* 1FBC */ lw     $s5, GOT_D_8008C9E4($gp)
+/* 1FBC */ lw     $s5, GOT_gDLL_curves($gp)
 /* 1FC0 */ or     $s6, $a1, $zero
 /* 1FC4 */ sw     $ra, 0x34($sp)
 /* 1FC8 */ sw     $gp, 0x30($sp)
@@ -2217,7 +2217,7 @@ glabel cam_path_func_1F9C
 /* 1FE4 */ lw     $t6, 0x0($s5)
 /* 1FE8 */ lw     $a0, 0x0($s2)
 /* 1FEC */ lw     $t7, 0x0($t6)
-/* 1FF0 */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 1FF0 */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 1FF4 */ jalr   $t9
 /* 1FF8 */ nop
 /* 1FFC */ lw     $gp, 0x30($sp)
@@ -2239,7 +2239,7 @@ glabel cam_path_func_1F9C
 /* 2038 */ addiu  $s4, $s4, 0x1
 /* 203C */ lw     $t5, 0x0($s5)
 /* 2040 */ lw     $t6, 0x0($t5)
-/* 2044 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 2044 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 2048 */ jalr   $t9
 /* 204C */ nop
 /* 2050 */ beqz   $v0, .L2084
@@ -2278,7 +2278,7 @@ glabel cam_path_func_1F9C
 /* 20C4 */ addiu  $s4, $s4, 0x1
 /* 20C8 */ lw     $t6, 0x0($s5)
 /* 20CC */ lw     $t9, 0x0($t6)
-/* 20D0 */ lw     $t9, 0x1C($t9)  # D_8008C9E4[6]
+/* 20D0 */ lw     $t9, 0x1C($t9)  # gDLL_curves[6]
 /* 20D4 */ jalr   $t9
 /* 20D8 */ nop
 /* 20DC */ beqz   $v0, .L2114
@@ -2309,7 +2309,7 @@ glabel cam_path_func_1F9C
 /* 212C */ addiu  $s0, $zero, 0x1
 /* 2130 */ lw     $a0, 0x0($s2)
 /* 2134 */ lw     $t1, 0x0($t3)
-/* 2138 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 2138 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 213C */ jalr   $t9
 /* 2140 */ nop
 /* 2144 */ lw     $gp, 0x30($sp)
@@ -2360,7 +2360,7 @@ glabel cam_path_func_1F9C
 /* 21F0 */ lw     $t7, 0x0($s5)
 /* 21F4 */ lw     $a0, 0x0($s2)
 /* 21F8 */ lw     $t8, 0x0($t7)
-/* 21FC */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 21FC */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 2200 */ jalr   $t9
 /* 2204 */ nop
 /* 2208 */ lw     $gp, 0x30($sp)
@@ -2375,7 +2375,7 @@ glabel cam_path_func_1F9C
 /* 222C */ lw     $gp, 0x30($sp)
 /* 2230 */ lw     $a0, 0x0($s6)
 /* 2234 */ lw     $t2, 0x0($t0)
-/* 2238 */ lw     $t9, 0x1C($t2)  # D_8008C9E4[6]
+/* 2238 */ lw     $t9, 0x1C($t2)  # gDLL_curves[6]
 /* 223C */ jalr   $t9
 /* 2240 */ nop
 /* 2244 */ lw     $gp, 0x30($sp)
@@ -2397,7 +2397,7 @@ glabel cam_path_func_1F9C
 .L2284:
 /* 2284 */ lw     $a0, 0x0($s6)
 /* 2288 */ lw     $t6, 0x0($t4)
-/* 228C */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 228C */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 2290 */ jalr   $t9
 /* 2294 */ nop
 /* 2298 */ lw     $gp, 0x30($sp)
@@ -2417,7 +2417,7 @@ glabel cam_path_func_1F9C
 /* 22CC */ addiu  $s0, $s0, 0x1
 /* 22D0 */ lw     $t3, 0x0($s5)
 /* 22D4 */ lw     $t1, 0x0($t3)
-/* 22D8 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 22D8 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 22DC */ jalr   $t9
 /* 22E0 */ nop
 /* 22E4 */ beqz   $v0, .L231C

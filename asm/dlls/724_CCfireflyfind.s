@@ -20,13 +20,13 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_80030EF0, 0x18
 got_import func_80014670, 0x1C
 got_import func_8002394C, 0x20
-got_import D_8008C994, 0x24
+got_import gDLL_hud, 0x24
 got_import func_80025F40, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 got_import func_80031080, 0x30
 dll_gp_relocs
     .word CCfireflyfind_setup
@@ -70,12 +70,12 @@ glabel CCfireflyfind_setup
 /* 0060 */ addiu  $t8, $zero, 0x2
 /* 0064 */ sb     $t8, 0x0($t9)
 .L68:
-/* 0068 */ lw     $t0, GOT_D_8008C9E0($gp)
+/* 0068 */ lw     $t0, GOT_gDLL_walkgroups($gp)
 /* 006C */ lw     $a0, 0x28($sp)
 /* 0070 */ addiu  $a1, $zero, 0xAF
 /* 0074 */ lw     $t0, 0x0($t0)
 /* 0078 */ lw     $t1, 0x0($t0)
-/* 007C */ lw     $t9, 0x34($t1)  # D_8008C9E0[12]
+/* 007C */ lw     $t9, 0x34($t1)  # gDLL_walkgroups[12]
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $t2, 0x24($sp)
@@ -164,12 +164,12 @@ glabel CCfireflyfind_control
 /* 01B8 */ nop
 /* 01BC */ beqz   $v0, .L298
 /* 01C0 */ lw     $gp, 0x18($sp)
-/* 01C4 */ lw     $t9, GOT_D_8008C994($gp)
+/* 01C4 */ lw     $t9, GOT_gDLL_hud($gp)
 /* 01C8 */ sw     $v0, 0x30($sp)
 /* 01CC */ addiu  $a0, $zero, 0x1
 /* 01D0 */ lw     $t9, 0x0($t9)
 /* 01D4 */ lw     $t0, 0x0($t9)
-/* 01D8 */ lw     $t9, 0x20($t0)  # D_8008C994[7]
+/* 01D8 */ lw     $t9, 0x20($t0)  # gDLL_hud[7]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x18($sp)
@@ -206,13 +206,13 @@ glabel CCfireflyfind_control
 /* 0258 */ addiu  $at, $zero, 0x1A
 /* 025C */ bne    $v0, $at, .L298
 /* 0260 */ lw     $gp, 0x18($sp)
-/* 0264 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0264 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0268 */ or     $a0, $zero, $zero
 /* 026C */ lw     $a1, 0x38($sp)
 /* 0270 */ lw     $t5, 0x0($t5)
 /* 0274 */ addiu  $a2, $zero, -0x1
 /* 0278 */ lw     $t6, 0x0($t5)
-/* 027C */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 027C */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $t8, 0x34($sp)

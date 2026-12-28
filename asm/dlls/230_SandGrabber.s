@@ -15,29 +15,29 @@ dll_export SandGrabber_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80030EF0, 0x20
 got_import func_8003168C, 0x24
-got_import D_8008C9A4, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_amsfx, 0x28
+got_import gDLL_animseq, 0x2C
 got_import func_80023914, 0x30
 got_import func_800325C0, 0x34
 got_import D_8008C958, 0x38
 got_import func_80024108, 0x3C
-got_import D_8008C9C4, 0x40
+got_import gDLL_partfx, 0x40
 got_import func_8002394C, 0x44
 got_import func_8001625C, 0x48
-got_import D_8008C9C8, 0x4C
+got_import gDLL_objfsa, 0x4C
 got_import func_80031080, 0x50
 got_import func_80035000, 0x54
 got_import func_80022338, 0x58
 got_import func_80026128, 0x5C
 got_import func_80028D2C, 0x60
 got_import func_800323C4, 0x64
-got_import func_800160E0, 0x68
+got_import arctan2f, 0x68
 got_import func_8002674C, 0x6C
 got_import func_80031700, 0x70
 got_import D_8008C950, 0x74
@@ -114,7 +114,7 @@ glabel SandGrabber_setup
 /* 00BC */ ori    $t8, $v0, 0x8
 /* 00C0 */ andi   $v0, $t8, 0xFF
 .LC4:
-/* 00C4 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 00C4 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 00C8 */ sw     $t0, 0x10($sp)
 /* 00CC */ sw     $zero, 0x14($sp)
 /* 00D0 */ lw     $t1, 0x0($t1)
@@ -123,7 +123,7 @@ glabel SandGrabber_setup
 /* 00DC */ lw     $t2, 0x0($t1)
 /* 00E0 */ or     $a0, $s2, $zero
 /* 00E4 */ or     $a2, $s0, $zero
-/* 00E8 */ lw     $t9, 0x58($t2)  # D_8008CA0C[21]
+/* 00E8 */ lw     $t9, 0x58($t2)  # gDLL_baddiecontrol[21]
 /* 00EC */ addiu  $a3, $zero, 0x4
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -198,7 +198,7 @@ glabel SandGrabber_func_1BC
 /* 0200 */ lw     $gp, 0x28($sp)
 /* 0204 */ sw     $zero, 0x10($sp)
 /* 0208 */ sw     $zero, 0x14($sp)
-/* 020C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 020C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0210 */ sw     $zero, 0x18($sp)
 /* 0214 */ lw     $a3, 0x34($sp)
 /* 0218 */ lw     $t7, 0x0($t7)
@@ -207,7 +207,7 @@ glabel SandGrabber_func_1BC
 /* 0224 */ lw     $t8, 0x0($t7)
 /* 0228 */ addiu  $a2, $zero, 0x7F
 /* 022C */ addiu  $a3, $a3, 0x3A8
-/* 0230 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0230 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x28($sp)
@@ -248,7 +248,7 @@ glabel SandGrabber_control
 /* 02BC */ bnez   $t4, .L310
 /* 02C0 */ nop
 /* 02C4 */ lwc1   $f4, 0x8($v0)
-/* 02C8 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 02C8 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 02CC */ or     $a1, $s2, $zero
 /* 02D0 */ swc1   $f4, 0xC($s2)
 /* 02D4 */ lwc1   $f6, 0xC($v0)
@@ -259,7 +259,7 @@ glabel SandGrabber_control
 /* 02E8 */ lw     $t5, 0x0($t5)
 /* 02EC */ lb     $a0, 0x2E($v0)
 /* 02F0 */ lw     $t9, 0x0($t5)
-/* 02F4 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 02F4 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x40($sp)
@@ -267,13 +267,13 @@ glabel SandGrabber_control
 /* 0308 */ b      .L8B8
 /* 030C */ sw     $t8, 0xE0($s2)
 .L310:
-/* 0310 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0310 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0314 */ or     $a0, $s2, $zero
 /* 0318 */ or     $a1, $s4, $zero
 /* 031C */ lw     $t6, 0x0($t6)
 /* 0320 */ or     $a2, $zero, $zero
 /* 0324 */ lw     $t7, 0x0($t6)
-/* 0328 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0328 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ beqz   $v0, .L8B8
@@ -320,8 +320,8 @@ glabel SandGrabber_control
 /* 03D4 */ lb     $t6, 0x87($sp)
 /* 03D8 */ blezl  $t6, .L520
 /* 03DC */ lbu    $t8, 0x3B0($s4)
-/* 03E0 */ lw     $s3, GOT_D_8008C9C4($gp)
-/* 03E4 */ lw     $s1, GOT_D_8008C9A4($gp)
+/* 03E0 */ lw     $s3, GOT_gDLL_partfx($gp)
+/* 03E4 */ lw     $s1, GOT_gDLL_amsfx($gp)
 /* 03E8 */ lb     $v1, 0x13($s0)
 .L3EC:
 /* 03EC */ addiu  $at, $zero, 0x7
@@ -343,7 +343,7 @@ glabel SandGrabber_control
 /* 0428 */ lw     $t1, 0x0($t9)
 /* 042C */ or     $a0, $s2, $zero
 /* 0430 */ addiu  $a1, $zero, 0xAE2
-/* 0434 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0434 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0438 */ addiu  $a2, $zero, 0x7F
 /* 043C */ or     $a3, $zero, $zero
 /* 0440 */ jalr   $t9
@@ -361,7 +361,7 @@ glabel SandGrabber_control
 /* 046C */ lw     $t5, 0x0($t2)
 /* 0470 */ or     $a0, $s2, $zero
 /* 0474 */ addiu  $a1, $zero, 0xAE4
-/* 0478 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0478 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 047C */ addiu  $a2, $zero, 0x7F
 /* 0480 */ or     $a3, $zero, $zero
 /* 0484 */ jalr   $t9
@@ -378,7 +378,7 @@ glabel SandGrabber_control
 /* 04AC */ lw     $t7, 0x0($t6)
 /* 04B0 */ or     $a0, $s2, $zero
 /* 04B4 */ addiu  $a1, $zero, 0x3CA
-/* 04B8 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 04B8 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 04BC */ or     $a2, $zero, $zero
 /* 04C0 */ addiu  $a3, $zero, 0x1
 /* 04C4 */ jalr   $t9
@@ -390,7 +390,7 @@ glabel SandGrabber_control
 /* 04DC */ lw     $t2, 0x0($t4)
 /* 04E0 */ lw     $gp, 0x40($sp)
 /* 04E4 */ or     $a0, $s2, $zero
-/* 04E8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 04E8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 04EC */ addiu  $a1, $zero, 0x3CA
 /* 04F0 */ or     $a2, $zero, $zero
 /* 04F4 */ jalr   $t9
@@ -406,14 +406,14 @@ glabel SandGrabber_control
 /* 0518 */ lb     $v1, 0x13($s0)
 /* 051C */ lbu    $t8, 0x3B0($s4)
 .L520:
-/* 0520 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0520 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0524 */ addiu  $t6, $zero, -0x1
 /* 0528 */ andi   $t3, $t8, 0x20
 /* 052C */ bnez   $t3, .L574
 /* 0530 */ nop
 /* 0534 */ sw     $t6, 0x10($sp)
 /* 0538 */ lh     $t7, 0x3A6($s4)
-/* 053C */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 053C */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0540 */ or     $a0, $s2, $zero
 /* 0544 */ sw     $t7, 0x14($sp)
 /* 0548 */ lh     $t1, 0x3A4($s4)
@@ -423,12 +423,12 @@ glabel SandGrabber_control
 /* 0558 */ lw     $t2, 0x0($t4)
 /* 055C */ addiu  $a2, $s4, 0x3B2
 /* 0560 */ addiu  $a3, $zero, -0x1
-/* 0564 */ lw     $t9, 0x3C($t2)  # D_8008CA0C[14]
+/* 0564 */ lw     $t9, 0x3C($t2)  # gDLL_baddiecontrol[14]
 /* 0568 */ jalr   $t9
 /* 056C */ nop
 /* 0570 */ lw     $gp, 0x40($sp)
 .L574:
-/* 0574 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0574 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0578 */ lh     $a3, 0x39E($s4)
 /* 057C */ sw     $zero, 0x1C($sp)
 /* 0580 */ lw     $t5, 0x0($t5)
@@ -438,7 +438,7 @@ glabel SandGrabber_control
 /* 0590 */ lw     $t8, 0x0($t5)
 /* 0594 */ addiu  $s1, $s4, 0x34C
 /* 0598 */ or     $a2, $s1, $zero
-/* 059C */ lw     $t9, 0x54($t8)  # D_8008CA0C[20]
+/* 059C */ lw     $t9, 0x54($t8)  # gDLL_baddiecontrol[20]
 /* 05A0 */ or     $a0, $s2, $zero
 /* 05A4 */ or     $a1, $s4, $zero
 /* 05A8 */ jalr   $t9
@@ -453,7 +453,7 @@ glabel SandGrabber_control
 /* 05CC */ lw     $gp, 0x40($sp)
 /* 05D0 */ sw     $v0, 0x54($sp)
 /* 05D4 */ lh     $a3, 0x39E($s4)
-/* 05D8 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 05D8 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 05DC */ lw     $t6, GOT_data($gp)
 /* 05E0 */ addiu  $s0, $sp, 0x88
 /* 05E4 */ lw     $t1, 0x0($t1)
@@ -467,7 +467,7 @@ glabel SandGrabber_control
 /* 0604 */ lw     $t4, 0x0($t1)
 /* 0608 */ or     $a0, $s2, $zero
 /* 060C */ or     $a1, $s4, $zero
-/* 0610 */ lw     $t9, 0x50($t4)  # D_8008CA0C[19]
+/* 0610 */ lw     $t9, 0x50($t4)  # gDLL_baddiecontrol[19]
 /* 0614 */ or     $a2, $s1, $zero
 /* 0618 */ jalr   $t9
 /* 061C */ nop
@@ -503,7 +503,7 @@ glabel SandGrabber_control
 /* 0690 */ or     $a2, $s0, $zero
 /* 0694 */ swc1   $f16, 0x90($sp)
 /* 0698 */ lw     $t2, 0x0($t4)
-/* 069C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 069C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lwc1   $f18, 0x94($sp)
@@ -534,7 +534,7 @@ glabel SandGrabber_control
 /* 0708 */ lw     $t6, 0x0($t3)
 /* 070C */ or     $a0, $s2, $zero
 /* 0710 */ addiu  $a1, $zero, 0x324
-/* 0714 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0714 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0718 */ or     $a2, $s0, $zero
 /* 071C */ addiu  $a3, $zero, 0x2
 /* 0720 */ jalr   $t9
@@ -580,13 +580,13 @@ glabel SandGrabber_control
 /* 07B8 */ addiu  $at, $zero, 0x3
 /* 07BC */ beq    $v0, $at, .L7FC
 /* 07C0 */ nop
-/* 07C4 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 07C4 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 07C8 */ or     $a0, $s2, $zero
 /* 07CC */ or     $a1, $s4, $zero
 /* 07D0 */ lw     $t4, 0x0($t4)
 /* 07D4 */ addiu  $a2, $zero, 0x2
 /* 07D8 */ lw     $t2, 0x0($t4)
-/* 07DC */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 07DC */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $t5, 0xA0($sp)
@@ -608,20 +608,20 @@ glabel SandGrabber_control
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x40($sp)
 .L82C:
-/* 082C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 082C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0830 */ or     $a0, $s2, $zero
 /* 0834 */ or     $a1, $s4, $zero
 /* 0838 */ lw     $t7, 0x0($t7)
 /* 083C */ addiu  $a2, $zero, 0x0
 /* 0840 */ addiu  $a3, $zero, -0x1
 /* 0844 */ lw     $t1, 0x0($t7)
-/* 0848 */ lw     $t9, 0x2C($t1)  # D_8008CA0C[10]
+/* 0848 */ lw     $t9, 0x2C($t1)  # gDLL_baddiecontrol[10]
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lw     $gp, 0x40($sp)
 /* 0858 */ lw     $t4, 0xC0($s2)
 /* 085C */ or     $a0, $s2, $zero
-/* 0860 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0860 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0864 */ lw     $t2, GOT_bss($gp)
 /* 0868 */ lw     $t8, GOT_bss($gp)
 /* 086C */ sw     $t4, 0x3AC($s4)
@@ -635,7 +635,7 @@ glabel SandGrabber_control
 /* 088C */ lw     $t6, 0x0($t3)
 /* 0890 */ lwc1   $f0, 0x0($at)
 /* 0894 */ or     $a1, $s4, $zero
-/* 0898 */ lw     $t9, 0x8($t6)  # D_8008C9C8[1]
+/* 0898 */ lw     $t9, 0x8($t6)  # gDLL_objfsa[1]
 /* 089C */ mfc1   $a2, $f0
 /* 08A0 */ mfc1   $a3, $f0
 /* 08A4 */ jalr   $t9
@@ -721,13 +721,13 @@ glabel SandGrabber_free
 /* 09B4 */ lw     $gp, 0x18($sp)
 /* 09B8 */ sw     $zero, 0xC8($s0)
 .L9BC:
-/* 09BC */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 09BC */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 09C0 */ or     $a0, $s0, $zero
 /* 09C4 */ lw     $a1, 0x24($sp)
 /* 09C8 */ lw     $t7, 0x0($t7)
 /* 09CC */ addiu  $a2, $zero, 0x20
 /* 09D0 */ lw     $t8, 0x0($t7)
-/* 09D4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 09D4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lw     $gp, 0x18($sp)
@@ -843,7 +843,7 @@ glabel SandGrabber_func_A1C
 .LB70:
 /* 0B70 */ lwc1   $f16, 0x28($sp)
 /* 0B74 */ swc1   $f16, 0x2B8($s2)
-/* 0B78 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0B78 */ lw     $t9, GOT_arctan2f($gp)
 /* 0B7C */ lwc1   $f10, 0x14($v1)
 /* 0B80 */ lwc1   $f6, 0x14($s0)
 /* 0B84 */ lwc1   $f4, 0xC($v1)
@@ -854,12 +854,12 @@ glabel SandGrabber_func_A1C
 /* 0B98 */ lw     $gp, 0x20($sp)
 /* 0B9C */ sh     $v0, 0x0($s0)
 /* 0BA0 */ or     $a0, $s0, $zero
-/* 0BA4 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0BA4 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0BA8 */ or     $a1, $s2, $zero
 /* 0BAC */ addiu  $a2, $zero, 0x1
 /* 0BB0 */ lw     $t1, 0x0($t1)
 /* 0BB4 */ lw     $t2, 0x0($t1)
-/* 0BB8 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 0BB8 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ nop
 /* 0BC4 */ lbu    $t4, 0x6($s1)
@@ -942,7 +942,7 @@ glabel SandGrabber_func_BFC
 /* 0CE4 */ lw     $gp, 0x30($sp)
 /* 0CE8 */ sw     $zero, 0x10($sp)
 /* 0CEC */ sw     $zero, 0x14($sp)
-/* 0CF0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0CF0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0CF4 */ sw     $zero, 0x18($sp)
 /* 0CF8 */ lw     $a3, 0x3C($sp)
 /* 0CFC */ lw     $t4, 0x0($t4)
@@ -951,7 +951,7 @@ glabel SandGrabber_func_BFC
 /* 0D08 */ lw     $t5, 0x0($t4)
 /* 0D0C */ addiu  $a2, $zero, 0x7F
 /* 0D10 */ addiu  $a3, $a3, 0x3A8
-/* 0D14 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0D14 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
 /* 0D20 */ lw     $gp, 0x30($sp)
@@ -959,7 +959,7 @@ glabel SandGrabber_func_BFC
 .LD28:
 /* 0D28 */ beqz   $v0, .LD58
 /* 0D2C */ nop
-/* 0D30 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D30 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D34 */ lwc1   $f6, 0xC($s0)
 /* 0D38 */ lwc1   $f10, 0xC($v0)
 /* 0D3C */ lwc1   $f18, 0x14($s0)
@@ -1021,13 +1021,13 @@ glabel SandGrabber_func_BFC
 /* 0E14 */ sll    $t8, $t6, 17
 /* 0E18 */ bgezl  $t8, .LE58
 /* 0E1C */ or     $v0, $zero, $zero
-/* 0E20 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0E20 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0E24 */ or     $a0, $s0, $zero
 /* 0E28 */ or     $a1, $s2, $zero
 /* 0E2C */ lw     $t0, 0x0($t0)
 /* 0E30 */ or     $a2, $zero, $zero
 /* 0E34 */ lw     $t1, 0x0($t0)
-/* 0E38 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0E38 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0E3C */ jalr   $t9
 /* 0E40 */ nop
 /* 0E44 */ lbu    $t3, 0x6($s1)
@@ -1078,7 +1078,7 @@ glabel SandGrabber_func_E70
 /* 0EEC */ lw     $gp, 0x30($sp)
 /* 0EF0 */ sw     $zero, 0x10($sp)
 /* 0EF4 */ sw     $zero, 0x14($sp)
-/* 0EF8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0EF8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0EFC */ sw     $zero, 0x18($sp)
 /* 0F00 */ or     $a0, $s1, $zero
 /* 0F04 */ lw     $t1, 0x0($t1)
@@ -1086,7 +1086,7 @@ glabel SandGrabber_func_E70
 /* 0F0C */ addiu  $a2, $zero, 0x7F
 /* 0F10 */ lw     $t2, 0x0($t1)
 /* 0F14 */ or     $a3, $zero, $zero
-/* 0F18 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0F18 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x30($sp)
@@ -1106,13 +1106,13 @@ glabel SandGrabber_func_E70
 /* 0F58 */ sll    $t7, $t5, 17
 /* 0F5C */ bgezl  $t7, .LF9C
 /* 0F60 */ or     $v0, $zero, $zero
-/* 0F64 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0F64 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0F68 */ or     $a0, $s1, $zero
 /* 0F6C */ lw     $a1, 0x3C($sp)
 /* 0F70 */ lw     $t8, 0x0($t8)
 /* 0F74 */ addiu  $a2, $zero, 0x3
 /* 0F78 */ lw     $t0, 0x0($t8)
-/* 0F7C */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 0F7C */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 0F80 */ jalr   $t9
 /* 0F84 */ nop
 /* 0F88 */ lbu    $t2, 0x6($s0)
@@ -1159,25 +1159,25 @@ glabel SandGrabber_func_FB0
 /* 1020 */ lw     $gp, 0x20($sp)
 /* 1024 */ lw     $t1, 0x2C($sp)
 /* 1028 */ or     $a0, $s0, $zero
-/* 102C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 102C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 1030 */ addiu  $a2, $zero, -0x1
 /* 1034 */ or     $a3, $zero, $zero
 /* 1038 */ lw     $t2, 0x0($t2)
 /* 103C */ lh     $a1, 0x3E0($t1)
 /* 1040 */ lw     $t3, 0x0($t2)
-/* 1044 */ lw     $t9, 0x4C($t3)  # D_8008CA0C[18]
+/* 1044 */ lw     $t9, 0x4C($t3)  # gDLL_baddiecontrol[18]
 /* 1048 */ jalr   $t9
 /* 104C */ nop
 /* 1050 */ lw     $gp, 0x20($sp)
 /* 1054 */ sw     $zero, 0x10($sp)
 /* 1058 */ or     $a0, $s0, $zero
-/* 105C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 105C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1060 */ lw     $a1, 0x34($sp)
 /* 1064 */ addiu  $a2, $zero, 0x3C
 /* 1068 */ lw     $t4, 0x0($t4)
 /* 106C */ addiu  $a3, $zero, 0xA
 /* 1070 */ lw     $t5, 0x0($t4)
-/* 1074 */ lw     $t9, 0x58($t5)  # D_8008C9C8[21]
+/* 1074 */ lw     $t9, 0x58($t5)  # gDLL_objfsa[21]
 /* 1078 */ jalr   $t9
 /* 107C */ nop
 /* 1080 */ lw     $t6, 0x2C($sp)

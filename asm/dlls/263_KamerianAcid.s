@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
 got_import func_80022338, 0x20
-got_import func_800160E0, 0x24
+got_import arctan2f, 0x24
 got_import sqrtf, 0x28
 got_import func_800239C0, 0x2C
 got_import func_800588D4, 0x30
@@ -30,7 +30,7 @@ got_import func_80023914, 0x3C
 got_import func_8002394C, 0x40
 got_import func_800013BC, 0x44
 got_import func_80003B70, 0x48
-got_import D_8008C9C4, 0x4C
+got_import gDLL_partfx, 0x4C
 got_import func_80035000, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
@@ -81,7 +81,7 @@ glabel KamerianAcid_setup
 /* 0070 */ ori    $t9, $t8, 0x8A30
 /* 0074 */ sw     $t9, 0x30($v0)
 .L78:
-/* 0078 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0078 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 007C */ sw     $zero, 0x10($sp)
 /* 0080 */ sw     $zero, 0x14($sp)
 /* 0084 */ lw     $t0, 0x0($t0)
@@ -90,7 +90,7 @@ glabel KamerianAcid_setup
 /* 0090 */ lw     $t1, 0x0($t0)
 /* 0094 */ addiu  $a2, $zero, 0x7F
 /* 0098 */ or     $a3, $zero, $zero
-/* 009C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 009C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x28($sp)
@@ -156,7 +156,7 @@ glabel KamerianAcid_control
 /* 0180 */ mul.s  $f6, $f18, $f4
 /* 0184 */ add.s  $f10, $f8, $f6
 /* 0188 */ swc1   $f10, 0x28($s2)
-/* 018C */ lw     $t9, GOT_func_800160E0($gp)
+/* 018C */ lw     $t9, GOT_arctan2f($gp)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lwc1   $f0, 0x24($s2)
@@ -171,7 +171,7 @@ glabel KamerianAcid_control
 /* 01BC */ lw     $gp, 0x30($sp)
 /* 01C0 */ mov.s  $f12, $f0
 /* 01C4 */ lwc1   $f14, 0x28($s2)
-/* 01C8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 01C8 */ lw     $t9, GOT_arctan2f($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x30($sp)
@@ -258,7 +258,7 @@ glabel KamerianAcid_control
 /* 0310 */ lw     $gp, 0x30($sp)
 /* 0314 */ sw     $zero, 0x10($sp)
 /* 0318 */ sw     $zero, 0x14($sp)
-/* 031C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0320 */ sw     $zero, 0x18($sp)
 /* 0324 */ or     $a0, $s2, $zero
 /* 0328 */ lw     $t9, 0x0($t9)
@@ -266,12 +266,12 @@ glabel KamerianAcid_control
 /* 0330 */ addiu  $a2, $zero, 0x7F
 /* 0334 */ lw     $t0, 0x0($t9)
 /* 0338 */ or     $a3, $zero, $zero
-/* 033C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 033C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x30($sp)
 /* 034C */ addiu  $s0, $zero, 0x18
-/* 0350 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0350 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L354:
 /* 0354 */ lw     $t2, 0x0($s1)
 /* 0358 */ addiu  $t1, $zero, -0x1
@@ -280,7 +280,7 @@ glabel KamerianAcid_control
 /* 0364 */ lw     $t3, 0x0($t2)
 /* 0368 */ or     $a0, $s2, $zero
 /* 036C */ addiu  $a1, $zero, 0x343
-/* 0370 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0370 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0374 */ or     $a2, $zero, $zero
 /* 0378 */ addiu  $a3, $zero, 0x1
 /* 037C */ jalr   $t9
@@ -299,7 +299,7 @@ glabel KamerianAcid_control
 /* 03B0 */ b      .L434
 /* 03B4 */ lw     $gp, 0x30($sp)
 .L3B8:
-/* 03B8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 03B8 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 03BC */ addiu  $t5, $zero, -0x1
 /* 03C0 */ sw     $t5, 0x10($sp)
 /* 03C4 */ lw     $t6, 0x0($s1)
@@ -308,7 +308,7 @@ glabel KamerianAcid_control
 /* 03D0 */ lw     $t7, 0x0($t6)
 /* 03D4 */ addiu  $a1, $zero, 0x4B5
 /* 03D8 */ or     $a2, $zero, $zero
-/* 03DC */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 03DC */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 03E0 */ addiu  $a3, $zero, 0x1
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
@@ -322,7 +322,7 @@ glabel KamerianAcid_control
 /* 0404 */ lw     $t1, 0x0($t0)
 /* 0408 */ or     $a0, $s2, $zero
 /* 040C */ addiu  $a1, $zero, 0x4BA
-/* 0410 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0410 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0414 */ or     $a2, $zero, $zero
 /* 0418 */ addiu  $a3, $zero, 0x1
 /* 041C */ jalr   $t9
@@ -371,7 +371,7 @@ glabel KamerianAcid_update
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ sw     $zero, 0x10($sp)
 /* 04C0 */ sw     $zero, 0x14($sp)
-/* 04C4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 04C4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 04C8 */ sw     $zero, 0x18($sp)
 /* 04CC */ lw     $a0, 0x30($sp)
 /* 04D0 */ lw     $t8, 0x0($t8)
@@ -379,7 +379,7 @@ glabel KamerianAcid_update
 /* 04D8 */ addiu  $a2, $zero, 0x40
 /* 04DC */ lw     $t9, 0x0($t8)
 /* 04E0 */ or     $a3, $zero, $zero
-/* 04E4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 04E4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lw     $gp, 0x28($sp)

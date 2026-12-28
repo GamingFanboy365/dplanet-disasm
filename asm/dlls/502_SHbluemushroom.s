@@ -20,7 +20,7 @@ got_import func_800147EC, 0x14
 got_import func_80023D30, 0x18
 got_import func_80024108, 0x1C
 got_import func_80031620, 0x20
-got_import D_8008C9E4, 0x24
+got_import gDLL_curves, 0x24
 got_import func_8001621C, 0x28
 got_import func_80030EF0, 0x2C
 got_import func_80023D08, 0x30
@@ -30,20 +30,20 @@ got_import func_80014930, 0x3C
 got_import func_8001625C, 0x40
 got_import sqrtf, 0x44
 got_import func_80025F40, 0x48
-got_import D_8008C9A4, 0x4C
+got_import gDLL_amsfx, 0x4C
 got_import func_800267A4, 0x50
 got_import func_80057F1C, 0x54
 got_import func_80059C40, 0x58
 got_import func_80031080, 0x5C
-got_import func_800160E0, 0x60
-got_import func_80016110, 0x64
-got_import func_80016144, 0x68
+got_import arctan2f, 0x60
+got_import sinCosF_A, 0x64
+got_import sinCosF_B, 0x68
 got_import func_800053B0, 0x6C
 got_import D_8008C958, 0x70
-got_import func_800155C4, 0x74
-got_import D_8008C9B4, 0x78
-got_import D_8008C9C4, 0x7C
-got_import D_8008C97C, 0x80
+got_import mathRnd, 0x74
+got_import gDLL_expgfx, 0x78
+got_import gDLL_partfx, 0x7C
+got_import gDLL_animseq, 0x80
 got_import func_80014670, 0x84
 got_import func_8003168C, 0x88
 got_import func_800239C0, 0x8C
@@ -243,7 +243,7 @@ glabel SHbluemushroom_setup
 /* 02A4 */ lw     $v0, 0x40($sp)
 .L2A8:
 /* 02A8 */ lbu    $t5, 0x137($s0)
-/* 02AC */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 02AC */ lw     $t8, GOT_gDLL_curves($gp)
 /* 02B0 */ addiu  $t6, $zero, -0x1
 /* 02B4 */ ori    $t7, $t5, 0x2
 /* 02B8 */ sb     $t7, 0x137($s0)
@@ -253,7 +253,7 @@ glabel SHbluemushroom_setup
 /* 02C8 */ lw     $t9, 0x0($t8)
 /* 02CC */ or     $a1, $s1, $zero
 /* 02D0 */ lui    $a2, 0x447A
-/* 02D4 */ lw     $t9, 0x8C($t9)  # D_8008C9E4[34]
+/* 02D4 */ lw     $t9, 0x8C($t9)  # gDLL_curves[34]
 /* 02D8 */ addiu  $a3, $sp, 0x44
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
@@ -486,7 +486,7 @@ glabel SHbluemushroom_control
 /* 0624 */ or     $a3, $zero, $zero
 /* 0628 */ beqz   $v0, .L6D8
 /* 062C */ lw     $gp, 0x40($sp)
-/* 0630 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0630 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0634 */ sw     $zero, 0x10($sp)
 /* 0638 */ sw     $zero, 0x14($sp)
 /* 063C */ lw     $t1, 0x0($t1)
@@ -495,7 +495,7 @@ glabel SHbluemushroom_control
 /* 0648 */ lw     $t2, 0x0($t1)
 /* 064C */ addiu  $a1, $zero, 0x744
 /* 0650 */ addiu  $a2, $zero, 0x7F
-/* 0654 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0654 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0658 */ or     $a3, $zero, $zero
 /* 065C */ jalr   $t9
 /* 0660 */ nop
@@ -663,10 +663,10 @@ glabel SHbluemushroom_free
 /* 08A4 */ lw     $a0, 0x12C($t7)
 /* 08A8 */ beql   $a0, $zero, .L8D8
 /* 08AC */ lw     $ra, 0x1C($sp)
-/* 08B0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 08B0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 08B4 */ lw     $t8, 0x0($t8)
 /* 08B8 */ lw     $t9, 0x0($t8)
-/* 08BC */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 08BC */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $t0, 0x24($sp)
@@ -719,7 +719,7 @@ glabel SHbluemushroom_func_910
 /* 0960 */ lwc1   $f8, 0x14($s0)
 /* 0964 */ lwc1   $f10, 0x14($a1)
 /* 0968 */ sub.s  $f0, $f4, $f6
-/* 096C */ lw     $t9, GOT_func_800160E0($gp)
+/* 096C */ lw     $t9, GOT_arctan2f($gp)
 /* 0970 */ sub.s  $f2, $f8, $f10
 /* 0974 */ neg.s  $f12, $f0
 /* 0978 */ jalr   $t9
@@ -727,7 +727,7 @@ glabel SHbluemushroom_func_910
 /* 0980 */ lw     $gp, 0x58($sp)
 /* 0984 */ sll    $a0, $v0, 16
 /* 0988 */ sra    $t6, $a0, 16
-/* 098C */ lw     $t9, GOT_func_80016110($gp)
+/* 098C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0990 */ sh     $v0, 0xB6($sp)
 /* 0994 */ or     $a0, $t6, $zero
 /* 0998 */ jalr   $t9
@@ -735,7 +735,7 @@ glabel SHbluemushroom_func_910
 /* 09A0 */ lw     $gp, 0x58($sp)
 /* 09A4 */ lh     $a0, 0xB6($sp)
 /* 09A8 */ swc1   $f0, 0xA4($sp)
-/* 09AC */ lw     $t9, GOT_func_80016144($gp)
+/* 09AC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
 /* 09B8 */ lwc1   $f2, 0xA4($sp)
@@ -774,7 +774,7 @@ glabel SHbluemushroom_func_910
 /* 0A3C */ beqz   $v0, .LC3C
 /* 0A40 */ lwc1   $f2, 0xA4($sp)
 /* 0A44 */ lh     $v0, 0xB6($sp)
-/* 0A48 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A48 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A4C */ mov.s  $f0, $f2
 /* 0A50 */ sll    $s3, $v0, 16
 /* 0A54 */ sll    $s4, $v0, 16
@@ -789,13 +789,13 @@ glabel SHbluemushroom_func_910
 /* 0A78 */ lw     $gp, 0x58($sp)
 /* 0A7C */ swc1   $f0, 0x88($sp)
 /* 0A80 */ addiu  $a0, $zero, -0xE38
-/* 0A84 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A84 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop
 /* 0A90 */ lw     $gp, 0x58($sp)
 /* 0A94 */ lwc1   $f2, 0xA0($sp)
 /* 0A98 */ swc1   $f0, 0x8C($sp)
-/* 0A9C */ lw     $t9, GOT_func_80016144($gp)
+/* 0A9C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0AA0 */ addiu  $a0, $zero, 0xE38
 /* 0AA4 */ swc1   $f2, 0x90($sp)
 /* 0AA8 */ jalr   $t9
@@ -803,7 +803,7 @@ glabel SHbluemushroom_func_910
 /* 0AB0 */ lw     $gp, 0x58($sp)
 /* 0AB4 */ swc1   $f0, 0x80($sp)
 /* 0AB8 */ addiu  $a0, $zero, -0xE38
-/* 0ABC */ lw     $t9, GOT_func_80016144($gp)
+/* 0ABC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0AC0 */ jalr   $t9
 /* 0AC4 */ nop
 /* 0AC8 */ lw     $gp, 0x58($sp)
@@ -934,7 +934,7 @@ glabel SHbluemushroom_func_C70
 /* 0CA0 */ sdc1   $f20, 0x10($sp)
 /* 0CA4 */ sw     $a1, 0x34($sp)
 /* 0CA8 */ mul.s  $f20, $f12, $f12
-/* 0CAC */ lw     $s2, GOT_D_8008C9E4($gp)
+/* 0CAC */ lw     $s2, GOT_gDLL_curves($gp)
 .LCB0:
 /* 0CB0 */ lwc1   $f4, 0x68($s0)
 .LCB4:
@@ -965,7 +965,7 @@ glabel SHbluemushroom_func_C70
 /* 0D10 */ lw     $t7, 0x0($s2)
 /* 0D14 */ or     $a0, $s0, $zero
 /* 0D18 */ lw     $t8, 0x0($t7)
-/* 0D1C */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 0D1C */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 0D20 */ jalr   $t9
 /* 0D24 */ nop
 /* 0D28 */ beqz   $v0, .LCB0
@@ -973,7 +973,7 @@ glabel SHbluemushroom_func_C70
 /* 0D30 */ b      .LCB4
 /* 0D34 */ lwc1   $f4, 0x68($s0)
 .LD38:
-/* 0D38 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0D38 */ lw     $t9, GOT_arctan2f($gp)
 /* 0D3C */ neg.s  $f12, $f0
 /* 0D40 */ neg.s  $f14, $f2
 /* 0D44 */ jalr   $t9
@@ -1080,7 +1080,7 @@ glabel SHbluemushroom_func_D74
 /* 0EBC */ lw     $gp, 0x30($sp)
 /* 0EC0 */ sh     $v0, 0x130($s0)
 .LEC4:
-/* 0EC4 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0EC4 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0EC8 */ addiu  $t9, $zero, 0x1
 /* 0ECC */ sb     $t9, 0x136($s0)
 /* 0ED0 */ lw     $t0, 0x0($t0)
@@ -1090,7 +1090,7 @@ glabel SHbluemushroom_func_D74
 /* 0EE0 */ lw     $t1, 0x0($t0)
 /* 0EE4 */ or     $a0, $s1, $zero
 /* 0EE8 */ addiu  $a1, $zero, 0x53C
-/* 0EEC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0EEC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0EF0 */ addiu  $a2, $zero, 0x7F
 /* 0EF4 */ or     $a3, $zero, $zero
 /* 0EF8 */ jalr   $t9
@@ -1164,7 +1164,7 @@ glabel SHbluemushroom_func_D74
 /* 0FE4 */ lwc1   $f8, 0x14($s1)
 /* 0FE8 */ lwc1   $f18, 0x14($t0)
 /* 0FEC */ sub.s  $f0, $f6, $f4
-/* 0FF0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0FF0 */ lw     $t9, GOT_arctan2f($gp)
 /* 0FF4 */ swc1   $f16, 0x84($sp)
 /* 0FF8 */ sub.s  $f2, $f8, $f18
 /* 0FFC */ neg.s  $f12, $f0
@@ -1241,7 +1241,7 @@ glabel SHbluemushroom_func_D74
 /* 1108 */ lw     $gp, 0x30($sp)
 /* 110C */ sh     $v0, 0x130($s0)
 .L1110:
-/* 1110 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1110 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 1114 */ addiu  $t7, $zero, 0x1
 /* 1118 */ sb     $t7, 0x136($s0)
 /* 111C */ lw     $t8, 0x0($t8)
@@ -1251,7 +1251,7 @@ glabel SHbluemushroom_func_D74
 /* 112C */ lw     $t0, 0x0($t8)
 /* 1130 */ or     $a0, $s1, $zero
 /* 1134 */ addiu  $a1, $zero, 0x53C
-/* 1138 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 1138 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 113C */ addiu  $a2, $zero, 0x7F
 /* 1140 */ or     $a3, $zero, $zero
 /* 1144 */ jalr   $t9
@@ -1287,7 +1287,7 @@ glabel SHbluemushroom_func_D74
 /* 11B4 */ lw     $gp, 0x30($sp)
 /* 11B8 */ sh     $v0, 0x130($s0)
 .L11BC:
-/* 11BC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 11BC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 11C0 */ addiu  $t5, $zero, 0x5
 /* 11C4 */ sb     $t5, 0x136($s0)
 /* 11C8 */ lw     $t6, 0x0($t6)
@@ -1297,7 +1297,7 @@ glabel SHbluemushroom_func_D74
 /* 11D8 */ lw     $t7, 0x0($t6)
 /* 11DC */ or     $a0, $s1, $zero
 /* 11E0 */ addiu  $a1, $zero, 0x53C
-/* 11E4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 11E4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 11E8 */ addiu  $a2, $zero, 0x7F
 /* 11EC */ or     $a3, $zero, $zero
 /* 11F0 */ jalr   $t9
@@ -1375,7 +1375,7 @@ glabel SHbluemushroom_func_D74
 /* 12FC */ lw     $gp, 0x30($sp)
 /* 1300 */ sh     $v0, 0x130($s0)
 .L1304:
-/* 1304 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1304 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1308 */ addiu  $t0, $zero, 0x1
 /* 130C */ sb     $t0, 0x136($s0)
 /* 1310 */ lw     $t1, 0x0($t1)
@@ -1385,7 +1385,7 @@ glabel SHbluemushroom_func_D74
 /* 1320 */ lw     $t2, 0x0($t1)
 /* 1324 */ or     $a0, $s1, $zero
 /* 1328 */ addiu  $a1, $zero, 0x53C
-/* 132C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 132C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1330 */ addiu  $a2, $zero, 0x7F
 /* 1334 */ or     $a3, $zero, $zero
 /* 1338 */ jalr   $t9
@@ -1418,7 +1418,7 @@ glabel SHbluemushroom_func_D74
 /* 139C */ nop
 /* 13A0 */ bc1f   .L140C
 /* 13A4 */ nop
-/* 13A8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 13A8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 13AC */ sw     $zero, 0x10($sp)
 /* 13B0 */ sw     $zero, 0x14($sp)
 /* 13B4 */ lw     $t1, 0x0($t1)
@@ -1427,14 +1427,14 @@ glabel SHbluemushroom_func_D74
 /* 13C0 */ lw     $t2, 0x0($t1)
 /* 13C4 */ addiu  $a1, $zero, 0x745
 /* 13C8 */ addiu  $a2, $zero, 0x7F
-/* 13CC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 13CC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 13D0 */ addiu  $a3, $s0, 0x12C
 /* 13D4 */ jalr   $t9
 /* 13D8 */ nop
 /* 13DC */ lw     $gp, 0x30($sp)
 /* 13E0 */ addiu  $a0, $zero, 0xF0
 /* 13E4 */ addiu  $a1, $zero, 0x12C
-/* 13E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 13E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 13EC */ jalr   $t9
 /* 13F0 */ nop
 /* 13F4 */ mtc1   $v0, $f10
@@ -1453,11 +1453,11 @@ glabel SHbluemushroom_func_D74
 /* 1424 */ nop
 /* 1428 */ bc1f   .L148C
 /* 142C */ nop
-/* 1430 */ lw     $t3, GOT_D_8008C9B4($gp)
+/* 1430 */ lw     $t3, GOT_gDLL_expgfx($gp)
 /* 1434 */ or     $a0, $s1, $zero
 /* 1438 */ lw     $t3, 0x0($t3)
 /* 143C */ lw     $t4, 0x0($t3)
-/* 1440 */ lw     $t9, 0x14($t4)  # D_8008C9B4[4]
+/* 1440 */ lw     $t9, 0x14($t4)  # gDLL_expgfx[4]
 /* 1444 */ jalr   $t9
 /* 1448 */ nop
 /* 144C */ lbu    $t5, 0x137($s0)
@@ -1467,10 +1467,10 @@ glabel SHbluemushroom_func_D74
 /* 145C */ sb     $zero, 0x136($s0)
 /* 1460 */ beqz   $a0, .L1544
 /* 1464 */ sb     $t6, 0x137($s0)
-/* 1468 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1468 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 146C */ lw     $t7, 0x0($t7)
 /* 1470 */ lw     $t8, 0x0($t7)
-/* 1474 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 1474 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 1478 */ jalr   $t9
 /* 147C */ nop
 /* 1480 */ lw     $gp, 0x30($sp)
@@ -1490,7 +1490,7 @@ glabel SHbluemushroom_func_D74
 /* 14B4 */ bc1fl  .L1514
 /* 14B8 */ lbu    $t3, 0xAF($s1)
 /* 14BC */ mtc1   $at, $f6
-/* 14C0 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 14C0 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 14C4 */ lui    $at, 0x4140
 /* 14C8 */ mtc1   $at, $f10
 /* 14CC */ lw     $t1, 0x0($t1)
@@ -1501,7 +1501,7 @@ glabel SHbluemushroom_func_D74
 /* 14E0 */ lw     $t2, 0x0($t1)
 /* 14E4 */ or     $a0, $s1, $zero
 /* 14E8 */ addiu  $a1, $zero, 0x51D
-/* 14EC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 14EC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 14F0 */ addiu  $a2, $sp, 0x48
 /* 14F4 */ addiu  $a3, $zero, 0x2
 /* 14F8 */ jalr   $t9
@@ -1541,13 +1541,13 @@ glabel SHbluemushroom_func_D74
 /* 156C */ nop
 /* 1570 */ bnez   $v0, .L15B8
 /* 1574 */ lw     $gp, 0x30($sp)
-/* 1578 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 1578 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 157C */ addiu  $a0, $zero, 0x169
 /* 1580 */ or     $a1, $zero, $zero
 /* 1584 */ lw     $t3, 0x0($t3)
 /* 1588 */ or     $a2, $zero, $zero
 /* 158C */ lw     $t4, 0x0($t3)
-/* 1590 */ lw     $t9, 0x7C($t4)  # D_8008C97C[30]
+/* 1590 */ lw     $t9, 0x7C($t4)  # gDLL_animseq[30]
 /* 1594 */ jalr   $t9
 /* 1598 */ nop
 /* 159C */ lw     $gp, 0x30($sp)
@@ -1585,10 +1585,10 @@ glabel SHbluemushroom_func_D74
 /* 1614 */ sb     $t8, 0x136($s0)
 /* 1618 */ beql   $a0, $zero, .L1644
 /* 161C */ lbu    $v1, 0x136($s0)
-/* 1620 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1620 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1624 */ lw     $t0, 0x0($t0)
 /* 1628 */ lw     $t1, 0x0($t0)
-/* 162C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 162C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1630 */ jalr   $t9
 /* 1634 */ nop
 /* 1638 */ lw     $gp, 0x30($sp)
@@ -1658,7 +1658,7 @@ glabel SHbluemushroom_func_D74
 .L1724:
 /* 1724 */ nop
 .L1728:
-/* 1728 */ lw     $t9, GOT_func_80016110($gp)
+/* 1728 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 172C */ lh     $a0, 0x130($s0)
 /* 1730 */ swc1   $f16, 0x84($sp)
 /* 1734 */ jalr   $t9
@@ -1667,7 +1667,7 @@ glabel SHbluemushroom_func_D74
 /* 1740 */ lw     $gp, 0x30($sp)
 /* 1744 */ mul.s  $f18, $f0, $f16
 /* 1748 */ swc1   $f18, 0x24($s1)
-/* 174C */ lw     $t9, GOT_func_80016144($gp)
+/* 174C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1750 */ lh     $a0, 0x130($s0)
 /* 1754 */ jalr   $t9
 /* 1758 */ nop

@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_800267A4, 0x20
 got_import func_8002674C, 0x24
 got_import func_80035000, 0x28
@@ -113,7 +113,7 @@ glabel WCFloorTile_control
 /* 0104 */ lh     $t3, 0x46($v0)
 /* 0108 */ bnel   $t3, $zero, .L178
 /* 010C */ addiu  $t0, $t0, 0x1
-/* 0110 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0110 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0114 */ sw     $zero, 0x10($sp)
 /* 0118 */ sw     $zero, 0x14($sp)
 /* 011C */ lw     $t4, 0x0($t4)
@@ -123,7 +123,7 @@ glabel WCFloorTile_control
 /* 012C */ lw     $t5, 0x0($t4)
 /* 0130 */ or     $a0, $s0, $zero
 /* 0134 */ addiu  $a1, $zero, 0xA11
-/* 0138 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0138 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 013C */ addiu  $a2, $zero, 0x28
 /* 0140 */ or     $a3, $zero, $zero
 /* 0144 */ jalr   $t9
@@ -191,14 +191,14 @@ glabel WCFloorTile_control
 /* 022C */ mfc1   $t4, $f6
 /* 0230 */ nop
 /* 0234 */ sh     $t4, 0x4($s1)
-/* 0238 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0238 */ lw     $t9, GOT_mathRnd($gp)
 /* 023C */ lh     $a1, 0x4($s1)
 /* 0240 */ jalr   $t9
 /* 0244 */ negu   $a0, $a1
 /* 0248 */ lw     $gp, 0x30($sp)
 /* 024C */ sh     $v0, 0x2($s0)
 /* 0250 */ lh     $a1, 0x4($s1)
-/* 0254 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0254 */ lw     $t9, GOT_mathRnd($gp)
 /* 0258 */ negu   $a0, $a1
 /* 025C */ jalr   $t9
 /* 0260 */ nop

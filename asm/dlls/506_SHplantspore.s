@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C994, 0x14
+got_import gDLL_hud, 0x14
 got_import func_800149AC, 0x18
 got_import func_80014670, 0x1C
 got_import func_80036438, 0x20
@@ -93,11 +93,11 @@ glabel SHplantspore_control
 /* 00CC */ andi   $t5, $t4, 0x1
 /* 00D0 */ beqz   $t5, .L138
 /* 00D4 */ nop
-/* 00D8 */ lw     $t6, GOT_D_8008C994($gp)
+/* 00D8 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 00DC */ addiu  $a0, $zero, 0x66C
 /* 00E0 */ lw     $t6, 0x0($t6)
 /* 00E4 */ lw     $t7, 0x0($t6)
-/* 00E8 */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 00E8 */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ beqz   $v0, .L138

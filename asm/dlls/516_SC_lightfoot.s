@@ -15,20 +15,20 @@ dll_export SC_lightfoot_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_800267A4, 0x14
 got_import func_800147EC, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031F6C, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 got_import func_80031080, 0x2C
-got_import D_8008C9B4, 0x30
+got_import gDLL_expgfx, 0x30
 got_import func_80023914, 0x34
 got_import func_80032A08, 0x38
 got_import D_8008C958, 0x3C
-got_import D_8008C9C8, 0x40
-got_import D_8008C9A4, 0x44
+got_import gDLL_objfsa, 0x40
+got_import gDLL_amsfx, 0x44
 got_import func_8002635C, 0x48
 got_import func_800233F4, 0x4C
 got_import func_800213EC, 0x50
@@ -38,7 +38,7 @@ got_import func_80023D30, 0x5C
 got_import func_80022338, 0x60
 got_import func_80014670, 0x64
 got_import func_8001125C, 0x68
-got_import D_8008C97C, 0x6C
+got_import gDLL_animseq, 0x6C
 got_import func_8002394C, 0x70
 dll_gp_relocs
     .word SC_lightfoot_func_0
@@ -141,7 +141,7 @@ glabel SC_lightfoot_setup
 /* 0108 */ addiu  $v0, $zero, 0x16
 /* 010C */ addiu  $v0, $zero, 0x17
 .L110:
-/* 0110 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0110 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0114 */ lui    $at, 0x41A0
 /* 0118 */ mtc1   $at, $f4
 /* 011C */ lw     $t8, 0x0($t8)
@@ -154,7 +154,7 @@ glabel SC_lightfoot_setup
 /* 0138 */ lw     $t9, 0x0($t8)
 /* 013C */ or     $a0, $s1, $zero
 /* 0140 */ or     $a2, $s0, $zero
-/* 0144 */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 0144 */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 0148 */ addiu  $a3, $zero, 0x6
 /* 014C */ jalr   $t9
 /* 0150 */ nop
@@ -189,7 +189,7 @@ glabel SC_lightfoot_setup
 .L1C0:
 /* 01C0 */ sh     $zero, 0x268($s0)
 .L1C4:
-/* 01C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 01C8 */ lw     $t5, 0x3F4($s0)
 /* 01CC */ or     $a0, $zero, $zero
 /* 01D0 */ addiu  $a1, $zero, 0x1
@@ -199,7 +199,7 @@ glabel SC_lightfoot_setup
 /* 01E0 */ lw     $gp, 0x30($sp)
 /* 01E4 */ or     $a0, $zero, $zero
 /* 01E8 */ sb     $v0, 0x9($s0)
-/* 01EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 01EC */ lw     $t9, GOT_mathRnd($gp)
 /* 01F0 */ addiu  $a1, $zero, 0x2
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
@@ -249,13 +249,13 @@ glabel SC_lightfoot_control
 /* 0298 */ lw     $a1, 0x24($sp)
 /* 029C */ sw     $zero, 0xE0($a0)
 .L2A0:
-/* 02A0 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 02A0 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 02A4 */ sw     $a0, 0x28($sp)
 /* 02A8 */ sw     $a1, 0x24($sp)
 /* 02AC */ lw     $t8, 0x0($t8)
 /* 02B0 */ addiu  $a2, $zero, 0x1
 /* 02B4 */ lw     $t9, 0x0($t8)
-/* 02B8 */ lw     $t9, 0x30($t9)  # D_8008CA0C[11]
+/* 02B8 */ lw     $t9, 0x30($t9)  # gDLL_baddiecontrol[11]
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x18($sp)
@@ -327,7 +327,7 @@ glabel SC_lightfoot_print
 /* 03AC */ lw     $gp, 0x20($sp)
 /* 03B0 */ addiu  $t2, $zero, -0x1
 /* 03B4 */ sw     $t2, 0x10($sp)
-/* 03B8 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 03B8 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 03BC */ sw     $zero, 0x14($sp)
 /* 03C0 */ lw     $a2, GOT_bss($gp)
 /* 03C4 */ lw     $t3, 0x0($t3)
@@ -336,14 +336,14 @@ glabel SC_lightfoot_print
 /* 03D0 */ lw     $t4, 0x0($t3)
 /* 03D4 */ or     $a0, $s0, $zero
 /* 03D8 */ addiu  $a1, $zero, 0x425
-/* 03DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 03DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 03E0 */ addiu  $a2, $a2, %lo(bss_28)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
 /* 03EC */ lw     $gp, 0x20($sp)
 /* 03F0 */ addiu  $t5, $zero, -0x1
 /* 03F4 */ sw     $t5, 0x10($sp)
-/* 03F8 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 03F8 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 03FC */ sw     $zero, 0x14($sp)
 /* 0400 */ lw     $a2, GOT_bss($gp)
 /* 0404 */ lw     $t6, 0x0($t6)
@@ -352,14 +352,14 @@ glabel SC_lightfoot_print
 /* 0410 */ lw     $t7, 0x0($t6)
 /* 0414 */ or     $a0, $s0, $zero
 /* 0418 */ addiu  $a1, $zero, 0x425
-/* 041C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 041C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0420 */ addiu  $a2, $a2, %lo(bss_28)
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x20($sp)
 /* 0430 */ addiu  $t8, $zero, -0x1
 /* 0434 */ sw     $t8, 0x10($sp)
-/* 0438 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0438 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 043C */ sw     $zero, 0x14($sp)
 /* 0440 */ lw     $a2, GOT_bss($gp)
 /* 0444 */ lw     $t0, 0x0($t0)
@@ -368,7 +368,7 @@ glabel SC_lightfoot_print
 /* 0450 */ lw     $t1, 0x0($t0)
 /* 0454 */ or     $a0, $s0, $zero
 /* 0458 */ addiu  $a1, $zero, 0x426
-/* 045C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 045C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0460 */ addiu  $a2, $a2, %lo(bss_28)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
@@ -399,19 +399,19 @@ glabel SC_lightfoot_free
 /* 04B8 */ lw     $gp, 0x18($sp)
 /* 04BC */ lw     $a0, 0x28($sp)
 /* 04C0 */ lw     $a1, 0x24($sp)
-/* 04C4 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 04C4 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 04C8 */ addiu  $a2, $zero, 0x20
 /* 04CC */ lw     $t7, 0x0($t7)
 /* 04D0 */ lw     $t8, 0x0($t7)
-/* 04D4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 04D4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x18($sp)
 /* 04E4 */ lw     $a0, 0x28($sp)
-/* 04E8 */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 04E8 */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 04EC */ lw     $t0, 0x0($t0)
 /* 04F0 */ lw     $t1, 0x0($t0)
-/* 04F4 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 04F4 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
 /* 0500 */ lw     $gp, 0x18($sp)
@@ -471,7 +471,7 @@ glabel SC_lightfoot_func_570
 /* 05AC */ lw     $gp, 0x28($sp)
 /* 05B0 */ lw     $a3, 0x34($sp)
 /* 05B4 */ or     $a0, $s0, $zero
-/* 05B8 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 05B8 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 05BC */ addiu  $t6, $a3, 0x2
 /* 05C0 */ addiu  $t7, $a3, 0x4
 /* 05C4 */ lw     $t8, 0x0($t8)
@@ -480,7 +480,7 @@ glabel SC_lightfoot_func_570
 /* 05D0 */ lw     $t9, 0x0($t8)
 /* 05D4 */ or     $a1, $v0, $zero
 /* 05D8 */ addiu  $a2, $zero, 0x10
-/* 05DC */ lw     $t9, 0x14($t9)  # D_8008CA0C[4]
+/* 05DC */ lw     $t9, 0x14($t9)  # gDLL_baddiecontrol[4]
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ lw     $a3, 0x34($sp)
@@ -508,20 +508,20 @@ glabel SC_lightfoot_func_570
 /* 063C */ lw     $gp, 0x28($sp)
 /* 0640 */ lw     $a1, 0x40($sp)
 /* 0644 */ lui    $a2, 0x3E2E
-/* 0648 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0648 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 064C */ sw     $v0, 0x2C8($a1)
 /* 0650 */ ori    $a2, $a2, 0x147B
 /* 0654 */ lw     $t2, 0x0($t2)
 /* 0658 */ or     $a0, $s0, $zero
 /* 065C */ addiu  $a3, $zero, 0x1
 /* 0660 */ lw     $t3, 0x0($t2)
-/* 0664 */ lw     $t9, 0x2C($t3)  # D_8008CA0C[10]
+/* 0664 */ lw     $t9, 0x2C($t3)  # gDLL_baddiecontrol[10]
 /* 0668 */ jalr   $t9
 /* 066C */ nop
 /* 0670 */ lw     $gp, 0x28($sp)
 /* 0674 */ lw     $t4, 0xC0($s0)
 /* 0678 */ or     $a0, $s0, $zero
-/* 067C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 067C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0680 */ lw     $t5, GOT_bss($gp)
 /* 0684 */ lw     $t6, GOT_bss($gp)
 /* 0688 */ sw     $t4, 0x3AC($s1)
@@ -535,7 +535,7 @@ glabel SC_lightfoot_func_570
 /* 06A8 */ lw     $t8, 0x0($t7)
 /* 06AC */ lwc1   $f0, 0x0($at)
 /* 06B0 */ lw     $a1, 0x40($sp)
-/* 06B4 */ lw     $t9, 0x8($t8)  # D_8008C9C8[1]
+/* 06B4 */ lw     $t9, 0x8($t8)  # gDLL_objfsa[1]
 /* 06B8 */ mfc1   $a2, $f0
 /* 06BC */ mfc1   $a3, $f0
 /* 06C0 */ jalr   $t9
@@ -575,7 +575,7 @@ glabel SC_lightfoot_func_704
 /* 0740 */ andi   $t7, $s0, 0x4
 /* 0744 */ beqz   $t7, .L78C
 /* 0748 */ and    $t8, $s0, $at
-/* 074C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 074C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0750 */ sw     $t8, 0x308($s1)
 /* 0754 */ sw     $zero, 0x18($sp)
 /* 0758 */ lw     $t9, 0x0($t9)
@@ -584,7 +584,7 @@ glabel SC_lightfoot_func_704
 /* 0764 */ lw     $t0, 0x0($t9)
 /* 0768 */ or     $a0, $s2, $zero
 /* 076C */ addiu  $a1, $zero, 0x78F
-/* 0770 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0770 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0774 */ addiu  $a2, $zero, 0x7F
 /* 0778 */ or     $a3, $zero, $zero
 /* 077C */ jalr   $t9
@@ -595,7 +595,7 @@ glabel SC_lightfoot_func_704
 /* 078C */ andi   $t1, $s0, 0x2
 /* 0790 */ beqz   $t1, .L7DC
 /* 0794 */ addiu  $at, $zero, -0x3
-/* 0798 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0798 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 079C */ and    $t2, $s0, $at
 /* 07A0 */ sw     $t2, 0x308($s1)
 /* 07A4 */ lw     $t3, 0x0($t3)
@@ -605,7 +605,7 @@ glabel SC_lightfoot_func_704
 /* 07B4 */ lw     $t4, 0x0($t3)
 /* 07B8 */ or     $a0, $s2, $zero
 /* 07BC */ addiu  $a1, $zero, 0x790
-/* 07C0 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 07C0 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 07C4 */ addiu  $a2, $zero, 0x7F
 /* 07C8 */ or     $a3, $zero, $zero
 /* 07CC */ jalr   $t9
@@ -616,7 +616,7 @@ glabel SC_lightfoot_func_704
 /* 07DC */ andi   $t5, $s0, 0x1
 /* 07E0 */ beqz   $t5, .L82C
 /* 07E4 */ addiu  $at, $zero, -0x2
-/* 07E8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 07E8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 07EC */ and    $t6, $s0, $at
 /* 07F0 */ sw     $t6, 0x308($s1)
 /* 07F4 */ lw     $t7, 0x0($t7)
@@ -626,7 +626,7 @@ glabel SC_lightfoot_func_704
 /* 0804 */ lw     $t8, 0x0($t7)
 /* 0808 */ or     $a0, $s2, $zero
 /* 080C */ addiu  $a1, $zero, 0x791
-/* 0810 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0810 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0814 */ addiu  $a2, $zero, 0x7F
 /* 0818 */ or     $a3, $zero, $zero
 /* 081C */ jalr   $t9
@@ -637,7 +637,7 @@ glabel SC_lightfoot_func_704
 /* 082C */ andi   $t0, $s0, 0x80
 /* 0830 */ beqz   $t0, .L87C
 /* 0834 */ addiu  $at, $zero, -0x81
-/* 0838 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0838 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 083C */ and    $t1, $s0, $at
 /* 0840 */ sw     $t1, 0x308($s1)
 /* 0844 */ lw     $t2, 0x0($t2)
@@ -647,7 +647,7 @@ glabel SC_lightfoot_func_704
 /* 0854 */ lw     $t3, 0x0($t2)
 /* 0858 */ or     $a0, $s2, $zero
 /* 085C */ addiu  $a1, $zero, 0x792
-/* 0860 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0860 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0864 */ addiu  $a2, $zero, 0x7F
 /* 0868 */ or     $a3, $zero, $zero
 /* 086C */ jalr   $t9
@@ -660,7 +660,7 @@ glabel SC_lightfoot_func_704
 /* 0884 */ addiu  $at, $zero, -0x201
 /* 0888 */ and    $t5, $s0, $at
 /* 088C */ sw     $t5, 0x308($s1)
-/* 0890 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0890 */ lw     $t9, GOT_mathRnd($gp)
 /* 0894 */ or     $a0, $zero, $zero
 /* 0898 */ addiu  $a1, $zero, 0x3
 /* 089C */ jalr   $t9
@@ -710,7 +710,7 @@ glabel SC_lightfoot_func_704
 /* 0944 */ bltz   $a1, .L934
 /* 0948 */ nop
 .L94C:
-/* 094C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 094C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0950 */ sw     $zero, 0x10($sp)
 /* 0954 */ sw     $zero, 0x14($sp)
 /* 0958 */ lw     $t5, 0x0($t5)
@@ -719,7 +719,7 @@ glabel SC_lightfoot_func_704
 /* 0964 */ lw     $t6, 0x0($t5)
 /* 0968 */ andi   $t4, $a1, 0xFFFF
 /* 096C */ or     $a1, $t4, $zero
-/* 0970 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0970 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0974 */ addiu  $a2, $zero, 0x7F
 /* 0978 */ or     $a3, $zero, $zero
 /* 097C */ jalr   $t9
@@ -730,7 +730,7 @@ glabel SC_lightfoot_func_704
 /* 098C */ andi   $t7, $s0, 0x40
 /* 0990 */ beqz   $t7, .L9DC
 /* 0994 */ addiu  $at, $zero, -0x41
-/* 0998 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0998 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 099C */ and    $t8, $s0, $at
 /* 09A0 */ sw     $t8, 0x308($s1)
 /* 09A4 */ lw     $t0, 0x0($t0)
@@ -740,7 +740,7 @@ glabel SC_lightfoot_func_704
 /* 09B4 */ lw     $t1, 0x0($t0)
 /* 09B8 */ or     $a0, $s2, $zero
 /* 09BC */ addiu  $a1, $zero, 0x243
-/* 09C0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 09C0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 09C4 */ addiu  $a2, $zero, 0x7F
 /* 09C8 */ or     $a3, $zero, $zero
 /* 09CC */ jalr   $t9
@@ -768,7 +768,7 @@ glabel SC_lightfoot_func_704
 /* 0A20 */ lw     $gp, 0x30($sp)
 /* 0A24 */ sw     $zero, 0x10($sp)
 /* 0A28 */ sw     $zero, 0x14($sp)
-/* 0A2C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0A2C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0A30 */ sw     $zero, 0x18($sp)
 /* 0A34 */ or     $a0, $s2, $zero
 /* 0A38 */ lw     $t5, 0x0($t5)
@@ -776,7 +776,7 @@ glabel SC_lightfoot_func_704
 /* 0A40 */ addiu  $a2, $zero, 0x7F
 /* 0A44 */ lw     $t6, 0x0($t5)
 /* 0A48 */ or     $a3, $zero, $zero
-/* 0A4C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0A4C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0A50 */ jalr   $t9
 /* 0A54 */ nop
 /* 0A58 */ lw     $gp, 0x30($sp)
@@ -797,7 +797,7 @@ glabel SC_lightfoot_func_A74
 /* 0A88 */ or     $s0, $a0, $zero
 /* 0A8C */ sw     $ra, 0x24($sp)
 /* 0A90 */ sw     $gp, 0x20($sp)
-/* 0A94 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A94 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A98 */ or     $a0, $zero, $zero
 /* 0A9C */ addiu  $a1, $zero, 0x1
 /* 0AA0 */ jalr   $t9
@@ -928,7 +928,7 @@ glabel SC_lightfoot_func_C08
 /* 0C7C */ lw     $t9, 0x2C($sp)
 .LC80:
 /* 0C80 */ sb     $zero, 0x8($v1)
-/* 0C84 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C84 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C88 */ sw     $v1, 0x28($sp)
 /* 0C8C */ or     $a0, $zero, $zero
 /* 0C90 */ jalr   $t9
@@ -985,14 +985,14 @@ glabel SC_lightfoot_func_C08
 /* 0D54 */ mul.s  $f6, $f18, $f4
 /* 0D58 */ swc1   $f6, 0x298($s0)
 .LD5C:
-/* 0D5C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0D5C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0D60 */ lw     $a0, 0x30($sp)
 /* 0D64 */ or     $a1, $s0, $zero
 /* 0D68 */ lw     $t7, 0x0($t7)
 /* 0D6C */ lw     $a2, 0x38($sp)
 /* 0D70 */ or     $a3, $zero, $zero
 /* 0D74 */ lw     $t0, 0x0($t7)
-/* 0D78 */ lw     $t9, 0x20($t0)  # D_8008C9C8[7]
+/* 0D78 */ lw     $t9, 0x20($t0)  # gDLL_objfsa[7]
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
 /* 0D84 */ lw     $gp, 0x18($sp)
@@ -1098,7 +1098,7 @@ glabel SC_lightfoot_func_DA0
 .LEF8:
 /* 0EF8 */ lw     $at, GOT_D_8008C958($gp)
 /* 0EFC */ lh     $t5, 0x0($s0)
-/* 0F00 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0F00 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0F04 */ lwc1   $f18, 0x0($at)
 /* 0F08 */ lui    $at, 0x4140
 /* 0F0C */ mtc1   $at, $f6
@@ -1115,7 +1115,7 @@ glabel SC_lightfoot_func_DA0
 /* 0F38 */ lw     $t7, 0x0($t7)
 /* 0F3C */ lw     $a2, 0x48($sp)
 /* 0F40 */ lw     $t8, 0x0($t7)
-/* 0F44 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 0F44 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 0F48 */ jalr   $t9
 /* 0F4C */ nop
 /* 0F50 */ lw     $gp, 0x20($sp)
@@ -1211,7 +1211,7 @@ glabel SC_lightfoot_func_F6C
 /* 109C */ nop
 /* 10A0 */ bc1f   .L11CC
 /* 10A4 */ nop
-/* 10A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 10AC */ or     $a0, $zero, $zero
 /* 10B0 */ addiu  $a1, $zero, 0x3
 /* 10B4 */ jalr   $t9
@@ -1261,7 +1261,7 @@ glabel SC_lightfoot_func_F6C
 /* 115C */ bltz   $a1, .L114C
 /* 1160 */ nop
 .L1164:
-/* 1164 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1164 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1168 */ sw     $zero, 0x10($sp)
 /* 116C */ sw     $zero, 0x14($sp)
 /* 1170 */ lw     $t1, 0x0($t1)
@@ -1270,7 +1270,7 @@ glabel SC_lightfoot_func_F6C
 /* 117C */ lw     $t2, 0x0($t1)
 /* 1180 */ or     $a1, $t9, $zero
 /* 1184 */ ctc1   $t8, $31
-/* 1188 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1188 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 118C */ addiu  $a2, $zero, 0x7F
 /* 1190 */ or     $a3, $zero, $zero
 /* 1194 */ jalr   $t9
@@ -1278,7 +1278,7 @@ glabel SC_lightfoot_func_F6C
 /* 119C */ lw     $gp, 0x28($sp)
 /* 11A0 */ addiu  $a0, $zero, 0x96
 /* 11A4 */ addiu  $a1, $zero, 0x190
-/* 11A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 11A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 11AC */ jalr   $t9
 /* 11B0 */ nop
 /* 11B4 */ mtc1   $v0, $f18
@@ -1307,14 +1307,14 @@ glabel SC_lightfoot_func_F6C
 /* 1204 */ b      .L12A8
 /* 1208 */ sb     $t6, 0x8($t0)
 .L120C:
-/* 120C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 120C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1210 */ sw     $t0, 0x30($sp)
 /* 1214 */ or     $a0, $s0, $zero
 /* 1218 */ lw     $t7, 0x0($t7)
 /* 121C */ lw     $a1, 0x3C($sp)
 /* 1220 */ lui    $a2, 0x4248
 /* 1224 */ lw     $t8, 0x0($t7)
-/* 1228 */ lw     $t9, 0x18($t8)  # D_8008CA0C[5]
+/* 1228 */ lw     $t9, 0x18($t8)  # gDLL_baddiecontrol[5]
 /* 122C */ jalr   $t9
 /* 1230 */ nop
 /* 1234 */ andi   $t1, $v0, 0x1
@@ -1399,14 +1399,14 @@ glabel SC_lightfoot_func_F6C
 /* 1358 */ addu   $t5, $t3, $t4
 /* 135C */ sh     $t5, 0x0($s0)
 .L1360:
-/* 1360 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1360 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1364 */ or     $a0, $s0, $zero
 /* 1368 */ lw     $a1, 0x3C($sp)
 /* 136C */ lw     $t6, 0x0($t6)
 /* 1370 */ lw     $a2, 0x40($sp)
 /* 1374 */ addiu  $a3, $zero, 0x1
 /* 1378 */ lw     $t7, 0x0($t6)
-/* 137C */ lw     $t9, 0x20($t7)  # D_8008C9C8[7]
+/* 137C */ lw     $t9, 0x20($t7)  # gDLL_objfsa[7]
 /* 1380 */ jalr   $t9
 /* 1384 */ nop
 /* 1388 */ lw     $gp, 0x28($sp)
@@ -1511,7 +1511,7 @@ glabel SC_lightfoot_func_13A4
 /* 14F4 */ addiu  $t9, $t9, %lo(data_50)
 /* 14F8 */ addu   $t1, $t8, $t9
 /* 14FC */ lwc1   $f16, 0x0($t1)
-/* 1500 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1500 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1504 */ or     $a0, $s0, $zero
 /* 1508 */ mul.s  $f4, $f16, $f18
 /* 150C */ or     $a1, $s1, $zero
@@ -1520,7 +1520,7 @@ glabel SC_lightfoot_func_13A4
 /* 1518 */ lw     $t2, 0x0($t2)
 /* 151C */ lw     $a2, 0x40($sp)
 /* 1520 */ lw     $t3, 0x0($t2)
-/* 1524 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 1524 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 1528 */ jalr   $t9
 /* 152C */ nop
 /* 1530 */ lw     $gp, 0x20($sp)
@@ -1568,7 +1568,7 @@ glabel SC_lightfoot_func_154C
 /* 15C8 */ beql   $t9, $zero, .L163C
 /* 15CC */ lhu    $t5, 0x6($t0)
 .L15D0:
-/* 15D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 15D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 15D4 */ lw     $v1, 0x4C($s0)
 /* 15D8 */ sw     $t0, 0x30($sp)
 /* 15DC */ jalr   $t9
@@ -1602,7 +1602,7 @@ glabel SC_lightfoot_func_154C
 /* 1648 */ addiu  $t7, $t7, %lo(data_8C)
 /* 164C */ addu   $t8, $t6, $t7
 /* 1650 */ lwc1   $f8, 0x0($t8)
-/* 1654 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 1654 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 1658 */ or     $a0, $s0, $zero
 /* 165C */ mul.s  $f16, $f8, $f10
 /* 1660 */ or     $a1, $s1, $zero
@@ -1611,7 +1611,7 @@ glabel SC_lightfoot_func_154C
 /* 166C */ lw     $t9, 0x0($t9)
 /* 1670 */ lw     $a2, 0x40($sp)
 /* 1674 */ lw     $t1, 0x0($t9)
-/* 1678 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 1678 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 167C */ jalr   $t9
 /* 1680 */ nop
 /* 1684 */ lw     $gp, 0x20($sp)
@@ -1639,7 +1639,7 @@ glabel SC_lightfoot_func_16A0
 /* 16D4 */ lb     $t7, 0x272($t6)
 /* 16D8 */ beqz   $t7, .L1838
 /* 16DC */ nop
-/* 16E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 16E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 16E4 */ lw     $t8, 0x3F4($v0)
 /* 16E8 */ addiu  $a1, $zero, 0x3
 /* 16EC */ jalr   $t9
@@ -1689,7 +1689,7 @@ glabel SC_lightfoot_func_16A0
 /* 1794 */ bltz   $a1, .L1784
 /* 1798 */ nop
 .L179C:
-/* 179C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 179C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 17A0 */ sw     $zero, 0x10($sp)
 /* 17A4 */ sw     $zero, 0x14($sp)
 /* 17A8 */ lw     $t8, 0x0($t8)
@@ -1698,7 +1698,7 @@ glabel SC_lightfoot_func_16A0
 /* 17B4 */ lw     $t9, 0x0($t8)
 /* 17B8 */ andi   $t7, $a1, 0xFFFF
 /* 17BC */ or     $a1, $t7, $zero
-/* 17C0 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 17C0 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 17C4 */ addiu  $a2, $zero, 0x7F
 /* 17C8 */ or     $a3, $zero, $zero
 /* 17CC */ jalr   $t9
@@ -1706,7 +1706,7 @@ glabel SC_lightfoot_func_16A0
 /* 17D4 */ lw     $gp, 0x28($sp)
 /* 17D8 */ or     $a0, $zero, $zero
 /* 17DC */ addiu  $a1, $zero, 0x1
-/* 17E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 17E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 17E4 */ jalr   $t9
 /* 17E8 */ nop
 /* 17EC */ beqz   $v0, .L1808
@@ -1733,7 +1733,7 @@ glabel SC_lightfoot_func_16A0
 .L1838:
 /* 1838 */ lw     $at, GOT_ro($gp)
 /* 183C */ lw     $a1, 0x3C($sp)
-/* 1840 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 1840 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 1844 */ lwc1   $f8, %lo(ro_18)($at)
 /* 1848 */ or     $a0, $s0, $zero
 /* 184C */ addiu  $a3, $zero, 0x1
@@ -1741,7 +1741,7 @@ glabel SC_lightfoot_func_16A0
 /* 1854 */ lw     $t5, 0x0($t5)
 /* 1858 */ lw     $a2, 0x40($sp)
 /* 185C */ lw     $t6, 0x0($t5)
-/* 1860 */ lw     $t9, 0x20($t6)  # D_8008C9C8[7]
+/* 1860 */ lw     $t9, 0x20($t6)  # gDLL_objfsa[7]
 /* 1864 */ jalr   $t9
 /* 1868 */ nop
 /* 186C */ lw     $gp, 0x28($sp)
@@ -1792,12 +1792,12 @@ glabel SC_lightfoot_func_1888
 /* 1910 */ slt    $at, $t9, $t0
 /* 1914 */ beql   $at, $zero, .L1948
 /* 1918 */ lh     $v0, 0x2($v1)
-/* 191C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 191C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1920 */ or     $a0, $a3, $zero
 /* 1924 */ addiu  $a2, $zero, 0x2
 /* 1928 */ lw     $t1, 0x0($t1)
 /* 192C */ lw     $t2, 0x0($t1)
-/* 1930 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1930 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
 /* 193C */ b      .L19D8
@@ -1822,23 +1822,23 @@ glabel SC_lightfoot_func_1888
 /* 1980 */ nop
 /* 1984 */ bc1f   .L19B4
 /* 1988 */ nop
-/* 198C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 198C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1990 */ or     $a0, $a3, $zero
 /* 1994 */ or     $a2, $zero, $zero
 /* 1998 */ lw     $t3, 0x0($t3)
 /* 199C */ lw     $t4, 0x0($t3)
-/* 19A0 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 19A0 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 19A4 */ jalr   $t9
 /* 19A8 */ nop
 /* 19AC */ b      .L19D8
 /* 19B0 */ lw     $gp, 0x18($sp)
 .L19B4:
-/* 19B4 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 19B4 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 19B8 */ or     $a0, $a3, $zero
 /* 19BC */ addiu  $a2, $zero, 0x1
 /* 19C0 */ lw     $t5, 0x0($t5)
 /* 19C4 */ lw     $t6, 0x0($t5)
-/* 19C8 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 19C8 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 19CC */ jalr   $t9
 /* 19D0 */ nop
 /* 19D4 */ lw     $gp, 0x18($sp)
@@ -1899,7 +1899,7 @@ glabel SC_lightfoot_func_19EC
 /* 1A9C */ sw     $a1, 0xE0($a3)
 /* 1AA0 */ lbu    $a0, 0x14($v0)
 .L1AA4:
-/* 1AA4 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 1AA4 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 1AA8 */ sw     $v0, 0x28($sp)
 /* 1AAC */ sw     $v1, 0x20($sp)
 /* 1AB0 */ lw     $t1, 0x0($t1)
@@ -1907,7 +1907,7 @@ glabel SC_lightfoot_func_19EC
 /* 1AB8 */ or     $a1, $a3, $zero
 /* 1ABC */ lw     $t2, 0x0($t1)
 /* 1AC0 */ addiu  $a2, $zero, -0x1
-/* 1AC4 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 1AC4 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 1AC8 */ jalr   $t9
 /* 1ACC */ nop
 /* 1AD0 */ lw     $v0, 0x28($sp)
@@ -1934,25 +1934,25 @@ glabel SC_lightfoot_func_19EC
 .L1B1C:
 /* 1B1C */ beqz   $at, .L1B50
 /* 1B20 */ nop
-/* 1B24 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1B24 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 1B28 */ or     $a0, $a3, $zero
 /* 1B2C */ lw     $a1, 0x34($sp)
 /* 1B30 */ lw     $t0, 0x0($t0)
 /* 1B34 */ or     $a2, $zero, $zero
 /* 1B38 */ lw     $t1, 0x0($t0)
-/* 1B3C */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 1B3C */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 1B40 */ jalr   $t9
 /* 1B44 */ nop
 /* 1B48 */ b      .L1B78
 /* 1B4C */ lw     $gp, 0x18($sp)
 .L1B50:
-/* 1B50 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1B50 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1B54 */ or     $a0, $a3, $zero
 /* 1B58 */ lw     $a1, 0x34($sp)
 /* 1B5C */ lw     $t2, 0x0($t2)
 /* 1B60 */ addiu  $a2, $zero, 0x1
 /* 1B64 */ lw     $t3, 0x0($t2)
-/* 1B68 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 1B68 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 1B6C */ jalr   $t9
 /* 1B70 */ nop
 /* 1B74 */ lw     $gp, 0x18($sp)
@@ -2004,7 +2004,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1C18 */ addiu  $at, $zero, 0x5
 /* 1C1C */ beql   $t1, $at, .L1C64
 /* 1C20 */ lbu    $v0, 0x8($a3)
-/* 1C24 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 1C24 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1C28 */ addiu  $t2, $zero, 0x6
 /* 1C2C */ sb     $t2, 0x8($a3)
 /* 1C30 */ lw     $t3, 0x0($t3)
@@ -2013,7 +2013,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1C3C */ lw     $t4, 0x0($t3)
 /* 1C40 */ lw     $a0, 0x30($sp)
 /* 1C44 */ addiu  $a2, $zero, 0x5
-/* 1C48 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 1C48 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
 /* 1C54 */ lw     $gp, 0x18($sp)
@@ -2082,12 +2082,12 @@ glabel SC_lightfoot_func_1B8C
 /* 1D44 */ lw     $gp, 0x18($sp)
 /* 1D48 */ beqz   $v0, .L1D74
 /* 1D4C */ lw     $a1, 0x34($sp)
-/* 1D50 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1D50 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1D54 */ lw     $a0, 0x30($sp)
 /* 1D58 */ addiu  $a2, $zero, 0x3
 /* 1D5C */ lw     $t6, 0x0($t6)
 /* 1D60 */ lw     $t7, 0x0($t6)
-/* 1D64 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 1D64 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 1D68 */ jalr   $t9
 /* 1D6C */ nop
 /* 1D70 */ lw     $gp, 0x18($sp)

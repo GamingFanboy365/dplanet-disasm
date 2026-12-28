@@ -8,7 +8,8 @@
 
 /* Handwritten function */
 
-glabel func_8003AB50
+/* DKR 100%. */
+glabel rzipInflateBlock
     /* 3B750 8003AB50 3C0B800B */  lui        $t3, %hi(D_800B4934)
     /* 3B754 8003AB54 8D6B4934 */  lw         $t3, %lo(D_800B4934)($t3)
     /* 3B758 8003AB58 3C01800B */  lui        $at, %hi(D_800B4938)
@@ -62,17 +63,17 @@ glabel func_8003AB50
     /* 3B808 8003AC08 24010001 */   addiu     $at, $zero, 0x1
     /* 3B80C 8003AC0C 11210005 */  beq        $t1, $at, .L8003AC24
     /* 3B810 8003AC10 00000000 */   nop
-    /* 3B814 8003AC14 0C00EC71 */  jal        func_8003B1C4
+    /* 3B814 8003AC14 0C00EC71 */  jal        rzipInflateStored
     /* 3B818 8003AC18 00000000 */   nop
     /* 3B81C 8003AC1C 0800EB0F */  j          func_8003AC3C
     /* 3B820 8003AC20 00000000 */   nop
   .L8003AC24:
-    /* 3B824 8003AC24 0C00EC1B */  jal        func_8003B06C
+    /* 3B824 8003AC24 0C00EC1B */  jal        rzipInflateFixed
     /* 3B828 8003AC28 00000000 */   nop
     /* 3B82C 8003AC2C 0800EB0F */  j          func_8003AC3C
     /* 3B830 8003AC30 00000000 */   nop
   .L8003AC34:
-    /* 3B834 8003AC34 0C00EB15 */  jal        func_8003AC54
+    /* 3B834 8003AC34 0C00EB15 */  jal        rzipInflateDynamic
     /* 3B838 8003AC38 00000000 */   nop
   alabel func_8003AC3C
     /* 3B83C 8003AC3C 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -81,11 +82,12 @@ glabel func_8003AB50
     /* 3B848 8003AC48 8FB00018 */  lw         $s0, 0x18($sp)
     /* 3B84C 8003AC4C 03E00008 */  jr         $ra
     /* 3B850 8003AC50 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8003AB50
+endlabel rzipInflateBlock
 
 /* Handwritten function */
 
-glabel func_8003AC54
+/* DKR 100%. */
+glabel rzipInflateDynamic
     /* 3B854 8003AC54 27BDFAC0 */  addiu      $sp, $sp, -0x540
     /* 3B858 8003AC58 AFB30028 */  sw         $s3, 0x28($sp)
     /* 3B85C 8003AC5C 3C13800B */  lui        $s3, %hi(D_800B4934)
@@ -198,7 +200,7 @@ glabel func_8003AC54
     /* 3B9DC 8003ADDC 24070000 */  addiu      $a3, $zero, 0x0
     /* 3B9E0 8003ADE0 AFA00010 */  sw         $zero, 0x10($sp)
     /* 3B9E4 8003ADE4 AFA80014 */  sw         $t0, 0x14($sp)
-    /* 3B9E8 8003ADE8 0C00E94D */  jal        func_8003A534
+    /* 3B9E8 8003ADE8 0C00E94D */  jal        rzipHuftBuild
     /* 3B9EC 8003ADEC AFA90018 */   sw        $t1, 0x18($sp)
     /* 3B9F0 8003ADF0 23A90038 */  addi       $t1, $sp, 0x38 /* handwritten instruction */
     /* 3B9F4 8003ADF4 8D2D0000 */  lw         $t5, 0x0($t1)
@@ -343,7 +345,7 @@ glabel func_8003AC54
     /* 3BBE0 8003AFE0 24E79F44 */  addiu      $a3, $a3, %lo(D_80099F44)
     /* 3BBE4 8003AFE4 AFA20010 */  sw         $v0, 0x10($sp)
     /* 3BBE8 8003AFE8 AFA30014 */  sw         $v1, 0x14($sp)
-    /* 3BBEC 8003AFEC 0C00E94D */  jal        func_8003A534
+    /* 3BBEC 8003AFEC 0C00E94D */  jal        rzipHuftBuild
     /* 3BBF0 8003AFF0 AFA80018 */   sw        $t0, 0x18($sp)
     /* 3BBF4 8003AFF4 23A40044 */  addi       $a0, $sp, 0x44 /* handwritten instruction */
     /* 3BBF8 8003AFF8 00111080 */  sll        $v0, $s1, 2
@@ -360,12 +362,12 @@ glabel func_8003AC54
     /* 3BC24 8003B024 24E79FA2 */  addiu      $a3, $a3, %lo(D_80099FA2)
     /* 3BC28 8003B028 AFA20010 */  sw         $v0, 0x10($sp)
     /* 3BC2C 8003B02C AFA30014 */  sw         $v1, 0x14($sp)
-    /* 3BC30 8003B030 0C00E94D */  jal        func_8003A534
+    /* 3BC30 8003B030 0C00E94D */  jal        rzipHuftBuild
     /* 3BC34 8003B034 AFA80018 */   sw        $t0, 0x18($sp)
     /* 3BC38 8003B038 8FA40034 */  lw         $a0, 0x34($sp)
     /* 3BC3C 8003B03C 8FA5003C */  lw         $a1, 0x3C($sp)
     /* 3BC40 8003B040 8FA60038 */  lw         $a2, 0x38($sp)
-    /* 3BC44 8003B044 0C00ECAE */  jal        func_8003B2B8
+    /* 3BC44 8003B044 0C00ECAE */  jal        rzipInflateCodes
     /* 3BC48 8003B048 8FA70040 */   lw        $a3, 0x40($sp)
     /* 3BC4C 8003B04C 8FBF0030 */  lw         $ra, 0x30($sp)
     /* 3BC50 8003B050 8FB4002C */  lw         $s4, 0x2C($sp)
@@ -375,11 +377,12 @@ glabel func_8003AC54
     /* 3BC60 8003B060 8FB0001C */  lw         $s0, 0x1C($sp)
     /* 3BC64 8003B064 03E00008 */  jr         $ra
     /* 3BC68 8003B068 27BD0540 */   addiu     $sp, $sp, 0x540
-endlabel func_8003AC54
+endlabel rzipInflateDynamic
 
 /* Handwritten function */
 
-glabel func_8003B06C
+/* DKR 100%. */
+glabel rzipInflateFixed
     /* 3BC6C 8003B06C 27BDFAD0 */  addiu      $sp, $sp, -0x530
     /* 3BC70 8003B070 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3BC74 8003B074 23AB0044 */  addi       $t3, $sp, 0x44 /* handwritten instruction */
@@ -435,7 +438,7 @@ glabel func_8003B06C
     /* 3BD30 8003B130 24E79F44 */  addiu      $a3, $a3, %lo(D_80099F44)
     /* 3BD34 8003B134 AFA20010 */  sw         $v0, 0x10($sp)
     /* 3BD38 8003B138 AFA30014 */  sw         $v1, 0x14($sp)
-    /* 3BD3C 8003B13C 0C00E94D */  jal        func_8003A534
+    /* 3BD3C 8003B13C 0C00E94D */  jal        rzipHuftBuild
     /* 3BD40 8003B140 AFA80018 */   sw        $t0, 0x18($sp)
     /* 3BD44 8003B144 23AB0044 */  addi       $t3, $sp, 0x44 /* handwritten instruction */
     /* 3BD48 8003B148 2408000A */  addiu      $t0, $zero, 0xA
@@ -459,22 +462,23 @@ glabel func_8003B06C
     /* 3BD8C 8003B18C 24E79FA2 */  addiu      $a3, $a3, %lo(D_80099FA2)
     /* 3BD90 8003B190 AFA20010 */  sw         $v0, 0x10($sp)
     /* 3BD94 8003B194 AFA30014 */  sw         $v1, 0x14($sp)
-    /* 3BD98 8003B198 0C00E94D */  jal        func_8003A534
+    /* 3BD98 8003B198 0C00E94D */  jal        rzipHuftBuild
     /* 3BD9C 8003B19C AFA80018 */   sw        $t0, 0x18($sp)
     /* 3BDA0 8003B1A0 8FA40020 */  lw         $a0, 0x20($sp)
     /* 3BDA4 8003B1A4 8FA50028 */  lw         $a1, 0x28($sp)
     /* 3BDA8 8003B1A8 8FA60024 */  lw         $a2, 0x24($sp)
-    /* 3BDAC 8003B1AC 0C00ECAE */  jal        func_8003B2B8
+    /* 3BDAC 8003B1AC 0C00ECAE */  jal        rzipInflateCodes
     /* 3BDB0 8003B1B0 8FA7002C */   lw        $a3, 0x2C($sp)
     /* 3BDB4 8003B1B4 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 3BDB8 8003B1B8 27BD0530 */  addiu      $sp, $sp, 0x530
     /* 3BDBC 8003B1BC 03E00008 */  jr         $ra
     /* 3BDC0 8003B1C0 00000000 */   nop
-endlabel func_8003B06C
+endlabel rzipInflateFixed
 
 /* Handwritten function */
 
-glabel func_8003B1C4
+/* DKR 72%. */
+glabel rzipInflateStored
     /* 3BDC4 8003B1C4 3C0D800B */  lui        $t5, %hi(D_800B4934)
     /* 3BDC8 8003B1C8 8DAD4934 */  lw         $t5, %lo(D_800B4934)($t5)
     /* 3BDCC 8003B1CC 3C0C800B */  lui        $t4, %hi(D_800B4930)
@@ -543,11 +547,12 @@ glabel func_8003B1C4
     /* 3BEAC 8003B2AC 3C01800B */  lui        $at, %hi(D_800B4934)
     /* 3BEB0 8003B2B0 03E00008 */  jr         $ra
     /* 3BEB4 8003B2B4 AC2D4934 */   sw        $t5, %lo(D_800B4934)($at)
-endlabel func_8003B1C4
+endlabel rzipInflateStored
 
 /* Handwritten function */
 
-glabel func_8003B2B8
+/* DKR 100%. */
+glabel rzipInflateCodes
     /* 3BEB8 8003B2B8 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 3BEBC 8003B2BC 3C0B800A */  lui        $t3, %hi(D_80099FFC)
     /* 3BEC0 8003B2C0 AFB20008 */  sw         $s2, 0x8($sp)
@@ -759,5 +764,5 @@ glabel func_8003B2B8
     /* 3C1A0 8003B5A0 8FB00000 */  lw         $s0, 0x0($sp)
     /* 3C1A4 8003B5A4 03E00008 */  jr         $ra
     /* 3C1A8 8003B5A8 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_8003B2B8
+endlabel rzipInflateCodes
     /* 3C1AC 8003B5AC 00000000 */  nop

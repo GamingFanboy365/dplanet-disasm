@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80014670, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80035000, 0x24
@@ -132,11 +132,11 @@ glabel DIM2PuzzleLift_control
 /* 014C */ lw     $a0, 0x4($s0)
 /* 0150 */ beqz   $a0, .L180
 /* 0154 */ nop
-/* 0158 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0158 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 015C */ sw     $t0, 0x30($sp)
 /* 0160 */ lw     $t1, 0x0($t1)
 /* 0164 */ lw     $t2, 0x0($t1)
-/* 0168 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0168 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x28($sp)
@@ -157,7 +157,7 @@ glabel DIM2PuzzleLift_control
 /* 01A8 */ lw     $t5, 0x4($s0)
 /* 01AC */ bnel   $t5, $zero, .L1F0
 /* 01B0 */ mtc1   $zero, $f4
-/* 01B4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 01B4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 01B8 */ sw     $zero, 0x10($sp)
 /* 01BC */ sw     $zero, 0x14($sp)
 /* 01C0 */ lw     $t6, 0x0($t6)
@@ -166,7 +166,7 @@ glabel DIM2PuzzleLift_control
 /* 01CC */ lw     $t8, 0x0($t6)
 /* 01D0 */ addiu  $a1, $zero, 0x3FA
 /* 01D4 */ addiu  $a2, $zero, 0x7F
-/* 01D8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 01D8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 01DC */ addiu  $a3, $s0, 0x4
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -186,7 +186,7 @@ glabel DIM2PuzzleLift_control
 /* 0214 */ lw     $t2, 0x4($s0)
 /* 0218 */ bnel   $t2, $zero, .L25C
 /* 021C */ mtc1   $zero, $f6
-/* 0220 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0220 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0224 */ sw     $zero, 0x10($sp)
 /* 0228 */ sw     $zero, 0x14($sp)
 /* 022C */ lw     $t3, 0x0($t3)
@@ -195,7 +195,7 @@ glabel DIM2PuzzleLift_control
 /* 0238 */ lw     $t4, 0x0($t3)
 /* 023C */ addiu  $a1, $zero, 0x3FA
 /* 0240 */ addiu  $a2, $zero, 0x7F
-/* 0244 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0244 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0248 */ addiu  $a3, $s0, 0x4
 /* 024C */ jalr   $t9
 /* 0250 */ nop
@@ -210,11 +210,11 @@ glabel DIM2PuzzleLift_control
 /* 026C */ lw     $a0, 0x4($s0)
 /* 0270 */ beql   $a0, $zero, .L2A4
 /* 0274 */ lbu    $t7, 0x9($s0)
-/* 0278 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0278 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 027C */ sw     $t0, 0x30($sp)
 /* 0280 */ lw     $t6, 0x0($t6)
 /* 0284 */ lw     $t8, 0x0($t6)
-/* 0288 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0288 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x28($sp)
@@ -229,7 +229,7 @@ glabel DIM2PuzzleLift_control
 /* 02B4 */ lw     $t1, 0x4($s0)
 /* 02B8 */ bnel   $t1, $zero, .L2FC
 /* 02BC */ mtc1   $zero, $f8
-/* 02C0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02C0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02C4 */ sw     $zero, 0x10($sp)
 /* 02C8 */ sw     $zero, 0x14($sp)
 /* 02CC */ lw     $t2, 0x0($t2)
@@ -238,7 +238,7 @@ glabel DIM2PuzzleLift_control
 /* 02D8 */ lw     $t3, 0x0($t2)
 /* 02DC */ addiu  $a1, $zero, 0x3FA
 /* 02E0 */ addiu  $a2, $zero, 0x7F
-/* 02E4 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02E4 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02E8 */ addiu  $a3, $s0, 0x4
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
@@ -266,7 +266,7 @@ glabel DIM2PuzzleLift_control
 /* 0340 */ lw     $t8, 0x4($s0)
 /* 0344 */ bnel   $t8, $zero, .L388
 /* 0348 */ mtc1   $zero, $f10
-/* 034C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 034C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0350 */ sw     $zero, 0x10($sp)
 /* 0354 */ sw     $zero, 0x14($sp)
 /* 0358 */ lw     $t7, 0x0($t7)
@@ -275,7 +275,7 @@ glabel DIM2PuzzleLift_control
 /* 0364 */ lw     $t1, 0x0($t7)
 /* 0368 */ addiu  $a1, $zero, 0x3FA
 /* 036C */ addiu  $a2, $zero, 0x7F
-/* 0370 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0370 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0374 */ addiu  $a3, $s0, 0x4
 /* 0378 */ jalr   $t9
 /* 037C */ nop
@@ -324,7 +324,7 @@ glabel DIM2PuzzleLift_control
 /* 041C */ nop
 /* 0420 */ bc1fl  .L5CC
 /* 0424 */ lw     $ra, 0x2C($sp)
-/* 0428 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0428 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 042C */ sw     $zero, 0x10($sp)
 /* 0430 */ sw     $zero, 0x14($sp)
 /* 0434 */ lw     $t6, 0x0($t6)
@@ -333,7 +333,7 @@ glabel DIM2PuzzleLift_control
 /* 0440 */ lw     $t8, 0x0($t6)
 /* 0444 */ or     $a0, $t4, $zero
 /* 0448 */ addiu  $a1, $zero, 0x3FB
-/* 044C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 044C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0450 */ addiu  $a2, $zero, 0x7F
 /* 0454 */ or     $a3, $zero, $zero
 /* 0458 */ jalr   $t9
@@ -384,7 +384,7 @@ glabel DIM2PuzzleLift_control
 /* 0504 */ nop
 /* 0508 */ bc1fl  .L588
 /* 050C */ lbu    $t3, 0x9($s0)
-/* 0510 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0510 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0514 */ sw     $zero, 0x10($sp)
 /* 0518 */ sw     $zero, 0x14($sp)
 /* 051C */ lw     $t5, 0x0($t5)
@@ -393,7 +393,7 @@ glabel DIM2PuzzleLift_control
 /* 0528 */ lw     $t4, 0x0($t5)
 /* 052C */ addiu  $a1, $zero, 0x3FB
 /* 0530 */ addiu  $a2, $zero, 0x7F
-/* 0534 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0534 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0538 */ or     $a3, $zero, $zero
 /* 053C */ jalr   $t9
 /* 0540 */ nop

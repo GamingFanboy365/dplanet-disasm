@@ -21,20 +21,20 @@ got_import func_80014670, 0x14
 got_import func_80023914, 0x18
 got_import func_80060B20, 0x1C
 got_import sqrtf, 0x20
-got_import func_800160E0, 0x24
-got_import func_80016144, 0x28
-got_import func_80016110, 0x2C
-got_import D_8008C9E4, 0x30
+got_import arctan2f, 0x24
+got_import sinCosF_B, 0x28
+got_import sinCosF_A, 0x2C
+got_import gDLL_curves, 0x30
 got_import func_80026128, 0x34
 got_import func_80059038, 0x38
 got_import func_800053B0, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_amsfx, 0x40
 got_import func_8004B984, 0x44
 got_import func_80026160, 0x48
 got_import func_80025F40, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008C9C4, 0x54
-got_import func_800155C4, 0x58
+got_import gDLL_partfx, 0x54
+got_import mathRnd, 0x58
 got_import func_80031F6C, 0x5C
 got_import func_80022338, 0x60
 got_import func_800233F4, 0x64
@@ -251,21 +251,21 @@ glabel DR_PushCart_control
 /* 0290 */ lw     $gp, 0x30($sp)
 /* 0294 */ mov.s  $f12, $f0
 /* 0298 */ lwc1   $f14, 0x78($s0)
-/* 029C */ lw     $t9, GOT_func_800160E0($gp)
+/* 029C */ lw     $t9, GOT_arctan2f($gp)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x30($sp)
 /* 02AC */ sll    $a0, $v0, 16
 /* 02B0 */ sra    $t9, $a0, 16
 /* 02B4 */ or     $a0, $t9, $zero
-/* 02B8 */ lw     $t9, GOT_func_80016144($gp)
+/* 02B8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 02BC */ sh     $v0, 0x5A($sp)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x30($sp)
 /* 02CC */ lh     $a0, 0x5A($sp)
 /* 02D0 */ lw     $at, GOT_ro($gp)
-/* 02D4 */ lw     $t9, GOT_func_80016110($gp)
+/* 02D4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 02D8 */ lwc1   $f10, %lo(ro_10C)($at)
 /* 02DC */ mul.s  $f18, $f0, $f10
 /* 02E0 */ jalr   $t9
@@ -346,23 +346,23 @@ glabel DR_PushCart_control
 /* 03F0 */ nop
 /* 03F4 */ bc1f   .L424
 /* 03F8 */ nop
-/* 03FC */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 03FC */ lw     $t4, GOT_gDLL_curves($gp)
 /* 0400 */ or     $a0, $s0, $zero
 /* 0404 */ addiu  $a1, $zero, 0x1
 /* 0408 */ lw     $t4, 0x0($t4)
 /* 040C */ lw     $t6, 0x0($t4)
-/* 0410 */ lw     $t9, 0x94($t6)  # D_8008C9E4[36]
+/* 0410 */ lw     $t9, 0x94($t6)  # gDLL_curves[36]
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ b      .L448
 /* 0420 */ lw     $gp, 0x30($sp)
 .L424:
-/* 0424 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 0424 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 0428 */ or     $a0, $s0, $zero
 /* 042C */ or     $a1, $zero, $zero
 /* 0430 */ lw     $t5, 0x0($t5)
 /* 0434 */ lw     $t7, 0x0($t5)
-/* 0438 */ lw     $t9, 0x94($t7)  # D_8008C9E4[36]
+/* 0438 */ lw     $t9, 0x94($t7)  # gDLL_curves[36]
 /* 043C */ jalr   $t9
 /* 0440 */ nop
 /* 0444 */ lw     $gp, 0x30($sp)
@@ -479,7 +479,7 @@ glabel DR_PushCart_control
 /* 05E0 */ lw     $gp, 0x30($sp)
 /* 05E4 */ lwc1   $f12, 0x74($s0)
 /* 05E8 */ lwc1   $f14, 0x7C($s0)
-/* 05EC */ lw     $t9, GOT_func_800160E0($gp)
+/* 05EC */ lw     $t9, GOT_arctan2f($gp)
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ lw     $gp, 0x30($sp)
@@ -504,15 +504,15 @@ glabel DR_PushCart_control
 /* 0644 */ nop
 /* 0648 */ lw     $gp, 0x30($sp)
 /* 064C */ lw     $a0, 0x158($s0)
-/* 0650 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0650 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0654 */ lw     $t0, 0x0($t0)
 /* 0658 */ lw     $t1, 0x0($t0)
-/* 065C */ lw     $t9, 0x24($t1)  # D_8008C9A4[8]
+/* 065C */ lw     $t9, 0x24($t1)  # gDLL_amsfx[8]
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ bnez   $v0, .L6A8
 /* 066C */ lw     $gp, 0x30($sp)
-/* 0670 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0670 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0674 */ sw     $zero, 0x10($sp)
 /* 0678 */ sw     $zero, 0x14($sp)
 /* 067C */ lw     $t2, 0x0($t2)
@@ -521,7 +521,7 @@ glabel DR_PushCart_control
 /* 0688 */ lw     $t3, 0x0($t2)
 /* 068C */ addiu  $a1, $zero, 0x859
 /* 0690 */ addiu  $a2, $zero, 0x7F
-/* 0694 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0694 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0698 */ addiu  $a3, $s0, 0x158
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
@@ -562,12 +562,12 @@ glabel DR_PushCart_control
 .L720:
 /* 0720 */ mov.s  $f12, $f0
 .L724:
-/* 0724 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0724 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0728 */ mfc1   $a1, $f12
 /* 072C */ lw     $a0, 0x158($s0)
 /* 0730 */ lw     $t4, 0x0($t4)
 /* 0734 */ lw     $t6, 0x0($t4)
-/* 0738 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 0738 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 073C */ jalr   $t9
 /* 0740 */ nop
 /* 0744 */ lw     $gp, 0x30($sp)
@@ -588,19 +588,19 @@ glabel DR_PushCart_control
 /* 077C */ nop
 /* 0780 */ lw     $gp, 0x30($sp)
 /* 0784 */ lw     $a0, 0x158($s0)
-/* 0788 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0788 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 078C */ lw     $t5, 0x0($t5)
 /* 0790 */ lw     $t7, 0x0($t5)
-/* 0794 */ lw     $t9, 0x24($t7)  # D_8008C9A4[8]
+/* 0794 */ lw     $t9, 0x24($t7)  # gDLL_amsfx[8]
 /* 0798 */ jalr   $t9
 /* 079C */ nop
 /* 07A0 */ beqz   $v0, .L7C8
 /* 07A4 */ lw     $gp, 0x30($sp)
-/* 07A8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 07A8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 07AC */ lw     $a0, 0x158($s0)
 /* 07B0 */ lw     $t8, 0x0($t8)
 /* 07B4 */ lw     $t0, 0x0($t8)
-/* 07B8 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 07B8 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x30($sp)
@@ -745,9 +745,9 @@ glabel DR_PushCart_print
 .L9BC:
 /* 09BC */ blez   $s7, .LA70
 /* 09C0 */ or     $s0, $zero, $zero
-/* 09C4 */ lw     $s6, GOT_D_8008C9C4($gp)
+/* 09C4 */ lw     $s6, GOT_gDLL_partfx($gp)
 .L9C8:
-/* 09C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 09CC */ or     $a0, $zero, $zero
 /* 09D0 */ addiu  $a1, $zero, 0x3
 /* 09D4 */ jalr   $t9
@@ -783,7 +783,7 @@ glabel DR_PushCart_print
 /* 0A4C */ sub.s  $f16, $f8, $f10
 /* 0A50 */ swc1   $f16, 0x74($sp)
 /* 0A54 */ lw     $t5, 0x0($t4)
-/* 0A58 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0A58 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
 /* 0A64 */ addiu  $s0, $s0, 0x1
@@ -961,7 +961,7 @@ glabel DR_PushCart_func_C34
 /* 0CC4 */ sll    $t3, $a0, 16
 /* 0CC8 */ sra    $a0, $t3, 16
 .LCCC:
-/* 0CCC */ lw     $t9, GOT_func_80016144($gp)
+/* 0CCC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0CD0 */ sw     $v0, 0x2C($sp)
 /* 0CD4 */ jalr   $t9
 /* 0CD8 */ nop
@@ -1458,7 +1458,7 @@ glabel DR_PushCart_func_133C
 /* 13E4 */ nop
 /* 13E8 */ lw     $gp, 0x28($sp)
 .L13EC:
-/* 13EC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 13EC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 13F0 */ sw     $zero, 0x10($sp)
 /* 13F4 */ sw     $zero, 0x14($sp)
 /* 13F8 */ lw     $t8, 0x0($t8)
@@ -1467,7 +1467,7 @@ glabel DR_PushCart_func_133C
 /* 1404 */ lw     $t9, 0x0($t8)
 /* 1408 */ addiu  $a1, $zero, 0x856
 /* 140C */ addiu  $a2, $zero, 0x7F
-/* 1410 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 1410 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 1414 */ or     $a3, $zero, $zero
 /* 1418 */ jalr   $t9
 /* 141C */ nop
@@ -1963,10 +1963,10 @@ glabel DR_PushCart_func_1A10
 /* 1B0C */ addiu  $at, $zero, -0x1
 /* 1B10 */ beql   $v0, $at, .L1FC0
 /* 1B14 */ sw     $zero, 0xA4($s0)
-/* 1B18 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 1B18 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 1B1C */ lw     $t7, 0x0($t7)
 /* 1B20 */ lw     $t8, 0x0($t7)
-/* 1B24 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 1B24 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 1B28 */ jalr   $t9
 /* 1B2C */ nop
 /* 1B30 */ lw     $gp, 0x18($sp)
@@ -1982,7 +1982,7 @@ glabel DR_PushCart_func_1A10
 /* 1B58 */ lwc1   $f6, 0x8($t1)
 /* 1B5C */ swc1   $f6, 0xBC($s0)
 /* 1B60 */ lb     $t2, 0x2C($v0)
-/* 1B64 */ lw     $t9, GOT_func_80016110($gp)
+/* 1B64 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1B68 */ sll    $t3, $t2, 24
 /* 1B6C */ jalr   $t9
 /* 1B70 */ sra    $a0, $t3, 16
@@ -2004,7 +2004,7 @@ glabel DR_PushCart_func_1A10
 /* 1BAC */ lb     $t8, 0x2C($t7)
 /* 1BB0 */ sll    $t9, $t8, 24
 /* 1BB4 */ sra    $a0, $t9, 16
-/* 1BB8 */ lw     $t9, GOT_func_80016110($gp)
+/* 1BB8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1BBC */ jalr   $t9
 /* 1BC0 */ nop
 /* 1BC4 */ lw     $v1, 0x9C($s0)
@@ -2027,7 +2027,7 @@ glabel DR_PushCart_func_1A10
 /* 1C04 */ lwc1   $f18, 0xC($v1)
 /* 1C08 */ swc1   $f18, 0xDC($s0)
 /* 1C0C */ lb     $t2, 0x2D($v0)
-/* 1C10 */ lw     $t9, GOT_func_80016110($gp)
+/* 1C10 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1C14 */ sll    $t3, $t2, 24
 /* 1C18 */ jalr   $t9
 /* 1C1C */ sra    $a0, $t3, 16
@@ -2049,7 +2049,7 @@ glabel DR_PushCart_func_1A10
 /* 1C58 */ lb     $t8, 0x2D($t7)
 /* 1C5C */ sll    $t9, $t8, 24
 /* 1C60 */ sra    $a0, $t9, 16
-/* 1C64 */ lw     $t9, GOT_func_80016110($gp)
+/* 1C64 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1C68 */ jalr   $t9
 /* 1C6C */ nop
 /* 1C70 */ lw     $v1, 0x9C($s0)
@@ -2072,7 +2072,7 @@ glabel DR_PushCart_func_1A10
 /* 1CB0 */ lwc1   $f16, 0x10($v1)
 /* 1CB4 */ swc1   $f16, 0xFC($s0)
 /* 1CB8 */ lb     $t2, 0x2C($v0)
-/* 1CBC */ lw     $t9, GOT_func_80016144($gp)
+/* 1CBC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1CC0 */ sll    $t3, $t2, 24
 /* 1CC4 */ jalr   $t9
 /* 1CC8 */ sra    $a0, $t3, 16
@@ -2094,7 +2094,7 @@ glabel DR_PushCart_func_1A10
 /* 1D04 */ lb     $t8, 0x2C($t7)
 /* 1D08 */ sll    $t9, $t8, 24
 /* 1D0C */ sra    $a0, $t9, 16
-/* 1D10 */ lw     $t9, GOT_func_80016144($gp)
+/* 1D10 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1D14 */ jalr   $t9
 /* 1D18 */ nop
 /* 1D1C */ lw     $t1, 0x9C($s0)
@@ -2120,7 +2120,7 @@ glabel DR_PushCart_func_1A10
 /* 1D64 */ lwc1   $f6, 0x8($t3)
 /* 1D68 */ swc1   $f6, 0xBC($s0)
 /* 1D6C */ lb     $t4, 0x2C($v0)
-/* 1D70 */ lw     $t9, GOT_func_80016110($gp)
+/* 1D70 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1D74 */ sll    $t5, $t4, 24
 /* 1D78 */ jalr   $t9
 /* 1D7C */ sra    $a0, $t5, 16
@@ -2140,7 +2140,7 @@ glabel DR_PushCart_func_1A10
 /* 1DB0 */ add.s  $f18, $f2, $f2
 /* 1DB4 */ swc1   $f18, 0xC0($s0)
 /* 1DB8 */ lb     $t0, 0x2C($t9)
-/* 1DBC */ lw     $t9, GOT_func_80016110($gp)
+/* 1DBC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1DC0 */ sll    $t1, $t0, 24
 /* 1DC4 */ jalr   $t9
 /* 1DC8 */ sra    $a0, $t1, 16
@@ -2164,7 +2164,7 @@ glabel DR_PushCart_func_1A10
 /* 1E0C */ lwc1   $f18, 0xC($v1)
 /* 1E10 */ swc1   $f18, 0xDC($s0)
 /* 1E14 */ lb     $t4, 0x2D($v0)
-/* 1E18 */ lw     $t9, GOT_func_80016110($gp)
+/* 1E18 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1E1C */ sll    $t5, $t4, 24
 /* 1E20 */ jalr   $t9
 /* 1E24 */ sra    $a0, $t5, 16
@@ -2184,7 +2184,7 @@ glabel DR_PushCart_func_1A10
 /* 1E58 */ add.s  $f16, $f2, $f2
 /* 1E5C */ swc1   $f16, 0xE0($s0)
 /* 1E60 */ lb     $t0, 0x2D($t9)
-/* 1E64 */ lw     $t9, GOT_func_80016110($gp)
+/* 1E64 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1E68 */ sll    $t1, $t0, 24
 /* 1E6C */ jalr   $t9
 /* 1E70 */ sra    $a0, $t1, 16
@@ -2208,7 +2208,7 @@ glabel DR_PushCart_func_1A10
 /* 1EB4 */ lwc1   $f16, 0x10($v1)
 /* 1EB8 */ swc1   $f16, 0xFC($s0)
 /* 1EBC */ lb     $t4, 0x2C($v0)
-/* 1EC0 */ lw     $t9, GOT_func_80016144($gp)
+/* 1EC0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1EC4 */ sll    $t5, $t4, 24
 /* 1EC8 */ jalr   $t9
 /* 1ECC */ sra    $a0, $t5, 16
@@ -2228,7 +2228,7 @@ glabel DR_PushCart_func_1A10
 /* 1F00 */ add.s  $f6, $f2, $f2
 /* 1F04 */ swc1   $f6, 0x100($s0)
 /* 1F08 */ lb     $t0, 0x2C($t9)
-/* 1F0C */ lw     $t9, GOT_func_80016144($gp)
+/* 1F0C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1F10 */ sll    $t1, $t0, 24
 /* 1F14 */ jalr   $t9
 /* 1F18 */ sra    $a0, $t1, 16
@@ -2330,7 +2330,7 @@ glabel DR_PushCart_func_1FD8
 .L2070:
 /* 2070 */ bnel   $s1, $v0, .L2098
 /* 2074 */ sll    $t3, $s1, 2
-/* 2078 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2078 */ lw     $t9, GOT_mathRnd($gp)
 /* 207C */ or     $a0, $zero, $zero
 /* 2080 */ jalr   $t9
 /* 2084 */ nop
@@ -2395,7 +2395,7 @@ glabel DR_PushCart_func_20BC
 .L2154:
 /* 2154 */ bnel   $s1, $v0, .L217C
 /* 2158 */ sll    $t3, $s1, 2
-/* 215C */ lw     $t9, GOT_func_800155C4($gp)
+/* 215C */ lw     $t9, GOT_mathRnd($gp)
 /* 2160 */ or     $a0, $zero, $zero
 /* 2164 */ jalr   $t9
 /* 2168 */ nop
@@ -2436,21 +2436,21 @@ glabel DR_PushCart_func_21A0
 /* 21DC */ lw     $t6, 0x80($s0)
 /* 21E0 */ beqz   $t6, .L2244
 /* 21E4 */ nop
-/* 21E8 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 21E8 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 21EC */ or     $a0, $a2, $zero
 /* 21F0 */ lw     $t7, 0x0($t7)
 /* 21F4 */ lw     $t8, 0x0($t7)
-/* 21F8 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 21F8 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 21FC */ jalr   $t9
 /* 2200 */ nop
 /* 2204 */ lw     $gp, 0x18($sp)
 /* 2208 */ sw     $v0, 0xA0($s0)
 /* 220C */ or     $a0, $v0, $zero
-/* 2210 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 2210 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 2214 */ addiu  $a1, $zero, -0x1
 /* 2218 */ lw     $t0, 0x0($t0)
 /* 221C */ lw     $t1, 0x0($t0)
-/* 2220 */ lw     $t9, 0x54($t1)  # D_8008C9E4[20]
+/* 2220 */ lw     $t9, 0x54($t1)  # gDLL_curves[20]
 /* 2224 */ jalr   $t9
 /* 2228 */ nop
 /* 222C */ addiu  $at, $zero, -0x1
@@ -2460,11 +2460,11 @@ glabel DR_PushCart_func_21A0
 /* 223C */ b      .L2590
 /* 2240 */ addiu  $v0, $zero, 0x1
 .L2244:
-/* 2244 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 2244 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 2248 */ or     $a0, $a2, $zero
 /* 224C */ lw     $t2, 0x0($t2)
 /* 2250 */ lw     $t3, 0x0($t2)
-/* 2254 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 2254 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 2258 */ jalr   $t9
 /* 225C */ nop
 /* 2260 */ lw     $gp, 0x18($sp)
@@ -2477,24 +2477,24 @@ glabel DR_PushCart_func_21A0
 /* 2278 */ lw     $t4, 0x80($s0)
 /* 227C */ beqz   $t4, .L22B0
 /* 2280 */ nop
-/* 2284 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 2284 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 2288 */ lw     $a0, 0xA0($s0)
 /* 228C */ addiu  $a1, $zero, -0x1
 /* 2290 */ lw     $t5, 0x0($t5)
 /* 2294 */ lw     $t6, 0x0($t5)
-/* 2298 */ lw     $t9, 0x60($t6)  # D_8008C9E4[23]
+/* 2298 */ lw     $t9, 0x60($t6)  # gDLL_curves[23]
 /* 229C */ jalr   $t9
 /* 22A0 */ nop
 /* 22A4 */ lw     $gp, 0x18($sp)
 /* 22A8 */ b      .L22D8
 /* 22AC */ or     $a0, $v0, $zero
 .L22B0:
-/* 22B0 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 22B0 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 22B4 */ lw     $a0, 0xA0($s0)
 /* 22B8 */ addiu  $a1, $zero, -0x1
 /* 22BC */ lw     $t7, 0x0($t7)
 /* 22C0 */ lw     $t8, 0x0($t7)
-/* 22C4 */ lw     $t9, 0x54($t8)  # D_8008C9E4[20]
+/* 22C4 */ lw     $t9, 0x54($t8)  # gDLL_curves[20]
 /* 22C8 */ jalr   $t9
 /* 22CC */ nop
 /* 22D0 */ lw     $gp, 0x18($sp)
@@ -2506,10 +2506,10 @@ glabel DR_PushCart_func_21A0
 /* 22E4 */ b      .L2590
 /* 22E8 */ addiu  $v0, $zero, 0x1
 .L22EC:
-/* 22EC */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 22EC */ lw     $t0, GOT_gDLL_curves($gp)
 /* 22F0 */ lw     $t0, 0x0($t0)
 /* 22F4 */ lw     $t1, 0x0($t0)
-/* 22F8 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 22F8 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 22FC */ jalr   $t9
 /* 2300 */ nop
 /* 2304 */ lw     $gp, 0x18($sp)
@@ -2526,7 +2526,7 @@ glabel DR_PushCart_func_21A0
 /* 232C */ lwc1   $f6, 0x8($t2)
 /* 2330 */ swc1   $f6, 0xBC($s0)
 /* 2334 */ lb     $t3, 0x2C($v0)
-/* 2338 */ lw     $t9, GOT_func_80016110($gp)
+/* 2338 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 233C */ sll    $t4, $t3, 24
 /* 2340 */ jalr   $t9
 /* 2344 */ sra    $a0, $t4, 16
@@ -2546,7 +2546,7 @@ glabel DR_PushCart_func_21A0
 /* 2378 */ add.s  $f18, $f2, $f2
 /* 237C */ swc1   $f18, 0xC0($s0)
 /* 2380 */ lb     $t0, 0x2C($t8)
-/* 2384 */ lw     $t9, GOT_func_80016110($gp)
+/* 2384 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2388 */ sll    $t1, $t0, 24
 /* 238C */ jalr   $t9
 /* 2390 */ sra    $a0, $t1, 16
@@ -2570,7 +2570,7 @@ glabel DR_PushCart_func_21A0
 /* 23D4 */ lwc1   $f18, 0xC($v1)
 /* 23D8 */ swc1   $f18, 0xDC($s0)
 /* 23DC */ lb     $t3, 0x2D($v0)
-/* 23E0 */ lw     $t9, GOT_func_80016110($gp)
+/* 23E0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 23E4 */ sll    $t4, $t3, 24
 /* 23E8 */ jalr   $t9
 /* 23EC */ sra    $a0, $t4, 16
@@ -2590,7 +2590,7 @@ glabel DR_PushCart_func_21A0
 /* 2420 */ add.s  $f16, $f2, $f2
 /* 2424 */ swc1   $f16, 0xE0($s0)
 /* 2428 */ lb     $t0, 0x2D($t8)
-/* 242C */ lw     $t9, GOT_func_80016110($gp)
+/* 242C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2430 */ sll    $t1, $t0, 24
 /* 2434 */ jalr   $t9
 /* 2438 */ sra    $a0, $t1, 16
@@ -2614,7 +2614,7 @@ glabel DR_PushCart_func_21A0
 /* 247C */ lwc1   $f16, 0x10($v1)
 /* 2480 */ swc1   $f16, 0xFC($s0)
 /* 2484 */ lb     $t3, 0x2C($v0)
-/* 2488 */ lw     $t9, GOT_func_80016144($gp)
+/* 2488 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 248C */ sll    $t4, $t3, 24
 /* 2490 */ jalr   $t9
 /* 2494 */ sra    $a0, $t4, 16
@@ -2634,7 +2634,7 @@ glabel DR_PushCart_func_21A0
 /* 24C8 */ add.s  $f6, $f2, $f2
 /* 24CC */ swc1   $f6, 0x100($s0)
 /* 24D0 */ lb     $t0, 0x2C($t8)
-/* 24D4 */ lw     $t9, GOT_func_80016144($gp)
+/* 24D4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 24D8 */ sll    $t1, $t0, 24
 /* 24DC */ jalr   $t9
 /* 24E0 */ sra    $a0, $t1, 16
@@ -2650,13 +2650,13 @@ glabel DR_PushCart_func_21A0
 /* 2508 */ add.s  $f16, $f16, $f10
 .L250C:
 /* 250C */ mul.s  $f2, $f0, $f16
-/* 2510 */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 2510 */ lw     $t4, GOT_gDLL_curves($gp)
 /* 2514 */ or     $a0, $s0, $zero
 /* 2518 */ add.s  $f18, $f2, $f2
 /* 251C */ swc1   $f18, 0x104($s0)
 /* 2520 */ lw     $t4, 0x0($t4)
 /* 2524 */ lw     $t5, 0x0($t4)
-/* 2528 */ lw     $t9, 0x90($t5)  # D_8008C9E4[35]
+/* 2528 */ lw     $t9, 0x90($t5)  # gDLL_curves[35]
 /* 252C */ jalr   $t9
 /* 2530 */ nop
 /* 2534 */ beqz   $v0, .L2544
@@ -2736,7 +2736,7 @@ glabel DR_PushCart_func_25A4
 /* 2648 */ b      .L2684
 /* 264C */ lw     $gp, 0x28($sp)
 .L2650:
-/* 2650 */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 2650 */ lw     $t4, GOT_gDLL_curves($gp)
 /* 2654 */ addiu  $t3, $zero, -0x1
 /* 2658 */ sw     $t3, 0x10($sp)
 /* 265C */ lw     $t4, 0x0($t4)
@@ -2745,7 +2745,7 @@ glabel DR_PushCart_func_25A4
 /* 2668 */ lw     $t5, 0x0($t4)
 /* 266C */ lui    $a2, 0x4396
 /* 2670 */ addiu  $a3, $sp, 0x34
-/* 2674 */ lw     $t9, 0x8C($t5)  # D_8008C9E4[34]
+/* 2674 */ lw     $t9, 0x8C($t5)  # gDLL_curves[34]
 /* 2678 */ jalr   $t9
 /* 267C */ nop
 /* 2680 */ lw     $gp, 0x28($sp)

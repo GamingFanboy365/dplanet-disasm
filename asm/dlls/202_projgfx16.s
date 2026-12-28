@@ -9,8 +9,8 @@ dll_export projgfx16_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9BC, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_projgfx, 0x14
 dll_gp_relocs
     .word projgfx16_func_18
 dll_data_relocs
@@ -44,7 +44,7 @@ glabel projgfx16_func_18
 /* 0044 */ lui    $at, 0x8
 /* 0048 */ ori    $at, $at, 0x84
 /* 004C */ or     $t6, $a3, $at
-/* 0050 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0050 */ lw     $t9, GOT_mathRnd($gp)
 /* 0054 */ lui    $at, 0xC270
 /* 0058 */ mtc1   $at, $f4
 /* 005C */ addiu  $t7, $zero, 0x8
@@ -63,7 +63,7 @@ glabel projgfx16_func_18
 /* 0090 */ lw     $gp, 0x20($sp)
 /* 0094 */ or     $a0, $zero, $zero
 /* 0098 */ addiu  $a1, $zero, 0x14
-/* 009C */ lw     $t9, GOT_func_800155C4($gp)
+/* 009C */ lw     $t9, GOT_mathRnd($gp)
 /* 00A0 */ add.s  $f16, $f8, $f10
 /* 00A4 */ jalr   $t9
 /* 00A8 */ swc1   $f16, 0xAC($sp)
@@ -71,7 +71,7 @@ glabel projgfx16_func_18
 /* 00B0 */ lw     $gp, 0x20($sp)
 /* 00B4 */ swc1   $f20, 0xFC($sp)
 /* 00B8 */ cvt.s.w $f4, $f18
-/* 00BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 00BC */ lw     $t9, GOT_mathRnd($gp)
 /* 00C0 */ or     $a0, $zero, $zero
 /* 00C4 */ addiu  $a1, $zero, 0xA
 /* 00C8 */ jalr   $t9
@@ -83,7 +83,7 @@ glabel projgfx16_func_18
 /* 00E0 */ lw     $gp, 0x20($sp)
 /* 00E4 */ or     $a0, $zero, $zero
 /* 00E8 */ addiu  $a1, $zero, 0x14
-/* 00EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 00EC */ lw     $t9, GOT_mathRnd($gp)
 /* 00F0 */ add.s  $f16, $f8, $f10
 /* 00F4 */ jalr   $t9
 /* 00F8 */ swc1   $f16, 0xB0($sp)
@@ -91,7 +91,7 @@ glabel projgfx16_func_18
 /* 0100 */ lw     $gp, 0x20($sp)
 /* 0104 */ swc1   $f20, 0x100($sp)
 /* 0108 */ cvt.s.w $f4, $f18
-/* 010C */ lw     $t9, GOT_func_800155C4($gp)
+/* 010C */ lw     $t9, GOT_mathRnd($gp)
 /* 0110 */ or     $a0, $zero, $zero
 /* 0114 */ addiu  $a1, $zero, 0xA
 /* 0118 */ jalr   $t9
@@ -103,7 +103,7 @@ glabel projgfx16_func_18
 /* 0130 */ lw     $gp, 0x20($sp)
 /* 0134 */ or     $a0, $zero, $zero
 /* 0138 */ addiu  $a1, $zero, 0x14
-/* 013C */ lw     $t9, GOT_func_800155C4($gp)
+/* 013C */ lw     $t9, GOT_mathRnd($gp)
 /* 0140 */ add.s  $f16, $f8, $f10
 /* 0144 */ jalr   $t9
 /* 0148 */ swc1   $f16, 0xB4($sp)
@@ -111,7 +111,7 @@ glabel projgfx16_func_18
 /* 0150 */ lw     $gp, 0x20($sp)
 /* 0154 */ swc1   $f20, 0x104($sp)
 /* 0158 */ cvt.s.w $f4, $f18
-/* 015C */ lw     $t9, GOT_func_800155C4($gp)
+/* 015C */ lw     $t9, GOT_mathRnd($gp)
 /* 0160 */ or     $a0, $zero, $zero
 /* 0164 */ addiu  $a1, $zero, 0xA
 /* 0168 */ jalr   $t9
@@ -120,7 +120,7 @@ glabel projgfx16_func_18
 /* 0174 */ lw     $gp, 0x20($sp)
 /* 0178 */ or     $a0, $zero, $zero
 /* 017C */ cvt.s.w $f8, $f6
-/* 0180 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0180 */ lw     $t9, GOT_mathRnd($gp)
 /* 0184 */ addiu  $a1, $zero, 0x14
 /* 0188 */ jalr   $t9
 /* 018C */ swc1   $f8, 0xB8($sp)
@@ -128,7 +128,7 @@ glabel projgfx16_func_18
 /* 0194 */ lw     $gp, 0x20($sp)
 /* 0198 */ swc1   $f20, 0x108($sp)
 /* 019C */ cvt.s.w $f16, $f10
-/* 01A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01A4 */ or     $a0, $zero, $zero
 /* 01A8 */ addiu  $a1, $zero, 0xA
 /* 01AC */ jalr   $t9
@@ -140,7 +140,7 @@ glabel projgfx16_func_18
 /* 01C4 */ lw     $gp, 0x20($sp)
 /* 01C8 */ or     $a0, $zero, $zero
 /* 01CC */ addiu  $a1, $zero, 0x14
-/* 01D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01D4 */ add.s  $f8, $f4, $f6
 /* 01D8 */ jalr   $t9
 /* 01DC */ swc1   $f8, 0xBC($sp)
@@ -148,7 +148,7 @@ glabel projgfx16_func_18
 /* 01E4 */ lw     $gp, 0x20($sp)
 /* 01E8 */ swc1   $f20, 0x10C($sp)
 /* 01EC */ cvt.s.w $f16, $f10
-/* 01F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01F4 */ or     $a0, $zero, $zero
 /* 01F8 */ addiu  $a1, $zero, 0xA
 /* 01FC */ jalr   $t9
@@ -160,7 +160,7 @@ glabel projgfx16_func_18
 /* 0214 */ lw     $gp, 0x20($sp)
 /* 0218 */ or     $a0, $zero, $zero
 /* 021C */ addiu  $a1, $zero, 0x14
-/* 0220 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0220 */ lw     $t9, GOT_mathRnd($gp)
 /* 0224 */ add.s  $f8, $f4, $f6
 /* 0228 */ jalr   $t9
 /* 022C */ swc1   $f8, 0xC0($sp)
@@ -168,7 +168,7 @@ glabel projgfx16_func_18
 /* 0234 */ lw     $gp, 0x20($sp)
 /* 0238 */ swc1   $f20, 0x110($sp)
 /* 023C */ cvt.s.w $f16, $f10
-/* 0240 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0240 */ lw     $t9, GOT_mathRnd($gp)
 /* 0244 */ or     $a0, $zero, $zero
 /* 0248 */ addiu  $a1, $zero, 0xA
 /* 024C */ jalr   $t9
@@ -180,7 +180,7 @@ glabel projgfx16_func_18
 /* 0264 */ lw     $gp, 0x20($sp)
 /* 0268 */ or     $a0, $zero, $zero
 /* 026C */ addiu  $a1, $zero, 0x14
-/* 0270 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0270 */ lw     $t9, GOT_mathRnd($gp)
 /* 0274 */ add.s  $f8, $f4, $f6
 /* 0278 */ jalr   $t9
 /* 027C */ swc1   $f8, 0xC4($sp)
@@ -188,7 +188,7 @@ glabel projgfx16_func_18
 /* 0284 */ lw     $gp, 0x20($sp)
 /* 0288 */ swc1   $f20, 0x114($sp)
 /* 028C */ cvt.s.w $f16, $f10
-/* 0290 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0290 */ lw     $t9, GOT_mathRnd($gp)
 /* 0294 */ or     $a0, $zero, $zero
 /* 0298 */ addiu  $a1, $zero, 0xA
 /* 029C */ jalr   $t9
@@ -200,7 +200,7 @@ glabel projgfx16_func_18
 /* 02B4 */ lw     $gp, 0x20($sp)
 /* 02B8 */ or     $a0, $zero, $zero
 /* 02BC */ addiu  $a1, $zero, 0x14
-/* 02C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02C4 */ add.s  $f8, $f4, $f6
 /* 02C8 */ jalr   $t9
 /* 02CC */ swc1   $f8, 0xC8($sp)
@@ -306,7 +306,7 @@ glabel projgfx16_func_18
 /* 0458 */ sh     $t7, 0x86($sp)
 /* 045C */ sh     $t8, 0x88($sp)
 .L460:
-/* 0460 */ lw     $t1, GOT_D_8008C9BC($gp)
+/* 0460 */ lw     $t1, GOT_gDLL_projgfx($gp)
 /* 0464 */ addiu  $t9, $zero, 0x15C
 /* 0468 */ addiu  $t0, $zero, 0x105
 /* 046C */ lw     $t1, 0x0($t1)
@@ -319,7 +319,7 @@ glabel projgfx16_func_18
 /* 0488 */ lw     $t2, 0x0($t1)
 /* 048C */ addiu  $a0, $sp, 0x2C
 /* 0490 */ or     $a2, $zero, $zero
-/* 0494 */ lw     $t9, 0x8($t2)  # D_8008C9BC[1]
+/* 0494 */ lw     $t9, 0x8($t2)  # gDLL_projgfx[1]
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ lw     $gp, 0x20($sp)

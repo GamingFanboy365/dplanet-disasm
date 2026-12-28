@@ -18,7 +18,7 @@ dll_got
 got_import func_80026128, 0x10
 got_import func_80023914, 0x14
 got_import D_8008C958, 0x18
-got_import func_80015DAC, 0x1C
+got_import vec3fRotate, 0x1C
 got_import func_80035000, 0x20
 dll_gp_relocs
     .word iceblast_setup
@@ -121,7 +121,7 @@ glabel iceblast_control
 /* 013C */ swc1   $f0, 0x38($sp)
 /* 0140 */ swc1   $f10, 0x2C($sp)
 /* 0144 */ lh     $t7, 0x4($v1)
-/* 0148 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0148 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 014C */ addiu  $a0, $sp, 0x24
 /* 0150 */ sh     $t7, 0x28($sp)
 /* 0154 */ lh     $t8, 0x2($v1)

@@ -19,7 +19,7 @@ got_import func_80023914, 0x10
 got_import D_8008C950, 0x14
 got_import D_800B4A5E, 0x18
 got_import sqrtf, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_animseq, 0x20
 got_import D_80092A78, 0x24
 got_import func_8001621C, 0x28
 got_import func_8004D1D4, 0x2C
@@ -168,7 +168,7 @@ glabel SC_warppoint_control
 /* 01D8 */ lw     $t8, 0x30($v1)
 /* 01DC */ bnel   $t7, $t8, .L234
 /* 01E0 */ lw     $t3, 0x38($sp)
-/* 01E4 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 01E4 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 01E8 */ lh     $a0, 0x4($s0)
 /* 01EC */ sw     $a3, 0x40($sp)
 /* 01F0 */ lw     $t9, 0x0($t9)
@@ -176,7 +176,7 @@ glabel SC_warppoint_control
 /* 01F8 */ or     $a1, $a3, $zero
 /* 01FC */ lw     $t0, 0x0($t9)
 /* 0200 */ addiu  $a2, $zero, -0x1
-/* 0204 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0204 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x18($sp)
@@ -253,7 +253,7 @@ glabel SC_warppoint_control
 /* 0320 */ lw     $t9, 0x30($v1)
 /* 0324 */ bnel   $t0, $t9, .L374
 /* 0328 */ lh     $t4, 0x0($s0)
-/* 032C */ lw     $t1, GOT_D_8008C97C($gp)
+/* 032C */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0330 */ sw     $a3, 0x40($sp)
 /* 0334 */ swc1   $f2, 0x24($sp)
 /* 0338 */ lw     $t1, 0x0($t1)
@@ -261,7 +261,7 @@ glabel SC_warppoint_control
 /* 0340 */ or     $a1, $a3, $zero
 /* 0344 */ lw     $t2, 0x0($t1)
 /* 0348 */ addiu  $a2, $zero, -0x1
-/* 034C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 034C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x18($sp)
@@ -288,13 +288,13 @@ glabel SC_warppoint_control
 /* 03A8 */ lw     $ra, 0x1C($sp)
 /* 03AC */ bltzl  $v0, .L82C
 /* 03B0 */ lw     $ra, 0x1C($sp)
-/* 03B4 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 03B4 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 03B8 */ or     $a0, $zero, $zero
 /* 03BC */ or     $a1, $a3, $zero
 /* 03C0 */ lw     $t7, 0x0($t7)
 /* 03C4 */ addiu  $a2, $zero, -0x1
 /* 03C8 */ lw     $t8, 0x0($t7)
-/* 03CC */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 03CC */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ b      .L828
@@ -359,13 +359,13 @@ glabel SC_warppoint_control
 /* 04BC */ lw     $t4, 0x30($v1)
 /* 04C0 */ bnel   $t3, $t4, .L500
 /* 04C4 */ lbu    $t8, 0xC($s0)
-/* 04C8 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 04C8 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 04CC */ lh     $a0, 0x4($s0)
 /* 04D0 */ or     $a1, $a3, $zero
 /* 04D4 */ lw     $t6, 0x0($t6)
 /* 04D8 */ addiu  $a2, $zero, -0x1
 /* 04DC */ lw     $t5, 0x0($t6)
-/* 04E0 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 04E0 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x18($sp)
@@ -466,11 +466,11 @@ glabel SC_warppoint_control
 /* 065C */ lw     $gp, 0x18($sp)
 /* 0660 */ lw     $a1, 0x40($sp)
 /* 0664 */ lh     $a0, 0x4($s0)
-/* 0668 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0668 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 066C */ addiu  $a2, $zero, -0x1
 /* 0670 */ lw     $t8, 0x0($t8)
 /* 0674 */ lw     $t0, 0x0($t8)
-/* 0678 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0678 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ lw     $gp, 0x18($sp)
@@ -530,14 +530,14 @@ glabel SC_warppoint_control
 /* 0754 */ lw     $t7, 0x30($v1)
 /* 0758 */ bne    $t5, $t7, .L7A4
 /* 075C */ nop
-/* 0760 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0760 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0764 */ lh     $a0, 0x4($s0)
 /* 0768 */ swc1   $f2, 0x24($sp)
 /* 076C */ lw     $t8, 0x0($t8)
 /* 0770 */ or     $a1, $a3, $zero
 /* 0774 */ addiu  $a2, $zero, -0x1
 /* 0778 */ lw     $t0, 0x0($t8)
-/* 077C */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 077C */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lw     $gp, 0x18($sp)

@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_80026160, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
 got_import func_8001621C, 0x20
 got_import func_8002635C, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_partfx, 0x28
 got_import D_8008C950, 0x2C
 got_import func_80023BF8, 0x30
-got_import func_800155C4, 0x34
-got_import D_8008C9B4, 0x38
+got_import mathRnd, 0x34
+got_import gDLL_expgfx, 0x38
 got_import func_80023C6C, 0x3C
 got_import func_8003168C, 0x40
 got_import func_800267A4, 0x44
@@ -152,7 +152,7 @@ glabel SHkillermushroo_control
 /* 015C */ lw     $t2, 0x34($s0)
 /* 0160 */ bnel   $t2, $zero, .L1A4
 /* 0164 */ lui    $at, 0x4220
-/* 0168 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0168 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 016C */ sw     $zero, 0x10($sp)
 /* 0170 */ sw     $zero, 0x14($sp)
 /* 0174 */ lw     $t3, 0x0($t3)
@@ -161,7 +161,7 @@ glabel SHkillermushroo_control
 /* 0180 */ lw     $t4, 0x0($t3)
 /* 0184 */ addiu  $a1, $zero, 0x53B
 /* 0188 */ addiu  $a2, $zero, 0x7F
-/* 018C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 018C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0190 */ addiu  $a3, $s0, 0x34
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -241,10 +241,10 @@ glabel SHkillermushroo_control
 /* 02B0 */ sb     $t8, 0x3A($s0)
 /* 02B4 */ beqz   $a0, .L2DC
 /* 02B8 */ swc1   $f6, 0x0($s0)
-/* 02BC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 02BC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 02C0 */ lw     $t0, 0x0($t0)
 /* 02C4 */ lw     $t1, 0x0($t0)
-/* 02C8 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 02C8 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x30($sp)
@@ -259,7 +259,7 @@ glabel SHkillermushroo_control
 /* 02F0 */ lwc1   $f16, 0x28($s0)
 /* 02F4 */ swc1   $f16, 0x54($sp)
 .L2F8:
-/* 02F8 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 02F8 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 02FC */ addiu  $t2, $zero, -0x1
 /* 0300 */ sw     $t2, 0x10($sp)
 /* 0304 */ lw     $t3, 0x0($t3)
@@ -268,7 +268,7 @@ glabel SHkillermushroo_control
 /* 0310 */ lw     $t4, 0x0($t3)
 /* 0314 */ lui    $a3, 0x20
 /* 0318 */ ori    $a3, $a3, 0x1
-/* 031C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 031C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0320 */ or     $a0, $s1, $zero
 /* 0324 */ addiu  $a1, $zero, 0x3EB
 /* 0328 */ jalr   $t9
@@ -335,7 +335,7 @@ glabel SHkillermushroo_control
 /* 040C */ lw     $t2, 0x34($s0)
 /* 0410 */ bnel   $t2, $zero, .L454
 /* 0414 */ lbu    $t4, 0xAF($s1)
-/* 0418 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0418 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 041C */ sw     $zero, 0x10($sp)
 /* 0420 */ sw     $zero, 0x14($sp)
 /* 0424 */ lw     $t1, 0x0($t1)
@@ -344,7 +344,7 @@ glabel SHkillermushroo_control
 /* 0430 */ lw     $t3, 0x0($t1)
 /* 0434 */ addiu  $a1, $zero, 0x53B
 /* 0438 */ addiu  $a2, $zero, 0x7F
-/* 043C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 043C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0440 */ addiu  $a3, $s0, 0x34
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
@@ -431,10 +431,10 @@ glabel SHkillermushroo_control
 /* 057C */ sb     $t7, 0x3A($s0)
 /* 0580 */ beqz   $a0, .L5A8
 /* 0584 */ swc1   $f18, 0x0($s0)
-/* 0588 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0588 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 058C */ lw     $t8, 0x0($t8)
 /* 0590 */ lw     $t0, 0x0($t8)
-/* 0594 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0594 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0598 */ jalr   $t9
 /* 059C */ nop
 /* 05A0 */ lw     $gp, 0x30($sp)
@@ -449,7 +449,7 @@ glabel SHkillermushroo_control
 /* 05BC */ lwc1   $f6, 0x28($s0)
 /* 05C0 */ swc1   $f6, 0x54($sp)
 .L5C4:
-/* 05C4 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 05C4 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 05C8 */ addiu  $t2, $zero, -0x1
 /* 05CC */ sw     $t2, 0x10($sp)
 /* 05D0 */ lw     $t1, 0x0($t1)
@@ -458,7 +458,7 @@ glabel SHkillermushroo_control
 /* 05DC */ lw     $t3, 0x0($t1)
 /* 05E0 */ lui    $a3, 0x20
 /* 05E4 */ ori    $a3, $a3, 0x1
-/* 05E8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 05E8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 05EC */ or     $a0, $s1, $zero
 /* 05F0 */ addiu  $a1, $zero, 0x3EB
 /* 05F4 */ jalr   $t9
@@ -569,7 +569,7 @@ glabel SHkillermushroo_control
 /* 0780 */ lw     $gp, 0x30($sp)
 /* 0784 */ sw     $zero, 0x10($sp)
 /* 0788 */ sw     $zero, 0x14($sp)
-/* 078C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 078C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0790 */ sw     $zero, 0x18($sp)
 /* 0794 */ or     $a0, $s1, $zero
 /* 0798 */ lw     $t4, 0x0($t4)
@@ -577,13 +577,13 @@ glabel SHkillermushroo_control
 /* 07A0 */ addiu  $a2, $zero, 0x7F
 /* 07A4 */ lw     $t5, 0x0($t4)
 /* 07A8 */ addiu  $a3, $s0, 0x34
-/* 07AC */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 07AC */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 07B0 */ jalr   $t9
 /* 07B4 */ nop
 /* 07B8 */ lw     $gp, 0x30($sp)
 /* 07BC */ addiu  $a0, $zero, 0xF0
 /* 07C0 */ addiu  $a1, $zero, 0x12C
-/* 07C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07C8 */ jalr   $t9
 /* 07CC */ nop
 /* 07D0 */ mtc1   $v0, $f8
@@ -602,11 +602,11 @@ glabel SHkillermushroo_control
 /* 0800 */ nop
 /* 0804 */ bc1f   .L874
 /* 0808 */ nop
-/* 080C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 080C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0810 */ or     $a0, $s1, $zero
 /* 0814 */ lw     $t6, 0x0($t6)
 /* 0818 */ lw     $t7, 0x0($t6)
-/* 081C */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 081C */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x30($sp)
@@ -619,10 +619,10 @@ glabel SHkillermushroo_control
 /* 0844 */ lw     $gp, 0x30($sp)
 /* 0848 */ beqz   $a0, .LB64
 /* 084C */ nop
-/* 0850 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0850 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0854 */ lw     $t8, 0x0($t8)
 /* 0858 */ lw     $t0, 0x0($t8)
-/* 085C */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 085C */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0860 */ jalr   $t9
 /* 0864 */ nop
 /* 0868 */ lw     $gp, 0x30($sp)
@@ -643,7 +643,7 @@ glabel SHkillermushroo_control
 /* 08A0 */ bc1fl  .L900
 /* 08A4 */ lbu    $t4, 0xAF($s1)
 /* 08A8 */ mtc1   $at, $f16
-/* 08AC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 08AC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 08B0 */ lui    $at, 0x41C8
 /* 08B4 */ mtc1   $at, $f8
 /* 08B8 */ lw     $t1, 0x0($t1)
@@ -654,7 +654,7 @@ glabel SHkillermushroo_control
 /* 08CC */ lw     $t3, 0x0($t1)
 /* 08D0 */ or     $a0, $s1, $zero
 /* 08D4 */ addiu  $a1, $zero, 0x51D
-/* 08D8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 08D8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 08DC */ addiu  $a2, $sp, 0x40
 /* 08E0 */ addiu  $a3, $zero, 0x2
 /* 08E4 */ jalr   $t9
@@ -680,10 +680,10 @@ glabel SHkillermushroo_control
 /* 0930 */ addiu  $t6, $zero, 0xA
 /* 0934 */ beqz   $a0, .L95C
 /* 0938 */ sb     $t6, 0x3A($s0)
-/* 093C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 093C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0940 */ lw     $t7, 0x0($t7)
 /* 0944 */ lw     $t8, 0x0($t7)
-/* 0948 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0948 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x30($sp)
@@ -807,7 +807,7 @@ glabel SHkillermushroo_control
 /* 0B10 */ nop
 /* 0B14 */ lbu    $t3, 0x3B($s0)
 /* 0B18 */ mtc1   $zero, $f4
-/* 0B1C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0B1C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0B20 */ andi   $t4, $t3, 0xFFFE
 /* 0B24 */ sb     $t4, 0x3B($s0)
 /* 0B28 */ sb     $t5, 0x3A($s0)
@@ -819,7 +819,7 @@ glabel SHkillermushroo_control
 /* 0B40 */ lw     $t7, 0x0($t6)
 /* 0B44 */ or     $a0, $s1, $zero
 /* 0B48 */ addiu  $a1, $zero, 0x53A
-/* 0B4C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0B4C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0B50 */ addiu  $a2, $zero, 0x7F
 /* 0B54 */ or     $a3, $zero, $zero
 /* 0B58 */ jalr   $t9
@@ -838,7 +838,7 @@ glabel SHkillermushroo_control
 /* 0B88 */ andi   $t0, $t8, 0x4
 /* 0B8C */ beql   $t0, $zero, .LC3C
 /* 0B90 */ lbu    $v1, 0x3A($s0)
-/* 0B94 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0B94 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0B98 */ sw     $zero, 0x10($sp)
 /* 0B9C */ sw     $zero, 0x14($sp)
 /* 0BA0 */ lw     $t2, 0x0($t2)
@@ -847,7 +847,7 @@ glabel SHkillermushroo_control
 /* 0BAC */ lw     $t1, 0x0($t2)
 /* 0BB0 */ addiu  $a1, $zero, 0x744
 /* 0BB4 */ addiu  $a2, $zero, 0x7F
-/* 0BB8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0BB8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0BBC */ or     $a3, $zero, $zero
 /* 0BC0 */ jalr   $t9
 /* 0BC4 */ nop
@@ -872,10 +872,10 @@ glabel SHkillermushroo_control
 /* 0C0C */ sb     $t6, 0x3A($s0)
 /* 0C10 */ beqz   $a0, .LC38
 /* 0C14 */ swc1   $f6, 0x0($s0)
-/* 0C18 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0C18 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0C1C */ lw     $t7, 0x0($t7)
 /* 0C20 */ lw     $t8, 0x0($t7)
-/* 0C24 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0C24 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0C28 */ jalr   $t9
 /* 0C2C */ nop
 /* 0C30 */ lw     $gp, 0x30($sp)
@@ -980,10 +980,10 @@ glabel SHkillermushroo_free
 /* 0D80 */ sw     $ra, 0x1C($sp)
 /* 0D84 */ sw     $gp, 0x18($sp)
 /* 0D88 */ sw     $a1, 0x24($sp)
-/* 0D8C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0D8C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0D90 */ lw     $t6, 0x0($t6)
 /* 0D94 */ lw     $t7, 0x0($t6)
-/* 0D98 */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 0D98 */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0D9C */ jalr   $t9
 /* 0DA0 */ nop
 /* 0DA4 */ lw     $gp, 0x18($sp)
@@ -1021,7 +1021,7 @@ glabel SHkillermushroo_func_DE4
 /* 0E04 */ sw     $ra, 0x24($sp)
 /* 0E08 */ sw     $gp, 0x20($sp)
 /* 0E0C */ sw     $a2, 0x38($sp)
-/* 0E10 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E10 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E14 */ lw     $t6, 0x4C($s0)
 /* 0E18 */ addiu  $a0, $zero, -0x5DC
 /* 0E1C */ addiu  $a1, $zero, 0x5DC
@@ -1030,14 +1030,14 @@ glabel SHkillermushroo_func_DE4
 /* 0E28 */ lw     $gp, 0x20($sp)
 /* 0E2C */ sh     $v0, 0x4($s0)
 /* 0E30 */ addiu  $a0, $zero, -0x5DC
-/* 0E34 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E34 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E38 */ addiu  $a1, $zero, 0x5DC
 /* 0E3C */ jalr   $t9
 /* 0E40 */ nop
 /* 0E44 */ lw     $gp, 0x20($sp)
 /* 0E48 */ sh     $v0, 0x2($s0)
 /* 0E4C */ addiu  $a0, $zero, -0x5DC
-/* 0E50 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E50 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E54 */ addiu  $a1, $zero, 0x5DC
 /* 0E58 */ jalr   $t9
 /* 0E5C */ nop
@@ -1065,7 +1065,7 @@ glabel SHkillermushroo_func_DE4
 /* 0EB4 */ addiu  $a1, $zero, 0x64
 /* 0EB8 */ swc1   $f10, 0x8($s0)
 /* 0EBC */ swc1   $f16, 0x0($s1)
-/* 0EC0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EC0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0EC4 */ jalr   $t9
 /* 0EC8 */ nop
 /* 0ECC */ mtc1   $v0, $f18
@@ -1077,7 +1077,7 @@ glabel SHkillermushroo_func_DE4
 /* 0EE4 */ addiu  $a1, $zero, 0x64
 /* 0EE8 */ add.s  $f8, $f4, $f6
 /* 0EEC */ swc1   $f8, 0x8($s1)
-/* 0EF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0EF4 */ jalr   $t9
 /* 0EF8 */ nop
 /* 0EFC */ lw     $gp, 0x20($sp)

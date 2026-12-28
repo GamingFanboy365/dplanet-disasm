@@ -18,7 +18,7 @@ dll_got
 got_import func_80021150, 0x10
 got_import func_800147EC, 0x14
 got_import func_80023A18, 0x18
-got_import D_8008C9B4, 0x1C
+got_import gDLL_expgfx, 0x1C
 dll_gp_relocs
     .word DFP_wallbar_setup
     .word DFP_wallbar_control
@@ -414,10 +414,10 @@ glabel DFP_wallbar_free
 /* 053C */ sw     $ra, 0x1C($sp)
 /* 0540 */ sw     $gp, 0x18($sp)
 /* 0544 */ sw     $a1, 0x24($sp)
-/* 0548 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0548 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 054C */ lw     $t6, 0x0($t6)
 /* 0550 */ lw     $t7, 0x0($t6)
-/* 0554 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0554 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lw     $gp, 0x18($sp)

@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
-got_import func_800155C4, 0x18
-got_import D_8008C9A4, 0x1C
+got_import mathRnd, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import func_80057F1C, 0x20
 got_import D_8008C950, 0x24
 got_import D_8008C958, 0x28
-got_import D_8008C9DC, 0x2C
+got_import gDLL_waterfx, 0x2C
 got_import func_80014670, 0x30
 got_import func_80035000, 0x34
 dll_gp_relocs
@@ -128,7 +128,7 @@ glabel SHroot_control
 /* 0140 */ lw     $gp, 0x28($sp)
 /* 0144 */ bne    $v0, $at, .L5CC
 /* 0148 */ lw     $t0, 0x58($sp)
-/* 014C */ lw     $t9, GOT_func_800155C4($gp)
+/* 014C */ lw     $t9, GOT_mathRnd($gp)
 /* 0150 */ addiu  $a0, $zero, 0x320
 /* 0154 */ addiu  $a1, $zero, 0x4B0
 /* 0158 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel SHroot_control
 /* 0160 */ lw     $gp, 0x28($sp)
 /* 0164 */ lw     $t0, 0x58($sp)
 /* 0168 */ addiu  $t8, $zero, 0x3
-/* 016C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 016C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0170 */ sh     $v0, 0x10($t0)
 /* 0174 */ sb     $t8, 0x12($t0)
 /* 0178 */ lw     $t9, 0x0($t9)
@@ -146,7 +146,7 @@ glabel SHroot_control
 /* 0188 */ lw     $t1, 0x0($t9)
 /* 018C */ or     $a0, $s0, $zero
 /* 0190 */ addiu  $a1, $zero, 0x3D6
-/* 0194 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0194 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0198 */ addiu  $a2, $zero, 0x7F
 /* 019C */ or     $a3, $zero, $zero
 /* 01A0 */ jalr   $t9
@@ -249,7 +249,7 @@ glabel SHroot_control
 /* 0308 */ lh     $t5, 0x14($t0)
 /* 030C */ bgtzl  $t5, .L358
 /* 0310 */ lui    $at, 0xC120
-/* 0314 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0314 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0318 */ sw     $zero, 0x10($sp)
 /* 031C */ sw     $zero, 0x14($sp)
 /* 0320 */ lw     $t6, 0x0($t6)
@@ -258,7 +258,7 @@ glabel SHroot_control
 /* 032C */ lw     $t7, 0x0($t6)
 /* 0330 */ or     $a0, $s0, $zero
 /* 0334 */ addiu  $a1, $zero, 0x3D7
-/* 0338 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0338 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 033C */ addiu  $a2, $zero, 0x7F
 /* 0340 */ or     $a3, $zero, $zero
 /* 0344 */ jalr   $t9
@@ -303,20 +303,20 @@ glabel SHroot_control
 /* 03D8 */ nop
 /* 03DC */ bc1fl  .L4A0
 /* 03E0 */ andi   $t3, $v1, 0x2
-/* 03E4 */ lw     $t2, GOT_D_8008C9DC($gp)
+/* 03E4 */ lw     $t2, GOT_gDLL_waterfx($gp)
 /* 03E8 */ lwc1   $f12, 0xC($s0)
 /* 03EC */ lw     $a2, 0x14($s0)
 /* 03F0 */ lw     $t2, 0x0($t2)
 /* 03F4 */ sw     $t0, 0x58($sp)
 /* 03F8 */ mfc1   $a3, $f0
 /* 03FC */ lw     $t3, 0x0($t2)
-/* 0400 */ lw     $t9, 0x10($t3)  # D_8008C9DC[3]
+/* 0400 */ lw     $t9, 0x10($t3)  # gDLL_waterfx[3]
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x28($sp)
 /* 0410 */ lw     $t0, 0x58($sp)
 /* 0414 */ mtc1   $zero, $f6
-/* 0418 */ lw     $t5, GOT_D_8008C9DC($gp)
+/* 0418 */ lw     $t5, GOT_gDLL_waterfx($gp)
 /* 041C */ lwc1   $f12, 0xC($s0)
 /* 0420 */ lw     $a2, 0x14($s0)
 /* 0424 */ lw     $t5, 0x0($t5)
@@ -326,13 +326,13 @@ glabel SHroot_control
 /* 0434 */ swc1   $f6, 0x10($sp)
 /* 0438 */ lw     $t6, 0x0($t5)
 /* 043C */ or     $a3, $zero, $zero
-/* 0440 */ lw     $t9, 0x14($t6)  # D_8008C9DC[4]
+/* 0440 */ lw     $t9, 0x14($t6)  # gDLL_waterfx[4]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lw     $gp, 0x28($sp)
 /* 0450 */ sw     $zero, 0x10($sp)
 /* 0454 */ sw     $zero, 0x14($sp)
-/* 0458 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0458 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 045C */ sw     $zero, 0x18($sp)
 /* 0460 */ or     $a0, $s0, $zero
 /* 0464 */ lw     $t7, 0x0($t7)
@@ -340,7 +340,7 @@ glabel SHroot_control
 /* 046C */ addiu  $a2, $zero, 0x7F
 /* 0470 */ lw     $t8, 0x0($t7)
 /* 0474 */ or     $a3, $zero, $zero
-/* 0478 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0478 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $t0, 0x58($sp)

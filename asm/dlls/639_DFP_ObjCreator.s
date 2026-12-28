@@ -16,16 +16,16 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_800233F4, 0x18
 got_import func_800213EC, 0x1C
-got_import func_80015DAC, 0x20
+got_import vec3fRotate, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
 got_import func_80014670, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C9C4, 0x34
-got_import func_800155C4, 0x38
+got_import gDLL_partfx, 0x34
+got_import mathRnd, 0x38
 got_import func_80022338, 0x3C
 dll_gp_relocs
     .word DFP_ObjCreator_control
@@ -111,7 +111,7 @@ glabel DFP_ObjCreator_control
 /* 00F8 */ addiu  $a0, $t8, 0x798
 /* 00FC */ bnez   $v0, .LCA4
 /* 0100 */ lw     $gp, 0x30($sp)
-/* 0104 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0104 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0108 */ sw     $zero, 0x10($sp)
 /* 010C */ sw     $zero, 0x14($sp)
 /* 0110 */ lw     $t9, 0x0($t9)
@@ -120,7 +120,7 @@ glabel DFP_ObjCreator_control
 /* 011C */ lw     $t0, 0x0($t9)
 /* 0120 */ addiu  $a1, $zero, 0x303
 /* 0124 */ addiu  $a2, $zero, 0x7F
-/* 0128 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0128 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 012C */ or     $a3, $zero, $zero
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
@@ -181,7 +181,7 @@ glabel DFP_ObjCreator_control
 /* 0210 */ swc1   $f10, 0x2C($v0)
 /* 0214 */ lui    $at, 0x3F80
 /* 0218 */ mtc1   $at, $f16
-/* 021C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 021C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0220 */ sh     $zero, 0x4C($sp)
 /* 0224 */ sh     $zero, 0x4A($sp)
 /* 0228 */ swc1   $f0, 0x54($sp)
@@ -258,7 +258,7 @@ glabel DFP_ObjCreator_control
 /* 0344 */ addiu  $a0, $sp, 0x48
 /* 0348 */ addiu  $a1, $v0, 0x24
 /* 034C */ sh     $t9, 0x48($sp)
-/* 0350 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0350 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ b      .LCA4
@@ -305,7 +305,7 @@ glabel DFP_ObjCreator_control
 /* 03FC */ lw     $gp, 0x30($sp)
 /* 0400 */ sw     $zero, 0x10($sp)
 /* 0404 */ sw     $zero, 0x14($sp)
-/* 0408 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0408 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 040C */ sw     $zero, 0x18($sp)
 /* 0410 */ or     $a0, $zero, $zero
 /* 0414 */ lw     $t7, 0x0($t7)
@@ -313,7 +313,7 @@ glabel DFP_ObjCreator_control
 /* 041C */ addiu  $a2, $zero, 0x7F
 /* 0420 */ lw     $t8, 0x0($t7)
 /* 0424 */ or     $a3, $zero, $zero
-/* 0428 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0428 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ lw     $gp, 0x30($sp)
@@ -450,7 +450,7 @@ glabel DFP_ObjCreator_control
 /* 062C */ lw     $gp, 0x30($sp)
 /* 0630 */ sw     $zero, 0x10($sp)
 /* 0634 */ sw     $zero, 0x14($sp)
-/* 0638 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0638 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 063C */ sw     $zero, 0x18($sp)
 /* 0640 */ or     $a0, $zero, $zero
 /* 0644 */ lw     $t1, 0x0($t1)
@@ -458,7 +458,7 @@ glabel DFP_ObjCreator_control
 /* 064C */ addiu  $a2, $zero, 0x7F
 /* 0650 */ lw     $t2, 0x0($t1)
 /* 0654 */ or     $a3, $zero, $zero
-/* 0658 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0658 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ lw     $gp, 0x30($sp)
@@ -603,7 +603,7 @@ glabel DFP_ObjCreator_control
 /* 087C */ swc1   $f10, 0x2C($v0)
 /* 0880 */ lui    $at, 0x3F80
 /* 0884 */ mtc1   $at, $f16
-/* 0888 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0888 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 088C */ sh     $zero, 0x4C($sp)
 /* 0890 */ sh     $zero, 0x4A($sp)
 /* 0894 */ swc1   $f0, 0x54($sp)
@@ -619,7 +619,7 @@ glabel DFP_ObjCreator_control
 /* 08BC */ lw     $gp, 0x30($sp)
 /* 08C0 */ sw     $zero, 0x10($sp)
 /* 08C4 */ sw     $zero, 0x14($sp)
-/* 08C8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 08C8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 08CC */ sw     $zero, 0x18($sp)
 /* 08D0 */ lw     $s0, 0x64($sp)
 /* 08D4 */ lw     $t2, 0x0($t2)
@@ -628,13 +628,13 @@ glabel DFP_ObjCreator_control
 /* 08E0 */ lw     $t9, 0x0($t2)
 /* 08E4 */ or     $a3, $zero, $zero
 /* 08E8 */ or     $a0, $s0, $zero
-/* 08EC */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 08EC */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ lw     $gp, 0x30($sp)
 /* 08FC */ addiu  $t4, $zero, -0x1
 /* 0900 */ sw     $t4, 0x10($sp)
-/* 0904 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0904 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0908 */ sw     $zero, 0x14($sp)
 /* 090C */ lui    $s2, 0x1
 /* 0910 */ lw     $t0, 0x0($s1)
@@ -643,7 +643,7 @@ glabel DFP_ObjCreator_control
 /* 091C */ lw     $t5, 0x0($t0)
 /* 0920 */ or     $a0, $s0, $zero
 /* 0924 */ addiu  $a1, $zero, 0x5F0
-/* 0928 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0928 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 092C */ or     $a2, $zero, $zero
 /* 0930 */ jalr   $t9
 /* 0934 */ nop
@@ -654,7 +654,7 @@ glabel DFP_ObjCreator_control
 /* 0948 */ lw     $t8, 0x0($t7)
 /* 094C */ lw     $gp, 0x30($sp)
 /* 0950 */ or     $a0, $s0, $zero
-/* 0954 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0954 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0958 */ addiu  $a1, $zero, 0x5F1
 /* 095C */ or     $a2, $zero, $zero
 /* 0960 */ jalr   $t9
@@ -666,7 +666,7 @@ glabel DFP_ObjCreator_control
 /* 0978 */ lw     $t2, 0x0($t1)
 /* 097C */ lw     $gp, 0x30($sp)
 /* 0980 */ or     $a0, $s0, $zero
-/* 0984 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0984 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0988 */ addiu  $a1, $zero, 0x5F2
 /* 098C */ or     $a2, $zero, $zero
 /* 0990 */ jalr   $t9
@@ -711,7 +711,7 @@ glabel DFP_ObjCreator_control
 /* 0A24 */ sb     $a2, 0x7($v0)
 /* 0A28 */ sb     $t9, 0x4($v0)
 /* 0A2C */ sb     $t4, 0x5($v0)
-/* 0A30 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A30 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A34 */ lh     $a1, 0x14($s2)
 /* 0A38 */ or     $s0, $v0, $zero
 /* 0A3C */ jalr   $t9
@@ -724,7 +724,7 @@ glabel DFP_ObjCreator_control
 /* 0A58 */ addiu  $a1, $zero, 0x1
 /* 0A5C */ add.s  $f16, $f8, $f10
 /* 0A60 */ swc1   $f16, 0x8($s0)
-/* 0A64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A68 */ jalr   $t9
 /* 0A6C */ nop
 /* 0A70 */ lw     $gp, 0x30($sp)
@@ -743,7 +743,7 @@ glabel DFP_ObjCreator_control
 /* 0AA0 */ add.s  $f16, $f8, $f10
 /* 0AA4 */ swc1   $f16, 0xC($s0)
 .LAA8:
-/* 0AA8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AA8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AAC */ lh     $a1, 0x14($s2)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ negu   $a0, $a1
@@ -761,13 +761,13 @@ glabel DFP_ObjCreator_control
 /* 0AE4 */ addiu  $a0, $zero, -0x1F4
 /* 0AE8 */ addiu  $a1, $zero, 0x1F4
 /* 0AEC */ swc1   $f8, 0x10($s0)
-/* 0AF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ lw     $gp, 0x30($sp)
 /* 0B00 */ addiu  $t7, $v0, 0x5DC
 /* 0B04 */ sh     $t7, 0x18($s0)
-/* 0B08 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B08 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B0C */ addiu  $a0, $zero, -0x1F4
 /* 0B10 */ addiu  $a1, $zero, 0x1F4
 /* 0B14 */ jalr   $t9
@@ -775,7 +775,7 @@ glabel DFP_ObjCreator_control
 /* 0B1C */ lw     $gp, 0x30($sp)
 /* 0B20 */ addiu  $t0, $v0, 0x5DC
 /* 0B24 */ sh     $t0, 0x1A($s0)
-/* 0B28 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B28 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B2C */ addiu  $a0, $zero, -0x1F4
 /* 0B30 */ addiu  $a1, $zero, 0x1F4
 /* 0B34 */ jalr   $t9
@@ -798,7 +798,7 @@ glabel DFP_ObjCreator_control
 /* 0B78 */ lw     $t1, 0x60($sp)
 /* 0B7C */ beqz   $t1, .LBC4
 /* 0B80 */ nop
-/* 0B84 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B84 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B88 */ or     $a0, $zero, $zero
 /* 0B8C */ addiu  $a1, $zero, 0xA
 /* 0B90 */ jalr   $t9
@@ -815,7 +815,7 @@ glabel DFP_ObjCreator_control
 /* 0BBC */ b      .LC00
 /* 0BC0 */ swc1   $f8, 0x28($s0)
 .LBC4:
-/* 0BC4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BC4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BC8 */ or     $a0, $zero, $zero
 /* 0BCC */ addiu  $a1, $zero, 0xA
 /* 0BD0 */ jalr   $t9
@@ -832,7 +832,7 @@ glabel DFP_ObjCreator_control
 /* 0BFC */ swc1   $f8, 0x28($s0)
 .LC00:
 /* 0C00 */ mtc1   $zero, $f0
-/* 0C04 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0C04 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0C08 */ addiu  $t2, $zero, -0x1
 /* 0C0C */ swc1   $f0, 0x24($s0)
 /* 0C10 */ swc1   $f0, 0x2C($s0)
@@ -842,7 +842,7 @@ glabel DFP_ObjCreator_control
 /* 0C20 */ lw     $t4, 0x0($t9)
 /* 0C24 */ or     $a0, $s0, $zero
 /* 0C28 */ addiu  $a1, $zero, 0x5E3
-/* 0C2C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0C2C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0C30 */ or     $a2, $zero, $zero
 /* 0C34 */ addiu  $a3, $zero, 0x2
 /* 0C38 */ jalr   $t9
@@ -854,7 +854,7 @@ glabel DFP_ObjCreator_control
 /* 0C50 */ lw     $t7, 0x0($t3)
 /* 0C54 */ lw     $gp, 0x30($sp)
 /* 0C58 */ or     $a0, $s0, $zero
-/* 0C5C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0C5C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0C60 */ addiu  $a1, $zero, 0x5E4
 /* 0C64 */ or     $a2, $zero, $zero
 /* 0C68 */ jalr   $t9
@@ -866,7 +866,7 @@ glabel DFP_ObjCreator_control
 /* 0C80 */ lw     $t6, 0x0($t8)
 /* 0C84 */ lw     $gp, 0x30($sp)
 /* 0C88 */ or     $a0, $s0, $zero
-/* 0C8C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0C8C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0C90 */ addiu  $a1, $zero, 0x5E5
 /* 0C94 */ or     $a2, $zero, $zero
 /* 0C98 */ jalr   $t9

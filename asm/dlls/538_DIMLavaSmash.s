@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
 got_import func_80025F40, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80014670, 0x24
 got_import func_8004454C, 0x28
 got_import func_80044BB0, 0x2C
@@ -130,12 +130,12 @@ glabel DIMLavaSmash_control
 /* 0148 */ addiu  $at, $zero, -0x1
 /* 014C */ beql   $a0, $at, .L180
 /* 0150 */ addiu  $t2, $zero, 0x1
-/* 0154 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0154 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0158 */ sw     $a1, 0x20($sp)
 /* 015C */ addiu  $a2, $zero, -0x1
 /* 0160 */ lw     $t0, 0x0($t0)
 /* 0164 */ lw     $t1, 0x0($t0)
-/* 0168 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0168 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
@@ -251,7 +251,7 @@ glabel DIMLavaSmash_func_238
 /* 02D4 */ lh     $t0, 0x46($t9)
 /* 02D8 */ bnel   $t0, $at, .L33C
 /* 02DC */ lbu    $v1, 0x2($s1)
-/* 02E0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02E0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02E4 */ sb     $t1, 0x2($s1)
 /* 02E8 */ sw     $zero, 0x18($sp)
 /* 02EC */ lw     $t2, 0x0($t2)
@@ -260,7 +260,7 @@ glabel DIMLavaSmash_func_238
 /* 02F8 */ lw     $t3, 0x0($t2)
 /* 02FC */ or     $a0, $s0, $zero
 /* 0300 */ addiu  $a1, $zero, 0x341
-/* 0304 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0304 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0308 */ addiu  $a2, $zero, 0x7F
 /* 030C */ or     $a3, $zero, $zero
 /* 0310 */ jalr   $t9

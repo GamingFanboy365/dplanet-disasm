@@ -20,7 +20,7 @@ got_import func_80035000, 0x14
 got_import func_80031080, 0x18
 got_import func_80014670, 0x1C
 got_import D_8008C958, 0x20
-got_import D_8008C994, 0x24
+got_import gDLL_hud, 0x24
 dll_gp_relocs
     .word CCspellpage_setup
     .word CCspellpage_print
@@ -197,13 +197,13 @@ glabel CCspellpage_func_160
 /* 0214 */ swc1   $f0, %lo(data_0)($at)
 /* 0218 */ bc1fl  .L24C
 /* 021C */ or     $v0, $zero, $zero
-/* 0220 */ lw     $t7, GOT_D_8008C994($gp)
+/* 0220 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 0224 */ addiu  $a0, $zero, 0x1D
 /* 0228 */ addiu  $a1, $zero, 0x50
 /* 022C */ lw     $t7, 0x0($t7)
 /* 0230 */ addiu  $a2, $zero, 0x3C
 /* 0234 */ lw     $t8, 0x0($t7)
-/* 0238 */ lw     $t9, 0x34($t8)  # D_8008C994[12]
+/* 0238 */ lw     $t9, 0x34($t8)  # gDLL_hud[12]
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x30($sp)

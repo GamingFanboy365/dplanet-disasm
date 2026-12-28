@@ -15,14 +15,14 @@ dll_export WL_Vein_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80023914, 0x14
 got_import sqrtf, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
 got_import D_8008C950, 0x24
-got_import D_8008C9B8, 0x28
-got_import D_8008C9B4, 0x2C
+got_import gDLL_modgfx, 0x28
+got_import gDLL_expgfx, 0x2C
 dll_gp_relocs
     .word WL_Vein_setup
     .word WL_Vein_control
@@ -75,7 +75,7 @@ glabel WL_Vein_setup
 /* 0088 */ swc1   $f0, 0xC($v1)
 /* 008C */ swc1   $f0, 0x10($v1)
 /* 0090 */ sh     $t0, 0x18($v1)
-/* 0094 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0094 */ lw     $t9, GOT_mathRnd($gp)
 /* 0098 */ sw     $v1, 0x24($sp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -84,7 +84,7 @@ glabel WL_Vein_setup
 /* 00AC */ addiu  $a0, $zero, 0x64
 /* 00B0 */ sh     $v0, 0x1C($v1)
 /* 00B4 */ sh     $zero, 0x1E($v1)
-/* 00B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00BC */ addiu  $a1, $zero, 0xC8
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
@@ -198,11 +198,11 @@ glabel WL_Vein_control
 /* 0260 */ addiu  $at, $zero, 0x1
 /* 0264 */ bnel   $t7, $at, .L294
 /* 0268 */ lw     $ra, 0x2C($sp)
-/* 026C */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 026C */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0270 */ addiu  $a0, $s0, 0x22
 /* 0274 */ lw     $t8, 0x0($t8)
 /* 0278 */ lw     $t9, 0x0($t8)
-/* 027C */ lw     $t9, 0x20($t9)  # D_8008C9B8[7]
+/* 027C */ lw     $t9, 0x20($t9)  # gDLL_modgfx[7]
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x28($sp)
@@ -240,19 +240,19 @@ glabel WL_Vein_free
 /* 02DC */ sw     $gp, 0x18($sp)
 /* 02E0 */ sw     $a0, 0x20($sp)
 /* 02E4 */ sw     $a1, 0x24($sp)
-/* 02E8 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 02E8 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 02EC */ lw     $a0, 0x20($sp)
 /* 02F0 */ lw     $t6, 0x0($t6)
 /* 02F4 */ lw     $t7, 0x0($t6)
-/* 02F8 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 02F8 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lw     $gp, 0x18($sp)
 /* 0308 */ lw     $a0, 0x20($sp)
-/* 030C */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 030C */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0310 */ lw     $t8, 0x0($t8)
 /* 0314 */ lw     $t0, 0x0($t8)
-/* 0318 */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 0318 */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x18($sp)

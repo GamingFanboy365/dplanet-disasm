@@ -15,7 +15,7 @@ dll_export SHwaterlily_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
+got_import gDLL_curves, 0x10
 got_import func_800053B0, 0x14
 got_import D_8008C958, 0x18
 got_import func_80035000, 0x1C
@@ -59,7 +59,7 @@ glabel SHwaterlily_setup
 /* 0058 */ lw     $s1, 0xB8($s0)
 /* 005C */ bnel   $t8, $at, .LD0
 /* 0060 */ lw     $t4, 0x3C($sp)
-/* 0064 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 0064 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 0068 */ addiu  $t9, $zero, -0x1
 /* 006C */ sw     $t9, 0x10($sp)
 /* 0070 */ lw     $t0, 0x0($t0)
@@ -68,7 +68,7 @@ glabel SHwaterlily_setup
 /* 007C */ lw     $t1, 0x0($t0)
 /* 0080 */ lui    $a2, 0x447A
 /* 0084 */ addiu  $a3, $sp, 0x34
-/* 0088 */ lw     $t9, 0x8C($t1)  # D_8008C9E4[34]
+/* 0088 */ lw     $t9, 0x8C($t1)  # gDLL_curves[34]
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lwc1   $f4, 0x68($s1)
@@ -135,14 +135,14 @@ glabel SHwaterlily_control
 /* 0178 */ beql   $t7, $zero, .L1BC
 /* 017C */ lwc1   $f4, 0x68($a3)
 .L180:
-/* 0180 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0180 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0184 */ sw     $v1, 0x24($sp)
 /* 0188 */ sw     $a2, 0x30($sp)
 /* 018C */ lw     $t8, 0x0($t8)
 /* 0190 */ sw     $a3, 0x2C($sp)
 /* 0194 */ or     $a0, $a3, $zero
 /* 0198 */ lw     $t9, 0x0($t8)
-/* 019C */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 019C */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x18($sp)

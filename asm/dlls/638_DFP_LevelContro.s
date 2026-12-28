@@ -18,17 +18,17 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_8003CD7C, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_80000860, 0x1C
 got_import func_80014670, 0x20
 got_import func_80023914, 0x24
 got_import func_80044810, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80000450, 0x30
-got_import D_8008C9A4, 0x34
+got_import gDLL_amsfx, 0x34
 got_import func_80031080, 0x38
 got_import func_8003DA40, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import func_800147EC, 0x44
 got_import func_8003168C, 0x48
 dll_gp_relocs
@@ -81,22 +81,22 @@ glabel DFP_LevelContro_setup
 /* 006C */ addiu  $a1, $zero, 0x1
 /* 0070 */ lw     $at, GOT_data($gp)
 /* 0074 */ lw     $t6, GOT_text($gp)
-/* 0078 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0078 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 007C */ sw     $v0, %lo(data_0)($at)
 /* 0080 */ addiu  $t6, $t6, %lo(DFP_LevelContro_func_62C)
 /* 0084 */ sw     $t6, 0xBC($s0)
 /* 0088 */ lw     $t7, 0x0($t7)
 /* 008C */ lb     $a0, 0xAC($s0)
 /* 0090 */ lw     $t8, 0x0($t7)
-/* 0094 */ lw     $t9, 0x44($t8)  # D_8008C9F4[16]
+/* 0094 */ lw     $t9, 0x44($t8)  # gDLL_gameplay[16]
 /* 0098 */ jalr   $t9
 /* 009C */ nop
 /* 00A0 */ lw     $gp, 0x18($sp)
 /* 00A4 */ lb     $a0, 0xAC($s0)
-/* 00A8 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 00A8 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 00AC */ lw     $t0, 0x0($t0)
 /* 00B0 */ lw     $t1, 0x0($t0)
-/* 00B4 */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 00B4 */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ beqz   $v0, .LF4
@@ -138,11 +138,11 @@ glabel DFP_LevelContro_setup
 /* 014C */ lw     $gp, 0x18($sp)
 /* 0150 */ addiu  $a0, $zero, 0x32
 /* 0154 */ addiu  $a1, $zero, 0x2
-/* 0158 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0158 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 015C */ addiu  $a2, $zero, 0x1
 /* 0160 */ lw     $t2, 0x0($t2)
 /* 0164 */ lw     $t3, 0x0($t2)
-/* 0168 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 0168 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ b      .L244
@@ -254,10 +254,10 @@ glabel DFP_LevelContro_control
 /* 02F8 */ lwc1   $f14, 0x14($a0)
 /* 02FC */ lw     $gp, 0x28($sp)
 /* 0300 */ lb     $a0, 0xAC($s0)
-/* 0304 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 0304 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 0308 */ lw     $t0, 0x0($t0)
 /* 030C */ lw     $t1, 0x0($t0)
-/* 0310 */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 0310 */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ beqz   $v0, .L508
@@ -333,7 +333,7 @@ glabel DFP_LevelContro_control
 /* 0428 */ lw     $gp, 0x28($sp)
 /* 042C */ sw     $zero, 0x10($sp)
 /* 0430 */ sw     $zero, 0x14($sp)
-/* 0434 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0434 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0438 */ sw     $zero, 0x18($sp)
 /* 043C */ or     $a0, $s0, $zero
 /* 0440 */ lw     $t4, 0x0($t4)
@@ -341,13 +341,13 @@ glabel DFP_LevelContro_control
 /* 0448 */ addiu  $a2, $zero, 0x7F
 /* 044C */ lw     $t5, 0x0($t4)
 /* 0450 */ or     $a3, $zero, $zero
-/* 0454 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0454 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0458 */ jalr   $t9
 /* 045C */ nop
 /* 0460 */ lw     $gp, 0x28($sp)
 /* 0464 */ sw     $zero, 0x10($sp)
 /* 0468 */ sw     $zero, 0x14($sp)
-/* 046C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 046C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0470 */ sw     $zero, 0x18($sp)
 /* 0474 */ or     $a0, $s0, $zero
 /* 0478 */ lw     $t6, 0x0($t6)
@@ -355,7 +355,7 @@ glabel DFP_LevelContro_control
 /* 0480 */ addiu  $a2, $zero, 0x7F
 /* 0484 */ lw     $t7, 0x0($t6)
 /* 0488 */ or     $a3, $zero, $zero
-/* 048C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 048C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
 /* 0498 */ lw     $a0, 0x34($sp)
@@ -427,11 +427,11 @@ glabel DFP_LevelContro_free
 /* 056C */ lw     $gp, 0x18($sp)
 /* 0570 */ addiu  $a0, $zero, 0x32
 /* 0574 */ addiu  $a1, $zero, 0x2
-/* 0578 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0578 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 057C */ or     $a2, $zero, $zero
 /* 0580 */ lw     $t6, 0x0($t6)
 /* 0584 */ lw     $t7, 0x0($t6)
-/* 0588 */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 0588 */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ lw     $gp, 0x18($sp)
@@ -578,7 +578,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0788 */ sb     $zero, 0x0($t1)
 /* 078C */ or     $s0, $zero, $zero
 .L790:
-/* 0790 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0790 */ lw     $t9, GOT_mathRnd($gp)
 /* 0794 */ addiu  $a0, $zero, 0x1
 /* 0798 */ addiu  $a1, $zero, 0x4
 /* 079C */ jalr   $t9
@@ -616,7 +616,7 @@ glabel DFP_LevelContro_func_6C4
 /* 081C */ lw     $gp, 0x30($sp)
 /* 0820 */ sw     $zero, 0x10($sp)
 /* 0824 */ sw     $zero, 0x14($sp)
-/* 0828 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0828 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 082C */ sw     $zero, 0x18($sp)
 /* 0830 */ or     $a0, $s2, $zero
 /* 0834 */ lw     $t7, 0x0($t7)
@@ -624,13 +624,13 @@ glabel DFP_LevelContro_func_6C4
 /* 083C */ addiu  $a2, $zero, 0x7F
 /* 0840 */ lw     $t8, 0x0($t7)
 /* 0844 */ or     $a3, $zero, $zero
-/* 0848 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0848 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lw     $gp, 0x30($sp)
 /* 0858 */ sw     $zero, 0x10($sp)
 /* 085C */ sw     $zero, 0x14($sp)
-/* 0860 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0860 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0864 */ sw     $zero, 0x18($sp)
 /* 0868 */ or     $a0, $s2, $zero
 /* 086C */ lw     $t0, 0x0($t0)
@@ -638,7 +638,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0874 */ addiu  $a2, $zero, 0x7F
 /* 0878 */ lw     $t1, 0x0($t0)
 /* 087C */ or     $a3, $zero, $zero
-/* 0880 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0880 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x30($sp)
@@ -682,7 +682,7 @@ glabel DFP_LevelContro_func_6C4
 /* 091C */ lbu    $t6, 0x5($t5)
 /* 0920 */ bnez   $t6, .L9C0
 /* 0924 */ nop
-/* 0928 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0928 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 092C */ sw     $zero, 0x10($sp)
 /* 0930 */ sw     $zero, 0x14($sp)
 /* 0934 */ lw     $t7, 0x0($t7)
@@ -691,14 +691,14 @@ glabel DFP_LevelContro_func_6C4
 /* 0940 */ lw     $t8, 0x0($t7)
 /* 0944 */ addiu  $a1, $zero, 0x96B
 /* 0948 */ addiu  $a2, $zero, 0x7F
-/* 094C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 094C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0950 */ or     $a3, $zero, $zero
 /* 0954 */ jalr   $t9
 /* 0958 */ nop
 /* 095C */ lw     $gp, 0x30($sp)
 /* 0960 */ or     $s0, $zero, $zero
 .L964:
-/* 0964 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0964 */ lw     $t9, GOT_mathRnd($gp)
 /* 0968 */ addiu  $a0, $zero, 0x1
 /* 096C */ addiu  $a1, $zero, 0x4
 /* 0970 */ jalr   $t9
@@ -765,12 +765,12 @@ glabel DFP_LevelContro_func_6C4
 /* 0A58 */ nop
 /* 0A5C */ beqz   $v0, .LAB0
 /* 0A60 */ lw     $gp, 0x30($sp)
-/* 0A64 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 0A64 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0A68 */ lb     $a0, 0xAC($s2)
 /* 0A6C */ addiu  $a1, $zero, 0x6
 /* 0A70 */ lw     $t9, 0x0($s0)
 /* 0A74 */ lw     $t0, 0x0($t9)
-/* 0A78 */ lw     $t9, 0x4C($t0)  # D_8008C9F4[18]
+/* 0A78 */ lw     $t9, 0x4C($t0)  # gDLL_gameplay[18]
 /* 0A7C */ jalr   $t9
 /* 0A80 */ nop
 /* 0A84 */ bnez   $v0, .LAB0
@@ -780,13 +780,13 @@ glabel DFP_LevelContro_func_6C4
 /* 0A94 */ addiu  $a1, $zero, 0x6
 /* 0A98 */ lw     $t2, 0x0($t1)
 /* 0A9C */ addiu  $a2, $zero, 0x1
-/* 0AA0 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 0AA0 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x30($sp)
 .LAB0:
 /* 0AB0 */ lw     $t9, GOT_func_800147EC($gp)
-/* 0AB4 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 0AB4 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0AB8 */ addiu  $a0, $zero, 0x5F1
 /* 0ABC */ jalr   $t9
 /* 0AC0 */ nop
@@ -796,7 +796,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0AD0 */ lb     $a0, 0xAC($s2)
 /* 0AD4 */ addiu  $a1, $zero, 0x4
 /* 0AD8 */ lw     $t4, 0x0($t3)
-/* 0ADC */ lw     $t9, 0x4C($t4)  # D_8008C9F4[18]
+/* 0ADC */ lw     $t9, 0x4C($t4)  # gDLL_gameplay[18]
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ nop
 /* 0AE8 */ bnez   $v0, .LB14
@@ -806,7 +806,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0AF8 */ addiu  $a1, $zero, 0x4
 /* 0AFC */ lw     $t5, 0x0($t6)
 /* 0B00 */ addiu  $a2, $zero, 0x1
-/* 0B04 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0B04 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0B08 */ jalr   $t9
 /* 0B0C */ nop
 /* 0B10 */ lw     $gp, 0x30($sp)
@@ -872,7 +872,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0BF0 */ sb     $zero, 0x0($t1)
 /* 0BF4 */ or     $s0, $zero, $zero
 .LBF8:
-/* 0BF8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BF8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0BFC */ addiu  $a0, $zero, 0x1
 /* 0C00 */ addiu  $a1, $zero, 0x4
 /* 0C04 */ jalr   $t9
@@ -911,7 +911,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0C88 */ lw     $gp, 0x30($sp)
 /* 0C8C */ sw     $zero, 0x10($sp)
 /* 0C90 */ sw     $zero, 0x14($sp)
-/* 0C94 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0C94 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0C98 */ sw     $zero, 0x18($sp)
 /* 0C9C */ lw     $a0, 0x48($sp)
 /* 0CA0 */ lw     $t8, 0x0($s0)
@@ -919,7 +919,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0CA8 */ addiu  $a2, $zero, 0x7F
 /* 0CAC */ lw     $t0, 0x0($t8)
 /* 0CB0 */ or     $a3, $zero, $zero
-/* 0CB4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0CB4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0CB8 */ jalr   $t9
 /* 0CBC */ nop
 /* 0CC0 */ lw     $t1, 0x0($s0)
@@ -929,7 +929,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0CD0 */ lw     $t2, 0x0($t1)
 /* 0CD4 */ lw     $gp, 0x30($sp)
 /* 0CD8 */ lw     $a0, 0x48($sp)
-/* 0CDC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0CDC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0CE0 */ addiu  $a1, $zero, 0x793
 /* 0CE4 */ addiu  $a2, $zero, 0x7F
 /* 0CE8 */ jalr   $t9
@@ -940,7 +940,7 @@ glabel DFP_LevelContro_func_B2C
 .LCFC:
 /* 0CFC */ lw     $t9, GOT_func_800147EC($gp)
 /* 0D00 */ lw     $s1, GOT_data($gp)
-/* 0D04 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0D04 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0D08 */ addiu  $a0, $zero, 0x635
 /* 0D0C */ jalr   $t9
 /* 0D10 */ addiu  $s1, $s1, %lo(data_4)
@@ -957,7 +957,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0D3C */ lw     $t6, 0x0($t5)
 /* 0D40 */ lw     $a0, 0x48($sp)
 /* 0D44 */ addiu  $a1, $zero, 0x96B
-/* 0D48 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0D48 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0D4C */ addiu  $a2, $zero, 0x7F
 /* 0D50 */ or     $a3, $zero, $zero
 /* 0D54 */ jalr   $t9
@@ -965,7 +965,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0D5C */ lw     $gp, 0x30($sp)
 /* 0D60 */ or     $s0, $zero, $zero
 .LD64:
-/* 0D64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D68 */ addiu  $a0, $zero, 0x1
 /* 0D6C */ addiu  $a1, $zero, 0x4
 /* 0D70 */ jalr   $t9
@@ -1032,13 +1032,13 @@ glabel DFP_LevelContro_func_B2C
 /* 0E58 */ nop
 /* 0E5C */ beqz   $v0, .LEB8
 /* 0E60 */ lw     $gp, 0x30($sp)
-/* 0E64 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 0E64 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0E68 */ lw     $t9, 0x48($sp)
 /* 0E6C */ addiu  $a1, $zero, 0x6
 /* 0E70 */ lw     $t7, 0x0($s0)
 /* 0E74 */ lb     $a0, 0xAC($t9)
 /* 0E78 */ lw     $t8, 0x0($t7)
-/* 0E7C */ lw     $t9, 0x4C($t8)  # D_8008C9F4[18]
+/* 0E7C */ lw     $t9, 0x4C($t8)  # gDLL_gameplay[18]
 /* 0E80 */ jalr   $t9
 /* 0E84 */ nop
 /* 0E88 */ bnez   $v0, .LEB8
@@ -1049,7 +1049,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0E9C */ lw     $t2, 0x0($t1)
 /* 0EA0 */ addiu  $a2, $zero, 0x1
 /* 0EA4 */ lb     $a0, 0xAC($t0)
-/* 0EA8 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 0EA8 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0EAC */ jalr   $t9
 /* 0EB0 */ nop
 /* 0EB4 */ lw     $gp, 0x30($sp)
@@ -1111,7 +1111,7 @@ glabel DFP_LevelContro_func_ECC
 /* 0F88 */ lw     $s1, GOT_data($gp)
 /* 0F8C */ addiu  $s1, $s1, %lo(data_4)
 .LF90:
-/* 0F90 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F90 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F94 */ addiu  $a0, $zero, 0x1
 /* 0F98 */ addiu  $a1, $zero, 0x4
 /* 0F9C */ jalr   $t9
@@ -1181,7 +1181,7 @@ glabel DFP_LevelContro_func_ECC
 /* 109C */ lw     $gp, 0x30($sp)
 /* 10A0 */ sw     $zero, 0x10($sp)
 /* 10A4 */ sw     $zero, 0x14($sp)
-/* 10A8 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 10A8 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 10AC */ sw     $zero, 0x18($sp)
 /* 10B0 */ or     $a0, $s2, $zero
 /* 10B4 */ lw     $t3, 0x0($s0)
@@ -1189,7 +1189,7 @@ glabel DFP_LevelContro_func_ECC
 /* 10BC */ addiu  $a2, $zero, 0x7F
 /* 10C0 */ lw     $t4, 0x0($t3)
 /* 10C4 */ or     $a3, $zero, $zero
-/* 10C8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 10C8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 10CC */ jalr   $t9
 /* 10D0 */ nop
 /* 10D4 */ lw     $t5, 0x0($s0)
@@ -1199,7 +1199,7 @@ glabel DFP_LevelContro_func_ECC
 /* 10E4 */ lw     $t6, 0x0($t5)
 /* 10E8 */ lw     $gp, 0x30($sp)
 /* 10EC */ or     $a0, $s2, $zero
-/* 10F0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 10F0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 10F4 */ addiu  $a1, $zero, 0x793
 /* 10F8 */ addiu  $a2, $zero, 0x7F
 /* 10FC */ jalr   $t9
@@ -1212,7 +1212,7 @@ glabel DFP_LevelContro_func_ECC
 .L1118:
 /* 1118 */ lw     $t9, GOT_func_800147EC($gp)
 /* 111C */ lw     $s1, GOT_data($gp)
-/* 1120 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 1120 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 1124 */ addiu  $a0, $zero, 0x635
 /* 1128 */ jalr   $t9
 /* 112C */ addiu  $s1, $s1, %lo(data_4)
@@ -1229,7 +1229,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1158 */ lw     $t2, 0x0($t1)
 /* 115C */ or     $a0, $s2, $zero
 /* 1160 */ addiu  $a1, $zero, 0x96B
-/* 1164 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1164 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1168 */ addiu  $a2, $zero, 0x7F
 /* 116C */ or     $a3, $zero, $zero
 /* 1170 */ jalr   $t9
@@ -1237,7 +1237,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1178 */ lw     $gp, 0x30($sp)
 /* 117C */ or     $s0, $zero, $zero
 .L1180:
-/* 1180 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1180 */ lw     $t9, GOT_mathRnd($gp)
 /* 1184 */ addiu  $a0, $zero, 0x1
 /* 1188 */ addiu  $a1, $zero, 0x4
 /* 118C */ jalr   $t9
@@ -1304,12 +1304,12 @@ glabel DFP_LevelContro_func_ECC
 /* 1274 */ nop
 /* 1278 */ beqz   $v0, .L12CC
 /* 127C */ lw     $gp, 0x30($sp)
-/* 1280 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 1280 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 1284 */ lb     $a0, 0xAC($s2)
 /* 1288 */ addiu  $a1, $zero, 0x6
 /* 128C */ lw     $t9, 0x0($s0)
 /* 1290 */ lw     $t3, 0x0($t9)
-/* 1294 */ lw     $t9, 0x4C($t3)  # D_8008C9F4[18]
+/* 1294 */ lw     $t9, 0x4C($t3)  # gDLL_gameplay[18]
 /* 1298 */ jalr   $t9
 /* 129C */ nop
 /* 12A0 */ bnez   $v0, .L12CC
@@ -1319,7 +1319,7 @@ glabel DFP_LevelContro_func_ECC
 /* 12B0 */ addiu  $a1, $zero, 0x6
 /* 12B4 */ lw     $t5, 0x0($t4)
 /* 12B8 */ addiu  $a2, $zero, 0x1
-/* 12BC */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 12BC */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 12C0 */ jalr   $t9
 /* 12C4 */ nop
 /* 12C8 */ lw     $gp, 0x30($sp)

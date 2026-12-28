@@ -18,8 +18,8 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_gameplay, 0x20
 got_import func_8002394C, 0x24
 got_import func_80014670, 0x28
 got_import D_8008C958, 0x2C
@@ -164,7 +164,7 @@ glabel WL_PressureSwit_control
 /* 01C4 */ lw     $v1, 0x58($s0)
 /* 01C8 */ bnel   $t7, $zero, .L21C
 /* 01CC */ addiu  $t2, $zero, 0x1
-/* 01D0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01D0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ sw     $zero, 0x14($sp)
 /* 01DC */ lw     $t8, 0x0($t8)
@@ -174,7 +174,7 @@ glabel WL_PressureSwit_control
 /* 01EC */ lw     $t9, 0x0($t8)
 /* 01F0 */ or     $a0, $s0, $zero
 /* 01F4 */ addiu  $a1, $zero, 0xB89
-/* 01F8 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 01F8 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 01FC */ addiu  $a2, $zero, 0x7F
 /* 0200 */ or     $a3, $zero, $zero
 /* 0204 */ jalr   $t9
@@ -196,11 +196,11 @@ glabel WL_PressureSwit_control
 /* 023C */ b      .L2B8
 /* 0240 */ nop
 .L244:
-/* 0244 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0244 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0248 */ lb     $a0, 0xAC($s0)
 /* 024C */ lw     $t4, 0x0($t4)
 /* 0250 */ lw     $t5, 0x0($t4)
-/* 0254 */ lw     $t9, 0x40($t5)  # D_8008C9F4[15]
+/* 0254 */ lw     $t9, 0x40($t5)  # gDLL_gameplay[15]
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ addiu  $at, $zero, 0x3
@@ -226,11 +226,11 @@ glabel WL_PressureSwit_control
 /* 02B0 */ nop
 /* 02B4 */ sb     $t6, 0x4($s1)
 .L2B8:
-/* 02B8 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 02B8 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 02BC */ lb     $a0, 0xAC($s0)
 /* 02C0 */ lw     $t7, 0x0($t7)
 /* 02C4 */ lw     $t8, 0x0($t7)
-/* 02C8 */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 02C8 */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ addiu  $at, $zero, 0x1
@@ -389,7 +389,7 @@ glabel WL_PressureSwit_control
 /* 0510 */ lw     $t8, 0x0($s1)
 /* 0514 */ bnel   $t8, $zero, .L588
 /* 0518 */ lw     $ra, 0x34($sp)
-/* 051C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 051C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0520 */ sw     $zero, 0x10($sp)
 /* 0524 */ sw     $zero, 0x14($sp)
 /* 0528 */ lw     $t9, 0x0($t9)
@@ -398,7 +398,7 @@ glabel WL_PressureSwit_control
 /* 0534 */ lw     $t2, 0x0($t9)
 /* 0538 */ addiu  $a1, $zero, 0x1E1
 /* 053C */ addiu  $a2, $zero, 0x7F
-/* 0540 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0540 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0544 */ or     $a3, $s1, $zero
 /* 0548 */ jalr   $t9
 /* 054C */ nop
@@ -408,10 +408,10 @@ glabel WL_PressureSwit_control
 .L55C:
 /* 055C */ beql   $a0, $zero, .L588
 /* 0560 */ lw     $ra, 0x34($sp)
-/* 0564 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0564 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0568 */ lw     $t3, 0x0($t3)
 /* 056C */ lw     $t4, 0x0($t3)
-/* 0570 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 0570 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x30($sp)
@@ -468,11 +468,11 @@ glabel WL_PressureSwit_free
 /* 0618 */ lw     $a1, 0x0($v0)
 /* 061C */ beql   $a1, $zero, .L648
 /* 0620 */ lw     $ra, 0x1C($sp)
-/* 0624 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0624 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0628 */ or     $a0, $a1, $zero
 /* 062C */ lw     $t6, 0x0($t6)
 /* 0630 */ lw     $t7, 0x0($t6)
-/* 0634 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0634 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $gp, 0x18($sp)

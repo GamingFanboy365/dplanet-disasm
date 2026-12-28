@@ -16,19 +16,19 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80023914, 0x18
 got_import func_80026128, 0x1C
-got_import D_8008C9B8, 0x20
+got_import gDLL_modgfx, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
 got_import func_8001621C, 0x2C
 got_import func_80022338, 0x30
 got_import func_800233F4, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import func_800213EC, 0x3C
 got_import func_80035000, 0x40
-got_import D_8008C9B4, 0x44
+got_import gDLL_expgfx, 0x44
 dll_gp_relocs
     .word CampFire_setup
     .word CampFire_control
@@ -150,7 +150,7 @@ glabel CampFire_setup
 /* 0184 */ nop
 /* 0188 */ sh     $t1, 0x54($v0)
 .L18C:
-/* 018C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 018C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0190 */ sw     $zero, 0x10($sp)
 /* 0194 */ sw     $zero, 0x14($sp)
 /* 0198 */ lw     $t2, 0x0($t2)
@@ -159,14 +159,14 @@ glabel CampFire_setup
 /* 01A4 */ lw     $t3, 0x0($t2)
 /* 01A8 */ addiu  $a1, $zero, 0x50A
 /* 01AC */ addiu  $a2, $zero, 0x7F
-/* 01B0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01B0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01B4 */ or     $a3, $zero, $zero
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x28($sp)
 /* 01C4 */ sw     $zero, 0x10($sp)
 /* 01C8 */ sw     $zero, 0x14($sp)
-/* 01CC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 01CC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 01D0 */ sw     $zero, 0x18($sp)
 /* 01D4 */ or     $a0, $s0, $zero
 /* 01D8 */ lw     $t4, 0x0($t4)
@@ -174,7 +174,7 @@ glabel CampFire_setup
 /* 01E0 */ addiu  $a2, $zero, 0x7F
 /* 01E4 */ lw     $t5, 0x0($t4)
 /* 01E8 */ or     $a3, $zero, $zero
-/* 01EC */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 01EC */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x28($sp)
@@ -213,11 +213,11 @@ glabel CampFire_control
 /* 0270 */ lw     $gp, 0x28($sp)
 /* 0274 */ bnez   $t8, .L3E4
 /* 0278 */ nop
-/* 027C */ lw     $t9, GOT_D_8008C9B8($gp)
+/* 027C */ lw     $t9, GOT_gDLL_modgfx($gp)
 /* 0280 */ or     $a0, $s1, $zero
 /* 0284 */ lw     $t9, 0x0($t9)
 /* 0288 */ lw     $t0, 0x0($t9)
-/* 028C */ lw     $t9, 0x2C($t0)  # D_8008C9B8[10]
+/* 028C */ lw     $t9, 0x2C($t0)  # gDLL_modgfx[10]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x28($sp)
@@ -368,7 +368,7 @@ glabel CampFire_control
 /* 04CC */ sb     $t8, 0x6($v0)
 /* 04D0 */ lwc1   $f8, 0xC($s1)
 /* 04D4 */ swc1   $f8, 0x8($v0)
-/* 04D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ mtc1   $v0, $f10
@@ -455,19 +455,19 @@ glabel CampFire_free
 /* 05F4 */ sw     $gp, 0x18($sp)
 /* 05F8 */ sw     $a0, 0x20($sp)
 /* 05FC */ sw     $a1, 0x24($sp)
-/* 0600 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 0600 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 0604 */ lw     $a0, 0x20($sp)
 /* 0608 */ lw     $t6, 0x0($t6)
 /* 060C */ lw     $t7, 0x0($t6)
-/* 0610 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 0610 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x18($sp)
 /* 0620 */ lw     $a0, 0x20($sp)
-/* 0624 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0624 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0628 */ lw     $t8, 0x0($t8)
 /* 062C */ lw     $t0, 0x0($t8)
-/* 0630 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 0630 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ lw     $gp, 0x18($sp)

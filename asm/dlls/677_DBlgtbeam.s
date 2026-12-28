@@ -21,19 +21,19 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_80023A18, 0x14
 got_import D_8008C950, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_8002674C, 0x20
 got_import func_80014670, 0x24
-got_import func_80016144, 0x28
+got_import sinCosF_B, 0x28
 got_import func_800267A4, 0x2C
-got_import func_800155C4, 0x30
-got_import D_8008C9C4, 0x34
+got_import mathRnd, 0x30
+got_import gDLL_partfx, 0x34
 got_import func_80035000, 0x38
 got_import func_80031080, 0x3C
 got_import func_800348A0, 0x40
 got_import bcopy, 0x44
 got_import func_80023914, 0x48
-got_import func_80016110, 0x4C
+got_import sinCosF_A, 0x4C
 dll_gp_relocs
     .word DBlgtbeam_setup
     .word DBlgtbeam_control
@@ -282,7 +282,7 @@ glabel DBlgtbeam_control
 /* 0348 */ lw     $gp, 0x38($sp)
 /* 034C */ sw     $zero, 0x10($sp)
 /* 0350 */ sw     $zero, 0x14($sp)
-/* 0354 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0354 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0358 */ sw     $zero, 0x18($sp)
 /* 035C */ or     $a0, $s3, $zero
 /* 0360 */ lw     $t4, 0x0($t4)
@@ -290,7 +290,7 @@ glabel DBlgtbeam_control
 /* 0368 */ addiu  $a2, $zero, 0x7F
 /* 036C */ lw     $t3, 0x0($t4)
 /* 0370 */ or     $a3, $zero, $zero
-/* 0374 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0374 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lh     $v1, 0x2A($s0)
@@ -368,7 +368,7 @@ glabel DBlgtbeam_control
 /* 0498 */ b      .L7C4
 /* 049C */ lw     $gp, 0x38($sp)
 .L4A0:
-/* 04A0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 04A0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 04A4 */ sw     $zero, 0x10($sp)
 /* 04A8 */ sw     $zero, 0x14($sp)
 /* 04AC */ lw     $t1, 0x0($t1)
@@ -377,7 +377,7 @@ glabel DBlgtbeam_control
 /* 04B8 */ lw     $t2, 0x0($t1)
 /* 04BC */ addiu  $a1, $zero, 0xA26
 /* 04C0 */ addiu  $a2, $zero, 0x7F
-/* 04C4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 04C4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 04C8 */ or     $a3, $zero, $zero
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
@@ -446,7 +446,7 @@ glabel DBlgtbeam_control
 /* 05C0 */ lh     $t1, 0x28($s0)
 /* 05C4 */ addiu  $t2, $t1, 0x400
 /* 05C8 */ sh     $t2, 0x28($s0)
-/* 05CC */ lw     $t9, GOT_func_80016144($gp)
+/* 05CC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 05D0 */ lh     $a0, 0x28($s0)
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
@@ -510,7 +510,7 @@ glabel DBlgtbeam_control
 /* 06B8 */ b      .L7AC
 /* 06BC */ swc1   $f6, 0x14($s3)
 .L6C0:
-/* 06C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 06C4 */ addiu  $a0, $zero, -0x1A
 /* 06C8 */ addiu  $a1, $zero, 0x1A
 /* 06CC */ jalr   $t9
@@ -519,7 +519,7 @@ glabel DBlgtbeam_control
 /* 06D8 */ lw     $gp, 0x38($sp)
 /* 06DC */ addiu  $a0, $zero, -0x1A
 /* 06E0 */ cvt.s.w $f4, $f10
-/* 06E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06E8 */ addiu  $a1, $zero, 0x1A
 /* 06EC */ jalr   $t9
 /* 06F0 */ swc1   $f4, 0x58($sp)
@@ -532,7 +532,7 @@ glabel DBlgtbeam_control
 /* 070C */ lbu    $v1, 0x0($v1)
 /* 0710 */ blez   $v1, .L798
 /* 0714 */ swc1   $f8, 0x60($sp)
-/* 0718 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 0718 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 071C */ lw     $t1, 0x0($s2)
 .L720:
 /* 0720 */ addiu  $t3, $zero, -0x1
@@ -541,7 +541,7 @@ glabel DBlgtbeam_control
 /* 072C */ lw     $t2, 0x0($t1)
 /* 0730 */ or     $a0, $s3, $zero
 /* 0734 */ addiu  $a1, $zero, 0x3C2
-/* 0738 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0738 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 073C */ or     $a2, $s1, $zero
 /* 0740 */ addiu  $a3, $zero, 0x1
 /* 0744 */ jalr   $t9
@@ -553,7 +553,7 @@ glabel DBlgtbeam_control
 /* 075C */ lw     $t6, 0x0($t8)
 /* 0760 */ lw     $gp, 0x38($sp)
 /* 0764 */ or     $a0, $s3, $zero
-/* 0768 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0768 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 076C */ addiu  $a1, $zero, 0x3C0
 /* 0770 */ or     $a2, $s1, $zero
 /* 0774 */ jalr   $t9
@@ -686,7 +686,7 @@ glabel DBlgtbeam_func_8B4
 .L90C:
 /* 090C */ bne    $a1, $at, .L948
 /* 0910 */ nop
-/* 0914 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0914 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0918 */ sw     $zero, 0x10($sp)
 /* 091C */ sw     $zero, 0x14($sp)
 /* 0920 */ lw     $t7, 0x0($t7)
@@ -695,7 +695,7 @@ glabel DBlgtbeam_func_8B4
 /* 092C */ lw     $t8, 0x0($t7)
 /* 0930 */ addiu  $a2, $zero, 0x7F
 /* 0934 */ or     $a3, $zero, $zero
-/* 0938 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0938 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x28($sp)
@@ -1297,7 +1297,7 @@ glabel DBlgtbeam_func_1164
 .L11C0:
 /* 11C0 */ neg.s  $f14, $f14
 .L11C4:
-/* 11C4 */ lw     $t9, GOT_func_80016144($gp)
+/* 11C4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 11C8 */ lh     $a0, 0x0($s0)
 /* 11CC */ swc1   $f14, 0x24($sp)
 /* 11D0 */ jalr   $t9
@@ -1318,7 +1318,7 @@ glabel DBlgtbeam_func_1164
 .L120C:
 /* 120C */ neg.s  $f14, $f14
 .L1210:
-/* 1210 */ lw     $t9, GOT_func_80016110($gp)
+/* 1210 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1214 */ lh     $a0, 0x0($s0)
 /* 1218 */ swc1   $f18, 0x30($sp)
 /* 121C */ swc1   $f14, 0x24($sp)

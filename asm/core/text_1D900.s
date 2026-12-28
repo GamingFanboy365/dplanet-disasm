@@ -1386,7 +1386,7 @@ glabel func_8001DF60
     /* 1ECD0 8001E0D0 E7B00070 */  swc1       $f16, 0x70($sp)
     /* 1ECD4 8001E0D4 846E0000 */  lh         $t6, 0x0($v1)
     /* 1ECD8 8001E0D8 000E7823 */  negu       $t7, $t6
-    /* 1ECDC 8001E0DC 0C00576B */  jal        func_80015DAC
+    /* 1ECDC 8001E0DC 0C00576B */  jal        vec3fRotate
     /* 1ECE0 8001E0E0 A7AF0068 */   sh        $t7, 0x68($sp)
     /* 1ECE4 8001E0E4 C7B2008C */  lwc1       $f18, 0x8C($sp)
     /* 1ECE8 8001E0E8 C7A60090 */  lwc1       $f6, 0x90($sp)
@@ -2668,7 +2668,7 @@ glabel func_8001F094
   .L8001F354:
     /* 1FF54 8001F354 27A500D8 */  addiu      $a1, $sp, 0xD8
     /* 1FF58 8001F358 00A03025 */  or         $a2, $a1, $zero
-    /* 1FF5C 8001F35C 0C0053DC */  jal        func_80014F70
+    /* 1FF5C 8001F35C 0C0053DC */  jal        mtxfTransformDir
     /* 1FF60 8001F360 02002025 */   or        $a0, $s0, $zero
     /* 1FF64 8001F364 C7A000D8 */  lwc1       $f0, 0xD8($sp)
     /* 1FF68 8001F368 C7A200DC */  lwc1       $f2, 0xDC($sp)

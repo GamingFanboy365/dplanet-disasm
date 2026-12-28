@@ -19,9 +19,9 @@ got_import func_80023914, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
 got_import func_8001621C, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_animseq, 0x20
 got_import func_80035000, 0x24
-got_import D_8008C9F4, 0x28
+got_import gDLL_gameplay, 0x28
 dll_gp_relocs
     .word DFP_seqpoint_setup
     .word DFP_seqpoint_control
@@ -153,13 +153,13 @@ glabel DFP_seqpoint_control
 /* 01A4 */ nop
 /* 01A8 */ bc1fl  .L410
 /* 01AC */ lw     $ra, 0x1C($sp)
-/* 01B0 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 01B0 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 01B4 */ lh     $a0, 0x8($s0)
 /* 01B8 */ lw     $a1, 0x28($sp)
 /* 01BC */ lw     $t1, 0x0($t1)
 /* 01C0 */ addiu  $a2, $zero, -0x1
 /* 01C4 */ lw     $t2, 0x0($t1)
-/* 01C8 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 01C8 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x18($sp)
@@ -175,13 +175,13 @@ glabel DFP_seqpoint_control
 /* 01F8 */ nop
 /* 01FC */ beqz   $v0, .L40C
 /* 0200 */ lw     $gp, 0x18($sp)
-/* 0204 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0204 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0208 */ lh     $a0, 0x8($s0)
 /* 020C */ lw     $a1, 0x28($sp)
 /* 0210 */ lw     $t4, 0x0($t4)
 /* 0214 */ addiu  $a2, $zero, -0x1
 /* 0218 */ lw     $t5, 0x0($t4)
-/* 021C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 021C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lw     $gp, 0x18($sp)
@@ -209,13 +209,13 @@ glabel DFP_seqpoint_control
 /* 027C */ nop
 /* 0280 */ beqz   $v0, .L40C
 /* 0284 */ lw     $gp, 0x18($sp)
-/* 0288 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0288 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 028C */ lh     $a0, 0x8($s0)
 /* 0290 */ lw     $a1, 0x28($sp)
 /* 0294 */ lw     $t7, 0x0($t7)
 /* 0298 */ addiu  $a2, $zero, -0x1
 /* 029C */ lw     $t8, 0x0($t7)
-/* 02A0 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 02A0 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x18($sp)
@@ -243,13 +243,13 @@ glabel DFP_seqpoint_control
 /* 0300 */ nop
 /* 0304 */ bnez   $v0, .L40C
 /* 0308 */ lw     $gp, 0x18($sp)
-/* 030C */ lw     $t1, GOT_D_8008C97C($gp)
+/* 030C */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0310 */ lh     $a0, 0x8($s0)
 /* 0314 */ lw     $a1, 0x28($sp)
 /* 0318 */ lw     $t1, 0x0($t1)
 /* 031C */ addiu  $a2, $zero, -0x1
 /* 0320 */ lw     $t2, 0x0($t1)
-/* 0324 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0324 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x18($sp)
@@ -271,13 +271,13 @@ glabel DFP_seqpoint_control
 /* 036C */ nop
 /* 0370 */ bnez   $v0, .L40C
 /* 0374 */ lw     $gp, 0x18($sp)
-/* 0378 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0378 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 037C */ lh     $a0, 0x8($s0)
 /* 0380 */ lw     $a1, 0x28($sp)
 /* 0384 */ lw     $t4, 0x0($t4)
 /* 0388 */ addiu  $a2, $zero, -0x1
 /* 038C */ lw     $t5, 0x0($t4)
-/* 0390 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0390 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x18($sp)
@@ -299,13 +299,13 @@ glabel DFP_seqpoint_control
 /* 03D8 */ nop
 /* 03DC */ beqz   $v0, .L40C
 /* 03E0 */ lw     $gp, 0x18($sp)
-/* 03E4 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 03E4 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 03E8 */ lh     $a0, 0x8($s0)
 /* 03EC */ lw     $a1, 0x28($sp)
 /* 03F0 */ lw     $t7, 0x0($t7)
 /* 03F4 */ addiu  $a2, $zero, -0x1
 /* 03F8 */ lw     $t8, 0x0($t7)
-/* 03FC */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 03FC */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lw     $gp, 0x18($sp)
@@ -399,7 +399,7 @@ glabel DFP_seqpoint_func_4B4
 /* 0518 */ or     $s2, $s5, $zero
 /* 051C */ addiu  $s6, $zero, 0x2
 /* 0520 */ addiu  $s3, $zero, 0x1
-/* 0524 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 0524 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0528 */ lh     $t8, 0x8($s7)
 .L52C:
 /* 052C */ bnel   $s3, $t8, .L660
@@ -410,7 +410,7 @@ glabel DFP_seqpoint_func_4B4
 /* 0540 */ lw     $t0, 0x0($s0)
 /* 0544 */ lb     $a0, 0xAC($s1)
 /* 0548 */ lw     $t1, 0x0($t0)
-/* 054C */ lw     $t9, 0x40($t1)  # D_8008C9F4[15]
+/* 054C */ lw     $t9, 0x40($t1)  # gDLL_gameplay[15]
 /* 0550 */ jalr   $t9
 /* 0554 */ nop
 /* 0558 */ bne    $s3, $v0, .L5D0
@@ -420,7 +420,7 @@ glabel DFP_seqpoint_func_4B4
 /* 0568 */ addiu  $a1, $zero, 0x5
 /* 056C */ lw     $t3, 0x0($t2)
 /* 0570 */ or     $a2, $zero, $zero
-/* 0574 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 0574 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 0578 */ jalr   $t9
 /* 057C */ nop
 /* 0580 */ lw     $t4, 0x0($s0)
@@ -429,7 +429,7 @@ glabel DFP_seqpoint_func_4B4
 /* 058C */ lw     $t5, 0x0($t4)
 /* 0590 */ addiu  $a1, $zero, 0x6
 /* 0594 */ or     $a2, $zero, $zero
-/* 0598 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0598 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
 /* 05A4 */ lw     $t6, 0x0($s0)
@@ -438,7 +438,7 @@ glabel DFP_seqpoint_func_4B4
 /* 05B0 */ lw     $t7, 0x0($t6)
 /* 05B4 */ addiu  $a1, $zero, 0x7
 /* 05B8 */ or     $a2, $zero, $zero
-/* 05BC */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 05BC */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop
 /* 05C8 */ b      .L65C
@@ -447,7 +447,7 @@ glabel DFP_seqpoint_func_4B4
 /* 05D0 */ lw     $t8, 0x0($s0)
 /* 05D4 */ lb     $a0, 0xAC($s1)
 /* 05D8 */ lw     $t0, 0x0($t8)
-/* 05DC */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 05DC */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ bne    $s6, $v0, .L65C
@@ -457,7 +457,7 @@ glabel DFP_seqpoint_func_4B4
 /* 05F8 */ addiu  $a1, $zero, 0x5
 /* 05FC */ lw     $t2, 0x0($t1)
 /* 0600 */ or     $a2, $zero, $zero
-/* 0604 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 0604 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 0608 */ jalr   $t9
 /* 060C */ nop
 /* 0610 */ lw     $t3, 0x0($s0)
@@ -466,7 +466,7 @@ glabel DFP_seqpoint_func_4B4
 /* 061C */ lw     $t4, 0x0($t3)
 /* 0620 */ addiu  $a1, $zero, 0x6
 /* 0624 */ or     $a2, $zero, $zero
-/* 0628 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 0628 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $t5, 0x0($s0)
@@ -475,7 +475,7 @@ glabel DFP_seqpoint_func_4B4
 /* 0640 */ lw     $t6, 0x0($t5)
 /* 0644 */ addiu  $a1, $zero, 0x7
 /* 0648 */ or     $a2, $zero, $zero
-/* 064C */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 064C */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lw     $gp, 0x38($sp)

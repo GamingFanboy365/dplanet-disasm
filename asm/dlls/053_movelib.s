@@ -34,29 +34,29 @@ got_import func_800332A4, 0x34
 got_import func_80031238, 0x38
 got_import sqrtf, 0x3C
 got_import D_8008C950, 0x40
-got_import func_800155C4, 0x44
+got_import mathRnd, 0x44
 got_import func_80034D94, 0x48
 got_func   movelib_func_1E70, 0x4C
 got_import func_80031F6C, 0x50
-got_import func_80015DAC, 0x54
+got_import vec3fRotate, 0x54
 got_import func_80024108, 0x58
 got_import func_80034804, 0x5C
-got_import D_8008C978, 0x60
+got_import gDLL_camcontrol, 0x60
 got_import func_80058680, 0x64
 got_import func_8007F220, 0x68
 got_import D_8008C958, 0x6C
 got_import func_800239C0, 0x70
-got_import func_800160E0, 0x74
-got_import func_80016144, 0x78
+got_import arctan2f, 0x74
+got_import sinCosF_B, 0x78
 got_import func_8002493C, 0x7C
-got_import D_8008C9E4, 0x80
+got_import gDLL_curves, 0x80
 got_import func_800053B0, 0x84
-got_import func_80015E64, 0x88
+got_import vec3fRotateYpr, 0x88
 got_import func_80004C5C, 0x8C
 got_import func_80031470, 0x90
-got_import func_80015FFC, 0x94
+got_import atan2s, 0x94
 got_import bcopy, 0x98
-got_import func_80014ED0, 0x9C
+got_import mtxfTransformPoint, 0x9C
 got_import D_80092A70, 0xA0
 got_import D_80092A74, 0xA4
 dll_gp_relocs
@@ -703,7 +703,7 @@ glabel movelib_func_4B8
 /* 08D4 */ slt    $at, $v1, $t5
 /* 08D8 */ beqz   $at, .L8FC
 /* 08DC */ nop
-/* 08E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 08E4 */ lw     $a1, 0x4AC($s0)
 /* 08E8 */ jalr   $t9
 /* 08EC */ nop
@@ -1072,7 +1072,7 @@ glabel movelib_func_CDC
 /* 0E18 */ negu   $t0, $t9
 /* 0E1C */ sh     $t0, 0x38($sp)
 /* 0E20 */ lh     $t1, 0x2($s1)
-/* 0E24 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0E24 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0E28 */ negu   $t2, $t1
 /* 0E2C */ sh     $t2, 0x3A($sp)
 /* 0E30 */ lh     $t3, 0x0($s1)
@@ -1244,13 +1244,13 @@ glabel movelib_func_106C
 /* 109C */ lw     $gp, 0x18($sp)
 /* 10A0 */ lw     $t6, 0x30($sp)
 /* 10A4 */ sw     $v0, 0x28($sp)
-/* 10A8 */ lw     $t7, GOT_D_8008C978($gp)
+/* 10A8 */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 10AC */ lw     $v1, 0xB8($t6)
 /* 10B0 */ or     $a0, $zero, $zero
 /* 10B4 */ lw     $t7, 0x0($t7)
 /* 10B8 */ sw     $v1, 0x2C($sp)
 /* 10BC */ lw     $t8, 0x0($t7)
-/* 10C0 */ lw     $t9, 0x48($t8)  # D_8008C978[17]
+/* 10C0 */ lw     $t9, 0x48($t8)  # gDLL_camcontrol[17]
 /* 10C4 */ jalr   $t9
 /* 10C8 */ nop
 /* 10CC */ lw     $v1, 0x2C($sp)
@@ -1483,7 +1483,7 @@ glabel movelib_func_1130
 /* 1430 */ lw     $gp, 0x20($sp)
 /* 1434 */ lwc1   $f2, 0x50($sp)
 .L1438:
-/* 1438 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1438 */ lw     $t9, GOT_arctan2f($gp)
 /* 143C */ lwc1   $f12, 0x3C($sp)
 /* 1440 */ lwc1   $f14, 0x44($sp)
 /* 1444 */ jalr   $t9
@@ -1511,7 +1511,7 @@ glabel movelib_func_1130
 /* 1498 */ sll    $t9, $a0, 16
 /* 149C */ sra    $a0, $t9, 16
 .L14A0:
-/* 14A0 */ lw     $t9, GOT_func_80016144($gp)
+/* 14A0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 14A4 */ swc1   $f2, 0x50($sp)
 /* 14A8 */ jalr   $t9
 /* 14AC */ nop
@@ -1628,7 +1628,7 @@ glabel movelib_func_14F4
 /* 1644 */ andi   $t6, $t5, 0x2
 /* 1648 */ beql   $t6, $zero, .L169C
 /* 164C */ lw     $v0, 0x3C($sp)
-/* 1650 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1650 */ lw     $t9, GOT_arctan2f($gp)
 /* 1654 */ lwc1   $f4, 0xC($s0)
 /* 1658 */ lwc1   $f6, 0x80($s0)
 /* 165C */ lwc1   $f8, 0x14($s0)
@@ -1675,7 +1675,7 @@ glabel movelib_func_16B0
 /* 16F0 */ sw     $t6, 0x28($sp)
 /* 16F4 */ sw     $t7, 0x2C($sp)
 .L16F8:
-/* 16F8 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 16F8 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 16FC */ lw     $t8, 0x3C($sp)
 /* 1700 */ lw     $a0, 0x34($sp)
 /* 1704 */ lw     $t9, 0x0($t9)
@@ -1684,7 +1684,7 @@ glabel movelib_func_16B0
 /* 1710 */ lw     $t0, 0x0($t9)
 /* 1714 */ lw     $a2, 0x40($sp)
 /* 1718 */ addiu  $a3, $sp, 0x28
-/* 171C */ lw     $t9, 0x8C($t0)  # D_8008C9E4[34]
+/* 171C */ lw     $t9, 0x8C($t0)  # gDLL_curves[34]
 /* 1720 */ jalr   $t9
 /* 1724 */ nop
 /* 1728 */ lw     $gp, 0x20($sp)
@@ -1719,12 +1719,12 @@ glabel movelib_func_173C
 /* 1794 */ beql   $t6, $zero, .L17D0
 /* 1798 */ lwc1   $f4, 0x68($a2)
 .L179C:
-/* 179C */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 179C */ lw     $t7, GOT_gDLL_curves($gp)
 /* 17A0 */ sw     $a2, 0x2C($sp)
 /* 17A4 */ or     $a0, $a2, $zero
 /* 17A8 */ lw     $t7, 0x0($t7)
 /* 17AC */ lw     $t8, 0x0($t7)
-/* 17B0 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 17B0 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 17B4 */ jalr   $t9
 /* 17B8 */ nop
 /* 17BC */ lw     $gp, 0x18($sp)
@@ -1769,7 +1769,7 @@ glabel movelib_func_17F4
 /* 184C */ swc1   $f0, 0x2C($s0)
 /* 1850 */ swc1   $f2, 0x18($s0)
 /* 1854 */ swc1   $f2, 0x24($s0)
-/* 1858 */ lw     $t9, GOT_func_80015E64($gp)
+/* 1858 */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 185C */ addiu  $a1, $s0, 0x18
 /* 1860 */ sw     $a1, 0x38($sp)
 /* 1864 */ jalr   $t9
@@ -1779,7 +1779,7 @@ glabel movelib_func_17F4
 /* 1874 */ lw     $gp, 0x28($sp)
 /* 1878 */ lb     $t7, 0x2D($v0)
 /* 187C */ addiu  $a3, $s0, 0x24
-/* 1880 */ lw     $t9, GOT_func_80015E64($gp)
+/* 1880 */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 1884 */ sh     $t7, 0x42($sp)
 /* 1888 */ lb     $t8, 0x2C($v0)
 /* 188C */ sw     $a3, 0x34($sp)
@@ -2029,22 +2029,22 @@ glabel movelib_func_1C0C
 /* 1C30 */ b      .L1CB8
 /* 1C34 */ or     $v0, $zero, $zero
 .L1C38:
-/* 1C38 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1C38 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1C3C */ sw     $a1, 0x24($sp)
 /* 1C40 */ lw     $t6, 0x0($t6)
 /* 1C44 */ lw     $t7, 0x0($t6)
-/* 1C48 */ lw     $t9, 0x40($t7)  # D_8008C9E4[15]
+/* 1C48 */ lw     $t9, 0x40($t7)  # gDLL_curves[15]
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
 /* 1C54 */ lw     $gp, 0x18($sp)
 /* 1C58 */ lw     $a1, 0x24($sp)
 /* 1C5C */ bltz   $v0, .L1CB4
 /* 1C60 */ or     $a0, $v0, $zero
-/* 1C64 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 1C64 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 1C68 */ sw     $a1, 0x24($sp)
 /* 1C6C */ lw     $t8, 0x0($t8)
 /* 1C70 */ lw     $t0, 0x0($t8)
-/* 1C74 */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 1C74 */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 1C78 */ jalr   $t9
 /* 1C7C */ nop
 /* 1C80 */ lw     $a1, 0x24($sp)
@@ -2078,22 +2078,22 @@ glabel movelib_func_1CC8
 /* 1CDC */ or     $s0, $a1, $zero
 /* 1CE0 */ sw     $ra, 0x1C($sp)
 /* 1CE4 */ sw     $gp, 0x18($sp)
-/* 1CE8 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1CE8 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1CEC */ lui    $at, 0x447A
 /* 1CF0 */ mtc1   $at, $f4
 /* 1CF4 */ lw     $t6, 0x0($t6)
 /* 1CF8 */ swc1   $f4, 0x2C($sp)
 /* 1CFC */ lw     $t7, 0x0($t6)
-/* 1D00 */ lw     $t9, 0x40($t7)  # D_8008C9E4[15]
+/* 1D00 */ lw     $t9, 0x40($t7)  # gDLL_curves[15]
 /* 1D04 */ jalr   $t9
 /* 1D08 */ nop
 /* 1D0C */ lw     $gp, 0x18($sp)
 /* 1D10 */ bltz   $v0, .L1DD4
 /* 1D14 */ or     $a0, $v0, $zero
-/* 1D18 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 1D18 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 1D1C */ lw     $t8, 0x0($t8)
 /* 1D20 */ lw     $t0, 0x0($t8)
-/* 1D24 */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 1D24 */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 1D28 */ jalr   $t9
 /* 1D2C */ nop
 /* 1D30 */ sw     $v0, 0x30($sp)
@@ -2117,7 +2117,7 @@ glabel movelib_func_1CC8
 /* 1D78 */ lwc1   $f4, 0x14($v0)
 /* 1D7C */ lwc1   $f6, 0x14($s0)
 /* 1D80 */ sub.s  $f0, $f16, $f18
-/* 1D84 */ lw     $t9, GOT_func_80015FFC($gp)
+/* 1D84 */ lw     $t9, GOT_atan2s($gp)
 /* 1D88 */ sub.s  $f2, $f4, $f6
 /* 1D8C */ trunc.w.s $f8, $f0
 /* 1D90 */ trunc.w.s $f10, $f2
@@ -2156,21 +2156,21 @@ glabel movelib_func_1DEC
 /* 1DFC */ sw     $ra, 0x1C($sp)
 /* 1E00 */ sw     $gp, 0x18($sp)
 /* 1E04 */ sw     $a0, 0x20($sp)
-/* 1E08 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1E08 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1E0C */ or     $a0, $a1, $zero
 /* 1E10 */ lw     $t6, 0x0($t6)
 /* 1E14 */ lw     $t7, 0x0($t6)
-/* 1E18 */ lw     $t9, 0x40($t7)  # D_8008C9E4[15]
+/* 1E18 */ lw     $t9, 0x40($t7)  # gDLL_curves[15]
 /* 1E1C */ jalr   $t9
 /* 1E20 */ nop
 /* 1E24 */ lw     $gp, 0x18($sp)
 /* 1E28 */ bltz   $v0, .L1E54
 /* 1E2C */ or     $a1, $v0, $zero
-/* 1E30 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 1E30 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 1E34 */ lw     $a0, 0x20($sp)
 /* 1E38 */ lw     $t8, 0x0($t8)
 /* 1E3C */ lw     $t0, 0x0($t8)
-/* 1E40 */ lw     $t9, 0x24($t0)  # D_8008C9E4[8]
+/* 1E40 */ lw     $t9, 0x24($t0)  # gDLL_curves[8]
 /* 1E44 */ jalr   $t9
 /* 1E48 */ nop
 /* 1E4C */ b      .L1E60
@@ -2335,7 +2335,7 @@ glabel movelib_func_1F1C
 /* 2080 */ addu   $t4, $t1, $t9
 /* 2084 */ sll    $t7, $t5, 6
 /* 2088 */ lw     $t5, 0xC($t4)
-/* 208C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 208C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2090 */ addiu  $t8, $s1, 0x8
 /* 2094 */ addiu  $t6, $s1, 0x4
 /* 2098 */ sw     $t6, 0x14($sp)

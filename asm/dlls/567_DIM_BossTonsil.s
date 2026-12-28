@@ -17,21 +17,21 @@ dll_export DIM_BossTonsil_func_6DC  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80023914, 0x20
 got_import func_80036FBC, 0x24
 got_import func_80035000, 0x28
 got_import func_80031F6C, 0x2C
-got_import D_8008C9C4, 0x30
+got_import gDLL_partfx, 0x30
 got_import func_8004D844, 0x34
 got_import func_80031080, 0x38
 got_import func_80022338, 0x3C
-got_import D_8008C9F4, 0x40
+got_import gDLL_gameplay, 0x40
 got_import func_80000450, 0x44
-got_import D_8008C9A4, 0x48
+got_import gDLL_amsfx, 0x48
 got_import D_8008C958, 0x4C
 got_import func_80014670, 0x50
 got_import func_80025F40, 0x54
@@ -122,7 +122,7 @@ glabel DIM_BossTonsil_setup
 /* 00CC */ addiu  $v0, $zero, 0x6
 /* 00D0 */ addiu  $v0, $zero, 0x7
 .LD4:
-/* 00D4 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 00D4 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 00D8 */ lui    $at, 0x41A0
 /* 00DC */ mtc1   $at, $f4
 /* 00E0 */ lw     $t8, 0x0($t8)
@@ -135,7 +135,7 @@ glabel DIM_BossTonsil_setup
 /* 00FC */ lw     $t9, 0x0($t8)
 /* 0100 */ or     $a0, $s1, $zero
 /* 0104 */ or     $a2, $s0, $zero
-/* 0108 */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 0108 */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 010C */ addiu  $a3, $zero, 0x2
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
@@ -143,13 +143,13 @@ glabel DIM_BossTonsil_setup
 /* 011C */ or     $a0, $s1, $zero
 /* 0120 */ or     $a1, $s0, $zero
 /* 0124 */ lw     $t0, GOT_text($gp)
-/* 0128 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0128 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 012C */ or     $a2, $zero, $zero
 /* 0130 */ addiu  $t0, $t0, %lo(DIM_BossTonsil_func_6EC)
 /* 0134 */ sw     $t0, 0xBC($s1)
 /* 0138 */ lw     $t1, 0x0($t1)
 /* 013C */ lw     $t2, 0x0($t1)
-/* 0140 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 0140 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x30($sp)
@@ -221,7 +221,7 @@ glabel DIM_BossTonsil_control
 /* 0240 */ bnel   $t7, $zero, .L298
 /* 0244 */ lhu    $t1, 0x3B2($s0)
 /* 0248 */ lwc1   $f4, 0x8($v0)
-/* 024C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 024C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0250 */ or     $a1, $s1, $zero
 /* 0254 */ swc1   $f4, 0xC($s1)
 /* 0258 */ lwc1   $f6, 0xC($v0)
@@ -232,7 +232,7 @@ glabel DIM_BossTonsil_control
 /* 026C */ lw     $t8, 0x0($t8)
 /* 0270 */ lb     $a0, 0x2E($v0)
 /* 0274 */ lw     $t9, 0x0($t8)
-/* 0278 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0278 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lw     $gp, 0x38($sp)
@@ -248,7 +248,7 @@ glabel DIM_BossTonsil_control
 /* 02A8 */ nop
 /* 02AC */ mtc1   $at, $f10
 /* 02B0 */ lw     $at, GOT_bss($gp)
-/* 02B4 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 02B4 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 02B8 */ addiu  $t4, $zero, 0x1
 /* 02BC */ swc1   $f10, %lo(bss_10)($at)
 /* 02C0 */ lh     $a3, 0x39E($s0)
@@ -261,7 +261,7 @@ glabel DIM_BossTonsil_control
 /* 02DC */ lw     $t6, 0x0($t5)
 /* 02E0 */ or     $a0, $s1, $zero
 /* 02E4 */ or     $a1, $s0, $zero
-/* 02E8 */ lw     $t9, 0x28($t6)  # D_8008CA0C[9]
+/* 02E8 */ lw     $t9, 0x28($t6)  # gDLL_baddiecontrol[9]
 /* 02EC */ addiu  $a2, $s0, 0x34C
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
@@ -270,13 +270,13 @@ glabel DIM_BossTonsil_control
 /* 0300 */ andi   $t8, $t7, 0xFFFD
 /* 0304 */ sh     $t8, 0x3B2($s0)
 .L308:
-/* 0308 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 0308 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 030C */ or     $a0, $s1, $zero
 /* 0310 */ or     $a1, $s0, $zero
 /* 0314 */ lw     $t0, 0x0($t0)
 /* 0318 */ addiu  $a2, $zero, 0x1
 /* 031C */ lw     $t1, 0x0($t0)
-/* 0320 */ lw     $t9, 0x30($t1)  # D_8008CA0C[11]
+/* 0320 */ lw     $t9, 0x30($t1)  # gDLL_baddiecontrol[11]
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ beqz   $v0, .L368
@@ -310,13 +310,13 @@ glabel DIM_BossTonsil_update
 /* 0388 */ addiu  $sp, $sp, -0x20
 /* 038C */ sw     $ra, 0x1C($sp)
 /* 0390 */ sw     $gp, 0x18($sp)
-/* 0394 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0394 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0398 */ lw     $a2, GOT_bss($gp)
 /* 039C */ lw     $a1, 0xB8($a0)
 /* 03A0 */ lw     $t6, 0x0($t6)
 /* 03A4 */ addiu  $a2, $a2, %lo(bss_0)
 /* 03A8 */ lw     $t7, 0x0($t6)
-/* 03AC */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 03AC */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $gp, 0x18($sp)
@@ -422,7 +422,7 @@ glabel DIM_BossTonsil_print
 /* 052C */ lw     $gp, 0x20($sp)
 /* 0530 */ addiu  $t4, $zero, -0x1
 /* 0534 */ sw     $t4, 0x10($sp)
-/* 0538 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0538 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 053C */ sw     $zero, 0x14($sp)
 /* 0540 */ lui    $a3, 0x20
 /* 0544 */ lw     $t5, 0x0($t5)
@@ -431,7 +431,7 @@ glabel DIM_BossTonsil_print
 /* 0550 */ lw     $t6, 0x0($t5)
 /* 0554 */ addiu  $a1, $zero, 0x4BD
 /* 0558 */ addiu  $a2, $sp, 0x2C
-/* 055C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 055C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x20($sp)
@@ -455,7 +455,7 @@ glabel DIM_BossTonsil_print
 /* 05B0 */ lw     $gp, 0x20($sp)
 /* 05B4 */ addiu  $t8, $zero, -0x1
 /* 05B8 */ sw     $t8, 0x10($sp)
-/* 05BC */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 05BC */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 05C0 */ sw     $zero, 0x14($sp)
 /* 05C4 */ lui    $a3, 0x20
 /* 05C8 */ lw     $t0, 0x0($t0)
@@ -464,7 +464,7 @@ glabel DIM_BossTonsil_print
 /* 05D4 */ lw     $t1, 0x0($t0)
 /* 05D8 */ addiu  $a1, $zero, 0x4BD
 /* 05DC */ addiu  $a2, $sp, 0x2C
-/* 05E0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 05E0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x20($sp)
@@ -505,13 +505,13 @@ glabel DIM_BossTonsil_free
 /* 0668 */ lw     $gp, 0x18($sp)
 /* 066C */ sw     $zero, 0xC8($a3)
 .L670:
-/* 0670 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0670 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0674 */ or     $a0, $a3, $zero
 /* 0678 */ lw     $a1, 0x24($sp)
 /* 067C */ lw     $t7, 0x0($t7)
 /* 0680 */ addiu  $a2, $zero, 0x1
 /* 0684 */ lw     $t8, 0x0($t7)
-/* 0688 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0688 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ lw     $gp, 0x18($sp)
@@ -578,7 +578,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 074C */ or     $s0, $s1, $zero
 /* 0750 */ blez   $a0, .L864
 /* 0754 */ nop
-/* 0758 */ lw     $s2, GOT_D_8008C9F4($gp)
+/* 0758 */ lw     $s2, GOT_gDLL_gameplay($gp)
 /* 075C */ lbu    $v0, 0x8E($s0)
 .L760:
 /* 0760 */ addiu  $at, $zero, 0x1
@@ -626,7 +626,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0800 */ addiu  $a1, $zero, 0x1
 /* 0804 */ lw     $t9, 0x0($t8)
 /* 0808 */ addiu  $a2, $zero, 0x1
-/* 080C */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 080C */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
 /* 0818 */ lbu    $a0, 0x98($s1)
@@ -639,7 +639,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0830 */ addiu  $a1, $zero, 0x1
 /* 0834 */ lw     $t1, 0x0($t0)
 /* 0838 */ or     $a2, $zero, $zero
-/* 083C */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 083C */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ lbu    $a0, 0x98($s1)
@@ -661,7 +661,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0880 */ nop
 /* 0884 */ bc1f   .L8DC
 /* 0888 */ nop
-/* 088C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 088C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0890 */ sw     $zero, 0x10($sp)
 /* 0894 */ sw     $zero, 0x14($sp)
 /* 0898 */ lw     $t2, 0x0($t2)
@@ -670,7 +670,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 08A4 */ lw     $t3, 0x0($t2)
 /* 08A8 */ addiu  $a1, $zero, 0x3F7
 /* 08AC */ addiu  $a2, $zero, 0x7F
-/* 08B0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 08B0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 08B4 */ or     $a3, $zero, $zero
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
@@ -690,13 +690,13 @@ glabel DIM_BossTonsil_func_6EC
 /* 08F0 */ lh     $v0, 0xB4($s3)
 /* 08F4 */ beq    $s0, $v0, .LAA4
 /* 08F8 */ nop
-/* 08FC */ lw     $s2, GOT_D_8008CA0C($gp)
+/* 08FC */ lw     $s2, GOT_gDLL_baddiecontrol($gp)
 /* 0900 */ or     $a0, $s3, $zero
 /* 0904 */ or     $a1, $s4, $zero
 /* 0908 */ lw     $t4, 0x0($s2)
 /* 090C */ addiu  $a2, $zero, 0x1
 /* 0910 */ lw     $t5, 0x0($t4)
-/* 0914 */ lw     $t9, 0x30($t5)  # D_8008CA0C[11]
+/* 0914 */ lw     $t9, 0x30($t5)  # gDLL_baddiecontrol[11]
 /* 0918 */ jalr   $t9
 /* 091C */ nop
 /* 0920 */ bnez   $v0, .L930
@@ -712,13 +712,13 @@ glabel DIM_BossTonsil_func_6EC
 /* 0944 */ nop
 /* 0948 */ beqz   $v0, .L97C
 /* 094C */ lw     $gp, 0x38($sp)
-/* 0950 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0950 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0954 */ lw     $t6, 0x40($sp)
 /* 0958 */ or     $a0, $s1, $zero
 /* 095C */ lw     $t7, 0x0($t7)
 /* 0960 */ lh     $a1, 0x2C($t6)
 /* 0964 */ lw     $t8, 0x0($t7)
-/* 0968 */ lw     $t9, 0x58($t8)  # D_8008C97C[21]
+/* 0968 */ lw     $t9, 0x58($t8)  # gDLL_animseq[21]
 /* 096C */ jalr   $t9
 /* 0970 */ nop
 /* 0974 */ lw     $gp, 0x38($sp)
@@ -745,7 +745,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 09C0 */ lw     $gp, 0x38($sp)
 /* 09C4 */ bne    $t0, $at, .LA1C
 /* 09C8 */ nop
-/* 09CC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 09CC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 09D0 */ lw     $t1, GOT_bss($gp)
 /* 09D4 */ lw     $t2, GOT_bss($gp)
 /* 09D8 */ sh     $zero, 0x268($s4)
@@ -757,7 +757,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 09F0 */ lw     $t4, 0x0($t3)
 /* 09F4 */ lui    $at, 0x3F80
 /* 09F8 */ mtc1   $at, $f0
-/* 09FC */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 09FC */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 0A00 */ or     $a0, $s3, $zero
 /* 0A04 */ mfc1   $a2, $f0
 /* 0A08 */ mfc1   $a3, $f0
@@ -777,7 +777,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0A38 */ lw     $t7, 0x0($t6)
 /* 0A3C */ lw     $a3, GOT_bss($gp)
 /* 0A40 */ or     $a0, $s3, $zero
-/* 0A44 */ lw     $t9, 0x34($t7)  # D_8008CA0C[12]
+/* 0A44 */ lw     $t9, 0x34($t7)  # gDLL_baddiecontrol[12]
 /* 0A48 */ or     $a1, $s1, $zero
 /* 0A4C */ or     $a2, $s4, $zero
 /* 0A50 */ jalr   $t9
@@ -790,7 +790,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0A6C */ lw     $t0, 0x0($t8)
 /* 0A70 */ addiu  $a2, $zero, 0x0
 /* 0A74 */ addiu  $a3, $zero, 0x1
-/* 0A78 */ lw     $t9, 0x2C($t0)  # D_8008CA0C[10]
+/* 0A78 */ lw     $t9, 0x2C($t0)  # gDLL_baddiecontrol[10]
 /* 0A7C */ jalr   $t9
 /* 0A80 */ nop
 /* 0A84 */ lw     $gp, 0x38($sp)
@@ -836,7 +836,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0B08 */ sw     $a2, 0x40($sp)
 /* 0B0C */ sw     $a3, 0x44($sp)
 /* 0B10 */ lw     $v0, 0x54($s0)
-/* 0B14 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 0B14 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 0B18 */ addiu  $t8, $zero, 0x1
 /* 0B1C */ lh     $t6, 0x58($v0)
 /* 0B20 */ or     $a0, $s0, $zero
@@ -848,13 +848,13 @@ glabel DIM_BossTonsil_func_AE4
 /* 0B38 */ sb     $t8, 0x25B($a1)
 /* 0B3C */ lw     $t0, 0x0($t0)
 /* 0B40 */ lw     $t1, 0x0($t0)
-/* 0B44 */ lw     $t9, 0x2C($t1)  # D_8008CA0C[10]
+/* 0B44 */ lw     $t9, 0x2C($t1)  # gDLL_baddiecontrol[10]
 /* 0B48 */ jalr   $t9
 /* 0B4C */ nop
 /* 0B50 */ lw     $gp, 0x28($sp)
 /* 0B54 */ lw     $v0, 0x40($sp)
 /* 0B58 */ or     $a0, $s0, $zero
-/* 0B5C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 0B5C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0B60 */ lh     $a3, 0x39E($v0)
 /* 0B64 */ addiu  $t2, $v0, 0x3B4
 /* 0B68 */ lw     $t3, 0x0($t3)
@@ -865,7 +865,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0B7C */ lw     $t4, 0x0($t3)
 /* 0B80 */ lw     $a1, 0x44($sp)
 /* 0B84 */ addiu  $a2, $v0, 0x34C
-/* 0B88 */ lw     $t9, 0x54($t4)  # D_8008CA0C[20]
+/* 0B88 */ lw     $t9, 0x54($t4)  # gDLL_baddiecontrol[20]
 /* 0B8C */ jalr   $t9
 /* 0B90 */ nop
 /* 0B94 */ lw     $gp, 0x28($sp)
@@ -947,7 +947,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0CB8 */ nop
 /* 0CBC */ bc1f   .LD54
 /* 0CC0 */ nop
-/* 0CC4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0CC4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0CC8 */ sw     $zero, 0x10($sp)
 /* 0CCC */ sw     $zero, 0x14($sp)
 /* 0CD0 */ lw     $t2, 0x0($t2)
@@ -956,7 +956,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0CDC */ lw     $t3, 0x0($t2)
 /* 0CE0 */ or     $a0, $s0, $zero
 /* 0CE4 */ addiu  $a1, $zero, 0x3F7
-/* 0CE8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0CE8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0CEC */ addiu  $a2, $zero, 0x7F
 /* 0CF0 */ or     $a3, $zero, $zero
 /* 0CF4 */ jalr   $t9
@@ -1055,7 +1055,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0E54 */ lw     $t1, 0xC0($s0)
 .LE58:
 /* 0E58 */ lw     $t2, 0x40($sp)
-/* 0E5C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 0E5C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0E60 */ lw     $t3, GOT_bss($gp)
 /* 0E64 */ lw     $t9, GOT_bss($gp)
 /* 0E68 */ sw     $t1, 0x3AC($t2)
@@ -1069,7 +1069,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0E88 */ lw     $t5, 0x0($t4)
 /* 0E8C */ lwc1   $f0, 0x0($at)
 /* 0E90 */ lw     $a1, 0x44($sp)
-/* 0E94 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0E94 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0E98 */ mfc1   $a2, $f0
 /* 0E9C */ mfc1   $a3, $f0
 /* 0EA0 */ jalr   $t9
@@ -1191,7 +1191,7 @@ glabel DIM_BossTonsil_func_EC8
 /* 1060 */ lw     $at, GOT_bss($gp)
 /* 1064 */ addu   $v0, $t0, $t7
 /* 1068 */ lwc1   $f16, 0x4($v0)
-/* 106C */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 106C */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1070 */ addiu  $t3, $zero, -0x1
 /* 1074 */ add.s  $f4, $f16, $f18
 /* 1078 */ lw     $t5, 0x0($t5)
@@ -1214,13 +1214,13 @@ glabel DIM_BossTonsil_func_EC8
 /* 10BC */ addiu  $a2, $a2, %lo(bss_28)
 /* 10C0 */ swc1   $f16, %lo(bss_3C)($at)
 /* 10C4 */ lw     $t4, 0x0($t5)
-/* 10C8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 10C8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 10CC */ jalr   $t9
 /* 10D0 */ nop
 /* 10D4 */ lw     $gp, 0x28($sp)
 /* 10D8 */ addiu  $t8, $zero, -0x1
 /* 10DC */ sw     $t8, 0x10($sp)
-/* 10E0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 10E0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 10E4 */ sw     $zero, 0x14($sp)
 /* 10E8 */ lw     $a2, GOT_bss($gp)
 /* 10EC */ lw     $t6, 0x0($t6)
@@ -1229,7 +1229,7 @@ glabel DIM_BossTonsil_func_EC8
 /* 10F8 */ lw     $t7, 0x0($t6)
 /* 10FC */ or     $a0, $s2, $zero
 /* 1100 */ addiu  $a1, $zero, 0x4B3
-/* 1104 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 1104 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1108 */ addiu  $a2, $a2, %lo(bss_28)
 /* 110C */ jalr   $t9
 /* 1110 */ nop
@@ -1253,13 +1253,13 @@ glabel DIM_BossTonsil_func_EC8
 /* 1154 */ b      .L1198
 /* 1158 */ swc1   $f18, %lo(bss_1C)($at)
 .L115C:
-/* 115C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 115C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1160 */ or     $a0, $s2, $zero
 /* 1164 */ or     $a1, $s1, $zero
 /* 1168 */ lw     $t3, 0x0($t3)
 /* 116C */ addiu  $a2, $zero, 0x1
 /* 1170 */ lw     $t5, 0x0($t3)
-/* 1174 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 1174 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 1178 */ jalr   $t9
 /* 117C */ nop
 /* 1180 */ lw     $gp, 0x28($sp)
@@ -1272,10 +1272,10 @@ glabel DIM_BossTonsil_func_EC8
 /* 1198 */ lw     $a0, 0x3A8($s0)
 /* 119C */ beqz   $a0, .L11C4
 /* 11A0 */ nop
-/* 11A4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 11A4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 11A8 */ lw     $t8, 0x0($t8)
 /* 11AC */ lw     $t6, 0x0($t8)
-/* 11B0 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 11B0 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 11B4 */ jalr   $t9
 /* 11B8 */ nop
 /* 11BC */ lw     $gp, 0x28($sp)
@@ -1343,7 +1343,7 @@ glabel DIM_BossTonsil_func_126C
 /* 1294 */ lb     $t6, 0x272($s0)
 /* 1298 */ beql   $t6, $zero, .L14B4
 /* 129C */ or     $v0, $zero, $zero
-/* 12A0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 12A0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 12A4 */ sw     $zero, 0x10($sp)
 /* 12A8 */ sw     $zero, 0x14($sp)
 /* 12AC */ lw     $t7, 0x0($t7)
@@ -1352,14 +1352,14 @@ glabel DIM_BossTonsil_func_126C
 /* 12B8 */ lw     $t8, 0x0($t7)
 /* 12BC */ addiu  $a1, $zero, 0x3F8
 /* 12C0 */ addiu  $a2, $zero, 0x7F
-/* 12C4 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 12C4 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 12C8 */ or     $a3, $zero, $zero
 /* 12CC */ jalr   $t9
 /* 12D0 */ nop
 /* 12D4 */ lb     $t0, 0x348($s0)
 /* 12D8 */ lw     $gp, 0x28($sp)
 /* 12DC */ beqz   $t0, .L131C
-/* 12E0 */ lw     $v1, GOT_D_8008C9A4($gp)
+/* 12E0 */ lw     $v1, GOT_gDLL_amsfx($gp)
 /* 12E4 */ lw     $t1, 0x0($v1)
 /* 12E8 */ sw     $zero, 0x10($sp)
 /* 12EC */ sw     $zero, 0x14($sp)
@@ -1367,7 +1367,7 @@ glabel DIM_BossTonsil_func_126C
 /* 12F4 */ lw     $t2, 0x0($t1)
 /* 12F8 */ lw     $a0, 0x40($sp)
 /* 12FC */ addiu  $a1, $zero, 0x384
-/* 1300 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1300 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1304 */ addiu  $a2, $zero, 0x28
 /* 1308 */ or     $a3, $zero, $zero
 /* 130C */ jalr   $t9
@@ -1382,7 +1382,7 @@ glabel DIM_BossTonsil_func_126C
 /* 132C */ lw     $t4, 0x0($t3)
 /* 1330 */ lw     $a0, 0x40($sp)
 /* 1334 */ addiu  $a1, $zero, 0x70E
-/* 1338 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1338 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 133C */ addiu  $a2, $zero, 0x7F
 /* 1340 */ or     $a3, $zero, $zero
 /* 1344 */ jalr   $t9
@@ -1405,7 +1405,7 @@ glabel DIM_BossTonsil_func_126C
 /* 1384 */ lw     $gp, 0x28($sp)
 /* 1388 */ addiu  $t5, $sp, 0x3C
 /* 138C */ addiu  $t6, $sp, 0x3A
-/* 1390 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1390 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1394 */ sw     $t6, 0x14($sp)
 /* 1398 */ sw     $t5, 0x10($sp)
 /* 139C */ lw     $t7, 0x0($t7)
@@ -1414,7 +1414,7 @@ glabel DIM_BossTonsil_func_126C
 /* 13A8 */ lw     $t8, 0x0($t7)
 /* 13AC */ addiu  $a2, $zero, 0x4
 /* 13B0 */ addiu  $a3, $sp, 0x3E
-/* 13B4 */ lw     $t9, 0x14($t8)  # D_8008CA0C[4]
+/* 13B4 */ lw     $t9, 0x14($t8)  # gDLL_baddiecontrol[4]
 /* 13B8 */ jalr   $t9
 /* 13BC */ nop
 /* 13C0 */ lhu    $v0, 0x3E($sp)
@@ -1501,11 +1501,11 @@ glabel DIM_BossTonsil_func_14C8
 /* 14E4 */ lb     $t6, 0x272($a1)
 /* 14E8 */ beql   $t6, $zero, .L1514
 /* 14EC */ or     $v0, $zero, $zero
-/* 14F0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 14F0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 14F4 */ or     $a2, $zero, $zero
 /* 14F8 */ lw     $t7, 0x0($t7)
 /* 14FC */ lw     $t8, 0x0($t7)
-/* 1500 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1500 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1504 */ jalr   $t9
 /* 1508 */ nop
 /* 150C */ lw     $gp, 0x18($sp)
@@ -1527,12 +1527,12 @@ glabel DIM_BossTonsil_func_1524
 /* 1540 */ lb     $t6, 0x272($a1)
 /* 1544 */ beql   $t6, $zero, .L1578
 /* 1548 */ lb     $t0, 0x33A($a1)
-/* 154C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 154C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1550 */ sw     $a1, 0x24($sp)
 /* 1554 */ addiu  $a2, $zero, 0x1
 /* 1558 */ lw     $t7, 0x0($t7)
 /* 155C */ lw     $t8, 0x0($t7)
-/* 1560 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1560 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
 /* 156C */ lw     $gp, 0x18($sp)

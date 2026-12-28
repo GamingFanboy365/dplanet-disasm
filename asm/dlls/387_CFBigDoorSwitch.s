@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80014670, 0x1C
 got_import func_80035000, 0x20
 dll_gp_relocs
@@ -114,7 +114,7 @@ glabel CFBigDoorSwitch_control
 /* 0120 */ nop
 /* 0124 */ beqz   $v0, .L1F8
 /* 0128 */ lw     $gp, 0x20($sp)
-/* 012C */ lw     $t9, GOT_D_8008C97C($gp)
+/* 012C */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0130 */ lbu    $a0, 0x0($s0)
 /* 0134 */ or     $a1, $s1, $zero
 /* 0138 */ lw     $t9, 0x0($t9)
@@ -122,7 +122,7 @@ glabel CFBigDoorSwitch_control
 /* 0140 */ or     $a0, $t8, $zero
 /* 0144 */ lw     $t0, 0x0($t9)
 /* 0148 */ addiu  $a2, $zero, -0x1
-/* 014C */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 014C */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lbu    $t1, 0x0($s0)
@@ -144,22 +144,22 @@ glabel CFBigDoorSwitch_control
 /* 0194 */ andi   $t6, $t5, 0x1
 /* 0198 */ beqz   $t6, .L1F8
 /* 019C */ nop
-/* 01A0 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 01A0 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 01A4 */ or     $a0, $s1, $zero
 /* 01A8 */ lh     $a1, 0x1A($s2)
 /* 01AC */ lw     $t7, 0x0($t7)
 /* 01B0 */ lw     $t8, 0x0($t7)
-/* 01B4 */ lw     $t9, 0x54($t8)  # D_8008C97C[20]
+/* 01B4 */ lw     $t9, 0x54($t8)  # gDLL_animseq[20]
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x20($sp)
 /* 01C4 */ lbu    $a0, 0x0($s0)
 /* 01C8 */ or     $a1, $s1, $zero
-/* 01CC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 01CC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 01D0 */ addiu  $a2, $zero, -0x1
 /* 01D4 */ lw     $t0, 0x0($t0)
 /* 01D8 */ lw     $t1, 0x0($t0)
-/* 01DC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01DC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lbu    $t2, 0x1($s0)

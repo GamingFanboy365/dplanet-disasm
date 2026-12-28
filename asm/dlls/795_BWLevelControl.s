@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80035000, 0x18
 got_import func_80031080, 0x1C
 dll_gp_relocs
@@ -68,10 +68,10 @@ glabel BWLevelControl_control
 /* 006C */ sw     $ra, 0x1C($sp)
 /* 0070 */ sw     $gp, 0x18($sp)
 /* 0074 */ sw     $a0, 0x20($sp)
-/* 0078 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0078 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 007C */ lw     $t6, 0x0($t6)
 /* 0080 */ lw     $t7, 0x0($t6)
-/* 0084 */ lw     $t9, 0x4C($t7)  # D_8008C9A4[18]
+/* 0084 */ lw     $t9, 0x4C($t7)  # gDLL_amsfx[18]
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x18($sp)

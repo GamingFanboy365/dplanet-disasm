@@ -19,8 +19,8 @@ dll_header_end
 
 dll_got
 got_import func_8004A528, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import mmAlloc, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80030EF0, 0x24
@@ -31,7 +31,7 @@ got_import func_8001625C, 0x34
 got_import func_8004454C, 0x38
 got_import func_80044BB0, 0x3C
 got_import func_80014670, 0x40
-got_import D_8008C9A4, 0x44
+got_import gDLL_amsfx, 0x44
 got_import func_80035000, 0x48
 got_import mmFree, 0x4C
 got_import func_80031080, 0x50
@@ -119,7 +119,7 @@ glabel WallAnimator_setup
 /* 00E4 */ lbu    $t3, 0x2D($s0)
 /* 00E8 */ beql   $t3, $zero, .L1D4
 /* 00EC */ lw     $ra, 0x24($sp)
-/* 00F0 */ lw     $t9, GOT_func_80016110($gp)
+/* 00F0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 00F4 */ lh     $a0, 0x0($s2)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
@@ -127,7 +127,7 @@ glabel WallAnimator_setup
 /* 0104 */ mtc1   $zero, $f4
 /* 0108 */ swc1   $f0, 0x0($s0)
 /* 010C */ swc1   $f4, 0x4($s0)
-/* 0110 */ lw     $t9, GOT_func_80016144($gp)
+/* 0110 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0114 */ lh     $a0, 0x0($s2)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
@@ -324,7 +324,7 @@ glabel WallAnimator_control
 /* 03F0 */ lw     $gp, 0x28($sp)
 /* 03F4 */ sw     $zero, 0x10($sp)
 /* 03F8 */ sw     $zero, 0x14($sp)
-/* 03FC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 03FC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0400 */ sw     $zero, 0x18($sp)
 /* 0404 */ lw     $a0, 0x80($sp)
 /* 0408 */ lw     $t7, 0x0($t7)
@@ -332,7 +332,7 @@ glabel WallAnimator_control
 /* 0410 */ addiu  $a2, $zero, 0x7F
 /* 0414 */ lw     $t8, 0x0($t7)
 /* 0418 */ or     $a3, $zero, $zero
-/* 041C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 041C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $gp, 0x28($sp)

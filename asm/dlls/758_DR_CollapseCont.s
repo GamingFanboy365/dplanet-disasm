@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_80023914, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import func_80058680, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
 got_import func_80014670, 0x24
 got_import func_80060B20, 0x28
@@ -77,7 +77,7 @@ glabel DR_CollapseCont_control
 /* 008C */ lw     $gp, 0x28($sp)
 /* 0090 */ lw     $t7, 0x58($sp)
 /* 0094 */ sw     $v0, 0x54($sp)
-/* 0098 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0098 */ lw     $t9, GOT_mathRnd($gp)
 /* 009C */ or     $a0, $zero, $zero
 /* 00A0 */ lh     $a1, 0x1A($t7)
 /* 00A4 */ jalr   $t9
@@ -132,7 +132,7 @@ glabel DR_CollapseCont_control
 /* 015C */ lw     $t9, 0x58($sp)
 /* 0160 */ swc1   $f4, 0x4C($sp)
 /* 0164 */ lh     $a1, 0x1C($t9)
-/* 0168 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0168 */ lw     $t9, GOT_mathRnd($gp)
 /* 016C */ negu   $a0, $a1
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -142,7 +142,7 @@ glabel DR_CollapseCont_control
 /* 0184 */ cvt.s.w $f8, $f6
 /* 0188 */ lwc1   $f10, 0xC($t0)
 /* 018C */ lw     $t1, 0x58($sp)
-/* 0190 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0190 */ lw     $t9, GOT_mathRnd($gp)
 /* 0194 */ add.s  $f16, $f8, $f10
 /* 0198 */ swc1   $f16, 0x48($sp)
 /* 019C */ lh     $a1, 0x1C($t1)
@@ -153,7 +153,7 @@ glabel DR_CollapseCont_control
 /* 01B0 */ lw     $gp, 0x28($sp)
 /* 01B4 */ cvt.s.w $f4, $f18
 /* 01B8 */ lwc1   $f6, 0x14($t2)
-/* 01BC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 01BC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 01C0 */ addiu  $t3, $zero, -0x1
 /* 01C4 */ sw     $t3, 0x10($sp)
 /* 01C8 */ lw     $t4, 0x0($t4)
@@ -165,7 +165,7 @@ glabel DR_CollapseCont_control
 /* 01E0 */ lw     $t5, 0x0($t4)
 /* 01E4 */ addiu  $a2, $sp, 0x3C
 /* 01E8 */ addiu  $a3, $zero, 0x2
-/* 01EC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 01EC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x28($sp)

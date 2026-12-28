@@ -23,7 +23,7 @@ got_import func_80030EF0, 0x10
 got_import func_8002394C, 0x14
 got_import func_800147EC, 0x18
 got_import func_800162C8, 0x1C
-got_import D_8008C994, 0x20
+got_import gDLL_hud, 0x20
 got_import func_80014670, 0x24
 got_import func_80022338, 0x28
 got_import func_80031080, 0x2C
@@ -165,11 +165,11 @@ glabel SC_flamegamefla_control
 /* 01C8 */ andi   $t6, $t5, 0xFFFE
 /* 01CC */ sb     $t6, 0x8($s0)
 .L1D0:
-/* 01D0 */ lw     $t7, GOT_D_8008C994($gp)
+/* 01D0 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 01D4 */ addiu  $a0, $zero, 0x4
 /* 01D8 */ lw     $t7, 0x0($t7)
 /* 01DC */ lw     $t8, 0x0($t7)
-/* 01E0 */ lw     $t9, 0x20($t8)  # D_8008C994[7]
+/* 01E0 */ lw     $t9, 0x20($t8)  # gDLL_hud[7]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ beqz   $v0, .L218

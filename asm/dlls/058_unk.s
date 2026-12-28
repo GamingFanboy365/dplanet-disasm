@@ -14,7 +14,7 @@ dll_header_end
 
 dll_got
 got_import func_8001D548, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 dll_gp_relocs
     .word dll58_func_18
     .word dll58_func_264
@@ -192,11 +192,11 @@ glabel dll58_func_264
 /* 0270 */ addiu  $sp, $sp, -0x20
 /* 0274 */ sw     $ra, 0x1C($sp)
 /* 0278 */ sw     $gp, 0x18($sp)
-/* 027C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 027C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0280 */ sw     $a0, 0x20($sp)
 /* 0284 */ lw     $t6, 0x0($t6)
 /* 0288 */ lw     $t7, 0x0($t6)
-/* 028C */ lw     $t9, 0x98($t7)  # D_8008C9F4[37]
+/* 028C */ lw     $t9, 0x98($t7)  # gDLL_gameplay[37]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $a0, 0x20($sp)

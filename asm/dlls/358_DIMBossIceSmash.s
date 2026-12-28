@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9F0, 0x14
+got_import gDLL_objcollide, 0x14
 got_import func_80022338, 0x18
 got_import func_80014670, 0x1C
 got_import D_8008C950, 0x20
 got_import D_8008C958, 0x24
 got_import sqrtf, 0x28
-got_import D_8008C9C4, 0x2C
+got_import gDLL_partfx, 0x2C
 got_import func_80035000, 0x30
-got_import D_8008C9B4, 0x34
+got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word DIMBossIceSmash_setup
     .word DIMBossIceSmash_control
@@ -207,7 +207,7 @@ glabel DIMBossIceSmash_setup
 /* 0250 */ andi   $t6, $t4, 0x2
 /* 0254 */ beql   $t6, $zero, .L2CC
 /* 0258 */ lw     $ra, 0x24($sp)
-/* 025C */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 025C */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 0260 */ lui    $a2, 0x4
 /* 0264 */ ori    $a2, $a2, 0x2
 /* 0268 */ lw     $t5, 0x0($t5)
@@ -215,13 +215,13 @@ glabel DIMBossIceSmash_setup
 /* 0270 */ or     $a1, $zero, $zero
 /* 0274 */ lw     $t7, 0x0($t5)
 /* 0278 */ addiu  $a3, $zero, 0x1
-/* 027C */ lw     $t9, 0x4($t7)  # D_8008C9F0[0]
+/* 027C */ lw     $t9, 0x4($t7)  # gDLL_objcollide[0]
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x20($sp)
 /* 028C */ addiu  $t8, $sp, 0x37
 /* 0290 */ sw     $t8, 0x10($sp)
-/* 0294 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 0294 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 0298 */ lw     $a2, GOT_data($gp)
 /* 029C */ lw     $a3, GOT_data($gp)
 /* 02A0 */ lw     $t4, 0x0($t4)
@@ -230,7 +230,7 @@ glabel DIMBossIceSmash_setup
 /* 02AC */ lw     $t6, 0x0($t4)
 /* 02B0 */ addiu  $a2, $a2, %lo(data_0)
 /* 02B4 */ addiu  $a3, $a3, %lo(data_C)
-/* 02B8 */ lw     $t9, 0xC($t6)  # D_8008C9F0[2]
+/* 02B8 */ lw     $t9, 0xC($t6)  # gDLL_objcollide[2]
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x20($sp)
@@ -562,34 +562,34 @@ glabel DIMBossIceSmash_control
 /* 0768 */ andi   $t2, $t1, 0x2
 /* 076C */ beql   $t2, $zero, .L99C
 /* 0770 */ lbu    $t1, 0x3C($a3)
-/* 0774 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 0774 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 0778 */ sw     $a3, 0xA0($sp)
 /* 077C */ or     $a0, $s1, $zero
 /* 0780 */ lw     $t3, 0x0($t3)
 /* 0784 */ or     $a1, $s0, $zero
 /* 0788 */ lw     $a2, 0x0($v1)
 /* 078C */ lw     $t4, 0x0($t3)
-/* 0790 */ lw     $t9, 0x10($t4)  # D_8008C9F0[3]
+/* 0790 */ lw     $t9, 0x10($t4)  # gDLL_objcollide[3]
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ lw     $gp, 0x28($sp)
 /* 07A0 */ or     $a0, $s1, $zero
 /* 07A4 */ or     $a1, $s0, $zero
-/* 07A8 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 07A8 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 07AC */ lw     $t5, 0x0($t5)
 /* 07B0 */ lw     $t6, 0x0($t5)
-/* 07B4 */ lw     $t9, 0x14($t6)  # D_8008C9F0[4]
+/* 07B4 */ lw     $t9, 0x14($t6)  # gDLL_objcollide[4]
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x28($sp)
 /* 07C4 */ or     $a0, $s1, $zero
 /* 07C8 */ or     $a1, $s0, $zero
-/* 07CC */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 07CC */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 07D0 */ lw     $v1, GOT_D_8008C958($gp)
 /* 07D4 */ lw     $t7, 0x0($t7)
 /* 07D8 */ lw     $a2, 0x0($v1)
 /* 07DC */ lw     $t8, 0x0($t7)
-/* 07E0 */ lw     $t9, 0x18($t8)  # D_8008C9F0[5]
+/* 07E0 */ lw     $t9, 0x18($t8)  # gDLL_objcollide[5]
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ lb     $t0, 0x25D($s0)
@@ -731,7 +731,7 @@ glabel DIMBossIceSmash_control
 /* 0A00 */ lwc1   $f10, 0x80($s1)
 /* 0A04 */ lwc1   $f12, 0x90($sp)
 /* 0A08 */ lwc1   $f14, 0x8C($sp)
-/* 0A0C */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0A0C */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0A10 */ mul.s  $f0, $f4, $f16
 /* 0A14 */ addiu  $t4, $zero, -0x1
 /* 0A18 */ lw     $t5, 0x0($t5)
@@ -754,7 +754,7 @@ glabel DIMBossIceSmash_control
 /* 0A5C */ add.s  $f8, $f10, $f18
 /* 0A60 */ swc1   $f8, 0x58($sp)
 /* 0A64 */ lw     $t6, 0x0($t5)
-/* 0A68 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0A68 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0A6C */ jalr   $t9
 /* 0A70 */ nop
 /* 0A74 */ addiu  $s0, $s0, 0x1
@@ -809,10 +809,10 @@ glabel DIMBossIceSmash_free
 /* 0B08 */ sw     $ra, 0x1C($sp)
 /* 0B0C */ sw     $gp, 0x18($sp)
 /* 0B10 */ sw     $a1, 0x24($sp)
-/* 0B14 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0B14 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0B18 */ lw     $t6, 0x0($t6)
 /* 0B1C */ lw     $t7, 0x0($t6)
-/* 0B20 */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 0B20 */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0B24 */ jalr   $t9
 /* 0B28 */ nop
 /* 0B2C */ lw     $gp, 0x18($sp)

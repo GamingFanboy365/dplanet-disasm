@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import func_80031620, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import dllLoad, 0x18
 got_import func_8003CD7C, 0x1C
 got_import D_8008C950, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80016144, 0x30
-got_import func_80016110, 0x34
+got_import sinCosF_B, 0x30
+got_import sinCosF_A, 0x34
 got_import func_80023914, 0x38
-got_import D_8008C9B8, 0x3C
+got_import gDLL_modgfx, 0x3C
 got_import func_80041328, 0x40
 got_import func_800032C4, 0x44
 got_import func_8003E18C, 0x48
@@ -81,7 +81,7 @@ glabel DFP_LaserBeam_setup
 /* 0070 */ addiu  $a1, $zero, 0x50
 /* 0074 */ sll    $t8, $t7, 8
 /* 0078 */ sh     $t8, 0x0($a2)
-/* 007C */ lw     $t9, GOT_func_800155C4($gp)
+/* 007C */ lw     $t9, GOT_mathRnd($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -170,7 +170,7 @@ glabel DFP_LaserBeam_control
 /* 01BC */ lw     $t4, 0x4($v1)
 /* 01C0 */ bnez   $t4, .L208
 /* 01C4 */ nop
-/* 01C8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01C8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01CC */ sw     $zero, 0x10($sp)
 /* 01D0 */ sw     $zero, 0x14($sp)
 /* 01D4 */ lw     $t5, 0x0($t5)
@@ -179,7 +179,7 @@ glabel DFP_LaserBeam_control
 /* 01E0 */ lw     $t6, 0x0($t5)
 /* 01E4 */ lw     $a0, 0x70($sp)
 /* 01E8 */ addiu  $a1, $zero, 0x2BC
-/* 01EC */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 01EC */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 01F0 */ addiu  $a2, $zero, 0x7F
 /* 01F4 */ addiu  $a3, $v1, 0x4
 /* 01F8 */ jalr   $t9
@@ -219,11 +219,11 @@ glabel DFP_LaserBeam_control
 /* 0278 */ addiu  $at, $zero, 0x1
 /* 027C */ bnel   $t1, $at, .L2B0
 /* 0280 */ lwc1   $f0, 0x20($v1)
-/* 0284 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0284 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0288 */ sw     $v1, 0x68($sp)
 /* 028C */ lw     $t2, 0x0($t2)
 /* 0290 */ lw     $t3, 0x0($t2)
-/* 0294 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0294 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $v1, 0x68($sp)
@@ -303,13 +303,13 @@ glabel DFP_LaserBeam_control
 /* 03B4 */ lw     $t7, 0x6C($sp)
 /* 03B8 */ lwc1   $f6, 0x20($v1)
 /* 03BC */ mtc1   $at, $f8
-/* 03C0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 03C0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 03C4 */ sw     $v1, 0x68($sp)
 /* 03C8 */ mul.s  $f10, $f6, $f8
 /* 03CC */ lw     $t5, 0x0($t5)
 /* 03D0 */ lw     $t6, 0x0($t5)
 /* 03D4 */ trunc.w.s $f18, $f10
-/* 03D8 */ lw     $t9, 0x14($t6)  # D_8008C9A4[4]
+/* 03D8 */ lw     $t9, 0x14($t6)  # gDLL_amsfx[4]
 /* 03DC */ mfc1   $t3, $f18
 /* 03E0 */ jalr   $t9
 /* 03E4 */ andi   $a1, $t3, 0xFF
@@ -318,7 +318,7 @@ glabel DFP_LaserBeam_control
 /* 03F0 */ lw     $t7, 0x6C($sp)
 .L3F4:
 /* 03F4 */ lw     $t0, 0x70($sp)
-/* 03F8 */ lw     $t9, GOT_func_80016144($gp)
+/* 03F8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 03FC */ lh     $t8, 0x1A($t7)
 /* 0400 */ mtc1   $t8, $f4
 /* 0404 */ nop
@@ -330,7 +330,7 @@ glabel DFP_LaserBeam_control
 /* 041C */ lw     $gp, 0x28($sp)
 /* 0420 */ lw     $t1, 0x70($sp)
 /* 0424 */ swc1   $f0, 0x48($sp)
-/* 0428 */ lw     $t9, GOT_func_80016110($gp)
+/* 0428 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 042C */ lh     $a0, 0x0($t1)
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
@@ -511,11 +511,11 @@ glabel DFP_LaserBeam_control
 /* 06C8 */ mfc1   $t6, $f4
 /* 06CC */ bne    $t9, $at, .L6FC
 /* 06D0 */ sh     $t6, 0x2C($v1)
-/* 06D4 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 06D4 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 06D8 */ sw     $v1, 0x68($sp)
 /* 06DC */ lw     $t7, 0x0($t7)
 /* 06E0 */ lw     $t8, 0x0($t7)
-/* 06E4 */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 06E4 */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 06E8 */ jalr   $t9
 /* 06EC */ nop
 /* 06F0 */ lw     $v1, 0x68($sp)
@@ -532,11 +532,11 @@ glabel DFP_LaserBeam_control
 /* 0714 */ addiu  $at, $zero, 0x1
 /* 0718 */ bnel   $t1, $at, .L754
 /* 071C */ lui    $at, 0x3F80
-/* 0720 */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 0720 */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 0724 */ sw     $v1, 0x68($sp)
 /* 0728 */ lw     $t2, 0x0($t2)
 /* 072C */ lw     $t3, 0x0($t2)
-/* 0730 */ lw     $t9, 0x18($t3)  # D_8008C9B8[5]
+/* 0730 */ lw     $t9, 0x18($t3)  # gDLL_modgfx[5]
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ lw     $v1, 0x68($sp)
@@ -781,22 +781,22 @@ glabel DFP_LaserBeam_free
 /* 0AC8 */ lw     $a1, 0x4($t6)
 /* 0ACC */ beqz   $a1, .LAFC
 /* 0AD0 */ nop
-/* 0AD4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0AD4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0AD8 */ sw     $a2, 0x28($sp)
 /* 0ADC */ or     $a0, $a1, $zero
 /* 0AE0 */ lw     $t8, 0x0($t8)
 /* 0AE4 */ lw     $t9, 0x0($t8)
-/* 0AE8 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0AE8 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0AEC */ jalr   $t9
 /* 0AF0 */ nop
 /* 0AF4 */ lw     $gp, 0x18($sp)
 /* 0AF8 */ lw     $a2, 0x28($sp)
 .LAFC:
-/* 0AFC */ lw     $t0, GOT_D_8008C9B8($gp)
+/* 0AFC */ lw     $t0, GOT_gDLL_modgfx($gp)
 /* 0B00 */ or     $a0, $a2, $zero
 /* 0B04 */ lw     $t0, 0x0($t0)
 /* 0B08 */ lw     $t1, 0x0($t0)
-/* 0B0C */ lw     $t9, 0x18($t1)  # D_8008C9B8[5]
+/* 0B0C */ lw     $t9, 0x18($t1)  # gDLL_modgfx[5]
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
 /* 0B18 */ lw     $gp, 0x18($sp)

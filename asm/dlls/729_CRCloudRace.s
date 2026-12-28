@@ -21,7 +21,7 @@ got_import func_80023914, 0x18
 got_import func_800147EC, 0x1C
 got_import func_80014670, 0x20
 got_import func_80000450, 0x24
-got_import D_8008C9F4, 0x28
+got_import gDLL_gameplay, 0x28
 got_import func_80031238, 0x2C
 dll_gp_relocs
     .word CRCloudRace_setup
@@ -311,12 +311,12 @@ glabel CRCloudRace_func_308
 /* 03AC */ lw     $gp, 0x18($sp)
 /* 03B0 */ lw     $t8, 0x30($sp)
 /* 03B4 */ addiu  $a1, $zero, 0x2
-/* 03B8 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 03B8 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 03BC */ or     $a2, $zero, $zero
 /* 03C0 */ lb     $a0, 0xAC($t8)
 /* 03C4 */ lw     $t9, 0x0($t9)
 /* 03C8 */ lw     $t0, 0x0($t9)
-/* 03CC */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 03CC */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ b      .L524

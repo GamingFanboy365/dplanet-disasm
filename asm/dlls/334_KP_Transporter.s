@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80014670, 0x18
 got_import func_800013BC, 0x1C
 got_import func_80023914, 0x20
@@ -26,19 +26,19 @@ got_import D_800B4A5E, 0x2C
 got_import D_80092A78, 0x30
 got_import func_8001125C, 0x34
 got_import func_80000860, 0x38
-got_import func_800155C4, 0x3C
+got_import mathRnd, 0x3C
 got_import D_8008C950, 0x40
 got_import func_80003800, 0x44
 got_import sqrtf, 0x48
-got_import D_8008C9C4, 0x4C
+got_import gDLL_partfx, 0x4C
 got_import func_80003B70, 0x50
 got_import D_8008C958, 0x54
-got_import D_8008C9A4, 0x58
+got_import gDLL_amsfx, 0x58
 got_import dllFree, 0x5C
 got_import D_80092A7C, 0x60
 got_import func_8004D1D4, 0x64
 got_import func_80036438, 0x68
-got_import D_8008C9B4, 0x6C
+got_import gDLL_expgfx, 0x6C
 dll_gp_relocs
     .word KP_Transporter_setup
     .word KP_Transporter_control
@@ -128,13 +128,13 @@ glabel KP_Transporter_control
 /* 010C */ nop
 /* 0110 */ bnez   $v0, .L15C
 /* 0114 */ lw     $gp, 0x30($sp)
-/* 0118 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0118 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 011C */ addiu  $a0, $zero, 0x2
 /* 0120 */ or     $a1, $s1, $zero
 /* 0124 */ lw     $t9, 0x0($t9)
 /* 0128 */ addiu  $a2, $zero, -0x1
 /* 012C */ lw     $t0, 0x0($t9)
-/* 0130 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0130 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x30($sp)
@@ -191,7 +191,7 @@ glabel KP_Transporter_control
 /* 0200 */ lh     $t4, 0x0($t4)
 /* 0204 */ bltzl  $t4, .L2B4
 /* 0208 */ lh     $a0, 0x20($t3)
-/* 020C */ lw     $t5, GOT_D_8008C97C($gp)
+/* 020C */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0210 */ sb     $zero, 0x25($s0)
 /* 0214 */ sb     $zero, 0x36($s2)
 /* 0218 */ lw     $t5, 0x0($t5)
@@ -199,7 +199,7 @@ glabel KP_Transporter_control
 /* 0220 */ or     $a1, $s1, $zero
 /* 0224 */ lw     $t6, 0x0($t5)
 /* 0228 */ addiu  $a2, $zero, -0x1
-/* 022C */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 022C */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lh     $t7, 0x1C($s0)
@@ -265,11 +265,11 @@ glabel KP_Transporter_control
 /* 0318 */ lw     $gp, 0x30($sp)
 /* 031C */ or     $a0, $zero, $zero
 /* 0320 */ or     $a1, $s1, $zero
-/* 0324 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0324 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0328 */ addiu  $a2, $zero, -0x1
 /* 032C */ lw     $t6, 0x0($t6)
 /* 0330 */ lw     $t9, 0x0($t6)
-/* 0334 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0334 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lh     $t8, 0x1C($s0)
@@ -316,14 +316,14 @@ glabel KP_Transporter_control
 /* 03D4 */ beqz   $v0, .L444
 /* 03D8 */ lw     $gp, 0x30($sp)
 .L3DC:
-/* 03DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 03DC */ lw     $t9, GOT_mathRnd($gp)
 /* 03E0 */ or     $a0, $zero, $zero
 /* 03E4 */ addiu  $a1, $zero, 0x28
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ bnez   $v0, .L444
 /* 03F4 */ lw     $gp, 0x30($sp)
-/* 03F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03FC */ or     $a0, $zero, $zero
 /* 0400 */ addiu  $a1, $zero, 0x5
 /* 0404 */ jalr   $t9
@@ -470,7 +470,7 @@ glabel KP_Transporter_control
 /* 0624 */ blez   $t6, .L688
 /* 0628 */ nop
 .L62C:
-/* 062C */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 062C */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0630 */ addiu  $t7, $zero, -0x1
 /* 0634 */ sw     $t7, 0x10($sp)
 /* 0638 */ lw     $t8, 0x0($t8)
@@ -479,7 +479,7 @@ glabel KP_Transporter_control
 /* 0644 */ lw     $t0, 0x0($t8)
 /* 0648 */ or     $a0, $s2, $zero
 /* 064C */ addiu  $a1, $zero, 0x79
-/* 0650 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0650 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0654 */ or     $a2, $zero, $zero
 /* 0658 */ addiu  $a3, $zero, 0x4
 /* 065C */ jalr   $t9
@@ -494,7 +494,7 @@ glabel KP_Transporter_control
 /* 0680 */ bnez   $at, .L62C
 /* 0684 */ nop
 .L688:
-/* 0688 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0688 */ lw     $t9, GOT_mathRnd($gp)
 /* 068C */ or     $a0, $zero, $zero
 /* 0690 */ addiu  $a1, $zero, 0xA
 /* 0694 */ jalr   $t9
@@ -517,7 +517,7 @@ glabel KP_Transporter_control
 /* 06D4 */ slti   $at, $t4, 0xC8
 /* 06D8 */ beql   $at, $zero, .L720
 /* 06DC */ lwc1   $f6, 0x68($sp)
-/* 06E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 06E4 */ or     $a0, $zero, $zero
 /* 06E8 */ addiu  $a1, $zero, 0xA
 /* 06EC */ jalr   $t9
@@ -560,7 +560,7 @@ glabel KP_Transporter_control
 /* 0778 */ slt    $at, $t6, $t9
 /* 077C */ beqz   $at, .L890
 /* 0780 */ nop
-/* 0784 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0784 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0788 */ addiu  $t1, $zero, -0x1
 /* 078C */ sw     $t1, 0x10($sp)
 /* 0790 */ lw     $t2, 0x0($t2)
@@ -569,7 +569,7 @@ glabel KP_Transporter_control
 /* 079C */ lw     $t3, 0x0($t2)
 /* 07A0 */ ori    $a3, $a3, 0x1
 /* 07A4 */ or     $a0, $s1, $zero
-/* 07A8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 07A8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 07AC */ addiu  $a1, $zero, 0x78
 /* 07B0 */ addiu  $a2, $sp, 0x48
 /* 07B4 */ jalr   $t9
@@ -602,7 +602,7 @@ glabel KP_Transporter_control
 /* 081C */ lw     $gp, 0x30($sp)
 /* 0820 */ sw     $zero, 0x10($sp)
 /* 0824 */ sw     $zero, 0x14($sp)
-/* 0828 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0828 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 082C */ sw     $zero, 0x18($sp)
 /* 0830 */ or     $a0, $zero, $zero
 /* 0834 */ lw     $t0, 0x0($t0)
@@ -610,13 +610,13 @@ glabel KP_Transporter_control
 /* 083C */ addiu  $a2, $zero, 0x7F
 /* 0840 */ lw     $t6, 0x0($t0)
 /* 0844 */ or     $a3, $zero, $zero
-/* 0848 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0848 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lw     $gp, 0x30($sp)
 /* 0858 */ addiu  $t1, $zero, -0x1
 /* 085C */ sw     $t1, 0x10($sp)
-/* 0860 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0860 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0864 */ sw     $zero, 0x14($sp)
 /* 0868 */ or     $a0, $s1, $zero
 /* 086C */ lw     $t2, 0x0($t2)
@@ -624,7 +624,7 @@ glabel KP_Transporter_control
 /* 0874 */ or     $a2, $zero, $zero
 /* 0878 */ lw     $t3, 0x0($t2)
 /* 087C */ addiu  $a3, $zero, 0x2
-/* 0880 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0880 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x30($sp)
@@ -664,7 +664,7 @@ glabel KP_Transporter_control
 /* 090C */ lw     $gp, 0x30($sp)
 /* 0910 */ sw     $zero, 0x10($sp)
 /* 0914 */ sw     $zero, 0x14($sp)
-/* 0918 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0918 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 091C */ sw     $zero, 0x18($sp)
 /* 0920 */ or     $a0, $zero, $zero
 /* 0924 */ lw     $t6, 0x0($t6)
@@ -672,13 +672,13 @@ glabel KP_Transporter_control
 /* 092C */ addiu  $a2, $zero, 0x7F
 /* 0930 */ lw     $t1, 0x0($t6)
 /* 0934 */ or     $a3, $zero, $zero
-/* 0938 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0938 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x30($sp)
 /* 0948 */ addiu  $t2, $zero, -0x1
 /* 094C */ sw     $t2, 0x10($sp)
-/* 0950 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0950 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0954 */ sw     $zero, 0x14($sp)
 /* 0958 */ or     $a0, $s1, $zero
 /* 095C */ lw     $t3, 0x0($t3)
@@ -686,13 +686,13 @@ glabel KP_Transporter_control
 /* 0964 */ or     $a2, $zero, $zero
 /* 0968 */ lw     $t4, 0x0($t3)
 /* 096C */ addiu  $a3, $zero, 0x2
-/* 0970 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0970 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0974 */ jalr   $t9
 /* 0978 */ nop
 /* 097C */ lw     $gp, 0x30($sp)
 /* 0980 */ or     $v1, $zero, $zero
 .L984:
-/* 0984 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0984 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0988 */ addiu  $t5, $zero, -0x1
 /* 098C */ sw     $t5, 0x10($sp)
 /* 0990 */ lw     $t7, 0x0($t7)
@@ -701,7 +701,7 @@ glabel KP_Transporter_control
 /* 099C */ lw     $t8, 0x0($t7)
 /* 09A0 */ or     $a0, $s2, $zero
 /* 09A4 */ addiu  $a1, $zero, 0x77
-/* 09A8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 09A8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 09AC */ or     $a2, $zero, $zero
 /* 09B0 */ or     $a3, $zero, $zero
 /* 09B4 */ jalr   $t9
@@ -717,7 +717,7 @@ glabel KP_Transporter_control
 /* 09DC */ b      .LA78
 /* 09E0 */ nop
 .L9E4:
-/* 09E4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09E4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09E8 */ sw     $zero, 0x10($sp)
 /* 09EC */ sw     $zero, 0x14($sp)
 /* 09F0 */ lw     $t1, 0x0($t1)
@@ -726,14 +726,14 @@ glabel KP_Transporter_control
 /* 09FC */ lw     $t2, 0x0($t1)
 /* 0A00 */ addiu  $a1, $zero, 0x9B
 /* 0A04 */ addiu  $a2, $zero, 0x7F
-/* 0A08 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0A08 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0A0C */ or     $a3, $zero, $zero
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
 /* 0A18 */ lw     $gp, 0x30($sp)
 /* 0A1C */ or     $v1, $zero, $zero
 .LA20:
-/* 0A20 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0A20 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0A24 */ addiu  $t3, $zero, -0x1
 /* 0A28 */ sw     $t3, 0x10($sp)
 /* 0A2C */ lw     $t4, 0x0($t4)
@@ -742,7 +742,7 @@ glabel KP_Transporter_control
 /* 0A38 */ lw     $t5, 0x0($t4)
 /* 0A3C */ or     $a0, $s1, $zero
 /* 0A40 */ addiu  $a1, $zero, 0x7A
-/* 0A44 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0A44 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0A48 */ or     $a2, $zero, $zero
 /* 0A4C */ or     $a3, $zero, $zero
 /* 0A50 */ jalr   $t9
@@ -928,12 +928,12 @@ glabel KP_Transporter_free
 /* 0CC8 */ sw     $ra, 0x1C($sp)
 /* 0CCC */ sw     $gp, 0x18($sp)
 /* 0CD0 */ sw     $a1, 0x2C($sp)
-/* 0CD4 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0CD4 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0CD8 */ lw     $t6, 0xB8($a0)
 /* 0CDC */ lw     $t7, 0x0($t7)
 /* 0CE0 */ sw     $t6, 0x24($sp)
 /* 0CE4 */ lw     $t8, 0x0($t7)
-/* 0CE8 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0CE8 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop
 /* 0CF4 */ lw     $t0, 0x24($sp)

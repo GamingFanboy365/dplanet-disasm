@@ -18,13 +18,13 @@ dll_got
 got_import func_800267A4, 0x10
 got_import func_80030EF0, 0x14
 got_import dllLoad, 0x18
-got_import D_8008C980, 0x1C
+got_import gDLL_newday, 0x1C
 got_import func_80023914, 0x20
 got_import func_8001621C, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import D_8008C950, 0x2C
-got_import func_800155C4, 0x30
-got_import D_8008C9C4, 0x34
+got_import mathRnd, 0x30
+got_import gDLL_partfx, 0x34
 got_import func_80026160, 0x38
 got_import func_8003168C, 0x3C
 got_import func_8002683C, 0x40
@@ -32,14 +32,14 @@ got_import func_80026128, 0x44
 got_import func_8002674C, 0x48
 got_import D_8008C958, 0x4C
 got_import func_80010D50, 0x50
-got_import func_80015DAC, 0x54
+got_import vec3fRotate, 0x54
 got_import func_80025F40, 0x58
 got_import func_800162C8, 0x5C
 got_import func_80036FBC, 0x60
 got_import func_80035000, 0x64
-got_import D_8008C9B8, 0x68
+got_import gDLL_modgfx, 0x68
 got_import dllFree, 0x6C
-got_import D_8008C978, 0x70
+got_import gDLL_camcontrol, 0x70
 got_import func_8001125C, 0x74
 got_import func_80031DD8, 0x78
 dll_gp_relocs
@@ -192,7 +192,7 @@ glabel ZBomb_control
 /* 01E4 */ sw     $ra, 0x34($sp)
 /* 01E8 */ sw     $gp, 0x30($sp)
 /* 01EC */ sw     $s1, 0x2C($sp)
-/* 01F0 */ lw     $t7, GOT_D_8008C980($gp)
+/* 01F0 */ lw     $t7, GOT_gDLL_newday($gp)
 /* 01F4 */ lui    $at, 0x3F80
 /* 01F8 */ lw     $t6, 0x4C($s0)
 /* 01FC */ mtc1   $at, $f4
@@ -201,7 +201,7 @@ glabel ZBomb_control
 /* 0208 */ swc1   $f4, 0x48($sp)
 /* 020C */ lw     $t8, 0x0($t7)
 /* 0210 */ addiu  $a0, $sp, 0x48
-/* 0214 */ lw     $t9, 0x18($t8)  # D_8008C980[5]
+/* 0214 */ lw     $t9, 0x18($t8)  # gDLL_newday[5]
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x30($sp)
@@ -246,7 +246,7 @@ glabel ZBomb_control
 /* 02B8 */ lw     $t5, 0x8($s1)
 /* 02BC */ bnez   $t5, .L300
 /* 02C0 */ nop
-/* 02C4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02C4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02C8 */ sw     $zero, 0x10($sp)
 /* 02CC */ sw     $zero, 0x14($sp)
 /* 02D0 */ lw     $t6, 0x0($t6)
@@ -255,7 +255,7 @@ glabel ZBomb_control
 /* 02DC */ lw     $t7, 0x0($t6)
 /* 02E0 */ addiu  $a1, $zero, 0x6C5
 /* 02E4 */ addiu  $a2, $zero, 0x39
-/* 02E8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 02E8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 02EC */ addiu  $a3, $s1, 0x8
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
@@ -268,13 +268,13 @@ glabel ZBomb_control
 /* 030C */ lbu    $t8, 0x0($t8)
 /* 0310 */ subu   $t0, $v1, $t8
 /* 0314 */ sh     $t0, 0x22($s1)
-/* 0318 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0318 */ lw     $t9, GOT_mathRnd($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ addiu  $at, $zero, 0x2
 /* 0328 */ bne    $v0, $at, .L368
 /* 032C */ lw     $gp, 0x30($sp)
-/* 0330 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0330 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0334 */ addiu  $t1, $zero, -0x1
 /* 0338 */ sw     $t1, 0x10($sp)
 /* 033C */ lw     $t2, 0x0($t2)
@@ -283,7 +283,7 @@ glabel ZBomb_control
 /* 0348 */ lw     $t3, 0x0($t2)
 /* 034C */ addiu  $a1, $zero, 0x51C
 /* 0350 */ or     $a2, $zero, $zero
-/* 0354 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0354 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0358 */ addiu  $a3, $zero, 0x1
 /* 035C */ jalr   $t9
 /* 0360 */ nop
@@ -308,7 +308,7 @@ glabel ZBomb_control
 /* 03A8 */ lw     $gp, 0x30($sp)
 /* 03AC */ sw     $zero, 0x10($sp)
 /* 03B0 */ sw     $zero, 0x14($sp)
-/* 03B4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 03B4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 03B8 */ sw     $zero, 0x18($sp)
 /* 03BC */ or     $a0, $s0, $zero
 /* 03C0 */ lw     $t8, 0x0($t8)
@@ -316,7 +316,7 @@ glabel ZBomb_control
 /* 03C8 */ addiu  $a2, $zero, 0x7F
 /* 03CC */ lw     $t0, 0x0($t8)
 /* 03D0 */ or     $a3, $zero, $zero
-/* 03D4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 03D4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ mtc1   $zero, $f0
@@ -413,10 +413,10 @@ glabel ZBomb_control
 /* 0540 */ lw     $a0, 0x8($s1)
 /* 0544 */ beqz   $a0, .L570
 /* 0548 */ nop
-/* 054C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 054C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0550 */ lw     $t5, 0x0($t5)
 /* 0554 */ lw     $t6, 0x0($t5)
-/* 0558 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0558 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 055C */ jalr   $t9
 /* 0560 */ nop
 /* 0564 */ lw     $gp, 0x30($sp)
@@ -613,7 +613,7 @@ glabel ZBomb_control
 /* 0838 */ mtc1   $at, $f4
 /* 083C */ swc1   $f8, 0x2C($s0)
 /* 0840 */ lw     $t6, 0x7C($sp)
-/* 0844 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0844 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0848 */ sh     $zero, 0x58($sp)
 /* 084C */ sh     $zero, 0x56($sp)
 /* 0850 */ swc1   $f10, 0x60($sp)
@@ -626,7 +626,7 @@ glabel ZBomb_control
 /* 086C */ lw     $gp, 0x30($sp)
 /* 0870 */ sw     $zero, 0x10($sp)
 /* 0874 */ sw     $zero, 0x14($sp)
-/* 0878 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0878 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 087C */ sw     $zero, 0x18($sp)
 /* 0880 */ or     $a0, $s0, $zero
 /* 0884 */ lw     $t9, 0x0($t9)
@@ -634,13 +634,13 @@ glabel ZBomb_control
 /* 088C */ addiu  $a2, $zero, 0x43
 /* 0890 */ lw     $t8, 0x0($t9)
 /* 0894 */ or     $a3, $zero, $zero
-/* 0898 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0898 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 089C */ jalr   $t9
 /* 08A0 */ nop
 /* 08A4 */ lw     $gp, 0x30($sp)
 /* 08A8 */ sw     $zero, 0x10($sp)
 /* 08AC */ sw     $zero, 0x14($sp)
-/* 08B0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 08B0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 08B4 */ sw     $zero, 0x18($sp)
 /* 08B8 */ or     $a0, $s0, $zero
 /* 08BC */ lw     $t0, 0x0($t0)
@@ -648,7 +648,7 @@ glabel ZBomb_control
 /* 08C4 */ addiu  $a2, $zero, 0x61
 /* 08C8 */ lw     $t1, 0x0($t0)
 /* 08CC */ or     $a3, $zero, $zero
-/* 08D0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 08D0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
 /* 08DC */ b      .L958
@@ -666,7 +666,7 @@ glabel ZBomb_control
 /* 0908 */ mtc1   $zero, $f10
 /* 090C */ sb     $zero, 0x25($s1)
 /* 0910 */ sb     $t3, 0x27($s1)
-/* 0914 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0914 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0918 */ swc1   $f6, 0x24($s0)
 /* 091C */ swc1   $f8, 0x28($s0)
 /* 0920 */ swc1   $f10, 0x2C($s0)
@@ -677,7 +677,7 @@ glabel ZBomb_control
 /* 0934 */ lw     $t5, 0x0($t4)
 /* 0938 */ or     $a0, $s0, $zero
 /* 093C */ addiu  $a1, $zero, 0x637
-/* 0940 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0940 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0944 */ addiu  $a2, $zero, 0x43
 /* 0948 */ or     $a3, $zero, $zero
 /* 094C */ jalr   $t9
@@ -718,7 +718,7 @@ glabel ZBomb_control
 /* 09D0 */ lw     $gp, 0x30($sp)
 /* 09D4 */ sw     $zero, 0x10($sp)
 /* 09D8 */ sw     $zero, 0x14($sp)
-/* 09DC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09DC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09E0 */ sw     $zero, 0x18($sp)
 /* 09E4 */ or     $a0, $s0, $zero
 /* 09E8 */ lw     $t1, 0x0($t1)
@@ -726,7 +726,7 @@ glabel ZBomb_control
 /* 09F0 */ addiu  $a2, $zero, 0x7F
 /* 09F4 */ lw     $t2, 0x0($t1)
 /* 09F8 */ or     $a3, $zero, $zero
-/* 09FC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 09FC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0A00 */ jalr   $t9
 /* 0A04 */ nop
 /* 0A08 */ lw     $gp, 0x30($sp)
@@ -827,7 +827,7 @@ glabel ZBomb_control
 /* 0B78 */ lw     $gp, 0x30($sp)
 /* 0B7C */ sw     $zero, 0x10($sp)
 /* 0B80 */ sw     $zero, 0x14($sp)
-/* 0B84 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0B84 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0B88 */ sw     $zero, 0x18($sp)
 /* 0B8C */ or     $a0, $s0, $zero
 /* 0B90 */ lw     $t5, 0x0($t5)
@@ -835,7 +835,7 @@ glabel ZBomb_control
 /* 0B98 */ addiu  $a2, $zero, 0x7F
 /* 0B9C */ lw     $t6, 0x0($t5)
 /* 0BA0 */ or     $a3, $zero, $zero
-/* 0BA4 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0BA4 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0BA8 */ jalr   $t9
 /* 0BAC */ nop
 /* 0BB0 */ lw     $gp, 0x30($sp)
@@ -1070,12 +1070,12 @@ glabel ZBomb_free
 /* 0EEC */ sw     $ra, 0x1C($sp)
 /* 0EF0 */ sw     $gp, 0x18($sp)
 /* 0EF4 */ sw     $a1, 0x2C($sp)
-/* 0EF8 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 0EF8 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 0EFC */ lw     $t6, 0xB8($a0)
 /* 0F00 */ lw     $t7, 0x0($t7)
 /* 0F04 */ sw     $t6, 0x24($sp)
 /* 0F08 */ lw     $t8, 0x0($t7)
-/* 0F0C */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 0F0C */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 0F10 */ jalr   $t9
 /* 0F14 */ nop
 /* 0F18 */ lw     $gp, 0x18($sp)
@@ -1088,10 +1088,10 @@ glabel ZBomb_free
 /* 0F34 */ lw     $a0, 0x8($t0)
 /* 0F38 */ beql   $a0, $zero, .LF68
 /* 0F3C */ lw     $ra, 0x1C($sp)
-/* 0F40 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0F40 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0F44 */ lw     $t1, 0x0($t1)
 /* 0F48 */ lw     $t2, 0x0($t1)
-/* 0F4C */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0F4C */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0F50 */ jalr   $t9
 /* 0F54 */ nop
 /* 0F58 */ lw     $t3, 0x24($sp)
@@ -1128,11 +1128,11 @@ glabel ZBomb_func_F98
 /* 0FB0 */ sw     $a1, 0x34($sp)
 /* 0FB4 */ sw     $a2, 0x38($sp)
 /* 0FB8 */ or     $a3, $a0, $zero
-/* 0FBC */ lw     $t6, GOT_D_8008C978($gp)
+/* 0FBC */ lw     $t6, GOT_gDLL_camcontrol($gp)
 /* 0FC0 */ sw     $a3, 0x30($sp)
 /* 0FC4 */ lw     $t6, 0x0($t6)
 /* 0FC8 */ lw     $t7, 0x0($t6)
-/* 0FCC */ lw     $t9, 0x3C($t7)  # D_8008C978[14]
+/* 0FCC */ lw     $t9, 0x3C($t7)  # gDLL_camcontrol[14]
 /* 0FD0 */ jalr   $t9
 /* 0FD4 */ nop
 /* 0FD8 */ lw     $a3, 0x30($sp)

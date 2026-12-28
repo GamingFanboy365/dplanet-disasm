@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C950, 0x10
 got_import func_800233F4, 0x14
-got_import func_800155C4, 0x18
+got_import mathRnd, 0x18
 got_import func_800213EC, 0x1C
 got_import func_80035000, 0x20
 got_import func_80022338, 0x24
@@ -125,7 +125,7 @@ glabel DB_RockFallgen_control
 /* 0148 */ sb     $t9, 0x18($v0)
 /* 014C */ lbu    $t1, 0x1A($v1)
 /* 0150 */ sh     $t1, 0x1A($v0)
-/* 0154 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0154 */ lw     $t9, GOT_mathRnd($gp)
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ lw     $v1, 0x30($sp)

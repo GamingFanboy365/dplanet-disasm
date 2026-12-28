@@ -15,8 +15,8 @@ dll_export DFmole_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import func_80035000, 0x18
 got_import func_80031080, 0x1C
 got_import func_80022338, 0x20
@@ -25,14 +25,14 @@ got_import func_80023914, 0x28
 got_import func_8001621C, 0x2C
 got_import func_80023D30, 0x30
 got_import func_800311E4, 0x34
-got_import D_8008C9E4, 0x38
-got_import D_8008C9A4, 0x3C
-got_import func_800155C4, 0x40
+got_import gDLL_curves, 0x38
+got_import gDLL_amsfx, 0x3C
+got_import mathRnd, 0x40
 got_import func_8002635C, 0x44
 got_import func_800147EC, 0x48
 got_import func_80014670, 0x4C
 got_import func_800053B0, 0x50
-got_import func_800160E0, 0x54
+got_import arctan2f, 0x54
 got_import bcopy, 0x58
 got_import func_80009024, 0x5C
 dll_gp_relocs
@@ -166,7 +166,7 @@ glabel DFmole_setup
 /* 0168 */ ori    $t8, $v0, 0x8
 /* 016C */ andi   $v0, $t8, 0xFF
 .L170:
-/* 0170 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0170 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0174 */ mtc1   $at, $f4
 /* 0178 */ sw     $t0, 0x10($sp)
 /* 017C */ lw     $t2, 0x0($t2)
@@ -177,7 +177,7 @@ glabel DFmole_setup
 /* 0190 */ lw     $t3, 0x0($t2)
 /* 0194 */ or     $a2, $s0, $zero
 /* 0198 */ addiu  $a3, $zero, 0x9
-/* 019C */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 019C */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x28($sp)
@@ -205,7 +205,7 @@ glabel DFmole_control
 /* 01F4 */ sw     $ra, 0x24($sp)
 /* 01F8 */ sw     $gp, 0x20($sp)
 /* 01FC */ sw     $s0, 0x1C($sp)
-/* 0200 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0200 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0204 */ lw     $t6, GOT_bss($gp)
 /* 0208 */ lw     $t7, GOT_bss($gp)
 /* 020C */ lw     $s0, 0xB8($a0)
@@ -218,7 +218,7 @@ glabel DFmole_control
 /* 0228 */ lw     $t9, 0x0($t8)
 /* 022C */ mfc1   $a2, $f0
 /* 0230 */ mfc1   $a3, $f0
-/* 0234 */ lw     $t9, 0x8($t9)  # D_8008C9C8[1]
+/* 0234 */ lw     $t9, 0x8($t9)  # gDLL_objfsa[1]
 /* 0238 */ or     $a1, $s0, $zero
 /* 023C */ jalr   $t9
 /* 0240 */ nop
@@ -270,13 +270,13 @@ glabel DFmole_update
 /* 02E0 */ addiu  $sp, $sp, -0x20
 /* 02E4 */ sw     $ra, 0x1C($sp)
 /* 02E8 */ sw     $gp, 0x18($sp)
-/* 02EC */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 02EC */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 02F0 */ lw     $a2, GOT_bss($gp)
 /* 02F4 */ lw     $a1, 0xB8($a0)
 /* 02F8 */ lw     $t6, 0x0($t6)
 /* 02FC */ addiu  $a2, $a2, %lo(bss_0)
 /* 0300 */ lw     $t7, 0x0($t6)
-/* 0304 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0304 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $gp, 0x18($sp)
@@ -343,13 +343,13 @@ glabel DFmole_free
 /* 03E8 */ lw     $gp, 0x18($sp)
 /* 03EC */ sw     $zero, 0xC8($a3)
 .L3F0:
-/* 03F0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 03F0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 03F4 */ or     $a0, $a3, $zero
 /* 03F8 */ lw     $a1, 0x24($sp)
 /* 03FC */ lw     $t7, 0x0($t7)
 /* 0400 */ addiu  $a2, $zero, 0x1
 /* 0404 */ lw     $t8, 0x0($t7)
-/* 0408 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0408 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ lw     $gp, 0x18($sp)
@@ -432,7 +432,7 @@ glabel DFmole_func_468
 /* 051C */ swc1   $f0, 0x2B8($s1)
 /* 0520 */ lw     $t9, 0x54($sp)
 .L524:
-/* 0524 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0524 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0528 */ or     $a0, $s0, $zero
 /* 052C */ lh     $a3, 0x39E($t9)
 /* 0530 */ lw     $t1, 0x0($t1)
@@ -444,7 +444,7 @@ glabel DFmole_func_468
 /* 0548 */ lw     $t2, 0x0($t1)
 /* 054C */ addiu  $a2, $t9, 0x34C
 /* 0550 */ or     $a1, $s1, $zero
-/* 0554 */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 0554 */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lw     $gp, 0x30($sp)
@@ -543,12 +543,12 @@ glabel DFmole_func_644
 /* 06BC */ nop
 /* 06C0 */ add.s  $f4, $f4, $f6
 .L6C4:
-/* 06C4 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 06C4 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 06C8 */ mfc1   $a2, $f4
 /* 06CC */ addiu  $a3, $zero, 0x1
 /* 06D0 */ lw     $t1, 0x0($t1)
 /* 06D4 */ lw     $t2, 0x0($t1)
-/* 06D8 */ lw     $t9, 0x44($t2)  # D_8008CA0C[16]
+/* 06D8 */ lw     $t9, 0x44($t2)  # gDLL_baddiecontrol[16]
 /* 06DC */ jalr   $t9
 /* 06E0 */ nop
 /* 06E4 */ beqz   $v0, .L6F4
@@ -586,12 +586,12 @@ glabel DFmole_func_704
 /* 0754 */ nop
 /* 0758 */ add.s  $f4, $f4, $f6
 .L75C:
-/* 075C */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 075C */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 0760 */ mfc1   $a2, $f4
 /* 0764 */ ori    $a3, $zero, 0x8000
 /* 0768 */ lw     $t0, 0x0($t0)
 /* 076C */ lw     $t1, 0x0($t0)
-/* 0770 */ lw     $t9, 0x48($t1)  # D_8008CA0C[17]
+/* 0770 */ lw     $t9, 0x48($t1)  # gDLL_baddiecontrol[17]
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
 /* 077C */ lw     $gp, 0x18($sp)
@@ -639,7 +639,7 @@ glabel DFmole_func_7A0
 /* 0814 */ mtc1   $zero, $f6
 /* 0818 */ mtc1   $zero, $f8
 /* 081C */ lwc1   $f4, %lo(ro_0)($at)
-/* 0820 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0820 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0824 */ swc1   $f6, 0x278($s4)
 /* 0828 */ swc1   $f4, 0x298($s4)
 /* 082C */ swc1   $f8, 0x27C($s4)
@@ -649,7 +649,7 @@ glabel DFmole_func_7A0
 /* 083C */ lw     $t8, 0x0($t7)
 /* 0840 */ or     $a1, $s4, $zero
 /* 0844 */ addiu  $a3, $zero, 0x5
-/* 0848 */ lw     $t9, 0x30($t8)  # D_8008C9C8[11]
+/* 0848 */ lw     $t9, 0x30($t8)  # gDLL_objfsa[11]
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lb     $t0, 0x272($s4)
@@ -850,7 +850,7 @@ glabel DFmole_func_A9C
 /* 0B1C */ beqz   $t8, .LBAC
 /* 0B20 */ swc1   $f4, 0x298($s0)
 /* 0B24 */ addiu  $t9, $zero, 0x25
-/* 0B28 */ lw     $s0, GOT_D_8008C9E4($gp)
+/* 0B28 */ lw     $s0, GOT_gDLL_curves($gp)
 /* 0B2C */ sw     $t9, 0x34($sp)
 /* 0B30 */ lw     $a2, 0x14($s1)
 /* 0B34 */ lw     $t1, 0x0($s0)
@@ -861,7 +861,7 @@ glabel DFmole_func_A9C
 /* 0B48 */ sw     $zero, 0x14($sp)
 /* 0B4C */ lw     $t2, 0x0($t1)
 /* 0B50 */ addiu  $a3, $sp, 0x34
-/* 0B54 */ lw     $t9, 0x14($t2)  # D_8008C9E4[4]
+/* 0B54 */ lw     $t9, 0x14($t2)  # gDLL_curves[4]
 /* 0B58 */ jalr   $t9
 /* 0B5C */ nop
 /* 0B60 */ addiu  $at, $zero, -0x1
@@ -870,7 +870,7 @@ glabel DFmole_func_A9C
 /* 0B6C */ or     $a0, $v0, $zero
 /* 0B70 */ lw     $t3, 0x0($s0)
 /* 0B74 */ lw     $t4, 0x0($t3)
-/* 0B78 */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 0B78 */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lwc1   $f10, 0x8($v0)
@@ -930,7 +930,7 @@ glabel DFmole_func_BC4
 /* 0C44 */ beqz   $t8, .LCF4
 /* 0C48 */ swc1   $f8, 0x27C($s0)
 /* 0C4C */ addiu  $at, $zero, -0x2
-/* 0C50 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0C50 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0C54 */ and    $t9, $v0, $at
 /* 0C58 */ sw     $t9, 0x308($s0)
 /* 0C5C */ lw     $t0, 0x0($t0)
@@ -940,7 +940,7 @@ glabel DFmole_func_BC4
 /* 0C6C */ lw     $t1, 0x0($t0)
 /* 0C70 */ addiu  $a1, $zero, 0x77C
 /* 0C74 */ addiu  $a2, $zero, 0x7F
-/* 0C78 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0C78 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0C7C */ or     $a3, $zero, $zero
 /* 0C80 */ jalr   $t9
 /* 0C84 */ nop
@@ -948,7 +948,7 @@ glabel DFmole_func_BC4
 /* 0C8C */ lw     $gp, 0x28($sp)
 /* 0C90 */ addiu  $a0, $zero, -0xA
 /* 0C94 */ sw     $v0, 0x8($t2)
-/* 0C98 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C98 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C9C */ addiu  $a1, $zero, 0xA
 /* 0CA0 */ jalr   $t9
 /* 0CA4 */ nop
@@ -959,13 +959,13 @@ glabel DFmole_func_BC4
 /* 0CB8 */ lw     $gp, 0x28($sp)
 /* 0CBC */ lui    $at, 0x3F80
 /* 0CC0 */ mtc1   $at, $f6
-/* 0CC4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0CC4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0CC8 */ lw     $t3, 0x30($sp)
 /* 0CCC */ div.s  $f4, $f16, $f18
 /* 0CD0 */ lw     $t4, 0x0($t4)
 /* 0CD4 */ lw     $a0, 0x8($t3)
 /* 0CD8 */ lw     $t5, 0x0($t4)
-/* 0CDC */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 0CDC */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 0CE0 */ add.s  $f8, $f4, $f6
 /* 0CE4 */ mfc1   $a1, $f8
 /* 0CE8 */ jalr   $t9
@@ -1044,7 +1044,7 @@ glabel DFmole_func_D1C
 /* 0DF0 */ andi   $t0, $v0, 0x1
 /* 0DF4 */ beqz   $t0, .LEA0
 /* 0DF8 */ and    $t1, $v0, $at
-/* 0DFC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0DFC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0E00 */ sw     $t1, 0x308($s1)
 /* 0E04 */ sw     $zero, 0x18($sp)
 /* 0E08 */ lw     $t2, 0x0($t2)
@@ -1053,7 +1053,7 @@ glabel DFmole_func_D1C
 /* 0E14 */ lw     $t3, 0x0($t2)
 /* 0E18 */ lw     $a0, 0x50($sp)
 /* 0E1C */ addiu  $a1, $zero, 0x77D
-/* 0E20 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0E20 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0E24 */ addiu  $a2, $zero, 0x7F
 /* 0E28 */ or     $a3, $zero, $zero
 /* 0E2C */ jalr   $t9
@@ -1062,7 +1062,7 @@ glabel DFmole_func_D1C
 /* 0E38 */ lw     $gp, 0x30($sp)
 /* 0E3C */ addiu  $a0, $zero, -0xA
 /* 0E40 */ sw     $v0, 0x8($t4)
-/* 0E44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E44 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E48 */ addiu  $a1, $zero, 0xA
 /* 0E4C */ jalr   $t9
 /* 0E50 */ nop
@@ -1073,13 +1073,13 @@ glabel DFmole_func_D1C
 /* 0E64 */ lw     $gp, 0x30($sp)
 /* 0E68 */ lui    $at, 0x3F80
 /* 0E6C */ mtc1   $at, $f16
-/* 0E70 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0E70 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0E74 */ lw     $t5, 0x3C($sp)
 /* 0E78 */ div.s  $f10, $f6, $f8
 /* 0E7C */ lw     $t7, 0x0($t7)
 /* 0E80 */ lw     $a0, 0x8($t5)
 /* 0E84 */ lw     $t8, 0x0($t7)
-/* 0E88 */ lw     $t9, 0x18($t8)  # D_8008C9A4[5]
+/* 0E88 */ lw     $t9, 0x18($t8)  # gDLL_amsfx[5]
 /* 0E8C */ add.s  $f18, $f10, $f16
 /* 0E90 */ mfc1   $a1, $f18
 /* 0E94 */ jalr   $t9
@@ -1186,7 +1186,7 @@ glabel DFmole_func_F8C
 /* 1004 */ swc1   $f8, 0x27C($s0)
 /* 1008 */ beqz   $t9, .L10A4
 /* 100C */ swc1   $f4, 0x298($s0)
-/* 1010 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 1010 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 1014 */ lw     $t0, 0x2C($sp)
 /* 1018 */ addiu  $t1, $zero, -0x1
 /* 101C */ lw     $t2, 0x0($t2)
@@ -1195,7 +1195,7 @@ glabel DFmole_func_F8C
 /* 1028 */ lw     $t3, 0x0($t2)
 /* 102C */ lw     $a3, GOT_data($gp)
 /* 1030 */ lw     $a1, 0x30($sp)
-/* 1034 */ lw     $t9, 0x8C($t3)  # D_8008C9E4[34]
+/* 1034 */ lw     $t9, 0x8C($t3)  # gDLL_curves[34]
 /* 1038 */ lui    $a2, 0x4316
 /* 103C */ addiu  $a3, $a3, %lo(data_0)
 /* 1040 */ jalr   $t9
@@ -1271,7 +1271,7 @@ glabel DFmole_func_10BC
 /* 1140 */ beqz   $t0, .L11F4
 /* 1144 */ swc1   $f8, 0x27C($s0)
 /* 1148 */ addiu  $at, $zero, -0x2
-/* 114C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 114C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1150 */ and    $t1, $v0, $at
 /* 1154 */ sw     $t1, 0x308($s0)
 /* 1158 */ lw     $t2, 0x0($t2)
@@ -1281,7 +1281,7 @@ glabel DFmole_func_10BC
 /* 1168 */ lw     $t3, 0x0($t2)
 /* 116C */ addiu  $a1, $zero, 0x77D
 /* 1170 */ addiu  $a2, $zero, 0x7F
-/* 1174 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1174 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1178 */ or     $a3, $zero, $zero
 /* 117C */ jalr   $t9
 /* 1180 */ nop
@@ -1289,7 +1289,7 @@ glabel DFmole_func_10BC
 /* 1188 */ lw     $gp, 0x28($sp)
 /* 118C */ addiu  $a0, $zero, -0xA
 /* 1190 */ sw     $v0, 0x8($t4)
-/* 1194 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1194 */ lw     $t9, GOT_mathRnd($gp)
 /* 1198 */ addiu  $a1, $zero, 0xA
 /* 119C */ jalr   $t9
 /* 11A0 */ nop
@@ -1300,13 +1300,13 @@ glabel DFmole_func_10BC
 /* 11B4 */ lw     $gp, 0x28($sp)
 /* 11B8 */ lui    $at, 0x3F80
 /* 11BC */ mtc1   $at, $f6
-/* 11C0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 11C0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 11C4 */ lw     $t5, 0x30($sp)
 /* 11C8 */ div.s  $f4, $f16, $f18
 /* 11CC */ lw     $t6, 0x0($t6)
 /* 11D0 */ lw     $a0, 0x8($t5)
 /* 11D4 */ lw     $t7, 0x0($t6)
-/* 11D8 */ lw     $t9, 0x18($t7)  # D_8008C9A4[5]
+/* 11D8 */ lw     $t9, 0x18($t7)  # gDLL_amsfx[5]
 /* 11DC */ add.s  $f8, $f4, $f6
 /* 11E0 */ mfc1   $a1, $f8
 /* 11E4 */ jalr   $t9
@@ -1422,7 +1422,7 @@ glabel DFmole_func_1264
 /* 137C */ sh     $t3, 0x268($s0)
 .L1380:
 /* 1380 */ lw     $at, GOT_ro($gp)
-/* 1384 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1384 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1388 */ or     $a1, $s0, $zero
 /* 138C */ lwc1   $f16, %lo(ro_28)($at)
 /* 1390 */ addiu  $a3, $zero, 0x1
@@ -1431,13 +1431,13 @@ glabel DFmole_func_1264
 /* 139C */ sw     $a0, 0x30($sp)
 /* 13A0 */ lw     $a2, 0x38($sp)
 /* 13A4 */ lw     $t5, 0x0($t4)
-/* 13A8 */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 13A8 */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 13AC */ jalr   $t9
 /* 13B0 */ nop
 /* 13B4 */ lw     $gp, 0x20($sp)
 /* 13B8 */ lui    $at, 0x4140
 /* 13BC */ mtc1   $at, $f18
-/* 13C0 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 13C0 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 13C4 */ lw     $a0, 0x30($sp)
 /* 13C8 */ swc1   $f18, 0x10($sp)
 /* 13CC */ lw     $t6, 0x0($t6)
@@ -1445,7 +1445,7 @@ glabel DFmole_func_1264
 /* 13D4 */ lw     $a2, 0x2C($sp)
 /* 13D8 */ lw     $t7, 0x0($t6)
 /* 13DC */ lui    $a3, 0x4000
-/* 13E0 */ lw     $t9, 0x10($t7)  # D_8008CA0C[3]
+/* 13E0 */ lw     $t9, 0x10($t7)  # gDLL_baddiecontrol[3]
 /* 13E4 */ jalr   $t9
 /* 13E8 */ nop
 /* 13EC */ lw     $gp, 0x20($sp)
@@ -1514,11 +1514,11 @@ glabel DFmole_func_1438
 /* 14CC */ beqz   $t7, .L1518
 /* 14D0 */ nop
 .L14D4:
-/* 14D4 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 14D4 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 14D8 */ or     $a0, $s0, $zero
 /* 14DC */ lw     $t8, 0x0($t8)
 /* 14E0 */ lw     $t9, 0x0($t8)
-/* 14E4 */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 14E4 */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 14E8 */ jalr   $t9
 /* 14EC */ nop
 /* 14F0 */ beqz   $v0, .L1518
@@ -1532,7 +1532,7 @@ glabel DFmole_func_1438
 /* 1510 */ b      .L1680
 /* 1514 */ or     $v0, $zero, $zero
 .L1518:
-/* 1518 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1518 */ lw     $t9, GOT_arctan2f($gp)
 /* 151C */ lwc1   $f12, 0x74($s0)
 /* 1520 */ lwc1   $f14, 0x7C($s0)
 /* 1524 */ jalr   $t9
@@ -1603,7 +1603,7 @@ glabel DFmole_func_1438
 /* 1614 */ lui    $at, 0x42C8
 /* 1618 */ mtc1   $at, $f16
 /* 161C */ lwc1   $f18, 0x278($s1)
-/* 1620 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 1620 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 1624 */ div.s  $f10, $f4, $f16
 /* 1628 */ lui    $at, 0x4270
 /* 162C */ mtc1   $at, $f4
@@ -1620,7 +1620,7 @@ glabel DFmole_func_1438
 /* 1658 */ swc1   $f0, 0x10($sp)
 /* 165C */ swc1   $f4, 0x18($sp)
 /* 1660 */ lw     $t0, 0x0($t9)
-/* 1664 */ lw     $t9, 0x1C($t0)  # D_8008C9C8[6]
+/* 1664 */ lw     $t9, 0x1C($t0)  # gDLL_objfsa[6]
 /* 1668 */ jalr   $t9
 /* 166C */ nop
 /* 1670 */ lw     $gp, 0x30($sp)
@@ -1785,7 +1785,7 @@ glabel DFmole_func_1728
 /* 18BC */ lui    $at, 0x4270
 /* 18C0 */ bnez   $t9, .L190C
 /* 18C4 */ nop
-/* 18C8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 18C8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 18CC */ mtc1   $zero, $f0
 /* 18D0 */ mtc1   $at, $f16
 /* 18D4 */ lw     $a2, 0x18($s1)
@@ -1797,7 +1797,7 @@ glabel DFmole_func_1728
 /* 18EC */ lw     $t1, 0x0($t0)
 /* 18F0 */ lw     $a0, 0x48($sp)
 /* 18F4 */ or     $a1, $s0, $zero
-/* 18F8 */ lw     $t9, 0x1C($t1)  # D_8008C9C8[6]
+/* 18F8 */ lw     $t9, 0x1C($t1)  # gDLL_objfsa[6]
 /* 18FC */ jalr   $t9
 /* 1900 */ nop
 /* 1904 */ b      .L19C4
@@ -1809,7 +1809,7 @@ glabel DFmole_func_1728
 /* 1918 */ mtc1   $at, $f18
 /* 191C */ lui    $at, 0x41F0
 /* 1920 */ mtc1   $at, $f4
-/* 1924 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1924 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1928 */ lui    $at, 0x4270
 /* 192C */ mtc1   $at, $f6
 /* 1930 */ lw     $a2, 0x18($s1)
@@ -1821,14 +1821,14 @@ glabel DFmole_func_1728
 /* 1948 */ lw     $t3, 0x0($t2)
 /* 194C */ lw     $a0, 0x48($sp)
 /* 1950 */ or     $a1, $s0, $zero
-/* 1954 */ lw     $t9, 0x1C($t3)  # D_8008C9C8[6]
+/* 1954 */ lw     $t9, 0x1C($t3)  # gDLL_objfsa[6]
 /* 1958 */ jalr   $t9
 /* 195C */ nop
 /* 1960 */ b      .L19C4
 /* 1964 */ lw     $gp, 0x30($sp)
 .L1968:
 /* 1968 */ mtc1   $at, $f0
-/* 196C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 196C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1970 */ lui    $at, 0x4270
 /* 1974 */ mtc1   $at, $f8
 /* 1978 */ lw     $a2, 0x18($s1)
@@ -1840,7 +1840,7 @@ glabel DFmole_func_1728
 /* 1990 */ lw     $t5, 0x0($t4)
 /* 1994 */ lw     $a0, 0x48($sp)
 /* 1998 */ or     $a1, $s0, $zero
-/* 199C */ lw     $t9, 0x1C($t5)  # D_8008C9C8[6]
+/* 199C */ lw     $t9, 0x1C($t5)  # gDLL_objfsa[6]
 /* 19A0 */ jalr   $t9
 /* 19A4 */ nop
 /* 19A8 */ b      .L19C4
@@ -1879,13 +1879,13 @@ glabel DFmole_func_19DC
 /* 1A18 */ lhu    $t8, 0x4($v1)
 /* 1A1C */ bnel   $t8, $zero, .L1A68
 /* 1A20 */ or     $v0, $zero, $zero
-/* 1A24 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 1A24 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 1A28 */ sw     $a1, 0x24($sp)
 /* 1A2C */ lui    $a2, 0x4040
 /* 1A30 */ lw     $t9, 0x0($t9)
 /* 1A34 */ addiu  $a3, $zero, 0x1
 /* 1A38 */ lw     $t0, 0x0($t9)
-/* 1A3C */ lw     $t9, 0x30($t0)  # D_8008C9C8[11]
+/* 1A3C */ lw     $t9, 0x30($t0)  # gDLL_objfsa[11]
 /* 1A40 */ jalr   $t9
 /* 1A44 */ nop
 /* 1A48 */ lw     $a1, 0x24($sp)

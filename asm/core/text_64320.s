@@ -111,7 +111,8 @@ glabel func_8006385C
     /* 64464 80063864 00000000 */   nop
 endlabel func_8006385C
 
-glabel func_80063868
+/* Named by its own debug string. */
+glabel diCommGameCrashed
     /* 64468 80063868 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6446C 8006386C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 64470 80063870 AFA40020 */  sw         $a0, 0x20($sp)
@@ -138,9 +139,10 @@ glabel func_80063868
     /* 644C4 800638C4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 644C8 800638C8 03E00008 */  jr         $ra
     /* 644CC 800638CC 00000000 */   nop
-endlabel func_80063868
+endlabel diCommGameCrashed
 
-glabel func_800638D0
+/* Named by its own debug string. */
+glabel diCommDebugTick
     /* 644D0 800638D0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 644D4 800638D4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 644D8 800638D8 3C04800A */  lui        $a0, %hi(D_8009B7DC)
@@ -195,6 +197,6 @@ glabel func_800638D0
     /* 6458C 8006398C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 64590 80063990 03E00008 */  jr         $ra
     /* 64594 80063994 00000000 */   nop
-endlabel func_800638D0
+endlabel diCommDebugTick
     /* 64598 80063998 00000000 */  nop
     /* 6459C 8006399C 00000000 */  nop

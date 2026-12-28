@@ -20,18 +20,18 @@ dll_header_end
 dll_got
 got_import func_800233F4, 0x10
 got_import func_800213EC, 0x14
-got_import func_800155C4, 0x18
+got_import mathRnd, 0x18
 got_import func_8002394C, 0x1C
-got_import func_800156B8, 0x20
-got_import D_8008C9A4, 0x24
+got_import mtxfFromTransform, 0x20
+got_import gDLL_amsfx, 0x24
 got_import D_8008C950, 0x28
-got_import func_80014ED0, 0x2C
-got_import func_800160E0, 0x30
+got_import mtxfTransformPoint, 0x2C
+got_import arctan2f, 0x30
 got_import sqrtf, 0x34
 got_import D_8008C958, 0x38
-got_import func_80016110, 0x3C
+got_import sinCosF_A, 0x3C
 got_import func_80035000, 0x40
-got_import D_8008C9B4, 0x44
+got_import gDLL_expgfx, 0x44
 got_import func_80022338, 0x48
 dll_gp_relocs
     .word FlameThrowerSpe_setup
@@ -120,7 +120,7 @@ glabel FlameThrowerSpe_setup
 /* 0108 */ sh     $s4, 0xA($s1)
 /* 010C */ sh     $zero, 0xC($s1)
 /* 0110 */ sh     $zero, 0xE($s1)
-/* 0114 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0114 */ lw     $t9, GOT_mathRnd($gp)
 /* 0118 */ addiu  $a0, $zero, -0x1F4
 /* 011C */ addiu  $a1, $zero, 0x1F4
 /* 0120 */ jalr   $t9
@@ -132,7 +132,7 @@ glabel FlameThrowerSpe_setup
 /* 0138 */ addiu  $a1, $zero, 0xC8
 /* 013C */ div.s  $f8, $f6, $f22
 /* 0140 */ swc1   $f8, 0x10($s0)
-/* 0144 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0144 */ lw     $t9, GOT_mathRnd($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ mtc1   $v0, $f10
@@ -205,7 +205,7 @@ glabel FlameThrowerSpe_control
 /* 024C */ lw     $ra, 0x54($sp)
 /* 0250 */ lwc1   $f4, 0xC($s0)
 /* 0254 */ lw     $s7, 0xB8($s0)
-/* 0258 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0258 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 025C */ swc1   $f4, 0x8C($sp)
 /* 0260 */ lwc1   $f6, 0x10($s0)
 /* 0264 */ lui    $at, 0x3F80
@@ -226,7 +226,7 @@ glabel FlameThrowerSpe_control
 /* 02A0 */ lw     $gp, 0x4C($sp)
 /* 02A4 */ mtc1   $zero, $f20
 /* 02A8 */ addiu  $fp, $sp, 0xEC
-/* 02AC */ lw     $t9, GOT_func_800156B8($gp)
+/* 02AC */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 02B0 */ or     $a0, $fp, $zero
 /* 02B4 */ addiu  $a1, $sp, 0x80
 /* 02B8 */ swc1   $f20, 0x8C($sp)
@@ -240,10 +240,10 @@ glabel FlameThrowerSpe_control
 /* 02D8 */ lw     $a0, 0x0($s7)
 /* 02DC */ beqz   $a0, .L354
 /* 02E0 */ nop
-/* 02E4 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 02E4 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 02E8 */ lw     $t9, 0x0($t9)
 /* 02EC */ lw     $t0, 0x0($t9)
-/* 02F0 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 02F0 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x4C($sp)
@@ -254,7 +254,7 @@ glabel FlameThrowerSpe_control
 .L310:
 /* 0310 */ bnez   $t1, .L354
 /* 0314 */ nop
-/* 0318 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0318 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 031C */ sw     $zero, 0x10($sp)
 /* 0320 */ sw     $zero, 0x14($sp)
 /* 0324 */ lw     $t2, 0x0($t2)
@@ -263,7 +263,7 @@ glabel FlameThrowerSpe_control
 /* 0330 */ lw     $t3, 0x0($t2)
 /* 0334 */ addiu  $a1, $zero, 0x304
 /* 0338 */ addiu  $a2, $zero, 0x7F
-/* 033C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 033C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0340 */ or     $a3, $s7, $zero
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
@@ -302,7 +302,7 @@ glabel FlameThrowerSpe_control
 /* 03BC */ addu   $s3, $s7, $s6
 /* 03C0 */ addiu  $t1, $zero, 0x1
 /* 03C4 */ sb     $t1, 0x24($s3)
-/* 03C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03CC */ addiu  $a0, $zero, -0x1F4
 /* 03D0 */ addiu  $a1, $zero, 0x1F4
 /* 03D4 */ jalr   $t9
@@ -314,7 +314,7 @@ glabel FlameThrowerSpe_control
 /* 03EC */ lw     $gp, 0x4C($sp)
 /* 03F0 */ addiu  $a0, $zero, -0xC8
 /* 03F4 */ addiu  $a1, $zero, 0xC8
-/* 03F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03FC */ div.s  $f6, $f18, $f4
 /* 0400 */ jalr   $t9
 /* 0404 */ swc1   $f6, 0xA8($sp)
@@ -328,7 +328,7 @@ glabel FlameThrowerSpe_control
 /* 0424 */ addiu  $t9, $s0, 0x14
 /* 0428 */ sw     $t9, 0x18($sp)
 /* 042C */ div.s  $f18, $f10, $f16
-/* 0430 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0430 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0434 */ mfc1   $a3, $f20
 /* 0438 */ addiu  $t2, $s0, 0xC
 /* 043C */ addiu  $t3, $s0, 0x10
@@ -343,7 +343,7 @@ glabel FlameThrowerSpe_control
 /* 0460 */ lw     $gp, 0x4C($sp)
 /* 0464 */ mfc1   $a1, $f20
 /* 0468 */ mfc1   $a2, $f20
-/* 046C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 046C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0470 */ addiu  $t4, $s0, 0x24
 /* 0474 */ addiu  $t5, $s0, 0x28
 /* 0478 */ addiu  $t6, $s0, 0x2C
@@ -356,7 +356,7 @@ glabel FlameThrowerSpe_control
 /* 0494 */ lw     $gp, 0x4C($sp)
 /* 0498 */ addiu  $a0, $zero, -0x64
 /* 049C */ addiu  $a1, $zero, 0x64
-/* 04A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ mtc1   $v0, $f8
@@ -381,7 +381,7 @@ glabel FlameThrowerSpe_control
 /* 04F8 */ swc1   $f8, 0x24($s0)
 /* 04FC */ swc1   $f16, 0x28($s0)
 /* 0500 */ swc1   $f18, 0x2C($s0)
-/* 0504 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0504 */ lw     $t9, GOT_mathRnd($gp)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ lw     $gp, 0x4C($sp)
@@ -396,7 +396,7 @@ glabel FlameThrowerSpe_control
 /* 0534 */ lwc1   $f4, %lo(ro_4)($at)
 /* 0538 */ sub.s  $f18, $f4, $f16
 /* 053C */ swc1   $f18, 0x8($s0)
-/* 0540 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0540 */ lw     $t9, GOT_arctan2f($gp)
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ lwc1   $f0, 0x24($s0)
@@ -411,7 +411,7 @@ glabel FlameThrowerSpe_control
 /* 0570 */ lw     $gp, 0x4C($sp)
 /* 0574 */ lwc1   $f12, 0x28($s0)
 /* 0578 */ mov.s  $f14, $f0
-/* 057C */ lw     $t9, GOT_func_800160E0($gp)
+/* 057C */ lw     $t9, GOT_arctan2f($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x4C($sp)
@@ -427,7 +427,7 @@ glabel FlameThrowerSpe_control
 /* 05B0 */ sh     $t0, 0x58($v1)
 /* 05B4 */ sh     $zero, 0xA($s1)
 /* 05B8 */ sh     $zero, 0xC($s1)
-/* 05BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05BC */ lw     $t9, GOT_mathRnd($gp)
 /* 05C0 */ or     $a0, $zero, $zero
 /* 05C4 */ ori    $a1, $zero, 0xFFFF
 /* 05C8 */ jalr   $t9
@@ -435,7 +435,7 @@ glabel FlameThrowerSpe_control
 /* 05D0 */ lw     $gp, 0x4C($sp)
 /* 05D4 */ sh     $v0, 0xE($s1)
 /* 05D8 */ addiu  $a0, $zero, -0x1F4
-/* 05DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05DC */ lw     $t9, GOT_mathRnd($gp)
 /* 05E0 */ addiu  $a1, $zero, 0x1F4
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
@@ -448,7 +448,7 @@ glabel FlameThrowerSpe_control
 /* 0604 */ addiu  $a1, $zero, 0x64
 /* 0608 */ div.s  $f18, $f4, $f16
 /* 060C */ swc1   $f18, 0x10($s2)
-/* 0610 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0610 */ lw     $t9, GOT_mathRnd($gp)
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ mtc1   $v0, $f6
@@ -626,7 +626,7 @@ glabel FlameThrowerSpe_control
 /* 0898 */ swc1   $f20, 0x90($sp)
 /* 089C */ swc1   $f20, 0x94($sp)
 /* 08A0 */ lh     $t7, 0x0($s0)
-/* 08A4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 08A4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 08A8 */ sh     $t7, 0x80($sp)
 /* 08AC */ lh     $t6, 0x2($s0)
 /* 08B0 */ sh     $zero, 0x84($sp)
@@ -635,13 +635,13 @@ glabel FlameThrowerSpe_control
 /* 08BC */ sh     $t6, 0x82($sp)
 /* 08C0 */ lw     $gp, 0x4C($sp)
 /* 08C4 */ lh     $a0, 0xC($s2)
-/* 08C8 */ lw     $t9, GOT_func_80016110($gp)
+/* 08C8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 08CC */ jalr   $t9
 /* 08D0 */ nop
 /* 08D4 */ lwc1   $f18, 0x10($s1)
 /* 08D8 */ lw     $gp, 0x4C($sp)
 /* 08DC */ mul.s  $f6, $f18, $f0
-/* 08E0 */ lw     $t9, GOT_func_80016110($gp)
+/* 08E0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 08E4 */ swc1   $f6, 0xA0($sp)
 /* 08E8 */ jalr   $t9
 /* 08EC */ lh     $a0, 0xE($s2)
@@ -649,7 +649,7 @@ glabel FlameThrowerSpe_control
 /* 08F4 */ lw     $gp, 0x4C($sp)
 /* 08F8 */ mfc1   $a3, $f20
 /* 08FC */ mul.s  $f8, $f16, $f0
-/* 0900 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0900 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0904 */ addiu  $t0, $sp, 0xA0
 /* 0908 */ addiu  $t8, $sp, 0x9C
 /* 090C */ addiu  $t1, $sp, 0x98
@@ -757,10 +757,10 @@ glabel FlameThrowerSpe_free
 /* 0A70 */ addiu  $at, $zero, 0x1B7
 /* 0A74 */ bnel   $t6, $at, .LAA0
 /* 0A78 */ lw     $t0, 0xB8($a0)
-/* 0A7C */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0A7C */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0A80 */ lw     $t7, 0x0($t7)
 /* 0A84 */ lw     $t8, 0x0($t7)
-/* 0A88 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0A88 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0A8C */ jalr   $t9
 /* 0A90 */ nop
 /* 0A94 */ b      .LB08
@@ -786,10 +786,10 @@ glabel FlameThrowerSpe_free
 /* 0AD8 */ lw     $a0, 0x0($t1)
 /* 0ADC */ beql   $a0, $zero, .LB0C
 /* 0AE0 */ lw     $ra, 0x24($sp)
-/* 0AE4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0AE4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0AE8 */ lw     $t2, 0x0($t2)
 /* 0AEC */ lw     $t3, 0x0($t2)
-/* 0AF0 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0AF0 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ lw     $t4, 0x28($sp)

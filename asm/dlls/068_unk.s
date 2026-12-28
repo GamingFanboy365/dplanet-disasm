@@ -11,12 +11,12 @@ dll_export dll68_func_D8  # 2
 dll_header_end
 
 dll_got
-got_import D_8008C9D0, 0x10
+got_import gDLL_gametext, 0x10
 got_import func_80010018, 0x14
 got_import mmFree, 0x18
 got_import D_8008C8B4, 0x1C
 got_import D_8008C950, 0x20
-got_import D_8008C9CC, 0x24
+got_import gDLL_screen, 0x24
 got_import func_80014508, 0x28
 got_import dllMissingImport_321, 0x2C
 got_import func_8000F404, 0x30
@@ -38,11 +38,11 @@ glabel dll68_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t6, GOT_D_8008C9D0($gp)
+/* 001C */ lw     $t6, GOT_gDLL_gametext($gp)
 /* 0020 */ addiu  $a0, $zero, 0x5
 /* 0024 */ lw     $t6, 0x0($t6)
 /* 0028 */ lw     $t7, 0x0($t6)
-/* 002C */ lw     $t9, 0x14($t7)  # D_8008C9D0[4]
+/* 002C */ lw     $t9, 0x14($t7)  # gDLL_gametext[4]
 /* 0030 */ jalr   $t9
 /* 0034 */ nop
 /* 0038 */ lw     $gp, 0x18($sp)
@@ -120,11 +120,11 @@ glabel dll68_func_D8
 /* 012C */ sw     $t9, 0x0($v0)
 /* 0130 */ sw     $t1, 0x0($v0)
 .L134:
-/* 0134 */ lw     $t2, GOT_D_8008C9CC($gp)
+/* 0134 */ lw     $t2, GOT_gDLL_screen($gp)
 /* 0138 */ addiu  $a0, $zero, 0x2
 /* 013C */ lw     $t2, 0x0($t2)
 /* 0140 */ lw     $t3, 0x0($t2)
-/* 0144 */ lw     $t9, 0x4($t3)  # D_8008C9CC[0]
+/* 0144 */ lw     $t9, 0x4($t3)  # gDLL_screen[0]
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ lw     $gp, 0x18($sp)

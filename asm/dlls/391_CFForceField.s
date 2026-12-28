@@ -23,7 +23,7 @@ got_import func_80022338, 0x20
 got_import D_8008C958, 0x24
 got_import func_80035000, 0x28
 got_import sqrtf, 0x2C
-got_import func_800155C4, 0x30
+got_import mathRnd, 0x30
 got_import func_80057F1C, 0x34
 dll_gp_relocs
     .word CFForceField_setup
@@ -455,7 +455,7 @@ glabel CFForceField_func_5A4
 /* 05B8 */ or     $s0, $a0, $zero
 /* 05BC */ sw     $ra, 0x1C($sp)
 /* 05C0 */ sw     $gp, 0x18($sp)
-/* 05C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 05C8 */ or     $a0, $zero, $zero
 /* 05CC */ addiu  $a1, $zero, 0xF
 /* 05D0 */ jalr   $t9
@@ -463,7 +463,7 @@ glabel CFForceField_func_5A4
 /* 05D8 */ lw     $gp, 0x18($sp)
 /* 05DC */ addiu  $t6, $v0, 0x8
 /* 05E0 */ sh     $t6, 0x1E($s0)
-/* 05E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 05E8 */ or     $a0, $zero, $zero
 /* 05EC */ addiu  $a1, $zero, 0xFE
 /* 05F0 */ jalr   $t9
@@ -478,7 +478,7 @@ glabel CFForceField_func_5A4
 /* 0614 */ nop
 /* 0618 */ sh     $t9, 0x22($s0)
 .L61C:
-/* 061C */ lw     $t9, GOT_func_800155C4($gp)
+/* 061C */ lw     $t9, GOT_mathRnd($gp)
 /* 0620 */ or     $a0, $zero, $zero
 /* 0624 */ addiu  $a1, $zero, 0x40
 /* 0628 */ jalr   $t9

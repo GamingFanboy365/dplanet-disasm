@@ -21,7 +21,7 @@ got_import func_80022274, 0x18
 got_import func_80026940, 0x1C
 got_import dllLoad, 0x20
 got_import dllFree, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80025F40, 0x2C
 got_import bzero, 0x30
 got_import func_80014670, 0x34
@@ -174,7 +174,7 @@ glabel DR_ExplodeDoor_control
 /* 01E4 */ lw     $gp, 0x28($sp)
 /* 01E8 */ sw     $zero, 0x10($sp)
 /* 01EC */ sw     $zero, 0x14($sp)
-/* 01F0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 01F0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 01F4 */ sw     $zero, 0x18($sp)
 /* 01F8 */ lw     $a0, 0x40($sp)
 /* 01FC */ lw     $t6, 0x0($t6)
@@ -182,7 +182,7 @@ glabel DR_ExplodeDoor_control
 /* 0204 */ addiu  $a2, $zero, 0x7F
 /* 0208 */ lw     $t0, 0x0($t6)
 /* 020C */ or     $a3, $zero, $zero
-/* 0210 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0210 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x28($sp)
@@ -273,7 +273,7 @@ glabel DR_ExplodeDoor_update
 /* 0358 */ lw     $gp, 0x30($sp)
 /* 035C */ sw     $zero, 0x10($sp)
 /* 0360 */ sw     $zero, 0x14($sp)
-/* 0364 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0364 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0368 */ sw     $zero, 0x18($sp)
 /* 036C */ or     $a0, $s0, $zero
 /* 0370 */ lw     $t5, 0x0($t5)
@@ -281,7 +281,7 @@ glabel DR_ExplodeDoor_update
 /* 0378 */ addiu  $a2, $zero, 0x7F
 /* 037C */ lw     $t8, 0x0($t5)
 /* 0380 */ or     $a3, $zero, $zero
-/* 0384 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0384 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lhu    $t6, 0xB0($s0)

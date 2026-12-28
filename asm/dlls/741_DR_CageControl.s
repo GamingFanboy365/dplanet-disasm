@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 dll_gp_relocs
     .word DR_CageControl_setup
     .word DR_CageControl_control
@@ -96,25 +96,25 @@ glabel DR_CageControl_control
 /* 00D4 */ lw     $v1, 0x20($sp)
 /* 00D8 */ beqz   $v0, .L110
 /* 00DC */ lw     $a1, 0x28($sp)
-/* 00E0 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 00E0 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 00E4 */ addiu  $t7, $zero, 0x1
 /* 00E8 */ sw     $t7, 0x4($v1)
 /* 00EC */ lw     $t8, 0x0($t8)
 /* 00F0 */ addiu  $a0, $zero, 0x2
 /* 00F4 */ addiu  $a2, $zero, -0x1
 /* 00F8 */ lw     $t9, 0x0($t8)
-/* 00FC */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 00FC */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ b      .L134
 /* 010C */ lw     $gp, 0x18($sp)
 .L110:
-/* 0110 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0110 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0114 */ lw     $a0, 0x4($v1)
 /* 0118 */ addiu  $a2, $zero, -0x1
 /* 011C */ lw     $t0, 0x0($t0)
 /* 0120 */ lw     $t1, 0x0($t0)
-/* 0124 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0124 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x18($sp)
@@ -206,10 +206,10 @@ glabel DR_CageControl_func_1D8
 /* 023C */ lw     $a0, 0x0($s0)
 /* 0240 */ beqz   $a0, .L268
 /* 0244 */ nop
-/* 0248 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0248 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 024C */ lw     $t7, 0x0($t7)
 /* 0250 */ lw     $t8, 0x0($t7)
-/* 0254 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0254 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x30($sp)
@@ -227,7 +227,7 @@ glabel DR_CageControl_func_1D8
 /* 0288 */ srl    $t1, $t0, 31
 /* 028C */ beq    $v0, $t1, .L37C
 /* 0290 */ nop
-/* 0294 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0294 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0298 */ sw     $zero, 0x10($sp)
 /* 029C */ sw     $zero, 0x14($sp)
 /* 02A0 */ lw     $t2, 0x0($t2)
@@ -236,14 +236,14 @@ glabel DR_CageControl_func_1D8
 /* 02AC */ lw     $t3, 0x0($t2)
 /* 02B0 */ addiu  $a1, $zero, 0x86A
 /* 02B4 */ addiu  $a2, $zero, 0x7F
-/* 02B8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02B8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02BC */ or     $a3, $zero, $zero
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x30($sp)
 /* 02CC */ sw     $zero, 0x10($sp)
 /* 02D0 */ sw     $zero, 0x14($sp)
-/* 02D4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 02D4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 02D8 */ sw     $zero, 0x18($sp)
 /* 02DC */ lw     $a0, 0x38($sp)
 /* 02E0 */ lw     $t4, 0x0($t4)
@@ -251,7 +251,7 @@ glabel DR_CageControl_func_1D8
 /* 02E8 */ addiu  $a2, $zero, 0x7F
 /* 02EC */ lw     $t5, 0x0($t4)
 /* 02F0 */ or     $a3, $zero, $zero
-/* 02F4 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 02F4 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x30($sp)
@@ -261,7 +261,7 @@ glabel DR_CageControl_func_1D8
 /* 0310 */ nop
 /* 0314 */ beqz   $v0, .L358
 /* 0318 */ lw     $gp, 0x30($sp)
-/* 031C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0320 */ sw     $zero, 0x10($sp)
 /* 0324 */ sw     $zero, 0x14($sp)
 /* 0328 */ lw     $t6, 0x0($t6)
@@ -270,18 +270,18 @@ glabel DR_CageControl_func_1D8
 /* 0334 */ lw     $t7, 0x0($t6)
 /* 0338 */ addiu  $a1, $zero, 0x809
 /* 033C */ addiu  $a2, $zero, 0x7F
-/* 0340 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0340 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0344 */ or     $a3, $s0, $zero
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ b      .L37C
 /* 0354 */ lw     $gp, 0x30($sp)
 .L358:
-/* 0358 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0358 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 035C */ lw     $a0, 0x0($s0)
 /* 0360 */ lw     $t8, 0x0($t8)
 /* 0364 */ lw     $t0, 0x0($t8)
-/* 0368 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0368 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x30($sp)

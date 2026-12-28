@@ -24,18 +24,18 @@ got_import bzero, 0x24
 got_import func_8002674C, 0x28
 got_import func_8003CD7C, 0x2C
 got_import sqrtf, 0x30
-got_import func_800160E0, 0x34
+got_import arctan2f, 0x34
 got_import func_80014D34, 0x38
 got_import func_80016348, 0x3C
 got_import D_8008C950, 0x40
-got_import func_800155C4, 0x44
+got_import mathRnd, 0x44
 got_import func_800348A0, 0x48
 got_import func_80023914, 0x4C
 got_import func_80022338, 0x50
 got_import D_8008C958, 0x54
 got_import func_80024108, 0x58
 got_import func_80034804, 0x5C
-got_import D_8008C9A4, 0x60
+got_import gDLL_amsfx, 0x60
 got_import func_800269CC, 0x64
 got_import menuSet, 0x68
 got_import D_8008CA24, 0x6C
@@ -530,7 +530,7 @@ glabel KamerianBoss_func_558
 /* 06D8 */ add.s  $f10, $f14, $f14
 .L6DC:
 /* 06DC */ mul.s  $f6, $f22, $f14
-/* 06E0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 06E0 */ lw     $t9, GOT_arctan2f($gp)
 /* 06E4 */ div.s  $f8, $f20, $f10
 /* 06E8 */ jalr   $t9
 /* 06EC */ sub.s  $f12, $f6, $f8
@@ -708,7 +708,7 @@ glabel KamerianBoss_func_7C0
 /* 0974 */ b      .L9F8
 /* 0978 */ sh     $t9, 0x34($s0)
 .L97C:
-/* 097C */ lw     $t9, GOT_func_800155C4($gp)
+/* 097C */ lw     $t9, GOT_mathRnd($gp)
 /* 0980 */ addiu  $a0, $zero, 0x10E
 /* 0984 */ addiu  $a1, $zero, 0x174
 /* 0988 */ jalr   $t9
@@ -800,7 +800,7 @@ glabel KamerianBoss_func_A0C
 /* 0AC4 */ b      .LCAC
 /* 0AC8 */ sh     $t9, 0x0($a3)
 .LACC:
-/* 0ACC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0ACC */ lw     $t9, GOT_mathRnd($gp)
 /* 0AD0 */ addiu  $a0, $zero, 0x5A
 /* 0AD4 */ sw     $a2, 0x90($sp)
 /* 0AD8 */ jalr   $t9
@@ -1079,7 +1079,7 @@ glabel KamerianBoss_func_E94
 .LECC:
 /* 0ECC */ addiu  $a2, $zero, 0x6
 .LED0:
-/* 0ED0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0ED0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0ED4 */ or     $a0, $zero, $zero
 /* 0ED8 */ addiu  $a1, $zero, 0x4
 /* 0EDC */ sw     $a2, 0x20($sp)
@@ -1092,7 +1092,7 @@ glabel KamerianBoss_func_E94
 /* 0EF8 */ addu   $v1, $v0, $a2
 /* 0EFC */ addiu  $t9, $v1, 0x1
 /* 0F00 */ sw     $t9, 0x40($sp)
-/* 0F04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F04 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F08 */ sw     $v1, 0x44($sp)
 /* 0F0C */ addiu  $a1, $zero, 0x3E8
 /* 0F10 */ jalr   $t9
@@ -1441,7 +1441,7 @@ glabel KamerianBoss_control
 /* 1404 */ b      .L154C
 /* 1408 */ lw     $gp, 0x68($sp)
 .L140C:
-/* 140C */ lw     $s6, GOT_D_8008C9A4($gp)
+/* 140C */ lw     $s6, GOT_gDLL_amsfx($gp)
 /* 1410 */ ori    $t2, $v0, 0x40
 /* 1414 */ sb     $t2, 0x1($s4)
 /* 1418 */ lw     $t4, 0x0($s6)
@@ -1451,7 +1451,7 @@ glabel KamerianBoss_control
 /* 1428 */ lw     $t3, 0x0($t4)
 /* 142C */ or     $a0, $s2, $zero
 /* 1430 */ addiu  $a1, $zero, 0x9AE
-/* 1434 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1434 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1438 */ addiu  $a2, $zero, 0x7F
 /* 143C */ or     $a3, $zero, $zero
 /* 1440 */ jalr   $t9
@@ -1462,14 +1462,14 @@ glabel KamerianBoss_control
 /* 1454 */ lw     $a0, 0x0($s4)
 /* 1458 */ lw     $t5, 0x0($s6)
 /* 145C */ lw     $t6, 0x0($t5)
-/* 1460 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 1460 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 1464 */ jalr   $t9
 /* 1468 */ nop
 /* 146C */ lw     $gp, 0x68($sp)
 /* 1470 */ b      .L154C
 /* 1474 */ sw     $zero, 0x3C($s4)
 .L1478:
-/* 1478 */ lw     $s6, GOT_D_8008C9A4($gp)
+/* 1478 */ lw     $s6, GOT_gDLL_amsfx($gp)
 /* 147C */ ori    $t8, $v0, 0x20
 /* 1480 */ sb     $t8, 0x1($s4)
 /* 1484 */ lw     $t0, 0x0($s6)
@@ -1479,7 +1479,7 @@ glabel KamerianBoss_control
 /* 1494 */ lw     $t1, 0x0($t0)
 /* 1498 */ or     $a0, $s2, $zero
 /* 149C */ addiu  $a1, $zero, 0x9AE
-/* 14A0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 14A0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 14A4 */ addiu  $a2, $zero, 0x7F
 /* 14A8 */ or     $a3, $zero, $zero
 /* 14AC */ jalr   $t9
@@ -1490,14 +1490,14 @@ glabel KamerianBoss_control
 /* 14C0 */ lw     $a0, 0x0($s4)
 /* 14C4 */ lw     $t2, 0x0($s6)
 /* 14C8 */ lw     $t4, 0x0($t2)
-/* 14CC */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 14CC */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 14D0 */ jalr   $t9
 /* 14D4 */ nop
 /* 14D8 */ lw     $gp, 0x68($sp)
 /* 14DC */ b      .L154C
 /* 14E0 */ sw     $zero, 0x40($s4)
 .L14E4:
-/* 14E4 */ lw     $s6, GOT_D_8008C9A4($gp)
+/* 14E4 */ lw     $s6, GOT_gDLL_amsfx($gp)
 /* 14E8 */ ori    $t5, $v0, 0x4
 /* 14EC */ sb     $t5, 0x1($s4)
 /* 14F0 */ lw     $t6, 0x0($s6)
@@ -1507,7 +1507,7 @@ glabel KamerianBoss_control
 /* 1500 */ lw     $t7, 0x0($t6)
 /* 1504 */ or     $a0, $s2, $zero
 /* 1508 */ addiu  $a1, $zero, 0x9AE
-/* 150C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 150C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1510 */ addiu  $a2, $zero, 0x7F
 /* 1514 */ or     $a3, $zero, $zero
 /* 1518 */ jalr   $t9
@@ -1518,7 +1518,7 @@ glabel KamerianBoss_control
 /* 152C */ lw     $a0, 0x0($s4)
 /* 1530 */ lw     $t8, 0x0($s6)
 /* 1534 */ lw     $t0, 0x0($t8)
-/* 1538 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 1538 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 153C */ jalr   $t9
 /* 1540 */ nop
 /* 1544 */ lw     $gp, 0x68($sp)
@@ -1536,7 +1536,7 @@ glabel KamerianBoss_control
 /* 156C */ srl    $a0, $t1, 31
 /* 1570 */ swc1   $f26, 0x28($s4)
 .L1574:
-/* 1574 */ lw     $s6, GOT_D_8008C9A4($gp)
+/* 1574 */ lw     $s6, GOT_gDLL_amsfx($gp)
 /* 1578 */ beqz   $a0, .L1584
 /* 157C */ or     $s0, $zero, $zero
 /* 1580 */ addiu  $s0, $zero, 0x1
@@ -1579,7 +1579,7 @@ glabel KamerianBoss_control
 /* 1608 */ lw     $t1, 0x0($s6)
 /* 160C */ sw     $zero, 0x10($sp)
 /* 1610 */ lw     $t2, 0x0($t1)
-/* 1614 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1614 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1618 */ jalr   $t9
 /* 161C */ nop
 /* 1620 */ lw     $gp, 0x68($sp)
@@ -1660,7 +1660,7 @@ glabel KamerianBoss_control
 /* 173C */ lw     $t2, 0x0($t1)
 /* 1740 */ or     $a0, $s2, $zero
 /* 1744 */ addiu  $a1, $zero, 0x9AA
-/* 1748 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1748 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 174C */ addiu  $a2, $zero, 0x7F
 /* 1750 */ or     $a3, $zero, $zero
 /* 1754 */ jalr   $t9
@@ -1717,7 +1717,7 @@ glabel KamerianBoss_control
 /* 1818 */ lw     $t2, 0x0($t1)
 /* 181C */ lw     $gp, 0x68($sp)
 /* 1820 */ or     $a0, $s2, $zero
-/* 1824 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 1824 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1828 */ addiu  $a1, $zero, 0x9AB
 /* 182C */ addiu  $a2, $zero, 0x7F
 /* 1830 */ jalr   $t9
@@ -1761,7 +1761,7 @@ glabel KamerianBoss_control
 /* 18C0 */ lw     $t6, 0x0($t5)
 /* 18C4 */ or     $a0, $s2, $zero
 /* 18C8 */ addiu  $a1, $zero, 0x9AA
-/* 18CC */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 18CC */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 18D0 */ addiu  $a2, $zero, 0x7F
 /* 18D4 */ or     $a3, $zero, $zero
 /* 18D8 */ jalr   $t9
@@ -1818,7 +1818,7 @@ glabel KamerianBoss_control
 /* 199C */ lw     $t6, 0x0($t5)
 /* 19A0 */ lw     $gp, 0x68($sp)
 /* 19A4 */ or     $a0, $s2, $zero
-/* 19A8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 19A8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 19AC */ addiu  $a1, $zero, 0x9AB
 /* 19B0 */ addiu  $a2, $zero, 0x7F
 /* 19B4 */ jalr   $t9
@@ -1868,7 +1868,7 @@ glabel KamerianBoss_control
 /* 1A5C */ sw     $zero, 0x14($sp)
 /* 1A60 */ sw     $zero, 0x10($sp)
 /* 1A64 */ lw     $t6, 0x0($t5)
-/* 1A68 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1A68 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1A6C */ jalr   $t9
 /* 1A70 */ nop
 /* 1A74 */ lw     $t7, 0x0($s6)
@@ -1878,7 +1878,7 @@ glabel KamerianBoss_control
 /* 1A84 */ lw     $t8, 0x0($t7)
 /* 1A88 */ lw     $gp, 0x68($sp)
 /* 1A8C */ or     $a0, $s2, $zero
-/* 1A90 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1A90 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1A94 */ addiu  $a1, $zero, 0x9AD
 /* 1A98 */ addiu  $a2, $zero, 0x7F
 /* 1A9C */ jalr   $t9
@@ -1928,7 +1928,7 @@ glabel KamerianBoss_control
 /* 1B44 */ sw     $zero, 0x14($sp)
 /* 1B48 */ sw     $zero, 0x10($sp)
 /* 1B4C */ lw     $t8, 0x0($t7)
-/* 1B50 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1B50 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1B54 */ jalr   $t9
 /* 1B58 */ nop
 /* 1B5C */ lw     $t0, 0x0($s6)
@@ -1938,7 +1938,7 @@ glabel KamerianBoss_control
 /* 1B6C */ lw     $t1, 0x0($t0)
 /* 1B70 */ lw     $gp, 0x68($sp)
 /* 1B74 */ or     $a0, $s2, $zero
-/* 1B78 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1B78 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1B7C */ addiu  $a1, $zero, 0x9AD
 /* 1B80 */ addiu  $a2, $zero, 0x7F
 /* 1B84 */ jalr   $t9

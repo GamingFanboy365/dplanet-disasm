@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
-got_import D_8008C9E4, 0x18
-got_import D_8008C9C8, 0x1C
+got_import gDLL_curves, 0x18
+got_import gDLL_objfsa, 0x1C
 got_import func_80030EF0, 0x20
 got_import func_80023914, 0x24
 got_import func_80016298, 0x28
@@ -26,16 +26,16 @@ got_import D_8008C958, 0x2C
 got_import func_80032A08, 0x30
 got_import func_80035000, 0x34
 got_import func_80031080, 0x38
-got_import func_800156B8, 0x3C
-got_import func_80014ED0, 0x40
+got_import mtxfFromTransform, 0x3C
+got_import mtxfTransformPoint, 0x40
 got_import func_8004D844, 0x44
 got_import func_80023D30, 0x48
 got_import D_8008C960, 0x4C
-got_import func_800160E0, 0x50
+got_import arctan2f, 0x50
 got_import sqrtf, 0x54
 got_import func_8002493C, 0x58
 got_import func_800053B0, 0x5C
-got_import func_800155C4, 0x60
+got_import mathRnd, 0x60
 dll_gp_relocs
     .word WCTrex_func_0
     .word WCTrex_ctor
@@ -183,7 +183,7 @@ glabel WCTrex_setup
 /* 01D4 */ lw     $gp, 0x28($sp)
 /* 01D8 */ lbu    $t3, 0x7F5($s0)
 /* 01DC */ addiu  $t2, $zero, -0x1
-/* 01E0 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 01E0 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 01E4 */ ori    $t1, $t3, 0x22
 /* 01E8 */ sb     $t1, 0x7F5($s0)
 /* 01EC */ lw     $t5, 0x0($t5)
@@ -192,19 +192,19 @@ glabel WCTrex_setup
 /* 01F8 */ lw     $t8, 0x0($t5)
 /* 01FC */ or     $a1, $s1, $zero
 /* 0200 */ lui    $a2, 0x447A
-/* 0204 */ lw     $t9, 0x8C($t8)  # D_8008C9E4[34]
+/* 0204 */ lw     $t9, 0x8C($t8)  # gDLL_curves[34]
 /* 0208 */ addiu  $a3, $sp, 0x38
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x28($sp)
 /* 0218 */ or     $a0, $s1, $zero
 /* 021C */ or     $a1, $s0, $zero
-/* 0220 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0220 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0224 */ addiu  $a2, $zero, 0x4
 /* 0228 */ addiu  $a3, $zero, 0x4
 /* 022C */ lw     $t6, 0x0($t6)
 /* 0230 */ lw     $t7, 0x0($t6)
-/* 0234 */ lw     $t9, 0x4($t7)  # D_8008C9C8[0]
+/* 0234 */ lw     $t9, 0x4($t7)  # gDLL_objfsa[0]
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x28($sp)
@@ -244,7 +244,7 @@ glabel WCTrex_control
 /* 02BC */ lw     $gp, 0x28($sp)
 /* 02C0 */ lw     $t6, 0x0($s0)
 /* 02C4 */ lui    $at, 0x200
-/* 02C8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 02C8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 02CC */ lw     $t8, GOT_bss($gp)
 /* 02D0 */ lw     $t9, GOT_bss($gp)
 /* 02D4 */ or     $t7, $t6, $at
@@ -259,7 +259,7 @@ glabel WCTrex_control
 /* 02F8 */ lw     $t1, 0x0($t0)
 /* 02FC */ lwc1   $f2, 0x0($at)
 /* 0300 */ or     $a0, $s1, $zero
-/* 0304 */ lw     $t9, 0x8($t1)  # D_8008C9C8[1]
+/* 0304 */ lw     $t9, 0x8($t1)  # gDLL_objfsa[1]
 /* 0308 */ mfc1   $a2, $f2
 /* 030C */ mfc1   $a3, $f2
 /* 0310 */ jalr   $t9
@@ -393,7 +393,7 @@ glabel WCTrex_func_4A8
 /* 04C0 */ sw     $ra, 0x2C($sp)
 /* 04C4 */ sw     $gp, 0x28($sp)
 /* 04C8 */ lwc1   $f4, 0xC($s0)
-/* 04CC */ lw     $t9, GOT_func_800156B8($gp)
+/* 04CC */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 04D0 */ lui    $at, 0x3F80
 /* 04D4 */ swc1   $f4, 0x8C($sp)
 /* 04D8 */ lwc1   $f6, 0x10($s0)
@@ -415,7 +415,7 @@ glabel WCTrex_func_4A8
 /* 0518 */ mtc1   $zero, $f0
 /* 051C */ addiu  $t9, $sp, 0x3C
 /* 0520 */ sw     $t9, 0x10($sp)
-/* 0524 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0524 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0528 */ addiu  $t0, $sp, 0x38
 /* 052C */ addiu  $t1, $sp, 0x34
 /* 0530 */ mfc1   $a1, $f0
@@ -522,7 +522,7 @@ glabel WCTrex_func_608
 /* 06A4 */ swc1   $f16, 0xC($s0)
 /* 06A8 */ lwc1   $f18, 0x70($v0)
 /* 06AC */ swc1   $f18, 0x14($s0)
-/* 06B0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 06B0 */ lw     $t9, GOT_arctan2f($gp)
 /* 06B4 */ lwc1   $f14, 0x7C($v0)
 /* 06B8 */ lwc1   $f12, 0x74($v0)
 /* 06BC */ neg.s  $f14, $f14
@@ -576,7 +576,7 @@ glabel WCTrex_func_728
 /* 0774 */ lw     $at, GOT_ro($gp)
 /* 0778 */ lwc1   $f4, %lo(ro_24)($at)
 /* 077C */ swc1   $f4, 0x298($a0)
-/* 0780 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0780 */ lw     $t9, GOT_arctan2f($gp)
 /* 0784 */ lwc1   $f8, 0xC($v1)
 /* 0788 */ lwc1   $f6, 0xC($v0)
 /* 078C */ lwc1   $f16, 0x14($v1)
@@ -628,13 +628,13 @@ glabel WCTrex_func_800
 /* 0828 */ beqz   $t6, .L85C
 /* 082C */ nop
 /* 0830 */ lbu    $t7, 0x938($s0)
-/* 0834 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 0834 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0838 */ addiu  $a2, $zero, 0x2
 /* 083C */ andi   $t8, $t7, 0xFFFE
 /* 0840 */ sb     $t8, 0x938($s0)
 /* 0844 */ lw     $t9, 0x0($t9)
 /* 0848 */ lw     $t0, 0x0($t9)
-/* 084C */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 084C */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x18($sp)
@@ -651,10 +651,10 @@ glabel WCTrex_func_800
 /* 0880 */ beql   $t1, $zero, .L8A8
 /* 0884 */ lui    $at, 0x4348
 .L888:
-/* 0888 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 0888 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 088C */ lw     $t2, 0x0($t2)
 /* 0890 */ lw     $t3, 0x0($t2)
-/* 0894 */ lw     $t9, 0x90($t3)  # D_8008C9E4[35]
+/* 0894 */ lw     $t9, 0x90($t3)  # gDLL_curves[35]
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x18($sp)
@@ -688,14 +688,14 @@ glabel WCTrex_func_8DC
 /* 0900 */ beqz   $t6, .L93C
 /* 0904 */ nop
 /* 0908 */ lbu    $t7, 0x938($v1)
-/* 090C */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 090C */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0910 */ addiu  $a2, $zero, 0x1
 /* 0914 */ ori    $t8, $t7, 0x1
 /* 0918 */ sb     $t8, 0x938($v1)
 /* 091C */ lw     $t9, 0x0($t9)
 /* 0920 */ sw     $v1, 0x24($sp)
 /* 0924 */ lw     $t0, 0x0($t9)
-/* 0928 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 0928 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 092C */ jalr   $t9
 /* 0930 */ nop
 /* 0934 */ lw     $gp, 0x18($sp)
@@ -728,7 +728,7 @@ glabel WCTrex_func_8DC
 /* 0998 */ nop
 /* 099C */ bc1f   .L9D4
 /* 09A0 */ nop
-/* 09A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 09A8 */ addiu  $a0, $zero, 0x78
 /* 09AC */ addiu  $a1, $zero, 0xFA
 /* 09B0 */ jalr   $t9
@@ -759,13 +759,13 @@ glabel WCTrex_func_9E4
 /* 0A08 */ beql   $t6, $zero, .LA44
 /* 0A0C */ lb     $t1, 0x33A($a1)
 /* 0A10 */ lbu    $t7, 0x938($v0)
-/* 0A14 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 0A14 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0A18 */ addiu  $a2, $zero, 0x3
 /* 0A1C */ andi   $t8, $t7, 0xFFFE
 /* 0A20 */ sb     $t8, 0x938($v0)
 /* 0A24 */ lw     $t9, 0x0($t9)
 /* 0A28 */ lw     $t0, 0x0($t9)
-/* 0A2C */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 0A2C */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 0A30 */ jalr   $t9
 /* 0A34 */ nop
 /* 0A38 */ b      .LA54

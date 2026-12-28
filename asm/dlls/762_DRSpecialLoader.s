@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80023914, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_800147EC, 0x18
 got_import func_8001621C, 0x1C
 got_import func_80014670, 0x20
@@ -73,27 +73,27 @@ glabel DRSpecialLoader_control
 /* 0080 */ addiu  $at, $zero, 0x419
 /* 0084 */ bne    $t8, $at, .LBC
 /* 0088 */ nop
-/* 008C */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 008C */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 0090 */ lw     $t0, 0x28($sp)
 /* 0094 */ addiu  $a1, $zero, 0x9
 /* 0098 */ lw     $t1, 0x0($t1)
 /* 009C */ addiu  $a2, $zero, 0x1
 /* 00A0 */ lb     $a0, 0xAC($t0)
 /* 00A4 */ lw     $t2, 0x0($t1)
-/* 00A8 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 00A8 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ b      .L164
 /* 00B8 */ lw     $gp, 0x18($sp)
 .LBC:
-/* 00BC */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 00BC */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 00C0 */ lw     $t3, 0x28($sp)
 /* 00C4 */ addiu  $a1, $zero, 0x9
 /* 00C8 */ lw     $t4, 0x0($t4)
 /* 00CC */ or     $a2, $zero, $zero
 /* 00D0 */ lb     $a0, 0xAC($t3)
 /* 00D4 */ lw     $t5, 0x0($t4)
-/* 00D8 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 00D8 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)

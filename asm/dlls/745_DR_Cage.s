@@ -21,14 +21,14 @@ got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
 got_import func_800233F4, 0x1C
 got_import func_800213EC, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80031238, 0x28
 got_import func_800311E4, 0x2C
 got_import sqrtf, 0x30
-got_import func_800160E0, 0x34
-got_import func_80016110, 0x38
+got_import arctan2f, 0x34
+got_import sinCosF_A, 0x38
 got_import D_8008C958, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import func_80025F40, 0x44
 got_import func_80023914, 0x48
 got_import func_80035000, 0x4C
@@ -184,22 +184,22 @@ glabel DR_Cage_control
 /* 01E8 */ beqz   $v0, .L278
 /* 01EC */ lw     $gp, 0x30($sp)
 /* 01F0 */ lbu    $t7, 0x14($s1)
-/* 01F4 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 01F4 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 01F8 */ lw     $a0, 0x8($s1)
 /* 01FC */ ori    $t8, $t7, 0x80
 /* 0200 */ sb     $t8, 0x14($s1)
 /* 0204 */ lw     $t9, 0x0($t9)
 /* 0208 */ lw     $t0, 0x0($t9)
-/* 020C */ lw     $t9, 0x24($t0)  # D_8008C9A4[8]
+/* 020C */ lw     $t9, 0x24($t0)  # gDLL_amsfx[8]
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ bnez   $v0, .L240
 /* 021C */ lw     $gp, 0x30($sp)
-/* 0220 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0220 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0224 */ lw     $a0, 0x8($s1)
 /* 0228 */ lw     $t1, 0x0($t1)
 /* 022C */ lw     $t2, 0x0($t1)
-/* 0230 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0230 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x30($sp)
@@ -286,20 +286,20 @@ glabel DR_Cage_control
 /* 0368 */ swc1   $f0, 0x5C($sp)
 /* 036C */ bc1f   .L3BC
 /* 0370 */ nop
-/* 0374 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0374 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0378 */ lw     $a0, 0x8($s1)
 /* 037C */ lw     $t6, 0x0($t6)
 /* 0380 */ lw     $t7, 0x0($t6)
-/* 0384 */ lw     $t9, 0x24($t7)  # D_8008C9A4[8]
+/* 0384 */ lw     $t9, 0x24($t7)  # gDLL_amsfx[8]
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ bnez   $v0, .L91C
 /* 0394 */ lw     $gp, 0x30($sp)
-/* 0398 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0398 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 039C */ lw     $a0, 0x8($s1)
 /* 03A0 */ lw     $t8, 0x0($t8)
 /* 03A4 */ lw     $t0, 0x0($t8)
-/* 03A8 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 03A8 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ b      .L91C
@@ -310,7 +310,7 @@ glabel DR_Cage_control
 /* 03C4 */ lwc1   $f18, %lo(ro_64)($at)
 /* 03C8 */ mul.s  $f6, $f10, $f18
 /* 03CC */ swc1   $f6, 0x24($s0)
-/* 03D0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 03D0 */ lw     $t9, GOT_arctan2f($gp)
 /* 03D4 */ sw     $v1, 0x6C($sp)
 /* 03D8 */ lwc1   $f14, 0x88($sp)
 /* 03DC */ jalr   $t9
@@ -318,7 +318,7 @@ glabel DR_Cage_control
 /* 03E4 */ lw     $gp, 0x30($sp)
 /* 03E8 */ sll    $a0, $v0, 16
 /* 03EC */ sra    $t1, $a0, 16
-/* 03F0 */ lw     $t9, GOT_func_80016110($gp)
+/* 03F0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 03F4 */ sh     $v0, 0x82($sp)
 /* 03F8 */ or     $a0, $t1, $zero
 /* 03FC */ jalr   $t9
@@ -337,7 +337,7 @@ glabel DR_Cage_control
 /* 0430 */ lwc1   $f4, %lo(ro_6C)($at)
 /* 0434 */ mul.s  $f16, $f8, $f4
 /* 0438 */ swc1   $f16, 0x2C($s0)
-/* 043C */ lw     $t9, GOT_func_800160E0($gp)
+/* 043C */ lw     $t9, GOT_arctan2f($gp)
 /* 0440 */ lwc1   $f14, 0x88($sp)
 /* 0444 */ lwc1   $f12, 0x8C($sp)
 /* 0448 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel DR_Cage_control
 /* 0450 */ lw     $gp, 0x30($sp)
 /* 0454 */ sll    $a0, $v0, 16
 /* 0458 */ sra    $t2, $a0, 16
-/* 045C */ lw     $t9, GOT_func_80016110($gp)
+/* 045C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0460 */ sh     $v0, 0x80($sp)
 /* 0464 */ or     $a0, $t2, $zero
 /* 0468 */ jalr   $t9
@@ -464,16 +464,16 @@ glabel DR_Cage_control
 .L614:
 /* 0614 */ sh     $v0, 0x2($s0)
 .L618:
-/* 0618 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0618 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 061C */ lw     $a0, 0x8($s1)
 /* 0620 */ lw     $t9, 0x0($t9)
 /* 0624 */ lw     $t1, 0x0($t9)
-/* 0628 */ lw     $t9, 0x24($t1)  # D_8008C9A4[8]
+/* 0628 */ lw     $t9, 0x24($t1)  # gDLL_amsfx[8]
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ bnez   $v0, .L674
 /* 0638 */ lw     $gp, 0x30($sp)
-/* 063C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 063C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0640 */ sw     $zero, 0x10($sp)
 /* 0644 */ sw     $zero, 0x14($sp)
 /* 0648 */ lw     $t2, 0x0($t2)
@@ -482,7 +482,7 @@ glabel DR_Cage_control
 /* 0654 */ lw     $t3, 0x0($t2)
 /* 0658 */ addiu  $a1, $zero, 0x86B
 /* 065C */ addiu  $a2, $zero, 0x7F
-/* 0660 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0660 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0664 */ addiu  $a3, $s1, 0x8
 /* 0668 */ jalr   $t9
 /* 066C */ nop
@@ -530,13 +530,13 @@ glabel DR_Cage_control
 .L704:
 /* 0704 */ or     $v1, $v0, $zero
 .L708:
-/* 0708 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0708 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 070C */ lw     $a0, 0x8($s1)
 /* 0710 */ sw     $a2, 0x44($sp)
 /* 0714 */ lw     $t5, 0x0($t5)
 /* 0718 */ andi   $a1, $v1, 0xFF
 /* 071C */ lw     $t6, 0x0($t5)
-/* 0720 */ lw     $t9, 0x14($t6)  # D_8008C9A4[4]
+/* 0720 */ lw     $t9, 0x14($t6)  # gDLL_amsfx[4]
 /* 0724 */ jalr   $t9
 /* 0728 */ nop
 /* 072C */ lw     $a2, 0x44($sp)
@@ -555,13 +555,13 @@ glabel DR_Cage_control
 .L75C:
 /* 075C */ or     $a1, $v0, $zero
 .L760:
-/* 0760 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0760 */ lw     $t9, GOT_mathRnd($gp)
 /* 0764 */ or     $a0, $zero, $zero
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ bnez   $v0, .L7D8
 /* 0774 */ lw     $gp, 0x30($sp)
-/* 0778 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0778 */ lw     $t9, GOT_mathRnd($gp)
 /* 077C */ or     $a0, $zero, $zero
 /* 0780 */ addiu  $a1, $zero, 0x1
 /* 0784 */ jalr   $t9
@@ -573,7 +573,7 @@ glabel DR_Cage_control
 .L79C:
 /* 079C */ addiu  $v0, $zero, 0x86D
 .L7A0:
-/* 07A0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 07A0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 07A4 */ sw     $zero, 0x10($sp)
 /* 07A8 */ sw     $zero, 0x14($sp)
 /* 07AC */ lw     $t8, 0x0($t8)
@@ -582,7 +582,7 @@ glabel DR_Cage_control
 /* 07B8 */ lw     $t0, 0x0($t8)
 /* 07BC */ andi   $a1, $v0, 0xFFFF
 /* 07C0 */ addiu  $a2, $zero, 0x7F
-/* 07C4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 07C4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 07C8 */ or     $a3, $zero, $zero
 /* 07CC */ jalr   $t9
 /* 07D0 */ nop
@@ -749,7 +749,7 @@ glabel DR_Cage_update
 /* 0A1C */ bnel   $v0, $at, .LAD8
 /* 0A20 */ lw     $ra, 0x2C($sp)
 .LA24:
-/* 0A24 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0A24 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0A28 */ sw     $zero, 0x10($sp)
 /* 0A2C */ sw     $zero, 0x14($sp)
 /* 0A30 */ lw     $t0, 0x0($t0)
@@ -758,7 +758,7 @@ glabel DR_Cage_update
 /* 0A3C */ lw     $t1, 0x0($t0)
 /* 0A40 */ addiu  $a1, $zero, 0x857
 /* 0A44 */ addiu  $a2, $zero, 0x7F
-/* 0A48 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0A48 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0A4C */ or     $a3, $zero, $zero
 /* 0A50 */ jalr   $t9
 /* 0A54 */ nop

@@ -16,9 +16,9 @@ dll_export checkpoint4_func_278  # 7
 dll_header_end
 
 dll_got
-got_import func_800156B8, 0x10
-got_import func_80014ED0, 0x14
-got_import func_800155C4, 0x18
+got_import mtxfFromTransform, 0x10
+got_import mtxfTransformPoint, 0x14
+got_import mathRnd, 0x18
 got_import func_80035000, 0x1C
 dll_gp_relocs
     .word checkpoint4_setup
@@ -80,7 +80,7 @@ glabel checkpoint4_setup
 /* 00A8 */ sll    $t9, $t8, 8
 /* 00AC */ sh     $t9, 0x0($s3)
 /* 00B0 */ lh     $t0, 0x0($s3)
-/* 00B4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 00B4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 00B8 */ sh     $t0, 0x84($sp)
 /* 00BC */ lh     $t1, 0x2($s3)
 /* 00C0 */ sh     $t1, 0x86($sp)
@@ -96,7 +96,7 @@ glabel checkpoint4_setup
 /* 00E8 */ lw     $gp, 0x38($sp)
 /* 00EC */ lw     $v0, 0x9C($sp)
 /* 00F0 */ mtc1   $zero, $f2
-/* 00F4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 00F4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 00F8 */ addiu  $t3, $v0, 0x10
 /* 00FC */ addiu  $t4, $v0, 0x14
 /* 0100 */ addiu  $t5, $v0, 0x18
@@ -131,7 +131,7 @@ glabel checkpoint4_setup
 /* 0174 */ mul.s  $f10, $f16, $f4
 /* 0178 */ swc1   $f10, 0x20($s1)
 .L17C:
-/* 017C */ lw     $t9, GOT_func_800155C4($gp)
+/* 017C */ lw     $t9, GOT_mathRnd($gp)
 /* 0180 */ or     $a0, $zero, $zero
 /* 0184 */ addiu  $a1, $zero, 0xF0
 /* 0188 */ jalr   $t9

@@ -18,7 +18,7 @@ dll_got
 got_import func_80021150, 0x10
 got_import D_8008C950, 0x14
 got_import func_800233F4, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_800213EC, 0x20
 got_import func_800239C0, 0x24
 got_import func_80035000, 0x28
@@ -162,20 +162,20 @@ glabel IMSpaceRingGen_control
 /* 01BC */ swc1   $f6, 0xC($v0)
 /* 01C0 */ lwc1   $f8, 0x14($s1)
 /* 01C4 */ swc1   $f8, 0x10($v0)
-/* 01C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x40($sp)
 /* 01D8 */ sb     $v0, 0x18($s0)
 /* 01DC */ addiu  $a0, $zero, 0xC8
-/* 01E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01E4 */ addiu  $a1, $zero, 0x190
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lw     $gp, 0x40($sp)
 /* 01F4 */ sh     $v0, 0x1A($s0)
 /* 01F8 */ or     $a0, $zero, $zero
-/* 01FC */ lw     $t9, GOT_func_800155C4($gp)
+/* 01FC */ lw     $t9, GOT_mathRnd($gp)
 /* 0200 */ addiu  $a1, $zero, 0x1
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
@@ -185,7 +185,7 @@ glabel IMSpaceRingGen_control
 /* 0218 */ negu   $t9, $t3
 /* 021C */ sh     $t9, 0x1A($s0)
 .L220:
-/* 0220 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0220 */ lw     $t9, GOT_mathRnd($gp)
 /* 0224 */ addiu  $a0, $zero, 0xC8
 /* 0228 */ addiu  $a1, $zero, 0x190
 /* 022C */ jalr   $t9
@@ -193,7 +193,7 @@ glabel IMSpaceRingGen_control
 /* 0234 */ lw     $gp, 0x40($sp)
 /* 0238 */ sh     $v0, 0x1C($s0)
 /* 023C */ or     $a0, $zero, $zero
-/* 0240 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0240 */ lw     $t9, GOT_mathRnd($gp)
 /* 0244 */ addiu  $a1, $zero, 0x1
 /* 0248 */ jalr   $t9
 /* 024C */ nop

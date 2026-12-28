@@ -13,9 +13,9 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_800160E0, 0x14
+got_import arctan2f, 0x14
 got_import sqrtf, 0x18
-got_import D_8008C978, 0x1C
+got_import gDLL_camcontrol, 0x1C
 got_import D_8008C950, 0x20
 got_import mmFree, 0x24
 got_import func_80004C5C, 0x28
@@ -110,7 +110,7 @@ glabel dll90_func_18
 /* 0108 */ andi   $t5, $a0, 0x1
 /* 010C */ beqz   $t5, .L150
 /* 0110 */ sub.s  $f14, $f4, $f6
-/* 0114 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0114 */ lw     $t9, GOT_arctan2f($gp)
 /* 0118 */ sw     $v1, 0x48($sp)
 /* 011C */ sw     $t0, 0x4C($sp)
 /* 0120 */ jalr   $t9
@@ -146,7 +146,7 @@ glabel dll90_func_18
 /* 0190 */ lw     $gp, 0x28($sp)
 /* 0194 */ lwc1   $f12, 0x40($sp)
 /* 0198 */ mov.s  $f14, $f0
-/* 019C */ lw     $t9, GOT_func_800160E0($gp)
+/* 019C */ lw     $t9, GOT_arctan2f($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $v1, 0x48($sp)
@@ -224,7 +224,7 @@ glabel dll90_func_278
 /* 02A0 */ lbu    $t6, 0xF5($v0)
 /* 02A4 */ beql   $t6, $zero, .L2F0
 /* 02A8 */ lw     $t1, 0x0($v0)
-/* 02AC */ lw     $t8, GOT_D_8008C978($gp)
+/* 02AC */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 02B0 */ addiu  $t7, $zero, 0xFF
 /* 02B4 */ sw     $t7, 0x18($sp)
 /* 02B8 */ lw     $t8, 0x0($t8)
@@ -233,7 +233,7 @@ glabel dll90_func_278
 /* 02C4 */ lw     $t9, 0x0($t8)
 /* 02C8 */ addiu  $a0, $zero, 0x54
 /* 02CC */ or     $a1, $zero, $zero
-/* 02D0 */ lw     $t9, 0x1C($t9)  # D_8008C978[6]
+/* 02D0 */ lw     $t9, 0x1C($t9)  # gDLL_camcontrol[6]
 /* 02D4 */ addiu  $a2, $zero, 0x1
 /* 02D8 */ or     $a3, $zero, $zero
 /* 02DC */ jalr   $t9
@@ -326,7 +326,7 @@ glabel dll90_func_278
 /* 041C */ andi   $t2, $a0, 0x1
 /* 0420 */ beqz   $t2, .L464
 /* 0424 */ sub.s  $f14, $f4, $f6
-/* 0428 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0428 */ lw     $t9, GOT_arctan2f($gp)
 /* 042C */ sw     $a2, 0x4C($sp)
 /* 0430 */ sw     $a3, 0x50($sp)
 /* 0434 */ sw     $t0, 0x34($sp)
@@ -356,7 +356,7 @@ glabel dll90_func_278
 /* 0490 */ lw     $gp, 0x28($sp)
 /* 0494 */ lwc1   $f12, 0x3C($sp)
 /* 0498 */ mov.s  $f14, $f0
-/* 049C */ lw     $t9, GOT_func_800160E0($gp)
+/* 049C */ lw     $t9, GOT_arctan2f($gp)
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ lw     $a2, 0x4C($sp)
@@ -539,7 +539,7 @@ glabel dll90_func_5D4
 /* 0730 */ lui    $a2, 0x42C8
 /* 0734 */ lw     $v0, GOT_bss($gp)
 /* 0738 */ lw     $at, GOT_ro($gp)
-/* 073C */ lw     $t7, GOT_D_8008C978($gp)
+/* 073C */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 0740 */ addiu  $v0, $v0, %lo(bss_0)
 /* 0744 */ lw     $t6, 0x0($v0)
 /* 0748 */ lwc1   $f2, %lo(ro_0)($at)
@@ -554,7 +554,7 @@ glabel dll90_func_5D4
 /* 076C */ lw     $t8, 0x0($t7)
 /* 0770 */ mfc1   $a3, $f2
 /* 0774 */ addiu  $a1, $v1, 0x40
-/* 0778 */ lw     $t9, 0x34($t8)  # D_8008C978[12]
+/* 0778 */ lw     $t9, 0x34($t8)  # gDLL_camcontrol[12]
 /* 077C */ jalr   $t9
 /* 0780 */ nop
 /* 0784 */ lw     $gp, 0x20($sp)

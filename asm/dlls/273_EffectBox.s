@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_80023B34, 0x10
 got_import func_800147EC, 0x14
-got_import func_80016144, 0x18
-got_import func_80016110, 0x1C
+got_import sinCosF_B, 0x18
+got_import sinCosF_A, 0x1C
 got_import func_80023914, 0x20
 got_import func_8002394C, 0x24
 got_import func_800311E4, 0x28
@@ -116,7 +116,7 @@ glabel EffectBox_control
 /* 010C */ lw     $ra, 0x5C($sp)
 /* 0110 */ lbu    $a0, 0x18($s2)
 .L114:
-/* 0114 */ lw     $t9, GOT_func_80016144($gp)
+/* 0114 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0118 */ sll    $t7, $a0, 8
 /* 011C */ negu   $a0, $t7
 /* 0120 */ sll    $t8, $a0, 16
@@ -125,7 +125,7 @@ glabel EffectBox_control
 /* 012C */ lw     $gp, 0x58($sp)
 /* 0130 */ lbu    $a0, 0x18($s2)
 /* 0134 */ mov.s  $f28, $f0
-/* 0138 */ lw     $t9, GOT_func_80016110($gp)
+/* 0138 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 013C */ sll    $t0, $a0, 8
 /* 0140 */ negu   $a0, $t0
 /* 0144 */ sll    $t1, $a0, 16
@@ -134,7 +134,7 @@ glabel EffectBox_control
 /* 0150 */ lw     $gp, 0x58($sp)
 /* 0154 */ lbu    $a0, 0x19($s2)
 /* 0158 */ mov.s  $f20, $f0
-/* 015C */ lw     $t9, GOT_func_80016144($gp)
+/* 015C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0160 */ sll    $t3, $a0, 8
 /* 0164 */ negu   $a0, $t3
 /* 0168 */ sll    $t4, $a0, 16
@@ -143,7 +143,7 @@ glabel EffectBox_control
 /* 0174 */ lw     $gp, 0x58($sp)
 /* 0178 */ lbu    $a0, 0x19($s2)
 /* 017C */ mov.s  $f22, $f0
-/* 0180 */ lw     $t9, GOT_func_80016110($gp)
+/* 0180 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0184 */ sll    $t6, $a0, 8
 /* 0188 */ negu   $a0, $t6
 /* 018C */ sll    $t7, $a0, 16

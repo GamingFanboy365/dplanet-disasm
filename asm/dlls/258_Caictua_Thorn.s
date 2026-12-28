@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
 got_import func_80022338, 0x20
-got_import func_800160E0, 0x24
+got_import arctan2f, 0x24
 got_import sqrtf, 0x28
 got_import func_800239C0, 0x2C
 got_import func_80023914, 0x30
@@ -30,7 +30,7 @@ got_import func_8002674C, 0x3C
 got_import func_8002394C, 0x40
 got_import func_800013BC, 0x44
 got_import func_80003B70, 0x48
-got_import D_8008C9C4, 0x4C
+got_import gDLL_partfx, 0x4C
 got_import func_80035000, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
@@ -87,7 +87,7 @@ glabel Caictua_Thorn_setup
 /* 0088 */ mul.s  $f8, $f4, $f6
 /* 008C */ swc1   $f8, 0x2C($v0)
 .L90:
-/* 0090 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0090 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0094 */ sw     $zero, 0x10($sp)
 /* 0098 */ sw     $zero, 0x14($sp)
 /* 009C */ lw     $t0, 0x0($t0)
@@ -96,7 +96,7 @@ glabel Caictua_Thorn_setup
 /* 00A8 */ lw     $t1, 0x0($t0)
 /* 00AC */ addiu  $a1, $zero, 0x849
 /* 00B0 */ addiu  $a2, $zero, 0x7F
-/* 00B4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 00B4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 00B8 */ or     $a3, $zero, $zero
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
@@ -166,7 +166,7 @@ glabel Caictua_Thorn_control
 /* 01A8 */ lwc1   $f14, 0x2C($s2)
 /* 01AC */ sub.s  $f10, $f8, $f6
 /* 01B0 */ swc1   $f10, 0x28($s2)
-/* 01B4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 01B4 */ lw     $t9, GOT_arctan2f($gp)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lwc1   $f0, 0x24($s2)
@@ -181,7 +181,7 @@ glabel Caictua_Thorn_control
 /* 01E4 */ lw     $gp, 0x30($sp)
 /* 01E8 */ mov.s  $f12, $f0
 /* 01EC */ lwc1   $f14, 0x28($s2)
-/* 01F0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 01F0 */ lw     $t9, GOT_arctan2f($gp)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ lw     $gp, 0x30($sp)
@@ -212,12 +212,12 @@ glabel Caictua_Thorn_control
 /* 0260 */ lw     $gp, 0x30($sp)
 /* 0264 */ lw     $a0, 0xE0($s2)
 /* 0268 */ or     $a1, $s2, $zero
-/* 026C */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 026C */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0270 */ or     $a2, $v0, $zero
 /* 0274 */ lui    $a3, 0x4316
 /* 0278 */ lw     $t5, 0x0($t5)
 /* 027C */ lw     $t6, 0x0($t5)
-/* 0280 */ lw     $t9, 0x48($t6)  # D_8008C9A4[17]
+/* 0280 */ lw     $t9, 0x48($t6)  # gDLL_amsfx[17]
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x30($sp)
@@ -273,7 +273,7 @@ glabel Caictua_Thorn_control
 /* 034C */ lw     $gp, 0x30($sp)
 /* 0350 */ sw     $zero, 0x10($sp)
 /* 0354 */ sw     $zero, 0x14($sp)
-/* 0358 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0358 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 035C */ sw     $zero, 0x18($sp)
 /* 0360 */ or     $a0, $s2, $zero
 /* 0364 */ lw     $t4, 0x0($t4)
@@ -281,12 +281,12 @@ glabel Caictua_Thorn_control
 /* 036C */ addiu  $a2, $zero, 0x7F
 /* 0370 */ lw     $t5, 0x0($t4)
 /* 0374 */ or     $a3, $zero, $zero
-/* 0378 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0378 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x30($sp)
 /* 0388 */ addiu  $s0, $zero, 0x18
-/* 038C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 038C */ lw     $s1, GOT_gDLL_partfx($gp)
 .L390:
 /* 0390 */ lw     $t7, 0x0($s1)
 /* 0394 */ addiu  $t6, $zero, -0x1
@@ -295,7 +295,7 @@ glabel Caictua_Thorn_control
 /* 03A0 */ lw     $t8, 0x0($t7)
 /* 03A4 */ or     $a0, $s2, $zero
 /* 03A8 */ addiu  $a1, $zero, 0x343
-/* 03AC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 03AC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 03B0 */ or     $a2, $zero, $zero
 /* 03B4 */ addiu  $a3, $zero, 0x1
 /* 03B8 */ jalr   $t9
@@ -315,11 +315,11 @@ glabel Caictua_Thorn_control
 /* 03F0 */ lw     $gp, 0x30($sp)
 /* 03F4 */ beql   $v0, $zero, .L424
 /* 03F8 */ lw     $ra, 0x34($sp)
-/* 03FC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 03FC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0400 */ or     $a0, $v0, $zero
 /* 0404 */ lw     $t1, 0x0($t1)
 /* 0408 */ lw     $t2, 0x0($t1)
-/* 040C */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 040C */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
 /* 0418 */ lw     $gp, 0x30($sp)
@@ -368,7 +368,7 @@ glabel Caictua_Thorn_update
 /* 04B0 */ lw     $gp, 0x28($sp)
 /* 04B4 */ sw     $zero, 0x10($sp)
 /* 04B8 */ sw     $zero, 0x14($sp)
-/* 04BC */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 04BC */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 04C0 */ sw     $zero, 0x18($sp)
 /* 04C4 */ or     $a0, $s0, $zero
 /* 04C8 */ lw     $t9, 0x0($t9)
@@ -376,18 +376,18 @@ glabel Caictua_Thorn_update
 /* 04D0 */ addiu  $a2, $zero, 0x40
 /* 04D4 */ lw     $t0, 0x0($t9)
 /* 04D8 */ or     $a3, $zero, $zero
-/* 04DC */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 04DC */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ lw     $v0, 0xE0($s0)
 /* 04EC */ lw     $gp, 0x28($sp)
 /* 04F0 */ beql   $v0, $zero, .L520
 /* 04F4 */ lw     $ra, 0x2C($sp)
-/* 04F8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 04F8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 04FC */ or     $a0, $v0, $zero
 /* 0500 */ lw     $t1, 0x0($t1)
 /* 0504 */ lw     $t2, 0x0($t1)
-/* 0508 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0508 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 050C */ jalr   $t9
 /* 0510 */ nop
 /* 0514 */ lw     $gp, 0x28($sp)
@@ -438,12 +438,12 @@ glabel Caictua_Thorn_free
 /* 05A8 */ lw     $v0, 0xE0($a1)
 /* 05AC */ beqz   $v0, .L5E0
 /* 05B0 */ nop
-/* 05B4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05B4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05B8 */ sw     $a1, 0x20($sp)
 /* 05BC */ or     $a0, $v0, $zero
 /* 05C0 */ lw     $t6, 0x0($t6)
 /* 05C4 */ lw     $t7, 0x0($t6)
-/* 05C8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 05C8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ lw     $a1, 0x20($sp)

@@ -18,18 +18,18 @@ dll_got
 got_import func_8002674C, 0x10
 got_import func_80026940, 0x14
 got_import func_80026128, 0x18
-got_import D_8008C9E4, 0x1C
+got_import gDLL_curves, 0x1C
 got_import mmAlloc, 0x20
 got_import func_800126E0, 0x24
 got_import dllLoad, 0x28
 got_import func_800053B0, 0x2C
 got_import D_8008C958, 0x30
-got_import func_800160E0, 0x34
+got_import arctan2f, 0x34
 got_import func_80023914, 0x38
 got_import func_80025F40, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import func_800267A4, 0x44
-got_import D_8008C9A8, 0x48
+got_import gDLL_newlfx, 0x48
 got_import func_80030EF0, 0x4C
 got_import func_80022338, 0x50
 got_import func_80035000, 0x54
@@ -37,7 +37,7 @@ got_import func_800311E4, 0x58
 got_import func_80031080, 0x5C
 got_import mmFree, 0x60
 got_import dllFree, 0x64
-got_import D_8008C9A4, 0x68
+got_import gDLL_amsfx, 0x68
 dll_gp_relocs
     .word MMP_barrel_ctor
     .word MMP_barrel_setup
@@ -116,7 +116,7 @@ glabel MMP_barrel_setup
 /* 00E4 */ mtc1   $at, $f0
 /* 00E8 */ swc1   $f4, 0xC($s0)
 /* 00EC */ lwc1   $f6, 0x8($s1)
-/* 00F0 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 00F0 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 00F4 */ addiu  $t9, $zero, 0x1
 /* 00F8 */ swc1   $f6, 0x18($s0)
 /* 00FC */ lwc1   $f8, 0xC($s1)
@@ -150,7 +150,7 @@ glabel MMP_barrel_setup
 /* 016C */ lw     $t6, 0x0($t6)
 /* 0170 */ sw     $t8, 0x10($sp)
 /* 0174 */ lw     $t7, 0x0($t6)
-/* 0178 */ lw     $t9, 0x8C($t7)  # D_8008C9E4[34]
+/* 0178 */ lw     $t9, 0x8C($t7)  # gDLL_curves[34]
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $v1, 0x64($s0)
@@ -242,12 +242,12 @@ glabel MMP_barrel_control
 /* 02C4 */ lw     $t6, 0x10($s0)
 /* 02C8 */ beql   $t6, $zero, .L2FC
 /* 02CC */ lui    $at, 0x40A0
-/* 02D0 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 02D0 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 02D4 */ sw     $a2, 0x44($sp)
 /* 02D8 */ or     $a0, $s0, $zero
 /* 02DC */ lw     $t7, 0x0($t7)
 /* 02E0 */ lw     $t8, 0x0($t7)
-/* 02E4 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 02E4 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ lw     $gp, 0x28($sp)
@@ -293,7 +293,7 @@ glabel MMP_barrel_control
 /* 0384 */ swc1   $f8, 0xC($s1)
 /* 0388 */ lwc1   $f18, 0x70($s0)
 /* 038C */ swc1   $f18, 0x14($s1)
-/* 0390 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0390 */ lw     $t9, GOT_arctan2f($gp)
 /* 0394 */ lwc1   $f14, 0x7C($s0)
 /* 0398 */ lwc1   $f12, 0x74($s0)
 /* 039C */ jalr   $t9
@@ -406,7 +406,7 @@ glabel MMP_barrel_control
 /* 0538 */ b      .L760
 /* 053C */ lw     $gp, 0x28($sp)
 .L540:
-/* 0540 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0540 */ lw     $t9, GOT_mathRnd($gp)
 /* 0544 */ or     $a0, $zero, $zero
 /* 0548 */ addiu  $a1, $zero, 0x2
 /* 054C */ jalr   $t9
@@ -421,7 +421,7 @@ glabel MMP_barrel_control
 /* 0570 */ b      .L760
 /* 0574 */ lw     $gp, 0x28($sp)
 .L578:
-/* 0578 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0578 */ lw     $t9, GOT_mathRnd($gp)
 /* 057C */ or     $a0, $zero, $zero
 /* 0580 */ addiu  $a1, $zero, 0x2
 /* 0584 */ jalr   $t9
@@ -455,7 +455,7 @@ glabel MMP_barrel_control
 /* 05F0 */ lw     $ra, 0x2C($sp)
 /* 05F4 */ lw     $v0, 0x11C($s0)
 /* 05F8 */ addiu  $t9, $zero, 0x2
-/* 05FC */ lw     $t2, GOT_D_8008C9A8($gp)
+/* 05FC */ lw     $t2, GOT_gDLL_newlfx($gp)
 /* 0600 */ lbu    $t6, 0x12($v0)
 /* 0604 */ or     $a0, $s1, $zero
 /* 0608 */ or     $a1, $s1, $zero
@@ -475,7 +475,7 @@ glabel MMP_barrel_control
 /* 0640 */ sw     $zero, 0x14($sp)
 /* 0644 */ sw     $zero, 0x10($sp)
 /* 0648 */ lw     $t3, 0x0($t2)
-/* 064C */ lw     $t9, 0x4($t3)  # D_8008C9A8[0]
+/* 064C */ lw     $t9, 0x4($t3)  # gDLL_newlfx[0]
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lbu    $t4, 0x33($sp)
@@ -634,7 +634,7 @@ glabel MMP_barrel_free
 /* 0878 */ nop
 /* 087C */ lw     $t1, 0x11C($s1)
 /* 0880 */ addiu  $t0, $zero, 0x2
-/* 0884 */ lw     $t4, GOT_D_8008C9A8($gp)
+/* 0884 */ lw     $t4, GOT_gDLL_newlfx($gp)
 /* 0888 */ sb     $t0, 0x12($t1)
 /* 088C */ lw     $t2, 0x11C($s1)
 /* 0890 */ or     $a0, $s0, $zero
@@ -648,7 +648,7 @@ glabel MMP_barrel_free
 /* 08B0 */ sw     $zero, 0x14($sp)
 /* 08B4 */ sw     $zero, 0x10($sp)
 /* 08B8 */ lw     $t5, 0x0($t4)
-/* 08BC */ lw     $t9, 0x4($t5)  # D_8008C9A8[0]
+/* 08BC */ lw     $t9, 0x4($t5)  # gDLL_newlfx[0]
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $gp, 0x28($sp)
@@ -704,7 +704,7 @@ glabel MMP_barrel_func_940
 /* 096C */ addiu  $v0, $v0, %lo(bss_0)
 /* 0970 */ lw     $t6, GOT_data($gp)
 /* 0974 */ lh     $t7, 0x0($v0)
-/* 0978 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0978 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 097C */ lw     $s1, 0xB8($s0)
 /* 0980 */ lw     $t6, %lo(data_8)($t6)
 /* 0984 */ addiu  $t8, $t7, 0x1
@@ -717,7 +717,7 @@ glabel MMP_barrel_func_940
 /* 09A0 */ lw     $t0, 0x0($t9)
 /* 09A4 */ or     $a0, $s0, $zero
 /* 09A8 */ addiu  $a1, $zero, 0x603
-/* 09AC */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 09AC */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 09B0 */ addiu  $a2, $zero, 0x7F
 /* 09B4 */ or     $a3, $zero, $zero
 /* 09B8 */ jalr   $t9
@@ -766,7 +766,7 @@ glabel MMP_barrel_func_940
 /* 0A60 */ lw     $gp, 0x30($sp)
 .LA64:
 /* 0A64 */ lw     $t4, 0x11C($s1)
-/* 0A68 */ lw     $t5, GOT_D_8008C9A8($gp)
+/* 0A68 */ lw     $t5, GOT_gDLL_newlfx($gp)
 /* 0A6C */ ori    $t3, $zero, 0xFFFE
 /* 0A70 */ sh     $t3, 0x10($t4)
 /* 0A74 */ lw     $t5, 0x0($t5)
@@ -776,7 +776,7 @@ glabel MMP_barrel_func_940
 /* 0A84 */ lw     $t6, 0x0($t5)
 /* 0A88 */ or     $a0, $s0, $zero
 /* 0A8C */ or     $a1, $s0, $zero
-/* 0A90 */ lw     $t9, 0x4($t6)  # D_8008C9A8[0]
+/* 0A90 */ lw     $t9, 0x4($t6)  # gDLL_newlfx[0]
 /* 0A94 */ or     $a3, $zero, $zero
 /* 0A98 */ jalr   $t9
 /* 0A9C */ nop

@@ -17,13 +17,13 @@ dll_header_end
 
 dll_got
 got_import func_80031620, 0x10
-got_import D_8008C9D0, 0x14
+got_import gDLL_gametext, 0x14
 got_import strlen, 0x18
 got_import bcopy, 0x1C
 got_import mmFree, 0x20
 got_import func_80031980, 0x24
 got_import func_80010D50, 0x28
-got_import D_8008C9A4, 0x2C
+got_import gDLL_amsfx, 0x2C
 got_import func_80035000, 0x30
 got_import func_80037F9C, 0x34
 got_import func_8003CD7C, 0x38
@@ -98,12 +98,12 @@ glabel KrazoaText_control
 /* 00B4 */ lb     $t6, 0x1($s1)
 /* 00B8 */ bnez   $t6, .L190
 /* 00BC */ nop
-/* 00C0 */ lw     $t7, GOT_D_8008C9D0($gp)
+/* 00C0 */ lw     $t7, GOT_gDLL_gametext($gp)
 /* 00C4 */ sw     $t0, 0x48($sp)
 /* 00C8 */ addiu  $a0, $zero, 0x1
 /* 00CC */ lw     $t7, 0x0($t7)
 /* 00D0 */ lw     $t8, 0x0($t7)
-/* 00D4 */ lw     $t9, 0x14($t8)  # D_8008C9D0[4]
+/* 00D4 */ lw     $t9, 0x14($t8)  # gDLL_gametext[4]
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lw     $t0, 0x48($sp)
@@ -197,7 +197,7 @@ glabel KrazoaText_control
 /* 0228 */ sb     $t6, 0x0($s1)
 /* 022C */ bnel   $t8, $zero, .L270
 /* 0230 */ lb     $t2, 0x0($s1)
-/* 0234 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0234 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0238 */ sw     $zero, 0x10($sp)
 /* 023C */ sw     $zero, 0x14($sp)
 /* 0240 */ lw     $t7, 0x0($t7)
@@ -206,7 +206,7 @@ glabel KrazoaText_control
 /* 024C */ lw     $t9, 0x0($t7)
 /* 0250 */ addiu  $a1, $zero, 0x286
 /* 0254 */ addiu  $a2, $zero, 0x7F
-/* 0258 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0258 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 025C */ addiu  $a3, $s1, 0xAC
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -239,19 +239,19 @@ glabel KrazoaText_control
 /* 02C0 */ lw     $a0, 0xAC($s1)
 /* 02C4 */ beql   $a0, $zero, .L314
 /* 02C8 */ lw     $ra, 0x34($sp)
-/* 02CC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 02CC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 02D0 */ lw     $t3, 0x0($t3)
 /* 02D4 */ lw     $t5, 0x0($t3)
-/* 02D8 */ lw     $t9, 0x24($t5)  # D_8008C9A4[8]
+/* 02D8 */ lw     $t9, 0x24($t5)  # gDLL_amsfx[8]
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ bnez   $v0, .L310
 /* 02E8 */ lw     $gp, 0x30($sp)
-/* 02EC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 02EC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 02F0 */ lw     $a0, 0xAC($s1)
 /* 02F4 */ lw     $t4, 0x0($t4)
 /* 02F8 */ lw     $t6, 0x0($t4)
-/* 02FC */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 02FC */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ lw     $gp, 0x30($sp)
@@ -322,10 +322,10 @@ glabel KrazoaText_free
 /* 03DC */ lw     $a0, 0xAC($a1)
 /* 03E0 */ beql   $a0, $zero, .L408
 /* 03E4 */ lw     $ra, 0x1C($sp)
-/* 03E8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 03E8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 03EC */ lw     $t6, 0x0($t6)
 /* 03F0 */ lw     $t7, 0x0($t6)
-/* 03F4 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 03F4 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ lw     $gp, 0x18($sp)

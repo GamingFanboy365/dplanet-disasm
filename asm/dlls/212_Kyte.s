@@ -37,26 +37,26 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_80039590, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_80014670, 0x1C
 got_import func_80023914, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C994, 0x28
+got_import gDLL_hud, 0x28
 got_import func_80031238, 0x2C
 got_import func_8001625C, 0x30
-got_import func_800155C4, 0x34
-got_import D_8008C9E0, 0x38
+got_import mathRnd, 0x34
+got_import gDLL_walkgroups, 0x38
 got_import func_80035000, 0x3C
 got_import func_80031F6C, 0x40
-got_import func_800160E0, 0x44
+got_import arctan2f, 0x44
 got_import sqrtf, 0x48
 got_import func_80031080, 0x4C
 got_import func_800395D8, 0x50
 got_import func_800267A4, 0x54
 got_import func_80034804, 0x58
 got_func   Kyte_func_B94, 0x5C
-got_import D_8008C9E4, 0x60
-got_import func_80015DAC, 0x64
+got_import gDLL_curves, 0x60
+got_import vec3fRotate, 0x64
 got_import func_80059C40, 0x68
 got_import func_80039870, 0x6C
 got_import func_80039610, 0x70
@@ -79,12 +79,12 @@ got_import func_80031DD8, 0xB0
 got_import func_80026128, 0xB4
 got_import D_8008C950, 0xB8
 got_import func_8001125C, 0xBC
-got_import D_8008C97C, 0xC0
+got_import gDLL_animseq, 0xC0
 got_import dllLoad, 0xC4
 got_import func_800233F4, 0xC8
 got_import func_800213EC, 0xCC
-got_import D_8008C9C4, 0xD0
-got_import D_8008C9A4, 0xD4
+got_import gDLL_partfx, 0xD0
+got_import gDLL_amsfx, 0xD4
 got_import dllFree, 0xD8
 got_import func_80022338, 0xDC
 got_import func_80060B20, 0xE0
@@ -168,10 +168,10 @@ glabel Kyte_setup
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)
-/* 0084 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0084 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0088 */ lw     $t7, 0x0($t7)
 /* 008C */ lw     $t8, 0x0($t7)
-/* 0090 */ lw     $t9, 0x94($t8)  # D_8008C9F4[36]
+/* 0090 */ lw     $t9, 0x94($t8)  # gDLL_gameplay[36]
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $a2, 0x20($sp)
@@ -260,12 +260,12 @@ glabel Kyte_control
 /* 01D4 */ b      .L624
 /* 01D8 */ lw     $gp, 0x28($sp)
 .L1DC:
-/* 01DC */ lw     $t2, GOT_D_8008C994($gp)
+/* 01DC */ lw     $t2, GOT_gDLL_hud($gp)
 /* 01E0 */ or     $a0, $s0, $zero
 /* 01E4 */ addiu  $a1, $zero, 0x2
 /* 01E8 */ lw     $t2, 0x0($t2)
 /* 01EC */ lw     $t3, 0x0($t2)
-/* 01F0 */ lw     $t9, 0x24($t3)  # D_8008C994[8]
+/* 01F0 */ lw     $t9, 0x24($t3)  # gDLL_hud[8]
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ sltiu  $at, $v0, 0x6
@@ -415,7 +415,7 @@ glabel Kyte_control
 /* 0418 */ nop
 /* 041C */ bc1fl  .L474
 /* 0420 */ lbu    $t1, 0x5($s1)
-/* 0424 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0424 */ lw     $t9, GOT_mathRnd($gp)
 /* 0428 */ or     $a0, $zero, $zero
 /* 042C */ addiu  $a1, $zero, 0x63
 /* 0430 */ jalr   $t9
@@ -424,13 +424,13 @@ glabel Kyte_control
 /* 043C */ beqz   $at, .L470
 /* 0440 */ lw     $gp, 0x28($sp)
 /* 0444 */ lbu    $t6, 0x5($s1)
-/* 0448 */ lw     $s0, GOT_D_8008C9E0($gp)
+/* 0448 */ lw     $s0, GOT_gDLL_walkgroups($gp)
 /* 044C */ addiu  $a0, $s1, 0x8
 /* 0450 */ xori   $t8, $t6, 0x1
 /* 0454 */ sb     $t8, 0x5($s1)
 /* 0458 */ lw     $t7, 0x0($s0)
 /* 045C */ lw     $t0, 0x0($t7)
-/* 0460 */ lw     $t9, 0x30($t0)  # D_8008C9E0[11]
+/* 0460 */ lw     $t9, 0x30($t0)  # gDLL_walkgroups[11]
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $gp, 0x28($sp)
@@ -438,7 +438,7 @@ glabel Kyte_control
 /* 0470 */ lbu    $t1, 0x5($s1)
 .L474:
 /* 0474 */ addiu  $t2, $s1, 0x8
-/* 0478 */ lw     $s0, GOT_D_8008C9E0($gp)
+/* 0478 */ lw     $s0, GOT_gDLL_walkgroups($gp)
 /* 047C */ sw     $t1, 0x88($s1)
 /* 0480 */ lw     $t3, 0x6C($sp)
 /* 0484 */ sw     $t2, 0x38($sp)
@@ -479,7 +479,7 @@ glabel Kyte_control
 /* 0504 */ lw     $a0, 0x38($sp)
 /* 0508 */ lw     $t8, 0x0($t6)
 /* 050C */ or     $a1, $v0, $zero
-/* 0510 */ lw     $t9, 0x28($t8)  # D_8008C9E0[9]
+/* 0510 */ lw     $t9, 0x28($t8)  # gDLL_walkgroups[9]
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ b      .L560
@@ -496,7 +496,7 @@ glabel Kyte_control
 /* 0544 */ lw     $a0, 0x38($sp)
 /* 0548 */ lw     $t0, 0x0($t7)
 /* 054C */ or     $a1, $v0, $zero
-/* 0550 */ lw     $t9, 0x2C($t0)  # D_8008C9E0[10]
+/* 0550 */ lw     $t9, 0x2C($t0)  # gDLL_walkgroups[10]
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ lw     $gp, 0x28($sp)
@@ -667,7 +667,7 @@ glabel Kyte_print
 /* 07BC */ lw     $gp, 0x28($sp)
 /* 07C0 */ sub.s  $f12, $f6, $f8
 /* 07C4 */ lwc1   $f6, 0x40($sp)
-/* 07C8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 07C8 */ lw     $t9, GOT_arctan2f($gp)
 /* 07CC */ swc1   $f12, 0x38($sp)
 /* 07D0 */ lwc1   $f18, 0x4($s0)
 /* 07D4 */ sub.s  $f4, $f16, $f18
@@ -689,7 +689,7 @@ glabel Kyte_print
 /* 0814 */ lw     $gp, 0x28($sp)
 /* 0818 */ mov.s  $f12, $f0
 /* 081C */ lwc1   $f14, 0x3C($sp)
-/* 0820 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0820 */ lw     $t9, GOT_arctan2f($gp)
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
 /* 082C */ lw     $gp, 0x28($sp)
@@ -1104,12 +1104,12 @@ glabel Kyte_func_CE8
 /* 0D3C */ lw     $gp, 0x20($sp)
 /* 0D40 */ bnez   $v0, .LD88
 /* 0D44 */ sw     $v0, 0x3C($sp)
-/* 0D48 */ lw     $t6, GOT_D_8008C9E0($gp)
+/* 0D48 */ lw     $t6, GOT_gDLL_walkgroups($gp)
 /* 0D4C */ lw     $a0, 0x40($sp)
 /* 0D50 */ addiu  $a1, $zero, -0x1
 /* 0D54 */ lw     $t6, 0x0($t6)
 /* 0D58 */ lw     $t7, 0x0($t6)
-/* 0D5C */ lw     $t9, 0x34($t7)  # D_8008C9E0[12]
+/* 0D5C */ lw     $t9, 0x34($t7)  # gDLL_walkgroups[12]
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x20($sp)
@@ -1121,12 +1121,12 @@ glabel Kyte_func_CE8
 /* 0D80 */ nop
 /* 0D84 */ lw     $gp, 0x20($sp)
 .LD88:
-/* 0D88 */ lw     $t0, GOT_D_8008C9E0($gp)
+/* 0D88 */ lw     $t0, GOT_gDLL_walkgroups($gp)
 /* 0D8C */ lw     $a0, 0x40($sp)
 /* 0D90 */ lw     $a1, 0x3C($sp)
 /* 0D94 */ lw     $t0, 0x0($t0)
 /* 0D98 */ lw     $t1, 0x0($t0)
-/* 0D9C */ lw     $t9, 0x34($t1)  # D_8008C9E0[12]
+/* 0D9C */ lw     $t9, 0x34($t1)  # gDLL_walkgroups[12]
 /* 0DA0 */ jalr   $t9
 /* 0DA4 */ nop
 /* 0DA8 */ lw     $gp, 0x20($sp)
@@ -1135,12 +1135,12 @@ glabel Kyte_func_CE8
 /* 0DB4 */ b      .LEF8
 /* 0DB8 */ lw     $ra, 0x24($sp)
 .LDBC:
-/* 0DBC */ lw     $t2, GOT_D_8008C9E0($gp)
+/* 0DBC */ lw     $t2, GOT_gDLL_walkgroups($gp)
 /* 0DC0 */ lw     $a0, 0x40($sp)
 /* 0DC4 */ addiu  $a1, $zero, -0x1
 /* 0DC8 */ lw     $t2, 0x0($t2)
 /* 0DCC */ lw     $t3, 0x0($t2)
-/* 0DD0 */ lw     $t9, 0x34($t3)  # D_8008C9E0[12]
+/* 0DD0 */ lw     $t9, 0x34($t3)  # gDLL_walkgroups[12]
 /* 0DD4 */ jalr   $t9
 /* 0DD8 */ nop
 /* 0DDC */ lw     $gp, 0x20($sp)
@@ -1188,12 +1188,12 @@ glabel Kyte_func_CE8
 /* 0E7C */ lw     $gp, 0x20($sp)
 /* 0E80 */ addiu  $a0, $s1, 0x8
 /* 0E84 */ or     $a1, $s0, $zero
-/* 0E88 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 0E88 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 0E8C */ lw     $a2, 0x30($sp)
 /* 0E90 */ or     $a3, $v0, $zero
 /* 0E94 */ lw     $t7, 0x0($t7)
 /* 0E98 */ lw     $t8, 0x0($t7)
-/* 0E9C */ lw     $t9, 0x24($t8)  # D_8008C9E0[8]
+/* 0E9C */ lw     $t9, 0x24($t8)  # gDLL_walkgroups[8]
 /* 0EA0 */ jalr   $t9
 /* 0EA4 */ nop
 /* 0EA8 */ bnez   $v0, .LEF4
@@ -1396,11 +1396,11 @@ glabel Kyte_func_1134
 /* 1184 */ sdc1   $f20, 0x28($sp)
 /* 1188 */ sw     $a1, 0xCC($sp)
 /* 118C */ sw     $a2, 0xD0($sp)
-/* 1190 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1190 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1194 */ addiu  $a0, $sp, 0xB8
 /* 1198 */ lw     $t6, 0x0($t6)
 /* 119C */ lw     $t7, 0x0($t6)
-/* 11A0 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 11A0 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x6C($sp)
@@ -1440,7 +1440,7 @@ glabel Kyte_func_1134
 /* 122C */ lwc1   $f4, 0x8($s1)
 /* 1230 */ lwc1   $f6, 0xC($s2)
 /* 1234 */ lb     $t6, 0x2C($s1)
-/* 1238 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1238 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 123C */ sub.s  $f8, $f4, $f6
 /* 1240 */ subu   $s0, $t6, $v0
 /* 1244 */ sll    $t7, $s0, 24
@@ -1679,11 +1679,11 @@ glabel Kyte_func_1404
 /* 15AC */ lw     $gp, 0x20($sp)
 /* 15B0 */ lw     $t7, 0x38($sp)
 /* 15B4 */ or     $a0, $v0, $zero
-/* 15B8 */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 15B8 */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 15BC */ lw     $a1, 0x0($t7)
 /* 15C0 */ lw     $t9, 0x0($t9)
 /* 15C4 */ lw     $t8, 0x0($t9)
-/* 15C8 */ lw     $t9, 0x34($t8)  # D_8008C9E0[12]
+/* 15C8 */ lw     $t9, 0x34($t8)  # gDLL_walkgroups[12]
 /* 15CC */ jalr   $t9
 /* 15D0 */ nop
 /* 15D4 */ lw     $gp, 0x20($sp)
@@ -1954,7 +1954,7 @@ glabel Kyte_func_18F8
 /* 19A4 */ or     $v1, $zero, $zero
 /* 19A8 */ or     $s0, $zero, $zero
 /* 19AC */ addiu  $s5, $zero, -0x1
-/* 19B0 */ lw     $fp, GOT_D_8008C9E4($gp)
+/* 19B0 */ lw     $fp, GOT_gDLL_curves($gp)
 /* 19B4 */ sb     $t1, 0x6B($sp)
 .L19B8:
 /* 19B8 */ sll    $t3, $v1, 2
@@ -1976,7 +1976,7 @@ glabel Kyte_func_18F8
 /* 19F8 */ lw     $t3, 0x0($t2)
 /* 19FC */ addiu  $t1, $sp, 0x88
 /* 1A00 */ addu   $s7, $t6, $t1
-/* 1A04 */ lw     $t9, 0x1C($t3)  # D_8008C9E4[6]
+/* 1A04 */ lw     $t9, 0x1C($t3)  # gDLL_curves[6]
 /* 1A08 */ jalr   $t9
 /* 1A0C */ nop
 /* 1A10 */ lw     $gp, 0x44($sp)
@@ -2033,7 +2033,7 @@ glabel Kyte_func_18F8
 /* 1ACC */ addiu  $t9, $sp, 0x88
 /* 1AD0 */ lw     $t5, 0x0($t4)
 /* 1AD4 */ addu   $s0, $t3, $t9
-/* 1AD8 */ lw     $t9, 0x1C($t5)  # D_8008C9E4[6]
+/* 1AD8 */ lw     $t9, 0x1C($t5)  # gDLL_curves[6]
 /* 1ADC */ jalr   $t9
 /* 1AE0 */ nop
 /* 1AE4 */ lw     $gp, 0x44($sp)
@@ -2228,7 +2228,7 @@ glabel Kyte_func_1D2C
 /* 1D94 */ or     $s5, $zero, $zero
 /* 1D98 */ addiu  $s2, $zero, 0x1
 /* 1D9C */ addiu  $s7, $zero, -0x1
-/* 1DA0 */ lw     $s6, GOT_D_8008C9E4($gp)
+/* 1DA0 */ lw     $s6, GOT_gDLL_curves($gp)
 .L1DA4:
 /* 1DA4 */ sll    $t6, $s0, 2
 /* 1DA8 */ addu   $t7, $s3, $t6
@@ -2244,7 +2244,7 @@ glabel Kyte_func_1D2C
 /* 1DD0 */ addiu  $t2, $sp, 0x68
 /* 1DD4 */ lw     $t4, 0x0($t3)
 /* 1DD8 */ addu   $s1, $t1, $t2
-/* 1DDC */ lw     $t9, 0x1C($t4)  # D_8008C9E4[6]
+/* 1DDC */ lw     $t9, 0x1C($t4)  # gDLL_curves[6]
 /* 1DE0 */ jalr   $t9
 /* 1DE4 */ nop
 /* 1DE8 */ lw     $gp, 0x3C($sp)
@@ -2970,7 +2970,7 @@ glabel Kyte_func_27D8
 /* 2850 */ lw     $gp, 0x18($sp)
 /* 2854 */ lwc1   $f14, 0x38($sp)
 /* 2858 */ swc1   $f0, 0x44($sp)
-/* 285C */ lw     $t9, GOT_func_800160E0($gp)
+/* 285C */ lw     $t9, GOT_arctan2f($gp)
 /* 2860 */ lwc1   $f12, 0x40($sp)
 /* 2864 */ jalr   $t9
 /* 2868 */ nop
@@ -2979,7 +2979,7 @@ glabel Kyte_func_27D8
 /* 2874 */ ori    $at, $zero, 0x8000
 /* 2878 */ addu   $t8, $v0, $at
 /* 287C */ sh     $t8, 0x0($a0)
-/* 2880 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2880 */ lw     $t9, GOT_arctan2f($gp)
 /* 2884 */ lwc1   $f14, 0x44($sp)
 /* 2888 */ lwc1   $f12, 0x3C($sp)
 /* 288C */ jalr   $t9
@@ -3224,7 +3224,7 @@ glabel Kyte_func_2B58
 /* 2BFC */ lw     $gp, 0x18($sp)
 /* 2C00 */ lwc1   $f14, 0x28($sp)
 /* 2C04 */ lwc1   $f12, 0x30($sp)
-/* 2C08 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2C08 */ lw     $t9, GOT_arctan2f($gp)
 /* 2C0C */ swc1   $f0, 0x34($sp)
 /* 2C10 */ jalr   $t9
 /* 2C14 */ nop
@@ -3373,7 +3373,7 @@ glabel Kyte_func_2DA4
 /* 2E18 */ andi   $t9, $t8, 0x4
 /* 2E1C */ bnel   $t9, $zero, .L2E50
 /* 2E20 */ lw     $t0, 0x58($sp)
-/* 2E24 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2E24 */ lw     $t9, GOT_arctan2f($gp)
 /* 2E28 */ lwc1   $f12, 0x40($sp)
 /* 2E2C */ sw     $a3, 0x54($sp)
 /* 2E30 */ jalr   $t9
@@ -3738,12 +3738,12 @@ glabel Kyte_func_319C
 /* 3340 */ lw     $gp, 0x18($sp)
 /* 3344 */ beqz   $v0, .L33AC
 /* 3348 */ lw     $t0, 0x4C($sp)
-/* 334C */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 334C */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 3350 */ sw     $v0, 0x30($sp)
 /* 3354 */ sw     $t0, 0x4C($sp)
 /* 3358 */ lw     $t5, 0x0($t5)
 /* 335C */ lw     $t9, 0x0($t5)
-/* 3360 */ lw     $t9, 0x94($t9)  # D_8008C9F4[36]
+/* 3360 */ lw     $t9, 0x94($t9)  # gDLL_gameplay[36]
 /* 3364 */ jalr   $t9
 /* 3368 */ nop
 /* 336C */ lw     $a0, 0x30($sp)
@@ -4011,11 +4011,11 @@ glabel Kyte_func_35C0
 /* 3738 */ lw     $gp, 0x18($sp)
 /* 373C */ lw     $a0, 0x20($sp)
 /* 3740 */ lw     $a1, 0x40($sp)
-/* 3744 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 3744 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 3748 */ addiu  $a2, $zero, -0x1
 /* 374C */ lw     $t5, 0x0($t5)
 /* 3750 */ lw     $t7, 0x0($t5)
-/* 3754 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 3754 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 3758 */ jalr   $t9
 /* 375C */ nop
 /* 3760 */ lw     $gp, 0x18($sp)
@@ -4035,13 +4035,13 @@ glabel Kyte_func_35C0
 /* 3790 */ lw     $t7, 0x14($s0)
 /* 3794 */ beql   $t1, $zero, .L37F0
 /* 3798 */ lw     $t7, 0x14($s0)
-/* 379C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 379C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 37A0 */ lw     $a0, 0x20($sp)
 /* 37A4 */ or     $a1, $a3, $zero
 /* 37A8 */ lw     $t2, 0x0($t2)
 /* 37AC */ addiu  $a2, $zero, -0x1
 /* 37B0 */ lw     $t3, 0x0($t2)
-/* 37B4 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 37B4 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 37B8 */ jalr   $t9
 /* 37BC */ nop
 /* 37C0 */ lw     $t4, 0x34($s0)
@@ -4218,7 +4218,7 @@ glabel Kyte_func_3A2C
 /* 3A3C */ sw     $s6, 0x34($sp)
 /* 3A40 */ sw     $s2, 0x24($sp)
 /* 3A44 */ sw     $s0, 0x1C($sp)
-/* 3A48 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 3A48 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 3A4C */ or     $s2, $a0, $zero
 /* 3A50 */ or     $s6, $a1, $zero
 /* 3A54 */ sw     $ra, 0x3C($sp)
@@ -4229,13 +4229,13 @@ glabel Kyte_func_3A2C
 /* 3A68 */ sw     $s1, 0x20($sp)
 /* 3A6C */ lw     $t6, 0x0($s0)
 /* 3A70 */ lw     $t7, 0x0($t6)
-/* 3A74 */ lw     $t9, 0x94($t7)  # D_8008C9F4[36]
+/* 3A74 */ lw     $t9, 0x94($t7)  # gDLL_gameplay[36]
 /* 3A78 */ jalr   $t9
 /* 3A7C */ nop
 /* 3A80 */ lw     $t8, 0x0($s0)
 /* 3A84 */ lw     $gp, 0x38($sp)
 /* 3A88 */ lw     $t0, 0x0($t8)
-/* 3A8C */ lw     $t9, 0x94($t0)  # D_8008C9F4[36]
+/* 3A8C */ lw     $t9, 0x94($t0)  # gDLL_gameplay[36]
 /* 3A90 */ jalr   $t9
 /* 3A94 */ nop
 /* 3A98 */ lbu    $t1, 0x1($v0)
@@ -4372,7 +4372,7 @@ glabel Kyte_func_3C4C
 /* 3C8C */ lui    $at, 0x442F
 /* 3C90 */ mtc1   $at, $f20
 /* 3C94 */ or     $s3, $zero, $zero
-/* 3C98 */ lw     $s4, GOT_D_8008C9E0($gp)
+/* 3C98 */ lw     $s4, GOT_gDLL_walkgroups($gp)
 /* 3C9C */ addiu  $s1, $s1, %lo(data_1AC)
 /* 3CA0 */ addiu  $s5, $s5, %lo(data_1BC)
 /* 3CA4 */ lw     $t6, 0x0($s4)
@@ -4380,7 +4380,7 @@ glabel Kyte_func_3C4C
 /* 3CA8 */ or     $a0, $s2, $zero
 /* 3CAC */ lw     $a1, 0x0($s1)
 /* 3CB0 */ lw     $t7, 0x0($t6)
-/* 3CB4 */ lw     $t9, 0x3C($t7)  # D_8008C9E0[14]
+/* 3CB4 */ lw     $t9, 0x3C($t7)  # gDLL_walkgroups[14]
 /* 3CB8 */ jalr   $t9
 /* 3CBC */ nop
 /* 3CC0 */ lw     $gp, 0x38($sp)
@@ -4458,7 +4458,7 @@ glabel Kyte_func_3D30
 /* 3DD0 */ nop
 /* 3DD4 */ lwc1   $f16, 0x24($s4)
 /* 3DD8 */ lw     $t1, 0x10($s4)
-/* 3DDC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 3DDC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 3DE0 */ addiu  $t0, $zero, -0x1
 /* 3DE4 */ swc1   $f16, 0xC($t1)
 /* 3DE8 */ lw     $t2, 0x10($s4)
@@ -4485,7 +4485,7 @@ glabel Kyte_func_3D30
 /* 3E3C */ sw     $zero, 0x14($sp)
 /* 3E40 */ sw     $t0, 0x10($sp)
 /* 3E44 */ lw     $t2, 0x0($t1)
-/* 3E48 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 3E48 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 3E4C */ jalr   $t9
 /* 3E50 */ nop
 /* 3E54 */ lw     $t4, 0x0($s3)
@@ -4495,7 +4495,7 @@ glabel Kyte_func_3D30
 /* 3E64 */ lw     $t5, 0x0($t4)
 /* 3E68 */ lw     $gp, 0x38($sp)
 /* 3E6C */ or     $a0, $s1, $zero
-/* 3E70 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 3E70 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 3E74 */ addiu  $a1, $zero, 0x532
 /* 3E78 */ or     $a2, $s2, $zero
 /* 3E7C */ jalr   $t9
@@ -4503,7 +4503,7 @@ glabel Kyte_func_3D30
 /* 3E84 */ b      .L3F24
 /* 3E88 */ lw     $gp, 0x38($sp)
 .L3E8C:
-/* 3E8C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 3E8C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 3E90 */ sw     $zero, 0x10($sp)
 /* 3E94 */ sw     $zero, 0x14($sp)
 /* 3E98 */ lw     $t6, 0x0($t6)
@@ -4512,7 +4512,7 @@ glabel Kyte_func_3D30
 /* 3EA4 */ lw     $t7, 0x0($t6)
 /* 3EA8 */ addiu  $a1, $zero, 0x95B
 /* 3EAC */ addiu  $a2, $zero, 0x7F
-/* 3EB0 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 3EB0 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 3EB4 */ or     $a3, $zero, $zero
 /* 3EB8 */ jalr   $t9
 /* 3EBC */ nop
@@ -4520,7 +4520,7 @@ glabel Kyte_func_3D30
 /* 3EC4 */ lw     $gp, 0x38($sp)
 /* 3EC8 */ beqz   $v0, .L3F20
 /* 3ECC */ addiu  $s0, $zero, 0x13
-/* 3ED0 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 3ED0 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 3ED4 */ addiu  $s2, $sp, 0x48
 .L3ED8:
 /* 3ED8 */ lw     $t0, 0x0($s3)
@@ -4530,7 +4530,7 @@ glabel Kyte_func_3D30
 /* 3EE8 */ lw     $t1, 0x0($t0)
 /* 3EEC */ or     $a0, $s1, $zero
 /* 3EF0 */ addiu  $a1, $zero, 0x533
-/* 3EF4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 3EF4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 3EF8 */ or     $a2, $s2, $zero
 /* 3EFC */ addiu  $a3, $zero, 0x2
 /* 3F00 */ jalr   $t9

@@ -21,11 +21,11 @@ got_import func_80030EF0, 0x18
 got_import bzero, 0x1C
 got_import func_80031620, 0x20
 got_import func_80008DC0, 0x24
-got_import func_800156B8, 0x28
-got_import func_80014ED0, 0x2C
-got_import func_80016110, 0x30
+got_import mtxfFromTransform, 0x28
+got_import mtxfTransformPoint, 0x2C
+got_import sinCosF_A, 0x30
 got_import D_8008C950, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import D_8008C958, 0x3C
 got_import func_800239C0, 0x40
 got_import func_8001F81C, 0x44
@@ -39,18 +39,18 @@ got_import func_800456AC, 0x60
 got_import sqrtf, 0x64
 got_import func_80031080, 0x68
 got_import func_80008E08, 0x6C
-got_import D_8008C9B4, 0x70
+got_import gDLL_expgfx, 0x70
 got_import func_80031980, 0x74
 got_import func_80023914, 0x78
 got_import func_80007EE0, 0x7C
 got_import func_80008048, 0x80
 got_import bcopy, 0x84
 got_import func_8003168C, 0x88
-got_import D_8008C9A4, 0x8C
-got_import func_800160E0, 0x90
-got_import func_80015E64, 0x94
-got_import func_80016144, 0x98
-got_import D_8008C9C4, 0x9C
+got_import gDLL_amsfx, 0x8C
+got_import arctan2f, 0x90
+got_import vec3fRotateYpr, 0x94
+got_import sinCosF_B, 0x98
+got_import gDLL_partfx, 0x9C
 got_import func_800348A0, 0xA0
 got_import func_80024108, 0xA4
 got_import dllLoad, 0xA8
@@ -67,14 +67,14 @@ got_import func_80007E2C, 0xD0
 got_import func_80034804, 0xD4
 got_import func_800233F4, 0xD8
 got_import func_800213EC, 0xDC
-got_import func_80015DAC, 0xE0
+got_import vec3fRotate, 0xE0
 got_import func_80022274, 0xE4
-got_import func_80010F78, 0xE8
-got_import func_8001107C, 0xEC
+got_import joyClampStickX, 0xE8
+got_import joyClampStickY, 0xEC
 got_import func_80010C44, 0xF0
 got_import func_80010D50, 0xF4
 got_import func_80010E7C, 0xF8
-got_import D_8008C9E4, 0xFC
+got_import gDLL_curves, 0xFC
 dll_gp_relocs
     .word RobotPatrol_dtor
     .word RobotPatrol_setup
@@ -292,7 +292,7 @@ glabel RobotPatrol_control
 /* 02A8 */ lw     $gp, 0x30($sp)
 /* 02AC */ lh     $t6, 0x0($s0)
 /* 02B0 */ mtc1   $zero, $f0
-/* 02B4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 02B4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 02B8 */ lui    $at, 0x3F80
 /* 02BC */ mtc1   $at, $f4
 /* 02C0 */ sh     $zero, 0x42($sp)
@@ -310,7 +310,7 @@ glabel RobotPatrol_control
 /* 02F0 */ lw     $a3, 0x44($s1)
 /* 02F4 */ addiu  $t9, $s0, 0x2C
 /* 02F8 */ sw     $t9, 0x18($sp)
-/* 02FC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 02FC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0300 */ addiu  $t7, $s0, 0x24
 /* 0304 */ addiu  $t8, $sp, 0x58
 /* 0308 */ sw     $t8, 0x14($sp)
@@ -320,7 +320,7 @@ glabel RobotPatrol_control
 /* 0318 */ addiu  $a2, $zero, 0x0
 /* 031C */ lw     $gp, 0x30($sp)
 /* 0320 */ lh     $a0, 0x8C($s1)
-/* 0324 */ lw     $t9, GOT_func_80016110($gp)
+/* 0324 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lwc1   $f6, 0x88($s1)
@@ -338,7 +338,7 @@ glabel RobotPatrol_control
 /* 0360 */ slt    $at, $v1, $at
 /* 0364 */ bnez   $at, .L3A0
 /* 0368 */ nop
-/* 036C */ lw     $t9, GOT_func_800155C4($gp)
+/* 036C */ lw     $t9, GOT_mathRnd($gp)
 /* 0370 */ addiu  $a0, $zero, 0xF
 /* 0374 */ addiu  $a1, $zero, 0x23
 /* 0378 */ jalr   $t9
@@ -877,10 +877,10 @@ glabel RobotPatrol_free
 /* 0B60 */ sw     $a1, 0x24($sp)
 /* 0B64 */ lw     $gp, 0x18($sp)
 /* 0B68 */ lw     $a0, 0x28($sp)
-/* 0B6C */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0B6C */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0B70 */ lw     $t7, 0x0($t7)
 /* 0B74 */ lw     $t8, 0x0($t7)
-/* 0B78 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0B78 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lw     $gp, 0x18($sp)
@@ -1219,7 +1219,7 @@ glabel RobotPatrol_func_BE0
 /* 105C */ lw     $gp, 0x30($sp)
 /* 1060 */ bnel   $t8, $at, .L10E8
 /* 1064 */ lw     $ra, 0x34($sp)
-/* 1068 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1068 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 106C */ sw     $zero, 0x10($sp)
 /* 1070 */ sw     $zero, 0x14($sp)
 /* 1074 */ lw     $t9, 0x0($t9)
@@ -1228,7 +1228,7 @@ glabel RobotPatrol_func_BE0
 /* 1080 */ lw     $t0, 0x0($t9)
 /* 1084 */ addiu  $a1, $zero, 0x112
 /* 1088 */ addiu  $a2, $zero, 0x7F
-/* 108C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 108C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 1090 */ or     $a3, $zero, $zero
 /* 1094 */ jalr   $t9
 /* 1098 */ nop
@@ -1343,7 +1343,7 @@ glabel RobotPatrol_func_10F8
 /* 123C */ lw     $gp, 0x20($sp)
 /* 1240 */ mov.s  $f14, $f0
 /* 1244 */ lw     $t2, 0x4($v0)
-/* 1248 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1248 */ lw     $t9, GOT_arctan2f($gp)
 /* 124C */ lh     $t3, 0x0($t2)
 /* 1250 */ negu   $t4, $t3
 /* 1254 */ sh     $t4, 0x3C($sp)
@@ -1352,7 +1352,7 @@ glabel RobotPatrol_func_10F8
 /* 1260 */ lw     $gp, 0x20($sp)
 /* 1264 */ negu   $t5, $v0
 /* 1268 */ sh     $t5, 0x3E($sp)
-/* 126C */ lw     $t9, GOT_func_80015E64($gp)
+/* 126C */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 1270 */ sh     $zero, 0x40($sp)
 /* 1274 */ addiu  $a0, $sp, 0x3C
 /* 1278 */ jalr   $t9
@@ -1750,7 +1750,7 @@ glabel RobotPatrol_func_1608
 /* 1830 */ nop
 /* 1834 */ mov.s  $f2, $f16
 .L1838:
-/* 1838 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1838 */ lw     $t9, GOT_arctan2f($gp)
 /* 183C */ lwc1   $f12, 0x34($sp)
 /* 1840 */ lwc1   $f14, 0x3C($sp)
 /* 1844 */ jalr   $t9
@@ -1758,7 +1758,7 @@ glabel RobotPatrol_func_1608
 /* 184C */ lw     $gp, 0x18($sp)
 /* 1850 */ sll    $a0, $v0, 16
 /* 1854 */ sra    $t6, $a0, 16
-/* 1858 */ lw     $t9, GOT_func_80016110($gp)
+/* 1858 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 185C */ sw     $v0, 0x24($sp)
 /* 1860 */ or     $a0, $t6, $zero
 /* 1864 */ jalr   $t9
@@ -1767,7 +1767,7 @@ glabel RobotPatrol_func_1608
 /* 1870 */ lw     $gp, 0x18($sp)
 /* 1874 */ mul.s  $f6, $f0, $f2
 /* 1878 */ swc1   $f6, 0x0($s0)
-/* 187C */ lw     $t9, GOT_func_80016144($gp)
+/* 187C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1880 */ lh     $a0, 0x26($sp)
 /* 1884 */ jalr   $t9
 /* 1888 */ nop
@@ -1946,7 +1946,7 @@ glabel RobotPatrol_func_18B4
 /* 1B04 */ mtc1   $zero, $f2
 /* 1B08 */ nop
 .L1B0C:
-/* 1B0C */ lw     $t9, GOT_func_800160E0($gp)
+/* 1B0C */ lw     $t9, GOT_arctan2f($gp)
 /* 1B10 */ lwc1   $f12, 0x4C($sp)
 /* 1B14 */ lwc1   $f14, 0x54($sp)
 /* 1B18 */ jalr   $t9
@@ -1955,7 +1955,7 @@ glabel RobotPatrol_func_18B4
 /* 1B24 */ sll    $a0, $v0, 16
 /* 1B28 */ sra    $t9, $a0, 16
 /* 1B2C */ or     $a0, $t9, $zero
-/* 1B30 */ lw     $t9, GOT_func_80016110($gp)
+/* 1B30 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1B34 */ sw     $v0, 0x28($sp)
 /* 1B38 */ jalr   $t9
 /* 1B3C */ nop
@@ -1963,7 +1963,7 @@ glabel RobotPatrol_func_18B4
 /* 1B44 */ lw     $gp, 0x18($sp)
 /* 1B48 */ mul.s  $f6, $f0, $f2
 /* 1B4C */ swc1   $f6, 0x0($s0)
-/* 1B50 */ lw     $t9, GOT_func_80016144($gp)
+/* 1B50 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1B54 */ lh     $a0, 0x2A($sp)
 /* 1B58 */ jalr   $t9
 /* 1B5C */ nop
@@ -2119,7 +2119,7 @@ glabel RobotPatrol_func_1C08
 /* 1D70 */ slti   $at, $t3, 0x2
 /* 1D74 */ beql   $at, $zero, .L1F20
 /* 1D78 */ or     $s2, $zero, $zero
-/* 1D7C */ lw     $s7, GOT_D_8008C9C4($gp)
+/* 1D7C */ lw     $s7, GOT_gDLL_partfx($gp)
 /* 1D80 */ lbu    $t4, 0x30($fp)
 .L1D84:
 /* 1D84 */ addiu  $t5, $zero, 0x1
@@ -2130,7 +2130,7 @@ glabel RobotPatrol_func_1C08
 /* 1D98 */ sll    $t9, $s2, 2
 /* 1D9C */ addiu  $t0, $sp, 0x8C
 /* 1DA0 */ addu   $s1, $t9, $t0
-/* 1DA4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1DA4 */ lw     $t9, GOT_arctan2f($gp)
 /* 1DA8 */ subu   $t8, $t8, $s2
 /* 1DAC */ sll    $t8, $t8, 2
 /* 1DB0 */ addu   $s0, $fp, $t8
@@ -2201,7 +2201,7 @@ glabel RobotPatrol_func_1C08
 /* 1EB4 */ swc1   $f16, 0x80($sp)
 /* 1EB8 */ swc1   $f8, 0x84($sp)
 /* 1EBC */ lw     $t5, 0x0($t3)
-/* 1EC0 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1EC0 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1EC4 */ jalr   $t9
 /* 1EC8 */ nop
 /* 1ECC */ lw     $t7, 0x0($s7)
@@ -2213,7 +2213,7 @@ glabel RobotPatrol_func_1C08
 /* 1EE4 */ lw     $t8, 0x0($t7)
 /* 1EE8 */ lw     $gp, 0x4C($sp)
 /* 1EEC */ lw     $a0, 0xB0($sp)
-/* 1EF0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1EF0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1EF4 */ addiu  $a1, $zero, 0x6B
 /* 1EF8 */ or     $a2, $s4, $zero
 /* 1EFC */ jalr   $t9
@@ -2385,7 +2385,7 @@ glabel RobotPatrol_func_20EC
 /* 2150 */ slti   $at, $v0, 0x1001
 /* 2154 */ beql   $at, $zero, .L22A0
 /* 2158 */ lw     $ra, 0x2C($sp)
-/* 215C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 215C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 2160 */ sw     $zero, 0x10($sp)
 /* 2164 */ sw     $zero, 0x14($sp)
 /* 2168 */ lw     $t9, 0x0($t9)
@@ -2394,7 +2394,7 @@ glabel RobotPatrol_func_20EC
 /* 2174 */ lw     $t0, 0x0($t9)
 /* 2178 */ addiu  $a1, $zero, 0x115
 /* 217C */ addiu  $a2, $zero, 0x7F
-/* 2180 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 2180 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 2184 */ or     $a3, $zero, $zero
 /* 2188 */ jalr   $t9
 /* 218C */ nop
@@ -2428,7 +2428,7 @@ glabel RobotPatrol_func_20EC
 /* 21FC */ lw     $gp, 0x28($sp)
 /* 2200 */ addiu  $t1, $zero, -0x1
 /* 2204 */ sw     $t1, 0x10($sp)
-/* 2208 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 2208 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 220C */ sw     $zero, 0x14($sp)
 /* 2210 */ or     $s0, $v0, $zero
 /* 2214 */ lw     $t2, 0x0($t2)
@@ -2437,7 +2437,7 @@ glabel RobotPatrol_func_20EC
 /* 2220 */ lw     $t3, 0x0($t2)
 /* 2224 */ addiu  $a2, $sp, 0x54
 /* 2228 */ addiu  $a3, $zero, 0x1
-/* 222C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 222C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 2230 */ jalr   $t9
 /* 2234 */ nop
 /* 2238 */ lw     $gp, 0x28($sp)
@@ -2869,14 +2869,14 @@ glabel RobotPatrol_func_22B0
 /* 28BC */ lw     $gp, 0x28($sp)
 /* 28C0 */ swc1   $f0, 0xC0($sp)
 /* 28C4 */ lwc1   $f14, 0x40($s0)
-/* 28C8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 28C8 */ lw     $t9, GOT_arctan2f($gp)
 /* 28CC */ lwc1   $f12, 0x38($s0)
 /* 28D0 */ jalr   $t9
 /* 28D4 */ nop
 /* 28D8 */ lw     $gp, 0x28($sp)
 /* 28DC */ sh     $v0, 0xCC($sp)
 /* 28E0 */ lwc1   $f12, 0x3C($s0)
-/* 28E4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 28E4 */ lw     $t9, GOT_arctan2f($gp)
 /* 28E8 */ lwc1   $f14, 0xC0($sp)
 /* 28EC */ jalr   $t9
 /* 28F0 */ nop
@@ -2943,7 +2943,7 @@ glabel RobotPatrol_func_22B0
 /* 29E4 */ lw     $gp, 0x28($sp)
 /* 29E8 */ swc1   $f0, 0xC0($sp)
 /* 29EC */ lh     $a0, 0xCE($sp)
-/* 29F0 */ lw     $t9, GOT_func_80016144($gp)
+/* 29F0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 29F4 */ jalr   $t9
 /* 29F8 */ nop
 /* 29FC */ mtc1   $zero, $f12
@@ -3314,7 +3314,7 @@ glabel RobotPatrol_func_2E68
 /* 2F78 */ lw     $gp, 0x18($sp)
 /* 2F7C */ lwc1   $f12, 0x3C($sp)
 /* 2F80 */ mov.s  $f14, $f0
-/* 2F84 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2F84 */ lw     $t9, GOT_arctan2f($gp)
 /* 2F88 */ jalr   $t9
 /* 2F8C */ nop
 /* 2F90 */ lw     $a2, 0x60($sp)
@@ -3365,7 +3365,7 @@ glabel RobotPatrol_func_2E68
 /* 302C */ addiu  $at, $zero, 0x2
 /* 3030 */ bne    $v0, $at, .L30CC
 /* 3034 */ lwc1   $f12, 0x40($sp)
-/* 3038 */ lw     $t9, GOT_func_800160E0($gp)
+/* 3038 */ lw     $t9, GOT_arctan2f($gp)
 /* 303C */ lwc1   $f14, 0x38($sp)
 /* 3040 */ neg.s  $f12, $f12
 /* 3044 */ sw     $v1, 0x54($sp)
@@ -3388,7 +3388,7 @@ glabel RobotPatrol_func_2E68
 /* 3084 */ slti   $at, $v1, 0x100
 /* 3088 */ beqz   $at, .L30C0
 /* 308C */ or     $a0, $zero, $zero
-/* 3090 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3090 */ lw     $t9, GOT_mathRnd($gp)
 /* 3094 */ ori    $a1, $zero, 0xFFFF
 /* 3098 */ sw     $v1, 0x54($sp)
 /* 309C */ sw     $a2, 0x60($sp)
@@ -3540,7 +3540,7 @@ glabel RobotPatrol_func_3188
 /* 32BC */ swc1   $f0, 0x8($s0)
 /* 32C0 */ swc1   $f0, 0x10($s0)
 /* 32C4 */ swc1   $f10, 0xC($s0)
-/* 32C8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 32C8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 32CC */ jalr   $t9
 /* 32D0 */ nop
 /* 32D4 */ lw     $v0, 0x64($s1)
@@ -3903,7 +3903,7 @@ glabel RobotPatrol_func_37EC
 /* 3814 */ sw     $gp, 0x20($sp)
 /* 3818 */ sw     $s0, 0x18($sp)
 /* 381C */ sw     $a0, 0x28($sp)
-/* 3820 */ lw     $t9, GOT_func_80010F78($gp)
+/* 3820 */ lw     $t9, GOT_joyClampStickX($gp)
 /* 3824 */ or     $s0, $a2, $zero
 /* 3828 */ or     $a0, $a2, $zero
 /* 382C */ jalr   $t9
@@ -3911,7 +3911,7 @@ glabel RobotPatrol_func_37EC
 /* 3834 */ lw     $gp, 0x20($sp)
 /* 3838 */ sb     $v0, 0xE($s1)
 /* 383C */ or     $a0, $s0, $zero
-/* 3840 */ lw     $t9, GOT_func_8001107C($gp)
+/* 3840 */ lw     $t9, GOT_joyClampStickY($gp)
 /* 3844 */ jalr   $t9
 /* 3848 */ nop
 /* 384C */ lw     $gp, 0x20($sp)
@@ -3961,13 +3961,13 @@ glabel RobotPatrol_func_38D4
 /* 38F4 */ sw     $ra, 0x24($sp)
 /* 38F8 */ sw     $gp, 0x20($sp)
 /* 38FC */ sw     $a2, 0x40($sp)
-/* 3900 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 3900 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 3904 */ lw     $t6, 0xB8($s0)
 /* 3908 */ lw     $t7, 0x0($t7)
 /* 390C */ sw     $t6, 0x28($sp)
 /* 3910 */ lw     $a0, 0x4($s1)
 /* 3914 */ lw     $t8, 0x0($t7)
-/* 3918 */ lw     $t9, 0x1C($t8)  # D_8008C9E4[6]
+/* 3918 */ lw     $t9, 0x1C($t8)  # gDLL_curves[6]
 /* 391C */ jalr   $t9
 /* 3920 */ nop
 /* 3924 */ beqz   $v0, .L39DC
@@ -3992,7 +3992,7 @@ glabel RobotPatrol_func_38D4
 /* 3970 */ lwc1   $f4, 0x14($s0)
 /* 3974 */ lwc1   $f10, 0x8($v1)
 /* 3978 */ lwc1   $f18, 0x10($v1)
-/* 397C */ lw     $t9, GOT_func_800160E0($gp)
+/* 397C */ lw     $t9, GOT_arctan2f($gp)
 /* 3980 */ sub.s  $f0, $f10, $f16
 /* 3984 */ sub.s  $f2, $f18, $f4
 /* 3988 */ neg.s  $f12, $f0

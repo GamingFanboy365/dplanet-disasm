@@ -34,7 +34,7 @@ glabel func_80061F60
     /* 62B78 80061F78 10000004 */  b          .L80061F8C
     /* 62B7C 80061F7C 00001025 */   or        $v0, $zero, $zero
   .L80061F80:
-    /* 62B80 80061F80 0C018E34 */  jal        func_800638D0
+    /* 62B80 80061F80 0C018E34 */  jal        diCommDebugTick
     /* 62B84 80061F84 00000000 */   nop
     /* 62B88 80061F88 24020001 */  addiu      $v0, $zero, 0x1
   .L80061F8C:

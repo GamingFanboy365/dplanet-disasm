@@ -20,18 +20,18 @@ dll_header_end
 dll_got
 got_import bzero, 0x10
 got_import func_80023914, 0x14
-got_import D_8008C9F0, 0x18
+got_import gDLL_objcollide, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80031620, 0x20
 got_import func_80014670, 0x24
 got_import D_8008C958, 0x28
 got_import func_800239C0, 0x2C
 got_import sqrtf, 0x30
-got_import D_8008C9A4, 0x34
-got_import D_8008C9E0, 0x38
+got_import gDLL_amsfx, 0x34
+got_import gDLL_walkgroups, 0x38
 got_import func_8002674C, 0x3C
 got_import func_80031980, 0x40
-got_import D_8008C97C, 0x44
+got_import gDLL_animseq, 0x44
 got_import func_8003168C, 0x48
 got_import func_80022338, 0x4C
 got_import func_80035000, 0x50
@@ -106,7 +106,7 @@ glabel SidekickBall_setup
 .LC0:
 /* 00C0 */ lbu    $t3, 0xAF($s0)
 /* 00C4 */ lw     $t5, 0x54($s0)
-/* 00C8 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 00C8 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 00CC */ ori    $t4, $t3, 0x8
 /* 00D0 */ sb     $t4, 0xAF($s0)
 /* 00D4 */ lh     $t6, 0x52($t5)
@@ -120,13 +120,13 @@ glabel SidekickBall_setup
 /* 00F4 */ swc1   $f6, 0x260($s1)
 /* 00F8 */ lw     $t7, 0x0($t7)
 /* 00FC */ lw     $t8, 0x0($t7)
-/* 0100 */ lw     $t9, 0x4($t8)  # D_8008C9F0[0]
+/* 0100 */ lw     $t9, 0x4($t8)  # gDLL_objcollide[0]
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x28($sp)
 /* 0110 */ addiu  $t0, $sp, 0x37
 /* 0114 */ sw     $t0, 0x10($sp)
-/* 0118 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0118 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 011C */ lw     $a2, GOT_data($gp)
 /* 0120 */ or     $a0, $s1, $zero
 /* 0124 */ lw     $t1, 0x0($t1)
@@ -134,7 +134,7 @@ glabel SidekickBall_setup
 /* 012C */ addiu  $a3, $s1, 0x260
 /* 0130 */ lw     $t2, 0x0($t1)
 /* 0134 */ addiu  $a2, $a2, %lo(data_0)
-/* 0138 */ lw     $t9, 0xC($t2)  # D_8008C9F0[2]
+/* 0138 */ lw     $t9, 0xC($t2)  # gDLL_objcollide[2]
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
@@ -171,34 +171,34 @@ glabel SidekickBall_func_1A4
 /* 01B8 */ sw     $gp, 0x18($sp)
 /* 01BC */ sw     $a0, 0x20($sp)
 /* 01C0 */ sw     $a1, 0x24($sp)
-/* 01C4 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 01C4 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 01C8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 01CC */ lw     $a0, 0x20($sp)
 /* 01D0 */ lw     $t6, 0x0($t6)
 /* 01D4 */ lw     $a1, 0x24($sp)
 /* 01D8 */ lw     $a2, 0x0($a2)
 /* 01DC */ lw     $t7, 0x0($t6)
-/* 01E0 */ lw     $t9, 0x10($t7)  # D_8008C9F0[3]
+/* 01E0 */ lw     $t9, 0x10($t7)  # gDLL_objcollide[3]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lw     $gp, 0x18($sp)
 /* 01F0 */ lw     $a0, 0x20($sp)
 /* 01F4 */ lw     $a1, 0x24($sp)
-/* 01F8 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 01F8 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 01FC */ lw     $t8, 0x0($t8)
 /* 0200 */ lw     $t0, 0x0($t8)
-/* 0204 */ lw     $t9, 0x14($t0)  # D_8008C9F0[4]
+/* 0204 */ lw     $t9, 0x14($t0)  # gDLL_objcollide[4]
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x18($sp)
 /* 0214 */ lw     $a0, 0x20($sp)
 /* 0218 */ lw     $a1, 0x24($sp)
-/* 021C */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 021C */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0220 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0224 */ lw     $t1, 0x0($t1)
 /* 0228 */ lw     $a2, 0x0($a2)
 /* 022C */ lw     $t2, 0x0($t1)
-/* 0230 */ lw     $t9, 0x18($t2)  # D_8008C9F0[5]
+/* 0230 */ lw     $t9, 0x18($t2)  # gDLL_objcollide[5]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x18($sp)
@@ -327,7 +327,7 @@ glabel SidekickBall_func_250
 /* 0414 */ bltz   $a2, .L404
 /* 0418 */ nop
 .L41C:
-/* 041C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 041C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0420 */ sw     $zero, 0x10($sp)
 /* 0424 */ sw     $zero, 0x14($sp)
 /* 0428 */ lw     $t9, 0x0($t9)
@@ -336,7 +336,7 @@ glabel SidekickBall_func_250
 /* 0434 */ lw     $t0, 0x0($t9)
 /* 0438 */ ctc1   $t7, $31
 /* 043C */ andi   $t8, $a2, 0xFF
-/* 0440 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0440 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0444 */ or     $a2, $t8, $zero
 /* 0448 */ or     $a3, $zero, $zero
 /* 044C */ jalr   $t9
@@ -408,12 +408,12 @@ glabel SidekickBall_func_250
 /* 054C */ nop
 /* 0550 */ bc1f   .L5C0
 /* 0554 */ nop
-/* 0558 */ lw     $t1, GOT_D_8008C9E0($gp)
+/* 0558 */ lw     $t1, GOT_gDLL_walkgroups($gp)
 /* 055C */ swc1   $f12, 0x3C($sp)
 /* 0560 */ addiu  $a0, $s0, 0xC
 /* 0564 */ lw     $t1, 0x0($t1)
 /* 0568 */ lw     $t2, 0x0($t1)
-/* 056C */ lw     $t9, 0xC($t2)  # D_8008C9E0[2]
+/* 056C */ lw     $t9, 0xC($t2)  # gDLL_walkgroups[2]
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
 /* 0578 */ lw     $gp, 0x30($sp)
@@ -609,13 +609,13 @@ glabel SidekickBall_control
 /* 0834 */ andi   $t2, $t1, 0x1
 /* 0838 */ beqz   $t2, .L914
 /* 083C */ nop
-/* 0840 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0840 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0844 */ addiu  $a0, $zero, 0x5BA
 /* 0848 */ or     $a1, $zero, $zero
 /* 084C */ lw     $t3, 0x0($t3)
 /* 0850 */ or     $a2, $zero, $zero
 /* 0854 */ lw     $t4, 0x0($t3)
-/* 0858 */ lw     $t9, 0x7C($t4)  # D_8008C97C[30]
+/* 0858 */ lw     $t9, 0x7C($t4)  # gDLL_animseq[30]
 /* 085C */ jalr   $t9
 /* 0860 */ nop
 /* 0864 */ lw     $gp, 0x30($sp)

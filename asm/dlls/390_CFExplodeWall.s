@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80014670, 0x1C
 got_import func_80022338, 0x20
 got_import func_80031080, 0x24
-got_import func_80015DAC, 0x28
+got_import vec3fRotate, 0x28
 got_import sqrtf, 0x2C
 got_import func_8007F220, 0x30
-got_import func_800155C4, 0x34
+got_import mathRnd, 0x34
 got_import func_800233F4, 0x38
 got_import func_800213EC, 0x3C
 dll_gp_relocs
@@ -160,7 +160,7 @@ glabel CFExplodeWall_control
 /* 01A4 */ lw     $gp, 0x44($sp)
 /* 01A8 */ beql   $v0, $at, .L1EC
 /* 01AC */ addiu  $t8, $zero, 0x1
-/* 01B0 */ lw     $s7, GOT_D_8008C9A4($gp)
+/* 01B0 */ lw     $s7, GOT_gDLL_amsfx($gp)
 /* 01B4 */ sw     $zero, 0x10($sp)
 /* 01B8 */ sw     $zero, 0x14($sp)
 /* 01BC */ lw     $t6, 0x0($s7)
@@ -169,7 +169,7 @@ glabel CFExplodeWall_control
 /* 01C8 */ lw     $t7, 0x0($t6)
 /* 01CC */ andi   $a1, $v0, 0xFFFF
 /* 01D0 */ addiu  $a2, $zero, 0x7F
-/* 01D4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 01D4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 01D8 */ or     $a3, $zero, $zero
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -182,7 +182,7 @@ glabel CFExplodeWall_control
 .L1F8:
 /* 01F8 */ or     $s1, $s3, $zero
 /* 01FC */ addiu  $fp, $zero, 0xF
-/* 0200 */ lw     $s7, GOT_D_8008C9A4($gp)
+/* 0200 */ lw     $s7, GOT_gDLL_amsfx($gp)
 .L204:
 /* 0204 */ lw     $a0, 0x690($s1)
 /* 0208 */ beql   $a0, $zero, .L2D8
@@ -228,7 +228,7 @@ glabel CFExplodeWall_control
 /* 02A4 */ lw     $t6, 0x0($t5)
 /* 02A8 */ or     $a0, $s5, $zero
 /* 02AC */ addiu  $a1, $zero, 0x5B5
-/* 02B0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 02B0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 02B4 */ addiu  $a2, $zero, 0x7F
 /* 02B8 */ or     $a3, $zero, $zero
 /* 02BC */ jalr   $t9
@@ -341,7 +341,7 @@ glabel CFExplodeWall_func_3E8
 /* 0408 */ sw     $ra, 0x24($sp)
 /* 040C */ sw     $gp, 0x20($sp)
 /* 0410 */ sw     $a0, 0x48($sp)
-/* 0414 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0414 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0418 */ addiu  $a0, $s1, 0x1A
 /* 041C */ addiu  $a1, $s0, 0x10
 /* 0420 */ jalr   $t9
@@ -454,7 +454,7 @@ glabel CFExplodeWall_func_3E8
 /* 05C4 */ nop
 /* 05C8 */ mul.s  $f18, $f8, $f4
 /* 05CC */ swc1   $f16, 0x48($s0)
-/* 05D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 05D4 */ trunc.w.s $f6, $f18
 /* 05D8 */ mfc1   $a1, $f6
 /* 05DC */ jalr   $t9
@@ -467,7 +467,7 @@ glabel CFExplodeWall_func_3E8
 /* 05F8 */ or     $a0, $zero, $zero
 /* 05FC */ div.s  $f4, $f10, $f8
 /* 0600 */ swc1   $f4, 0x1C($s0)
-/* 0604 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0604 */ lw     $t9, GOT_mathRnd($gp)
 /* 0608 */ lw     $a1, 0x28($sp)
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -479,7 +479,7 @@ glabel CFExplodeWall_func_3E8
 /* 0628 */ or     $a0, $zero, $zero
 /* 062C */ div.s  $f10, $f6, $f16
 /* 0630 */ swc1   $f10, 0x20($s0)
-/* 0634 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0634 */ lw     $t9, GOT_mathRnd($gp)
 /* 0638 */ lw     $a1, 0x28($sp)
 /* 063C */ jalr   $t9
 /* 0640 */ nop
@@ -546,7 +546,7 @@ glabel CFExplodeWall_func_3E8
 /* 0724 */ ori    $t4, $t3, 0x10
 /* 0728 */ sb     $t4, 0x6C($s0)
 .L72C:
-/* 072C */ lw     $t9, GOT_func_800155C4($gp)
+/* 072C */ lw     $t9, GOT_mathRnd($gp)
 /* 0730 */ mfc1   $a1, $f16
 /* 0734 */ swc1   $f2, 0x38($sp)
 /* 0738 */ jalr   $t9
@@ -559,7 +559,7 @@ glabel CFExplodeWall_func_3E8
 /* 0754 */ or     $a0, $zero, $zero
 /* 0758 */ div.s  $f18, $f8, $f4
 /* 075C */ swc1   $f18, 0x28($s0)
-/* 0760 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0760 */ lw     $t9, GOT_mathRnd($gp)
 /* 0764 */ lw     $a1, 0x28($sp)
 /* 0768 */ jalr   $t9
 /* 076C */ nop
@@ -571,7 +571,7 @@ glabel CFExplodeWall_func_3E8
 /* 0784 */ or     $a0, $zero, $zero
 /* 0788 */ div.s  $f8, $f16, $f10
 /* 078C */ swc1   $f8, 0x2C($s0)
-/* 0790 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0790 */ lw     $t9, GOT_mathRnd($gp)
 /* 0794 */ lw     $a1, 0x28($sp)
 /* 0798 */ jalr   $t9
 /* 079C */ nop
@@ -609,7 +609,7 @@ glabel CFExplodeWall_func_3E8
 /* 0818 */ lhu    $t7, 0x38($s1)
 /* 081C */ beql   $t7, $zero, .L870
 /* 0820 */ sw     $t2, 0x60($s0)
-/* 0824 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0824 */ lw     $t9, GOT_mathRnd($gp)
 /* 0828 */ or     $a0, $zero, $zero
 /* 082C */ addiu  $a1, $zero, 0x64
 /* 0830 */ jalr   $t9

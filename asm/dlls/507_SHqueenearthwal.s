@@ -20,12 +20,12 @@ got_import func_80023D30, 0x14
 got_import D_8008C950, 0x18
 got_import func_80024108, 0x1C
 got_import func_8001125C, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import func_80014670, 0x28
-got_import D_8008C994, 0x2C
-got_import D_8008C9FC, 0x30
+got_import gDLL_hud, 0x2C
+got_import gDLL_tasktext, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9F4, 0x38
+got_import gDLL_gameplay, 0x38
 got_import func_8004D1D4, 0x3C
 dll_gp_relocs
     .word SHqueenearthwal_setup
@@ -163,11 +163,11 @@ glabel SHqueenearthwal_control
 /* 01B8 */ lw     $gp, 0x20($sp)
 /* 01BC */ addiu  $a0, $zero, 0x1
 /* 01C0 */ or     $a1, $s0, $zero
-/* 01C4 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 01C4 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 01C8 */ addiu  $a2, $zero, -0x1
 /* 01CC */ lw     $t5, 0x0($t5)
 /* 01D0 */ lw     $t6, 0x0($t5)
-/* 01D4 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 01D4 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x20($sp)
@@ -187,11 +187,11 @@ glabel SHqueenearthwal_control
 /* 0214 */ andi   $t0, $t8, 0x4
 /* 0218 */ beql   $t0, $zero, .L378
 /* 021C */ lbu    $a1, 0x0($s1)
-/* 0220 */ lw     $t1, GOT_D_8008C994($gp)
+/* 0220 */ lw     $t1, GOT_gDLL_hud($gp)
 /* 0224 */ addiu  $a0, $zero, 0x66D
 /* 0228 */ lw     $t1, 0x0($t1)
 /* 022C */ lw     $t2, 0x0($t1)
-/* 0230 */ lw     $t9, 0x20($t2)  # D_8008C994[7]
+/* 0230 */ lw     $t9, 0x20($t2)  # gDLL_hud[7]
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ beqz   $v0, .L324
@@ -212,25 +212,25 @@ glabel SHqueenearthwal_control
 /* 0278 */ andi   $t5, $t4, 0xFF
 /* 027C */ bgtz   $t5, .L2B0
 /* 0280 */ sb     $t4, 0x1($s1)
-/* 0284 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0284 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0288 */ addiu  $a0, $zero, 0x3
 /* 028C */ or     $a1, $s0, $zero
 /* 0290 */ lw     $t6, 0x0($t6)
 /* 0294 */ addiu  $a2, $zero, -0x1
 /* 0298 */ lw     $t7, 0x0($t6)
-/* 029C */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 029C */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ b      .L2F0
 /* 02AC */ lw     $gp, 0x20($sp)
 .L2B0:
-/* 02B0 */ lw     $t0, GOT_D_8008C9FC($gp)
+/* 02B0 */ lw     $t0, GOT_gDLL_tasktext($gp)
 /* 02B4 */ addiu  $t8, $zero, 0x4
 /* 02B8 */ sb     $t8, 0x0($s1)
 /* 02BC */ lw     $t0, 0x0($t0)
 /* 02C0 */ addiu  $a0, $zero, 0xB
 /* 02C4 */ lw     $t1, 0x0($t0)
-/* 02C8 */ lw     $t9, 0x8($t1)  # D_8008C9FC[1]
+/* 02C8 */ lw     $t9, 0x8($t1)  # gDLL_tasktext[1]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x20($sp)
@@ -267,11 +267,11 @@ glabel SHqueenearthwal_control
 /* 0348 */ lw     $gp, 0x20($sp)
 /* 034C */ addiu  $a0, $zero, 0x4
 /* 0350 */ or     $a1, $s0, $zero
-/* 0354 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0354 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0358 */ addiu  $a2, $zero, -0x1
 /* 035C */ lw     $t4, 0x0($t4)
 /* 0360 */ lw     $t5, 0x0($t4)
-/* 0364 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0364 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x20($sp)
@@ -281,13 +281,13 @@ glabel SHqueenearthwal_control
 /* 0378 */ b      .L430
 /* 037C */ or     $v1, $a1, $zero
 .L380:
-/* 0380 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0380 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0384 */ addiu  $a0, $zero, 0x2
 /* 0388 */ or     $a1, $s0, $zero
 /* 038C */ lw     $t6, 0x0($t6)
 /* 0390 */ addiu  $a2, $zero, -0x1
 /* 0394 */ lw     $t7, 0x0($t6)
-/* 0398 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0398 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lbu    $a1, 0x0($s1)
@@ -295,13 +295,13 @@ glabel SHqueenearthwal_control
 /* 03AC */ b      .L430
 /* 03B0 */ or     $v1, $a1, $zero
 .L3B4:
-/* 03B4 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 03B4 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 03B8 */ addiu  $a0, $zero, 0x6
 /* 03BC */ or     $a1, $s0, $zero
 /* 03C0 */ lw     $t8, 0x0($t8)
 /* 03C4 */ addiu  $a2, $zero, -0x1
 /* 03C8 */ lw     $t0, 0x0($t8)
-/* 03CC */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 03CC */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lbu    $a1, 0x0($s1)
@@ -309,13 +309,13 @@ glabel SHqueenearthwal_control
 /* 03E0 */ b      .L430
 /* 03E4 */ or     $v1, $a1, $zero
 .L3E8:
-/* 03E8 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 03E8 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 03EC */ addiu  $a0, $zero, 0x7
 /* 03F0 */ or     $a1, $s0, $zero
 /* 03F4 */ lw     $t1, 0x0($t1)
 /* 03F8 */ addiu  $a2, $zero, -0x1
 /* 03FC */ lw     $t2, 0x0($t1)
-/* 0400 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0400 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ addiu  $t3, $zero, 0x7
@@ -431,7 +431,7 @@ glabel SHqueenearthwal_func_4F8
 /* 056C */ sb     $zero, 0x62($s0)
 /* 0570 */ blezl  $v1, .L668
 /* 0574 */ lbu    $a1, 0x0($s3)
-/* 0578 */ lw     $s2, GOT_D_8008C9F4($gp)
+/* 0578 */ lw     $s2, GOT_gDLL_gameplay($gp)
 /* 057C */ lbu    $v0, 0x8E($s1)
 .L580:
 /* 0580 */ beql   $v0, $s4, .L59C
@@ -446,7 +446,7 @@ glabel SHqueenearthwal_func_4F8
 /* 05A0 */ or     $a0, $s5, $zero
 /* 05A4 */ addiu  $a1, $zero, 0xB
 /* 05A8 */ lw     $t0, 0x0($t9)
-/* 05AC */ lw     $t9, 0x44($t0)  # D_8008C9F4[16]
+/* 05AC */ lw     $t9, 0x44($t0)  # gDLL_gameplay[16]
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x38($sp)
@@ -471,7 +471,7 @@ glabel SHqueenearthwal_func_4F8
 /* 0600 */ or     $a0, $s5, $zero
 /* 0604 */ addiu  $a1, $zero, 0xB
 /* 0608 */ lw     $t2, 0x0($t1)
-/* 060C */ lw     $t9, 0x44($t2)  # D_8008C9F4[16]
+/* 060C */ lw     $t9, 0x44($t2)  # gDLL_gameplay[16]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x38($sp)

@@ -18,14 +18,14 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80060B20, 0x14
 got_import func_800311E4, 0x18
-got_import D_8008C9E4, 0x1C
-got_import func_80016110, 0x20
-got_import func_80016144, 0x24
-got_import func_800156B8, 0x28
-got_import func_80014ED0, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_curves, 0x1C
+got_import sinCosF_A, 0x20
+got_import sinCosF_B, 0x24
+got_import mtxfFromTransform, 0x28
+got_import mtxfTransformPoint, 0x2C
+got_import gDLL_amsfx, 0x30
 got_import D_8008C950, 0x34
-got_import func_800155C4, 0x38
+got_import mathRnd, 0x38
 got_import func_80022274, 0x3C
 got_import func_80014670, 0x40
 got_import func_800053B0, 0x44
@@ -166,7 +166,7 @@ glabel DBKillBot_control
 /* 01A8 */ addiu  $t4, $zero, 0x1
 /* 01AC */ sb     $t4, 0x1D3($s2)
 /* 01B0 */ lh     $t5, 0x2($s5)
-/* 01B4 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 01B4 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 01B8 */ addiu  $t9, $zero, 0x1
 /* 01BC */ sra    $t6, $t5, 3
 /* 01C0 */ sh     $t6, 0x1D0($s2)
@@ -176,7 +176,7 @@ glabel DBKillBot_control
 /* 01D0 */ lw     $t7, 0x0($t8)
 /* 01D4 */ or     $a1, $s5, $zero
 /* 01D8 */ lui    $a2, 0x4396
-/* 01DC */ lw     $t9, 0x8C($t7)  # D_8008C9E4[34]
+/* 01DC */ lw     $t9, 0x8C($t7)  # gDLL_curves[34]
 /* 01E0 */ or     $a3, $s1, $zero
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
@@ -187,7 +187,7 @@ glabel DBKillBot_control
 /* 01FC */ b      .L790
 /* 0200 */ sb     $t1, 0x1D4($s2)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_80016110($gp)
+/* 0204 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0208 */ lh     $a0, 0x1BE($s2)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
@@ -233,7 +233,7 @@ glabel DBKillBot_control
 /* 02A8 */ mtc1   $at, $f6
 /* 02AC */ lw     $at, GOT_ro($gp)
 /* 02B0 */ subu   $t2, $t3, $v0
-/* 02B4 */ lw     $t9, GOT_func_80016144($gp)
+/* 02B4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 02B8 */ lwc1   $f4, %lo(ro_4C)($at)
 /* 02BC */ mul.s  $f16, $f6, $f8
 /* 02C0 */ mtc1   $t2, $f8
@@ -274,7 +274,7 @@ glabel DBKillBot_control
 /* 0344 */ mfc1   $t7, $f8
 /* 0348 */ nop
 /* 034C */ sh     $t7, 0x2($s5)
-/* 0350 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0350 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $v0, 0x1B4($s2)
@@ -313,7 +313,7 @@ glabel DBKillBot_control
 /* 03D8 */ lw     $v0, 0x1B4($s2)
 .L3DC:
 /* 03DC */ lw     $s1, 0x0($s3)
-/* 03E0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 03E0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 03E4 */ lw     $a1, 0xC($s0)
 /* 03E8 */ lw     $a2, 0x10($s0)
 /* 03EC */ lw     $a3, 0x14($s0)
@@ -459,7 +459,7 @@ glabel DBKillBot_control
 /* 05E8 */ lui    $at, 0x447A
 /* 05EC */ bnel   $a0, $zero, .L634
 /* 05F0 */ mtc1   $at, $f4
-/* 05F4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05F4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05F8 */ sw     $zero, 0x10($sp)
 /* 05FC */ sw     $zero, 0x14($sp)
 /* 0600 */ lw     $t6, 0x0($t6)
@@ -468,7 +468,7 @@ glabel DBKillBot_control
 /* 060C */ lw     $t8, 0x0($t6)
 /* 0610 */ addiu  $a1, $zero, 0xA2C
 /* 0614 */ addiu  $a2, $zero, 0x7F
-/* 0618 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0618 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 061C */ addiu  $a3, $s2, 0x1CC
 /* 0620 */ jalr   $t9
 /* 0624 */ nop
@@ -476,13 +476,13 @@ glabel DBKillBot_control
 /* 062C */ lw     $gp, 0x48($sp)
 /* 0630 */ mtc1   $at, $f4
 .L634:
-/* 0634 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0634 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0638 */ lui    $at, 0x3F80
 /* 063C */ div.s  $f18, $f20, $f4
 /* 0640 */ lw     $t7, 0x0($t7)
 /* 0644 */ mtc1   $at, $f10
 /* 0648 */ lw     $t0, 0x0($t7)
-/* 064C */ lw     $t9, 0x18($t0)  # D_8008C9A4[5]
+/* 064C */ lw     $t9, 0x18($t0)  # gDLL_amsfx[5]
 /* 0650 */ add.s  $f16, $f18, $f10
 /* 0654 */ mfc1   $a1, $f16
 /* 0658 */ jalr   $t9
@@ -518,7 +518,7 @@ glabel DBKillBot_control
 /* 06C8 */ b      .L790
 /* 06CC */ sb     $t8, 0x1D2($s2)
 .L6D0:
-/* 06D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 06D4 */ or     $a0, $zero, $zero
 /* 06D8 */ addiu  $a1, $zero, 0x4
 /* 06DC */ jalr   $t9
@@ -559,10 +559,10 @@ glabel DBKillBot_control
 /* 0764 */ nop
 /* 0768 */ lw     $gp, 0x48($sp)
 /* 076C */ lw     $a0, 0x1CC($s2)
-/* 0770 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0770 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0774 */ lw     $t6, 0x0($t6)
 /* 0778 */ lw     $t8, 0x0($t6)
-/* 077C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 077C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lw     $gp, 0x48($sp)
@@ -584,11 +584,11 @@ glabel DBKillBot_control
 /* 07C0 */ beql   $t1, $zero, .L7FC
 /* 07C4 */ lwc1   $f6, 0x10C($s2)
 .L7C8:
-/* 07C8 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 07C8 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 07CC */ or     $a0, $s0, $zero
 /* 07D0 */ lw     $t3, 0x0($t3)
 /* 07D4 */ lw     $t2, 0x0($t3)
-/* 07D8 */ lw     $t9, 0x90($t2)  # D_8008C9E4[35]
+/* 07D8 */ lw     $t9, 0x90($t2)  # gDLL_curves[35]
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
 /* 07E4 */ beqz   $v0, .L7F8
@@ -701,11 +701,11 @@ glabel DBKillBot_free
 /* 0958 */ lw     $a1, 0x1CC($v0)
 /* 095C */ beql   $a1, $zero, .L988
 /* 0960 */ lw     $ra, 0x1C($sp)
-/* 0964 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0964 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0968 */ or     $a0, $a1, $zero
 /* 096C */ lw     $t6, 0x0($t6)
 /* 0970 */ lw     $t7, 0x0($t6)
-/* 0974 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0974 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0978 */ jalr   $t9
 /* 097C */ nop
 /* 0980 */ lw     $gp, 0x18($sp)
@@ -791,7 +791,7 @@ glabel DBKillBot_func_9B8
 /* 0A90 */ sll    $a0, $s0, 16
 /* 0A94 */ sra    $t1, $a0, 16
 /* 0A98 */ sw     $t0, 0x0($s1)
-/* 0A9C */ lw     $t9, GOT_func_80016110($gp)
+/* 0A9C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0AA0 */ or     $s3, $s2, $zero
 /* 0AA4 */ or     $a0, $t1, $zero
 /* 0AA8 */ jalr   $t9
@@ -802,7 +802,7 @@ glabel DBKillBot_func_9B8
 /* 0ABC */ sra    $t2, $a0, 16
 /* 0AC0 */ or     $a0, $t2, $zero
 /* 0AC4 */ swc1   $f6, 0xC($s2)
-/* 0AC8 */ lw     $t9, GOT_func_80016144($gp)
+/* 0AC8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
 /* 0AD4 */ mul.s  $f8, $f0, $f20

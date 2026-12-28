@@ -9,8 +9,8 @@ dll_export projgfx01_func_18  # 0
 dll_header_end
 
 dll_got
-got_import D_8008C9BC, 0x10
-got_import func_800155C4, 0x14
+got_import gDLL_projgfx, 0x10
+got_import mathRnd, 0x14
 dll_gp_relocs
     .word projgfx01_func_18
 dll_data_relocs
@@ -76,7 +76,7 @@ glabel projgfx01_func_18
 /* 00C0 */ b      .L4C8
 /* 00C4 */ or     $v0, $zero, $zero
 .LC8:
-/* 00C8 */ lw     $s4, GOT_D_8008C9BC($gp)
+/* 00C8 */ lw     $s4, GOT_gDLL_projgfx($gp)
 /* 00CC */ ori    $at, $at, 0x1
 /* 00D0 */ or     $t1, $s1, $at
 /* 00D4 */ lw     $t2, 0x0($s4)
@@ -85,7 +85,7 @@ glabel projgfx01_func_18
 /* 00E0 */ lw     $t3, 0x0($t2)
 /* 00E4 */ or     $a0, $s2, $zero
 /* 00E8 */ addiu  $a2, $sp, 0x68
-/* 00EC */ lw     $t9, 0x20($t3)  # D_8008C9BC[7]
+/* 00EC */ lw     $t9, 0x20($t3)  # gDLL_projgfx[7]
 /* 00F0 */ or     $a3, $zero, $zero
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
@@ -125,7 +125,7 @@ glabel projgfx01_func_18
 /* 0180 */ sub.s  $f18, $f10, $f16
 /* 0184 */ swc1   $f18, 0x14C($sp)
 .L188:
-/* 0188 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0188 */ lw     $t9, GOT_mathRnd($gp)
 /* 018C */ addiu  $a0, $zero, -0x78
 /* 0190 */ addiu  $a1, $zero, 0x78
 /* 0194 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel projgfx01_func_18
 /* 01A8 */ lw     $gp, 0x58($sp)
 /* 01AC */ sub.s  $f6, $f4, $f22
 /* 01B0 */ or     $a0, $zero, $zero
-/* 01B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 01B8 */ cvt.s.w $f16, $f10
 /* 01BC */ mul.s  $f8, $f6, $f26
 /* 01C0 */ addiu  $a1, $zero, 0x78
@@ -150,7 +150,7 @@ glabel projgfx01_func_18
 /* 01E0 */ lw     $gp, 0x58($sp)
 /* 01E4 */ sub.s  $f10, $f6, $f24
 /* 01E8 */ addiu  $a0, $zero, -0x78
-/* 01EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 01EC */ lw     $t9, GOT_mathRnd($gp)
 /* 01F0 */ cvt.s.w $f18, $f8
 /* 01F4 */ mul.s  $f16, $f10, $f26
 /* 01F8 */ addiu  $a1, $zero, 0x78
@@ -170,7 +170,7 @@ glabel projgfx01_func_18
 /* 0230 */ lw     $gp, 0x58($sp)
 /* 0234 */ addiu  $a0, $zero, -0x78
 /* 0238 */ addiu  $a1, $zero, 0x78
-/* 023C */ lw     $t9, GOT_func_800155C4($gp)
+/* 023C */ lw     $t9, GOT_mathRnd($gp)
 /* 0240 */ sub.s  $f8, $f10, $f22
 /* 0244 */ add.s  $f6, $f4, $f0
 /* 0248 */ mul.s  $f16, $f8, $f20
@@ -195,7 +195,7 @@ glabel projgfx01_func_18
 /* 0294 */ lw     $gp, 0x58($sp)
 /* 0298 */ sub.s  $f10, $f6, $f22
 /* 029C */ or     $a0, $zero, $zero
-/* 02A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02A4 */ cvt.s.w $f4, $f16
 /* 02A8 */ mul.s  $f8, $f10, $f28
 /* 02AC */ addiu  $a1, $zero, 0x78
@@ -209,7 +209,7 @@ glabel projgfx01_func_18
 /* 02CC */ lw     $gp, 0x58($sp)
 /* 02D0 */ sub.s  $f16, $f10, $f24
 /* 02D4 */ addiu  $a0, $zero, -0x78
-/* 02D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02DC */ cvt.s.w $f18, $f8
 /* 02E0 */ mul.s  $f4, $f16, $f28
 /* 02E4 */ addiu  $a1, $zero, 0x78
@@ -323,7 +323,7 @@ glabel projgfx01_func_18
 /* 0494 */ swc1   $f10, 0xDC($sp)
 /* 0498 */ swc1   $f8, 0xB4($sp)
 /* 049C */ lw     $t0, 0x0($t7)
-/* 04A0 */ lw     $t9, 0x8($t0)  # D_8008C9BC[1]
+/* 04A0 */ lw     $t9, 0x8($t0)  # gDLL_projgfx[1]
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ addiu  $s1, $s1, 0x1

@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import func_80060B20, 0x10
-got_import D_8008C9E4, 0x14
+got_import gDLL_curves, 0x14
 got_import func_800053B0, 0x18
 got_import func_80035000, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800160E0, 0x24
+got_import arctan2f, 0x24
 got_import sqrtf, 0x28
 got_import func_800239C0, 0x2C
 got_import func_80057F1C, 0x30
@@ -79,7 +79,7 @@ glabel WGboulder_control
 /* 0088 */ b      .L1B4
 /* 008C */ lw     $ra, 0x2C($sp)
 .L90:
-/* 0090 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0090 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0094 */ sw     $t6, 0x38($sp)
 /* 0098 */ lw     $a2, 0x14($s1)
 /* 009C */ lw     $t8, 0x0($t8)
@@ -89,17 +89,17 @@ glabel WGboulder_control
 /* 00AC */ sw     $t7, 0x10($sp)
 /* 00B0 */ lw     $t9, 0x0($t8)
 /* 00B4 */ addiu  $a3, $sp, 0x38
-/* 00B8 */ lw     $t9, 0x14($t9)  # D_8008C9E4[4]
+/* 00B8 */ lw     $t9, 0x14($t9)  # gDLL_curves[4]
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ addiu  $at, $zero, -0x1
 /* 00C8 */ lw     $gp, 0x28($sp)
 /* 00CC */ beq    $v0, $at, .L100
 /* 00D0 */ or     $a0, $v0, $zero
-/* 00D4 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 00D4 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 00D8 */ lw     $t0, 0x0($t0)
 /* 00DC */ lw     $t1, 0x0($t0)
-/* 00E0 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 00E0 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lwc1   $f4, 0x8($v0)
@@ -108,7 +108,7 @@ glabel WGboulder_control
 /* 00F8 */ lwc1   $f6, 0x10($v0)
 /* 00FC */ swc1   $f6, 0x14($s1)
 .L100:
-/* 0100 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 0100 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 0104 */ addiu  $t2, $zero, -0x1
 /* 0108 */ sw     $t2, 0x10($sp)
 /* 010C */ lw     $t3, 0x0($t3)
@@ -117,7 +117,7 @@ glabel WGboulder_control
 /* 0118 */ lw     $t4, 0x0($t3)
 /* 011C */ or     $a1, $s1, $zero
 /* 0120 */ lui    $a2, 0x42C8
-/* 0124 */ lw     $t9, 0x8C($t4)  # D_8008C9E4[34]
+/* 0124 */ lw     $t9, 0x8C($t4)  # gDLL_curves[34]
 /* 0128 */ addiu  $a3, $a3, %lo(data_0)
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -138,11 +138,11 @@ glabel WGboulder_control
 /* 0168 */ beqz   $t6, .L198
 /* 016C */ nop
 .L170:
-/* 0170 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 0170 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 0174 */ or     $a0, $s0, $zero
 /* 0178 */ lw     $t7, 0x0($t7)
 /* 017C */ lw     $t8, 0x0($t7)
-/* 0180 */ lw     $t9, 0x90($t8)  # D_8008C9E4[35]
+/* 0180 */ lw     $t9, 0x90($t8)  # gDLL_curves[35]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ beqz   $v0, .L198
@@ -246,7 +246,7 @@ glabel WGboulder_func_258
 /* 02C0 */ swc1   $f6, 0x28($s0)
 /* 02C4 */ lwc1   $f8, 0x68($v1)
 /* 02C8 */ lwc1   $f18, 0x70($v1)
-/* 02CC */ lw     $t9, GOT_func_800160E0($gp)
+/* 02CC */ lw     $t9, GOT_arctan2f($gp)
 /* 02D0 */ sub.s  $f0, $f10, $f8
 /* 02D4 */ lwc1   $f14, 0x7C($v1)
 /* 02D8 */ lwc1   $f12, 0x74($v1)

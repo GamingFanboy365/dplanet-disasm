@@ -15,8 +15,8 @@ dll_export DIMMagicLight_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C97C, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
 got_import D_80092A70, 0x1C
 got_import D_80092A74, 0x20
@@ -27,9 +27,9 @@ got_import func_800036A4, 0x30
 got_import D_8008C950, 0x34
 got_import func_8005DE94, 0x38
 got_import func_80031F6C, 0x3C
-got_import D_8008C9C4, 0x40
+got_import gDLL_partfx, 0x40
 got_import func_80000450, 0x44
-got_import D_8008C9B4, 0x48
+got_import gDLL_expgfx, 0x48
 got_import func_80023914, 0x4C
 got_import func_8001621C, 0x50
 dll_gp_relocs
@@ -75,7 +75,7 @@ glabel DIMMagicLight_setup
 /* 005C */ sh     $t7, 0x0($a2)
 /* 0060 */ beq    $t9, $at, .L170
 /* 0064 */ sw     $t8, 0xBC($a2)
-/* 0068 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0068 */ lw     $t9, GOT_mathRnd($gp)
 /* 006C */ lw     $v1, 0xB8($a2)
 /* 0070 */ sw     $a3, 0x2C($sp)
 /* 0074 */ sw     $a2, 0x28($sp)
@@ -170,7 +170,7 @@ glabel DIMMagicLight_control
 /* 01AC */ lw     $t7, 0xDC($a1)
 /* 01B0 */ bnel   $t7, $zero, .L1FC
 /* 01B4 */ lw     $ra, 0x1C($sp)
-/* 01B8 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 01B8 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 01BC */ sh     $zero, 0x0($a1)
 /* 01C0 */ sh     $zero, 0x2($a1)
 /* 01C4 */ sh     $zero, 0x4($a1)
@@ -179,7 +179,7 @@ glabel DIMMagicLight_control
 /* 01D0 */ or     $a0, $zero, $zero
 /* 01D4 */ lw     $t9, 0x0($t8)
 /* 01D8 */ addiu  $a2, $zero, -0x1
-/* 01DC */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 01DC */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $a1, 0x20($sp)
@@ -375,7 +375,7 @@ glabel DIMMagicLight_print
 /* 04B8 */ swc1   $f6, 0x38($sp)
 .L4BC:
 /* 04BC */ lw     $t5, 0x48($sp)
-/* 04C0 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 04C0 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 04C4 */ addiu  $t6, $zero, -0x1
 /* 04C8 */ lh     $a1, 0x10($t5)
 /* 04CC */ lw     $t7, 0x0($t7)
@@ -384,7 +384,7 @@ glabel DIMMagicLight_print
 /* 04D8 */ lw     $t8, 0x0($t7)
 /* 04DC */ lui    $a3, 0x20
 /* 04E0 */ ori    $a3, $a3, 0x11
-/* 04E4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04E4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04E8 */ or     $a0, $s0, $zero
 /* 04EC */ addiu  $a2, $sp, 0x30
 /* 04F0 */ jalr   $t9
@@ -429,10 +429,10 @@ glabel DIMMagicLight_free
 /* 0578 */ lw     $gp, 0x20($sp)
 /* 057C */ lw     $a0, 0x28($sp)
 .L580:
-/* 0580 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0580 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0584 */ lw     $t8, 0x0($t8)
 /* 0588 */ lw     $t9, 0x0($t8)
-/* 058C */ lw     $t9, 0x18($t9)  # D_8008C9B4[5]
+/* 058C */ lw     $t9, 0x18($t9)  # gDLL_expgfx[5]
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ lw     $gp, 0x20($sp)

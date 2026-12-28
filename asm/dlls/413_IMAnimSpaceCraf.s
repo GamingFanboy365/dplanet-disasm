@@ -20,10 +20,10 @@ dll_header_end
 dll_got
 got_import func_800348A0, 0x10
 got_import func_80035000, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_expgfx, 0x18
 got_import D_8008C950, 0x1C
-got_import D_8008C9C4, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_partfx, 0x20
+got_import gDLL_amsfx, 0x24
 dll_gp_relocs
     .word IMAnimSpaceCraf_setup
     .word IMAnimSpaceCraf_print
@@ -143,10 +143,10 @@ glabel IMAnimSpaceCraf_free
 /* 0150 */ sw     $ra, 0x1C($sp)
 /* 0154 */ sw     $gp, 0x18($sp)
 /* 0158 */ sw     $a1, 0x24($sp)
-/* 015C */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 015C */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0160 */ lw     $t6, 0x0($t6)
 /* 0164 */ lw     $t7, 0x0($t6)
-/* 0168 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0168 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
@@ -230,7 +230,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 0280 */ mtc1   $at, $f4
 /* 0284 */ lw     $s2, GOT_bss($gp)
 /* 0288 */ lui    $at, 0x4180
-/* 028C */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 028C */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0290 */ mtc1   $at, $f6
 /* 0294 */ lui    $at, 0xC29E
 /* 0298 */ mtc1   $at, $f8
@@ -244,7 +244,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 02B8 */ lw     $t6, 0x0($t5)
 /* 02BC */ or     $a2, $s2, $zero
 /* 02C0 */ or     $a0, $s4, $zero
-/* 02C4 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 02C4 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 02C8 */ addiu  $a1, $zero, 0x133
 /* 02CC */ addiu  $a3, $zero, 0x4
 /* 02D0 */ jalr   $t9
@@ -265,7 +265,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 030C */ lw     $t1, 0x0($t8)
 /* 0310 */ lw     $gp, 0x38($sp)
 /* 0314 */ or     $a0, $s4, $zero
-/* 0318 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0318 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 031C */ addiu  $a1, $zero, 0x133
 /* 0320 */ or     $a2, $s2, $zero
 /* 0324 */ jalr   $t9
@@ -285,7 +285,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 0358 */ or     $s2, $s0, $zero
 /* 035C */ blezl  $v1, .L450
 /* 0360 */ or     $v0, $zero, $zero
-/* 0364 */ lw     $s3, GOT_D_8008C9A4($gp)
+/* 0364 */ lw     $s3, GOT_gDLL_amsfx($gp)
 /* 0368 */ lbu    $t0, 0x8E($s2)
 .L36C:
 /* 036C */ addiu  $t3, $t0, -0x1
@@ -313,7 +313,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 03C0 */ lw     $t1, 0x0($t8)
 /* 03C4 */ or     $a0, $s4, $zero
 /* 03C8 */ addiu  $a1, $zero, 0x509
-/* 03CC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 03CC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 03D0 */ addiu  $a2, $zero, 0x7F
 /* 03D4 */ or     $a3, $zero, $zero
 /* 03D8 */ jalr   $t9

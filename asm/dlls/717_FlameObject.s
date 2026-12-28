@@ -20,17 +20,17 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9E0, 0x14
+got_import gDLL_walkgroups, 0x14
 got_import func_800147EC, 0x18
 got_import func_8002394C, 0x1C
 got_import func_80023914, 0x20
 got_import func_800162C8, 0x24
-got_import D_8008C994, 0x28
+got_import gDLL_hud, 0x28
 got_import func_80014670, 0x2C
-got_import D_8008C9C4, 0x30
-got_import func_800155C4, 0x34
+got_import gDLL_partfx, 0x30
+got_import mathRnd, 0x34
 got_import D_8008C958, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 got_import func_80035000, 0x40
 got_import func_80031080, 0x44
 dll_gp_relocs
@@ -110,12 +110,12 @@ glabel FlameObject_control
 /* 00D8 */ jr     $t6
 /* 00DC */ nop
 .LE0:
-/* 00E0 */ lw     $t7, GOT_D_8008C9E0($gp)
+/* 00E0 */ lw     $t7, GOT_gDLL_walkgroups($gp)
 /* 00E4 */ or     $a0, $s4, $zero
 /* 00E8 */ lhu    $a1, 0x1A($s2)
 /* 00EC */ lw     $t7, 0x0($t7)
 /* 00F0 */ lw     $t8, 0x0($t7)
-/* 00F4 */ lw     $t9, 0x38($t8)  # D_8008C9E0[13]
+/* 00F4 */ lw     $t9, 0x38($t8)  # gDLL_walkgroups[13]
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x30($sp)
@@ -174,10 +174,10 @@ glabel FlameObject_control
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x30($sp)
 /* 01D0 */ addiu  $a0, $zero, 0x4
-/* 01D4 */ lw     $t6, GOT_D_8008C994($gp)
+/* 01D4 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 01D8 */ lw     $t6, 0x0($t6)
 /* 01DC */ lw     $t7, 0x0($t6)
-/* 01E0 */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 01E0 */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ beqz   $v0, .L430
@@ -194,16 +194,16 @@ glabel FlameObject_control
 /* 0214 */ or     $s1, $zero, $zero
 /* 0218 */ blezl  $t8, .L434
 /* 021C */ lw     $ra, 0x34($sp)
-/* 0220 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0220 */ lw     $s3, GOT_gDLL_partfx($gp)
 .L224:
-/* 0224 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0224 */ lw     $t9, GOT_mathRnd($gp)
 /* 0228 */ lbu    $a1, 0x1D($s2)
 /* 022C */ jalr   $t9
 /* 0230 */ negu   $a0, $a1
 /* 0234 */ mtc1   $v0, $f8
 /* 0238 */ lw     $gp, 0x30($sp)
 /* 023C */ cvt.s.w $f10, $f8
-/* 0240 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0240 */ lw     $t9, GOT_mathRnd($gp)
 /* 0244 */ swc1   $f10, 0x50($sp)
 /* 0248 */ lbu    $s0, 0x1E($s2)
 /* 024C */ negu   $a0, $s0
@@ -212,7 +212,7 @@ glabel FlameObject_control
 /* 0258 */ mtc1   $v0, $f16
 /* 025C */ lw     $gp, 0x30($sp)
 /* 0260 */ cvt.s.w $f18, $f16
-/* 0264 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0264 */ lw     $t9, GOT_mathRnd($gp)
 /* 0268 */ swc1   $f18, 0x4C($sp)
 /* 026C */ lbu    $s0, 0x1E($s2)
 /* 0270 */ negu   $a0, $s0
@@ -231,7 +231,7 @@ glabel FlameObject_control
 /* 02A4 */ lw     $t2, 0x0($t1)
 /* 02A8 */ addiu  $a2, $sp, 0x40
 /* 02AC */ or     $a3, $zero, $zero
-/* 02B0 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02B0 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lbu    $t3, 0x1C($s2)
@@ -256,12 +256,12 @@ glabel FlameObject_control
 /* 0304 */ nop
 /* 0308 */ bc1fl  .L36C
 /* 030C */ mtc1   $at, $f4
-/* 0310 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0310 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0314 */ sb     $zero, 0x36($s4)
 /* 0318 */ lw     $a0, 0x8($s0)
 /* 031C */ lw     $t4, 0x0($t4)
 /* 0320 */ lw     $t5, 0x0($t4)
-/* 0324 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0324 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $t6, 0x4($s0)
@@ -422,7 +422,7 @@ glabel FlameObject_func_514
 /* 0530 */ bnez   $a1, .L588
 /* 0534 */ or     $a2, $zero, $zero
 /* 0538 */ addiu  $t6, $zero, 0x2
-/* 053C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 053C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0540 */ sb     $t6, 0x0($v1)
 /* 0544 */ sw     $v1, 0x34($sp)
 /* 0548 */ lw     $t7, 0x0($t7)
@@ -432,7 +432,7 @@ glabel FlameObject_func_514
 /* 0558 */ lw     $t8, 0x0($t7)
 /* 055C */ addiu  $a1, $zero, 0x591
 /* 0560 */ addiu  $a2, $zero, 0x7F
-/* 0564 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0564 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0568 */ or     $a3, $zero, $zero
 /* 056C */ jalr   $t9
 /* 0570 */ nop

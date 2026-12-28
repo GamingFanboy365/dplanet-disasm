@@ -15,11 +15,11 @@ dll_export WCTrexStatue_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import func_800147EC, 0x14
 got_import func_800348A0, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C9C4, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_partfx, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word WCTrexStatue_setup
@@ -68,12 +68,12 @@ glabel WCTrexStatue_setup
 /* 006C */ sll    $t2, $t1, 8
 /* 0070 */ bnez   $a2, .LBC
 /* 0074 */ sh     $t2, 0x0($s0)
-/* 0078 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 0078 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 007C */ lb     $a0, 0xAC($s0)
 /* 0080 */ sw     $a1, 0x24($sp)
 /* 0084 */ lw     $t3, 0x0($t3)
 /* 0088 */ lw     $t4, 0x0($t3)
-/* 008C */ lw     $t9, 0x40($t4)  # D_8008C9F4[15]
+/* 008C */ lw     $t9, 0x40($t4)  # gDLL_gameplay[15]
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ addiu  $at, $zero, 0x2
@@ -130,7 +130,7 @@ glabel WCTrexStatue_update
 /* 0140 */ lw     $t7, 0xDC($t6)
 /* 0144 */ beql   $t7, $zero, .L1E8
 /* 0148 */ lw     $ra, 0x24($sp)
-/* 014C */ lw     $t9, GOT_func_800155C4($gp)
+/* 014C */ lw     $t9, GOT_mathRnd($gp)
 /* 0150 */ or     $a0, $zero, $zero
 /* 0154 */ addiu  $a1, $zero, 0x5
 /* 0158 */ jalr   $t9
@@ -141,7 +141,7 @@ glabel WCTrexStatue_update
 /* 016C */ lb     $t8, 0xAD($a0)
 /* 0170 */ bnez   $t8, .L1B0
 /* 0174 */ nop
-/* 0178 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0178 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 017C */ addiu  $t9, $zero, -0x1
 /* 0180 */ sw     $t9, 0x10($sp)
 /* 0184 */ lw     $t0, 0x0($t0)
@@ -150,13 +150,13 @@ glabel WCTrexStatue_update
 /* 0190 */ lw     $t1, 0x0($t0)
 /* 0194 */ or     $a2, $zero, $zero
 /* 0198 */ addiu  $a3, $zero, 0x2
-/* 019C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 019C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ b      .L1E4
 /* 01AC */ lw     $gp, 0x20($sp)
 .L1B0:
-/* 01B0 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 01B0 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 01B4 */ addiu  $t2, $zero, -0x1
 /* 01B8 */ sw     $t2, 0x10($sp)
 /* 01BC */ lw     $t3, 0x0($t3)
@@ -165,7 +165,7 @@ glabel WCTrexStatue_update
 /* 01C8 */ lw     $t4, 0x0($t3)
 /* 01CC */ or     $a2, $zero, $zero
 /* 01D0 */ addiu  $a3, $zero, 0x2
-/* 01D4 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 01D4 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x20($sp)

@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008CA14, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_dll54, 0x14
+got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
 got_import func_800239C0, 0x20
-got_import func_80016110, 0x24
-got_import D_8008C9C4, 0x28
+got_import sinCosF_A, 0x24
+got_import gDLL_partfx, 0x28
 got_import func_80035000, 0x2C
 got_import func_80021150, 0x30
 got_import func_8001621C, 0x34
@@ -77,33 +77,33 @@ glabel MMP_moonrock_setup
 /* 006C */ andi   $t8, $v0, 0xFF
 /* 0070 */ beqz   $t8, .LA8
 /* 0074 */ sb     $v0, 0xB($s0)
-/* 0078 */ lw     $t9, GOT_D_8008CA14($gp)
+/* 0078 */ lw     $t9, GOT_gDLL_dll54($gp)
 /* 007C */ sw     $a3, 0x20($sp)
 /* 0080 */ or     $a0, $s0, $zero
 /* 0084 */ lw     $t9, 0x0($t9)
 /* 0088 */ or     $a1, $zero, $zero
 /* 008C */ lw     $t0, 0x0($t9)
-/* 0090 */ lw     $t9, 0x20($t0)  # D_8008CA14[7]
+/* 0090 */ lw     $t9, 0x20($t0)  # gDLL_dll54[7]
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x18($sp)
 /* 00A0 */ b      .LD4
 /* 00A4 */ lw     $a3, 0x20($sp)
 .LA8:
-/* 00A8 */ lw     $t1, GOT_D_8008CA14($gp)
+/* 00A8 */ lw     $t1, GOT_gDLL_dll54($gp)
 /* 00AC */ sw     $a3, 0x20($sp)
 /* 00B0 */ or     $a0, $s0, $zero
 /* 00B4 */ lw     $t1, 0x0($t1)
 /* 00B8 */ addiu  $a1, $zero, 0x1
 /* 00BC */ lw     $t2, 0x0($t1)
-/* 00C0 */ lw     $t9, 0x20($t2)  # D_8008CA14[7]
+/* 00C0 */ lw     $t9, 0x20($t2)  # gDLL_dll54[7]
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $gp, 0x18($sp)
 /* 00D0 */ lw     $a3, 0x20($sp)
 .LD4:
 /* 00D4 */ lwc1   $f0, 0x10($a3)
-/* 00D8 */ lw     $t3, GOT_D_8008CA14($gp)
+/* 00D8 */ lw     $t3, GOT_gDLL_dll54($gp)
 /* 00DC */ or     $a0, $a3, $zero
 /* 00E0 */ swc1   $f0, 0x10($s0)
 /* 00E4 */ swc1   $f0, 0x14($s0)
@@ -111,7 +111,7 @@ glabel MMP_moonrock_setup
 /* 00EC */ lw     $a1, 0xB8($a3)
 /* 00F0 */ addiu  $a2, $zero, 0x32
 /* 00F4 */ lw     $t4, 0x0($t3)
-/* 00F8 */ lw     $t9, 0x4($t4)  # D_8008CA14[0]
+/* 00F8 */ lw     $t9, 0x4($t4)  # gDLL_dll54[0]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x18($sp)
@@ -132,13 +132,13 @@ glabel MMP_moonrock_control
 /* 0134 */ sw     $ra, 0x34($sp)
 /* 0138 */ sw     $gp, 0x30($sp)
 /* 013C */ sw     $s0, 0x28($sp)
-/* 0140 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 0140 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 0144 */ lw     $a1, 0xB8($s1)
 /* 0148 */ or     $a0, $s1, $zero
 /* 014C */ lw     $t6, 0x0($t6)
 /* 0150 */ or     $s0, $a1, $zero
 /* 0154 */ lw     $t7, 0x0($t6)
-/* 0158 */ lw     $t9, 0x8($t7)  # D_8008CA14[1]
+/* 0158 */ lw     $t9, 0x8($t7)  # gDLL_dll54[1]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ beqz   $v0, .L1CC
@@ -221,7 +221,7 @@ glabel MMP_moonrock_control
 /* 027C */ lhu    $a0, 0x1E($s0)
 /* 0280 */ bnez   $a0, .L2C8
 /* 0284 */ nop
-/* 0288 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0288 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 028C */ sw     $zero, 0x10($sp)
 /* 0290 */ sw     $zero, 0x14($sp)
 /* 0294 */ lw     $t2, 0x0($t2)
@@ -230,7 +230,7 @@ glabel MMP_moonrock_control
 /* 02A0 */ lw     $t3, 0x0($t2)
 /* 02A4 */ addiu  $a1, $zero, 0xAF7
 /* 02A8 */ addiu  $a2, $zero, 0x1
-/* 02AC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02AC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02B0 */ or     $a3, $zero, $zero
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
@@ -238,7 +238,7 @@ glabel MMP_moonrock_control
 /* 02C0 */ sh     $v0, 0x1E($s0)
 /* 02C4 */ andi   $a0, $v0, 0xFFFF
 .L2C8:
-/* 02C8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02C8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02CC */ lbu    $a1, 0xC($s0)
 /* 02D0 */ lw     $t6, 0x0($t6)
 /* 02D4 */ sll    $t4, $a1, 5
@@ -246,7 +246,7 @@ glabel MMP_moonrock_control
 /* 02DC */ lw     $t7, 0x0($t6)
 /* 02E0 */ andi   $t5, $a1, 0xFF
 /* 02E4 */ or     $a1, $t5, $zero
-/* 02E8 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 02E8 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lbu    $t8, 0xC($s0)
@@ -308,7 +308,7 @@ glabel MMP_moonrock_control
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x30($sp)
 /* 03D0 */ lh     $a0, 0x18($s0)
-/* 03D4 */ lw     $t9, GOT_func_80016110($gp)
+/* 03D4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ lwc1   $f18, 0x10($s1)
@@ -323,7 +323,7 @@ glabel MMP_moonrock_control
 /* 0404 */ nop
 /* 0408 */ swc1   $f2, 0x10($s1)
 .L40C:
-/* 040C */ lw     $t9, GOT_func_80016110($gp)
+/* 040C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0410 */ lh     $a0, 0x1A($s0)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
@@ -337,7 +337,7 @@ glabel MMP_moonrock_control
 /* 0438 */ nop
 /* 043C */ addu   $t8, $t6, $t9
 /* 0440 */ sh     $t8, 0x4($s1)
-/* 0444 */ lw     $t9, GOT_func_80016110($gp)
+/* 0444 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0448 */ lh     $a0, 0x1C($s0)
 /* 044C */ jalr   $t9
 /* 0450 */ nop
@@ -349,7 +349,7 @@ glabel MMP_moonrock_control
 /* 0468 */ lui    $at, 0x3F80
 /* 046C */ mtc1   $at, $f8
 /* 0470 */ lw     $at, GOT_bss($gp)
-/* 0474 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 0474 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 0478 */ addiu  $t7, $zero, -0x1
 /* 047C */ addiu  $t6, $sp, 0x48
 /* 0480 */ trunc.w.s $f4, $f16
@@ -383,7 +383,7 @@ glabel MMP_moonrock_control
 /* 04F0 */ nop
 /* 04F4 */ sw     $t5, 0x48($sp)
 /* 04F8 */ lw     $t8, 0x0($t9)
-/* 04FC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04FC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $gp, 0x30($sp)
@@ -412,12 +412,12 @@ glabel MMP_moonrock_print
 /* 0548 */ sw     $a1, 0x2C($sp)
 /* 054C */ sw     $a2, 0x30($sp)
 /* 0550 */ sw     $a3, 0x34($sp)
-/* 0554 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 0554 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 0558 */ lw     $a0, 0x28($sp)
 /* 055C */ lb     $a1, 0x3F($sp)
 /* 0560 */ lw     $t6, 0x0($t6)
 /* 0564 */ lw     $t7, 0x0($t6)
-/* 0568 */ lw     $t9, 0xC($t7)  # D_8008CA14[2]
+/* 0568 */ lw     $t9, 0xC($t7)  # gDLL_dll54[2]
 /* 056C */ jalr   $t9
 /* 0570 */ nop
 /* 0574 */ beqz   $v0, .L5AC
@@ -449,10 +449,10 @@ glabel MMP_moonrock_free
 /* 05CC */ sw     $ra, 0x1C($sp)
 /* 05D0 */ sw     $gp, 0x18($sp)
 /* 05D4 */ sw     $a1, 0x24($sp)
-/* 05D8 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 05D8 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 05DC */ lw     $t6, 0x0($t6)
 /* 05E0 */ lw     $t7, 0x0($t6)
-/* 05E4 */ lw     $t9, 0x10($t7)  # D_8008CA14[3]
+/* 05E4 */ lw     $t9, 0x10($t7)  # gDLL_dll54[3]
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x18($sp)
@@ -550,12 +550,12 @@ glabel MMP_moonrock_func_628
 /* 073C */ or     $s7, $t6, $zero
 /* 0740 */ bnez   $s2, .L818
 /* 0744 */ lw     $gp, 0x44($sp)
-/* 0748 */ lw     $t7, GOT_D_8008CA14($gp)
+/* 0748 */ lw     $t7, GOT_gDLL_dll54($gp)
 /* 074C */ or     $a0, $s3, $zero
 /* 0750 */ addiu  $a1, $zero, 0x1
 /* 0754 */ lw     $t7, 0x0($t7)
 /* 0758 */ lw     $t8, 0x0($t7)
-/* 075C */ lw     $t9, 0x20($t8)  # D_8008CA14[7]
+/* 075C */ lw     $t9, 0x20($t8)  # gDLL_dll54[7]
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ lh     $a0, 0x1E($s0)
@@ -608,12 +608,12 @@ glabel MMP_moonrock_func_628
 /* 0810 */ b      .L9D4
 /* 0814 */ swc1   $f0, 0x14($s3)
 .L818:
-/* 0818 */ lw     $t9, GOT_D_8008CA14($gp)
+/* 0818 */ lw     $t9, GOT_gDLL_dll54($gp)
 /* 081C */ or     $a0, $s3, $zero
 /* 0820 */ or     $a1, $zero, $zero
 /* 0824 */ lw     $t9, 0x0($t9)
 /* 0828 */ lw     $t0, 0x0($t9)
-/* 082C */ lw     $t9, 0x20($t0)  # D_8008CA14[7]
+/* 082C */ lw     $t9, 0x20($t0)  # gDLL_dll54[7]
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ lh     $a0, 0x1E($s0)
@@ -682,7 +682,7 @@ glabel MMP_moonrock_func_628
 /* 0928 */ slti   $at, $s4, 0x3
 /* 092C */ beqz   $at, .L970
 /* 0930 */ nop
-/* 0934 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0934 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0938 */ sw     $zero, 0x10($sp)
 /* 093C */ sw     $zero, 0x14($sp)
 /* 0940 */ lw     $t6, 0x0($t6)
@@ -691,14 +691,14 @@ glabel MMP_moonrock_func_628
 /* 094C */ lw     $t7, 0x0($t6)
 /* 0950 */ addiu  $a1, $zero, 0xB01
 /* 0954 */ addiu  $a2, $zero, 0x7F
-/* 0958 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0958 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 095C */ or     $a3, $zero, $zero
 /* 0960 */ jalr   $t9
 /* 0964 */ nop
 /* 0968 */ b      .L9B8
 /* 096C */ lw     $gp, 0x44($sp)
 .L970:
-/* 0970 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0970 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0974 */ sw     $zero, 0x10($sp)
 /* 0978 */ sw     $zero, 0x14($sp)
 /* 097C */ lw     $t8, 0x0($t8)
@@ -707,7 +707,7 @@ glabel MMP_moonrock_func_628
 /* 0988 */ lw     $t0, 0x0($t8)
 /* 098C */ addiu  $a1, $zero, 0x798
 /* 0990 */ addiu  $a2, $zero, 0x7F
-/* 0994 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0994 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0998 */ or     $a3, $zero, $zero
 /* 099C */ jalr   $t9
 /* 09A0 */ nop
@@ -791,13 +791,13 @@ glabel MMP_moonrock_func_A8C
 /* 0AB0 */ sw     $s1, 0x24($sp)
 /* 0AB4 */ sw     $s0, 0x20($sp)
 /* 0AB8 */ sdc1   $f20, 0x18($sp)
-/* 0ABC */ lw     $t6, GOT_D_8008CA14($gp)
+/* 0ABC */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 0AC0 */ lw     $a0, 0xB8($s2)
 /* 0AC4 */ or     $a1, $zero, $zero
 /* 0AC8 */ lw     $t6, 0x0($t6)
 /* 0ACC */ sw     $a0, 0x4C($sp)
 /* 0AD0 */ lw     $t7, 0x0($t6)
-/* 0AD4 */ lw     $t9, 0x24($t7)  # D_8008CA14[8]
+/* 0AD4 */ lw     $t9, 0x24($t7)  # gDLL_dll54[8]
 /* 0AD8 */ jalr   $t9
 /* 0ADC */ nop
 /* 0AE0 */ lw     $gp, 0x30($sp)
@@ -830,12 +830,12 @@ glabel MMP_moonrock_func_A8C
 /* 0B48 */ lw     $gp, 0x30($sp)
 /* 0B4C */ bc1fl  .LB80
 /* 0B50 */ lw     $t3, 0x40($sp)
-/* 0B54 */ lw     $t1, GOT_D_8008CA14($gp)
+/* 0B54 */ lw     $t1, GOT_gDLL_dll54($gp)
 /* 0B58 */ lw     $a0, 0x4C($sp)
 /* 0B5C */ addiu  $a1, $zero, 0x1
 /* 0B60 */ lw     $t1, 0x0($t1)
 /* 0B64 */ lw     $t2, 0x0($t1)
-/* 0B68 */ lw     $t9, 0x24($t2)  # D_8008CA14[8]
+/* 0B68 */ lw     $t9, 0x24($t2)  # gDLL_dll54[8]
 /* 0B6C */ jalr   $t9
 /* 0B70 */ nop
 /* 0B74 */ b      .LB94

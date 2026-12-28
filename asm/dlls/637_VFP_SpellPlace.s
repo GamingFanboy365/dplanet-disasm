@@ -18,8 +18,8 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
 got_import func_8001621C, 0x18
-got_import D_8008C9F4, 0x1C
-got_import D_8008C994, 0x20
+got_import gDLL_gameplay, 0x1C
+got_import gDLL_hud, 0x20
 got_import func_80014670, 0x24
 dll_gp_relocs
     .word VFP_SpellPlace_setup
@@ -117,12 +117,12 @@ glabel VFP_SpellPlace_control
 /* 011C */ nop
 /* 0120 */ bc1tl  .L1A0
 /* 0124 */ lw     $ra, 0x1C($sp)
-/* 0128 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0128 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 012C */ lw     $t6, 0x20($sp)
 /* 0130 */ lw     $t7, 0x0($t7)
 /* 0134 */ lb     $a0, 0xAC($t6)
 /* 0138 */ lw     $t8, 0x0($t7)
-/* 013C */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 013C */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ addiu  $at, $zero, 0x1
@@ -223,11 +223,11 @@ glabel VFP_SpellPlace_func_204
 /* 0270 */ andi   $t0, $t9, 0xFFF7
 /* 0274 */ beqz   $v1, .L2CC
 /* 0278 */ sb     $t0, 0xAF($s1)
-/* 027C */ lw     $t1, GOT_D_8008C994($gp)
+/* 027C */ lw     $t1, GOT_gDLL_hud($gp)
 /* 0280 */ addiu  $a0, $zero, 0x123
 /* 0284 */ lw     $t1, 0x0($t1)
 /* 0288 */ lw     $t2, 0x0($t1)
-/* 028C */ lw     $t9, 0x20($t2)  # D_8008C994[7]
+/* 028C */ lw     $t9, 0x20($t2)  # gDLL_hud[7]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ beqz   $v0, .L2CC
@@ -282,11 +282,11 @@ glabel VFP_SpellPlace_func_2E0
 /* 034C */ andi   $t0, $t9, 0xFFF7
 /* 0350 */ beqz   $v1, .L3A8
 /* 0354 */ sb     $t0, 0xAF($s1)
-/* 0358 */ lw     $t1, GOT_D_8008C994($gp)
+/* 0358 */ lw     $t1, GOT_gDLL_hud($gp)
 /* 035C */ addiu  $a0, $zero, 0x83B
 /* 0360 */ lw     $t1, 0x0($t1)
 /* 0364 */ lw     $t2, 0x0($t1)
-/* 0368 */ lw     $t9, 0x20($t2)  # D_8008C994[7]
+/* 0368 */ lw     $t9, 0x20($t2)  # gDLL_hud[7]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ beqz   $v0, .L3A8

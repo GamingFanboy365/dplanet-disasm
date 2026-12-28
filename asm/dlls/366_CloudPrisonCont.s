@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80031620, 0x10
-got_import D_8008C9E4, 0x14
+got_import gDLL_curves, 0x14
 got_import func_80031980, 0x18
 got_import func_8003168C, 0x1C
 got_import func_80035000, 0x20
@@ -85,11 +85,11 @@ glabel CloudPrisonCont_control
 /* 00AC */ sw     $zero, 0x50($sp)
 /* 00B0 */ beqz   $t6, .L108
 /* 00B4 */ nop
-/* 00B8 */ lw     $t7, GOT_D_8008C9E4($gp)
+/* 00B8 */ lw     $t7, GOT_gDLL_curves($gp)
 /* 00BC */ addiu  $a0, $zero, 0x8
 /* 00C0 */ lw     $t7, 0x0($t7)
 /* 00C4 */ lw     $t8, 0x0($t7)
-/* 00C8 */ lw     $t9, 0x40($t8)  # D_8008C9E4[15]
+/* 00C8 */ lw     $t9, 0x40($t8)  # gDLL_curves[15]
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x28($sp)

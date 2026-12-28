@@ -16,20 +16,20 @@ dll_header_end
 
 dll_got
 got_import func_8000CB00, 0x10
-got_import D_8008C9D0, 0x14
+got_import gDLL_gametext, 0x14
 got_import func_800147EC, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001621C, 0x20
 got_import func_80014670, 0x24
 got_import D_8008C950, 0x28
-got_import func_80016110, 0x2C
-got_import func_8000DAA4, 0x30
+got_import sinCosF_A, 0x2C
+got_import fontSetWindowCoords, 0x30
 got_import func_8000DB50, 0x34
 got_import func_8000E7D8, 0x38
-got_import func_8000DC54, 0x3C
+got_import fontSetWindowTextColour, 0x3C
 got_import func_8000E49C, 0x40
 got_import func_8000EF18, 0x44
-got_import func_8000CBC8, 0x48
+got_import fontUnload, 0x48
 got_import mmFree, 0x4C
 dll_gp_relocs
     .word LevelName_setup
@@ -72,14 +72,14 @@ glabel LevelName_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ lw     $t8, 0x28($sp)
 /* 005C */ lw     $t7, GOT_text($gp)
-/* 0060 */ lw     $t0, GOT_D_8008C9D0($gp)
+/* 0060 */ lw     $t0, GOT_gDLL_gametext($gp)
 /* 0064 */ addiu  $t7, $t7, %lo(LevelName_func_508)
 /* 0068 */ sw     $t7, 0xBC($t8)
 /* 006C */ lw     $t0, 0x0($t0)
 /* 0070 */ lw     $t9, 0x2C($sp)
 /* 0074 */ lw     $t1, 0x0($t0)
 /* 0078 */ lhu    $a0, 0x1E($t9)
-/* 007C */ lw     $t9, 0x14($t1)  # D_8008C9D0[4]
+/* 007C */ lw     $t9, 0x14($t1)  # gDLL_gametext[4]
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $t2, 0x8($v0)
@@ -218,7 +218,7 @@ glabel LevelName_control
 /* 0274 */ sb     $t9, 0x14($v1)
 /* 0278 */ lh     $v0, 0x10($v1)
 .L27C:
-/* 027C */ lw     $t9, GOT_func_80016110($gp)
+/* 027C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0280 */ sll    $a0, $v0, 2
 /* 0284 */ addu   $a0, $a0, $v0
 /* 0288 */ sll    $t1, $a0, 24
@@ -288,7 +288,7 @@ glabel LevelName_print
 /* 0364 */ or     $a2, $zero, $zero
 /* 0368 */ beqz   $t6, .L458
 /* 036C */ addiu  $a3, $zero, 0x140
-/* 0370 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 0370 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 0374 */ lw     $s3, 0x0($s0)
 /* 0378 */ addiu  $t7, $zero, 0xF0
 /* 037C */ jalr   $t9
@@ -307,7 +307,7 @@ glabel LevelName_print
 /* 03B0 */ lw     $gp, 0x38($sp)
 /* 03B4 */ sw     $zero, 0x10($sp)
 /* 03B8 */ lh     $t8, 0x12($s0)
-/* 03BC */ lw     $t9, GOT_func_8000DC54($gp)
+/* 03BC */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 03C0 */ addiu  $a0, $zero, 0x6
 /* 03C4 */ addiu  $a1, $zero, 0xFF
 /* 03C8 */ addiu  $a2, $zero, 0xFF
@@ -370,7 +370,7 @@ glabel LevelName_free
 /* 0498 */ sw     $ra, 0x1C($sp)
 /* 049C */ sw     $gp, 0x18($sp)
 /* 04A0 */ sw     $a0, 0x28($sp)
-/* 04A4 */ lw     $t9, GOT_func_8000CBC8($gp)
+/* 04A4 */ lw     $t9, GOT_fontUnload($gp)
 /* 04A8 */ lw     $t6, 0xB8($a1)
 /* 04AC */ addiu  $a0, $zero, 0x4
 /* 04B0 */ jalr   $t9

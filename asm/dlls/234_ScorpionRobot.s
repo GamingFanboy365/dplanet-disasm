@@ -16,31 +16,31 @@ dll_export ScorpionRobot_func_A8C  # 7
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import D_8008C950, 0x30
 got_import func_8002674C, 0x34
 got_import sqrtf, 0x38
-got_import D_8008C9C4, 0x3C
-got_import func_800155C4, 0x40
-got_import D_8008C9A4, 0x44
-got_import D_8008C9C8, 0x48
+got_import gDLL_partfx, 0x3C
+got_import mathRnd, 0x40
+got_import gDLL_amsfx, 0x44
+got_import gDLL_objfsa, 0x48
 got_import func_80035000, 0x4C
 got_import func_80031080, 0x50
 got_import func_80022338, 0x54
-got_import D_8008C9E4, 0x58
+got_import gDLL_curves, 0x58
 got_import func_800053B0, 0x5C
 got_import func_80016348, 0x60
 got_import func_80026128, 0x64
 got_import func_80028D2C, 0x68
 got_import func_800239C0, 0x6C
-got_import func_800160E0, 0x70
+got_import arctan2f, 0x70
 got_import func_80016444, 0x74
 got_import func_80014670, 0x78
 got_import func_80031700, 0x7C
@@ -152,7 +152,7 @@ glabel ScorpionRobot_setup
 /* 0128 */ ori    $t8, $v0, 0x8
 /* 012C */ andi   $v0, $t8, 0xFF
 .L130:
-/* 0130 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0130 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0134 */ mtc1   $at, $f4
 /* 0138 */ sw     $t0, 0x10($sp)
 /* 013C */ lw     $t2, 0x0($t2)
@@ -162,7 +162,7 @@ glabel ScorpionRobot_setup
 /* 014C */ lw     $t3, 0x0($t2)
 /* 0150 */ or     $a0, $s2, $zero
 /* 0154 */ or     $a2, $s0, $zero
-/* 0158 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0158 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 015C */ addiu  $a3, $zero, 0x8
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
@@ -246,7 +246,7 @@ glabel ScorpionRobot_control
 /* 0290 */ bnez   $t4, .L2E4
 /* 0294 */ nop
 /* 0298 */ lwc1   $f4, 0x8($v1)
-/* 029C */ lw     $t5, GOT_D_8008C97C($gp)
+/* 029C */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 02A0 */ or     $a1, $s0, $zero
 /* 02A4 */ swc1   $f4, 0xC($s0)
 /* 02A8 */ lwc1   $f6, 0xC($v1)
@@ -257,7 +257,7 @@ glabel ScorpionRobot_control
 /* 02BC */ lw     $t5, 0x0($t5)
 /* 02C0 */ lb     $a0, 0x2E($v1)
 /* 02C4 */ lw     $t9, 0x0($t5)
-/* 02C8 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 02C8 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x38($sp)
@@ -265,14 +265,14 @@ glabel ScorpionRobot_control
 /* 02DC */ b      .L848
 /* 02E0 */ sw     $t8, 0xE0($s0)
 .L2E4:
-/* 02E4 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 02E4 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 02E8 */ sw     $t0, 0x84($sp)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ lw     $t6, 0x0($t6)
 /* 02F4 */ or     $a1, $s1, $zero
 /* 02F8 */ or     $a2, $zero, $zero
 /* 02FC */ lw     $t7, 0x0($t6)
-/* 0300 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0300 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x38($sp)
@@ -376,7 +376,7 @@ glabel ScorpionRobot_control
 /* 047C */ lh     $a3, 0x39E($s1)
 /* 0480 */ sw     $t3, 0x10($sp)
 /* 0484 */ lh     $t4, 0x3A6($s1)
-/* 0488 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0488 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 048C */ or     $a0, $s0, $zero
 /* 0490 */ sw     $t4, 0x14($sp)
 /* 0494 */ lh     $t5, 0x3A4($s1)
@@ -386,7 +386,7 @@ glabel ScorpionRobot_control
 /* 04A4 */ lw     $t7, 0x0($t8)
 /* 04A8 */ or     $a1, $s1, $zero
 /* 04AC */ addiu  $a2, $s1, 0x3B2
-/* 04B0 */ lw     $t9, 0x3C($t7)  # D_8008CA0C[14]
+/* 04B0 */ lw     $t9, 0x3C($t7)  # gDLL_baddiecontrol[14]
 /* 04B4 */ addiu  $a3, $zero, -0x1
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
@@ -394,7 +394,7 @@ glabel ScorpionRobot_control
 /* 04C4 */ lw     $t0, 0x84($sp)
 /* 04C8 */ lh     $a3, 0x39E($s1)
 .L4CC:
-/* 04CC */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 04CC */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 04D0 */ addiu  $a2, $s1, 0x34C
 /* 04D4 */ sw     $a2, 0x48($sp)
 /* 04D8 */ lw     $t6, 0x0($t6)
@@ -406,7 +406,7 @@ glabel ScorpionRobot_control
 /* 04F0 */ lw     $t2, 0x0($t6)
 /* 04F4 */ or     $a0, $s0, $zero
 /* 04F8 */ or     $a1, $s1, $zero
-/* 04FC */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 04FC */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lb     $t3, 0x348($s1)
@@ -414,7 +414,7 @@ glabel ScorpionRobot_control
 /* 0510 */ lw     $a2, 0x48($sp)
 /* 0514 */ blez   $t3, .L72C
 /* 0518 */ lw     $t0, 0x84($sp)
-/* 051C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 051C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0520 */ lh     $a3, 0x39E($s1)
 /* 0524 */ lw     $t4, GOT_data($gp)
 /* 0528 */ lw     $t7, 0x0($t7)
@@ -429,7 +429,7 @@ glabel ScorpionRobot_control
 /* 054C */ lw     $t6, 0x0($t7)
 /* 0550 */ or     $a0, $s0, $zero
 /* 0554 */ or     $a1, $s1, $zero
-/* 0558 */ lw     $t9, 0x50($t6)  # D_8008CA0C[19]
+/* 0558 */ lw     $t9, 0x50($t6)  # gDLL_baddiecontrol[19]
 /* 055C */ jalr   $t9
 /* 0560 */ nop
 /* 0564 */ beqz   $v0, .L7BC
@@ -451,7 +451,7 @@ glabel ScorpionRobot_control
 /* 05A0 */ addiu  $t8, $sp, 0x90
 /* 05A4 */ addu   $t1, $t5, $t8
 /* 05A8 */ lh     $t7, 0x0($t1)
-/* 05AC */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 05AC */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 05B0 */ addiu  $t6, $zero, -0x1
 /* 05B4 */ mtc1   $t7, $f8
 /* 05B8 */ lw     $t2, 0x0($t2)
@@ -466,7 +466,7 @@ glabel ScorpionRobot_control
 /* 05DC */ lw     $t3, 0x0($t2)
 /* 05E0 */ addiu  $a1, $zero, 0x323
 /* 05E4 */ addiu  $a2, $sp, 0x58
-/* 05E8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 05E8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
 /* 05F4 */ lwc1   $f10, 0x64($sp)
@@ -490,7 +490,7 @@ glabel ScorpionRobot_control
 /* 063C */ cvt.s.w $f8, $f16
 /* 0640 */ swc1   $f8, 0x60($sp)
 .L644:
-/* 0644 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0644 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0648 */ addiu  $t5, $zero, -0x1
 /* 064C */ sw     $t5, 0x10($sp)
 /* 0650 */ lw     $t8, 0x0($t8)
@@ -499,7 +499,7 @@ glabel ScorpionRobot_control
 /* 065C */ lw     $t7, 0x0($t8)
 /* 0660 */ or     $a0, $s0, $zero
 /* 0664 */ addiu  $a1, $zero, 0x324
-/* 0668 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0668 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 066C */ addiu  $a2, $sp, 0x58
 /* 0670 */ addiu  $a3, $zero, 0x2
 /* 0674 */ jalr   $t9
@@ -509,7 +509,7 @@ glabel ScorpionRobot_control
 /* 0684 */ or     $v1, $t0, $zero
 /* 0688 */ bnez   $t0, .L644
 /* 068C */ addiu  $t0, $t0, -0x1
-/* 0690 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0690 */ lw     $t9, GOT_mathRnd($gp)
 /* 0694 */ or     $a0, $zero, $zero
 /* 0698 */ addiu  $a1, $zero, 0x3
 /* 069C */ jalr   $t9
@@ -518,7 +518,7 @@ glabel ScorpionRobot_control
 /* 06A8 */ sll    $t6, $v0, 1
 /* 06AC */ or     $a0, $s0, $zero
 /* 06B0 */ lw     $t2, GOT_data($gp)
-/* 06B4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 06B4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 06B8 */ addiu  $a2, $zero, 0x7F
 /* 06BC */ addiu  $t2, $t2, %lo(data_1C)
 /* 06C0 */ addu   $t3, $t6, $t2
@@ -529,13 +529,13 @@ glabel ScorpionRobot_control
 /* 06D4 */ sw     $zero, 0x10($sp)
 /* 06D8 */ lw     $t5, 0x0($t4)
 /* 06DC */ or     $a3, $zero, $zero
-/* 06E0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 06E0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lw     $gp, 0x38($sp)
 /* 06F0 */ sw     $zero, 0x10($sp)
 /* 06F4 */ sw     $zero, 0x14($sp)
-/* 06F8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 06F8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 06FC */ sw     $zero, 0x18($sp)
 /* 0700 */ or     $a0, $s0, $zero
 /* 0704 */ lw     $t8, 0x0($t8)
@@ -543,7 +543,7 @@ glabel ScorpionRobot_control
 /* 070C */ addiu  $a2, $zero, 0x7F
 /* 0710 */ lw     $t7, 0x0($t8)
 /* 0714 */ or     $a3, $zero, $zero
-/* 0718 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0718 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 071C */ jalr   $t9
 /* 0720 */ nop
 /* 0724 */ b      .L7BC
@@ -555,7 +555,7 @@ glabel ScorpionRobot_control
 /* 0738 */ addiu  $at, $zero, 0x6
 /* 073C */ beq    $v0, $at, .L7BC
 /* 0740 */ nop
-/* 0744 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0744 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0748 */ sw     $zero, 0x10($sp)
 /* 074C */ sw     $zero, 0x14($sp)
 /* 0750 */ lw     $t6, 0x0($t6)
@@ -564,7 +564,7 @@ glabel ScorpionRobot_control
 /* 075C */ lw     $t2, 0x0($t6)
 /* 0760 */ or     $a0, $s0, $zero
 /* 0764 */ addiu  $a1, $zero, 0x6F8
-/* 0768 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0768 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 076C */ addiu  $a2, $zero, 0x7F
 /* 0770 */ or     $a3, $zero, $zero
 /* 0774 */ jalr   $t9
@@ -572,11 +572,11 @@ glabel ScorpionRobot_control
 /* 077C */ lw     $gp, 0x38($sp)
 /* 0780 */ or     $a0, $s0, $zero
 /* 0784 */ or     $a1, $s1, $zero
-/* 0788 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0788 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 078C */ addiu  $a2, $zero, 0x6
 /* 0790 */ lw     $t3, 0x0($t3)
 /* 0794 */ lw     $t4, 0x0($t3)
-/* 0798 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 0798 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 079C */ jalr   $t9
 /* 07A0 */ nop
 /* 07A4 */ lw     $t0, 0x84($sp)
@@ -586,20 +586,20 @@ glabel ScorpionRobot_control
 /* 07B4 */ sb     $t7, 0xE($t0)
 /* 07B8 */ sw     $zero, 0x2C8($s1)
 .L7BC:
-/* 07BC */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 07BC */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 07C0 */ or     $a0, $s0, $zero
 /* 07C4 */ or     $a1, $s1, $zero
 /* 07C8 */ lw     $t6, 0x0($t6)
 /* 07CC */ addiu  $a2, $zero, 0x0
 /* 07D0 */ addiu  $a3, $zero, -0x1
 /* 07D4 */ lw     $t2, 0x0($t6)
-/* 07D8 */ lw     $t9, 0x2C($t2)  # D_8008CA0C[10]
+/* 07D8 */ lw     $t9, 0x2C($t2)  # gDLL_baddiecontrol[10]
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
 /* 07E4 */ lw     $gp, 0x38($sp)
 /* 07E8 */ lw     $t3, 0xC0($s0)
 /* 07EC */ or     $a0, $s0, $zero
-/* 07F0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 07F0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 07F4 */ lw     $t4, GOT_bss($gp)
 /* 07F8 */ lw     $t5, GOT_bss($gp)
 /* 07FC */ sw     $t3, 0x3AC($s1)
@@ -613,7 +613,7 @@ glabel ScorpionRobot_control
 /* 081C */ lw     $t7, 0x0($t8)
 /* 0820 */ lwc1   $f0, 0x0($at)
 /* 0824 */ or     $a1, $s1, $zero
-/* 0828 */ lw     $t9, 0x8($t7)  # D_8008C9C8[1]
+/* 0828 */ lw     $t9, 0x8($t7)  # gDLL_objfsa[1]
 /* 082C */ mfc1   $a2, $f0
 /* 0830 */ mfc1   $a3, $f0
 /* 0834 */ jalr   $t9
@@ -670,7 +670,7 @@ glabel ScorpionRobot_print
 /* 08E4 */ lw     $t2, 0x2C8($v0)
 /* 08E8 */ beql   $t2, $zero, .L930
 /* 08EC */ lbu    $t5, 0xE($v1)
-/* 08F0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 08F0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 08F4 */ sw     $zero, 0x10($sp)
 /* 08F8 */ sw     $zero, 0x14($sp)
 /* 08FC */ lw     $t3, 0x0($t3)
@@ -679,7 +679,7 @@ glabel ScorpionRobot_print
 /* 0908 */ lw     $t4, 0x0($t3)
 /* 090C */ addiu  $a1, $zero, 0x115
 /* 0910 */ addiu  $a2, $zero, 0x7F
-/* 0914 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0914 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0918 */ or     $a3, $zero, $zero
 /* 091C */ jalr   $t9
 /* 0920 */ nop
@@ -726,13 +726,13 @@ glabel ScorpionRobot_free
 /* 09AC */ lw     $gp, 0x18($sp)
 /* 09B0 */ sw     $zero, 0xC8($a3)
 .L9B4:
-/* 09B4 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 09B4 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 09B8 */ or     $a0, $a3, $zero
 /* 09BC */ lw     $a1, 0x24($sp)
 /* 09C0 */ lw     $t7, 0x0($t7)
 /* 09C4 */ addiu  $a2, $zero, 0x20
 /* 09C8 */ lw     $t8, 0x0($t7)
-/* 09CC */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 09CC */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x18($sp)
@@ -886,7 +886,7 @@ glabel ScorpionRobot_func_B44
 /* 0BD0 */ sh     $zero, 0x3B6($s1)
 /* 0BD4 */ beql   $a0, $zero, .LC60
 /* 0BD8 */ lhu    $t3, 0x3B2($s1)
-/* 0BDC */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 0BDC */ lw     $t3, GOT_gDLL_curves($gp)
 /* 0BE0 */ addiu  $t2, $zero, -0x1
 /* 0BE4 */ sw     $t2, 0x10($sp)
 /* 0BE8 */ lw     $t3, 0x0($t3)
@@ -895,13 +895,13 @@ glabel ScorpionRobot_func_B44
 /* 0BF4 */ lw     $t4, 0x0($t3)
 /* 0BF8 */ lui    $a2, 0x43FA
 /* 0BFC */ addiu  $a3, $a3, %lo(data_24)
-/* 0C00 */ lw     $t9, 0x8C($t4)  # D_8008C9E4[34]
+/* 0C00 */ lw     $t9, 0x8C($t4)  # gDLL_curves[34]
 /* 0C04 */ jalr   $t9
 /* 0C08 */ nop
 /* 0C0C */ beqz   $v0, .LC5C
 /* 0C10 */ lw     $gp, 0x30($sp)
 /* 0C14 */ lhu    $t5, 0x3B2($s1)
-/* 0C18 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0C18 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0C1C */ or     $a0, $s0, $zero
 /* 0C20 */ andi   $t6, $t5, 0xFFF7
 /* 0C24 */ sh     $t6, 0x3B2($s1)
@@ -909,7 +909,7 @@ glabel ScorpionRobot_func_B44
 /* 0C2C */ lw     $a1, 0x64($sp)
 /* 0C30 */ addiu  $a2, $zero, 0x1
 /* 0C34 */ lw     $t8, 0x0($t7)
-/* 0C38 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 0C38 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 0C3C */ jalr   $t9
 /* 0C40 */ nop
 /* 0C44 */ lbu    $t1, 0xE($s2)
@@ -957,16 +957,16 @@ glabel ScorpionRobot_func_B44
 /* 0CE0 */ beql   $t7, $zero, .LD94
 /* 0CE4 */ lw     $a0, 0x54($sp)
 .LCE8:
-/* 0CE8 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0CE8 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0CEC */ lw     $a0, 0x54($sp)
 /* 0CF0 */ lw     $t8, 0x0($t8)
 /* 0CF4 */ lw     $t9, 0x0($t8)
-/* 0CF8 */ lw     $t9, 0x90($t9)  # D_8008C9E4[35]
+/* 0CF8 */ lw     $t9, 0x90($t9)  # gDLL_curves[35]
 /* 0CFC */ jalr   $t9
 /* 0D00 */ nop
 /* 0D04 */ beqz   $v0, .LD90
 /* 0D08 */ lw     $gp, 0x30($sp)
-/* 0D0C */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 0D0C */ lw     $t1, GOT_gDLL_curves($gp)
 /* 0D10 */ lw     $a0, 0x3F8($s1)
 /* 0D14 */ addiu  $t0, $zero, -0x1
 /* 0D18 */ lw     $t1, 0x0($t1)
@@ -975,14 +975,14 @@ glabel ScorpionRobot_func_B44
 /* 0D24 */ lw     $t2, 0x0($t1)
 /* 0D28 */ or     $a1, $s0, $zero
 /* 0D2C */ lui    $a2, 0x43FA
-/* 0D30 */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 0D30 */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 0D34 */ addiu  $a3, $a3, %lo(data_24)
 /* 0D38 */ jalr   $t9
 /* 0D3C */ nop
 /* 0D40 */ beqz   $v0, .LD90
 /* 0D44 */ lw     $gp, 0x30($sp)
 /* 0D48 */ lhu    $t3, 0x3B2($s1)
-/* 0D4C */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 0D4C */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 0D50 */ or     $a0, $s0, $zero
 /* 0D54 */ andi   $t4, $t3, 0xFFF7
 /* 0D58 */ sh     $t4, 0x3B2($s1)
@@ -990,7 +990,7 @@ glabel ScorpionRobot_func_B44
 /* 0D60 */ lw     $a1, 0x64($sp)
 /* 0D64 */ addiu  $a2, $zero, 0x1
 /* 0D68 */ lw     $t6, 0x0($t5)
-/* 0D6C */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 0D6C */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 0D70 */ jalr   $t9
 /* 0D74 */ nop
 /* 0D78 */ lbu    $t8, 0xE($s2)
@@ -1138,13 +1138,13 @@ glabel ScorpionRobot_func_B44
 /* 0F88 */ nop
 /* 0F8C */ beqz   $v0, .LFD4
 /* 0F90 */ lw     $gp, 0x30($sp)
-/* 0F94 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 0F94 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 0F98 */ or     $a0, $s0, $zero
 /* 0F9C */ lw     $a1, 0x64($sp)
 /* 0FA0 */ lw     $t2, 0x0($t2)
 /* 0FA4 */ addiu  $a2, $zero, 0x2
 /* 0FA8 */ lw     $t3, 0x0($t2)
-/* 0FAC */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 0FAC */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 0FB0 */ jalr   $t9
 /* 0FB4 */ nop
 /* 0FB8 */ lbu    $t4, 0xE($s2)
@@ -1211,13 +1211,13 @@ glabel ScorpionRobot_func_100C
 /* 1098 */ nop
 /* 109C */ beqz   $v0, .L10E8
 /* 10A0 */ lw     $gp, 0x18($sp)
-/* 10A4 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 10A4 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 10A8 */ lw     $a0, 0x30($sp)
 /* 10AC */ lw     $a1, 0x34($sp)
 /* 10B0 */ lw     $t0, 0x0($t0)
 /* 10B4 */ addiu  $a2, $zero, 0x2
 /* 10B8 */ lw     $t1, 0x0($t0)
-/* 10BC */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 10BC */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 10C0 */ jalr   $t9
 /* 10C4 */ nop
 /* 10C8 */ lw     $v1, 0x28($sp)
@@ -1270,7 +1270,7 @@ glabel ScorpionRobot_func_1100
 /* 1178 */ or     $a0, $s0, $zero
 /* 117C */ addiu  $a1, $zero, 0x6E4
 /* 1180 */ lw     $at, GOT_ro($gp)
-/* 1184 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1184 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1188 */ addiu  $a2, $zero, 0x7F
 /* 118C */ lwc1   $f4, %lo(ro_C)($at)
 /* 1190 */ or     $a3, $zero, $zero
@@ -1280,7 +1280,7 @@ glabel ScorpionRobot_func_1100
 /* 11A0 */ sw     $zero, 0x14($sp)
 /* 11A4 */ sw     $zero, 0x10($sp)
 /* 11A8 */ lw     $t3, 0x0($t2)
-/* 11AC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 11AC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 11B0 */ jalr   $t9
 /* 11B4 */ nop
 /* 11B8 */ lw     $gp, 0x30($sp)
@@ -1338,13 +1338,13 @@ glabel ScorpionRobot_func_1100
 /* 1284 */ nop
 /* 1288 */ bc1f   .L12C4
 /* 128C */ nop
-/* 1290 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 1290 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 1294 */ or     $a0, $s0, $zero
 /* 1298 */ lw     $a1, 0x3C($sp)
 /* 129C */ lw     $t5, 0x0($t5)
 /* 12A0 */ addiu  $a2, $zero, 0x3
 /* 12A4 */ lw     $t6, 0x0($t5)
-/* 12A8 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 12A8 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 12AC */ jalr   $t9
 /* 12B0 */ nop
 /* 12B4 */ lbu    $t7, 0xE($s1)
@@ -1484,7 +1484,7 @@ glabel ScorpionRobot_func_12F4
 /* 14B0 */ lw     $v0, 0x2C8($t8)
 /* 14B4 */ beql   $v0, $zero, .L1620
 /* 14B8 */ lw     $t2, 0x3C($sp)
-/* 14BC */ lw     $t9, GOT_func_800160E0($gp)
+/* 14BC */ lw     $t9, GOT_arctan2f($gp)
 /* 14C0 */ lwc1   $f18, 0xC($s0)
 /* 14C4 */ lwc1   $f16, 0xC($v0)
 /* 14C8 */ lwc1   $f6, 0x14($s0)
@@ -1537,7 +1537,7 @@ glabel ScorpionRobot_func_12F4
 /* 157C */ lw     $gp, 0x30($sp)
 /* 1580 */ sw     $zero, 0x10($sp)
 /* 1584 */ sw     $zero, 0x14($sp)
-/* 1588 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1588 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 158C */ sw     $zero, 0x18($sp)
 /* 1590 */ or     $a0, $s0, $zero
 /* 1594 */ lw     $t6, 0x0($t6)
@@ -1545,7 +1545,7 @@ glabel ScorpionRobot_func_12F4
 /* 159C */ addiu  $a2, $zero, 0x7F
 /* 15A0 */ lw     $t7, 0x0($t6)
 /* 15A4 */ or     $a3, $zero, $zero
-/* 15A8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 15A8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 15AC */ jalr   $t9
 /* 15B0 */ nop
 /* 15B4 */ b      .L161C
@@ -1554,7 +1554,7 @@ glabel ScorpionRobot_func_12F4
 .L15C0:
 /* 15C0 */ bnel   $t8, $zero, .L1620
 /* 15C4 */ lw     $t2, 0x3C($sp)
-/* 15C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 15C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 15CC */ addiu  $a0, $zero, 0x5A
 /* 15D0 */ addiu  $a1, $zero, 0xD2
 /* 15D4 */ jalr   $t9
@@ -1600,13 +1600,13 @@ glabel ScorpionRobot_func_12F4
 /* 1668 */ nop
 /* 166C */ bnez   $v0, .L16B0
 /* 1670 */ lw     $gp, 0x30($sp)
-/* 1674 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1674 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1678 */ or     $a0, $s0, $zero
 /* 167C */ lw     $a1, 0x44($sp)
 /* 1680 */ lw     $t6, 0x0($t6)
 /* 1684 */ addiu  $a2, $zero, 0x4
 /* 1688 */ lw     $t7, 0x0($t6)
-/* 168C */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 168C */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 1690 */ jalr   $t9
 /* 1694 */ nop
 /* 1698 */ lbu    $t0, 0xE($s1)
@@ -1662,7 +1662,7 @@ glabel ScorpionRobot_func_16E0
 /* 1754 */ or     $a0, $s0, $zero
 /* 1758 */ addiu  $a1, $zero, 0x6E4
 /* 175C */ lw     $at, GOT_ro($gp)
-/* 1760 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1760 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1764 */ addiu  $a2, $zero, 0x7F
 /* 1768 */ lwc1   $f4, %lo(ro_24)($at)
 /* 176C */ or     $a3, $zero, $zero
@@ -1672,7 +1672,7 @@ glabel ScorpionRobot_func_16E0
 /* 177C */ sw     $zero, 0x14($sp)
 /* 1780 */ sw     $zero, 0x10($sp)
 /* 1784 */ lw     $t1, 0x0($t0)
-/* 1788 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1788 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 178C */ jalr   $t9
 /* 1790 */ nop
 /* 1794 */ lw     $gp, 0x30($sp)
@@ -1729,13 +1729,13 @@ glabel ScorpionRobot_func_16E0
 /* 185C */ nop
 /* 1860 */ bc1f   .L18A0
 /* 1864 */ nop
-/* 1868 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 1868 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 186C */ or     $a0, $s0, $zero
 /* 1870 */ or     $a1, $s2, $zero
 /* 1874 */ lw     $t9, 0x0($t9)
 /* 1878 */ or     $a2, $zero, $zero
 /* 187C */ lw     $t2, 0x0($t9)
-/* 1880 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1880 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 1884 */ jalr   $t9
 /* 1888 */ nop
 /* 188C */ lbu    $t4, 0xE($s1)
@@ -1820,13 +1820,13 @@ glabel ScorpionRobot_func_18D4
 /* 19B8 */ nop
 /* 19BC */ bc1f   .L19F8
 /* 19C0 */ nop
-/* 19C4 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 19C4 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 19C8 */ or     $a0, $s0, $zero
 /* 19CC */ lw     $a1, 0x2C($sp)
 /* 19D0 */ lw     $t6, 0x0($t6)
 /* 19D4 */ addiu  $a2, $zero, 0x3
 /* 19D8 */ lw     $t7, 0x0($t6)
-/* 19DC */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 19DC */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 19E0 */ jalr   $t9
 /* 19E4 */ nop
 /* 19E8 */ lbu    $t0, 0xE($s1)
@@ -1915,12 +1915,12 @@ glabel ScorpionRobot_func_1A28
 /* 1B24 */ nop
 /* 1B28 */ bc1f   .L1B64
 /* 1B2C */ nop
-/* 1B30 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 1B30 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 1B34 */ or     $a1, $s1, $zero
 /* 1B38 */ addiu  $a2, $zero, 0x7
 /* 1B3C */ lw     $t5, 0x0($t5)
 /* 1B40 */ lw     $t6, 0x0($t5)
-/* 1B44 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 1B44 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 1B48 */ jalr   $t9
 /* 1B4C */ nop
 /* 1B50 */ lbu    $t8, 0xE($s0)
@@ -1963,7 +1963,7 @@ glabel ScorpionRobot_func_1B94
 /* 1BD8 */ bgez   $t9, .L1CAC
 /* 1BDC */ nop
 /* 1BE0 */ lbu    $t0, 0xE($s1)
-/* 1BE4 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 1BE4 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 1BE8 */ or     $a0, $s0, $zero
 /* 1BEC */ andi   $t1, $t0, 0xFF7F
 /* 1BF0 */ sb     $t1, 0xE($s1)
@@ -1973,19 +1973,19 @@ glabel ScorpionRobot_func_1B94
 /* 1C00 */ lw     $t3, 0x0($t2)
 /* 1C04 */ addiu  $a2, $zero, -0x1
 /* 1C08 */ or     $a3, $zero, $zero
-/* 1C0C */ lw     $t9, 0x4C($t3)  # D_8008CA0C[18]
+/* 1C0C */ lw     $t9, 0x4C($t3)  # gDLL_baddiecontrol[18]
 /* 1C10 */ jalr   $t9
 /* 1C14 */ nop
 /* 1C18 */ lw     $gp, 0x28($sp)
 /* 1C1C */ sw     $zero, 0x10($sp)
 /* 1C20 */ or     $a0, $s0, $zero
-/* 1C24 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1C24 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1C28 */ lw     $a1, 0x3C($sp)
 /* 1C2C */ addiu  $a2, $zero, 0x3C
 /* 1C30 */ lw     $t4, 0x0($t4)
 /* 1C34 */ addiu  $a3, $zero, 0xA
 /* 1C38 */ lw     $t5, 0x0($t4)
-/* 1C3C */ lw     $t9, 0x58($t5)  # D_8008C9C8[21]
+/* 1C3C */ lw     $t9, 0x58($t5)  # gDLL_objfsa[21]
 /* 1C40 */ jalr   $t9
 /* 1C44 */ nop
 /* 1C48 */ lw     $v0, 0x34($sp)

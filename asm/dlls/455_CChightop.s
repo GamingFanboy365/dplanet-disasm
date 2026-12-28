@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import func_800348A0, 0x10
 got_import func_80023D30, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import func_80023914, 0x24
 got_import func_800328F0, 0x28
 got_import func_80032A08, 0x2C
-got_import D_8008C97C, 0x30
+got_import gDLL_animseq, 0x30
 got_import func_80024108, 0x34
 got_import func_80035000, 0x38
 got_func   CChightop_control, 0x3C
@@ -163,7 +163,7 @@ glabel CChightop_control
 /* 01BC */ addiu  $t4, $zero, 0x2
 /* 01C0 */ or     $a0, $s1, $zero
 /* 01C4 */ lw     $at, GOT_ro($gp)
-/* 01C8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01C8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01CC */ addiu  $a1, $zero, 0x841
 /* 01D0 */ lwc1   $f10, %lo(ro_28)($at)
 /* 01D4 */ sb     $t4, 0x25($s0)
@@ -175,7 +175,7 @@ glabel CChightop_control
 /* 01EC */ sw     $zero, 0x10($sp)
 /* 01F0 */ lw     $t6, 0x0($t5)
 /* 01F4 */ or     $a3, $zero, $zero
-/* 01F8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 01F8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ b      .L2F4
@@ -196,7 +196,7 @@ glabel CChightop_control
 /* 023C */ addiu  $t8, $zero, 0x1
 /* 0240 */ bnez   $t7, .L288
 /* 0244 */ nop
-/* 0248 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0248 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 024C */ sb     $t8, 0x26($s0)
 /* 0250 */ sw     $zero, 0x18($sp)
 /* 0254 */ lw     $t0, 0x0($t0)
@@ -205,7 +205,7 @@ glabel CChightop_control
 /* 0260 */ lw     $t1, 0x0($t0)
 /* 0264 */ or     $a0, $s1, $zero
 /* 0268 */ addiu  $a1, $zero, 0x83F
-/* 026C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 026C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0270 */ addiu  $a2, $zero, 0x7F
 /* 0274 */ or     $a3, $zero, $zero
 /* 0278 */ jalr   $t9
@@ -213,7 +213,7 @@ glabel CChightop_control
 /* 0280 */ b      .L2C4
 /* 0284 */ lw     $gp, 0x30($sp)
 .L288:
-/* 0288 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0288 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 028C */ sb     $zero, 0x26($s0)
 /* 0290 */ sw     $zero, 0x18($sp)
 /* 0294 */ lw     $t2, 0x0($t2)
@@ -222,14 +222,14 @@ glabel CChightop_control
 /* 02A0 */ lw     $t3, 0x0($t2)
 /* 02A4 */ or     $a0, $s1, $zero
 /* 02A8 */ addiu  $a1, $zero, 0x840
-/* 02AC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02AC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02B0 */ addiu  $a2, $zero, 0x7F
 /* 02B4 */ or     $a3, $zero, $zero
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ lw     $gp, 0x30($sp)
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 02C8 */ addiu  $a0, $zero, 0x12C
 /* 02CC */ addiu  $a1, $zero, 0x190
 /* 02D0 */ jalr   $t9
@@ -358,7 +358,7 @@ glabel CChightop_control
 /* 04A0 */ bc1fl  .L5C0
 /* 04A4 */ lbu    $t2, 0xAF($s1)
 /* 04A8 */ mtc1   $at, $f6
-/* 04AC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 04AC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 04B0 */ or     $a0, $s1, $zero
 /* 04B4 */ add.s  $f8, $f0, $f6
 /* 04B8 */ addiu  $a1, $zero, 0x842
@@ -370,7 +370,7 @@ glabel CChightop_control
 /* 04D0 */ sw     $zero, 0x14($sp)
 /* 04D4 */ sw     $zero, 0x10($sp)
 /* 04D8 */ lw     $t2, 0x0($t1)
-/* 04DC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 04DC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ b      .L5BC
@@ -435,13 +435,13 @@ glabel CChightop_control
 /* 05C0 */ andi   $t9, $t2, 0x1
 /* 05C4 */ beqz   $t9, .L5F4
 /* 05C8 */ nop
-/* 05CC */ lw     $t3, GOT_D_8008C97C($gp)
+/* 05CC */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 05D0 */ or     $a0, $zero, $zero
 /* 05D4 */ or     $a1, $s1, $zero
 /* 05D8 */ lw     $t3, 0x0($t3)
 /* 05DC */ addiu  $a2, $zero, -0x1
 /* 05E0 */ lw     $t4, 0x0($t3)
-/* 05E4 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 05E4 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x30($sp)

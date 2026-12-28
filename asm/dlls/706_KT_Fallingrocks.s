@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
-got_import D_8008C9C4, 0x18
-got_import func_800155C4, 0x1C
+got_import gDLL_partfx, 0x18
+got_import mathRnd, 0x1C
 got_import func_80014670, 0x20
-got_import D_8008C9B4, 0x24
+got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word KT_Fallingrocks_control
     .word KT_Fallingrocks_free
@@ -81,11 +81,11 @@ glabel KT_Fallingrocks_control
 /* 00A0 */ lwc1   $f6, 0x14($v0)
 /* 00A4 */ or     $s0, $zero, $zero
 /* 00A8 */ addiu  $s5, $zero, 0xA
-/* 00AC */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 00AC */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 00B0 */ addiu  $s2, $sp, 0x48
 /* 00B4 */ swc1   $f6, 0x14($s1)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00BC */ addiu  $a0, $zero, -0xC8
 /* 00C0 */ addiu  $a1, $zero, 0xC8
 /* 00C4 */ jalr   $t9
@@ -95,7 +95,7 @@ glabel KT_Fallingrocks_control
 /* 00D4 */ lw     $gp, 0x38($sp)
 /* 00D8 */ cvt.s.w $f10, $f8
 /* 00DC */ addiu  $a0, $zero, -0xC8
-/* 00E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00E4 */ addiu  $a1, $zero, 0xC8
 /* 00E8 */ add.s  $f18, $f10, $f16
 /* 00EC */ swc1   $f18, 0x54($sp)
@@ -117,7 +117,7 @@ glabel KT_Fallingrocks_control
 /* 012C */ sw     $zero, 0x14($sp)
 /* 0130 */ sw     $t6, 0x10($sp)
 /* 0134 */ lw     $t8, 0x0($t7)
-/* 0138 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0138 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ addiu  $s0, $s0, 0x1
@@ -165,10 +165,10 @@ glabel KT_Fallingrocks_free
 /* 01C4 */ sw     $ra, 0x1C($sp)
 /* 01C8 */ sw     $gp, 0x18($sp)
 /* 01CC */ sw     $a1, 0x24($sp)
-/* 01D0 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 01D0 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 01D4 */ lw     $t6, 0x0($t6)
 /* 01D8 */ lw     $t7, 0x0($t6)
-/* 01DC */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 01DC */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x18($sp)

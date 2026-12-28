@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_80031238, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C97C, 0x18
-got_import D_8008C994, 0x1C
+got_import gDLL_animseq, 0x18
+got_import gDLL_hud, 0x1C
 got_import func_80014670, 0x20
 got_import func_80036438, 0x24
 got_import func_80035000, 0x28
@@ -158,22 +158,22 @@ glabel CClogpush_control
 /* 01B4 */ lw     $gp, 0x18($sp)
 /* 01B8 */ lw     $t0, 0x30($sp)
 /* 01BC */ lw     $a0, 0x38($sp)
-/* 01C0 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 01C0 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 01C4 */ lh     $a1, 0x1E($t0)
 /* 01C8 */ lw     $t9, 0x0($t9)
 /* 01CC */ lw     $t1, 0x0($t9)
-/* 01D0 */ lw     $t9, 0x54($t1)  # D_8008C97C[20]
+/* 01D0 */ lw     $t9, 0x54($t1)  # gDLL_animseq[20]
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x18($sp)
 /* 01E0 */ lw     $t0, 0x30($sp)
 /* 01E4 */ lw     $a1, 0x38($sp)
-/* 01E8 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 01E8 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 01EC */ lbu    $a0, 0x22($t0)
 /* 01F0 */ lbu    $a2, 0x20($t0)
 /* 01F4 */ lw     $t2, 0x0($t2)
 /* 01F8 */ lw     $t3, 0x0($t2)
-/* 01FC */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 01FC */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x18($sp)
@@ -232,12 +232,12 @@ glabel CClogpush_control
 /* 02CC */ addiu  $at, $zero, -0x1
 /* 02D0 */ beql   $a0, $at, .L30C
 /* 02D4 */ lbu    $t5, 0x23($t0)
-/* 02D8 */ lw     $t9, GOT_D_8008C994($gp)
+/* 02D8 */ lw     $t9, GOT_gDLL_hud($gp)
 /* 02DC */ sw     $a3, 0x38($sp)
 /* 02E0 */ sw     $t0, 0x30($sp)
 /* 02E4 */ lw     $t9, 0x0($t9)
 /* 02E8 */ lw     $t4, 0x0($t9)
-/* 02EC */ lw     $t9, 0x20($t4)  # D_8008C994[7]
+/* 02EC */ lw     $t9, 0x20($t4)  # gDLL_hud[7]
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x18($sp)
@@ -273,7 +273,7 @@ glabel CClogpush_control
 /* 0368 */ lw     $t0, 0x30($sp)
 /* 036C */ lbu    $t7, 0xAF($a3)
 .L370:
-/* 0370 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0370 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0374 */ addiu  $t1, $zero, 0x1
 /* 0378 */ ori    $t8, $t7, 0x8
 /* 037C */ sb     $t8, 0xAF($a3)
@@ -283,7 +283,7 @@ glabel CClogpush_control
 /* 038C */ or     $a1, $a3, $zero
 /* 0390 */ lw     $t3, 0x0($t2)
 /* 0394 */ addiu  $a2, $zero, -0x1
-/* 0398 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0398 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ b      .L3EC

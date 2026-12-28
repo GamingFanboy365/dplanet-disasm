@@ -15,14 +15,14 @@ dll_export DBFire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
 got_import dllLoad, 0x18
 got_import dllFree, 0x1C
 got_import func_800147EC, 0x20
-got_import D_8008C9B8, 0x24
-got_import D_8008C9C4, 0x28
-got_import D_8008C9B4, 0x2C
+got_import gDLL_modgfx, 0x24
+got_import gDLL_partfx, 0x28
+got_import gDLL_expgfx, 0x2C
 dll_gp_relocs
     .word DBFire_setup
     .word DBFire_control
@@ -76,7 +76,7 @@ glabel DBFire_setup
 /* 0084 */ sh     $zero, 0x6($v1)
 /* 0088 */ sb     $zero, 0x8($v1)
 /* 008C */ sb     $t6, 0x4($v1)
-/* 0090 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0090 */ lw     $t9, GOT_mathRnd($gp)
 /* 0094 */ sw     $a2, 0x28($sp)
 /* 0098 */ sw     $v1, 0x24($sp)
 /* 009C */ jalr   $t9
@@ -126,7 +126,7 @@ glabel DBFire_control
 /* 013C */ lbu    $t3, 0x8($s0)
 /* 0140 */ beqz   $t3, .L1C0
 /* 0144 */ nop
-/* 0148 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0148 */ lw     $t9, GOT_mathRnd($gp)
 /* 014C */ addiu  $a0, $zero, 0xB
 /* 0150 */ addiu  $a1, $zero, 0xC
 /* 0154 */ jalr   $t9
@@ -157,7 +157,7 @@ glabel DBFire_control
 /* 01B8 */ b      .L234
 /* 01BC */ lw     $gp, 0x20($sp)
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01C4 */ addiu  $a0, $zero, 0xB
 /* 01C8 */ addiu  $a1, $zero, 0xC
 /* 01CC */ jalr   $t9
@@ -207,7 +207,7 @@ glabel DBFire_control
 /* 0270 */ lw     $gp, 0x20($sp)
 /* 0274 */ addiu  $t4, $zero, 0x2
 /* 0278 */ sb     $t4, 0x8($s0)
-/* 027C */ lw     $t9, GOT_func_800155C4($gp)
+/* 027C */ lw     $t9, GOT_mathRnd($gp)
 /* 0280 */ or     $a0, $zero, $zero
 /* 0284 */ addiu  $a1, $zero, 0xA
 /* 0288 */ jalr   $t9
@@ -227,7 +227,7 @@ glabel DBFire_control
 .L2C0:
 /* 02C0 */ bnel   $v0, $at, .L424
 /* 02C4 */ addiu  $at, $zero, 0x3
-/* 02C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02CC */ or     $a0, $zero, $zero
 /* 02D0 */ addiu  $a1, $zero, 0x28
 /* 02D4 */ jalr   $t9
@@ -250,11 +250,11 @@ glabel DBFire_control
 /* 0318 */ mfhi   $t9
 /* 031C */ bnel   $t9, $zero, .L3A8
 /* 0320 */ mtc1   $zero, $f8
-/* 0324 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0324 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0328 */ lw     $a0, 0x30($sp)
 /* 032C */ lw     $t8, 0x0($t8)
 /* 0330 */ lw     $t0, 0x0($t8)
-/* 0334 */ lw     $t9, 0x2C($t0)  # D_8008C9B8[10]
+/* 0334 */ lw     $t9, 0x2C($t0)  # gDLL_modgfx[10]
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lw     $gp, 0x20($sp)
@@ -293,14 +293,14 @@ glabel DBFire_control
 /* 03C0 */ sh     $t3, 0x2($s0)
 /* 03C4 */ sb     $t4, 0x8($s0)
 .L3C8:
-/* 03C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 03CC */ or     $a0, $zero, $zero
 /* 03D0 */ addiu  $a1, $zero, 0xA
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ bnez   $v0, .L488
 /* 03E0 */ lw     $gp, 0x20($sp)
-/* 03E4 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 03E4 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 03E8 */ addiu  $t5, $zero, -0x1
 /* 03EC */ sw     $t5, 0x10($sp)
 /* 03F0 */ lw     $t6, 0x0($t6)
@@ -309,7 +309,7 @@ glabel DBFire_control
 /* 03FC */ lw     $t7, 0x0($t6)
 /* 0400 */ addiu  $a1, $zero, 0x3B9
 /* 0404 */ or     $a2, $zero, $zero
-/* 0408 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0408 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 040C */ or     $a3, $zero, $zero
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
@@ -333,7 +333,7 @@ glabel DBFire_control
 /* 0458 */ nop
 /* 045C */ bnez   $v0, .L488
 /* 0460 */ lw     $gp, 0x20($sp)
-/* 0464 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0464 */ lw     $t9, GOT_mathRnd($gp)
 /* 0468 */ or     $a0, $zero, $zero
 /* 046C */ addiu  $a1, $zero, 0x3E8
 /* 0470 */ jalr   $t9
@@ -375,19 +375,19 @@ glabel DBFire_free
 /* 04D4 */ sw     $gp, 0x18($sp)
 /* 04D8 */ sw     $a0, 0x20($sp)
 /* 04DC */ sw     $a1, 0x24($sp)
-/* 04E0 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 04E0 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 04E4 */ lw     $a0, 0x20($sp)
 /* 04E8 */ lw     $t6, 0x0($t6)
 /* 04EC */ lw     $t7, 0x0($t6)
-/* 04F0 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 04F0 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 04F4 */ jalr   $t9
 /* 04F8 */ nop
 /* 04FC */ lw     $gp, 0x18($sp)
 /* 0500 */ lw     $a0, 0x20($sp)
-/* 0504 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0504 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0508 */ lw     $t8, 0x0($t8)
 /* 050C */ lw     $t0, 0x0($t8)
-/* 0510 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 0510 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ lw     $gp, 0x18($sp)

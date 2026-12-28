@@ -20,7 +20,7 @@ got_import func_800147EC, 0x10
 got_import func_80035000, 0x14
 got_import func_80014670, 0x18
 got_import func_80031238, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_gameplay, 0x20
 got_import func_80000450, 0x24
 dll_gp_relocs
     .word DIM2LavaControl_setup
@@ -282,10 +282,10 @@ glabel DIM2LavaControl_func_244
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x20($sp)
 .L34C:
-/* 034C */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 034C */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0350 */ lw     $t7, 0x0($t7)
 /* 0354 */ lw     $t0, 0x0($t7)
-/* 0358 */ lw     $t9, 0x98($t0)  # D_8008C9F4[37]
+/* 0358 */ lw     $t9, 0x98($t0)  # gDLL_gameplay[37]
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $t1, 0x50($sp)

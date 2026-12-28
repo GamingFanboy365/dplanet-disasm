@@ -15,11 +15,11 @@ dll_export DIM_LevelContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80014670, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C9F4, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_gameplay, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word DIM_LevelContro_setup
@@ -52,7 +52,7 @@ glabel DIM_LevelContro_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0040 */ lw     $t9, GOT_mathRnd($gp)
 /* 0044 */ or     $a0, $zero, $zero
 /* 0048 */ addiu  $a1, $zero, 0xB
 /* 004C */ jalr   $t9
@@ -72,23 +72,23 @@ glabel DIM_LevelContro_setup
 /* 0084 */ nop
 /* 0088 */ beqz   $v0, .LB8
 /* 008C */ lw     $gp, 0x18($sp)
-/* 0090 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0090 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0094 */ lb     $a0, 0xAC($s0)
 /* 0098 */ addiu  $a1, $zero, 0x2
 /* 009C */ lw     $t6, 0x0($t6)
 /* 00A0 */ lw     $t7, 0x0($t6)
-/* 00A4 */ lw     $t9, 0x44($t7)  # D_8008C9F4[16]
+/* 00A4 */ lw     $t9, 0x44($t7)  # gDLL_gameplay[16]
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ b      .LDC
 /* 00B4 */ lw     $gp, 0x18($sp)
 .LB8:
-/* 00B8 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 00B8 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 00BC */ lb     $a0, 0xAC($s0)
 /* 00C0 */ addiu  $a1, $zero, 0x1
 /* 00C4 */ lw     $t8, 0x0($t8)
 /* 00C8 */ lw     $t0, 0x0($t8)
-/* 00CC */ lw     $t9, 0x44($t0)  # D_8008C9F4[16]
+/* 00CC */ lw     $t9, 0x44($t0)  # gDLL_gameplay[16]
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)
@@ -166,7 +166,7 @@ glabel DIM_LevelContro_control
 /* 01E4 */ nop
 /* 01E8 */ beqz   $v0, .L240
 /* 01EC */ lw     $gp, 0x28($sp)
-/* 01F0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 01F0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 01F4 */ sw     $zero, 0x10($sp)
 /* 01F8 */ sw     $zero, 0x14($sp)
 /* 01FC */ lw     $t5, 0x0($t5)
@@ -175,7 +175,7 @@ glabel DIM_LevelContro_control
 /* 0208 */ lw     $t6, 0x0($t5)
 /* 020C */ addiu  $a1, $zero, 0x798
 /* 0210 */ addiu  $a2, $zero, 0x7F
-/* 0214 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0214 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0218 */ or     $a3, $zero, $zero
 /* 021C */ jalr   $t9
 /* 0220 */ nop

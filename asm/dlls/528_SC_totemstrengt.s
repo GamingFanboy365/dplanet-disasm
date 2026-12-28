@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_80014670, 0x10
-got_import D_8008C9F4, 0x14
-got_import D_8008C97C, 0x18
-got_import D_8008C9A4, 0x1C
-got_import D_8008C978, 0x20
+got_import gDLL_gameplay, 0x14
+got_import gDLL_animseq, 0x18
+got_import gDLL_amsfx, 0x1C
+got_import gDLL_camcontrol, 0x20
 got_import func_80035000, 0x24
 got_import func_80023914, 0x28
 got_import func_80021150, 0x2C
@@ -28,7 +28,7 @@ got_import D_8008C950, 0x34
 got_import D_8008C958, 0x38
 got_import func_80010EC8, 0x3C
 got_import func_80024108, 0x40
-got_import func_800155C4, 0x44
+got_import mathRnd, 0x44
 dll_gp_relocs
     .word SC_totemstrengt_setup
     .word SC_totemstrengt_control
@@ -103,12 +103,12 @@ glabel SC_totemstrengt_control
 /* 00C8 */ sw     $ra, 0x34($sp)
 /* 00CC */ sw     $gp, 0x30($sp)
 /* 00D0 */ sw     $s0, 0x28($sp)
-/* 00D4 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 00D4 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 00D8 */ lw     $s0, 0xB8($s1)
 /* 00DC */ addiu  $a0, $zero, 0xE
 /* 00E0 */ lw     $t6, 0x0($t6)
 /* 00E4 */ lw     $t7, 0x0($t6)
-/* 00E8 */ lw     $t9, 0x40($t7)  # D_8008C9F4[15]
+/* 00E8 */ lw     $t9, 0x40($t7)  # gDLL_gameplay[15]
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ addiu  $at, $zero, 0x6
@@ -162,13 +162,13 @@ glabel SC_totemstrengt_control
 .L1B0:
 /* 01B0 */ bnel   $v0, $at, .L1EC
 /* 01B4 */ addiu  $at, $zero, 0x2
-/* 01B8 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 01B8 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 01BC */ or     $a0, $zero, $zero
 /* 01C0 */ or     $a1, $s1, $zero
 /* 01C4 */ lw     $t8, 0x0($t8)
 /* 01C8 */ addiu  $a2, $zero, -0x1
 /* 01CC */ lw     $t0, 0x0($t8)
-/* 01D0 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 01D0 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x30($sp)
@@ -178,7 +178,7 @@ glabel SC_totemstrengt_control
 .L1EC:
 /* 01EC */ bne    $v0, $at, .L2A0
 /* 01F0 */ andi   $t1, $v1, 0xFFFC
-/* 01F4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 01F4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 01F8 */ addiu  $t2, $zero, -0x46DC
 /* 01FC */ sb     $t1, 0x20($s0)
 /* 0200 */ sh     $zero, 0x16($s0)
@@ -190,7 +190,7 @@ glabel SC_totemstrengt_control
 /* 0218 */ lw     $t4, 0x0($t3)
 /* 021C */ or     $a0, $s1, $zero
 /* 0220 */ addiu  $a1, $zero, 0x798
-/* 0224 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0224 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0228 */ addiu  $a2, $zero, 0x7F
 /* 022C */ or     $a3, $zero, $zero
 /* 0230 */ jalr   $t9
@@ -198,10 +198,10 @@ glabel SC_totemstrengt_control
 /* 0238 */ lw     $gp, 0x30($sp)
 /* 023C */ lw     $a0, 0x10($s0)
 /* 0240 */ lw     $a1, 0xC($s0)
-/* 0244 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0244 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0248 */ lw     $t5, 0x0($t5)
 /* 024C */ lw     $t6, 0x0($t5)
-/* 0250 */ lw     $t9, 0x74($t6)  # D_8008C97C[28]
+/* 0250 */ lw     $t9, 0x74($t6)  # gDLL_animseq[28]
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x30($sp)
@@ -212,10 +212,10 @@ glabel SC_totemstrengt_control
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x30($sp)
 /* 0278 */ lw     $a0, 0x18($s0)
-/* 027C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 027C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0280 */ lw     $t7, 0x0($t7)
 /* 0284 */ lw     $t8, 0x0($t7)
-/* 0288 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0288 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x30($sp)
@@ -225,7 +225,7 @@ glabel SC_totemstrengt_control
 /* 02A0 */ addiu  $at, $zero, 0x3
 /* 02A4 */ bne    $v0, $at, .L378
 /* 02A8 */ andi   $t0, $v1, 0xFFFC
-/* 02AC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 02AC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 02B0 */ addiu  $t1, $zero, -0xB24
 /* 02B4 */ sb     $t0, 0x20($s0)
 /* 02B8 */ sh     $zero, 0x16($s0)
@@ -237,7 +237,7 @@ glabel SC_totemstrengt_control
 /* 02D0 */ lw     $t3, 0x0($t2)
 /* 02D4 */ or     $a0, $s1, $zero
 /* 02D8 */ addiu  $a1, $zero, 0x912
-/* 02DC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 02DC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 02E0 */ addiu  $a2, $zero, 0x7F
 /* 02E4 */ or     $a3, $zero, $zero
 /* 02E8 */ jalr   $t9
@@ -245,19 +245,19 @@ glabel SC_totemstrengt_control
 /* 02F0 */ lw     $gp, 0x30($sp)
 /* 02F4 */ addiu  $a0, $zero, 0x3
 /* 02F8 */ or     $a1, $zero, $zero
-/* 02FC */ lw     $t4, GOT_D_8008C978($gp)
+/* 02FC */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 0300 */ lw     $t4, 0x0($t4)
 /* 0304 */ lw     $t5, 0x0($t4)
-/* 0308 */ lw     $t9, 0x24($t5)  # D_8008C978[8]
+/* 0308 */ lw     $t9, 0x24($t5)  # gDLL_camcontrol[8]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x30($sp)
 /* 0318 */ lw     $a0, 0x10($s0)
 /* 031C */ lw     $a1, 0xC($s0)
-/* 0320 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0320 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0324 */ lw     $t6, 0x0($t6)
 /* 0328 */ lw     $t7, 0x0($t6)
-/* 032C */ lw     $t9, 0x74($t7)  # D_8008C97C[28]
+/* 032C */ lw     $t9, 0x74($t7)  # gDLL_animseq[28]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x30($sp)
@@ -268,10 +268,10 @@ glabel SC_totemstrengt_control
 /* 034C */ nop
 /* 0350 */ lw     $gp, 0x30($sp)
 /* 0354 */ lw     $a0, 0x18($s0)
-/* 0358 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0358 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 035C */ lw     $t8, 0x0($t8)
 /* 0360 */ lw     $t0, 0x0($t8)
-/* 0364 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0364 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x30($sp)
@@ -324,12 +324,12 @@ glabel SC_totemstrengt_free
 /* 0400 */ lw     $a1, 0x18($v0)
 /* 0404 */ beql   $a1, $zero, .L43C
 /* 0408 */ lw     $ra, 0x1C($sp)
-/* 040C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 040C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0410 */ sw     $v0, 0x24($sp)
 /* 0414 */ or     $a0, $a1, $zero
 /* 0418 */ lw     $t6, 0x0($t6)
 /* 041C */ lw     $t7, 0x0($t6)
-/* 0420 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0420 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $v0, 0x24($sp)
@@ -473,12 +473,12 @@ glabel SC_totemstrengt_func_46C
 /* 0618 */ lw     $gp, 0x58($sp)
 /* 061C */ addiu  $a0, $zero, 0x5A
 /* 0620 */ addiu  $a1, $zero, 0x3
-/* 0624 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0624 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0628 */ or     $a2, $zero, $zero
 /* 062C */ or     $a3, $zero, $zero
 /* 0630 */ lw     $t8, 0x0($t8)
 /* 0634 */ lw     $t9, 0x0($t8)
-/* 0638 */ lw     $t9, 0x50($t9)  # D_8008C97C[19]
+/* 0638 */ lw     $t9, 0x50($t9)  # gDLL_animseq[19]
 /* 063C */ jalr   $t9
 /* 0640 */ nop
 /* 0644 */ lbu    $v0, 0x98($s0)
@@ -581,7 +581,7 @@ glabel SC_totemstrengt_func_46C
 .L7A8:
 /* 07A8 */ bnez   $t1, .L814
 /* 07AC */ nop
-/* 07B0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 07B0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 07B4 */ sw     $zero, 0x10($sp)
 /* 07B8 */ sw     $zero, 0x14($sp)
 /* 07BC */ lw     $t2, 0x0($t2)
@@ -590,19 +590,19 @@ glabel SC_totemstrengt_func_46C
 /* 07C8 */ lw     $t3, 0x0($t2)
 /* 07CC */ addiu  $a1, $zero, 0x776
 /* 07D0 */ addiu  $a2, $zero, 0x7F
-/* 07D4 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 07D4 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 07D8 */ or     $a3, $zero, $zero
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
 /* 07E4 */ lw     $gp, 0x58($sp)
 /* 07E8 */ sw     $v0, 0x18($s1)
 /* 07EC */ lui    $a1, 0x3F4C
-/* 07F0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 07F0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 07F4 */ ori    $a1, $a1, 0xCCCD
 /* 07F8 */ or     $a0, $v0, $zero
 /* 07FC */ lw     $t4, 0x0($t4)
 /* 0800 */ lw     $t5, 0x0($t4)
-/* 0804 */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 0804 */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 0808 */ jalr   $t9
 /* 080C */ nop
 /* 0810 */ lw     $gp, 0x58($sp)
@@ -712,22 +712,22 @@ glabel SC_totemstrengt_func_46C
 /* 0994 */ or     $a3, $zero, $zero
 /* 0998 */ lw     $gp, 0x58($sp)
 /* 099C */ lw     $a0, 0x10($s1)
-/* 09A0 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 09A0 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 09A4 */ lw     $t6, 0x0($t6)
 /* 09A8 */ lw     $t7, 0x0($t6)
-/* 09AC */ lw     $t9, 0x4C($t7)  # D_8008C97C[18]
+/* 09AC */ lw     $t9, 0x4C($t7)  # gDLL_animseq[18]
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
 /* 09B8 */ lw     $gp, 0x58($sp)
 /* 09BC */ b      .LF14
 /* 09C0 */ addiu  $v0, $zero, 0x4
 .L9C4:
-/* 09C4 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 09C4 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 09C8 */ lw     $a0, 0x10($s1)
 /* 09CC */ or     $a1, $s0, $zero
 /* 09D0 */ lw     $t8, 0x0($t8)
 /* 09D4 */ lw     $t0, 0x0($t8)
-/* 09D8 */ lw     $t9, 0x74($t0)  # D_8008C97C[28]
+/* 09D8 */ lw     $t9, 0x74($t0)  # gDLL_animseq[28]
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ lw     $s0, 0xC($s1)
@@ -748,10 +748,10 @@ glabel SC_totemstrengt_func_46C
 /* 0A20 */ or     $a3, $zero, $zero
 /* 0A24 */ lw     $gp, 0x58($sp)
 /* 0A28 */ lw     $a0, 0x10($s1)
-/* 0A2C */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0A2C */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0A30 */ lw     $t3, 0x0($t3)
 /* 0A34 */ lw     $t4, 0x0($t3)
-/* 0A38 */ lw     $t9, 0x4C($t4)  # D_8008C97C[18]
+/* 0A38 */ lw     $t9, 0x4C($t4)  # gDLL_animseq[18]
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
 /* 0A44 */ lw     $gp, 0x58($sp)
@@ -894,7 +894,7 @@ glabel SC_totemstrengt_func_46C
 /* 0C4C */ nop
 /* 0C50 */ bc1f   .LC80
 /* 0C54 */ nop
-/* 0C58 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C58 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C5C */ addiu  $a0, $zero, 0x28
 /* 0C60 */ addiu  $a1, $zero, 0x64
 /* 0C64 */ jalr   $t9
@@ -905,7 +905,7 @@ glabel SC_totemstrengt_func_46C
 /* 0C78 */ b      .LCA4
 /* 0C7C */ swc1   $f10, 0x30($s1)
 .LC80:
-/* 0C80 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C80 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C84 */ addiu  $a0, $zero, 0x78
 /* 0C88 */ addiu  $a1, $zero, 0xF0
 /* 0C8C */ jalr   $t9
@@ -915,7 +915,7 @@ glabel SC_totemstrengt_func_46C
 /* 0C9C */ cvt.s.w $f18, $f8
 /* 0CA0 */ swc1   $f18, 0x30($s1)
 .LCA4:
-/* 0CA4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0CA4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0CA8 */ or     $a0, $zero, $zero
 /* 0CAC */ addiu  $a1, $zero, 0x2
 /* 0CB0 */ jalr   $t9
@@ -924,7 +924,7 @@ glabel SC_totemstrengt_func_46C
 /* 0CBC */ sll    $t9, $v0, 1
 /* 0CC0 */ lw     $a0, 0x98($sp)
 /* 0CC4 */ lw     $t5, GOT_data($gp)
-/* 0CC8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0CC8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0CCC */ addiu  $a2, $zero, 0x7F
 /* 0CD0 */ addiu  $t5, $t5, %lo(data_8)
 /* 0CD4 */ addu   $t6, $t9, $t5
@@ -935,7 +935,7 @@ glabel SC_totemstrengt_func_46C
 /* 0CE8 */ sw     $zero, 0x10($sp)
 /* 0CEC */ lw     $t8, 0x0($t7)
 /* 0CF0 */ or     $a3, $zero, $zero
-/* 0CF4 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0CF4 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ nop
 /* 0D00 */ lw     $gp, 0x58($sp)
@@ -954,7 +954,7 @@ glabel SC_totemstrengt_func_46C
 /* 0D30 */ nop
 /* 0D34 */ bc1f   .LD64
 /* 0D38 */ nop
-/* 0D3C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D3C */ lw     $t9, GOT_mathRnd($gp)
 /* 0D40 */ addiu  $a0, $zero, 0x28
 /* 0D44 */ addiu  $a1, $zero, 0x64
 /* 0D48 */ jalr   $t9
@@ -965,7 +965,7 @@ glabel SC_totemstrengt_func_46C
 /* 0D5C */ b      .LD88
 /* 0D60 */ swc1   $f4, 0x34($s1)
 .LD64:
-/* 0D64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D68 */ addiu  $a0, $zero, 0x78
 /* 0D6C */ addiu  $a1, $zero, 0xF0
 /* 0D70 */ jalr   $t9
@@ -975,7 +975,7 @@ glabel SC_totemstrengt_func_46C
 /* 0D80 */ cvt.s.w $f16, $f6
 /* 0D84 */ swc1   $f16, 0x34($s1)
 .LD88:
-/* 0D88 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D88 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D8C */ or     $a0, $zero, $zero
 /* 0D90 */ addiu  $a1, $zero, 0x2
 /* 0D94 */ jalr   $t9
@@ -984,7 +984,7 @@ glabel SC_totemstrengt_func_46C
 /* 0DA0 */ sll    $t0, $v0, 1
 /* 0DA4 */ lw     $a0, 0x98($sp)
 /* 0DA8 */ lw     $t1, GOT_data($gp)
-/* 0DAC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0DAC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0DB0 */ addiu  $a2, $zero, 0x7F
 /* 0DB4 */ addiu  $t1, $t1, %lo(data_0)
 /* 0DB8 */ addu   $t2, $t0, $t1
@@ -995,7 +995,7 @@ glabel SC_totemstrengt_func_46C
 /* 0DCC */ sw     $zero, 0x10($sp)
 /* 0DD0 */ lw     $t4, 0x0($t3)
 /* 0DD4 */ addiu  $a3, $s1, 0x1C
-/* 0DD8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0DD8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0DDC */ jalr   $t9
 /* 0DE0 */ nop
 /* 0DE4 */ lw     $gp, 0x58($sp)
@@ -1012,7 +1012,7 @@ glabel SC_totemstrengt_func_46C
 .LE0C:
 /* 0E0C */ lw     $at, GOT_ro($gp)
 /* 0E10 */ lwc1   $f4, 0x78($sp)
-/* 0E14 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0E14 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0E18 */ lwc1   $f6, %lo(ro_40)($at)
 /* 0E1C */ lw     $at, GOT_ro($gp)
 /* 0E20 */ lw     $t5, 0x0($t5)
@@ -1020,7 +1020,7 @@ glabel SC_totemstrengt_func_46C
 /* 0E28 */ lwc1   $f8, %lo(ro_44)($at)
 /* 0E2C */ lw     $t6, 0x0($t5)
 /* 0E30 */ lw     $a0, 0x18($s1)
-/* 0E34 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 0E34 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 0E38 */ add.s  $f10, $f16, $f8
 /* 0E3C */ mfc1   $a1, $f10
 /* 0E40 */ jalr   $t9
@@ -1066,7 +1066,7 @@ glabel SC_totemstrengt_func_46C
 /* 0ED8 */ bltz   $a1, .LEC8
 /* 0EDC */ nop
 .LEE0:
-/* 0EE0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0EE0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0EE4 */ or     $t8, $a1, $zero
 /* 0EE8 */ addiu  $a1, $t8, 0x20
 /* 0EEC */ lw     $t1, 0x0($t1)
@@ -1074,7 +1074,7 @@ glabel SC_totemstrengt_func_46C
 /* 0EF4 */ ctc1   $t7, $31
 /* 0EF8 */ lw     $t2, 0x0($t1)
 /* 0EFC */ or     $a1, $t0, $zero
-/* 0F00 */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 0F00 */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 0F04 */ jalr   $t9
 /* 0F08 */ nop
 /* 0F0C */ lw     $gp, 0x58($sp)

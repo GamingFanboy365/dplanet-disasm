@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800348A0, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80023D30, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80024108, 0x24
@@ -112,7 +112,7 @@ glabel DR_tube_setup
 /* 00FC */ addiu  $v1, $v1, %lo(bss_0)
 /* 0100 */ beqz   $t0, .L140
 /* 0104 */ sb     $v0, 0x0($v1)
-/* 0108 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0108 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 010C */ sw     $zero, 0x10($sp)
 /* 0110 */ sw     $zero, 0x14($sp)
 /* 0114 */ lw     $t9, 0x0($t9)
@@ -121,7 +121,7 @@ glabel DR_tube_setup
 /* 0120 */ lw     $t1, 0x0($t9)
 /* 0124 */ addiu  $a1, $zero, 0x8DC
 /* 0128 */ addiu  $a2, $zero, 0x7F
-/* 012C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 012C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0130 */ addiu  $a3, $s3, 0x4
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -186,7 +186,7 @@ glabel DR_tube_control
 /* 020C */ lw     $t9, 0x4($s0)
 /* 0210 */ bnez   $t9, .L250
 /* 0214 */ nop
-/* 0218 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0218 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 021C */ sw     $zero, 0x10($sp)
 /* 0220 */ sw     $zero, 0x14($sp)
 /* 0224 */ lw     $t0, 0x0($t0)
@@ -195,7 +195,7 @@ glabel DR_tube_control
 /* 0230 */ lw     $t1, 0x0($t0)
 /* 0234 */ addiu  $a1, $zero, 0x8DB
 /* 0238 */ addiu  $a2, $zero, 0x7F
-/* 023C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 023C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0240 */ addiu  $a3, $s0, 0x4
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -245,15 +245,15 @@ glabel DR_tube_control
 /* 02F0 */ lw     $a0, 0x4($s0)
 /* 02F4 */ beqz   $a0, .L318
 /* 02F8 */ nop
-/* 02FC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02FC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0300 */ lw     $t7, 0x0($t7)
 /* 0304 */ lw     $t8, 0x0($t7)
-/* 0308 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0308 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x30($sp)
 .L318:
-/* 0318 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0318 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 031C */ sw     $zero, 0x10($sp)
 /* 0320 */ sw     $zero, 0x14($sp)
 /* 0324 */ lw     $t0, 0x0($t0)
@@ -262,7 +262,7 @@ glabel DR_tube_control
 /* 0330 */ lw     $t1, 0x0($t0)
 /* 0334 */ addiu  $a1, $zero, 0x8DC
 /* 0338 */ addiu  $a2, $zero, 0x7F
-/* 033C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 033C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0340 */ lw     $a3, 0x3C($sp)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop

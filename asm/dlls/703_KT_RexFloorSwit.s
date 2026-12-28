@@ -18,12 +18,12 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
 got_import D_8008C958, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import func_80014670, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80036F6C, 0x28
 got_import func_80035000, 0x2C
-got_import D_8008C9E4, 0x30
+got_import gDLL_curves, 0x30
 dll_gp_relocs
     .word KT_RexFloorSwit_setup
     .word KT_RexFloorSwit_control
@@ -272,7 +272,7 @@ glabel KT_RexFloorSwit_control
 /* 0354 */ b      .L5F0
 /* 0358 */ andi   $v1, $t6, 0xFF
 .L35C:
-/* 035C */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 035C */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 0360 */ addiu  $t8, $zero, -0x1
 /* 0364 */ sb     $t7, 0x4B($sp)
 /* 0368 */ lw     $t9, 0x0($t9)
@@ -281,7 +281,7 @@ glabel KT_RexFloorSwit_control
 /* 0374 */ lw     $t0, 0x0($t9)
 /* 0378 */ or     $a0, $s1, $zero
 /* 037C */ addiu  $a1, $zero, 0x488
-/* 0380 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0380 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0384 */ or     $a2, $zero, $zero
 /* 0388 */ addiu  $a3, $zero, 0x2
 /* 038C */ jalr   $t9
@@ -320,7 +320,7 @@ glabel KT_RexFloorSwit_control
 /* 040C */ b      .L5F0
 /* 0410 */ andi   $v1, $t5, 0xFF
 .L414:
-/* 0414 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0414 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0418 */ addiu  $t7, $zero, -0x1
 /* 041C */ sb     $t6, 0x4B($sp)
 /* 0420 */ lw     $t8, 0x0($t8)
@@ -329,7 +329,7 @@ glabel KT_RexFloorSwit_control
 /* 042C */ lw     $t0, 0x0($t8)
 /* 0430 */ or     $a0, $s1, $zero
 /* 0434 */ addiu  $a1, $zero, 0x488
-/* 0438 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0438 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 043C */ or     $a2, $zero, $zero
 /* 0440 */ addiu  $a3, $zero, 0x2
 /* 0444 */ jalr   $t9
@@ -522,7 +522,7 @@ glabel KT_RexFloorSwit_control
 /* 06EC */ lw     $t1, 0x0($s0)
 /* 06F0 */ bnel   $t1, $zero, .L764
 /* 06F4 */ lw     $t6, 0xDC($s1)
-/* 06F8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 06F8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 06FC */ sw     $zero, 0x10($sp)
 /* 0700 */ sw     $zero, 0x14($sp)
 /* 0704 */ lw     $t2, 0x0($t2)
@@ -531,7 +531,7 @@ glabel KT_RexFloorSwit_control
 /* 0710 */ lw     $t3, 0x0($t2)
 /* 0714 */ addiu  $a1, $zero, 0x6E2
 /* 0718 */ addiu  $a2, $zero, 0x7F
-/* 071C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 071C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0720 */ or     $a3, $s0, $zero
 /* 0724 */ jalr   $t9
 /* 0728 */ nop
@@ -541,10 +541,10 @@ glabel KT_RexFloorSwit_control
 .L738:
 /* 0738 */ beql   $a0, $zero, .L764
 /* 073C */ lw     $t6, 0xDC($s1)
-/* 0740 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0740 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0744 */ lw     $t4, 0x0($t4)
 /* 0748 */ lw     $t5, 0x0($t4)
-/* 074C */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 074C */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $gp, 0x30($sp)
@@ -638,7 +638,7 @@ glabel KT_RexFloorSwit_control
 /* 0890 */ andi   $t1, $t0, 0x6
 /* 0894 */ bnel   $t1, $zero, .L948
 /* 0898 */ lb     $t0, 0x8($s0)
-/* 089C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 089C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 08A0 */ addiu  $t2, $zero, -0x1
 /* 08A4 */ sw     $t2, 0x10($sp)
 /* 08A8 */ lw     $t3, 0x0($t3)
@@ -647,7 +647,7 @@ glabel KT_RexFloorSwit_control
 /* 08B4 */ lw     $t4, 0x0($t3)
 /* 08B8 */ addiu  $a1, $zero, 0x486
 /* 08BC */ or     $a2, $zero, $zero
-/* 08C0 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 08C0 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 08C4 */ addiu  $a3, $zero, 0x2
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
@@ -754,11 +754,11 @@ glabel KT_RexFloorSwit_free
 /* 0A1C */ lw     $a1, 0x0($v0)
 /* 0A20 */ beql   $a1, $zero, .LA4C
 /* 0A24 */ lw     $ra, 0x1C($sp)
-/* 0A28 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0A28 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0A2C */ or     $a0, $a1, $zero
 /* 0A30 */ lw     $t6, 0x0($t6)
 /* 0A34 */ lw     $t7, 0x0($t6)
-/* 0A38 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0A38 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
 /* 0A44 */ lw     $gp, 0x18($sp)
@@ -792,7 +792,7 @@ glabel KT_RexFloorSwit_func_A7C
 /* 0A90 */ sw     $gp, 0x20($sp)
 /* 0A94 */ sw     $a0, 0x28($sp)
 /* 0A98 */ lw     $t6, 0x28($sp)
-/* 0A9C */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 0A9C */ lw     $t8, GOT_gDLL_curves($gp)
 /* 0AA0 */ addiu  $t7, $zero, 0x1
 /* 0AA4 */ lw     $v0, 0x4C($t6)
 /* 0AA8 */ lw     $t8, 0x0($t8)
@@ -804,17 +804,17 @@ glabel KT_RexFloorSwit_func_A7C
 /* 0AC0 */ sw     $t7, 0x10($sp)
 /* 0AC4 */ lw     $t9, 0x0($t8)
 /* 0AC8 */ addiu  $a3, $a3, %lo(data_0)
-/* 0ACC */ lw     $t9, 0x14($t9)  # D_8008C9E4[4]
+/* 0ACC */ lw     $t9, 0x14($t9)  # gDLL_curves[4]
 /* 0AD0 */ jalr   $t9
 /* 0AD4 */ nop
 /* 0AD8 */ addiu  $at, $zero, -0x1
 /* 0ADC */ lw     $gp, 0x20($sp)
 /* 0AE0 */ beq    $v0, $at, .LB1C
 /* 0AE4 */ or     $a0, $v0, $zero
-/* 0AE8 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 0AE8 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 0AEC */ lw     $t0, 0x0($t0)
 /* 0AF0 */ lw     $t1, 0x0($t0)
-/* 0AF4 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 0AF4 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
 /* 0B00 */ beqz   $v0, .LB1C

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8000C680
+/* DKR 77% (load_fonts). */
+glabel fontLoadAll
     /* D280 8000C680 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* D284 8000C684 AFBF0014 */  sw         $ra, 0x14($sp)
     /* D288 8000C688 0C0175B2 */  jal        func_8005D6C8
@@ -297,7 +298,7 @@ glabel func_8000C680
     /* D6E4 8000CAE4 27BD0028 */  addiu      $sp, $sp, 0x28
     /* D6E8 8000CAE8 03E00008 */  jr         $ra
     /* D6EC 8000CAEC 00000000 */   nop
-endlabel func_8000C680
+endlabel fontLoadAll
 
 glabel func_8000CAF0
     /* D6F0 8000CAF0 3C01800A */  lui        $at, %hi(D_800A7D40)
@@ -361,7 +362,8 @@ glabel func_8000CB00
     /* D7C4 8000CBC4 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel func_8000CB00
 
-glabel func_8000CBC8
+/* DKR 68%. */
+glabel fontUnload
     /* D7C8 8000CBC8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* D7CC 8000CBCC AFBF0024 */  sw         $ra, 0x24($sp)
     /* D7D0 8000CBD0 AFB30020 */  sw         $s3, 0x20($sp)
@@ -413,7 +415,7 @@ glabel func_8000CBC8
     /* D880 8000CC80 8FB30020 */  lw         $s3, 0x20($sp)
     /* D884 8000CC84 03E00008 */  jr         $ra
     /* D888 8000CC88 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8000CBC8
+endlabel fontUnload
 
 glabel func_8000CC8C
     /* D88C 8000CC8C AFA7000C */  sw         $a3, 0xC($sp)
@@ -449,7 +451,8 @@ glabel func_8000CC8C
     /* D8F8 8000CCF8 00000000 */   nop
 endlabel func_8000CC8C
 
-glabel func_8000CCFC
+/* DKR 63%. */
+glabel fontDrawText
     /* D8FC 8000CCFC 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* D900 8000CD00 AFBF001C */  sw         $ra, 0x1C($sp)
     /* D904 8000CD04 AFA50024 */  sw         $a1, 0x24($sp)
@@ -474,9 +477,10 @@ glabel func_8000CCFC
     /* D94C 8000CD4C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* D950 8000CD50 03E00008 */  jr         $ra
     /* D954 8000CD54 00000000 */   nop
-endlabel func_8000CCFC
+endlabel fontDrawText
 
-glabel func_8000CD58
+/* DKR 62%. */
+glabel fontDrawTextAt
     /* D958 8000CD58 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* D95C 8000CD5C AFBF001C */  sw         $ra, 0x1C($sp)
     /* D960 8000CD60 AFA50024 */  sw         $a1, 0x24($sp)
@@ -529,7 +533,7 @@ glabel func_8000CD58
     /* DA00 8000CE00 27BD0020 */  addiu      $sp, $sp, 0x20
     /* DA04 8000CE04 03E00008 */  jr         $ra
     /* DA08 8000CE08 00000000 */   nop
-endlabel func_8000CD58
+endlabel fontDrawTextAt
 
 glabel func_8000CE0C
     /* DA0C 8000CE0C 27BDFF20 */  addiu      $sp, $sp, -0xE0
@@ -1403,7 +1407,8 @@ glabel func_8000D920
     /* E6A0 8000DAA0 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel func_8000D920
 
-glabel func_8000DAA4
+/* DKR 77% (set_current_dialogue_box_coords). */
+glabel fontSetWindowCoords
     /* E6A4 8000DAA4 18800028 */  blez       $a0, .L8000DB48
     /* E6A8 8000DAA8 28810008 */   slti      $at, $a0, 0x8
     /* E6AC 8000DAAC 10200026 */  beqz       $at, .L8000DB48
@@ -1452,7 +1457,7 @@ glabel func_8000DAA4
   .L8000DB48:
     /* E748 8000DB48 03E00008 */  jr         $ra
     /* E74C 8000DB4C 00000000 */   nop
-endlabel func_8000DAA4
+endlabel fontSetWindowCoords
 
 glabel func_8000DB50
     /* E750 8000DB50 0480001C */  bltz       $a0, .L8000DBC4
@@ -1531,7 +1536,8 @@ glabel func_8000DC0C
     /* E850 8000DC50 00000000 */   nop
 endlabel func_8000DC0C
 
-glabel func_8000DC54
+/* DKR 79%. */
+glabel fontSetWindowTextColour
     /* E854 8000DC54 18800011 */  blez       $a0, .L8000DC9C
     /* E858 8000DC58 28810008 */   slti      $at, $a0, 0x8
     /* E85C 8000DC5C 1020000F */  beqz       $at, .L8000DC9C
@@ -1553,7 +1559,7 @@ glabel func_8000DC54
   .L8000DC9C:
     /* E89C 8000DC9C 03E00008 */  jr         $ra
     /* E8A0 8000DCA0 00000000 */   nop
-endlabel func_8000DC54
+endlabel fontSetWindowTextColour
 
 glabel func_8000DCA4
     /* E8A4 8000DCA4 1880000F */  blez       $a0, .L8000DCE4
@@ -2391,7 +2397,8 @@ glabel func_8000E7D8
     /* F434 8000E834 00000000 */   nop
 endlabel func_8000E7D8
 
-glabel func_8000E838
+/* DKR 70%. */
+glabel fontAlignText
     /* F438 8000E838 AFA60008 */  sw         $a2, 0x8($sp)
     /* F43C 8000E83C 04800044 */  bltz       $a0, .L8000E950
     /* F440 8000E840 28810008 */   slti      $at, $a0, 0x8
@@ -2471,7 +2478,7 @@ glabel func_8000E838
   .L8000E950:
     /* F550 8000E950 03E00008 */  jr         $ra
     /* F554 8000E954 00000000 */   nop
-endlabel func_8000E838
+endlabel fontAlignText
 
 glabel func_8000E958
     /* F558 8000E958 0480000D */  bltz       $a0, .L8000E990
@@ -2663,7 +2670,8 @@ glabel func_8000EB04
     /* F7C4 8000EBC4 27BD0038 */   addiu     $sp, $sp, 0x38
 endlabel func_8000EB04
 
-glabel func_8000EBC8
+/* DKR 69% (s32_to_string). */
+glabel fontIntToString
     /* F7C8 8000EBC8 04A10005 */  bgez       $a1, .L8000EBE0
     /* F7CC 8000EBCC 8C820000 */   lw        $v0, 0x0($a0)
     /* F7D0 8000EBD0 240E002D */  addiu      $t6, $zero, 0x2D
@@ -2849,9 +2857,10 @@ glabel func_8000EBC8
     /* FA48 8000EE48 AC820000 */  sw         $v0, 0x0($a0)
     /* FA4C 8000EE4C 03E00008 */  jr         $ra
     /* FA50 8000EE50 00000000 */   nop
-endlabel func_8000EBC8
+endlabel fontIntToString
 
-glabel func_8000EE54
+/* DKR 77% (render_fill_rectangle). */
+glabel fontFillRect
     /* FA54 8000EE54 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* FA58 8000EE58 AFBF0014 */  sw         $ra, 0x14($sp)
     /* FA5C 8000EE5C AFA40018 */  sw         $a0, 0x18($sp)
@@ -2904,7 +2913,7 @@ glabel func_8000EE54
     /* FB0C 8000EF0C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* FB10 8000EF10 03E00008 */  jr         $ra
     /* FB14 8000EF14 00000000 */   nop
-endlabel func_8000EE54
+endlabel fontFillRect
 
 glabel func_8000EF18
     /* FB18 8000EF18 27BDFE88 */  addiu      $sp, $sp, -0x178
@@ -2984,14 +2993,14 @@ glabel func_8000EF18
     /* FC3C 8000F03C 24470002 */  addiu      $a3, $v0, 0x2
     /* FC40 8000F040 27190002 */  addiu      $t9, $t8, 0x2
     /* FC44 8000F044 AFB90010 */  sw         $t9, 0x10($sp)
-    /* FC48 8000F048 0C003B95 */  jal        func_8000EE54
+    /* FC48 8000F048 0C003B95 */  jal        fontFillRect
     /* FC4C 8000F04C 24C6FFFE */   addiu     $a2, $a2, -0x2
     /* FC50 8000F050 10000024 */  b          .L8000F0E4
     /* FC54 8000F054 922E0013 */   lbu       $t6, 0x13($s1)
   .L8000F058:
     /* FC58 8000F058 02602025 */  or         $a0, $s3, $zero
     /* FC5C 8000F05C 2505FFFE */  addiu      $a1, $t0, -0x2
-    /* FC60 8000F060 0C003B95 */  jal        func_8000EE54
+    /* FC60 8000F060 0C003B95 */  jal        fontFillRect
     /* FC64 8000F064 AFA90010 */   sw        $t1, 0x10($sp)
     /* FC68 8000F068 86300006 */  lh         $s0, 0x6($s1)
     /* FC6C 8000F06C 86250004 */  lh         $a1, 0x4($s1)
@@ -3001,7 +3010,7 @@ glabel func_8000EF18
     /* FC7C 8000F07C 02602025 */  or         $a0, $s3, $zero
     /* FC80 8000F080 2606FFFE */  addiu      $a2, $s0, -0x2
     /* FC84 8000F084 24A5FFFE */  addiu      $a1, $a1, -0x2
-    /* FC88 8000F088 0C003B95 */  jal        func_8000EE54
+    /* FC88 8000F088 0C003B95 */  jal        fontFillRect
     /* FC8C 8000F08C 24E70002 */   addiu     $a3, $a3, 0x2
     /* FC90 8000F090 862B000A */  lh         $t3, 0xA($s1)
     /* FC94 8000F094 86220008 */  lh         $v0, 0x8($s1)
@@ -3011,7 +3020,7 @@ glabel func_8000EF18
     /* FCA4 8000F0A4 02602025 */  or         $a0, $s3, $zero
     /* FCA8 8000F0A8 2445FFFE */  addiu      $a1, $v0, -0x2
     /* FCAC 8000F0AC 24470002 */  addiu      $a3, $v0, 0x2
-    /* FCB0 8000F0B0 0C003B95 */  jal        func_8000EE54
+    /* FCB0 8000F0B0 0C003B95 */  jal        fontFillRect
     /* FCB4 8000F0B4 24C60002 */   addiu     $a2, $a2, 0x2
     /* FCB8 8000F0B8 8623000A */  lh         $v1, 0xA($s1)
     /* FCBC 8000F0BC 86250004 */  lh         $a1, 0x4($s1)
@@ -3021,7 +3030,7 @@ glabel func_8000EF18
     /* FCCC 8000F0CC 02602025 */  or         $a0, $s3, $zero
     /* FCD0 8000F0D0 2466FFFE */  addiu      $a2, $v1, -0x2
     /* FCD4 8000F0D4 24A5FFFE */  addiu      $a1, $a1, -0x2
-    /* FCD8 8000F0D8 0C003B95 */  jal        func_8000EE54
+    /* FCD8 8000F0D8 0C003B95 */  jal        fontFillRect
     /* FCDC 8000F0DC 24E70002 */   addiu     $a3, $a3, 0x2
     /* FCE0 8000F0E0 922E0013 */  lbu        $t6, 0x13($s1)
   .L8000F0E4:
@@ -3086,7 +3095,7 @@ glabel func_8000EF18
     /* FDB4 8000F1B4 86390006 */  lh         $t9, 0x6($s1)
     /* FDB8 8000F1B8 03191021 */  addu       $v0, $t8, $t9
   .L8000F1BC:
-    /* FDBC 8000F1BC 0C003B95 */  jal        func_8000EE54
+    /* FDBC 8000F1BC 0C003B95 */  jal        fontFillRect
     /* FDC0 8000F1C0 AFA20010 */   sw        $v0, 0x10($sp)
     /* FDC4 8000F1C4 82020005 */  lb         $v0, 0x5($s0)
     /* FDC8 8000F1C8 26100005 */  addiu      $s0, $s0, 0x5
@@ -3188,7 +3197,7 @@ glabel func_8000F2E8
     /* FF20 8000F320 16220006 */  bne        $s1, $v0, .L8000F33C
     /* FF24 8000F324 8FAE002C */   lw        $t6, 0x2C($sp)
     /* FF28 8000F328 02402025 */  or         $a0, $s2, $zero
-    /* FF2C 8000F32C 0C003AF2 */  jal        func_8000EBC8
+    /* FF2C 8000F32C 0C003AF2 */  jal        fontIntToString
     /* FF30 8000F330 02602825 */   or        $a1, $s3, $zero
     /* FF34 8000F334 10000006 */  b          .L8000F350
     /* FF38 8000F338 26100001 */   addiu     $s0, $s0, 0x1
@@ -3491,17 +3500,17 @@ glabel func_8000F6CC
     /* 1030C 8000F70C 3C10800A */  lui        $s0, %hi(D_800A7D7C)
     /* 10310 8000F710 26107D7C */  addiu      $s0, $s0, %lo(D_800A7D7C)
     /* 10314 8000F714 8E040000 */  lw         $a0, 0x0($s0)
-    /* 10318 8000F718 3C188009 */  lui        $t8, %hi(D_8008C9A4)
+    /* 10318 8000F718 3C188009 */  lui        $t8, %hi(gDLL_amsfx)
     /* 1031C 8000F71C 10800006 */  beqz       $a0, .L8000F738
     /* 10320 8000F720 00000000 */   nop
-    /* 10324 8000F724 8F18C9A4 */  lw         $t8, %lo(D_8008C9A4)($t8)
+    /* 10324 8000F724 8F18C9A4 */  lw         $t8, %lo(gDLL_amsfx)($t8)
     /* 10328 8000F728 8F190000 */  lw         $t9, 0x0($t8)
     /* 1032C 8000F72C 8F39001C */  lw         $t9, 0x1C($t9)
     /* 10330 8000F730 0320F809 */  jalr       $t9
     /* 10334 8000F734 00000000 */   nop
   .L8000F738:
-    /* 10338 8000F738 3C088009 */  lui        $t0, %hi(D_8008C9A4)
-    /* 1033C 8000F73C 8D08C9A4 */  lw         $t0, %lo(D_8008C9A4)($t0)
+    /* 10338 8000F738 3C088009 */  lui        $t0, %hi(gDLL_amsfx)
+    /* 1033C 8000F73C 8D08C9A4 */  lw         $t0, %lo(gDLL_amsfx)($t0)
     /* 10340 8000F740 AFA00010 */  sw         $zero, 0x10($sp)
     /* 10344 8000F744 AFA00014 */  sw         $zero, 0x14($sp)
     /* 10348 8000F748 AFA00018 */  sw         $zero, 0x18($sp)
@@ -3529,8 +3538,8 @@ glabel func_8000F6CC
     /* 1039C 8000F79C 3C01800A */  lui        $at, %hi(D_8009903C)
     /* 103A0 8000F7A0 C42A903C */  lwc1       $f10, %lo(D_8009903C)($at)
     /* 103A4 8000F7A4 46062203 */  div.s      $f8, $f4, $f6
-    /* 103A8 8000F7A8 3C0B8009 */  lui        $t3, %hi(D_8008C9A4)
-    /* 103AC 8000F7AC 8D6BC9A4 */  lw         $t3, %lo(D_8008C9A4)($t3)
+    /* 103A8 8000F7A8 3C0B8009 */  lui        $t3, %hi(gDLL_amsfx)
+    /* 103AC 8000F7AC 8D6BC9A4 */  lw         $t3, %lo(gDLL_amsfx)($t3)
     /* 103B0 8000F7B0 3C01800A */  lui        $at, %hi(D_80099040)
     /* 103B4 8000F7B4 C4329040 */  lwc1       $f18, %lo(D_80099040)($at)
     /* 103B8 8000F7B8 8D6C0000 */  lw         $t4, 0x0($t3)
@@ -3551,7 +3560,7 @@ glabel func_8000F6CC
     /* 103F4 8000F7F4 240E0001 */  addiu      $t6, $zero, 0x1
     /* 103F8 8000F7F8 3C014F00 */  lui        $at, (0x4F000000 >> 16)
     /* 103FC 8000F7FC 8E040000 */  lw         $a0, 0x0($s0)
-    /* 10400 8000F800 3C098009 */  lui        $t1, %hi(D_8008C9A4)
+    /* 10400 8000F800 3C098009 */  lui        $t1, %hi(gDLL_amsfx)
     /* 10404 8000F804 46125402 */  mul.s      $f16, $f10, $f18
     /* 10408 8000F808 444DF800 */  cfc1       $t5, $31
     /* 1040C 8000F80C 44CEF800 */  ctc1       $t6, $31
@@ -3586,7 +3595,7 @@ glabel func_8000F6CC
     /* 10478 8000F878 05C0FFFB */  bltz       $t6, .L8000F868
     /* 1047C 8000F87C 00000000 */   nop
   .L8000F880:
-    /* 10480 8000F880 8D29C9A4 */  lw         $t1, %lo(D_8008C9A4)($t1)
+    /* 10480 8000F880 8D29C9A4 */  lw         $t1, %lo(gDLL_amsfx)($t1)
     /* 10484 8000F884 2418007F */  addiu      $t8, $zero, 0x7F
     /* 10488 8000F888 030E2823 */  subu       $a1, $t8, $t6
     /* 1048C 8000F88C 8D2A0000 */  lw         $t2, 0x0($t1)
@@ -3605,8 +3614,8 @@ glabel func_8000F6CC
     /* 104BC 8000F8BC 3C01800A */  lui        $at, %hi(D_80099044)
     /* 104C0 8000F8C0 C4329044 */  lwc1       $f18, %lo(D_80099044)($at)
     /* 104C4 8000F8C4 46083283 */  div.s      $f10, $f6, $f8
-    /* 104C8 8000F8C8 3C0B8009 */  lui        $t3, %hi(D_8008C9A4)
-    /* 104CC 8000F8CC 8D6BC9A4 */  lw         $t3, %lo(D_8008C9A4)($t3)
+    /* 104C8 8000F8C8 3C0B8009 */  lui        $t3, %hi(gDLL_amsfx)
+    /* 104CC 8000F8CC 8D6BC9A4 */  lw         $t3, %lo(gDLL_amsfx)($t3)
     /* 104D0 8000F8D0 3C01800A */  lui        $at, %hi(D_80099048)
     /* 104D4 8000F8D4 C4249048 */  lwc1       $f4, %lo(D_80099048)($at)
     /* 104D8 8000F8D8 8D6C0000 */  lw         $t4, 0x0($t3)
@@ -3627,7 +3636,7 @@ glabel func_8000F6CC
     /* 10514 8000F914 24050001 */  addiu      $a1, $zero, 0x1
     /* 10518 8000F918 3C014F00 */  lui        $at, (0x4F000000 >> 16)
     /* 1051C 8000F91C 8E040000 */  lw         $a0, 0x0($s0)
-    /* 10520 8000F920 3C0F8009 */  lui        $t7, %hi(D_8008C9A4)
+    /* 10520 8000F920 3C0F8009 */  lui        $t7, %hi(gDLL_amsfx)
     /* 10524 8000F924 46109102 */  mul.s      $f4, $f18, $f16
     /* 10528 8000F928 444DF800 */  cfc1       $t5, $31
     /* 1052C 8000F92C 44C5F800 */  ctc1       $a1, $31
@@ -3662,7 +3671,7 @@ glabel func_8000F6CC
     /* 10598 8000F998 04A0FFFB */  bltz       $a1, .L8000F988
     /* 1059C 8000F99C 00000000 */   nop
   .L8000F9A0:
-    /* 105A0 8000F9A0 8DEFC9A4 */  lw         $t7, %lo(D_8008C9A4)($t7)
+    /* 105A0 8000F9A0 8DEFC9A4 */  lw         $t7, %lo(gDLL_amsfx)($t7)
     /* 105A4 8000F9A4 00A07025 */  or         $t6, $a1, $zero
     /* 105A8 8000F9A8 25C5002F */  addiu      $a1, $t6, %lo(D_8000002F)
     /* 105AC 8000F9AC 8DE80000 */  lw         $t0, 0x0($t7)
@@ -3689,8 +3698,8 @@ glabel func_8000F9DC
     /* 105F0 8000F9F0 3C01800A */  lui        $at, %hi(D_800A7D6C)
     /* 105F4 8000F9F4 10800009 */  beqz       $a0, .L8000FA1C
     /* 105F8 8000F9F8 AC2E7D6C */   sw        $t6, %lo(D_800A7D6C)($at)
-    /* 105FC 8000F9FC 3C0F8009 */  lui        $t7, %hi(D_8008C9A4)
-    /* 10600 8000FA00 8DEFC9A4 */  lw         $t7, %lo(D_8008C9A4)($t7)
+    /* 105FC 8000F9FC 3C0F8009 */  lui        $t7, %hi(gDLL_amsfx)
+    /* 10600 8000FA00 8DEFC9A4 */  lw         $t7, %lo(gDLL_amsfx)($t7)
     /* 10604 8000FA04 8DF80000 */  lw         $t8, 0x0($t7)
     /* 10608 8000FA08 8F19001C */  lw         $t9, 0x1C($t8)
     /* 1060C 8000FA0C 0320F809 */  jalr       $t9
@@ -3713,8 +3722,8 @@ glabel func_8000FA2C
     /* 10640 8000FA40 A0207D94 */  sb         $zero, %lo(D_800A7D94)($at)
     /* 10644 8000FA44 31CF0008 */  andi       $t7, $t6, 0x8
     /* 10648 8000FA48 11E0000D */  beqz       $t7, .L8000FA80
-    /* 1064C 8000FA4C 3C188009 */   lui       $t8, %hi(D_8008C9A4)
-    /* 10650 8000FA50 8F18C9A4 */  lw         $t8, %lo(D_8008C9A4)($t8)
+    /* 1064C 8000FA4C 3C188009 */   lui       $t8, %hi(gDLL_amsfx)
+    /* 10650 8000FA50 8F18C9A4 */  lw         $t8, %lo(gDLL_amsfx)($t8)
     /* 10654 8000FA54 AFA00010 */  sw         $zero, 0x10($sp)
     /* 10658 8000FA58 AFA00014 */  sw         $zero, 0x14($sp)
     /* 1065C 8000FA5C AFA00018 */  sw         $zero, 0x18($sp)
@@ -3729,10 +3738,10 @@ glabel func_8000FA2C
   .L8000FA80:
     /* 10680 8000FA80 3C04800A */  lui        $a0, %hi(D_800A7D7C)
     /* 10684 8000FA84 8C847D7C */  lw         $a0, %lo(D_800A7D7C)($a0)
-    /* 10688 8000FA88 3C088009 */  lui        $t0, %hi(D_8008C9A4)
+    /* 10688 8000FA88 3C088009 */  lui        $t0, %hi(gDLL_amsfx)
     /* 1068C 8000FA8C 10800008 */  beqz       $a0, .L8000FAB0
     /* 10690 8000FA90 00000000 */   nop
-    /* 10694 8000FA94 8D08C9A4 */  lw         $t0, %lo(D_8008C9A4)($t0)
+    /* 10694 8000FA94 8D08C9A4 */  lw         $t0, %lo(gDLL_amsfx)($t0)
     /* 10698 8000FA98 8D090000 */  lw         $t1, 0x0($t0)
     /* 1069C 8000FA9C 8D39001C */  lw         $t9, 0x1C($t1)
     /* 106A0 8000FAA0 0320F809 */  jalr       $t9
@@ -3756,8 +3765,8 @@ glabel func_8000FAC8
     /* 106D8 8000FAD8 3C01800A */  lui        $at, %hi(D_800A7D94)
     /* 106DC 8000FADC A0207D94 */  sb         $zero, %lo(D_800A7D94)($at)
     /* 106E0 8000FAE0 10800008 */  beqz       $a0, .L8000FB04
-    /* 106E4 8000FAE4 3C0E8009 */   lui       $t6, %hi(D_8008C9A4)
-    /* 106E8 8000FAE8 8DCEC9A4 */  lw         $t6, %lo(D_8008C9A4)($t6)
+    /* 106E4 8000FAE4 3C0E8009 */   lui       $t6, %hi(gDLL_amsfx)
+    /* 106E8 8000FAE8 8DCEC9A4 */  lw         $t6, %lo(gDLL_amsfx)($t6)
     /* 106EC 8000FAEC 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 106F0 8000FAF0 8DF9001C */  lw         $t9, 0x1C($t7)
     /* 106F4 8000FAF4 0320F809 */  jalr       $t9
@@ -3780,7 +3789,8 @@ glabel func_8000FB1C
     /* 10728 8000FB28 00000000 */   nop
 endlabel func_8000FB1C
 
-glabel func_8000FB2C
+/* Uses "%d" and ".%02d". */
+glabel fontFormatNumber
     /* 1072C 8000FB2C 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 10730 8000FB30 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 10734 8000FB34 AFA40038 */  sw         $a0, 0x38($sp)
@@ -3833,11 +3843,11 @@ glabel func_8000FB2C
     /* 107E0 8000FBE0 10400025 */  beqz       $v0, .L8000FC78
     /* 107E4 8000FBE4 3C18800A */   lui       $t8, %hi(D_800A7D79)
     /* 107E8 8000FBE8 83187D79 */  lb         $t8, %lo(D_800A7D79)($t8)
-    /* 107EC 8000FBEC 3C088009 */  lui        $t0, %hi(D_8008C9A4)
+    /* 107EC 8000FBEC 3C088009 */  lui        $t0, %hi(gDLL_amsfx)
     /* 107F0 8000FBF0 33190008 */  andi       $t9, $t8, 0x8
     /* 107F4 8000FBF4 1320000D */  beqz       $t9, .L8000FC2C
     /* 107F8 8000FBF8 00000000 */   nop
-    /* 107FC 8000FBFC 8D08C9A4 */  lw         $t0, %lo(D_8008C9A4)($t0)
+    /* 107FC 8000FBFC 8D08C9A4 */  lw         $t0, %lo(gDLL_amsfx)($t0)
     /* 10800 8000FC00 AFA00010 */  sw         $zero, 0x10($sp)
     /* 10804 8000FC04 AFA00014 */  sw         $zero, 0x14($sp)
     /* 10808 8000FC08 AFA00018 */  sw         $zero, 0x18($sp)
@@ -3852,10 +3862,10 @@ glabel func_8000FB2C
   .L8000FC2C:
     /* 1082C 8000FC2C 3C04800A */  lui        $a0, %hi(D_800A7D7C)
     /* 10830 8000FC30 8C847D7C */  lw         $a0, %lo(D_800A7D7C)($a0)
-    /* 10834 8000FC34 3C0A8009 */  lui        $t2, %hi(D_8008C9A4)
+    /* 10834 8000FC34 3C0A8009 */  lui        $t2, %hi(gDLL_amsfx)
     /* 10838 8000FC38 10800008 */  beqz       $a0, .L8000FC5C
     /* 1083C 8000FC3C 00000000 */   nop
-    /* 10840 8000FC40 8D4AC9A4 */  lw         $t2, %lo(D_8008C9A4)($t2)
+    /* 10840 8000FC40 8D4AC9A4 */  lw         $t2, %lo(gDLL_amsfx)($t2)
     /* 10844 8000FC44 8D4B0000 */  lw         $t3, 0x0($t2)
     /* 10848 8000FC48 8D79001C */  lw         $t9, 0x1C($t3)
     /* 1084C 8000FC4C 0320F809 */  jalr       $t9
@@ -3886,8 +3896,8 @@ glabel func_8000FB2C
     /* 108A8 8000FCA8 46001403 */  div.s      $f16, $f2, $f0
     /* 108AC 8000FCAC 3C01800A */  lui        $at, %hi(D_8009904C)
     /* 108B0 8000FCB0 C432904C */  lwc1       $f18, %lo(D_8009904C)($at)
-    /* 108B4 8000FCB4 3C0F8009 */  lui        $t7, %hi(D_8008C9A4)
-    /* 108B8 8000FCB8 8DEFC9A4 */  lw         $t7, %lo(D_8008C9A4)($t7)
+    /* 108B4 8000FCB4 3C0F8009 */  lui        $t7, %hi(gDLL_amsfx)
+    /* 108B8 8000FCB8 8DEFC9A4 */  lw         $t7, %lo(gDLL_amsfx)($t7)
     /* 108BC 8000FCBC 3C01800A */  lui        $at, %hi(D_80099050)
     /* 108C0 8000FCC0 C4269050 */  lwc1       $f6, %lo(D_80099050)($at)
     /* 108C4 8000FCC4 8DF80000 */  lw         $t8, 0x0($t7)
@@ -3908,7 +3918,7 @@ glabel func_8000FB2C
     /* 10900 8000FD00 3C04800A */  lui        $a0, %hi(D_800A7D7C)
     /* 10904 8000FD04 8C847D7C */  lw         $a0, %lo(D_800A7D7C)($a0)
     /* 10908 8000FD08 3C014F00 */  lui        $at, (0x4F000000 >> 16)
-    /* 1090C 8000FD0C 3C0D8009 */  lui        $t5, %hi(D_8008C9A4)
+    /* 1090C 8000FD0C 3C0D8009 */  lui        $t5, %hi(gDLL_amsfx)
     /* 10910 8000FD10 46069102 */  mul.s      $f4, $f18, $f6
     /* 10914 8000FD14 4448F800 */  cfc1       $t0, $31
     /* 10918 8000FD18 44C9F800 */  ctc1       $t1, $31
@@ -3943,7 +3953,7 @@ glabel func_8000FB2C
     /* 10984 8000FD84 0520FFFB */  bltz       $t1, .L8000FD74
     /* 10988 8000FD88 00000000 */   nop
   .L8000FD8C:
-    /* 1098C 8000FD8C 8DADC9A4 */  lw         $t5, %lo(D_8008C9A4)($t5)
+    /* 1098C 8000FD8C 8DADC9A4 */  lw         $t5, %lo(gDLL_amsfx)($t5)
     /* 10990 8000FD90 240B007F */  addiu      $t3, $zero, 0x7F
     /* 10994 8000FD94 01692823 */  subu       $a1, $t3, $t1
     /* 10998 8000FD98 8DAE0000 */  lw         $t6, 0x0($t5)
@@ -3959,8 +3969,8 @@ glabel func_8000FB2C
     /* 109BC 8000FDBC 46001283 */  div.s      $f10, $f2, $f0
     /* 109C0 8000FDC0 3C01800A */  lui        $at, %hi(D_80099054)
     /* 109C4 8000FDC4 C4309054 */  lwc1       $f16, %lo(D_80099054)($at)
-    /* 109C8 8000FDC8 3C0F8009 */  lui        $t7, %hi(D_8008C9A4)
-    /* 109CC 8000FDCC 8DEFC9A4 */  lw         $t7, %lo(D_8008C9A4)($t7)
+    /* 109C8 8000FDC8 3C0F8009 */  lui        $t7, %hi(gDLL_amsfx)
+    /* 109CC 8000FDCC 8DEFC9A4 */  lw         $t7, %lo(gDLL_amsfx)($t7)
     /* 109D0 8000FDD0 3C01800A */  lui        $at, %hi(D_80099058)
     /* 109D4 8000FDD4 C4269058 */  lwc1       $f6, %lo(D_80099058)($at)
     /* 109D8 8000FDD8 8DF80000 */  lw         $t8, 0x0($t7)
@@ -3981,7 +3991,7 @@ glabel func_8000FB2C
     /* 10A14 8000FE14 3C04800A */  lui        $a0, %hi(D_800A7D7C)
     /* 10A18 8000FE18 8C847D7C */  lw         $a0, %lo(D_800A7D7C)($a0)
     /* 10A1C 8000FE1C 3C014F00 */  lui        $at, (0x4F000000 >> 16)
-    /* 10A20 8000FE20 3C0A8009 */  lui        $t2, %hi(D_8008C9A4)
+    /* 10A20 8000FE20 3C0A8009 */  lui        $t2, %hi(gDLL_amsfx)
     /* 10A24 8000FE24 46128182 */  mul.s      $f6, $f16, $f18
     /* 10A28 8000FE28 4448F800 */  cfc1       $t0, $31
     /* 10A2C 8000FE2C 44C5F800 */  ctc1       $a1, $31
@@ -4016,7 +4026,7 @@ glabel func_8000FB2C
     /* 10A98 8000FE98 04A0FFFB */  bltz       $a1, .L8000FE88
     /* 10A9C 8000FE9C 00000000 */   nop
   .L8000FEA0:
-    /* 10AA0 8000FEA0 8D4AC9A4 */  lw         $t2, %lo(D_8008C9A4)($t2)
+    /* 10AA0 8000FEA0 8D4AC9A4 */  lw         $t2, %lo(gDLL_amsfx)($t2)
     /* 10AA4 8000FEA4 00A04825 */  or         $t1, $a1, $zero
     /* 10AA8 8000FEA8 2525002F */  addiu      $a1, $t1, %lo(D_8000002F)
     /* 10AAC 8000FEAC 8D4C0000 */  lw         $t4, 0x0($t2)
@@ -4036,7 +4046,7 @@ glabel func_8000FB2C
     /* 10AE0 8000FEE0 24060019 */   addiu     $a2, $zero, 0x19
     /* 10AE4 8000FEE4 240F0032 */  addiu      $t7, $zero, 0x32
     /* 10AE8 8000FEE8 AFAF0010 */  sw         $t7, 0x10($sp)
-    /* 10AEC 8000FEEC 0C0036A9 */  jal        func_8000DAA4
+    /* 10AEC 8000FEEC 0C0036A9 */  jal        fontSetWindowCoords
     /* 10AF0 8000FEF0 240700BE */   addiu     $a3, $zero, 0xBE
     /* 10AF4 8000FEF4 24040002 */  addiu      $a0, $zero, 0x2
     /* 10AF8 8000FEF8 0C0036D4 */  jal        func_8000DB50
@@ -4108,7 +4118,7 @@ glabel func_8000FB2C
     /* 10BFC 8000FFFC 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 10C00 80010000 03E00008 */  jr         $ra
     /* 10C04 80010004 00000000 */   nop
-endlabel func_8000FB2C
+endlabel fontFormatNumber
 
 glabel func_80010008
     /* 10C08 80010008 3C028009 */  lui        $v0, %hi(D_8008C888)
@@ -4448,7 +4458,8 @@ glabel func_80010284
     /* 11068 80010468 00000000 */   nop
 endlabel func_80010284
 
-glabel func_8001046C
+/* DKR 79% (the thread set-up of bgload_init). */
+glabel joyInit
     /* 1106C 8001046C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 11070 80010470 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 11074 80010474 AFA40020 */  sw         $a0, 0x20($sp)
@@ -4463,7 +4474,7 @@ glabel func_8001046C
     /* 11098 80010498 24C67F18 */  addiu      $a2, $a2, %lo(D_800A7F18)
     /* 1109C 8001049C 24A58608 */  addiu      $a1, $a1, %lo(D_800A8608)
     /* 110A0 800104A0 8FA40020 */  lw         $a0, 0x20($sp)
-    /* 110A4 800104A4 0C00EDB8 */  jal        func_8003B6E0
+    /* 110A4 800104A4 0C00EDB8 */  jal        osScAddClient
     /* 110A8 800104A8 24070002 */   addiu     $a3, $zero, 0x2
     /* 110AC 800104AC 3C04800A */  lui        $a0, %hi(D_800A7F30)
     /* 110B0 800104B0 3C05800A */  lui        $a1, %hi(D_800A7F70)
@@ -4490,7 +4501,7 @@ glabel func_8001046C
     /* 11104 80010504 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 11108 80010508 03E00008 */  jr         $ra
     /* 1110C 8001050C 00000000 */   nop
-endlabel func_8001046C
+endlabel joyInit
 
 glabel func_80010510
     /* 11110 80010510 27BDFF70 */  addiu      $sp, $sp, -0x90
@@ -4937,7 +4948,8 @@ glabel func_80010B40
     /* 11764 80010B64 00000000 */   nop
 endlabel func_80010B40
 
-glabel func_80010B68
+/* DKR 78% (charselect_assign_players). */
+glabel joyAssignPlayers
     /* 11768 80010B68 3C06800A */  lui        $a2, %hi(D_800A7FB0)
     /* 1176C 80010B6C 00001025 */  or         $v0, $zero, $zero
     /* 11770 80010B70 24C67FB0 */  addiu      $a2, $a2, %lo(D_800A7FB0)
@@ -4986,15 +4998,16 @@ glabel func_80010B68
   .L80010C08:
     /* 11808 80010C08 03E00008 */  jr         $ra
     /* 1180C 80010C0C 00000000 */   nop
-endlabel func_80010B68
+endlabel joyAssignPlayers
 
-glabel func_80010C10
+/* DKR 100% (input_player_id). */
+glabel joyGetPlayerId
     /* 11810 80010C10 3C02800A */  lui        $v0, %hi(D_800A7FB0)
     /* 11814 80010C14 00441021 */  addu       $v0, $v0, $a0
     /* 11818 80010C18 90427FB0 */  lbu        $v0, %lo(D_800A7FB0)($v0)
     /* 1181C 80010C1C 03E00008 */  jr         $ra
     /* 11820 80010C20 00000000 */   nop
-endlabel func_80010C10
+endlabel joyGetPlayerId
 
 glabel func_80010C24
     /* 11824 80010C24 3C03800A */  lui        $v1, %hi(D_800A7FB0)
@@ -5248,7 +5261,8 @@ glabel func_80010EC8
     /* 11B74 80010F74 00000000 */   nop
 endlabel func_80010EC8
 
-glabel func_80010F78
+/* DKR 63%. */
+glabel joyClampStickX
     /* 11B78 80010F78 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 11B7C 80010F7C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11B80 80010F80 00802825 */  or         $a1, $a0, $zero
@@ -5271,7 +5285,7 @@ glabel func_80010F78
     /* 11BBC 80010FBC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 11BC0 80010FC0 03E00008 */  jr         $ra
     /* 11BC4 80010FC4 00000000 */   nop
-endlabel func_80010F78
+endlabel joyClampStickX
 
 glabel func_80010FC8
     /* 11BC8 80010FC8 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -5325,7 +5339,8 @@ glabel func_80010FC8
     /* 11C78 80011078 00000000 */   nop
 endlabel func_80010FC8
 
-glabel func_8001107C
+/* DKR 63%. */
+glabel joyClampStickY
     /* 11C7C 8001107C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 11C80 80011080 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11C84 80011084 00802825 */  or         $a1, $a0, $zero
@@ -5348,7 +5363,7 @@ glabel func_8001107C
     /* 11CC0 800110C0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 11CC4 800110C4 03E00008 */  jr         $ra
     /* 11CC8 800110C8 00000000 */   nop
-endlabel func_8001107C
+endlabel joyClampStickY
 
 glabel func_800110CC
     /* 11CCC 800110CC 27BDFFE8 */  addiu      $sp, $sp, -0x18

@@ -26,13 +26,13 @@ dll_got
 got_import bzero, 0x10
 got_import mmAlloc, 0x14
 got_import mmFree, 0x18
-got_import D_8008C9E4, 0x1C
+got_import gDLL_curves, 0x1C
 got_import sqrtf, 0x20
 got_import func_8001625C, 0x24
 got_import func_800147EC, 0x28
-got_import func_80016110, 0x2C
-got_import func_80016144, 0x30
-got_import D_8008C9E0, 0x34
+got_import sinCosF_A, 0x2C
+got_import sinCosF_B, 0x30
+got_import gDLL_walkgroups, 0x34
 got_import func_80004C5C, 0x38
 got_import func_80004CE8, 0x3C
 got_import func_80005094, 0x40
@@ -156,12 +156,12 @@ glabel walkgroups_func_D8
 /* 0148 */ bne    $t7, $t4, .L12C
 /* 014C */ sw     $at, -0x4($t6)
 /* 0150 */ lw     $at, 0x0($t7)
-/* 0154 */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 0154 */ lw     $t5, GOT_gDLL_curves($gp)
 /* 0158 */ addiu  $a0, $sp, 0x264
 /* 015C */ sw     $at, 0x0($t6)
 /* 0160 */ lw     $t5, 0x0($t5)
 /* 0164 */ lw     $t9, 0x0($t5)
-/* 0168 */ lw     $t9, 0x10($t9)  # D_8008C9E4[3]
+/* 0168 */ lw     $t9, 0x10($t9)  # gDLL_curves[3]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x44($sp)
@@ -348,13 +348,13 @@ glabel walkgroups_func_D8
 /* 043C */ sw     $v1, 0x64($sp)
 /* 0440 */ bltzl  $a0, .L910
 /* 0444 */ lw     $v1, 0x64($sp)
-/* 0448 */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 0448 */ lw     $t4, GOT_gDLL_curves($gp)
 /* 044C */ sw     $v1, 0x64($sp)
 /* 0450 */ sw     $t3, 0x68($sp)
 /* 0454 */ lw     $t4, 0x0($t4)
 /* 0458 */ addiu  $s0, $zero, 0x1
 /* 045C */ lw     $t6, 0x0($t4)
-/* 0460 */ lw     $t9, 0x1C($t6)  # D_8008C9E4[6]
+/* 0460 */ lw     $t9, 0x1C($t6)  # gDLL_curves[6]
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lbu    $t5, 0x3($s4)
@@ -1743,11 +1743,11 @@ glabel walkgroups_func_1864
 /* 18A4 */ sw     $s1, 0x20($sp)
 /* 18A8 */ sw     $s0, 0x1C($sp)
 /* 18AC */ sdc1   $f20, 0x10($sp)
-/* 18B0 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 18B0 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 18B4 */ addiu  $a0, $sp, 0x5C
 /* 18B8 */ lw     $t6, 0x0($t6)
 /* 18BC */ lw     $t7, 0x0($t6)
-/* 18C0 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 18C0 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 18C4 */ jalr   $t9
 /* 18C8 */ nop
 /* 18CC */ lw     $gp, 0x3C($sp)
@@ -1862,12 +1862,12 @@ glabel walkgroups_func_1A2C
 /* 1A50 */ sw     $gp, 0x28($sp)
 /* 1A54 */ sdc1   $f20, 0x18($sp)
 /* 1A58 */ or     $a3, $a0, $zero
-/* 1A5C */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1A5C */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1A60 */ sw     $a3, 0x78($sp)
 /* 1A64 */ addiu  $a0, $sp, 0x5C
 /* 1A68 */ lw     $t6, 0x0($t6)
 /* 1A6C */ lw     $t7, 0x0($t6)
-/* 1A70 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 1A70 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 1A74 */ jalr   $t9
 /* 1A78 */ nop
 /* 1A7C */ lw     $gp, 0x28($sp)
@@ -2081,7 +2081,7 @@ glabel walkgroups_func_1D30
 /* 1D70 */ lwc1   $f6, 0x8($a1)
 /* 1D74 */ swc1   $f6, 0xAC($s0)
 /* 1D78 */ lb     $t7, 0x2C($a2)
-/* 1D7C */ lw     $t9, GOT_func_80016110($gp)
+/* 1D7C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1D80 */ sll    $t8, $t7, 24
 /* 1D84 */ jalr   $t9
 /* 1D88 */ sra    $a0, $t8, 16
@@ -2101,7 +2101,7 @@ glabel walkgroups_func_1D30
 /* 1DBC */ add.s  $f18, $f2, $f2
 /* 1DC0 */ swc1   $f18, 0xB0($s0)
 /* 1DC4 */ lb     $t3, 0x2C($t2)
-/* 1DC8 */ lw     $t9, GOT_func_80016110($gp)
+/* 1DC8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1DCC */ sll    $t4, $t3, 24
 /* 1DD0 */ jalr   $t9
 /* 1DD4 */ sra    $a0, $t4, 16
@@ -2125,7 +2125,7 @@ glabel walkgroups_func_1D30
 /* 1E18 */ lwc1   $f18, 0xC($v1)
 /* 1E1C */ swc1   $f18, 0xCC($s0)
 /* 1E20 */ lb     $t7, 0x2D($v0)
-/* 1E24 */ lw     $t9, GOT_func_80016110($gp)
+/* 1E24 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1E28 */ sll    $t8, $t7, 24
 /* 1E2C */ jalr   $t9
 /* 1E30 */ sra    $a0, $t8, 16
@@ -2145,7 +2145,7 @@ glabel walkgroups_func_1D30
 /* 1E64 */ add.s  $f16, $f2, $f2
 /* 1E68 */ swc1   $f16, 0xD0($s0)
 /* 1E6C */ lb     $t3, 0x2D($t2)
-/* 1E70 */ lw     $t9, GOT_func_80016110($gp)
+/* 1E70 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1E74 */ sll    $t4, $t3, 24
 /* 1E78 */ jalr   $t9
 /* 1E7C */ sra    $a0, $t4, 16
@@ -2169,7 +2169,7 @@ glabel walkgroups_func_1D30
 /* 1EC0 */ lwc1   $f16, 0x10($v1)
 /* 1EC4 */ swc1   $f16, 0xEC($s0)
 /* 1EC8 */ lb     $t7, 0x2C($v0)
-/* 1ECC */ lw     $t9, GOT_func_80016144($gp)
+/* 1ECC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1ED0 */ sll    $t8, $t7, 24
 /* 1ED4 */ jalr   $t9
 /* 1ED8 */ sra    $a0, $t8, 16
@@ -2189,7 +2189,7 @@ glabel walkgroups_func_1D30
 /* 1F0C */ add.s  $f6, $f2, $f2
 /* 1F10 */ swc1   $f6, 0xF0($s0)
 /* 1F14 */ lb     $t3, 0x2C($t2)
-/* 1F18 */ lw     $t9, GOT_func_80016144($gp)
+/* 1F18 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1F1C */ sll    $t4, $t3, 24
 /* 1F20 */ jalr   $t9
 /* 1F24 */ sra    $a0, $t4, 16
@@ -2218,7 +2218,7 @@ glabel walkgroups_func_1D30
 /* 1F78 */ lb     $t8, 0x2C($a1)
 /* 1F7C */ sll    $t9, $t8, 24
 /* 1F80 */ sra    $a0, $t9, 16
-/* 1F84 */ lw     $t9, GOT_func_80016110($gp)
+/* 1F84 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1F88 */ jalr   $t9
 /* 1F8C */ nop
 /* 1F90 */ lw     $t1, 0xA0($s0)
@@ -2237,7 +2237,7 @@ glabel walkgroups_func_1D30
 /* 1FC0 */ add.s  $f18, $f2, $f2
 /* 1FC4 */ swc1   $f18, 0xC0($s0)
 /* 1FC8 */ lb     $t4, 0x2C($t3)
-/* 1FCC */ lw     $t9, GOT_func_80016110($gp)
+/* 1FCC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1FD0 */ sll    $t5, $t4, 24
 /* 1FD4 */ jalr   $t9
 /* 1FD8 */ sra    $a0, $t5, 16
@@ -2263,7 +2263,7 @@ glabel walkgroups_func_1D30
 /* 2024 */ lb     $t8, 0x2D($v1)
 /* 2028 */ sll    $t9, $t8, 24
 /* 202C */ sra    $a0, $t9, 16
-/* 2030 */ lw     $t9, GOT_func_80016110($gp)
+/* 2030 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2034 */ jalr   $t9
 /* 2038 */ nop
 /* 203C */ lw     $t1, 0xA0($s0)
@@ -2282,7 +2282,7 @@ glabel walkgroups_func_1D30
 /* 206C */ add.s  $f16, $f2, $f2
 /* 2070 */ swc1   $f16, 0xE0($s0)
 /* 2074 */ lb     $t4, 0x2D($t3)
-/* 2078 */ lw     $t9, GOT_func_80016110($gp)
+/* 2078 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 207C */ sll    $t5, $t4, 24
 /* 2080 */ jalr   $t9
 /* 2084 */ sra    $a0, $t5, 16
@@ -2308,7 +2308,7 @@ glabel walkgroups_func_1D30
 /* 20D0 */ lb     $t8, 0x2C($v1)
 /* 20D4 */ sll    $t9, $t8, 24
 /* 20D8 */ sra    $a0, $t9, 16
-/* 20DC */ lw     $t9, GOT_func_80016144($gp)
+/* 20DC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 20E0 */ jalr   $t9
 /* 20E4 */ nop
 /* 20E8 */ lw     $t1, 0xA0($s0)
@@ -2327,7 +2327,7 @@ glabel walkgroups_func_1D30
 /* 2118 */ add.s  $f6, $f2, $f2
 /* 211C */ swc1   $f6, 0x100($s0)
 /* 2120 */ lb     $t4, 0x2C($t3)
-/* 2124 */ lw     $t9, GOT_func_80016144($gp)
+/* 2124 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2128 */ sll    $t5, $t4, 24
 /* 212C */ jalr   $t9
 /* 2130 */ sra    $a0, $t5, 16
@@ -2346,12 +2346,12 @@ glabel walkgroups_func_1D30
 /* 2160 */ add.s  $f18, $f2, $f2
 /* 2164 */ swc1   $f18, 0x104($s0)
 .L2168:
-/* 2168 */ lw     $t9, GOT_D_8008C9E0($gp)
+/* 2168 */ lw     $t9, GOT_gDLL_walkgroups($gp)
 /* 216C */ or     $a0, $s0, $zero
 /* 2170 */ lw     $a1, 0x2C($sp)
 /* 2174 */ lw     $t9, 0x0($t9)
 /* 2178 */ lw     $t0, 0x0($t9)
-/* 217C */ lw     $t9, 0x28($t0)  # D_8008C9E0[9]
+/* 217C */ lw     $t9, 0x28($t0)  # gDLL_walkgroups[9]
 /* 2180 */ jalr   $t9
 /* 2184 */ nop
 /* 2188 */ beqz   $v0, .L2198
@@ -2442,7 +2442,7 @@ glabel walkgroups_func_21F4
 /* 22C0 */ lb     $t8, 0x2C($v1)
 /* 22C4 */ sll    $t9, $t8, 24
 /* 22C8 */ sra    $a0, $t9, 16
-/* 22CC */ lw     $t9, GOT_func_80016110($gp)
+/* 22CC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 22D0 */ jalr   $t9
 /* 22D4 */ nop
 /* 22D8 */ lw     $t1, 0xA4($s0)
@@ -2461,7 +2461,7 @@ glabel walkgroups_func_21F4
 /* 2308 */ add.s  $f18, $f2, $f2
 /* 230C */ swc1   $f18, 0xB0($s0)
 /* 2310 */ lb     $t4, 0x2C($t3)
-/* 2314 */ lw     $t9, GOT_func_80016110($gp)
+/* 2314 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2318 */ sll    $t5, $t4, 24
 /* 231C */ jalr   $t9
 /* 2320 */ sra    $a0, $t5, 16
@@ -2487,7 +2487,7 @@ glabel walkgroups_func_21F4
 /* 236C */ lb     $t8, 0x2D($v1)
 /* 2370 */ sll    $t9, $t8, 24
 /* 2374 */ sra    $a0, $t9, 16
-/* 2378 */ lw     $t9, GOT_func_80016110($gp)
+/* 2378 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 237C */ jalr   $t9
 /* 2380 */ nop
 /* 2384 */ lw     $t1, 0xA4($s0)
@@ -2506,7 +2506,7 @@ glabel walkgroups_func_21F4
 /* 23B4 */ add.s  $f16, $f2, $f2
 /* 23B8 */ swc1   $f16, 0xD0($s0)
 /* 23BC */ lb     $t4, 0x2D($t3)
-/* 23C0 */ lw     $t9, GOT_func_80016110($gp)
+/* 23C0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 23C4 */ sll    $t5, $t4, 24
 /* 23C8 */ jalr   $t9
 /* 23CC */ sra    $a0, $t5, 16
@@ -2532,7 +2532,7 @@ glabel walkgroups_func_21F4
 /* 2418 */ lb     $t8, 0x2C($v1)
 /* 241C */ sll    $t9, $t8, 24
 /* 2420 */ sra    $a0, $t9, 16
-/* 2424 */ lw     $t9, GOT_func_80016144($gp)
+/* 2424 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2428 */ jalr   $t9
 /* 242C */ nop
 /* 2430 */ lw     $t1, 0xA4($s0)
@@ -2551,7 +2551,7 @@ glabel walkgroups_func_21F4
 /* 2460 */ add.s  $f6, $f2, $f2
 /* 2464 */ swc1   $f6, 0xF0($s0)
 /* 2468 */ lb     $t4, 0x2C($t3)
-/* 246C */ lw     $t9, GOT_func_80016144($gp)
+/* 246C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2470 */ sll    $t5, $t4, 24
 /* 2474 */ jalr   $t9
 /* 2478 */ sra    $a0, $t5, 16
@@ -2617,7 +2617,7 @@ glabel walkgroups_func_21F4
 /* 2560 */ lwc1   $f16, 0x8($t0)
 /* 2564 */ swc1   $f16, 0xBC($s0)
 /* 2568 */ lb     $t1, 0x2C($v0)
-/* 256C */ lw     $t9, GOT_func_80016110($gp)
+/* 256C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2570 */ sll    $t2, $t1, 24
 /* 2574 */ jalr   $t9
 /* 2578 */ sra    $a0, $t2, 16
@@ -2637,7 +2637,7 @@ glabel walkgroups_func_21F4
 /* 25AC */ add.s  $f8, $f2, $f2
 /* 25B0 */ swc1   $f8, 0xC0($s0)
 /* 25B4 */ lb     $t7, 0x2C($t6)
-/* 25B8 */ lw     $t9, GOT_func_80016110($gp)
+/* 25B8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 25BC */ sll    $t8, $t7, 24
 /* 25C0 */ jalr   $t9
 /* 25C4 */ sra    $a0, $t8, 16
@@ -2661,7 +2661,7 @@ glabel walkgroups_func_21F4
 /* 2608 */ lwc1   $f8, 0xC($v1)
 /* 260C */ swc1   $f8, 0xDC($s0)
 /* 2610 */ lb     $t1, 0x2D($v0)
-/* 2614 */ lw     $t9, GOT_func_80016110($gp)
+/* 2614 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2618 */ sll    $t2, $t1, 24
 /* 261C */ jalr   $t9
 /* 2620 */ sra    $a0, $t2, 16
@@ -2681,7 +2681,7 @@ glabel walkgroups_func_21F4
 /* 2654 */ add.s  $f6, $f2, $f2
 /* 2658 */ swc1   $f6, 0xE0($s0)
 /* 265C */ lb     $t7, 0x2D($t6)
-/* 2660 */ lw     $t9, GOT_func_80016110($gp)
+/* 2660 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2664 */ sll    $t8, $t7, 24
 /* 2668 */ jalr   $t9
 /* 266C */ sra    $a0, $t8, 16
@@ -2705,7 +2705,7 @@ glabel walkgroups_func_21F4
 /* 26B0 */ lwc1   $f6, 0x10($v1)
 /* 26B4 */ swc1   $f6, 0xFC($s0)
 /* 26B8 */ lb     $t1, 0x2C($v0)
-/* 26BC */ lw     $t9, GOT_func_80016144($gp)
+/* 26BC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 26C0 */ sll    $t2, $t1, 24
 /* 26C4 */ jalr   $t9
 /* 26C8 */ sra    $a0, $t2, 16
@@ -2725,7 +2725,7 @@ glabel walkgroups_func_21F4
 /* 26FC */ add.s  $f16, $f2, $f2
 /* 2700 */ swc1   $f16, 0x100($s0)
 /* 2704 */ lb     $t7, 0x2C($t6)
-/* 2708 */ lw     $t9, GOT_func_80016144($gp)
+/* 2708 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 270C */ sll    $t8, $t7, 24
 /* 2710 */ jalr   $t9
 /* 2714 */ sra    $a0, $t8, 16
@@ -2802,7 +2802,7 @@ glabel walkgroups_func_27A8
 /* 2810 */ swc1   $f4, 0xA8($s1)
 /* 2814 */ lb     $t9, 0x2C($s0)
 /* 2818 */ sll    $t0, $t9, 24
-/* 281C */ lw     $t9, GOT_func_80016110($gp)
+/* 281C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2820 */ sra    $a0, $t0, 16
 /* 2824 */ jalr   $t9
 /* 2828 */ nop
@@ -2822,7 +2822,7 @@ glabel walkgroups_func_27A8
 /* 285C */ lwc1   $f18, 0xC($s0)
 /* 2860 */ swc1   $f18, 0xC8($s1)
 /* 2864 */ lb     $t3, 0x2D($s0)
-/* 2868 */ lw     $t9, GOT_func_80016110($gp)
+/* 2868 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 286C */ sll    $t4, $t3, 24
 /* 2870 */ jalr   $t9
 /* 2874 */ sra    $a0, $t4, 16
@@ -2842,7 +2842,7 @@ glabel walkgroups_func_27A8
 /* 28A8 */ lwc1   $f16, 0x10($s0)
 /* 28AC */ swc1   $f16, 0xE8($s1)
 /* 28B0 */ lb     $t7, 0x2C($s0)
-/* 28B4 */ lw     $t9, GOT_func_80016144($gp)
+/* 28B4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 28B8 */ sll    $t8, $t7, 24
 /* 28BC */ jalr   $t9
 /* 28C0 */ sra    $a0, $t8, 16
@@ -2864,7 +2864,7 @@ glabel walkgroups_func_27A8
 .L28FC:
 /* 28FC */ swc1   $f8, 0xBC($s1)
 /* 2900 */ lb     $t1, 0x2C($s0)
-/* 2904 */ lw     $t9, GOT_func_80016110($gp)
+/* 2904 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2908 */ sll    $t2, $t1, 24
 /* 290C */ jalr   $t9
 /* 2910 */ sra    $a0, $t2, 16
@@ -2884,7 +2884,7 @@ glabel walkgroups_func_27A8
 /* 2944 */ lwc1   $f6, 0xC($s0)
 /* 2948 */ swc1   $f6, 0xDC($s1)
 /* 294C */ lb     $t5, 0x2D($s0)
-/* 2950 */ lw     $t9, GOT_func_80016110($gp)
+/* 2950 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2954 */ sll    $t6, $t5, 24
 /* 2958 */ jalr   $t9
 /* 295C */ sra    $a0, $t6, 16
@@ -2905,7 +2905,7 @@ glabel walkgroups_func_27A8
 /* 2994 */ swc1   $f4, 0xFC($s1)
 /* 2998 */ lb     $t9, 0x2C($s0)
 /* 299C */ sll    $t0, $t9, 24
-/* 29A0 */ lw     $t9, GOT_func_80016144($gp)
+/* 29A0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 29A4 */ sra    $a0, $t0, 16
 /* 29A8 */ jalr   $t9
 /* 29AC */ nop
@@ -2976,11 +2976,11 @@ glabel walkgroups_func_2A50
 /* 2A88 */ sw     $s1, 0x24($sp)
 /* 2A8C */ sw     $s0, 0x20($sp)
 /* 2A90 */ sdc1   $f20, 0x18($sp)
-/* 2A94 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 2A94 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 2A98 */ addiu  $a0, $sp, 0x60
 /* 2A9C */ lw     $t6, 0x0($t6)
 /* 2AA0 */ lw     $t7, 0x0($t6)
-/* 2AA4 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 2AA4 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 2AA8 */ jalr   $t9
 /* 2AAC */ nop
 /* 2AB0 */ lw     $gp, 0x40($sp)
@@ -3079,11 +3079,11 @@ glabel walkgroups_func_2BC4
 /* 2BFC */ sw     $s1, 0x24($sp)
 /* 2C00 */ sw     $s0, 0x20($sp)
 /* 2C04 */ sdc1   $f20, 0x18($sp)
-/* 2C08 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 2C08 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 2C0C */ addiu  $a0, $sp, 0x58
 /* 2C10 */ lw     $t6, 0x0($t6)
 /* 2C14 */ lw     $t7, 0x0($t6)
-/* 2C18 */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 2C18 */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 2C1C */ jalr   $t9
 /* 2C20 */ nop
 /* 2C24 */ lw     $gp, 0x40($sp)
@@ -3163,11 +3163,11 @@ glabel walkgroups_func_2CF8
 /* 2D30 */ sw     $s1, 0x24($sp)
 /* 2D34 */ sw     $s0, 0x20($sp)
 /* 2D38 */ sdc1   $f20, 0x18($sp)
-/* 2D3C */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 2D3C */ lw     $t6, GOT_gDLL_curves($gp)
 /* 2D40 */ addiu  $a0, $sp, 0x60
 /* 2D44 */ lw     $t6, 0x0($t6)
 /* 2D48 */ lw     $t7, 0x0($t6)
-/* 2D4C */ lw     $t9, 0x10($t7)  # D_8008C9E4[3]
+/* 2D4C */ lw     $t9, 0x10($t7)  # gDLL_curves[3]
 /* 2D50 */ jalr   $t9
 /* 2D54 */ nop
 /* 2D58 */ lw     $gp, 0x40($sp)

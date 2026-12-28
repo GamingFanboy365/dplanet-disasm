@@ -15,19 +15,19 @@ dll_export WMinroom_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
 got_import dllLoad, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import mmAlloc, 0x24
 got_import func_80022338, 0x28
 got_import func_800348A0, 0x2C
 got_import D_8008C958, 0x30
 got_import D_8008C950, 0x34
 got_import func_80003B70, 0x38
-got_import D_8008C9C4, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_partfx, 0x3C
+got_import gDLL_amsfx, 0x40
 got_import func_80000860, 0x44
 got_import func_800412E4, 0x48
 got_import func_80035000, 0x4C
@@ -35,9 +35,9 @@ got_import func_800412A4, 0x50
 got_import dllFree, 0x54
 got_import mmFree, 0x58
 got_import func_80003800, 0x5C
-got_import func_80015DAC, 0x60
+got_import vec3fRotate, 0x60
 got_import sqrtf, 0x64
-got_import func_80016110, 0x68
+got_import sinCosF_A, 0x68
 got_import func_8001EAA4, 0x6C
 dll_gp_relocs
     .word WMinroom_setup
@@ -76,12 +76,12 @@ glabel WMinroom_setup
 /* 0044 */ sw     $s0, 0x14($sp)
 /* 0048 */ sw     $a1, 0x34($sp)
 /* 004C */ sw     $a2, 0x38($sp)
-/* 0050 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0050 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0054 */ lw     $s2, 0xB8($s4)
 /* 0058 */ lb     $a0, 0xAC($s4)
 /* 005C */ lw     $t6, 0x0($t6)
 /* 0060 */ lw     $t7, 0x0($t6)
-/* 0064 */ lw     $t9, 0x40($t7)  # D_8008C9F4[15]
+/* 0064 */ lw     $t9, 0x40($t7)  # gDLL_gameplay[15]
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ addiu  $at, $zero, 0x3
@@ -179,14 +179,14 @@ glabel WMinroom_setup
 /* 01CC */ lw     $gp, 0x28($sp)
 /* 01D0 */ sw     $v0, 0xC($s2)
 /* 01D4 */ addiu  $a0, $zero, 0x12C
-/* 01D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01DC */ addiu  $a1, $zero, 0x258
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x28($sp)
 /* 01EC */ sh     $v0, 0x2($s2)
 /* 01F0 */ addiu  $a0, $zero, 0x12C
-/* 01F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 01F8 */ addiu  $a1, $zero, 0x258
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -204,7 +204,7 @@ glabel WMinroom_setup
 .L230:
 /* 0230 */ bnel   $v0, $at, .L278
 /* 0234 */ addiu  $at, $zero, 0x2
-/* 0238 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0238 */ lw     $t9, GOT_mathRnd($gp)
 /* 023C */ addiu  $a0, $zero, 0x1F4
 /* 0240 */ addiu  $a1, $zero, 0x320
 /* 0244 */ jalr   $t9
@@ -212,7 +212,7 @@ glabel WMinroom_setup
 /* 024C */ lw     $gp, 0x28($sp)
 /* 0250 */ sh     $v0, 0x2($s2)
 /* 0254 */ addiu  $a0, $zero, 0x1F4
-/* 0258 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0258 */ lw     $t9, GOT_mathRnd($gp)
 /* 025C */ addiu  $a1, $zero, 0x320
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -231,14 +231,14 @@ glabel WMinroom_setup
 /* 0294 */ lw     $gp, 0x28($sp)
 /* 0298 */ sw     $v0, 0xC($s2)
 /* 029C */ addiu  $a0, $zero, 0x2BC
-/* 02A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02A4 */ addiu  $a1, $zero, 0x3E8
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x28($sp)
 /* 02B4 */ sh     $v0, 0x2($s2)
 /* 02B8 */ addiu  $a0, $zero, 0x2BC
-/* 02BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 02BC */ lw     $t9, GOT_mathRnd($gp)
 /* 02C0 */ addiu  $a1, $zero, 0x3E8
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
@@ -266,7 +266,7 @@ glabel WMinroom_setup
 /* 0318 */ addiu  $s0, $zero, 0x14
 .L31C:
 /* 031C */ lw     $t2, 0x0($s3)
-/* 0320 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0320 */ lw     $t9, GOT_mathRnd($gp)
 /* 0324 */ addiu  $s0, $s0, -0x1
 /* 0328 */ lh     $a1, 0x62($t2)
 /* 032C */ sll    $t0, $s0, 16
@@ -284,7 +284,7 @@ glabel WMinroom_setup
 /* 035C */ addiu  $a1, $zero, 0x14
 /* 0360 */ addu   $t7, $t5, $s1
 /* 0364 */ sh     $zero, 0x28($t7)
-/* 0368 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0368 */ lw     $t9, GOT_mathRnd($gp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $t6, 0x8($s2)
@@ -292,7 +292,7 @@ glabel WMinroom_setup
 /* 037C */ addiu  $a0, $zero, 0x50
 /* 0380 */ addu   $t9, $t6, $s1
 /* 0384 */ sh     $v0, 0x50($t9)
-/* 0388 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0388 */ lw     $t9, GOT_mathRnd($gp)
 /* 038C */ addiu  $a1, $zero, 0xFF
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
@@ -531,7 +531,7 @@ glabel WMinroom_control
 /* 06EC */ slti   $at, $t8, 0x961
 /* 06F0 */ bnel   $at, $zero, .L76C
 /* 06F4 */ lw     $v0, 0x6C($sp)
-/* 06F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06FC */ or     $a0, $zero, $zero
 /* 0700 */ addiu  $a1, $zero, 0x64
 /* 0704 */ jalr   $t9
@@ -702,7 +702,7 @@ glabel WMinroom_control
 .L958:
 /* 0958 */ bnel   $v1, $zero, .L15F4
 /* 095C */ lw     $ra, 0x34($sp)
-/* 0960 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0960 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0964 */ addiu  $t4, $zero, -0x1
 /* 0968 */ sw     $t4, 0x10($sp)
 /* 096C */ lw     $t5, 0x0($t5)
@@ -711,14 +711,14 @@ glabel WMinroom_control
 /* 0978 */ lw     $t6, 0x0($t5)
 /* 097C */ addiu  $a1, $zero, 0x1A9
 /* 0980 */ or     $a2, $zero, $zero
-/* 0984 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0984 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0988 */ lui    $a3, 0x1
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x30($sp)
 /* 0998 */ addiu  $t2, $zero, -0x1
 /* 099C */ sw     $t2, 0x10($sp)
-/* 09A0 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 09A0 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 09A4 */ sw     $zero, 0x14($sp)
 /* 09A8 */ or     $a0, $s1, $zero
 /* 09AC */ lw     $t7, 0x0($t7)
@@ -726,13 +726,13 @@ glabel WMinroom_control
 /* 09B4 */ or     $a2, $zero, $zero
 /* 09B8 */ lw     $t8, 0x0($t7)
 /* 09BC */ lui    $a3, 0x1
-/* 09C0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 09C0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 09C4 */ jalr   $t9
 /* 09C8 */ nop
 /* 09CC */ lw     $gp, 0x30($sp)
 /* 09D0 */ or     $a0, $zero, $zero
 /* 09D4 */ addiu  $a1, $zero, 0x4
-/* 09D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ bnez   $v0, .LA24
@@ -752,7 +752,7 @@ glabel WMinroom_control
 /* 0A1C */ nop
 /* 0A20 */ lw     $gp, 0x30($sp)
 .LA24:
-/* 0A24 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A24 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A28 */ or     $a0, $zero, $zero
 /* 0A2C */ addiu  $a1, $zero, 0x96
 /* 0A30 */ jalr   $t9
@@ -760,7 +760,7 @@ glabel WMinroom_control
 /* 0A38 */ bnez   $v0, .LB2C
 /* 0A3C */ lw     $gp, 0x30($sp)
 /* 0A40 */ mtc1   $zero, $f0
-/* 0A44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A44 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A48 */ lui    $at, 0x3F80
 /* 0A4C */ mtc1   $at, $f16
 /* 0A50 */ addiu  $s0, $zero, 0x32
@@ -774,21 +774,21 @@ glabel WMinroom_control
 /* 0A70 */ lw     $gp, 0x30($sp)
 /* 0A74 */ sh     $v0, 0x48($sp)
 /* 0A78 */ or     $a0, $zero, $zero
-/* 0A7C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A7C */ lw     $t9, GOT_mathRnd($gp)
 /* 0A80 */ ori    $a1, $zero, 0xFFFF
 /* 0A84 */ jalr   $t9
 /* 0A88 */ nop
 /* 0A8C */ lw     $gp, 0x30($sp)
 /* 0A90 */ sh     $v0, 0x46($sp)
 /* 0A94 */ or     $a0, $zero, $zero
-/* 0A98 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A98 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A9C */ ori    $a1, $zero, 0xFFFF
 /* 0AA0 */ jalr   $t9
 /* 0AA4 */ nop
 /* 0AA8 */ lw     $gp, 0x30($sp)
 /* 0AAC */ sh     $v0, 0x44($sp)
 /* 0AB0 */ sw     $zero, 0x10($sp)
-/* 0AB4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0AB4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0AB8 */ sw     $zero, 0x14($sp)
 /* 0ABC */ sw     $zero, 0x18($sp)
 /* 0AC0 */ lw     $t4, 0x0($t4)
@@ -797,12 +797,12 @@ glabel WMinroom_control
 /* 0ACC */ lw     $t5, 0x0($t4)
 /* 0AD0 */ addiu  $a2, $zero, 0x43
 /* 0AD4 */ or     $a3, $zero, $zero
-/* 0AD8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0AD8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
 /* 0AE4 */ lw     $gp, 0x30($sp)
 .LAE8:
-/* 0AE8 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0AE8 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0AEC */ addiu  $t7, $zero, -0x1
 /* 0AF0 */ sw     $t7, 0x10($sp)
 /* 0AF4 */ lw     $t8, 0x0($t8)
@@ -811,7 +811,7 @@ glabel WMinroom_control
 /* 0B00 */ lw     $t0, 0x0($t8)
 /* 0B04 */ sll    $t6, $s0, 16
 /* 0B08 */ sra    $s0, $t6, 16
-/* 0B0C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0B0C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0B10 */ or     $a0, $s1, $zero
 /* 0B14 */ addiu  $a1, $zero, 0x1AA
 /* 0B18 */ addiu  $a2, $sp, 0x44
@@ -857,7 +857,7 @@ glabel WMinroom_control
 /* 0BB0 */ slti   $at, $t3, 0x259
 /* 0BB4 */ bnez   $at, .LBEC
 /* 0BB8 */ nop
-/* 0BBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0BBC */ lw     $t9, GOT_mathRnd($gp)
 /* 0BC0 */ or     $a0, $zero, $zero
 /* 0BC4 */ addiu  $a1, $zero, 0xA
 /* 0BC8 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel WMinroom_control
 /* 0BF8 */ slti   $at, $t1, 0x2BC
 /* 0BFC */ beqz   $at, .LC60
 /* 0C00 */ nop
-/* 0C04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C04 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C08 */ or     $a0, $zero, $zero
 /* 0C0C */ addiu  $a1, $zero, 0x5
 /* 0C10 */ jalr   $t9
@@ -913,7 +913,7 @@ glabel WMinroom_control
 /* 0C88 */ slti   $at, $t3, 0xC8
 /* 0C8C */ beqz   $at, .LD14
 /* 0C90 */ nop
-/* 0C94 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C94 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C98 */ or     $a0, $zero, $zero
 /* 0C9C */ addiu  $a1, $zero, 0x1
 /* 0CA0 */ jalr   $t9
@@ -925,7 +925,7 @@ glabel WMinroom_control
 /* 0CB8 */ mtc1   $at, $f8
 /* 0CBC */ lh     $t1, %lo(bss_8)($t1)
 /* 0CC0 */ lw     $at, GOT_ro($gp)
-/* 0CC4 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0CC4 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0CC8 */ mtc1   $t1, $f18
 /* 0CCC */ lwc1   $f6, %lo(ro_C)($at)
 /* 0CD0 */ lw     $t5, 0x0($t5)
@@ -941,7 +941,7 @@ glabel WMinroom_control
 /* 0CF8 */ add.s  $f16, $f10, $f6
 /* 0CFC */ swc1   $f16, 0x50($sp)
 /* 0D00 */ lw     $t2, 0x0($t5)
-/* 0D04 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0D04 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0D08 */ jalr   $t9
 /* 0D0C */ nop
 /* 0D10 */ lw     $gp, 0x30($sp)
@@ -954,7 +954,7 @@ glabel WMinroom_control
 /* 0D28 */ nop
 /* 0D2C */ sh     $zero, 0x0($v1)
 .LD30:
-/* 0D30 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0D30 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0D34 */ addiu  $t0, $zero, -0x1
 /* 0D38 */ sw     $t0, 0x10($sp)
 /* 0D3C */ lw     $t3, 0x0($t3)
@@ -963,7 +963,7 @@ glabel WMinroom_control
 /* 0D48 */ lw     $t1, 0x0($t3)
 /* 0D4C */ sll    $t7, $s0, 16
 /* 0D50 */ sra    $s0, $t7, 16
-/* 0D54 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0D54 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0D58 */ or     $a0, $s1, $zero
 /* 0D5C */ addiu  $a1, $zero, 0x1B2
 /* 0D60 */ or     $a2, $zero, $zero
@@ -1004,7 +1004,7 @@ glabel WMinroom_control
 /* 0DE8 */ nop
 /* 0DEC */ lw     $a1, GOT_bss($gp)
 /* 0DF0 */ addiu  $at, $zero, 0xC8
-/* 0DF4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DF4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DF8 */ lh     $a1, %lo(bss_2)($a1)
 /* 0DFC */ or     $a0, $zero, $zero
 /* 0E00 */ addiu  $a1, $a1, 0x2
@@ -1014,7 +1014,7 @@ glabel WMinroom_control
 /* 0E10 */ nop
 /* 0E14 */ bnez   $v0, .LE54
 /* 0E18 */ lw     $gp, 0x30($sp)
-/* 0E1C */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0E1C */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0E20 */ addiu  $t2, $zero, -0x1
 /* 0E24 */ sw     $t2, 0x10($sp)
 /* 0E28 */ lw     $t6, 0x0($t6)
@@ -1023,7 +1023,7 @@ glabel WMinroom_control
 /* 0E34 */ lw     $t7, 0x0($t6)
 /* 0E38 */ addiu  $a1, $zero, 0x1AE
 /* 0E3C */ addiu  $a2, $sp, 0x44
-/* 0E40 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0E40 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0E44 */ lui    $a3, 0x1
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
@@ -1031,7 +1031,7 @@ glabel WMinroom_control
 .LE54:
 /* 0E54 */ lw     $t8, GOT_bss($gp)
 /* 0E58 */ addiu  $s0, $zero, 0x46
-/* 0E5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E5C */ lw     $t9, GOT_mathRnd($gp)
 /* 0E60 */ lh     $t8, %lo(bss_2)($t8)
 /* 0E64 */ or     $a0, $zero, $zero
 /* 0E68 */ div    $zero, $t8, $s0
@@ -1051,7 +1051,7 @@ glabel WMinroom_control
 /* 0E98 */ nop
 /* 0E9C */ bnez   $v0, .LEDC
 /* 0EA0 */ lw     $gp, 0x30($sp)
-/* 0EA4 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0EA4 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0EA8 */ addiu  $t0, $zero, -0x1
 /* 0EAC */ sw     $t0, 0x10($sp)
 /* 0EB0 */ lw     $t3, 0x0($t3)
@@ -1060,14 +1060,14 @@ glabel WMinroom_control
 /* 0EBC */ lw     $t1, 0x0($t3)
 /* 0EC0 */ addiu  $a1, $zero, 0x1AB
 /* 0EC4 */ addiu  $a2, $sp, 0x44
-/* 0EC8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0EC8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0ECC */ lui    $a3, 0x1
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop
 /* 0ED8 */ lw     $gp, 0x30($sp)
 .LEDC:
 /* 0EDC */ lw     $t4, GOT_bss($gp)
-/* 0EE0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EE0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0EE4 */ or     $a0, $zero, $zero
 /* 0EE8 */ lh     $t4, %lo(bss_2)($t4)
 /* 0EEC */ div    $zero, $t4, $s0
@@ -1087,7 +1087,7 @@ glabel WMinroom_control
 /* 0F1C */ nop
 /* 0F20 */ bnez   $v0, .LF60
 /* 0F24 */ lw     $gp, 0x30($sp)
-/* 0F28 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0F28 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0F2C */ addiu  $t5, $zero, -0x1
 /* 0F30 */ sw     $t5, 0x10($sp)
 /* 0F34 */ lw     $t2, 0x0($t2)
@@ -1096,14 +1096,14 @@ glabel WMinroom_control
 /* 0F40 */ lw     $t6, 0x0($t2)
 /* 0F44 */ addiu  $a1, $zero, 0x1AB
 /* 0F48 */ addiu  $a2, $sp, 0x44
-/* 0F4C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0F4C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0F50 */ lui    $a3, 0x1
 /* 0F54 */ jalr   $t9
 /* 0F58 */ nop
 /* 0F5C */ lw     $gp, 0x30($sp)
 .LF60:
 /* 0F60 */ lw     $t7, GOT_bss($gp)
-/* 0F64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F68 */ or     $a0, $zero, $zero
 /* 0F6C */ lh     $t7, %lo(bss_2)($t7)
 /* 0F70 */ div    $zero, $t7, $s0
@@ -1123,7 +1123,7 @@ glabel WMinroom_control
 /* 0FA0 */ nop
 /* 0FA4 */ bnez   $v0, .LFE4
 /* 0FA8 */ lw     $gp, 0x30($sp)
-/* 0FAC */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0FAC */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0FB0 */ addiu  $t8, $zero, -0x1
 /* 0FB4 */ sw     $t8, 0x10($sp)
 /* 0FB8 */ lw     $t0, 0x0($t0)
@@ -1132,14 +1132,14 @@ glabel WMinroom_control
 /* 0FC4 */ lw     $t3, 0x0($t0)
 /* 0FC8 */ addiu  $a1, $zero, 0x1AB
 /* 0FCC */ addiu  $a2, $sp, 0x44
-/* 0FD0 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0FD0 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0FD4 */ lui    $a3, 0x1
 /* 0FD8 */ jalr   $t9
 /* 0FDC */ nop
 /* 0FE0 */ lw     $gp, 0x30($sp)
 .LFE4:
 /* 0FE4 */ lw     $t1, GOT_bss($gp)
-/* 0FE8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FE8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FEC */ or     $a0, $zero, $zero
 /* 0FF0 */ lh     $t1, %lo(bss_2)($t1)
 /* 0FF4 */ div    $zero, $t1, $s0
@@ -1159,7 +1159,7 @@ glabel WMinroom_control
 /* 1024 */ nop
 /* 1028 */ bnez   $v0, .L1068
 /* 102C */ lw     $gp, 0x30($sp)
-/* 1030 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 1030 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1034 */ addiu  $t4, $zero, -0x1
 /* 1038 */ sw     $t4, 0x10($sp)
 /* 103C */ lw     $t5, 0x0($t5)
@@ -1168,14 +1168,14 @@ glabel WMinroom_control
 /* 1048 */ lw     $t2, 0x0($t5)
 /* 104C */ addiu  $a1, $zero, 0x1AB
 /* 1050 */ addiu  $a2, $sp, 0x44
-/* 1054 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1054 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1058 */ lui    $a3, 0x1
 /* 105C */ jalr   $t9
 /* 1060 */ nop
 /* 1064 */ lw     $gp, 0x30($sp)
 .L1068:
 /* 1068 */ lw     $t6, GOT_bss($gp)
-/* 106C */ lw     $t9, GOT_func_800155C4($gp)
+/* 106C */ lw     $t9, GOT_mathRnd($gp)
 /* 1070 */ or     $a0, $zero, $zero
 /* 1074 */ lh     $t6, %lo(bss_2)($t6)
 /* 1078 */ div    $zero, $t6, $s0
@@ -1195,7 +1195,7 @@ glabel WMinroom_control
 /* 10A8 */ nop
 /* 10AC */ bnez   $v0, .L10EC
 /* 10B0 */ lw     $gp, 0x30($sp)
-/* 10B4 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 10B4 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 10B8 */ addiu  $t7, $zero, -0x1
 /* 10BC */ sw     $t7, 0x10($sp)
 /* 10C0 */ lw     $t8, 0x0($t8)
@@ -1204,7 +1204,7 @@ glabel WMinroom_control
 /* 10CC */ lw     $t0, 0x0($t8)
 /* 10D0 */ addiu  $a1, $zero, 0x1AB
 /* 10D4 */ addiu  $a2, $sp, 0x44
-/* 10D8 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 10D8 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 10DC */ lui    $a3, 0x1
 /* 10E0 */ jalr   $t9
 /* 10E4 */ nop
@@ -1228,7 +1228,7 @@ glabel WMinroom_control
 /* 1128 */ sh     $zero, %lo(bss_2)($at)
 .L112C:
 /* 112C */ lw     $at, GOT_ro($gp)
-/* 1130 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 1130 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 1134 */ sw     $t5, 0x10($sp)
 /* 1138 */ lwc1   $f18, %lo(ro_14)($at)
 /* 113C */ lw     $t2, 0x0($t2)
@@ -1237,7 +1237,7 @@ glabel WMinroom_control
 /* 1148 */ lw     $t6, 0x0($t2)
 /* 114C */ or     $a0, $s1, $zero
 /* 1150 */ addiu  $a1, $zero, 0x1B0
-/* 1154 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1154 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1158 */ addiu  $a2, $sp, 0x44
 /* 115C */ lui    $a3, 0x1
 /* 1160 */ jalr   $t9
@@ -1249,7 +1249,7 @@ glabel WMinroom_control
 /* 1178 */ slti   $at, $t7, 0x33
 /* 117C */ bnez   $at, .L1208
 /* 1180 */ nop
-/* 1184 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1184 */ lw     $t9, GOT_mathRnd($gp)
 /* 1188 */ or     $a0, $zero, $zero
 /* 118C */ addiu  $a1, $zero, 0x1
 /* 1190 */ jalr   $t9
@@ -1258,7 +1258,7 @@ glabel WMinroom_control
 /* 119C */ lw     $gp, 0x30($sp)
 /* 11A0 */ lw     $t8, GOT_bss($gp)
 /* 11A4 */ lw     $at, GOT_ro($gp)
-/* 11A8 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 11A8 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 11AC */ lh     $t8, %lo(bss_0)($t8)
 /* 11B0 */ lwc1   $f10, %lo(ro_18)($at)
 /* 11B4 */ lw     $at, GOT_ro($gp)
@@ -1278,7 +1278,7 @@ glabel WMinroom_control
 /* 11EC */ add.s  $f18, $f6, $f16
 /* 11F0 */ swc1   $f18, 0x50($sp)
 /* 11F4 */ lw     $t4, 0x0($t1)
-/* 11F8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 11F8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 11FC */ jalr   $t9
 /* 1200 */ nop
 /* 1204 */ lw     $gp, 0x30($sp)
@@ -1301,7 +1301,7 @@ glabel WMinroom_control
 /* 1240 */ mtc1   $at, $f10
 /* 1244 */ addiu  $v1, $v1, %lo(bss_0)
 /* 1248 */ lh     $t8, 0x0($v1)
-/* 124C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 124C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 1250 */ addiu  $t0, $zero, -0x1
 /* 1254 */ mtc1   $t8, $f4
 /* 1258 */ lw     $t3, 0x0($t3)
@@ -1318,7 +1318,7 @@ glabel WMinroom_control
 /* 1284 */ lui    $a3, 0x1
 /* 1288 */ swc1   $f6, 0x50($sp)
 /* 128C */ lw     $t1, 0x0($t3)
-/* 1290 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 1290 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 1294 */ jalr   $t9
 /* 1298 */ nop
 /* 129C */ bnez   $s0, .L1238
@@ -1354,7 +1354,7 @@ glabel WMinroom_control
 /* 1310 */ nop
 /* 1314 */ lw     $gp, 0x30($sp)
 .L1318:
-/* 1318 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1318 */ lw     $t9, GOT_mathRnd($gp)
 /* 131C */ or     $a0, $zero, $zero
 /* 1320 */ addiu  $a1, $zero, 0x8
 /* 1324 */ jalr   $t9
@@ -1378,7 +1378,7 @@ glabel WMinroom_control
 /* 1364 */ lb     $t2, 0xAD($s1)
 /* 1368 */ lw     $s0, GOT_bss($gp)
 /* 136C */ addiu  $at, $zero, 0x3C
-/* 1370 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1370 */ lw     $t9, GOT_mathRnd($gp)
 /* 1374 */ addiu  $s0, $s0, %lo(bss_4)
 /* 1378 */ lh     $a1, 0x0($s0)
 /* 137C */ or     $a0, $zero, $zero
@@ -1388,7 +1388,7 @@ glabel WMinroom_control
 /* 138C */ nop
 /* 1390 */ bnez   $v0, .L13D0
 /* 1394 */ lw     $gp, 0x30($sp)
-/* 1398 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 1398 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 139C */ addiu  $t0, $zero, -0x1
 /* 13A0 */ sw     $t0, 0x10($sp)
 /* 13A4 */ lw     $t3, 0x0($t3)
@@ -1397,7 +1397,7 @@ glabel WMinroom_control
 /* 13B0 */ lw     $t1, 0x0($t3)
 /* 13B4 */ addiu  $a1, $zero, 0x1AC
 /* 13B8 */ or     $a2, $zero, $zero
-/* 13BC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 13BC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 13C0 */ lui    $a3, 0x1
 /* 13C4 */ jalr   $t9
 /* 13C8 */ nop
@@ -1405,7 +1405,7 @@ glabel WMinroom_control
 .L13D0:
 /* 13D0 */ lh     $a1, 0x0($s0)
 /* 13D4 */ addiu  $at, $zero, 0x3C
-/* 13D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 13D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 13DC */ div    $zero, $a1, $at
 /* 13E0 */ mflo   $a1
 /* 13E4 */ or     $a0, $zero, $zero
@@ -1413,7 +1413,7 @@ glabel WMinroom_control
 /* 13EC */ nop
 /* 13F0 */ bnez   $v0, .L1430
 /* 13F4 */ lw     $gp, 0x30($sp)
-/* 13F8 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 13F8 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 13FC */ addiu  $t5, $zero, -0x1
 /* 1400 */ sw     $t5, 0x10($sp)
 /* 1404 */ lw     $t2, 0x0($t2)
@@ -1422,7 +1422,7 @@ glabel WMinroom_control
 /* 1410 */ lw     $t6, 0x0($t2)
 /* 1414 */ addiu  $a1, $zero, 0x1AC
 /* 1418 */ or     $a2, $zero, $zero
-/* 141C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 141C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1420 */ lui    $a3, 0x1
 /* 1424 */ jalr   $t9
 /* 1428 */ nop
@@ -1430,7 +1430,7 @@ glabel WMinroom_control
 .L1430:
 /* 1430 */ lh     $a1, 0x0($s0)
 /* 1434 */ addiu  $at, $zero, 0x3C
-/* 1438 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1438 */ lw     $t9, GOT_mathRnd($gp)
 /* 143C */ div    $zero, $a1, $at
 /* 1440 */ mflo   $a1
 /* 1444 */ or     $a0, $zero, $zero
@@ -1438,7 +1438,7 @@ glabel WMinroom_control
 /* 144C */ nop
 /* 1450 */ bnez   $v0, .L1490
 /* 1454 */ lw     $gp, 0x30($sp)
-/* 1458 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 1458 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 145C */ addiu  $t8, $zero, -0x1
 /* 1460 */ sw     $t8, 0x10($sp)
 /* 1464 */ lw     $t0, 0x0($t0)
@@ -1447,7 +1447,7 @@ glabel WMinroom_control
 /* 1470 */ lw     $t3, 0x0($t0)
 /* 1474 */ addiu  $a1, $zero, 0x1AC
 /* 1478 */ or     $a2, $zero, $zero
-/* 147C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 147C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1480 */ lui    $a3, 0x1
 /* 1484 */ jalr   $t9
 /* 1488 */ nop
@@ -1479,7 +1479,7 @@ glabel WMinroom_control
 /* 14E8 */ lw     $ra, 0x34($sp)
 /* 14EC */ lw     $a1, GOT_bss($gp)
 /* 14F0 */ addiu  $at, $zero, 0x3C
-/* 14F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 14F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 14F8 */ lh     $a1, %lo(bss_6)($a1)
 /* 14FC */ or     $a0, $zero, $zero
 /* 1500 */ div    $zero, $a1, $at
@@ -1488,7 +1488,7 @@ glabel WMinroom_control
 /* 150C */ nop
 /* 1510 */ bnez   $v0, .L1550
 /* 1514 */ lw     $gp, 0x30($sp)
-/* 1518 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 1518 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 151C */ addiu  $t0, $zero, -0x1
 /* 1520 */ sw     $t0, 0x10($sp)
 /* 1524 */ lw     $t3, 0x0($t3)
@@ -1497,7 +1497,7 @@ glabel WMinroom_control
 /* 1530 */ lw     $t9, 0x0($t3)
 /* 1534 */ addiu  $a1, $zero, 0x1AD
 /* 1538 */ or     $a2, $zero, $zero
-/* 153C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 153C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 1540 */ lui    $a3, 0x1
 /* 1544 */ jalr   $t9
 /* 1548 */ nop
@@ -1505,7 +1505,7 @@ glabel WMinroom_control
 .L1550:
 /* 1550 */ lw     $a1, GOT_bss($gp)
 /* 1554 */ addiu  $at, $zero, 0x3C
-/* 1558 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1558 */ lw     $t9, GOT_mathRnd($gp)
 /* 155C */ lh     $a1, %lo(bss_6)($a1)
 /* 1560 */ or     $a0, $zero, $zero
 /* 1564 */ div    $zero, $a1, $at
@@ -1514,7 +1514,7 @@ glabel WMinroom_control
 /* 1570 */ nop
 /* 1574 */ bnez   $v0, .L15B4
 /* 1578 */ lw     $gp, 0x30($sp)
-/* 157C */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 157C */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1580 */ addiu  $t4, $zero, -0x1
 /* 1584 */ sw     $t4, 0x10($sp)
 /* 1588 */ lw     $t5, 0x0($t5)
@@ -1523,7 +1523,7 @@ glabel WMinroom_control
 /* 1594 */ lw     $t2, 0x0($t5)
 /* 1598 */ addiu  $a1, $zero, 0x1AD
 /* 159C */ or     $a2, $zero, $zero
-/* 15A0 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 15A0 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 15A4 */ lui    $a3, 0x1
 /* 15A8 */ jalr   $t9
 /* 15AC */ nop
@@ -1726,7 +1726,7 @@ glabel WMinroom_func_17B8
 /* 185C */ beqz   $v0, .L1F04
 /* 1860 */ lw     $gp, 0x20($sp)
 /* 1864 */ lh     $t7, 0x0($v0)
-/* 1868 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1868 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 186C */ ori    $t0, $zero, 0x8000
 /* 1870 */ subu   $t4, $t0, $t7
 /* 1874 */ sh     $t4, 0x38($sp)
@@ -1913,7 +1913,7 @@ glabel WMinroom_func_17B8
 /* 1B30 */ swc1   $f10, 0x48($sp)
 /* 1B34 */ mul.s  $f4, $f6, $f0
 /* 1B38 */ lwc1   $f10, %lo(ro_24)($at)
-/* 1B3C */ lw     $t9, GOT_func_80016110($gp)
+/* 1B3C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1B40 */ swc1   $f8, 0x44($sp)
 /* 1B44 */ sub.s  $f8, $f12, $f2
 /* 1B48 */ swc1   $f4, 0x4C($sp)
@@ -1991,7 +1991,7 @@ glabel WMinroom_func_17B8
 /* 1C58 */ lw     $at, GOT_data($gp)
 /* 1C5C */ swc1   $f12, %lo(data_1C)($at)
 .L1C60:
-/* 1C60 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1C60 */ lw     $t9, GOT_mathRnd($gp)
 /* 1C64 */ or     $a0, $zero, $zero
 /* 1C68 */ addiu  $a1, $zero, 0x1E
 /* 1C6C */ jalr   $t9
@@ -2041,7 +2041,7 @@ glabel WMinroom_func_17B8
 /* 1D18 */ swc1   $f14, 0x40($sp)
 /* 1D1C */ lw     $gp, 0x20($sp)
 .L1D20:
-/* 1D20 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 1D20 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 1D24 */ addiu  $t8, $zero, -0x1
 /* 1D28 */ sw     $t8, 0x10($sp)
 /* 1D2C */ lw     $t6, 0x0($t6)
@@ -2050,7 +2050,7 @@ glabel WMinroom_func_17B8
 /* 1D38 */ lw     $t0, 0x0($t6)
 /* 1D3C */ addiu  $a1, $zero, 0x6D
 /* 1D40 */ addiu  $a2, $sp, 0x38
-/* 1D44 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 1D44 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 1D48 */ lui    $a3, 0x1
 /* 1D4C */ jalr   $t9
 /* 1D50 */ nop
@@ -2058,7 +2058,7 @@ glabel WMinroom_func_17B8
 /* 1D58 */ addiu  $t7, $zero, 0x1
 /* 1D5C */ sh     $t7, 0x3C($sp)
 /* 1D60 */ lw     $at, GOT_ro($gp)
-/* 1D64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D64 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D68 */ or     $a0, $zero, $zero
 /* 1D6C */ lwc1   $f14, %lo(ro_48)($at)
 /* 1D70 */ addiu  $a1, $zero, 0xA
@@ -2071,7 +2071,7 @@ glabel WMinroom_func_17B8
 /* 1D8C */ cvt.s.w $f10, $f4
 /* 1D90 */ lwc1   $f4, 0x40($sp)
 /* 1D94 */ lwc1   $f8, %lo(ro_4C)($at)
-/* 1D98 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 1D98 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 1D9C */ sw     $t4, 0x10($sp)
 /* 1DA0 */ sw     $zero, 0x14($sp)
 /* 1DA4 */ mul.s  $f6, $f8, $f10
@@ -2083,7 +2083,7 @@ glabel WMinroom_func_17B8
 /* 1DBC */ add.s  $f8, $f4, $f6
 /* 1DC0 */ swc1   $f8, 0x40($sp)
 /* 1DC4 */ lw     $t1, 0x0($t3)
-/* 1DC8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 1DC8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 1DCC */ jalr   $t9
 /* 1DD0 */ nop
 /* 1DD4 */ b      .L1F04

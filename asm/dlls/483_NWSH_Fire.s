@@ -18,11 +18,11 @@ dll_got
 got_import func_80023914, 0x10
 got_import func_80060B20, 0x14
 got_import sqrtf, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import dllLoad, 0x20
 got_import dllFree, 0x24
 got_import D_8008C950, 0x28
-got_import D_8008C9B4, 0x2C
+got_import gDLL_expgfx, 0x2C
 dll_gp_relocs
     .word NWSH_Fire_setup
     .word NWSH_Fire_control
@@ -164,7 +164,7 @@ glabel NWSH_Fire_control
 /* 01D0 */ blez   $v1, .L384
 /* 01D4 */ or     $s0, $zero, $zero
 .L1D8:
-/* 01D8 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 01D8 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 01DC */ lh     $a1, 0x6($s1)
 /* 01E0 */ addiu  $t9, $zero, -0x1
 /* 01E4 */ lw     $t0, 0x0($t0)
@@ -173,7 +173,7 @@ glabel NWSH_Fire_control
 /* 01F0 */ lw     $t1, 0x0($t0)
 /* 01F4 */ or     $a0, $s3, $zero
 /* 01F8 */ or     $a2, $zero, $zero
-/* 01FC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 01FC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0200 */ or     $a3, $zero, $zero
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
@@ -187,7 +187,7 @@ glabel NWSH_Fire_control
 /* 0228 */ b      .L388
 /* 022C */ lh     $t2, 0x8($s1)
 .L230:
-/* 0230 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0230 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0234 */ lh     $a1, 0x6($s1)
 /* 0238 */ addiu  $t5, $zero, -0x1
 /* 023C */ lw     $t6, 0x0($t6)
@@ -196,7 +196,7 @@ glabel NWSH_Fire_control
 /* 0248 */ lw     $t7, 0x0($t6)
 /* 024C */ or     $a0, $s3, $zero
 /* 0250 */ or     $a2, $zero, $zero
-/* 0254 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0254 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0258 */ or     $a3, $zero, $zero
 /* 025C */ jalr   $t9
 /* 0260 */ nop
@@ -327,10 +327,10 @@ glabel NWSH_Fire_free
 /* 0408 */ sw     $ra, 0x1C($sp)
 /* 040C */ sw     $gp, 0x18($sp)
 /* 0410 */ sw     $a1, 0x24($sp)
-/* 0414 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0414 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0418 */ lw     $t6, 0x0($t6)
 /* 041C */ lw     $t7, 0x0($t6)
-/* 0420 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0420 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x18($sp)

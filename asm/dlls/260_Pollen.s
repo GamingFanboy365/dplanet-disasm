@@ -15,7 +15,7 @@ dll_export Pollen_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_800267A4, 0x14
 got_import func_800233F4, 0x18
 got_import func_800213EC, 0x1C
@@ -28,8 +28,8 @@ got_import func_80023914, 0x34
 got_import func_8002394C, 0x38
 got_import func_800013BC, 0x3C
 got_import func_80003B70, 0x40
-got_import D_8008C9A4, 0x44
-got_import D_8008C9C4, 0x48
+got_import gDLL_amsfx, 0x44
+got_import gDLL_partfx, 0x48
 got_import func_80022338, 0x4C
 got_import func_80035000, 0x50
 got_import func_800013D0, 0x54
@@ -68,7 +68,7 @@ glabel Pollen_setup
 /* 0038 */ sw     $s0, 0x18($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0044 */ lw     $t9, GOT_mathRnd($gp)
 /* 0048 */ lw     $s0, 0xB8($s1)
 /* 004C */ addiu  $a0, $zero, -0x8000
 /* 0050 */ jalr   $t9
@@ -76,7 +76,7 @@ glabel Pollen_setup
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ sh     $v0, 0x0($s0)
 /* 0060 */ addiu  $a0, $zero, 0xFA0
-/* 0064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0064 */ lw     $t9, GOT_mathRnd($gp)
 /* 0068 */ addiu  $a1, $zero, 0x1388
 /* 006C */ jalr   $t9
 /* 0070 */ nop
@@ -89,7 +89,7 @@ glabel Pollen_setup
 /* 008C */ lwc1   $f8, %lo(ro_0)($at)
 /* 0090 */ mul.s  $f10, $f6, $f8
 /* 0094 */ swc1   $f10, 0xC($s0)
-/* 0098 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0098 */ lw     $t9, GOT_mathRnd($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x20($sp)
@@ -97,7 +97,7 @@ glabel Pollen_setup
 /* 00AC */ sh     $v0, 0x4($s0)
 /* 00B0 */ addiu  $a0, $zero, 0xE6
 /* 00B4 */ swc1   $f16, 0x8($s0)
-/* 00B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00BC */ addiu  $a1, $zero, 0x1F4
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
@@ -181,7 +181,7 @@ glabel Pollen_func_13C
 /* 01EC */ or     $s0, $v0, $zero
 /* 01F0 */ sh     $zero, 0x2($v0)
 /* 01F4 */ sh     $zero, 0x0($v0)
-/* 01F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01FC */ addiu  $a0, $zero, -0x32
 /* 0200 */ addiu  $a1, $zero, 0x32
 /* 0204 */ jalr   $t9
@@ -193,7 +193,7 @@ glabel Pollen_func_13C
 /* 021C */ addiu  $a1, $zero, 0x1E
 /* 0220 */ mul.s  $f18, $f16, $f20
 /* 0224 */ swc1   $f18, 0x24($s0)
-/* 0228 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0228 */ lw     $t9, GOT_mathRnd($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ mtc1   $v0, $f4
@@ -203,7 +203,7 @@ glabel Pollen_func_13C
 /* 0244 */ addiu  $a1, $zero, 0x32
 /* 0248 */ mul.s  $f8, $f6, $f20
 /* 024C */ swc1   $f8, 0x28($s0)
-/* 0250 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0250 */ lw     $t9, GOT_mathRnd($gp)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ mtc1   $v0, $f10
@@ -325,7 +325,7 @@ glabel Pollen_control
 /* 0414 */ lw     $gp, 0x38($sp)
 /* 0418 */ sw     $zero, 0x10($sp)
 /* 041C */ sw     $zero, 0x14($sp)
-/* 0420 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0420 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0424 */ sw     $zero, 0x18($sp)
 /* 0428 */ or     $a0, $s3, $zero
 /* 042C */ lw     $t4, 0x0($t4)
@@ -333,7 +333,7 @@ glabel Pollen_control
 /* 0434 */ addiu  $a2, $zero, 0x7F
 /* 0438 */ lw     $t5, 0x0($t4)
 /* 043C */ or     $a3, $zero, $zero
-/* 0440 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0440 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lw     $gp, 0x38($sp)
@@ -345,7 +345,7 @@ glabel Pollen_control
 /* 0464 */ lw     $gp, 0x38($sp)
 /* 0468 */ addiu  $s0, $zero, 0x2
 .L46C:
-/* 046C */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 046C */ lw     $s2, GOT_gDLL_partfx($gp)
 .L470:
 /* 0470 */ lw     $t7, 0x0($s2)
 /* 0474 */ addiu  $t6, $zero, -0x1
@@ -354,7 +354,7 @@ glabel Pollen_control
 /* 0480 */ lw     $t8, 0x0($t7)
 /* 0484 */ or     $a0, $s3, $zero
 /* 0488 */ addiu  $a1, $zero, 0x4BA
-/* 048C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 048C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0490 */ or     $a2, $zero, $zero
 /* 0494 */ addiu  $a3, $zero, 0x1
 /* 0498 */ jalr   $t9
@@ -410,7 +410,7 @@ glabel Pollen_control
 /* 0554 */ lw     $gp, 0x38($sp)
 /* 0558 */ sw     $zero, 0x10($sp)
 /* 055C */ sw     $zero, 0x14($sp)
-/* 0560 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0560 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0564 */ sw     $zero, 0x18($sp)
 /* 0568 */ or     $a0, $s3, $zero
 /* 056C */ lw     $t8, 0x0($t8)
@@ -418,7 +418,7 @@ glabel Pollen_control
 /* 0574 */ addiu  $a2, $zero, 0x40
 /* 0578 */ lw     $t9, 0x0($t8)
 /* 057C */ or     $a3, $zero, $zero
-/* 0580 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0580 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x38($sp)

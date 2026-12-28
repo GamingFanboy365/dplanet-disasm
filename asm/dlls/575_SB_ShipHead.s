@@ -26,18 +26,18 @@ got_import func_80031980, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
 got_import func_80025F40, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 got_import D_8008C950, 0x40
 got_import func_80004464, 0x44
 got_import func_800233F4, 0x48
 got_import func_800213EC, 0x4C
 got_import func_80023914, 0x50
 got_import sqrtf, 0x54
-got_import func_800155C4, 0x58
+got_import mathRnd, 0x58
 got_import func_80036F6C, 0x5C
 got_import func_80035000, 0x60
 got_import func_80031F6C, 0x64
-got_import D_8008C9C4, 0x68
+got_import gDLL_partfx, 0x68
 got_import func_80031080, 0x6C
 dll_gp_relocs
     .word SB_ShipHead_setup
@@ -264,7 +264,7 @@ glabel SB_ShipHead_control
 /* 02F8 */ lh     $t7, 0x46($t6)
 /* 02FC */ beql   $t7, $at, .L36C
 /* 0300 */ lw     $v0, 0xE0($s0)
-/* 0304 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0304 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0308 */ addiu  $t8, $zero, 0xFF
 /* 030C */ sh     $t8, 0x4($t0)
 /* 0310 */ lw     $t1, 0x0($t1)
@@ -274,7 +274,7 @@ glabel SB_ShipHead_control
 /* 0320 */ lw     $t2, 0x0($t1)
 /* 0324 */ or     $a0, $zero, $zero
 /* 0328 */ addiu  $a1, $zero, 0x179
-/* 032C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 032C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0330 */ addiu  $a2, $zero, 0x7F
 /* 0334 */ or     $a3, $zero, $zero
 /* 0338 */ jalr   $t9
@@ -331,7 +331,7 @@ glabel SB_ShipHead_control
 /* 03EC */ lbu    $t4, 0x3B($sp)
 /* 03F0 */ lw     $t5, GOT_D_8008C950($gp)
 /* 03F4 */ lw     $t4, 0xDC($s0)
-/* 03F8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 03F8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 03FC */ lbu    $t5, 0x0($t5)
 /* 0400 */ or     $a0, $zero, $zero
 /* 0404 */ addiu  $a1, $zero, 0x17A
@@ -344,7 +344,7 @@ glabel SB_ShipHead_control
 /* 0420 */ lw     $t7, 0x0($t6)
 /* 0424 */ addiu  $a2, $zero, 0x7F
 /* 0428 */ or     $a3, $zero, $zero
-/* 042C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 042C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
 /* 0438 */ lui    $at, 0x4248
@@ -458,7 +458,7 @@ glabel SB_ShipHead_control
 /* 05E4 */ addiu  $at, $zero, 0x1
 /* 05E8 */ bne    $t4, $at, .L72C
 /* 05EC */ nop
-/* 05F0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 05F4 */ sw     $zero, 0x10($sp)
 /* 05F8 */ sw     $zero, 0x14($sp)
 /* 05FC */ lw     $t5, 0x0($t5)
@@ -467,7 +467,7 @@ glabel SB_ShipHead_control
 /* 0608 */ lw     $t6, 0x0($t5)
 /* 060C */ addiu  $a1, $zero, 0x17A
 /* 0610 */ addiu  $a2, $zero, 0x2B
-/* 0614 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0614 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0618 */ or     $a3, $zero, $zero
 /* 061C */ jalr   $t9
 /* 0620 */ nop
@@ -492,7 +492,7 @@ glabel SB_ShipHead_control
 /* 066C */ add.s  $f6, $f10, $f4
 /* 0670 */ addiu  $a1, $zero, 0x6
 /* 0674 */ swc1   $f6, 0x8($v0)
-/* 0678 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0678 */ lw     $t9, GOT_mathRnd($gp)
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ mtc1   $v0, $f8
@@ -508,7 +508,7 @@ glabel SB_ShipHead_control
 /* 06AC */ addiu  $a1, $zero, 0x6
 /* 06B0 */ add.s  $f10, $f6, $f8
 /* 06B4 */ swc1   $f10, 0xC($t0)
-/* 06B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ mtc1   $v0, $f4
@@ -658,14 +658,14 @@ glabel SB_ShipHead_print
 /* 08D8 */ swc1   $f6, 0x40($sp)
 /* 08DC */ bnez   $v0, .LA18
 /* 08E0 */ lw     $gp, 0x20($sp)
-/* 08E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 08E8 */ or     $a0, $zero, $zero
 /* 08EC */ addiu  $a1, $zero, 0x3
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ bnez   $v0, .L93C
 /* 08FC */ lw     $gp, 0x20($sp)
-/* 0900 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0900 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0904 */ addiu  $t8, $zero, -0x1
 /* 0908 */ sw     $t8, 0x10($sp)
 /* 090C */ lw     $t0, 0x0($t0)
@@ -674,21 +674,21 @@ glabel SB_ShipHead_print
 /* 0918 */ lw     $t1, 0x0($t0)
 /* 091C */ ori    $a3, $a3, 0x1
 /* 0920 */ lw     $a0, 0x50($sp)
-/* 0924 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0924 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0928 */ addiu  $a1, $zero, 0xA3
 /* 092C */ addiu  $a2, $sp, 0x38
 /* 0930 */ jalr   $t9
 /* 0934 */ nop
 /* 0938 */ lw     $gp, 0x20($sp)
 .L93C:
-/* 093C */ lw     $t9, GOT_func_800155C4($gp)
+/* 093C */ lw     $t9, GOT_mathRnd($gp)
 /* 0940 */ or     $a0, $zero, $zero
 /* 0944 */ addiu  $a1, $zero, 0x3
 /* 0948 */ jalr   $t9
 /* 094C */ nop
 /* 0950 */ bnez   $v0, .L994
 /* 0954 */ lw     $gp, 0x20($sp)
-/* 0958 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0958 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 095C */ addiu  $t2, $zero, -0x1
 /* 0960 */ sw     $t2, 0x10($sp)
 /* 0964 */ lw     $t3, 0x0($t3)
@@ -697,7 +697,7 @@ glabel SB_ShipHead_print
 /* 0970 */ lw     $t4, 0x0($t3)
 /* 0974 */ ori    $a3, $a3, 0x1
 /* 0978 */ lw     $a0, 0x50($sp)
-/* 097C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 097C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0980 */ addiu  $a1, $zero, 0xA6
 /* 0984 */ addiu  $a2, $sp, 0x38
 /* 0988 */ jalr   $t9
@@ -715,14 +715,14 @@ glabel SB_ShipHead_print
 /* 09B4 */ sw     $zero, 0x14($sp)
 /* 09B8 */ bnez   $v0, .LA18
 /* 09BC */ lw     $gp, 0x20($sp)
-/* 09C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 09C4 */ or     $a0, $zero, $zero
 /* 09C8 */ addiu  $a1, $zero, 0x6
 /* 09CC */ jalr   $t9
 /* 09D0 */ nop
 /* 09D4 */ bnez   $v0, .LA18
 /* 09D8 */ lw     $gp, 0x20($sp)
-/* 09DC */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 09DC */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 09E0 */ addiu  $t6, $zero, -0x1
 /* 09E4 */ sw     $t6, 0x10($sp)
 /* 09E8 */ lw     $t7, 0x0($t7)
@@ -731,7 +731,7 @@ glabel SB_ShipHead_print
 /* 09F4 */ lw     $t8, 0x0($t7)
 /* 09F8 */ ori    $a3, $a3, 0x1
 /* 09FC */ lw     $a0, 0x50($sp)
-/* 0A00 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0A00 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0A04 */ addiu  $a1, $zero, 0xA4
 /* 0A08 */ addiu  $a2, $sp, 0x38
 /* 0A0C */ jalr   $t9

@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_80026128, 0x10
 got_import func_8002394C, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80015DAC, 0x20
+got_import vec3fRotate, 0x20
 dll_gp_relocs
     .word flameblast_setup
     .word flameblast_control
@@ -89,7 +89,7 @@ glabel flameblast_control
 /* 00BC */ lw     $t6, 0x4($t0)
 /* 00C0 */ bnez   $t6, .L110
 /* 00C4 */ nop
-/* 00C8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 00C8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 00CC */ sw     $zero, 0x10($sp)
 /* 00D0 */ sw     $zero, 0x14($sp)
 /* 00D4 */ lw     $t7, 0x0($t7)
@@ -99,7 +99,7 @@ glabel flameblast_control
 /* 00E4 */ lw     $t8, 0x0($t7)
 /* 00E8 */ or     $a0, $s0, $zero
 /* 00EC */ addiu  $a1, $zero, 0x304
-/* 00F0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 00F0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 00F4 */ addiu  $a2, $zero, 0x7F
 /* 00F8 */ addiu  $a3, $t0, 0x4
 /* 00FC */ jalr   $t9
@@ -138,7 +138,7 @@ glabel flameblast_control
 /* 017C */ addiu  $a1, $s0, 0x24
 /* 0180 */ sh     $t9, 0x34($sp)
 /* 0184 */ lh     $t2, 0x2($v1)
-/* 0188 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0188 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 018C */ sh     $t2, 0x32($sp)
 /* 0190 */ lh     $t3, 0x0($v1)
 /* 0194 */ sw     $v1, 0x4C($sp)
@@ -225,12 +225,12 @@ glabel flameblast_free
 /* 02AC */ sw     $ra, 0x1C($sp)
 /* 02B0 */ sw     $gp, 0x18($sp)
 /* 02B4 */ sw     $a0, 0x20($sp)
-/* 02B8 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02B8 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02BC */ lw     $v0, 0xB8($a1)
 /* 02C0 */ lw     $t6, 0x0($t6)
 /* 02C4 */ lw     $a0, 0x4($v0)
 /* 02C8 */ lw     $t7, 0x0($t6)
-/* 02CC */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 02CC */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x18($sp)

@@ -28,8 +28,8 @@ got_import func_80035000, 0x34
 got_import func_800013D0, 0x38
 got_import func_800013BC, 0x3C
 got_import func_80003B70, 0x40
-got_import D_8008C9A4, 0x44
-got_import D_8008C9C4, 0x48
+got_import gDLL_amsfx, 0x44
+got_import gDLL_partfx, 0x48
 got_import func_80021150, 0x4C
 dll_gp_relocs
     .word IceBall_setup
@@ -330,7 +330,7 @@ glabel IceBall_func_398
 /* 03E8 */ lw     $gp, 0x38($sp)
 /* 03EC */ sw     $zero, 0x10($sp)
 /* 03F0 */ sw     $zero, 0x14($sp)
-/* 03F4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 03F4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 03F8 */ sw     $zero, 0x18($sp)
 /* 03FC */ or     $a0, $s3, $zero
 /* 0400 */ lw     $t6, 0x0($t6)
@@ -338,7 +338,7 @@ glabel IceBall_func_398
 /* 0408 */ addiu  $a2, $zero, 0x7F
 /* 040C */ lw     $t7, 0x0($t6)
 /* 0410 */ or     $a3, $zero, $zero
-/* 0414 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0414 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lh     $v1, 0x46($s3)
@@ -367,7 +367,7 @@ glabel IceBall_func_398
 /* 0478 */ or     $s0, $zero, $zero
 .L47C:
 /* 047C */ addiu  $s2, $zero, 0x19
-/* 0480 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0480 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L484:
 /* 0484 */ lw     $t2, 0x0($s1)
 /* 0488 */ addiu  $t1, $zero, -0x1
@@ -376,7 +376,7 @@ glabel IceBall_func_398
 /* 0494 */ lw     $t3, 0x0($t2)
 /* 0498 */ or     $a0, $s3, $zero
 /* 049C */ addiu  $a1, $zero, 0x340
-/* 04A0 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 04A0 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 04A4 */ or     $a2, $zero, $zero
 /* 04A8 */ addiu  $a3, $zero, 0x1
 /* 04AC */ jalr   $t9
@@ -411,7 +411,7 @@ glabel IceBall_func_398
 /* 0518 */ or     $s0, $zero, $zero
 .L51C:
 /* 051C */ addiu  $s2, $zero, 0x19
-/* 0520 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0520 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L524:
 /* 0524 */ lw     $t7, 0x0($s1)
 /* 0528 */ addiu  $t6, $zero, -0x1
@@ -420,7 +420,7 @@ glabel IceBall_func_398
 /* 0534 */ lw     $t8, 0x0($t7)
 /* 0538 */ or     $a0, $s3, $zero
 /* 053C */ addiu  $a1, $zero, 0x343
-/* 0540 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0540 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0544 */ or     $a2, $zero, $zero
 /* 0548 */ addiu  $a3, $zero, 0x1
 /* 054C */ jalr   $t9
@@ -456,7 +456,7 @@ glabel IceBall_func_398
 /* 05BC */ or     $s0, $zero, $zero
 .L5C0:
 /* 05C0 */ addiu  $s2, $zero, 0x19
-/* 05C4 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 05C4 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L5C8:
 /* 05C8 */ lw     $t3, 0x0($s1)
 /* 05CC */ addiu  $t2, $zero, -0x1
@@ -465,7 +465,7 @@ glabel IceBall_func_398
 /* 05D8 */ lw     $t4, 0x0($t3)
 /* 05DC */ or     $a0, $s3, $zero
 /* 05E0 */ addiu  $a1, $zero, 0x343
-/* 05E4 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 05E4 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 05E8 */ or     $a2, $zero, $zero
 /* 05EC */ addiu  $a3, $zero, 0x1
 /* 05F0 */ jalr   $t9
@@ -499,7 +499,7 @@ glabel IceBall_func_620
 /* 0654 */ or     $s0, $zero, $zero
 /* 0658 */ bne    $v0, $at, .L6A8
 /* 065C */ addiu  $s2, $zero, 0x19
-/* 0660 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0660 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L664:
 /* 0664 */ lw     $t7, 0x0($s1)
 /* 0668 */ addiu  $t6, $zero, -0x1
@@ -508,7 +508,7 @@ glabel IceBall_func_620
 /* 0674 */ lw     $t8, 0x0($t7)
 /* 0678 */ or     $a0, $s3, $zero
 /* 067C */ addiu  $a1, $zero, 0x342
-/* 0680 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0680 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0684 */ or     $a2, $zero, $zero
 /* 0688 */ addiu  $a3, $zero, 0x1
 /* 068C */ jalr   $t9
@@ -526,7 +526,7 @@ glabel IceBall_func_620
 /* 06B8 */ bne    $v0, $at, .L700
 .L6BC:
 /* 06BC */ addiu  $s2, $zero, 0x19
-/* 06C0 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 06C0 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L6C4:
 /* 06C4 */ lw     $t1, 0x0($s1)
 /* 06C8 */ addiu  $t0, $zero, -0x1
@@ -535,7 +535,7 @@ glabel IceBall_func_620
 /* 06D4 */ lw     $t2, 0x0($t1)
 /* 06D8 */ or     $a0, $s3, $zero
 /* 06DC */ addiu  $a1, $zero, 0x344
-/* 06E0 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 06E0 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 06E4 */ or     $a2, $zero, $zero
 /* 06E8 */ addiu  $a3, $zero, 0x1
 /* 06EC */ jalr   $t9
@@ -544,7 +544,7 @@ glabel IceBall_func_620
 /* 06F8 */ bne    $s0, $s2, .L6C4
 /* 06FC */ lw     $gp, 0x38($sp)
 .L700:
-/* 0700 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0700 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0704 */ sw     $zero, 0x10($sp)
 /* 0708 */ sw     $zero, 0x14($sp)
 /* 070C */ lw     $t3, 0x0($t3)
@@ -553,7 +553,7 @@ glabel IceBall_func_620
 /* 0718 */ lw     $t4, 0x0($t3)
 /* 071C */ addiu  $a1, $zero, 0x4B1
 /* 0720 */ addiu  $a2, $zero, 0x40
-/* 0724 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0724 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0728 */ or     $a3, $zero, $zero
 /* 072C */ jalr   $t9
 /* 0730 */ nop

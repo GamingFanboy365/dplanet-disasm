@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import mmAlloc, 0x24
@@ -121,7 +121,7 @@ glabel ECSH_Creator_control
 /* 0138 */ lw     $gp, 0x30($sp)
 /* 013C */ sw     $zero, 0x10($sp)
 /* 0140 */ sw     $zero, 0x14($sp)
-/* 0144 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0144 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0148 */ sw     $zero, 0x18($sp)
 /* 014C */ or     $a0, $zero, $zero
 /* 0150 */ lw     $t3, 0x0($t3)
@@ -129,7 +129,7 @@ glabel ECSH_Creator_control
 /* 0158 */ addiu  $a2, $zero, 0x7F
 /* 015C */ lw     $t4, 0x0($t3)
 /* 0160 */ or     $a3, $zero, $zero
-/* 0164 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0164 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ lw     $gp, 0x30($sp)

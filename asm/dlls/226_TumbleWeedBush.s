@@ -18,11 +18,11 @@ dll_header_end
 dll_got
 got_import func_8002683C, 0x10
 got_import bcopy, 0x14
-got_import func_80015DAC, 0x18
+got_import vec3fRotate, 0x18
 got_import func_80023914, 0x1C
 got_import func_80025F40, 0x20
-got_import D_8008C980, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_newday, 0x24
+got_import gDLL_amsfx, 0x28
 got_import sqrtf, 0x2C
 got_import func_80036F6C, 0x30
 got_import func_80035000, 0x34
@@ -175,7 +175,7 @@ glabel TumbleWeedBush_setup
 /* 01E8 */ lwc1   $f4, 0x8($s5)
 /* 01EC */ mul.s  $f6, $f18, $f4
 /* 01F0 */ swc1   $f6, 0x24($s0)
-/* 01F4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 01F4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lbu    $t4, 0x50($s6)
@@ -235,7 +235,7 @@ glabel TumbleWeedBush_control
 /* 02C4 */ addiu  $s5, $sp, 0x58
 /* 02C8 */ blez   $t6, .L348
 /* 02CC */ addiu  $s4, $zero, 0x28D
-/* 02D0 */ lw     $s6, GOT_D_8008C980($gp)
+/* 02D0 */ lw     $s6, GOT_gDLL_newday($gp)
 .L2D4:
 /* 02D4 */ sll    $t7, $s1, 2
 /* 02D8 */ addu   $s0, $s2, $t7
@@ -248,7 +248,7 @@ glabel TumbleWeedBush_control
 /* 02F4 */ lw     $t9, 0x0($s6)
 /* 02F8 */ or     $a0, $s5, $zero
 /* 02FC */ lw     $t0, 0x0($t9)
-/* 0300 */ lw     $t9, 0x24($t0)  # D_8008C980[8]
+/* 0300 */ lw     $t9, 0x24($t0)  # gDLL_newday[8]
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ beqz   $v0, .L330
@@ -270,7 +270,7 @@ glabel TumbleWeedBush_control
 /* 0340 */ bnez   $at, .L2D4
 /* 0344 */ or     $s1, $t3, $zero
 .L348:
-/* 0348 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0348 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 034C */ sw     $zero, 0x10($sp)
 /* 0350 */ sw     $zero, 0x14($sp)
 /* 0354 */ lw     $t5, 0x0($t5)
@@ -279,7 +279,7 @@ glabel TumbleWeedBush_control
 /* 0360 */ lw     $t6, 0x0($t5)
 /* 0364 */ addiu  $a1, $zero, 0x544
 /* 0368 */ addiu  $a2, $zero, 0x7F
-/* 036C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 036C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0370 */ or     $a3, $zero, $zero
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
@@ -509,13 +509,13 @@ glabel TumbleWeedBush_func_620
 /* 066C */ b      .L6C0
 /* 0670 */ lw     $s0, 0x34($sp)
 .L674:
-/* 0674 */ lw     $t7, GOT_D_8008C980($gp)
+/* 0674 */ lw     $t7, GOT_gDLL_newday($gp)
 /* 0678 */ sw     $a2, 0x50($sp)
 /* 067C */ sw     $t1, 0x54($sp)
 /* 0680 */ lw     $t7, 0x0($t7)
 /* 0684 */ addiu  $a0, $sp, 0x30
 /* 0688 */ lw     $t8, 0x0($t7)
-/* 068C */ lw     $t9, 0x24($t8)  # D_8008C980[8]
+/* 068C */ lw     $t9, 0x24($t8)  # gDLL_newday[8]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ lw     $gp, 0x20($sp)

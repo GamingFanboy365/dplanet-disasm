@@ -18,7 +18,7 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 dll_gp_relocs
@@ -177,13 +177,13 @@ glabel NWMultiSeq_control
 /* 01F8 */ b      .L25C
 /* 01FC */ addu   $t6, $a3, $t5
 .L200:
-/* 0200 */ lw     $s1, GOT_D_8008C97C($gp)
+/* 0200 */ lw     $s1, GOT_gDLL_animseq($gp)
 /* 0204 */ lh     $a1, 0x3C($a3)
 /* 0208 */ sw     $a3, 0x30($sp)
 /* 020C */ lw     $t1, 0x0($s1)
 /* 0210 */ or     $a0, $s0, $zero
 /* 0214 */ lw     $t2, 0x0($t1)
-/* 0218 */ lw     $t9, 0x54($t2)  # D_8008C97C[20]
+/* 0218 */ lw     $t9, 0x54($t2)  # gDLL_animseq[20]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $t3, 0x0($s1)
@@ -192,7 +192,7 @@ glabel NWMultiSeq_control
 /* 0230 */ lw     $t4, 0x0($t3)
 /* 0234 */ or     $a1, $s0, $zero
 /* 0238 */ lbu    $a0, 0x3A($a3)
-/* 023C */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 023C */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 0240 */ lbu    $a2, 0x3B($a3)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -220,13 +220,13 @@ glabel NWMultiSeq_control
 /* 0298 */ lb     $a0, 0x40($t0)
 /* 029C */ beql   $s3, $a0, .L2D4
 /* 02A0 */ lbu    $a0, 0x0($s2)
-/* 02A4 */ lw     $s1, GOT_D_8008C97C($gp)
+/* 02A4 */ lw     $s1, GOT_gDLL_animseq($gp)
 /* 02A8 */ sw     $a3, 0x30($sp)
 /* 02AC */ or     $a1, $s0, $zero
 /* 02B0 */ lw     $t1, 0x0($s1)
 /* 02B4 */ or     $a2, $s3, $zero
 /* 02B8 */ lw     $t2, 0x0($t1)
-/* 02BC */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 02BC */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x28($sp)
@@ -378,12 +378,12 @@ glabel NWMultiSeq_func_3FC
 /* 04B0 */ lw     $a1, 0x28($sp)
 /* 04B4 */ beqz   $v0, .L4E4
 /* 04B8 */ lw     $t0, 0x20($sp)
-/* 04BC */ lw     $t5, GOT_D_8008C97C($gp)
+/* 04BC */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 04C0 */ lh     $a0, 0xB4($a1)
 /* 04C4 */ sw     $t0, 0x20($sp)
 /* 04C8 */ lw     $t5, 0x0($t5)
 /* 04CC */ lw     $t6, 0x0($t5)
-/* 04D0 */ lw     $t9, 0x4C($t6)  # D_8008C97C[18]
+/* 04D0 */ lw     $t9, 0x4C($t6)  # gDLL_animseq[18]
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)

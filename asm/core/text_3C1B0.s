@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8003B5B0
+/* DKR 78%. */
+glabel osCreateScheduler
     /* 3C1B0 8003B5B0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3C1B4 8003B5B4 AFB10020 */  sw         $s1, 0x20($sp)
     /* 3C1B8 8003B5B8 AFB0001C */  sw         $s0, 0x1C($sp)
@@ -29,7 +30,7 @@ glabel func_8003B5B0
     /* 3C1FC 8003B5FC AE0002FC */  sw         $zero, 0x2FC($s0)
     /* 3C200 8003B600 A60E0000 */  sh         $t6, 0x0($s0)
     /* 3C204 8003B604 A60F0020 */  sh         $t7, 0x20($s0)
-    /* 3C208 8003B608 0C017880 */  jal        func_8005E200
+    /* 3C208 8003B608 0C017880 */  jal        osCreateViManager
     /* 3C20C 8003B60C 240400FE */   addiu     $a0, $zero, 0xFE
     /* 3C210 8003B610 0011C080 */  sll        $t8, $s1, 2
     /* 3C214 8003B614 0311C021 */  addu       $t8, $t8, $s1
@@ -68,8 +69,8 @@ glabel func_8003B5B0
     /* 3C298 8003B698 8FA8002C */  lw         $t0, 0x2C($sp)
     /* 3C29C 8003B69C 8FA90030 */  lw         $t1, 0x30($sp)
     /* 3C2A0 8003B6A0 261100B0 */  addiu      $s1, $s0, 0xB0
-    /* 3C2A4 8003B6A4 3C068004 */  lui        $a2, %hi(func_8003B820)
-    /* 3C2A8 8003B6A8 24C6B820 */  addiu      $a2, $a2, %lo(func_8003B820)
+    /* 3C2A4 8003B6A4 3C068004 */  lui        $a2, %hi(__scMain)
+    /* 3C2A8 8003B6A8 24C6B820 */  addiu      $a2, $a2, %lo(__scMain)
     /* 3C2AC 8003B6AC 02202025 */  or         $a0, $s1, $zero
     /* 3C2B0 8003B6B0 24050005 */  addiu      $a1, $zero, 0x5
     /* 3C2B4 8003B6B4 02003825 */  or         $a3, $s0, $zero
@@ -83,9 +84,10 @@ glabel func_8003B5B0
     /* 3C2D4 8003B6D4 8FB10020 */  lw         $s1, 0x20($sp)
     /* 3C2D8 8003B6D8 03E00008 */  jr         $ra
     /* 3C2DC 8003B6DC 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8003B5B0
+endlabel osCreateScheduler
 
-glabel func_8003B6E0
+/* DKR 91%. */
+glabel osScAddClient
     /* 3C2E0 8003B6E0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3C2E4 8003B6E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3C2E8 8003B6E8 AFA40018 */  sw         $a0, 0x18($sp)
@@ -109,9 +111,10 @@ glabel func_8003B6E0
     /* 3C330 8003B730 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3C334 8003B734 03E00008 */  jr         $ra
     /* 3C338 8003B738 00000000 */   nop
-endlabel func_8003B6E0
+endlabel osScAddClient
 
-glabel func_8003B73C
+/* DKR 70%. */
+glabel osScRemoveClient
     /* 3C33C 8003B73C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3C340 8003B740 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3C344 8003B744 AFA40020 */  sw         $a0, 0x20($sp)
@@ -151,7 +154,7 @@ glabel func_8003B73C
     /* 3C3BC 8003B7BC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3C3C0 8003B7C0 03E00008 */  jr         $ra
     /* 3C3C4 8003B7C4 00000000 */   nop
-endlabel func_8003B73C
+endlabel osScRemoveClient
 
 glabel func_8003B7C8
     /* 3C3C8 8003B7C8 24820078 */  addiu      $v0, $a0, 0x78
@@ -184,7 +187,8 @@ glabel func_8003B7E0
     /* 3C41C 8003B81C 00000000 */   nop
 endlabel func_8003B7E0
 
-glabel func_8003B820
+/* DKR 74%. */
+glabel __scMain
     /* 3C420 8003B820 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 3C424 8003B824 AFB20020 */  sw         $s2, 0x20($sp)
     /* 3C428 8003B828 00809025 */  or         $s2, $a0, $zero
@@ -226,22 +230,22 @@ glabel func_8003B820
     /* 3C4B0 8003B8B0 1000001E */  b          .L8003B92C
     /* 3C4B4 8003B8B4 00000000 */   nop
   .L8003B8B8:
-    /* 3C4B8 8003B8B8 0C00EF83 */  jal        func_8003BE0C
+    /* 3C4B8 8003B8B8 0C00EF83 */  jal        __scHandleRetrace
     /* 3C4BC 8003B8BC 02402025 */   or        $a0, $s2, $zero
     /* 3C4C0 8003B8C0 1000FFED */  b          .L8003B878
     /* 3C4C4 8003B8C4 02602025 */   or        $a0, $s3, $zero
   .L8003B8C8:
-    /* 3C4C8 8003B8C8 0C00F13A */  jal        func_8003C4E8
+    /* 3C4C8 8003B8C8 0C00F13A */  jal        __scHandleRSP
     /* 3C4CC 8003B8CC 02402025 */   or        $a0, $s2, $zero
     /* 3C4D0 8003B8D0 1000FFE9 */  b          .L8003B878
     /* 3C4D4 8003B8D4 02602025 */   or        $a0, $s3, $zero
   .L8003B8D8:
-    /* 3C4D8 8003B8D8 0C00F1BF */  jal        func_8003C6FC
+    /* 3C4D8 8003B8D8 0C00F1BF */  jal        __scHandleRDP
     /* 3C4DC 8003B8DC 02402025 */   or        $a0, $s2, $zero
     /* 3C4E0 8003B8E0 1000FFE5 */  b          .L8003B878
     /* 3C4E4 8003B8E4 02602025 */   or        $a0, $s3, $zero
   .L8003B8E8:
-    /* 3C4E8 8003B8E8 0C00EE70 */  jal        func_8003B9C0
+    /* 3C4E8 8003B8E8 0C00EE70 */  jal        __scSchedule
     /* 3C4EC 8003B8EC 02402025 */   or        $a0, $s2, $zero
     /* 3C4F0 8003B8F0 1000FFE1 */  b          .L8003B878
     /* 3C4F4 8003B8F4 02602025 */   or        $a0, $s3, $zero
@@ -261,7 +265,7 @@ glabel func_8003B820
     /* 3C524 8003B924 1000FFD4 */  b          .L8003B878
     /* 3C528 8003B928 02602025 */   or        $a0, $s3, $zero
   .L8003B92C:
-    /* 3C52C 8003B92C 0C00F237 */  jal        func_8003C8DC
+    /* 3C52C 8003B92C 0C00F237 */  jal        __scAppendList
     /* 3C530 8003B930 8FA50064 */   lw        $a1, 0x64($sp)
     /* 3C534 8003B934 8E4F02F4 */  lw         $t7, 0x2F4($s2)
     /* 3C538 8003B938 8E4802F8 */  lw         $t0, 0x2F8($s2)
@@ -272,12 +276,12 @@ glabel func_8003B820
     /* 3C54C 8003B94C 03298025 */  or         $s0, $t9, $t1
     /* 3C550 8003B950 02003825 */  or         $a3, $s0, $zero
     /* 3C554 8003B954 27A50054 */  addiu      $a1, $sp, 0x54
-    /* 3C558 8003B958 0C00F297 */  jal        func_8003CA5C
+    /* 3C558 8003B958 0C00F297 */  jal        __scChooseTasks
     /* 3C55C 8003B95C 27A60050 */   addiu     $a2, $sp, 0x50
     /* 3C560 8003B960 1050FFC4 */  beq        $v0, $s0, .L8003B874
     /* 3C564 8003B964 02402025 */   or        $a0, $s2, $zero
     /* 3C568 8003B968 8FA50054 */  lw         $a1, 0x54($sp)
-    /* 3C56C 8003B96C 0C00F250 */  jal        func_8003C940
+    /* 3C56C 8003B96C 0C00F250 */  jal        __scExec
     /* 3C570 8003B970 8FA60050 */   lw        $a2, 0x50($sp)
     /* 3C574 8003B974 1000FFC0 */  b          .L8003B878
     /* 3C578 8003B978 02602025 */   or        $a0, $s3, $zero
@@ -298,9 +302,10 @@ glabel func_8003B820
     /* 3C5B4 8003B9B4 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 3C5B8 8003B9B8 03E00008 */  jr         $ra
     /* 3C5BC 8003B9BC 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_8003B820
+endlabel __scMain
 
-glabel func_8003B9C0
+/* DKR 68%. */
+glabel __scSchedule
     /* 3C5C0 8003B9C0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3C5C4 8003B9C4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3C5C8 8003B9C8 AFA00020 */  sw         $zero, 0x20($sp)
@@ -318,7 +323,7 @@ glabel func_8003B9C0
     /* 3C5F4 8003B9F4 8C9902F4 */  lw         $t9, 0x2F4($a0)
     /* 3C5F8 8003B9F8 53200006 */  beql       $t9, $zero, .L8003BA14
     /* 3C5FC 8003B9FC 8C8802F4 */   lw        $t0, 0x2F4($a0)
-    /* 3C600 8003BA00 0C00F284 */  jal        func_8003CA10
+    /* 3C600 8003BA00 0C00F284 */  jal        __scYield
     /* 3C604 8003BA04 00000000 */   nop
     /* 3C608 8003BA08 10000012 */  b          .L8003BA54
     /* 3C60C 8003BA0C 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -330,23 +335,24 @@ glabel func_8003B9C0
     /* 3C620 8003BA20 00095040 */  sll        $t2, $t1, 1
     /* 3C624 8003BA24 2D6C0001 */  sltiu      $t4, $t3, 0x1
     /* 3C628 8003BA28 014C3825 */  or         $a3, $t2, $t4
-    /* 3C62C 8003BA2C 0C00F297 */  jal        func_8003CA5C
+    /* 3C62C 8003BA2C 0C00F297 */  jal        __scChooseTasks
     /* 3C630 8003BA30 AFA70024 */   sw        $a3, 0x24($sp)
     /* 3C634 8003BA34 8FA70024 */  lw         $a3, 0x24($sp)
     /* 3C638 8003BA38 8FA40028 */  lw         $a0, 0x28($sp)
     /* 3C63C 8003BA3C 8FA50020 */  lw         $a1, 0x20($sp)
     /* 3C640 8003BA40 50470004 */  beql       $v0, $a3, .L8003BA54
     /* 3C644 8003BA44 8FBF0014 */   lw        $ra, 0x14($sp)
-    /* 3C648 8003BA48 0C00F250 */  jal        func_8003C940
+    /* 3C648 8003BA48 0C00F250 */  jal        __scExec
     /* 3C64C 8003BA4C 8FA6001C */   lw        $a2, 0x1C($sp)
     /* 3C650 8003BA50 8FBF0014 */  lw         $ra, 0x14($sp)
   .L8003BA54:
     /* 3C654 8003BA54 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 3C658 8003BA58 03E00008 */  jr         $ra
     /* 3C65C 8003BA5C 00000000 */   nop
-endlabel func_8003B9C0
+endlabel __scSchedule
 
-glabel func_8003BA60
+/* Task number to "(Audio task)", "(Game task)", "(DI task)", "(DI benchmark test)". */
+glabel osScGetTaskType
     /* 3C660 8003BA60 24010001 */  addiu      $at, $zero, 0x1
     /* 3C664 8003BA64 1081000C */  beq        $a0, $at, .L8003BA98
     /* 3C668 8003BA68 3C02800A */   lui       $v0, %hi(D_8009A020)
@@ -377,7 +383,7 @@ glabel func_8003BA60
     /* 3C6B8 8003BAB8 2442A060 */  addiu      $v0, $v0, %lo(D_8009A060)
     /* 3C6BC 8003BABC 03E00008 */  jr         $ra
     /* 3C6C0 8003BAC0 00000000 */   nop
-endlabel func_8003BA60
+endlabel osScGetTaskType
 
 glabel func_8003BAC4
     /* 3C6C4 8003BAC4 AFA40000 */  sw         $a0, 0x0($sp)
@@ -612,7 +618,8 @@ glabel func_8003BAD0
     /* 3CA08 8003BE08 27BD00F0 */   addiu     $sp, $sp, 0xF0
 endlabel func_8003BAD0
 
-glabel func_8003BE0C
+/* Also detects a hung RSP/RDP and prints "SP CRASHED" / "DP CRASHED" with the last traced source line. */
+glabel __scHandleRetrace
     /* 3CA0C 8003BE0C 27BDFF28 */  addiu      $sp, $sp, -0xD8
     /* 3CA10 8003BE10 AFB10028 */  sw         $s1, 0x28($sp)
     /* 3CA14 8003BE14 00808825 */  or         $s1, $a0, $zero
@@ -652,7 +659,7 @@ glabel func_8003BE0C
     /* 3CA94 8003BE94 8D6B4980 */  lw         $t3, %lo(D_800B4980)($t3)
     /* 3CA98 8003BE98 5160001A */  beql       $t3, $zero, .L8003BF04
     /* 3CA9C 8003BE9C 3C0400AA */   lui       $a0, (0xAAAA82 >> 16)
-    /* 3CAA0 8003BEA0 0C00EE98 */  jal        func_8003BA60
+    /* 3CAA0 8003BEA0 0C00EE98 */  jal        osScGetTaskType
     /* 3CAA4 8003BEA4 8C44006C */   lw        $a0, 0x6C($v0)
     /* 3CAA8 8003BEA8 0C00EEB1 */  jal        func_8003BAC4
     /* 3CAAC 8003BEAC 8E2402F4 */   lw        $a0, 0x2F4($s1)
@@ -712,7 +719,7 @@ glabel func_8003BE0C
     /* 3CB70 8003BF70 51400019 */  beql       $t2, $zero, .L8003BFD8
     /* 3CB74 8003BF74 24190001 */   addiu     $t9, $zero, 0x1
     /* 3CB78 8003BF78 8E2B02F8 */  lw         $t3, 0x2F8($s1)
-    /* 3CB7C 8003BF7C 0C00EE98 */  jal        func_8003BA60
+    /* 3CB7C 8003BF7C 0C00EE98 */  jal        osScGetTaskType
     /* 3CB80 8003BF80 8D64006C */   lw        $a0, 0x6C($t3)
     /* 3CB84 8003BF84 0C00EEB1 */  jal        func_8003BAC4
     /* 3CB88 8003BF88 8E2402F8 */   lw        $a0, 0x2F8($s1)
@@ -814,12 +821,12 @@ glabel func_8003BE0C
     /* 3CCE8 8003C0E8 00002025 */  or         $a0, $zero, $zero
     /* 3CCEC 8003C0EC 00002825 */  or         $a1, $zero, $zero
     /* 3CCF0 8003C0F0 00003025 */  or         $a2, $zero, $zero
-    /* 3CCF4 8003C0F4 0C0183AE */  jal        func_80060EB8
+    /* 3CCF4 8003C0F4 0C0183AE */  jal        diPrintfSetBackground
     /* 3CCF8 8003C0F8 24070080 */   addiu     $a3, $zero, 0x80
     /* 3CCFC 8003C0FC 8FAE00BC */  lw         $t6, 0xBC($sp)
     /* 3CD00 8003C100 11C00023 */  beqz       $t6, .L8003C190
     /* 3CD04 8003C104 2404001E */   addiu     $a0, $zero, 0x1E
-    /* 3CD08 8003C108 0C0183F4 */  jal        func_80060FD0
+    /* 3CD08 8003C108 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CD0C 8003C10C 2405001E */   addiu     $a1, $zero, 0x1E
     /* 3CD10 8003C110 3C04800A */  lui        $a0, %hi(D_8009A280)
     /* 3CD14 8003C114 2484A280 */  addiu      $a0, $a0, %lo(D_8009A280)
@@ -834,7 +841,7 @@ glabel func_8003BE0C
   .L8003C138:
     /* 3CD38 8003C138 10A00009 */  beqz       $a1, .L8003C160
     /* 3CD3C 8003C13C 2404001E */   addiu     $a0, $zero, 0x1E
-    /* 3CD40 8003C140 0C0183F4 */  jal        func_80060FD0
+    /* 3CD40 8003C140 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CD44 8003C144 24050028 */   addiu     $a1, $zero, 0x28
     /* 3CD48 8003C148 3C04800A */  lui        $a0, %hi(D_8009A294)
     /* 3CD4C 8003C14C 8FA500A4 */  lw         $a1, 0xA4($sp)
@@ -847,7 +854,7 @@ glabel func_8003BE0C
     /* 3CD64 8003C164 2404001E */  addiu      $a0, $zero, 0x1E
     /* 3CD68 8003C168 5300000A */  beql       $t8, $zero, .L8003C194
     /* 3CD6C 8003C16C 8FB900B8 */   lw        $t9, 0xB8($sp)
-    /* 3CD70 8003C170 0C0183F4 */  jal        func_80060FD0
+    /* 3CD70 8003C170 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CD74 8003C174 24050032 */   addiu     $a1, $zero, 0x32
     /* 3CD78 8003C178 3C04800A */  lui        $a0, %hi(D_8009A2B0)
     /* 3CD7C 8003C17C 2484A2B0 */  addiu      $a0, $a0, %lo(D_8009A2B0)
@@ -860,7 +867,7 @@ glabel func_8003BE0C
   .L8003C194:
     /* 3CD94 8003C194 13200023 */  beqz       $t9, .L8003C224
     /* 3CD98 8003C198 2404001E */   addiu     $a0, $zero, 0x1E
-    /* 3CD9C 8003C19C 0C0183F4 */  jal        func_80060FD0
+    /* 3CD9C 8003C19C 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CDA0 8003C1A0 24050046 */   addiu     $a1, $zero, 0x46
     /* 3CDA4 8003C1A4 3C04800A */  lui        $a0, %hi(D_8009A2CC)
     /* 3CDA8 8003C1A8 2484A2CC */  addiu      $a0, $a0, %lo(D_8009A2CC)
@@ -875,7 +882,7 @@ glabel func_8003BE0C
   .L8003C1CC:
     /* 3CDCC 8003C1CC 10A00009 */  beqz       $a1, .L8003C1F4
     /* 3CDD0 8003C1D0 2404001E */   addiu     $a0, $zero, 0x1E
-    /* 3CDD4 8003C1D4 0C0183F4 */  jal        func_80060FD0
+    /* 3CDD4 8003C1D4 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CDD8 8003C1D8 24050050 */   addiu     $a1, $zero, 0x50
     /* 3CDDC 8003C1DC 3C04800A */  lui        $a0, %hi(D_8009A2E0)
     /* 3CDE0 8003C1E0 8FA500A4 */  lw         $a1, 0xA4($sp)
@@ -888,7 +895,7 @@ glabel func_8003BE0C
     /* 3CDF8 8003C1F8 2404001E */  addiu      $a0, $zero, 0x1E
     /* 3CDFC 8003C1FC 5120000A */  beql       $t1, $zero, .L8003C228
     /* 3CE00 8003C200 A3A000C2 */   sb        $zero, 0xC2($sp)
-    /* 3CE04 8003C204 0C0183F4 */  jal        func_80060FD0
+    /* 3CE04 8003C204 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CE08 8003C208 2405005A */   addiu     $a1, $zero, 0x5A
     /* 3CE0C 8003C20C 3C04800A */  lui        $a0, %hi(D_8009A2FC)
     /* 3CE10 8003C210 2484A2FC */  addiu      $a0, $a0, %lo(D_8009A2FC)
@@ -905,7 +912,7 @@ glabel func_8003BE0C
     /* 3CE34 8003C234 2405006E */  addiu      $a1, $zero, 0x6E
     /* 3CE38 8003C238 AFA000BC */  sw         $zero, 0xBC($sp)
     /* 3CE3C 8003C23C AFA000B8 */  sw         $zero, 0xB8($sp)
-    /* 3CE40 8003C240 0C0183F4 */  jal        func_80060FD0
+    /* 3CE40 8003C240 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CE44 8003C244 24100001 */   addiu     $s0, $zero, 0x1
     /* 3CE48 8003C248 3C04800A */  lui        $a0, %hi(D_8009A318)
     /* 3CE4C 8003C24C 3C058009 */  lui        $a1, %hi(D_8008C8F0)
@@ -917,7 +924,7 @@ glabel func_8003BE0C
     /* 3CE64 8003C264 0C0182C8 */  jal        func_80060B20
     /* 3CE68 8003C268 2484A318 */   addiu     $a0, $a0, %lo(D_8009A318)
     /* 3CE6C 8003C26C 2404001E */  addiu      $a0, $zero, 0x1E
-    /* 3CE70 8003C270 0C0183F4 */  jal        func_80060FD0
+    /* 3CE70 8003C270 0C0183F4 */  jal        diPrintfSetPosition
     /* 3CE74 8003C274 24050078 */   addiu     $a1, $zero, 0x78
     /* 3CE78 8003C278 3C04800A */  lui        $a0, %hi(D_8009A334)
     /* 3CE7C 8003C27C 3C058009 */  lui        $a1, %hi(D_8008C8FC)
@@ -971,7 +978,7 @@ glabel func_8003BE0C
     /* 3CF2C 8003C32C 10500009 */  beq        $v0, $s0, .L8003C354
     /* 3CF30 8003C330 02202025 */   or        $a0, $s1, $zero
   .L8003C334:
-    /* 3CF34 8003C334 0C00F237 */  jal        func_8003C8DC
+    /* 3CF34 8003C334 0C00F237 */  jal        __scAppendList
     /* 3CF38 8003C338 8FA500D4 */   lw        $a1, 0xD4($sp)
     /* 3CF3C 8003C33C 8FA40038 */  lw         $a0, 0x38($sp)
     /* 3CF40 8003C340 27A500D4 */  addiu      $a1, $sp, 0xD4
@@ -989,12 +996,12 @@ glabel func_8003BE0C
     /* 3CF6C 8003C36C 014C8025 */  or         $s0, $t2, $t4
     /* 3CF70 8003C370 02003825 */  or         $a3, $s0, $zero
     /* 3CF74 8003C374 27A500C8 */  addiu      $a1, $sp, 0xC8
-    /* 3CF78 8003C378 0C00F297 */  jal        func_8003CA5C
+    /* 3CF78 8003C378 0C00F297 */  jal        __scChooseTasks
     /* 3CF7C 8003C37C 27A600C4 */   addiu     $a2, $sp, 0xC4
     /* 3CF80 8003C380 10500004 */  beq        $v0, $s0, .L8003C394
     /* 3CF84 8003C384 02202025 */   or        $a0, $s1, $zero
     /* 3CF88 8003C388 8FA500C8 */  lw         $a1, 0xC8($sp)
-    /* 3CF8C 8003C38C 0C00F250 */  jal        func_8003C940
+    /* 3CF8C 8003C38C 0C00F250 */  jal        __scExec
     /* 3CF90 8003C390 8FA600C4 */   lw        $a2, 0xC4($sp)
   .L8003C394:
     /* 3CF94 8003C394 3C0F8009 */  lui        $t7, %hi(D_80091904)
@@ -1070,7 +1077,7 @@ glabel func_8003BE0C
     /* 3D094 8003C494 8E2F02E4 */  lw         $t7, 0x2E4($s1)
     /* 3D098 8003C498 51E0000C */  beql       $t7, $zero, .L8003C4CC
     /* 3D09C 8003C49C 8E100004 */   lw        $s0, 0x4($s0)
-    /* 3D0A0 8003C4A0 0C00EE70 */  jal        func_8003B9C0
+    /* 3D0A0 8003C4A0 0C00EE70 */  jal        __scSchedule
     /* 3D0A4 8003C4A4 02202025 */   or        $a0, $s1, $zero
     /* 3D0A8 8003C4A8 10000008 */  b          .L8003C4CC
     /* 3D0AC 8003C4AC 8E100004 */   lw        $s0, 0x4($s0)
@@ -1092,9 +1099,10 @@ glabel func_8003BE0C
     /* 3D0DC 8003C4DC 8FB10028 */  lw         $s1, 0x28($sp)
     /* 3D0E0 8003C4E0 03E00008 */  jr         $ra
     /* 3D0E4 8003C4E4 27BD00D8 */   addiu     $sp, $sp, 0xD8
-endlabel func_8003BE0C
+endlabel __scHandleRetrace
 
-glabel func_8003C4E8
+/* DKR 64%. */
+glabel __scHandleRSP
     /* 3D0E8 8003C4E8 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 3D0EC 8003C4EC AFB00018 */  sw         $s0, 0x18($sp)
     /* 3D0F0 8003C4F0 00808025 */  or         $s0, $a0, $zero
@@ -1213,7 +1221,7 @@ glabel func_8003C4E8
     /* 3D290 8003C690 10000004 */  b          .L8003C6A4
     /* 3D294 8003C694 8E0C02F4 */   lw        $t4, 0x2F4($s0)
   .L8003C698:
-    /* 3D298 8003C698 0C00F1F7 */  jal        func_8003C7DC
+    /* 3D298 8003C698 0C00F1F7 */  jal        __scTaskComplete
     /* 3D29C 8003C69C ACAB0004 */   sw        $t3, 0x4($a1)
     /* 3D2A0 8003C6A0 8E0C02F4 */  lw         $t4, 0x2F4($s0)
   .L8003C6A4:
@@ -1225,14 +1233,14 @@ glabel func_8003C4E8
     /* 3D2B8 8003C6B8 01D83825 */  or         $a3, $t6, $t8
     /* 3D2BC 8003C6BC AFA70028 */  sw         $a3, 0x28($sp)
     /* 3D2C0 8003C6C0 27A50030 */  addiu      $a1, $sp, 0x30
-    /* 3D2C4 8003C6C4 0C00F297 */  jal        func_8003CA5C
+    /* 3D2C4 8003C6C4 0C00F297 */  jal        __scChooseTasks
     /* 3D2C8 8003C6C8 27A6002C */   addiu     $a2, $sp, 0x2C
     /* 3D2CC 8003C6CC 8FA70028 */  lw         $a3, 0x28($sp)
     /* 3D2D0 8003C6D0 02002025 */  or         $a0, $s0, $zero
     /* 3D2D4 8003C6D4 8FA50030 */  lw         $a1, 0x30($sp)
     /* 3D2D8 8003C6D8 50470004 */  beql       $v0, $a3, .L8003C6EC
     /* 3D2DC 8003C6DC 8FBF001C */   lw        $ra, 0x1C($sp)
-    /* 3D2E0 8003C6E0 0C00F250 */  jal        func_8003C940
+    /* 3D2E0 8003C6E0 0C00F250 */  jal        __scExec
     /* 3D2E4 8003C6E4 8FA6002C */   lw        $a2, 0x2C($sp)
     /* 3D2E8 8003C6E8 8FBF001C */  lw         $ra, 0x1C($sp)
   .L8003C6EC:
@@ -1240,9 +1248,10 @@ glabel func_8003C4E8
     /* 3D2F0 8003C6F0 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 3D2F4 8003C6F4 03E00008 */  jr         $ra
     /* 3D2F8 8003C6F8 00000000 */   nop
-endlabel func_8003C4E8
+endlabel __scHandleRSP
 
-glabel func_8003C6FC
+/* DKR 81%. */
+glabel __scHandleRDP
     /* 3D2FC 8003C6FC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3D300 8003C700 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D304 8003C704 AFA00020 */  sw         $zero, 0x20($sp)
@@ -1253,7 +1262,7 @@ glabel func_8003C6FC
     /* 3D318 8003C718 8CAE0004 */  lw         $t6, 0x4($a1)
     /* 3D31C 8003C71C 01C17824 */  and        $t7, $t6, $at
     /* 3D320 8003C720 ACAF0004 */  sw         $t7, 0x4($a1)
-    /* 3D324 8003C724 0C00F1F7 */  jal        func_8003C7DC
+    /* 3D324 8003C724 0C00F1F7 */  jal        __scTaskComplete
     /* 3D328 8003C728 AFA40028 */   sw        $a0, 0x28($sp)
     /* 3D32C 8003C72C 8FA40028 */  lw         $a0, 0x28($sp)
     /* 3D330 8003C730 27A50020 */  addiu      $a1, $sp, 0x20
@@ -1264,23 +1273,24 @@ glabel func_8003C6FC
     /* 3D344 8003C744 00194040 */  sll        $t0, $t9, 1
     /* 3D348 8003C748 2D2A0001 */  sltiu      $t2, $t1, 0x1
     /* 3D34C 8003C74C 010A3825 */  or         $a3, $t0, $t2
-    /* 3D350 8003C750 0C00F297 */  jal        func_8003CA5C
+    /* 3D350 8003C750 0C00F297 */  jal        __scChooseTasks
     /* 3D354 8003C754 AFA70018 */   sw        $a3, 0x18($sp)
     /* 3D358 8003C758 8FA70018 */  lw         $a3, 0x18($sp)
     /* 3D35C 8003C75C 8FA40028 */  lw         $a0, 0x28($sp)
     /* 3D360 8003C760 8FA50020 */  lw         $a1, 0x20($sp)
     /* 3D364 8003C764 50470004 */  beql       $v0, $a3, .L8003C778
     /* 3D368 8003C768 8FBF0014 */   lw        $ra, 0x14($sp)
-    /* 3D36C 8003C76C 0C00F250 */  jal        func_8003C940
+    /* 3D36C 8003C76C 0C00F250 */  jal        __scExec
     /* 3D370 8003C770 8FA6001C */   lw        $a2, 0x1C($sp)
     /* 3D374 8003C774 8FBF0014 */  lw         $ra, 0x14($sp)
   .L8003C778:
     /* 3D378 8003C778 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 3D37C 8003C77C 03E00008 */  jr         $ra
     /* 3D380 8003C780 00000000 */   nop
-endlabel func_8003C6FC
+endlabel __scHandleRDP
 
-glabel func_8003C784
+/* DKR 67%. */
+glabel __scTaskReady
     /* 3D384 8003C784 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3D388 8003C788 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D38C 8003C78C AFA40020 */  sw         $a0, 0x20($sp)
@@ -1305,9 +1315,10 @@ glabel func_8003C784
     /* 3D3D0 8003C7D0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3D3D4 8003C7D4 03E00008 */  jr         $ra
     /* 3D3D8 8003C7D8 00000000 */   nop
-endlabel func_8003C784
+endlabel __scTaskReady
 
-glabel func_8003C7DC
+/* DKR 67%. */
+glabel __scTaskComplete
     /* 3D3DC 8003C7DC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3D3E0 8003C7E0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D3E4 8003C7E4 AFA40018 */  sw         $a0, 0x18($sp)
@@ -1381,9 +1392,10 @@ glabel func_8003C7DC
     /* 3D4D0 8003C8D0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3D4D4 8003C8D4 03E00008 */  jr         $ra
     /* 3D4D8 8003C8D8 00000000 */   nop
-endlabel func_8003C7DC
+endlabel __scTaskComplete
 
-glabel func_8003C8DC
+/* DKR 64%. */
+glabel __scAppendList
     /* 3D4DC 8003C8DC 8CA20010 */  lw         $v0, 0x10($a1)
     /* 3D4E0 8003C8E0 24010002 */  addiu      $at, $zero, 0x2
     /* 3D4E4 8003C8E4 5441000A */  bnel       $v0, $at, .L8003C910
@@ -1413,9 +1425,10 @@ glabel func_8003C8DC
     /* 3D534 8003C934 ACAF0004 */  sw         $t7, 0x4($a1)
     /* 3D538 8003C938 03E00008 */  jr         $ra
     /* 3D53C 8003C93C 00000000 */   nop
-endlabel func_8003C8DC
+endlabel __scAppendList
 
-glabel func_8003C940
+/* DKR 79%. */
+glabel __scExec
     /* 3D540 8003C940 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3D544 8003C944 AFB10018 */  sw         $s1, 0x18($sp)
     /* 3D548 8003C948 AFB00014 */  sw         $s0, 0x14($sp)
@@ -1471,9 +1484,10 @@ glabel func_8003C940
     /* 3D604 8003CA04 8FB10018 */  lw         $s1, 0x18($sp)
     /* 3D608 8003CA08 03E00008 */  jr         $ra
     /* 3D60C 8003CA0C 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8003C940
+endlabel __scExec
 
-glabel func_8003CA10
+/* DKR 89%. */
+glabel __scYield
     /* 3D610 8003CA10 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3D614 8003CA14 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D618 8003CA18 8C8202F4 */  lw         $v0, 0x2F4($a0)
@@ -1494,9 +1508,10 @@ glabel func_8003CA10
     /* 3D650 8003CA50 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3D654 8003CA54 03E00008 */  jr         $ra
     /* 3D658 8003CA58 00000000 */   nop
-endlabel func_8003CA10
+endlabel __scYield
 
-glabel func_8003CA5C
+/* DKR 70%. */
+glabel __scChooseTasks
     /* 3D65C 8003CA5C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3D660 8003CA60 AFB10018 */  sw         $s1, 0x18($sp)
     /* 3D664 8003CA64 00808825 */  or         $s1, $a0, $zero
@@ -1537,7 +1552,7 @@ glabel func_8003CA5C
     /* 3D6E0 8003CAE0 AFA30024 */  sw         $v1, 0x24($sp)
     /* 3D6E4 8003CAE4 AFA5002C */  sw         $a1, 0x2C($sp)
     /* 3D6E8 8003CAE8 AFA60030 */  sw         $a2, 0x30($sp)
-    /* 3D6EC 8003CAEC 0C00F1E1 */  jal        func_8003C784
+    /* 3D6EC 8003CAEC 0C00F1E1 */  jal        __scTaskReady
     /* 3D6F0 8003CAF0 AFA70034 */   sw        $a3, 0x34($sp)
     /* 3D6F4 8003CAF4 8FA30024 */  lw         $v1, 0x24($sp)
     /* 3D6F8 8003CAF8 8FA5002C */  lw         $a1, 0x2C($sp)
@@ -1630,7 +1645,7 @@ glabel func_8003CA5C
     /* 3D838 8003CC38 8FB10018 */  lw         $s1, 0x18($sp)
     /* 3D83C 8003CC3C 03E00008 */  jr         $ra
     /* 3D840 8003CC40 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8003CA5C
+endlabel __scChooseTasks
     /* 3D844 8003CC44 00000000 */  nop
     /* 3D848 8003CC48 00000000 */  nop
     /* 3D84C 8003CC4C 00000000 */  nop

@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80032538, 0x14
 got_import func_80031238, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80014670, 0x20
 got_import func_800149AC, 0x24
 got_import func_80014930, 0x28
@@ -143,13 +143,13 @@ glabel CCkrazoaTablet_control
 /* 0174 */ lw     $gp, 0x18($sp)
 /* 0178 */ lw     $t3, 0x24($sp)
 /* 017C */ or     $a1, $v0, $zero
-/* 0180 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0180 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0184 */ lb     $a0, 0x19($t3)
 /* 0188 */ addiu  $a2, $zero, -0x1
 /* 018C */ lw     $t4, 0x0($t4)
 /* 0190 */ addiu  $a0, $a0, 0x3
 /* 0194 */ lw     $t5, 0x0($t4)
-/* 0198 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0198 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x18($sp)

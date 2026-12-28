@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80026128, 0x18
 got_import func_80014670, 0x1C
 got_import func_800348A0, 0x20
 got_import D_8008C950, 0x24
-got_import func_800155C4, 0x28
+got_import mathRnd, 0x28
 got_import func_8002674C, 0x2C
 got_import func_800013BC, 0x30
 got_import func_80003B70, 0x34
@@ -135,21 +135,21 @@ glabel DR_CollapseTube_control
 /* 0150 */ lw     $a1, 0x4($s1)
 /* 0154 */ beql   $a1, $zero, .L214
 /* 0158 */ lw     $ra, 0x24($sp)
-/* 015C */ lw     $t9, GOT_D_8008C97C($gp)
+/* 015C */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 0160 */ or     $a0, $s0, $zero
 /* 0164 */ lw     $t9, 0x0($t9)
 /* 0168 */ lw     $t0, 0x0($t9)
-/* 016C */ lw     $t9, 0x54($t0)  # D_8008C97C[20]
+/* 016C */ lw     $t9, 0x54($t0)  # gDLL_animseq[20]
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x20($sp)
 /* 017C */ or     $a0, $zero, $zero
 /* 0180 */ or     $a1, $s0, $zero
-/* 0184 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0184 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0188 */ addiu  $a2, $zero, -0x1
 /* 018C */ lw     $t1, 0x0($t1)
 /* 0190 */ lw     $t2, 0x0($t1)
-/* 0194 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0194 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x20($sp)
@@ -164,11 +164,11 @@ glabel DR_CollapseTube_control
 /* 01C0 */ lw     $gp, 0x20($sp)
 /* 01C4 */ or     $a0, $zero, $zero
 /* 01C8 */ or     $a1, $s0, $zero
-/* 01CC */ lw     $t3, GOT_D_8008C97C($gp)
+/* 01CC */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 01D0 */ addiu  $a2, $zero, -0x1
 /* 01D4 */ lw     $t3, 0x0($t3)
 /* 01D8 */ lw     $t4, 0x0($t3)
-/* 01DC */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 01DC */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x20($sp)
@@ -257,7 +257,7 @@ glabel DR_CollapseTube_func_27C
 /* 02E8 */ b      .L328
 /* 02EC */ addiu  $v1, $v1, -0x600
 .L2F0:
-/* 02F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02F4 */ or     $a0, $zero, $zero
 /* 02F8 */ addiu  $a1, $zero, 0x2
 /* 02FC */ jalr   $t9

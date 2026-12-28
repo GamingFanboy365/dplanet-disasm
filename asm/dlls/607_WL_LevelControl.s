@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_80000860, 0x18
 got_import func_80014670, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 got_import func_800147EC, 0x28
 got_import func_800311E4, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_amsfx, 0x30
 got_import func_80023914, 0x34
 got_import func_80000450, 0x38
 got_import func_80059038, 0x3C
@@ -31,7 +31,7 @@ got_import func_80031238, 0x40
 got_import func_80022338, 0x44
 got_import func_8004D1D4, 0x48
 got_import D_8008C950, 0x4C
-got_import func_800155C4, 0x50
+got_import mathRnd, 0x50
 dll_gp_relocs
     .word WL_LevelControl_setup
     .word WL_LevelControl_control
@@ -81,14 +81,14 @@ glabel WL_LevelControl_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ lw     $v1, 0xB8($s0)
 /* 005C */ addiu  $t6, $zero, 0x1E
-/* 0060 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0060 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0064 */ sb     $zero, 0x7($v1)
 /* 0068 */ sh     $t6, 0x2($v1)
 /* 006C */ lw     $t7, 0x0($t7)
 /* 0070 */ lb     $a0, 0xAC($s0)
 /* 0074 */ sw     $v1, 0x24($sp)
 /* 0078 */ lw     $t8, 0x0($t7)
-/* 007C */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 007C */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ sltiu  $at, $v0, 0x8
@@ -103,22 +103,22 @@ glabel WL_LevelControl_setup
 /* 00AC */ jr     $t0
 /* 00B0 */ nop
 .LB4:
-/* 00B4 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 00B4 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 00B8 */ addiu  $a0, $zero, 0xE
 /* 00BC */ addiu  $a1, $zero, 0x1
 /* 00C0 */ lw     $t1, 0x0($t1)
 /* 00C4 */ lw     $t2, 0x0($t1)
-/* 00C8 */ lw     $t9, 0x44($t2)  # D_8008C9F4[16]
+/* 00C8 */ lw     $t9, 0x44($t2)  # gDLL_gameplay[16]
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x18($sp)
 /* 00D8 */ addiu  $a0, $zero, 0xE
 /* 00DC */ or     $a1, $zero, $zero
-/* 00E0 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 00E0 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 00E4 */ addiu  $a2, $zero, 0x1
 /* 00E8 */ lw     $t3, 0x0($t3)
 /* 00EC */ lw     $t4, 0x0($t3)
-/* 00F0 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 00F0 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ b      .L248
@@ -224,12 +224,12 @@ glabel WL_LevelControl_control
 /* 026C */ sw     $ra, 0x1C($sp)
 /* 0270 */ sw     $gp, 0x18($sp)
 /* 0274 */ or     $a1, $a0, $zero
-/* 0278 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0278 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 027C */ lb     $a0, 0xAC($a1)
 /* 0280 */ sw     $a1, 0x20($sp)
 /* 0284 */ lw     $t6, 0x0($t6)
 /* 0288 */ lw     $t7, 0x0($t6)
-/* 028C */ lw     $t9, 0x40($t7)  # D_8008C9F4[15]
+/* 028C */ lw     $t9, 0x40($t7)  # gDLL_gameplay[15]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ sltiu  $at, $v0, 0x8
@@ -468,25 +468,25 @@ glabel WL_LevelControl_func_460
 .L5A8:
 /* 05A8 */ beql   $t0, $zero, .L63C
 /* 05AC */ lw     $ra, 0x1C($sp)
-/* 05B0 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 05B0 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 05B4 */ lw     $t9, 0x40($sp)
 /* 05B8 */ addiu  $a1, $zero, 0x1
 /* 05BC */ lw     $t2, 0x0($t2)
 /* 05C0 */ lb     $a0, 0xAC($t9)
 /* 05C4 */ lw     $t3, 0x0($t2)
-/* 05C8 */ lw     $t9, 0x4C($t3)  # D_8008C9F4[18]
+/* 05C8 */ lw     $t9, 0x4C($t3)  # gDLL_gameplay[18]
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ bnez   $v0, .L608
 /* 05D8 */ lw     $gp, 0x18($sp)
-/* 05DC */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 05DC */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 05E0 */ lw     $t4, 0x40($sp)
 /* 05E4 */ addiu  $a1, $zero, 0x1
 /* 05E8 */ lw     $t5, 0x0($t5)
 /* 05EC */ addiu  $a2, $zero, 0x1
 /* 05F0 */ lb     $a0, 0xAC($t4)
 /* 05F4 */ lw     $t6, 0x0($t5)
-/* 05F8 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 05F8 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ lw     $gp, 0x18($sp)
@@ -536,25 +536,25 @@ glabel WL_LevelControl_func_648
 /* 06A0 */ nop
 /* 06A4 */ bnez   $v0, .L710
 /* 06A8 */ lw     $gp, 0x18($sp)
-/* 06AC */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 06AC */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 06B0 */ lw     $t8, 0x30($sp)
 /* 06B4 */ addiu  $a1, $zero, 0x1
 /* 06B8 */ lw     $t9, 0x0($t9)
 /* 06BC */ lb     $a0, 0xAC($t8)
 /* 06C0 */ lw     $t0, 0x0($t9)
-/* 06C4 */ lw     $t9, 0x4C($t0)  # D_8008C9F4[18]
+/* 06C4 */ lw     $t9, 0x4C($t0)  # gDLL_gameplay[18]
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ beqz   $v0, .L704
 /* 06D4 */ lw     $gp, 0x18($sp)
-/* 06D8 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 06D8 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 06DC */ lw     $t1, 0x30($sp)
 /* 06E0 */ addiu  $a1, $zero, 0x1
 /* 06E4 */ lw     $t2, 0x0($t2)
 /* 06E8 */ or     $a2, $zero, $zero
 /* 06EC */ lb     $a0, 0xAC($t1)
 /* 06F0 */ lw     $t3, 0x0($t2)
-/* 06F4 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 06F4 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ lw     $gp, 0x18($sp)
@@ -645,7 +645,7 @@ glabel WL_LevelControl_func_7A4
 /* 0830 */ lbu    $t9, %lo(data_0)($t9)
 /* 0834 */ beq    $v1, $t9, .L87C
 /* 0838 */ nop
-/* 083C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 083C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0840 */ sw     $zero, 0x10($sp)
 /* 0844 */ sw     $zero, 0x14($sp)
 /* 0848 */ lw     $t1, 0x0($t1)
@@ -654,7 +654,7 @@ glabel WL_LevelControl_func_7A4
 /* 0854 */ lw     $t2, 0x0($t1)
 /* 0858 */ lw     $a0, 0x38($sp)
 /* 085C */ addiu  $a1, $zero, 0xB89
-/* 0860 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0860 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0864 */ addiu  $a2, $zero, 0x7F
 /* 0868 */ or     $a3, $zero, $zero
 /* 086C */ jalr   $t9
@@ -682,12 +682,12 @@ glabel WL_LevelControl_func_7A4
 /* 08C0 */ b      .L92C
 /* 08C4 */ lw     $gp, 0x28($sp)
 .L8C8:
-/* 08C8 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 08C8 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 08CC */ lw     $t4, 0x38($sp)
 /* 08D0 */ lw     $t5, 0x0($t5)
 /* 08D4 */ lb     $a0, 0xAC($t4)
 /* 08D8 */ lw     $t6, 0x0($t5)
-/* 08DC */ lw     $t9, 0x40($t6)  # D_8008C9F4[15]
+/* 08DC */ lw     $t9, 0x40($t6)  # gDLL_gameplay[15]
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
 /* 08E8 */ lw     $gp, 0x28($sp)
@@ -1790,7 +1790,7 @@ glabel WL_LevelControl_func_1788
 .L195C:
 /* 195C */ sh     $v0, 0x2($s0)
 .L1960:
-/* 1960 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1960 */ lw     $t9, GOT_mathRnd($gp)
 /* 1964 */ or     $a0, $zero, $zero
 /* 1968 */ addiu  $a1, $zero, 0x1E
 /* 196C */ jalr   $t9
@@ -1804,7 +1804,7 @@ glabel WL_LevelControl_func_1788
 /* 198C */ nop
 /* 1990 */ lw     $gp, 0x18($sp)
 .L1994:
-/* 1994 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1994 */ lw     $t9, GOT_mathRnd($gp)
 /* 1998 */ or     $a0, $zero, $zero
 /* 199C */ addiu  $a1, $zero, 0xA
 /* 19A0 */ jalr   $t9

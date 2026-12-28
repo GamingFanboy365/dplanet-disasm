@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_80023914, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80000860, 0x18
 got_import func_80000450, 0x1C
-got_import D_8008C9A0, 0x20
+got_import gDLL_amseq2, 0x20
 got_import func_80035000, 0x24
 got_func   MMP_levelcontro_control, 0x28
 dll_gp_relocs
@@ -81,10 +81,10 @@ glabel MMP_levelcontro_control
 /* 0090 */ lw     $gp, 0x28($sp)
 /* 0094 */ or     $s0, $v0, $zero
 /* 0098 */ addiu  $a0, $zero, 0x10
-/* 009C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 009C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 00A0 */ lw     $t7, 0x0($t7)
 /* 00A4 */ lw     $t8, 0x0($t7)
-/* 00A8 */ lw     $t9, 0x50($t8)  # D_8008C9A4[19]
+/* 00A8 */ lw     $t9, 0x50($t8)  # gDLL_amsfx[19]
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ lw     $gp, 0x28($sp)
@@ -123,22 +123,22 @@ glabel MMP_levelcontro_control
 /* 0138 */ lw     $gp, 0x28($sp)
 /* 013C */ sw     $zero, 0x10($sp)
 /* 0140 */ or     $a0, $s1, $zero
-/* 0144 */ lw     $t0, GOT_D_8008C9A0($gp)
+/* 0144 */ lw     $t0, GOT_gDLL_amseq2($gp)
 /* 0148 */ addiu  $a1, $zero, 0xF
 /* 014C */ or     $a2, $zero, $zero
 /* 0150 */ lw     $t0, 0x0($t0)
 /* 0154 */ or     $a3, $zero, $zero
 /* 0158 */ lw     $t1, 0x0($t0)
-/* 015C */ lw     $t9, 0x4($t1)  # D_8008C9A0[0]
+/* 015C */ lw     $t9, 0x4($t1)  # gDLL_amseq2[0]
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ sw     $zero, 0xDC($s1)
 .L170:
-/* 0170 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0170 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0174 */ lw     $t2, 0x0($t2)
 /* 0178 */ lw     $t3, 0x0($t2)
-/* 017C */ lw     $t9, 0x4C($t3)  # D_8008C9A4[18]
+/* 017C */ lw     $t9, 0x4C($t3)  # gDLL_amsfx[18]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x28($sp)
@@ -189,7 +189,7 @@ glabel MMP_levelcontro_free
 /* 0214 */ sw     $gp, 0x20($sp)
 /* 0218 */ sw     $a0, 0x28($sp)
 /* 021C */ sw     $a1, 0x2C($sp)
-/* 0220 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 0220 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 0224 */ sw     $zero, 0x10($sp)
 /* 0228 */ lw     $a0, 0x28($sp)
 /* 022C */ lw     $t6, 0x0($t6)
@@ -197,19 +197,19 @@ glabel MMP_levelcontro_free
 /* 0234 */ or     $a2, $zero, $zero
 /* 0238 */ lw     $t7, 0x0($t6)
 /* 023C */ or     $a3, $zero, $zero
-/* 0240 */ lw     $t9, 0x8($t7)  # D_8008C9A0[1]
+/* 0240 */ lw     $t9, 0x8($t7)  # gDLL_amseq2[1]
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x20($sp)
 /* 0250 */ sw     $zero, 0x10($sp)
 /* 0254 */ lw     $a0, 0x28($sp)
-/* 0258 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0258 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 025C */ addiu  $a1, $zero, 0x107
 /* 0260 */ or     $a2, $zero, $zero
 /* 0264 */ lw     $t8, 0x0($t8)
 /* 0268 */ or     $a3, $zero, $zero
 /* 026C */ lw     $t0, 0x0($t8)
-/* 0270 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 0270 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $gp, 0x20($sp)

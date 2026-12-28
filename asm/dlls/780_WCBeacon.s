@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80025F40, 0x1C
-got_import D_8008C9A4, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_amsfx, 0x20
+got_import gDLL_partfx, 0x24
 got_import D_8008C958, 0x28
 got_import func_80014670, 0x2C
 got_import func_80035000, 0x30
@@ -140,14 +140,14 @@ glabel WCBeacon_control
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ bnez   $v0, .L1A8
 /* 0170 */ lw     $v1, 0x38($sp)
-/* 0174 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0174 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0178 */ sw     $v1, 0x38($sp)
 /* 017C */ addiu  $a0, $zero, 0x1
 /* 0180 */ lw     $t6, 0x0($t6)
 /* 0184 */ or     $a1, $s0, $zero
 /* 0188 */ addiu  $a2, $zero, -0x1
 /* 018C */ lw     $t7, 0x0($t6)
-/* 0190 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0190 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $v1, 0x38($sp)
@@ -164,7 +164,7 @@ glabel WCBeacon_control
 /* 01C4 */ lw     $gp, 0x28($sp)
 /* 01C8 */ beqz   $v0, .L4CC
 /* 01CC */ lw     $v1, 0x38($sp)
-/* 01D0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01D0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ sw     $zero, 0x14($sp)
 /* 01DC */ lw     $t8, 0x0($t8)
@@ -173,7 +173,7 @@ glabel WCBeacon_control
 /* 01E8 */ lw     $t1, 0x0($t8)
 /* 01EC */ or     $a0, $s0, $zero
 /* 01F0 */ addiu  $a1, $zero, 0x50A
-/* 01F4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 01F4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 01F8 */ addiu  $a2, $zero, 0x7F
 /* 01FC */ or     $a3, $zero, $zero
 /* 0200 */ jalr   $t9
@@ -181,7 +181,7 @@ glabel WCBeacon_control
 /* 0208 */ lw     $gp, 0x28($sp)
 /* 020C */ sw     $zero, 0x10($sp)
 /* 0210 */ sw     $zero, 0x14($sp)
-/* 0214 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0214 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0218 */ sw     $zero, 0x18($sp)
 /* 021C */ or     $a0, $s0, $zero
 /* 0220 */ lw     $t2, 0x0($t2)
@@ -189,7 +189,7 @@ glabel WCBeacon_control
 /* 0228 */ addiu  $a2, $zero, 0x7F
 /* 022C */ lw     $t3, 0x0($t2)
 /* 0230 */ or     $a3, $zero, $zero
-/* 0234 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0234 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $v1, 0x38($sp)
@@ -210,14 +210,14 @@ glabel WCBeacon_control
 /* 0278 */ lw     $gp, 0x28($sp)
 /* 027C */ beqz   $v0, .L4CC
 /* 0280 */ lw     $v1, 0x38($sp)
-/* 0284 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0284 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0288 */ sw     $v1, 0x38($sp)
 /* 028C */ or     $a0, $zero, $zero
 /* 0290 */ lw     $t5, 0x0($t5)
 /* 0294 */ or     $a1, $s0, $zero
 /* 0298 */ addiu  $a2, $zero, -0x1
 /* 029C */ lw     $t6, 0x0($t5)
-/* 02A0 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 02A0 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $v1, 0x38($sp)
@@ -228,7 +228,7 @@ glabel WCBeacon_control
 .L2C0:
 /* 02C0 */ bnel   $v0, $at, .L3EC
 /* 02C4 */ addiu  $at, $zero, 0x3
-/* 02C8 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 02C8 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 02CC */ addiu  $t8, $zero, -0x1
 /* 02D0 */ sw     $t8, 0x10($sp)
 /* 02D4 */ lw     $t1, 0x0($t1)
@@ -237,7 +237,7 @@ glabel WCBeacon_control
 /* 02E0 */ lw     $t2, 0x0($t1)
 /* 02E4 */ or     $a0, $s0, $zero
 /* 02E8 */ addiu  $a1, $zero, 0x73A
-/* 02EC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02EC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02F0 */ or     $a2, $zero, $zero
 /* 02F4 */ addiu  $a3, $zero, 0x2
 /* 02F8 */ jalr   $t9
@@ -245,7 +245,7 @@ glabel WCBeacon_control
 /* 0300 */ lw     $gp, 0x28($sp)
 /* 0304 */ addiu  $t3, $zero, -0x1
 /* 0308 */ sw     $t3, 0x10($sp)
-/* 030C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 030C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0310 */ sw     $zero, 0x14($sp)
 /* 0314 */ or     $a0, $s0, $zero
 /* 0318 */ lw     $t4, 0x0($t4)
@@ -253,7 +253,7 @@ glabel WCBeacon_control
 /* 0320 */ or     $a2, $zero, $zero
 /* 0324 */ lw     $t5, 0x0($t4)
 /* 0328 */ addiu  $a3, $zero, 0x2
-/* 032C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 032C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x28($sp)
@@ -306,7 +306,7 @@ glabel WCBeacon_control
 .L3EC:
 /* 03EC */ bnel   $v0, $at, .L4D0
 /* 03F0 */ addiu  $t3, $zero, 0x1
-/* 03F4 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 03F4 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 03F8 */ addiu  $t2, $zero, -0x1
 /* 03FC */ sw     $t2, 0x10($sp)
 /* 0400 */ lw     $t3, 0x0($t3)
@@ -315,7 +315,7 @@ glabel WCBeacon_control
 /* 040C */ lw     $t4, 0x0($t3)
 /* 0410 */ or     $a0, $s0, $zero
 /* 0414 */ addiu  $a1, $zero, 0x73A
-/* 0418 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0418 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 041C */ or     $a2, $zero, $zero
 /* 0420 */ addiu  $a3, $zero, 0x2
 /* 0424 */ jalr   $t9
@@ -342,22 +342,22 @@ glabel WCBeacon_control
 /* 0474 */ lw     $t6, 0xDC($s0)
 /* 0478 */ bnel   $t6, $zero, .L4D0
 /* 047C */ addiu  $t3, $zero, 0x1
-/* 0480 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0480 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0484 */ or     $a0, $s0, $zero
 /* 0488 */ addiu  $a1, $zero, 0x69
 /* 048C */ lw     $t7, 0x0($t7)
 /* 0490 */ lw     $t8, 0x0($t7)
-/* 0494 */ lw     $t9, 0x54($t8)  # D_8008C97C[20]
+/* 0494 */ lw     $t9, 0x54($t8)  # gDLL_animseq[20]
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ lw     $gp, 0x28($sp)
 /* 04A4 */ or     $a0, $zero, $zero
 /* 04A8 */ or     $a1, $s0, $zero
-/* 04AC */ lw     $t1, GOT_D_8008C97C($gp)
+/* 04AC */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 04B0 */ addiu  $a2, $zero, 0x1
 /* 04B4 */ lw     $t1, 0x0($t1)
 /* 04B8 */ lw     $t2, 0x0($t1)
-/* 04BC */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 04BC */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x28($sp)

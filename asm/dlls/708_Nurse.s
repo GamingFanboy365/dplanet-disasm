@@ -15,28 +15,28 @@ dll_export Nurse_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_8002674C, 0x1C
 got_import func_8003168C, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80023914, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 got_import D_8008C950, 0x30
 got_import D_8008C958, 0x34
 got_import func_800325C0, 0x38
 got_import func_80024108, 0x3C
 got_import sqrtf, 0x40
-got_import D_8008C9C4, 0x44
-got_import D_8008C9C8, 0x48
+got_import gDLL_partfx, 0x44
+got_import gDLL_objfsa, 0x48
 got_import func_80035000, 0x4C
 got_import func_80031080, 0x50
 got_import func_80022338, 0x54
 got_import func_800323C4, 0x58
 got_import func_80016348, 0x5C
 got_import func_800162F8, 0x60
-got_import func_800155C4, 0x64
+got_import mathRnd, 0x64
 got_import func_800162F4, 0x68
 got_import func_800239C0, 0x6C
 got_import func_800267A4, 0x70
@@ -129,7 +129,7 @@ glabel Nurse_setup
 /* 00EC */ ori    $t8, $v0, 0x8
 /* 00F0 */ andi   $v0, $t8, 0xFF
 .LF4:
-/* 00F4 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 00F4 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 00F8 */ mtc1   $at, $f4
 /* 00FC */ sw     $t0, 0x10($sp)
 /* 0100 */ lw     $t2, 0x0($t2)
@@ -139,7 +139,7 @@ glabel Nurse_setup
 /* 0110 */ lw     $t3, 0x0($t2)
 /* 0114 */ or     $a0, $s2, $zero
 /* 0118 */ or     $a2, $s1, $zero
-/* 011C */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 011C */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0120 */ addiu  $a3, $zero, 0x3
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
@@ -217,7 +217,7 @@ glabel Nurse_func_1FC
 /* 0240 */ lw     $gp, 0x28($sp)
 /* 0244 */ sw     $zero, 0x10($sp)
 /* 0248 */ sw     $zero, 0x14($sp)
-/* 024C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 024C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0250 */ sw     $zero, 0x18($sp)
 /* 0254 */ lw     $a3, 0x34($sp)
 /* 0258 */ lw     $t7, 0x0($t7)
@@ -226,7 +226,7 @@ glabel Nurse_func_1FC
 /* 0264 */ lw     $t8, 0x0($t7)
 /* 0268 */ addiu  $a2, $zero, 0x7F
 /* 026C */ addiu  $a3, $a3, 0x3A8
-/* 0270 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0270 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $gp, 0x28($sp)
@@ -270,7 +270,7 @@ glabel Nurse_control
 /* 0308 */ bnez   $t3, .L35C
 /* 030C */ nop
 /* 0310 */ lwc1   $f4, 0x8($v1)
-/* 0314 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0314 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0318 */ or     $a1, $s0, $zero
 /* 031C */ swc1   $f4, 0xC($s0)
 /* 0320 */ lwc1   $f6, 0xC($v1)
@@ -281,7 +281,7 @@ glabel Nurse_control
 /* 0334 */ lw     $t4, 0x0($t4)
 /* 0338 */ lb     $a0, 0x2E($v1)
 /* 033C */ lw     $t5, 0x0($t4)
-/* 0340 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0340 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x38($sp)
@@ -289,14 +289,14 @@ glabel Nurse_control
 /* 0354 */ b      .L970
 /* 0358 */ sw     $t8, 0xE0($s0)
 .L35C:
-/* 035C */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 035C */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0360 */ sw     $v1, 0x84($sp)
 /* 0364 */ or     $a0, $s0, $zero
 /* 0368 */ lw     $t6, 0x0($t6)
 /* 036C */ or     $a1, $s1, $zero
 /* 0370 */ or     $a2, $zero, $zero
 /* 0374 */ lw     $t7, 0x0($t6)
-/* 0378 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0378 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x38($sp)
@@ -455,7 +455,7 @@ glabel Nurse_control
 /* 05C8 */ lh     $t9, 0x26C($s1)
 /* 05CC */ bnel   $t9, $zero, .L610
 /* 05D0 */ lw     $v0, 0x2C8($s1)
-/* 05D4 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 05D4 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 05D8 */ sw     $zero, 0x10($sp)
 /* 05DC */ sw     $zero, 0x14($sp)
 /* 05E0 */ lw     $t2, 0x0($t2)
@@ -464,7 +464,7 @@ glabel Nurse_control
 /* 05EC */ lw     $t1, 0x0($t2)
 /* 05F0 */ addiu  $a1, $zero, 0x9A5
 /* 05F4 */ addiu  $a2, $zero, 0x37
-/* 05F8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 05F8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 05FC */ or     $a3, $zero, $zero
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
@@ -507,7 +507,7 @@ glabel Nurse_control
 /* 0690 */ nop
 /* 0694 */ sw     $t6, 0x10($sp)
 /* 0698 */ lh     $t7, 0x3A6($s1)
-/* 069C */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 069C */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 06A0 */ or     $a0, $s0, $zero
 /* 06A4 */ sw     $t7, 0x14($sp)
 /* 06A8 */ lh     $t2, 0x3A4($s1)
@@ -517,12 +517,12 @@ glabel Nurse_control
 /* 06B8 */ lw     $t9, 0x0($t1)
 /* 06BC */ addiu  $a2, $s1, 0x3B2
 /* 06C0 */ addiu  $a3, $zero, -0x1
-/* 06C4 */ lw     $t9, 0x3C($t9)  # D_8008CA0C[14]
+/* 06C4 */ lw     $t9, 0x3C($t9)  # gDLL_baddiecontrol[14]
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x38($sp)
 .L6D4:
-/* 06D4 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 06D4 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 06D8 */ lh     $a3, 0x39E($s1)
 /* 06DC */ addiu  $a2, $s1, 0x34C
 /* 06E0 */ lw     $t3, 0x0($t3)
@@ -534,7 +534,7 @@ glabel Nurse_control
 /* 06F8 */ lw     $t4, 0x0($t3)
 /* 06FC */ or     $a0, $s0, $zero
 /* 0700 */ or     $a1, $s1, $zero
-/* 0704 */ lw     $t9, 0x54($t4)  # D_8008CA0C[20]
+/* 0704 */ lw     $t9, 0x54($t4)  # gDLL_baddiecontrol[20]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lb     $t5, 0x348($s1)
@@ -542,7 +542,7 @@ glabel Nurse_control
 /* 0718 */ lw     $a2, 0x40($sp)
 /* 071C */ blez   $t5, .L894
 /* 0720 */ addiu  $t6, $s1, 0x3A8
-/* 0724 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0724 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0728 */ lh     $a3, 0x39E($s1)
 /* 072C */ lw     $t8, GOT_data($gp)
 /* 0730 */ lw     $t2, 0x0($t2)
@@ -556,7 +556,7 @@ glabel Nurse_control
 /* 0750 */ lw     $t1, 0x0($t2)
 /* 0754 */ or     $a0, $s0, $zero
 /* 0758 */ or     $a1, $s1, $zero
-/* 075C */ lw     $t9, 0x50($t1)  # D_8008CA0C[19]
+/* 075C */ lw     $t9, 0x50($t1)  # gDLL_baddiecontrol[19]
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ beqz   $v0, .L8E4
@@ -578,7 +578,7 @@ glabel Nurse_control
 /* 07A4 */ addiu  $t6, $sp, 0x88
 /* 07A8 */ addu   $s2, $t8, $t6
 /* 07AC */ lh     $t7, 0x0($s2)
-/* 07B0 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 07B0 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 07B4 */ addiu  $t2, $zero, -0x1
 /* 07B8 */ mtc1   $t7, $f6
 /* 07BC */ lw     $t1, 0x0($t1)
@@ -592,7 +592,7 @@ glabel Nurse_control
 /* 07DC */ swc1   $f4, 0x58($sp)
 /* 07E0 */ lw     $t3, 0x0($t1)
 /* 07E4 */ addiu  $a2, $sp, 0x50
-/* 07E8 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 07E8 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 07EC */ jalr   $t9
 /* 07F0 */ nop
 /* 07F4 */ lwc1   $f8, 0x5C($sp)
@@ -615,7 +615,7 @@ glabel Nurse_control
 /* 0838 */ cvt.s.w $f6, $f16
 /* 083C */ swc1   $f6, 0x58($sp)
 .L840:
-/* 0840 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0840 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0844 */ addiu  $t5, $zero, -0x1
 /* 0848 */ sw     $t5, 0x10($sp)
 /* 084C */ lw     $t8, 0x0($t8)
@@ -624,7 +624,7 @@ glabel Nurse_control
 /* 0858 */ lw     $t6, 0x0($t8)
 /* 085C */ or     $a0, $s0, $zero
 /* 0860 */ addiu  $a1, $zero, 0x324
-/* 0864 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0864 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0868 */ addiu  $a2, $sp, 0x50
 /* 086C */ addiu  $a3, $zero, 0x2
 /* 0870 */ jalr   $t9
@@ -643,13 +643,13 @@ glabel Nurse_control
 /* 08A0 */ addiu  $at, $zero, 0x1
 /* 08A4 */ beq    $v0, $at, .L8E4
 /* 08A8 */ nop
-/* 08AC */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 08AC */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 08B0 */ or     $a0, $s0, $zero
 /* 08B4 */ or     $a1, $s1, $zero
 /* 08B8 */ lw     $t7, 0x0($t7)
 /* 08BC */ addiu  $a2, $zero, 0x1
 /* 08C0 */ lw     $t2, 0x0($t7)
-/* 08C4 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 08C4 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lbu    $t3, 0x1E($s2)
@@ -658,20 +658,20 @@ glabel Nurse_control
 /* 08DC */ sb     $t4, 0x1E($s2)
 /* 08E0 */ sw     $zero, 0x2C8($s1)
 .L8E4:
-/* 08E4 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 08E4 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 08E8 */ or     $a0, $s0, $zero
 /* 08EC */ or     $a1, $s1, $zero
 /* 08F0 */ lw     $t5, 0x0($t5)
 /* 08F4 */ addiu  $a2, $zero, 0x0
 /* 08F8 */ addiu  $a3, $zero, -0x1
 /* 08FC */ lw     $t8, 0x0($t5)
-/* 0900 */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 0900 */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $gp, 0x38($sp)
 /* 0910 */ lw     $t6, 0xC0($s0)
 /* 0914 */ or     $a0, $s0, $zero
-/* 0918 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0918 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 091C */ lw     $t7, GOT_bss($gp)
 /* 0920 */ lw     $t2, GOT_bss($gp)
 /* 0924 */ sw     $t6, 0x3AC($s1)
@@ -685,7 +685,7 @@ glabel Nurse_control
 /* 0944 */ lw     $t3, 0x0($t1)
 /* 0948 */ lwc1   $f0, 0x0($at)
 /* 094C */ or     $a1, $s1, $zero
-/* 0950 */ lw     $t9, 0x8($t3)  # D_8008C9C8[1]
+/* 0950 */ lw     $t9, 0x8($t3)  # gDLL_objfsa[1]
 /* 0954 */ mfc1   $a2, $f0
 /* 0958 */ mfc1   $a3, $f0
 /* 095C */ jalr   $t9
@@ -766,13 +766,13 @@ glabel Nurse_free
 /* 0A58 */ lw     $gp, 0x18($sp)
 /* 0A5C */ sw     $zero, 0xC8($a3)
 .LA60:
-/* 0A60 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0A60 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0A64 */ or     $a0, $a3, $zero
 /* 0A68 */ lw     $a1, 0x24($sp)
 /* 0A6C */ lw     $t7, 0x0($t7)
 /* 0A70 */ addiu  $a2, $zero, 0x20
 /* 0A74 */ lw     $t8, 0x0($t7)
-/* 0A78 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0A78 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0A7C */ jalr   $t9
 /* 0A80 */ nop
 /* 0A84 */ lw     $gp, 0x18($sp)
@@ -886,7 +886,7 @@ glabel Nurse_func_ABC
 /* 0C0C */ addiu  $a1, $zero, 0xF
 /* 0C10 */ add.s  $f6, $f18, $f4
 /* 0C14 */ swc1   $f6, 0x8($s1)
-/* 0C18 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C18 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C1C */ jalr   $t9
 /* 0C20 */ nop
 /* 0C24 */ mtc1   $v0, $f8
@@ -915,7 +915,7 @@ glabel Nurse_func_ABC
 /* 0C78 */ srl    $t6, $v0, 12
 /* 0C7C */ bnez   $t6, .LCBC
 /* 0C80 */ or     $v0, $t6, $zero
-/* 0C84 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C84 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C88 */ addiu  $a0, $zero, 0x5
 /* 0C8C */ addiu  $a1, $zero, 0x7
 /* 0C90 */ jalr   $t9
@@ -936,7 +936,7 @@ glabel Nurse_func_ABC
 /* 0CC8 */ andi   $t8, $t7, 0xFF0F
 /* 0CCC */ or     $t0, $t6, $t8
 /* 0CD0 */ sb     $t0, 0x1E($s1)
-/* 0CD4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0CD4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0CD8 */ addiu  $a0, $zero, 0x24
 /* 0CDC */ addiu  $a1, $zero, 0x60
 /* 0CE0 */ jalr   $t9
@@ -966,14 +966,14 @@ glabel Nurse_func_ABC
 /* 0D3C */ lw     $gp, 0x58($sp)
 /* 0D40 */ or     $s2, $v0, $zero
 /* 0D44 */ addiu  $a0, $zero, -0x4000
-/* 0D48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D48 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D4C */ addiu  $a1, $zero, 0x4000
 /* 0D50 */ jalr   $t9
 /* 0D54 */ nop
 /* 0D58 */ lw     $gp, 0x58($sp)
 /* 0D5C */ addu   $s3, $v0, $s2
 /* 0D60 */ sll    $t2, $s3, 16
-/* 0D64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D68 */ sra    $s3, $t2, 16
 /* 0D6C */ addiu  $a0, $zero, 0x23
 /* 0D70 */ jalr   $t9
@@ -993,7 +993,7 @@ glabel Nurse_func_ABC
 /* 0DA8 */ addiu  $a1, $zero, 0xF
 /* 0DAC */ add.s  $f10, $f6, $f8
 /* 0DB0 */ swc1   $f10, 0x8($s1)
-/* 0DB4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DB4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
 /* 0DC0 */ mtc1   $v0, $f16
@@ -1243,29 +1243,29 @@ glabel Nurse_func_10B4
 /* 1144 */ lw     $gp, 0x30($sp)
 /* 1148 */ sw     $zero, 0x10($sp)
 /* 114C */ or     $a0, $s1, $zero
-/* 1150 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 1150 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1154 */ lw     $a1, 0x3C($sp)
 /* 1158 */ addiu  $a2, $zero, 0x3C
 /* 115C */ lw     $t1, 0x0($t1)
 /* 1160 */ addiu  $a3, $zero, 0xA
 /* 1164 */ lw     $t2, 0x0($t1)
-/* 1168 */ lw     $t9, 0x58($t2)  # D_8008C9C8[21]
+/* 1168 */ lw     $t9, 0x58($t2)  # gDLL_objfsa[21]
 /* 116C */ jalr   $t9
 /* 1170 */ nop
 /* 1174 */ lw     $a0, 0x3A8($s2)
 /* 1178 */ lw     $gp, 0x30($sp)
 /* 117C */ beqz   $a0, .L11A4
 /* 1180 */ nop
-/* 1184 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1184 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1188 */ lw     $t3, 0x0($t3)
 /* 118C */ lw     $t4, 0x0($t3)
-/* 1190 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 1190 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 1194 */ jalr   $t9
 /* 1198 */ nop
 /* 119C */ lw     $gp, 0x30($sp)
 /* 11A0 */ sw     $zero, 0x3A8($s2)
 .L11A4:
-/* 11A4 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 11A4 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 11A8 */ sw     $zero, 0x10($sp)
 /* 11AC */ sw     $zero, 0x14($sp)
 /* 11B0 */ lw     $t5, 0x0($t5)
@@ -1274,7 +1274,7 @@ glabel Nurse_func_10B4
 /* 11BC */ lw     $t6, 0x0($t5)
 /* 11C0 */ addiu  $a1, $zero, 0x9A8
 /* 11C4 */ addiu  $a2, $zero, 0x7F
-/* 11C8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 11C8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 11CC */ addiu  $a3, $s2, 0x3A8
 /* 11D0 */ jalr   $t9
 /* 11D4 */ nop
@@ -1300,13 +1300,13 @@ glabel Nurse_func_10B4
 /* 121C */ bnel   $t2, $zero, .L1264
 /* 1220 */ lwc1   $f6, 0x4($s0)
 .L1224:
-/* 1224 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 1224 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1228 */ or     $a0, $s1, $zero
 /* 122C */ lw     $a1, 0x3C($sp)
 /* 1230 */ lw     $t3, 0x0($t3)
 /* 1234 */ addiu  $a2, $zero, 0x2
 /* 1238 */ lw     $t4, 0x0($t3)
-/* 123C */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 123C */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 1240 */ jalr   $t9
 /* 1244 */ nop
 /* 1248 */ lbu    $t6, 0x1E($s0)
@@ -1326,14 +1326,14 @@ glabel Nurse_func_10B4
 /* 127C */ sll    $t2, $t0, 26
 /* 1280 */ bltzl  $t2, .L12C4
 /* 1284 */ or     $v0, $zero, $zero
-/* 1288 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 1288 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 128C */ or     $a0, $s1, $zero
 /* 1290 */ lh     $a1, 0x3E0($s2)
 /* 1294 */ lw     $t3, 0x0($t3)
 /* 1298 */ addiu  $a2, $zero, -0x1
 /* 129C */ or     $a3, $zero, $zero
 /* 12A0 */ lw     $t4, 0x0($t3)
-/* 12A4 */ lw     $t9, 0x4C($t4)  # D_8008CA0C[18]
+/* 12A4 */ lw     $t9, 0x4C($t4)  # gDLL_baddiecontrol[18]
 /* 12A8 */ jalr   $t9
 /* 12AC */ nop
 /* 12B0 */ lbu    $t6, 0x1F($s0)

@@ -14,9 +14,9 @@ dll_got
 got_import func_80007EE0, 0x10
 got_import func_80008048, 0x14
 got_func   projlib_func_304, 0x18
-got_import func_800160E0, 0x1C
-got_import func_80016144, 0x20
-got_import func_80016110, 0x24
+got_import arctan2f, 0x1C
+got_import sinCosF_B, 0x20
+got_import sinCosF_A, 0x24
 got_import sqrtf, 0x28
 dll_gp_relocs
     .word projlib_func_18
@@ -100,7 +100,7 @@ glabel projlib_func_18
 /* 00F8 */ lw     $gp, 0x38($sp)
 /* 00FC */ sh     $v0, 0x54($sp)
 /* 0100 */ lwc1   $f8, 0x14($s0)
-/* 0104 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0104 */ lw     $t9, GOT_arctan2f($gp)
 /* 0108 */ lwc1   $f6, 0x8($s1)
 /* 010C */ lwc1   $f4, 0xC($s0)
 /* 0110 */ lwc1   $f18, 0x0($s1)
@@ -110,13 +110,13 @@ glabel projlib_func_18
 /* 0120 */ lw     $gp, 0x38($sp)
 /* 0124 */ sh     $v0, 0x56($sp)
 /* 0128 */ lh     $a0, 0x54($sp)
-/* 012C */ lw     $t9, GOT_func_80016144($gp)
+/* 012C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x38($sp)
 /* 013C */ lh     $a0, 0x56($sp)
 /* 0140 */ swc1   $f0, 0x40($sp)
-/* 0144 */ lw     $t9, GOT_func_80016110($gp)
+/* 0144 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ lwc1   $f12, 0x40($sp)
@@ -127,7 +127,7 @@ glabel projlib_func_18
 /* 0164 */ nop
 /* 0168 */ mul.s  $f4, $f0, $f18
 /* 016C */ swc1   $f4, 0x0($t0)
-/* 0170 */ lw     $t9, GOT_func_80016110($gp)
+/* 0170 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0174 */ lh     $a0, 0x54($sp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -136,14 +136,14 @@ glabel projlib_func_18
 /* 0188 */ lw     $gp, 0x38($sp)
 /* 018C */ mul.s  $f8, $f0, $f6
 /* 0190 */ swc1   $f8, 0x4($t1)
-/* 0194 */ lw     $t9, GOT_func_80016144($gp)
+/* 0194 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0198 */ lh     $a0, 0x54($sp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x38($sp)
 /* 01A8 */ lh     $a0, 0x56($sp)
 /* 01AC */ swc1   $f0, 0x40($sp)
-/* 01B0 */ lw     $t9, GOT_func_80016144($gp)
+/* 01B0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lwc1   $f12, 0x40($sp)
@@ -345,7 +345,7 @@ glabel projlib_func_304
 /* 0498 */ add.s  $f8, $f14, $f14
 .L49C:
 /* 049C */ mul.s  $f18, $f22, $f14
-/* 04A0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 04A0 */ lw     $t9, GOT_arctan2f($gp)
 /* 04A4 */ div.s  $f6, $f20, $f8
 /* 04A8 */ jalr   $t9
 /* 04AC */ sub.s  $f12, $f18, $f6

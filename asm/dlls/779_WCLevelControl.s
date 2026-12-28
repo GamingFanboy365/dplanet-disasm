@@ -34,19 +34,19 @@ got_import func_80030EF0, 0x14
 got_import func_80014670, 0x18
 got_import func_80000860, 0x1C
 got_import func_80000450, 0x20
-got_import D_8008C9F4, 0x24
-got_import D_8008C980, 0x28
+got_import gDLL_gameplay, 0x24
+got_import gDLL_newday, 0x28
 got_import func_80035000, 0x2C
 got_import func_80031080, 0x30
 got_import func_8004478C, 0x34
 got_func   WCLevelControl_func_464, 0x38
 got_func   WCLevelControl_func_BA8, 0x3C
 got_import D_8008C958, 0x40
-got_import D_8008C9A0, 0x44
+got_import gDLL_amseq2, 0x44
 got_import func_8000F64C, 0x48
 got_import func_8000F6CC, 0x4C
 got_import func_8000FAC8, 0x50
-got_import D_8008C97C, 0x54
+got_import gDLL_animseq, 0x54
 got_import func_8000FB1C, 0x58
 got_import bcopy, 0x5C
 dll_gp_relocs
@@ -258,11 +258,11 @@ glabel WCLevelControl_control
 /* 028C */ addiu  $t8, $zero, 0x1
 /* 0290 */ sw     $t8, 0xDC($s0)
 .L294:
-/* 0294 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0294 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0298 */ lb     $a0, 0xAC($s0)
 /* 029C */ lw     $t9, 0x0($t9)
 /* 02A0 */ lw     $t0, 0x0($t9)
-/* 02A4 */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 02A4 */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ addiu  $at, $zero, 0x1
@@ -289,11 +289,11 @@ glabel WCLevelControl_control
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x20($sp)
 .L304:
-/* 0304 */ lw     $t1, GOT_D_8008C980($gp)
+/* 0304 */ lw     $t1, GOT_gDLL_newday($gp)
 /* 0308 */ addiu  $a0, $sp, 0x30
 /* 030C */ lw     $t1, 0x0($t1)
 /* 0310 */ lw     $t2, 0x0($t1)
-/* 0314 */ lw     $t9, 0x24($t2)  # D_8008C980[8]
+/* 0314 */ lw     $t9, 0x24($t2)  # gDLL_newday[8]
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ beqz   $v0, .L35C
@@ -1560,7 +1560,7 @@ glabel WCLevelControl_func_1444
 /* 14A8 */ andi   $t9, $t8, 0x1
 /* 14AC */ beqz   $t9, .L1510
 /* 14B0 */ nop
-/* 14B4 */ lw     $t0, GOT_D_8008C9A0($gp)
+/* 14B4 */ lw     $t0, GOT_gDLL_amseq2($gp)
 /* 14B8 */ sw     $zero, 0x10($sp)
 /* 14BC */ or     $a0, $zero, $zero
 /* 14C0 */ lw     $t0, 0x0($t0)
@@ -1568,7 +1568,7 @@ glabel WCLevelControl_func_1444
 /* 14C8 */ or     $a2, $zero, $zero
 /* 14CC */ lw     $t1, 0x0($t0)
 /* 14D0 */ or     $a3, $zero, $zero
-/* 14D4 */ lw     $t9, 0x4($t1)  # D_8008C9A0[0]
+/* 14D4 */ lw     $t9, 0x4($t1)  # gDLL_amseq2[0]
 /* 14D8 */ jalr   $t9
 /* 14DC */ nop
 /* 14E0 */ lw     $gp, 0x20($sp)
@@ -1591,7 +1591,7 @@ glabel WCLevelControl_func_1444
 /* 1520 */ beqz   $v0, .L15F0
 /* 1524 */ lw     $gp, 0x20($sp)
 /* 1528 */ lbu    $t2, 0x5($s0)
-/* 152C */ lw     $t4, GOT_D_8008C9A0($gp)
+/* 152C */ lw     $t4, GOT_gDLL_amseq2($gp)
 /* 1530 */ or     $a0, $zero, $zero
 /* 1534 */ ori    $t3, $t2, 0x4
 /* 1538 */ sb     $t3, 0x5($s0)
@@ -1601,7 +1601,7 @@ glabel WCLevelControl_func_1444
 /* 1548 */ lw     $t5, 0x0($t4)
 /* 154C */ or     $a2, $zero, $zero
 /* 1550 */ or     $a3, $zero, $zero
-/* 1554 */ lw     $t9, 0x4($t5)  # D_8008C9A0[0]
+/* 1554 */ lw     $t9, 0x4($t5)  # gDLL_amseq2[0]
 /* 1558 */ jalr   $t9
 /* 155C */ nop
 /* 1560 */ lw     $gp, 0x20($sp)
@@ -1615,13 +1615,13 @@ glabel WCLevelControl_func_1444
 /* 1580 */ nop
 /* 1584 */ beqz   $v0, .L15C0
 /* 1588 */ lw     $gp, 0x20($sp)
-/* 158C */ lw     $t6, GOT_D_8008C97C($gp)
+/* 158C */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 1590 */ or     $a0, $zero, $zero
 /* 1594 */ lw     $a1, 0x28($sp)
 /* 1598 */ lw     $t6, 0x0($t6)
 /* 159C */ addiu  $a2, $zero, -0x1
 /* 15A0 */ lw     $t7, 0x0($t6)
-/* 15A4 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 15A4 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 15A8 */ jalr   $t9
 /* 15AC */ nop
 /* 15B0 */ lw     $gp, 0x20($sp)
@@ -1629,13 +1629,13 @@ glabel WCLevelControl_func_1444
 /* 15B8 */ b      .L1668
 /* 15BC */ sb     $t8, 0x4($s0)
 .L15C0:
-/* 15C0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 15C0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 15C4 */ addiu  $a0, $zero, 0x1
 /* 15C8 */ lw     $a1, 0x28($sp)
 /* 15CC */ lw     $t0, 0x0($t0)
 /* 15D0 */ addiu  $a2, $zero, -0x1
 /* 15D4 */ lw     $t1, 0x0($t0)
-/* 15D8 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 15D8 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 15DC */ jalr   $t9
 /* 15E0 */ nop
 /* 15E4 */ lw     $gp, 0x20($sp)
@@ -1647,7 +1647,7 @@ glabel WCLevelControl_func_1444
 /* 15F8 */ nop
 /* 15FC */ beqz   $v0, .L1668
 /* 1600 */ lw     $gp, 0x20($sp)
-/* 1604 */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 1604 */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 1608 */ sw     $zero, 0x10($sp)
 /* 160C */ or     $a0, $zero, $zero
 /* 1610 */ lw     $t2, 0x0($t2)
@@ -1655,7 +1655,7 @@ glabel WCLevelControl_func_1444
 /* 1618 */ or     $a2, $zero, $zero
 /* 161C */ lw     $t3, 0x0($t2)
 /* 1620 */ or     $a3, $zero, $zero
-/* 1624 */ lw     $t9, 0x4($t3)  # D_8008C9A0[0]
+/* 1624 */ lw     $t9, 0x4($t3)  # gDLL_amseq2[0]
 /* 1628 */ jalr   $t9
 /* 162C */ nop
 /* 1630 */ lw     $gp, 0x20($sp)
@@ -1680,7 +1680,7 @@ glabel WCLevelControl_func_1444
 /* 1674 */ andi   $t5, $t4, 0x1
 /* 1678 */ beqz   $t5, .L16DC
 /* 167C */ nop
-/* 1680 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 1680 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 1684 */ sw     $zero, 0x10($sp)
 /* 1688 */ or     $a0, $zero, $zero
 /* 168C */ lw     $t6, 0x0($t6)
@@ -1688,7 +1688,7 @@ glabel WCLevelControl_func_1444
 /* 1694 */ or     $a2, $zero, $zero
 /* 1698 */ lw     $t7, 0x0($t6)
 /* 169C */ or     $a3, $zero, $zero
-/* 16A0 */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 16A0 */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 16A4 */ jalr   $t9
 /* 16A8 */ nop
 /* 16AC */ lw     $gp, 0x20($sp)
@@ -1711,7 +1711,7 @@ glabel WCLevelControl_func_1444
 /* 16EC */ beqz   $v0, .L17BC
 /* 16F0 */ lw     $gp, 0x20($sp)
 /* 16F4 */ lbu    $t8, 0x5($s0)
-/* 16F8 */ lw     $t1, GOT_D_8008C9A0($gp)
+/* 16F8 */ lw     $t1, GOT_gDLL_amseq2($gp)
 /* 16FC */ or     $a0, $zero, $zero
 /* 1700 */ ori    $t0, $t8, 0x8
 /* 1704 */ sb     $t0, 0x5($s0)
@@ -1721,7 +1721,7 @@ glabel WCLevelControl_func_1444
 /* 1714 */ lw     $t2, 0x0($t1)
 /* 1718 */ or     $a2, $zero, $zero
 /* 171C */ or     $a3, $zero, $zero
-/* 1720 */ lw     $t9, 0x4($t2)  # D_8008C9A0[0]
+/* 1720 */ lw     $t9, 0x4($t2)  # gDLL_amseq2[0]
 /* 1724 */ jalr   $t9
 /* 1728 */ nop
 /* 172C */ lw     $gp, 0x20($sp)
@@ -1735,13 +1735,13 @@ glabel WCLevelControl_func_1444
 /* 174C */ nop
 /* 1750 */ beqz   $v0, .L178C
 /* 1754 */ lw     $gp, 0x20($sp)
-/* 1758 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 1758 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 175C */ or     $a0, $zero, $zero
 /* 1760 */ lw     $a1, 0x28($sp)
 /* 1764 */ lw     $t3, 0x0($t3)
 /* 1768 */ addiu  $a2, $zero, -0x1
 /* 176C */ lw     $t4, 0x0($t3)
-/* 1770 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 1770 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 1774 */ jalr   $t9
 /* 1778 */ nop
 /* 177C */ lw     $gp, 0x20($sp)
@@ -1749,13 +1749,13 @@ glabel WCLevelControl_func_1444
 /* 1784 */ b      .L1834
 /* 1788 */ sb     $t5, 0x4($s0)
 .L178C:
-/* 178C */ lw     $t6, GOT_D_8008C97C($gp)
+/* 178C */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 1790 */ addiu  $a0, $zero, 0x1
 /* 1794 */ lw     $a1, 0x28($sp)
 /* 1798 */ lw     $t6, 0x0($t6)
 /* 179C */ addiu  $a2, $zero, -0x1
 /* 17A0 */ lw     $t7, 0x0($t6)
-/* 17A4 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 17A4 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 17A8 */ jalr   $t9
 /* 17AC */ nop
 /* 17B0 */ lw     $gp, 0x20($sp)
@@ -1767,7 +1767,7 @@ glabel WCLevelControl_func_1444
 /* 17C4 */ nop
 /* 17C8 */ beqz   $v0, .L1834
 /* 17CC */ lw     $gp, 0x20($sp)
-/* 17D0 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 17D0 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 17D4 */ sw     $zero, 0x10($sp)
 /* 17D8 */ or     $a0, $zero, $zero
 /* 17DC */ lw     $t8, 0x0($t8)
@@ -1775,7 +1775,7 @@ glabel WCLevelControl_func_1444
 /* 17E4 */ or     $a2, $zero, $zero
 /* 17E8 */ lw     $t0, 0x0($t8)
 /* 17EC */ or     $a3, $zero, $zero
-/* 17F0 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 17F0 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 17F4 */ jalr   $t9
 /* 17F8 */ nop
 /* 17FC */ lw     $gp, 0x20($sp)
@@ -1872,11 +1872,11 @@ glabel WCLevelControl_func_1928
 /* 1940 */ sw     $ra, 0x24($sp)
 /* 1944 */ sw     $gp, 0x20($sp)
 /* 1948 */ sw     $a0, 0x38($sp)
-/* 194C */ lw     $t6, GOT_D_8008C980($gp)
+/* 194C */ lw     $t6, GOT_gDLL_newday($gp)
 /* 1950 */ addiu  $a0, $sp, 0x30
 /* 1954 */ lw     $t6, 0x0($t6)
 /* 1958 */ lw     $t7, 0x0($t6)
-/* 195C */ lw     $t9, 0x24($t7)  # D_8008C980[8]
+/* 195C */ lw     $t9, 0x24($t7)  # gDLL_newday[8]
 /* 1960 */ jalr   $t9
 /* 1964 */ nop
 /* 1968 */ sb     $v0, 0x37($sp)
@@ -1887,7 +1887,7 @@ glabel WCLevelControl_func_1928
 /* 197C */ addiu  $at, $zero, 0x6
 /* 1980 */ bnel   $v1, $at, .L1AFC
 /* 1984 */ lbu    $t6, 0x5($s0)
-/* 1988 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 1988 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 198C */ sw     $zero, 0x10($sp)
 /* 1990 */ or     $a0, $zero, $zero
 /* 1994 */ lw     $t8, 0x0($t8)
@@ -1895,7 +1895,7 @@ glabel WCLevelControl_func_1928
 /* 199C */ or     $a2, $zero, $zero
 /* 19A0 */ lw     $t0, 0x0($t8)
 /* 19A4 */ or     $a3, $zero, $zero
-/* 19A8 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 19A8 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 19AC */ jalr   $t9
 /* 19B0 */ nop
 /* 19B4 */ lw     $gp, 0x20($sp)
@@ -1919,7 +1919,7 @@ glabel WCLevelControl_func_1928
 /* 19F8 */ nop
 /* 19FC */ beqz   $v0, .L1AF0
 /* 1A00 */ lw     $gp, 0x20($sp)
-/* 1A04 */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 1A04 */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 1A08 */ sw     $zero, 0x10($sp)
 /* 1A0C */ or     $a0, $zero, $zero
 /* 1A10 */ lw     $t2, 0x0($t2)
@@ -1927,7 +1927,7 @@ glabel WCLevelControl_func_1928
 /* 1A18 */ or     $a2, $zero, $zero
 /* 1A1C */ lw     $t3, 0x0($t2)
 /* 1A20 */ or     $a3, $zero, $zero
-/* 1A24 */ lw     $t9, 0x4($t3)  # D_8008C9A0[0]
+/* 1A24 */ lw     $t9, 0x4($t3)  # gDLL_amseq2[0]
 /* 1A28 */ jalr   $t9
 /* 1A2C */ nop
 /* 1A30 */ lw     $gp, 0x20($sp)

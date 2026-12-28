@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9C4, 0x18
+got_import gDLL_partfx, 0x18
 got_import func_80023914, 0x1C
 got_import func_8001621C, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_amsfx, 0x24
 got_import func_80025F40, 0x28
 got_import func_80014670, 0x2C
 got_import func_800233F4, 0x30
 got_import func_800213EC, 0x34
-got_import D_8008C9B4, 0x38
+got_import gDLL_expgfx, 0x38
 got_import func_80022338, 0x3C
 dll_gp_relocs
     .word VFP_statueball_control
@@ -92,7 +92,7 @@ glabel VFP_statueball_control
 /* 00B4 */ nop
 /* 00B8 */ beqz   $v0, .LFC
 /* 00BC */ lw     $gp, 0x30($sp)
-/* 00C0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 00C0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 00C4 */ addiu  $t5, $zero, -0x1
 /* 00C8 */ sw     $t5, 0x10($sp)
 /* 00CC */ lw     $t6, 0x0($t6)
@@ -101,14 +101,14 @@ glabel VFP_statueball_control
 /* 00D8 */ lw     $t8, 0x0($t6)
 /* 00DC */ addiu  $a1, $zero, 0x3A7
 /* 00E0 */ or     $a2, $zero, $zero
-/* 00E4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 00E4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 00E8 */ or     $a3, $zero, $zero
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ b      .L134
 /* 00F8 */ lw     $gp, 0x30($sp)
 .LFC:
-/* 00FC */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 00FC */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0100 */ addiu  $t0, $zero, -0x1
 /* 0104 */ sw     $t0, 0x10($sp)
 /* 0108 */ lw     $t7, 0x0($t7)
@@ -117,7 +117,7 @@ glabel VFP_statueball_control
 /* 0114 */ lw     $t1, 0x0($t7)
 /* 0118 */ addiu  $a1, $zero, 0x396
 /* 011C */ or     $a2, $zero, $zero
-/* 0120 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0120 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0124 */ or     $a3, $zero, $zero
 /* 0128 */ jalr   $t9
 /* 012C */ nop
@@ -147,7 +147,7 @@ glabel VFP_statueball_control
 /* 0188 */ lbu    $t2, 0xD($s1)
 /* 018C */ beqz   $t2, .L214
 /* 0190 */ nop
-/* 0194 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0194 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0198 */ sw     $zero, 0x10($sp)
 /* 019C */ sw     $zero, 0x14($sp)
 /* 01A0 */ lw     $t3, 0x0($t3)
@@ -156,7 +156,7 @@ glabel VFP_statueball_control
 /* 01AC */ lw     $t4, 0x0($t3)
 /* 01B0 */ addiu  $a1, $zero, 0x1D3
 /* 01B4 */ addiu  $a2, $zero, 0x7F
-/* 01B8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 01B8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 01BC */ addiu  $a3, $s1, 0x8
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
@@ -172,10 +172,10 @@ glabel VFP_statueball_control
 /* 01E8 */ lbu    $t5, 0xD($s1)
 /* 01EC */ beqz   $t5, .L214
 /* 01F0 */ nop
-/* 01F4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 01F4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 01F8 */ lw     $t6, 0x0($t6)
 /* 01FC */ lw     $t8, 0x0($t6)
-/* 0200 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0200 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ lw     $gp, 0x30($sp)
@@ -248,7 +248,7 @@ glabel VFP_statueball_control
 /* 0310 */ lbu    $t0, 0xE($s1)
 /* 0314 */ beqz   $t0, .L358
 /* 0318 */ nop
-/* 031C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0320 */ sb     $zero, 0xE($s1)
 /* 0324 */ sw     $zero, 0x18($sp)
 /* 0328 */ lw     $t7, 0x0($t7)
@@ -257,7 +257,7 @@ glabel VFP_statueball_control
 /* 0334 */ lw     $t1, 0x0($t7)
 /* 0338 */ or     $a0, $s0, $zero
 /* 033C */ addiu  $a1, $zero, 0x424
-/* 0340 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0340 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0344 */ addiu  $a2, $zero, 0x7F
 /* 0348 */ or     $a3, $zero, $zero
 /* 034C */ jalr   $t9
@@ -350,7 +350,7 @@ glabel VFP_statueball_control
 /* 0494 */ beqz   $v0, .L5E4
 /* 0498 */ or     $v1, $zero, $zero
 .L49C:
-/* 049C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 049C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 04A0 */ addiu  $t5, $zero, -0x1
 /* 04A4 */ sw     $t5, 0x10($sp)
 /* 04A8 */ lw     $t4, 0x0($t4)
@@ -359,7 +359,7 @@ glabel VFP_statueball_control
 /* 04B4 */ lw     $t8, 0x0($t4)
 /* 04B8 */ or     $a0, $s0, $zero
 /* 04BC */ addiu  $a1, $zero, 0x392
-/* 04C0 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04C0 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04C4 */ or     $a2, $zero, $zero
 /* 04C8 */ or     $a3, $zero, $zero
 /* 04CC */ jalr   $t9
@@ -438,20 +438,20 @@ glabel VFP_statueball_control
 /* 05E4 */ lw     $a0, 0x8($s1)
 /* 05E8 */ beqz   $a0, .L610
 /* 05EC */ nop
-/* 05F0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 05F4 */ lw     $t9, 0x0($t9)
 /* 05F8 */ lw     $t0, 0x0($t9)
-/* 05FC */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 05FC */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
 /* 0608 */ lw     $gp, 0x30($sp)
 /* 060C */ sw     $zero, 0x8($s1)
 .L610:
-/* 0610 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0610 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0614 */ or     $a0, $s0, $zero
 /* 0618 */ lw     $t7, 0x0($t7)
 /* 061C */ lw     $t1, 0x0($t7)
-/* 0620 */ lw     $t9, 0x14($t1)  # D_8008C9B4[4]
+/* 0620 */ lw     $t9, 0x14($t1)  # gDLL_expgfx[4]
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lh     $a0, 0x4($s1)
@@ -521,10 +521,10 @@ glabel VFP_statueball_free
 /* 06F4 */ sw     $ra, 0x1C($sp)
 /* 06F8 */ sw     $gp, 0x18($sp)
 /* 06FC */ sw     $a1, 0x24($sp)
-/* 0700 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0700 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0704 */ lw     $t6, 0x0($t6)
 /* 0708 */ lw     $t7, 0x0($t6)
-/* 070C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 070C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ lw     $gp, 0x18($sp)

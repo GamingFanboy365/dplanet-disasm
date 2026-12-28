@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_80000860, 0x18
 got_import func_80000450, 0x1C
 got_import func_80023914, 0x20
@@ -68,18 +68,18 @@ glabel VFP_LevelContro_setup
 /* 0054 */ lw     $gp, 0x20($sp)
 /* 0058 */ lb     $a0, 0xAC($s0)
 /* 005C */ addiu  $a1, $zero, 0x1
-/* 0060 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0060 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0064 */ lw     $t6, 0x0($t6)
 /* 0068 */ lw     $t7, 0x0($t6)
-/* 006C */ lw     $t9, 0x44($t7)  # D_8008C9F4[16]
+/* 006C */ lw     $t9, 0x44($t7)  # gDLL_gameplay[16]
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ lb     $a0, 0xAC($s0)
-/* 0080 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0080 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0084 */ lw     $t8, 0x0($t8)
 /* 0088 */ lw     $t0, 0x0($t8)
-/* 008C */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 008C */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ beqz   $v0, .LC4
@@ -217,10 +217,10 @@ glabel VFP_LevelContro_control
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
 /* 0294 */ lb     $a0, 0xAC($s0)
-/* 0298 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0298 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 029C */ lw     $t6, 0x0($t6)
 /* 02A0 */ lw     $t7, 0x0($t6)
-/* 02A4 */ lw     $t9, 0x40($t7)  # D_8008C9F4[15]
+/* 02A4 */ lw     $t9, 0x40($t7)  # gDLL_gameplay[15]
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x20($sp)
@@ -231,10 +231,10 @@ glabel VFP_LevelContro_control
 /* 02C4 */ addiu  $a0, $a0, %lo(ro_0)
 /* 02C8 */ lw     $gp, 0x20($sp)
 /* 02CC */ lb     $a0, 0xAC($s0)
-/* 02D0 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 02D0 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 02D4 */ lw     $t8, 0x0($t8)
 /* 02D8 */ lw     $t0, 0x0($t8)
-/* 02DC */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 02DC */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ beqz   $v0, .L850

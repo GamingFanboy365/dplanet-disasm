@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import func_800233F4, 0x24
@@ -138,7 +138,7 @@ glabel GPSH_ObjCreator_control
 /* 0178 */ lw     $gp, 0x30($sp)
 /* 017C */ sw     $zero, 0x10($sp)
 /* 0180 */ sw     $zero, 0x14($sp)
-/* 0184 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0184 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0188 */ sw     $zero, 0x18($sp)
 /* 018C */ or     $a0, $zero, $zero
 /* 0190 */ lw     $t8, 0x0($t8)
@@ -146,7 +146,7 @@ glabel GPSH_ObjCreator_control
 /* 0198 */ addiu  $a2, $zero, 0x7F
 /* 019C */ lw     $t0, 0x0($t8)
 /* 01A0 */ or     $a3, $zero, $zero
-/* 01A4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 01A4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x30($sp)
@@ -202,7 +202,7 @@ glabel GPSH_ObjCreator_control
 /* 0270 */ lw     $gp, 0x30($sp)
 /* 0274 */ sw     $zero, 0x10($sp)
 /* 0278 */ sw     $zero, 0x14($sp)
-/* 027C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 027C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0280 */ sw     $zero, 0x18($sp)
 /* 0284 */ or     $a0, $zero, $zero
 /* 0288 */ lw     $t7, 0x0($t7)
@@ -210,7 +210,7 @@ glabel GPSH_ObjCreator_control
 /* 0290 */ addiu  $a2, $zero, 0x7F
 /* 0294 */ lw     $t8, 0x0($t7)
 /* 0298 */ or     $a3, $zero, $zero
-/* 029C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 029C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x30($sp)

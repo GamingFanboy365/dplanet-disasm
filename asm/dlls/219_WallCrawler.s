@@ -17,20 +17,20 @@ dll_export WallCrawler_func_4BC  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import func_80035000, 0x18
 got_import func_80031080, 0x1C
 got_import func_80022338, 0x20
 got_import func_800147EC, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import sqrtf, 0x2C
 got_import func_80032A08, 0x30
 got_import func_80023914, 0x34
 got_import D_8008C958, 0x38
 got_import func_800053B0, 0x3C
-got_import D_8008C9E4, 0x40
-got_import func_800160E0, 0x44
+got_import gDLL_curves, 0x40
+got_import arctan2f, 0x44
 got_import func_80023D30, 0x48
 got_import D_8008C950, 0x4C
 got_import func_80014670, 0x50
@@ -149,7 +149,7 @@ glabel WallCrawler_setup
 /* 012C */ andi   $v0, $t8, 0xFF
 /* 0130 */ lb     $t0, 0x28($a1)
 .L134:
-/* 0134 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0134 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0138 */ lui    $at, 0x41A0
 /* 013C */ sll    $t1, $t0, 8
 /* 0140 */ sh     $t1, 0x2($a0)
@@ -167,20 +167,20 @@ glabel WallCrawler_setup
 /* 0170 */ lw     $t7, 0x0($t6)
 /* 0174 */ or     $a2, $s0, $zero
 /* 0178 */ addiu  $a3, $zero, 0x4
-/* 017C */ lw     $t9, 0x58($t7)  # D_8008CA0C[21]
+/* 017C */ lw     $t9, 0x58($t7)  # gDLL_baddiecontrol[21]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x28($sp)
 /* 018C */ lw     $a0, 0x30($sp)
 /* 0190 */ or     $a1, $s0, $zero
 /* 0194 */ lw     $t8, GOT_text($gp)
-/* 0198 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0198 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 019C */ or     $a2, $zero, $zero
 /* 01A0 */ addiu  $t8, $t8, %lo(WallCrawler_func_4CC)
 /* 01A4 */ sw     $t8, 0xBC($a0)
 /* 01A8 */ lw     $t0, 0x0($t0)
 /* 01AC */ lw     $t1, 0x0($t0)
-/* 01B0 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 01B0 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lhu    $t2, 0x3E2($s0)
@@ -232,7 +232,7 @@ glabel WallCrawler_control
 /* 0260 */ andi   $t0, $t9, 0x2
 /* 0264 */ beqz   $t0, .L2B8
 /* 0268 */ nop
-/* 026C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 026C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0270 */ lh     $a3, 0x39E($s0)
 /* 0274 */ sw     $t2, 0x20($sp)
 /* 0278 */ lw     $t3, 0x0($t3)
@@ -243,7 +243,7 @@ glabel WallCrawler_control
 /* 028C */ lw     $t4, 0x0($t3)
 /* 0290 */ or     $a0, $s1, $zero
 /* 0294 */ or     $a1, $s0, $zero
-/* 0298 */ lw     $t9, 0x28($t4)  # D_8008CA0C[9]
+/* 0298 */ lw     $t9, 0x28($t4)  # gDLL_baddiecontrol[9]
 /* 029C */ addiu  $a2, $s0, 0x34C
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
@@ -252,13 +252,13 @@ glabel WallCrawler_control
 /* 02B0 */ andi   $t6, $t5, 0xFFFD
 /* 02B4 */ sh     $t6, 0x3B2($s0)
 .L2B8:
-/* 02B8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 02B8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 02BC */ or     $a0, $s1, $zero
 /* 02C0 */ or     $a1, $s0, $zero
 /* 02C4 */ lw     $t7, 0x0($t7)
 /* 02C8 */ addiu  $a2, $zero, 0x1
 /* 02CC */ lw     $t8, 0x0($t7)
-/* 02D0 */ lw     $t9, 0x30($t8)  # D_8008CA0C[11]
+/* 02D0 */ lw     $t9, 0x30($t8)  # gDLL_baddiecontrol[11]
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
 /* 02DC */ beqz   $v0, .L320
@@ -294,13 +294,13 @@ glabel WallCrawler_update
 /* 0340 */ addiu  $sp, $sp, -0x20
 /* 0344 */ sw     $ra, 0x1C($sp)
 /* 0348 */ sw     $gp, 0x18($sp)
-/* 034C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 034C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0350 */ lw     $a2, GOT_bss($gp)
 /* 0354 */ lw     $a1, 0xB8($a0)
 /* 0358 */ lw     $t6, 0x0($t6)
 /* 035C */ addiu  $a2, $a2, %lo(bss_0)
 /* 0360 */ lw     $t7, 0x0($t6)
-/* 0364 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0364 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x18($sp)
@@ -367,13 +367,13 @@ glabel WallCrawler_free
 /* 0448 */ lw     $gp, 0x18($sp)
 /* 044C */ sw     $zero, 0xC8($a3)
 .L450:
-/* 0450 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0450 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0454 */ or     $a0, $a3, $zero
 /* 0458 */ lw     $a1, 0x24($sp)
 /* 045C */ lw     $t7, 0x0($t7)
 /* 0460 */ addiu  $a2, $zero, 0x1
 /* 0464 */ lw     $t8, 0x0($t7)
-/* 0468 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0468 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 046C */ jalr   $t9
 /* 0470 */ nop
 /* 0474 */ lw     $gp, 0x18($sp)
@@ -437,13 +437,13 @@ glabel WallCrawler_func_4CC
 /* 0520 */ addiu  $at, $zero, -0x1
 /* 0524 */ beql   $v0, $at, .L72C
 /* 0528 */ addiu  $at, $zero, -0x1
-/* 052C */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 052C */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0530 */ or     $a0, $s1, $zero
 /* 0534 */ or     $a1, $s0, $zero
 /* 0538 */ lw     $t8, 0x0($t8)
 /* 053C */ addiu  $a2, $zero, 0x1
 /* 0540 */ lw     $t9, 0x0($t8)
-/* 0544 */ lw     $t9, 0x30($t9)  # D_8008CA0C[11]
+/* 0544 */ lw     $t9, 0x30($t9)  # gDLL_baddiecontrol[11]
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ bnez   $v0, .L560
@@ -467,13 +467,13 @@ glabel WallCrawler_func_4CC
 /* 0594 */ nop
 /* 0598 */ beqz   $v0, .L5D0
 /* 059C */ lw     $gp, 0x28($sp)
-/* 05A0 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 05A0 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 05A4 */ lw     $t0, 0x34($sp)
 /* 05A8 */ lw     $a0, 0x40($sp)
 /* 05AC */ lw     $t1, 0x0($t1)
 /* 05B0 */ lh     $a1, 0x2C($t0)
 /* 05B4 */ lw     $t2, 0x0($t1)
-/* 05B8 */ lw     $t9, 0x58($t2)  # D_8008C97C[21]
+/* 05B8 */ lw     $t9, 0x58($t2)  # gDLL_animseq[21]
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ lw     $gp, 0x28($sp)
@@ -502,7 +502,7 @@ glabel WallCrawler_func_4CC
 /* 0618 */ lw     $gp, 0x28($sp)
 /* 061C */ bne    $t4, $at, .L678
 /* 0620 */ addiu  $t5, $zero, 0x5
-/* 0624 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 0624 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 0628 */ lw     $t6, GOT_bss($gp)
 /* 062C */ lw     $t7, GOT_bss($gp)
 /* 0630 */ sh     $t5, 0x268($s0)
@@ -514,7 +514,7 @@ glabel WallCrawler_func_4CC
 /* 0648 */ lw     $t0, 0x0($t8)
 /* 064C */ lui    $at, 0x3F80
 /* 0650 */ mtc1   $at, $f0
-/* 0654 */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 0654 */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0658 */ or     $a0, $s1, $zero
 /* 065C */ mfc1   $a2, $f0
 /* 0660 */ mfc1   $a3, $f0
@@ -527,7 +527,7 @@ glabel WallCrawler_func_4CC
 /* 0678 */ b      .L728
 /* 067C */ lh     $v0, 0xB4($s1)
 .L680:
-/* 0680 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 0680 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0684 */ lw     $t2, GOT_bss($gp)
 /* 0688 */ sw     $zero, 0x14($sp)
 /* 068C */ lw     $t3, 0x0($t3)
@@ -536,14 +536,14 @@ glabel WallCrawler_func_4CC
 /* 0698 */ lw     $t4, 0x0($t3)
 /* 069C */ lw     $a3, GOT_bss($gp)
 /* 06A0 */ or     $a0, $s1, $zero
-/* 06A4 */ lw     $t9, 0x34($t4)  # D_8008CA0C[12]
+/* 06A4 */ lw     $t9, 0x34($t4)  # gDLL_baddiecontrol[12]
 /* 06A8 */ lw     $a1, 0x40($sp)
 /* 06AC */ or     $a2, $s0, $zero
 /* 06B0 */ jalr   $t9
 /* 06B4 */ addiu  $a3, $a3, %lo(bss_0)
 /* 06B8 */ beqz   $v0, .L6F0
 /* 06BC */ lw     $gp, 0x28($sp)
-/* 06C0 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 06C0 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 06C4 */ lui    $a2, 0x3E2E
 /* 06C8 */ ori    $a2, $a2, 0x147B
 /* 06CC */ lw     $t5, 0x0($t5)
@@ -551,7 +551,7 @@ glabel WallCrawler_func_4CC
 /* 06D4 */ or     $a1, $s0, $zero
 /* 06D8 */ lw     $t6, 0x0($t5)
 /* 06DC */ addiu  $a3, $zero, 0x1
-/* 06E0 */ lw     $t9, 0x2C($t6)  # D_8008CA0C[10]
+/* 06E0 */ lw     $t9, 0x2C($t6)  # gDLL_baddiecontrol[10]
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lw     $gp, 0x28($sp)
@@ -654,7 +654,7 @@ glabel WallCrawler_func_768
 /* 0848 */ nop
 /* 084C */ sw     $t1, 0x10($sp)
 /* 0850 */ lh     $t2, 0x3A6($s0)
-/* 0854 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0854 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0858 */ or     $a0, $s1, $zero
 /* 085C */ sw     $t2, 0x14($sp)
 /* 0860 */ lh     $t3, 0x3A4($s0)
@@ -664,12 +664,12 @@ glabel WallCrawler_func_768
 /* 0870 */ lw     $t5, 0x0($t4)
 /* 0874 */ addiu  $a2, $s0, 0x3B2
 /* 0878 */ addiu  $a3, $zero, 0x2
-/* 087C */ lw     $t9, 0x3C($t5)  # D_8008CA0C[14]
+/* 087C */ lw     $t9, 0x3C($t5)  # gDLL_baddiecontrol[14]
 /* 0880 */ jalr   $t9
 /* 0884 */ nop
 /* 0888 */ lw     $gp, 0x38($sp)
 .L88C:
-/* 088C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 088C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0890 */ lh     $a3, 0x39E($s0)
 /* 0894 */ addiu  $a2, $s0, 0x34C
 /* 0898 */ lw     $t7, 0x0($t7)
@@ -682,13 +682,13 @@ glabel WallCrawler_func_768
 /* 08B4 */ lw     $t8, 0x0($t7)
 /* 08B8 */ or     $a0, $s1, $zero
 /* 08BC */ or     $a1, $s2, $zero
-/* 08C0 */ lw     $t9, 0x54($t8)  # D_8008CA0C[20]
+/* 08C0 */ lw     $t9, 0x54($t8)  # gDLL_baddiecontrol[20]
 /* 08C4 */ jalr   $t9
 /* 08C8 */ nop
 /* 08CC */ lw     $gp, 0x38($sp)
 /* 08D0 */ lh     $a3, 0x39E($s0)
 /* 08D4 */ addiu  $t2, $zero, 0x1
-/* 08D8 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 08D8 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 08DC */ lw     $t0, GOT_data($gp)
 /* 08E0 */ lw     $t1, GOT_data($gp)
 /* 08E4 */ lw     $t4, 0x0($t4)
@@ -703,7 +703,7 @@ glabel WallCrawler_func_768
 /* 0908 */ lw     $t5, 0x0($t4)
 /* 090C */ lw     $a2, 0x44($sp)
 /* 0910 */ or     $a0, $s1, $zero
-/* 0914 */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 0914 */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 0918 */ or     $a1, $s2, $zero
 /* 091C */ jalr   $t9
 /* 0920 */ nop
@@ -753,13 +753,13 @@ glabel WallCrawler_func_964
 /* 09C4 */ nop
 /* 09C8 */ add.s  $f4, $f4, $f6
 .L9CC:
-/* 09CC */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 09CC */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 09D0 */ sw     $v1, 0x34($sp)
 /* 09D4 */ mfc1   $a2, $f4
 /* 09D8 */ lw     $t8, 0x0($t8)
 /* 09DC */ addiu  $a3, $zero, 0x1
 /* 09E0 */ lw     $t9, 0x0($t8)
-/* 09E4 */ lw     $t9, 0x44($t9)  # D_8008CA0C[16]
+/* 09E4 */ lw     $t9, 0x44($t9)  # gDLL_baddiecontrol[16]
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $gp, 0x28($sp)
@@ -775,11 +775,11 @@ glabel WallCrawler_func_964
 /* 0A18 */ sw     $zero, 0x2C8($s1)
 /* 0A1C */ beql   $a0, $zero, .LA48
 /* 0A20 */ addiu  $t4, $zero, 0x1
-/* 0A24 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0A24 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0A28 */ lh     $a1, 0x24($v1)
 /* 0A2C */ lw     $t2, 0x0($t2)
 /* 0A30 */ lw     $t3, 0x0($t2)
-/* 0A34 */ lw     $t9, 0x58($t3)  # D_8008C97C[21]
+/* 0A34 */ lw     $t9, 0x58($t3)  # gDLL_animseq[21]
 /* 0A38 */ jalr   $t9
 /* 0A3C */ nop
 /* 0A40 */ lw     $gp, 0x28($sp)
@@ -789,7 +789,7 @@ glabel WallCrawler_func_964
 /* 0A4C */ sb     $t4, 0x3B4($s2)
 /* 0A50 */ sw     $zero, 0x2C8($s1)
 .LA54:
-/* 0A54 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0A54 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0A58 */ lui    $a2, 0x3E2E
 /* 0A5C */ ori    $a2, $a2, 0x147B
 /* 0A60 */ lw     $t5, 0x0($t5)
@@ -797,13 +797,13 @@ glabel WallCrawler_func_964
 /* 0A68 */ or     $a1, $s1, $zero
 /* 0A6C */ lw     $t6, 0x0($t5)
 /* 0A70 */ addiu  $a3, $zero, 0x1
-/* 0A74 */ lw     $t9, 0x2C($t6)  # D_8008CA0C[10]
+/* 0A74 */ lw     $t9, 0x2C($t6)  # gDLL_baddiecontrol[10]
 /* 0A78 */ jalr   $t9
 /* 0A7C */ nop
 /* 0A80 */ lw     $gp, 0x28($sp)
 /* 0A84 */ lw     $t7, 0xC0($s0)
 /* 0A88 */ or     $a0, $s0, $zero
-/* 0A8C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0A8C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0A90 */ lw     $t8, GOT_bss($gp)
 /* 0A94 */ lw     $t0, GOT_bss($gp)
 /* 0A98 */ sw     $t7, 0x3AC($s2)
@@ -817,7 +817,7 @@ glabel WallCrawler_func_964
 /* 0AB8 */ lw     $t2, 0x0($t1)
 /* 0ABC */ lwc1   $f0, 0x0($at)
 /* 0AC0 */ or     $a1, $s1, $zero
-/* 0AC4 */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 0AC4 */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 0AC8 */ mfc1   $a2, $f0
 /* 0ACC */ mfc1   $a3, $f0
 /* 0AD0 */ jalr   $t9
@@ -862,12 +862,12 @@ glabel WallCrawler_func_AFC
 /* 0B64 */ beqz   $t9, .LBA4
 /* 0B68 */ nop
 .LB6C:
-/* 0B6C */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 0B6C */ lw     $t0, GOT_gDLL_curves($gp)
 /* 0B70 */ sw     $a3, 0x2C($sp)
 /* 0B74 */ or     $a0, $s0, $zero
 /* 0B78 */ lw     $t0, 0x0($t0)
 /* 0B7C */ lw     $t1, 0x0($t0)
-/* 0B80 */ lw     $t9, 0x90($t1)  # D_8008C9E4[35]
+/* 0B80 */ lw     $t9, 0x90($t1)  # gDLL_curves[35]
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ lw     $gp, 0x20($sp)
@@ -881,7 +881,7 @@ glabel WallCrawler_func_AFC
 /* 0BA8 */ lw     $t4, 0x30($sp)
 /* 0BAC */ lwc1   $f4, %lo(ro_0)($at)
 /* 0BB0 */ swc1   $f4, 0x278($t4)
-/* 0BB4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0BB4 */ lw     $t9, GOT_arctan2f($gp)
 /* 0BB8 */ lwc1   $f14, 0x7C($s0)
 /* 0BBC */ lwc1   $f12, 0x74($s0)
 /* 0BC0 */ jalr   $t9
@@ -890,7 +890,7 @@ glabel WallCrawler_func_AFC
 /* 0BCC */ ori    $at, $zero, 0x8000
 /* 0BD0 */ addu   $t5, $v0, $at
 /* 0BD4 */ sh     $t5, 0x0($s1)
-/* 0BD8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0BD8 */ lw     $t9, GOT_arctan2f($gp)
 /* 0BDC */ lwc1   $f14, 0x78($s0)
 /* 0BE0 */ lwc1   $f12, 0x7C($s0)
 /* 0BE4 */ jalr   $t9
@@ -898,7 +898,7 @@ glabel WallCrawler_func_AFC
 /* 0BEC */ lw     $gp, 0x20($sp)
 /* 0BF0 */ addiu  $t6, $v0, 0x4000
 /* 0BF4 */ sh     $t6, 0x2($s1)
-/* 0BF8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0BF8 */ lw     $t9, GOT_arctan2f($gp)
 /* 0BFC */ lwc1   $f14, 0x74($s0)
 /* 0C00 */ lwc1   $f12, 0x78($s0)
 /* 0C04 */ jalr   $t9
@@ -937,13 +937,13 @@ glabel WallCrawler_func_C44
 /* 0C7C */ swc1   $f4, 0x298($a1)
 /* 0C80 */ sh     $t7, 0x4($a0)
 /* 0C84 */ lh     $t8, 0x198($a1)
-/* 0C88 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 0C88 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0C8C */ mfc1   $a2, $f12
 /* 0C90 */ sh     $t8, 0x2($a0)
 /* 0C94 */ lw     $t9, 0x0($t9)
 /* 0C98 */ addiu  $a3, $zero, 0x5
 /* 0C9C */ lw     $t0, 0x0($t9)
-/* 0CA0 */ lw     $t9, 0x30($t0)  # D_8008C9C8[11]
+/* 0CA0 */ lw     $t9, 0x30($t0)  # gDLL_objfsa[11]
 /* 0CA4 */ jalr   $t9
 /* 0CA8 */ nop
 /* 0CAC */ lw     $gp, 0x18($sp)
@@ -983,7 +983,7 @@ glabel WallCrawler_func_CC4
 /* 0D28 */ sb     $t8, 0x25B($s0)
 /* 0D2C */ sh     $t9, 0x4($a0)
 /* 0D30 */ lh     $t0, 0x198($s0)
-/* 0D34 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0D34 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0D38 */ lui    $at, 0x4140
 /* 0D3C */ mtc1   $at, $f4
 /* 0D40 */ sh     $t0, 0x2($a0)
@@ -993,7 +993,7 @@ glabel WallCrawler_func_CC4
 /* 0D50 */ lw     $t2, 0x0($t1)
 /* 0D54 */ or     $a1, $s0, $zero
 /* 0D58 */ lui    $a3, 0x3F80
-/* 0D5C */ lw     $t9, 0x10($t2)  # D_8008CA0C[3]
+/* 0D5C */ lw     $t9, 0x10($t2)  # gDLL_baddiecontrol[3]
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x20($sp)
@@ -1104,13 +1104,13 @@ glabel WallCrawler_func_EB0
 /* 0ED4 */ lb     $t6, 0x273($a1)
 /* 0ED8 */ beql   $t6, $zero, .LF40
 /* 0EDC */ lw     $t4, 0x4C($s0)
-/* 0EE0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0EE0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0EE4 */ sw     $a1, 0x24($sp)
 /* 0EE8 */ or     $a0, $s0, $zero
 /* 0EEC */ lw     $t7, 0x0($t7)
 /* 0EF0 */ addiu  $a2, $zero, 0x3
 /* 0EF4 */ lw     $t8, 0x0($t7)
-/* 0EF8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 0EF8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 0EFC */ jalr   $t9
 /* 0F00 */ nop
 /* 0F04 */ lw     $a1, 0x24($sp)
@@ -1170,13 +1170,13 @@ glabel WallCrawler_func_FA8
 /* 0FC8 */ lw     $v0, 0xB8($a0)
 /* 0FCC */ beql   $t6, $zero, .L1000
 /* 0FD0 */ or     $v0, $zero, $zero
-/* 0FD4 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0FD4 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0FD8 */ lh     $a1, 0x3E0($v0)
 /* 0FDC */ addiu  $a2, $zero, -0x1
 /* 0FE0 */ lw     $t7, 0x0($t7)
 /* 0FE4 */ or     $a3, $zero, $zero
 /* 0FE8 */ lw     $t8, 0x0($t7)
-/* 0FEC */ lw     $t9, 0x4C($t8)  # D_8008CA0C[18]
+/* 0FEC */ lw     $t9, 0x4C($t8)  # gDLL_baddiecontrol[18]
 /* 0FF0 */ jalr   $t9
 /* 0FF4 */ nop
 /* 0FF8 */ lw     $gp, 0x18($sp)
@@ -1198,13 +1198,13 @@ glabel WallCrawler_func_1010
 /* 102C */ lb     $t6, 0x273($a1)
 /* 1030 */ beql   $t6, $zero, .L1080
 /* 1034 */ lwc1   $f2, 0x28($a0)
-/* 1038 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1038 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 103C */ sw     $a0, 0x20($sp)
 /* 1040 */ sw     $a1, 0x24($sp)
 /* 1044 */ lw     $t7, 0x0($t7)
 /* 1048 */ or     $a2, $zero, $zero
 /* 104C */ lw     $t8, 0x0($t7)
-/* 1050 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1050 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1054 */ jalr   $t9
 /* 1058 */ nop
 /* 105C */ lui    $at, 0x40A0
@@ -1267,13 +1267,13 @@ glabel WallCrawler_func_10F4
 /* 112C */ lw     $s2, 0xB8($s3)
 /* 1130 */ beqz   $t6, .L129C
 /* 1134 */ nop
-/* 1138 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1138 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 113C */ or     $a0, $s3, $zero
 /* 1140 */ or     $a1, $s1, $zero
 /* 1144 */ lw     $t7, 0x0($t7)
 /* 1148 */ addiu  $a2, $zero, 0x1
 /* 114C */ lw     $t8, 0x0($t7)
-/* 1150 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1150 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 1154 */ jalr   $t9
 /* 1158 */ nop
 /* 115C */ mtc1   $zero, $f0
@@ -1319,7 +1319,7 @@ glabel WallCrawler_func_10F4
 /* 11F8 */ lui    $at, 0x4170
 /* 11FC */ bnel   $t1, $zero, .L1250
 /* 1200 */ mtc1   $at, $f10
-/* 1204 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1204 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1208 */ mtc1   $zero, $f0
 /* 120C */ lui    $at, 0x4270
 /* 1210 */ mtc1   $at, $f8
@@ -1332,7 +1332,7 @@ glabel WallCrawler_func_10F4
 /* 122C */ lw     $t3, 0x0($t2)
 /* 1230 */ or     $a0, $s3, $zero
 /* 1234 */ or     $a1, $s1, $zero
-/* 1238 */ lw     $t9, 0x1C($t3)  # D_8008C9C8[6]
+/* 1238 */ lw     $t9, 0x1C($t3)  # gDLL_objfsa[6]
 /* 123C */ jalr   $t9
 /* 1240 */ nop
 /* 1244 */ b      .L12C8
@@ -1341,7 +1341,7 @@ glabel WallCrawler_func_10F4
 .L1250:
 /* 1250 */ lui    $at, 0x41F0
 /* 1254 */ mtc1   $at, $f16
-/* 1258 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1258 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 125C */ lui    $at, 0x4270
 /* 1260 */ mtc1   $at, $f18
 /* 1264 */ lw     $a2, 0x18($s0)
@@ -1353,19 +1353,19 @@ glabel WallCrawler_func_10F4
 /* 127C */ lw     $t5, 0x0($t4)
 /* 1280 */ or     $a0, $s3, $zero
 /* 1284 */ or     $a1, $s1, $zero
-/* 1288 */ lw     $t9, 0x1C($t5)  # D_8008C9C8[6]
+/* 1288 */ lw     $t9, 0x1C($t5)  # gDLL_objfsa[6]
 /* 128C */ jalr   $t9
 /* 1290 */ nop
 /* 1294 */ b      .L12C8
 /* 1298 */ lw     $gp, 0x38($sp)
 .L129C:
-/* 129C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 129C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 12A0 */ or     $a0, $s3, $zero
 /* 12A4 */ or     $a1, $s1, $zero
 /* 12A8 */ lw     $t6, 0x0($t6)
 /* 12AC */ or     $a2, $zero, $zero
 /* 12B0 */ lw     $t7, 0x0($t6)
-/* 12B4 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 12B4 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 12B8 */ jalr   $t9
 /* 12BC */ nop
 /* 12C0 */ lw     $gp, 0x38($sp)

@@ -21,10 +21,10 @@ dll_got
 got_import func_8000CB00, 0x10
 got_func   subtitles_func_32C, 0x14
 got_import func_8003CD7C, 0x18
-got_import func_8000CBC8, 0x1C
+got_import fontUnload, 0x1C
 got_import func_8003DA40, 0x20
 got_func   subtitles_func_448, 0x24
-got_import D_8008C9D0, 0x28
+got_import gDLL_gametext, 0x28
 got_import mmFree, 0x2C
 got_import func_80010C44, 0x30
 got_func   subtitles_func_2D0, 0x34
@@ -33,11 +33,11 @@ got_import func_8005D6C8, 0x3C
 got_import func_8000DB50, 0x40
 got_import func_80004A4C, 0x44
 got_import func_80037F9C, 0x48
-got_import func_8000DAA4, 0x4C
+got_import fontSetWindowCoords, 0x4C
 got_import func_8000CC8C, 0x50
-got_import func_8000DC54, 0x54
-got_import func_8000CCFC, 0x58
-got_import func_800155C4, 0x5C
+got_import fontSetWindowTextColour, 0x54
+got_import fontDrawText, 0x58
+got_import mathRnd, 0x5C
 got_import strlen, 0x60
 got_import func_8000D8C8, 0x64
 dll_gp_relocs
@@ -204,7 +204,7 @@ glabel subtitles_dtor
 /* 01F8 */ sw     $s1, 0x18($sp)
 /* 01FC */ sw     $s0, 0x14($sp)
 /* 0200 */ sw     $a0, 0x30($sp)
-/* 0204 */ lw     $t9, GOT_func_8000CBC8($gp)
+/* 0204 */ lw     $t9, GOT_fontUnload($gp)
 /* 0208 */ addiu  $a0, $zero, 0x1
 /* 020C */ jalr   $t9
 /* 0210 */ nop
@@ -347,7 +347,7 @@ glabel subtitles_func_368
 /* 03E8 */ lw     $gp, 0x18($sp)
 .L3EC:
 /* 03EC */ lw     $at, GOT_data($gp)
-/* 03F0 */ lw     $t3, GOT_D_8008C9D0($gp)
+/* 03F0 */ lw     $t3, GOT_gDLL_gametext($gp)
 /* 03F4 */ addiu  $t1, $zero, 0x1
 /* 03F8 */ sw     $t1, %lo(data_34)($at)
 /* 03FC */ lw     $at, GOT_bss($gp)
@@ -356,7 +356,7 @@ glabel subtitles_func_368
 /* 0408 */ sw     $t2, %lo(bss_7A8)($at)
 /* 040C */ lw     $t4, 0x0($t3)
 /* 0410 */ lhu    $a0, 0x22($sp)
-/* 0414 */ lw     $t9, 0x14($t4)  # D_8008C9D0[4]
+/* 0414 */ lw     $t9, 0x14($t4)  # gDLL_gametext[4]
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lw     $gp, 0x18($sp)
@@ -1191,7 +1191,7 @@ glabel subtitles_func_D9C
 .L1034:
 /* 1034 */ lw     $a1, GOT_bss($gp)
 /* 1038 */ lw     $t5, GOT_bss($gp)
-/* 103C */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 103C */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 1040 */ lw     $a0, GOT_bss($gp)
 /* 1044 */ lw     $t6, 0x0($s1)
 /* 1048 */ lw     $a1, %lo(bss_798)($a1)
@@ -1373,7 +1373,7 @@ glabel subtitles_func_1164
 /* 12E8 */ addu   $s0, $t7, $s4
 /* 12EC */ lbu    $a1, 0x40($s0)
 /* 12F0 */ multu  $s5, $t9
-/* 12F4 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 12F4 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 12F8 */ lbu    $a2, 0x41($s0)
 /* 12FC */ lbu    $a3, 0x42($s0)
 /* 1300 */ addiu  $t8, $zero, 0xFF
@@ -1392,7 +1392,7 @@ glabel subtitles_func_1164
 /* 1334 */ sll    $t8, $s1, 5
 /* 1338 */ addu   $t9, $t7, $t8
 /* 133C */ addu   $t6, $t9, $s4
-/* 1340 */ lw     $t9, GOT_func_8000CCFC($gp)
+/* 1340 */ lw     $t9, GOT_fontDrawText($gp)
 /* 1344 */ lw     $a2, 0x0($t6)
 /* 1348 */ lw     $a0, 0xAC($sp)
 /* 134C */ lw     $a1, 0x0($s3)
@@ -1404,7 +1404,7 @@ glabel subtitles_func_1164
 /* 1364 */ lbu    $t5, %lo(data_50)($t5)
 /* 1368 */ bnel   $t5, $at, .L148C
 /* 136C */ lw     $v0, 0x0($s2)
-/* 1370 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1370 */ lw     $t9, GOT_mathRnd($gp)
 /* 1374 */ addiu  $a0, $zero, -0x2
 /* 1378 */ addiu  $a1, $zero, 0x2
 /* 137C */ jalr   $t9
@@ -1412,7 +1412,7 @@ glabel subtitles_func_1164
 /* 1384 */ lw     $gp, 0x4C($sp)
 /* 1388 */ or     $s0, $v0, $zero
 /* 138C */ addiu  $a0, $zero, -0x2
-/* 1390 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1390 */ lw     $t9, GOT_mathRnd($gp)
 /* 1394 */ addiu  $a1, $zero, 0x2
 /* 1398 */ jalr   $t9
 /* 139C */ nop
@@ -1427,7 +1427,7 @@ glabel subtitles_func_1164
 /* 13C0 */ lw     $gp, 0x4C($sp)
 /* 13C4 */ addiu  $a0, $zero, 0xA
 /* 13C8 */ addiu  $a1, $zero, 0x32
-/* 13CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 13CC */ lw     $t9, GOT_mathRnd($gp)
 /* 13D0 */ jalr   $t9
 /* 13D4 */ nop
 /* 13D8 */ lw     $gp, 0x4C($sp)
@@ -1437,7 +1437,7 @@ glabel subtitles_func_1164
 /* 13E8 */ addu   $t5, $t9, $t6
 /* 13EC */ addu   $s0, $t5, $s4
 /* 13F0 */ lw     $t7, %lo(data_40)($t7)
-/* 13F4 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 13F4 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 13F8 */ lbu    $a1, 0x40($s0)
 /* 13FC */ multu  $s5, $t7
 /* 1400 */ addiu  $t7, $zero, 0xFF
@@ -1468,7 +1468,7 @@ glabel subtitles_func_1164
 /* 145C */ lw     $gp, 0x4C($sp)
 /* 1460 */ sll    $t9, $s1, 5
 /* 1464 */ addu   $t6, $t8, $t9
-/* 1468 */ lw     $t9, GOT_func_8000CCFC($gp)
+/* 1468 */ lw     $t9, GOT_fontDrawText($gp)
 /* 146C */ addu   $t5, $t6, $s4
 /* 1470 */ lw     $a2, 0x0($t5)
 /* 1474 */ lw     $a0, 0xAC($sp)

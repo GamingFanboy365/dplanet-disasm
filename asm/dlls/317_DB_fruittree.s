@@ -16,11 +16,11 @@ dll_export DB_fruittree_func_914  # 7
 dll_header_end
 
 dll_got
-got_import func_80015DAC, 0x10
-got_import D_8008C9F4, 0x14
+got_import vec3fRotate, 0x10
+got_import gDLL_gameplay, 0x14
 got_import func_800147EC, 0x18
 got_import D_8008C958, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import func_8002635C, 0x24
 got_import func_80035000, 0x28
 got_import func_80031F6C, 0x2C
@@ -132,7 +132,7 @@ glabel DB_fruittree_setup
 /* 0140 */ nop
 /* 0144 */ cvt.s.w $f4, $f18
 /* 0148 */ swc1   $f4, 0x4C($v0)
-/* 014C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 014C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lbu    $t7, 0xA5($s1)
@@ -185,14 +185,14 @@ glabel DB_fruittree_control
 /* 0200 */ b      .L590
 /* 0204 */ sb     $t6, 0xA6($s2)
 .L208:
-/* 0208 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0208 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 020C */ addiu  $t7, $v1, 0x1
 /* 0210 */ sb     $t7, 0xA6($s2)
 /* 0214 */ lw     $t8, 0x0($t8)
 /* 0218 */ lw     $a0, 0x14($s5)
 /* 021C */ sh     $a1, 0x7A($sp)
 /* 0220 */ lw     $t9, 0x0($t8)
-/* 0224 */ lw     $t9, 0x6C($t9)  # D_8008C9F4[26]
+/* 0224 */ lw     $t9, 0x6C($t9)  # gDLL_gameplay[26]
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ mtc1   $zero, $f4
@@ -387,7 +387,7 @@ glabel DB_fruittree_control
 /* 04E0 */ lhu    $t4, 0x1C($s5)
 /* 04E4 */ beql   $a2, $zero, .L53C
 /* 04E8 */ lhu    $t4, 0x1C($s5)
-/* 04EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 04EC */ lw     $t9, GOT_mathRnd($gp)
 /* 04F0 */ or     $a0, $zero, $zero
 /* 04F4 */ addiu  $a1, $a2, -0x1
 /* 04F8 */ jalr   $t9
@@ -628,13 +628,13 @@ glabel DB_fruittree_free
 /* 0844 */ lui    $at, 0x41A0
 /* 0848 */ mtc1   $at, $f4
 /* 084C */ sub.s  $f0, $f10, $f18
-/* 0850 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0850 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 0854 */ lw     $a0, 0x14($a2)
 /* 0858 */ or     $s1, $zero, $zero
 /* 085C */ div.s  $f6, $f0, $f4
 /* 0860 */ lw     $t2, 0x0($t2)
 /* 0864 */ lw     $t3, 0x0($t2)
-/* 0868 */ lw     $t9, 0x64($t3)  # D_8008C9F4[24]
+/* 0868 */ lw     $t9, 0x64($t3)  # gDLL_gameplay[24]
 /* 086C */ mfc1   $a1, $f6
 /* 0870 */ jalr   $t9
 /* 0874 */ nop
@@ -726,7 +726,7 @@ glabel DB_fruittree_func_954
 /* 098C */ lw     $v1, 0xB8($s1)
 /* 0990 */ bne    $a2, $at, .LA24
 /* 0994 */ lw     $a3, 0x4C($s1)
-/* 0998 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0998 */ lw     $t9, GOT_mathRnd($gp)
 /* 099C */ lbu    $a1, 0xA5($v1)
 /* 09A0 */ sw     $a3, 0x40($sp)
 /* 09A4 */ sw     $v1, 0x44($sp)

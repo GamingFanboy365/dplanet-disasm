@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800267A4, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_8002674C, 0x1C
 got_import func_800348A0, 0x20
 dll_gp_relocs
@@ -84,13 +84,13 @@ glabel NWgeyser_control
 /* 00AC */ b      .LF0
 /* 00B0 */ lw     $gp, 0x18($sp)
 .LB4:
-/* 00B4 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 00B4 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 00B8 */ sw     $a1, 0x20($sp)
 /* 00BC */ or     $a0, $zero, $zero
 /* 00C0 */ lw     $t9, 0x0($t9)
 /* 00C4 */ addiu  $a2, $zero, -0x1
 /* 00C8 */ lw     $t0, 0x0($t9)
-/* 00CC */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 00CC */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)

@@ -15,10 +15,10 @@ dll_got
 got_import mmAlloc, 0x10
 got_import func_80010C44, 0x14
 got_import func_80010D50, 0x18
-got_import D_8008C978, 0x1C
+got_import gDLL_camcontrol, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80016110, 0x24
-got_import func_80016144, 0x28
+got_import sinCosF_A, 0x24
+got_import sinCosF_B, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
     .word dll88_func_18
@@ -90,7 +90,7 @@ glabel dll88_func_78
 /* 00C4 */ andi   $t7, $v0, 0x20
 /* 00C8 */ beqz   $t7, .L110
 /* 00CC */ lw     $gp, 0x28($sp)
-/* 00D0 */ lw     $t9, GOT_D_8008C978($gp)
+/* 00D0 */ lw     $t9, GOT_gDLL_camcontrol($gp)
 /* 00D4 */ addiu  $t8, $zero, 0xFF
 /* 00D8 */ sw     $t8, 0x18($sp)
 /* 00DC */ lw     $t9, 0x0($t9)
@@ -99,7 +99,7 @@ glabel dll88_func_78
 /* 00E8 */ lw     $t0, 0x0($t9)
 /* 00EC */ addiu  $a0, $zero, 0x54
 /* 00F0 */ or     $a1, $zero, $zero
-/* 00F4 */ lw     $t9, 0x1C($t0)  # D_8008C978[6]
+/* 00F4 */ lw     $t9, 0x1C($t0)  # gDLL_camcontrol[6]
 /* 00F8 */ addiu  $a2, $zero, 0x1
 /* 00FC */ or     $a3, $zero, $zero
 /* 0100 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel dll88_func_78
 /* 0254 */ lh     $a0, 0x0($s0)
 /* 0258 */ addu   $t9, $t0, $v1
 /* 025C */ sh     $t9, 0x2($s0)
-/* 0260 */ lw     $t9, GOT_func_80016110($gp)
+/* 0260 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0264 */ addiu  $a0, $a0, -0x4000
 /* 0268 */ sll    $t1, $a0, 16
 /* 026C */ jalr   $t9
@@ -207,7 +207,7 @@ glabel dll88_func_78
 /* 0274 */ lw     $gp, 0x28($sp)
 /* 0278 */ swc1   $f0, 0x40($sp)
 /* 027C */ lh     $a0, 0x0($s0)
-/* 0280 */ lw     $t9, GOT_func_80016144($gp)
+/* 0280 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0284 */ addiu  $a0, $a0, -0x4000
 /* 0288 */ sll    $t3, $a0, 16
 /* 028C */ jalr   $t9
@@ -215,13 +215,13 @@ glabel dll88_func_78
 /* 0294 */ lw     $gp, 0x28($sp)
 /* 0298 */ swc1   $f0, 0x3C($sp)
 /* 029C */ lh     $a0, 0x2($s0)
-/* 02A0 */ lw     $t9, GOT_func_80016144($gp)
+/* 02A0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x28($sp)
 /* 02B0 */ swc1   $f0, 0x38($sp)
 /* 02B4 */ lh     $a0, 0x2($s0)
-/* 02B8 */ lw     $t9, GOT_func_80016110($gp)
+/* 02B8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x28($sp)

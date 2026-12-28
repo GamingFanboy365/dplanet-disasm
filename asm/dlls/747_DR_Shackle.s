@@ -20,14 +20,14 @@ dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
 got_import func_800311E4, 0x18
-got_import D_8008C97C, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_animseq, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import sqrtf, 0x24
-got_import func_800155C4, 0x28
+got_import mathRnd, 0x28
 got_import func_80035000, 0x2C
 got_import func_80031F6C, 0x30
 got_import func_80031080, 0x34
-got_import func_800160E0, 0x38
+got_import arctan2f, 0x38
 dll_gp_relocs
     .word DR_Shackle_setup
     .word DR_Shackle_control
@@ -147,7 +147,7 @@ glabel DR_Shackle_control
 /* 0174 */ addiu  $t9, $t8, -0x1
 /* 0178 */ beqz   $t8, .L224
 /* 017C */ sw     $t9, 0x58($sp)
-/* 0180 */ lw     $s5, GOT_D_8008C97C($gp)
+/* 0180 */ lw     $s5, GOT_gDLL_animseq($gp)
 .L184:
 /* 0184 */ lw     $v1, 0x18($s4)
 /* 0188 */ lw     $t0, 0x0($s6)
@@ -176,7 +176,7 @@ glabel DR_Shackle_control
 /* 01E0 */ lw     $t8, 0x0($t7)
 /* 01E4 */ lw     $a1, 0x0($s0)
 /* 01E8 */ addiu  $a2, $zero, -0x1
-/* 01EC */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 01EC */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x38($sp)
@@ -236,11 +236,11 @@ glabel DR_Shackle_update
 /* 02B0 */ lw     $a1, 0x14($s0)
 /* 02B4 */ beql   $a1, $zero, .L2E4
 /* 02B8 */ lw     $a1, 0x14($s0)
-/* 02BC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 02BC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 02C0 */ or     $a0, $a1, $zero
 /* 02C4 */ lw     $t7, 0x0($t7)
 /* 02C8 */ lw     $t8, 0x0($t7)
-/* 02CC */ lw     $t9, 0x24($t8)  # D_8008C9A4[8]
+/* 02CC */ lw     $t9, 0x24($t8)  # gDLL_amsfx[8]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ bnez   $v0, .L424
@@ -249,11 +249,11 @@ glabel DR_Shackle_update
 .L2E4:
 /* 02E4 */ beql   $a1, $zero, .L310
 /* 02E8 */ lh     $t3, 0x1E($s0)
-/* 02EC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 02EC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 02F0 */ or     $a0, $a1, $zero
 /* 02F4 */ lw     $t0, 0x0($t0)
 /* 02F8 */ lw     $t1, 0x0($t0)
-/* 02FC */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 02FC */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ lw     $gp, 0x28($sp)
@@ -303,13 +303,13 @@ glabel DR_Shackle_update
 .L3B0:
 /* 03B0 */ or     $a1, $v1, $zero
 .L3B4:
-/* 03B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 03B8 */ or     $a0, $zero, $zero
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ bnez   $v0, .L424
 /* 03C8 */ lw     $gp, 0x28($sp)
-/* 03CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 03CC */ lw     $t9, GOT_mathRnd($gp)
 /* 03D0 */ or     $a0, $zero, $zero
 /* 03D4 */ addiu  $a1, $zero, 0x1
 /* 03D8 */ jalr   $t9
@@ -317,7 +317,7 @@ glabel DR_Shackle_update
 /* 03E0 */ lw     $gp, 0x28($sp)
 /* 03E4 */ sw     $zero, 0x10($sp)
 /* 03E8 */ sw     $zero, 0x14($sp)
-/* 03EC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 03EC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 03F0 */ sw     $zero, 0x18($sp)
 /* 03F4 */ addiu  $a1, $v0, 0x8D4
 /* 03F8 */ lw     $t0, 0x0($t0)
@@ -326,7 +326,7 @@ glabel DR_Shackle_update
 /* 0404 */ lw     $t1, 0x0($t0)
 /* 0408 */ lw     $a0, 0x40($sp)
 /* 040C */ addiu  $a2, $zero, 0x50
-/* 0410 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0410 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0414 */ addiu  $a3, $s0, 0x14
 /* 0418 */ jalr   $t9
 /* 041C */ nop
@@ -510,7 +510,7 @@ glabel DR_Shackle_func_580
 /* 068C */ addu   $t6, $v1, $t3
 /* 0690 */ lw     $t5, 0xC($t6)
 /* 0694 */ sll    $t1, $t9, 6
-/* 0698 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0698 */ lw     $t9, GOT_arctan2f($gp)
 /* 069C */ addu   $v0, $t1, $t5
 /* 06A0 */ lwc1   $f4, 0x30($v0)
 /* 06A4 */ sub.s  $f8, $f4, $f6
@@ -530,7 +530,7 @@ glabel DR_Shackle_func_580
 /* 06DC */ sll    $t8, $t7, 14
 /* 06E0 */ addu   $t0, $t8, $v0
 /* 06E4 */ sh     $t0, 0x4($s3)
-/* 06E8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 06E8 */ lw     $t9, GOT_arctan2f($gp)
 /* 06EC */ lwc1   $f14, 0x3C($sp)
 /* 06F0 */ lwc1   $f12, 0x40($sp)
 /* 06F4 */ jalr   $t9

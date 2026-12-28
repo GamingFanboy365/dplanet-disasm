@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C950, 0x10
 got_import func_800233F4, 0x14
-got_import func_800155C4, 0x18
+got_import mathRnd, 0x18
 got_import func_800213EC, 0x1C
 got_import func_80035000, 0x20
 dll_gp_relocs
@@ -106,7 +106,7 @@ glabel DIMSnowBallGene_control
 /* 0108 */ sb     $t6, 0x18($v0)
 /* 010C */ lbu    $t7, 0x1A($v1)
 /* 0110 */ sh     $t7, 0x1A($v0)
-/* 0114 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0114 */ lw     $t9, GOT_mathRnd($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $v1, 0x30($sp)

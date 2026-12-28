@@ -17,11 +17,11 @@ dll_export KT_Rex_func_B88  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import func_8002674C, 0x18
 got_import func_8000B030, 0x1C
-got_import D_8008C9E4, 0x20
+got_import gDLL_curves, 0x20
 got_import dllLoad, 0x24
 got_import func_80028D2C, 0x28
 got_import func_80023914, 0x2C
@@ -34,8 +34,8 @@ got_import func_80035000, 0x44
 got_import func_80031F6C, 0x48
 got_import func_80032170, 0x4C
 got_import memcpy, 0x50
-got_import func_800155C4, 0x54
-got_import func_80014ED0, 0x58
+got_import mathRnd, 0x54
+got_import mtxfTransformPoint, 0x58
 got_import func_80031080, 0x5C
 got_import func_8000B090, 0x60
 got_import dllFree, 0x64
@@ -44,21 +44,21 @@ got_import func_8000B29C, 0x6C
 got_import func_8000B0B0, 0x70
 got_import func_8000B2B8, 0x74
 got_import func_8000B124, 0x78
-got_import D_8008C9A4, 0x7C
+got_import gDLL_amsfx, 0x7C
 got_import func_800013BC, 0x80
 got_import func_80003B70, 0x84
 got_import func_80014670, 0x88
-got_import D_8008C9C4, 0x8C
+got_import gDLL_partfx, 0x8C
 got_import func_80025F40, 0x90
 got_import D_80092A70, 0x94
 got_import D_80092A74, 0x98
-got_import D_8008C978, 0x9C
+got_import gDLL_camcontrol, 0x9C
 got_import func_8003168C, 0xA0
 got_import func_80023D30, 0xA4
 got_import D_8008C960, 0xA8
 got_import func_8002493C, 0xAC
-got_import func_800156B8, 0xB0
-got_import D_8008C974, 0xB4
+got_import mtxfFromTransform, 0xB0
+got_import gDLL_screenfade, 0xB4
 got_import func_80013FB4, 0xB8
 dll_gp_relocs
     .word KT_Rex_func_0
@@ -225,7 +225,7 @@ glabel KT_Rex_setup
 /* 01B4 */ addiu  $v0, $zero, 0x10
 /* 01B8 */ addiu  $v0, $zero, 0x11
 .L1BC:
-/* 01BC */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 01BC */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 01C0 */ lui    $at, 0x41A0
 /* 01C4 */ mtc1   $at, $f4
 /* 01C8 */ lw     $t8, 0x0($t8)
@@ -238,7 +238,7 @@ glabel KT_Rex_setup
 /* 01E4 */ lw     $t9, 0x0($t8)
 /* 01E8 */ or     $a0, $s1, $zero
 /* 01EC */ or     $a2, $s0, $zero
-/* 01F0 */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 01F0 */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 01F4 */ addiu  $a3, $zero, 0x9
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
@@ -246,13 +246,13 @@ glabel KT_Rex_setup
 /* 0204 */ or     $a0, $s1, $zero
 /* 0208 */ or     $a1, $s0, $zero
 /* 020C */ lw     $t0, GOT_text($gp)
-/* 0210 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0210 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0214 */ or     $a2, $zero, $zero
 /* 0218 */ addiu  $t0, $t0, %lo(KT_Rex_func_119C)
 /* 021C */ sw     $t0, 0xBC($s1)
 /* 0220 */ lw     $t1, 0x0($t1)
 /* 0224 */ lw     $t2, 0x0($t1)
-/* 0228 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 0228 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x44($sp)
@@ -287,7 +287,7 @@ glabel KT_Rex_setup
 /* 02A4 */ lw     $s2, GOT_data($gp)
 /* 02A8 */ lw     $fp, GOT_data($gp)
 /* 02AC */ lw     $s7, GOT_data($gp)
-/* 02B0 */ lw     $s3, GOT_D_8008C9E4($gp)
+/* 02B0 */ lw     $s3, GOT_gDLL_curves($gp)
 /* 02B4 */ addiu  $s2, $s2, %lo(data_A4)
 /* 02B8 */ addiu  $fp, $fp, %lo(data_B4)
 /* 02BC */ addiu  $s7, $s7, %lo(data_94)
@@ -295,7 +295,7 @@ glabel KT_Rex_setup
 /* 02C0 */ lw     $t8, 0x0($s3)
 /* 02C4 */ lw     $a0, 0x0($s2)
 /* 02C8 */ lw     $t0, 0x0($t8)
-/* 02CC */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 02CC */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ beqz   $v0, .L3B4
@@ -317,7 +317,7 @@ glabel KT_Rex_setup
 /* 0318 */ addu   $s5, $s1, $t3
 /* 031C */ lw     $t5, 0x0($t4)
 /* 0320 */ addu   $s4, $s1, $t2
-/* 0324 */ lw     $t9, 0x1C($t5)  # D_8008C9E4[6]
+/* 0324 */ lw     $t9, 0x1C($t5)  # gDLL_curves[6]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lwc1   $f16, 0x8($v0)
@@ -330,7 +330,7 @@ glabel KT_Rex_setup
 /* 034C */ lw     $t6, 0x0($s3)
 /* 0350 */ lw     $a0, 0x0($s4)
 /* 0354 */ lw     $t7, 0x0($t6)
-/* 0358 */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 0358 */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lwc1   $f6, 0x8($v0)
@@ -343,7 +343,7 @@ glabel KT_Rex_setup
 /* 0380 */ lw     $t8, 0x0($s3)
 /* 0384 */ lw     $a0, 0x0($s5)
 /* 0388 */ lw     $t0, 0x0($t8)
-/* 038C */ lw     $t9, 0x1C($t0)  # D_8008C9E4[6]
+/* 038C */ lw     $t9, 0x1C($t0)  # gDLL_curves[6]
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lwc1   $f16, 0x8($v0)
@@ -493,7 +493,7 @@ glabel KT_Rex_control
 /* 05C4 */ addiu  $t9, $zero, 0x2
 /* 05C8 */ lw     $v1, GOT_bss($gp)
 /* 05CC */ sb     $v0, 0x100($t7)
-/* 05D0 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 05D0 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 05D4 */ lw     $v1, %lo(bss_58)($v1)
 /* 05D8 */ addiu  $t0, $zero, 0x2
 /* 05DC */ lw     $t1, 0x0($t1)
@@ -506,7 +506,7 @@ glabel KT_Rex_control
 /* 05F8 */ lw     $t2, 0x0($t1)
 /* 05FC */ or     $a0, $s0, $zero
 /* 0600 */ or     $a1, $s1, $zero
-/* 0604 */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 0604 */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 0608 */ addiu  $a2, $v1, 0x34C
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -536,12 +536,12 @@ glabel KT_Rex_control
 /* 066C */ lw     $gp, 0x30($sp)
 /* 0670 */ or     $a0, $s0, $zero
 /* 0674 */ or     $a1, $s1, $zero
-/* 0678 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0678 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 067C */ addiu  $a2, $zero, 0x0
 /* 0680 */ or     $a3, $zero, $zero
 /* 0684 */ lw     $t7, 0x0($t7)
 /* 0688 */ lw     $t8, 0x0($t7)
-/* 068C */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 068C */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ lw     $gp, 0x30($sp)
@@ -555,7 +555,7 @@ glabel KT_Rex_control
 /* 06B8 */ lw     $gp, 0x30($sp)
 /* 06BC */ or     $a0, $s0, $zero
 /* 06C0 */ or     $a1, $s1, $zero
-/* 06C4 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 06C4 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 06C8 */ lw     $t0, GOT_bss($gp)
 /* 06CC */ lw     $t1, GOT_bss($gp)
 /* 06D0 */ lw     $t2, 0x0($t2)
@@ -566,7 +566,7 @@ glabel KT_Rex_control
 /* 06E4 */ sw     $t0, 0x10($sp)
 /* 06E8 */ lw     $t3, 0x0($t2)
 /* 06EC */ lwc1   $f0, 0x0($at)
-/* 06F0 */ lw     $t9, 0x8($t3)  # D_8008C9C8[1]
+/* 06F0 */ lw     $t9, 0x8($t3)  # gDLL_objfsa[1]
 /* 06F4 */ mfc1   $a2, $f0
 /* 06F8 */ mfc1   $a3, $f0
 /* 06FC */ jalr   $t9
@@ -738,7 +738,7 @@ glabel KT_Rex_print
 /* 0968 */ lw     $gp, 0x30($sp)
 /* 096C */ mtc1   $zero, $f0
 /* 0970 */ addiu  $a0, $zero, -0x32
-/* 0974 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0974 */ lw     $t9, GOT_mathRnd($gp)
 /* 0978 */ addiu  $a1, $zero, 0x32
 /* 097C */ swc1   $f0, 0x7C($sp)
 /* 0980 */ swc1   $f0, 0x78($sp)
@@ -754,7 +754,7 @@ glabel KT_Rex_print
 /* 09A8 */ addiu  $a1, $zero, 0x78
 /* 09AC */ mul.s  $f4, $f16, $f18
 /* 09B0 */ swc1   $f4, 0x16C($t7)
-/* 09B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 09B8 */ jalr   $t9
 /* 09BC */ nop
 /* 09C0 */ lw     $gp, 0x30($sp)
@@ -767,7 +767,7 @@ glabel KT_Rex_print
 /* 09DC */ addiu  $a1, $zero, 0x96
 /* 09E0 */ mul.s  $f16, $f8, $f10
 /* 09E4 */ swc1   $f16, 0x170($t8)
-/* 09E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 09EC */ jalr   $t9
 /* 09F0 */ nop
 /* 09F4 */ mtc1   $v0, $f18
@@ -780,7 +780,7 @@ glabel KT_Rex_print
 /* 0A10 */ mul.s  $f8, $f4, $f6
 /* 0A14 */ swc1   $f8, 0x174($t9)
 /* 0A18 */ lw     $s0, 0x0($s2)
-/* 0A1C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0A1C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0A20 */ lw     $a1, 0x16C($s0)
 /* 0A24 */ lw     $a2, 0x170($s0)
 /* 0A28 */ lw     $a3, 0x174($s0)
@@ -829,12 +829,12 @@ glabel KT_Rex_free
 /* 0AC0 */ lw     $gp, 0x18($sp)
 /* 0AC4 */ lw     $a0, 0x20($sp)
 /* 0AC8 */ or     $a2, $zero, $zero
-/* 0ACC */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 0ACC */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0AD0 */ lw     $a1, GOT_bss($gp)
 /* 0AD4 */ lw     $t9, 0x0($t9)
 /* 0AD8 */ lw     $a1, %lo(bss_58)($a1)
 /* 0ADC */ lw     $t0, 0x0($t9)
-/* 0AE0 */ lw     $t9, 0x40($t0)  # D_8008CA0C[15]
+/* 0AE0 */ lw     $t9, 0x40($t0)  # gDLL_baddiecontrol[15]
 /* 0AE4 */ jalr   $t9
 /* 0AE8 */ nop
 /* 0AEC */ lw     $gp, 0x18($sp)
@@ -1459,7 +1459,7 @@ glabel KT_Rex_func_12DC
 /* 1388 */ andi   $t7, $a0, 0x40
 /* 138C */ beql   $t7, $zero, .L13D8
 /* 1390 */ andi   $t0, $a0, 0x80
-/* 1394 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 1394 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 1398 */ sw     $zero, 0x10($sp)
 /* 139C */ sw     $zero, 0x14($sp)
 /* 13A0 */ lw     $t8, 0x0($s0)
@@ -1468,7 +1468,7 @@ glabel KT_Rex_func_12DC
 /* 13AC */ lw     $t9, 0x0($t8)
 /* 13B0 */ addiu  $a1, $zero, 0x68E
 /* 13B4 */ addiu  $a2, $zero, 0x7F
-/* 13B8 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 13B8 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 13BC */ or     $a3, $zero, $zero
 /* 13C0 */ jalr   $t9
 /* 13C4 */ nop
@@ -1478,7 +1478,7 @@ glabel KT_Rex_func_12DC
 /* 13D4 */ andi   $t0, $a0, 0x80
 .L13D8:
 /* 13D8 */ beqz   $t0, .L141C
-/* 13DC */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 13DC */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 13E0 */ lw     $t1, 0x0($s0)
 /* 13E4 */ sw     $zero, 0x10($sp)
 /* 13E8 */ sw     $zero, 0x14($sp)
@@ -1486,7 +1486,7 @@ glabel KT_Rex_func_12DC
 /* 13F0 */ lw     $t2, 0x0($t1)
 /* 13F4 */ or     $a0, $s3, $zero
 /* 13F8 */ addiu  $a1, $zero, 0x68F
-/* 13FC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 13FC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1400 */ addiu  $a2, $zero, 0x7F
 /* 1404 */ or     $a3, $zero, $zero
 /* 1408 */ jalr   $t9
@@ -1505,7 +1505,7 @@ glabel KT_Rex_func_12DC
 /* 1438 */ lw     $t5, 0x0($t4)
 /* 143C */ or     $a0, $s3, $zero
 /* 1440 */ addiu  $a1, $zero, 0x690
-/* 1444 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1444 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1448 */ addiu  $a2, $zero, 0x7F
 /* 144C */ or     $a3, $zero, $zero
 /* 1450 */ jalr   $t9
@@ -1524,7 +1524,7 @@ glabel KT_Rex_func_12DC
 /* 1480 */ lw     $t8, 0x0($t7)
 /* 1484 */ or     $a0, $s3, $zero
 /* 1488 */ addiu  $a1, $zero, 0x68D
-/* 148C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 148C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1490 */ addiu  $a2, $zero, 0x7F
 /* 1494 */ or     $a3, $zero, $zero
 /* 1498 */ jalr   $t9
@@ -1543,7 +1543,7 @@ glabel KT_Rex_func_12DC
 /* 14C8 */ lw     $t2, 0x0($t1)
 /* 14CC */ or     $a0, $s3, $zero
 /* 14D0 */ addiu  $a1, $zero, 0x6FC
-/* 14D4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 14D4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 14D8 */ addiu  $a2, $zero, 0x7F
 /* 14DC */ or     $a3, $zero, $zero
 /* 14E0 */ jalr   $t9
@@ -1555,7 +1555,7 @@ glabel KT_Rex_func_12DC
 .L14F8:
 /* 14F8 */ bgezl  $t3, .L1568
 /* 14FC */ sll    $t0, $a0, 12
-/* 1500 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1500 */ lw     $t9, GOT_mathRnd($gp)
 /* 1504 */ or     $a0, $zero, $zero
 /* 1508 */ addiu  $a1, $zero, 0x1
 /* 150C */ jalr   $t9
@@ -1574,7 +1574,7 @@ glabel KT_Rex_func_12DC
 /* 1540 */ sw     $zero, 0x10($sp)
 /* 1544 */ lw     $t8, 0x0($t7)
 /* 1548 */ or     $a3, $zero, $zero
-/* 154C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 154C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1550 */ jalr   $t9
 /* 1554 */ nop
 /* 1558 */ lw     $v1, 0x0($s4)
@@ -1591,7 +1591,7 @@ glabel KT_Rex_func_12DC
 /* 1580 */ lw     $t2, 0x0($t1)
 /* 1584 */ lw     $a1, GOT_data($gp)
 /* 1588 */ or     $a0, $s3, $zero
-/* 158C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 158C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1590 */ addiu  $a2, $zero, 0x7F
 /* 1594 */ or     $a3, $zero, $zero
 /* 1598 */ jalr   $t9
@@ -1603,7 +1603,7 @@ glabel KT_Rex_func_12DC
 .L15B0:
 /* 15B0 */ beql   $t3, $zero, .L1620
 /* 15B4 */ andi   $t0, $a0, 0x1000
-/* 15B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 15B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 15BC */ or     $a0, $zero, $zero
 /* 15C0 */ addiu  $a1, $zero, 0x2
 /* 15C4 */ jalr   $t9
@@ -1622,7 +1622,7 @@ glabel KT_Rex_func_12DC
 /* 15F8 */ sw     $zero, 0x10($sp)
 /* 15FC */ lw     $t8, 0x0($t7)
 /* 1600 */ or     $a3, $zero, $zero
-/* 1604 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1604 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1608 */ jalr   $t9
 /* 160C */ nop
 /* 1610 */ lw     $v1, 0x0($s4)
@@ -1647,7 +1647,7 @@ glabel KT_Rex_func_12DC
 /* 1654 */ lw     $t5, 0x0($t4)
 /* 1658 */ or     $a0, $s3, $zero
 /* 165C */ addiu  $a1, $zero, 0x6F9
-/* 1660 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1660 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1664 */ addiu  $a2, $zero, 0x7F
 /* 1668 */ or     $a3, $zero, $zero
 /* 166C */ jalr   $t9
@@ -1676,7 +1676,7 @@ glabel KT_Rex_func_12DC
 /* 16C4 */ lw     $t0, 0x0($t8)
 /* 16C8 */ or     $a0, $s3, $zero
 /* 16CC */ addiu  $a1, $zero, 0x68B
-/* 16D0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 16D0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 16D4 */ addiu  $a2, $zero, 0x7F
 /* 16D8 */ or     $a3, $zero, $zero
 /* 16DC */ jalr   $t9
@@ -1699,7 +1699,7 @@ glabel KT_Rex_func_12DC
 /* 171C */ lw     $t6, 0x0($t5)
 /* 1720 */ or     $a0, $s3, $zero
 /* 1724 */ addiu  $a1, $zero, 0x68C
-/* 1728 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1728 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 172C */ addiu  $a2, $zero, 0x7F
 /* 1730 */ or     $a3, $zero, $zero
 /* 1734 */ jalr   $t9
@@ -1722,7 +1722,7 @@ glabel KT_Rex_func_12DC
 /* 1774 */ lw     $t3, 0x0($t2)
 /* 1778 */ or     $a0, $s3, $zero
 /* 177C */ addiu  $a1, $zero, 0x688
-/* 1780 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1780 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1784 */ addiu  $a2, $zero, 0x7F
 /* 1788 */ or     $a3, $zero, $zero
 /* 178C */ jalr   $t9
@@ -1763,7 +1763,7 @@ glabel KT_Rex_func_12DC
 /* 1814 */ lw     $t8, 0x0($t7)
 /* 1818 */ or     $a0, $s3, $zero
 /* 181C */ addiu  $a1, $zero, 0x689
-/* 1820 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1820 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1824 */ addiu  $a2, $zero, 0x7F
 /* 1828 */ or     $a3, $zero, $zero
 /* 182C */ jalr   $t9
@@ -1805,7 +1805,7 @@ glabel KT_Rex_func_12DC
 /* 18B8 */ lw     $t4, 0x0($t3)
 /* 18BC */ or     $a0, $s3, $zero
 /* 18C0 */ addiu  $a1, $zero, 0x68A
-/* 18C4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 18C4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 18C8 */ addiu  $a2, $zero, 0x7F
 /* 18CC */ or     $a3, $zero, $zero
 /* 18D0 */ jalr   $t9
@@ -1852,7 +1852,7 @@ glabel KT_Rex_func_12DC
 /* 196C */ lui    $s1, 0x20
 /* 1970 */ ori    $s1, $s1, 0x1
 /* 1974 */ or     $s0, $zero, $zero
-/* 1978 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1978 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 197C */ swc1   $f4, 0x12C($v1)
 .L1980:
 /* 1980 */ lw     $t0, 0x0($s2)
@@ -1862,7 +1862,7 @@ glabel KT_Rex_func_12DC
 /* 1990 */ lw     $t1, 0x0($t0)
 /* 1994 */ lw     $a2, 0x0($s4)
 /* 1998 */ or     $a0, $s3, $zero
-/* 199C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 199C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 19A0 */ addiu  $a1, $zero, 0x483
 /* 19A4 */ or     $a3, $s1, $zero
 /* 19A8 */ jalr   $t9
@@ -1874,7 +1874,7 @@ glabel KT_Rex_func_12DC
 /* 19C0 */ lw     $t4, 0x0($t3)
 /* 19C4 */ lw     $a2, 0x0($s4)
 /* 19C8 */ lw     $gp, 0x38($sp)
-/* 19CC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 19CC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 19D0 */ or     $a0, $s3, $zero
 /* 19D4 */ addiu  $a1, $zero, 0x483
 /* 19D8 */ or     $a3, $s1, $zero
@@ -1887,7 +1887,7 @@ glabel KT_Rex_func_12DC
 /* 19F4 */ lw     $t7, 0x0($t6)
 /* 19F8 */ lw     $a2, 0x0($s4)
 /* 19FC */ lw     $gp, 0x38($sp)
-/* 1A00 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 1A00 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1A04 */ or     $a0, $s3, $zero
 /* 1A08 */ addiu  $a1, $zero, 0x484
 /* 1A0C */ or     $a3, $s1, $zero
@@ -1904,7 +1904,7 @@ glabel KT_Rex_func_12DC
 /* 1A34 */ andi   $t8, $a0, 0x2
 /* 1A38 */ ori    $s1, $s1, 0x1
 /* 1A3C */ beqz   $t8, .L1B04
-/* 1A40 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1A40 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 1A44 */ lui    $at, 0x3F80
 /* 1A48 */ mtc1   $at, $f6
 /* 1A4C */ or     $s0, $zero, $zero
@@ -1917,7 +1917,7 @@ glabel KT_Rex_func_12DC
 /* 1A64 */ lw     $t2, 0x0($t1)
 /* 1A68 */ lw     $a2, 0x0($s4)
 /* 1A6C */ or     $a0, $s3, $zero
-/* 1A70 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1A70 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1A74 */ addiu  $a1, $zero, 0x483
 /* 1A78 */ or     $a3, $s1, $zero
 /* 1A7C */ jalr   $t9
@@ -1929,7 +1929,7 @@ glabel KT_Rex_func_12DC
 /* 1A94 */ lw     $t5, 0x0($t4)
 /* 1A98 */ lw     $a2, 0x0($s4)
 /* 1A9C */ lw     $gp, 0x38($sp)
-/* 1AA0 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1AA0 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1AA4 */ or     $a0, $s3, $zero
 /* 1AA8 */ addiu  $a1, $zero, 0x483
 /* 1AAC */ or     $a3, $s1, $zero
@@ -1942,7 +1942,7 @@ glabel KT_Rex_func_12DC
 /* 1AC8 */ lw     $t8, 0x0($t7)
 /* 1ACC */ lw     $a2, 0x0($s4)
 /* 1AD0 */ lw     $gp, 0x38($sp)
-/* 1AD4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1AD4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1AD8 */ or     $a0, $s3, $zero
 /* 1ADC */ addiu  $a1, $zero, 0x484
 /* 1AE0 */ or     $a3, $s1, $zero
@@ -1969,7 +1969,7 @@ glabel KT_Rex_func_12DC
 /* 1B2C */ lw     $t3, 0x0($t2)
 /* 1B30 */ lw     $a2, 0x0($s4)
 /* 1B34 */ or     $a0, $s3, $zero
-/* 1B38 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1B38 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1B3C */ addiu  $a1, $zero, 0x483
 /* 1B40 */ or     $a3, $s1, $zero
 /* 1B44 */ jalr   $t9
@@ -1981,7 +1981,7 @@ glabel KT_Rex_func_12DC
 /* 1B5C */ lw     $t6, 0x0($t5)
 /* 1B60 */ lw     $a2, 0x0($s4)
 /* 1B64 */ lw     $gp, 0x38($sp)
-/* 1B68 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1B68 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1B6C */ or     $a0, $s3, $zero
 /* 1B70 */ addiu  $a1, $zero, 0x483
 /* 1B74 */ or     $a3, $s1, $zero
@@ -1994,7 +1994,7 @@ glabel KT_Rex_func_12DC
 /* 1B90 */ lw     $t0, 0x0($t8)
 /* 1B94 */ lw     $a2, 0x0($s4)
 /* 1B98 */ lw     $gp, 0x38($sp)
-/* 1B9C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 1B9C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 1BA0 */ or     $a0, $s3, $zero
 /* 1BA4 */ addiu  $a1, $zero, 0x484
 /* 1BA8 */ or     $a3, $s1, $zero
@@ -2021,7 +2021,7 @@ glabel KT_Rex_func_12DC
 /* 1BF4 */ lw     $t4, 0x0($t3)
 /* 1BF8 */ lw     $a2, 0x0($s4)
 /* 1BFC */ or     $a0, $s3, $zero
-/* 1C00 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 1C00 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 1C04 */ addiu  $a1, $zero, 0x483
 /* 1C08 */ or     $a3, $s1, $zero
 /* 1C0C */ jalr   $t9
@@ -2033,7 +2033,7 @@ glabel KT_Rex_func_12DC
 /* 1C24 */ lw     $t7, 0x0($t6)
 /* 1C28 */ lw     $a2, 0x0($s4)
 /* 1C2C */ lw     $gp, 0x38($sp)
-/* 1C30 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 1C30 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 1C34 */ or     $a0, $s3, $zero
 /* 1C38 */ addiu  $a1, $zero, 0x483
 /* 1C3C */ or     $a3, $s1, $zero
@@ -2046,7 +2046,7 @@ glabel KT_Rex_func_12DC
 /* 1C58 */ lw     $t1, 0x0($t0)
 /* 1C5C */ lw     $a2, 0x0($s4)
 /* 1C60 */ lw     $gp, 0x38($sp)
-/* 1C64 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 1C64 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 1C68 */ or     $a0, $s3, $zero
 /* 1C6C */ addiu  $a1, $zero, 0x484
 /* 1C70 */ or     $a3, $s1, $zero
@@ -2073,7 +2073,7 @@ glabel KT_Rex_func_12DC
 /* 1CBC */ lw     $t5, 0x0($t4)
 /* 1CC0 */ lw     $a2, 0x0($s4)
 /* 1CC4 */ or     $a0, $s3, $zero
-/* 1CC8 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1CC8 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1CCC */ addiu  $a1, $zero, 0x483
 /* 1CD0 */ or     $a3, $s1, $zero
 /* 1CD4 */ jalr   $t9
@@ -2085,7 +2085,7 @@ glabel KT_Rex_func_12DC
 /* 1CEC */ lw     $t8, 0x0($t7)
 /* 1CF0 */ lw     $a2, 0x0($s4)
 /* 1CF4 */ lw     $gp, 0x38($sp)
-/* 1CF8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1CF8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1CFC */ or     $a0, $s3, $zero
 /* 1D00 */ addiu  $a1, $zero, 0x483
 /* 1D04 */ or     $a3, $s1, $zero
@@ -2098,7 +2098,7 @@ glabel KT_Rex_func_12DC
 /* 1D20 */ lw     $t2, 0x0($t1)
 /* 1D24 */ lw     $a2, 0x0($s4)
 /* 1D28 */ lw     $gp, 0x38($sp)
-/* 1D2C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1D2C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1D30 */ or     $a0, $s3, $zero
 /* 1D34 */ addiu  $a1, $zero, 0x484
 /* 1D38 */ or     $a3, $s1, $zero
@@ -2125,7 +2125,7 @@ glabel KT_Rex_func_12DC
 /* 1D84 */ lw     $t6, 0x0($t5)
 /* 1D88 */ lw     $a2, 0x0($s4)
 /* 1D8C */ or     $a0, $s3, $zero
-/* 1D90 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1D90 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1D94 */ addiu  $a1, $zero, 0x483
 /* 1D98 */ or     $a3, $s1, $zero
 /* 1D9C */ jalr   $t9
@@ -2137,7 +2137,7 @@ glabel KT_Rex_func_12DC
 /* 1DB4 */ lw     $t0, 0x0($t8)
 /* 1DB8 */ lw     $a2, 0x0($s4)
 /* 1DBC */ lw     $gp, 0x38($sp)
-/* 1DC0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 1DC0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 1DC4 */ or     $a0, $s3, $zero
 /* 1DC8 */ addiu  $a1, $zero, 0x483
 /* 1DCC */ or     $a3, $s1, $zero
@@ -2150,7 +2150,7 @@ glabel KT_Rex_func_12DC
 /* 1DE8 */ lw     $t3, 0x0($t2)
 /* 1DEC */ lw     $a2, 0x0($s4)
 /* 1DF0 */ lw     $gp, 0x38($sp)
-/* 1DF4 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1DF4 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1DF8 */ or     $a0, $s3, $zero
 /* 1DFC */ addiu  $a1, $zero, 0x484
 /* 1E00 */ or     $a3, $s1, $zero
@@ -2174,7 +2174,7 @@ glabel KT_Rex_func_12DC
 /* 1E44 */ lw     $t8, 0x0($t7)
 /* 1E48 */ or     $a0, $s3, $zero
 /* 1E4C */ addiu  $a1, $zero, 0x487
-/* 1E50 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1E50 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1E54 */ addiu  $a2, $v1, 0x10C
 /* 1E58 */ or     $a3, $s1, $zero
 /* 1E5C */ jalr   $t9
@@ -2307,7 +2307,7 @@ glabel KT_Rex_func_1EF0
 /* 2030 */ lwc1   $f4, 0x4($v1)
 /* 2034 */ lwc1   $f6, 0x0($at)
 /* 2038 */ lw     $at, GOT_bss($gp)
-/* 203C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 203C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 2040 */ add.s  $f8, $f4, $f6
 /* 2044 */ lw     $a1, GOT_data($gp)
 /* 2048 */ lw     $t4, 0x0($t4)
@@ -2329,13 +2329,13 @@ glabel KT_Rex_func_1EF0
 /* 2088 */ lhu    $a1, %lo(data_8C)($a1)
 /* 208C */ swc1   $f4, %lo(bss_74)($at)
 /* 2090 */ lw     $t3, 0x0($t4)
-/* 2094 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 2094 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2098 */ jalr   $t9
 /* 209C */ nop
 /* 20A0 */ lw     $gp, 0x28($sp)
 /* 20A4 */ sw     $zero, 0x10($sp)
 /* 20A8 */ sw     $zero, 0x14($sp)
-/* 20AC */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 20AC */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 20B0 */ sw     $zero, 0x18($sp)
 /* 20B4 */ or     $a0, $s0, $zero
 /* 20B8 */ lw     $t5, 0x0($t5)
@@ -2343,22 +2343,22 @@ glabel KT_Rex_func_1EF0
 /* 20C0 */ addiu  $a2, $zero, 0x7F
 /* 20C4 */ lw     $t8, 0x0($t5)
 /* 20C8 */ or     $a3, $zero, $zero
-/* 20CC */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 20CC */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 20D0 */ jalr   $t9
 /* 20D4 */ nop
 /* 20D8 */ lw     $gp, 0x28($sp)
 /* 20DC */ addiu  $a0, $zero, 0x2
 /* 20E0 */ or     $a1, $zero, $zero
-/* 20E4 */ lw     $t6, GOT_D_8008C978($gp)
+/* 20E4 */ lw     $t6, GOT_gDLL_camcontrol($gp)
 /* 20E8 */ lw     $t6, 0x0($t6)
 /* 20EC */ lw     $t7, 0x0($t6)
-/* 20F0 */ lw     $t9, 0x24($t7)  # D_8008C978[8]
+/* 20F0 */ lw     $t9, 0x24($t7)  # gDLL_camcontrol[8]
 /* 20F4 */ jalr   $t9
 /* 20F8 */ nop
 /* 20FC */ lw     $gp, 0x28($sp)
 /* 2100 */ addiu  $t2, $zero, -0x1
 /* 2104 */ sw     $t2, 0x10($sp)
-/* 2108 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 2108 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 210C */ sw     $zero, 0x14($sp)
 /* 2110 */ lw     $a2, GOT_bss($gp)
 /* 2114 */ lw     $t4, 0x0($t4)
@@ -2367,14 +2367,14 @@ glabel KT_Rex_func_1EF0
 /* 2120 */ lw     $t3, 0x0($t4)
 /* 2124 */ or     $a0, $s0, $zero
 /* 2128 */ addiu  $a1, $zero, 0x4B2
-/* 212C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 212C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 2130 */ addiu  $a2, $a2, %lo(bss_60)
 /* 2134 */ jalr   $t9
 /* 2138 */ nop
 /* 213C */ lw     $gp, 0x28($sp)
 /* 2140 */ addiu  $t5, $zero, -0x1
 /* 2144 */ sw     $t5, 0x10($sp)
-/* 2148 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 2148 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 214C */ sw     $zero, 0x14($sp)
 /* 2150 */ lw     $a2, GOT_bss($gp)
 /* 2154 */ lw     $t8, 0x0($t8)
@@ -2383,7 +2383,7 @@ glabel KT_Rex_func_1EF0
 /* 2160 */ lw     $t6, 0x0($t8)
 /* 2164 */ or     $a0, $s0, $zero
 /* 2168 */ addiu  $a1, $zero, 0x4B3
-/* 216C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 216C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 2170 */ addiu  $a2, $a2, %lo(bss_60)
 /* 2174 */ jalr   $t9
 /* 2178 */ nop
@@ -2406,7 +2406,7 @@ glabel KT_Rex_func_1EF0
 /* 21BC */ b      .L23A8
 /* 21C0 */ sb     $t5, 0x343($a1)
 .L21C4:
-/* 21C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 21C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 21C8 */ or     $a0, $zero, $zero
 /* 21CC */ addiu  $a1, $zero, 0x1
 /* 21D0 */ jalr   $t9
@@ -2415,7 +2415,7 @@ glabel KT_Rex_func_1EF0
 /* 21DC */ sll    $t9, $v0, 1
 /* 21E0 */ or     $a0, $s0, $zero
 /* 21E4 */ lw     $t7, GOT_data($gp)
-/* 21E8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 21E8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 21EC */ addiu  $a2, $zero, 0x7F
 /* 21F0 */ addiu  $t7, $t7, %lo(data_90)
 /* 21F4 */ addu   $t2, $t9, $t7
@@ -2426,7 +2426,7 @@ glabel KT_Rex_func_1EF0
 /* 2208 */ sw     $zero, 0x10($sp)
 /* 220C */ lw     $t3, 0x0($t4)
 /* 2210 */ or     $a3, $zero, $zero
-/* 2214 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 2214 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2218 */ jalr   $t9
 /* 221C */ nop
 /* 2220 */ lb     $t8, 0xAD($s0)
@@ -2443,7 +2443,7 @@ glabel KT_Rex_func_1EF0
 /* 224C */ addu   $v1, $t1, $t4
 /* 2250 */ lwc1   $f6, 0x4($v1)
 /* 2254 */ lw     $at, GOT_bss($gp)
-/* 2258 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 2258 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 225C */ add.s  $f10, $f6, $f8
 /* 2260 */ addiu  $t3, $zero, -0x1
 /* 2264 */ lw     $t9, 0x0($t9)
@@ -2466,14 +2466,14 @@ glabel KT_Rex_func_1EF0
 /* 22A8 */ addiu  $a2, $a2, %lo(bss_60)
 /* 22AC */ swc1   $f6, %lo(bss_74)($at)
 /* 22B0 */ lw     $t8, 0x0($t9)
-/* 22B4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 22B4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 22B8 */ jalr   $t9
 /* 22BC */ nop
 /* 22C0 */ lw     $gp, 0x28($sp)
 /* 22C4 */ lwc1   $f10, 0x18($s0)
 /* 22C8 */ or     $a0, $zero, $zero
 /* 22CC */ lw     $at, GOT_bss($gp)
-/* 22D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 22D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 22D4 */ addiu  $a1, $zero, 0x9B
 /* 22D8 */ lwc1   $f8, %lo(bss_6C)($at)
 /* 22DC */ sub.s  $f16, $f8, $f10
@@ -2502,7 +2502,7 @@ glabel KT_Rex_func_1EF0
 /* 2338 */ lw     $gp, 0x28($sp)
 /* 233C */ lw     $t5, 0x40($sp)
 /* 2340 */ or     $a0, $zero, $zero
-/* 2344 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2344 */ lw     $t9, GOT_mathRnd($gp)
 /* 2348 */ addu   $t6, $t5, $v0
 /* 234C */ sw     $t6, 0x40($sp)
 /* 2350 */ jalr   $t9
@@ -2785,7 +2785,7 @@ glabel KT_Rex_func_2644
 /* 276C */ lw     $gp, 0x30($sp)
 /* 2770 */ lb     $t4, 0x340($s1)
 /* 2774 */ or     $a0, $s0, $zero
-/* 2778 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 2778 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 277C */ ori    $t5, $t4, 0x1
 /* 2780 */ sb     $t5, 0x340($s1)
 /* 2784 */ lw     $t6, 0x0($t6)
@@ -2794,14 +2794,14 @@ glabel KT_Rex_func_2644
 /* 2790 */ lw     $t7, 0x0($t6)
 /* 2794 */ addiu  $a3, $zero, 0x3
 /* 2798 */ lw     $a2, 0x0($a2)
-/* 279C */ lw     $t9, 0x20($t7)  # D_8008C9C8[7]
+/* 279C */ lw     $t9, 0x20($t7)  # gDLL_objfsa[7]
 /* 27A0 */ jalr   $t9
 /* 27A4 */ nop
 /* 27A8 */ lw     $t8, 0x0($s2)
 /* 27AC */ lw     $gp, 0x30($sp)
 /* 27B0 */ mtc1   $zero, $f0
 /* 27B4 */ lh     $t0, 0xF8($t8)
-/* 27B8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 27B8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 27BC */ lui    $at, 0x3F80
 /* 27C0 */ mtc1   $at, $f6
 /* 27C4 */ sh     $zero, 0x46($sp)
@@ -2817,7 +2817,7 @@ glabel KT_Rex_func_2644
 /* 27EC */ lw     $gp, 0x30($sp)
 /* 27F0 */ lwc1   $f8, 0x278($s1)
 /* 27F4 */ lw     $a1, 0x27C($s1)
-/* 27F8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 27F8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 27FC */ neg.s  $f10, $f8
 /* 2800 */ addiu  $t2, $s0, 0x24
 /* 2804 */ mfc1   $a3, $f10
@@ -3216,13 +3216,13 @@ glabel KT_Rex_func_2D98
 /* 2DC0 */ lb     $t6, 0x273($a2)
 /* 2DC4 */ beql   $t6, $zero, .L2E54
 /* 2DC8 */ or     $v0, $zero, $zero
-/* 2DCC */ lw     $t7, GOT_D_8008C974($gp)
+/* 2DCC */ lw     $t7, GOT_gDLL_screenfade($gp)
 /* 2DD0 */ sw     $a2, 0x24($sp)
 /* 2DD4 */ addiu  $a0, $zero, 0x1E
 /* 2DD8 */ lw     $t7, 0x0($t7)
 /* 2DDC */ addiu  $a1, $zero, 0x1
 /* 2DE0 */ lw     $t8, 0x0($t7)
-/* 2DE4 */ lw     $t9, 0x8($t8)  # D_8008C974[1]
+/* 2DE4 */ lw     $t9, 0x8($t8)  # gDLL_screenfade[1]
 /* 2DE8 */ jalr   $t9
 /* 2DEC */ nop
 /* 2DF0 */ lw     $gp, 0x18($sp)
@@ -3270,13 +3270,13 @@ glabel KT_Rex_func_2E64
 /* 2E8C */ lb     $t7, 0x273($a3)
 /* 2E90 */ beqz   $t7, .L2F0C
 /* 2E94 */ nop
-/* 2E98 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 2E98 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 2E9C */ sw     $a3, 0x3C($sp)
 /* 2EA0 */ or     $a1, $a3, $zero
 /* 2EA4 */ lw     $t8, 0x0($t8)
 /* 2EA8 */ addiu  $a2, $zero, 0x1
 /* 2EAC */ lw     $t9, 0x0($t8)
-/* 2EB0 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 2EB0 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 2EB4 */ jalr   $t9
 /* 2EB8 */ nop
 /* 2EBC */ lw     $gp, 0x18($sp)
@@ -3352,7 +3352,7 @@ glabel KT_Rex_func_2E64
 /* 2FC8 */ bc1fl  .L30C4
 /* 2FCC */ lbu    $t6, 0xFE($v0)
 .L2FD0:
-/* 2FD0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2FD0 */ lw     $t9, GOT_mathRnd($gp)
 /* 2FD4 */ sra    $t2, $a2, 1
 /* 2FD8 */ sw     $t2, 0x30($sp)
 /* 2FDC */ or     $a0, $zero, $zero
@@ -3386,7 +3386,7 @@ glabel KT_Rex_func_2E64
 /* 304C */ b      .L3150
 /* 3050 */ sb     $t8, 0xFD($t9)
 .L3054:
-/* 3054 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3054 */ lw     $t9, GOT_mathRnd($gp)
 /* 3058 */ addiu  $a1, $zero, 0x64
 /* 305C */ sw     $v1, 0x24($sp)
 /* 3060 */ jalr   $t9
@@ -3471,11 +3471,11 @@ glabel KT_Rex_func_3160
 /* 317C */ lb     $t6, 0x273($a1)
 /* 3180 */ beql   $t6, $zero, .L31B0
 /* 3184 */ lb     $t0, 0x33A($a1)
-/* 3188 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3188 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 318C */ addiu  $a2, $zero, 0x2
 /* 3190 */ lw     $t7, 0x0($t7)
 /* 3194 */ lw     $t8, 0x0($t7)
-/* 3198 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3198 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 319C */ jalr   $t9
 /* 31A0 */ nop
 /* 31A4 */ b      .L31F4
@@ -3519,12 +3519,12 @@ glabel KT_Rex_func_3208
 /* 3228 */ lw     $v1, 0x4C($a0)
 /* 322C */ beqz   $t6, .L329C
 /* 3230 */ nop
-/* 3234 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3234 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 3238 */ sw     $v1, 0x24($sp)
 /* 323C */ addiu  $a2, $zero, 0x4
 /* 3240 */ lw     $t7, 0x0($t7)
 /* 3244 */ lw     $t8, 0x0($t7)
-/* 3248 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3248 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 324C */ jalr   $t9
 /* 3250 */ nop
 /* 3254 */ lw     $gp, 0x18($sp)
@@ -3602,7 +3602,7 @@ glabel KT_Rex_func_3330
 /* 3358 */ lw     $t6, 0x28($sp)
 /* 335C */ beqz   $t7, .L33D4
 /* 3360 */ lw     $v0, 0x4C($t6)
-/* 3364 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3364 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3368 */ sw     $v0, 0x24($sp)
 /* 336C */ sw     $a3, 0x2C($sp)
 /* 3370 */ lw     $t8, 0x0($t8)
@@ -3610,7 +3610,7 @@ glabel KT_Rex_func_3330
 /* 3378 */ or     $a1, $a3, $zero
 /* 337C */ lw     $t9, 0x0($t8)
 /* 3380 */ addiu  $a2, $zero, 0x1
-/* 3384 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 3384 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 3388 */ jalr   $t9
 /* 338C */ nop
 /* 3390 */ lw     $gp, 0x18($sp)
@@ -3694,11 +3694,11 @@ glabel KT_Rex_func_3490
 /* 34AC */ lb     $t6, 0x273($a1)
 /* 34B0 */ beql   $t6, $zero, .L34E0
 /* 34B4 */ lb     $t0, 0x33A($a1)
-/* 34B8 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 34B8 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 34BC */ addiu  $a2, $zero, 0x5
 /* 34C0 */ lw     $t7, 0x0($t7)
 /* 34C4 */ lw     $t8, 0x0($t7)
-/* 34C8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 34C8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 34CC */ jalr   $t9
 /* 34D0 */ nop
 /* 34D4 */ b      .L3504
@@ -3733,12 +3733,12 @@ glabel KT_Rex_func_3518
 /* 3534 */ lb     $t6, 0x273($a1)
 /* 3538 */ beql   $t6, $zero, .L357C
 /* 353C */ lb     $t2, 0x33A($a1)
-/* 3540 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3540 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 3544 */ sw     $a0, 0x20($sp)
 /* 3548 */ addiu  $a2, $zero, 0x6
 /* 354C */ lw     $t7, 0x0($t7)
 /* 3550 */ lw     $t8, 0x0($t7)
-/* 3554 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3554 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 3558 */ jalr   $t9
 /* 355C */ nop
 /* 3560 */ lw     $a0, 0x20($sp)
@@ -3773,13 +3773,13 @@ glabel KT_Rex_func_35A0
 /* 35C0 */ lw     $v1, 0x4C($a0)
 /* 35C4 */ beqz   $t6, .L3670
 /* 35C8 */ nop
-/* 35CC */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 35CC */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 35D0 */ sw     $v1, 0x24($sp)
 /* 35D4 */ sw     $a0, 0x28($sp)
 /* 35D8 */ lw     $t7, 0x0($t7)
 /* 35DC */ addiu  $a2, $zero, 0x7
 /* 35E0 */ lw     $t8, 0x0($t7)
-/* 35E4 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 35E4 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 35E8 */ jalr   $t9
 /* 35EC */ nop
 /* 35F0 */ lw     $gp, 0x18($sp)
@@ -3877,11 +3877,11 @@ glabel KT_Rex_func_3720
 /* 373C */ lb     $t6, 0x273($a1)
 /* 3740 */ beql   $t6, $zero, .L3770
 /* 3744 */ lb     $t0, 0x33A($a1)
-/* 3748 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3748 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 374C */ addiu  $a2, $zero, 0x8
 /* 3750 */ lw     $t7, 0x0($t7)
 /* 3754 */ lw     $t8, 0x0($t7)
-/* 3758 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3758 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 375C */ jalr   $t9
 /* 3760 */ nop
 /* 3764 */ b      .L3814
@@ -3918,13 +3918,13 @@ glabel KT_Rex_func_3720
 /* 37D8 */ lui    $at, 0x4396
 /* 37DC */ mtc1   $at, $f4
 /* 37E0 */ lw     $t7, 0x0($a3)
-/* 37E4 */ lw     $t8, GOT_D_8008C978($gp)
+/* 37E4 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 37E8 */ addiu  $a0, $zero, 0x2
 /* 37EC */ swc1   $f4, 0x4($t7)
 /* 37F0 */ lw     $t8, 0x0($t8)
 /* 37F4 */ or     $a1, $zero, $zero
 /* 37F8 */ lw     $t9, 0x0($t8)
-/* 37FC */ lw     $t9, 0x24($t9)  # D_8008C978[8]
+/* 37FC */ lw     $t9, 0x24($t9)  # gDLL_camcontrol[8]
 /* 3800 */ jalr   $t9
 /* 3804 */ nop
 /* 3808 */ lw     $gp, 0x18($sp)
@@ -3958,7 +3958,7 @@ glabel KT_Rex_func_3828
 /* 3868 */ andi   $t0, $v0, 0x1
 /* 386C */ beqz   $t8, .L38EC
 /* 3870 */ nop
-/* 3874 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 3874 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 3878 */ sw     $v1, 0x2C($sp)
 /* 387C */ sw     $a3, 0x34($sp)
 /* 3880 */ lw     $t9, 0x0($t9)
@@ -3966,7 +3966,7 @@ glabel KT_Rex_func_3828
 /* 3888 */ or     $a1, $a3, $zero
 /* 388C */ lw     $t1, 0x0($t9)
 /* 3890 */ addiu  $a2, $zero, 0x1
-/* 3894 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 3894 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 3898 */ jalr   $t9
 /* 389C */ nop
 /* 38A0 */ lw     $gp, 0x18($sp)
@@ -4081,12 +4081,12 @@ glabel KT_Rex_func_3828
 /* 3A3C */ nop
 /* 3A40 */ lw     $gp, 0x18($sp)
 .L3A44:
-/* 3A44 */ lw     $t6, GOT_D_8008C978($gp)
+/* 3A44 */ lw     $t6, GOT_gDLL_camcontrol($gp)
 /* 3A48 */ addiu  $a0, $zero, 0x3
 /* 3A4C */ or     $a1, $zero, $zero
 /* 3A50 */ lw     $t6, 0x0($t6)
 /* 3A54 */ lw     $t7, 0x0($t6)
-/* 3A58 */ lw     $t9, 0x24($t7)  # D_8008C978[8]
+/* 3A58 */ lw     $t9, 0x24($t7)  # gDLL_camcontrol[8]
 /* 3A5C */ jalr   $t9
 /* 3A60 */ nop
 /* 3A64 */ lw     $gp, 0x18($sp)
@@ -4118,11 +4118,11 @@ glabel KT_Rex_func_3AA0
 /* 3ABC */ lb     $t6, 0x273($a1)
 /* 3AC0 */ beql   $t6, $zero, .L3AF0
 /* 3AC4 */ lb     $t0, 0x33A($a1)
-/* 3AC8 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3AC8 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 3ACC */ addiu  $a2, $zero, 0x3
 /* 3AD0 */ lw     $t7, 0x0($t7)
 /* 3AD4 */ lw     $t8, 0x0($t7)
-/* 3AD8 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3AD8 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 3ADC */ jalr   $t9
 /* 3AE0 */ nop
 /* 3AE4 */ b      .L3BE0

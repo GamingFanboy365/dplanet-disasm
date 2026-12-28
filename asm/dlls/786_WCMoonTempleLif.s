@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80023914, 0x18
 got_import func_80035000, 0x1C
 dll_gp_relocs
@@ -91,7 +91,7 @@ glabel WCMoonTempleLif_control
 /* 00CC */ mtc1   $at, $f20
 /* 00D0 */ or     $s1, $zero, $zero
 /* 00D4 */ addiu  $s6, $zero, 0x1
-/* 00D8 */ lw     $s5, GOT_D_8008C97C($gp)
+/* 00D8 */ lw     $s5, GOT_gDLL_animseq($gp)
 /* 00DC */ addiu  $s4, $zero, 0x21
 /* 00E0 */ addu   $t7, $v1, $s1
 .LE4:
@@ -121,7 +121,7 @@ glabel WCMoonTempleLif_control
 /* 0140 */ or     $a1, $s3, $zero
 /* 0144 */ lw     $t2, 0x0($t1)
 /* 0148 */ addiu  $a2, $zero, -0x1
-/* 014C */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 014C */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x40($sp)
@@ -148,7 +148,7 @@ glabel WCMoonTempleLif_control
 /* 01A0 */ lui    $at, 0x4396
 /* 01A4 */ mtc1   $at, $f20
 /* 01A8 */ or     $s1, $zero, $zero
-/* 01AC */ lw     $s5, GOT_D_8008C97C($gp)
+/* 01AC */ lw     $s5, GOT_gDLL_animseq($gp)
 /* 01B0 */ addiu  $s4, $zero, 0x21
 /* 01B4 */ addu   $t4, $v1, $s1
 .L1B8:
@@ -178,7 +178,7 @@ glabel WCMoonTempleLif_control
 /* 0214 */ or     $a1, $s3, $zero
 /* 0218 */ lw     $t0, 0x0($t8)
 /* 021C */ addiu  $a2, $zero, -0x1
-/* 0220 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0220 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x40($sp)

@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
-got_import D_8008C97C, 0x1C
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_800348A0, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80014670, 0x2C
 got_import func_800037D8, 0x30
 dll_gp_relocs
@@ -112,14 +112,14 @@ glabel KT_RexDoorPlaye_setup
 /* 0108 */ sb     $v0, 0xC($s1)
 /* 010C */ sb     $zero, 0xC($s1)
 .L110:
-/* 0110 */ lw     $t9, GOT_func_80016110($gp)
+/* 0110 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0114 */ lh     $a0, 0x0($s0)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x20($sp)
 /* 0124 */ swc1   $f0, 0x0($s1)
 /* 0128 */ lh     $a0, 0x0($s0)
-/* 012C */ lw     $t9, GOT_func_80016144($gp)
+/* 012C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x20($sp)
@@ -182,7 +182,7 @@ glabel KT_RexDoorPlaye_control
 /* 0208 */ lbu    $t7, 0xC($v1)
 /* 020C */ beqz   $t7, .L25C
 /* 0210 */ nop
-/* 0214 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0214 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0218 */ lbu    $a2, 0x20($v0)
 /* 021C */ sw     $a3, 0x30($sp)
 /* 0220 */ lw     $t8, 0x0($t8)
@@ -191,7 +191,7 @@ glabel KT_RexDoorPlaye_control
 /* 022C */ sw     $a2, 0x24($sp)
 /* 0230 */ lw     $t9, 0x0($t8)
 /* 0234 */ or     $a0, $a3, $zero
-/* 0238 */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 0238 */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x18($sp)
@@ -205,12 +205,12 @@ glabel KT_RexDoorPlaye_control
 /* 0260 */ addiu  $at, $zero, -0x1
 /* 0264 */ beql   $a0, $at, .L298
 /* 0268 */ sb     $zero, 0xD($v1)
-/* 026C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 026C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0270 */ sw     $v1, 0x2C($sp)
 /* 0274 */ or     $a1, $a3, $zero
 /* 0278 */ lw     $t0, 0x0($t0)
 /* 027C */ lw     $t1, 0x0($t0)
-/* 0280 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0280 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x18($sp)
@@ -363,7 +363,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0470 */ lbu    $t6, 0x71($t5)
 /* 0474 */ beql   $t6, $zero, .L4BC
 /* 0478 */ ori    $t0, $v1, 0x1
-/* 047C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 047C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0480 */ sw     $zero, 0x10($sp)
 /* 0484 */ sw     $zero, 0x14($sp)
 /* 0488 */ lw     $t7, 0x0($t7)
@@ -372,7 +372,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0494 */ lw     $t8, 0x0($t7)
 /* 0498 */ addiu  $a1, $zero, 0x9A3
 /* 049C */ addiu  $a2, $zero, 0x7F
-/* 04A0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 04A0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 04A4 */ or     $a3, $zero, $zero
 /* 04A8 */ jalr   $t9
 /* 04AC */ nop
@@ -391,7 +391,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 04D8 */ lbu    $t3, 0x71($t2)
 /* 04DC */ beql   $t3, $zero, .L524
 /* 04E0 */ ori    $t6, $v1, 0x2
-/* 04E4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 04E4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 04E8 */ sw     $zero, 0x10($sp)
 /* 04EC */ sw     $zero, 0x14($sp)
 /* 04F0 */ lw     $t4, 0x0($t4)
@@ -400,7 +400,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 04FC */ lw     $t5, 0x0($t4)
 /* 0500 */ addiu  $a1, $zero, 0x9A3
 /* 0504 */ addiu  $a2, $zero, 0x7F
-/* 0508 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0508 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 050C */ or     $a3, $zero, $zero
 /* 0510 */ jalr   $t9
 /* 0514 */ nop

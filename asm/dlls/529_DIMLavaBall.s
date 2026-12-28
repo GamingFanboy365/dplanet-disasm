@@ -17,22 +17,22 @@ dll_export DIMLavaBall_func_6A0  # 8
 dll_header_end
 
 dll_got
-got_import func_80016110, 0x10
-got_import func_80016144, 0x14
+got_import sinCosF_A, 0x10
+got_import sinCosF_B, 0x14
 got_import func_800211B4, 0x18
 got_import func_800267A4, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
 got_import func_800239C0, 0x28
-got_import D_8008C9C4, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_partfx, 0x2C
+got_import gDLL_amsfx, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9B4, 0x38
+got_import gDLL_expgfx, 0x38
 got_import func_8002674C, 0x3C
 got_import func_800233F4, 0x40
 got_import func_800213EC, 0x44
-got_import func_800155C4, 0x48
-got_import func_80015DAC, 0x4C
+got_import mathRnd, 0x48
+got_import vec3fRotate, 0x4C
 got_import func_80022338, 0x50
 dll_gp_relocs
     .word DIMLavaBall_setup
@@ -106,7 +106,7 @@ glabel DIMLavaBall_setup
 /* 00C0 */ lw     $t1, 0x14($a1)
 /* 00C4 */ sw     $t1, 0x8($s1)
 /* 00C8 */ sw     $t2, 0x14($a1)
-/* 00CC */ lw     $t9, GOT_func_80016110($gp)
+/* 00CC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 00D0 */ lh     $a0, 0x0($s0)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
@@ -118,7 +118,7 @@ glabel DIMLavaBall_setup
 /* 00F0 */ swc1   $f10, 0x24($s0)
 /* 00F4 */ lwc1   $f16, 0x2C($sp)
 /* 00F8 */ swc1   $f16, 0x28($s0)
-/* 00FC */ lw     $t9, GOT_func_80016144($gp)
+/* 00FC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ lwc1   $f4, 0x28($sp)
@@ -261,7 +261,7 @@ glabel DIMLavaBall_control
 /* 0304 */ andi   $t2, $v1, 0x1
 /* 0308 */ beql   $t2, $zero, .L358
 /* 030C */ lwc1   $f16, 0x10($s0)
-/* 0310 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0310 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0314 */ addiu  $t3, $zero, -0x1
 /* 0318 */ sw     $t3, 0x10($sp)
 /* 031C */ lw     $t4, 0x0($t4)
@@ -270,7 +270,7 @@ glabel DIMLavaBall_control
 /* 0328 */ lw     $t5, 0x0($t4)
 /* 032C */ or     $a0, $s0, $zero
 /* 0330 */ addiu  $a1, $zero, 0x1F4
-/* 0334 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0334 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0338 */ or     $a2, $zero, $zero
 /* 033C */ addiu  $a3, $zero, 0x1
 /* 0340 */ jalr   $t9
@@ -292,7 +292,7 @@ glabel DIMLavaBall_control
 .L37C:
 /* 037C */ bnel   $t7, $zero, .L3D8
 /* 0380 */ andi   $t4, $v1, 0x2
-/* 0384 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0384 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0388 */ sw     $zero, 0x10($sp)
 /* 038C */ sw     $zero, 0x14($sp)
 /* 0390 */ lw     $t8, 0x0($t8)
@@ -301,7 +301,7 @@ glabel DIMLavaBall_control
 /* 039C */ lw     $t1, 0x0($t8)
 /* 03A0 */ or     $a0, $s0, $zero
 /* 03A4 */ addiu  $a1, $zero, 0x2EC
-/* 03A8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 03A8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 03AC */ addiu  $a2, $zero, 0x7F
 /* 03B0 */ or     $a3, $zero, $zero
 /* 03B4 */ jalr   $t9
@@ -454,14 +454,14 @@ glabel DIMLavaBall_free
 /* 05B8 */ addiu  $at, $zero, 0x1FA
 /* 05BC */ beql   $t6, $at, .L648
 /* 05C0 */ lw     $ra, 0x1C($sp)
-/* 05C4 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 05C4 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 05C8 */ lw     $v0, 0xB8($a1)
 /* 05CC */ sw     $a1, 0x28($sp)
 /* 05D0 */ lw     $t7, 0x0($t7)
 /* 05D4 */ sw     $v0, 0x24($sp)
 /* 05D8 */ or     $a0, $a1, $zero
 /* 05DC */ lw     $t8, 0x0($t7)
-/* 05E0 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 05E0 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $v0, 0x24($sp)
@@ -571,7 +571,7 @@ glabel DIMLavaBall_func_6B8
 /* 074C */ lb     $t9, 0x18($v1)
 /* 0750 */ sll    $t0, $t9, 8
 /* 0754 */ sh     $t0, 0x0($a3)
-/* 0758 */ lw     $t9, GOT_func_80016110($gp)
+/* 0758 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 075C */ lh     $a0, 0x0($a3)
 /* 0760 */ sw     $a3, 0x30($sp)
 /* 0764 */ jalr   $t9
@@ -591,7 +591,7 @@ glabel DIMLavaBall_func_6B8
 /* 079C */ cvt.s.w $f8, $f6
 /* 07A0 */ mul.s  $f16, $f8, $f10
 /* 07A4 */ swc1   $f16, 0x28($a3)
-/* 07A8 */ lw     $t9, GOT_func_80016144($gp)
+/* 07A8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 07AC */ jalr   $t9
 /* 07B0 */ nop
 /* 07B4 */ lwc1   $f4, 0x28($sp)
@@ -688,7 +688,7 @@ glabel DIMLavaBall_func_8D0
 /* 090C */ lw     $at, 0x8($t7)
 /* 0910 */ sw     $t0, 0x4($t6)
 /* 0914 */ sw     $at, 0x8($t6)
-/* 0918 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0918 */ lw     $t9, GOT_mathRnd($gp)
 /* 091C */ sh     $zero, 0x34($sp)
 /* 0920 */ sw     $a2, 0x48($sp)
 /* 0924 */ jalr   $t9
@@ -696,14 +696,14 @@ glabel DIMLavaBall_func_8D0
 /* 092C */ lw     $gp, 0x18($sp)
 /* 0930 */ sh     $v0, 0x32($sp)
 /* 0934 */ or     $a0, $zero, $zero
-/* 0938 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0938 */ lw     $t9, GOT_mathRnd($gp)
 /* 093C */ ori    $a1, $zero, 0xFFFE
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x18($sp)
 /* 094C */ sh     $v0, 0x30($sp)
 /* 0950 */ addiu  $a0, $sp, 0x30
-/* 0954 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0954 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0958 */ addiu  $a1, $sp, 0x24
 /* 095C */ jalr   $t9
 /* 0960 */ nop
@@ -739,7 +739,7 @@ glabel DIMLavaBall_func_9AC
 /* 09D0 */ lwc1   $f10, 0xC($a0)
 /* 09D4 */ lwc1   $f18, 0x28($a0)
 /* 09D8 */ mul.s  $f8, $f4, $f6
-/* 09DC */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 09DC */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 09E0 */ addiu  $t6, $zero, -0x1
 /* 09E4 */ addiu  $a1, $zero, 0x1F5
 /* 09E8 */ or     $a2, $zero, $zero
@@ -762,7 +762,7 @@ glabel DIMLavaBall_func_9AC
 /* 0A2C */ sw     $zero, 0x14($sp)
 /* 0A30 */ sw     $t6, 0x10($sp)
 /* 0A34 */ lw     $t8, 0x0($t7)
-/* 0A38 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0A38 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
 /* 0A44 */ lw     $gp, 0x20($sp)

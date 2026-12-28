@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_800323C4, 0x1C
 got_import func_80014670, 0x20
 got_import D_8008C950, 0x24
@@ -149,22 +149,22 @@ glabel CFTreasureDoor_control
 /* 0194 */ addiu  $at, $zero, 0x1
 /* 0198 */ bnel   $v0, $at, .L200
 /* 019C */ lw     $t4, 0xDC($s0)
-/* 01A0 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 01A0 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 01A4 */ or     $a0, $s0, $zero
 /* 01A8 */ addiu  $a1, $zero, 0x55
 /* 01AC */ lw     $t8, 0x0($t8)
 /* 01B0 */ lw     $t9, 0x0($t8)
-/* 01B4 */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 01B4 */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x18($sp)
 /* 01C4 */ or     $a0, $zero, $zero
 /* 01C8 */ or     $a1, $s0, $zero
-/* 01CC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 01CC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 01D0 */ addiu  $a2, $zero, 0x1
 /* 01D4 */ lw     $t0, 0x0($t0)
 /* 01D8 */ lw     $t1, 0x0($t0)
-/* 01DC */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01DC */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $t3, 0x3C($sp)
@@ -324,7 +324,7 @@ glabel CFTreasureDoor_control
 /* 0428 */ bnel   $v0, $zero, .L470
 /* 042C */ lw     $ra, 0x1C($sp)
 .L430:
-/* 0430 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0430 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0434 */ addiu  $t9, $zero, 0x1
 /* 0438 */ sw     $t9, 0xDC($s0)
 /* 043C */ lw     $t8, 0x0($t8)
@@ -332,7 +332,7 @@ glabel CFTreasureDoor_control
 /* 0444 */ or     $a1, $s0, $zero
 /* 0448 */ lw     $t2, 0x0($t8)
 /* 044C */ addiu  $a2, $zero, -0x1
-/* 0450 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0450 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $t4, 0x3C($sp)

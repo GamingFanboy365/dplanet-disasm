@@ -18,10 +18,10 @@ dll_got
 got_import func_80023914, 0x10
 got_import func_80031238, 0x14
 got_import func_800348A0, 0x18
-got_import D_8008C980, 0x1C
+got_import gDLL_newday, 0x1C
 got_import func_800147EC, 0x20
 got_import D_8008C950, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
 got_import func_800239C0, 0x34
@@ -114,11 +114,11 @@ glabel WCPushBlock_control
 /* 00F4 */ addiu  $at, $zero, 0x6
 /* 00F8 */ beql   $t7, $at, .L260
 /* 00FC */ lbu    $t4, 0x274($s0)
-/* 0100 */ lw     $t8, GOT_D_8008C980($gp)
+/* 0100 */ lw     $t8, GOT_gDLL_newday($gp)
 /* 0104 */ addiu  $a0, $sp, 0x50
 /* 0108 */ lw     $t8, 0x0($t8)
 /* 010C */ lw     $t9, 0x0($t8)
-/* 0110 */ lw     $t9, 0x24($t9)  # D_8008C980[8]
+/* 0110 */ lw     $t9, 0x24($t9)  # gDLL_newday[8]
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
 /* 011C */ lb     $t1, 0xAD($s1)
@@ -487,7 +487,7 @@ glabel WCPushBlock_control
 /* 0680 */ bc1tl  .LF28
 /* 0684 */ lw     $ra, 0x34($sp)
 .L688:
-/* 0688 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0688 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 068C */ sw     $zero, 0x10($sp)
 /* 0690 */ sw     $zero, 0x14($sp)
 /* 0694 */ lw     $t2, 0x0($t2)
@@ -496,7 +496,7 @@ glabel WCPushBlock_control
 /* 06A0 */ lw     $t3, 0x0($t2)
 /* 06A4 */ addiu  $a1, $zero, 0x9B9
 /* 06A8 */ addiu  $a2, $zero, 0x1
-/* 06AC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 06AC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 06B0 */ addiu  $a3, $s0, 0x26C
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
@@ -575,13 +575,13 @@ glabel WCPushBlock_control
 /* 07C8 */ bltz   $a1, .L7B8
 /* 07CC */ nop
 .L7D0:
-/* 07D0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 07D0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 07D4 */ ctc1   $t4, $31
 /* 07D8 */ andi   $t6, $a1, 0xFF
 /* 07DC */ lw     $t7, 0x0($t7)
 /* 07E0 */ or     $a1, $t6, $zero
 /* 07E4 */ lw     $t8, 0x0($t7)
-/* 07E8 */ lw     $t9, 0x14($t8)  # D_8008C9A4[4]
+/* 07E8 */ lw     $t9, 0x14($t8)  # gDLL_amsfx[4]
 /* 07EC */ jalr   $t9
 /* 07F0 */ nop
 /* 07F4 */ lw     $gp, 0x30($sp)
@@ -740,11 +740,11 @@ glabel WCPushBlock_control
 .LA28:
 /* 0A28 */ beql   $a0, $zero, .LF28
 /* 0A2C */ lw     $ra, 0x34($sp)
-/* 0A30 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0A30 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0A34 */ lw     $a0, 0x26C($s0)
 /* 0A38 */ lw     $t1, 0x0($t1)
 /* 0A3C */ lw     $t2, 0x0($t1)
-/* 0A40 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0A40 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0A44 */ jalr   $t9
 /* 0A48 */ nop
 /* 0A4C */ mtc1   $zero, $f16
@@ -756,7 +756,7 @@ glabel WCPushBlock_control
 /* 0A64 */ addiu  $t3, $zero, 0x4
 /* 0A68 */ bnel   $v0, $at, .LAF0
 /* 0A6C */ addiu  $at, $zero, 0x1
-/* 0A70 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0A70 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0A74 */ sb     $t3, 0x274($s0)
 /* 0A78 */ sw     $zero, 0x18($sp)
 /* 0A7C */ lw     $t5, 0x0($t5)
@@ -765,7 +765,7 @@ glabel WCPushBlock_control
 /* 0A88 */ lw     $t4, 0x0($t5)
 /* 0A8C */ or     $a0, $s1, $zero
 /* 0A90 */ addiu  $a1, $zero, 0x9BB
-/* 0A94 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0A94 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0A98 */ addiu  $a2, $zero, 0x7F
 /* 0A9C */ or     $a3, $zero, $zero
 /* 0AA0 */ jalr   $t9
@@ -792,7 +792,7 @@ glabel WCPushBlock_control
 .LAF0:
 /* 0AF0 */ bne    $v0, $at, .LB3C
 /* 0AF4 */ addiu  $t2, $zero, 0x3
-/* 0AF8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0AF8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0AFC */ addiu  $t7, $zero, 0x1
 /* 0B00 */ sb     $t7, 0x274($s0)
 /* 0B04 */ lw     $t8, 0x0($t8)
@@ -802,7 +802,7 @@ glabel WCPushBlock_control
 /* 0B14 */ lw     $t1, 0x0($t8)
 /* 0B18 */ or     $a0, $s1, $zero
 /* 0B1C */ addiu  $a1, $zero, 0x9BA
-/* 0B20 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0B20 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0B24 */ addiu  $a2, $zero, 0x7F
 /* 0B28 */ or     $a3, $zero, $zero
 /* 0B2C */ jalr   $t9
@@ -810,7 +810,7 @@ glabel WCPushBlock_control
 /* 0B34 */ b      .LB78
 /* 0B38 */ lw     $gp, 0x30($sp)
 .LB3C:
-/* 0B3C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0B3C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0B40 */ sb     $t2, 0x274($s0)
 /* 0B44 */ sw     $zero, 0x18($sp)
 /* 0B48 */ lw     $t3, 0x0($t3)
@@ -819,7 +819,7 @@ glabel WCPushBlock_control
 /* 0B54 */ lw     $t5, 0x0($t3)
 /* 0B58 */ or     $a0, $s1, $zero
 /* 0B5C */ addiu  $a1, $zero, 0x9BA
-/* 0B60 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0B60 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0B64 */ addiu  $a2, $zero, 0x7F
 /* 0B68 */ or     $a3, $zero, $zero
 /* 0B6C */ jalr   $t9
@@ -918,7 +918,7 @@ glabel WCPushBlock_control
 /* 0CD4 */ lw     $gp, 0x30($sp)
 /* 0CD8 */ bne    $v1, $at, .LD1C
 /* 0CDC */ nop
-/* 0CE0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0CE0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0CE4 */ sw     $zero, 0x10($sp)
 /* 0CE8 */ sw     $zero, 0x14($sp)
 /* 0CEC */ lw     $t1, 0x0($t1)
@@ -927,7 +927,7 @@ glabel WCPushBlock_control
 /* 0CF8 */ lw     $t2, 0x0($t1)
 /* 0CFC */ addiu  $a1, $zero, 0x9C5
 /* 0D00 */ addiu  $a2, $zero, 0x7F
-/* 0D04 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0D04 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0D08 */ or     $a3, $zero, $zero
 /* 0D0C */ jalr   $t9
 /* 0D10 */ nop
@@ -1029,7 +1029,7 @@ glabel WCPushBlock_control
 /* 0E7C */ lw     $gp, 0x30($sp)
 /* 0E80 */ sw     $zero, 0x10($sp)
 /* 0E84 */ sw     $zero, 0x14($sp)
-/* 0E88 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0E88 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0E8C */ sw     $zero, 0x18($sp)
 /* 0E90 */ or     $a0, $s1, $zero
 /* 0E94 */ lw     $t4, 0x0($t4)
@@ -1037,7 +1037,7 @@ glabel WCPushBlock_control
 /* 0E9C */ addiu  $a2, $zero, 0x7F
 /* 0EA0 */ lw     $t6, 0x0($t4)
 /* 0EA4 */ or     $a3, $zero, $zero
-/* 0EA8 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0EA8 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0EAC */ jalr   $t9
 /* 0EB0 */ nop
 /* 0EB4 */ lw     $gp, 0x30($sp)
@@ -1154,11 +1154,11 @@ glabel WCPushBlock_func_FF0
 /* 100C */ sw     $gp, 0x20($sp)
 /* 1010 */ sw     $a0, 0x48($sp)
 /* 1014 */ sw     $a2, 0x50($sp)
-/* 1018 */ lw     $t6, GOT_D_8008C980($gp)
+/* 1018 */ lw     $t6, GOT_gDLL_newday($gp)
 /* 101C */ addiu  $a0, $sp, 0x34
 /* 1020 */ lw     $t6, 0x0($t6)
 /* 1024 */ lw     $t7, 0x0($t6)
-/* 1028 */ lw     $t9, 0x24($t7)  # D_8008C980[8]
+/* 1028 */ lw     $t9, 0x24($t7)  # gDLL_newday[8]
 /* 102C */ jalr   $t9
 /* 1030 */ nop
 /* 1034 */ lw     $t8, 0x48($sp)

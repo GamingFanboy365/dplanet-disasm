@@ -18,17 +18,17 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023A00, 0x14
 got_import func_80059038, 0x18
-got_import D_8008C9F4, 0x1C
+got_import gDLL_gameplay, 0x1C
 got_import func_80023914, 0x20
 got_import func_8005B5B8, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_80035000, 0x2C
-got_import D_8008C9CC, 0x30
+got_import gDLL_screen, 0x30
 got_import dllFree, 0x34
 got_import D_8008C950, 0x38
 got_import func_80014670, 0x3C
 got_import func_80000450, 0x40
-got_import D_8008C9D8, 0x44
+got_import gDLL_dll23, 0x44
 dll_gp_relocs
     .word SB_ShipShadow_setup
     .word SB_ShipShadow_control
@@ -110,14 +110,14 @@ glabel SB_ShipShadow_setup
 /* 00F4 */ lw     $gp, 0x28($sp)
 /* 00F8 */ or     $s0, $zero, $zero
 /* 00FC */ addiu  $s3, $zero, 0x5
-/* 0100 */ lw     $s2, GOT_D_8008C9F4($gp)
+/* 0100 */ lw     $s2, GOT_gDLL_gameplay($gp)
 .L104:
 /* 0104 */ lw     $t4, 0x0($s2)
 /* 0108 */ lbu    $a0, 0x34($s1)
 /* 010C */ or     $a1, $s0, $zero
 /* 0110 */ lw     $t5, 0x0($t4)
 /* 0114 */ or     $a2, $zero, $zero
-/* 0118 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0118 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 011C */ jalr   $t9
 /* 0120 */ nop
 /* 0124 */ addiu  $s0, $s0, 0x1
@@ -172,33 +172,33 @@ glabel SB_ShipShadow_control
 /* 01D0 */ nop
 /* 01D4 */ beqz   $v0, .L258
 /* 01D8 */ lw     $gp, 0x18($sp)
-/* 01DC */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 01DC */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 01E0 */ lbu    $a0, 0x34($s0)
 /* 01E4 */ addiu  $a1, $zero, 0x2
 /* 01E8 */ lw     $t0, 0x0($t0)
 /* 01EC */ lw     $t1, 0x0($t0)
-/* 01F0 */ lw     $t9, 0x4C($t1)  # D_8008C9F4[18]
+/* 01F0 */ lw     $t9, 0x4C($t1)  # gDLL_gameplay[18]
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ beqz   $v0, .L2E8
 /* 0200 */ lw     $gp, 0x18($sp)
-/* 0204 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0204 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 0208 */ lbu    $a0, 0x34($s0)
 /* 020C */ addiu  $a1, $zero, 0x1
 /* 0210 */ lw     $t2, 0x0($t2)
 /* 0214 */ or     $a2, $zero, $zero
 /* 0218 */ lw     $t3, 0x0($t2)
-/* 021C */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 021C */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lw     $gp, 0x18($sp)
 /* 022C */ lbu    $a0, 0x34($s0)
 /* 0230 */ addiu  $a1, $zero, 0x2
-/* 0234 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0234 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0238 */ or     $a2, $zero, $zero
 /* 023C */ lw     $t4, 0x0($t4)
 /* 0240 */ lw     $t5, 0x0($t4)
-/* 0244 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 0244 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ b      .L2E8
@@ -210,33 +210,33 @@ glabel SB_ShipShadow_control
 /* 0264 */ nop
 /* 0268 */ bnez   $v0, .L2E8
 /* 026C */ lw     $gp, 0x18($sp)
-/* 0270 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0270 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0274 */ lbu    $a0, 0x34($s0)
 /* 0278 */ addiu  $a1, $zero, 0x2
 /* 027C */ lw     $t6, 0x0($t6)
 /* 0280 */ lw     $t7, 0x0($t6)
-/* 0284 */ lw     $t9, 0x4C($t7)  # D_8008C9F4[18]
+/* 0284 */ lw     $t9, 0x4C($t7)  # gDLL_gameplay[18]
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ bnez   $v0, .L2E8
 /* 0294 */ lw     $gp, 0x18($sp)
-/* 0298 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0298 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 029C */ lbu    $a0, 0x34($s0)
 /* 02A0 */ addiu  $a1, $zero, 0x1
 /* 02A4 */ lw     $t8, 0x0($t8)
 /* 02A8 */ addiu  $a2, $zero, 0x1
 /* 02AC */ lw     $t0, 0x0($t8)
-/* 02B0 */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 02B0 */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x18($sp)
 /* 02C0 */ lbu    $a0, 0x34($s0)
 /* 02C4 */ addiu  $a1, $zero, 0x2
-/* 02C8 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 02C8 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 02CC */ addiu  $a2, $zero, 0x1
 /* 02D0 */ lw     $t1, 0x0($t1)
 /* 02D4 */ lw     $t2, 0x0($t1)
-/* 02D8 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 02D8 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x18($sp)
@@ -257,23 +257,23 @@ glabel SB_ShipShadow_control
 /* 031C */ nop
 /* 0320 */ bnez   $v0, .L3EC
 /* 0324 */ lw     $gp, 0x18($sp)
-/* 0328 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0328 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 032C */ lbu    $a0, 0x34($s0)
 /* 0330 */ addiu  $a1, $zero, 0x1
 /* 0334 */ lw     $t5, 0x0($t5)
 /* 0338 */ addiu  $a2, $zero, 0x1
 /* 033C */ lw     $t6, 0x0($t5)
-/* 0340 */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 0340 */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x18($sp)
 /* 0350 */ lbu    $a0, 0x34($s0)
 /* 0354 */ addiu  $a1, $zero, 0x2
-/* 0358 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0358 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 035C */ addiu  $a2, $zero, 0x1
 /* 0360 */ lw     $t7, 0x0($t7)
 /* 0364 */ lw     $t8, 0x0($t7)
-/* 0368 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 0368 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $t1, 0x24($sp)
@@ -282,23 +282,23 @@ glabel SB_ShipShadow_control
 /* 0380 */ b      .L3EC
 /* 0384 */ sb     $t0, 0x10($t1)
 .L388:
-/* 0388 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0388 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 038C */ lbu    $a0, 0x34($s0)
 /* 0390 */ addiu  $a1, $zero, 0x4
 /* 0394 */ lw     $t2, 0x0($t2)
 /* 0398 */ lw     $t3, 0x0($t2)
-/* 039C */ lw     $t9, 0x4C($t3)  # D_8008C9F4[18]
+/* 039C */ lw     $t9, 0x4C($t3)  # gDLL_gameplay[18]
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ bnez   $v0, .L3D8
 /* 03AC */ lw     $gp, 0x18($sp)
-/* 03B0 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 03B0 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 03B4 */ lbu    $a0, 0x34($s0)
 /* 03B8 */ addiu  $a1, $zero, 0x4
 /* 03BC */ lw     $t4, 0x0($t4)
 /* 03C0 */ addiu  $a2, $zero, 0x1
 /* 03C4 */ lw     $t5, 0x0($t4)
-/* 03C8 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 03C8 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x18($sp)
@@ -352,7 +352,7 @@ glabel SB_ShipShadow_control
 /* 0484 */ bnel   $t4, $at, .L4E0
 /* 0488 */ lw     $ra, 0x1C($sp)
 /* 048C */ lwc1   $f10, 0x4($v0)
-/* 0490 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0490 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0494 */ or     $a0, $zero, $zero
 /* 0498 */ swc1   $f10, 0xC($s0)
 /* 049C */ lwc1   $f16, 0x8($v0)
@@ -365,7 +365,7 @@ glabel SB_ShipShadow_control
 /* 04B8 */ sh     $t5, 0x0($s0)
 /* 04BC */ lw     $t7, 0x0($t7)
 /* 04C0 */ lw     $t6, 0x0($t7)
-/* 04C4 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 04C4 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x18($sp)
@@ -431,11 +431,11 @@ glabel SB_ShipShadow_print
 /* 059C */ lb     $t1, %lo(data_0)($t1)
 /* 05A0 */ beql   $t1, $zero, .L5CC
 /* 05A4 */ lw     $ra, 0x24($sp)
-/* 05A8 */ lw     $t2, GOT_D_8008C9CC($gp)
+/* 05A8 */ lw     $t2, GOT_gDLL_screen($gp)
 /* 05AC */ addiu  $a0, $zero, 0x1
 /* 05B0 */ lw     $t2, 0x0($t2)
 /* 05B4 */ lw     $t3, 0x0($t2)
-/* 05B8 */ lw     $t9, 0x4($t3)  # D_8008C9CC[0]
+/* 05B8 */ lw     $t9, 0x4($t3)  # gDLL_screen[0]
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ lw     $gp, 0x20($sp)
@@ -532,7 +532,7 @@ glabel SB_ShipShadow_func_678
 /* 06F4 */ lw     $s5, GOT_data($gp)
 /* 06F8 */ addiu  $fp, $zero, 0x1
 /* 06FC */ addiu  $s6, $zero, 0xA
-/* 0700 */ lw     $s4, GOT_D_8008C9F4($gp)
+/* 0700 */ lw     $s4, GOT_gDLL_gameplay($gp)
 /* 0704 */ addiu  $s5, $s5, %lo(data_0)
 .L708:
 /* 0708 */ lbu    $t8, 0x8E($s3)
@@ -571,7 +571,7 @@ glabel SB_ShipShadow_func_678
 /* 0778 */ or     $a1, $fp, $zero
 /* 077C */ lw     $t3, 0x0($t2)
 /* 0780 */ or     $a2, $zero, $zero
-/* 0784 */ lw     $t9, 0x50($t3)  # D_8008C9F4[19]
+/* 0784 */ lw     $t9, 0x50($t3)  # gDLL_gameplay[19]
 /* 0788 */ jalr   $t9
 /* 078C */ nop
 /* 0790 */ lw     $t4, 0x0($s4)
@@ -580,7 +580,7 @@ glabel SB_ShipShadow_func_678
 /* 079C */ lw     $t5, 0x0($t4)
 /* 07A0 */ addiu  $a1, $zero, 0x2
 /* 07A4 */ or     $a2, $zero, $zero
-/* 07A8 */ lw     $t9, 0x50($t5)  # D_8008C9F4[19]
+/* 07A8 */ lw     $t9, 0x50($t5)  # gDLL_gameplay[19]
 /* 07AC */ jalr   $t9
 /* 07B0 */ nop
 /* 07B4 */ lw     $t6, 0x0($s4)
@@ -589,7 +589,7 @@ glabel SB_ShipShadow_func_678
 /* 07C0 */ lw     $t7, 0x0($t6)
 /* 07C4 */ addiu  $a1, $zero, 0x4
 /* 07C8 */ or     $a2, $zero, $zero
-/* 07CC */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 07CC */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
 /* 07D8 */ lw     $gp, 0x3C($sp)
@@ -632,13 +632,13 @@ glabel SB_ShipShadow_func_678
 /* 0868 */ b      .L8B4
 /* 086C */ lbu    $v1, 0x98($s1)
 .L870:
-/* 0870 */ lw     $t8, GOT_D_8008C9D8($gp)
+/* 0870 */ lw     $t8, GOT_gDLL_dll23($gp)
 /* 0874 */ or     $a0, $zero, $zero
 /* 0878 */ addiu  $a1, $zero, 0x1E
 /* 087C */ lw     $t8, 0x0($t8)
 /* 0880 */ addiu  $a2, $zero, 0x50
 /* 0884 */ lw     $t0, 0x0($t8)
-/* 0888 */ lw     $t9, 0x14($t0)  # D_8008C9D8[4]
+/* 0888 */ lw     $t9, 0x14($t0)  # gDLL_dll23[4]
 /* 088C */ jalr   $t9
 /* 0890 */ nop
 /* 0894 */ lw     $gp, 0x3C($sp)
@@ -659,7 +659,7 @@ glabel SB_ShipShadow_func_678
 /* 08C0 */ addiu  $s3, $s3, 0x1
 .L8C4:
 /* 08C4 */ lw     $t9, GOT_func_800147EC($gp)
-/* 08C8 */ lw     $s4, GOT_D_8008C9F4($gp)
+/* 08C8 */ lw     $s4, GOT_gDLL_gameplay($gp)
 /* 08CC */ addiu  $a0, $zero, 0x429
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
@@ -669,7 +669,7 @@ glabel SB_ShipShadow_func_678
 /* 08E4 */ lbu    $a0, 0x34($s0)
 /* 08E8 */ addiu  $a1, $zero, 0x2
 /* 08EC */ lw     $t2, 0x0($t1)
-/* 08F0 */ lw     $t9, 0x4C($t2)  # D_8008C9F4[18]
+/* 08F0 */ lw     $t9, 0x4C($t2)  # gDLL_gameplay[18]
 /* 08F4 */ jalr   $t9
 /* 08F8 */ nop
 /* 08FC */ beqz   $v0, .L94C
@@ -679,7 +679,7 @@ glabel SB_ShipShadow_func_678
 /* 090C */ addiu  $a1, $zero, 0x1
 /* 0910 */ lw     $t4, 0x0($t3)
 /* 0914 */ or     $a2, $zero, $zero
-/* 0918 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 0918 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $t5, 0x0($s4)
@@ -688,7 +688,7 @@ glabel SB_ShipShadow_func_678
 /* 0930 */ lw     $t6, 0x0($t5)
 /* 0934 */ addiu  $a1, $zero, 0x2
 /* 0938 */ or     $a2, $zero, $zero
-/* 093C */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 093C */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x3C($sp)

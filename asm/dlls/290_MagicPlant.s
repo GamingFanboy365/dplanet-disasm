@@ -16,37 +16,37 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_800240BC, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_animseq, 0x20
 got_import func_80014670, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import func_80035000, 0x30
 got_import func_80032170, 0x34
 got_import func_800321E4, 0x38
-got_import func_800156B8, 0x3C
+got_import mtxfFromTransform, 0x3C
 got_import func_800150E4, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
 got_import func_80034FF0, 0x4C
-got_import D_8008C9A4, 0x50
+got_import gDLL_amsfx, 0x50
 got_import func_80031080, 0x54
 got_import func_800233F4, 0x58
 got_import func_800213EC, 0x5C
-got_import func_800155C4, 0x60
+got_import mathRnd, 0x60
 got_import func_80023D30, 0x64
 got_import func_80023914, 0x68
 got_import func_8002601C, 0x6C
-got_import D_8008C9C4, 0x70
+got_import gDLL_partfx, 0x70
 got_import dllLoadActual, 0x74
 got_import dllFree, 0x78
 got_import D_8008C950, 0x7C
 got_import func_8001621C, 0x80
-got_import func_800160E0, 0x84
-got_import func_80016110, 0x88
-got_import func_80016144, 0x8C
+got_import arctan2f, 0x84
+got_import sinCosF_A, 0x88
+got_import sinCosF_B, 0x8C
 dll_gp_relocs
     .word MagicPlant_setup
     .word MagicPlant_control
@@ -100,11 +100,11 @@ glabel MagicPlant_setup
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x20($sp)
 /* 0074 */ lw     $t6, 0x2C($sp)
-/* 0078 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0078 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 007C */ lw     $a0, 0x14($t6)
 /* 0080 */ lw     $t7, 0x0($t7)
 /* 0084 */ lw     $t8, 0x0($t7)
-/* 0088 */ lw     $t9, 0x68($t8)  # D_8008C9F4[25]
+/* 0088 */ lw     $t9, 0x68($t8)  # gDLL_gameplay[25]
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ bnez   $v0, .LBC
@@ -189,13 +189,13 @@ glabel MagicPlant_control
 /* 01B4 */ lw     $gp, 0x20($sp)
 /* 01B8 */ bnez   $v0, .L204
 /* 01BC */ lw     $a1, 0x2C($sp)
-/* 01C0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 01C0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 01C4 */ or     $a0, $zero, $zero
 /* 01C8 */ or     $a1, $s0, $zero
 /* 01CC */ lw     $t0, 0x0($t0)
 /* 01D0 */ addiu  $a2, $zero, -0x1
 /* 01D4 */ lw     $t1, 0x0($t0)
-/* 01D8 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01D8 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x20($sp)
@@ -364,7 +364,7 @@ glabel MagicPlant_print
 /* 0438 */ swc1   $f10, 0x5C($sp)
 /* 043C */ lw     $t2, 0x0($s1)
 /* 0440 */ lwc1   $f18, 0x8($s0)
-/* 0444 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0444 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0448 */ lwc1   $f16, 0x8($t2)
 /* 044C */ addiu  $a0, $sp, 0x60
 /* 0450 */ addiu  $a1, $sp, 0x48
@@ -440,12 +440,12 @@ glabel MagicPlant_free
 /* 0554 */ lw     $a1, 0xC($v0)
 /* 0558 */ beqz   $a1, .L58C
 /* 055C */ nop
-/* 0560 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0560 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0564 */ sw     $v0, 0x24($sp)
 /* 0568 */ or     $a0, $a1, $zero
 /* 056C */ lw     $t7, 0x0($t7)
 /* 0570 */ lw     $t8, 0x0($t7)
-/* 0574 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0574 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0578 */ jalr   $t9
 /* 057C */ nop
 /* 0580 */ lw     $v0, 0x24($sp)
@@ -552,12 +552,12 @@ glabel MagicPlant_func_6CC
 /* 06E8 */ sw     $gp, 0x18($sp)
 /* 06EC */ sw     $a0, 0x20($sp)
 /* 06F0 */ or     $a3, $a1, $zero
-/* 06F4 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 06F4 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 06F8 */ lw     $a0, 0x14($a3)
 /* 06FC */ sw     $a3, 0x24($sp)
 /* 0700 */ lw     $t6, 0x0($t6)
 /* 0704 */ lw     $t7, 0x0($t6)
-/* 0708 */ lw     $t9, 0x68($t7)  # D_8008C9F4[25]
+/* 0708 */ lw     $t9, 0x68($t7)  # gDLL_gameplay[25]
 /* 070C */ jalr   $t9
 /* 0710 */ nop
 /* 0714 */ lw     $gp, 0x18($sp)
@@ -577,7 +577,7 @@ glabel MagicPlant_func_6CC
 /* 074C */ lw     $gp, 0x18($sp)
 /* 0750 */ addiu  $t4, $zero, 0x1
 /* 0754 */ sb     $t4, 0x13($s0)
-/* 0758 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0758 */ lw     $t9, GOT_mathRnd($gp)
 /* 075C */ addiu  $a0, $zero, 0x12C
 /* 0760 */ addiu  $a1, $zero, 0x258
 /* 0764 */ jalr   $t9
@@ -667,7 +667,7 @@ glabel MagicPlant_func_7E8
 /* 08A0 */ lb     $t8, 0x13($s1)
 /* 08A4 */ beql   $v0, $zero, .LA14
 /* 08A8 */ lb     $t8, 0x13($s1)
-/* 08AC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 08AC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 08B0 */ sw     $zero, 0x10($sp)
 /* 08B4 */ sw     $zero, 0x14($sp)
 /* 08B8 */ lw     $t8, 0x0($t8)
@@ -676,7 +676,7 @@ glabel MagicPlant_func_7E8
 /* 08C4 */ lw     $t6, 0x0($t8)
 /* 08C8 */ addiu  $a1, $zero, 0x618
 /* 08CC */ addiu  $a2, $zero, 0x7F
-/* 08D0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 08D0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 08D4 */ or     $a3, $zero, $zero
 /* 08D8 */ jalr   $t9
 /* 08DC */ nop
@@ -696,7 +696,7 @@ glabel MagicPlant_func_7E8
 /* 0914 */ lw     $gp, 0x30($sp)
 /* 0918 */ addiu  $v1, $zero, 0x14
 .L91C:
-/* 091C */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 091C */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0920 */ addiu  $t0, $zero, -0x1
 /* 0924 */ sw     $t0, 0x10($sp)
 /* 0928 */ lw     $t1, 0x0($t1)
@@ -705,7 +705,7 @@ glabel MagicPlant_func_7E8
 /* 0934 */ lw     $t2, 0x0($t1)
 /* 0938 */ or     $a0, $s0, $zero
 /* 093C */ addiu  $a1, $zero, 0x34E
-/* 0940 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0940 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0944 */ or     $a2, $zero, $zero
 /* 0948 */ addiu  $a3, $zero, 0x2
 /* 094C */ jalr   $t9
@@ -800,7 +800,7 @@ glabel MagicPlant_func_7E8
 /* 0AA0 */ lh     $t2, 0x10($s1)
 /* 0AA4 */ bgtzl  $t2, .LAD0
 /* 0AA8 */ lh     $t3, 0xA0($s0)
-/* 0AAC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AAC */ lw     $t9, GOT_mathRnd($gp)
 /* 0AB0 */ addiu  $a0, $zero, 0x12C
 /* 0AB4 */ addiu  $a1, $zero, 0x258
 /* 0AB8 */ jalr   $t9
@@ -818,7 +818,7 @@ glabel MagicPlant_func_7E8
 /* 0AE4 */ addiu  $a1, $zero, 0x63
 /* 0AE8 */ lwc1   $f4, %lo(ro_3C)($at)
 /* 0AEC */ swc1   $f4, 0x8($s1)
-/* 0AF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ lw     $gp, 0x30($sp)
@@ -853,7 +853,7 @@ glabel MagicPlant_func_7E8
 /* 0B6C */ nop
 /* 0B70 */ bc1fl  .LBF0
 /* 0B74 */ lw     $ra, 0x34($sp)
-/* 0B78 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0B78 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0B7C */ sw     $zero, 0x10($sp)
 /* 0B80 */ sw     $zero, 0x14($sp)
 /* 0B84 */ lw     $t4, 0x0($t4)
@@ -862,7 +862,7 @@ glabel MagicPlant_func_7E8
 /* 0B90 */ lw     $t5, 0x0($t4)
 /* 0B94 */ addiu  $a1, $zero, 0x619
 /* 0B98 */ addiu  $a2, $zero, 0x60
-/* 0B9C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0B9C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0BA0 */ addiu  $a3, $s1, 0xC
 /* 0BA4 */ jalr   $t9
 /* 0BA8 */ nop
@@ -875,10 +875,10 @@ glabel MagicPlant_func_7E8
 /* 0BC0 */ nop
 /* 0BC4 */ bc1fl  .LBF0
 /* 0BC8 */ lw     $ra, 0x34($sp)
-/* 0BCC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0BCC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0BD0 */ lw     $t8, 0x0($t8)
 /* 0BD4 */ lw     $t6, 0x0($t8)
-/* 0BD8 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0BD8 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0BDC */ jalr   $t9
 /* 0BE0 */ nop
 /* 0BE4 */ lw     $gp, 0x30($sp)
@@ -912,11 +912,11 @@ glabel MagicPlant_func_C00
 /* 0C44 */ or     $v1, $v0, $zero
 /* 0C48 */ beql   $a0, $zero, .LC7C
 /* 0C4C */ lw     $s0, 0x0($s2)
-/* 0C50 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0C50 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0C54 */ sw     $v0, 0x40($sp)
 /* 0C58 */ lw     $t6, 0x0($t6)
 /* 0C5C */ lw     $t7, 0x0($t6)
-/* 0C60 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0C60 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0C64 */ jalr   $t9
 /* 0C68 */ nop
 /* 0C6C */ lw     $gp, 0x30($sp)
@@ -938,7 +938,7 @@ glabel MagicPlant_func_C00
 /* 0CA8 */ lui    $at, 0x3F80
 /* 0CAC */ sw     $zero, 0x0($s2)
 /* 0CB0 */ sw     $zero, 0xC4($s0)
-/* 0CB4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0CB4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0CB8 */ sw     $v1, 0x40($sp)
 /* 0CBC */ addiu  $a0, $zero, 0x27
 /* 0CC0 */ jalr   $t9
@@ -949,7 +949,7 @@ glabel MagicPlant_func_C00
 /* 0CD4 */ cvt.s.w $f10, $f8
 /* 0CD8 */ lw     $gp, 0x30($sp)
 /* 0CDC */ lw     $v1, 0x40($sp)
-/* 0CE0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0CE0 */ lw     $t9, GOT_arctan2f($gp)
 /* 0CE4 */ div.s  $f18, $f10, $f16
 /* 0CE8 */ swc1   $f18, 0x3C($sp)
 /* 0CEC */ lwc1   $f4, 0xC($s1)
@@ -962,19 +962,19 @@ glabel MagicPlant_func_C00
 /* 0D08 */ lw     $gp, 0x30($sp)
 /* 0D0C */ addiu  $a0, $v0, -0x1000
 /* 0D10 */ addiu  $a1, $v0, 0x1000
-/* 0D14 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D14 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
 /* 0D20 */ lw     $gp, 0x30($sp)
 /* 0D24 */ lh     $a0, 0x0($s1)
-/* 0D28 */ lw     $t9, GOT_func_80016110($gp)
+/* 0D28 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
 /* 0D34 */ lwc1   $f16, 0x3C($sp)
 /* 0D38 */ lw     $gp, 0x30($sp)
 /* 0D3C */ mul.s  $f18, $f0, $f16
 /* 0D40 */ swc1   $f18, 0x24($s0)
-/* 0D44 */ lw     $t9, GOT_func_80016144($gp)
+/* 0D44 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0D48 */ lh     $a0, 0x0($s1)
 /* 0D4C */ jalr   $t9
 /* 0D50 */ nop
@@ -982,7 +982,7 @@ glabel MagicPlant_func_C00
 /* 0D58 */ lw     $gp, 0x30($sp)
 /* 0D5C */ or     $a0, $s1, $zero
 /* 0D60 */ mul.s  $f6, $f0, $f4
-/* 0D64 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0D64 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0D68 */ addiu  $a1, $zero, 0x61A
 /* 0D6C */ addiu  $a2, $zero, 0x7F
 /* 0D70 */ or     $a3, $zero, $zero
@@ -992,7 +992,7 @@ glabel MagicPlant_func_C00
 /* 0D80 */ sw     $zero, 0x14($sp)
 /* 0D84 */ sw     $zero, 0x10($sp)
 /* 0D88 */ lw     $t1, 0x0($t0)
-/* 0D8C */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0D8C */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0D90 */ jalr   $t9
 /* 0D94 */ nop
 /* 0D98 */ lw     $gp, 0x30($sp)
@@ -1111,13 +1111,13 @@ glabel MagicPlant_func_ED8
 /* 0F3C */ nop
 /* 0F40 */ add.s  $f4, $f4, $f6
 .LF44:
-/* 0F44 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0F44 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0F48 */ sw     $v0, 0x24($sp)
 /* 0F4C */ sw     $a3, 0x28($sp)
 /* 0F50 */ lw     $t9, 0x0($t9)
 /* 0F54 */ mfc1   $a1, $f4
 /* 0F58 */ lw     $t0, 0x0($t9)
-/* 0F5C */ lw     $t9, 0x64($t0)  # D_8008C9F4[24]
+/* 0F5C */ lw     $t9, 0x64($t0)  # gDLL_gameplay[24]
 /* 0F60 */ jalr   $t9
 /* 0F64 */ nop
 /* 0F68 */ lw     $gp, 0x18($sp)
@@ -1141,12 +1141,12 @@ glabel MagicPlant_func_F94
 /* 0FA4 */ sw     $ra, 0x1C($sp)
 /* 0FA8 */ sw     $gp, 0x18($sp)
 /* 0FAC */ sw     $a0, 0x20($sp)
-/* 0FB0 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0FB0 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0FB4 */ lw     $t6, 0x20($sp)
 /* 0FB8 */ lw     $t7, 0x0($t7)
 /* 0FBC */ lw     $a0, 0x14($t6)
 /* 0FC0 */ lw     $t8, 0x0($t7)
-/* 0FC4 */ lw     $t9, 0x6C($t8)  # D_8008C9F4[26]
+/* 0FC4 */ lw     $t9, 0x6C($t8)  # gDLL_gameplay[26]
 /* 0FC8 */ jalr   $t9
 /* 0FCC */ nop
 /* 0FD0 */ lw     $t0, 0x20($sp)

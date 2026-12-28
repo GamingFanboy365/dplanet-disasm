@@ -25,10 +25,10 @@ got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
 got_import func_80035000, 0x30
 got_import func_80031080, 0x34
-got_import func_80015DAC, 0x38
+got_import vec3fRotate, 0x38
 got_import sqrtf, 0x3C
 got_import func_8007F220, 0x40
-got_import func_800155C4, 0x44
+got_import mathRnd, 0x44
 got_import func_800032C4, 0x48
 got_import func_80041328, 0x4C
 got_import func_8003E18C, 0x50
@@ -934,7 +934,7 @@ glabel DBExpWall_func_C70
 /* 0C90 */ sw     $ra, 0x24($sp)
 /* 0C94 */ sw     $gp, 0x20($sp)
 /* 0C98 */ sw     $a0, 0x48($sp)
-/* 0C9C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0C9C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0CA0 */ addiu  $a0, $s1, 0x1A
 /* 0CA4 */ addiu  $a1, $s0, 0x10
 /* 0CA8 */ jalr   $t9
@@ -1047,7 +1047,7 @@ glabel DBExpWall_func_C70
 /* 0E4C */ nop
 /* 0E50 */ mul.s  $f18, $f8, $f4
 /* 0E54 */ swc1   $f16, 0x48($s0)
-/* 0E58 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E58 */ lw     $t9, GOT_mathRnd($gp)
 /* 0E5C */ trunc.w.s $f6, $f18
 /* 0E60 */ mfc1   $a1, $f6
 /* 0E64 */ jalr   $t9
@@ -1060,7 +1060,7 @@ glabel DBExpWall_func_C70
 /* 0E80 */ or     $a0, $zero, $zero
 /* 0E84 */ div.s  $f4, $f10, $f8
 /* 0E88 */ swc1   $f4, 0x1C($s0)
-/* 0E8C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0E8C */ lw     $t9, GOT_mathRnd($gp)
 /* 0E90 */ lw     $a1, 0x28($sp)
 /* 0E94 */ jalr   $t9
 /* 0E98 */ nop
@@ -1072,7 +1072,7 @@ glabel DBExpWall_func_C70
 /* 0EB0 */ or     $a0, $zero, $zero
 /* 0EB4 */ div.s  $f10, $f6, $f16
 /* 0EB8 */ swc1   $f10, 0x20($s0)
-/* 0EBC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EBC */ lw     $t9, GOT_mathRnd($gp)
 /* 0EC0 */ lw     $a1, 0x28($sp)
 /* 0EC4 */ jalr   $t9
 /* 0EC8 */ nop
@@ -1139,7 +1139,7 @@ glabel DBExpWall_func_C70
 /* 0FAC */ ori    $t4, $t3, 0x10
 /* 0FB0 */ sb     $t4, 0x6C($s0)
 .LFB4:
-/* 0FB4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FB4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FB8 */ mfc1   $a1, $f16
 /* 0FBC */ swc1   $f2, 0x38($sp)
 /* 0FC0 */ jalr   $t9
@@ -1152,7 +1152,7 @@ glabel DBExpWall_func_C70
 /* 0FDC */ or     $a0, $zero, $zero
 /* 0FE0 */ div.s  $f18, $f8, $f4
 /* 0FE4 */ swc1   $f18, 0x28($s0)
-/* 0FE8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FE8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FEC */ lw     $a1, 0x28($sp)
 /* 0FF0 */ jalr   $t9
 /* 0FF4 */ nop
@@ -1164,7 +1164,7 @@ glabel DBExpWall_func_C70
 /* 100C */ or     $a0, $zero, $zero
 /* 1010 */ div.s  $f8, $f16, $f10
 /* 1014 */ swc1   $f8, 0x2C($s0)
-/* 1018 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1018 */ lw     $t9, GOT_mathRnd($gp)
 /* 101C */ lw     $a1, 0x28($sp)
 /* 1020 */ jalr   $t9
 /* 1024 */ nop
@@ -1202,7 +1202,7 @@ glabel DBExpWall_func_C70
 /* 10A0 */ lhu    $t6, 0x38($s1)
 /* 10A4 */ beql   $t6, $zero, .L10F8
 /* 10A8 */ sw     $t1, 0x60($s0)
-/* 10AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 10AC */ lw     $t9, GOT_mathRnd($gp)
 /* 10B0 */ or     $a0, $zero, $zero
 /* 10B4 */ addiu  $a1, $zero, 0x64
 /* 10B8 */ jalr   $t9

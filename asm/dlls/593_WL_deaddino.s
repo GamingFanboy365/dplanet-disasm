@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80014670, 0x1C
 got_import func_80026DF4, 0x20
 got_import func_80031980, 0x24
@@ -25,14 +25,14 @@ got_import func_80023914, 0x28
 got_import func_80031DD8, 0x2C
 got_import D_8008C950, 0x30
 got_import func_8001125C, 0x34
-got_import D_8008C9A4, 0x38
-got_import func_800155C4, 0x3C
+got_import gDLL_amsfx, 0x38
+got_import mathRnd, 0x3C
 got_import func_80023D30, 0x40
 got_import D_8008C958, 0x44
 got_import func_80024108, 0x48
 got_import func_800348A0, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008CA08, 0x54
+got_import gDLL_scaledump, 0x54
 got_import func_800233F4, 0x58
 got_import func_800213EC, 0x5C
 dll_gp_relocs
@@ -134,13 +134,13 @@ glabel WL_deaddino_control
 /* 012C */ nop
 /* 0130 */ bnez   $v0, .L17C
 /* 0134 */ lw     $gp, 0x30($sp)
-/* 0138 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0138 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 013C */ addiu  $a0, $zero, 0x2
 /* 0140 */ or     $a1, $s1, $zero
 /* 0144 */ lw     $t1, 0x0($t1)
 /* 0148 */ addiu  $a2, $zero, -0x1
 /* 014C */ lw     $t2, 0x0($t1)
-/* 0150 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0150 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ lw     $gp, 0x30($sp)
@@ -268,13 +268,13 @@ glabel WL_deaddino_control
 /* 0320 */ andi   $t5, $t3, 0x1
 /* 0324 */ beql   $t5, $zero, .L40C
 /* 0328 */ addiu  $a1, $zero, 0x102
-/* 032C */ lw     $t4, GOT_D_8008C97C($gp)
+/* 032C */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0330 */ addiu  $a0, $zero, 0x1
 /* 0334 */ or     $a1, $s1, $zero
 /* 0338 */ lw     $t4, 0x0($t4)
 /* 033C */ addiu  $a2, $zero, -0x1
 /* 0340 */ lw     $t6, 0x0($t4)
-/* 0344 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0344 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ lw     $gp, 0x30($sp)
@@ -297,7 +297,7 @@ glabel WL_deaddino_control
 /* 0390 */ nop
 /* 0394 */ bc1fl  .L40C
 /* 0398 */ addiu  $a1, $zero, 0x102
-/* 039C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 039C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 03A0 */ sw     $zero, 0x10($sp)
 /* 03A4 */ sw     $zero, 0x14($sp)
 /* 03A8 */ lw     $t8, 0x0($t8)
@@ -306,14 +306,14 @@ glabel WL_deaddino_control
 /* 03B4 */ lw     $t0, 0x0($t8)
 /* 03B8 */ addiu  $a1, $zero, 0x1FB
 /* 03BC */ addiu  $a2, $zero, 0x7F
-/* 03C0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 03C0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 03C4 */ or     $a3, $zero, $zero
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lw     $gp, 0x30($sp)
 /* 03D4 */ addiu  $t1, $zero, 0x1
 /* 03D8 */ sb     $t1, 0x14($s0)
-/* 03DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 03DC */ lw     $t9, GOT_mathRnd($gp)
 /* 03E0 */ addiu  $a0, $zero, 0x190
 /* 03E4 */ addiu  $a1, $zero, 0x258
 /* 03E8 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel WL_deaddino_control
 /* 0440 */ lw     $gp, 0x30($sp)
 /* 0444 */ lui    $at, 0x3F80
 /* 0448 */ mtc1   $at, $f10
-/* 044C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 044C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0450 */ or     $a0, $s1, $zero
 /* 0454 */ swc1   $f10, 0x8($s0)
 /* 0458 */ lw     $t2, 0x0($t2)
@@ -355,7 +355,7 @@ glabel WL_deaddino_control
 /* 0468 */ lw     $t3, 0x0($t2)
 /* 046C */ addiu  $a1, $zero, 0xB21
 /* 0470 */ addiu  $a2, $zero, 0x7F
-/* 0474 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0474 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0478 */ or     $a3, $zero, $zero
 /* 047C */ jalr   $t9
 /* 0480 */ nop
@@ -423,7 +423,7 @@ glabel WL_deaddino_control
 /* 0560 */ beql   $t4, $zero, .L594
 /* 0564 */ sb     $t6, 0x13($s0)
 /* 0568 */ sb     $zero, 0x13($s0)
-/* 056C */ lw     $t9, GOT_func_800155C4($gp)
+/* 056C */ lw     $t9, GOT_mathRnd($gp)
 /* 0570 */ sb     $v1, 0x53($sp)
 /* 0574 */ addiu  $a0, $zero, 0x3C
 /* 0578 */ jalr   $t9
@@ -518,25 +518,25 @@ glabel WL_deaddino_print
 /* 06B0 */ nop
 /* 06B4 */ bc1f   .L6E8
 /* 06B8 */ nop
-/* 06BC */ lw     $t9, GOT_D_8008CA08($gp)
+/* 06BC */ lw     $t9, GOT_gDLL_scaledump($gp)
 /* 06C0 */ or     $a0, $s1, $zero
 /* 06C4 */ addiu  $a1, $zero, 0x330
 /* 06C8 */ lw     $t9, 0x0($t9)
 /* 06CC */ or     $a2, $zero, $zero
 /* 06D0 */ lw     $t0, 0x0($t9)
-/* 06D4 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 06D4 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 06D8 */ jalr   $t9
 /* 06DC */ nop
 /* 06E0 */ b      .L710
 /* 06E4 */ lw     $gp, 0x30($sp)
 .L6E8:
-/* 06E8 */ lw     $t1, GOT_D_8008CA08($gp)
+/* 06E8 */ lw     $t1, GOT_gDLL_scaledump($gp)
 /* 06EC */ or     $a0, $s1, $zero
 /* 06F0 */ addiu  $a1, $zero, 0x32F
 /* 06F4 */ lw     $t1, 0x0($t1)
 /* 06F8 */ addiu  $a2, $s0, 0x8
 /* 06FC */ lw     $t2, 0x0($t1)
-/* 0700 */ lw     $t9, 0xC($t2)  # D_8008CA08[2]
+/* 0700 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
 /* 0704 */ jalr   $t9
 /* 0708 */ nop
 /* 070C */ lw     $gp, 0x30($sp)
@@ -556,7 +556,7 @@ glabel WL_deaddino_print
 /* 0740 */ nop
 /* 0744 */ bc1fl  .L7AC
 /* 0748 */ lw     $ra, 0x34($sp)
-/* 074C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 074C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0750 */ sw     $zero, 0x10($sp)
 /* 0754 */ sw     $zero, 0x14($sp)
 /* 0758 */ lw     $t3, 0x0($t3)
@@ -565,7 +565,7 @@ glabel WL_deaddino_print
 /* 0764 */ lw     $t4, 0x0($t3)
 /* 0768 */ addiu  $a1, $zero, 0xB1F
 /* 076C */ addiu  $a2, $zero, 0x7F
-/* 0770 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0770 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0774 */ or     $a3, $zero, $zero
 /* 0778 */ jalr   $t9
 /* 077C */ nop

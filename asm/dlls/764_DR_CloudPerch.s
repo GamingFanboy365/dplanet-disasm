@@ -18,13 +18,13 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_gameplay, 0x20
 got_import func_80031080, 0x24
 got_import func_80014670, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 dll_gp_relocs
     .word DR_CloudPerch_setup
     .word DR_CloudPerch_free
@@ -74,7 +74,7 @@ glabel DR_CloudPerch_setup
 /* 0078 */ lb     $t7, 0x18($t6)
 /* 007C */ sll    $t8, $t7, 8
 /* 0080 */ sh     $t8, 0x0($s0)
-/* 0084 */ lw     $t9, GOT_func_80016110($gp)
+/* 0084 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0088 */ lh     $a0, 0x0($s0)
 /* 008C */ sw     $v0, 0x24($sp)
 /* 0090 */ jalr   $t9
@@ -84,7 +84,7 @@ glabel DR_CloudPerch_setup
 /* 00A0 */ mtc1   $zero, $f4
 /* 00A4 */ swc1   $f0, 0x0($v0)
 /* 00A8 */ swc1   $f4, 0x4($v0)
-/* 00AC */ lw     $t9, GOT_func_80016144($gp)
+/* 00AC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 00B0 */ lh     $a0, 0x0($s0)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
@@ -115,13 +115,13 @@ glabel DR_CloudPerch_setup
 /* 011C */ lb     $t2, 0x19($t1)
 /* 0120 */ bnel   $v0, $t2, .L154
 /* 0124 */ lw     $ra, 0x1C($sp)
-/* 0128 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 0128 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 012C */ lb     $a0, 0xAC($s0)
 /* 0130 */ addiu  $a1, $zero, 0xC
 /* 0134 */ lw     $t3, 0x0($t3)
 /* 0138 */ addiu  $a2, $zero, 0x1
 /* 013C */ lw     $t4, 0x0($t3)
-/* 0140 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 0140 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x18($sp)
@@ -213,11 +213,11 @@ glabel DR_CloudPerch_func_218
 /* 024C */ lw     $gp, 0x18($sp)
 /* 0250 */ addiu  $a0, $zero, 0x1
 /* 0254 */ lw     $a1, 0x20($sp)
-/* 0258 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0258 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 025C */ addiu  $a2, $zero, -0x1
 /* 0260 */ lw     $t7, 0x0($t7)
 /* 0264 */ lw     $t8, 0x0($t7)
-/* 0268 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0268 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x18($sp)
@@ -256,22 +256,22 @@ glabel DR_CloudPerch_func_28C
 /* 02E8 */ lw     $gp, 0x18($sp)
 /* 02EC */ lw     $t7, 0x28($sp)
 /* 02F0 */ addiu  $a1, $zero, 0xC
-/* 02F4 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 02F4 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 02F8 */ addiu  $a2, $zero, 0x1
 /* 02FC */ lb     $a0, 0xAC($t7)
 /* 0300 */ lw     $t8, 0x0($t8)
 /* 0304 */ lw     $t9, 0x0($t8)
-/* 0308 */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 0308 */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x18($sp)
 /* 0318 */ addiu  $a0, $zero, 0x2
 /* 031C */ lw     $a1, 0x28($sp)
-/* 0320 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0320 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0324 */ addiu  $a2, $zero, -0x1
 /* 0328 */ lw     $t0, 0x0($t0)
 /* 032C */ lw     $t1, 0x0($t0)
-/* 0330 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0330 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0334 */ jalr   $t9
 /* 0338 */ nop
 /* 033C */ lw     $gp, 0x18($sp)

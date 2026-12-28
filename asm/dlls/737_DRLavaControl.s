@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A0, 0x14
+got_import gDLL_amseq2, 0x14
 got_import func_80025F40, 0x18
 got_import func_80022338, 0x1C
-got_import D_8008C9B4, 0x20
-got_import D_8008C9A4, 0x24
-got_import D_8008C9C4, 0x28
+got_import gDLL_expgfx, 0x20
+got_import gDLL_amsfx, 0x24
+got_import gDLL_partfx, 0x28
 got_import func_80014670, 0x2C
 got_import func_80014930, 0x30
 got_import func_80031238, 0x34
 got_import func_800233F4, 0x38
-got_import func_800155C4, 0x3C
+got_import mathRnd, 0x3C
 got_import func_800213EC, 0x40
 dll_gp_relocs
     .word DRLavaControl_setup
@@ -113,13 +113,13 @@ glabel DRLavaControl_setup
 /* 00EC */ lw     $gp, 0x20($sp)
 /* 00F0 */ sw     $zero, 0x10($sp)
 /* 00F4 */ lw     $a0, 0x30($sp)
-/* 00F8 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 00F8 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 00FC */ addiu  $a1, $zero, 0x102
 /* 0100 */ or     $a2, $zero, $zero
 /* 0104 */ lw     $t8, 0x0($t8)
 /* 0108 */ or     $a3, $zero, $zero
 /* 010C */ lw     $t9, 0x0($t8)
-/* 0110 */ lw     $t9, 0x4($t9)  # D_8008C9A0[0]
+/* 0110 */ lw     $t9, 0x4($t9)  # gDLL_amseq2[0]
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
 /* 011C */ lw     $gp, 0x20($sp)
@@ -210,11 +210,11 @@ glabel DRLavaControl_free
 /* 0238 */ lw     $gp, 0x18($sp)
 /* 023C */ lw     $a3, 0x20($sp)
 .L240:
-/* 0240 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0240 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0244 */ or     $a0, $a3, $zero
 /* 0248 */ lw     $t6, 0x0($t6)
 /* 024C */ lw     $t7, 0x0($t6)
-/* 0250 */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 0250 */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x18($sp)
@@ -258,7 +258,7 @@ glabel DRLavaControl_func_294
 /* 02D4 */ lb     $v0, 0x6($s0)
 /* 02D8 */ blezl  $v0, .L448
 /* 02DC */ addiu  $at, $zero, 0x5
-/* 02E0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 02E0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 02E4 */ sw     $zero, 0x10($sp)
 /* 02E8 */ sw     $zero, 0x14($sp)
 /* 02EC */ lw     $t9, 0x0($t9)
@@ -267,14 +267,14 @@ glabel DRLavaControl_func_294
 /* 02F8 */ lw     $t0, 0x0($t9)
 /* 02FC */ addiu  $a1, $zero, 0x80C
 /* 0300 */ addiu  $a2, $zero, 0x7F
-/* 0304 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0304 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0308 */ or     $a3, $zero, $zero
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x30($sp)
 /* 0318 */ addiu  $t1, $zero, -0x1
 /* 031C */ sw     $t1, 0x10($sp)
-/* 0320 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0320 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0324 */ sw     $zero, 0x14($sp)
 /* 0328 */ or     $a0, $s1, $zero
 /* 032C */ lw     $t2, 0x0($t2)
@@ -282,13 +282,13 @@ glabel DRLavaControl_func_294
 /* 0334 */ or     $a2, $zero, $zero
 /* 0338 */ lw     $t3, 0x0($t2)
 /* 033C */ addiu  $a3, $zero, 0x2
-/* 0340 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0340 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x30($sp)
 /* 0350 */ addiu  $t4, $zero, -0x1
 /* 0354 */ sw     $t4, 0x10($sp)
-/* 0358 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0358 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 035C */ sw     $zero, 0x14($sp)
 /* 0360 */ or     $a0, $s1, $zero
 /* 0364 */ lw     $t5, 0x0($t5)
@@ -296,7 +296,7 @@ glabel DRLavaControl_func_294
 /* 036C */ or     $a2, $zero, $zero
 /* 0370 */ lw     $t6, 0x0($t5)
 /* 0374 */ addiu  $a3, $zero, 0x2
-/* 0378 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0378 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lb     $t7, 0x6($s0)
@@ -306,7 +306,7 @@ glabel DRLavaControl_func_294
 /* 0394 */ lb     $v0, 0x6($s0)
 /* 0398 */ bnel   $v0, $zero, .L448
 /* 039C */ addiu  $at, $zero, 0x5
-/* 03A0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 03A0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 03A4 */ sw     $zero, 0x10($sp)
 /* 03A8 */ sw     $zero, 0x14($sp)
 /* 03AC */ lw     $t0, 0x0($t0)
@@ -315,7 +315,7 @@ glabel DRLavaControl_func_294
 /* 03B8 */ lw     $t1, 0x0($t0)
 /* 03BC */ addiu  $a1, $zero, 0x80B
 /* 03C0 */ addiu  $a2, $zero, 0x7F
-/* 03C4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 03C4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 03C8 */ or     $a3, $zero, $zero
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
@@ -336,13 +336,13 @@ glabel DRLavaControl_func_294
 /* 040C */ lw     $gp, 0x30($sp)
 /* 0410 */ sw     $zero, 0x10($sp)
 /* 0414 */ or     $a0, $s1, $zero
-/* 0418 */ lw     $t5, GOT_D_8008C9A0($gp)
+/* 0418 */ lw     $t5, GOT_gDLL_amseq2($gp)
 /* 041C */ addiu  $a1, $zero, 0x102
 /* 0420 */ or     $a2, $zero, $zero
 /* 0424 */ lw     $t5, 0x0($t5)
 /* 0428 */ or     $a3, $zero, $zero
 /* 042C */ lw     $t6, 0x0($t5)
-/* 0430 */ lw     $t9, 0x4($t6)  # D_8008C9A0[0]
+/* 0430 */ lw     $t9, 0x4($t6)  # gDLL_amseq2[0]
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ lw     $gp, 0x30($sp)
@@ -512,13 +512,13 @@ glabel DRLavaControl_func_604
 /* 069C */ sh     $t9, 0x22($v0)
 /* 06A0 */ sh     $zero, 0x18($v0)
 /* 06A4 */ sh     $t8, 0x1E($v0)
-/* 06A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
 /* 06B4 */ lw     $gp, 0x28($sp)
 /* 06B8 */ sh     $zero, 0x1A($s0)
 /* 06BC */ sh     $zero, 0x1C($s0)
-/* 06C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 06C4 */ addiu  $a0, $zero, -0x1F4
 /* 06C8 */ addiu  $a1, $zero, 0x1F4
 /* 06CC */ jalr   $t9
@@ -573,7 +573,7 @@ glabel DRLavaControl_func_720
 /* 0788 */ beqz   $a2, .L848
 /* 078C */ sw     $at, 0x8($t0)
 /* 0790 */ addiu  $a2, $a2, -0x1
-/* 0794 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0794 */ lw     $t9, GOT_mathRnd($gp)
 /* 0798 */ sll    $v0, $a2, 2
 /* 079C */ addu   $t5, $v1, $v0
 /* 07A0 */ lw     $a1, 0x0($t5)
@@ -581,7 +581,7 @@ glabel DRLavaControl_func_720
 /* 07A8 */ sw     $v0, 0x2C($sp)
 /* 07AC */ bnez   $v0, .L7EC
 /* 07B0 */ lw     $gp, 0x20($sp)
-/* 07B4 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 07B4 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 07B8 */ addiu  $t8, $zero, -0x1
 /* 07BC */ sw     $t8, 0x10($sp)
 /* 07C0 */ lw     $t7, 0x0($t7)
@@ -590,14 +590,14 @@ glabel DRLavaControl_func_720
 /* 07CC */ lw     $t6, 0x0($t7)
 /* 07D0 */ addiu  $a1, $zero, 0x684
 /* 07D4 */ or     $a2, $zero, $zero
-/* 07D8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 07D8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 07DC */ addiu  $a3, $zero, 0x2
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $gp, 0x20($sp)
 .L7EC:
 /* 07EC */ lw     $t3, 0x2C($sp)
-/* 07F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 07F4 */ addiu  $t2, $sp, 0x30
 /* 07F8 */ addu   $t0, $t3, $t2
 /* 07FC */ lw     $a1, 0x0($t0)
@@ -605,7 +605,7 @@ glabel DRLavaControl_func_720
 /* 0804 */ or     $a0, $zero, $zero
 /* 0808 */ bnez   $v0, .L848
 /* 080C */ lw     $gp, 0x20($sp)
-/* 0810 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0810 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0814 */ addiu  $t1, $zero, -0x1
 /* 0818 */ sw     $t1, 0x10($sp)
 /* 081C */ lw     $t4, 0x0($t4)
@@ -614,7 +614,7 @@ glabel DRLavaControl_func_720
 /* 0828 */ lw     $t5, 0x0($t4)
 /* 082C */ addiu  $a1, $zero, 0x683
 /* 0830 */ or     $a2, $zero, $zero
-/* 0834 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0834 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0838 */ addiu  $a3, $zero, 0x2
 /* 083C */ jalr   $t9
 /* 0840 */ nop

@@ -15,12 +15,12 @@ dll_export BossDrakorAster_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80023914, 0x14
 got_import func_80021150, 0x18
 got_import func_80025F40, 0x1C
-got_import D_8008C9C4, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_partfx, 0x20
+got_import gDLL_amsfx, 0x24
 got_import func_800267A4, 0x28
 got_import func_800013BC, 0x2C
 got_import func_80003B70, 0x30
@@ -65,7 +65,7 @@ glabel BossDrakorAster_setup
 /* 0034 */ sw     $a0, 0x20($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0040 */ lw     $t9, GOT_mathRnd($gp)
 /* 0044 */ lw     $t6, 0x20($sp)
 /* 0048 */ addiu  $a0, $zero, -0x400
 /* 004C */ addiu  $a1, $zero, 0x400
@@ -74,14 +74,14 @@ glabel BossDrakorAster_setup
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ sh     $v0, 0x10($s0)
 /* 0060 */ addiu  $a0, $zero, -0x400
-/* 0064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0064 */ lw     $t9, GOT_mathRnd($gp)
 /* 0068 */ addiu  $a1, $zero, 0x400
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ sh     $v0, 0x12($s0)
 /* 007C */ addiu  $a0, $zero, -0x400
-/* 0080 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0080 */ lw     $t9, GOT_mathRnd($gp)
 /* 0084 */ addiu  $a1, $zero, 0x400
 /* 0088 */ jalr   $t9
 /* 008C */ nop
@@ -170,7 +170,7 @@ glabel BossDrakorAster_control
 /* 01BC */ lwc1   $f6, 0x10($s0)
 /* 01C0 */ lw     $at, GOT_bss($gp)
 /* 01C4 */ ori    $s2, $s2, 0x1
-/* 01C8 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 01C8 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 01CC */ swc1   $f6, %lo(bss_10)($at)
 /* 01D0 */ lwc1   $f8, 0x14($s0)
 /* 01D4 */ lw     $at, GOT_bss($gp)
@@ -189,7 +189,7 @@ glabel BossDrakorAster_control
 /* 0204 */ lw     $t6, 0x0($t5)
 /* 0208 */ or     $a0, $s0, $zero
 /* 020C */ addiu  $a1, $zero, 0x6DF
-/* 0210 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0210 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0214 */ or     $a2, $s1, $zero
 /* 0218 */ or     $a3, $s2, $zero
 /* 021C */ jalr   $t9
@@ -210,7 +210,7 @@ glabel BossDrakorAster_control
 .L258:
 /* 0258 */ lw     $t0, GOT_data($gp)
 /* 025C */ lb     $t8, 0xAD($s0)
-/* 0260 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0260 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0264 */ addiu  $t0, $t0, %lo(data_C)
 /* 0268 */ addu   $t1, $t8, $t0
 /* 026C */ lbu    $a2, 0x0($t1)
@@ -221,14 +221,14 @@ glabel BossDrakorAster_control
 /* 0280 */ lw     $t3, 0x0($t2)
 /* 0284 */ or     $a0, $s0, $zero
 /* 0288 */ addiu  $a1, $zero, 0x991
-/* 028C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 028C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0290 */ or     $a3, $zero, $zero
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x38($sp)
 /* 02A0 */ sw     $v0, 0x4C($sp)
 /* 02A4 */ addiu  $a0, $zero, 0x50
-/* 02A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02AC */ addiu  $a1, $zero, 0x78
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
@@ -245,7 +245,7 @@ glabel BossDrakorAster_control
 /* 02E0 */ mul.s  $f6, $f10, $f4
 /* 02E4 */ sub.s  $f10, $f8, $f6
 /* 02E8 */ swc1   $f10, 0x24($s0)
-/* 02EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 02EC */ lw     $t9, GOT_mathRnd($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ mtc1   $v0, $f4
@@ -261,7 +261,7 @@ glabel BossDrakorAster_control
 /* 0320 */ mul.s  $f8, $f10, $f4
 /* 0324 */ sub.s  $f10, $f6, $f8
 /* 0328 */ swc1   $f10, 0x28($s0)
-/* 032C */ lw     $t9, GOT_func_800155C4($gp)
+/* 032C */ lw     $t9, GOT_mathRnd($gp)
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ mtc1   $v0, $f4
@@ -277,20 +277,20 @@ glabel BossDrakorAster_control
 /* 0360 */ mul.s  $f6, $f10, $f4
 /* 0364 */ sub.s  $f10, $f8, $f6
 /* 0368 */ swc1   $f10, 0x2C($s0)
-/* 036C */ lw     $t9, GOT_func_800155C4($gp)
+/* 036C */ lw     $t9, GOT_mathRnd($gp)
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $gp, 0x38($sp)
 /* 037C */ sh     $v0, 0x10($s4)
 /* 0380 */ addiu  $a0, $zero, -0x400
-/* 0384 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0384 */ lw     $t9, GOT_mathRnd($gp)
 /* 0388 */ addiu  $a1, $zero, 0x400
 /* 038C */ jalr   $t9
 /* 0390 */ nop
 /* 0394 */ lw     $gp, 0x38($sp)
 /* 0398 */ sh     $v0, 0x12($s4)
 /* 039C */ addiu  $a0, $zero, -0x400
-/* 03A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 03A4 */ addiu  $a1, $zero, 0x400
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
@@ -327,7 +327,7 @@ glabel BossDrakorAster_control
 /* 0424 */ lw     $t0, 0x0($t8)
 /* 0428 */ or     $a0, $s0, $zero
 /* 042C */ addiu  $a1, $zero, 0x6E0
-/* 0430 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0430 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0434 */ or     $a2, $s1, $zero
 /* 0438 */ or     $a3, $s2, $zero
 /* 043C */ jalr   $t9
@@ -345,7 +345,7 @@ glabel BossDrakorAster_control
 /* 046C */ lw     $t3, 0x0($t2)
 /* 0470 */ or     $a0, $s0, $zero
 /* 0474 */ addiu  $a1, $zero, 0x6E1
-/* 0478 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0478 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 047C */ or     $a2, $s1, $zero
 /* 0480 */ or     $a3, $s2, $zero
 /* 0484 */ jalr   $t9
@@ -375,7 +375,7 @@ glabel BossDrakorAster_control
 /* 04DC */ lw     $t6, 0x0($t5)
 /* 04E0 */ or     $a0, $s0, $zero
 /* 04E4 */ addiu  $a1, $zero, 0x6E0
-/* 04E8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 04E8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 04EC */ or     $a2, $s1, $zero
 /* 04F0 */ or     $a3, $s2, $zero
 /* 04F4 */ jalr   $t9
@@ -393,7 +393,7 @@ glabel BossDrakorAster_control
 /* 0524 */ lw     $t0, 0x0($t8)
 /* 0528 */ or     $a0, $s0, $zero
 /* 052C */ addiu  $a1, $zero, 0x6E1
-/* 0530 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0530 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0534 */ or     $a2, $s1, $zero
 /* 0538 */ or     $a3, $s2, $zero
 /* 053C */ jalr   $t9
@@ -407,7 +407,7 @@ glabel BossDrakorAster_control
 /* 055C */ sb     $zero, 0x36($s0)
 /* 0560 */ lbu    $t2, 0x9($s4)
 /* 0564 */ lw     $t5, GOT_data($gp)
-/* 0568 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0568 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 056C */ ori    $t3, $t2, 0x1
 /* 0570 */ sb     $t3, 0x9($s4)
 /* 0574 */ lb     $t4, 0xAD($s0)
@@ -421,7 +421,7 @@ glabel BossDrakorAster_control
 /* 0594 */ lw     $t8, 0x0($t7)
 /* 0598 */ or     $a0, $s0, $zero
 /* 059C */ addiu  $a1, $zero, 0x992
-/* 05A0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 05A0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 05A4 */ or     $a3, $zero, $zero
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
@@ -439,7 +439,7 @@ glabel BossDrakorAster_control
 /* 05D8 */ lb     $t1, 0xAD($s0)
 /* 05DC */ or     $a0, $s0, $zero
 /* 05E0 */ lw     $t2, GOT_data($gp)
-/* 05E4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 05E4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 05E8 */ addiu  $a1, $zero, 0x992
 /* 05EC */ addiu  $t2, $t2, %lo(data_C)
 /* 05F0 */ addu   $t3, $t1, $t2
@@ -450,7 +450,7 @@ glabel BossDrakorAster_control
 /* 0604 */ sw     $zero, 0x10($sp)
 /* 0608 */ lw     $t5, 0x0($t4)
 /* 060C */ or     $a3, $zero, $zero
-/* 0610 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0610 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x38($sp)
@@ -471,7 +471,7 @@ glabel BossDrakorAster_control
 /* 0658 */ sra    $a1, $t2, 16
 /* 065C */ lw     $gp, 0x38($sp)
 .L660:
-/* 0660 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0660 */ lw     $t9, GOT_mathRnd($gp)
 /* 0664 */ addiu  $a0, $zero, 0x50
 /* 0668 */ addiu  $a1, $zero, 0x78
 /* 066C */ jalr   $t9
@@ -482,11 +482,11 @@ glabel BossDrakorAster_control
 /* 0680 */ cvt.s.w $f10, $f6
 /* 0684 */ lw     $gp, 0x38($sp)
 /* 0688 */ lw     $a0, 0x4C($sp)
-/* 068C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 068C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0690 */ div.s  $f8, $f10, $f4
 /* 0694 */ lw     $t4, 0x0($t4)
 /* 0698 */ lw     $t5, 0x0($t4)
-/* 069C */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 069C */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 06A0 */ mfc1   $a1, $f8
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
@@ -685,7 +685,7 @@ glabel BossDrakorAster_control
 /* 0988 */ bltz   $a2, .L978
 /* 098C */ nop
 .L990:
-/* 0990 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0990 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0994 */ sw     $zero, 0x10($sp)
 /* 0998 */ sw     $zero, 0x14($sp)
 /* 099C */ lw     $t6, 0x0($t6)
@@ -694,7 +694,7 @@ glabel BossDrakorAster_control
 /* 09A8 */ lw     $t7, 0x0($t6)
 /* 09AC */ andi   $t9, $a2, 0xFF
 /* 09B0 */ or     $a2, $t9, $zero
-/* 09B4 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 09B4 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 09B8 */ ctc1   $t5, $31
 /* 09BC */ or     $a3, $zero, $zero
 /* 09C0 */ jalr   $t9
@@ -702,7 +702,7 @@ glabel BossDrakorAster_control
 /* 09C8 */ lw     $gp, 0x38($sp)
 /* 09CC */ sw     $v0, 0xC($s4)
 /* 09D0 */ addiu  $a0, $zero, 0x50
-/* 09D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 09D8 */ addiu  $a1, $zero, 0x78
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
@@ -712,11 +712,11 @@ glabel BossDrakorAster_control
 /* 09F0 */ cvt.s.w $f6, $f10
 /* 09F4 */ lw     $gp, 0x38($sp)
 /* 09F8 */ lw     $a0, 0xC($s4)
-/* 09FC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 09FC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0A00 */ div.s  $f8, $f6, $f4
 /* 0A04 */ lw     $t8, 0x0($t8)
 /* 0A08 */ lw     $t0, 0x0($t8)
-/* 0A0C */ lw     $t9, 0x18($t0)  # D_8008C9A4[5]
+/* 0A0C */ lw     $t9, 0x18($t0)  # gDLL_amsfx[5]
 /* 0A10 */ mfc1   $a1, $f8
 /* 0A14 */ jalr   $t9
 /* 0A18 */ nop
@@ -798,13 +798,13 @@ glabel BossDrakorAster_control
 /* 0B30 */ bltz   $a1, .LB20
 /* 0B34 */ nop
 .LB38:
-/* 0B38 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0B38 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0B3C */ ctc1   $t4, $31
 /* 0B40 */ andi   $t5, $a1, 0xFF
 /* 0B44 */ lw     $t6, 0x0($t6)
 /* 0B48 */ or     $a1, $t5, $zero
 /* 0B4C */ lw     $t7, 0x0($t6)
-/* 0B50 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 0B50 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
 /* 0B5C */ b      .LB90
@@ -813,10 +813,10 @@ glabel BossDrakorAster_control
 .LB68:
 /* 0B68 */ beql   $a0, $zero, .LB94
 /* 0B6C */ lw     $ra, 0x3C($sp)
-/* 0B70 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0B70 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0B74 */ lw     $t8, 0x0($t8)
 /* 0B78 */ lw     $t0, 0x0($t8)
-/* 0B7C */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0B7C */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0B80 */ jalr   $t9
 /* 0B84 */ nop
 /* 0B88 */ lw     $gp, 0x38($sp)

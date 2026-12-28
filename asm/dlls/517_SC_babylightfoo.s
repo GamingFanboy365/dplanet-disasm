@@ -15,18 +15,18 @@ dll_export SC_babylightfoo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import func_800155C4, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import mathRnd, 0x14
 got_import func_80035000, 0x18
 got_import func_80031080, 0x1C
 got_import func_80023914, 0x20
 got_import func_80032A08, 0x24
 got_import D_8008C958, 0x28
-got_import D_8008C9C8, 0x2C
+got_import gDLL_objfsa, 0x2C
 got_import func_80032C0C, 0x30
 got_import func_80023D30, 0x34
 got_import func_8001125C, 0x38
-got_import D_8008C97C, 0x3C
+got_import gDLL_animseq, 0x3C
 dll_gp_relocs
     .word SC_babylightfoo_func_0
     .word SC_babylightfoo_ctor
@@ -101,7 +101,7 @@ glabel SC_babylightfoo_setup
 /* 00BC */ addiu  $v0, $zero, 0x16
 /* 00C0 */ addiu  $v0, $zero, 0x17
 .LC4:
-/* 00C4 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 00C4 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 00C8 */ lui    $at, 0x41A0
 /* 00CC */ mtc1   $at, $f4
 /* 00D0 */ lw     $t8, 0x0($t8)
@@ -114,7 +114,7 @@ glabel SC_babylightfoo_setup
 /* 00EC */ lw     $t9, 0x0($t8)
 /* 00F0 */ or     $a0, $s1, $zero
 /* 00F4 */ or     $a2, $s0, $zero
-/* 00F8 */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 00F8 */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 00FC */ addiu  $a3, $zero, 0x2
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
@@ -126,7 +126,7 @@ glabel SC_babylightfoo_setup
 /* 011C */ sw     $t0, 0xBC($s1)
 /* 0120 */ sh     $zero, 0x26C($s0)
 /* 0124 */ sh     $zero, 0x268($s0)
-/* 0128 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0128 */ lw     $t9, GOT_mathRnd($gp)
 /* 012C */ lw     $t1, 0x3F4($s0)
 /* 0130 */ jalr   $t9
 /* 0134 */ sw     $t1, 0x38($sp)
@@ -160,13 +160,13 @@ glabel SC_babylightfoo_control
 /* 0194 */ lw     $a1, 0xB8($a0)
 /* 0198 */ bnel   $t6, $zero, .L1F0
 /* 019C */ lw     $ra, 0x1C($sp)
-/* 01A0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 01A0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 01A4 */ sw     $a0, 0x28($sp)
 /* 01A8 */ sw     $a1, 0x24($sp)
 /* 01AC */ lw     $t7, 0x0($t7)
 /* 01B0 */ addiu  $a2, $zero, 0x1
 /* 01B4 */ lw     $t8, 0x0($t7)
-/* 01B8 */ lw     $t9, 0x30($t8)  # D_8008CA0C[11]
+/* 01B8 */ lw     $t9, 0x30($t8)  # gDLL_baddiecontrol[11]
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x18($sp)
@@ -238,11 +238,11 @@ glabel SC_babylightfoo_free
 /* 029C */ lw     $gp, 0x18($sp)
 /* 02A0 */ lw     $a0, 0x28($sp)
 /* 02A4 */ lw     $a1, 0x24($sp)
-/* 02A8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 02A8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 02AC */ addiu  $a2, $zero, 0x20
 /* 02B0 */ lw     $t7, 0x0($t7)
 /* 02B4 */ lw     $t8, 0x0($t7)
-/* 02B8 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 02B8 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $gp, 0x18($sp)
@@ -302,7 +302,7 @@ glabel SC_babylightfoo_func_334
 /* 0370 */ lw     $gp, 0x20($sp)
 /* 0374 */ lw     $a3, 0x2C($sp)
 /* 0378 */ or     $a0, $s0, $zero
-/* 037C */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 037C */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0380 */ addiu  $t7, $a3, 0x2
 /* 0384 */ addiu  $t8, $a3, 0x4
 /* 0388 */ lw     $t9, 0x0($t9)
@@ -311,7 +311,7 @@ glabel SC_babylightfoo_func_334
 /* 0394 */ lw     $t0, 0x0($t9)
 /* 0398 */ or     $a1, $v0, $zero
 /* 039C */ addiu  $a2, $zero, 0x10
-/* 03A0 */ lw     $t9, 0x14($t0)  # D_8008CA0C[4]
+/* 03A0 */ lw     $t9, 0x14($t0)  # gDLL_baddiecontrol[4]
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ lw     $a3, 0x2C($sp)
@@ -339,20 +339,20 @@ glabel SC_babylightfoo_func_334
 /* 0400 */ lw     $gp, 0x20($sp)
 /* 0404 */ lw     $a1, 0x38($sp)
 /* 0408 */ lui    $a2, 0x3E2E
-/* 040C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 040C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0410 */ sw     $v0, 0x2C8($a1)
 /* 0414 */ ori    $a2, $a2, 0x147B
 /* 0418 */ lw     $t3, 0x0($t3)
 /* 041C */ or     $a0, $s0, $zero
 /* 0420 */ addiu  $a3, $zero, 0x1
 /* 0424 */ lw     $t4, 0x0($t3)
-/* 0428 */ lw     $t9, 0x2C($t4)  # D_8008CA0C[10]
+/* 0428 */ lw     $t9, 0x2C($t4)  # gDLL_baddiecontrol[10]
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ lw     $gp, 0x20($sp)
 /* 0438 */ lw     $t5, 0xC0($s0)
 /* 043C */ lw     $t6, 0x34($sp)
-/* 0440 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0440 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0444 */ lw     $t7, GOT_bss($gp)
 /* 0448 */ lw     $t8, GOT_bss($gp)
 /* 044C */ sw     $t5, 0x3AC($t6)
@@ -366,7 +366,7 @@ glabel SC_babylightfoo_func_334
 /* 046C */ lw     $t1, 0x0($t0)
 /* 0470 */ lwc1   $f0, 0x0($at)
 /* 0474 */ lw     $a1, 0x38($sp)
-/* 0478 */ lw     $t9, 0x8($t1)  # D_8008C9C8[1]
+/* 0478 */ lw     $t9, 0x8($t1)  # gDLL_objfsa[1]
 /* 047C */ mfc1   $a2, $f0
 /* 0480 */ mfc1   $a3, $f0
 /* 0484 */ jalr   $t9
@@ -413,7 +413,7 @@ glabel SC_babylightfoo_func_4AC
 /* 051C */ beql   $t2, $zero, .L57C
 /* 0520 */ lw     $t9, 0x2C($sp)
 .L524:
-/* 0524 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0524 */ lw     $t9, GOT_mathRnd($gp)
 /* 0528 */ or     $a0, $zero, $zero
 /* 052C */ addiu  $a1, $zero, 0x6
 /* 0530 */ jalr   $t9
@@ -464,14 +464,14 @@ glabel SC_babylightfoo_func_4AC
 /* 05DC */ lwc1   $f10, 0x0($t6)
 /* 05E0 */ swc1   $f10, 0x298($s0)
 .L5E4:
-/* 05E4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 05E4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 05E8 */ lw     $a0, 0x30($sp)
 /* 05EC */ or     $a1, $s0, $zero
 /* 05F0 */ lw     $t7, 0x0($t7)
 /* 05F4 */ lw     $a2, 0x38($sp)
 /* 05F8 */ or     $a3, $zero, $zero
 /* 05FC */ lw     $t0, 0x0($t7)
-/* 0600 */ lw     $t9, 0x20($t0)  # D_8008C9C8[7]
+/* 0600 */ lw     $t9, 0x20($t0)  # gDLL_objfsa[7]
 /* 0604 */ jalr   $t9
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x18($sp)
@@ -565,7 +565,7 @@ glabel SC_babylightfoo_func_628
 .L750:
 /* 0750 */ lw     $at, GOT_D_8008C958($gp)
 /* 0754 */ lh     $t5, 0x0($s0)
-/* 0758 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0758 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 075C */ lwc1   $f18, 0x0($at)
 /* 0760 */ lui    $at, 0x4140
 /* 0764 */ mtc1   $at, $f6
@@ -582,7 +582,7 @@ glabel SC_babylightfoo_func_628
 /* 0790 */ lw     $t7, 0x0($t7)
 /* 0794 */ lw     $a2, 0x48($sp)
 /* 0798 */ lw     $t8, 0x0($t7)
-/* 079C */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 079C */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ lw     $gp, 0x20($sp)
@@ -634,12 +634,12 @@ glabel SC_babylightfoo_func_7C4
 /* 0854 */ lw     $gp, 0x18($sp)
 /* 0858 */ lw     $v0, 0x28($sp)
 /* 085C */ lw     $a1, 0x30($sp)
-/* 0860 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0860 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0864 */ addiu  $a2, $zero, -0x1
 /* 0868 */ lbu    $a0, 0x8($v0)
 /* 086C */ lw     $t1, 0x0($t1)
 /* 0870 */ lw     $t2, 0x0($t1)
-/* 0874 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0874 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $v0, 0x28($sp)
@@ -666,25 +666,25 @@ glabel SC_babylightfoo_func_7C4
 .L8CC:
 /* 08CC */ beqz   $at, .L900
 /* 08D0 */ nop
-/* 08D4 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 08D4 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 08D8 */ or     $a0, $a3, $zero
 /* 08DC */ lw     $a1, 0x34($sp)
 /* 08E0 */ lw     $t0, 0x0($t0)
 /* 08E4 */ or     $a2, $zero, $zero
 /* 08E8 */ lw     $t1, 0x0($t0)
-/* 08EC */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 08EC */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ b      .L928
 /* 08FC */ lw     $gp, 0x18($sp)
 .L900:
-/* 0900 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 0900 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 0904 */ or     $a0, $a3, $zero
 /* 0908 */ lw     $a1, 0x34($sp)
 /* 090C */ lw     $t2, 0x0($t2)
 /* 0910 */ addiu  $a2, $zero, 0x1
 /* 0914 */ lw     $t3, 0x0($t2)
-/* 0918 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 0918 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $gp, 0x18($sp)

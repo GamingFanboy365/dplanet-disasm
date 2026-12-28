@@ -15,18 +15,18 @@ dll_export Swoop_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_80023D30, 0x14
 got_import bzero, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80031980, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_partfx, 0x24
 got_import func_800323C4, 0x28
 got_import func_80023914, 0x2C
-got_import D_8008C97C, 0x30
+got_import gDLL_animseq, 0x30
 got_import D_8008C958, 0x34
 got_import func_80024108, 0x38
-got_import D_8008C9C8, 0x3C
+got_import gDLL_objfsa, 0x3C
 got_import func_800418E8, 0x40
 got_import func_800164A0, 0x44
 got_import sqrtf, 0x48
@@ -39,7 +39,7 @@ got_import D_80092A70, 0x60
 got_import D_80092A74, 0x64
 got_import func_80031080, 0x68
 got_import func_80022338, 0x6C
-got_import D_8008C9E4, 0x70
+got_import gDLL_curves, 0x70
 got_import func_800053B0, 0x74
 got_import func_80016348, 0x78
 got_import func_80016444, 0x7C
@@ -52,7 +52,7 @@ got_import func_800239C0, 0x94
 got_import func_8002674C, 0x98
 got_import func_800147EC, 0x9C
 got_import func_80014670, 0xA0
-got_import func_800155C4, 0xA4
+got_import mathRnd, 0xA4
 got_import func_8002635C, 0xA8
 got_import func_80031700, 0xAC
 dll_gp_relocs
@@ -166,7 +166,7 @@ glabel Swoop_setup
 /* 0118 */ ori    $t8, $v0, 0x8
 /* 011C */ andi   $v0, $t8, 0xFF
 .L120:
-/* 0120 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0120 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0124 */ mtc1   $at, $f4
 /* 0128 */ sw     $t0, 0x10($sp)
 /* 012C */ lw     $t2, 0x0($t2)
@@ -176,7 +176,7 @@ glabel Swoop_setup
 /* 013C */ lw     $t3, 0x0($t2)
 /* 0140 */ or     $a0, $s1, $zero
 /* 0144 */ or     $a2, $s0, $zero
-/* 0148 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0148 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 014C */ addiu  $a3, $zero, 0x7
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
@@ -333,7 +333,7 @@ glabel Swoop_func_344
 .L38C:
 /* 038C */ lw     $t7, GOT_data($gp)
 /* 0390 */ sll    $t6, $s0, 1
-/* 0394 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0394 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0398 */ addiu  $t7, $t7, %lo(data_20)
 /* 039C */ addu   $v0, $t6, $t7
 /* 03A0 */ lh     $t8, 0x0($v0)
@@ -351,7 +351,7 @@ glabel Swoop_func_344
 /* 03D0 */ sw     $zero, 0x14($sp)
 /* 03D4 */ sw     $t9, 0x10($sp)
 /* 03D8 */ lw     $t1, 0x0($t0)
-/* 03DC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 03DC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lwc1   $f8, 0xC($s1)
@@ -382,7 +382,7 @@ glabel Swoop_func_344
 /* 0448 */ lw     $t5, 0x0($t4)
 /* 044C */ or     $a0, $s2, $zero
 /* 0450 */ addiu  $a1, $zero, 0x324
-/* 0454 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0454 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0458 */ or     $a2, $s1, $zero
 /* 045C */ addiu  $a3, $zero, 0x2
 /* 0460 */ jalr   $t9
@@ -451,7 +451,7 @@ glabel Swoop_control
 /* 0544 */ bnez   $t9, .L598
 /* 0548 */ nop
 /* 054C */ lwc1   $f6, 0x8($v1)
-/* 0550 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0550 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0554 */ or     $a1, $s0, $zero
 /* 0558 */ swc1   $f6, 0xC($s0)
 /* 055C */ lwc1   $f8, 0xC($v1)
@@ -462,7 +462,7 @@ glabel Swoop_control
 /* 0570 */ lw     $t0, 0x0($t0)
 /* 0574 */ lb     $a0, 0x2E($v1)
 /* 0578 */ lw     $t1, 0x0($t0)
-/* 057C */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 057C */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x38($sp)
@@ -489,7 +489,7 @@ glabel Swoop_control
 /* 05D8 */ nop
 /* 05DC */ sw     $t9, 0x10($sp)
 /* 05E0 */ lh     $t2, 0x3A6($s1)
-/* 05E4 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 05E4 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 05E8 */ or     $a0, $s0, $zero
 /* 05EC */ sw     $t2, 0x14($sp)
 /* 05F0 */ lh     $t3, 0x3A4($s1)
@@ -499,7 +499,7 @@ glabel Swoop_control
 /* 0600 */ lw     $t6, 0x0($t4)
 /* 0604 */ addiu  $a2, $s1, 0x3B2
 /* 0608 */ addiu  $a3, $zero, -0x1
-/* 060C */ lw     $t9, 0x3C($t6)  # D_8008CA0C[14]
+/* 060C */ lw     $t9, 0x3C($t6)  # gDLL_baddiecontrol[14]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x38($sp)
@@ -515,7 +515,7 @@ glabel Swoop_control
 /* 063C */ addiu  $t8, $s1, 0x3A8
 /* 0640 */ blez   $t5, .L6D8
 /* 0644 */ addiu  $t0, $sp, 0x4C
-/* 0648 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0648 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 064C */ lh     $a3, 0x39E($s1)
 /* 0650 */ lw     $t7, GOT_data($gp)
 /* 0654 */ lw     $t1, 0x0($t1)
@@ -528,7 +528,7 @@ glabel Swoop_control
 /* 0670 */ lw     $t2, 0x0($t1)
 /* 0674 */ or     $a0, $s0, $zero
 /* 0678 */ or     $a1, $s1, $zero
-/* 067C */ lw     $t9, 0x50($t2)  # D_8008CA0C[19]
+/* 067C */ lw     $t9, 0x50($t2)  # gDLL_baddiecontrol[19]
 /* 0680 */ addiu  $a2, $s1, 0x34C
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
@@ -558,13 +558,13 @@ glabel Swoop_control
 /* 06E4 */ addiu  $at, $zero, 0x4
 /* 06E8 */ beq    $v0, $at, .L728
 /* 06EC */ nop
-/* 06F0 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 06F0 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 06F4 */ or     $a0, $s0, $zero
 /* 06F8 */ or     $a1, $s1, $zero
 /* 06FC */ lw     $t5, 0x0($t5)
 /* 0700 */ addiu  $a2, $zero, 0x4
 /* 0704 */ lw     $t7, 0x0($t5)
-/* 0708 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 0708 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 070C */ jalr   $t9
 /* 0710 */ nop
 /* 0714 */ lbu    $t0, 0x8C($s2)
@@ -573,20 +573,20 @@ glabel Swoop_control
 /* 0720 */ sb     $t1, 0x8C($s2)
 /* 0724 */ sw     $zero, 0x2C8($s1)
 .L728:
-/* 0728 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0728 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 072C */ or     $a0, $s0, $zero
 /* 0730 */ or     $a1, $s1, $zero
 /* 0734 */ lw     $t2, 0x0($t2)
 /* 0738 */ addiu  $a2, $zero, 0x0
 /* 073C */ addiu  $a3, $zero, -0x1
 /* 0740 */ lw     $t3, 0x0($t2)
-/* 0744 */ lw     $t9, 0x2C($t3)  # D_8008CA0C[10]
+/* 0744 */ lw     $t9, 0x2C($t3)  # gDLL_baddiecontrol[10]
 /* 0748 */ jalr   $t9
 /* 074C */ nop
 /* 0750 */ lw     $gp, 0x38($sp)
 /* 0754 */ lw     $t4, 0xC0($s0)
 /* 0758 */ or     $a0, $s0, $zero
-/* 075C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 075C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0760 */ lw     $t6, GOT_bss($gp)
 /* 0764 */ lw     $t5, GOT_bss($gp)
 /* 0768 */ sw     $t4, 0x3AC($s1)
@@ -600,7 +600,7 @@ glabel Swoop_control
 /* 0788 */ lw     $t8, 0x0($t7)
 /* 078C */ lwc1   $f0, 0x0($at)
 /* 0790 */ or     $a1, $s1, $zero
-/* 0794 */ lw     $t9, 0x8($t8)  # D_8008C9C8[1]
+/* 0794 */ lw     $t9, 0x8($t8)  # gDLL_objfsa[1]
 /* 0798 */ mfc1   $a2, $f0
 /* 079C */ mfc1   $a3, $f0
 /* 07A0 */ jalr   $t9
@@ -1311,13 +1311,13 @@ glabel Swoop_free
 /* 1238 */ lw     $gp, 0x18($sp)
 /* 123C */ sw     $zero, 0xC8($a3)
 .L1240:
-/* 1240 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1240 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1244 */ or     $a0, $a3, $zero
 /* 1248 */ lw     $a1, 0x24($sp)
 /* 124C */ lw     $t7, 0x0($t7)
 /* 1250 */ addiu  $a2, $zero, 0x20
 /* 1254 */ lw     $t8, 0x0($t7)
-/* 1258 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 1258 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 125C */ jalr   $t9
 /* 1260 */ nop
 /* 1264 */ lw     $gp, 0x18($sp)
@@ -1362,7 +1362,7 @@ glabel Swoop_func_129C
 /* 12E0 */ srl    $t9, $t8, 31
 /* 12E4 */ beql   $t9, $zero, .L1338
 /* 12E8 */ lw     $t5, 0x64($sp)
-/* 12EC */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 12EC */ lw     $t1, GOT_gDLL_curves($gp)
 /* 12F0 */ addiu  $t0, $zero, -0x1
 /* 12F4 */ sw     $t0, 0x10($sp)
 /* 12F8 */ lw     $t1, 0x0($t1)
@@ -1371,7 +1371,7 @@ glabel Swoop_func_129C
 /* 1304 */ lw     $t2, 0x0($t1)
 /* 1308 */ or     $a1, $s0, $zero
 /* 130C */ lui    $a2, 0x43FA
-/* 1310 */ lw     $t9, 0x8C($t2)  # D_8008C9E4[34]
+/* 1310 */ lw     $t9, 0x8C($t2)  # gDLL_curves[34]
 /* 1314 */ addiu  $a3, $a3, %lo(data_1C)
 /* 1318 */ jalr   $t9
 /* 131C */ nop
@@ -1415,16 +1415,16 @@ glabel Swoop_func_129C
 /* 13B0 */ beql   $t0, $zero, .L141C
 /* 13B4 */ lw     $a0, 0x58($sp)
 .L13B8:
-/* 13B8 */ lw     $t1, GOT_D_8008C9E4($gp)
+/* 13B8 */ lw     $t1, GOT_gDLL_curves($gp)
 /* 13BC */ lw     $a0, 0x58($sp)
 /* 13C0 */ lw     $t1, 0x0($t1)
 /* 13C4 */ lw     $t2, 0x0($t1)
-/* 13C8 */ lw     $t9, 0x90($t2)  # D_8008C9E4[35]
+/* 13C8 */ lw     $t9, 0x90($t2)  # gDLL_curves[35]
 /* 13CC */ jalr   $t9
 /* 13D0 */ nop
 /* 13D4 */ beqz   $v0, .L1418
 /* 13D8 */ lw     $gp, 0x28($sp)
-/* 13DC */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 13DC */ lw     $t5, GOT_gDLL_curves($gp)
 /* 13E0 */ lw     $t3, 0x64($sp)
 /* 13E4 */ addiu  $t4, $zero, -0x1
 /* 13E8 */ lw     $t5, 0x0($t5)
@@ -1433,7 +1433,7 @@ glabel Swoop_func_129C
 /* 13F4 */ lw     $t6, 0x0($t5)
 /* 13F8 */ lw     $a3, GOT_data($gp)
 /* 13FC */ or     $a1, $s0, $zero
-/* 1400 */ lw     $t9, 0x8C($t6)  # D_8008C9E4[34]
+/* 1400 */ lw     $t9, 0x8C($t6)  # gDLL_curves[34]
 /* 1404 */ lui    $a2, 0x43FA
 /* 1408 */ addiu  $a3, $a3, %lo(data_1C)
 /* 140C */ jalr   $t9
@@ -1856,13 +1856,13 @@ glabel Swoop_func_17F0
 /* 1A3C */ nop
 /* 1A40 */ bc1f   .L1A8C
 /* 1A44 */ nop
-/* 1A48 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1A48 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1A4C */ or     $a0, $s1, $zero
 /* 1A50 */ lw     $a1, 0x54($sp)
 /* 1A54 */ lw     $t4, 0x0($t4)
 /* 1A58 */ or     $a2, $zero, $zero
 /* 1A5C */ lw     $t5, 0x0($t4)
-/* 1A60 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 1A60 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 1A64 */ jalr   $t9
 /* 1A68 */ nop
 /* 1A6C */ lbu    $t7, 0x8C($s0)
@@ -2102,11 +2102,11 @@ glabel Swoop_func_1CC0
 /* 1DE4 */ lw     $gp, 0x20($sp)
 /* 1DE8 */ or     $a0, $s1, $zero
 /* 1DEC */ or     $a1, $s2, $zero
-/* 1DF0 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 1DF0 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1DF4 */ addiu  $a2, $zero, 0x1
 /* 1DF8 */ lw     $t1, 0x0($t1)
 /* 1DFC */ lw     $t2, 0x0($t1)
-/* 1E00 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1E00 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 1E04 */ jalr   $t9
 /* 1E08 */ nop
 /* 1E0C */ lw     $t3, 0x78($s0)
@@ -2114,13 +2114,13 @@ glabel Swoop_func_1CC0
 /* 1E14 */ b      .L1E4C
 /* 1E18 */ sw     $t3, 0x2C8($s2)
 .L1E1C:
-/* 1E1C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1E1C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1E20 */ or     $a0, $s1, $zero
 /* 1E24 */ or     $a1, $s2, $zero
 /* 1E28 */ lw     $t4, 0x0($t4)
 /* 1E2C */ addiu  $a2, $zero, 0x6
 /* 1E30 */ lw     $t5, 0x0($t4)
-/* 1E34 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 1E34 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 1E38 */ jalr   $t9
 /* 1E3C */ nop
 /* 1E40 */ lw     $t6, 0x74($s0)
@@ -2171,7 +2171,7 @@ glabel Swoop_func_1E74
 /* 1EE4 */ lwc1   $f4, %lo(ro_34)($at)
 /* 1EE8 */ addiu  $a1, $zero, 0x1A4
 /* 1EEC */ swc1   $f4, 0x0($s0)
-/* 1EF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1EF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 1EF4 */ jalr   $t9
 /* 1EF8 */ nop
 /* 1EFC */ lw     $gp, 0x20($sp)
@@ -2221,13 +2221,13 @@ glabel Swoop_func_1E74
 /* 1FA8 */ srl    $t7, $t6, 30
 /* 1FAC */ bnel   $t7, $zero, .L1FF0
 /* 1FB0 */ lui    $at, 0x41A0
-/* 1FB4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1FB4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1FB8 */ or     $a0, $s1, $zero
 /* 1FBC */ or     $a1, $s2, $zero
 /* 1FC0 */ lw     $t8, 0x0($t8)
 /* 1FC4 */ or     $a2, $zero, $zero
 /* 1FC8 */ lw     $t9, 0x0($t8)
-/* 1FCC */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 1FCC */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 1FD0 */ jalr   $t9
 /* 1FD4 */ nop
 /* 1FD8 */ lbu    $t1, 0x8C($s0)
@@ -2243,13 +2243,13 @@ glabel Swoop_func_1E74
 /* 1FFC */ nop
 /* 2000 */ bc1fl  .L2040
 /* 2004 */ or     $v0, $zero, $zero
-/* 2008 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2008 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 200C */ or     $a0, $s1, $zero
 /* 2010 */ or     $a1, $s2, $zero
 /* 2014 */ lw     $t3, 0x0($t3)
 /* 2018 */ addiu  $a2, $zero, 0x2
 /* 201C */ lw     $t4, 0x0($t3)
-/* 2020 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 2020 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 2024 */ jalr   $t9
 /* 2028 */ nop
 /* 202C */ lbu    $t6, 0x8C($s0)
@@ -2353,7 +2353,7 @@ glabel Swoop_func_2058
 .L21A8:
 /* 21A8 */ addu   $t5, $s2, $t2
 /* 21AC */ sh     $t5, 0x84($s0)
-/* 21B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 21B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 21B4 */ addiu  $a0, $zero, -0x800
 /* 21B8 */ addiu  $a1, $zero, 0x800
 /* 21BC */ jalr   $t9
@@ -2488,13 +2488,13 @@ glabel Swoop_func_2058
 /* 23B0 */ b      .L23FC
 /* 23B4 */ lw     $gp, 0x5C($sp)
 .L23B8:
-/* 23B8 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 23B8 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 23BC */ or     $a0, $s5, $zero
 /* 23C0 */ lw     $a1, 0xCC($sp)
 /* 23C4 */ lw     $t5, 0x0($t5)
 /* 23C8 */ or     $a2, $zero, $zero
 /* 23CC */ lw     $t6, 0x0($t5)
-/* 23D0 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 23D0 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 23D4 */ jalr   $t9
 /* 23D8 */ nop
 /* 23DC */ lbu    $t8, 0x8C($s0)
@@ -2859,14 +2859,14 @@ glabel Swoop_func_2880
 /* 2924 */ b      .L2964
 /* 2928 */ lw     $gp, 0x20($sp)
 .L292C:
-/* 292C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 292C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 2930 */ sw     $zero, 0x2C8($s2)
 /* 2934 */ or     $a0, $s1, $zero
 /* 2938 */ lw     $t8, 0x0($t8)
 /* 293C */ or     $a1, $s2, $zero
 /* 2940 */ or     $a2, $zero, $zero
 /* 2944 */ lw     $t0, 0x0($t8)
-/* 2948 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 2948 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 294C */ jalr   $t9
 /* 2950 */ nop
 /* 2954 */ lbu    $t2, 0x8C($s0)
@@ -2932,13 +2932,13 @@ glabel Swoop_func_2880
 /* 2A38 */ b      .L2A78
 /* 2A3C */ sh     $t9, 0x88($s0)
 .L2A40:
-/* 2A40 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2A40 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2A44 */ or     $a0, $s1, $zero
 /* 2A48 */ or     $a1, $s2, $zero
 /* 2A4C */ lw     $t1, 0x0($t1)
 /* 2A50 */ addiu  $a2, $zero, 0x3
 /* 2A54 */ lw     $t2, 0x0($t1)
-/* 2A58 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 2A58 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 2A5C */ jalr   $t9
 /* 2A60 */ nop
 /* 2A64 */ lbu    $t4, 0x8C($s0)
@@ -3012,13 +3012,13 @@ glabel Swoop_func_2A94
 /* 2B64 */ sll    $t8, $t6, 1
 /* 2B68 */ bgezl  $t8, .L2BB0
 /* 2B6C */ or     $v0, $zero, $zero
-/* 2B70 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 2B70 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 2B74 */ lw     $a0, 0x28($sp)
 /* 2B78 */ lw     $a1, 0x2C($sp)
 /* 2B7C */ lw     $t0, 0x0($t0)
 /* 2B80 */ or     $a2, $zero, $zero
 /* 2B84 */ lw     $t1, 0x0($t0)
-/* 2B88 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 2B88 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 2B8C */ jalr   $t9
 /* 2B90 */ nop
 /* 2B94 */ lbu    $t3, 0x8C($s0)
@@ -3094,13 +3094,13 @@ glabel Swoop_func_2BC4
 /* 2C9C */ nop
 /* 2CA0 */ bc1fl  .L2CE8
 /* 2CA4 */ or     $v0, $zero, $zero
-/* 2CA8 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2CA8 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2CAC */ or     $a0, $s1, $zero
 /* 2CB0 */ lw     $a1, 0x34($sp)
 /* 2CB4 */ lw     $t4, 0x0($t4)
 /* 2CB8 */ addiu  $a2, $zero, 0x5
 /* 2CBC */ lw     $t5, 0x0($t4)
-/* 2CC0 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 2CC0 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 2CC4 */ jalr   $t9
 /* 2CC8 */ nop
 /* 2CCC */ lbu    $t7, 0x8C($s0)
@@ -3141,7 +3141,7 @@ glabel Swoop_func_2CFC
 /* 2D48 */ beqz   $t9, .L2DFC
 /* 2D4C */ nop
 /* 2D50 */ lbu    $t0, 0x8C($s2)
-/* 2D54 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 2D54 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 2D58 */ or     $a0, $s0, $zero
 /* 2D5C */ andi   $t1, $t0, 0xFF7F
 /* 2D60 */ sb     $t1, 0x8C($s2)
@@ -3150,19 +3150,19 @@ glabel Swoop_func_2CFC
 /* 2D6C */ addiu  $a2, $zero, -0x1
 /* 2D70 */ lw     $t3, 0x0($t2)
 /* 2D74 */ or     $a3, $zero, $zero
-/* 2D78 */ lw     $t9, 0x4C($t3)  # D_8008CA0C[18]
+/* 2D78 */ lw     $t9, 0x4C($t3)  # gDLL_baddiecontrol[18]
 /* 2D7C */ jalr   $t9
 /* 2D80 */ nop
 /* 2D84 */ lw     $gp, 0x28($sp)
 /* 2D88 */ sw     $zero, 0x10($sp)
 /* 2D8C */ or     $a0, $s0, $zero
-/* 2D90 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2D90 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2D94 */ lw     $a1, 0x34($sp)
 /* 2D98 */ addiu  $a2, $zero, 0x3C
 /* 2D9C */ lw     $t4, 0x0($t4)
 /* 2DA0 */ addiu  $a3, $zero, 0xA
 /* 2DA4 */ lw     $t5, 0x0($t4)
-/* 2DA8 */ lw     $t9, 0x58($t5)  # D_8008C9C8[21]
+/* 2DA8 */ lw     $t9, 0x58($t5)  # gDLL_objfsa[21]
 /* 2DAC */ jalr   $t9
 /* 2DB0 */ nop
 /* 2DB4 */ lw     $gp, 0x28($sp)

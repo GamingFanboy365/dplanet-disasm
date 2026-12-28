@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import D_8008C950, 0x18
 got_import func_80021150, 0x1C
 got_import func_80035000, 0x20
-got_import D_8008C9A4, 0x24
-got_import D_8008C9A0, 0x28
+got_import gDLL_amsfx, 0x24
+got_import gDLL_amseq2, 0x28
 dll_gp_relocs
     .word AnimTricky_setup
     .word AnimTricky_control
@@ -88,11 +88,11 @@ glabel AnimTricky_setup
 /* 00B8 */ addiu  $at, $zero, 0x1
 /* 00BC */ beq    $t8, $at, .LF4
 /* 00C0 */ nop
-/* 00C4 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 00C4 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 00C8 */ or     $a1, $s0, $zero
 /* 00CC */ lw     $t9, 0x0($t9)
 /* 00D0 */ lw     $t0, 0x0($t9)
-/* 00D4 */ lw     $t9, 0x1C($t0)  # D_8008C97C[6]
+/* 00D4 */ lw     $t9, 0x1C($t0)  # gDLL_animseq[6]
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lh     $t1, 0x18($s0)
@@ -107,11 +107,11 @@ glabel AnimTricky_setup
 /* 0100 */ addiu  $t4, $t3, 0x1
 /* 0104 */ beql   $v0, $t4, .L16C
 /* 0108 */ lw     $v0, 0x64($s1)
-/* 010C */ lw     $t5, GOT_D_8008C97C($gp)
+/* 010C */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0110 */ sw     $a0, 0x2C($sp)
 /* 0114 */ lw     $t5, 0x0($t5)
 /* 0118 */ lw     $t6, 0x0($t5)
-/* 011C */ lw     $t9, 0x24($t6)  # D_8008C97C[8]
+/* 011C */ lw     $t9, 0x24($t6)  # gDLL_animseq[8]
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lh     $v0, 0x18($s0)
@@ -119,11 +119,11 @@ glabel AnimTricky_setup
 /* 0130 */ lw     $gp, 0x20($sp)
 /* 0134 */ beq    $v1, $v0, .L160
 /* 0138 */ lw     $a0, 0x2C($sp)
-/* 013C */ lw     $t7, GOT_D_8008C97C($gp)
+/* 013C */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0140 */ or     $a1, $s0, $zero
 /* 0144 */ lw     $t7, 0x0($t7)
 /* 0148 */ lw     $t8, 0x0($t7)
-/* 014C */ lw     $t9, 0x1C($t8)  # D_8008C97C[6]
+/* 014C */ lw     $t9, 0x1C($t8)  # gDLL_animseq[6]
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x20($sp)
@@ -164,13 +164,13 @@ glabel AnimTricky_control
 /* 01C8 */ addiu  $at, $zero, -0x1
 /* 01CC */ beql   $t6, $at, .L308
 /* 01D0 */ lw     $ra, 0x1C($sp)
-/* 01D4 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 01D4 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 01D8 */ sw     $a0, 0x50($sp)
 /* 01DC */ lw     $a1, GOT_D_8008C950($gp)
 /* 01E0 */ lw     $t7, 0x0($t7)
 /* 01E4 */ lbu    $a1, 0x0($a1)
 /* 01E8 */ lw     $t8, 0x0($t7)
-/* 01EC */ lw     $t9, 0x14($t8)  # D_8008C97C[4]
+/* 01EC */ lw     $t9, 0x14($t8)  # gDLL_animseq[4]
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x18($sp)
@@ -232,12 +232,12 @@ glabel AnimTricky_control
 /* 02C8 */ addiu  $v0, $zero, -0x1
 /* 02CC */ beql   $v0, $t3, .L2FC
 /* 02D0 */ lw     $t6, 0x50($sp)
-/* 02D4 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 02D4 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 02D8 */ sh     $v0, 0xB4($t1)
 /* 02DC */ or     $a0, $s0, $zero
 /* 02E0 */ lw     $t4, 0x0($t4)
 /* 02E4 */ lw     $t5, 0x0($t4)
-/* 02E8 */ lw     $t9, 0x4C($t5)  # D_8008C97C[18]
+/* 02E8 */ lw     $t9, 0x4C($t5)  # gDLL_animseq[18]
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x18($sp)
@@ -299,26 +299,26 @@ glabel AnimTricky_free
 /* 03A0 */ sw     $a0, 0x40($sp)
 /* 03A4 */ sw     $a1, 0x44($sp)
 /* 03A8 */ lw     $t6, 0x40($sp)
-/* 03AC */ lw     $t7, GOT_D_8008C97C($gp)
+/* 03AC */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 03B0 */ lw     $a0, 0xB8($t6)
 /* 03B4 */ lw     $t7, 0x0($t7)
 /* 03B8 */ sw     $a0, 0x3C($sp)
 /* 03BC */ lw     $t8, 0x0($t7)
-/* 03C0 */ lw     $t9, 0x24($t8)  # D_8008C97C[8]
+/* 03C0 */ lw     $t9, 0x24($t8)  # gDLL_animseq[8]
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x30($sp)
 /* 03D0 */ or     $s0, $zero, $zero
 /* 03D4 */ lw     $s1, 0x3C($sp)
 /* 03D8 */ addiu  $s2, $zero, 0x10
-/* 03DC */ lw     $s3, GOT_D_8008C9A4($gp)
+/* 03DC */ lw     $s3, GOT_gDLL_amsfx($gp)
 .L3E0:
 /* 03E0 */ lw     $a0, 0x34($s1)
 /* 03E4 */ beql   $a0, $zero, .L408
 /* 03E8 */ addiu  $s0, $s0, 0x4
 /* 03EC */ lw     $t0, 0x0($s3)
 /* 03F0 */ lw     $t1, 0x0($t0)
-/* 03F4 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 03F4 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ lw     $gp, 0x30($sp)
@@ -326,7 +326,7 @@ glabel AnimTricky_free
 .L408:
 /* 0408 */ bne    $s0, $s2, .L3E0
 /* 040C */ addiu  $s1, $s1, 0x4
-/* 0410 */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 0410 */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 0414 */ sw     $zero, 0x10($sp)
 /* 0418 */ lw     $a0, 0x40($sp)
 /* 041C */ lw     $t2, 0x0($t2)
@@ -334,7 +334,7 @@ glabel AnimTricky_free
 /* 0424 */ or     $a2, $zero, $zero
 /* 0428 */ lw     $t3, 0x0($t2)
 /* 042C */ or     $a3, $zero, $zero
-/* 0430 */ lw     $t9, 0x8($t3)  # D_8008C9A0[1]
+/* 0430 */ lw     $t9, 0x8($t3)  # gDLL_amseq2[1]
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ lw     $t4, 0x3C($sp)
@@ -344,7 +344,7 @@ glabel AnimTricky_free
 /* 044C */ lw     $ra, 0x34($sp)
 /* 0450 */ lw     $t5, 0x0($s3)
 /* 0454 */ lw     $t6, 0x0($t5)
-/* 0458 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0458 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x30($sp)

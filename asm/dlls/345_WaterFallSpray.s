@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import sqrtf, 0x14
-got_import D_8008C9C4, 0x18
-got_import func_800155C4, 0x1C
+got_import gDLL_partfx, 0x18
+got_import mathRnd, 0x1C
 got_import D_8008C950, 0x20
-got_import D_8008C9B4, 0x24
+got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word WaterFallSpray_control
     .word WaterFallSpray_free
@@ -116,16 +116,16 @@ glabel WaterFallSpray_control
 /* 0128 */ addiu  $s1, $sp, 0x40
 /* 012C */ blezl  $t7, .L2BC
 /* 0130 */ lbu    $t8, 0x24($s0)
-/* 0134 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 0134 */ lw     $s2, GOT_gDLL_partfx($gp)
 .L138:
-/* 0138 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0138 */ lw     $t9, GOT_mathRnd($gp)
 /* 013C */ lbu    $a1, 0x1D($s0)
 /* 0140 */ jalr   $t9
 /* 0144 */ negu   $a0, $a1
 /* 0148 */ mtc1   $v0, $f4
 /* 014C */ lw     $gp, 0x30($sp)
 /* 0150 */ cvt.s.w $f6, $f4
-/* 0154 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0154 */ lw     $t9, GOT_mathRnd($gp)
 /* 0158 */ swc1   $f6, 0x4C($sp)
 /* 015C */ lbu    $a1, 0x1F($s0)
 /* 0160 */ jalr   $t9
@@ -133,7 +133,7 @@ glabel WaterFallSpray_control
 /* 0168 */ mtc1   $v0, $f8
 /* 016C */ lw     $gp, 0x30($sp)
 /* 0170 */ cvt.s.w $f10, $f8
-/* 0174 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0174 */ lw     $t9, GOT_mathRnd($gp)
 /* 0178 */ swc1   $f10, 0x50($sp)
 /* 017C */ lbu    $a1, 0x1E($s0)
 /* 0180 */ jalr   $t9
@@ -153,7 +153,7 @@ glabel WaterFallSpray_control
 /* 01B8 */ lw     $t1, 0x0($t0)
 /* 01BC */ or     $a0, $s3, $zero
 /* 01C0 */ addiu  $a1, $zero, 0x320
-/* 01C4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 01C4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 01C8 */ or     $a2, $s1, $zero
 /* 01CC */ addiu  $a3, $zero, 0x4
 /* 01D0 */ jalr   $t9
@@ -170,7 +170,7 @@ glabel WaterFallSpray_control
 /* 01F8 */ lw     $t5, 0x0($t4)
 /* 01FC */ or     $a0, $s3, $zero
 /* 0200 */ addiu  $a1, $zero, 0x321
-/* 0204 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0204 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0208 */ or     $a2, $s1, $zero
 /* 020C */ addiu  $a3, $zero, 0x4
 /* 0210 */ jalr   $t9
@@ -187,7 +187,7 @@ glabel WaterFallSpray_control
 /* 0238 */ lw     $t0, 0x0($t8)
 /* 023C */ or     $a0, $s3, $zero
 /* 0240 */ addiu  $a1, $zero, 0x322
-/* 0244 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0244 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0248 */ or     $a2, $s1, $zero
 /* 024C */ addiu  $a3, $zero, 0x4
 /* 0250 */ jalr   $t9
@@ -204,7 +204,7 @@ glabel WaterFallSpray_control
 /* 0278 */ lw     $t4, 0x0($t3)
 /* 027C */ or     $a0, $s3, $zero
 /* 0280 */ addiu  $a1, $zero, 0x351
-/* 0284 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0284 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0288 */ or     $a2, $s1, $zero
 /* 028C */ addiu  $a3, $zero, 0x4
 /* 0290 */ jalr   $t9
@@ -265,10 +265,10 @@ glabel WaterFallSpray_free
 /* 0334 */ sw     $ra, 0x1C($sp)
 /* 0338 */ sw     $gp, 0x18($sp)
 /* 033C */ sw     $a1, 0x24($sp)
-/* 0340 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0340 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0344 */ lw     $t6, 0x0($t6)
 /* 0348 */ lw     $t7, 0x0($t6)
-/* 034C */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 034C */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x18($sp)

@@ -18,7 +18,7 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_80031620, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80031980, 0x20
 got_import func_80024108, 0x24
@@ -121,14 +121,14 @@ glabel foodbag_control
 /* 0130 */ lbu    $t7, 0x0($v1)
 /* 0134 */ bnel   $t7, $zero, .L17C
 /* 0138 */ lbu    $v0, 0x1($v1)
-/* 013C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 013C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0140 */ sw     $v1, 0x28($sp)
 /* 0144 */ or     $a0, $zero, $zero
 /* 0148 */ lw     $t8, 0x0($t8)
 /* 014C */ or     $a1, $t6, $zero
 /* 0150 */ addiu  $a2, $zero, -0x1
 /* 0154 */ lw     $t9, 0x0($t8)
-/* 0158 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0158 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $t1, 0x28($sp)

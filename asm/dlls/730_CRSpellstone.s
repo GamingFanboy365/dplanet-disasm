@@ -23,7 +23,7 @@ got_import func_80014670, 0x18
 got_import func_80022274, 0x1C
 got_import func_80023914, 0x20
 got_import func_8001621C, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_80035000, 0x2C
 got_import func_80031080, 0x30
 dll_gp_relocs
@@ -170,11 +170,11 @@ glabel CRSpellstone_control
 /* 01D8 */ lw     $gp, 0x20($sp)
 /* 01DC */ or     $a0, $zero, $zero
 /* 01E0 */ or     $a1, $s0, $zero
-/* 01E4 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 01E4 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 01E8 */ addiu  $a2, $zero, -0x1
 /* 01EC */ lw     $t9, 0x0($t9)
 /* 01F0 */ lw     $t0, 0x0($t9)
-/* 01F4 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 01F4 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x20($sp)

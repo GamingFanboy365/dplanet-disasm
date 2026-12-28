@@ -13,10 +13,10 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import func_800037D8, 0x1C
-got_import func_800160E0, 0x20
+got_import arctan2f, 0x20
 got_import D_8008C950, 0x24
 got_import mmFree, 0x28
 dll_gp_relocs
@@ -75,7 +75,7 @@ glabel dll98_func_68
 /* 008C */ lw     $s0, 0xA0($s1)
 /* 0090 */ beql   $s0, $zero, .L198
 /* 0094 */ lw     $ra, 0x24($sp)
-/* 0098 */ lw     $t9, GOT_func_80016110($gp)
+/* 0098 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 009C */ lh     $a0, 0x0($s0)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -86,7 +86,7 @@ glabel dll98_func_68
 /* 00B8 */ mul.s  $f6, $f0, $f4
 /* 00BC */ add.s  $f10, $f6, $f8
 /* 00C0 */ swc1   $f10, 0xC($s1)
-/* 00C4 */ lw     $t9, GOT_func_80016144($gp)
+/* 00C4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 00C8 */ lh     $a0, 0x0($s0)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
@@ -108,7 +108,7 @@ glabel dll98_func_68
 /* 0110 */ lw     $gp, 0x20($sp)
 /* 0114 */ lwc1   $f18, 0xC($v0)
 /* 0118 */ lwc1   $f4, 0xC($s0)
-/* 011C */ lw     $t9, GOT_func_800160E0($gp)
+/* 011C */ lw     $t9, GOT_arctan2f($gp)
 /* 0120 */ lwc1   $f6, 0x14($v0)
 /* 0124 */ lwc1   $f8, 0x14($s0)
 /* 0128 */ sub.s  $f12, $f18, $f4

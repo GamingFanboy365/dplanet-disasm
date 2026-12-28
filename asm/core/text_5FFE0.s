@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8005F3E0
+/* DKR 92%. */
+glabel strcpy
     /* 5FFE0 8005F3E0 90A20000 */  lbu        $v0, 0x0($a1)
     /* 5FFE4 8005F3E4 00801825 */  or         $v1, $a0, $zero
     /* 5FFE8 8005F3E8 24840001 */  addiu      $a0, $a0, 0x1
@@ -23,9 +24,10 @@ glabel func_8005F3E0
     /* 6000C 8005F40C 00601025 */  or         $v0, $v1, $zero
     /* 60010 8005F410 03E00008 */  jr         $ra
     /* 60014 8005F414 00000000 */   nop
-endlabel func_8005F3E0
+endlabel strcpy
 
-glabel func_8005F418
+/* DKR 75%. */
+glabel strcat
     /* 60018 8005F418 908E0000 */  lbu        $t6, 0x0($a0)
     /* 6001C 8005F41C 00801825 */  or         $v1, $a0, $zero
     /* 60020 8005F420 51C00006 */  beql       $t6, $zero, .L8005F43C
@@ -51,9 +53,10 @@ glabel func_8005F418
     /* 60060 8005F460 00601025 */  or         $v0, $v1, $zero
     /* 60064 8005F464 03E00008 */  jr         $ra
     /* 60068 8005F468 00000000 */   nop
-endlabel func_8005F418
+endlabel strcat
 
-glabel func_8005F46C
+/* DKR 77%. */
+glabel strcasecmp
     /* 6006C 8005F46C 90820000 */  lbu        $v0, 0x0($a0)
     /* 60070 8005F470 54400004 */  bnel       $v0, $zero, .L8005F484
     /* 60074 8005F474 304600FF */   andi      $a2, $v0, 0xFF
@@ -103,9 +106,10 @@ glabel func_8005F46C
     /* 6010C 8005F50C 00001025 */  or         $v0, $zero, $zero
     /* 60110 8005F510 03E00008 */  jr         $ra
     /* 60114 8005F514 00000000 */   nop
-endlabel func_8005F46C
+endlabel strcasecmp
 
-glabel func_8005F518
+/* DKR 68%. */
+glabel strncasecmp
     /* 60118 8005F518 90820000 */  lbu        $v0, 0x0($a0)
     /* 6011C 8005F51C 14400004 */  bnez       $v0, .L8005F530
     /* 60120 8005F520 00000000 */   nop
@@ -162,9 +166,10 @@ glabel func_8005F518
   .L8005F5CC:
     /* 601CC 8005F5CC 03E00008 */  jr         $ra
     /* 601D0 8005F5D0 00000000 */   nop
-endlabel func_8005F518
+endlabel strncasecmp
 
-glabel func_8005F5D4
+/* DKR 92%. */
+glabel memset
     /* 601D4 8005F5D4 2CC30001 */  sltiu      $v1, $a2, 0x1
     /* 601D8 8005F5D8 38630001 */  xori       $v1, $v1, 0x1
     /* 601DC 8005F5DC 00801025 */  or         $v0, $a0, $zero
@@ -181,9 +186,10 @@ glabel func_8005F5D4
     /* 60200 8005F600 00801025 */  or         $v0, $a0, $zero
     /* 60204 8005F604 03E00008 */  jr         $ra
     /* 60208 8005F608 00000000 */   nop
-endlabel func_8005F5D4
+endlabel memset
 
-glabel func_8005F60C
+/* DKR 69%. */
+glabel _itoa
     /* 6020C 8005F60C 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 60210 8005F610 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 60214 8005F614 AFB10018 */  sw         $s1, 0x18($sp)
@@ -238,7 +244,7 @@ glabel func_8005F60C
     /* 602C0 8005F6C0 8FB10018 */  lw         $s1, 0x18($sp)
     /* 602C4 8005F6C4 03E00008 */  jr         $ra
     /* 602C8 8005F6C8 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8005F60C
+endlabel _itoa
 
 glabel func_8005F6CC
     /* 602CC 8005F6CC 3C018009 */  lui        $at, %hi(D_800930E0)
@@ -725,7 +731,7 @@ glabel func_8005F70C
     /* 60960 8005FD60 AFAA0174 */  sw         $t2, 0x174($sp)
     /* 60964 8005FD64 AFAB018C */  sw         $t3, 0x18C($sp)
     /* 60968 8005FD68 A3AC017C */  sb         $t4, 0x17C($sp)
-    /* 6096C 8005FD6C 0C017D83 */  jal        func_8005F60C
+    /* 6096C 8005FD6C 0C017D83 */  jal        _itoa
     /* 60970 8005FD70 E7B000C4 */   swc1      $f16, 0xC4($sp)
     /* 60974 8005FD74 27AE0153 */  addiu      $t6, $sp, 0x153
     /* 60978 8005FD78 8FA80178 */  lw         $t0, 0x178($sp)
@@ -1837,7 +1843,7 @@ glabel func_80060B94
     /* 6185C 80060C5C 31F80FFF */  andi       $t8, $t7, 0xFFF
     /* 61860 80060C60 0198C825 */  or         $t9, $t4, $t8
     /* 61864 80060C64 AC790004 */  sw         $t9, 0x4($v1)
-    /* 61868 80060C68 0C018792 */  jal        func_80061E48
+    /* 61868 80060C68 0C018792 */  jal        diPrintfBounds
     /* 6186C 80060C6C 00000000 */   nop
     /* 61870 80060C70 3C048009 */  lui        $a0, %hi(D_800931C0)
     /* 61874 80060C74 248431C0 */  addiu      $a0, $a0, %lo(D_800931C0)
@@ -1952,7 +1958,8 @@ glabel func_80060DE4
     /* 61A0C 80060E0C 00000000 */   nop
 endlabel func_80060DE4
 
-glabel func_80060E10
+/* DKR 67%. */
+glabel diPrintfSetColour
     /* 61A10 80060E10 AFA40000 */  sw         $a0, 0x0($sp)
     /* 61A14 80060E14 308E00FF */  andi       $t6, $a0, 0xFF
     /* 61A18 80060E18 AFA50004 */  sw         $a1, 0x4($sp)
@@ -1995,9 +2002,10 @@ glabel func_80060E10
     /* 61AAC 80060EAC AC580000 */  sw         $t8, 0x0($v0)
     /* 61AB0 80060EB0 03E00008 */  jr         $ra
     /* 61AB4 80060EB4 00000000 */   nop
-endlabel func_80060E10
+endlabel diPrintfSetColour
 
-glabel func_80060EB8
+/* DKR 67%. */
+glabel diPrintfSetBackground
     /* 61AB8 80060EB8 AFA40000 */  sw         $a0, 0x0($sp)
     /* 61ABC 80060EBC 308E00FF */  andi       $t6, $a0, 0xFF
     /* 61AC0 80060EC0 AFA50004 */  sw         $a1, 0x4($sp)
@@ -2040,7 +2048,7 @@ glabel func_80060EB8
     /* 61B54 80060F54 AC580000 */  sw         $t8, 0x0($v0)
     /* 61B58 80060F58 03E00008 */  jr         $ra
     /* 61B5C 80060F5C 00000000 */   nop
-endlabel func_80060EB8
+endlabel diPrintfSetBackground
 
 glabel func_80060F60
     /* 61B60 80060F60 AFA40000 */  sw         $a0, 0x0($sp)
@@ -2073,7 +2081,8 @@ glabel func_80060F60
     /* 61BCC 80060FCC 00000000 */   nop
 endlabel func_80060F60
 
-glabel func_80060FD0
+/* DKR 75%. */
+glabel diPrintfSetPosition
     /* 61BD0 80060FD0 AFA40000 */  sw         $a0, 0x0($sp)
     /* 61BD4 80060FD4 308EFFFF */  andi       $t6, $a0, 0xFFFF
     /* 61BD8 80060FD8 AFA50004 */  sw         $a1, 0x4($sp)
@@ -2112,7 +2121,7 @@ glabel func_80060FD0
     /* 61C5C 8006105C ACCA0000 */  sw         $t2, 0x0($a2)
     /* 61C60 80061060 03E00008 */  jr         $ra
     /* 61C64 80061064 00000000 */   nop
-endlabel func_80060FD0
+endlabel diPrintfSetPosition
 
 glabel func_80061068
     /* 61C68 80061068 AFA40000 */  sw         $a0, 0x0($sp)
@@ -2143,7 +2152,8 @@ glabel func_80061068
     /* 61CCC 800610CC 00000000 */   nop
 endlabel func_80061068
 
-glabel func_800610D0
+/* DKR 81%. */
+glabel diPrintfTextWidth
     /* 61CD0 800610D0 27BDFEC8 */  addiu      $sp, $sp, -0x138
     /* 61CD4 800610D4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 61CD8 800610D8 AFA40138 */  sw         $a0, 0x138($sp)
@@ -2233,7 +2243,7 @@ glabel func_800610D0
     /* 61E04 80061204 27BD0138 */  addiu      $sp, $sp, 0x138
     /* 61E08 80061208 03E00008 */  jr         $ra
     /* 61E0C 8006120C 00000000 */   nop
-endlabel func_800610D0
+endlabel diPrintfTextWidth
 
 glabel func_80061210
     /* 61E10 80061210 27BDFFB0 */  addiu      $sp, $sp, -0x50
@@ -3068,7 +3078,8 @@ glabel func_800618F4
     /* 62A44 80061E44 00000000 */   nop
 endlabel func_800618F4
 
-glabel func_80061E48
+/* DKR 89%. */
+glabel diPrintfBounds
     /* 62A48 80061E48 3C02800C */  lui        $v0, %hi(D_800BEB00)
     /* 62A4C 80061E4C 9442EB00 */  lhu        $v0, %lo(D_800BEB00)($v0)
     /* 62A50 80061E50 240E0010 */  addiu      $t6, $zero, 0x10
@@ -3108,7 +3119,7 @@ glabel func_80061E48
     /* 62ACC 80061ECC AC2BEAF8 */  sw         $t3, %lo(D_800BEAF8)($at)
     /* 62AD0 80061ED0 03E00008 */  jr         $ra
     /* 62AD4 80061ED4 00000000 */   nop
-endlabel func_80061E48
+endlabel diPrintfBounds
 
 glabel func_80061ED8
     /* 62AD8 80061ED8 3C0E800C */  lui        $t6, %hi(D_800BEAEC)

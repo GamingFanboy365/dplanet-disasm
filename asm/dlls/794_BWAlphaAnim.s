@@ -20,7 +20,7 @@ got_import func_80044BB0, 0x14
 got_import func_8004A528, 0x18
 got_import func_8004478C, 0x1C
 got_import D_8008C950, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 dll_gp_relocs
     .word BWAlphaAnim_control
     .word BWAlphaAnim_func_178
@@ -196,7 +196,7 @@ glabel BWAlphaAnim_func_178
 .L248:
 /* 0248 */ beql   $s7, $zero, .L2B8
 /* 024C */ lb     $v1, 0x25($s0)
-/* 0250 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0250 */ lw     $t9, GOT_mathRnd($gp)
 /* 0254 */ addiu  $a0, $zero, 0xB4
 /* 0258 */ addiu  $a1, $zero, 0xFF
 /* 025C */ jalr   $t9
@@ -204,14 +204,14 @@ glabel BWAlphaAnim_func_178
 /* 0264 */ lw     $gp, 0x34($sp)
 /* 0268 */ sb     $v0, 0xF($s1)
 /* 026C */ addiu  $a0, $zero, 0x1
-/* 0270 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0270 */ lw     $t9, GOT_mathRnd($gp)
 /* 0274 */ addiu  $a1, $zero, 0x3
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x34($sp)
 /* 0284 */ sb     $v0, 0x25($s0)
 /* 0288 */ or     $a0, $zero, $zero
-/* 028C */ lw     $t9, GOT_func_800155C4($gp)
+/* 028C */ lw     $t9, GOT_mathRnd($gp)
 /* 0290 */ addiu  $a1, $zero, 0x1
 /* 0294 */ jalr   $t9
 /* 0298 */ nop

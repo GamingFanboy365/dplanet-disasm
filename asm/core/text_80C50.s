@@ -464,7 +464,7 @@ glabel __osExceptionPreamble
     /* 812CC 800806CC 8C847F1C */  lw         $a0, %lo(D_80097F1C)($a0)
     /* 812D0 800806D0 10800004 */  beqz       $a0, .L800806E4
     /* 812D4 800806D4 3C018009 */   lui       $at, %hi(D_80097F1C)
-    /* 812D8 800806D8 0C02028D */  jal        func_80080A34
+    /* 812D8 800806D8 0C02028D */  jal        send_mesg
     /* 812DC 800806DC AC207F1C */   sw        $zero, %lo(D_80097F1C)($at)
     /* 812E0 800806E0 8F480120 */  lw         $t0, 0x120($k0) /* handwritten instruction */
   .L800806E4:
@@ -506,7 +506,7 @@ glabel __osExceptionPreamble
   jlabel .L80080760
     /* 81360 80080760 40095800 */  mfc0       $t1, $11 /* handwritten instruction */
     /* 81364 80080764 40895800 */  mtc0       $t1, $11 /* handwritten instruction */
-    /* 81368 80080768 0C02028D */  jal        func_80080A34
+    /* 81368 80080768 0C02028D */  jal        send_mesg
     /* 8136C 8008076C 24040018 */   addiu     $a0, $zero, 0x18
     /* 81370 80080770 3C01FFFF */  lui        $at, (0xFFFF7FFF >> 16)
     /* 81374 80080774 34217FFF */  ori        $at, $at, (0xFFFF7FFF & 0xFFFF)
@@ -527,7 +527,7 @@ glabel __osExceptionPreamble
     /* 813AC 800807AC 10000082 */  b          .L800809B8
     /* 813B0 800807B0 00000000 */   nop
   .L800807B4:
-    /* 813B4 800807B4 0C02028D */  jal        func_80080A34
+    /* 813B4 800807B4 0C02028D */  jal        send_mesg
     /* 813B8 800807B8 24040010 */   addiu     $a0, $zero, 0x10
     /* 813BC 800807BC 1000FFD4 */  b          .L80080710
     /* 813C0 800807C0 00000000 */   nop
@@ -550,14 +550,14 @@ glabel __osExceptionPreamble
     /* 81400 80080800 3231003E */  andi       $s1, $s1, 0x3E
     /* 81404 80080804 11800007 */  beqz       $t4, .L80080824
     /* 81408 80080808 AC290010 */   sw        $t1, %lo(SP_STATUS_REG)($at)
-    /* 8140C 8008080C 0C02028D */  jal        func_80080A34
+    /* 8140C 8008080C 0C02028D */  jal        send_mesg
     /* 81410 80080810 24040020 */   addiu     $a0, $zero, 0x20
     /* 81414 80080814 12200038 */  beqz       $s1, .L800808F8
     /* 81418 80080818 00000000 */   nop
     /* 8141C 8008081C 10000005 */  b          .L80080834
     /* 81420 80080820 00000000 */   nop
   .L80080824:
-    /* 81424 80080824 0C02028D */  jal        func_80080A34
+    /* 81424 80080824 0C02028D */  jal        send_mesg
     /* 81428 80080828 24040058 */   addiu     $a0, $zero, 0x58
     /* 8142C 8008082C 12200032 */  beqz       $s1, .L800808F8
     /* 81430 80080830 00000000 */   nop
@@ -567,7 +567,7 @@ glabel __osExceptionPreamble
     /* 8143C 8008083C 3C01A440 */   lui       $at, %hi(VI_CURRENT_REG)
     /* 81440 80080840 32310037 */  andi       $s1, $s1, 0x37
     /* 81444 80080844 AC200010 */  sw         $zero, %lo(VI_CURRENT_REG)($at)
-    /* 81448 80080848 0C02028D */  jal        func_80080A34
+    /* 81448 80080848 0C02028D */  jal        send_mesg
     /* 8144C 8008084C 24040038 */   addiu     $a0, $zero, 0x38
     /* 81450 80080850 12200029 */  beqz       $s1, .L800808F8
     /* 81454 80080854 00000000 */   nop
@@ -579,7 +579,7 @@ glabel __osExceptionPreamble
     /* 81468 80080868 3C01A450 */  lui        $at, %hi(AI_STATUS_REG)
     /* 8146C 8008086C 3231003B */  andi       $s1, $s1, 0x3B
     /* 81470 80080870 AC29000C */  sw         $t1, %lo(AI_STATUS_REG)($at)
-    /* 81474 80080874 0C02028D */  jal        func_80080A34
+    /* 81474 80080874 0C02028D */  jal        send_mesg
     /* 81478 80080878 24040030 */   addiu     $a0, $zero, 0x30
     /* 8147C 8008087C 1220001E */  beqz       $s1, .L800808F8
     /* 81480 80080880 00000000 */   nop
@@ -589,7 +589,7 @@ glabel __osExceptionPreamble
     /* 8148C 8008088C 3C01A480 */   lui       $at, %hi(SI_STATUS_REG)
     /* 81490 80080890 3231003D */  andi       $s1, $s1, 0x3D
     /* 81494 80080894 AC200018 */  sw         $zero, %lo(SI_STATUS_REG)($at)
-    /* 81498 80080898 0C02028D */  jal        func_80080A34
+    /* 81498 80080898 0C02028D */  jal        send_mesg
     /* 8149C 8008089C 24040028 */   addiu     $a0, $zero, 0x28
     /* 814A0 800808A0 12200015 */  beqz       $s1, .L800808F8
     /* 814A4 800808A4 00000000 */   nop
@@ -601,7 +601,7 @@ glabel __osExceptionPreamble
     /* 814B8 800808B8 3C01A460 */  lui        $at, %hi(PI_STATUS_REG)
     /* 814BC 800808BC 3231002F */  andi       $s1, $s1, 0x2F
     /* 814C0 800808C0 AC290010 */  sw         $t1, %lo(PI_STATUS_REG)($at)
-    /* 814C4 800808C4 0C02028D */  jal        func_80080A34
+    /* 814C4 800808C4 0C02028D */  jal        send_mesg
     /* 814C8 800808C8 24040040 */   addiu     $a0, $zero, 0x40
     /* 814CC 800808CC 1220000A */  beqz       $s1, .L800808F8
     /* 814D0 800808D0 00000000 */   nop
@@ -613,7 +613,7 @@ glabel __osExceptionPreamble
     /* 814E4 800808E4 3C01A430 */  lui        $at, %hi(MI_MODE_REG)
     /* 814E8 800808E8 3231001F */  andi       $s1, $s1, 0x1F
     /* 814EC 800808EC AC290000 */  sw         $t1, %lo(MI_MODE_REG)($at)
-    /* 814F0 800808F0 0C02028D */  jal        func_80080A34
+    /* 814F0 800808F0 0C02028D */  jal        send_mesg
     /* 814F4 800808F4 24040048 */   addiu     $a0, $zero, 0x48
   .L800808F8:
     /* 814F8 800808F8 2401FBFF */  addiu      $at, $zero, -0x401
@@ -634,7 +634,7 @@ glabel __osExceptionPreamble
   .L80080930:
     /* 81530 80080930 240A0001 */  addiu      $t2, $zero, 0x1
     /* 81534 80080934 AD2A0000 */  sw         $t2, 0x0($t1)
-    /* 81538 80080938 0C02028D */  jal        func_80080A34
+    /* 81538 80080938 0C02028D */  jal        send_mesg
     /* 8153C 8008093C 24040070 */   addiu     $a0, $zero, 0x70
     /* 81540 80080940 3C0A8009 */  lui        $t2, %hi(D_80097ED8)
     /* 81544 80080944 8D4A7ED8 */  lw         $t2, %lo(D_80097ED8)($t2)
@@ -648,7 +648,7 @@ glabel __osExceptionPreamble
     /* 81560 80080960 2401FDFF */  addiu      $at, $zero, -0x201
     /* 81564 80080964 01014024 */  and        $t0, $t0, $at
     /* 81568 80080968 40886800 */  mtc0       $t0, $13 /* handwritten instruction */
-    /* 8156C 8008096C 0C02028D */  jal        func_80080A34
+    /* 8156C 8008096C 0C02028D */  jal        send_mesg
     /* 81570 80080970 24040008 */   addiu     $a0, $zero, 0x8
     /* 81574 80080974 2401FDFF */  addiu      $at, $zero, -0x201
     /* 81578 80080978 1000FF65 */  b          .L80080710
@@ -657,7 +657,7 @@ glabel __osExceptionPreamble
     /* 81580 80080980 2401FEFF */  addiu      $at, $zero, -0x101
     /* 81584 80080984 01014024 */  and        $t0, $t0, $at
     /* 81588 80080988 40886800 */  mtc0       $t0, $13 /* handwritten instruction */
-    /* 8158C 8008098C 0C02028D */  jal        func_80080A34
+    /* 8158C 8008098C 0C02028D */  jal        send_mesg
     /* 81590 80080990 24040000 */   addiu     $a0, $zero, 0x0
     /* 81594 80080994 2401FEFF */  addiu      $at, $zero, -0x101
     /* 81598 80080998 1000FF5D */  b          .L80080710
@@ -665,7 +665,7 @@ glabel __osExceptionPreamble
   .L800809A0:
     /* 815A0 800809A0 24090001 */  addiu      $t1, $zero, 0x1
     /* 815A4 800809A4 A7490012 */  sh         $t1, 0x12($k0) /* handwritten instruction */
-    /* 815A8 800809A8 0C02028D */  jal        func_80080A34
+    /* 815A8 800809A8 0C02028D */  jal        send_mesg
     /* 815AC 800809AC 24040050 */   addiu     $a0, $zero, 0x50
     /* 815B0 800809B0 10000001 */  b          .L800809B8
     /* 815B4 800809B4 00000000 */   nop
@@ -699,7 +699,7 @@ glabel __osExceptionPreamble
     /* 81618 80080A18 A7490012 */  sh         $t1, 0x12($k0) /* handwritten instruction */
     /* 8161C 80080A1C 400A4000 */  mfc0       $t2, $8 /* handwritten instruction */
     /* 81620 80080A20 AF4A0124 */  sw         $t2, 0x124($k0) /* handwritten instruction */
-    /* 81624 80080A24 0C02028D */  jal        func_80080A34
+    /* 81624 80080A24 0C02028D */  jal        send_mesg
     /* 81628 80080A28 24040060 */   addiu     $a0, $zero, 0x60
     /* 8162C 80080A2C 0802031D */  j          __osDispatchThread
     /* 81630 80080A30 00000000 */   nop
@@ -707,7 +707,8 @@ endlabel __osExceptionPreamble
 
 /* Handwritten function */
 
-glabel func_80080A34
+/* DKR 86%. */
+glabel send_mesg
     /* 81634 80080A34 3C0A800D */  lui        $t2, %hi(D_800CD330)
     /* 81638 80080A38 254AD330 */  addiu      $t2, $t2, %lo(D_800CD330)
     /* 8163C 80080A3C 01445021 */  addu       $t2, $t2, $a0
@@ -770,7 +771,7 @@ glabel func_80080A34
     /* 81710 80080B10 AF490018 */  sw         $t1, 0x18($k0) /* handwritten instruction */
     /* 81714 80080B14 1000FFB5 */  b          .L800809EC
     /* 81718 80080B18 AF5B0118 */   sw        $k1, 0x118($k0) /* handwritten instruction */
-endlabel func_80080A34
+endlabel send_mesg
 
 /* Handwritten function */
 

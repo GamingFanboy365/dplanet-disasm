@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80036438, 0x1C
 got_import func_80035000, 0x20
-got_import func_800156B8, 0x24
-got_import func_80014ED0, 0x28
+got_import mtxfFromTransform, 0x24
+got_import mtxfTransformPoint, 0x28
 got_import func_80022338, 0x2C
 got_import func_80031080, 0x30
-got_import D_8008C994, 0x34
+got_import gDLL_hud, 0x34
 got_import func_8001125C, 0x38
 got_import func_80014930, 0x3C
 got_import func_80034804, 0x40
@@ -205,12 +205,12 @@ glabel DB_SuperSymbol_control
 /* 023C */ lb     $t7, 0xD($v1)
 /* 0240 */ bgezl  $t7, .L270
 /* 0244 */ lbu    $v1, 0x1B($s0)
-/* 0248 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0248 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 024C */ or     $a0, $s1, $zero
 /* 0250 */ lh     $a1, 0x24($s0)
 /* 0254 */ lw     $t9, 0x0($t9)
 /* 0258 */ lw     $t8, 0x0($t9)
-/* 025C */ lw     $t9, 0x54($t8)  # D_8008C97C[20]
+/* 025C */ lw     $t9, 0x54($t8)  # gDLL_animseq[20]
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x20($sp)
@@ -225,13 +225,13 @@ glabel DB_SuperSymbol_control
 /* 0284 */ beqz   $t1, .L28C
 /* 0288 */ nop
 .L28C:
-/* 028C */ lw     $t3, GOT_D_8008C97C($gp)
+/* 028C */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 0290 */ or     $a0, $zero, $zero
 /* 0294 */ or     $a1, $s1, $zero
 /* 0298 */ lw     $t3, 0x0($t3)
 /* 029C */ addiu  $a2, $zero, -0x1
 /* 02A0 */ lw     $t4, 0x0($t3)
-/* 02A4 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 02A4 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x20($sp)
@@ -314,7 +314,7 @@ glabel DB_SuperSymbol_print
 /* 03C0 */ lw     $gp, 0x48($sp)
 /* 03C4 */ addiu  $a0, $sp, 0x58
 /* 03C8 */ or     $a1, $s1, $zero
-/* 03CC */ lw     $t9, GOT_func_800156B8($gp)
+/* 03CC */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lw     $v0, 0xC($s2)
@@ -335,7 +335,7 @@ glabel DB_SuperSymbol_print
 /* 0414 */ lwc1   $f8, 0x1C($v0)
 /* 0418 */ lwc1   $f16, 0x20($v0)
 /* 041C */ mul.s  $f6, $f4, $f0
-/* 0420 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0420 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0424 */ addiu  $t0, $s0, 0xC
 /* 0428 */ mul.s  $f10, $f8, $f0
 /* 042C */ addiu  $t1, $s0, 0x10
@@ -524,10 +524,10 @@ glabel DB_SuperSymbol_func_628
 /* 06B0 */ addiu  $at, $zero, -0x1
 /* 06B4 */ beq    $a0, $at, .L6DC
 /* 06B8 */ nop
-/* 06BC */ lw     $t1, GOT_D_8008C994($gp)
+/* 06BC */ lw     $t1, GOT_gDLL_hud($gp)
 /* 06C0 */ lw     $t1, 0x0($t1)
 /* 06C4 */ lw     $t2, 0x0($t1)
-/* 06C8 */ lw     $t9, 0x20($t2)  # D_8008C994[7]
+/* 06C8 */ lw     $t9, 0x20($t2)  # gDLL_hud[7]
 /* 06CC */ jalr   $t9
 /* 06D0 */ nop
 /* 06D4 */ beqz   $v0, .L714
@@ -568,7 +568,7 @@ glabel DB_SuperSymbol_func_628
 /* 0750 */ sb     $t1, 0xD($s6)
 /* 0754 */ sb     $zero, 0x8D($s1)
 .L758:
-/* 0758 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0758 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 075C */ addiu  $s5, $sp, 0x68
 /* 0760 */ or     $a0, $s5, $zero
 /* 0764 */ jalr   $t9
@@ -595,7 +595,7 @@ glabel DB_SuperSymbol_func_628
 /* 07B4 */ addiu  $t9, $v0, 0xC
 /* 07B8 */ sw     $t9, 0x10($sp)
 /* 07BC */ mul.s  $f18, $f16, $f20
-/* 07C0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 07C0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 07C4 */ mfc1   $a1, $f6
 /* 07C8 */ addiu  $t3, $v0, 0x10
 /* 07CC */ mfc1   $a2, $f10

@@ -20,22 +20,22 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C980, 0x1C
+got_import gDLL_newday, 0x1C
 got_import func_800147EC, 0x20
-got_import D_8008C994, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_hud, 0x24
+got_import gDLL_animseq, 0x28
 got_import func_8002394C, 0x2C
-got_import func_800155C4, 0x30
-got_import D_8008C9C4, 0x34
+got_import mathRnd, 0x30
+got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
-got_import func_80016110, 0x3C
+got_import sinCosF_A, 0x3C
 got_import func_800162C8, 0x40
 got_import func_80036F6C, 0x44
 got_import func_80035000, 0x48
 got_import func_80031080, 0x4C
-got_import D_8008C9E0, 0x50
+got_import gDLL_walkgroups, 0x50
 dll_gp_relocs
     .word MMP_mseedrecept_setup
     .word MMP_mseedrecept_control
@@ -151,7 +151,7 @@ glabel MMP_mseedrecept_control
 /* 0154 */ andi   $t7, $t6, 0x1
 /* 0158 */ beqz   $t7, .L1C8
 /* 015C */ nop
-/* 0160 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0160 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0164 */ sb     $t8, 0x0($s1)
 /* 0168 */ sw     $zero, 0x18($sp)
 /* 016C */ lw     $t9, 0x0($t9)
@@ -160,7 +160,7 @@ glabel MMP_mseedrecept_control
 /* 0178 */ lw     $t0, 0x0($t9)
 /* 017C */ or     $a0, $s3, $zero
 /* 0180 */ addiu  $a1, $zero, 0x798
-/* 0184 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0184 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0188 */ addiu  $a2, $zero, 0x7F
 /* 018C */ or     $a3, $zero, $zero
 /* 0190 */ jalr   $t9
@@ -178,11 +178,11 @@ glabel MMP_mseedrecept_control
 /* 01C0 */ sb     $t2, 0x1($s1)
 /* 01C4 */ sb     $t3, 0x36($s3)
 .L1C8:
-/* 01C8 */ lw     $t4, GOT_D_8008C980($gp)
+/* 01C8 */ lw     $t4, GOT_gDLL_newday($gp)
 /* 01CC */ addiu  $a0, $sp, 0x50
 /* 01D0 */ lw     $t4, 0x0($t4)
 /* 01D4 */ lw     $t5, 0x0($t4)
-/* 01D8 */ lw     $t9, 0x24($t5)  # D_8008C980[8]
+/* 01D8 */ lw     $t9, 0x24($t5)  # gDLL_newday[8]
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ bnez   $v0, .L1FC
@@ -253,11 +253,11 @@ glabel MMP_mseedrecept_control
 /* 02D0 */ andi   $t9, $t5, 0x1
 /* 02D4 */ beql   $t9, $zero, .L980
 /* 02D8 */ lw     $ra, 0x3C($sp)
-/* 02DC */ lw     $t6, GOT_D_8008C994($gp)
+/* 02DC */ lw     $t6, GOT_gDLL_hud($gp)
 /* 02E0 */ addiu  $a0, $zero, 0x86A
 /* 02E4 */ lw     $t6, 0x0($t6)
 /* 02E8 */ lw     $t7, 0x0($t6)
-/* 02EC */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 02EC */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ beqz   $v0, .L97C
@@ -270,7 +270,7 @@ glabel MMP_mseedrecept_control
 /* 0314 */ beqz   $v0, .L97C
 /* 0318 */ or     $s0, $v0, $zero
 /* 031C */ lwc1   $f16, 0xC($s2)
-/* 0320 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0320 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0324 */ sb     $zero, 0x36($s3)
 /* 0328 */ swc1   $f16, 0x10($s3)
 /* 032C */ lw     $t8, 0x0($t8)
@@ -278,7 +278,7 @@ glabel MMP_mseedrecept_control
 /* 0334 */ or     $a1, $s3, $zero
 /* 0338 */ lw     $t0, 0x0($t8)
 /* 033C */ addiu  $a2, $zero, -0x1
-/* 0340 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0340 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x38($sp)
@@ -301,7 +301,7 @@ glabel MMP_mseedrecept_control
 /* 038C */ andi   $t2, $v1, 0x4
 /* 0390 */ beqz   $t2, .L3FC
 /* 0394 */ nop
-/* 0398 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0398 */ lw     $t9, GOT_mathRnd($gp)
 /* 039C */ addiu  $a0, $zero, -0x1
 /* 03A0 */ addiu  $a1, $zero, 0x1
 /* 03A4 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel MMP_mseedrecept_control
 /* 03B4 */ lw     $gp, 0x38($sp)
 /* 03B8 */ cvt.s.w $f4, $f18
 /* 03BC */ addiu  $t3, $zero, -0x1
-/* 03C0 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 03C0 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 03C4 */ or     $a0, $s3, $zero
 /* 03C8 */ addiu  $a1, $zero, 0x70F
 /* 03CC */ or     $a2, $zero, $zero
@@ -322,7 +322,7 @@ glabel MMP_mseedrecept_control
 /* 03E0 */ sw     $zero, 0x14($sp)
 /* 03E4 */ sw     $t3, 0x10($sp)
 /* 03E8 */ lw     $t5, 0x0($t4)
-/* 03EC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 03EC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x38($sp)
@@ -338,7 +338,7 @@ glabel MMP_mseedrecept_control
 /* 041C */ nop
 /* 0420 */ bc1f   .L4E0
 /* 0424 */ nop
-/* 0428 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0428 */ lw     $t9, GOT_mathRnd($gp)
 /* 042C */ or     $a0, $zero, $zero
 /* 0430 */ addiu  $a1, $zero, 0x1
 /* 0434 */ jalr   $t9
@@ -350,13 +350,13 @@ glabel MMP_mseedrecept_control
 /* 044C */ addiu  $a0, $zero, 0xA71
 /* 0450 */ addiu  $a1, $zero, 0xA72
 /* 0454 */ swc1   $f8, 0x10($s1)
-/* 0458 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0458 */ lw     $t9, GOT_mathRnd($gp)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x38($sp)
 /* 0468 */ sw     $zero, 0x10($sp)
 /* 046C */ sw     $zero, 0x14($sp)
-/* 0470 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0470 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0474 */ sw     $zero, 0x18($sp)
 /* 0478 */ or     $a0, $s3, $zero
 /* 047C */ lw     $t6, 0x0($t6)
@@ -364,7 +364,7 @@ glabel MMP_mseedrecept_control
 /* 0484 */ addiu  $a2, $zero, 0x7F
 /* 0488 */ lw     $t7, 0x0($t6)
 /* 048C */ or     $a3, $zero, $zero
-/* 0490 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0490 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
 /* 049C */ lbu    $t8, 0x1($s1)
@@ -373,7 +373,7 @@ glabel MMP_mseedrecept_control
 /* 04A8 */ b      .L4E0
 /* 04AC */ sb     $t0, 0x1($s1)
 .L4B0:
-/* 04B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 04B4 */ addiu  $a0, $zero, 0x32
 /* 04B8 */ addiu  $a1, $zero, 0xC8
 /* 04BC */ jalr   $t9
@@ -386,7 +386,7 @@ glabel MMP_mseedrecept_control
 /* 04D8 */ sb     $t2, 0x1($s1)
 /* 04DC */ swc1   $f16, 0x10($s1)
 .L4E0:
-/* 04E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 04E4 */ addiu  $a0, $zero, -0x7
 /* 04E8 */ addiu  $a1, $zero, 0x7
 /* 04EC */ jalr   $t9
@@ -395,7 +395,7 @@ glabel MMP_mseedrecept_control
 /* 04F8 */ lw     $gp, 0x38($sp)
 /* 04FC */ lwc1   $f6, 0x8($s2)
 /* 0500 */ cvt.s.w $f4, $f18
-/* 0504 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0504 */ lw     $t9, GOT_mathRnd($gp)
 /* 0508 */ or     $a0, $zero, $zero
 /* 050C */ addiu  $a1, $zero, 0xA
 /* 0510 */ add.s  $f8, $f4, $f6
@@ -405,7 +405,7 @@ glabel MMP_mseedrecept_control
 /* 0520 */ lw     $gp, 0x38($sp)
 /* 0524 */ lwc1   $f18, 0xC($s2)
 /* 0528 */ cvt.s.w $f16, $f10
-/* 052C */ lw     $t9, GOT_func_800155C4($gp)
+/* 052C */ lw     $t9, GOT_mathRnd($gp)
 /* 0530 */ addiu  $a0, $zero, -0x7
 /* 0534 */ addiu  $a1, $zero, 0x7
 /* 0538 */ add.s  $f4, $f16, $f18
@@ -415,7 +415,7 @@ glabel MMP_mseedrecept_control
 /* 0548 */ lwc1   $f10, 0x10($s2)
 /* 054C */ lw     $gp, 0x38($sp)
 /* 0550 */ cvt.s.w $f8, $f6
-/* 0554 */ lw     $t9, GOT_func_80016110($gp)
+/* 0554 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0558 */ add.s  $f16, $f8, $f10
 /* 055C */ swc1   $f16, 0x68($sp)
 /* 0560 */ jalr   $t9
@@ -464,7 +464,7 @@ glabel MMP_mseedrecept_control
 /* 0604 */ bltz   $t4, .L5F4
 /* 0608 */ nop
 .L60C:
-/* 060C */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 060C */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 0610 */ lw     $at, GOT_bss($gp)
 /* 0614 */ sw     $t5, 0x10($sp)
 /* 0618 */ lw     $t6, 0x0($t6)
@@ -473,7 +473,7 @@ glabel MMP_mseedrecept_control
 /* 0624 */ lw     $t7, 0x0($t6)
 /* 0628 */ ctc1   $t3, $31
 /* 062C */ lui    $a3, 0x20
-/* 0630 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0630 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0634 */ ori    $a3, $a3, 0x1
 /* 0638 */ addiu  $a1, $zero, 0x70D
 /* 063C */ jalr   $t9
@@ -481,7 +481,7 @@ glabel MMP_mseedrecept_control
 /* 0644 */ lw     $gp, 0x38($sp)
 /* 0648 */ addiu  $t8, $zero, -0x1
 /* 064C */ sw     $t8, 0x10($sp)
-/* 0650 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0650 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0654 */ lw     $t0, GOT_bss($gp)
 /* 0658 */ or     $a0, $s3, $zero
 /* 065C */ lw     $t1, 0x0($t1)
@@ -490,7 +490,7 @@ glabel MMP_mseedrecept_control
 /* 0668 */ lw     $t2, 0x0($t1)
 /* 066C */ addiu  $a1, $zero, 0x70E
 /* 0670 */ or     $a2, $zero, $zero
-/* 0674 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0674 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0678 */ addiu  $a3, $zero, 0x2
 /* 067C */ jalr   $t9
 /* 0680 */ nop
@@ -511,10 +511,10 @@ glabel MMP_mseedrecept_control
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x38($sp)
 /* 06C0 */ addiu  $a0, $zero, 0x4
-/* 06C4 */ lw     $t7, GOT_D_8008C994($gp)
+/* 06C4 */ lw     $t7, GOT_gDLL_hud($gp)
 /* 06C8 */ lw     $t7, 0x0($t7)
 /* 06CC */ lw     $t8, 0x0($t7)
-/* 06D0 */ lw     $t9, 0x20($t8)  # D_8008C994[7]
+/* 06D0 */ lw     $t9, 0x20($t8)  # gDLL_hud[7]
 /* 06D4 */ jalr   $t9
 /* 06D8 */ nop
 /* 06DC */ beqz   $v0, .L97C
@@ -551,7 +551,7 @@ glabel MMP_mseedrecept_control
 /* 0754 */ bltz   $t0, .L82C
 /* 0758 */ nop
 .L75C:
-/* 075C */ lw     $t9, GOT_func_800155C4($gp)
+/* 075C */ lw     $t9, GOT_mathRnd($gp)
 /* 0760 */ addiu  $a0, $zero, -0x7
 /* 0764 */ addiu  $a1, $zero, 0x7
 /* 0768 */ jalr   $t9
@@ -560,7 +560,7 @@ glabel MMP_mseedrecept_control
 /* 0774 */ lw     $gp, 0x38($sp)
 /* 0778 */ lwc1   $f8, 0x8($s2)
 /* 077C */ cvt.s.w $f6, $f4
-/* 0780 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0780 */ lw     $t9, GOT_mathRnd($gp)
 /* 0784 */ or     $a0, $zero, $zero
 /* 0788 */ addiu  $a1, $zero, 0xA
 /* 078C */ add.s  $f10, $f6, $f8
@@ -570,7 +570,7 @@ glabel MMP_mseedrecept_control
 /* 079C */ lw     $gp, 0x38($sp)
 /* 07A0 */ lwc1   $f4, 0xC($s2)
 /* 07A4 */ cvt.s.w $f18, $f16
-/* 07A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07AC */ addiu  $a0, $zero, -0x7
 /* 07B0 */ addiu  $a1, $zero, 0x7
 /* 07B4 */ add.s  $f6, $f18, $f4
@@ -580,7 +580,7 @@ glabel MMP_mseedrecept_control
 /* 07C4 */ lw     $gp, 0x38($sp)
 /* 07C8 */ lwc1   $f16, 0x10($s2)
 /* 07CC */ cvt.s.w $f10, $f8
-/* 07D0 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 07D0 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 07D4 */ addiu  $t1, $zero, -0x1
 /* 07D8 */ sw     $t1, 0x10($sp)
 /* 07DC */ lw     $t2, 0x0($t2)
@@ -593,7 +593,7 @@ glabel MMP_mseedrecept_control
 /* 07F8 */ lw     $t3, 0x0($t2)
 /* 07FC */ addiu  $a1, $zero, 0x70D
 /* 0800 */ addiu  $a2, $sp, 0x54
-/* 0804 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0804 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0808 */ jalr   $t9
 /* 080C */ nop
 /* 0810 */ lh     $v1, 0xC($s1)
@@ -604,7 +604,7 @@ glabel MMP_mseedrecept_control
 /* 0824 */ bnez   $at, .L75C
 /* 0828 */ nop
 .L82C:
-/* 082C */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 082C */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0830 */ lw     $t7, GOT_bss($gp)
 /* 0834 */ lw     $at, GOT_bss($gp)
 /* 0838 */ lw     $t8, 0x0($t8)
@@ -617,7 +617,7 @@ glabel MMP_mseedrecept_control
 /* 0854 */ lw     $t0, 0x0($t8)
 /* 0858 */ or     $a0, $s3, $zero
 /* 085C */ addiu  $a1, $zero, 0x70E
-/* 0860 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0860 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0864 */ or     $a2, $zero, $zero
 /* 0868 */ addiu  $a3, $zero, 0x2
 /* 086C */ jalr   $t9
@@ -625,7 +625,7 @@ glabel MMP_mseedrecept_control
 /* 0874 */ b      .L97C
 /* 0878 */ lw     $gp, 0x38($sp)
 .L87C:
-/* 087C */ lw     $t9, GOT_func_800155C4($gp)
+/* 087C */ lw     $t9, GOT_mathRnd($gp)
 /* 0880 */ addiu  $a0, $zero, -0x7
 /* 0884 */ addiu  $a1, $zero, 0x7
 /* 0888 */ jalr   $t9
@@ -634,7 +634,7 @@ glabel MMP_mseedrecept_control
 /* 0894 */ lw     $gp, 0x38($sp)
 /* 0898 */ lwc1   $f8, 0x8($s2)
 /* 089C */ cvt.s.w $f6, $f4
-/* 08A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 08A4 */ or     $a0, $zero, $zero
 /* 08A8 */ addiu  $a1, $zero, 0xA
 /* 08AC */ add.s  $f10, $f6, $f8
@@ -644,7 +644,7 @@ glabel MMP_mseedrecept_control
 /* 08BC */ lw     $gp, 0x38($sp)
 /* 08C0 */ lwc1   $f4, 0xC($s2)
 /* 08C4 */ cvt.s.w $f18, $f16
-/* 08C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 08CC */ addiu  $a0, $zero, -0x7
 /* 08D0 */ addiu  $a1, $zero, 0x7
 /* 08D4 */ add.s  $f6, $f18, $f4
@@ -654,7 +654,7 @@ glabel MMP_mseedrecept_control
 /* 08E4 */ lw     $gp, 0x38($sp)
 /* 08E8 */ lwc1   $f16, 0x10($s2)
 /* 08EC */ cvt.s.w $f10, $f8
-/* 08F0 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 08F0 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 08F4 */ lw     $at, GOT_bss($gp)
 /* 08F8 */ addiu  $t1, $zero, 0x50
 /* 08FC */ lw     $t3, 0x0($t3)
@@ -667,7 +667,7 @@ glabel MMP_mseedrecept_control
 /* 0918 */ lw     $t4, 0x0($t3)
 /* 091C */ lui    $a3, 0x20
 /* 0920 */ ori    $a3, $a3, 0x1
-/* 0924 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0924 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0928 */ or     $a0, $s3, $zero
 /* 092C */ addiu  $a1, $zero, 0x70D
 /* 0930 */ jalr   $t9
@@ -675,7 +675,7 @@ glabel MMP_mseedrecept_control
 /* 0938 */ lw     $gp, 0x38($sp)
 /* 093C */ addiu  $t5, $zero, -0x1
 /* 0940 */ sw     $t5, 0x10($sp)
-/* 0944 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0944 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0948 */ lw     $t6, GOT_bss($gp)
 /* 094C */ or     $a0, $s3, $zero
 /* 0950 */ lw     $t7, 0x0($t7)
@@ -684,7 +684,7 @@ glabel MMP_mseedrecept_control
 /* 095C */ lw     $t8, 0x0($t7)
 /* 0960 */ addiu  $a1, $zero, 0x70E
 /* 0964 */ or     $a2, $zero, $zero
-/* 0968 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0968 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 096C */ addiu  $a3, $zero, 0x2
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
@@ -732,7 +732,7 @@ glabel MMP_mseedrecept_print
 /* 09FC */ lh     $t0, 0xC($v0)
 /* 0A00 */ addiu  $t1, $t0, 0x1000
 /* 0A04 */ sh     $t1, 0xC($v0)
-/* 0A08 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A08 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A0C */ lh     $a0, 0xC($v0)
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
@@ -926,7 +926,7 @@ glabel MMP_mseedrecept_func_BEC
 /* 0CAC */ b      .LCEC
 /* 0CB0 */ lw     $gp, 0x28($sp)
 .LCB4:
-/* 0CB4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0CB4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0CB8 */ sw     $zero, 0x10($sp)
 /* 0CBC */ sw     $zero, 0x14($sp)
 /* 0CC0 */ lw     $t3, 0x0($t3)
@@ -935,7 +935,7 @@ glabel MMP_mseedrecept_func_BEC
 /* 0CCC */ lw     $t4, 0x0($t3)
 /* 0CD0 */ addiu  $a1, $zero, 0x912
 /* 0CD4 */ addiu  $a2, $zero, 0x7F
-/* 0CD8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0CD8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0CDC */ or     $a3, $zero, $zero
 /* 0CE0 */ jalr   $t9
 /* 0CE4 */ nop
@@ -993,7 +993,7 @@ glabel MMP_mseedrecept_func_D40
 /* 0D80 */ beqz   $v0, .LE48
 /* 0D84 */ lw     $gp, 0x30($sp)
 /* 0D88 */ lbu    $t7, 0xAF($s0)
-/* 0D8C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0D8C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0D90 */ or     $a0, $s0, $zero
 /* 0D94 */ ori    $t8, $t7, 0x8
 /* 0D98 */ sb     $t8, 0xAF($s0)
@@ -1004,7 +1004,7 @@ glabel MMP_mseedrecept_func_D40
 /* 0DAC */ lw     $t0, 0x0($t9)
 /* 0DB0 */ addiu  $a1, $zero, 0x798
 /* 0DB4 */ addiu  $a2, $zero, 0x7F
-/* 0DB8 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0DB8 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0DBC */ or     $a3, $zero, $zero
 /* 0DC0 */ jalr   $t9
 /* 0DC4 */ nop
@@ -1019,13 +1019,13 @@ glabel MMP_mseedrecept_func_D40
 /* 0DE8 */ addiu  $t1, $zero, 0x4
 /* 0DEC */ sb     $t1, 0x0($s1)
 /* 0DF0 */ lwc1   $f4, 0xC($v0)
-/* 0DF4 */ lw     $t2, GOT_D_8008C9E0($gp)
+/* 0DF4 */ lw     $t2, GOT_gDLL_walkgroups($gp)
 /* 0DF8 */ or     $a0, $s0, $zero
 /* 0DFC */ swc1   $f4, 0x10($s0)
 /* 0E00 */ lw     $t2, 0x0($t2)
 /* 0E04 */ lhu    $a1, 0x1A($v0)
 /* 0E08 */ lw     $t3, 0x0($t2)
-/* 0E0C */ lw     $t9, 0x38($t3)  # D_8008C9E0[13]
+/* 0E0C */ lw     $t9, 0x38($t3)  # gDLL_walkgroups[13]
 /* 0E10 */ jalr   $t9
 /* 0E14 */ nop
 /* 0E18 */ lw     $gp, 0x30($sp)

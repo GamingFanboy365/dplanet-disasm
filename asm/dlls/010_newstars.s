@@ -14,19 +14,19 @@ dll_got
 got_import func_8003CD7C, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
-got_import func_80015DAC, 0x1C
-got_import func_800155C4, 0x20
-got_import D_8008C980, 0x24
+got_import vec3fRotate, 0x1C
+got_import mathRnd, 0x20
+got_import gDLL_newday, 0x24
 got_import func_80003800, 0x28
-got_import func_80016144, 0x2C
-got_import func_80016110, 0x30
+got_import sinCosF_B, 0x2C
+got_import sinCosF_A, 0x30
 got_import D_80092A70, 0x34
 got_import D_80092A74, 0x38
 got_import func_800038BC, 0x3C
 got_import func_800038CC, 0x40
 got_import guMtxL2F, 0x44
-got_import func_80014FEC, 0x48
-got_import func_80015298, 0x4C
+got_import mtxfMul, 0x48
+got_import mtxfToMtx, 0x4C
 got_import func_8003E648, 0x50
 got_import func_8003E18C, 0x54
 got_import func_80041328, 0x58
@@ -435,7 +435,7 @@ glabel newstars_func_18
 /* 05E8 */ sw     $a2, 0x78($sp)
 /* 05EC */ addiu  $s2, $s2, %lo(bss_8)
 .L5F0:
-/* 05F0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 05F0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 05F4 */ lh     $t5, 0x20($s2)
 /* 05F8 */ lw     $a1, 0x78($sp)
 /* 05FC */ sh     $zero, 0x1A8($sp)
@@ -477,7 +477,7 @@ glabel newstars_func_18
 /* 0688 */ b      .L6FC
 /* 068C */ sh     $t8, 0x1A6($sp)
 .L690:
-/* 0690 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0690 */ lw     $t9, GOT_mathRnd($gp)
 /* 0694 */ or     $a0, $zero, $zero
 /* 0698 */ addiu  $a1, $zero, 0x14
 /* 069C */ jalr   $t9
@@ -486,7 +486,7 @@ glabel newstars_func_18
 /* 06A8 */ lw     $gp, 0x64($sp)
 /* 06AC */ lh     $t6, 0x1C($s2)
 /* 06B0 */ multu  $t9, $v0
-/* 06B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06B8 */ or     $a0, $zero, $zero
 /* 06BC */ addiu  $a1, $zero, 0x28
 /* 06C0 */ mflo   $t5
@@ -506,7 +506,7 @@ glabel newstars_func_18
 /* 06F8 */ sh     $t4, 0x1A6($sp)
 .L6FC:
 /* 06FC */ lwc1   $f0, 0x18($s2)
-/* 0700 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0700 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0704 */ swc1   $f20, 0x1CC($sp)
 /* 0708 */ mul.s  $f4, $f0, $f22
 /* 070C */ or     $a0, $s5, $zero
@@ -539,7 +539,7 @@ glabel newstars_func_18
 /* 0778 */ sh     $zero, 0xA($s0)
 /* 077C */ sh     $t7, 0x4($s0)
 /* 0780 */ lwc1   $f8, 0x18($s2)
-/* 0784 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0784 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0788 */ swc1   $f20, 0x1CC($sp)
 /* 078C */ mul.s  $f10, $f8, $f26
 /* 0790 */ swc1   $f30, 0x1D0($sp)
@@ -570,7 +570,7 @@ glabel newstars_func_18
 /* 07F4 */ sh     $fp, 0x1A($s0)
 /* 07F8 */ sh     $t7, 0x14($s0)
 /* 07FC */ lwc1   $f0, 0x18($s2)
-/* 0800 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0800 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0804 */ swc1   $f20, 0x1CC($sp)
 /* 0808 */ mul.s  $f16, $f0, $f22
 /* 080C */ nop
@@ -735,7 +735,7 @@ glabel newstars_func_A1C
 /* 0A54 */ sw     $s2, 0x2C($sp)
 /* 0A58 */ sw     $s1, 0x28($sp)
 /* 0A5C */ sw     $s0, 0x24($sp)
-/* 0A60 */ lw     $t7, GOT_D_8008C980($gp)
+/* 0A60 */ lw     $t7, GOT_gDLL_newday($gp)
 /* 0A64 */ addiu  $t6, $zero, 0x1
 /* 0A68 */ sw     $t6, 0x1DC($sp)
 /* 0A6C */ lw     $t7, 0x0($t7)
@@ -743,7 +743,7 @@ glabel newstars_func_A1C
 /* 0A74 */ swc1   $f0, 0x88($sp)
 /* 0A78 */ lw     $t8, 0x0($t7)
 /* 0A7C */ addiu  $a0, $sp, 0x88
-/* 0A80 */ lw     $t9, 0x24($t8)  # D_8008C980[8]
+/* 0A80 */ lw     $t9, 0x24($t8)  # gDLL_newday[8]
 /* 0A84 */ jalr   $t9
 /* 0A88 */ nop
 /* 0A8C */ mtc1   $zero, $f0
@@ -807,7 +807,7 @@ glabel newstars_func_A1C
 /* 0B68 */ swc1   $f2, 0xC0($sp)
 /* 0B6C */ swc1   $f2, 0xB4($sp)
 /* 0B70 */ lh     $t2, 0x0($v0)
-/* 0B74 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0B74 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0B78 */ addiu  $t3, $zero, 0x4000
 /* 0B7C */ subu   $t4, $t3, $t2
 /* 0B80 */ or     $s1, $v0, $zero
@@ -850,7 +850,7 @@ glabel newstars_func_A1C
 /* 0C10 */ swc1   $f0, -0x4($v1)
 /* 0C14 */ lui    $at, 0x3F80
 /* 0C18 */ mtc1   $at, $f2
-/* 0C1C */ lw     $t9, GOT_func_80016144($gp)
+/* 0C1C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C20 */ sra    $s0, $t5, 16
 /* 0C24 */ sll    $a0, $s0, 16
 /* 0C28 */ sra    $t8, $a0, 16
@@ -862,14 +862,14 @@ glabel newstars_func_A1C
 /* 0C40 */ sll    $a0, $s0, 16
 /* 0C44 */ sra    $t9, $a0, 16
 /* 0C48 */ or     $a0, $t9, $zero
-/* 0C4C */ lw     $t9, GOT_func_80016110($gp)
+/* 0C4C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0C50 */ swc1   $f0, 0xD0($sp)
 /* 0C54 */ jalr   $t9
 /* 0C58 */ nop
 /* 0C5C */ lw     $gp, 0x44($sp)
 /* 0C60 */ sll    $a0, $s0, 16
 /* 0C64 */ sra    $t3, $a0, 16
-/* 0C68 */ lw     $t9, GOT_func_80016110($gp)
+/* 0C68 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0C6C */ swc1   $f0, 0xD8($sp)
 /* 0C70 */ or     $a0, $t3, $zero
 /* 0C74 */ jalr   $t9
@@ -877,7 +877,7 @@ glabel newstars_func_A1C
 /* 0C7C */ lw     $gp, 0x44($sp)
 /* 0C80 */ sll    $a0, $s0, 16
 /* 0C84 */ neg.s  $f16, $f0
-/* 0C88 */ lw     $t9, GOT_func_80016144($gp)
+/* 0C88 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0C8C */ sra    $t2, $a0, 16
 /* 0C90 */ swc1   $f16, 0xF0($sp)
 /* 0C94 */ jalr   $t9
@@ -914,7 +914,7 @@ glabel newstars_func_A1C
 /* 0D10 */ lw     $gp, 0x44($sp)
 /* 0D14 */ addiu  $s1, $sp, 0x150
 /* 0D18 */ or     $a2, $s1, $zero
-/* 0D1C */ lw     $t9, GOT_func_80014FEC($gp)
+/* 0D1C */ lw     $t9, GOT_mtxfMul($gp)
 /* 0D20 */ or     $a0, $s0, $zero
 /* 0D24 */ or     $a1, $s2, $zero
 /* 0D28 */ jalr   $t9
@@ -922,7 +922,7 @@ glabel newstars_func_A1C
 /* 0D30 */ lw     $gp, 0x44($sp)
 /* 0D34 */ addiu  $s0, $sp, 0x110
 /* 0D38 */ or     $a2, $s0, $zero
-/* 0D3C */ lw     $t9, GOT_func_80014FEC($gp)
+/* 0D3C */ lw     $t9, GOT_mtxfMul($gp)
 /* 0D40 */ addiu  $a0, $sp, 0xD0
 /* 0D44 */ or     $a1, $s1, $zero
 /* 0D48 */ jalr   $t9
@@ -930,7 +930,7 @@ glabel newstars_func_A1C
 /* 0D50 */ lw     $gp, 0x44($sp)
 /* 0D54 */ or     $a0, $s0, $zero
 /* 0D58 */ or     $a1, $s4, $zero
-/* 0D5C */ lw     $t9, GOT_func_80015298($gp)
+/* 0D5C */ lw     $t9, GOT_mtxfToMtx($gp)
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
 /* 0D68 */ lw     $gp, 0x44($sp)
@@ -1034,7 +1034,7 @@ glabel newstars_func_A1C
 .LEE4:
 /* 0EE4 */ beqz   $t9, .LF48
 /* 0EE8 */ or     $a0, $s3, $zero
-/* 0EEC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EEC */ lw     $t9, GOT_mathRnd($gp)
 /* 0EF0 */ or     $a0, $zero, $zero
 /* 0EF4 */ addiu  $a1, $zero, 0xFF
 /* 0EF8 */ jalr   $t9
@@ -1085,7 +1085,7 @@ glabel newstars_func_A1C
 /* 0FA4 */ b      .L1070
 /* 0FA8 */ addiu  $s0, $s0, -0x8
 .LFAC:
-/* 0FAC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FAC */ lw     $t9, GOT_mathRnd($gp)
 /* 0FB0 */ or     $a0, $zero, $zero
 /* 0FB4 */ addiu  $a1, $zero, 0xFF
 /* 0FB8 */ jalr   $t9

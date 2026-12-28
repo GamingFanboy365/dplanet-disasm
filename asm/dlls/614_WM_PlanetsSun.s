@@ -15,9 +15,9 @@ dll_export WM_PlanetsSun_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80023A18, 0x14
-got_import func_80015DAC, 0x18
+got_import vec3fRotate, 0x18
 got_import D_8008C958, 0x1C
 got_import func_80035000, 0x20
 dll_gp_relocs
@@ -83,7 +83,7 @@ glabel WM_PlanetsSun_setup
 /* 00B0 */ nop
 /* 00B4 */ swc1   $f8, 0xC($s0)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00BC */ addiu  $a0, $zero, 0x64
 /* 00C0 */ addiu  $a1, $zero, 0xC8
 /* 00C4 */ jalr   $t9
@@ -91,14 +91,14 @@ glabel WM_PlanetsSun_setup
 /* 00CC */ lw     $gp, 0x20($sp)
 /* 00D0 */ sh     $v0, 0x0($s0)
 /* 00D4 */ addiu  $a0, $zero, 0xC8
-/* 00D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00DC */ addiu  $a1, $zero, 0x190
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $gp, 0x20($sp)
 /* 00EC */ sh     $v0, 0x2($s0)
 /* 00F0 */ sh     $zero, 0x4($s0)
-/* 00F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 00F8 */ or     $a0, $zero, $zero
 /* 00FC */ addiu  $a1, $zero, 0x960
 /* 0100 */ jalr   $t9
@@ -157,7 +157,7 @@ glabel WM_PlanetsSun_control
 /* 01C8 */ lh     $t1, 0x0($v0)
 /* 01CC */ addu   $t2, $t0, $t1
 /* 01D0 */ sh     $t2, 0x4($v0)
-/* 01D4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 01D4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 01D8 */ swc1   $f0, 0x38($sp)
 /* 01DC */ swc1   $f0, 0x3C($sp)
 /* 01E0 */ swc1   $f0, 0x40($sp)
@@ -174,7 +174,7 @@ glabel WM_PlanetsSun_control
 /* 020C */ lw     $gp, 0x18($sp)
 /* 0210 */ mtc1   $at, $f8
 /* 0214 */ lw     $v0, 0x44($sp)
-/* 0218 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0218 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 021C */ sh     $zero, 0x30($sp)
 /* 0220 */ swc1   $f0, 0x38($sp)
 /* 0224 */ swc1   $f0, 0x3C($sp)

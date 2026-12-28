@@ -19,7 +19,7 @@ got_import func_800348A0, 0x10
 got_import func_800147EC, 0x14
 got_import func_80023D30, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80016110, 0x20
+got_import sinCosF_A, 0x20
 got_import func_80024108, 0x24
 got_import func_80025F40, 0x28
 got_import func_80014670, 0x2C
@@ -180,7 +180,7 @@ glabel DBwaterplant_control
 /* 0200 */ nop
 /* 0204 */ sb     $t9, 0x0($v1)
 .L208:
-/* 0208 */ lw     $t9, GOT_func_80016110($gp)
+/* 0208 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 020C */ lh     $a0, 0x2($v1)
 /* 0210 */ sw     $v1, 0x2C($sp)
 /* 0214 */ jalr   $t9

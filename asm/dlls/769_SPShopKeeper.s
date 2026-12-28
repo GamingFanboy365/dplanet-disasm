@@ -15,14 +15,14 @@ dll_export SPShopKeeper_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_8000B030, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import func_80023914, 0x20
 got_import func_80031238, 0x24
 got_import D_8008C958, 0x28
-got_import D_8008C9C8, 0x2C
+got_import gDLL_objfsa, 0x2C
 got_import func_80032A08, 0x30
 got_import func_80035000, 0x34
 got_import func_8000B090, 0x38
@@ -30,36 +30,36 @@ got_import func_8000B29C, 0x3C
 got_import func_8000B0B0, 0x40
 got_import func_8000B2B8, 0x44
 got_import func_8000B124, 0x48
-got_import D_8008C9F4, 0x4C
+got_import gDLL_gameplay, 0x4C
 got_import func_80058680, 0x50
 got_import func_800233F4, 0x54
 got_import func_800213EC, 0x58
 got_import sqrtf, 0x5C
-got_import func_800160E0, 0x60
-got_import func_80016110, 0x64
+got_import arctan2f, 0x60
+got_import sinCosF_A, 0x64
 got_import D_8008C950, 0x68
 got_import func_8000F404, 0x6C
 got_import func_80024108, 0x70
 got_import func_8004D1D4, 0x74
 got_import func_8000F44C, 0x78
 got_import func_8000F45C, 0x7C
-got_import D_8008C978, 0x80
+got_import gDLL_camcontrol, 0x80
 got_import func_8000F64C, 0x84
 got_import func_8000F6CC, 0x88
 got_import func_80014670, 0x8C
 got_import func_8001647C, 0x90
-got_import D_8008C9A0, 0x94
+got_import gDLL_amseq2, 0x94
 got_import func_80011180, 0x98
 got_import func_80010D50, 0x9C
 got_import func_800348A0, 0xA0
 got_import func_80023D30, 0xA4
 got_import func_800147EC, 0xA8
 got_import func_80057F1C, 0xAC
-got_import D_8008C97C, 0xB0
+got_import gDLL_animseq, 0xB0
 got_import func_8001125C, 0xB4
 got_import func_8000FB1C, 0xB8
 got_import func_8000FA2C, 0xBC
-got_import D_8008C9E4, 0xC0
+got_import gDLL_curves, 0xC0
 dll_gp_relocs
     .word SPShopKeeper_func_0
     .word SPShopKeeper_ctor
@@ -180,7 +180,7 @@ glabel SPShopKeeper_setup
 /* 0144 */ addiu  $a1, $zero, 0x23
 /* 0148 */ ori    $t2, $t1, 0x810
 /* 014C */ sw     $t2, 0x30($v0)
-/* 0150 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0150 */ lw     $t9, GOT_mathRnd($gp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ lw     $gp, 0x28($sp)
@@ -285,7 +285,7 @@ glabel SPShopKeeper_control
 /* 02D4 */ lw     $gp, 0x28($sp)
 /* 02D8 */ sh     $v0, 0x83C($s0)
 /* 02DC */ or     $a0, $s1, $zero
-/* 02E0 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 02E0 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 02E4 */ lw     $t2, GOT_bss($gp)
 /* 02E8 */ lw     $t3, GOT_bss($gp)
 /* 02EC */ lw     $t4, 0x0($t4)
@@ -297,7 +297,7 @@ glabel SPShopKeeper_control
 /* 0304 */ lw     $t5, 0x0($t4)
 /* 0308 */ lwc1   $f0, 0x0($at)
 /* 030C */ or     $a1, $s0, $zero
-/* 0310 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0310 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0314 */ mfc1   $a2, $f0
 /* 0318 */ mfc1   $a3, $f0
 /* 031C */ jalr   $t9
@@ -495,13 +495,13 @@ glabel SPShopKeeper_func_570
 /* 05AC */ sw     $s2, 0x24($sp)
 /* 05B0 */ sw     $s0, 0x1C($sp)
 /* 05B4 */ sw     $a1, 0x5C($sp)
-/* 05B8 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 05B8 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 05BC */ lb     $a0, 0xAC($s1)
 /* 05C0 */ addiu  $a1, $zero, 0x6
 /* 05C4 */ lw     $t6, 0x0($t6)
 /* 05C8 */ addiu  $a2, $zero, 0x1
 /* 05CC */ lw     $t7, 0x0($t6)
-/* 05D0 */ lw     $t9, 0x50($t7)  # D_8008C9F4[19]
+/* 05D0 */ lw     $t9, 0x50($t7)  # gDLL_gameplay[19]
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lw     $gp, 0x3C($sp)
@@ -537,7 +537,7 @@ glabel SPShopKeeper_func_570
 /* 0650 */ swc1   $f6, 0xC($v0)
 /* 0654 */ lwc1   $f8, 0x14($s1)
 /* 0658 */ swc1   $f8, 0x10($v0)
-/* 065C */ lw     $t9, GOT_func_800155C4($gp)
+/* 065C */ lw     $t9, GOT_mathRnd($gp)
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x3C($sp)
@@ -594,7 +594,7 @@ glabel SPShopKeeper_func_570
 /* 072C */ swc1   $f8, 0xC($v0)
 /* 0730 */ lwc1   $f10, 0x14($s1)
 /* 0734 */ swc1   $f10, 0x10($v0)
-/* 0738 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0738 */ lw     $t9, GOT_mathRnd($gp)
 /* 073C */ jalr   $t9
 /* 0740 */ nop
 /* 0744 */ lw     $gp, 0x3C($sp)
@@ -678,7 +678,7 @@ glabel SPShopKeeper_func_7E4
 /* 086C */ nop
 /* 0870 */ bc1fl  .L940
 /* 0874 */ mov.s  $f0, $f2
-/* 0878 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0878 */ lw     $t9, GOT_arctan2f($gp)
 /* 087C */ mov.s  $f12, $f20
 /* 0880 */ sw     $a0, 0x38($sp)
 /* 0884 */ jalr   $t9
@@ -750,7 +750,7 @@ glabel SPShopKeeper_func_954
 /* 0968 */ sw     $gp, 0x18($sp)
 /* 096C */ sw     $a0, 0x28($sp)
 /* 0970 */ or     $a2, $a1, $zero
-/* 0974 */ lw     $t9, GOT_func_80016110($gp)
+/* 0974 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0978 */ lh     $a0, 0x83E($a2)
 /* 097C */ sw     $a2, 0x2C($sp)
 /* 0980 */ jalr   $t9
@@ -773,7 +773,7 @@ glabel SPShopKeeper_func_954
 /* 09C4 */ slt    $at, $v1, $at
 /* 09C8 */ bnel   $at, $zero, .LA0C
 /* 09CC */ sh     $v1, 0x83E($a2)
-/* 09D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 09D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 09D4 */ addiu  $a1, $zero, 0x23
 /* 09D8 */ sw     $v1, 0x24($sp)
 /* 09DC */ jalr   $t9
@@ -926,7 +926,7 @@ glabel SPShopKeeper_func_A1C
 /* 0C08 */ addiu  $s3, $zero, 0x10
 /* 0C0C */ blezl  $v0, .LE58
 /* 0C10 */ or     $v0, $zero, $zero
-/* 0C14 */ lw     $s5, GOT_D_8008C9C8($gp)
+/* 0C14 */ lw     $s5, GOT_gDLL_objfsa($gp)
 /* 0C18 */ lbu    $t6, 0x8E($s2)
 .LC1C:
 /* 0C1C */ addu   $v1, $v0, $s0
@@ -961,7 +961,7 @@ glabel SPShopKeeper_func_A1C
 /* 0C88 */ or     $a1, $s6, $zero
 /* 0C8C */ lw     $t2, 0x0($t1)
 /* 0C90 */ addiu  $a2, $zero, 0x3
-/* 0C94 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 0C94 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 0C98 */ jalr   $t9
 /* 0C9C */ nop
 /* 0CA0 */ lw     $gp, 0x38($sp)
@@ -975,7 +975,7 @@ glabel SPShopKeeper_func_A1C
 /* 0CBC */ or     $a1, $s6, $zero
 /* 0CC0 */ lw     $t4, 0x0($t3)
 /* 0CC4 */ addiu  $a2, $zero, 0x2
-/* 0CC8 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 0CC8 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 0CCC */ jalr   $t9
 /* 0CD0 */ nop
 /* 0CD4 */ lw     $gp, 0x38($sp)
@@ -1068,12 +1068,12 @@ glabel SPShopKeeper_func_A1C
 /* 0E0C */ b      .LE44
 /* 0E10 */ addu   $v1, $v0, $s0
 .LE14:
-/* 0E14 */ lw     $t2, GOT_D_8008C978($gp)
+/* 0E14 */ lw     $t2, GOT_gDLL_camcontrol($gp)
 /* 0E18 */ or     $a0, $zero, $zero
 /* 0E1C */ addiu  $a1, $zero, 0x63
 /* 0E20 */ lw     $t2, 0x0($t2)
 /* 0E24 */ lw     $t3, 0x0($t2)
-/* 0E28 */ lw     $t9, 0x24($t3)  # D_8008C978[8]
+/* 0E28 */ lw     $t9, 0x24($t3)  # gDLL_camcontrol[8]
 /* 0E2C */ jalr   $t9
 /* 0E30 */ nop
 /* 0E34 */ lbu    $v0, 0x98($s0)
@@ -1160,13 +1160,13 @@ glabel SPShopKeeper_func_E80
 /* 0F64 */ lw     $gp, 0x20($sp)
 /* 0F68 */ sw     $zero, 0x10($sp)
 /* 0F6C */ or     $a0, $zero, $zero
-/* 0F70 */ lw     $t1, GOT_D_8008C9A0($gp)
+/* 0F70 */ lw     $t1, GOT_gDLL_amseq2($gp)
 /* 0F74 */ addiu  $a1, $zero, 0xF5
 /* 0F78 */ or     $a2, $zero, $zero
 /* 0F7C */ lw     $t1, 0x0($t1)
 /* 0F80 */ or     $a3, $zero, $zero
 /* 0F84 */ lw     $t2, 0x0($t1)
-/* 0F88 */ lw     $t9, 0x4($t2)  # D_8008C9A0[0]
+/* 0F88 */ lw     $t9, 0x4($t2)  # gDLL_amseq2[0]
 /* 0F8C */ jalr   $t9
 /* 0F90 */ nop
 /* 0F94 */ b      .LFB0
@@ -1556,7 +1556,7 @@ glabel SPShopKeeper_func_14A0
 /* 14E8 */ lw     $s0, 0xB8($s1)
 /* 14EC */ beql   $t7, $zero, .L1528
 /* 14F0 */ lbu    $t0, 0x848($s0)
-/* 14F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 14F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 14F8 */ addiu  $a0, $zero, 0x1F4
 /* 14FC */ addiu  $a1, $zero, 0x3E8
 /* 1500 */ jalr   $t9
@@ -1613,7 +1613,7 @@ glabel SPShopKeeper_func_14A0
 /* 15C0 */ lbu    $t6, 0x848($s0)
 /* 15C4 */ andi   $t7, $t6, 0xFFF7
 /* 15C8 */ sb     $t7, 0x848($s0)
-/* 15CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 15CC */ lw     $t9, GOT_mathRnd($gp)
 /* 15D0 */ jalr   $t9
 /* 15D4 */ nop
 /* 15D8 */ mtc1   $v0, $f18
@@ -1671,7 +1671,7 @@ glabel SPShopKeeper_func_14A0
 /* 16A0 */ b      .L1710
 /* 16A4 */ swc1   $f6, 0x298($t3)
 .L16A8:
-/* 16A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 16A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 16AC */ or     $a0, $zero, $zero
 /* 16B0 */ addiu  $a1, $zero, 0x1
 /* 16B4 */ jalr   $t9
@@ -1808,7 +1808,7 @@ glabel SPShopKeeper_func_14A0
 /* 189C */ andi   $t8, $t7, 0x1
 /* 18A0 */ beql   $t8, $zero, .L1904
 /* 18A4 */ or     $v0, $zero, $zero
-/* 18A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 18A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 18AC */ or     $a0, $zero, $zero
 /* 18B0 */ addiu  $a1, $zero, 0x2
 /* 18B4 */ jalr   $t9
@@ -1816,11 +1816,11 @@ glabel SPShopKeeper_func_14A0
 /* 18BC */ lw     $gp, 0x30($sp)
 /* 18C0 */ or     $a0, $v0, $zero
 /* 18C4 */ or     $a1, $s1, $zero
-/* 18C8 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 18C8 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 18CC */ addiu  $a2, $zero, -0x1
 /* 18D0 */ lw     $t9, 0x0($t9)
 /* 18D4 */ lw     $t0, 0x0($t9)
-/* 18D8 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 18D8 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 18DC */ jalr   $t9
 /* 18E0 */ nop
 /* 18E4 */ lw     $gp, 0x30($sp)
@@ -2005,26 +2005,26 @@ glabel SPShopKeeper_func_1A74
 /* 1B88 */ nop
 /* 1B8C */ lw     $gp, 0x20($sp)
 .L1B90:
-/* 1B90 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 1B90 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 1B94 */ lw     $t6, 0x40($sp)
 /* 1B98 */ addiu  $a1, $zero, 0x6
 /* 1B9C */ lw     $t0, 0x0($t0)
 /* 1BA0 */ or     $a2, $zero, $zero
 /* 1BA4 */ lb     $a0, 0xAC($t6)
 /* 1BA8 */ lw     $t9, 0x0($t0)
-/* 1BAC */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 1BAC */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 1BB0 */ jalr   $t9
 /* 1BB4 */ nop
 /* 1BB8 */ lw     $gp, 0x20($sp)
 /* 1BBC */ sw     $zero, 0x10($sp)
 /* 1BC0 */ or     $a0, $zero, $zero
-/* 1BC4 */ lw     $t1, GOT_D_8008C9A0($gp)
+/* 1BC4 */ lw     $t1, GOT_gDLL_amseq2($gp)
 /* 1BC8 */ addiu  $a1, $zero, 0xF3
 /* 1BCC */ or     $a2, $zero, $zero
 /* 1BD0 */ lw     $t1, 0x0($t1)
 /* 1BD4 */ or     $a3, $zero, $zero
 /* 1BD8 */ lw     $t2, 0x0($t1)
-/* 1BDC */ lw     $t9, 0x4($t2)  # D_8008C9A0[0]
+/* 1BDC */ lw     $t9, 0x4($t2)  # gDLL_amseq2[0]
 /* 1BE0 */ jalr   $t9
 /* 1BE4 */ nop
 /* 1BE8 */ lw     $gp, 0x20($sp)
@@ -2098,7 +2098,7 @@ glabel SPShopKeeper_func_1C58
 /* 1CDC */ lw     $v1, 0x38($sp)
 /* 1CE0 */ beqz   $v0, .L1E10
 /* 1CE4 */ lw     $t0, 0x30($sp)
-/* 1CE8 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 1CE8 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 1CEC */ lwc1   $f12, 0xC($v1)
 /* 1CF0 */ lwc1   $f14, 0x10($v1)
 /* 1CF4 */ lw     $a2, 0x14($v1)
@@ -2110,7 +2110,7 @@ glabel SPShopKeeper_func_1C58
 /* 1D0C */ sw     $t0, 0x30($sp)
 /* 1D10 */ lw     $t8, 0x0($t9)
 /* 1D14 */ addiu  $a3, $sp, 0x40
-/* 1D18 */ lw     $t9, 0x14($t8)  # D_8008C9E4[4]
+/* 1D18 */ lw     $t9, 0x14($t8)  # gDLL_curves[4]
 /* 1D1C */ jalr   $t9
 /* 1D20 */ nop
 /* 1D24 */ addiu  $at, $zero, -0x1
@@ -2118,11 +2118,11 @@ glabel SPShopKeeper_func_1C58
 /* 1D2C */ lw     $t0, 0x30($sp)
 /* 1D30 */ beq    $v0, $at, .L1DAC
 /* 1D34 */ or     $a0, $v0, $zero
-/* 1D38 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 1D38 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 1D3C */ sw     $t0, 0x30($sp)
 /* 1D40 */ lw     $t6, 0x0($t6)
 /* 1D44 */ lw     $t7, 0x0($t6)
-/* 1D48 */ lw     $t9, 0x1C($t7)  # D_8008C9E4[6]
+/* 1D48 */ lw     $t9, 0x1C($t7)  # gDLL_curves[6]
 /* 1D4C */ jalr   $t9
 /* 1D50 */ nop
 /* 1D54 */ sw     $v0, 0x3C($sp)

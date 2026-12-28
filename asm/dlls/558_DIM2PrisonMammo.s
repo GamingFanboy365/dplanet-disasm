@@ -15,16 +15,16 @@ dll_export DIM2PrisonMammo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9C8, 0x10
+got_import gDLL_objfsa, 0x10
 got_import func_80032A08, 0x14
 got_import D_8008C958, 0x18
 got_import func_8004B984, 0x1C
-got_import func_800156B8, 0x20
-got_import func_80014ED0, 0x24
+got_import mtxfFromTransform, 0x20
+got_import mtxfTransformPoint, 0x24
 got_import func_80035000, 0x28
 got_import func_800147EC, 0x2C
 got_import func_80023D30, 0x30
-got_import func_800155C4, 0x34
+got_import mathRnd, 0x34
 got_import func_80014670, 0x38
 got_import func_8001125C, 0x3C
 dll_gp_relocs
@@ -127,14 +127,14 @@ glabel DIM2PrisonMammo_setup
 /* 011C */ mul.s  $f8, $f4, $f6
 /* 0120 */ swc1   $f8, 0x2C($v0)
 .L124:
-/* 0124 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 0124 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0128 */ sw     $a0, 0x30($sp)
 /* 012C */ lw     $a1, 0x24($sp)
 /* 0130 */ lw     $t4, 0x0($t4)
 /* 0134 */ addiu  $a2, $zero, 0x4
 /* 0138 */ addiu  $a3, $zero, 0x1
 /* 013C */ lw     $t5, 0x0($t4)
-/* 0140 */ lw     $t9, 0x4($t5)  # D_8008C9C8[0]
+/* 0140 */ lw     $t9, 0x4($t5)  # gDLL_objfsa[0]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $t6, 0x24($sp)
@@ -180,7 +180,7 @@ glabel DIM2PrisonMammo_control
 /* 01E0 */ ori    $at, $at, 0x7FFF
 /* 01E4 */ mtc1   $zero, $f2
 /* 01E8 */ and    $t9, $t8, $at
-/* 01EC */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 01EC */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 01F0 */ lui    $at, 0x40
 /* 01F4 */ lw     $t2, GOT_bss($gp)
 /* 01F8 */ lw     $t3, GOT_bss($gp)
@@ -202,7 +202,7 @@ glabel DIM2PrisonMammo_control
 /* 0238 */ lw     $t5, 0x0($t4)
 /* 023C */ lwc1   $f0, 0x0($at)
 /* 0240 */ or     $a0, $s1, $zero
-/* 0244 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0244 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0248 */ mfc1   $a2, $f0
 /* 024C */ mfc1   $a3, $f0
 /* 0250 */ jalr   $t9
@@ -233,7 +233,7 @@ glabel DIM2PrisonMammo_func_294
 /* 02AC */ sw     $ra, 0x2C($sp)
 /* 02B0 */ sw     $gp, 0x28($sp)
 /* 02B4 */ lwc1   $f4, 0xC($s0)
-/* 02B8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 02B8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 02BC */ lui    $at, 0x3F80
 /* 02C0 */ swc1   $f4, 0x7C($sp)
 /* 02C4 */ lwc1   $f6, 0x10($s0)
@@ -256,7 +256,7 @@ glabel DIM2PrisonMammo_func_294
 /* 0308 */ addiu  $a0, $sp, 0x30
 /* 030C */ addiu  $t9, $v0, 0x20
 /* 0310 */ sw     $t9, 0x10($sp)
-/* 0314 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0314 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0318 */ addiu  $t0, $v0, 0x24
 /* 031C */ addiu  $t1, $v0, 0x28
 /* 0320 */ sw     $t1, 0x18($sp)
@@ -337,7 +337,7 @@ glabel DIM2PrisonMammo_func_3E4
 /* 0404 */ sw     $a1, 0x24($sp)
 /* 0408 */ sw     $a2, 0x28($sp)
 /* 040C */ lh     $t6, 0x7C($a3)
-/* 0410 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0410 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0414 */ sb     $zero, 0x62($a3)
 /* 0418 */ sh     $t6, 0x7A($a3)
 /* 041C */ lw     $t7, 0x0($t7)
@@ -345,7 +345,7 @@ glabel DIM2PrisonMammo_func_3E4
 /* 0424 */ sw     $a0, 0x20($sp)
 /* 0428 */ lw     $t8, 0x0($t7)
 /* 042C */ addiu  $a2, $zero, 0x2
-/* 0430 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 0430 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ lw     $gp, 0x18($sp)
@@ -464,7 +464,7 @@ glabel DIM2PrisonMammo_func_544
 /* 05D4 */ or     $a3, $zero, $zero
 /* 05D8 */ lw     $gp, 0x18($sp)
 .L5DC:
-/* 05DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05DC */ lw     $t9, GOT_mathRnd($gp)
 /* 05E0 */ addiu  $a0, $zero, 0x4B0
 /* 05E4 */ addiu  $a1, $zero, 0x960
 /* 05E8 */ jalr   $t9
@@ -536,7 +536,7 @@ glabel DIM2PrisonMammo_func_654
 /* 06E0 */ or     $a3, $zero, $zero
 /* 06E4 */ lw     $gp, 0x18($sp)
 .L6E8:
-/* 06E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06EC */ addiu  $a0, $zero, 0x4B0
 /* 06F0 */ addiu  $a1, $zero, 0x960
 /* 06F4 */ jalr   $t9
@@ -578,7 +578,7 @@ glabel DIM2PrisonMammo_func_728
 /* 0778 */ or     $t7, $t6, $at
 /* 077C */ beqz   $t8, .L7E0
 /* 0780 */ sw     $t7, 0x0($s0)
-/* 0784 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0784 */ lw     $t9, GOT_mathRnd($gp)
 /* 0788 */ or     $a0, $zero, $zero
 /* 078C */ addiu  $a1, $zero, 0x1
 /* 0790 */ jalr   $t9

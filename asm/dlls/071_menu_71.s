@@ -11,13 +11,13 @@ dll_export menu_71_func_48  # 2
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import D_8008C8B4, 0x14
 got_import dllMissingImport_321, 0x18
 got_import func_80031700, 0x1C
 got_import func_8000F404, 0x20
 got_import func_8004D1D4, 0x24
-got_import func_8000DAA4, 0x28
+got_import fontSetWindowCoords, 0x28
 got_import func_8000DC0C, 0x2C
 got_import func_8000E7D8, 0x30
 got_import func_8000EF18, 0x34
@@ -68,10 +68,10 @@ glabel menu_71_func_48
 /* 0060 */ sw     $a0, 0x30($sp)
 /* 0064 */ sw     $a1, 0x34($sp)
 /* 0068 */ sw     $a2, 0x38($sp)
-/* 006C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 006C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0070 */ lw     $t6, 0x0($t6)
 /* 0074 */ lw     $t7, 0x0($t6)
-/* 0078 */ lw     $t9, 0x74($t7)  # D_8008C9F4[28]
+/* 0078 */ lw     $t9, 0x74($t7)  # gDLL_gameplay[28]
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x20($sp)
@@ -183,14 +183,14 @@ glabel menu_71_func_48
 /* 0224 */ b      .L22C
 /* 0228 */ addiu  $a2, $zero, 0xE
 .L22C:
-/* 022C */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 022C */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 0230 */ sw     $a2, 0x2C($sp)
 /* 0234 */ subu   $a0, $v1, $v0
 /* 0238 */ lw     $t5, 0x0($t5)
 /* 023C */ andi   $t4, $a0, 0xFF
 /* 0240 */ or     $a0, $t4, $zero
 /* 0244 */ lw     $t6, 0x0($t5)
-/* 0248 */ lw     $t9, 0x78($t6)  # D_8008C9F4[29]
+/* 0248 */ lw     $t9, 0x78($t6)  # gDLL_gameplay[29]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x20($sp)
@@ -221,7 +221,7 @@ glabel menu_71_func_48
 /* 02AC */ or     $a0, $a2, $zero
 /* 02B0 */ lw     $gp, 0x20($sp)
 .L2B4:
-/* 02B4 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 02B4 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 02B8 */ addiu  $t0, $zero, 0x8C
 /* 02BC */ sw     $t0, 0x10($sp)
 /* 02C0 */ addiu  $a0, $zero, 0x3

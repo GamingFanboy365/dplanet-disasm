@@ -23,7 +23,7 @@ got_import D_8008C958, 0x20
 got_import func_80024108, 0x24
 got_import dllLoad, 0x28
 got_import dllFree, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_amsfx, 0x30
 got_import func_80014670, 0x34
 got_import func_80022274, 0x38
 got_import func_80035000, 0x3C
@@ -220,7 +220,7 @@ glabel DBNatShield_update
 /* 0294 */ lw     $gp, 0x30($sp)
 /* 0298 */ sw     $zero, 0x10($sp)
 /* 029C */ sw     $zero, 0x14($sp)
-/* 02A0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02A0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02A4 */ sw     $zero, 0x18($sp)
 /* 02A8 */ or     $a0, $s0, $zero
 /* 02AC */ lw     $t6, 0x0($t6)
@@ -228,7 +228,7 @@ glabel DBNatShield_update
 /* 02B4 */ addiu  $a2, $zero, 0x7F
 /* 02B8 */ lw     $t0, 0x0($t6)
 /* 02BC */ or     $a3, $zero, $zero
-/* 02C0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 02C0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lbu    $v1, 0x5($s1)
@@ -329,11 +329,11 @@ glabel DBNatShield_free
 /* 0424 */ lw     $a1, 0x0($v0)
 /* 0428 */ beql   $a1, $zero, .L454
 /* 042C */ lw     $ra, 0x1C($sp)
-/* 0430 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0430 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0434 */ or     $a0, $a1, $zero
 /* 0438 */ lw     $t6, 0x0($t6)
 /* 043C */ lw     $t7, 0x0($t6)
-/* 0440 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0440 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lw     $gp, 0x18($sp)

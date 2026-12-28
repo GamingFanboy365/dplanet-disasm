@@ -16,25 +16,25 @@ dll_export DR_HighTop_func_2064  # 7
 dll_header_end
 
 dll_got
-got_import D_8008C9C8, 0x10
-got_import D_8008C9F0, 0x14
+got_import gDLL_objfsa, 0x10
+got_import gDLL_objcollide, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import sqrtf, 0x20
 got_import func_800053B0, 0x24
-got_import D_8008C9E4, 0x28
-got_import func_800160E0, 0x2C
-got_import func_80016110, 0x30
-got_import func_80016144, 0x34
+got_import gDLL_curves, 0x28
+got_import arctan2f, 0x2C
+got_import sinCosF_A, 0x30
+got_import sinCosF_B, 0x34
 got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
 got_import func_80028D2C, 0x40
 got_import func_80032A08, 0x44
 got_import func_80034BC0, 0x48
 got_import func_8001125C, 0x4C
-got_import D_8008C97C, 0x50
+got_import gDLL_animseq, 0x50
 got_import func_80014670, 0x54
-got_import func_800155C4, 0x58
+got_import mathRnd, 0x58
 got_import func_80034B54, 0x5C
 got_import func_80025F40, 0x60
 got_import func_80035000, 0x64
@@ -43,8 +43,8 @@ got_import func_80032238, 0x6C
 got_import func_800311E4, 0x70
 got_import func_80034804, 0x74
 got_import func_80014A80, 0x78
-got_import D_8008C9A4, 0x7C
-got_import D_8008C9C4, 0x80
+got_import gDLL_amsfx, 0x7C
+got_import gDLL_partfx, 0x80
 got_import func_800349B0, 0x84
 got_import func_80023D30, 0x88
 got_import func_80024D74, 0x8C
@@ -213,21 +213,21 @@ glabel DR_HighTop_setup
 /* 01E0 */ mul.s  $f8, $f4, $f6
 /* 01E4 */ swc1   $f8, 0x2C($v0)
 .L1E8:
-/* 01E8 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 01E8 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 01EC */ or     $a0, $s2, $zero
 /* 01F0 */ or     $a1, $s0, $zero
 /* 01F4 */ lw     $t3, 0x0($t3)
 /* 01F8 */ addiu  $a2, $zero, 0x9
 /* 01FC */ addiu  $a3, $zero, 0x1
 /* 0200 */ lw     $t6, 0x0($t3)
-/* 0204 */ lw     $t9, 0x4($t6)  # D_8008C9C8[0]
+/* 0204 */ lw     $t9, 0x4($t6)  # gDLL_objfsa[0]
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x28($sp)
 /* 0214 */ addiu  $s1, $s0, 0x4
 /* 0218 */ lui    $a1, 0x600
 /* 021C */ lw     $at, GOT_ro($gp)
-/* 0220 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0220 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0224 */ ori    $a1, $a1, 0x4
 /* 0228 */ lwc1   $f10, %lo(ro_4)($at)
 /* 022C */ sb     $zero, 0x25B($s0)
@@ -237,13 +237,13 @@ glabel DR_HighTop_setup
 /* 023C */ or     $a2, $zero, $zero
 /* 0240 */ or     $a3, $zero, $zero
 /* 0244 */ lw     $t7, 0x0($t0)
-/* 0248 */ lw     $t9, 0x4($t7)  # D_8008C9F0[0]
+/* 0248 */ lw     $t9, 0x4($t7)  # gDLL_objcollide[0]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x28($sp)
 /* 0258 */ addiu  $t8, $zero, 0x8
 /* 025C */ sw     $t8, 0x10($sp)
-/* 0260 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0260 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0264 */ lw     $a2, GOT_data($gp)
 /* 0268 */ lw     $a3, GOT_data($gp)
 /* 026C */ lw     $t1, 0x0($t1)
@@ -252,13 +252,13 @@ glabel DR_HighTop_setup
 /* 0278 */ lw     $t5, 0x0($t1)
 /* 027C */ addiu  $a2, $a2, %lo(data_80)
 /* 0280 */ addiu  $a3, $a3, %lo(data_98)
-/* 0284 */ lw     $t9, 0x8($t5)  # D_8008C9F0[1]
+/* 0284 */ lw     $t9, 0x8($t5)  # gDLL_objcollide[1]
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x28($sp)
 /* 0294 */ addiu  $t4, $sp, 0x60
 /* 0298 */ sw     $t4, 0x10($sp)
-/* 029C */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 029C */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 02A0 */ lw     $a2, GOT_data($gp)
 /* 02A4 */ lw     $a3, GOT_data($gp)
 /* 02A8 */ lw     $t2, 0x0($t2)
@@ -267,16 +267,16 @@ glabel DR_HighTop_setup
 /* 02B4 */ lw     $t3, 0x0($t2)
 /* 02B8 */ addiu  $a2, $a2, %lo(data_40)
 /* 02BC */ addiu  $a3, $a3, %lo(data_70)
-/* 02C0 */ lw     $t9, 0xC($t3)  # D_8008C9F0[2]
+/* 02C0 */ lw     $t9, 0xC($t3)  # gDLL_objcollide[2]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x28($sp)
 /* 02D0 */ or     $a0, $s2, $zero
 /* 02D4 */ or     $a1, $s1, $zero
-/* 02D8 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 02D8 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 02DC */ lw     $t6, 0x0($t6)
 /* 02E0 */ lw     $t0, 0x0($t6)
-/* 02E4 */ lw     $t9, 0x20($t0)  # D_8008C9F0[7]
+/* 02E4 */ lw     $t9, 0x20($t0)  # gDLL_objcollide[7]
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ lw     $gp, 0x28($sp)
@@ -402,12 +402,12 @@ glabel DR_HighTop_control
 /* 04C4 */ beqz   $t4, .L568
 /* 04C8 */ nop
 .L4CC:
-/* 04CC */ lw     $t5, GOT_D_8008C9E4($gp)
+/* 04CC */ lw     $t5, GOT_gDLL_curves($gp)
 /* 04D0 */ sw     $a2, 0x38($sp)
 /* 04D4 */ or     $a0, $a2, $zero
 /* 04D8 */ lw     $t5, 0x0($t5)
 /* 04DC */ lw     $t6, 0x0($t5)
-/* 04E0 */ lw     $t9, 0x90($t6)  # D_8008C9E4[35]
+/* 04E0 */ lw     $t9, 0x90($t6)  # gDLL_curves[35]
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x28($sp)
@@ -445,7 +445,7 @@ glabel DR_HighTop_control
 /* 0560 */ addiu  $a2, $s0, 0x870
 /* 0564 */ swc1   $f6, 0x44($sp)
 .L568:
-/* 0568 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0568 */ lw     $t9, GOT_arctan2f($gp)
 /* 056C */ lwc1   $f8, 0xC($s1)
 /* 0570 */ lwc1   $f10, 0x68($a2)
 /* 0574 */ lwc1   $f16, 0x14($s1)
@@ -456,7 +456,7 @@ glabel DR_HighTop_control
 /* 0588 */ lw     $gp, 0x28($sp)
 /* 058C */ negu   $a0, $v0
 /* 0590 */ sll    $t4, $a0, 16
-/* 0594 */ lw     $t9, GOT_func_80016110($gp)
+/* 0594 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0598 */ sh     $v0, 0x4E($sp)
 /* 059C */ sra    $a0, $t4, 16
 /* 05A0 */ jalr   $t9
@@ -467,7 +467,7 @@ glabel DR_HighTop_control
 /* 05B4 */ mul.s  $f8, $f4, $f6
 /* 05B8 */ swc1   $f8, 0x288($s0)
 /* 05BC */ lh     $a0, 0x4E($sp)
-/* 05C0 */ lw     $t9, GOT_func_80016144($gp)
+/* 05C0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 05C4 */ negu   $a0, $a0
 /* 05C8 */ sll    $t6, $a0, 16
 /* 05CC */ jalr   $t9
@@ -506,7 +506,7 @@ glabel DR_HighTop_control
 /* 0648 */ nop
 /* 064C */ add.s  $f4, $f4, $f6
 .L650:
-/* 0650 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0650 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0654 */ lw     $t1, GOT_bss($gp)
 /* 0658 */ lw     $t2, GOT_bss($gp)
 /* 065C */ lw     $t3, 0x0($t3)
@@ -517,7 +517,7 @@ glabel DR_HighTop_control
 /* 0670 */ lw     $t4, 0x0($t3)
 /* 0674 */ lw     $a3, GOT_D_8008C958($gp)
 /* 0678 */ mfc1   $a2, $f4
-/* 067C */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 067C */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 0680 */ lw     $a3, 0x0($a3)
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
@@ -573,13 +573,13 @@ glabel DR_HighTop_control
 /* 0750 */ slti   $at, $a3, 0xA
 /* 0754 */ beqz   $at, .L788
 /* 0758 */ sll    $t2, $a3, 1
-/* 075C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 075C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0760 */ or     $a0, $a3, $zero
 /* 0764 */ or     $a1, $s1, $zero
 /* 0768 */ lw     $t0, 0x0($t0)
 /* 076C */ addiu  $a2, $zero, -0x1
 /* 0770 */ lw     $t1, 0x0($t0)
-/* 0774 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0774 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0778 */ jalr   $t9
 /* 077C */ nop
 /* 0780 */ b      .L7A8
@@ -594,14 +594,14 @@ glabel DR_HighTop_control
 /* 07A0 */ lh     $a0, -0x14($t4)
 /* 07A4 */ lw     $gp, 0x28($sp)
 .L7A8:
-/* 07A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07AC */ or     $a0, $zero, $zero
 /* 07B0 */ addiu  $a1, $zero, 0x28
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
 /* 07BC */ bnez   $v0, .L804
 /* 07C0 */ lw     $gp, 0x28($sp)
-/* 07C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 07C8 */ or     $a0, $zero, $zero
 /* 07CC */ addiu  $a1, $zero, 0x4
 /* 07D0 */ jalr   $t9
@@ -632,7 +632,7 @@ glabel DR_HighTop_control
 /* 0830 */ nop
 /* 0834 */ sw     $v0, 0xA68($s0)
 .L838:
-/* 0838 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0838 */ lw     $t9, GOT_mathRnd($gp)
 /* 083C */ or     $a0, $zero, $zero
 /* 0840 */ addiu  $a1, $zero, 0x1
 /* 0844 */ jalr   $t9
@@ -650,11 +650,11 @@ glabel DR_HighTop_control
 /* 0874 */ lw     $gp, 0x28($sp)
 /* 0878 */ or     $a0, $s1, $zero
 /* 087C */ or     $a1, $s0, $zero
-/* 0880 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0880 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0884 */ addiu  $a2, $zero, 0x3
 /* 0888 */ lw     $t0, 0x0($t0)
 /* 088C */ lw     $t1, 0x0($t0)
-/* 0890 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0890 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0894 */ jalr   $t9
 /* 0898 */ nop
 /* 089C */ lw     $gp, 0x28($sp)
@@ -967,7 +967,7 @@ glabel DR_HighTop_func_C44
 /* 0CF4 */ addiu  $v1, $zero, 0x1
 .LCF8:
 /* 0CF8 */ lw     $t0, GOT_data($gp)
-/* 0CFC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0CFC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0D00 */ sll    $t9, $v1, 1
 /* 0D04 */ addiu  $t0, $t0, %lo(data_8)
 /* 0D08 */ addu   $t1, $t9, $t0
@@ -979,7 +979,7 @@ glabel DR_HighTop_func_C44
 /* 0D20 */ lw     $t3, 0x0($t2)
 /* 0D24 */ or     $a0, $s4, $zero
 /* 0D28 */ addiu  $a2, $zero, 0x7F
-/* 0D2C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0D2C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0D30 */ or     $a3, $zero, $zero
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
@@ -992,7 +992,7 @@ glabel DR_HighTop_func_C44
 /* 0D50 */ lui    $s2, 0x1
 /* 0D54 */ ori    $s2, $s2, 0x1
 /* 0D58 */ addiu  $fp, $zero, 0xC
-/* 0D5C */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0D5C */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0D60 */ addiu  $s1, $sp, 0x64
 /* 0D64 */ lwc1   $f20, %lo(ro_8)($at)
 /* 0D68 */ addiu  $s7, $s7, %lo(data_C)
@@ -1000,7 +1000,7 @@ glabel DR_HighTop_func_C44
 /* 0D6C */ andi   $t4, $s0, 0x1
 /* 0D70 */ beqz   $t4, .LE54
 /* 0D74 */ or     $s6, $s0, $zero
-/* 0D78 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0D78 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0D7C */ sw     $zero, 0x10($sp)
 /* 0D80 */ sw     $zero, 0x14($sp)
 /* 0D84 */ lw     $t5, 0x0($t5)
@@ -1009,7 +1009,7 @@ glabel DR_HighTop_func_C44
 /* 0D90 */ lw     $t6, 0x0($t5)
 /* 0D94 */ lhu    $a1, 0x0($s7)
 /* 0D98 */ addiu  $a2, $zero, 0x7F
-/* 0D9C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0D9C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0DA0 */ or     $a3, $zero, $zero
 /* 0DA4 */ jalr   $t9
 /* 0DA8 */ nop
@@ -1018,7 +1018,7 @@ glabel DR_HighTop_func_C44
 /* 0DB4 */ lw     $gp, 0x4C($sp)
 /* 0DB8 */ addiu  $a0, $zero, 0x2
 /* 0DBC */ addiu  $a1, $zero, 0x6
-/* 0DC0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DC0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DC4 */ mflo   $t8
 /* 0DC8 */ addu   $v1, $t7, $t8
 /* 0DCC */ lwc1   $f4, 0x978($v1)
@@ -1034,7 +1034,7 @@ glabel DR_HighTop_func_C44
 /* 0DF4 */ beqz   $t0, .LE54
 /* 0DF8 */ andi   $s0, $v0, 0xFF
 .LDFC:
-/* 0DFC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DFC */ lw     $t9, GOT_mathRnd($gp)
 /* 0E00 */ or     $a0, $zero, $zero
 /* 0E04 */ addiu  $a1, $zero, 0x1
 /* 0E08 */ jalr   $t9
@@ -1046,7 +1046,7 @@ glabel DR_HighTop_func_C44
 /* 0E20 */ lw     $t3, 0x0($t2)
 /* 0E24 */ lw     $gp, 0x4C($sp)
 /* 0E28 */ or     $a0, $s4, $zero
-/* 0E2C */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0E2C */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0E30 */ addiu  $a1, $v0, 0x67D
 /* 0E34 */ or     $a2, $s1, $zero
 /* 0E38 */ jalr   $t9
@@ -1375,7 +1375,7 @@ glabel DR_HighTop_func_10F4
 /* 12E4 */ lh     $a0, 0x2($t4)
 /* 12E8 */ blez   $a0, .L1328
 /* 12EC */ nop
-/* 12F0 */ lw     $t9, GOT_func_80016110($gp)
+/* 12F0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 12F4 */ sw     $a3, 0x24($sp)
 /* 12F8 */ swc1   $f12, 0x38($sp)
 /* 12FC */ jalr   $t9
@@ -1390,7 +1390,7 @@ glabel DR_HighTop_func_10F4
 /* 1320 */ b      .L135C
 /* 1324 */ sub.s  $f12, $f12, $f10
 .L1328:
-/* 1328 */ lw     $t9, GOT_func_80016110($gp)
+/* 1328 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 132C */ sw     $a3, 0x24($sp)
 /* 1330 */ swc1   $f12, 0x38($sp)
 /* 1334 */ jalr   $t9
@@ -1571,13 +1571,13 @@ glabel DR_HighTop_func_14D0
 /* 15B4 */ addiu  $at, $zero, 0x3
 /* 15B8 */ bne    $v0, $at, .L15F4
 /* 15BC */ nop
-/* 15C0 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 15C0 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 15C4 */ addiu  $a0, $zero, 0x3
 /* 15C8 */ or     $a1, $s0, $zero
 /* 15CC */ lw     $t9, 0x0($t9)
 /* 15D0 */ addiu  $a2, $zero, -0x1
 /* 15D4 */ lw     $t0, 0x0($t9)
-/* 15D8 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 15D8 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 15DC */ jalr   $t9
 /* 15E0 */ nop
 /* 15E4 */ lw     $v0, 0xA68($s1)
@@ -1603,7 +1603,7 @@ glabel DR_HighTop_func_14D0
 /* 1630 */ sh     $zero, 0x4($s0)
 /* 1634 */ sh     $zero, 0x2($s0)
 /* 1638 */ lw     $t1, 0x0($s2)
-/* 163C */ lw     $t3, GOT_D_8008C97C($gp)
+/* 163C */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 1640 */ lui    $at, 0x100
 /* 1644 */ or     $t2, $t1, $at
 /* 1648 */ sb     $zero, 0x25B($s2)
@@ -1613,7 +1613,7 @@ glabel DR_HighTop_func_14D0
 /* 1658 */ or     $a1, $s0, $zero
 /* 165C */ lw     $t4, 0x0($t3)
 /* 1660 */ addiu  $a2, $zero, -0x1
-/* 1664 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 1664 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 1668 */ jalr   $t9
 /* 166C */ nop
 /* 1670 */ lw     $v0, 0xA68($s1)
@@ -1749,13 +1749,13 @@ glabel DR_HighTop_func_1798
 /* 1838 */ b      .L196C
 /* 183C */ lw     $gp, 0x20($sp)
 .L1840:
-/* 1840 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1840 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1844 */ or     $a0, $s0, $zero
 /* 1848 */ or     $a1, $a3, $zero
 /* 184C */ lw     $t8, 0x0($t8)
 /* 1850 */ addiu  $a2, $zero, 0x8
 /* 1854 */ lw     $t9, 0x0($t8)
-/* 1858 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 1858 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 185C */ jalr   $t9
 /* 1860 */ nop
 /* 1864 */ b      .L196C
@@ -1769,11 +1769,11 @@ glabel DR_HighTop_func_1798
 /* 1880 */ lw     $gp, 0x20($sp)
 /* 1884 */ addiu  $a0, $zero, 0x4
 /* 1888 */ or     $a1, $s0, $zero
-/* 188C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 188C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 1890 */ addiu  $a2, $zero, -0x1
 /* 1894 */ lw     $t0, 0x0($t0)
 /* 1898 */ lw     $t1, 0x0($t0)
-/* 189C */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 189C */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 18A0 */ jalr   $t9
 /* 18A4 */ nop
 /* 18A8 */ b      .L196C
@@ -1794,37 +1794,37 @@ glabel DR_HighTop_func_1798
 /* 18E0 */ lw     $gp, 0x20($sp)
 /* 18E4 */ lw     $a3, 0x2C($sp)
 /* 18E8 */ lbu    $t2, 0x9A($v0)
-/* 18EC */ lw     $t4, GOT_D_8008C9E4($gp)
+/* 18EC */ lw     $t4, GOT_gDLL_curves($gp)
 /* 18F0 */ addiu  $a0, $a3, 0x870
 /* 18F4 */ ori    $t3, $t2, 0x1
 /* 18F8 */ sb     $t3, 0x9A($v0)
 /* 18FC */ lw     $t4, 0x0($t4)
 /* 1900 */ lw     $t5, 0x0($t4)
-/* 1904 */ lw     $t9, 0x90($t5)  # D_8008C9E4[35]
+/* 1904 */ lw     $t9, 0x90($t5)  # gDLL_curves[35]
 /* 1908 */ jalr   $t9
 /* 190C */ nop
 /* 1910 */ b      .L196C
 /* 1914 */ lw     $gp, 0x20($sp)
 .L1918:
-/* 1918 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 1918 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 191C */ addiu  $a0, $zero, 0x7
 /* 1920 */ or     $a1, $s0, $zero
 /* 1924 */ lw     $t6, 0x0($t6)
 /* 1928 */ addiu  $a2, $zero, -0x1
 /* 192C */ lw     $t7, 0x0($t6)
-/* 1930 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 1930 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
 /* 193C */ b      .L196C
 /* 1940 */ lw     $gp, 0x20($sp)
 .L1944:
-/* 1944 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1944 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1948 */ or     $a0, $s0, $zero
 /* 194C */ or     $a1, $a3, $zero
 /* 1950 */ lw     $t8, 0x0($t8)
 /* 1954 */ addiu  $a2, $zero, 0x7
 /* 1958 */ lw     $t0, 0x0($t8)
-/* 195C */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 195C */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 1960 */ jalr   $t9
 /* 1964 */ nop
 /* 1968 */ lw     $gp, 0x20($sp)
@@ -1858,7 +1858,7 @@ glabel DR_HighTop_func_1984
 /* 19CC */ addiu  $a1, $zero, 0x3E8
 /* 19D0 */ ori    $t0, $t9, 0x40
 /* 19D4 */ sb     $t0, 0xA74($s0)
-/* 19D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 19D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 19DC */ jalr   $t9
 /* 19E0 */ nop
 /* 19E4 */ lw     $gp, 0x30($sp)
@@ -1896,7 +1896,7 @@ glabel DR_HighTop_func_1984
 /* 1A5C */ beqz   $at, .L1B08
 /* 1A60 */ nop
 /* 1A64 */ div    $zero, $v0, $v1
-/* 1A68 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A68 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A6C */ mflo   $t3
 /* 1A70 */ subu   $a1, $v1, $t3
 /* 1A74 */ bnez   $v1, .L1A80
@@ -1914,7 +1914,7 @@ glabel DR_HighTop_func_1984
 /* 1A9C */ nop
 /* 1AA0 */ bnez   $v0, .L1B08
 /* 1AA4 */ lw     $gp, 0x30($sp)
-/* 1AA8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1AA8 */ lw     $t9, GOT_mathRnd($gp)
 /* 1AAC */ or     $a0, $zero, $zero
 /* 1AB0 */ addiu  $a1, $zero, 0x3
 /* 1AB4 */ jalr   $t9
@@ -1923,7 +1923,7 @@ glabel DR_HighTop_func_1984
 /* 1AC0 */ sll    $t4, $v0, 1
 /* 1AC4 */ or     $a0, $s1, $zero
 /* 1AC8 */ lw     $t5, GOT_data($gp)
-/* 1ACC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1ACC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1AD0 */ addiu  $a2, $zero, 0x7F
 /* 1AD4 */ addiu  $t5, $t5, %lo(data_0)
 /* 1AD8 */ addu   $t6, $t4, $t5
@@ -1934,7 +1934,7 @@ glabel DR_HighTop_func_1984
 /* 1AEC */ sw     $zero, 0x10($sp)
 /* 1AF0 */ lw     $t8, 0x0($t7)
 /* 1AF4 */ or     $a3, $zero, $zero
-/* 1AF8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 1AF8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 1AFC */ jalr   $t9
 /* 1B00 */ nop
 /* 1B04 */ lw     $gp, 0x30($sp)
@@ -1958,7 +1958,7 @@ glabel DR_HighTop_func_1984
 /* 1B48 */ addiu  $a1, $zero, 0x3E8
 /* 1B4C */ lwc1   $f6, %lo(ro_58)($at)
 /* 1B50 */ swc1   $f6, 0x298($t4)
-/* 1B54 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B54 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B58 */ jalr   $t9
 /* 1B5C */ nop
 /* 1B60 */ lw     $gp, 0x30($sp)
@@ -2013,7 +2013,7 @@ glabel DR_HighTop_func_1984
 /* 1C14 */ addiu  $a1, $zero, 0x64
 /* 1C18 */ ori    $t0, $t9, 0x1
 /* 1C1C */ sb     $t0, 0x861($s0)
-/* 1C20 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1C20 */ lw     $t9, GOT_mathRnd($gp)
 /* 1C24 */ sw     $v1, 0x38($sp)
 /* 1C28 */ jalr   $t9
 /* 1C2C */ nop
@@ -2042,13 +2042,13 @@ glabel DR_HighTop_func_1984
 /* 1C80 */ nop
 /* 1C84 */ bc1fl  .L1CB8
 /* 1C88 */ or     $v0, $zero, $zero
-/* 1C8C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 1C8C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 1C90 */ addiu  $a0, $zero, 0x9
 /* 1C94 */ or     $a1, $s1, $zero
 /* 1C98 */ lw     $t2, 0x0($t2)
 /* 1C9C */ addiu  $a2, $zero, -0x1
 /* 1CA0 */ lw     $t3, 0x0($t2)
-/* 1CA4 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 1CA4 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 1CA8 */ jalr   $t9
 /* 1CAC */ nop
 /* 1CB0 */ lw     $gp, 0x30($sp)
@@ -2141,7 +2141,7 @@ glabel DR_HighTop_func_1D8C
 /* 1DE0 */ lbu    $t4, 0xA74($v0)
 /* 1DE4 */ lbu    $t6, 0x861($v0)
 /* 1DE8 */ ori    $t2, $t0, 0x40
-/* 1DEC */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 1DEC */ lw     $t8, GOT_gDLL_curves($gp)
 /* 1DF0 */ sh     $t2, 0xA6C($v0)
 /* 1DF4 */ ori    $t3, $t2, 0x20
 /* 1DF8 */ andi   $t5, $t4, 0xFFBF
@@ -2153,7 +2153,7 @@ glabel DR_HighTop_func_1D8C
 /* 1E10 */ lw     $t8, 0x0($t8)
 /* 1E14 */ or     $a1, $a3, $zero
 /* 1E18 */ lw     $t9, 0x0($t8)
-/* 1E1C */ lw     $t9, 0xA8($t9)  # D_8008C9E4[41]
+/* 1E1C */ lw     $t9, 0xA8($t9)  # gDLL_curves[41]
 /* 1E20 */ jalr   $t9
 /* 1E24 */ nop
 /* 1E28 */ lw     $gp, 0x18($sp)
@@ -2291,14 +2291,14 @@ glabel DR_HighTop_func_1E94
 /* 2000 */ b      .L2050
 /* 2004 */ addiu  $v0, $zero, 0x2
 .L2008:
-/* 2008 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2008 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 200C */ or     $a0, $s0, $zero
 /* 2010 */ or     $a1, $s1, $zero
 /* 2014 */ lw     $t4, 0x0($t4)
 /* 2018 */ lw     $a2, 0x38($sp)
 /* 201C */ addiu  $a3, $zero, 0x1
 /* 2020 */ lw     $t5, 0x0($t4)
-/* 2024 */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 2024 */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 2028 */ jalr   $t9
 /* 202C */ nop
 /* 2030 */ lw     $gp, 0x20($sp)

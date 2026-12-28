@@ -17,21 +17,21 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import func_80023914, 0x18
 got_import func_8002394C, 0x1C
 got_import func_80004A60, 0x20
 got_import D_8008C958, 0x24
-got_import func_800160E0, 0x28
+got_import arctan2f, 0x28
 got_import func_80016298, 0x2C
 got_import func_800233F4, 0x30
 got_import func_800213EC, 0x34
 got_import func_80022338, 0x38
-got_import D_8008C9C4, 0x3C
+got_import gDLL_partfx, 0x3C
 got_import func_80035000, 0x40
 got_import func_80031080, 0x44
-got_import D_8008C9B4, 0x48
-got_import func_80015DAC, 0x4C
+got_import gDLL_expgfx, 0x48
+got_import vec3fRotate, 0x4C
 dll_gp_relocs
     .word WLFireFly_setup
     .word WLFireFly_control
@@ -120,14 +120,14 @@ glabel WLFireFly_setup
 /* 010C */ sb     $zero, 0x67($s0)
 /* 0110 */ swc1   $f16, 0x48($s0)
 /* 0114 */ swc1   $f18, 0x40($s0)
-/* 0118 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0118 */ lw     $t9, GOT_mathRnd($gp)
 /* 011C */ sw     $a2, 0x34($sp)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
 /* 012C */ sh     $v0, 0x62($s0)
 /* 0130 */ or     $a0, $zero, $zero
-/* 0134 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0134 */ lw     $t9, GOT_mathRnd($gp)
 /* 0138 */ ori    $a1, $zero, 0xFDE8
 /* 013C */ jalr   $t9
 /* 0140 */ nop
@@ -243,7 +243,7 @@ glabel WLFireFly_control
 /* 02E0 */ mul.s  $f10, $f6, $f8
 /* 02E4 */ add.s  $f18, $f16, $f10
 /* 02E8 */ swc1   $f18, 0x40($s0)
-/* 02EC */ lw     $t9, GOT_func_800160E0($gp)
+/* 02EC */ lw     $t9, GOT_arctan2f($gp)
 /* 02F0 */ lwc1   $f16, 0x88($s1)
 /* 02F4 */ lwc1   $f8, 0x14($s1)
 /* 02F8 */ lwc1   $f6, 0x80($s1)
@@ -320,7 +320,7 @@ glabel WLFireFly_control
 /* 0408 */ swc1   $f6, 0xC($v0)
 /* 040C */ lwc1   $f8, 0x14($s1)
 /* 0410 */ swc1   $f8, 0x10($v0)
-/* 0414 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0414 */ lw     $t9, GOT_mathRnd($gp)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lw     $a0, 0x38($sp)
@@ -384,7 +384,7 @@ glabel WLFireFly_control
 /* 04F0 */ bne    $v0, $at, .L56C
 /* 04F4 */ nop
 .L4F8:
-/* 04F8 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 04F8 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 04FC */ addiu  $t2, $zero, -0x1
 /* 0500 */ sw     $t2, 0x10($sp)
 /* 0504 */ lw     $t3, 0x0($t3)
@@ -393,14 +393,14 @@ glabel WLFireFly_control
 /* 0510 */ lw     $t4, 0x0($t3)
 /* 0514 */ addiu  $a1, $zero, 0x19E
 /* 0518 */ or     $a2, $zero, $zero
-/* 051C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 051C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0520 */ addiu  $a3, $zero, 0x1
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ lw     $gp, 0x28($sp)
 /* 0530 */ addiu  $t5, $zero, -0x1
 /* 0534 */ sw     $t5, 0x10($sp)
-/* 0538 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 0538 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 053C */ sw     $zero, 0x14($sp)
 /* 0540 */ or     $a0, $s1, $zero
 /* 0544 */ lw     $t6, 0x0($t6)
@@ -408,13 +408,13 @@ glabel WLFireFly_control
 /* 054C */ or     $a2, $zero, $zero
 /* 0550 */ lw     $t7, 0x0($t6)
 /* 0554 */ addiu  $a3, $zero, 0x1
-/* 0558 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0558 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 055C */ jalr   $t9
 /* 0560 */ nop
 /* 0564 */ b      .L5DC
 /* 0568 */ lw     $gp, 0x28($sp)
 .L56C:
-/* 056C */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 056C */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0570 */ addiu  $t8, $zero, -0x1
 /* 0574 */ sw     $t8, 0x10($sp)
 /* 0578 */ lw     $t0, 0x0($t0)
@@ -423,14 +423,14 @@ glabel WLFireFly_control
 /* 0584 */ lw     $t1, 0x0($t0)
 /* 0588 */ addiu  $a1, $zero, 0x1BB
 /* 058C */ or     $a2, $zero, $zero
-/* 0590 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0590 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0594 */ addiu  $a3, $zero, 0x1
 /* 0598 */ jalr   $t9
 /* 059C */ nop
 /* 05A0 */ lw     $gp, 0x28($sp)
 /* 05A4 */ addiu  $t2, $zero, -0x1
 /* 05A8 */ sw     $t2, 0x10($sp)
-/* 05AC */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 05AC */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 05B0 */ sw     $zero, 0x14($sp)
 /* 05B4 */ or     $a0, $s1, $zero
 /* 05B8 */ lw     $t3, 0x0($t3)
@@ -438,7 +438,7 @@ glabel WLFireFly_control
 /* 05C0 */ or     $a2, $zero, $zero
 /* 05C4 */ lw     $t4, 0x0($t3)
 /* 05C8 */ addiu  $a3, $zero, 0x1
-/* 05CC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 05CC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x28($sp)
@@ -473,7 +473,7 @@ glabel WLFireFly_control
 /* 0644 */ addiu  $at, $zero, 0x4
 /* 0648 */ bnel   $v0, $at, .L690
 /* 064C */ addiu  $at, $zero, 0x3
-/* 0650 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0650 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0654 */ addiu  $t6, $zero, -0x1
 /* 0658 */ sw     $t6, 0x10($sp)
 /* 065C */ lw     $t7, 0x0($t7)
@@ -482,7 +482,7 @@ glabel WLFireFly_control
 /* 0668 */ lw     $t8, 0x0($t7)
 /* 066C */ addiu  $a1, $zero, 0x19F
 /* 0670 */ or     $a2, $zero, $zero
-/* 0674 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0674 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0678 */ addiu  $a3, $zero, 0x1
 /* 067C */ jalr   $t9
 /* 0680 */ nop
@@ -492,7 +492,7 @@ glabel WLFireFly_control
 .L690:
 /* 0690 */ bnel   $v0, $at, .L6D8
 /* 0694 */ addiu  $at, $zero, 0x5
-/* 0698 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0698 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 069C */ addiu  $t0, $zero, -0x1
 /* 06A0 */ sw     $t0, 0x10($sp)
 /* 06A4 */ lw     $t1, 0x0($t1)
@@ -501,7 +501,7 @@ glabel WLFireFly_control
 /* 06B0 */ lw     $t2, 0x0($t1)
 /* 06B4 */ addiu  $a1, $zero, 0x1BC
 /* 06B8 */ or     $a2, $zero, $zero
-/* 06BC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 06BC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 06C0 */ addiu  $a3, $zero, 0x1
 /* 06C4 */ jalr   $t9
 /* 06C8 */ nop
@@ -511,7 +511,7 @@ glabel WLFireFly_control
 .L6D8:
 /* 06D8 */ bne    $v0, $at, .L718
 /* 06DC */ nop
-/* 06E0 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 06E0 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 06E4 */ addiu  $t3, $zero, -0x1
 /* 06E8 */ sw     $t3, 0x10($sp)
 /* 06EC */ lw     $t4, 0x0($t4)
@@ -520,7 +520,7 @@ glabel WLFireFly_control
 /* 06F8 */ lw     $t5, 0x0($t4)
 /* 06FC */ addiu  $a1, $zero, 0x1BC
 /* 0700 */ or     $a2, $zero, $zero
-/* 0704 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0704 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0708 */ addiu  $a3, $zero, 0x1
 /* 070C */ jalr   $t9
 /* 0710 */ nop
@@ -628,10 +628,10 @@ glabel WLFireFly_free
 /* 086C */ nop
 /* 0870 */ lw     $gp, 0x18($sp)
 /* 0874 */ lw     $a0, 0x20($sp)
-/* 0878 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0878 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 087C */ lw     $t7, 0x0($t7)
 /* 0880 */ lw     $t8, 0x0($t7)
-/* 0884 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0884 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0888 */ jalr   $t9
 /* 088C */ nop
 /* 0890 */ lw     $gp, 0x18($sp)
@@ -684,7 +684,7 @@ glabel WLFireFly_func_8C8
 /* 092C */ swc1   $f4, 0xC($v1)
 /* 0930 */ swc1   $f6, 0x1C($v1)
 /* 0934 */ swc1   $f8, 0x2C($v1)
-/* 0938 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0938 */ lw     $t9, GOT_mathRnd($gp)
 /* 093C */ sw     $v1, 0x24($sp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
@@ -719,7 +719,7 @@ glabel WLFireFly_func_98C
 /* 09B0 */ mtc1   $zero, $f4
 /* 09B4 */ lh     $a1, 0x64($s0)
 /* 09B8 */ swc1   $f4, 0x34($s0)
-/* 09BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 09BC */ lw     $t9, GOT_mathRnd($gp)
 /* 09C0 */ negu   $a0, $a1
 /* 09C4 */ jalr   $t9
 /* 09C8 */ nop
@@ -738,7 +738,7 @@ glabel WLFireFly_func_98C
 /* 09FC */ swc1   $f16, 0x3C($s0)
 /* 0A00 */ trunc.w.s $f18, $f0
 .LA04:
-/* 0A04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A04 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A08 */ addiu  $a0, $zero, 0x14
 /* 0A0C */ mfc1   $a1, $f18
 /* 0A10 */ nop
@@ -752,7 +752,7 @@ glabel WLFireFly_func_98C
 /* 0A30 */ sub.s  $f10, $f4, $f8
 /* 0A34 */ swc1   $f10, 0x3C($s0)
 .LA38:
-/* 0A38 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A38 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A3C */ addiu  $a0, $zero, 0xBB8
 /* 0A40 */ addiu  $a1, $zero, 0x1388
 /* 0A44 */ jalr   $t9
@@ -764,7 +764,7 @@ glabel WLFireFly_func_98C
 /* 0A5C */ sh     $t2, 0x60($s0)
 /* 0A60 */ lui    $at, 0x3F80
 /* 0A64 */ mtc1   $at, $f16
-/* 0A68 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0A68 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0A6C */ sh     $zero, 0x30($sp)
 /* 0A70 */ sh     $zero, 0x2E($sp)
 /* 0A74 */ swc1   $f0, 0x38($sp)

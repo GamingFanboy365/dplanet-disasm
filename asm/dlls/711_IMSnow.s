@@ -31,7 +31,7 @@ dll_header_end
 dll_got
 got_import bzero, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9F0, 0x18
+got_import gDLL_objcollide, 0x18
 got_import func_80023D30, 0x1C
 got_import func_80030EF0, 0x20
 got_import func_8003CD7C, 0x24
@@ -39,19 +39,19 @@ got_import func_800147EC, 0x28
 got_import func_80026B84, 0x2C
 got_import func_80023914, 0x30
 got_import func_8001621C, 0x34
-got_import func_80014ED0, 0x38
-got_import D_8008C9A4, 0x3C
+got_import mtxfTransformPoint, 0x38
+got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
 got_func   IMSnow_func_1760, 0x44
-got_import D_8008C998, 0x48
+got_import gDLL_race, 0x48
 got_import func_8004454C, 0x4C
 got_import D_8008C958, 0x50
-got_import func_800160E0, 0x54
+got_import arctan2f, 0x54
 got_import func_80058680, 0x58
 got_import D_8008C950, 0x5C
-got_import func_800158FC, 0x60
+got_import mtxfFromInverseTransform, 0x60
 got_import D_8008C960, 0x64
-got_import D_8008C9B4, 0x68
+got_import gDLL_expgfx, 0x68
 got_import func_80035000, 0x6C
 got_import func_80031F6C, 0x70
 got_import func_80031080, 0x74
@@ -61,12 +61,12 @@ got_import func_80014670, 0x80
 got_import sqrtf, 0x84
 got_import func_80044448, 0x88
 got_import func_80041328, 0x8C
-got_import D_8008C9C4, 0x90
-got_import func_800155C4, 0x94
-got_import func_800156B8, 0x98
+got_import gDLL_partfx, 0x90
+got_import mathRnd, 0x94
+got_import mtxfFromTransform, 0x98
 got_import func_800239C0, 0x9C
-got_import func_80016110, 0xA0
-got_import func_80016144, 0xA4
+got_import sinCosF_A, 0xA0
+got_import sinCosF_B, 0xA4
 got_import func_80010FC8, 0xA8
 got_import func_800110CC, 0xAC
 got_import func_80025F40, 0xB0
@@ -150,7 +150,7 @@ glabel IMSnow_setup
 /* 00A4 */ lui    $a2, 0x4
 /* 00A8 */ lw     $at, GOT_data($gp)
 /* 00AC */ lw     $t3, GOT_text($gp)
-/* 00B0 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 00B0 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 00B4 */ sw     $v0, %lo(data_A8)($at)
 /* 00B8 */ lh     $t2, 0x3CC($s0)
 /* 00BC */ addiu  $t3, $t3, %lo(IMSnow_func_3598)
@@ -162,13 +162,13 @@ glabel IMSnow_setup
 /* 00D4 */ lw     $t5, 0x0($t4)
 /* 00D8 */ or     $a1, $zero, $zero
 /* 00DC */ addiu  $a3, $zero, 0x1
-/* 00E0 */ lw     $t9, 0x4($t5)  # D_8008C9F0[0]
+/* 00E0 */ lw     $t9, 0x4($t5)  # gDLL_objcollide[0]
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x28($sp)
 /* 00F0 */ addiu  $t6, $sp, 0x3C
 /* 00F4 */ sw     $t6, 0x10($sp)
-/* 00F8 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 00F8 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 00FC */ lw     $a2, GOT_data($gp)
 /* 0100 */ lw     $a3, GOT_data($gp)
 /* 0104 */ lw     $t7, 0x0($t7)
@@ -177,7 +177,7 @@ glabel IMSnow_setup
 /* 0110 */ lw     $t8, 0x0($t7)
 /* 0114 */ addiu  $a2, $a2, %lo(data_0)
 /* 0118 */ addiu  $a3, $a3, %lo(data_30)
-/* 011C */ lw     $t9, 0xC($t8)  # D_8008C9F0[2]
+/* 011C */ lw     $t9, 0xC($t8)  # gDLL_objcollide[2]
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $t0, 0x54($sp)
@@ -459,7 +459,7 @@ glabel IMSnow_control
 /* 0534 */ addiu  $t2, $sp, 0x74
 /* 0538 */ addiu  $t3, $sp, 0x70
 /* 053C */ lw     $s0, GOT_data($gp)
-/* 0540 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0540 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0544 */ addiu  $t4, $sp, 0x6C
 /* 0548 */ addiu  $s0, $s0, %lo(data_90)
 /* 054C */ lw     $a1, 0x0($s0)
@@ -499,7 +499,7 @@ glabel IMSnow_control
 /* 05D4 */ addiu  $t9, $sp, 0x70
 .L5D8:
 /* 05D8 */ sw     $t9, 0x14($sp)
-/* 05DC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 05DC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 05E0 */ lw     $a1, 0xC($s0)
 /* 05E4 */ lw     $a2, 0x10($s0)
 /* 05E8 */ lw     $a3, 0x14($s0)
@@ -534,22 +534,22 @@ glabel IMSnow_control
 .L658:
 /* 0658 */ beql   $a0, $zero, .L684
 /* 065C */ lw     $a0, 0x3BC($s1)
-/* 0660 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0660 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0664 */ lw     $t5, 0x0($s0)
 /* 0668 */ lw     $t6, 0x0($t5)
-/* 066C */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 066C */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ lw     $gp, 0x30($sp)
 /* 067C */ sw     $zero, 0x3B8($s1)
 /* 0680 */ lw     $a0, 0x3BC($s1)
 .L684:
-/* 0684 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0684 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0688 */ beql   $a0, $zero, .L6B0
 /* 068C */ lw     $a0, 0x3C0($s1)
 /* 0690 */ lw     $t7, 0x0($s0)
 /* 0694 */ lw     $t8, 0x0($t7)
-/* 0698 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0698 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ lw     $gp, 0x30($sp)
@@ -560,7 +560,7 @@ glabel IMSnow_control
 /* 06B4 */ lw     $a0, 0x2F4($s1)
 /* 06B8 */ lw     $t1, 0x0($s0)
 /* 06BC */ lw     $t2, 0x0($t1)
-/* 06C0 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 06C0 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 06C4 */ jalr   $t9
 /* 06C8 */ nop
 /* 06CC */ lw     $gp, 0x30($sp)
@@ -623,23 +623,23 @@ glabel IMSnow_control
 /* 079C */ b      .L7D0
 /* 07A0 */ addiu  $s0, $s1, 0x18
 .L7A4:
-/* 07A4 */ lw     $t9, GOT_D_8008C998($gp)
+/* 07A4 */ lw     $t9, GOT_gDLL_race($gp)
 /* 07A8 */ addiu  $s0, $s1, 0x18
 /* 07AC */ or     $a1, $s0, $zero
 /* 07B0 */ lw     $t9, 0x0($t9)
 /* 07B4 */ or     $a0, $s2, $zero
 /* 07B8 */ or     $a2, $zero, $zero
 /* 07BC */ lw     $t3, 0x0($t9)
-/* 07C0 */ lw     $t9, 0x10($t3)  # D_8008C998[3]
+/* 07C0 */ lw     $t9, 0x10($t3)  # gDLL_race[3]
 /* 07C4 */ jalr   $t9
 /* 07C8 */ nop
 /* 07CC */ lw     $gp, 0x30($sp)
 .L7D0:
-/* 07D0 */ lw     $t4, GOT_D_8008C998($gp)
+/* 07D0 */ lw     $t4, GOT_gDLL_race($gp)
 /* 07D4 */ or     $a0, $s0, $zero
 /* 07D8 */ lw     $t4, 0x0($t4)
 /* 07DC */ lw     $t5, 0x0($t4)
-/* 07E0 */ lw     $t9, 0x28($t5)  # D_8008C998[9]
+/* 07E0 */ lw     $t9, 0x28($t5)  # gDLL_race[9]
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ b      .L818
@@ -681,7 +681,7 @@ glabel IMSnow_control
 /* 0874 */ beqz   $t3, .LA14
 /* 0878 */ nop
 /* 087C */ lw     $at, GOT_ro($gp)
-/* 0880 */ lw     $t5, GOT_D_8008C998($gp)
+/* 0880 */ lw     $t5, GOT_gDLL_race($gp)
 /* 0884 */ addiu  $t4, $zero, 0x1
 /* 0888 */ lwc1   $f16, %lo(ro_24)($at)
 /* 088C */ lw     $at, GOT_D_8008C958($gp)
@@ -692,7 +692,7 @@ glabel IMSnow_control
 /* 08A0 */ lw     $t9, 0x0($t5)
 /* 08A4 */ mul.s  $f4, $f16, $f18
 /* 08A8 */ addiu  $s0, $s1, 0x18
-/* 08AC */ lw     $t9, 0x18($t9)  # D_8008C998[5]
+/* 08AC */ lw     $t9, 0x18($t9)  # gDLL_race[5]
 /* 08B0 */ or     $a1, $s0, $zero
 /* 08B4 */ or     $a0, $s1, $zero
 /* 08B8 */ addiu  $a3, $zero, 0x1
@@ -702,19 +702,19 @@ glabel IMSnow_control
 /* 08C8 */ lw     $gp, 0x30($sp)
 /* 08CC */ sw     $v0, 0x54($sp)
 /* 08D0 */ or     $a0, $s2, $zero
-/* 08D4 */ lw     $t6, GOT_D_8008C998($gp)
+/* 08D4 */ lw     $t6, GOT_gDLL_race($gp)
 /* 08D8 */ or     $a1, $s0, $zero
 /* 08DC */ lw     $t6, 0x0($t6)
 /* 08E0 */ lw     $t7, 0x0($t6)
-/* 08E4 */ lw     $t9, 0x14($t7)  # D_8008C998[4]
+/* 08E4 */ lw     $t9, 0x14($t7)  # gDLL_race[4]
 /* 08E8 */ jalr   $t9
 /* 08EC */ nop
 /* 08F0 */ lw     $gp, 0x30($sp)
 /* 08F4 */ or     $a0, $s0, $zero
-/* 08F8 */ lw     $t8, GOT_D_8008C998($gp)
+/* 08F8 */ lw     $t8, GOT_gDLL_race($gp)
 /* 08FC */ lw     $t8, 0x0($t8)
 /* 0900 */ lw     $t1, 0x0($t8)
-/* 0904 */ lw     $t9, 0x2C($t1)  # D_8008C998[10]
+/* 0904 */ lw     $t9, 0x2C($t1)  # gDLL_race[10]
 /* 0908 */ jalr   $t9
 /* 090C */ nop
 /* 0910 */ lw     $t2, 0x54($sp)
@@ -722,7 +722,7 @@ glabel IMSnow_control
 /* 0918 */ addiu  $t3, $s1, 0x2AC
 /* 091C */ bnel   $t2, $zero, .LF20
 /* 0920 */ lw     $ra, 0x34($sp)
-/* 0924 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0924 */ lw     $t9, GOT_arctan2f($gp)
 /* 0928 */ lwc1   $f6, 0xC($s2)
 /* 092C */ lwc1   $f8, 0xC($s1)
 /* 0930 */ lwc1   $f10, 0x14($s2)
@@ -795,7 +795,7 @@ glabel IMSnow_control
 /* 0A38 */ lw     $ra, 0x34($sp)
 .LA3C:
 /* 0A3C */ lw     $at, GOT_ro($gp)
-/* 0A40 */ lw     $t3, GOT_D_8008C998($gp)
+/* 0A40 */ lw     $t3, GOT_gDLL_race($gp)
 /* 0A44 */ addiu  $t2, $zero, 0x1
 /* 0A48 */ lwc1   $f8, %lo(ro_28)($at)
 /* 0A4C */ lw     $at, GOT_D_8008C958($gp)
@@ -806,7 +806,7 @@ glabel IMSnow_control
 /* 0A60 */ lw     $t4, 0x0($t3)
 /* 0A64 */ mul.s  $f16, $f8, $f10
 /* 0A68 */ addiu  $s0, $s1, 0x18
-/* 0A6C */ lw     $t9, 0x18($t4)  # D_8008C998[5]
+/* 0A6C */ lw     $t9, 0x18($t4)  # gDLL_race[5]
 /* 0A70 */ or     $a1, $s0, $zero
 /* 0A74 */ or     $a0, $s1, $zero
 /* 0A78 */ addiu  $a3, $zero, 0x1
@@ -816,26 +816,26 @@ glabel IMSnow_control
 /* 0A88 */ lw     $gp, 0x30($sp)
 /* 0A8C */ sw     $v0, 0x54($sp)
 /* 0A90 */ or     $a0, $s2, $zero
-/* 0A94 */ lw     $t5, GOT_D_8008C998($gp)
+/* 0A94 */ lw     $t5, GOT_gDLL_race($gp)
 /* 0A98 */ or     $a1, $s0, $zero
 /* 0A9C */ lw     $t5, 0x0($t5)
 /* 0AA0 */ lw     $t6, 0x0($t5)
-/* 0AA4 */ lw     $t9, 0x14($t6)  # D_8008C998[4]
+/* 0AA4 */ lw     $t9, 0x14($t6)  # gDLL_race[4]
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ lw     $gp, 0x30($sp)
 /* 0AB4 */ or     $a0, $s0, $zero
-/* 0AB8 */ lw     $t7, GOT_D_8008C998($gp)
+/* 0AB8 */ lw     $t7, GOT_gDLL_race($gp)
 /* 0ABC */ lw     $t7, 0x0($t7)
 /* 0AC0 */ lw     $t8, 0x0($t7)
-/* 0AC4 */ lw     $t9, 0x2C($t8)  # D_8008C998[10]
+/* 0AC4 */ lw     $t9, 0x2C($t8)  # gDLL_race[10]
 /* 0AC8 */ jalr   $t9
 /* 0ACC */ nop
 /* 0AD0 */ lw     $t1, 0x54($sp)
 /* 0AD4 */ lw     $gp, 0x30($sp)
 /* 0AD8 */ bnel   $t1, $zero, .LF20
 /* 0ADC */ lw     $ra, 0x34($sp)
-/* 0AE0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0AE0 */ lw     $t9, GOT_arctan2f($gp)
 /* 0AE4 */ lwc1   $f18, 0xC($s2)
 /* 0AE8 */ lwc1   $f4, 0xC($s1)
 /* 0AEC */ lwc1   $f6, 0x14($s2)
@@ -868,30 +868,30 @@ glabel IMSnow_control
 /* 0B50 */ andi   $t6, $v1, 0x8
 /* 0B54 */ beqz   $t6, .LBCC
 /* 0B58 */ nop
-/* 0B5C */ lw     $t7, GOT_D_8008C998($gp)
+/* 0B5C */ lw     $t7, GOT_gDLL_race($gp)
 /* 0B60 */ addiu  $s0, $s1, 0x18
 /* 0B64 */ or     $a1, $s0, $zero
 /* 0B68 */ lw     $t7, 0x0($t7)
 /* 0B6C */ or     $a0, $s2, $zero
 /* 0B70 */ lw     $t8, 0x0($t7)
-/* 0B74 */ lw     $t9, 0x14($t8)  # D_8008C998[4]
+/* 0B74 */ lw     $t9, 0x14($t8)  # gDLL_race[4]
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ lw     $gp, 0x30($sp)
 /* 0B84 */ sw     $v0, 0x3C4($s1)
 /* 0B88 */ or     $a0, $s0, $zero
-/* 0B8C */ lw     $t1, GOT_D_8008C998($gp)
+/* 0B8C */ lw     $t1, GOT_gDLL_race($gp)
 /* 0B90 */ lw     $t1, 0x0($t1)
 /* 0B94 */ lw     $t2, 0x0($t1)
-/* 0B98 */ lw     $t9, 0x2C($t2)  # D_8008C998[10]
+/* 0B98 */ lw     $t9, 0x2C($t2)  # gDLL_race[10]
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
 /* 0BA4 */ lw     $gp, 0x30($sp)
 /* 0BA8 */ or     $a0, $s0, $zero
-/* 0BAC */ lw     $t3, GOT_D_8008C998($gp)
+/* 0BAC */ lw     $t3, GOT_gDLL_race($gp)
 /* 0BB0 */ lw     $t3, 0x0($t3)
 /* 0BB4 */ lw     $t4, 0x0($t3)
-/* 0BB8 */ lw     $t9, 0x34($t4)  # D_8008C998[12]
+/* 0BB8 */ lw     $t9, 0x34($t4)  # gDLL_race[12]
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ nop
 /* 0BC4 */ lw     $gp, 0x30($sp)
@@ -1076,22 +1076,22 @@ glabel IMSnow_control
 /* 0E74 */ lw     $a0, 0x3B4($s1)
 /* 0E78 */ beql   $a0, $zero, .LEA4
 /* 0E7C */ lw     $a0, 0x3B8($s1)
-/* 0E80 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0E80 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0E84 */ lw     $t5, 0x0($s0)
 /* 0E88 */ lw     $t6, 0x0($t5)
-/* 0E8C */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0E8C */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0E90 */ jalr   $t9
 /* 0E94 */ nop
 /* 0E98 */ lw     $gp, 0x30($sp)
 /* 0E9C */ sw     $zero, 0x3B4($s1)
 /* 0EA0 */ lw     $a0, 0x3B8($s1)
 .LEA4:
-/* 0EA4 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0EA4 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0EA8 */ beql   $a0, $zero, .LED0
 /* 0EAC */ lw     $a0, 0x3BC($s1)
 /* 0EB0 */ lw     $t7, 0x0($s0)
 /* 0EB4 */ lw     $t8, 0x0($t7)
-/* 0EB8 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0EB8 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0EBC */ jalr   $t9
 /* 0EC0 */ nop
 /* 0EC4 */ lw     $gp, 0x30($sp)
@@ -1102,7 +1102,7 @@ glabel IMSnow_control
 /* 0ED4 */ lw     $a0, 0x3C0($s1)
 /* 0ED8 */ lw     $t1, 0x0($s0)
 /* 0EDC */ lw     $t2, 0x0($t1)
-/* 0EE0 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0EE0 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0EE4 */ jalr   $t9
 /* 0EE8 */ nop
 /* 0EEC */ lw     $gp, 0x30($sp)
@@ -1113,7 +1113,7 @@ glabel IMSnow_control
 /* 0EFC */ lw     $ra, 0x34($sp)
 /* 0F00 */ lw     $t3, 0x0($s0)
 /* 0F04 */ lw     $t4, 0x0($t3)
-/* 0F08 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 0F08 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0F0C */ jalr   $t9
 /* 0F10 */ nop
 /* 0F14 */ lw     $gp, 0x30($sp)
@@ -1155,7 +1155,7 @@ glabel IMSnow_update
 /* 0F90 */ lh     $t2, 0x3D0($s1)
 /* 0F94 */ negu   $t3, $t2
 /* 0F98 */ sh     $t3, 0x4($a1)
-/* 0F9C */ lw     $t9, GOT_func_800158FC($gp)
+/* 0F9C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 0FA0 */ jalr   $t9
 /* 0FA4 */ nop
 /* 0FA8 */ lw     $gp, 0x30($sp)
@@ -1188,7 +1188,7 @@ glabel IMSnow_update
 /* 1014 */ nop
 /* 1018 */ mul.s  $f16, $f10, $f0
 /* 101C */ swc1   $f8, 0x2C($s0)
-/* 1020 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1020 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1024 */ swc1   $f16, 0xBC($sp)
 /* 1028 */ lwc1   $f18, 0x28($s0)
 /* 102C */ lw     $a1, 0xBC($sp)
@@ -1217,7 +1217,7 @@ glabel IMSnow_update
 /* 1088 */ mtc1   $zero, $f0
 /* 108C */ addiu  $t9, $s1, 0x3B0
 /* 1090 */ sw     $t9, 0x18($sp)
-/* 1094 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1094 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1098 */ addiu  $t7, $s1, 0x3A8
 /* 109C */ addiu  $t8, $s1, 0x3AC
 /* 10A0 */ mfc1   $a1, $f0
@@ -1271,11 +1271,11 @@ glabel IMSnow_print
 /* 114C */ addiu  $at, $zero, -0x1
 /* 1150 */ bnel   $v0, $at, .L125C
 /* 1154 */ lb     $t0, 0x3DE($s0)
-/* 1158 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 1158 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 115C */ or     $a0, $s1, $zero
 /* 1160 */ lw     $t8, 0x0($t8)
 /* 1164 */ lw     $t9, 0x0($t8)
-/* 1168 */ lw     $t9, 0x2C($t9)  # D_8008C9B4[10]
+/* 1168 */ lw     $t9, 0x2C($t9)  # gDLL_expgfx[10]
 /* 116C */ jalr   $t9
 /* 1170 */ nop
 /* 1174 */ sb     $v0, 0x3B($sp)
@@ -1321,7 +1321,7 @@ glabel IMSnow_print
 /* 1210 */ lw     $gp, 0x30($sp)
 /* 1214 */ beql   $t6, $zero, .L12E4
 /* 1218 */ lw     $ra, 0x34($sp)
-/* 121C */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 121C */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 1220 */ sw     $zero, 0x10($sp)
 /* 1224 */ sw     $zero, 0x14($sp)
 /* 1228 */ lw     $t7, 0x0($t7)
@@ -1330,7 +1330,7 @@ glabel IMSnow_print
 /* 1234 */ lw     $t8, 0x0($t7)
 /* 1238 */ lw     $a1, 0x44($sp)
 /* 123C */ lw     $a2, 0x48($sp)
-/* 1240 */ lw     $t9, 0x1C($t8)  # D_8008C9B4[6]
+/* 1240 */ lw     $t9, 0x1C($t8)  # gDLL_expgfx[6]
 /* 1244 */ or     $a3, $zero, $zero
 /* 1248 */ jalr   $t9
 /* 124C */ nop
@@ -1395,12 +1395,12 @@ glabel IMSnow_free
 /* 131C */ lw     $a1, 0x3B4($v0)
 /* 1320 */ beql   $a1, $zero, .L1358
 /* 1324 */ lw     $a0, 0x3B8($v0)
-/* 1328 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1328 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 132C */ sw     $v0, 0x24($sp)
 /* 1330 */ or     $a0, $a1, $zero
 /* 1334 */ lw     $t7, 0x0($t7)
 /* 1338 */ lw     $t8, 0x0($t7)
-/* 133C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 133C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 1340 */ jalr   $t9
 /* 1344 */ nop
 /* 1348 */ lw     $v0, 0x24($sp)
@@ -1410,11 +1410,11 @@ glabel IMSnow_free
 .L1358:
 /* 1358 */ beql   $a0, $zero, .L138C
 /* 135C */ lw     $a0, 0x3BC($v0)
-/* 1360 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1360 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1364 */ sw     $v0, 0x24($sp)
 /* 1368 */ lw     $t0, 0x0($t0)
 /* 136C */ lw     $t1, 0x0($t0)
-/* 1370 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 1370 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 1374 */ jalr   $t9
 /* 1378 */ nop
 /* 137C */ lw     $v0, 0x24($sp)
@@ -1424,11 +1424,11 @@ glabel IMSnow_free
 .L138C:
 /* 138C */ beql   $a0, $zero, .L13C0
 /* 1390 */ lw     $a0, 0x3C0($v0)
-/* 1394 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1394 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1398 */ sw     $v0, 0x24($sp)
 /* 139C */ lw     $t2, 0x0($t2)
 /* 13A0 */ lw     $t3, 0x0($t2)
-/* 13A4 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 13A4 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 13A8 */ jalr   $t9
 /* 13AC */ nop
 /* 13B0 */ lw     $v0, 0x24($sp)
@@ -1438,11 +1438,11 @@ glabel IMSnow_free
 .L13C0:
 /* 13C0 */ beql   $a0, $zero, .L13F4
 /* 13C4 */ lw     $a0, 0x2F4($v0)
-/* 13C8 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 13C8 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 13CC */ sw     $v0, 0x24($sp)
 /* 13D0 */ lw     $t4, 0x0($t4)
 /* 13D4 */ lw     $t5, 0x0($t4)
-/* 13D8 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 13D8 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 13DC */ jalr   $t9
 /* 13E0 */ nop
 /* 13E4 */ lw     $v0, 0x24($sp)
@@ -1768,11 +1768,11 @@ glabel IMSnow_func_1760
 /* 1800 */ lw     $gp, 0x28($sp)
 /* 1804 */ or     $a0, $s0, $zero
 /* 1808 */ addiu  $a1, $s1, 0x18
-/* 180C */ lw     $t8, GOT_D_8008C998($gp)
+/* 180C */ lw     $t8, GOT_gDLL_race($gp)
 /* 1810 */ or     $a2, $zero, $zero
 /* 1814 */ lw     $t8, 0x0($t8)
 /* 1818 */ lw     $t9, 0x0($t8)
-/* 181C */ lw     $t9, 0x10($t9)  # D_8008C998[3]
+/* 181C */ lw     $t9, 0x10($t9)  # gDLL_race[3]
 /* 1820 */ jalr   $t9
 /* 1824 */ nop
 /* 1828 */ lwc1   $f10, 0xC($s0)
@@ -1868,7 +1868,7 @@ glabel IMSnow_func_1870
 /* 1970 */ nop
 /* 1974 */ bc1fl  .L19C4
 /* 1978 */ lui    $at, 0xBFC0
-/* 197C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 197C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 1980 */ addiu  $t6, $zero, -0x1
 /* 1984 */ sw     $t6, 0x10($sp)
 /* 1988 */ lw     $t7, 0x0($t7)
@@ -1877,7 +1877,7 @@ glabel IMSnow_func_1870
 /* 1994 */ lw     $t0, 0x0($t7)
 /* 1998 */ or     $a0, $s0, $zero
 /* 199C */ addiu  $a1, $zero, 0x12E
-/* 19A0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 19A0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 19A4 */ addiu  $a2, $sp, 0x6C
 /* 19A8 */ addiu  $a3, $zero, 0x4
 /* 19AC */ jalr   $t9
@@ -1893,7 +1893,7 @@ glabel IMSnow_func_1870
 /* 19D0 */ nop
 /* 19D4 */ bc1f   .L1A20
 /* 19D8 */ nop
-/* 19DC */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 19DC */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 19E0 */ addiu  $t1, $zero, -0x1
 /* 19E4 */ sw     $t1, 0x10($sp)
 /* 19E8 */ lw     $t2, 0x0($t2)
@@ -1902,7 +1902,7 @@ glabel IMSnow_func_1870
 /* 19F4 */ lw     $t3, 0x0($t2)
 /* 19F8 */ or     $a0, $s0, $zero
 /* 19FC */ addiu  $a1, $zero, 0x12F
-/* 1A00 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1A00 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1A04 */ addiu  $a2, $sp, 0x6C
 /* 1A08 */ addiu  $a3, $zero, 0x4
 /* 1A0C */ jalr   $t9
@@ -1917,7 +1917,7 @@ glabel IMSnow_func_1870
 /* 1A2C */ nop
 /* 1A30 */ bc1fl  .L1A74
 /* 1A34 */ lb     $t6, 0x2EF($s1)
-/* 1A38 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 1A38 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 1A3C */ addiu  $t4, $zero, -0x1
 /* 1A40 */ sw     $t4, 0x10($sp)
 /* 1A44 */ lw     $t5, 0x0($t5)
@@ -1926,7 +1926,7 @@ glabel IMSnow_func_1870
 /* 1A50 */ lw     $t8, 0x0($t5)
 /* 1A54 */ addiu  $a1, $zero, 0x130
 /* 1A58 */ addiu  $a2, $sp, 0x6C
-/* 1A5C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1A5C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1A60 */ addiu  $a3, $zero, 0x4
 /* 1A64 */ jalr   $t9
 /* 1A68 */ nop
@@ -1941,7 +1941,7 @@ glabel IMSnow_func_1870
 /* 1A84 */ beql   $v1, $zero, .L1ADC
 /* 1A88 */ lui    $at, 0x3F80
 .L1A8C:
-/* 1A8C */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 1A8C */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 1A90 */ addiu  $t7, $zero, -0x1
 /* 1A94 */ sw     $t7, 0x10($sp)
 /* 1A98 */ lw     $t0, 0x0($t0)
@@ -1950,7 +1950,7 @@ glabel IMSnow_func_1870
 /* 1AA4 */ lw     $t1, 0x0($t0)
 /* 1AA8 */ or     $a0, $s0, $zero
 /* 1AAC */ addiu  $a1, $zero, 0x131
-/* 1AB0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 1AB0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 1AB4 */ or     $a2, $zero, $zero
 /* 1AB8 */ addiu  $a3, $zero, 0x4
 /* 1ABC */ jalr   $t9
@@ -1979,7 +1979,7 @@ glabel IMSnow_func_1870
 /* 1B14 */ nop
 /* 1B18 */ bc1fl  .L1E88
 /* 1B1C */ lh     $t6, 0x3D8($s1)
-/* 1B20 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B20 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B24 */ or     $a0, $zero, $zero
 /* 1B28 */ addiu  $a1, $zero, 0x9B
 /* 1B2C */ jalr   $t9
@@ -1987,7 +1987,7 @@ glabel IMSnow_func_1870
 /* 1B34 */ lw     $gp, 0x30($sp)
 /* 1B38 */ lw     $t5, 0x4C($sp)
 /* 1B3C */ or     $a0, $zero, $zero
-/* 1B40 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B40 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B44 */ addu   $t8, $t5, $v0
 /* 1B48 */ sw     $t8, 0x4C($sp)
 /* 1B4C */ jalr   $t9
@@ -2042,7 +2042,7 @@ glabel IMSnow_func_1870
 /* 1C10 */ lw     $gp, 0x30($sp)
 /* 1C14 */ sw     $zero, 0x10($sp)
 /* 1C18 */ sw     $zero, 0x14($sp)
-/* 1C1C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1C1C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 1C20 */ sw     $zero, 0x18($sp)
 /* 1C24 */ lw     $a3, GOT_bss($gp)
 /* 1C28 */ lw     $t6, 0x0($t6)
@@ -2051,7 +2051,7 @@ glabel IMSnow_func_1870
 /* 1C34 */ lw     $t7, 0x0($t6)
 /* 1C38 */ lbu    $a2, 0x47($sp)
 /* 1C3C */ addiu  $a3, $a3, %lo(bss_20)
-/* 1C40 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1C40 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1C44 */ jalr   $t9
 /* 1C48 */ nop
 /* 1C4C */ lw     $t0, 0x44($sp)
@@ -2061,14 +2061,14 @@ glabel IMSnow_func_1870
 /* 1C5C */ lw     $gp, 0x30($sp)
 /* 1C60 */ lui    $at, 0x3F00
 /* 1C64 */ cvt.s.w $f4, $f18
-/* 1C68 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1C68 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1C6C */ mtc1   $at, $f10
 /* 1C70 */ lw     $a0, GOT_bss($gp)
 /* 1C74 */ lw     $t1, 0x0($t1)
 /* 1C78 */ div.s  $f8, $f4, $f6
 /* 1C7C */ lw     $t2, 0x0($t1)
 /* 1C80 */ lw     $a0, %lo(bss_20)($a0)
-/* 1C84 */ lw     $t9, 0x18($t2)  # D_8008C9A4[5]
+/* 1C84 */ lw     $t9, 0x18($t2)  # gDLL_amsfx[5]
 /* 1C88 */ add.s  $f16, $f8, $f10
 /* 1C8C */ mfc1   $a1, $f16
 /* 1C90 */ jalr   $t9
@@ -2104,7 +2104,7 @@ glabel IMSnow_func_1870
 /* 1D04 */ lw     $gp, 0x30($sp)
 /* 1D08 */ sw     $zero, 0x10($sp)
 /* 1D0C */ sw     $zero, 0x14($sp)
-/* 1D10 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1D10 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1D14 */ sw     $zero, 0x18($sp)
 /* 1D18 */ lw     $a3, GOT_bss($gp)
 /* 1D1C */ lw     $t0, 0x0($t0)
@@ -2113,7 +2113,7 @@ glabel IMSnow_func_1870
 /* 1D28 */ lw     $t1, 0x0($t0)
 /* 1D2C */ lbu    $a2, 0x47($sp)
 /* 1D30 */ addiu  $a3, $a3, %lo(bss_20)
-/* 1D34 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1D34 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1D38 */ jalr   $t9
 /* 1D3C */ nop
 /* 1D40 */ lw     $t2, 0x44($sp)
@@ -2123,14 +2123,14 @@ glabel IMSnow_func_1870
 /* 1D50 */ lw     $gp, 0x30($sp)
 /* 1D54 */ lui    $at, 0x3F00
 /* 1D58 */ cvt.s.w $f10, $f8
-/* 1D5C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1D5C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1D60 */ mtc1   $at, $f4
 /* 1D64 */ lw     $a0, GOT_bss($gp)
 /* 1D68 */ lw     $t3, 0x0($t3)
 /* 1D6C */ div.s  $f18, $f10, $f16
 /* 1D70 */ lw     $t4, 0x0($t3)
 /* 1D74 */ lw     $a0, %lo(bss_20)($a0)
-/* 1D78 */ lw     $t9, 0x18($t4)  # D_8008C9A4[5]
+/* 1D78 */ lw     $t9, 0x18($t4)  # gDLL_amsfx[5]
 /* 1D7C */ add.s  $f6, $f18, $f4
 /* 1D80 */ mfc1   $a1, $f6
 /* 1D84 */ jalr   $t9
@@ -2166,7 +2166,7 @@ glabel IMSnow_func_1870
 /* 1DF8 */ lw     $gp, 0x30($sp)
 /* 1DFC */ sw     $zero, 0x10($sp)
 /* 1E00 */ sw     $zero, 0x14($sp)
-/* 1E04 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1E04 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1E08 */ sw     $zero, 0x18($sp)
 /* 1E0C */ lw     $a3, GOT_bss($gp)
 /* 1E10 */ lw     $t2, 0x0($t2)
@@ -2175,7 +2175,7 @@ glabel IMSnow_func_1870
 /* 1E1C */ lw     $t3, 0x0($t2)
 /* 1E20 */ lbu    $a2, 0x47($sp)
 /* 1E24 */ addiu  $a3, $a3, %lo(bss_20)
-/* 1E28 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1E28 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1E2C */ jalr   $t9
 /* 1E30 */ nop
 /* 1E34 */ lw     $t4, 0x44($sp)
@@ -2185,14 +2185,14 @@ glabel IMSnow_func_1870
 /* 1E44 */ lw     $gp, 0x30($sp)
 /* 1E48 */ lui    $at, 0x3F00
 /* 1E4C */ cvt.s.w $f4, $f18
-/* 1E50 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1E50 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1E54 */ mtc1   $at, $f10
 /* 1E58 */ lw     $a0, GOT_bss($gp)
 /* 1E5C */ lw     $t5, 0x0($t5)
 /* 1E60 */ div.s  $f8, $f4, $f6
 /* 1E64 */ lw     $t8, 0x0($t5)
 /* 1E68 */ lw     $a0, %lo(bss_20)($a0)
-/* 1E6C */ lw     $t9, 0x18($t8)  # D_8008C9A4[5]
+/* 1E6C */ lw     $t9, 0x18($t8)  # gDLL_amsfx[5]
 /* 1E70 */ add.s  $f16, $f8, $f10
 /* 1E74 */ mfc1   $a1, $f16
 /* 1E78 */ jalr   $t9
@@ -2352,7 +2352,7 @@ glabel IMSnow_func_1F54
 /* 20A4 */ sh     $t2, 0x2($a1)
 /* 20A8 */ lh     $t3, 0x3D0($s1)
 /* 20AC */ sh     $t3, 0x4($a1)
-/* 20B0 */ lw     $t9, GOT_func_800156B8($gp)
+/* 20B0 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 20B4 */ jalr   $t9
 /* 20B8 */ nop
 /* 20BC */ lw     $gp, 0x30($sp)
@@ -2368,7 +2368,7 @@ glabel IMSnow_func_1F54
 /* 20E4 */ lh     $t8, 0x3D0($s1)
 /* 20E8 */ negu   $t9, $t8
 /* 20EC */ sh     $t9, 0x4($a1)
-/* 20F0 */ lw     $t9, GOT_func_800158FC($gp)
+/* 20F0 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 20F4 */ jalr   $t9
 /* 20F8 */ nop
 /* 20FC */ lbu    $t1, 0x3DD($s1)
@@ -2426,7 +2426,7 @@ glabel IMSnow_func_1F54
 .L21C0:
 /* 21C0 */ lwc1   $f10, 0x28($s0)
 /* 21C4 */ lwc1   $f4, 0x1C($s0)
-/* 21C8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 21C8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 21CC */ mfc1   $a1, $f16
 /* 21D0 */ mul.s  $f6, $f10, $f4
 /* 21D4 */ mfc1   $a3, $f16
@@ -2668,7 +2668,7 @@ glabel IMSnow_func_1F54
 /* 2528 */ swc1   $f12, 0x14($s0)
 .L252C:
 /* 252C */ lw     $v0, 0x180($sp)
-/* 2530 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2530 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2534 */ lw     $a1, 0xC($s0)
 /* 2538 */ lw     $a2, 0x10($s0)
 /* 253C */ lw     $a3, 0x14($s0)
@@ -2717,31 +2717,31 @@ glabel IMSnow_func_1F54
 /* 25E8 */ lw     $gp, 0x30($sp)
 /* 25EC */ lw     $a0, 0x180($sp)
 /* 25F0 */ lw     $a1, 0x44($sp)
-/* 25F4 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 25F4 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 25F8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 25FC */ lw     $t8, 0x0($t8)
 /* 2600 */ lw     $a2, 0x0($a2)
 /* 2604 */ lw     $t9, 0x0($t8)
-/* 2608 */ lw     $t9, 0x10($t9)  # D_8008C9F0[3]
+/* 2608 */ lw     $t9, 0x10($t9)  # gDLL_objcollide[3]
 /* 260C */ jalr   $t9
 /* 2610 */ nop
 /* 2614 */ lw     $gp, 0x30($sp)
 /* 2618 */ lw     $a0, 0x180($sp)
 /* 261C */ lw     $a1, 0x44($sp)
-/* 2620 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 2620 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 2624 */ lw     $t1, 0x0($t1)
 /* 2628 */ lw     $t2, 0x0($t1)
-/* 262C */ lw     $t9, 0x14($t2)  # D_8008C9F0[4]
+/* 262C */ lw     $t9, 0x14($t2)  # gDLL_objcollide[4]
 /* 2630 */ jalr   $t9
 /* 2634 */ nop
 /* 2638 */ lw     $gp, 0x30($sp)
 /* 263C */ lw     $a0, 0x180($sp)
 /* 2640 */ lw     $a1, 0x44($sp)
-/* 2644 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 2644 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 2648 */ lw     $a2, 0x18C($sp)
 /* 264C */ lw     $t3, 0x0($t3)
 /* 2650 */ lw     $t4, 0x0($t3)
-/* 2654 */ lw     $t9, 0x18($t4)  # D_8008C9F0[5]
+/* 2654 */ lw     $t9, 0x18($t4)  # gDLL_objcollide[5]
 /* 2658 */ jalr   $t9
 /* 265C */ nop
 /* 2660 */ lw     $v0, 0x180($sp)
@@ -2770,7 +2770,7 @@ glabel IMSnow_func_1F54
 /* 26BC */ nop
 /* 26C0 */ mul.s  $f4, $f0, $f2
 /* 26C4 */ swc1   $f10, 0x2C($v0)
-/* 26C8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 26C8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 26CC */ swc1   $f4, 0x70($sp)
 /* 26D0 */ lwc1   $f6, 0x28($v0)
 /* 26D4 */ lw     $a1, 0x70($sp)
@@ -2871,7 +2871,7 @@ glabel IMSnow_func_1F54
 /* 2838 */ sh     $t3, 0x0($a1)
 /* 283C */ sh     $zero, 0x2($a1)
 /* 2840 */ sh     $zero, 0x4($a1)
-/* 2844 */ lw     $t9, GOT_func_800158FC($gp)
+/* 2844 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 2848 */ or     $a0, $s0, $zero
 /* 284C */ jalr   $t9
 /* 2850 */ nop
@@ -2879,7 +2879,7 @@ glabel IMSnow_func_1F54
 /* 2858 */ addiu  $t9, $sp, 0x80
 /* 285C */ lwc1   $f14, 0x7C($sp)
 /* 2860 */ sw     $t9, 0x14($sp)
-/* 2864 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2864 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2868 */ addiu  $t4, $sp, 0x7C
 /* 286C */ addiu  $t7, $sp, 0x84
 /* 2870 */ mfc1   $a1, $f14
@@ -2892,13 +2892,13 @@ glabel IMSnow_func_1F54
 /* 288C */ lw     $gp, 0x30($sp)
 /* 2890 */ lwc1   $f12, 0x80($sp)
 /* 2894 */ lwc1   $f14, 0x84($sp)
-/* 2898 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2898 */ lw     $t9, GOT_arctan2f($gp)
 /* 289C */ jalr   $t9
 /* 28A0 */ nop
 /* 28A4 */ lw     $gp, 0x30($sp)
 /* 28A8 */ addiu  $s0, $zero, 0x4000
 /* 28AC */ subu   $a0, $s0, $v0
-/* 28B0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 28B0 */ lw     $t9, GOT_arctan2f($gp)
 /* 28B4 */ lwc1   $f14, 0x7C($sp)
 /* 28B8 */ sw     $a0, 0x64($sp)
 /* 28BC */ jalr   $t9
@@ -3012,26 +3012,26 @@ glabel IMSnow_func_1F54
 /* 2A48 */ subu   $t2, $t1, $t8
 /* 2A4C */ beqz   $t4, .L2B8C
 /* 2A50 */ sh     $t2, 0x3CC($s1)
-/* 2A54 */ lw     $t9, GOT_func_80016110($gp)
+/* 2A54 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2A58 */ lh     $a0, 0x3C6($s1)
 /* 2A5C */ jalr   $t9
 /* 2A60 */ nop
 /* 2A64 */ lw     $gp, 0x30($sp)
 /* 2A68 */ lh     $a0, 0x3C6($s1)
 /* 2A6C */ swc1   $f0, 0x4C($sp)
-/* 2A70 */ lw     $t9, GOT_func_80016144($gp)
+/* 2A70 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2A74 */ jalr   $t9
 /* 2A78 */ nop
 /* 2A7C */ lw     $gp, 0x30($sp)
 /* 2A80 */ lh     $a0, 0x3CC($s1)
 /* 2A84 */ swc1   $f0, 0x48($sp)
-/* 2A88 */ lw     $t9, GOT_func_80016110($gp)
+/* 2A88 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2A8C */ jalr   $t9
 /* 2A90 */ nop
 /* 2A94 */ lw     $gp, 0x30($sp)
 /* 2A98 */ lh     $a0, 0x3CC($s1)
 /* 2A9C */ swc1   $f0, 0x54($sp)
-/* 2AA0 */ lw     $t9, GOT_func_80016144($gp)
+/* 2AA0 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2AA4 */ jalr   $t9
 /* 2AA8 */ nop
 /* 2AAC */ lwc1   $f2, 0x54($sp)
@@ -3063,14 +3063,14 @@ glabel IMSnow_func_1F54
 /* 2B14 */ nop
 /* 2B18 */ bc1f   .L2B38
 /* 2B1C */ nop
-/* 2B20 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2B20 */ lw     $t9, GOT_arctan2f($gp)
 /* 2B24 */ mov.s  $f12, $f8
 /* 2B28 */ jalr   $t9
 /* 2B2C */ nop
 /* 2B30 */ b      .L2B4C
 /* 2B34 */ lw     $gp, 0x30($sp)
 .L2B38:
-/* 2B38 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2B38 */ lw     $t9, GOT_arctan2f($gp)
 /* 2B3C */ lwc1   $f14, 0x40($sp)
 /* 2B40 */ jalr   $t9
 /* 2B44 */ nop
@@ -3202,7 +3202,7 @@ glabel IMSnow_func_2BA0
 /* 2D00 */ sh     $t2, 0x2($a1)
 /* 2D04 */ lh     $t3, 0x3D0($s2)
 /* 2D08 */ sh     $t3, 0x4($a1)
-/* 2D0C */ lw     $t9, GOT_func_800156B8($gp)
+/* 2D0C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 2D10 */ jalr   $t9
 /* 2D14 */ nop
 /* 2D18 */ lw     $gp, 0x38($sp)
@@ -3218,7 +3218,7 @@ glabel IMSnow_func_2BA0
 /* 2D40 */ lh     $t8, 0x3D0($s2)
 /* 2D44 */ negu   $t9, $t8
 /* 2D48 */ sh     $t9, 0x4($a1)
-/* 2D4C */ lw     $t9, GOT_func_800158FC($gp)
+/* 2D4C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 2D50 */ jalr   $t9
 /* 2D54 */ nop
 /* 2D58 */ lwc1   $f6, 0x28($s0)
@@ -3226,7 +3226,7 @@ glabel IMSnow_func_2BA0
 /* 2D60 */ lw     $gp, 0x38($sp)
 /* 2D64 */ mtc1   $zero, $f18
 /* 2D68 */ mul.s  $f10, $f6, $f8
-/* 2D6C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2D6C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2D70 */ addiu  $t1, $sp, 0x7C
 /* 2D74 */ addiu  $t2, $sp, 0x80
 /* 2D78 */ addiu  $t3, $sp, 0x84
@@ -3333,7 +3333,7 @@ glabel IMSnow_func_2BA0
 .L2EF4:
 /* 2EF4 */ swc1   $f0, 0x14($s0)
 .L2EF8:
-/* 2EF8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2EF8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2EFC */ lw     $a1, 0xC($s0)
 /* 2F00 */ lw     $a2, 0x10($s0)
 /* 2F04 */ lw     $a3, 0x14($s0)
@@ -3366,7 +3366,7 @@ glabel IMSnow_func_2BA0
 /* 2F70 */ beqz   $t9, .L333C
 /* 2F74 */ lwc1   $f6, 0x16C($sp)
 /* 2F78 */ mtc1   $at, $f4
-/* 2F7C */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 2F7C */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 2F80 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2F84 */ div.s  $f8, $f4, $f6
 /* 2F88 */ lw     $t1, 0x0($t1)
@@ -3375,26 +3375,26 @@ glabel IMSnow_func_2BA0
 /* 2F94 */ lw     $a2, 0x0($a2)
 /* 2F98 */ swc1   $f8, 0x8C($sp)
 /* 2F9C */ lw     $t2, 0x0($t1)
-/* 2FA0 */ lw     $t9, 0x10($t2)  # D_8008C9F0[3]
+/* 2FA0 */ lw     $t9, 0x10($t2)  # gDLL_objcollide[3]
 /* 2FA4 */ jalr   $t9
 /* 2FA8 */ nop
 /* 2FAC */ lw     $gp, 0x38($sp)
 /* 2FB0 */ or     $a0, $s3, $zero
 /* 2FB4 */ or     $a1, $s1, $zero
-/* 2FB8 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 2FB8 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 2FBC */ lw     $t3, 0x0($t3)
 /* 2FC0 */ lw     $t4, 0x0($t3)
-/* 2FC4 */ lw     $t9, 0x14($t4)  # D_8008C9F0[4]
+/* 2FC4 */ lw     $t9, 0x14($t4)  # gDLL_objcollide[4]
 /* 2FC8 */ jalr   $t9
 /* 2FCC */ nop
 /* 2FD0 */ lw     $gp, 0x38($sp)
 /* 2FD4 */ or     $a0, $s3, $zero
 /* 2FD8 */ or     $a1, $s1, $zero
-/* 2FDC */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 2FDC */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 2FE0 */ lw     $a2, 0x16C($sp)
 /* 2FE4 */ lw     $t5, 0x0($t5)
 /* 2FE8 */ lw     $t6, 0x0($t5)
-/* 2FEC */ lw     $t9, 0x18($t6)  # D_8008C9F0[5]
+/* 2FEC */ lw     $t9, 0x18($t6)  # gDLL_objcollide[5]
 /* 2FF0 */ jalr   $t9
 /* 2FF4 */ nop
 /* 2FF8 */ lwc1   $f10, 0xC($s3)
@@ -3421,7 +3421,7 @@ glabel IMSnow_func_2BA0
 /* 304C */ addiu  $a0, $sp, 0xDC
 /* 3050 */ mul.s  $f8, $f0, $f2
 /* 3054 */ swc1   $f6, 0x2C($s3)
-/* 3058 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3058 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 305C */ swc1   $f8, 0x64($sp)
 /* 3060 */ lwc1   $f10, 0x28($s3)
 /* 3064 */ lw     $a1, 0x64($sp)
@@ -3511,14 +3511,14 @@ glabel IMSnow_func_2BA0
 /* 319C */ sh     $t5, 0x0($a1)
 /* 31A0 */ sh     $zero, 0x2($a1)
 /* 31A4 */ sh     $zero, 0x4($a1)
-/* 31A8 */ lw     $t9, GOT_func_800158FC($gp)
+/* 31A8 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 31AC */ or     $a0, $s0, $zero
 /* 31B0 */ jalr   $t9
 /* 31B4 */ nop
 /* 31B8 */ lw     $gp, 0x38($sp)
 /* 31BC */ addiu  $t9, $sp, 0x74
 /* 31C0 */ sw     $t9, 0x14($sp)
-/* 31C4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 31C4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 31C8 */ addiu  $t6, $sp, 0x70
 /* 31CC */ addiu  $t8, $sp, 0x78
 /* 31D0 */ sw     $t8, 0x18($sp)
@@ -3531,13 +3531,13 @@ glabel IMSnow_func_2BA0
 /* 31EC */ lw     $gp, 0x38($sp)
 /* 31F0 */ lwc1   $f12, 0x74($sp)
 /* 31F4 */ lwc1   $f14, 0x78($sp)
-/* 31F8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 31F8 */ lw     $t9, GOT_arctan2f($gp)
 /* 31FC */ jalr   $t9
 /* 3200 */ nop
 /* 3204 */ lw     $gp, 0x38($sp)
 /* 3208 */ addiu  $s1, $zero, 0x4000
 /* 320C */ subu   $s0, $s1, $v0
-/* 3210 */ lw     $t9, GOT_func_800160E0($gp)
+/* 3210 */ lw     $t9, GOT_arctan2f($gp)
 /* 3214 */ lwc1   $f12, 0x74($sp)
 /* 3218 */ lwc1   $f14, 0x70($sp)
 /* 321C */ jalr   $t9
@@ -3725,7 +3725,7 @@ glabel IMSnow_func_3430
 /* 34B4 */ addu   $t3, $t1, $t2
 /* 34B8 */ sh     $t3, 0x20($sp)
 .L34BC:
-/* 34BC */ lw     $t9, GOT_func_800156B8($gp)
+/* 34BC */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 34C0 */ or     $a0, $a2, $zero
 /* 34C4 */ addiu  $a1, $sp, 0x20
 /* 34C8 */ jalr   $t9
@@ -3847,14 +3847,14 @@ glabel IMSnow_func_3598
 /* 3678 */ negu   $t0, $t9
 /* 367C */ sh     $t0, 0x8A($sp)
 /* 3680 */ lh     $t1, 0x4($s1)
-/* 3684 */ lw     $t9, GOT_func_800158FC($gp)
+/* 3684 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 3688 */ negu   $t2, $t1
 /* 368C */ jalr   $t9
 /* 3690 */ sh     $t2, 0x8C($sp)
 /* 3694 */ lw     $gp, 0x30($sp)
 /* 3698 */ addiu  $v1, $s0, 0x2AC
 /* 369C */ addiu  $t3, $v1, 0xC
-/* 36A0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 36A0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 36A4 */ addiu  $t4, $v1, 0x10
 /* 36A8 */ addiu  $t5, $v1, 0x14
 /* 36AC */ sw     $t5, 0x18($sp)
@@ -3978,7 +3978,7 @@ glabel IMSnow_func_3780
 /* 386C */ lw     $gp, 0x4C($sp)
 /* 3870 */ lw     $t0, 0x6C($sp)
 /* 3874 */ addiu  $a0, $sp, 0xDC
-/* 3878 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3878 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 387C */ lw     $a1, 0x0($s0)
 /* 3880 */ lw     $a2, 0x4($s0)
 /* 3884 */ lw     $a3, 0x8($s0)
@@ -4027,7 +4027,7 @@ glabel IMSnow_func_3780
 /* 392C */ swc1   $f6, 0x10C($sp)
 /* 3930 */ lwc1   $f8, 0x4($s1)
 /* 3934 */ lwc1   $f4, 0x4($s0)
-/* 3938 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3938 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 393C */ swc1   $f8, 0x110($sp)
 /* 3940 */ lwc1   $f10, 0x8($s1)
 /* 3944 */ lwc1   $f8, 0x8($s0)
@@ -4130,7 +4130,7 @@ glabel IMSnow_func_3A34
 /* 3AB0 */ mtc1   $zero, $f2
 /* 3AB4 */ nop
 .L3AB8:
-/* 3AB8 */ lw     $t6, GOT_D_8008C998($gp)
+/* 3AB8 */ lw     $t6, GOT_gDLL_race($gp)
 /* 3ABC */ addiu  $a1, $s1, 0x18
 /* 3AC0 */ sw     $a1, 0x34($sp)
 /* 3AC4 */ lw     $t6, 0x0($t6)
@@ -4139,26 +4139,26 @@ glabel IMSnow_func_3A34
 /* 3AD0 */ lw     $t7, 0x0($t6)
 /* 3AD4 */ mfc1   $a2, $f2
 /* 3AD8 */ or     $a0, $s1, $zero
-/* 3ADC */ lw     $t9, 0x18($t7)  # D_8008C998[5]
+/* 3ADC */ lw     $t9, 0x18($t7)  # gDLL_race[5]
 /* 3AE0 */ addiu  $a3, $zero, 0x1
 /* 3AE4 */ jalr   $t9
 /* 3AE8 */ nop
 /* 3AEC */ lw     $gp, 0x28($sp)
 /* 3AF0 */ sw     $v0, 0x44($sp)
 /* 3AF4 */ or     $a0, $s0, $zero
-/* 3AF8 */ lw     $t8, GOT_D_8008C998($gp)
+/* 3AF8 */ lw     $t8, GOT_gDLL_race($gp)
 /* 3AFC */ lw     $a1, 0x34($sp)
 /* 3B00 */ lw     $t8, 0x0($t8)
 /* 3B04 */ lw     $t0, 0x0($t8)
-/* 3B08 */ lw     $t9, 0x14($t0)  # D_8008C998[4]
+/* 3B08 */ lw     $t9, 0x14($t0)  # gDLL_race[4]
 /* 3B0C */ jalr   $t9
 /* 3B10 */ nop
 /* 3B14 */ lw     $gp, 0x28($sp)
 /* 3B18 */ lw     $a0, 0x34($sp)
-/* 3B1C */ lw     $t1, GOT_D_8008C998($gp)
+/* 3B1C */ lw     $t1, GOT_gDLL_race($gp)
 /* 3B20 */ lw     $t1, 0x0($t1)
 /* 3B24 */ lw     $t2, 0x0($t1)
-/* 3B28 */ lw     $t9, 0x2C($t2)  # D_8008C998[10]
+/* 3B28 */ lw     $t9, 0x2C($t2)  # gDLL_race[10]
 /* 3B2C */ jalr   $t9
 /* 3B30 */ nop
 /* 3B34 */ lw     $t3, 0x44($sp)
@@ -4170,7 +4170,7 @@ glabel IMSnow_func_3A34
 /* 3B4C */ b      .L3C1C
 /* 3B50 */ sb     $zero, 0xF($v1)
 .L3B54:
-/* 3B54 */ lw     $t9, GOT_func_800160E0($gp)
+/* 3B54 */ lw     $t9, GOT_arctan2f($gp)
 /* 3B58 */ lwc1   $f4, 0xC($s0)
 /* 3B5C */ lwc1   $f6, 0xC($s1)
 /* 3B60 */ lwc1   $f8, 0x14($s0)
@@ -4249,12 +4249,12 @@ glabel IMSnow_func_3C30
 /* 3C60 */ sw     $s3, 0x30($sp)
 /* 3C64 */ sw     $s2, 0x2C($sp)
 /* 3C68 */ sw     $s1, 0x28($sp)
-/* 3C6C */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 3C6C */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 3C70 */ or     $a0, $s0, $zero
 /* 3C74 */ addiu  $a1, $s6, 0x4C
 /* 3C78 */ lw     $t6, 0x0($t6)
 /* 3C7C */ lw     $t7, 0x0($t6)
-/* 3C80 */ lw     $t9, 0x20($t7)  # D_8008C9F0[7]
+/* 3C80 */ lw     $t9, 0x20($t7)  # gDLL_objcollide[7]
 /* 3C84 */ jalr   $t9
 /* 3C88 */ nop
 /* 3C8C */ lw     $gp, 0x40($sp)
@@ -4278,7 +4278,7 @@ glabel IMSnow_func_3C30
 /* 3CD4 */ addiu  $s4, $s6, 0x334
 /* 3CD8 */ addiu  $s0, $s0, %lo(data_40)
 .L3CDC:
-/* 3CDC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 3CDC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 3CE0 */ or     $a0, $s5, $zero
 /* 3CE4 */ lw     $a1, 0x0($s0)
 /* 3CE8 */ lw     $a2, 0x4($s0)
@@ -4330,7 +4330,7 @@ glabel IMSnow_func_3D4C
 /* 3D94 */ lw     $a0, 0x3B4($s0)
 /* 3D98 */ bnez   $a0, .L3DDC
 /* 3D9C */ nop
-/* 3DA0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 3DA0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 3DA4 */ sw     $zero, 0x10($sp)
 /* 3DA8 */ sw     $zero, 0x14($sp)
 /* 3DAC */ lw     $t8, 0x0($t8)
@@ -4339,7 +4339,7 @@ glabel IMSnow_func_3D4C
 /* 3DB8 */ lw     $t9, 0x0($t8)
 /* 3DBC */ addiu  $a1, $zero, 0x289
 /* 3DC0 */ addiu  $a2, $zero, 0x7F
-/* 3DC4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 3DC4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 3DC8 */ addiu  $a3, $s0, 0x3B4
 /* 3DCC */ jalr   $t9
 /* 3DD0 */ nop
@@ -4379,13 +4379,13 @@ glabel IMSnow_func_3D4C
 /* 3E4C */ div.s  $f18, $f0, $f16
 .L3E50:
 /* 3E50 */ lw     $at, GOT_ro($gp)
-/* 3E54 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 3E54 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 3E58 */ lwc1   $f4, %lo(ro_88)($at)
 /* 3E5C */ lw     $at, GOT_bss($gp)
 /* 3E60 */ lw     $t0, 0x0($t0)
 /* 3E64 */ swc1   $f0, %lo(bss_24)($at)
 /* 3E68 */ lw     $t1, 0x0($t0)
-/* 3E6C */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 3E6C */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 3E70 */ add.s  $f6, $f18, $f4
 /* 3E74 */ mfc1   $a1, $f6
 /* 3E78 */ jalr   $t9
@@ -4411,23 +4411,23 @@ glabel IMSnow_func_3D4C
 /* 3EC4 */ nop
 /* 3EC8 */ addiu  $v0, $zero, 0x7F
 .L3ECC:
-/* 3ECC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 3ECC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 3ED0 */ lw     $a0, 0x3B4($s0)
 /* 3ED4 */ andi   $a1, $v0, 0xFF
 /* 3ED8 */ lw     $t4, 0x0($t4)
 /* 3EDC */ lw     $t5, 0x0($t4)
-/* 3EE0 */ lw     $t9, 0x14($t5)  # D_8008C9A4[4]
+/* 3EE0 */ lw     $t9, 0x14($t5)  # gDLL_amsfx[4]
 /* 3EE4 */ jalr   $t9
 /* 3EE8 */ nop
 /* 3EEC */ b      .L3F18
 /* 3EF0 */ lw     $gp, 0x28($sp)
 .L3EF4:
-/* 3EF4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 3EF4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 3EF8 */ lw     $a0, 0x3B4($s0)
 /* 3EFC */ or     $a1, $zero, $zero
 /* 3F00 */ lw     $t6, 0x0($t6)
 /* 3F04 */ lw     $t7, 0x0($t6)
-/* 3F08 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 3F08 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 3F0C */ jalr   $t9
 /* 3F10 */ nop
 /* 3F14 */ lw     $gp, 0x28($sp)
@@ -4440,7 +4440,7 @@ glabel IMSnow_func_3D4C
 /* 3F28 */ lw     $a0, 0x3BC($s0)
 /* 3F2C */ bnez   $a0, .L3F70
 /* 3F30 */ nop
-/* 3F34 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 3F34 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 3F38 */ sw     $zero, 0x10($sp)
 /* 3F3C */ sw     $zero, 0x14($sp)
 /* 3F40 */ lw     $t1, 0x0($t1)
@@ -4449,7 +4449,7 @@ glabel IMSnow_func_3D4C
 /* 3F4C */ lw     $t2, 0x0($t1)
 /* 3F50 */ addiu  $a1, $zero, 0x28F
 /* 3F54 */ addiu  $a2, $zero, 0x7F
-/* 3F58 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 3F58 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 3F5C */ addiu  $a3, $s0, 0x3BC
 /* 3F60 */ jalr   $t9
 /* 3F64 */ nop
@@ -4491,7 +4491,7 @@ glabel IMSnow_func_3D4C
 /* 3FE8 */ nop
 .L3FEC:
 /* 3FEC */ lw     $at, GOT_ro($gp)
-/* 3FF0 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 3FF0 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 3FF4 */ lwc1   $f6, %lo(ro_90)($at)
 /* 3FF8 */ lw     $at, GOT_bss($gp)
 /* 3FFC */ lw     $t5, 0x0($t5)
@@ -4499,7 +4499,7 @@ glabel IMSnow_func_3D4C
 /* 4004 */ swc1   $f0, %lo(bss_24)($at)
 /* 4008 */ lw     $t6, 0x0($t5)
 /* 400C */ mfc1   $a1, $f8
-/* 4010 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 4010 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 4014 */ jalr   $t9
 /* 4018 */ nop
 /* 401C */ lb     $t7, 0x3E0($s0)
@@ -4564,7 +4564,7 @@ glabel IMSnow_func_3D4C
 /* 40F4 */ bltz   $a1, .L40E4
 /* 40F8 */ nop
 .L40FC:
-/* 40FC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 40FC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 4100 */ lw     $at, GOT_bss($gp)
 /* 4104 */ ctc1   $t8, $31
 /* 4108 */ lw     $t1, 0x0($t1)
@@ -4572,17 +4572,17 @@ glabel IMSnow_func_3D4C
 /* 4110 */ andi   $t0, $a1, 0xFF
 /* 4114 */ lw     $t2, 0x0($t1)
 /* 4118 */ or     $a1, $t0, $zero
-/* 411C */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 411C */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 4120 */ jalr   $t9
 /* 4124 */ nop
 /* 4128 */ b      .L4154
 /* 412C */ lw     $gp, 0x28($sp)
 .L4130:
-/* 4130 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 4130 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 4134 */ lw     $a0, 0x3BC($s0)
 /* 4138 */ lw     $t3, 0x0($t3)
 /* 413C */ lw     $t4, 0x0($t3)
-/* 4140 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 4140 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 4144 */ jalr   $t9
 /* 4148 */ nop
 /* 414C */ lw     $gp, 0x28($sp)
@@ -4599,7 +4599,7 @@ glabel IMSnow_func_3D4C
 /* 4170 */ lw     $t8, 0x3B8($s0)
 /* 4174 */ bnel   $t8, $zero, .L41F0
 /* 4178 */ lw     $t4, 0x3C0($s0)
-/* 417C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 417C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 4180 */ sw     $zero, 0x10($sp)
 /* 4184 */ sw     $zero, 0x14($sp)
 /* 4188 */ lw     $t0, 0x0($t0)
@@ -4608,14 +4608,14 @@ glabel IMSnow_func_3D4C
 /* 4194 */ lw     $t1, 0x0($t0)
 /* 4198 */ addiu  $a1, $zero, 0x50D
 /* 419C */ addiu  $a2, $zero, 0x7F
-/* 41A0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 41A0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 41A4 */ addiu  $a3, $s0, 0x3B8
 /* 41A8 */ jalr   $t9
 /* 41AC */ nop
 /* 41B0 */ lw     $gp, 0x28($sp)
 /* 41B4 */ sw     $zero, 0x10($sp)
 /* 41B8 */ sw     $zero, 0x14($sp)
-/* 41BC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 41BC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 41C0 */ sw     $zero, 0x18($sp)
 /* 41C4 */ lw     $a0, 0x58($sp)
 /* 41C8 */ lw     $t2, 0x0($t2)
@@ -4623,7 +4623,7 @@ glabel IMSnow_func_3D4C
 /* 41D0 */ addiu  $a2, $zero, 0x7F
 /* 41D4 */ lw     $t3, 0x0($t2)
 /* 41D8 */ or     $a3, $zero, $zero
-/* 41DC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 41DC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 41E0 */ jalr   $t9
 /* 41E4 */ nop
 /* 41E8 */ lw     $gp, 0x28($sp)
@@ -4631,7 +4631,7 @@ glabel IMSnow_func_3D4C
 .L41F0:
 /* 41F0 */ bnel   $t4, $zero, .L4234
 /* 41F4 */ lw     $a0, 0x3B8($s0)
-/* 41F8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 41F8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 41FC */ sw     $zero, 0x10($sp)
 /* 4200 */ sw     $zero, 0x14($sp)
 /* 4204 */ lw     $t5, 0x0($t5)
@@ -4640,7 +4640,7 @@ glabel IMSnow_func_3D4C
 /* 4210 */ lw     $t6, 0x0($t5)
 /* 4214 */ addiu  $a1, $zero, 0x50C
 /* 4218 */ addiu  $a2, $zero, 0x7F
-/* 421C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 421C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 4220 */ addiu  $a3, $s0, 0x3C0
 /* 4224 */ jalr   $t9
 /* 4228 */ nop
@@ -4652,14 +4652,14 @@ glabel IMSnow_func_3D4C
 /* 423C */ lw     $a0, 0x3C0($s0)
 /* 4240 */ lwc1   $f16, 0x394($s0)
 /* 4244 */ mtc1   $at, $f18
-/* 4248 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 4248 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 424C */ lui    $at, 0x3F00
 /* 4250 */ mul.s  $f6, $f16, $f18
 /* 4254 */ lw     $t7, 0x0($t7)
 /* 4258 */ mtc1   $at, $f8
 /* 425C */ lw     $t8, 0x0($t7)
 /* 4260 */ add.s  $f4, $f6, $f8
-/* 4264 */ lw     $t9, 0x18($t8)  # D_8008C9A4[5]
+/* 4264 */ lw     $t9, 0x18($t8)  # gDLL_amsfx[5]
 /* 4268 */ mfc1   $a1, $f4
 /* 426C */ jalr   $t9
 /* 4270 */ nop
@@ -4744,13 +4744,13 @@ glabel IMSnow_func_3D4C
 /* 4394 */ bltz   $a1, .L4384
 /* 4398 */ nop
 .L439C:
-/* 439C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 439C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 43A0 */ ctc1   $t1, $31
 /* 43A4 */ andi   $t2, $a1, 0xFF
 /* 43A8 */ lw     $t3, 0x0($t3)
 /* 43AC */ or     $a1, $t2, $zero
 /* 43B0 */ lw     $t4, 0x0($t3)
-/* 43B4 */ lw     $t9, 0x14($t4)  # D_8008C9A4[4]
+/* 43B4 */ lw     $t9, 0x14($t4)  # gDLL_amsfx[4]
 /* 43B8 */ jalr   $t9
 /* 43BC */ nop
 /* 43C0 */ lw     $gp, 0x28($sp)
@@ -4761,13 +4761,13 @@ glabel IMSnow_func_3D4C
 /* 43D0 */ lw     $t3, 0x2F4($s0)
 /* 43D4 */ lwc1   $f16, 0x390($s0)
 /* 43D8 */ mtc1   $at, $f18
-/* 43DC */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 43DC */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 43E0 */ lw     $at, GOT_ro($gp)
 /* 43E4 */ div.s  $f6, $f16, $f18
 /* 43E8 */ lw     $t5, 0x0($t5)
 /* 43EC */ lwc1   $f8, %lo(ro_98)($at)
 /* 43F0 */ lw     $t6, 0x0($t5)
-/* 43F4 */ lw     $t9, 0x18($t6)  # D_8008C9A4[5]
+/* 43F4 */ lw     $t9, 0x18($t6)  # gDLL_amsfx[5]
 /* 43F8 */ add.s  $f4, $f6, $f8
 /* 43FC */ mfc1   $a1, $f4
 /* 4400 */ jalr   $t9
@@ -4854,13 +4854,13 @@ glabel IMSnow_func_3D4C
 /* 452C */ bltz   $a1, .L451C
 /* 4530 */ nop
 .L4534:
-/* 4534 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 4534 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 4538 */ ctc1   $t8, $31
 /* 453C */ andi   $t0, $a1, 0xFF
 /* 4540 */ lw     $t1, 0x0($t1)
 /* 4544 */ or     $a1, $t0, $zero
 /* 4548 */ lw     $t2, 0x0($t1)
-/* 454C */ lw     $t9, 0x14($t2)  # D_8008C9A4[4]
+/* 454C */ lw     $t9, 0x14($t2)  # gDLL_amsfx[4]
 /* 4550 */ jalr   $t9
 /* 4554 */ nop
 /* 4558 */ lw     $gp, 0x28($sp)

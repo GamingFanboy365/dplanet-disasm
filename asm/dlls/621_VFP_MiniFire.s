@@ -15,16 +15,16 @@ dll_export VFP_MiniFire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9C4, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_partfx, 0x10
+got_import gDLL_amsfx, 0x14
 got_import func_80058680, 0x18
 got_import D_8008C958, 0x1C
-got_import func_800155C4, 0x20
+got_import mathRnd, 0x20
 got_import func_80022338, 0x24
 got_import func_8003E9B4, 0x28
 got_import func_80035000, 0x2C
 got_import func_8003E9D0, 0x30
-got_import D_8008C9B4, 0x34
+got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word VFP_MiniFire_setup
     .word VFP_MiniFire_control
@@ -65,7 +65,7 @@ glabel VFP_MiniFire_setup
 /* 0054 */ mtc1   $at, $f8
 /* 0058 */ lwc1   $f0, 0x8($a0)
 /* 005C */ lwc1   $f6, 0xC($t7)
-/* 0060 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 0060 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 0064 */ add.s  $f16, $f0, $f0
 /* 0068 */ addiu  $t8, $zero, -0x1
 /* 006C */ addiu  $a1, $zero, 0x38C
@@ -79,13 +79,13 @@ glabel VFP_MiniFire_setup
 /* 008C */ sw     $zero, 0x14($sp)
 /* 0090 */ sw     $t8, 0x10($sp)
 /* 0094 */ lw     $t0, 0x0($t9)
-/* 0098 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0098 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x28($sp)
 /* 00A8 */ sw     $zero, 0x10($sp)
 /* 00AC */ sw     $zero, 0x14($sp)
-/* 00B0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 00B0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 00B4 */ sw     $zero, 0x18($sp)
 /* 00B8 */ lw     $a3, 0x34($sp)
 /* 00BC */ lw     $t1, 0x0($t1)
@@ -94,7 +94,7 @@ glabel VFP_MiniFire_setup
 /* 00C8 */ lw     $t2, 0x0($t1)
 /* 00CC */ addiu  $a2, $zero, 0x7F
 /* 00D0 */ addiu  $a3, $a3, 0x4
-/* 00D4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 00D4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lw     $a0, 0x38($sp)
@@ -178,7 +178,7 @@ glabel VFP_MiniFire_control
 /* 0204 */ mul.s  $f6, $f10, $f18
 /* 0208 */ add.s  $f8, $f4, $f6
 /* 020C */ swc1   $f8, 0x14($s1)
-/* 0210 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0210 */ lw     $t9, GOT_mathRnd($gp)
 /* 0214 */ swc1   $f2, 0x5C($sp)
 /* 0218 */ swc1   $f2, 0x60($sp)
 /* 021C */ swc1   $f2, 0x64($sp)
@@ -189,7 +189,7 @@ glabel VFP_MiniFire_control
 /* 0230 */ swc1   $f16, 0x58($sp)
 /* 0234 */ bnez   $v0, .L278
 /* 0238 */ lw     $gp, 0x38($sp)
-/* 023C */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 023C */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 0240 */ addiu  $t7, $zero, -0x1
 /* 0244 */ sw     $t7, 0x10($sp)
 /* 0248 */ lw     $t8, 0x0($s2)
@@ -198,7 +198,7 @@ glabel VFP_MiniFire_control
 /* 0254 */ lw     $t9, 0x0($t8)
 /* 0258 */ ori    $a3, $s0, 0x1
 /* 025C */ or     $a0, $s1, $zero
-/* 0260 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0260 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0264 */ addiu  $a1, $zero, 0x38A
 /* 0268 */ addiu  $a2, $sp, 0x50
 /* 026C */ jalr   $t9
@@ -214,11 +214,11 @@ glabel VFP_MiniFire_control
 /* 0290 */ lui    $at, 0x4040
 /* 0294 */ mtc1   $at, $f14
 /* 0298 */ sub.s  $f0, $f10, $f18
-/* 029C */ lw     $t9, GOT_func_800155C4($gp)
+/* 029C */ lw     $t9, GOT_mathRnd($gp)
 /* 02A0 */ lui    $s0, 0x8
 /* 02A4 */ sub.s  $f2, $f4, $f6
 /* 02A8 */ ori    $s0, $s0, 0x1
-/* 02AC */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 02AC */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 02B0 */ sub.s  $f12, $f8, $f16
 /* 02B4 */ or     $a0, $zero, $zero
 /* 02B8 */ addiu  $a1, $zero, 0x4
@@ -238,7 +238,7 @@ glabel VFP_MiniFire_control
 /* 02F0 */ lw     $t2, 0x0($t1)
 /* 02F4 */ or     $a0, $s1, $zero
 /* 02F8 */ addiu  $a1, $zero, 0x38A
-/* 02FC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02FC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0300 */ addiu  $a2, $sp, 0x50
 /* 0304 */ or     $a3, $s0, $zero
 /* 0308 */ jalr   $t9
@@ -249,7 +249,7 @@ glabel VFP_MiniFire_control
 /* 0318 */ lwc1   $f2, 0x60($sp)
 /* 031C */ lwc1   $f12, 0x64($sp)
 /* 0320 */ add.s  $f0, $f0, $f0
-/* 0324 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0324 */ lw     $t9, GOT_mathRnd($gp)
 /* 0328 */ or     $a0, $zero, $zero
 /* 032C */ add.s  $f2, $f2, $f2
 /* 0330 */ swc1   $f0, 0x5C($sp)
@@ -267,14 +267,14 @@ glabel VFP_MiniFire_control
 /* 0360 */ lw     $t5, 0x0($t4)
 /* 0364 */ or     $a0, $s1, $zero
 /* 0368 */ addiu  $a1, $zero, 0x38A
-/* 036C */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 036C */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0370 */ addiu  $a2, $sp, 0x50
 /* 0374 */ or     $a3, $s0, $zero
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x38($sp)
 .L384:
-/* 0384 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0384 */ lw     $t9, GOT_mathRnd($gp)
 /* 0388 */ or     $a0, $zero, $zero
 /* 038C */ addiu  $a1, $zero, 0x2
 /* 0390 */ jalr   $t9
@@ -288,7 +288,7 @@ glabel VFP_MiniFire_control
 /* 03B0 */ lw     $t8, 0x0($t7)
 /* 03B4 */ or     $a0, $s1, $zero
 /* 03B8 */ addiu  $a1, $zero, 0x38B
-/* 03BC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 03BC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 03C0 */ addiu  $a2, $sp, 0x50
 /* 03C4 */ addiu  $a3, $zero, 0x1
 /* 03C8 */ jalr   $t9
@@ -321,20 +321,20 @@ glabel VFP_MiniFire_control
 /* 0428 */ bnel   $t3, $zero, .L4D4
 /* 042C */ lbu    $t3, 0xA($s3)
 .L430:
-/* 0430 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0430 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0434 */ addiu  $t4, $zero, 0x1
 /* 0438 */ sb     $t4, 0xA($s3)
 /* 043C */ lw     $t5, 0x0($t5)
 /* 0440 */ addiu  $s0, $zero, 0xA
 /* 0444 */ lw     $a0, 0x4($s3)
 /* 0448 */ lw     $t6, 0x0($t5)
-/* 044C */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 044C */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x38($sp)
 /* 045C */ sw     $zero, 0x10($sp)
 /* 0460 */ sw     $zero, 0x14($sp)
-/* 0464 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0464 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0468 */ sw     $zero, 0x18($sp)
 /* 046C */ or     $a0, $s1, $zero
 /* 0470 */ lw     $t7, 0x0($t7)
@@ -342,7 +342,7 @@ glabel VFP_MiniFire_control
 /* 0478 */ addiu  $a2, $zero, 0x7F
 /* 047C */ lw     $t8, 0x0($t7)
 /* 0480 */ or     $a3, $zero, $zero
-/* 0484 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0484 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0488 */ jalr   $t9
 /* 048C */ nop
 /* 0490 */ lw     $gp, 0x38($sp)
@@ -354,7 +354,7 @@ glabel VFP_MiniFire_control
 /* 04A4 */ lw     $t2, 0x0($t1)
 /* 04A8 */ or     $a0, $s1, $zero
 /* 04AC */ addiu  $a1, $zero, 0x38E
-/* 04B0 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 04B0 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 04B4 */ addiu  $a2, $sp, 0x50
 /* 04B8 */ addiu  $a3, $zero, 0x1
 /* 04BC */ jalr   $t9
@@ -388,14 +388,14 @@ glabel VFP_MiniFire_control
 /* 0520 */ lui    $at, 0x4416
 /* 0524 */ mtc1   $at, $f8
 /* 0528 */ sub.s  $f6, $f18, $f4
-/* 052C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 052C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0530 */ lui    $at, 0x3E80
 /* 0534 */ mtc1   $at, $f10
 /* 0538 */ div.s  $f16, $f6, $f8
 /* 053C */ lw     $t9, 0x0($t9)
 /* 0540 */ lw     $a0, 0x4($s3)
 /* 0544 */ lw     $t3, 0x0($t9)
-/* 0548 */ lw     $t9, 0x18($t3)  # D_8008C9A4[5]
+/* 0548 */ lw     $t9, 0x18($t3)  # gDLL_amsfx[5]
 /* 054C */ add.s  $f18, $f16, $f10
 /* 0550 */ mfc1   $a1, $f18
 /* 0554 */ jalr   $t9
@@ -487,10 +487,10 @@ glabel VFP_MiniFire_free
 /* 067C */ sw     $ra, 0x1C($sp)
 /* 0680 */ sw     $gp, 0x18($sp)
 /* 0684 */ sw     $a1, 0x24($sp)
-/* 0688 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0688 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 068C */ lw     $t6, 0x0($t6)
 /* 0690 */ lw     $t7, 0x0($t6)
-/* 0694 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0694 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lw     $gp, 0x18($sp)

@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80014670, 0x18
 dll_gp_relocs
     .word DFP_Statue1_setup
@@ -176,13 +176,13 @@ glabel DFP_Statue1_func_170
 /* 01D0 */ nop
 /* 01D4 */ beqz   $v0, .L20C
 /* 01D8 */ lw     $gp, 0x18($sp)
-/* 01DC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 01DC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 01E0 */ or     $a0, $zero, $zero
 /* 01E4 */ lw     $a1, 0x20($sp)
 /* 01E8 */ lw     $t0, 0x0($t0)
 /* 01EC */ addiu  $a2, $zero, -0x1
 /* 01F0 */ lw     $t1, 0x0($t0)
-/* 01F4 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01F4 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x18($sp)
@@ -210,11 +210,11 @@ glabel DFP_Statue1_func_170
 /* 0254 */ lw     $gp, 0x18($sp)
 /* 0258 */ addiu  $a0, $zero, 0x1
 /* 025C */ lw     $a1, 0x20($sp)
-/* 0260 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0260 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0264 */ addiu  $a2, $zero, -0x1
 /* 0268 */ lw     $t5, 0x0($t5)
 /* 026C */ lw     $t6, 0x0($t5)
-/* 0270 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0270 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $gp, 0x18($sp)

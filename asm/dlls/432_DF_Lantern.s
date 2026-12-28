@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800267A4, 0x10
 got_import func_8002674C, 0x14
-got_import D_8008C980, 0x18
+got_import gDLL_newday, 0x18
 got_import func_800037D8, 0x1C
 got_import sqrtf, 0x20
 got_import func_80023914, 0x24
@@ -29,9 +29,9 @@ got_import func_8005DD4C, 0x38
 got_import func_800036A4, 0x3C
 got_import func_8005DE94, 0x40
 got_import func_80000450, 0x44
-got_import D_8008C9A4, 0x48
-got_import D_8008C9C4, 0x4C
-got_import D_8008C9B4, 0x50
+got_import gDLL_amsfx, 0x48
+got_import gDLL_partfx, 0x4C
+got_import gDLL_expgfx, 0x50
 dll_gp_relocs
     .word DF_Lantern_setup
     .word DF_Lantern_control
@@ -183,7 +183,7 @@ glabel DF_Lantern_control
 /* 01E0 */ sw     $s0, 0x28($sp)
 /* 01E4 */ lw     $t6, 0x4C($s1)
 /* 01E8 */ lw     $s0, 0xB8($s1)
-/* 01EC */ lw     $t9, GOT_D_8008C980($gp)
+/* 01EC */ lw     $t9, GOT_gDLL_newday($gp)
 /* 01F0 */ sw     $t6, 0x4C($sp)
 /* 01F4 */ lbu    $t7, 0xB($s0)
 /* 01F8 */ addiu  $a0, $sp, 0x80
@@ -191,7 +191,7 @@ glabel DF_Lantern_control
 /* 0200 */ sb     $t8, 0xB($s0)
 /* 0204 */ lw     $t9, 0x0($t9)
 /* 0208 */ lw     $t0, 0x0($t9)
-/* 020C */ lw     $t9, 0x24($t0)  # D_8008C980[8]
+/* 020C */ lw     $t9, 0x24($t0)  # gDLL_newday[8]
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ bnez   $v0, .L234
@@ -498,7 +498,7 @@ glabel DF_Lantern_control
 /* 0694 */ andi   $t9, $t0, 0x8
 /* 0698 */ bnez   $t9, .L6E4
 /* 069C */ nop
-/* 06A0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 06A0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 06A4 */ sw     $zero, 0x10($sp)
 /* 06A8 */ sw     $zero, 0x14($sp)
 /* 06AC */ lw     $t1, 0x0($t1)
@@ -507,7 +507,7 @@ glabel DF_Lantern_control
 /* 06B8 */ lw     $t2, 0x0($t1)
 /* 06BC */ addiu  $a1, $zero, 0x612
 /* 06C0 */ addiu  $a2, $zero, 0x7F
-/* 06C4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 06C4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 06C8 */ or     $a3, $zero, $zero
 /* 06CC */ jalr   $t9
 /* 06D0 */ nop
@@ -522,11 +522,11 @@ glabel DF_Lantern_control
 /* 06F0 */ andi   $t4, $t3, 0x8
 /* 06F4 */ beql   $t4, $zero, .L724
 /* 06F8 */ sb     $a0, 0xC($s0)
-/* 06FC */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 06FC */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0700 */ lw     $a0, 0x10($s0)
 /* 0704 */ lw     $t5, 0x0($t5)
 /* 0708 */ lw     $t6, 0x0($t5)
-/* 070C */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 070C */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ lw     $gp, 0x30($sp)
@@ -633,7 +633,7 @@ glabel DF_Lantern_print
 /* 0878 */ sh     $t2, 0x2A($sp)
 /* 087C */ sh     $t4, 0x2A($sp)
 .L880:
-/* 0880 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0880 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0884 */ addiu  $t5, $zero, -0x1
 /* 0888 */ addiu  $t6, $sp, 0x2A
 /* 088C */ lw     $t7, 0x0($t7)
@@ -642,7 +642,7 @@ glabel DF_Lantern_print
 /* 0898 */ lw     $t8, 0x0($t7)
 /* 089C */ addiu  $a1, $zero, 0x42B
 /* 08A0 */ or     $a2, $zero, $zero
-/* 08A4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 08A4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 08A8 */ addiu  $a3, $zero, 0x12
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop
@@ -678,10 +678,10 @@ glabel DF_Lantern_free
 /* 0918 */ lw     $gp, 0x20($sp)
 /* 091C */ lw     $a0, 0x28($sp)
 .L920:
-/* 0920 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 0920 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 0924 */ lw     $t8, 0x0($t8)
 /* 0928 */ lw     $t9, 0x0($t8)
-/* 092C */ lw     $t9, 0x18($t9)  # D_8008C9B4[5]
+/* 092C */ lw     $t9, 0x18($t9)  # gDLL_expgfx[5]
 /* 0930 */ jalr   $t9
 /* 0934 */ nop
 /* 0938 */ lw     $gp, 0x20($sp)

@@ -44,7 +44,8 @@ glabel func_80063300
     /* 63F2C 8006332C 00000000 */   nop
 endlabel func_80063300
 
-glabel func_80063330
+/* diRcpTrace(gfx, n, file, line): remember which source line a point in the display list came from. */
+glabel diRcpTrace
     /* 63F30 80063330 3C088009 */  lui        $t0, %hi(D_80093810)
     /* 63F34 80063334 3C098009 */  lui        $t1, %hi(D_80093818)
     /* 63F38 80063338 25293818 */  addiu      $t1, $t1, %lo(D_80093818)
@@ -121,7 +122,7 @@ glabel func_80063330
   .L80063454:
     /* 64054 80063454 03E00008 */  jr         $ra
     /* 64058 80063458 00000000 */   nop
-endlabel func_80063330
+endlabel diRcpTrace
 
 glabel func_8006345C
     /* 6405C 8006345C 27BDFFF8 */  addiu      $sp, $sp, -0x8

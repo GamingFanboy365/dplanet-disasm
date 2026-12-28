@@ -15,15 +15,15 @@ dll_export Beacon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80015DAC, 0x10
+got_import vec3fRotate, 0x10
 got_import func_80003800, 0x14
 got_import sqrtf, 0x18
-got_import func_80016110, 0x1C
+got_import sinCosF_A, 0x1C
 got_import func_8001EAA4, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_partfx, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C9B8, 0x2C
-got_import D_8008C9B4, 0x30
+got_import gDLL_modgfx, 0x2C
+got_import gDLL_expgfx, 0x30
 dll_gp_relocs
     .word Beacon_setup
     .word Beacon_control
@@ -116,7 +116,7 @@ glabel Beacon_control
 /* 0110 */ addiu  $t7, $t8, 0x190
 /* 0114 */ sh     $t7, 0x0($a2)
 /* 0118 */ mtc1   $at, $f4
-/* 011C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 011C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0120 */ sh     $zero, 0x36($sp)
 /* 0124 */ sh     $zero, 0x38($sp)
 /* 0128 */ swc1   $f0, 0x48($sp)
@@ -137,7 +137,7 @@ glabel Beacon_control
 /* 0164 */ ori    $t3, $zero, 0x8000
 /* 0168 */ sw     $v0, 0x30($sp)
 /* 016C */ subu   $t2, $t3, $t9
-/* 0170 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0170 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0174 */ sh     $t2, 0x34($sp)
 /* 0178 */ addiu  $a0, $sp, 0x34
 /* 017C */ jalr   $t9
@@ -367,7 +367,7 @@ glabel Beacon_control
 /* 04CC */ swc1   $f6, 0x44($sp)
 /* 04D0 */ mul.s  $f4, $f10, $f0
 /* 04D4 */ mtc1   $at, $f6
-/* 04D8 */ lw     $t9, GOT_func_80016110($gp)
+/* 04D8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 04DC */ swc1   $f12, 0x50($sp)
 /* 04E0 */ swc1   $f8, 0x40($sp)
 /* 04E4 */ sub.s  $f8, $f12, $f2
@@ -432,7 +432,7 @@ glabel Beacon_control
 /* 05C8 */ lw     $gp, 0x20($sp)
 /* 05CC */ lwc1   $f12, 0x50($sp)
 .L5D0:
-/* 05D0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 05D0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 05D4 */ addiu  $t7, $zero, -0x1
 /* 05D8 */ sw     $t7, 0x10($sp)
 /* 05DC */ lw     $t6, 0x0($t6)
@@ -441,7 +441,7 @@ glabel Beacon_control
 /* 05E8 */ lw     $t3, 0x0($t6)
 /* 05EC */ lui    $a3, 0x1
 /* 05F0 */ ori    $a3, $a3, 0x2
-/* 05F4 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 05F4 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 05F8 */ lw     $a0, 0x88($sp)
 /* 05FC */ addiu  $a1, $zero, 0x6D
 /* 0600 */ jalr   $t9
@@ -499,19 +499,19 @@ glabel Beacon_free
 /* 069C */ sw     $gp, 0x18($sp)
 /* 06A0 */ sw     $a0, 0x20($sp)
 /* 06A4 */ sw     $a1, 0x24($sp)
-/* 06A8 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 06A8 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 06AC */ lw     $a0, 0x20($sp)
 /* 06B0 */ lw     $t6, 0x0($t6)
 /* 06B4 */ lw     $t7, 0x0($t6)
-/* 06B8 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 06B8 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ lw     $gp, 0x18($sp)
 /* 06C8 */ lw     $a0, 0x20($sp)
-/* 06CC */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 06CC */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 06D0 */ lw     $t8, 0x0($t8)
 /* 06D4 */ lw     $t0, 0x0($t8)
-/* 06D8 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 06D8 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 06DC */ jalr   $t9
 /* 06E0 */ nop
 /* 06E4 */ lw     $gp, 0x18($sp)

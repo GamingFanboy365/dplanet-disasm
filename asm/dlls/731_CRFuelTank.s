@@ -21,7 +21,7 @@ got_import func_800147EC, 0x18
 got_import func_80026160, 0x1C
 got_import func_800267A4, 0x20
 got_import D_8008C950, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_80014670, 0x2C
 dll_gp_relocs
     .word CRFuelTank_setup
@@ -167,7 +167,7 @@ glabel CRFuelTank_update
 /* 01D0 */ lw     $gp, 0x28($sp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ sw     $zero, 0x14($sp)
-/* 01DC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01DC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01E0 */ sw     $zero, 0x18($sp)
 /* 01E4 */ or     $a0, $s0, $zero
 /* 01E8 */ lw     $t8, 0x0($t8)
@@ -175,7 +175,7 @@ glabel CRFuelTank_update
 /* 01F0 */ addiu  $a2, $zero, 0x7F
 /* 01F4 */ lw     $t9, 0x0($t8)
 /* 01F8 */ or     $a3, $zero, $zero
-/* 01FC */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 01FC */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x28($sp)

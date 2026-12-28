@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80014670, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80015DAC, 0x20
+got_import vec3fRotate, 0x20
 got_import func_80022338, 0x24
 got_import func_800233F4, 0x28
 got_import func_800213EC, 0x2C
@@ -133,7 +133,7 @@ glabel DFP_RotatePuzzl_control
 /* 0150 */ lw     $t7, 0x4($s0)
 /* 0154 */ bnel   $t7, $zero, .L198
 /* 0158 */ lbu    $t0, 0x10($s0)
-/* 015C */ lw     $s1, GOT_D_8008C9A4($gp)
+/* 015C */ lw     $s1, GOT_gDLL_amsfx($gp)
 /* 0160 */ sw     $zero, 0x10($sp)
 /* 0164 */ sw     $zero, 0x14($sp)
 /* 0168 */ lw     $t8, 0x0($s1)
@@ -142,7 +142,7 @@ glabel DFP_RotatePuzzl_control
 /* 0174 */ lw     $t9, 0x0($t8)
 /* 0178 */ addiu  $a1, $zero, 0x99E
 /* 017C */ addiu  $a2, $zero, 0x7F
-/* 0180 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0180 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0184 */ addiu  $a3, $s0, 0x4
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -150,7 +150,7 @@ glabel DFP_RotatePuzzl_control
 /* 0194 */ lbu    $t0, 0x10($s0)
 .L198:
 /* 0198 */ addiu  $at, $zero, 0x4
-/* 019C */ lw     $s1, GOT_D_8008C9A4($gp)
+/* 019C */ lw     $s1, GOT_gDLL_amsfx($gp)
 /* 01A0 */ bne    $t0, $at, .L224
 /* 01A4 */ nop
 /* 01A8 */ lw     $a0, 0x4($s0)
@@ -158,7 +158,7 @@ glabel DFP_RotatePuzzl_control
 /* 01B0 */ lw     $t3, 0x0($s1)
 /* 01B4 */ lw     $t1, 0x0($s1)
 /* 01B8 */ lw     $t2, 0x0($t1)
-/* 01BC */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 01BC */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x38($sp)
@@ -171,7 +171,7 @@ glabel DFP_RotatePuzzl_control
 /* 01E0 */ lw     $t4, 0x0($t3)
 /* 01E4 */ or     $a0, $s3, $zero
 /* 01E8 */ addiu  $a1, $zero, 0x798
-/* 01EC */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 01EC */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 01F0 */ addiu  $a2, $zero, 0x7F
 /* 01F4 */ or     $a3, $zero, $zero
 /* 01F8 */ jalr   $t9
@@ -239,7 +239,7 @@ glabel DFP_RotatePuzzl_control
 /* 02E4 */ lw     $t9, 0x0($t0)
 /* 02E8 */ or     $a0, $s3, $zero
 /* 02EC */ addiu  $a1, $zero, 0x88B
-/* 02F0 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 02F0 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 02F4 */ addiu  $a2, $zero, 0x7F
 /* 02F8 */ or     $a3, $zero, $zero
 /* 02FC */ jalr   $t9
@@ -277,7 +277,7 @@ glabel DFP_RotatePuzzl_control
 /* 0374 */ addiu  $a0, $sp, 0x50
 /* 0378 */ swc1   $f4, 0x14($t8)
 /* 037C */ lh     $t1, 0x0($s3)
-/* 0380 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0380 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0384 */ lw     $a1, 0x0($s1)
 /* 0388 */ addu   $t3, $t1, $t2
 /* 038C */ sh     $t3, 0x50($sp)
@@ -535,10 +535,10 @@ glabel DFP_RotatePuzzl_free
 /* 0718 */ lw     $a0, 0x4($t1)
 /* 071C */ beql   $a0, $zero, .L74C
 /* 0720 */ lw     $ra, 0x24($sp)
-/* 0724 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0724 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0728 */ lw     $t2, 0x0($t2)
 /* 072C */ lw     $t3, 0x0($t2)
-/* 0730 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0730 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ lw     $t4, 0x2C($sp)
@@ -676,7 +676,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0918 */ sw     $zero, 0x10($sp)
 /* 091C */ sw     $zero, 0x14($sp)
 /* 0920 */ lw     $v1, GOT_bss($gp)
-/* 0924 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0924 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0928 */ sw     $zero, 0x18($sp)
 /* 092C */ addiu  $v1, $v1, %lo(bss_0)
 /* 0930 */ sw     $zero, 0x4($v1)
@@ -686,7 +686,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0940 */ lw     $t8, 0x0($t7)
 /* 0944 */ addiu  $a2, $zero, 0x7F
 /* 0948 */ or     $a3, $zero, $zero
-/* 094C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 094C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lbu    $t0, 0x10($s1)
@@ -711,7 +711,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 099C */ lw     $gp, 0x30($sp)
 /* 09A0 */ sw     $zero, 0x10($sp)
 /* 09A4 */ sw     $zero, 0x14($sp)
-/* 09A8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 09A8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 09AC */ sw     $zero, 0x18($sp)
 /* 09B0 */ or     $a0, $s0, $zero
 /* 09B4 */ lw     $t2, 0x0($t2)
@@ -719,7 +719,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 09BC */ addiu  $a2, $zero, 0x7F
 /* 09C0 */ lw     $t3, 0x0($t2)
 /* 09C4 */ or     $a3, $zero, $zero
-/* 09C8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 09C8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 09CC */ jalr   $t9
 /* 09D0 */ nop
 /* 09D4 */ lw     $gp, 0x30($sp)
@@ -748,7 +748,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0A28 */ sw     $zero, 0x10($sp)
 /* 0A2C */ sw     $zero, 0x14($sp)
 /* 0A30 */ lw     $v1, GOT_bss($gp)
-/* 0A34 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0A34 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0A38 */ sw     $zero, 0x18($sp)
 /* 0A3C */ addiu  $v1, $v1, %lo(bss_0)
 /* 0A40 */ sw     $zero, 0x8($v1)
@@ -758,7 +758,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0A50 */ lw     $t7, 0x0($t6)
 /* 0A54 */ addiu  $a2, $zero, 0x7F
 /* 0A58 */ or     $a3, $zero, $zero
-/* 0A5C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0A5C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0A60 */ jalr   $t9
 /* 0A64 */ nop
 /* 0A68 */ lbu    $t8, 0x10($s1)
@@ -784,7 +784,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0AB0 */ sw     $zero, 0x10($sp)
 /* 0AB4 */ sw     $zero, 0x14($sp)
 /* 0AB8 */ lw     $v1, GOT_bss($gp)
-/* 0ABC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0ABC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0AC0 */ sw     $zero, 0x18($sp)
 /* 0AC4 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0AC8 */ sw     $zero, 0x0($v1)
@@ -794,7 +794,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0AD8 */ lw     $t2, 0x0($t1)
 /* 0ADC */ addiu  $a2, $zero, 0x7F
 /* 0AE0 */ or     $a3, $zero, $zero
-/* 0AE4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0AE4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0AE8 */ jalr   $t9
 /* 0AEC */ nop
 /* 0AF0 */ lbu    $t3, 0x10($s1)
@@ -824,7 +824,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0B4C */ sw     $zero, 0x10($sp)
 /* 0B50 */ sw     $zero, 0x14($sp)
 /* 0B54 */ lw     $v1, GOT_bss($gp)
-/* 0B58 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0B58 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0B5C */ sw     $zero, 0x18($sp)
 /* 0B60 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0B64 */ sw     $zero, 0x8($v1)
@@ -834,7 +834,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0B74 */ lw     $t6, 0x0($t5)
 /* 0B78 */ addiu  $a2, $zero, 0x7F
 /* 0B7C */ or     $a3, $zero, $zero
-/* 0B80 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0B80 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ lbu    $t7, 0x10($s1)
@@ -860,7 +860,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0BD4 */ sw     $zero, 0x10($sp)
 /* 0BD8 */ sw     $zero, 0x14($sp)
 /* 0BDC */ lw     $v1, GOT_bss($gp)
-/* 0BE0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0BE0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0BE4 */ sw     $zero, 0x18($sp)
 /* 0BE8 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0BEC */ sw     $zero, 0x0($v1)
@@ -870,7 +870,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0BFC */ lw     $t1, 0x0($t0)
 /* 0C00 */ addiu  $a2, $zero, 0x7F
 /* 0C04 */ or     $a3, $zero, $zero
-/* 0C08 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0C08 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0C0C */ jalr   $t9
 /* 0C10 */ nop
 /* 0C14 */ lbu    $t2, 0x10($s1)
@@ -896,7 +896,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0C5C */ sw     $zero, 0x10($sp)
 /* 0C60 */ sw     $zero, 0x14($sp)
 /* 0C64 */ lw     $v1, GOT_bss($gp)
-/* 0C68 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0C68 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0C6C */ sw     $zero, 0x18($sp)
 /* 0C70 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0C74 */ sw     $zero, 0xC($v1)
@@ -906,7 +906,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0C84 */ lw     $t5, 0x0($t4)
 /* 0C88 */ addiu  $a2, $zero, 0x7F
 /* 0C8C */ or     $a3, $zero, $zero
-/* 0C90 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0C90 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0C94 */ jalr   $t9
 /* 0C98 */ nop
 /* 0C9C */ lbu    $t6, 0x10($s1)
@@ -932,7 +932,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0CE4 */ sw     $zero, 0x10($sp)
 /* 0CE8 */ sw     $zero, 0x14($sp)
 /* 0CEC */ lw     $v1, GOT_bss($gp)
-/* 0CF0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0CF0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0CF4 */ sw     $zero, 0x18($sp)
 /* 0CF8 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0CFC */ sw     $zero, 0x4($v1)
@@ -942,7 +942,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0D0C */ lw     $t0, 0x0($t8)
 /* 0D10 */ addiu  $a2, $zero, 0x7F
 /* 0D14 */ or     $a3, $zero, $zero
-/* 0D18 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0D18 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0D1C */ jalr   $t9
 /* 0D20 */ nop
 /* 0D24 */ lbu    $t1, 0x10($s1)
@@ -972,7 +972,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0D80 */ sw     $zero, 0x10($sp)
 /* 0D84 */ sw     $zero, 0x14($sp)
 /* 0D88 */ lw     $v1, GOT_bss($gp)
-/* 0D8C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0D8C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0D90 */ sw     $zero, 0x18($sp)
 /* 0D94 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0D98 */ sw     $zero, 0xC($v1)
@@ -982,7 +982,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0DA8 */ lw     $t4, 0x0($t3)
 /* 0DAC */ addiu  $a2, $zero, 0x7F
 /* 0DB0 */ or     $a3, $zero, $zero
-/* 0DB4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0DB4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
 /* 0DC0 */ lbu    $t5, 0x10($s1)
@@ -1008,7 +1008,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0E08 */ sw     $zero, 0x10($sp)
 /* 0E0C */ sw     $zero, 0x14($sp)
 /* 0E10 */ lw     $v1, GOT_bss($gp)
-/* 0E14 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0E14 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0E18 */ sw     $zero, 0x18($sp)
 /* 0E1C */ addiu  $v1, $v1, %lo(bss_0)
 /* 0E20 */ sw     $zero, 0x4($v1)
@@ -1018,7 +1018,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0E30 */ lw     $t8, 0x0($t7)
 /* 0E34 */ addiu  $a2, $zero, 0x7F
 /* 0E38 */ or     $a3, $zero, $zero
-/* 0E3C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0E3C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0E40 */ jalr   $t9
 /* 0E44 */ nop
 /* 0E48 */ lbu    $t0, 0x10($s1)
@@ -1066,7 +1066,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0EE0 */ sw     $zero, 0x10($sp)
 /* 0EE4 */ sw     $zero, 0x14($sp)
 /* 0EE8 */ lw     $v1, GOT_bss($gp)
-/* 0EEC */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0EEC */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0EF0 */ sw     $zero, 0x18($sp)
 /* 0EF4 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0EF8 */ sw     $zero, 0x8($v1)
@@ -1076,7 +1076,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0F08 */ lw     $t5, 0x0($t4)
 /* 0F0C */ addiu  $a2, $zero, 0x7F
 /* 0F10 */ or     $a3, $zero, $zero
-/* 0F14 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0F14 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0F18 */ jalr   $t9
 /* 0F1C */ nop
 /* 0F20 */ lbu    $t6, 0x10($s1)
@@ -1106,7 +1106,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0F7C */ sw     $zero, 0x10($sp)
 /* 0F80 */ sw     $zero, 0x14($sp)
 /* 0F84 */ lw     $v1, GOT_bss($gp)
-/* 0F88 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0F88 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0F8C */ sw     $zero, 0x18($sp)
 /* 0F90 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0F94 */ sw     $zero, 0x0($v1)
@@ -1116,7 +1116,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 0FA4 */ lw     $t0, 0x0($t8)
 /* 0FA8 */ addiu  $a2, $zero, 0x7F
 /* 0FAC */ or     $a3, $zero, $zero
-/* 0FB0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0FB0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0FB4 */ jalr   $t9
 /* 0FB8 */ nop
 /* 0FBC */ lbu    $t1, 0x10($s1)
@@ -1142,7 +1142,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 1004 */ sw     $zero, 0x10($sp)
 /* 1008 */ sw     $zero, 0x14($sp)
 /* 100C */ lw     $v1, GOT_bss($gp)
-/* 1010 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 1010 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1014 */ sw     $zero, 0x18($sp)
 /* 1018 */ addiu  $v1, $v1, %lo(bss_0)
 /* 101C */ sw     $zero, 0x8($v1)
@@ -1152,7 +1152,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 102C */ lw     $t4, 0x0($t3)
 /* 1030 */ addiu  $a2, $zero, 0x7F
 /* 1034 */ or     $a3, $zero, $zero
-/* 1038 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 1038 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 103C */ jalr   $t9
 /* 1040 */ nop
 /* 1044 */ lbu    $t5, 0x10($s1)
@@ -1178,7 +1178,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 108C */ sw     $zero, 0x10($sp)
 /* 1090 */ sw     $zero, 0x14($sp)
 /* 1094 */ lw     $v1, GOT_bss($gp)
-/* 1098 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1098 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 109C */ sw     $zero, 0x18($sp)
 /* 10A0 */ addiu  $v1, $v1, %lo(bss_0)
 /* 10A4 */ sw     $zero, 0x4($v1)
@@ -1188,7 +1188,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 10B4 */ lw     $t8, 0x0($t7)
 /* 10B8 */ addiu  $a2, $zero, 0x7F
 /* 10BC */ or     $a3, $zero, $zero
-/* 10C0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 10C0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 10C4 */ jalr   $t9
 /* 10C8 */ nop
 /* 10CC */ lbu    $t0, 0x10($s1)
@@ -1214,7 +1214,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 1114 */ sw     $zero, 0x10($sp)
 /* 1118 */ sw     $zero, 0x14($sp)
 /* 111C */ lw     $v1, GOT_bss($gp)
-/* 1120 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1120 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1124 */ sw     $zero, 0x18($sp)
 /* 1128 */ addiu  $v1, $v1, %lo(bss_0)
 /* 112C */ sw     $zero, 0xC($v1)
@@ -1224,7 +1224,7 @@ glabel DFP_RotatePuzzl_func_8A0
 /* 113C */ lw     $t3, 0x0($t2)
 /* 1140 */ addiu  $a2, $zero, 0x7F
 /* 1144 */ or     $a3, $zero, $zero
-/* 1148 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1148 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 114C */ jalr   $t9
 /* 1150 */ nop
 /* 1154 */ lbu    $t4, 0x10($s1)

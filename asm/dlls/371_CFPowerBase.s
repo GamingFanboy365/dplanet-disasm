@@ -18,8 +18,8 @@ dll_got
 got_import func_80023A18, 0x10
 got_import func_80031620, 0x14
 got_import func_800147EC, 0x18
-got_import D_8008C97C, 0x1C
-got_import D_8008C994, 0x20
+got_import gDLL_animseq, 0x1C
+got_import gDLL_hud, 0x20
 got_import func_80014670, 0x24
 got_import func_80035000, 0x28
 got_import func_80031980, 0x2C
@@ -182,7 +182,7 @@ glabel CFPowerBase_control
 /* 01F0 */ beqz   $v0, .L258
 /* 01F4 */ lw     $gp, 0x20($sp)
 /* 01F8 */ lbu    $t4, 0xAF($s1)
-/* 01FC */ lw     $t7, GOT_D_8008C97C($gp)
+/* 01FC */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0200 */ addiu  $t6, $zero, 0x1
 /* 0204 */ ori    $t5, $t4, 0x8
 /* 0208 */ sb     $t5, 0xAF($s1)
@@ -191,17 +191,17 @@ glabel CFPowerBase_control
 /* 0214 */ or     $a0, $s1, $zero
 /* 0218 */ addiu  $a1, $zero, 0x1DE
 /* 021C */ lw     $t8, 0x0($t7)
-/* 0220 */ lw     $t9, 0x54($t8)  # D_8008C97C[20]
+/* 0220 */ lw     $t9, 0x54($t8)  # gDLL_animseq[20]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x20($sp)
 /* 0230 */ lb     $a0, 0x6($s0)
 /* 0234 */ or     $a1, $s1, $zero
-/* 0238 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0238 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 023C */ addiu  $a2, $zero, 0x3
 /* 0240 */ lw     $t0, 0x0($t0)
 /* 0244 */ lw     $t1, 0x0($t0)
-/* 0248 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0248 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x20($sp)
@@ -211,11 +211,11 @@ glabel CFPowerBase_control
 /* 025C */ andi   $t3, $t2, 0x1
 /* 0260 */ beql   $t3, $zero, .L2DC
 /* 0264 */ lw     $ra, 0x24($sp)
-/* 0268 */ lw     $t4, GOT_D_8008C994($gp)
+/* 0268 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 026C */ lh     $a0, 0x4($s0)
 /* 0270 */ lw     $t4, 0x0($t4)
 /* 0274 */ lw     $t5, 0x0($t4)
-/* 0278 */ lw     $t9, 0x20($t5)  # D_8008C994[7]
+/* 0278 */ lw     $t9, 0x20($t5)  # gDLL_hud[7]
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ beqz   $v0, .L2D8
@@ -231,11 +231,11 @@ glabel CFPowerBase_control
 /* 02AC */ lw     $gp, 0x20($sp)
 /* 02B0 */ lb     $a0, 0x6($s0)
 /* 02B4 */ or     $a1, $s1, $zero
-/* 02B8 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 02B8 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 02BC */ addiu  $a2, $zero, -0x1
 /* 02C0 */ lw     $t8, 0x0($t8)
 /* 02C4 */ lw     $t0, 0x0($t8)
-/* 02C8 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 02C8 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x20($sp)

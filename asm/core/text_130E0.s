@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800124E0
+/* Create the queues and the thread that loads files in the background. */
+glabel assetThreadInit
     /* 130E0 800124E0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 130E4 800124E4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 130E8 800124E8 3C01800B */  lui        $at, %hi(D_800AE29C)
@@ -31,11 +32,11 @@ glabel func_800124E0
     /* 13134 80012534 3C01800B */  lui        $at, %hi(D_800AE1D0)
     /* 13138 80012538 25CEC910 */  addiu      $t6, $t6, %lo(D_800AC910)
     /* 1313C 8001253C 3C04800B */  lui        $a0, %hi(D_800AC918)
-    /* 13140 80012540 3C068001 */  lui        $a2, %hi(func_80012D94)
+    /* 13140 80012540 3C068001 */  lui        $a2, %hi(assetThreadMain)
     /* 13144 80012544 240F000B */  addiu      $t7, $zero, 0xB
     /* 13148 80012548 AC22E1D0 */  sw         $v0, %lo(D_800AE1D0)($at)
     /* 1314C 8001254C AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 13150 80012550 24C62D94 */  addiu      $a2, $a2, %lo(func_80012D94)
+    /* 13150 80012550 24C62D94 */  addiu      $a2, $a2, %lo(assetThreadMain)
     /* 13154 80012554 2484C918 */  addiu      $a0, $a0, %lo(D_800AC918)
     /* 13158 80012558 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 1315C 8001255C 24050063 */  addiu      $a1, $zero, 0x63
@@ -48,7 +49,7 @@ glabel func_800124E0
     /* 13178 80012578 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1317C 8001257C 03E00008 */  jr         $ra
     /* 13180 80012580 00000000 */   nop
-endlabel func_800124E0
+endlabel assetThreadInit
 
 glabel func_80012584
     /* 13184 80012584 27BDFFC8 */  addiu      $sp, $sp, -0x38
@@ -57,7 +58,7 @@ glabel func_80012584
     /* 13190 80012590 AFA5003C */  sw         $a1, 0x3C($sp)
     /* 13194 80012594 AFA60040 */  sw         $a2, 0x40($sp)
     /* 13198 80012598 AFA70044 */  sw         $a3, 0x44($sp)
-    /* 1319C 8001259C 0C00539C */  jal        func_80014E70
+    /* 1319C 8001259C 0C00539C */  jal        interruptsDisable
     /* 131A0 800125A0 00000000 */   nop
     /* 131A4 800125A4 3C04800B */  lui        $a0, %hi(D_800ACBC8)
     /* 131A8 800125A8 AFA20018 */  sw         $v0, 0x18($sp)
@@ -83,7 +84,7 @@ glabel func_80012584
     /* 131F8 800125F8 0C002BA6 */  jal        func_8000AE98
     /* 131FC 800125FC AFAA0034 */   sw        $t2, 0x34($sp)
   .L80012600:
-    /* 13200 80012600 0C0053A7 */  jal        func_80014E9C
+    /* 13200 80012600 0C0053A7 */  jal        interruptsEnable
     /* 13204 80012604 8FA40018 */   lw        $a0, 0x18($sp)
     /* 13208 80012608 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 1320C 8001260C 27BD0038 */  addiu      $sp, $sp, 0x38
@@ -368,7 +369,7 @@ endlabel func_800129D4
 glabel func_800129E4
     /* 135E4 800129E4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 135E8 800129E8 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 135EC 800129EC 0C00539C */  jal        func_80014E70
+    /* 135EC 800129EC 0C00539C */  jal        interruptsDisable
     /* 135F0 800129F0 00000000 */   nop
     /* 135F4 800129F4 0C004A93 */  jal        func_80012A4C
     /* 135F8 800129F8 AFA20018 */   sw        $v0, 0x18($sp)
@@ -387,7 +388,7 @@ glabel func_800129E4
     /* 1362C 80012A2C 0C01F46C */  jal        osSendMesg
     /* 13630 80012A30 A0A00000 */   sb        $zero, 0x0($a1)
   .L80012A34:
-    /* 13634 80012A34 0C0053A7 */  jal        func_80014E9C
+    /* 13634 80012A34 0C0053A7 */  jal        interruptsEnable
     /* 13638 80012A38 8FA40018 */   lw        $a0, 0x18($sp)
     /* 1363C 80012A3C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 13640 80012A40 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -485,7 +486,7 @@ glabel func_80012B54
     /* 13770 80012B70 AFB2001C */  sw         $s2, 0x1C($sp)
     /* 13774 80012B74 AFB10018 */  sw         $s1, 0x18($sp)
     /* 13778 80012B78 AFB00014 */  sw         $s0, 0x14($sp)
-    /* 1377C 80012B7C 0C00539C */  jal        func_80014E70
+    /* 1377C 80012B7C 0C00539C */  jal        interruptsDisable
     /* 13780 80012B80 00000000 */   nop
     /* 13784 80012B84 0C004A93 */  jal        func_80012A4C
     /* 13788 80012B88 AFA20038 */   sw        $v0, 0x38($sp)
@@ -565,19 +566,19 @@ glabel func_80012B54
     /* 138A0 80012CA0 9339E29E */  lbu        $t9, %lo(D_800AE29E)($t9)
     /* 138A4 80012CA4 1679000C */  bne        $s3, $t9, .L80012CD8
     /* 138A8 80012CA8 00000000 */   nop
-    /* 138AC 80012CAC 0C0053A7 */  jal        func_80014E9C
+    /* 138AC 80012CAC 0C0053A7 */  jal        interruptsEnable
     /* 138B0 80012CB0 8FA40038 */   lw        $a0, 0x38($sp)
     /* 138B4 80012CB4 3C04800B */  lui        $a0, %hi(D_800ACB68)
     /* 138B8 80012CB8 2484CB68 */  addiu      $a0, $a0, %lo(D_800ACB68)
     /* 138BC 80012CBC 00002825 */  or         $a1, $zero, $zero
     /* 138C0 80012CC0 0C01F4C0 */  jal        osRecvMesg
     /* 138C4 80012CC4 24060001 */   addiu     $a2, $zero, 0x1
-    /* 138C8 80012CC8 0C00539C */  jal        func_80014E70
+    /* 138C8 80012CC8 0C00539C */  jal        interruptsDisable
     /* 138CC 80012CCC 00000000 */   nop
     /* 138D0 80012CD0 0C004A93 */  jal        func_80012A4C
     /* 138D4 80012CD4 AFA20038 */   sw        $v0, 0x38($sp)
   .L80012CD8:
-    /* 138D8 80012CD8 0C0053A7 */  jal        func_80014E9C
+    /* 138D8 80012CD8 0C0053A7 */  jal        interruptsEnable
     /* 138DC 80012CDC 8FA40038 */   lw        $a0, 0x38($sp)
     /* 138E0 80012CE0 8FBF002C */  lw         $ra, 0x2C($sp)
     /* 138E4 80012CE4 8FB00014 */  lw         $s0, 0x14($sp)
@@ -597,7 +598,7 @@ glabel func_80012D04
     /* 13910 80012D10 AFA5003C */  sw         $a1, 0x3C($sp)
     /* 13914 80012D14 AFA60040 */  sw         $a2, 0x40($sp)
     /* 13918 80012D18 AFA70044 */  sw         $a3, 0x44($sp)
-    /* 1391C 80012D1C 0C00539C */  jal        func_80014E70
+    /* 1391C 80012D1C 0C00539C */  jal        interruptsDisable
     /* 13920 80012D20 00000000 */   nop
     /* 13924 80012D24 3C04800B */  lui        $a0, %hi(D_800AE1D0)
     /* 13928 80012D28 8C84E1D0 */  lw         $a0, %lo(D_800AE1D0)($a0)
@@ -622,7 +623,7 @@ glabel func_80012D04
     /* 13974 80012D74 AFAB0030 */   sw        $t3, 0x30($sp)
     /* 13978 80012D78 8FA60034 */  lw         $a2, 0x34($sp)
   .L80012D7C:
-    /* 1397C 80012D7C 0C0053A7 */  jal        func_80014E9C
+    /* 1397C 80012D7C 0C0053A7 */  jal        interruptsEnable
     /* 13980 80012D80 00C02025 */   or        $a0, $a2, $zero
     /* 13984 80012D84 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 13988 80012D88 27BD0038 */  addiu      $sp, $sp, 0x38
@@ -630,7 +631,7 @@ glabel func_80012D04
     /* 13990 80012D90 00000000 */   nop
 endlabel func_80012D04
 
-glabel func_80012D94
+glabel assetThreadMain
     /* 13994 80012D94 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 13998 80012D98 AFB30020 */  sw         $s3, 0x20($sp)
     /* 1399C 80012D9C AFB2001C */  sw         $s2, 0x1C($sp)
@@ -686,10 +687,10 @@ glabel func_80012D94
     /* 13A58 80012E58 0C004C0C */  jal        func_80013030
     /* 13A5C 80012E5C 00000000 */   nop
   .L80012E60:
-    /* 13A60 80012E60 0C00539C */  jal        func_80014E70
+    /* 13A60 80012E60 0C00539C */  jal        interruptsDisable
     /* 13A64 80012E64 00000000 */   nop
     /* 13A68 80012E68 A2400000 */  sb         $zero, 0x0($s2)
-    /* 13A6C 80012E6C 0C0053A7 */  jal        func_80014E9C
+    /* 13A6C 80012E6C 0C0053A7 */  jal        interruptsEnable
     /* 13A70 80012E70 00402025 */   or        $a0, $v0, $zero
     /* 13A74 80012E74 1000FFE9 */  b          .L80012E1C
     /* 13A78 80012E78 02602025 */   or        $a0, $s3, $zero
@@ -701,12 +702,12 @@ glabel func_80012D94
     /* 13A90 80012E90 8FB30020 */  lw         $s3, 0x20($sp)
     /* 13A94 80012E94 03E00008 */  jr         $ra
     /* 13A98 80012E98 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80012D94
+endlabel assetThreadMain
 
 glabel func_80012E9C
     /* 13A9C 80012E9C 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 13AA0 80012EA0 AFBF001C */  sw         $ra, 0x1C($sp)
-    /* 13AA4 80012EA4 0C00539C */  jal        func_80014E70
+    /* 13AA4 80012EA4 0C00539C */  jal        interruptsDisable
     /* 13AA8 80012EA8 00000000 */   nop
     /* 13AAC 80012EAC 3C04800B */  lui        $a0, %hi(D_800ACBC8)
     /* 13AB0 80012EB0 AFA20028 */  sw         $v0, 0x28($sp)
@@ -723,7 +724,7 @@ glabel func_80012E9C
     /* 13ADC 80012EDC A02EE29D */  sb         $t6, %lo(D_800AE29D)($at)
     /* 13AE0 80012EE0 3C01800B */  lui        $at, %hi(D_800AE29E)
     /* 13AE4 80012EE4 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 13AE8 80012EE8 0C0053A7 */  jal        func_80014E9C
+    /* 13AE8 80012EE8 0C0053A7 */  jal        interruptsEnable
     /* 13AEC 80012EEC A02FE29E */   sb        $t7, %lo(D_800AE29E)($at)
     /* 13AF0 80012EF0 93B8002C */  lbu        $t8, 0x2C($sp)
     /* 13AF4 80012EF4 2F010007 */  sltiu      $at, $t8, 0x7
@@ -806,7 +807,7 @@ glabel func_80012E9C
     /* 13C10 80013010 10000004 */  b          .L80013024
     /* 13C14 80013014 8FBF001C */   lw        $ra, 0x1C($sp)
   .L80013018:
-    /* 13C18 80013018 0C0053A7 */  jal        func_80014E9C
+    /* 13C18 80013018 0C0053A7 */  jal        interruptsEnable
     /* 13C1C 8001301C 8FA40028 */   lw        $a0, 0x28($sp)
     /* 13C20 80013020 8FBF001C */  lw         $ra, 0x1C($sp)
   .L80013024:

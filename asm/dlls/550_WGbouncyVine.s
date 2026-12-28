@@ -19,7 +19,7 @@ got_import func_800147EC, 0x10
 got_import func_80023D30, 0x14
 got_import func_80023914, 0x18
 got_import func_8002635C, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
 got_import func_80024108, 0x28
 got_import func_80014670, 0x2C
@@ -209,7 +209,7 @@ glabel WGbouncyVine_control
 /* 0270 */ bltz   $t8, .L3E0
 /* 0274 */ lw     $t1, 0x68($sp)
 /* 0278 */ lw     $v0, 0x54($t1)
-/* 027C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 027C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0280 */ addiu  $a1, $zero, 0xA3E
 /* 0284 */ lh     $t2, 0x58($v0)
 /* 0288 */ addiu  $a2, $zero, 0x7F
@@ -222,7 +222,7 @@ glabel WGbouncyVine_control
 /* 02A4 */ sw     $zero, 0x10($sp)
 /* 02A8 */ lw     $t7, 0x0($t4)
 /* 02AC */ lw     $a0, 0x68($sp)
-/* 02B0 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 02B0 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x28($sp)
@@ -250,7 +250,7 @@ glabel WGbouncyVine_control
 /* 0310 */ nop
 /* 0314 */ bc1f   .L360
 /* 0318 */ nop
-/* 031C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0320 */ sw     $zero, 0x10($sp)
 /* 0324 */ sw     $zero, 0x14($sp)
 /* 0328 */ lw     $t2, 0x0($t2)
@@ -259,7 +259,7 @@ glabel WGbouncyVine_control
 /* 0334 */ lw     $t3, 0x0($t2)
 /* 0338 */ addiu  $a1, $zero, 0xA3F
 /* 033C */ addiu  $a2, $zero, 0x7F
-/* 0340 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0340 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0344 */ or     $a3, $zero, $zero
 /* 0348 */ jalr   $t9
 /* 034C */ nop

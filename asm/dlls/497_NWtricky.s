@@ -15,18 +15,18 @@ dll_export NWtricky_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
 got_import func_8002394C, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
 got_import func_80023914, 0x28
 got_import func_800211B4, 0x2C
 got_import func_8001625C, 0x30
-got_import D_8008C9D4, 0x34
+got_import gDLL_subtitles, 0x34
 got_import func_80010D9C, 0x38
-got_import D_8008C994, 0x3C
+got_import gDLL_hud, 0x3C
 dll_gp_relocs
     .word NWtricky_setup
     .word NWtricky_control
@@ -59,12 +59,12 @@ glabel NWtricky_setup
 /* 0034 */ sw     $a0, 0x20($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0040 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0044 */ lw     $t6, 0x20($sp)
 /* 0048 */ lw     $t7, 0x0($t7)
 /* 004C */ lw     $s0, 0xB8($t6)
 /* 0050 */ lw     $t8, 0x0($t7)
-/* 0054 */ lw     $t9, 0x94($t8)  # D_8008C9F4[36]
+/* 0054 */ lw     $t9, 0x94($t8)  # gDLL_gameplay[36]
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -211,10 +211,10 @@ glabel NWtricky_control
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x28($sp)
 /* 0278 */ lw     $a0, 0x48($sp)
-/* 027C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 027C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0280 */ lw     $t3, 0x0($t3)
 /* 0284 */ lw     $t4, 0x0($t3)
-/* 0288 */ lw     $t9, 0x20($t4)  # D_8008C9A4[7]
+/* 0288 */ lw     $t9, 0x20($t4)  # gDLL_amsfx[7]
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x28($sp)
@@ -242,7 +242,7 @@ glabel NWtricky_control
 /* 02E8 */ bc1fl  .L52C
 /* 02EC */ lw     $ra, 0x2C($sp)
 /* 02F0 */ sub.s  $f16, $f0, $f2
-/* 02F4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02F4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02F8 */ addiu  $a1, $zero, 0x222
 /* 02FC */ addiu  $a2, $zero, 0x7F
 /* 0300 */ swc1   $f16, 0x4($v1)
@@ -253,7 +253,7 @@ glabel NWtricky_control
 /* 0314 */ lw     $t7, 0x0($t6)
 /* 0318 */ lw     $a0, 0x48($sp)
 /* 031C */ or     $a3, $zero, $zero
-/* 0320 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0320 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ b      .L528
@@ -351,7 +351,7 @@ glabel NWtricky_control
 /* 0494 */ nop
 /* 0498 */ bc1f   .L4F8
 /* 049C */ nop
-/* 04A0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 04A0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 04A4 */ sw     $zero, 0x10($sp)
 /* 04A8 */ sw     $zero, 0x14($sp)
 /* 04AC */ lw     $t4, 0x0($t4)
@@ -360,16 +360,16 @@ glabel NWtricky_control
 /* 04B8 */ lw     $t5, 0x0($t4)
 /* 04BC */ addiu  $a1, $zero, 0x4BC
 /* 04C0 */ addiu  $a2, $zero, 0x7F
-/* 04C4 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 04C4 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 04C8 */ or     $a3, $zero, $zero
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
 /* 04D4 */ lw     $gp, 0x28($sp)
 /* 04D8 */ addiu  $a0, $zero, 0xBE
-/* 04DC */ lw     $t6, GOT_D_8008C9D4($gp)
+/* 04DC */ lw     $t6, GOT_gDLL_subtitles($gp)
 /* 04E0 */ lw     $t6, 0x0($t6)
 /* 04E4 */ lw     $t7, 0x0($t6)
-/* 04E8 */ lw     $t9, 0x10($t7)  # D_8008C9D4[3]
+/* 04E8 */ lw     $t9, 0x10($t7)  # gDLL_subtitles[3]
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x28($sp)
@@ -635,21 +635,21 @@ glabel NWtricky_func_610
 /* 0880 */ addiu  $a0, $zero, 0x1
 /* 0884 */ sb     $a0, 0x1($t1)
 .L888:
-/* 0888 */ lw     $t4, GOT_D_8008C994($gp)
+/* 0888 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 088C */ or     $a0, $s0, $zero
 /* 0890 */ lw     $t4, 0x0($t4)
 /* 0894 */ lw     $t9, 0x0($t4)
-/* 0898 */ lw     $t9, 0x44($t9)  # D_8008C994[16]
+/* 0898 */ lw     $t9, 0x44($t9)  # gDLL_hud[16]
 /* 089C */ jalr   $t9
 /* 08A0 */ nop
 /* 08A4 */ b      .L8CC
 /* 08A8 */ lw     $gp, 0x18($sp)
 .L8AC:
-/* 08AC */ lw     $t5, GOT_D_8008C994($gp)
+/* 08AC */ lw     $t5, GOT_gDLL_hud($gp)
 /* 08B0 */ addiu  $a0, $zero, -0x1
 /* 08B4 */ lw     $t5, 0x0($t5)
 /* 08B8 */ lw     $t6, 0x0($t5)
-/* 08BC */ lw     $t9, 0x44($t6)  # D_8008C994[16]
+/* 08BC */ lw     $t9, 0x44($t6)  # gDLL_hud[16]
 /* 08C0 */ jalr   $t9
 /* 08C4 */ nop
 /* 08C8 */ lw     $gp, 0x18($sp)

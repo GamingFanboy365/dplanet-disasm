@@ -17,26 +17,26 @@ dll_export DBstealerworm_func_6F0  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_80030EF0, 0x14
 got_import bzero, 0x18
-got_import func_800155C4, 0x1C
+got_import mathRnd, 0x1C
 got_import func_80023D30, 0x20
-got_import D_8008C9C8, 0x24
+got_import gDLL_objfsa, 0x24
 got_import func_8002674C, 0x28
 got_import func_80031620, 0x2C
-got_import D_8008C97C, 0x30
-got_import D_8008C980, 0x34
+got_import gDLL_animseq, 0x30
+got_import gDLL_newday, 0x34
 got_import func_80035000, 0x38
 got_import func_80031F6C, 0x3C
 got_import func_80031080, 0x40
 got_import func_80022338, 0x44
 got_import func_80023914, 0x48
 got_import sqrtf, 0x4C
-got_import D_8008C9C4, 0x50
+got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
 got_import func_80031238, 0x58
-got_import D_8008C9A4, 0x5C
+got_import gDLL_amsfx, 0x5C
 got_import func_800233F4, 0x60
 got_import func_800213EC, 0x64
 got_import osTvType, 0x68
@@ -45,8 +45,8 @@ got_import func_80034804, 0x70
 got_import func_80031DD8, 0x74
 got_import func_80031350, 0x78
 got_import func_80060B20, 0x7C
-got_import func_80016110, 0x80
-got_import func_80016144, 0x84
+got_import sinCosF_A, 0x80
+got_import sinCosF_B, 0x84
 got_import func_80014670, 0x88
 got_import func_80026128, 0x8C
 got_import func_80028D2C, 0x90
@@ -201,7 +201,7 @@ glabel DBstealerworm_setup
 /* 017C */ ori    $t8, $v0, 0x8
 /* 0180 */ andi   $v0, $t8, 0xFF
 .L184:
-/* 0184 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0184 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0188 */ mtc1   $at, $f4
 /* 018C */ sw     $t0, 0x10($sp)
 /* 0190 */ lw     $t2, 0x0($t2)
@@ -212,7 +212,7 @@ glabel DBstealerworm_setup
 /* 01A4 */ lw     $t3, 0x0($t2)
 /* 01A8 */ or     $a0, $s0, $zero
 /* 01AC */ or     $a2, $s1, $zero
-/* 01B0 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 01B0 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 01B4 */ addiu  $a3, $zero, 0xA
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
@@ -242,7 +242,7 @@ glabel DBstealerworm_setup
 /* 021C */ cvt.s.w $f8, $f6
 /* 0220 */ mul.s  $f16, $f8, $f10
 /* 0224 */ swc1   $f16, 0x4($t6)
-/* 0228 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0228 */ lw     $t9, GOT_mathRnd($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ mtc1   $v0, $f18
@@ -260,14 +260,14 @@ glabel DBstealerworm_setup
 /* 0264 */ lw     $gp, 0x30($sp)
 /* 0268 */ lbu    $t8, 0xAF($s0)
 /* 026C */ or     $a0, $s0, $zero
-/* 0270 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0270 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0274 */ ori    $t0, $t8, 0x8
 /* 0278 */ sb     $t0, 0xAF($s0)
 /* 027C */ lw     $t1, 0x0($t1)
 /* 0280 */ or     $a1, $s1, $zero
 /* 0284 */ addiu  $a2, $zero, 0x3
 /* 0288 */ lw     $t2, 0x0($t1)
-/* 028C */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 028C */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x30($sp)
@@ -312,7 +312,7 @@ glabel DBstealerworm_control
 /* 0328 */ bnez   $t9, .L37C
 /* 032C */ nop
 /* 0330 */ lwc1   $f4, 0x8($v0)
-/* 0334 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0334 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0338 */ or     $a1, $s0, $zero
 /* 033C */ swc1   $f4, 0xC($s0)
 /* 0340 */ lwc1   $f6, 0xC($v0)
@@ -323,7 +323,7 @@ glabel DBstealerworm_control
 /* 0354 */ lw     $t0, 0x0($t0)
 /* 0358 */ lb     $a0, 0x2E($v0)
 /* 035C */ lw     $t1, 0x0($t0)
-/* 0360 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0360 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lw     $gp, 0x18($sp)
@@ -331,13 +331,13 @@ glabel DBstealerworm_control
 /* 0374 */ b      .L460
 /* 0378 */ sw     $t2, 0xE0($s0)
 .L37C:
-/* 037C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 037C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0380 */ sw     $a1, 0x2C($sp)
 /* 0384 */ or     $a0, $s0, $zero
 /* 0388 */ lw     $t3, 0x0($t3)
 /* 038C */ or     $a2, $zero, $zero
 /* 0390 */ lw     $t4, 0x0($t3)
-/* 0394 */ lw     $t9, 0x30($t4)  # D_8008CA0C[11]
+/* 0394 */ lw     $t9, 0x30($t4)  # gDLL_baddiecontrol[11]
 /* 0398 */ jalr   $t9
 /* 039C */ nop
 /* 03A0 */ lw     $gp, 0x18($sp)
@@ -350,12 +350,12 @@ glabel DBstealerworm_control
 /* 03B8 */ andi   $t6, $t5, 0x10
 /* 03BC */ beqz   $t6, .L3F8
 /* 03C0 */ nop
-/* 03C4 */ lw     $t7, GOT_D_8008C980($gp)
+/* 03C4 */ lw     $t7, GOT_gDLL_newday($gp)
 /* 03C8 */ sw     $a1, 0x2C($sp)
 /* 03CC */ addiu  $a0, $sp, 0x20
 /* 03D0 */ lw     $t7, 0x0($t7)
 /* 03D4 */ lw     $t8, 0x0($t7)
-/* 03D8 */ lw     $t9, 0x24($t8)  # D_8008C980[8]
+/* 03D8 */ lw     $t9, 0x24($t8)  # gDLL_newday[8]
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ lw     $gp, 0x18($sp)
@@ -406,13 +406,13 @@ glabel DBstealerworm_update
 /* 0480 */ addiu  $sp, $sp, -0x20
 /* 0484 */ sw     $ra, 0x1C($sp)
 /* 0488 */ sw     $gp, 0x18($sp)
-/* 048C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 048C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 0490 */ lw     $a2, GOT_bss($gp)
 /* 0494 */ lw     $a1, 0xB8($a0)
 /* 0498 */ lw     $t6, 0x0($t6)
 /* 049C */ addiu  $a2, $a2, %lo(bss_0)
 /* 04A0 */ lw     $t7, 0x0($t6)
-/* 04A4 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 04A4 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 04A8 */ jalr   $t9
 /* 04AC */ nop
 /* 04B0 */ lw     $gp, 0x18($sp)
@@ -541,13 +541,13 @@ glabel DBstealerworm_free
 /* 0678 */ lw     $gp, 0x18($sp)
 /* 067C */ sw     $zero, 0xC8($a3)
 .L680:
-/* 0680 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0680 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0684 */ or     $a0, $a3, $zero
 /* 0688 */ lw     $a1, 0x24($sp)
 /* 068C */ lw     $t7, 0x0($t7)
 /* 0690 */ addiu  $a2, $zero, 0x20
 /* 0694 */ lw     $t8, 0x0($t7)
-/* 0698 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0698 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ lw     $gp, 0x18($sp)
@@ -669,7 +669,7 @@ glabel DBstealerworm_func_72C
 /* 0834 */ nop
 /* 0838 */ sw     $t0, 0x10($sp)
 /* 083C */ lh     $t4, 0x3A4($s1)
-/* 0840 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0840 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0844 */ or     $a0, $s4, $zero
 /* 0848 */ sw     $t4, 0x14($sp)
 /* 084C */ lh     $t3, 0x3A6($s1)
@@ -679,12 +679,12 @@ glabel DBstealerworm_func_72C
 /* 085C */ lw     $t2, 0x0($t1)
 /* 0860 */ addiu  $a2, $s1, 0x3B2
 /* 0864 */ addiu  $a3, $zero, 0x2
-/* 0868 */ lw     $t9, 0x3C($t2)  # D_8008CA0C[14]
+/* 0868 */ lw     $t9, 0x3C($t2)  # gDLL_baddiecontrol[14]
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ lw     $gp, 0x40($sp)
 .L878:
-/* 0878 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0878 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 087C */ lh     $a3, 0x39E($s1)
 /* 0880 */ addiu  $t5, $zero, 0x8
 /* 0884 */ lw     $t8, 0x0($t8)
@@ -695,7 +695,7 @@ glabel DBstealerworm_func_72C
 /* 0898 */ lw     $t6, 0x0($t8)
 /* 089C */ addiu  $s2, $s1, 0x34C
 /* 08A0 */ or     $a2, $s2, $zero
-/* 08A4 */ lw     $t9, 0x54($t6)  # D_8008CA0C[20]
+/* 08A4 */ lw     $t9, 0x54($t6)  # gDLL_baddiecontrol[20]
 /* 08A8 */ or     $a0, $s4, $zero
 /* 08AC */ or     $a1, $s0, $zero
 /* 08B0 */ jalr   $t9
@@ -705,7 +705,7 @@ glabel DBstealerworm_func_72C
 /* 08C0 */ addiu  $t3, $zero, 0x1
 /* 08C4 */ blez   $t7, .LA54
 /* 08C8 */ addiu  $t1, $s1, 0x3A8
-/* 08CC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 08CC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 08D0 */ lh     $a3, 0x39E($s1)
 /* 08D4 */ lw     $s3, GOT_bss($gp)
 /* 08D8 */ lw     $t0, GOT_data($gp)
@@ -722,7 +722,7 @@ glabel DBstealerworm_func_72C
 /* 0904 */ lw     $t5, 0x0($t2)
 /* 0908 */ or     $a0, $s4, $zero
 /* 090C */ or     $a1, $s0, $zero
-/* 0910 */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 0910 */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 0914 */ or     $a2, $s2, $zero
 /* 0918 */ jalr   $t9
 /* 091C */ nop
@@ -746,7 +746,7 @@ glabel DBstealerworm_func_72C
 /* 0960 */ addu   $t4, $s2, $t0
 /* 0964 */ lh     $t3, 0x0($t4)
 /* 0968 */ lw     $at, GOT_bss($gp)
-/* 096C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 096C */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0970 */ mtc1   $t3, $f18
 /* 0974 */ addiu  $t1, $zero, -0x1
 /* 0978 */ sw     $t1, 0x10($sp)
@@ -760,7 +760,7 @@ glabel DBstealerworm_func_72C
 /* 0998 */ lw     $t2, 0x0($s1)
 /* 099C */ or     $a2, $s3, $zero
 /* 09A0 */ lw     $t5, 0x0($t2)
-/* 09A4 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 09A4 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 09A8 */ jalr   $t9
 /* 09AC */ nop
 /* 09B0 */ lw     $gp, 0x40($sp)
@@ -797,7 +797,7 @@ glabel DBstealerworm_func_72C
 /* 0A28 */ lw     $t3, 0x0($t4)
 /* 0A2C */ or     $a0, $s4, $zero
 /* 0A30 */ addiu  $a1, $zero, 0x324
-/* 0A34 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0A34 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0A38 */ or     $a2, $s3, $zero
 /* 0A3C */ addiu  $a3, $zero, 0x2
 /* 0A40 */ jalr   $t9
@@ -835,13 +835,13 @@ glabel DBstealerworm_func_A74
 /* 0AB4 */ lw     $gp, 0x20($sp)
 /* 0AB8 */ lui    $a2, 0x3E2E
 /* 0ABC */ ori    $a2, $a2, 0x147B
-/* 0AC0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0AC0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0AC4 */ or     $a0, $s0, $zero
 /* 0AC8 */ lw     $a1, 0x38($sp)
 /* 0ACC */ lw     $t7, 0x0($t7)
 /* 0AD0 */ addiu  $a3, $zero, 0x1
 /* 0AD4 */ lw     $t8, 0x0($t7)
-/* 0AD8 */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 0AD8 */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
 /* 0AE4 */ lw     $t0, 0x2C($sp)
@@ -850,7 +850,7 @@ glabel DBstealerworm_func_A74
 /* 0AF0 */ andi   $t2, $t1, 0x4
 /* 0AF4 */ bnel   $t2, $zero, .LB30
 /* 0AF8 */ lw     $t5, 0xC0($s0)
-/* 0AFC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0AFC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0B00 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0B04 */ or     $a0, $s0, $zero
 /* 0B08 */ lw     $t3, 0x0($t3)
@@ -858,14 +858,14 @@ glabel DBstealerworm_func_A74
 /* 0B10 */ addiu  $a3, $zero, 0x4
 /* 0B14 */ lw     $t4, 0x0($t3)
 /* 0B18 */ lw     $a2, 0x0($a2)
-/* 0B1C */ lw     $t9, 0x30($t4)  # D_8008C9C8[11]
+/* 0B1C */ lw     $t9, 0x30($t4)  # gDLL_objfsa[11]
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ lw     $gp, 0x20($sp)
 /* 0B2C */ lw     $t5, 0xC0($s0)
 .LB30:
 /* 0B30 */ lw     $t6, 0x34($sp)
-/* 0B34 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0B34 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0B38 */ lw     $t7, GOT_bss($gp)
 /* 0B3C */ lw     $t8, GOT_bss($gp)
 /* 0B40 */ sw     $t5, 0x3AC($t6)
@@ -879,7 +879,7 @@ glabel DBstealerworm_func_A74
 /* 0B60 */ lw     $t1, 0x0($t0)
 /* 0B64 */ lwc1   $f0, 0x0($at)
 /* 0B68 */ lw     $a1, 0x38($sp)
-/* 0B6C */ lw     $t9, 0x8($t1)  # D_8008C9C8[1]
+/* 0B6C */ lw     $t9, 0x8($t1)  # gDLL_objfsa[1]
 /* 0B70 */ mfc1   $a2, $f0
 /* 0B74 */ mfc1   $a3, $f0
 /* 0B78 */ jalr   $t9
@@ -922,13 +922,13 @@ glabel DBstealerworm_func_BA0
 /* 0C04 */ nop
 /* 0C08 */ add.s  $f6, $f6, $f8
 .LC0C:
-/* 0C0C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0C0C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0C10 */ sw     $v1, 0x4C($sp)
 /* 0C14 */ mfc1   $a2, $f6
 /* 0C18 */ lw     $t7, 0x0($t7)
 /* 0C1C */ ori    $a3, $zero, 0x8000
 /* 0C20 */ lw     $t8, 0x0($t7)
-/* 0C24 */ lw     $t9, 0x48($t8)  # D_8008CA0C[17]
+/* 0C24 */ lw     $t9, 0x48($t8)  # gDLL_baddiecontrol[17]
 /* 0C28 */ jalr   $t9
 /* 0C2C */ nop
 /* 0C30 */ lw     $gp, 0x38($sp)
@@ -954,7 +954,7 @@ glabel DBstealerworm_func_BA0
 /* 0C7C */ bnel   $t2, $zero, .LCE8
 /* 0C80 */ lwc1   $f0, 0x0($s2)
 /* 0C84 */ lh     $a3, 0x39E($s0)
-/* 0C88 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0C88 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0C8C */ sw     $t0, 0x68($sp)
 /* 0C90 */ sw     $t4, 0x20($sp)
 /* 0C94 */ lw     $t5, 0x0($t5)
@@ -965,7 +965,7 @@ glabel DBstealerworm_func_BA0
 /* 0CA8 */ lw     $t6, 0x0($t5)
 /* 0CAC */ or     $a0, $s1, $zero
 /* 0CB0 */ lw     $a1, 0x78($sp)
-/* 0CB4 */ lw     $t9, 0x28($t6)  # D_8008CA0C[9]
+/* 0CB4 */ lw     $t9, 0x28($t6)  # gDLL_baddiecontrol[9]
 /* 0CB8 */ addiu  $a2, $s0, 0x34C
 /* 0CBC */ jalr   $t9
 /* 0CC0 */ nop
@@ -1003,7 +1003,7 @@ glabel DBstealerworm_func_BA0
 /* 0D38 */ bc1f   .LDC4
 /* 0D3C */ nop
 /* 0D40 */ lh     $a3, 0x39E($s0)
-/* 0D44 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0D44 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0D48 */ sw     $v1, 0x4C($sp)
 /* 0D4C */ sw     $t4, 0x20($sp)
 /* 0D50 */ lw     $t5, 0x0($t5)
@@ -1014,7 +1014,7 @@ glabel DBstealerworm_func_BA0
 /* 0D64 */ lw     $t6, 0x0($t5)
 /* 0D68 */ or     $a0, $s1, $zero
 /* 0D6C */ addiu  $a2, $s0, 0x34C
-/* 0D70 */ lw     $t9, 0x28($t6)  # D_8008CA0C[9]
+/* 0D70 */ lw     $t9, 0x28($t6)  # gDLL_baddiecontrol[9]
 /* 0D74 */ jalr   $t9
 /* 0D78 */ nop
 /* 0D7C */ mtc1   $zero, $f18
@@ -1089,7 +1089,7 @@ glabel DBstealerworm_func_BA0
 /* 0E80 */ nop
 /* 0E84 */ bc1f   .LEF8
 /* 0E88 */ nop
-/* 0E8C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0E8C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0E90 */ sw     $zero, 0x10($sp)
 /* 0E94 */ sw     $zero, 0x14($sp)
 /* 0E98 */ lw     $t4, 0x0($t4)
@@ -1098,7 +1098,7 @@ glabel DBstealerworm_func_BA0
 /* 0EA4 */ lw     $t5, 0x0($t4)
 /* 0EA8 */ or     $a0, $s1, $zero
 /* 0EAC */ addiu  $a2, $zero, 0x1E
-/* 0EB0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0EB0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0EB4 */ or     $a3, $zero, $zero
 /* 0EB8 */ lhu    $a1, %lo(data_20+2)($a1)
 /* 0EBC */ jalr   $t9
@@ -1106,7 +1106,7 @@ glabel DBstealerworm_func_BA0
 /* 0EC4 */ lw     $gp, 0x38($sp)
 /* 0EC8 */ addiu  $a0, $zero, 0x32
 /* 0ECC */ addiu  $a1, $zero, 0xFA
-/* 0ED0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0ED0 */ lw     $t9, GOT_mathRnd($gp)
 /* 0ED4 */ jalr   $t9
 /* 0ED8 */ nop
 /* 0EDC */ mtc1   $v0, $f6
@@ -1162,7 +1162,7 @@ glabel DBstealerworm_func_F20
 .LF90:
 /* 0F90 */ beql   $t8, $zero, .LFD8
 /* 0F94 */ andi   $t2, $v0, 0x4
-/* 0F98 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0F98 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0F9C */ addiu  $t9, $zero, -0x1
 /* 0FA0 */ sw     $t9, 0x10($sp)
 /* 0FA4 */ lw     $t0, 0x0($s3)
@@ -1171,7 +1171,7 @@ glabel DBstealerworm_func_F20
 /* 0FB0 */ lw     $t1, 0x0($t0)
 /* 0FB4 */ addiu  $a1, $zero, 0x345
 /* 0FB8 */ or     $a2, $zero, $zero
-/* 0FBC */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0FBC */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0FC0 */ addiu  $a3, $zero, 0x1
 /* 0FC4 */ jalr   $t9
 /* 0FC8 */ nop
@@ -1180,7 +1180,7 @@ glabel DBstealerworm_func_F20
 /* 0FD4 */ andi   $t2, $v0, 0x4
 .LFD8:
 /* 0FD8 */ beqz   $t2, .L1024
-/* 0FDC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 0FDC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 0FE0 */ or     $s0, $zero, $zero
 /* 0FE4 */ addiu  $s1, $zero, 0xA
 .LFE8:
@@ -1191,7 +1191,7 @@ glabel DBstealerworm_func_F20
 /* 0FF8 */ lw     $t5, 0x0($t4)
 /* 0FFC */ or     $a0, $s2, $zero
 /* 1000 */ addiu  $a1, $zero, 0x343
-/* 1004 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1004 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1008 */ or     $a2, $zero, $zero
 /* 100C */ addiu  $a3, $zero, 0x1
 /* 1010 */ jalr   $t9
@@ -1560,7 +1560,7 @@ glabel DBstealerworm_func_13B0
 /* 1560 */ bne    $s2, $s6, .L1450
 /* 1564 */ addiu  $s4, $s4, 0x4
 .L1568:
-/* 1568 */ lw     $t9, GOT_func_80016110($gp)
+/* 1568 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 156C */ lwc1   $f28, 0xC8($sp)
 /* 1570 */ lh     $a0, 0x0($s1)
 /* 1574 */ jalr   $t9
@@ -1568,7 +1568,7 @@ glabel DBstealerworm_func_13B0
 /* 157C */ lw     $gp, 0x64($sp)
 /* 1580 */ mov.s  $f20, $f0
 /* 1584 */ lh     $a0, 0x0($s1)
-/* 1588 */ lw     $t9, GOT_func_80016144($gp)
+/* 1588 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 158C */ jalr   $t9
 /* 1590 */ nop
 /* 1594 */ mul.s  $f10, $f24, $f0
@@ -1815,7 +1815,7 @@ glabel DBstealerworm_func_1734
 /* 1908 */ ori    $t6, $t5, 0x2
 /* 190C */ sb     $t6, 0x10($t0)
 .L1910:
-/* 1910 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1910 */ lw     $t9, GOT_mathRnd($gp)
 /* 1914 */ or     $a0, $zero, $zero
 /* 1918 */ addiu  $a1, $zero, 0x1
 /* 191C */ jalr   $t9
@@ -1823,7 +1823,7 @@ glabel DBstealerworm_func_1734
 /* 1924 */ lw     $gp, 0x28($sp)
 /* 1928 */ or     $a0, $s0, $zero
 /* 192C */ or     $a1, $s1, $zero
-/* 1930 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1930 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1934 */ lw     $t7, GOT_data($gp)
 /* 1938 */ or     $a2, $zero, $zero
 /* 193C */ lw     $t8, 0x0($t8)
@@ -1831,13 +1831,13 @@ glabel DBstealerworm_func_1734
 /* 1944 */ sw     $t7, 0x10($sp)
 /* 1948 */ lw     $t9, 0x0($t8)
 /* 194C */ or     $a3, $v0, $zero
-/* 1950 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 1950 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 1954 */ jalr   $t9
 /* 1958 */ nop
 /* 195C */ lw     $gp, 0x28($sp)
 /* 1960 */ or     $a0, $s0, $zero
 /* 1964 */ or     $a1, $s1, $zero
-/* 1968 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1968 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 196C */ lw     $t1, GOT_data($gp)
 /* 1970 */ addiu  $a2, $zero, 0x7
 /* 1974 */ lw     $t2, 0x0($t2)
@@ -1845,7 +1845,7 @@ glabel DBstealerworm_func_1734
 /* 197C */ sw     $t1, 0x10($sp)
 /* 1980 */ lw     $t3, 0x0($t2)
 /* 1984 */ or     $a3, $zero, $zero
-/* 1988 */ lw     $t9, 0x34($t3)  # D_8008C9C8[12]
+/* 1988 */ lw     $t9, 0x34($t3)  # gDLL_objfsa[12]
 /* 198C */ jalr   $t9
 /* 1990 */ nop
 /* 1994 */ lw     $gp, 0x28($sp)
@@ -1945,7 +1945,7 @@ glabel DBstealerworm_func_19B0
 /* 1AF8 */ sb     $t0, 0x12($v0)
 /* 1AFC */ sb     $t2, 0x18($v0)
 .L1B00:
-/* 1B00 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1B00 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1B04 */ lw     $t3, GOT_data($gp)
 /* 1B08 */ or     $a0, $s1, $zero
 /* 1B0C */ lw     $t4, 0x0($t4)
@@ -1954,7 +1954,7 @@ glabel DBstealerworm_func_19B0
 /* 1B18 */ lw     $t5, 0x0($t4)
 /* 1B1C */ or     $a1, $s0, $zero
 /* 1B20 */ addiu  $a2, $zero, 0x7
-/* 1B24 */ lw     $t9, 0x34($t5)  # D_8008C9C8[12]
+/* 1B24 */ lw     $t9, 0x34($t5)  # gDLL_objfsa[12]
 /* 1B28 */ or     $a3, $zero, $zero
 /* 1B2C */ jalr   $t9
 /* 1B30 */ nop
@@ -2011,7 +2011,7 @@ glabel DBstealerworm_func_1B50
 /* 1BF0 */ lw     $gp, 0x28($sp)
 /* 1BF4 */ beql   $t3, $zero, .L1CC0
 /* 1BF8 */ lb     $t9, 0x33A($s0)
-/* 1BFC */ lw     $t9, GOT_func_800155C4($gp)
+/* 1BFC */ lw     $t9, GOT_mathRnd($gp)
 /* 1C00 */ or     $a0, $zero, $zero
 /* 1C04 */ addiu  $a1, $zero, 0x1
 /* 1C08 */ jalr   $t9
@@ -2079,13 +2079,13 @@ glabel DBstealerworm_func_1B50
 /* 1CE8 */ lbu    $t3, 0x10($v0)
 /* 1CEC */ ori    $t4, $t3, 0x2
 /* 1CF0 */ sb     $t4, 0x10($v0)
-/* 1CF4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1CF4 */ lw     $t9, GOT_mathRnd($gp)
 /* 1CF8 */ jalr   $t9
 /* 1CFC */ nop
 /* 1D00 */ lw     $gp, 0x28($sp)
 /* 1D04 */ or     $a0, $s1, $zero
 /* 1D08 */ or     $a1, $s0, $zero
-/* 1D0C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1D0C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1D10 */ lw     $t5, GOT_data($gp)
 /* 1D14 */ or     $a2, $zero, $zero
 /* 1D18 */ lw     $t6, 0x0($t6)
@@ -2093,19 +2093,19 @@ glabel DBstealerworm_func_1B50
 /* 1D20 */ sw     $t5, 0x10($sp)
 /* 1D24 */ lw     $t7, 0x0($t6)
 /* 1D28 */ or     $a3, $v0, $zero
-/* 1D2C */ lw     $t9, 0x34($t7)  # D_8008C9C8[12]
+/* 1D2C */ lw     $t9, 0x34($t7)  # gDLL_objfsa[12]
 /* 1D30 */ jalr   $t9
 /* 1D34 */ nop
 /* 1D38 */ lw     $gp, 0x28($sp)
 /* 1D3C */ or     $a0, $zero, $zero
 /* 1D40 */ addiu  $a1, $zero, 0x2
-/* 1D44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D44 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D48 */ jalr   $t9
 /* 1D4C */ nop
 /* 1D50 */ lw     $gp, 0x28($sp)
 /* 1D54 */ or     $a0, $s1, $zero
 /* 1D58 */ or     $a1, $s0, $zero
-/* 1D5C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1D5C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 1D60 */ lw     $t8, GOT_data($gp)
 /* 1D64 */ addiu  $a2, $zero, 0x7
 /* 1D68 */ lw     $t0, 0x0($t0)
@@ -2113,7 +2113,7 @@ glabel DBstealerworm_func_1B50
 /* 1D70 */ sw     $t8, 0x10($sp)
 /* 1D74 */ lw     $t1, 0x0($t0)
 /* 1D78 */ or     $a3, $v0, $zero
-/* 1D7C */ lw     $t9, 0x34($t1)  # D_8008C9C8[12]
+/* 1D7C */ lw     $t9, 0x34($t1)  # gDLL_objfsa[12]
 /* 1D80 */ jalr   $t9
 /* 1D84 */ nop
 /* 1D88 */ lw     $gp, 0x28($sp)
@@ -2255,7 +2255,7 @@ glabel DBstealerworm_func_1E8C
 /* 1F88 */ and    $t7, $v1, $at
 /* 1F8C */ sw     $t7, 0x308($s1)
 /* 1F90 */ lbu    $t8, 0x10($v0)
-/* 1F94 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1F94 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1F98 */ lw     $a1, GOT_data($gp)
 /* 1F9C */ ori    $t9, $t8, 0x1
 /* 1FA0 */ sb     $t9, 0x10($v0)
@@ -2267,7 +2267,7 @@ glabel DBstealerworm_func_1E8C
 /* 1FB8 */ lw     $t1, 0x0($t0)
 /* 1FBC */ or     $a0, $s0, $zero
 /* 1FC0 */ addiu  $a2, $zero, 0x7F
-/* 1FC4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1FC4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1FC8 */ or     $a3, $zero, $zero
 /* 1FCC */ lhu    $a1, %lo(data_18+2)($a1)
 /* 1FD0 */ jalr   $t9
@@ -2353,7 +2353,7 @@ glabel DBstealerworm_func_2010
 /* 20F8 */ nop
 /* 20FC */ beqz   $v0, .L2168
 /* 2100 */ lw     $gp, 0x28($sp)
-/* 2104 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2104 */ lw     $t9, GOT_mathRnd($gp)
 /* 2108 */ addiu  $a0, $zero, 0x3
 /* 210C */ addiu  $a1, $zero, 0x4
 /* 2110 */ jalr   $t9
@@ -2362,7 +2362,7 @@ glabel DBstealerworm_func_2010
 /* 211C */ sll    $t2, $v0, 2
 /* 2120 */ lw     $a0, 0x40($sp)
 /* 2124 */ lw     $t3, GOT_data($gp)
-/* 2128 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 2128 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 212C */ addiu  $a2, $zero, 0x7F
 /* 2130 */ addiu  $t3, $t3, %lo(data_2C)
 /* 2134 */ addu   $t4, $t2, $t3
@@ -2373,13 +2373,13 @@ glabel DBstealerworm_func_2010
 /* 2148 */ sw     $zero, 0x10($sp)
 /* 214C */ lw     $t6, 0x0($t5)
 /* 2150 */ or     $a3, $zero, $zero
-/* 2154 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 2154 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 2158 */ jalr   $t9
 /* 215C */ nop
 /* 2160 */ b      .L21C8
 /* 2164 */ lw     $gp, 0x28($sp)
 .L2168:
-/* 2168 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2168 */ lw     $t9, GOT_mathRnd($gp)
 /* 216C */ or     $a0, $zero, $zero
 /* 2170 */ addiu  $a1, $zero, 0x2
 /* 2174 */ jalr   $t9
@@ -2388,7 +2388,7 @@ glabel DBstealerworm_func_2010
 /* 2180 */ sll    $t7, $v0, 2
 /* 2184 */ lw     $a0, 0x40($sp)
 /* 2188 */ lw     $t8, GOT_data($gp)
-/* 218C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 218C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 2190 */ addiu  $a2, $zero, 0x7F
 /* 2194 */ addiu  $t8, $t8, %lo(data_2C)
 /* 2198 */ addu   $t0, $t7, $t8
@@ -2399,12 +2399,12 @@ glabel DBstealerworm_func_2010
 /* 21AC */ sw     $zero, 0x10($sp)
 /* 21B0 */ lw     $t2, 0x0($t1)
 /* 21B4 */ or     $a3, $zero, $zero
-/* 21B8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 21B8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 21BC */ jalr   $t9
 /* 21C0 */ nop
 /* 21C4 */ lw     $gp, 0x28($sp)
 .L21C8:
-/* 21C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 21C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 21CC */ or     $a0, $zero, $zero
 /* 21D0 */ addiu  $a1, $zero, 0x1
 /* 21D4 */ jalr   $t9
@@ -2413,7 +2413,7 @@ glabel DBstealerworm_func_2010
 /* 21E0 */ sll    $t3, $v0, 2
 /* 21E4 */ lw     $a0, 0x40($sp)
 /* 21E8 */ lw     $t4, GOT_data($gp)
-/* 21EC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 21EC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 21F0 */ addiu  $a2, $zero, 0x7F
 /* 21F4 */ addiu  $t4, $t4, %lo(data_0)
 /* 21F8 */ addu   $t5, $t3, $t4
@@ -2424,7 +2424,7 @@ glabel DBstealerworm_func_2010
 /* 220C */ sw     $zero, 0x10($sp)
 /* 2210 */ lw     $t7, 0x0($t6)
 /* 2214 */ or     $a3, $zero, $zero
-/* 2218 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2218 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 221C */ jalr   $t9
 /* 2220 */ nop
 /* 2224 */ lw     $gp, 0x28($sp)
@@ -2477,7 +2477,7 @@ glabel DBstealerworm_func_2278
 /* 22D0 */ swc1   $f0, 0x27C($s1)
 /* 22D4 */ swc1   $f0, 0x278($s1)
 /* 22D8 */ lbu    $t8, 0xAF($s0)
-/* 22DC */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 22DC */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 22E0 */ or     $a0, $s0, $zero
 /* 22E4 */ ori    $t9, $t8, 0x8
 /* 22E8 */ sb     $t9, 0xAF($s0)
@@ -2487,13 +2487,13 @@ glabel DBstealerworm_func_2278
 /* 22F8 */ lw     $t1, 0x0($t0)
 /* 22FC */ addiu  $a2, $zero, 0x3C
 /* 2300 */ addiu  $a3, $zero, 0xA
-/* 2304 */ lw     $t9, 0x58($t1)  # D_8008C9C8[21]
+/* 2304 */ lw     $t9, 0x58($t1)  # gDLL_objfsa[21]
 /* 2308 */ jalr   $t9
 /* 230C */ nop
 /* 2310 */ lw     $gp, 0x30($sp)
 /* 2314 */ sw     $zero, 0x10($sp)
 /* 2318 */ sw     $zero, 0x14($sp)
-/* 231C */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 231C */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 2320 */ sw     $zero, 0x18($sp)
 /* 2324 */ or     $a0, $s0, $zero
 /* 2328 */ lw     $t2, 0x0($t2)
@@ -2501,7 +2501,7 @@ glabel DBstealerworm_func_2278
 /* 2330 */ addiu  $a2, $zero, 0x7F
 /* 2334 */ lw     $t3, 0x0($t2)
 /* 2338 */ or     $a3, $zero, $zero
-/* 233C */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 233C */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2340 */ jalr   $t9
 /* 2344 */ nop
 /* 2348 */ lw     $gp, 0x30($sp)
@@ -2624,18 +2624,18 @@ glabel DBstealerworm_func_2278
 /* 2500 */ lw     $gp, 0x30($sp)
 /* 2504 */ lw     $t9, 0x3C($sp)
 /* 2508 */ or     $a0, $s0, $zero
-/* 250C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 250C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2510 */ sh     $zero, 0x3B6($t9)
 /* 2514 */ or     $a1, $s1, $zero
 /* 2518 */ lw     $t4, 0x0($t4)
 /* 251C */ or     $a2, $zero, $zero
 /* 2520 */ lw     $t5, 0x0($t4)
-/* 2524 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 2524 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 2528 */ jalr   $t9
 /* 252C */ nop
 /* 2530 */ lw     $gp, 0x30($sp)
 .L2534:
-/* 2534 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2534 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2538 */ lw     $t6, GOT_data($gp)
 /* 253C */ or     $a0, $s0, $zero
 /* 2540 */ lw     $t7, 0x0($t7)
@@ -2644,14 +2644,14 @@ glabel DBstealerworm_func_2278
 /* 254C */ lw     $t8, 0x0($t7)
 /* 2550 */ or     $a1, $s1, $zero
 /* 2554 */ or     $a2, $zero, $zero
-/* 2558 */ lw     $t9, 0x34($t8)  # D_8008C9C8[12]
+/* 2558 */ lw     $t9, 0x34($t8)  # gDLL_objfsa[12]
 /* 255C */ addiu  $a3, $zero, 0x2
 /* 2560 */ jalr   $t9
 /* 2564 */ nop
 /* 2568 */ lw     $gp, 0x30($sp)
 /* 256C */ or     $a0, $s0, $zero
 /* 2570 */ or     $a1, $s1, $zero
-/* 2574 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2574 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2578 */ lw     $t0, GOT_data($gp)
 /* 257C */ addiu  $a2, $zero, 0x7
 /* 2580 */ lw     $t1, 0x0($t1)
@@ -2659,7 +2659,7 @@ glabel DBstealerworm_func_2278
 /* 2588 */ sw     $t0, 0x10($sp)
 /* 258C */ lw     $t2, 0x0($t1)
 /* 2590 */ or     $a3, $zero, $zero
-/* 2594 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 2594 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 2598 */ jalr   $t9
 /* 259C */ nop
 /* 25A0 */ lw     $gp, 0x30($sp)
@@ -3121,7 +3121,7 @@ glabel DBstealerworm_func_2BF8
 /* 2C28 */ lb     $t8, 0x33A($a1)
 /* 2C2C */ mtc1   $zero, $f0
 /* 2C30 */ lw     $v0, 0x3F4($v1)
-/* 2C34 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 2C34 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 2C38 */ or     $a0, $s0, $zero
 /* 2C3C */ swc1   $f0, 0x8($v0)
 /* 2C40 */ swc1   $f0, 0xC($v0)
@@ -3130,7 +3130,7 @@ glabel DBstealerworm_func_2BF8
 /* 2C4C */ sw     $v0, 0x28($sp)
 /* 2C50 */ addiu  $a2, $zero, 0x6
 /* 2C54 */ lw     $t7, 0x0($t6)
-/* 2C58 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 2C58 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 2C5C */ jalr   $t9
 /* 2C60 */ nop
 /* 2C64 */ lw     $v0, 0x28($sp)
@@ -3181,13 +3181,13 @@ glabel DBstealerworm_func_2CE0
 /* 2D00 */ lw     $v1, 0xB8($a0)
 /* 2D04 */ beql   $v0, $zero, .L2D38
 /* 2D08 */ or     $v0, $zero, $zero
-/* 2D0C */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 2D0C */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 2D10 */ lh     $a1, 0x3E0($v1)
 /* 2D14 */ addiu  $a2, $zero, -0x1
 /* 2D18 */ lw     $t6, 0x0($t6)
 /* 2D1C */ or     $a3, $zero, $zero
 /* 2D20 */ lw     $t7, 0x0($t6)
-/* 2D24 */ lw     $t9, 0x4C($t7)  # D_8008CA0C[18]
+/* 2D24 */ lw     $t9, 0x4C($t7)  # gDLL_baddiecontrol[18]
 /* 2D28 */ jalr   $t9
 /* 2D2C */ nop
 /* 2D30 */ lw     $gp, 0x18($sp)
@@ -3210,12 +3210,12 @@ glabel DBstealerworm_func_2D48
 /* 2D68 */ lw     $v1, 0xB8($a0)
 /* 2D6C */ beql   $v0, $zero, .L2DB4
 /* 2D70 */ or     $v0, $zero, $zero
-/* 2D74 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 2D74 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 2D78 */ sw     $v1, 0x24($sp)
 /* 2D7C */ addiu  $a2, $zero, 0x1
 /* 2D80 */ lw     $t6, 0x0($t6)
 /* 2D84 */ lw     $t7, 0x0($t6)
-/* 2D88 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 2D88 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 2D8C */ jalr   $t9
 /* 2D90 */ nop
 /* 2D94 */ lw     $v1, 0x24($sp)
@@ -3295,7 +3295,7 @@ glabel DBstealerworm_func_2DC4
 /* 2EA4 */ beql   $t6, $zero, .L2EF4
 /* 2EA8 */ sltiu  $at, $a3, 0x6
 /* 2EAC */ lw     $t8, GOT_data($gp)
-/* 2EB0 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 2EB0 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 2EB4 */ sll    $t7, $a3, 2
 /* 2EB8 */ addiu  $t8, $t8, %lo(data_CC)
 /* 2EBC */ lw     $t0, 0x0($t0)
@@ -3305,7 +3305,7 @@ glabel DBstealerworm_func_2DC4
 /* 2ECC */ lw     $t1, 0x0($t0)
 /* 2ED0 */ or     $a0, $s0, $zero
 /* 2ED4 */ or     $a1, $s1, $zero
-/* 2ED8 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 2ED8 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 2EDC */ jalr   $t9
 /* 2EE0 */ nop
 /* 2EE4 */ lw     $v1, 0x40($sp)
@@ -3353,25 +3353,25 @@ glabel DBstealerworm_func_2DC4
 /* 2F84 */ nop
 /* 2F88 */ bc1f   .L2FBC
 /* 2F8C */ nop
-/* 2F90 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2F90 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2F94 */ or     $a0, $s0, $zero
 /* 2F98 */ or     $a1, $s1, $zero
 /* 2F9C */ lw     $t4, 0x0($t4)
 /* 2FA0 */ addiu  $a2, $zero, 0x2
 /* 2FA4 */ lw     $t5, 0x0($t4)
-/* 2FA8 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 2FA8 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 2FAC */ jalr   $t9
 /* 2FB0 */ nop
 /* 2FB4 */ b      .L2FE4
 /* 2FB8 */ lw     $gp, 0x20($sp)
 .L2FBC:
-/* 2FBC */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 2FBC */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 2FC0 */ or     $a0, $s0, $zero
 /* 2FC4 */ or     $a1, $s1, $zero
 /* 2FC8 */ lw     $t6, 0x0($t6)
 /* 2FCC */ addiu  $a2, $zero, 0x4
 /* 2FD0 */ lw     $t7, 0x0($t6)
-/* 2FD4 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 2FD4 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 2FD8 */ jalr   $t9
 /* 2FDC */ nop
 /* 2FE0 */ lw     $gp, 0x20($sp)

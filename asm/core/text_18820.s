@@ -220,7 +220,7 @@ glabel func_80017D5C
     /* 18B24 80017F24 8C8417B8 */  lw         $a0, %lo(D_800B17B8)($a0)
     /* 18B28 80017F28 244E0090 */  addiu      $t6, $v0, 0x90
     /* 18B2C 80017F2C A7AE0040 */  sh         $t6, 0x40($sp)
-    /* 18B30 80017F30 0C00E906 */  jal        func_8003A418
+    /* 18B30 80017F30 0C00E906 */  jal        rzipReadSize
     /* 18B34 80017F34 24840008 */   addiu     $a0, $a0, 0x8
     /* 18B38 80017F38 AFA20044 */  sw         $v0, 0x44($sp)
     /* 18B3C 80017F3C 8FA40058 */  lw         $a0, 0x58($sp)
@@ -1797,7 +1797,7 @@ glabel func_8001943C
     /* 1A13C 8001953C 10000029 */  b          .L800195E4
     /* 1A140 80019540 E6120014 */   swc1      $f18, 0x14($s0)
   .L80019544:
-    /* 1A144 80019544 0C0055AE */  jal        func_800156B8
+    /* 1A144 80019544 0C0055AE */  jal        mtxfFromTransform
     /* 1A148 80019548 02202025 */   or        $a0, $s1, $zero
     /* 1A14C 8001954C 86180046 */  lh         $t8, 0x46($s0)
     /* 1A150 80019550 24010427 */  addiu      $at, $zero, 0x427
@@ -3266,7 +3266,7 @@ glabel func_8001A8EC
     /* 1B684 8001AA84 27AE0070 */  addiu      $t6, $sp, 0x70
     /* 1B688 8001AA88 AFAE0018 */  sw         $t6, 0x18($sp)
     /* 1B68C 8001AA8C AFAC0014 */  sw         $t4, 0x14($sp)
-    /* 1B690 8001AA90 0C0053B4 */  jal        func_80014ED0
+    /* 1B690 8001AA90 0C0053B4 */  jal        mtxfTransformPoint
     /* 1B694 8001AA94 AFAB0010 */   sw        $t3, 0x10($sp)
     /* 1B698 8001AA98 C7B20078 */  lwc1       $f18, 0x78($sp)
     /* 1B69C 8001AA9C C7C60000 */  lwc1       $f6, 0x0($fp)
@@ -3325,7 +3325,7 @@ glabel func_8001A8EC
     /* 1B76C 8001AB6C AFAD0018 */  sw         $t5, 0x18($sp)
     /* 1B770 8001AB70 AFB80014 */  sw         $t8, 0x14($sp)
     /* 1B774 8001AB74 AFAF0010 */  sw         $t7, 0x10($sp)
-    /* 1B778 8001AB78 0C0053B4 */  jal        func_80014ED0
+    /* 1B778 8001AB78 0C0053B4 */  jal        mtxfTransformPoint
     /* 1B77C 8001AB7C 8FA50078 */   lw        $a1, 0x78($sp)
     /* 1B780 8001AB80 8FB900A8 */  lw         $t9, 0xA8($sp)
     /* 1B784 8001AB84 8F240030 */  lw         $a0, 0x30($t9)
@@ -3472,7 +3472,7 @@ glabel func_8001AC44
     /* 1B998 8001AD98 44076000 */  mfc1       $a3, $f12
     /* 1B99C 8001AD9C AFB90018 */  sw         $t9, 0x18($sp)
     /* 1B9A0 8001ADA0 AFB80014 */  sw         $t8, 0x14($sp)
-    /* 1B9A4 8001ADA4 0C0053B4 */  jal        func_80014ED0
+    /* 1B9A4 8001ADA4 0C0053B4 */  jal        mtxfTransformPoint
     /* 1B9A8 8001ADA8 AFAF0010 */   sw        $t7, 0x10($sp)
     /* 1B9AC 8001ADAC 8FA80060 */  lw         $t0, 0x60($sp)
     /* 1B9B0 8001ADB0 8D040030 */  lw         $a0, 0x30($t0)

@@ -19,7 +19,7 @@ got_import func_800323C4, 0x10
 got_import func_800147EC, 0x14
 got_import D_8008C950, 0x18
 got_import func_800162F8, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word KamColumn_setup
@@ -171,7 +171,7 @@ glabel KamColumn_control
 /* 01F4 */ mtc1   $at, $f8
 /* 01F8 */ lui    $at, 0x41B8
 /* 01FC */ mtc1   $at, $f18
-/* 0200 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0200 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0204 */ sw     $zero, 0x10($sp)
 /* 0208 */ mul.s  $f6, $f2, $f18
 /* 020C */ lw     $t9, 0x0($t9)
@@ -181,7 +181,7 @@ glabel KamColumn_control
 /* 021C */ or     $a0, $s0, $zero
 /* 0220 */ addiu  $a1, $zero, 0x9A7
 /* 0224 */ trunc.w.s $f4, $f6
-/* 0228 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0228 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 022C */ addiu  $a3, $v1, 0x4
 /* 0230 */ mfc1   $a2, $f4
 /* 0234 */ nop
@@ -192,12 +192,12 @@ glabel KamColumn_control
 /* 0248 */ lw     $gp, 0x28($sp)
 /* 024C */ mtc1   $at, $f8
 .L250:
-/* 0250 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0250 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0254 */ mul.s  $f10, $f2, $f8
 /* 0258 */ lw     $t3, 0x0($t3)
 /* 025C */ lw     $t4, 0x0($t3)
 /* 0260 */ trunc.w.s $f16, $f10
-/* 0264 */ lw     $t9, 0x14($t4)  # D_8008C9A4[4]
+/* 0264 */ lw     $t9, 0x14($t4)  # gDLL_amsfx[4]
 /* 0268 */ mfc1   $a1, $f16
 /* 026C */ nop
 /* 0270 */ andi   $t1, $a1, 0xFF
@@ -210,11 +210,11 @@ glabel KamColumn_control
 .L28C:
 /* 028C */ beql   $a0, $zero, .L2C0
 /* 0290 */ lw     $ra, 0x2C($sp)
-/* 0294 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0294 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0298 */ sw     $v1, 0x44($sp)
 /* 029C */ lw     $t5, 0x0($t5)
 /* 02A0 */ lw     $t7, 0x0($t5)
-/* 02A4 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 02A4 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $v1, 0x44($sp)

@@ -15,7 +15,7 @@ dll_export Blue_bean_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80031620, 0x14
 got_import func_80023914, 0x18
 got_import func_80031980, 0x1C
@@ -23,19 +23,19 @@ got_import D_8008C950, 0x20
 got_import func_80022338, 0x24
 got_import func_8002674C, 0x28
 got_import D_8008C958, 0x2C
-got_import D_8008C9C4, 0x30
+got_import gDLL_partfx, 0x30
 got_import func_80025F40, 0x34
-got_import D_8008C9A4, 0x38
+got_import gDLL_amsfx, 0x38
 got_import sqrtf, 0x3C
-got_import func_80015DAC, 0x40
-got_import func_800160E0, 0x44
+got_import vec3fRotate, 0x40
+got_import arctan2f, 0x44
 got_import func_80057F1C, 0x48
 got_import func_80053438, 0x4C
 got_import func_80053750, 0x50
 got_import func_8005509C, 0x54
 got_import func_80016298, 0x58
 got_import func_800147EC, 0x5C
-got_import D_8008C97C, 0x60
+got_import gDLL_animseq, 0x60
 got_import func_8003168C, 0x64
 got_import func_80014670, 0x68
 got_import func_800267A4, 0x6C
@@ -82,7 +82,7 @@ glabel Blue_bean_setup
 /* 0050 */ lw     $t6, 0x2C($sp)
 /* 0054 */ lh     $t7, 0x1A($t6)
 /* 0058 */ sh     $t7, 0x18($v1)
-/* 005C */ lw     $t9, GOT_func_800155C4($gp)
+/* 005C */ lw     $t9, GOT_mathRnd($gp)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ sw     $v1, 0x24($sp)
 /* 0068 */ jalr   $t9
@@ -91,7 +91,7 @@ glabel Blue_bean_setup
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ addiu  $a0, $zero, 0x32
 /* 007C */ sh     $v0, 0x1A($v1)
-/* 0080 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0080 */ lw     $t9, GOT_mathRnd($gp)
 /* 0084 */ addiu  $a1, $zero, 0x64
 /* 0088 */ jalr   $t9
 /* 008C */ nop
@@ -385,14 +385,14 @@ glabel Blue_bean_control
 /* 04BC */ swc1   $f0, 0x4($s1)
 /* 04C0 */ swc1   $f0, 0x8($s1)
 .L4C4:
-/* 04C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 04C8 */ or     $a0, $zero, $zero
 /* 04CC */ addiu  $a1, $zero, 0x2
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ bnez   $v0, .L1150
 /* 04DC */ lw     $gp, 0x30($sp)
-/* 04E0 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 04E0 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 04E4 */ addiu  $t9, $zero, -0x1
 /* 04E8 */ sw     $t9, 0x10($sp)
 /* 04EC */ lw     $t8, 0x0($t8)
@@ -401,7 +401,7 @@ glabel Blue_bean_control
 /* 04F8 */ lw     $t6, 0x0($t8)
 /* 04FC */ addiu  $a1, $zero, 0x519
 /* 0500 */ or     $a2, $zero, $zero
-/* 0504 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0504 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0508 */ addiu  $a3, $zero, 0x1
 /* 050C */ jalr   $t9
 /* 0510 */ nop
@@ -443,7 +443,7 @@ glabel Blue_bean_control
 /* 0598 */ addiu  $at, $zero, 0xF
 /* 059C */ bne    $v0, $at, .L1150
 /* 05A0 */ lw     $gp, 0x30($sp)
-/* 05A4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 05A4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 05A8 */ addiu  $t7, $zero, 0xFA
 /* 05AC */ sh     $t7, 0x1E($s1)
 /* 05B0 */ lw     $t4, 0x0($t4)
@@ -453,7 +453,7 @@ glabel Blue_bean_control
 /* 05C0 */ lw     $t3, 0x0($t4)
 /* 05C4 */ or     $a0, $s0, $zero
 /* 05C8 */ addiu  $a1, $zero, 0x6BC
-/* 05CC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 05CC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 05D0 */ addiu  $a2, $zero, 0x7F
 /* 05D4 */ or     $a3, $zero, $zero
 /* 05D8 */ jalr   $t9
@@ -462,10 +462,10 @@ glabel Blue_bean_control
 /* 05E4 */ lw     $gp, 0x30($sp)
 /* 05E8 */ beql   $a0, $zero, .L614
 /* 05EC */ lw     $t5, 0x134($sp)
-/* 05F0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 05F4 */ lw     $t1, 0x0($t1)
 /* 05F8 */ lw     $t2, 0x0($t1)
-/* 05FC */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 05FC */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
 /* 0608 */ lw     $gp, 0x30($sp)
@@ -514,7 +514,7 @@ glabel Blue_bean_control
 /* 06AC */ lui    $at, 0x3F80
 /* 06B0 */ mtc1   $at, $f18
 /* 06B4 */ swc1   $f6, 0x28($s0)
-/* 06B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 06BC */ sh     $zero, 0x118($sp)
 /* 06C0 */ sh     $zero, 0x116($sp)
 /* 06C4 */ swc1   $f14, 0x120($sp)
@@ -525,14 +525,14 @@ glabel Blue_bean_control
 /* 06D8 */ lw     $gp, 0x30($sp)
 /* 06DC */ sh     $v0, 0x114($sp)
 /* 06E0 */ addiu  $a0, $sp, 0x114
-/* 06E4 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 06E4 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 06E8 */ addiu  $a1, $s0, 0x24
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ lw     $gp, 0x30($sp)
 /* 06F8 */ lwc1   $f14, 0x2C($s0)
 /* 06FC */ lwc1   $f12, 0x24($s0)
-/* 0700 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0700 */ lw     $t9, GOT_arctan2f($gp)
 /* 0704 */ neg.s  $f14, $f14
 /* 0708 */ jalr   $t9
 /* 070C */ nop
@@ -572,7 +572,7 @@ glabel Blue_bean_control
 /* 0784 */ lw     $t4, 0x0($s1)
 /* 0788 */ bnez   $t4, .L7C8
 /* 078C */ nop
-/* 0790 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0790 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0794 */ sw     $zero, 0x10($sp)
 /* 0798 */ sw     $zero, 0x14($sp)
 /* 079C */ lw     $t3, 0x0($t3)
@@ -581,7 +581,7 @@ glabel Blue_bean_control
 /* 07A8 */ lw     $t1, 0x0($t3)
 /* 07AC */ addiu  $a1, $zero, 0x669
 /* 07B0 */ addiu  $a2, $zero, 0x39
-/* 07B4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 07B4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 07B8 */ or     $a3, $s1, $zero
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
@@ -663,7 +663,7 @@ glabel Blue_bean_control
 /* 08D4 */ bne    $t9, $at, .L934
 /* 08D8 */ nop
 /* 08DC */ lw     $t2, 0x134($sp)
-/* 08E0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 08E0 */ lw     $t9, GOT_arctan2f($gp)
 /* 08E4 */ lwc1   $f4, 0xC($s0)
 /* 08E8 */ lwc1   $f10, 0x14($s0)
 /* 08EC */ lwc1   $f18, 0xC($t2)
@@ -674,7 +674,7 @@ glabel Blue_bean_control
 /* 0900 */ lw     $gp, 0x30($sp)
 /* 0904 */ addiu  $t5, $v0, 0x7FFF
 /* 0908 */ sh     $t5, 0x0($s0)
-/* 090C */ lw     $t9, GOT_func_800155C4($gp)
+/* 090C */ lw     $t9, GOT_mathRnd($gp)
 /* 0910 */ addiu  $a0, $zero, -0x5B4
 /* 0914 */ addiu  $a1, $zero, 0x5B4
 /* 0918 */ jalr   $t9
@@ -685,7 +685,7 @@ glabel Blue_bean_control
 /* 092C */ b      .L958
 /* 0930 */ sh     $t0, 0x0($s0)
 .L934:
-/* 0934 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0934 */ lw     $t9, GOT_mathRnd($gp)
 /* 0938 */ addiu  $a0, $zero, -0x5B4
 /* 093C */ addiu  $a1, $zero, 0x5B4
 /* 0940 */ jalr   $t9
@@ -695,7 +695,7 @@ glabel Blue_bean_control
 /* 0950 */ addu   $t7, $t6, $v0
 /* 0954 */ sh     $t7, 0x0($s0)
 .L958:
-/* 0958 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0958 */ lw     $t9, GOT_mathRnd($gp)
 /* 095C */ addiu  $a0, $zero, -0x3E8
 /* 0960 */ addiu  $a1, $zero, 0x3E8
 /* 0964 */ jalr   $t9
@@ -723,7 +723,7 @@ glabel Blue_bean_control
 /* 09BC */ lh     $t1, 0x0($s0)
 /* 09C0 */ addiu  $a1, $s0, 0x24
 /* 09C4 */ subu   $t2, $t1, $t9
-/* 09C8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 09C8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 09CC */ sh     $t2, 0x114($sp)
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
@@ -941,7 +941,7 @@ glabel Blue_bean_control
 /* 0CF4 */ nop
 /* 0CF8 */ bnez   $v0, .LD88
 /* 0CFC */ lw     $gp, 0x30($sp)
-/* 0D00 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0D00 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0D04 */ lbu    $t7, 0x29($s1)
 /* 0D08 */ lw     $t4, GOT_data($gp)
 /* 0D0C */ lw     $t1, 0x0($t1)
@@ -950,7 +950,7 @@ glabel Blue_bean_control
 /* 0D18 */ lw     $t9, 0x0($t1)
 /* 0D1C */ addu   $t3, $t6, $t4
 /* 0D20 */ lh     $a0, 0x0($t3)
-/* 0D24 */ lw     $t9, 0x7C($t9)  # D_8008C97C[30]
+/* 0D24 */ lw     $t9, 0x7C($t9)  # gDLL_animseq[30]
 /* 0D28 */ or     $a1, $zero, $zero
 /* 0D2C */ or     $a2, $zero, $zero
 /* 0D30 */ jalr   $t9
@@ -991,7 +991,7 @@ glabel Blue_bean_control
 /* 0DB4 */ lw     $gp, 0x30($sp)
 /* 0DB8 */ lhu    $a1, 0x22($s1)
 /* 0DBC */ sw     $zero, 0x18($sp)
-/* 0DC0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0DC0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0DC4 */ sw     $zero, 0x14($sp)
 /* 0DC8 */ sw     $zero, 0x10($sp)
 /* 0DCC */ lw     $t8, 0x0($t8)
@@ -999,14 +999,14 @@ glabel Blue_bean_control
 /* 0DD4 */ addiu  $a2, $zero, 0x7F
 /* 0DD8 */ lw     $t0, 0x0($t8)
 /* 0DDC */ or     $a3, $zero, $zero
-/* 0DE0 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0DE0 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0DE4 */ jalr   $t9
 /* 0DE8 */ nop
 /* 0DEC */ lh     $t7, 0x24($s1)
 /* 0DF0 */ lw     $gp, 0x30($sp)
 /* 0DF4 */ addiu  $t6, $zero, -0x1
 /* 0DF8 */ mtc1   $t7, $f18
-/* 0DFC */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 0DFC */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0E00 */ sw     $t6, 0x10($sp)
 /* 0E04 */ cvt.s.w $f4, $f18
 /* 0E08 */ lw     $t4, 0x0($t4)
@@ -1017,13 +1017,13 @@ glabel Blue_bean_control
 /* 0E1C */ swc1   $f4, 0x11C($sp)
 /* 0E20 */ lw     $t3, 0x0($t4)
 /* 0E24 */ addiu  $a3, $zero, 0x1
-/* 0E28 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0E28 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0E2C */ jalr   $t9
 /* 0E30 */ nop
 /* 0E34 */ lw     $gp, 0x30($sp)
 /* 0E38 */ addiu  $t1, $zero, -0x1
 /* 0E3C */ sw     $t1, 0x10($sp)
-/* 0E40 */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 0E40 */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0E44 */ sw     $zero, 0x14($sp)
 /* 0E48 */ or     $a0, $s0, $zero
 /* 0E4C */ lw     $t2, 0x0($t2)
@@ -1031,13 +1031,13 @@ glabel Blue_bean_control
 /* 0E54 */ addiu  $a2, $sp, 0x114
 /* 0E58 */ lw     $t5, 0x0($t2)
 /* 0E5C */ addiu  $a3, $zero, 0x1
-/* 0E60 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0E60 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0E64 */ jalr   $t9
 /* 0E68 */ nop
 /* 0E6C */ lw     $gp, 0x30($sp)
 /* 0E70 */ addiu  $t8, $zero, -0x1
 /* 0E74 */ sw     $t8, 0x10($sp)
-/* 0E78 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0E78 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0E7C */ sw     $zero, 0x14($sp)
 /* 0E80 */ or     $a0, $s0, $zero
 /* 0E84 */ lw     $t0, 0x0($t0)
@@ -1045,17 +1045,17 @@ glabel Blue_bean_control
 /* 0E8C */ addiu  $a2, $sp, 0x114
 /* 0E90 */ lw     $t7, 0x0($t0)
 /* 0E94 */ addiu  $a3, $zero, 0x1
-/* 0E98 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0E98 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0E9C */ jalr   $t9
 /* 0EA0 */ nop
 /* 0EA4 */ lw     $a0, 0x0($s1)
 /* 0EA8 */ lw     $gp, 0x30($sp)
 /* 0EAC */ beql   $a0, $zero, .LED8
 /* 0EB0 */ lh     $v0, 0x1E($s1)
-/* 0EB4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0EB4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0EB8 */ lw     $t6, 0x0($t6)
 /* 0EBC */ lw     $t4, 0x0($t6)
-/* 0EC0 */ lw     $t9, 0x1C($t4)  # D_8008C9A4[6]
+/* 0EC0 */ lw     $t9, 0x1C($t4)  # gDLL_amsfx[6]
 /* 0EC4 */ jalr   $t9
 /* 0EC8 */ nop
 /* 0ECC */ lw     $gp, 0x30($sp)
@@ -1103,7 +1103,7 @@ glabel Blue_bean_control
 /* 0F6C */ mul.s  $f4, $f18, $f0
 /* 0F70 */ lwc1   $f18, 0x2C($s0)
 /* 0F74 */ lwc1   $f6, 0x14($s0)
-/* 0F78 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0F78 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0F7C */ or     $a0, $s0, $zero
 /* 0F80 */ addiu  $a1, $zero, 0x6BB
 /* 0F84 */ addiu  $a2, $zero, 0x7F
@@ -1119,7 +1119,7 @@ glabel Blue_bean_control
 /* 0FAC */ sw     $zero, 0x14($sp)
 /* 0FB0 */ sw     $zero, 0x10($sp)
 /* 0FB4 */ lw     $t2, 0x0($t1)
-/* 0FB8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0FB8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0FBC */ jalr   $t9
 /* 0FC0 */ nop
 /* 0FC4 */ lw     $gp, 0x30($sp)
@@ -1133,7 +1133,7 @@ glabel Blue_bean_control
 /* 0FE0 */ addiu  $at, $zero, 0xF
 /* 0FE4 */ bne    $v0, $at, .L1150
 /* 0FE8 */ lw     $gp, 0x30($sp)
-/* 0FEC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0FEC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0FF0 */ addiu  $t5, $zero, 0xFA
 /* 0FF4 */ sh     $t5, 0x1E($s1)
 /* 0FF8 */ lw     $t8, 0x0($t8)
@@ -1143,7 +1143,7 @@ glabel Blue_bean_control
 /* 1008 */ lw     $t0, 0x0($t8)
 /* 100C */ or     $a0, $s0, $zero
 /* 1010 */ addiu  $a1, $zero, 0x6BC
-/* 1014 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 1014 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 1018 */ addiu  $a2, $zero, 0x7F
 /* 101C */ or     $a3, $zero, $zero
 /* 1020 */ jalr   $t9
@@ -1152,10 +1152,10 @@ glabel Blue_bean_control
 /* 102C */ lw     $gp, 0x30($sp)
 /* 1030 */ beql   $a0, $zero, .L1154
 /* 1034 */ lw     $ra, 0x34($sp)
-/* 1038 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1038 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 103C */ lw     $t7, 0x0($t7)
 /* 1040 */ lw     $t6, 0x0($t7)
-/* 1044 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 1044 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 1048 */ jalr   $t9
 /* 104C */ nop
 /* 1050 */ lw     $gp, 0x30($sp)
@@ -1177,7 +1177,7 @@ glabel Blue_bean_control
 /* 108C */ addiu  $at, $zero, 0xF
 /* 1090 */ bne    $v0, $at, .L1150
 /* 1094 */ lw     $gp, 0x30($sp)
-/* 1098 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 1098 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 109C */ addiu  $t3, $zero, -0x1
 /* 10A0 */ sw     $t3, 0x10($sp)
 /* 10A4 */ lw     $t1, 0x0($t1)
@@ -1186,14 +1186,14 @@ glabel Blue_bean_control
 /* 10B0 */ lw     $t2, 0x0($t1)
 /* 10B4 */ addiu  $a1, $zero, 0x51A
 /* 10B8 */ or     $a2, $zero, $zero
-/* 10BC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 10BC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 10C0 */ addiu  $a3, $zero, 0x1
 /* 10C4 */ jalr   $t9
 /* 10C8 */ nop
 /* 10CC */ lw     $gp, 0x30($sp)
 /* 10D0 */ sw     $zero, 0x10($sp)
 /* 10D4 */ sw     $zero, 0x14($sp)
-/* 10D8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 10D8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 10DC */ sw     $zero, 0x18($sp)
 /* 10E0 */ or     $a0, $s0, $zero
 /* 10E4 */ lw     $t5, 0x0($t5)
@@ -1201,17 +1201,17 @@ glabel Blue_bean_control
 /* 10EC */ addiu  $a2, $zero, 0x7F
 /* 10F0 */ lw     $t8, 0x0($t5)
 /* 10F4 */ or     $a3, $zero, $zero
-/* 10F8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 10F8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 10FC */ jalr   $t9
 /* 1100 */ nop
 /* 1104 */ lw     $a0, 0x0($s1)
 /* 1108 */ lw     $gp, 0x30($sp)
 /* 110C */ beqz   $a0, .L1134
 /* 1110 */ nop
-/* 1114 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1114 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 1118 */ lw     $t0, 0x0($t0)
 /* 111C */ lw     $t7, 0x0($t0)
-/* 1120 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 1120 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 1124 */ jalr   $t9
 /* 1128 */ nop
 /* 112C */ lw     $gp, 0x30($sp)
@@ -1291,12 +1291,12 @@ glabel Blue_bean_free
 /* 1218 */ lw     $a1, 0x0($v0)
 /* 121C */ beql   $a1, $zero, .L1254
 /* 1220 */ lw     $ra, 0x1C($sp)
-/* 1224 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1224 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 1228 */ sw     $v0, 0x24($sp)
 /* 122C */ or     $a0, $a1, $zero
 /* 1230 */ lw     $t6, 0x0($t6)
 /* 1234 */ lw     $t7, 0x0($t6)
-/* 1238 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 1238 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 123C */ jalr   $t9
 /* 1240 */ nop
 /* 1244 */ lw     $v0, 0x24($sp)
@@ -1431,7 +1431,7 @@ glabel Blue_bean_func_1304
 /* 1410 */ swc1   $f10, 0x4($v1)
 /* 1414 */ lwc1   $f18, 0x2C($s0)
 /* 1418 */ swc1   $f18, 0x8($v1)
-/* 141C */ lw     $t9, GOT_func_800160E0($gp)
+/* 141C */ lw     $t9, GOT_arctan2f($gp)
 /* 1420 */ lwc1   $f14, 0x8($a3)
 /* 1424 */ lwc1   $f12, 0x0($a3)
 /* 1428 */ neg.s  $f14, $f14
@@ -1445,7 +1445,7 @@ glabel Blue_bean_func_1304
 .L1444:
 /* 1444 */ lui    $at, 0x3F80
 /* 1448 */ mtc1   $at, $f4
-/* 144C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 144C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1450 */ sh     $zero, 0x54($sp)
 /* 1454 */ sh     $zero, 0x52($sp)
 /* 1458 */ swc1   $f0, 0x5C($sp)
@@ -1463,7 +1463,7 @@ glabel Blue_bean_func_1304
 /* 1488 */ lw     $a3, 0x74($sp)
 /* 148C */ beql   $t9, $zero, .L14DC
 /* 1490 */ sh     $zero, 0x4($s0)
-/* 1494 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1494 */ lw     $t9, GOT_arctan2f($gp)
 /* 1498 */ lwc1   $f12, 0x40($sp)
 /* 149C */ lwc1   $f14, 0x44($sp)
 /* 14A0 */ jalr   $t9
@@ -1471,7 +1471,7 @@ glabel Blue_bean_func_1304
 /* 14A8 */ lw     $gp, 0x20($sp)
 /* 14AC */ sw     $v0, 0x3C($sp)
 /* 14B0 */ lwc1   $f12, 0x48($sp)
-/* 14B4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 14B4 */ lw     $t9, GOT_arctan2f($gp)
 /* 14B8 */ lwc1   $f14, 0x44($sp)
 /* 14BC */ jalr   $t9
 /* 14C0 */ nop
@@ -1482,7 +1482,7 @@ glabel Blue_bean_func_1304
 /* 14D4 */ sh     $t0, 0x4($s0)
 /* 14D8 */ sh     $zero, 0x4($s0)
 .L14DC:
-/* 14DC */ lw     $t9, GOT_func_800160E0($gp)
+/* 14DC */ lw     $t9, GOT_arctan2f($gp)
 /* 14E0 */ lwc1   $f8, 0x0($a3)
 /* 14E4 */ lwc1   $f6, 0x8($a3)
 /* 14E8 */ lwc1   $f14, 0x4($a3)
@@ -1497,7 +1497,7 @@ glabel Blue_bean_func_1304
 /* 150C */ negu   $t1, $v1
 /* 1510 */ sh     $t1, 0x2($s0)
 .L1514:
-/* 1514 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1514 */ lw     $t9, GOT_arctan2f($gp)
 /* 1518 */ lwc1   $f12, 0x0($a3)
 /* 151C */ lwc1   $f14, 0x8($a3)
 /* 1520 */ jalr   $t9

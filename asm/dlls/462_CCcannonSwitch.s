@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import func_80014670, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import func_80032538, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_animseq, 0x20
 got_import func_80035000, 0x24
 dll_gp_relocs
     .word CCcannonSwitch_setup
@@ -118,13 +118,13 @@ glabel CCcannonSwitch_control
 /* 0128 */ nop
 /* 012C */ beqz   $v0, .L2C0
 /* 0130 */ lw     $gp, 0x18($sp)
-/* 0134 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0134 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0138 */ lb     $a0, 0xAC($s0)
 /* 013C */ addiu  $a1, $zero, 0x11
 /* 0140 */ lw     $t9, 0x0($t9)
 /* 0144 */ or     $a2, $zero, $zero
 /* 0148 */ lw     $t0, 0x0($t9)
-/* 014C */ lw     $t9, 0x50($t0)  # D_8008C9F4[19]
+/* 014C */ lw     $t9, 0x50($t0)  # gDLL_gameplay[19]
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $t2, 0x24($sp)
@@ -159,11 +159,11 @@ glabel CCcannonSwitch_control
 /* 01C8 */ lw     $gp, 0x18($sp)
 /* 01CC */ lb     $a0, 0xAC($s0)
 /* 01D0 */ addiu  $a1, $zero, 0x11
-/* 01D4 */ lw     $t3, GOT_D_8008C9F4($gp)
+/* 01D4 */ lw     $t3, GOT_gDLL_gameplay($gp)
 /* 01D8 */ addiu  $a2, $zero, 0x1
 /* 01DC */ lw     $t3, 0x0($t3)
 /* 01E0 */ lw     $t4, 0x0($t3)
-/* 01E4 */ lw     $t9, 0x50($t4)  # D_8008C9F4[19]
+/* 01E4 */ lw     $t9, 0x50($t4)  # gDLL_gameplay[19]
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lw     $t6, 0x24($sp)
@@ -198,13 +198,13 @@ glabel CCcannonSwitch_control
 /* 025C */ nop
 /* 0260 */ beqz   $v0, .L2C0
 /* 0264 */ lw     $gp, 0x18($sp)
-/* 0268 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0268 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 026C */ or     $a0, $zero, $zero
 /* 0270 */ or     $a1, $s0, $zero
 /* 0274 */ lw     $t2, 0x0($t2)
 /* 0278 */ addiu  $a2, $zero, -0x1
 /* 027C */ lw     $t3, 0x0($t2)
-/* 0280 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0280 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lbu    $t4, 0xAF($s0)

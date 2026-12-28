@@ -22,7 +22,7 @@ got_import func_80014670, 0x1C
 got_import func_80035000, 0x20
 got_import D_8008C950, 0x24
 got_import func_800348A0, 0x28
-got_import func_80016110, 0x2C
+got_import sinCosF_A, 0x2C
 dll_gp_relocs
     .word DIMMagicBridge_setup
     .word DIMMagicBridge_control
@@ -694,7 +694,7 @@ glabel DIMMagicBridge_func_7A8
 /* 090C */ addu   $v0, $t9, $t0
 /* 0910 */ blez   $t3, .L960
 /* 0914 */ nop
-/* 0918 */ lw     $t9, GOT_func_80016110($gp)
+/* 0918 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 091C */ sll    $a0, $v0, 16
 /* 0920 */ sra    $t4, $a0, 16
 /* 0924 */ jalr   $t9
@@ -713,7 +713,7 @@ glabel DIMMagicBridge_func_7A8
 /* 0958 */ b      .L9A8
 /* 095C */ sh     $t9, 0x0($s0)
 .L960:
-/* 0960 */ lw     $t9, GOT_func_80016110($gp)
+/* 0960 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0964 */ sll    $a0, $v0, 16
 /* 0968 */ sra    $t0, $a0, 16
 /* 096C */ jalr   $t9

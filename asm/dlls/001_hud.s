@@ -39,30 +39,30 @@ got_import func_8002394C, 0x1C
 got_import func_80010D50, 0x20
 got_import func_80010C44, 0x24
 got_import func_8001125C, 0x28
-got_import D_8008C978, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_camcontrol, 0x2C
+got_import gDLL_amsfx, 0x30
 got_import mmFree, 0x34
 got_import func_8003E648, 0x38
 got_import func_8003825C, 0x3C
 got_import func_8005D6C8, 0x40
 got_import func_80002490, 0x44
-got_import func_80001B18, 0x48
+got_import camSetActive, 0x48
 got_import func_800037D8, 0x4C
 got_import func_80021150, 0x50
 got_import func_80004464, 0x54
-got_import func_800160E0, 0x58
-got_import D_8008C9D0, 0x5C
+got_import arctan2f, 0x58
+got_import gDLL_gametext, 0x5C
 got_import D_8008C950, 0x60
 got_import func_80041040, 0x64
 got_import func_80041118, 0x68
 got_import func_80041210, 0x6C
 got_import func_80041328, 0x70
 got_import D_80092A90, 0x74
-got_import func_8000DAA4, 0x78
+got_import fontSetWindowCoords, 0x78
 got_import func_8000DB50, 0x7C
 got_import func_8000DC0C, 0x80
 got_import func_8000E7D8, 0x84
-got_import func_8000DC54, 0x88
+got_import fontSetWindowTextColour, 0x88
 got_import func_8000E49C, 0x8C
 got_import func_8000EF18, 0x90
 got_import func_8003168C, 0x94
@@ -73,7 +73,7 @@ got_import func_8003DB5C, 0xA4
 got_import func_80004A4C, 0xA8
 got_import D_8008C958, 0xAC
 got_import func_800390A4, 0xB0
-got_import func_800155C4, 0xB4
+got_import mathRnd, 0xB4
 got_import func_8005F6DC, 0xB8
 got_import bzero, 0xBC
 got_import mmAlloc, 0xC0
@@ -671,10 +671,10 @@ glabel hud_func_35C
 /* 076C */ addiu  $t6, $zero, 0x7
 /* 0770 */ sb     $t6, %lo(data_9D4)($at)
 .L774:
-/* 0774 */ lw     $t7, GOT_D_8008C978($gp)
+/* 0774 */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 0778 */ lw     $t7, 0x0($t7)
 /* 077C */ lw     $t8, 0x0($t7)
-/* 0780 */ lw     $t9, 0x10($t8)  # D_8008C978[3]
+/* 0780 */ lw     $t9, 0x10($t8)  # gDLL_camcontrol[3]
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ addiu  $at, $zero, 0x60
@@ -709,7 +709,7 @@ glabel hud_func_35C
 /* 07FC */ b      .L8B8
 /* 0800 */ nop
 .L804:
-/* 0804 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0804 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0808 */ sw     $zero, 0x10($sp)
 /* 080C */ sw     $zero, 0x14($sp)
 /* 0810 */ lw     $t3, 0x0($t3)
@@ -718,14 +718,14 @@ glabel hud_func_35C
 /* 081C */ lw     $t4, 0x0($t3)
 /* 0820 */ addiu  $a1, $zero, 0x5EC
 /* 0824 */ addiu  $a2, $zero, 0x7F
-/* 0828 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0828 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 082C */ or     $a3, $zero, $zero
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ b      .L8F0
 /* 083C */ lw     $gp, 0x28($sp)
 .L840:
-/* 0840 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0840 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0844 */ sw     $zero, 0x10($sp)
 /* 0848 */ sw     $zero, 0x14($sp)
 /* 084C */ lw     $t5, 0x0($t5)
@@ -734,14 +734,14 @@ glabel hud_func_35C
 /* 0858 */ lw     $t6, 0x0($t5)
 /* 085C */ addiu  $a1, $zero, 0x5F0
 /* 0860 */ addiu  $a2, $zero, 0x7F
-/* 0864 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0864 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0868 */ or     $a3, $zero, $zero
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ b      .L8F0
 /* 0878 */ lw     $gp, 0x28($sp)
 .L87C:
-/* 087C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 087C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0880 */ sw     $zero, 0x10($sp)
 /* 0884 */ sw     $zero, 0x14($sp)
 /* 0888 */ lw     $t7, 0x0($t7)
@@ -750,14 +750,14 @@ glabel hud_func_35C
 /* 0894 */ lw     $t8, 0x0($t7)
 /* 0898 */ addiu  $a1, $zero, 0x5ED
 /* 089C */ addiu  $a2, $zero, 0x7F
-/* 08A0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 08A0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 08A4 */ or     $a3, $zero, $zero
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ b      .L8F0
 /* 08B4 */ lw     $gp, 0x28($sp)
 .L8B8:
-/* 08B8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 08B8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 08BC */ sw     $zero, 0x10($sp)
 /* 08C0 */ sw     $zero, 0x14($sp)
 /* 08C4 */ lw     $t2, 0x0($t2)
@@ -766,7 +766,7 @@ glabel hud_func_35C
 /* 08D0 */ lw     $t3, 0x0($t2)
 /* 08D4 */ addiu  $a1, $zero, 0x28D
 /* 08D8 */ addiu  $a2, $zero, 0x7F
-/* 08DC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 08DC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 08E0 */ or     $a3, $zero, $zero
 /* 08E4 */ jalr   $t9
 /* 08E8 */ nop
@@ -837,10 +837,10 @@ glabel hud_func_35C
 /* 09D8 */ b      .LA08
 /* 09DC */ lh     $v1, %lo(data_18)($v1)
 .L9E0:
-/* 09E0 */ lw     $t9, GOT_D_8008C978($gp)
+/* 09E0 */ lw     $t9, GOT_gDLL_camcontrol($gp)
 /* 09E4 */ lw     $t9, 0x0($t9)
 /* 09E8 */ lw     $t4, 0x0($t9)
-/* 09EC */ lw     $t9, 0x60($t4)  # D_8008C978[23]
+/* 09EC */ lw     $t9, 0x60($t4)  # gDLL_camcontrol[23]
 /* 09F0 */ jalr   $t9
 /* 09F4 */ nop
 /* 09F8 */ sll    $v1, $v0, 16
@@ -1249,7 +1249,7 @@ glabel hud_func_F5C
 /* 0F98 */ sw     $a1, 0xBC($sp)
 /* 0F9C */ sw     $a2, 0xC0($sp)
 /* 0FA0 */ sw     $a3, 0xC4($sp)
-/* 0FA4 */ lw     $t9, GOT_func_80001B18($gp)
+/* 0FA4 */ lw     $t9, GOT_camSetActive($gp)
 /* 0FA8 */ or     $a0, $zero, $zero
 /* 0FAC */ jalr   $t9
 /* 0FB0 */ nop
@@ -1324,7 +1324,7 @@ glabel hud_func_F5C
 /* 10C0 */ nop
 /* 10C4 */ bc1fl  .L113C
 /* 10C8 */ lw     $t8, 0x88($sp)
-/* 10CC */ lw     $t9, GOT_func_800160E0($gp)
+/* 10CC */ lw     $t9, GOT_arctan2f($gp)
 /* 10D0 */ jalr   $t9
 /* 10D4 */ nop
 /* 10D8 */ lh     $t2, 0x0($s2)
@@ -1523,7 +1523,7 @@ glabel hud_func_1338
 /* 1364 */ bnel   $t6, $zero, .L13E8
 /* 1368 */ lw     $ra, 0x1C($sp)
 /* 136C */ lw     $at, GOT_bss($gp)
-/* 1370 */ lw     $t8, GOT_D_8008C9D0($gp)
+/* 1370 */ lw     $t8, GOT_gDLL_gametext($gp)
 /* 1374 */ lui    $t7, 0x4
 /* 1378 */ sw     $t7, %lo(bss_5B4)($at)
 /* 137C */ lw     $at, GOT_bss($gp)
@@ -1531,7 +1531,7 @@ glabel hud_func_1338
 /* 1384 */ andi   $a0, $a3, 0xFFFF
 /* 1388 */ sw     $zero, %lo(bss_5BC)($at)
 /* 138C */ lw     $t9, 0x0($t8)
-/* 1390 */ lw     $t9, 0x14($t9)  # D_8008C9D0[4]
+/* 1390 */ lw     $t9, 0x14($t9)  # gDLL_gametext[4]
 /* 1394 */ jalr   $t9
 /* 1398 */ nop
 /* 139C */ lw     $gp, 0x18($sp)
@@ -1661,7 +1661,7 @@ glabel hud_func_1410
 /* 1560 */ beql   $t0, $zero, .L1608
 /* 1564 */ lw     $ra, 0x2C($sp)
 /* 1568 */ lw     $v1, GOT_bss($gp)
-/* 156C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 156C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 1570 */ sw     $zero, 0x10($sp)
 /* 1574 */ addiu  $v1, $v1, %lo(bss_C2E)
 /* 1578 */ lh     $t1, 0x0($v1)
@@ -1675,7 +1675,7 @@ glabel hud_func_1410
 /* 1598 */ lw     $t4, 0x0($t3)
 /* 159C */ addiu  $a2, $zero, 0x7F
 /* 15A0 */ or     $a3, $zero, $zero
-/* 15A4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 15A4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 15A8 */ jalr   $t9
 /* 15AC */ nop
 /* 15B0 */ lw     $gp, 0x28($sp)
@@ -2239,7 +2239,7 @@ glabel hud_func_1614
 /* 1E54 */ lh     $v1, %lo(data_4C)($v1)
 /* 1E58 */ addu   $t9, $a2, $t8
 /* 1E5C */ sw     $t9, 0x10($sp)
-/* 1E60 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 1E60 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 1E64 */ subu   $a1, $v0, $v1
 /* 1E68 */ addu   $a3, $v0, $v1
 /* 1E6C */ jalr   $t9
@@ -2266,7 +2266,7 @@ glabel hud_func_1614
 /* 1EC0 */ lw     $gp, 0x44($sp)
 /* 1EC4 */ lh     $t7, 0x0($s2)
 /* 1EC8 */ addiu  $t6, $zero, 0xFF
-/* 1ECC */ lw     $t9, GOT_func_8000DC54($gp)
+/* 1ECC */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 1ED0 */ sw     $t6, 0x10($sp)
 /* 1ED4 */ addiu  $a0, $zero, 0x3
 /* 1ED8 */ or     $a1, $zero, $zero
@@ -2424,7 +2424,7 @@ glabel hud_func_1FEC
 /* 2110 */ b      .L218C
 /* 2114 */ nop
 .L2118:
-/* 2118 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 2118 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 211C */ sw     $zero, 0x10($sp)
 /* 2120 */ sw     $zero, 0x14($sp)
 /* 2124 */ lw     $t4, 0x0($t4)
@@ -2433,14 +2433,14 @@ glabel hud_func_1FEC
 /* 2130 */ lw     $t5, 0x0($t4)
 /* 2134 */ addiu  $a1, $zero, 0x79C
 /* 2138 */ addiu  $a2, $zero, 0x7F
-/* 213C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 213C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 2140 */ or     $a3, $zero, $zero
 /* 2144 */ jalr   $t9
 /* 2148 */ nop
 /* 214C */ b      .L218C
 /* 2150 */ lw     $gp, 0x28($sp)
 .L2154:
-/* 2154 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 2154 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 2158 */ sw     $zero, 0x10($sp)
 /* 215C */ sw     $zero, 0x14($sp)
 /* 2160 */ lw     $t6, 0x0($t6)
@@ -2449,7 +2449,7 @@ glabel hud_func_1FEC
 /* 216C */ lw     $t7, 0x0($t6)
 /* 2170 */ addiu  $a1, $zero, 0x814
 /* 2174 */ addiu  $a2, $zero, 0x7F
-/* 2178 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2178 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 217C */ or     $a3, $zero, $zero
 /* 2180 */ jalr   $t9
 /* 2184 */ nop
@@ -2543,7 +2543,7 @@ glabel hud_func_1FEC
 /* 22D0 */ lbu    $t5, 0x0($t1)
 /* 22D4 */ bnez   $t5, .L2348
 /* 22D8 */ nop
-/* 22DC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 22DC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 22E0 */ sw     $zero, 0x10($sp)
 /* 22E4 */ sw     $zero, 0x14($sp)
 /* 22E8 */ lw     $t6, 0x0($t6)
@@ -2552,7 +2552,7 @@ glabel hud_func_1FEC
 /* 22F4 */ lw     $t7, 0x0($t6)
 /* 22F8 */ addiu  $a1, $zero, 0x28A
 /* 22FC */ addiu  $a2, $zero, 0x7F
-/* 2300 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2300 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 2304 */ or     $a3, $zero, $zero
 /* 2308 */ jalr   $t9
 /* 230C */ nop
@@ -2647,7 +2647,7 @@ glabel hud_func_1FEC
 /* 2450 */ andi   $t9, $v0, 0x4000
 /* 2454 */ beqz   $t9, .L24AC
 /* 2458 */ andi   $t5, $v0, 0x8000
-/* 245C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 245C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 2460 */ sw     $zero, 0x10($sp)
 /* 2464 */ sw     $zero, 0x14($sp)
 /* 2468 */ lw     $t8, 0x0($t8)
@@ -2656,7 +2656,7 @@ glabel hud_func_1FEC
 /* 2474 */ lw     $t4, 0x0($t8)
 /* 2478 */ addiu  $a1, $zero, 0x28C
 /* 247C */ addiu  $a2, $zero, 0x7F
-/* 2480 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 2480 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 2484 */ or     $a3, $zero, $zero
 /* 2488 */ jalr   $t9
 /* 248C */ nop
@@ -2706,7 +2706,7 @@ glabel hud_func_1FEC
 /* 2538 */ lbu    $t8, 0x0($t7)
 /* 253C */ lw     $at, GOT_bss($gp)
 /* 2540 */ addiu  $t4, $t4, %lo(bss_498)
-/* 2544 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 2544 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 2548 */ addu   $t9, $v1, $t4
 /* 254C */ sb     $t8, %lo(bss_C3C)($at)
 /* 2550 */ lb     $t5, 0x0($t9)
@@ -2719,7 +2719,7 @@ glabel hud_func_1FEC
 /* 256C */ lw     $t7, 0x0($t6)
 /* 2570 */ addiu  $a1, $zero, 0x28B
 /* 2574 */ addiu  $a2, $zero, 0x7F
-/* 2578 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2578 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 257C */ or     $a3, $zero, $zero
 /* 2580 */ jalr   $t9
 /* 2584 */ nop
@@ -2737,7 +2737,7 @@ glabel hud_func_1FEC
 /* 25B0 */ lbu    $t5, 0x0($t4)
 /* 25B4 */ beqz   $t5, .L2620
 /* 25B8 */ nop
-/* 25BC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 25BC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 25C0 */ sw     $zero, 0x10($sp)
 /* 25C4 */ sw     $zero, 0x14($sp)
 /* 25C8 */ lw     $t6, 0x0($t6)
@@ -2746,7 +2746,7 @@ glabel hud_func_1FEC
 /* 25D4 */ lw     $t7, 0x0($t6)
 /* 25D8 */ addiu  $a1, $zero, 0x28B
 /* 25DC */ addiu  $a2, $zero, 0x7F
-/* 25E0 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 25E0 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 25E4 */ or     $a3, $zero, $zero
 /* 25E8 */ jalr   $t9
 /* 25EC */ nop
@@ -2763,7 +2763,7 @@ glabel hud_func_1FEC
 /* 2618 */ b      .L266C
 /* 261C */ sb     $zero, %lo(bss_C3C)($at)
 .L2620:
-/* 2620 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 2620 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 2624 */ sw     $zero, 0x10($sp)
 /* 2628 */ sw     $zero, 0x14($sp)
 /* 262C */ lw     $t4, 0x0($t4)
@@ -2772,7 +2772,7 @@ glabel hud_func_1FEC
 /* 2638 */ lw     $t5, 0x0($t4)
 /* 263C */ addiu  $a1, $zero, 0xA0
 /* 2640 */ addiu  $a2, $zero, 0x7F
-/* 2644 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 2644 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 2648 */ or     $a3, $zero, $zero
 /* 264C */ jalr   $t9
 /* 2650 */ nop
@@ -5902,26 +5902,26 @@ glabel hud_func_4AD4
 /* 53A0 */ nop
 /* 53A4 */ bnez   $at, .L53E0
 /* 53A8 */ nop
-/* 53AC */ lw     $t7, GOT_D_8008C9D0($gp)
+/* 53AC */ lw     $t7, GOT_gDLL_gametext($gp)
 /* 53B0 */ addiu  $a1, $v0, -0x100
 /* 53B4 */ andi   $t6, $a1, 0xFFFF
 /* 53B8 */ lw     $t7, 0x0($t7)
 /* 53BC */ or     $a1, $t6, $zero
 /* 53C0 */ addiu  $a0, $zero, 0x238
 /* 53C4 */ lw     $t8, 0x0($t7)
-/* 53C8 */ lw     $t9, 0x18($t8)  # D_8008C9D0[5]
+/* 53C8 */ lw     $t9, 0x18($t8)  # gDLL_gametext[5]
 /* 53CC */ jalr   $t9
 /* 53D0 */ nop
 /* 53D4 */ lw     $gp, 0x28($sp)
 /* 53D8 */ b      .L5408
 /* 53DC */ sw     $v0, 0x0($s0)
 .L53E0:
-/* 53E0 */ lw     $t6, GOT_D_8008C9D0($gp)
+/* 53E0 */ lw     $t6, GOT_gDLL_gametext($gp)
 /* 53E4 */ addiu  $a0, $zero, 0x3
 /* 53E8 */ andi   $a1, $v0, 0xFFFF
 /* 53EC */ lw     $t6, 0x0($t6)
 /* 53F0 */ lw     $t7, 0x0($t6)
-/* 53F4 */ lw     $t9, 0x18($t7)  # D_8008C9D0[5]
+/* 53F4 */ lw     $t9, 0x18($t7)  # gDLL_gametext[5]
 /* 53F8 */ jalr   $t9
 /* 53FC */ nop
 /* 5400 */ lw     $gp, 0x28($sp)
@@ -5969,7 +5969,7 @@ glabel hud_func_4AD4
 /* 5498 */ lh     $v1, %lo(data_20)($v1)
 /* 549C */ addu   $t9, $a2, $t0
 /* 54A0 */ sw     $t9, 0x10($sp)
-/* 54A4 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 54A4 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 54A8 */ addiu  $a0, $zero, 0x3
 /* 54AC */ subu   $a1, $v0, $v1
 /* 54B0 */ jalr   $t9
@@ -5996,7 +5996,7 @@ glabel hud_func_4AD4
 /* 5504 */ lw     $gp, 0x28($sp)
 /* 5508 */ addiu  $t7, $zero, 0xFF
 /* 550C */ addiu  $t8, $zero, 0xFF
-/* 5510 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 5510 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 5514 */ sw     $t8, 0x14($sp)
 /* 5518 */ sw     $t7, 0x10($sp)
 /* 551C */ addiu  $a0, $zero, 0x3
@@ -6023,7 +6023,7 @@ glabel hud_func_4AD4
 /* 556C */ lw     $gp, 0x28($sp)
 /* 5570 */ addiu  $t7, $zero, 0xFF
 /* 5574 */ addiu  $t8, $zero, 0xFF
-/* 5578 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 5578 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 557C */ sw     $t8, 0x14($sp)
 /* 5580 */ sw     $t7, 0x10($sp)
 /* 5584 */ addiu  $a0, $zero, 0x3
@@ -6180,7 +6180,7 @@ glabel hud_func_5608
 /* 57BC */ andi   $t7, $t6, 0x10
 /* 57C0 */ beqz   $t7, .L5800
 /* 57C4 */ nop
-/* 57C8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 57C8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 57CC */ sw     $zero, 0x10($sp)
 /* 57D0 */ sw     $zero, 0x14($sp)
 /* 57D4 */ lw     $t8, 0x0($t8)
@@ -6189,7 +6189,7 @@ glabel hud_func_5608
 /* 57E0 */ lw     $t0, 0x0($t8)
 /* 57E4 */ addiu  $a1, $zero, 0x5EA
 /* 57E8 */ addiu  $a2, $zero, 0x7F
-/* 57EC */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 57EC */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 57F0 */ or     $a3, $zero, $zero
 /* 57F4 */ jalr   $t9
 /* 57F8 */ nop
@@ -6200,10 +6200,10 @@ glabel hud_func_5608
 /* 5808 */ andi   $t2, $t1, 0x10
 /* 580C */ bnez   $t2, .L5858
 /* 5810 */ nop
-/* 5814 */ lw     $t3, GOT_D_8008C978($gp)
+/* 5814 */ lw     $t3, GOT_gDLL_camcontrol($gp)
 /* 5818 */ lw     $t3, 0x0($t3)
 /* 581C */ lw     $t4, 0x0($t3)
-/* 5820 */ lw     $t9, 0x3C($t4)  # D_8008C978[14]
+/* 5820 */ lw     $t9, 0x3C($t4)  # gDLL_camcontrol[14]
 /* 5824 */ jalr   $t9
 /* 5828 */ nop
 /* 582C */ bnez   $v0, .L5858
@@ -6367,7 +6367,7 @@ glabel hud_func_5608
 /* 5A7C */ lh     $v0, 0x0($t2)
 /* 5A80 */ beql   $s6, $v0, .L5B14
 /* 5A84 */ sw     $v1, 0x0($s4)
-/* 5A88 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 5A88 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 5A8C */ sw     $zero, 0x10($sp)
 /* 5A90 */ sw     $zero, 0x14($sp)
 /* 5A94 */ lw     $t3, 0x0($t3)
@@ -6376,7 +6376,7 @@ glabel hud_func_5608
 /* 5AA0 */ lw     $t4, 0x0($t3)
 /* 5AA4 */ andi   $a1, $v0, 0xFFFF
 /* 5AA8 */ addiu  $a2, $zero, 0x7F
-/* 5AAC */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 5AAC */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 5AB0 */ or     $a3, $zero, $zero
 /* 5AB4 */ jalr   $t9
 /* 5AB8 */ nop
@@ -6387,7 +6387,7 @@ glabel hud_func_5608
 .L5ACC:
 /* 5ACC */ beql   $s6, $v0, .L5B14
 /* 5AD0 */ sw     $v1, 0x0($s4)
-/* 5AD4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 5AD4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 5AD8 */ sw     $zero, 0x10($sp)
 /* 5ADC */ sw     $zero, 0x14($sp)
 /* 5AE0 */ lw     $t6, 0x0($t6)
@@ -6396,7 +6396,7 @@ glabel hud_func_5608
 /* 5AEC */ lw     $t7, 0x0($t6)
 /* 5AF0 */ andi   $a1, $v0, 0xFFFF
 /* 5AF4 */ addiu  $a2, $zero, 0x7F
-/* 5AF8 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 5AF8 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 5AFC */ or     $a3, $zero, $zero
 /* 5B00 */ jalr   $t9
 /* 5B04 */ nop
@@ -7267,7 +7267,7 @@ glabel hud_func_5BBC
 /* 677C */ b      .L67A8
 /* 6780 */ sb     $t9, 0x0($t0)
 .L6784:
-/* 6784 */ lw     $t9, GOT_func_800155C4($gp)
+/* 6784 */ lw     $t9, GOT_mathRnd($gp)
 /* 6788 */ addiu  $a0, $zero, 0x14
 /* 678C */ addiu  $a1, $zero, 0xFF
 /* 6790 */ jalr   $t9
@@ -7314,7 +7314,7 @@ glabel hud_func_5BBC
 /* 6830 */ lw     $gp, 0x48($sp)
 /* 6834 */ addiu  $t8, $zero, 0xF0
 /* 6838 */ sw     $t8, 0x10($sp)
-/* 683C */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 683C */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 6840 */ addiu  $a0, $zero, 0x3
 /* 6844 */ or     $a1, $zero, $zero
 /* 6848 */ or     $a2, $zero, $zero
@@ -7342,7 +7342,7 @@ glabel hud_func_5BBC
 /* 68A0 */ lw     $gp, 0x48($sp)
 /* 68A4 */ lw     $t5, 0x5C($sp)
 /* 68A8 */ addiu  $t4, $zero, 0xFF
-/* 68AC */ lw     $t9, GOT_func_8000DC54($gp)
+/* 68AC */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 68B0 */ sw     $t4, 0x10($sp)
 /* 68B4 */ addiu  $a0, $zero, 0x3
 /* 68B8 */ addiu  $a1, $zero, 0xFF
@@ -7363,7 +7363,7 @@ glabel hud_func_5BBC
 /* 68F4 */ lw     $gp, 0x48($sp)
 /* 68F8 */ addiu  $t9, $zero, 0xFF
 /* 68FC */ sw     $t9, 0x10($sp)
-/* 6900 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 6900 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 6904 */ addiu  $t6, $zero, 0xFF
 /* 6908 */ sw     $t6, 0x14($sp)
 /* 690C */ addiu  $a0, $zero, 0x3

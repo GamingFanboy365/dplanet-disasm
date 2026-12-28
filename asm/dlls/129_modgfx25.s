@@ -9,7 +9,7 @@ dll_export modgfx25_func_18  # 0
 dll_header_end
 
 dll_got
-got_import D_8008C9B8, 0x10
+got_import gDLL_modgfx, 0x10
 dll_gp_relocs
     .word modgfx25_func_18
 dll_data_relocs
@@ -273,7 +273,7 @@ glabel modgfx25_func_18
 /* 03D8 */ add.s  $f4, $f8, $f10
 /* 03DC */ swc1   $f4, 0x37C($sp)
 .L3E0:
-/* 03E0 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 03E0 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 03E4 */ lw     $t6, GOT_data($gp)
 /* 03E8 */ addiu  $t5, $zero, 0x18
 /* 03EC */ lw     $t8, 0x0($t8)
@@ -286,7 +286,7 @@ glabel modgfx25_func_18
 /* 0408 */ lw     $t9, 0x0($t8)
 /* 040C */ lw     $a3, GOT_data($gp)
 /* 0410 */ addiu  $a0, $sp, 0x348
-/* 0414 */ lw     $t9, 0x8($t9)  # D_8008C9B8[1]
+/* 0414 */ lw     $t9, 0x8($t9)  # gDLL_modgfx[1]
 /* 0418 */ or     $a1, $zero, $zero
 /* 041C */ addiu  $a2, $zero, 0x15
 /* 0420 */ jalr   $t9

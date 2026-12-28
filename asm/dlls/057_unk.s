@@ -12,10 +12,10 @@ dll_export dll57_func_1E4  # 3
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import D_8008C950, 0x14
-got_import func_800155C4, 0x18
-got_import func_80016178, 0x1C
+got_import mathRnd, 0x18
+got_import coss, 0x1C
 dll_gp_relocs
     .word dll57_func_18
     .word dll57_func_74
@@ -72,11 +72,11 @@ glabel dll57_func_74
 /* 0080 */ addiu  $sp, $sp, -0x20
 /* 0084 */ sw     $ra, 0x1C($sp)
 /* 0088 */ sw     $gp, 0x18($sp)
-/* 008C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 008C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0090 */ sw     $a0, 0x20($sp)
 /* 0094 */ lw     $t6, 0x0($t6)
 /* 0098 */ lw     $t7, 0x0($t6)
-/* 009C */ lw     $t9, 0x98($t7)  # D_8008C9F4[37]
+/* 009C */ lw     $t9, 0x98($t7)  # gDLL_gameplay[37]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $a0, 0x20($sp)
@@ -246,7 +246,7 @@ glabel dll57_func_1E4
 /* 0304 */ swc1   $f24, 0xC($s0)
 /* 0308 */ bnez   $a1, .L3D4
 /* 030C */ nop
-/* 0310 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0310 */ lw     $t9, GOT_mathRnd($gp)
 /* 0314 */ lh     $a0, 0x16($s0)
 /* 0318 */ lh     $a1, 0x18($s0)
 /* 031C */ jalr   $t9
@@ -299,7 +299,7 @@ glabel dll57_func_1E4
 /* 03CC */ b      .L3F8
 /* 03D0 */ lwc1   $f0, 0xC($s0)
 .L3D4:
-/* 03D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 03D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 03D8 */ lh     $a0, 0x16($s0)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
@@ -310,7 +310,7 @@ glabel dll57_func_1E4
 /* 03F4 */ sb     $t6, 0x22($s0)
 .L3F8:
 /* 03F8 */ lw     $at, GOT_ro($gp)
-/* 03FC */ lw     $t9, GOT_func_80016178($gp)
+/* 03FC */ lw     $t9, GOT_coss($gp)
 /* 0400 */ lwc1   $f8, %lo(ro_4)($at)
 /* 0404 */ mul.s  $f16, $f0, $f8
 /* 0408 */ trunc.w.s $f6, $f16
@@ -730,7 +730,7 @@ glabel dll57_func_9A0
 /* 0A28 */ sw     $a2, 0x28($sp)
 /* 0A2C */ sw     $v1, 0x20($sp)
 /* 0A30 */ sb     $t6, 0x20($v1)
-/* 0A34 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A34 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A38 */ sh     $a3, 0x26($sp)
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
@@ -740,7 +740,7 @@ glabel dll57_func_9A0
 /* 0A50 */ cvt.s.w $f6, $f4
 /* 0A54 */ lw     $a2, 0x28($sp)
 /* 0A58 */ swc1   $f6, 0xC($v1)
-/* 0A5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A5C */ lw     $t9, GOT_mathRnd($gp)
 /* 0A60 */ lbu    $a1, 0x1D($a2)
 /* 0A64 */ lbu    $a0, 0x1E($a2)
 /* 0A68 */ jalr   $t9
@@ -778,7 +778,7 @@ glabel dll57_func_9A0
 /* 0AE0 */ b      .LB34
 /* 0AE4 */ swc1   $f10, 0x10($v1)
 .LAE8:
-/* 0AE8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0AE8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0AEC */ addiu  $a0, $zero, 0x1
 /* 0AF0 */ sw     $v1, 0x20($sp)
 /* 0AF4 */ sw     $a2, 0x28($sp)
@@ -888,7 +888,7 @@ glabel dll57_func_BB0
 /* 0C88 */ sh     $t7, 0x18($v1)
 /* 0C8C */ lbu    $t8, 0x1E($a2)
 /* 0C90 */ sh     $t8, 0x16($v1)
-/* 0C94 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0C94 */ lw     $t9, GOT_mathRnd($gp)
 /* 0C98 */ lbu    $a1, 0x1D($a2)
 /* 0C9C */ lbu    $a0, 0x1E($a2)
 /* 0CA0 */ sw     $a2, 0x28($sp)
@@ -926,7 +926,7 @@ glabel dll57_func_BB0
 /* 0D18 */ b      .LD64
 /* 0D1C */ swc1   $f8, 0x10($v1)
 .LD20:
-/* 0D20 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D20 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D24 */ addiu  $a0, $zero, 0x1
 /* 0D28 */ sw     $v1, 0x20($sp)
 /* 0D2C */ jalr   $t9

@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import D_8008C9A4, 0x14
-got_import D_8008C9C4, 0x18
+got_import gDLL_amsfx, 0x14
+got_import gDLL_partfx, 0x18
 got_import D_8008C950, 0x1C
 got_import func_80022338, 0x20
 got_import D_8008C958, 0x24
-got_import func_800160E0, 0x28
+got_import arctan2f, 0x28
 got_import sqrtf, 0x2C
 got_import func_800239C0, 0x30
 got_import func_80026128, 0x34
@@ -84,7 +84,7 @@ glabel KamerianFlame_setup
 /* 0080 */ mul.s  $f8, $f4, $f6
 /* 0084 */ swc1   $f8, 0x2C($v0)
 .L88:
-/* 0088 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0088 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 008C */ sw     $zero, 0x10($sp)
 /* 0090 */ sw     $zero, 0x14($sp)
 /* 0094 */ lw     $t9, 0x0($t9)
@@ -93,7 +93,7 @@ glabel KamerianFlame_setup
 /* 00A0 */ lw     $t0, 0x0($t9)
 /* 00A4 */ addiu  $a1, $zero, 0x9B1
 /* 00A8 */ addiu  $a2, $zero, 0x7F
-/* 00AC */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 00AC */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 00B0 */ or     $a3, $zero, $zero
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
@@ -104,7 +104,7 @@ glabel KamerianFlame_setup
 /* 00CC */ lw     $t1, 0x0($a3)
 /* 00D0 */ bnel   $t1, $zero, .L10C
 /* 00D4 */ lw     $ra, 0x2C($sp)
-/* 00D8 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 00D8 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 00DC */ sw     $zero, 0x10($sp)
 /* 00E0 */ sw     $zero, 0x14($sp)
 /* 00E4 */ lw     $t2, 0x0($t2)
@@ -112,7 +112,7 @@ glabel KamerianFlame_setup
 /* 00EC */ addiu  $a1, $zero, 0x9B2
 /* 00F0 */ lw     $t3, 0x0($t2)
 /* 00F4 */ addiu  $a2, $zero, 0x7F
-/* 00F8 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 00F8 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x28($sp)
@@ -131,7 +131,7 @@ glabel KamerianFlame_func_118
 /* 012C */ sw     $ra, 0x24($sp)
 /* 0130 */ sw     $gp, 0x20($sp)
 /* 0134 */ lw     $at, GOT_ro($gp)
-/* 0138 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0138 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 013C */ addiu  $t6, $zero, -0x1
 /* 0140 */ lwc1   $f4, %lo(ro_0)($at)
 /* 0144 */ lw     $t7, 0x0($t7)
@@ -148,7 +148,7 @@ glabel KamerianFlame_func_118
 /* 0170 */ lw     $t8, 0x0($t7)
 /* 0174 */ addiu  $a1, $zero, 0x680
 /* 0178 */ addiu  $a2, $sp, 0x2C
-/* 017C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 017C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0180 */ addiu  $a3, $zero, 0x1
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
@@ -165,7 +165,7 @@ glabel KamerianFlame_func_118
 /* 01B4 */ lw     $gp, 0x20($sp)
 /* 01B8 */ addiu  $t0, $zero, -0x1
 /* 01BC */ sub.s  $f2, $f10, $f16
-/* 01C0 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 01C0 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 01C4 */ sw     $t0, 0x10($sp)
 /* 01C8 */ sub.s  $f12, $f18, $f4
 /* 01CC */ lw     $t1, 0x0($t1)
@@ -180,7 +180,7 @@ glabel KamerianFlame_func_118
 /* 01F0 */ swc1   $f8, 0x3C($sp)
 /* 01F4 */ swc1   $f10, 0x40($sp)
 /* 01F8 */ lw     $t2, 0x0($t1)
-/* 01FC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 01FC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lui    $at, 0x4080
@@ -192,7 +192,7 @@ glabel KamerianFlame_func_118
 /* 0220 */ lw     $gp, 0x20($sp)
 /* 0224 */ addiu  $t3, $zero, -0x1
 /* 0228 */ mul.s  $f6, $f4, $f0
-/* 022C */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 022C */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 0230 */ sw     $t3, 0x10($sp)
 /* 0234 */ mul.s  $f10, $f8, $f0
 /* 0238 */ lw     $t4, 0x0($t4)
@@ -205,7 +205,7 @@ glabel KamerianFlame_func_118
 /* 0254 */ lw     $t5, 0x0($t4)
 /* 0258 */ addiu  $a2, $sp, 0x2C
 /* 025C */ addiu  $a3, $zero, 0x1
-/* 0260 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0260 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x20($sp)
@@ -258,7 +258,7 @@ glabel KamerianFlame_control
 /* 0314 */ mul.s  $f8, $f4, $f6
 /* 0318 */ add.s  $f16, $f10, $f8
 /* 031C */ swc1   $f16, 0x28($s1)
-/* 0320 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0320 */ lw     $t9, GOT_arctan2f($gp)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lwc1   $f0, 0x24($s1)
@@ -273,7 +273,7 @@ glabel KamerianFlame_control
 /* 0350 */ lw     $gp, 0x28($sp)
 /* 0354 */ mov.s  $f12, $f0
 /* 0358 */ lwc1   $f14, 0x28($s1)
-/* 035C */ lw     $t9, GOT_func_800160E0($gp)
+/* 035C */ lw     $t9, GOT_arctan2f($gp)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ lw     $gp, 0x28($sp)
@@ -348,7 +348,7 @@ glabel KamerianFlame_control
 /* 0478 */ addiu  $t5, $zero, 0x9B5
 /* 047C */ addiu  $s0, $zero, 0x18
 /* 0480 */ lw     $at, GOT_bss($gp)
-/* 0484 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 0484 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 0488 */ sw     $t5, %lo(bss_0)($at)
 .L48C:
 /* 048C */ lw     $t7, 0x0($s2)
@@ -358,7 +358,7 @@ glabel KamerianFlame_control
 /* 049C */ lw     $t8, 0x0($t7)
 /* 04A0 */ or     $a0, $s1, $zero
 /* 04A4 */ addiu  $a1, $zero, 0x343
-/* 04A8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 04A8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 04AC */ or     $a2, $zero, $zero
 /* 04B0 */ addiu  $a3, $zero, 0x1
 /* 04B4 */ jalr   $t9
@@ -449,18 +449,18 @@ glabel KamerianFlame_free
 /* 05D8 */ lw     $a1, %lo(bss_4)($a1)
 /* 05DC */ beqz   $a1, .L60C
 /* 05E0 */ nop
-/* 05E4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05E4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05E8 */ or     $a0, $a1, $zero
 /* 05EC */ lw     $t6, 0x0($t6)
 /* 05F0 */ lw     $t7, 0x0($t6)
-/* 05F4 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 05F4 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 05F8 */ jalr   $t9
 /* 05FC */ nop
 /* 0600 */ lw     $gp, 0x28($sp)
 /* 0604 */ lw     $at, GOT_bss($gp)
 /* 0608 */ sw     $zero, %lo(bss_4)($at)
 .L60C:
-/* 060C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 060C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0610 */ sw     $zero, 0x10($sp)
 /* 0614 */ sw     $zero, 0x14($sp)
 /* 0618 */ lw     $t8, 0x0($t8)
@@ -469,7 +469,7 @@ glabel KamerianFlame_free
 /* 0624 */ lw     $t0, 0x0($t8)
 /* 0628 */ lw     $a0, 0x30($sp)
 /* 062C */ addiu  $a2, $zero, 0x7F
-/* 0630 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0630 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0634 */ or     $a3, $zero, $zero
 /* 0638 */ lhu    $a1, %lo(bss_2)($a1)
 /* 063C */ jalr   $t9

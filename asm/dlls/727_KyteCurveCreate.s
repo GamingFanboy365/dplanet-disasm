@@ -24,8 +24,8 @@ got_import dllMissingImport_508, 0x24
 got_import func_800213EC, 0x28
 got_import dllMissingImport_509, 0x2C
 got_import dllMissingImport_510, 0x30
-got_import func_800156B8, 0x34
-got_import func_80014ED0, 0x38
+got_import mtxfFromTransform, 0x34
+got_import mtxfTransformPoint, 0x38
 got_import sqrtf, 0x3C
 dll_gp_relocs
     .word KyteCurveCreate_setup
@@ -588,7 +588,7 @@ glabel KyteCurveCreate_func_6B0
 /* 07A4 */ addiu  $t0, $sp, 0x80
 /* 07A8 */ addu   $t1, $t9, $t0
 /* 07AC */ sw     $t8, 0x0($t1)
-/* 07B0 */ lw     $t9, GOT_func_800156B8($gp)
+/* 07B0 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 07B4 */ or     $s6, $zero, $zero
 /* 07B8 */ addiu  $a0, $sp, 0xE0
 /* 07BC */ jalr   $t9
@@ -608,7 +608,7 @@ glabel KyteCurveCreate_func_6B0
 .L7F4:
 /* 07F4 */ lwc1   $f4, 0x0($s7)
 /* 07F8 */ lwc1   $f6, 0x0($s3)
-/* 07FC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 07FC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0800 */ addiu  $t3, $sp, 0x120
 /* 0804 */ mul.s  $f8, $f4, $f6
 /* 0808 */ addiu  $t4, $sp, 0x124

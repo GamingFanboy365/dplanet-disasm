@@ -15,22 +15,22 @@ dll_export DFcradle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9E4, 0x10
+got_import gDLL_curves, 0x10
 got_import mmAlloc, 0x14
 got_import func_80004C5C, 0x18
 got_import func_80004CE8, 0x1C
 got_import func_80005094, 0x20
 got_import func_800147EC, 0x24
 got_import func_800211B4, 0x28
-got_import func_800155C4, 0x2C
-got_import D_8008C9A4, 0x30
+got_import mathRnd, 0x2C
+got_import gDLL_amsfx, 0x30
 got_import func_80023914, 0x34
 got_import func_80014670, 0x38
 got_import func_800311E4, 0x3C
 got_import D_8008C958, 0x40
 got_import func_8001621C, 0x44
 got_import func_800053B0, 0x48
-got_import func_800160E0, 0x4C
+got_import arctan2f, 0x4C
 got_import func_80035000, 0x50
 dll_gp_relocs
     .word DFcradle_setup
@@ -68,7 +68,7 @@ glabel DFcradle_setup
 /* 0044 */ addiu  $t8, $zero, 0x1
 /* 0048 */ addiu  $t6, $t6, %lo(data_18)
 /* 004C */ lw     $at, 0x0($t6)
-/* 0050 */ lw     $t6, GOT_D_8008C9E4($gp)
+/* 0050 */ lw     $t6, GOT_gDLL_curves($gp)
 /* 0054 */ addiu  $t7, $zero, -0x1
 /* 0058 */ sw     $at, 0x0($a3)
 /* 005C */ lbu    $t0, 0x18($a1)
@@ -87,25 +87,25 @@ glabel DFcradle_setup
 /* 0090 */ sw     $t7, 0x14($sp)
 /* 0094 */ sw     $t8, 0x10($sp)
 /* 0098 */ lw     $t9, 0x0($t6)
-/* 009C */ lw     $t9, 0x14($t9)  # D_8008C9E4[4]
+/* 009C */ lw     $t9, 0x14($t9)  # gDLL_curves[4]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x20($sp)
 /* 00AC */ beqz   $v0, .L1A0
 /* 00B0 */ or     $a0, $v0, $zero
-/* 00B4 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 00B4 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 00B8 */ lw     $t0, 0x0($t0)
 /* 00BC */ lw     $t1, 0x0($t0)
-/* 00C0 */ lw     $t9, 0x1C($t1)  # D_8008C9E4[6]
+/* 00C0 */ lw     $t9, 0x1C($t1)  # gDLL_curves[6]
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $gp, 0x20($sp)
 /* 00D0 */ sw     $v0, 0x2C($sp)
 /* 00D4 */ or     $a0, $v0, $zero
-/* 00D8 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 00D8 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 00DC */ lw     $t2, 0x0($t2)
 /* 00E0 */ lw     $t3, 0x0($t2)
-/* 00E4 */ lw     $t9, 0x74($t3)  # D_8008C9E4[28]
+/* 00E4 */ lw     $t9, 0x74($t3)  # gDLL_curves[28]
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ lw     $gp, 0x20($sp)
@@ -127,7 +127,7 @@ glabel DFcradle_setup
 /* 0130 */ lw     $t6, GOT_func_80004CE8($gp)
 /* 0134 */ sll    $t8, $v1, 2
 /* 0138 */ addu   $a2, $v0, $t8
-/* 013C */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 013C */ lw     $t0, GOT_gDLL_curves($gp)
 /* 0140 */ addu   $a3, $a2, $t8
 /* 0144 */ sw     $a2, 0xA4($s0)
 /* 0148 */ sw     $a3, 0xA8($s0)
@@ -142,7 +142,7 @@ glabel DFcradle_setup
 /* 016C */ lw     $a0, 0x2C($sp)
 /* 0170 */ lw     $t1, 0x0($t0)
 /* 0174 */ or     $a1, $v0, $zero
-/* 0178 */ lw     $t9, 0x78($t1)  # D_8008C9E4[29]
+/* 0178 */ lw     $t9, 0x78($t1)  # gDLL_curves[29]
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x20($sp)
@@ -214,7 +214,7 @@ glabel DFcradle_control
 /* 027C */ addiu  $t8, $v0, -0x1
 /* 0280 */ bgez   $v0, .L304
 /* 0284 */ sb     $t8, 0xB8($s1)
-/* 0288 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0288 */ lw     $t9, GOT_mathRnd($gp)
 /* 028C */ or     $a0, $zero, $zero
 /* 0290 */ addiu  $a1, $zero, 0x2
 /* 0294 */ jalr   $t9
@@ -223,7 +223,7 @@ glabel DFcradle_control
 /* 02A0 */ sll    $t9, $v0, 1
 /* 02A4 */ lw     $a0, 0x80($sp)
 /* 02A8 */ lw     $t1, GOT_data($gp)
-/* 02AC */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 02AC */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 02B0 */ addiu  $a2, $zero, 0x7F
 /* 02B4 */ addiu  $t1, $t1, %lo(data_0)
 /* 02B8 */ addu   $t2, $t9, $t1
@@ -234,13 +234,13 @@ glabel DFcradle_control
 /* 02CC */ sw     $zero, 0x10($sp)
 /* 02D0 */ lw     $t4, 0x0($t3)
 /* 02D4 */ or     $a3, $zero, $zero
-/* 02D8 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 02D8 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x30($sp)
 /* 02E8 */ addiu  $a0, $zero, 0x28
 /* 02EC */ addiu  $a1, $zero, 0x3C
-/* 02F0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02F0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x30($sp)
@@ -590,7 +590,7 @@ glabel DFcradle_control
 /* 07F8 */ bc1tl  .L828
 /* 07FC */ lwc1   $f6, 0x68($s1)
 .L800:
-/* 0800 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0800 */ lw     $t9, GOT_arctan2f($gp)
 /* 0804 */ lwc1   $f14, 0x7C($s1)
 /* 0808 */ jalr   $t9
 /* 080C */ nop

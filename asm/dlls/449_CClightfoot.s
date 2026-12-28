@@ -26,7 +26,7 @@ got_import func_80024108, 0x2C
 got_import func_80014670, 0x30
 got_import func_80035000, 0x34
 got_import func_80031080, 0x38
-got_import D_8008C97C, 0x3C
+got_import gDLL_animseq, 0x3C
 dll_gp_relocs
     .word CClightfoot_setup
     .word CClightfoot_control
@@ -255,11 +255,11 @@ glabel CClightfoot_func_2B8
 /* 02E0 */ andi   $t7, $v0, 0x1
 /* 02E4 */ beqz   $t7, .L34C
 /* 02E8 */ andi   $t2, $v0, 0xFFFE
-/* 02EC */ lw     $t8, GOT_D_8008C97C($gp)
+/* 02EC */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 02F0 */ lb     $a0, 0x63($a2)
 /* 02F4 */ lw     $t8, 0x0($t8)
 /* 02F8 */ lw     $t9, 0x0($t8)
-/* 02FC */ lw     $t9, 0x4C($t9)  # D_8008C97C[18]
+/* 02FC */ lw     $t9, 0x4C($t9)  # gDLL_animseq[18]
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ lw     $gp, 0x18($sp)

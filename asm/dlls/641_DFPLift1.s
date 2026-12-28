@@ -18,10 +18,10 @@ dll_got
 got_import func_80023914, 0x10
 got_import func_800147EC, 0x14
 got_import func_80016298, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80035000, 0x24
-got_import D_8008C9B4, 0x28
+got_import gDLL_expgfx, 0x28
 got_import func_80000450, 0x2C
 dll_gp_relocs
     .word DFPLift1_setup
@@ -151,7 +151,7 @@ glabel DFPLift1_control
 /* 01A4 */ lw     $t8, 0x4($v1)
 /* 01A8 */ bnez   $t8, .L20C
 /* 01AC */ nop
-/* 01B0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 01B0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 01B4 */ sw     $zero, 0x10($sp)
 /* 01B8 */ sw     $zero, 0x14($sp)
 /* 01BC */ lw     $t9, 0x0($t9)
@@ -161,7 +161,7 @@ glabel DFPLift1_control
 /* 01CC */ lw     $t1, 0x0($t9)
 /* 01D0 */ or     $a0, $s0, $zero
 /* 01D4 */ addiu  $a1, $zero, 0x6EC
-/* 01D8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 01D8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 01DC */ addiu  $a2, $zero, 0x75
 /* 01E0 */ addiu  $a3, $v1, 0x4
 /* 01E4 */ jalr   $t9
@@ -192,11 +192,11 @@ glabel DFPLift1_control
 /* 0244 */ sh     $t3, 0x8($v1)
 /* 0248 */ beql   $a0, $zero, .L7DC
 /* 024C */ lw     $ra, 0x2C($sp)
-/* 0250 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0250 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0254 */ sw     $v1, 0x38($sp)
 /* 0258 */ lw     $t4, 0x0($t4)
 /* 025C */ lw     $t5, 0x0($t4)
-/* 0260 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0260 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $v1, 0x38($sp)
@@ -302,7 +302,7 @@ glabel DFPLift1_control
 /* 03E8 */ sh     $t7, 0x8($v1)
 /* 03EC */ bnez   $t8, .L7D8
 /* 03F0 */ nop
-/* 03F4 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 03F4 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 03F8 */ sw     $zero, 0x10($sp)
 /* 03FC */ sw     $zero, 0x14($sp)
 /* 0400 */ lw     $t1, 0x0($t1)
@@ -311,7 +311,7 @@ glabel DFPLift1_control
 /* 040C */ lw     $t2, 0x0($t1)
 /* 0410 */ or     $a0, $s0, $zero
 /* 0414 */ addiu  $a1, $zero, 0x6EC
-/* 0418 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0418 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 041C */ addiu  $a2, $zero, 0x6B
 /* 0420 */ addiu  $a3, $v1, 0x4
 /* 0424 */ jalr   $t9
@@ -334,7 +334,7 @@ glabel DFPLift1_control
 /* 0464 */ sh     $t4, 0x8($v1)
 /* 0468 */ bnel   $t5, $zero, .L7DC
 /* 046C */ lw     $ra, 0x2C($sp)
-/* 0470 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0470 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0474 */ sw     $zero, 0x10($sp)
 /* 0478 */ sw     $zero, 0x14($sp)
 /* 047C */ lw     $t6, 0x0($t6)
@@ -343,7 +343,7 @@ glabel DFPLift1_control
 /* 0488 */ lw     $t7, 0x0($t6)
 /* 048C */ or     $a0, $s0, $zero
 /* 0490 */ addiu  $a1, $zero, 0x6EC
-/* 0494 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0494 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0498 */ addiu  $a2, $zero, 0x43
 /* 049C */ addiu  $a3, $v1, 0x4
 /* 04A0 */ jalr   $t9
@@ -406,11 +406,11 @@ glabel DFPLift1_control
 /* 0578 */ sh     $t6, 0x8($v1)
 /* 057C */ beql   $a0, $zero, .L5B0
 /* 0580 */ addiu  $t8, $zero, 0x64
-/* 0584 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0584 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0588 */ sw     $v1, 0x38($sp)
 /* 058C */ lw     $t7, 0x0($t7)
 /* 0590 */ lw     $t9, 0x0($t7)
-/* 0594 */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 0594 */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0598 */ jalr   $t9
 /* 059C */ nop
 /* 05A0 */ lw     $v1, 0x38($sp)
@@ -444,11 +444,11 @@ glabel DFPLift1_control
 .L608:
 /* 0608 */ beqz   $a0, .L638
 /* 060C */ nop
-/* 0610 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0610 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0614 */ sw     $v1, 0x38($sp)
 /* 0618 */ lw     $t2, 0x0($t2)
 /* 061C */ lw     $t3, 0x0($t2)
-/* 0620 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 0620 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lw     $v1, 0x38($sp)
@@ -497,11 +497,11 @@ glabel DFPLift1_control
 /* 06D0 */ sh     $t6, 0x8($v1)
 /* 06D4 */ beqz   $a0, .L704
 /* 06D8 */ sh     $t7, 0xE($v1)
-/* 06DC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 06DC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 06E0 */ sw     $v1, 0x38($sp)
 /* 06E4 */ lw     $t8, 0x0($t8)
 /* 06E8 */ lw     $t1, 0x0($t8)
-/* 06EC */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 06EC */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 06F0 */ jalr   $t9
 /* 06F4 */ nop
 /* 06F8 */ lw     $v1, 0x38($sp)
@@ -534,11 +534,11 @@ glabel DFPLift1_control
 /* 075C */ sh     $t3, 0x8($v1)
 /* 0760 */ beqz   $a0, .L790
 /* 0764 */ sh     $t4, 0xE($v1)
-/* 0768 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 0768 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 076C */ sw     $v1, 0x38($sp)
 /* 0770 */ lw     $t5, 0x0($t5)
 /* 0774 */ lw     $t6, 0x0($t5)
-/* 0778 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0778 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 077C */ jalr   $t9
 /* 0780 */ nop
 /* 0784 */ lw     $v1, 0x38($sp)
@@ -611,13 +611,13 @@ glabel DFPLift1_free
 /* 085C */ sw     $ra, 0x24($sp)
 /* 0860 */ sw     $gp, 0x20($sp)
 /* 0864 */ sw     $a1, 0x34($sp)
-/* 0868 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0868 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 086C */ lw     $t6, 0xB8($a0)
 /* 0870 */ sw     $a0, 0x30($sp)
 /* 0874 */ lw     $t7, 0x0($t7)
 /* 0878 */ sw     $t6, 0x2C($sp)
 /* 087C */ lw     $t8, 0x0($t7)
-/* 0880 */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 0880 */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $t0, 0x2C($sp)
@@ -625,10 +625,10 @@ glabel DFPLift1_free
 /* 0894 */ lw     $a0, 0x4($t0)
 /* 0898 */ beqz   $a0, .L8C4
 /* 089C */ nop
-/* 08A0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 08A0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 08A4 */ lw     $t1, 0x0($t1)
 /* 08A8 */ lw     $t2, 0x0($t1)
-/* 08AC */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 08AC */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $t3, 0x2C($sp)

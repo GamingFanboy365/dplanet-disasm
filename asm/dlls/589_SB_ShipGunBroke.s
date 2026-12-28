@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80035000, 0x18
 dll_gp_relocs
     .word SB_ShipGunBroke_control
@@ -67,7 +67,7 @@ glabel SB_ShipGunBroke_control
 /* 0070 */ lw     $t6, 0x0($a3)
 /* 0074 */ bnel   $t6, $zero, .LB4
 /* 0078 */ lw     $ra, 0x2C($sp)
-/* 007C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 007C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0080 */ sw     $zero, 0x10($sp)
 /* 0084 */ sw     $zero, 0x14($sp)
 /* 0088 */ lw     $t7, 0x0($t7)
@@ -76,7 +76,7 @@ glabel SB_ShipGunBroke_control
 /* 0094 */ lw     $t8, 0x0($t7)
 /* 0098 */ addiu  $a1, $zero, 0xBA3
 /* 009C */ addiu  $a2, $zero, 0x7F
-/* 00A0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 00A0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x28($sp)
@@ -143,12 +143,12 @@ glabel SB_ShipGunBroke_free
 /* 0170 */ lw     $a1, 0x0($v0)
 /* 0174 */ beql   $a1, $zero, .L1AC
 /* 0178 */ lw     $ra, 0x1C($sp)
-/* 017C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 017C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0180 */ sw     $v0, 0x24($sp)
 /* 0184 */ or     $a0, $a1, $zero
 /* 0188 */ lw     $t6, 0x0($t6)
 /* 018C */ lw     $t7, 0x0($t6)
-/* 0190 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0190 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $v0, 0x24($sp)

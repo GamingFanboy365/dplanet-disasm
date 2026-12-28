@@ -32,21 +32,21 @@ dll_got
 got_import func_8003CDA8, 0x10
 got_import func_8003DA40, 0x14
 got_import func_80030EF0, 0x18
-got_import D_8008C9C8, 0x1C
-got_import D_8008C9F0, 0x20
+got_import gDLL_objfsa, 0x1C
+got_import gDLL_objcollide, 0x20
 got_import menuSet, 0x24
 got_import D_8008CA24, 0x28
 got_import func_80023914, 0x2C
 got_import D_8008C950, 0x30
-got_import D_8008C988, 0x34
+got_import gDLL_newclouds, 0x34
 got_import func_800328F0, 0x38
 got_import func_80010D50, 0x3C
 got_import func_8001125C, 0x40
 got_import func_80014670, 0x44
 got_import func_80031238, 0x48
 got_import func_80032A08, 0x4C
-got_import func_800156B8, 0x50
-got_import func_80014ED0, 0x54
+got_import mtxfFromTransform, 0x50
+got_import mtxfTransformPoint, 0x54
 got_import func_800037D8, 0x58
 got_import func_800147EC, 0x5C
 got_import func_80010FC8, 0x60
@@ -64,19 +64,19 @@ got_import func_80031F6C, 0x8C
 got_import func_80032238, 0x90
 got_import func_80031080, 0x94
 got_import func_8003DB5C, 0x98
-got_import D_8008C9C4, 0x9C
-got_import func_800155C4, 0xA0
+got_import gDLL_partfx, 0x9C
+got_import mathRnd, 0xA0
 got_import func_80032170, 0xA4
 got_import func_800321E4, 0xA8
 got_import func_800150E4, 0xAC
 got_import func_80034FF0, 0xB0
 got_import sqrtf, 0xB4
-got_import func_80016110, 0xB8
-got_import func_80016144, 0xBC
+got_import sinCosF_A, 0xB8
+got_import sinCosF_B, 0xBC
 got_import func_8001621C, 0xC0
 got_import func_80023D30, 0xC4
-got_import D_8008C97C, 0xC8
-got_import D_8008C994, 0xCC
+got_import gDLL_animseq, 0xC8
+got_import gDLL_hud, 0xCC
 got_import func_8002493C, 0xD0
 dll_gp_relocs
     .word DIMSnowHorn1_func_0
@@ -297,14 +297,14 @@ glabel DIMSnowHorn1_setup
 /* 0290 */ nop
 /* 0294 */ sb     $t5, 0xA1($v0)
 .L298:
-/* 0298 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0298 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 029C */ or     $a0, $s2, $zero
 /* 02A0 */ or     $a1, $s0, $zero
 /* 02A4 */ lw     $t6, 0x0($t6)
 /* 02A8 */ addiu  $a2, $zero, 0xD
 /* 02AC */ addiu  $a3, $zero, 0x1
 /* 02B0 */ lw     $t7, 0x0($t6)
-/* 02B4 */ lw     $t9, 0x4($t7)  # D_8008C9C8[0]
+/* 02B4 */ lw     $t9, 0x4($t7)  # gDLL_objfsa[0]
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ lw     $gp, 0x28($sp)
@@ -324,7 +324,7 @@ glabel DIMSnowHorn1_setup
 /* 02F4 */ addiu  $at, $zero, 0x2
 /* 02F8 */ beq    $v0, $at, .L3D0
 /* 02FC */ nop
-/* 0300 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0300 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 0304 */ addiu  $s1, $s0, 0x4
 /* 0308 */ lui    $a2, 0x20
 /* 030C */ lw     $t1, 0x0($t1)
@@ -333,13 +333,13 @@ glabel DIMSnowHorn1_setup
 /* 0318 */ lw     $t2, 0x0($t1)
 /* 031C */ lui    $a1, 0x600
 /* 0320 */ addiu  $a3, $zero, 0x1
-/* 0324 */ lw     $t9, 0x4($t2)  # D_8008C9F0[0]
+/* 0324 */ lw     $t9, 0x4($t2)  # gDLL_objcollide[0]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x28($sp)
 /* 0334 */ addiu  $t3, $zero, 0x8
 /* 0338 */ sw     $t3, 0x10($sp)
-/* 033C */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 033C */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 0340 */ lw     $a2, GOT_data($gp)
 /* 0344 */ lw     $a3, GOT_data($gp)
 /* 0348 */ lw     $t4, 0x0($t4)
@@ -348,13 +348,13 @@ glabel DIMSnowHorn1_setup
 /* 0354 */ lw     $t5, 0x0($t4)
 /* 0358 */ addiu  $a2, $a2, %lo(data_44)
 /* 035C */ addiu  $a3, $a3, %lo(data_5C)
-/* 0360 */ lw     $t9, 0x8($t5)  # D_8008C9F0[1]
+/* 0360 */ lw     $t9, 0x8($t5)  # gDLL_objcollide[1]
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lw     $gp, 0x28($sp)
 /* 0370 */ addiu  $t6, $sp, 0x38
 /* 0374 */ sw     $t6, 0x10($sp)
-/* 0378 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 0378 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 037C */ lw     $a2, GOT_data($gp)
 /* 0380 */ lw     $a3, GOT_data($gp)
 /* 0384 */ lw     $t7, 0x0($t7)
@@ -363,16 +363,16 @@ glabel DIMSnowHorn1_setup
 /* 0390 */ lw     $t8, 0x0($t7)
 /* 0394 */ addiu  $a2, $a2, %lo(data_4)
 /* 0398 */ addiu  $a3, $a3, %lo(data_34)
-/* 039C */ lw     $t9, 0xC($t8)  # D_8008C9F0[2]
+/* 039C */ lw     $t9, 0xC($t8)  # gDLL_objcollide[2]
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lw     $gp, 0x28($sp)
 /* 03AC */ or     $a0, $s2, $zero
 /* 03B0 */ or     $a1, $s1, $zero
-/* 03B4 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 03B4 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 03B8 */ lw     $t0, 0x0($t0)
 /* 03BC */ lw     $t1, 0x0($t0)
-/* 03C0 */ lw     $t9, 0x20($t1)  # D_8008C9F0[7]
+/* 03C0 */ lw     $t9, 0x20($t1)  # gDLL_objcollide[7]
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x28($sp)
@@ -463,13 +463,13 @@ glabel DIMSnowHorn1_control
 /* 050C */ b      .L560
 /* 0510 */ lw     $t0, 0x44($sp)
 .L514:
-/* 0514 */ lw     $t8, GOT_D_8008C9F0($gp)
+/* 0514 */ lw     $t8, GOT_gDLL_objcollide($gp)
 /* 0518 */ sb     $zero, 0x25B($t7)
 /* 051C */ or     $a0, $s1, $zero
 /* 0520 */ lw     $t8, 0x0($t8)
 /* 0524 */ addiu  $a1, $t7, 0x4
 /* 0528 */ lw     $t9, 0x0($t8)
-/* 052C */ lw     $t9, 0x20($t9)  # D_8008C9F0[7]
+/* 052C */ lw     $t9, 0x20($t9)  # gDLL_objcollide[7]
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ lw     $gp, 0x20($sp)
@@ -486,21 +486,21 @@ glabel DIMSnowHorn1_control
 /* 0560 */ lbu    $t1, 0x902($t0)
 /* 0564 */ bnez   $t1, .L590
 /* 0568 */ nop
-/* 056C */ lw     $t2, GOT_D_8008C988($gp)
+/* 056C */ lw     $t2, GOT_gDLL_newclouds($gp)
 /* 0570 */ or     $a0, $zero, $zero
 /* 0574 */ lw     $t2, 0x0($t2)
 /* 0578 */ lw     $t3, 0x0($t2)
-/* 057C */ lw     $t9, 0x20($t3)  # D_8008C988[7]
+/* 057C */ lw     $t9, 0x20($t3)  # gDLL_newclouds[7]
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ b      .L5B0
 /* 058C */ lw     $gp, 0x20($sp)
 .L590:
-/* 0590 */ lw     $t4, GOT_D_8008C988($gp)
+/* 0590 */ lw     $t4, GOT_gDLL_newclouds($gp)
 /* 0594 */ addiu  $a0, $zero, 0x1
 /* 0598 */ lw     $t4, 0x0($t4)
 /* 059C */ lw     $t5, 0x0($t4)
-/* 05A0 */ lw     $t9, 0x20($t5)  # D_8008C988[7]
+/* 05A0 */ lw     $t9, 0x20($t5)  # gDLL_newclouds[7]
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
 /* 05AC */ lw     $gp, 0x20($sp)
@@ -653,7 +653,7 @@ glabel DIMSnowHorn1_func_7C0
 /* 07D8 */ sw     $ra, 0x2C($sp)
 /* 07DC */ sw     $gp, 0x28($sp)
 /* 07E0 */ lwc1   $f4, 0xC($s0)
-/* 07E4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 07E4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 07E8 */ lui    $at, 0x3F80
 /* 07EC */ swc1   $f4, 0x7C($sp)
 /* 07F0 */ lwc1   $f6, 0x10($s0)
@@ -676,7 +676,7 @@ glabel DIMSnowHorn1_func_7C0
 /* 0834 */ addiu  $a0, $sp, 0x30
 /* 0838 */ addiu  $t9, $v0, 0x20
 /* 083C */ sw     $t9, 0x10($sp)
-/* 0840 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0840 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0844 */ addiu  $t0, $v0, 0x24
 /* 0848 */ addiu  $t1, $v0, 0x28
 /* 084C */ sw     $t1, 0x18($sp)
@@ -819,7 +819,7 @@ glabel DIMSnowHorn1_func_87C
 /* 0A4C */ sw     $t5, 0x0($s0)
 .LA50:
 /* 0A50 */ lw     $t6, 0x3C($sp)
-/* 0A54 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 0A54 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0A58 */ lw     $t7, GOT_bss($gp)
 /* 0A5C */ lw     $t8, GOT_bss($gp)
 /* 0A60 */ mtc1   $t6, $f16
@@ -832,7 +832,7 @@ glabel DIMSnowHorn1_func_87C
 /* 0A7C */ lw     $t0, 0x0($t9)
 /* 0A80 */ lw     $a3, GOT_D_8008C958($gp)
 /* 0A84 */ lw     $a0, 0x38($sp)
-/* 0A88 */ lw     $t9, 0x8($t0)  # D_8008C9C8[1]
+/* 0A88 */ lw     $t9, 0x8($t0)  # gDLL_objfsa[1]
 /* 0A8C */ mfc1   $a2, $f16
 /* 0A90 */ or     $a1, $s0, $zero
 /* 0A94 */ jalr   $t9
@@ -1238,7 +1238,7 @@ glabel DIMSnowHorn1_func_FA0
 /* 103C */ lw     $at, GOT_ro($gp)
 /* 1040 */ lui    $s2, 0x1
 /* 1044 */ ori    $s2, $s2, 0x1
-/* 1048 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 1048 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 104C */ addiu  $s1, $sp, 0x5C
 /* 1050 */ lwc1   $f20, %lo(ro_8)($at)
 .L1054:
@@ -1246,7 +1246,7 @@ glabel DIMSnowHorn1_func_FA0
 /* 1058 */ beqz   $t6, .L1100
 /* 105C */ or     $s5, $v0, $zero
 /* 1060 */ multu  $s6, $s7
-/* 1064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1064 */ lw     $t9, GOT_mathRnd($gp)
 /* 1068 */ addiu  $a0, $zero, 0x2
 /* 106C */ addiu  $a1, $zero, 0x6
 /* 1070 */ mflo   $t7
@@ -1264,7 +1264,7 @@ glabel DIMSnowHorn1_func_FA0
 /* 10A0 */ beqz   $t8, .L1100
 /* 10A4 */ andi   $s0, $v0, 0xFF
 .L10A8:
-/* 10A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 10AC */ or     $a0, $zero, $zero
 /* 10B0 */ addiu  $a1, $zero, 0x1
 /* 10B4 */ jalr   $t9
@@ -1276,7 +1276,7 @@ glabel DIMSnowHorn1_func_FA0
 /* 10CC */ lw     $t1, 0x0($t0)
 /* 10D0 */ lw     $gp, 0x44($sp)
 /* 10D4 */ or     $a0, $s4, $zero
-/* 10D8 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 10D8 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 10DC */ addiu  $a1, $v0, 0x1F9
 /* 10E0 */ or     $a2, $s1, $zero
 /* 10E4 */ jalr   $t9
@@ -1468,7 +1468,7 @@ glabel DIMSnowHorn1_func_1338
 /* 135C */ sw     $a2, 0x90($sp)
 /* 1360 */ sw     $a3, 0x94($sp)
 /* 1364 */ lwc1   $f4, 0xC($s0)
-/* 1368 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1368 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 136C */ lui    $at, 0x3F80
 /* 1370 */ swc1   $f4, 0x3C($sp)
 /* 1374 */ lwc1   $f6, 0x10($s0)
@@ -1490,7 +1490,7 @@ glabel DIMSnowHorn1_func_1338
 /* 13B4 */ lw     $gp, 0x28($sp)
 /* 13B8 */ lw     $t0, 0x90($sp)
 /* 13BC */ sw     $t9, 0x10($sp)
-/* 13C0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 13C0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 13C4 */ lw     $t1, 0x94($sp)
 /* 13C8 */ addiu  $a0, $sp, 0x48
 /* 13CC */ addiu  $a1, $zero, 0x0
@@ -1609,7 +1609,7 @@ glabel DIMSnowHorn1_func_14A8
 /* 1534 */ lw     $gp, 0x20($sp)
 /* 1538 */ lwc1   $f16, 0x4($t8)
 /* 153C */ addiu  $a1, $sp, 0x28
-/* 1540 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1540 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1544 */ div.s  $f18, $f10, $f16
 /* 1548 */ lw     $a0, GOT_bss($gp)
 /* 154C */ addiu  $a0, $a0, %lo(bss_40)
@@ -1688,13 +1688,13 @@ glabel DIMSnowHorn1_func_159C
 /* 1660 */ bnez   $at, .L1638
 /* 1664 */ nop
 .L1668:
-/* 1668 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1668 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 166C */ lw     $a0, 0x30($sp)
 /* 1670 */ lw     $a1, 0x2C($sp)
 /* 1674 */ lw     $t4, 0x0($t4)
 /* 1678 */ addiu  $a2, $zero, 0x1
 /* 167C */ lw     $t5, 0x0($t4)
-/* 1680 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 1680 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 1684 */ jalr   $t9
 /* 1688 */ nop
 /* 168C */ b      .L1844
@@ -1734,25 +1734,25 @@ glabel DIMSnowHorn1_func_159C
 /* 16FC */ addiu  $a2, $zero, 0x8
 /* 1700 */ addiu  $a2, $zero, 0x8
 .L1704:
-/* 1704 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 1704 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1708 */ lw     $a0, 0x30($sp)
 /* 170C */ lw     $a1, 0x2C($sp)
 /* 1710 */ lw     $t1, 0x0($t1)
 /* 1714 */ lw     $t2, 0x0($t1)
-/* 1718 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1718 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 171C */ jalr   $t9
 /* 1720 */ nop
 /* 1724 */ b      .L1844
 /* 1728 */ lw     $gp, 0x18($sp)
 .L172C:
-/* 172C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 172C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1730 */ sb     $zero, 0x62($s0)
 /* 1734 */ lw     $a1, 0x2C($sp)
 /* 1738 */ lw     $t3, 0x0($t3)
 /* 173C */ lw     $a0, 0x30($sp)
 /* 1740 */ addiu  $a2, $zero, 0x3
 /* 1744 */ lw     $t4, 0x0($t3)
-/* 1748 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 1748 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 174C */ jalr   $t9
 /* 1750 */ nop
 /* 1754 */ b      .L1844
@@ -1765,14 +1765,14 @@ glabel DIMSnowHorn1_func_159C
 /* 176C */ lb     $t8, 0x62($s0)
 /* 1770 */ bnez   $t8, .L17AC
 /* 1774 */ nop
-/* 1778 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1778 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 177C */ sw     $t0, 0x28($sp)
 /* 1780 */ or     $a0, $t5, $zero
 /* 1784 */ lw     $t6, 0x0($t6)
 /* 1788 */ lw     $a1, 0x2C($sp)
 /* 178C */ addiu  $a2, $zero, 0x8
 /* 1790 */ lw     $t1, 0x0($t6)
-/* 1794 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 1794 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 1798 */ jalr   $t9
 /* 179C */ nop
 /* 17A0 */ lw     $t0, 0x28($sp)
@@ -1976,7 +1976,7 @@ glabel DIMSnowHorn1_func_1860
 /* 1A78 */ sh     $t7, 0x26C($s0)
 /* 1A7C */ lh     $v1, 0x0($a1)
 .L1A80:
-/* 1A80 */ lw     $t9, GOT_func_80016110($gp)
+/* 1A80 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1A84 */ negu   $a0, $v1
 /* 1A88 */ sll    $t8, $a0, 16
 /* 1A8C */ sra    $a0, $t8, 16
@@ -1990,7 +1990,7 @@ glabel DIMSnowHorn1_func_1860
 /* 1AAC */ lw     $gp, 0x28($sp)
 /* 1AB0 */ swc1   $f18, 0x288($s0)
 /* 1AB4 */ lh     $a0, 0x0($a1)
-/* 1AB8 */ lw     $t9, GOT_func_80016144($gp)
+/* 1AB8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1ABC */ negu   $a0, $a0
 /* 1AC0 */ sll    $t0, $a0, 16
 /* 1AC4 */ jalr   $t9
@@ -2001,17 +2001,17 @@ glabel DIMSnowHorn1_func_1860
 /* 1AD8 */ lw     $gp, 0x28($sp)
 /* 1ADC */ mul.s  $f8, $f4, $f6
 /* 1AE0 */ lw     $a0, 0x5C($sp)
-/* 1AE4 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 1AE4 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 1AE8 */ swc1   $f8, 0x284($s0)
 /* 1AEC */ lw     $t2, 0x0($t2)
 /* 1AF0 */ lw     $t3, 0x0($t2)
-/* 1AF4 */ lw     $t9, 0x10($t3)  # D_8008C9C8[3]
+/* 1AF4 */ lw     $t9, 0x10($t3)  # gDLL_objfsa[3]
 /* 1AF8 */ jalr   $t9
 /* 1AFC */ nop
 /* 1B00 */ lw     $gp, 0x28($sp)
 /* 1B04 */ sw     $zero, 0x30C($s0)
 /* 1B08 */ sw     $zero, 0x310($s0)
-/* 1B0C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1B0C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1B10 */ lw     $t4, GOT_bss($gp)
 /* 1B14 */ lw     $t5, GOT_bss($gp)
 /* 1B18 */ sh     $zero, 0x324($s0)
@@ -2024,7 +2024,7 @@ glabel DIMSnowHorn1_func_1860
 /* 1B34 */ lw     $t7, 0x0($t6)
 /* 1B38 */ lwc1   $f0, 0x0($at)
 /* 1B3C */ or     $a0, $s1, $zero
-/* 1B40 */ lw     $t9, 0x8($t7)  # D_8008C9C8[1]
+/* 1B40 */ lw     $t9, 0x8($t7)  # gDLL_objfsa[1]
 /* 1B44 */ mfc1   $a2, $f0
 /* 1B48 */ mfc1   $a3, $f0
 /* 1B4C */ jalr   $t9
@@ -2036,7 +2036,7 @@ glabel DIMSnowHorn1_func_1860
 /* 1B60 */ div.s  $f2, $f2, $f12
 /* 1B64 */ lui    $at, 0x4248
 /* 1B68 */ mtc1   $at, $f0
-/* 1B6C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1B6C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1B70 */ or     $a0, $a1, $zero
 /* 1B74 */ div.s  $f14, $f14, $f12
 /* 1B78 */ neg.s  $f10, $f2
@@ -2054,13 +2054,13 @@ glabel DIMSnowHorn1_func_1860
 /* 1BA8 */ swc1   $f6, 0x14($s1)
 /* 1BAC */ lw     $t8, 0x0($t8)
 /* 1BB0 */ lw     $t0, 0x0($t8)
-/* 1BB4 */ lw     $t9, 0x10($t0)  # D_8008C9C8[3]
+/* 1BB4 */ lw     $t9, 0x10($t0)  # gDLL_objfsa[3]
 /* 1BB8 */ jalr   $t9
 /* 1BBC */ nop
 /* 1BC0 */ lw     $gp, 0x28($sp)
 /* 1BC4 */ sw     $zero, 0x30C($s0)
 /* 1BC8 */ sw     $zero, 0x310($s0)
-/* 1BCC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 1BCC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1BD0 */ lw     $t1, GOT_bss($gp)
 /* 1BD4 */ lw     $t2, GOT_bss($gp)
 /* 1BD8 */ sh     $zero, 0x324($s0)
@@ -2073,7 +2073,7 @@ glabel DIMSnowHorn1_func_1860
 /* 1BF4 */ lw     $t4, 0x0($t3)
 /* 1BF8 */ lwc1   $f0, 0x0($at)
 /* 1BFC */ or     $a0, $s1, $zero
-/* 1C00 */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 1C00 */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 1C04 */ mfc1   $a2, $f0
 /* 1C08 */ mfc1   $a3, $f0
 /* 1C0C */ jalr   $t9
@@ -2085,14 +2085,14 @@ glabel DIMSnowHorn1_func_1860
 /* 1C20 */ b      .L1C60
 /* 1C24 */ swc1   $f16, %lo(data_6C)($at)
 .L1C28:
-/* 1C28 */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 1C28 */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 1C2C */ sb     $zero, 0x25B($s0)
 /* 1C30 */ sw     $a2, 0x60($sp)
 /* 1C34 */ lw     $t5, 0x0($t5)
 /* 1C38 */ or     $a0, $s1, $zero
 /* 1C3C */ addiu  $a1, $s0, 0x4
 /* 1C40 */ lw     $t6, 0x0($t5)
-/* 1C44 */ lw     $t9, 0x20($t6)  # D_8008C9F0[7]
+/* 1C44 */ lw     $t9, 0x20($t6)  # gDLL_objcollide[7]
 /* 1C48 */ jalr   $t9
 /* 1C4C */ nop
 /* 1C50 */ lw     $a2, 0x60($sp)
@@ -2312,7 +2312,7 @@ glabel DIMSnowHorn1_func_1EB0
 /* 1F54 */ lw     $gp, 0x18($sp)
 /* 1F58 */ lw     $v1, 0x24($sp)
 .L1F5C:
-/* 1F5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 1F5C */ lw     $t9, GOT_mathRnd($gp)
 /* 1F60 */ addiu  $a0, $zero, 0x4B0
 /* 1F64 */ addiu  $a1, $zero, 0x960
 /* 1F68 */ jalr   $t9
@@ -2342,13 +2342,13 @@ glabel DIMSnowHorn1_func_1EB0
 /* 1FC0 */ andi   $t0, $t8, 0x1
 /* 1FC4 */ beql   $t0, $zero, .L2010
 /* 1FC8 */ or     $v0, $zero, $zero
-/* 1FCC */ lw     $t9, GOT_D_8008C97C($gp)
+/* 1FCC */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 1FD0 */ addiu  $a0, $zero, 0x5
 /* 1FD4 */ or     $a1, $s0, $zero
 /* 1FD8 */ lw     $t9, 0x0($t9)
 /* 1FDC */ addiu  $a2, $zero, -0x1
 /* 1FE0 */ lw     $t2, 0x0($t9)
-/* 1FE4 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 1FE4 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 1FE8 */ jalr   $t9
 /* 1FEC */ nop
 /* 1FF0 */ lw     $gp, 0x18($sp)
@@ -2392,7 +2392,7 @@ glabel DIMSnowHorn1_func_2024
 /* 207C */ or     $t8, $t7, $at
 /* 2080 */ beqz   $t9, .L20E4
 /* 2084 */ sw     $t8, 0x0($s0)
-/* 2088 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2088 */ lw     $t9, GOT_mathRnd($gp)
 /* 208C */ or     $a0, $zero, $zero
 /* 2090 */ addiu  $a1, $zero, 0x1
 /* 2094 */ jalr   $t9
@@ -2431,13 +2431,13 @@ glabel DIMSnowHorn1_func_2024
 /* 2110 */ andi   $t1, $t0, 0x1
 /* 2114 */ beql   $t1, $zero, .L2160
 /* 2118 */ or     $v0, $zero, $zero
-/* 211C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 211C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 2120 */ addiu  $a0, $zero, 0x5
 /* 2124 */ or     $a1, $s1, $zero
 /* 2128 */ lw     $t2, 0x0($t2)
 /* 212C */ addiu  $a2, $zero, -0x1
 /* 2130 */ lw     $t3, 0x0($t2)
-/* 2134 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 2134 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 2138 */ jalr   $t9
 /* 213C */ nop
 /* 2140 */ lw     $gp, 0x20($sp)
@@ -2497,7 +2497,7 @@ glabel DIMSnowHorn1_func_2174
 /* 220C */ or     $a3, $zero, $zero
 /* 2210 */ lw     $gp, 0x20($sp)
 .L2214:
-/* 2214 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2214 */ lw     $t9, GOT_mathRnd($gp)
 /* 2218 */ addiu  $a0, $zero, 0x4B0
 /* 221C */ addiu  $a1, $zero, 0x960
 /* 2220 */ jalr   $t9
@@ -2531,13 +2531,13 @@ glabel DIMSnowHorn1_func_2174
 /* 2288 */ addiu  $t8, $zero, 0x8
 /* 228C */ sb     $t8, 0x905($s0)
 .L2290:
-/* 2290 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 2290 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 2294 */ lbu    $a0, 0x905($s0)
 /* 2298 */ or     $a1, $s1, $zero
 /* 229C */ lw     $t0, 0x0($t0)
 /* 22A0 */ addiu  $a2, $zero, -0x1
 /* 22A4 */ lw     $t9, 0x0($t0)
-/* 22A8 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 22A8 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 22AC */ jalr   $t9
 /* 22B0 */ nop
 /* 22B4 */ lbu    $v1, 0x905($s0)
@@ -2587,7 +2587,7 @@ glabel DIMSnowHorn1_func_22FC
 /* 2354 */ or     $t7, $t6, $at
 /* 2358 */ beqz   $t8, .L23BC
 /* 235C */ sw     $t7, 0x0($s0)
-/* 2360 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2360 */ lw     $t9, GOT_mathRnd($gp)
 /* 2364 */ or     $a0, $zero, $zero
 /* 2368 */ addiu  $a1, $zero, 0x1
 /* 236C */ jalr   $t9
@@ -2630,13 +2630,13 @@ glabel DIMSnowHorn1_func_22FC
 /* 23F8 */ addiu  $t8, $zero, 0x8
 /* 23FC */ sb     $t8, 0x905($s1)
 .L2400:
-/* 2400 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 2400 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 2404 */ lbu    $a0, 0x905($s1)
 /* 2408 */ or     $a1, $s2, $zero
 /* 240C */ lw     $t9, 0x0($t9)
 /* 2410 */ addiu  $a2, $zero, -0x1
 /* 2414 */ lw     $t0, 0x0($t9)
-/* 2418 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 2418 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 241C */ jalr   $t9
 /* 2420 */ nop
 /* 2424 */ lbu    $v1, 0x905($s1)
@@ -2723,14 +2723,14 @@ glabel DIMSnowHorn1_func_2470
 /* 254C */ andi   $t6, $t5, 0x1
 /* 2550 */ beql   $t6, $zero, .L25D0
 /* 2554 */ or     $v0, $zero, $zero
-/* 2558 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 2558 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 255C */ sb     $zero, 0x905($t7)
 /* 2560 */ or     $a0, $zero, $zero
 /* 2564 */ lw     $t8, 0x0($t8)
 /* 2568 */ or     $a1, $s0, $zero
 /* 256C */ addiu  $a2, $zero, -0x1
 /* 2570 */ lw     $t9, 0x0($t8)
-/* 2574 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 2574 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 2578 */ jalr   $t9
 /* 257C */ nop
 /* 2580 */ lw     $gp, 0x18($sp)
@@ -2811,18 +2811,18 @@ glabel DIMSnowHorn1_func_25E4
 /* 269C */ andi   $t3, $t2, 0x4
 /* 26A0 */ beql   $t3, $zero, .L27C0
 /* 26A4 */ or     $v0, $zero, $zero
-/* 26A8 */ lw     $t4, GOT_D_8008C994($gp)
+/* 26A8 */ lw     $t4, GOT_gDLL_hud($gp)
 /* 26AC */ sw     $v1, 0x24($sp)
 /* 26B0 */ addiu  $a0, $zero, 0x170
 /* 26B4 */ lw     $t4, 0x0($t4)
 /* 26B8 */ lw     $t5, 0x0($t4)
-/* 26BC */ lw     $t9, 0x20($t5)  # D_8008C994[7]
+/* 26BC */ lw     $t9, 0x20($t5)  # gDLL_hud[7]
 /* 26C0 */ jalr   $t9
 /* 26C4 */ nop
 /* 26C8 */ lw     $gp, 0x18($sp)
 /* 26CC */ beqz   $v0, .L2764
 /* 26D0 */ lw     $v1, 0x24($sp)
-/* 26D4 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 26D4 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 26D8 */ addiu  $t6, $zero, 0x2
 /* 26DC */ sb     $t6, 0x905($v1)
 /* 26E0 */ lw     $t7, 0x0($t7)
@@ -2830,7 +2830,7 @@ glabel DIMSnowHorn1_func_25E4
 /* 26E8 */ or     $a1, $s0, $zero
 /* 26EC */ lw     $t8, 0x0($t7)
 /* 26F0 */ addiu  $a2, $zero, -0x1
-/* 26F4 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 26F4 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 26F8 */ jalr   $t9
 /* 26FC */ nop
 /* 2700 */ lw     $gp, 0x18($sp)
@@ -2863,7 +2863,7 @@ glabel DIMSnowHorn1_func_25E4
 /* 2768 */ andi   $t1, $t0, 0x1
 /* 276C */ beql   $t1, $zero, .L27C0
 /* 2770 */ or     $v0, $zero, $zero
-/* 2774 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 2774 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 2778 */ addiu  $t2, $zero, 0x1
 /* 277C */ sb     $t2, 0x905($v1)
 /* 2780 */ lw     $t3, 0x0($t3)
@@ -2871,7 +2871,7 @@ glabel DIMSnowHorn1_func_25E4
 /* 2788 */ or     $a1, $s0, $zero
 /* 278C */ lw     $t4, 0x0($t3)
 /* 2790 */ addiu  $a2, $zero, -0x1
-/* 2794 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 2794 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 2798 */ jalr   $t9
 /* 279C */ nop
 /* 27A0 */ lw     $gp, 0x18($sp)
@@ -2937,18 +2937,18 @@ glabel DIMSnowHorn1_func_27D4
 /* 2878 */ andi   $t1, $t0, 0x4
 /* 287C */ beql   $t1, $zero, .L29A4
 /* 2880 */ or     $v0, $zero, $zero
-/* 2884 */ lw     $t2, GOT_D_8008C994($gp)
+/* 2884 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 2888 */ sw     $v1, 0x24($sp)
 /* 288C */ addiu  $a0, $zero, 0x170
 /* 2890 */ lw     $t2, 0x0($t2)
 /* 2894 */ lw     $t3, 0x0($t2)
-/* 2898 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 2898 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 289C */ jalr   $t9
 /* 28A0 */ nop
 /* 28A4 */ lw     $gp, 0x18($sp)
 /* 28A8 */ beqz   $v0, .L2948
 /* 28AC */ lw     $v1, 0x24($sp)
-/* 28B0 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 28B0 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 28B4 */ addiu  $t4, $zero, 0x4
 /* 28B8 */ sb     $t4, 0x905($v1)
 /* 28BC */ lw     $t5, 0x0($t5)
@@ -2956,7 +2956,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 28C4 */ or     $a1, $s0, $zero
 /* 28C8 */ lw     $t6, 0x0($t5)
 /* 28CC */ addiu  $a2, $zero, -0x1
-/* 28D0 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 28D0 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 28D4 */ jalr   $t9
 /* 28D8 */ nop
 /* 28DC */ lw     $gp, 0x18($sp)
@@ -2992,7 +2992,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 294C */ andi   $t3, $t2, 0x1
 /* 2950 */ beql   $t3, $zero, .L29A4
 /* 2954 */ or     $v0, $zero, $zero
-/* 2958 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 2958 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 295C */ addiu  $t4, $zero, 0x3
 /* 2960 */ sb     $t4, 0x905($v1)
 /* 2964 */ lw     $t5, 0x0($t5)
@@ -3000,7 +3000,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 296C */ or     $a1, $s0, $zero
 /* 2970 */ lw     $t6, 0x0($t5)
 /* 2974 */ addiu  $a2, $zero, -0x1
-/* 2978 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 2978 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 297C */ jalr   $t9
 /* 2980 */ nop
 /* 2984 */ lw     $gp, 0x18($sp)
@@ -3357,7 +3357,7 @@ glabel DIMSnowHorn1_func_2D90
 /* 2E84 */ lw     $a0, 0x20($sp)
 .L2E88:
 /* 2E88 */ lw     $at, GOT_ro($gp)
-/* 2E8C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2E8C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 2E90 */ or     $a1, $s0, $zero
 /* 2E94 */ lwc1   $f6, %lo(ro_58)($at)
 /* 2E98 */ addiu  $a3, $zero, 0x8
@@ -3365,7 +3365,7 @@ glabel DIMSnowHorn1_func_2D90
 /* 2EA0 */ lw     $t3, 0x0($t3)
 /* 2EA4 */ lw     $a2, 0x28($sp)
 /* 2EA8 */ lw     $t4, 0x0($t3)
-/* 2EAC */ lw     $t9, 0x20($t4)  # D_8008C9C8[7]
+/* 2EAC */ lw     $t9, 0x20($t4)  # gDLL_objfsa[7]
 /* 2EB0 */ jalr   $t9
 /* 2EB4 */ nop
 /* 2EB8 */ lw     $t5, 0x310($s0)
@@ -3499,7 +3499,7 @@ glabel DIMSnowHorn1_func_2EEC
 /* 308C */ lh     $a0, 0x2($a2)
 /* 3090 */ blez   $a0, .L30C8
 /* 3094 */ nop
-/* 3098 */ lw     $t9, GOT_func_80016110($gp)
+/* 3098 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 309C */ sw     $a2, 0x38($sp)
 /* 30A0 */ swc1   $f2, 0x24($sp)
 /* 30A4 */ jalr   $t9
@@ -3512,7 +3512,7 @@ glabel DIMSnowHorn1_func_2EEC
 /* 30C0 */ b      .L30F4
 /* 30C4 */ sub.s  $f2, $f2, $f8
 .L30C8:
-/* 30C8 */ lw     $t9, GOT_func_80016110($gp)
+/* 30C8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 30CC */ sw     $a2, 0x38($sp)
 /* 30D0 */ swc1   $f2, 0x24($sp)
 /* 30D4 */ jalr   $t9

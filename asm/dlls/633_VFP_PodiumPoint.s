@@ -15,13 +15,13 @@ dll_export VFP_PodiumPoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import func_80036438, 0x14
 got_import func_80023914, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C994, 0x20
+got_import gDLL_hud, 0x20
 got_import func_8001621C, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_80014670, 0x2C
 dll_gp_relocs
     .word VFP_PodiumPoint_setup
@@ -76,12 +76,12 @@ glabel VFP_PodiumPoint_control
 /* 0078 */ sw     $ra, 0x1C($sp)
 /* 007C */ sw     $gp, 0x18($sp)
 /* 0080 */ sw     $a0, 0x20($sp)
-/* 0084 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0084 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0088 */ lw     $t6, 0x20($sp)
 /* 008C */ lw     $t7, 0x0($t7)
 /* 0090 */ lb     $a0, 0xAC($t6)
 /* 0094 */ lw     $t8, 0x0($t7)
-/* 0098 */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 0098 */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ addiu  $at, $zero, 0x1
@@ -217,14 +217,14 @@ glabel VFP_PodiumPoint_func_1B8
 /* 0250 */ beql   $t0, $zero, .L314
 /* 0254 */ lw     $ra, 0x24($sp)
 /* 0258 */ lbu    $t1, 0xAF($s0)
-/* 025C */ lw     $t3, GOT_D_8008C994($gp)
+/* 025C */ lw     $t3, GOT_gDLL_hud($gp)
 /* 0260 */ lw     $a0, GOT_data($gp)
 /* 0264 */ andi   $t2, $t1, 0xFFF7
 /* 0268 */ sb     $t2, 0xAF($s0)
 /* 026C */ lw     $t3, 0x0($t3)
 /* 0270 */ lw     $a0, %lo(data_0)($a0)
 /* 0274 */ lw     $t4, 0x0($t3)
-/* 0278 */ lw     $t9, 0x20($t4)  # D_8008C994[7]
+/* 0278 */ lw     $t9, 0x20($t4)  # gDLL_hud[7]
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ beqz   $v0, .L310
@@ -241,13 +241,13 @@ glabel VFP_PodiumPoint_func_1B8
 /* 02B0 */ nop
 /* 02B4 */ bc1fl  .L314
 /* 02B8 */ lw     $ra, 0x24($sp)
-/* 02BC */ lw     $t5, GOT_D_8008C97C($gp)
+/* 02BC */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 02C0 */ or     $a0, $zero, $zero
 /* 02C4 */ or     $a1, $s0, $zero
 /* 02C8 */ lw     $t5, 0x0($t5)
 /* 02CC */ addiu  $a2, $zero, -0x1
 /* 02D0 */ lw     $t6, 0x0($t5)
-/* 02D4 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 02D4 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x20($sp)
@@ -295,7 +295,7 @@ glabel VFP_PodiumPoint_func_324
 /* 0378 */ blez   $v0, .L438
 /* 037C */ addiu  $s7, $zero, 0x3
 /* 0380 */ addiu  $s6, $zero, 0x2
-/* 0384 */ lw     $s5, GOT_D_8008C9F4($gp)
+/* 0384 */ lw     $s5, GOT_gDLL_gameplay($gp)
 /* 0388 */ addiu  $s2, $zero, 0x1
 .L38C:
 /* 038C */ lbu    $t6, 0x8E($s0)
@@ -304,7 +304,7 @@ glabel VFP_PodiumPoint_func_324
 /* 0398 */ lw     $t7, 0x0($s5)
 /* 039C */ lb     $a0, 0xAC($s4)
 /* 03A0 */ lw     $t8, 0x0($t7)
-/* 03A4 */ lw     $t9, 0x40($t8)  # D_8008C9F4[15]
+/* 03A4 */ lw     $t9, 0x40($t8)  # gDLL_gameplay[15]
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ beq    $s2, $v0, .L3D0

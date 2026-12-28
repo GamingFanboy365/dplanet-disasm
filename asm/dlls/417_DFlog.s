@@ -31,7 +31,7 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import func_80030EF0, 0x14
-got_import D_8008C9F0, 0x18
+got_import gDLL_objcollide, 0x18
 got_import func_8002674C, 0x1C
 got_import func_80035000, 0x20
 got_import dllFree, 0x24
@@ -39,23 +39,23 @@ got_import func_80031080, 0x28
 got_import func_800267A4, 0x2C
 got_import func_8001621C, 0x30
 got_import func_80023914, 0x34
-got_import func_800156B8, 0x38
-got_import func_80014ED0, 0x3C
-got_import D_8008C978, 0x40
-got_import D_8008C994, 0x44
+got_import mtxfFromTransform, 0x38
+got_import mtxfTransformPoint, 0x3C
+got_import gDLL_camcontrol, 0x40
+got_import gDLL_hud, 0x44
 got_import func_80010D50, 0x48
 got_import sqrtf, 0x4C
-got_import func_80016110, 0x50
+got_import sinCosF_A, 0x50
 got_import func_800311E4, 0x54
-got_import func_80016144, 0x58
+got_import sinCosF_B, 0x58
 got_import func_80031238, 0x5C
-got_import func_80010F78, 0x60
+got_import joyClampStickX, 0x60
 got_import D_8008C958, 0x64
 got_import D_8008C950, 0x68
-got_import func_800160E0, 0x6C
-got_import D_8008C9A4, 0x70
-got_import D_8008C9C4, 0x74
-got_import func_800155C4, 0x78
+got_import arctan2f, 0x6C
+got_import gDLL_amsfx, 0x70
+got_import gDLL_partfx, 0x74
+got_import mathRnd, 0x78
 got_import func_80057F1C, 0x7C
 dll_gp_relocs
     .word DFlog_setup
@@ -119,7 +119,7 @@ glabel DFlog_setup
 /* 007C */ addiu  $s1, $s2, 0x28C
 /* 0080 */ lui    $a2, 0x4
 /* 0084 */ lw     $t6, GOT_text($gp)
-/* 0088 */ lw     $t1, GOT_D_8008C9F0($gp)
+/* 0088 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 008C */ ori    $a2, $a2, 0x2
 /* 0090 */ addiu  $t6, $t6, %lo(DFlog_func_3B8)
 /* 0094 */ sw     $t6, 0xBC($s0)
@@ -132,13 +132,13 @@ glabel DFlog_setup
 /* 00B0 */ sh     $t0, 0x0($s0)
 /* 00B4 */ lw     $t1, 0x0($t1)
 /* 00B8 */ lw     $t2, 0x0($t1)
-/* 00BC */ lw     $t9, 0x4($t2)  # D_8008C9F0[0]
+/* 00BC */ lw     $t9, 0x4($t2)  # gDLL_objcollide[0]
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x28($sp)
 /* 00CC */ addiu  $t3, $zero, 0x8
 /* 00D0 */ sw     $t3, 0x10($sp)
-/* 00D4 */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 00D4 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 00D8 */ lw     $a2, GOT_data($gp)
 /* 00DC */ lw     $a3, GOT_data($gp)
 /* 00E0 */ lw     $t4, 0x0($t4)
@@ -147,13 +147,13 @@ glabel DFlog_setup
 /* 00EC */ lw     $t5, 0x0($t4)
 /* 00F0 */ addiu  $a2, $a2, %lo(data_EC)
 /* 00F4 */ addiu  $a3, $a3, %lo(data_104)
-/* 00F8 */ lw     $t9, 0x8($t5)  # D_8008C9F0[1]
+/* 00F8 */ lw     $t9, 0x8($t5)  # gDLL_objcollide[1]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x28($sp)
 /* 0108 */ or     $a0, $s1, $zero
 /* 010C */ addiu  $a1, $zero, 0x2
-/* 0110 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 0110 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 0114 */ lw     $t6, GOT_data($gp)
 /* 0118 */ lw     $a2, GOT_data($gp)
 /* 011C */ lw     $t7, 0x0($t7)
@@ -162,17 +162,17 @@ glabel DFlog_setup
 /* 0128 */ lw     $t8, 0x0($t7)
 /* 012C */ lw     $a3, GOT_data($gp)
 /* 0130 */ addiu  $a2, $a2, %lo(data_C8)
-/* 0134 */ lw     $t9, 0xC($t8)  # D_8008C9F0[2]
+/* 0134 */ lw     $t9, 0xC($t8)  # gDLL_objcollide[2]
 /* 0138 */ addiu  $a3, $a3, %lo(data_E0)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
 /* 0148 */ or     $a0, $s0, $zero
 /* 014C */ or     $a1, $s1, $zero
-/* 0150 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0150 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0154 */ lw     $t0, 0x0($t0)
 /* 0158 */ lw     $t1, 0x0($t0)
-/* 015C */ lw     $t9, 0x20($t1)  # D_8008C9F0[7]
+/* 015C */ lw     $t9, 0x20($t1)  # gDLL_objcollide[7]
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $a0, 0x54($s0)
@@ -433,7 +433,7 @@ glabel DFlog_func_490
 /* 04EC */ sw     $v0, 0x30($sp)
 /* 04F0 */ addiu  $a1, $sp, 0x88
 /* 04F4 */ sh     $t9, 0x8C($sp)
-/* 04F8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 04F8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 04FC */ swc1   $f0, 0x94($sp)
 /* 0500 */ swc1   $f0, 0x98($sp)
 /* 0504 */ swc1   $f0, 0x9C($sp)
@@ -442,7 +442,7 @@ glabel DFlog_func_490
 /* 0510 */ lw     $gp, 0x28($sp)
 /* 0514 */ mtc1   $zero, $f0
 /* 0518 */ addiu  $t0, $sp, 0x44
-/* 051C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 051C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0520 */ addiu  $t1, $sp, 0x40
 /* 0524 */ addiu  $t2, $sp, 0x3C
 /* 0528 */ mfc1   $a1, $f0
@@ -524,10 +524,10 @@ glabel DFlog_func_5F8
 /* 0638 */ addiu  $at, $zero, 0x2
 /* 063C */ bnel   $t7, $at, .L720
 /* 0640 */ lw     $t3, 0x68($s0)
-/* 0644 */ lw     $t8, GOT_D_8008C978($gp)
+/* 0644 */ lw     $t8, GOT_gDLL_camcontrol($gp)
 /* 0648 */ lw     $t8, 0x0($t8)
 /* 064C */ lw     $t9, 0x0($t8)
-/* 0650 */ lw     $t9, 0x10($t9)  # D_8008C978[3]
+/* 0650 */ lw     $t9, 0x10($t9)  # gDLL_camcontrol[3]
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ addiu  $at, $zero, 0x56
@@ -536,10 +536,10 @@ glabel DFlog_func_5F8
 /* 0668 */ addiu  $at, $zero, 0x60
 /* 066C */ beql   $v0, $at, .L720
 /* 0670 */ lw     $t3, 0x68($s0)
-/* 0674 */ lw     $t0, GOT_D_8008C994($gp)
+/* 0674 */ lw     $t0, GOT_gDLL_hud($gp)
 /* 0678 */ lw     $t0, 0x0($t0)
 /* 067C */ lw     $t1, 0x0($t0)
-/* 0680 */ lw     $t9, 0x1C($t1)  # D_8008C994[6]
+/* 0680 */ lw     $t9, 0x1C($t1)  # gDLL_hud[6]
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
 /* 068C */ bnez   $v0, .L71C
@@ -620,7 +620,7 @@ glabel DFlog_func_76C
 /* 0790 */ sw     $a2, 0x90($sp)
 /* 0794 */ sw     $a3, 0x94($sp)
 /* 0798 */ lwc1   $f4, 0xC($s0)
-/* 079C */ lw     $t9, GOT_func_800156B8($gp)
+/* 079C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 07A0 */ lui    $at, 0x3F80
 /* 07A4 */ swc1   $f4, 0x3C($sp)
 /* 07A8 */ lwc1   $f6, 0x10($s0)
@@ -642,7 +642,7 @@ glabel DFlog_func_76C
 /* 07E8 */ lw     $gp, 0x28($sp)
 /* 07EC */ lw     $t0, 0x90($sp)
 /* 07F0 */ sw     $t9, 0x10($sp)
-/* 07F4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 07F4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 07F8 */ lw     $t1, 0x94($sp)
 /* 07FC */ addiu  $a0, $sp, 0x48
 /* 0800 */ addiu  $a1, $zero, 0x0
@@ -704,10 +704,10 @@ glabel DFlog_func_86C
 /* 08C8 */ lw     $gp, 0x18($sp)
 /* 08CC */ or     $a0, $zero, $zero
 /* 08D0 */ addiu  $a1, $zero, 0x2B
-/* 08D4 */ lw     $t0, GOT_D_8008C978($gp)
+/* 08D4 */ lw     $t0, GOT_gDLL_camcontrol($gp)
 /* 08D8 */ lw     $t0, 0x0($t0)
 /* 08DC */ lw     $t1, 0x0($t0)
-/* 08E0 */ lw     $t9, 0x24($t1)  # D_8008C978[8]
+/* 08E0 */ lw     $t9, 0x24($t1)  # gDLL_camcontrol[8]
 /* 08E4 */ jalr   $t9
 /* 08E8 */ nop
 /* 08EC */ b      .L934
@@ -722,10 +722,10 @@ glabel DFlog_func_86C
 /* 090C */ lw     $gp, 0x18($sp)
 /* 0910 */ or     $a0, $zero, $zero
 /* 0914 */ addiu  $a1, $zero, 0x1
-/* 0918 */ lw     $t4, GOT_D_8008C978($gp)
+/* 0918 */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 091C */ lw     $t4, 0x0($t4)
 /* 0920 */ lw     $t5, 0x0($t4)
-/* 0924 */ lw     $t9, 0x24($t5)  # D_8008C978[8]
+/* 0924 */ lw     $t9, 0x24($t5)  # gDLL_camcontrol[8]
 /* 0928 */ jalr   $t9
 /* 092C */ nop
 /* 0930 */ lw     $gp, 0x18($sp)
@@ -746,7 +746,7 @@ glabel DFlog_func_944
 /* 095C */ sw     $a0, 0x20($sp)
 /* 0960 */ sw     $a1, 0x24($sp)
 /* 0964 */ sw     $a2, 0x28($sp)
-/* 0968 */ lw     $t9, GOT_func_80016110($gp)
+/* 0968 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 096C */ lw     $t6, 0x20($sp)
 /* 0970 */ jalr   $t9
 /* 0974 */ lh     $a0, 0x2($t6)
@@ -862,7 +862,7 @@ glabel DFlog_func_A90
 /* 0AD8 */ sh     $t6, 0xA8($sp)
 /* 0ADC */ lh     $t7, 0x2($a2)
 /* 0AE0 */ mtc1   $at, $f4
-/* 0AE4 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0AE4 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0AE8 */ sh     $t7, 0xAA($sp)
 /* 0AEC */ lh     $t8, 0x4($a2)
 /* 0AF0 */ swc1   $f4, 0xB0($sp)
@@ -891,7 +891,7 @@ glabel DFlog_func_A90
 /* 0B4C */ addiu  $s4, $v1, 0x248
 /* 0B50 */ addiu  $s0, $s0, %lo(data_EC)
 .LB54:
-/* 0B54 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0B54 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0B58 */ or     $a0, $s6, $zero
 /* 0B5C */ lw     $a1, 0x0($s0)
 /* 0B60 */ lw     $a2, 0x4($s0)
@@ -1028,7 +1028,7 @@ glabel DFlog_func_BC8
 /* 0D50 */ addiu  $s4, $s4, 0x1
 /* 0D54 */ sub.s  $f18, $f2, $f20
 /* 0D58 */ lwc1   $f4, 0x8($s1)
-/* 0D5C */ lw     $t9, GOT_func_80016110($gp)
+/* 0D5C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0D60 */ sll    $v0, $s4, 2
 /* 0D64 */ div.s  $f20, $f18, $f2
 /* 0D68 */ addiu  $t2, $sp, 0x9C
@@ -1044,7 +1044,7 @@ glabel DFlog_func_BC8
 /* 0D90 */ lw     $gp, 0x5C($sp)
 /* 0D94 */ add.s  $f10, $f8, $f16
 /* 0D98 */ swc1   $f10, 0x270($s0)
-/* 0D9C */ lw     $t9, GOT_func_80016144($gp)
+/* 0D9C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0DA0 */ lh     $a0, 0x0($s1)
 /* 0DA4 */ jalr   $t9
 /* 0DA8 */ nop
@@ -1198,16 +1198,16 @@ glabel DFlog_func_E8C
 /* 0FC4 */ addiu  $v0, $zero, 0x2
 /* 0FC8 */ bne    $v0, $t8, .L1184
 /* 0FCC */ lwc1   $f20, %lo(ro_14)($at)
-/* 0FD0 */ lw     $t9, GOT_D_8008C978($gp)
+/* 0FD0 */ lw     $t9, GOT_gDLL_camcontrol($gp)
 /* 0FD4 */ lw     $t9, 0x0($t9)
 /* 0FD8 */ lw     $t4, 0x0($t9)
-/* 0FDC */ lw     $t9, 0x10($t4)  # D_8008C978[3]
+/* 0FDC */ lw     $t9, 0x10($t4)  # gDLL_camcontrol[3]
 /* 0FE0 */ jalr   $t9
 /* 0FE4 */ nop
 /* 0FE8 */ addiu  $at, $zero, 0x60
 /* 0FEC */ beq    $v0, $at, .L1184
 /* 0FF0 */ lw     $gp, 0x50($sp)
-/* 0FF4 */ lw     $t9, GOT_func_80010F78($gp)
+/* 0FF4 */ lw     $t9, GOT_joyClampStickX($gp)
 /* 0FF8 */ or     $a0, $zero, $zero
 /* 0FFC */ jalr   $t9
 /* 1000 */ nop
@@ -1318,7 +1318,7 @@ glabel DFlog_func_E8C
 .L1180:
 /* 1180 */ swc1   $f12, 0x284($s4)
 .L1184:
-/* 1184 */ lw     $t9, GOT_func_80016110($gp)
+/* 1184 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1188 */ mtc1   $zero, $f22
 /* 118C */ lh     $a0, 0x0($s5)
 /* 1190 */ jalr   $t9
@@ -1326,7 +1326,7 @@ glabel DFlog_func_E8C
 /* 1198 */ lwc1   $f6, 0x284($s4)
 /* 119C */ lw     $gp, 0x50($sp)
 /* 11A0 */ mul.s  $f8, $f0, $f6
-/* 11A4 */ lw     $t9, GOT_func_80016144($gp)
+/* 11A4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 11A8 */ swc1   $f8, 0xC4($sp)
 /* 11AC */ jalr   $t9
 /* 11B0 */ lh     $a0, 0x0($s5)
@@ -1347,7 +1347,7 @@ glabel DFlog_func_E8C
 /* 11EC */ swc1   $f6, 0x264($s4)
 /* 11F0 */ swc1   $f10, 0x26C($s4)
 /* 11F4 */ lh     $a0, 0x0($s5)
-/* 11F8 */ lw     $t9, GOT_func_80016110($gp)
+/* 11F8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 11FC */ addiu  $a0, $a0, 0x4000
 /* 1200 */ sll    $t8, $a0, 16
 /* 1204 */ jalr   $t9
@@ -1360,7 +1360,7 @@ glabel DFlog_func_E8C
 /* 1220 */ addiu  $a0, $a0, 0x4000
 /* 1224 */ sll    $t9, $a0, 16
 /* 1228 */ sra    $a0, $t9, 16
-/* 122C */ lw     $t9, GOT_func_80016144($gp)
+/* 122C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1230 */ jalr   $t9
 /* 1234 */ nop
 /* 1238 */ lw     $gp, 0x50($sp)
@@ -1656,14 +1656,14 @@ glabel DFlog_func_E8C
 /* 1694 */ lw     $gp, 0x50($sp)
 /* 1698 */ swc1   $f0, 0xBC($sp)
 /* 169C */ lwc1   $f12, 0xD8($sp)
-/* 16A0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 16A0 */ lw     $t9, GOT_arctan2f($gp)
 /* 16A4 */ mov.s  $f14, $f0
 /* 16A8 */ jalr   $t9
 /* 16AC */ nop
 /* 16B0 */ lw     $gp, 0x50($sp)
 /* 16B4 */ negu   $t5, $v0
 /* 16B8 */ sh     $t5, 0x2($s5)
-/* 16BC */ lw     $t9, GOT_func_800160E0($gp)
+/* 16BC */ lw     $t9, GOT_arctan2f($gp)
 /* 16C0 */ lwc1   $f14, 0xDC($sp)
 /* 16C4 */ lwc1   $f12, 0xD4($sp)
 /* 16C8 */ jalr   $t9
@@ -1671,14 +1671,14 @@ glabel DFlog_func_E8C
 /* 16D0 */ lw     $gp, 0x50($sp)
 /* 16D4 */ sh     $v0, 0x0($s5)
 /* 16D8 */ addiu  $s1, $s4, 0x28C
-/* 16DC */ lw     $s2, GOT_D_8008C9F0($gp)
+/* 16DC */ lw     $s2, GOT_gDLL_objcollide($gp)
 /* 16E0 */ lw     $t3, GOT_D_8008C958($gp)
 /* 16E4 */ or     $a1, $s1, $zero
 /* 16E8 */ lw     $t6, 0x0($s2)
 /* 16EC */ or     $a0, $s5, $zero
 /* 16F0 */ lw     $a2, 0x0($t3)
 /* 16F4 */ lw     $t7, 0x0($t6)
-/* 16F8 */ lw     $t9, 0x10($t7)  # D_8008C9F0[3]
+/* 16F8 */ lw     $t9, 0x10($t7)  # gDLL_objcollide[3]
 /* 16FC */ jalr   $t9
 /* 1700 */ nop
 /* 1704 */ lw     $t8, 0x0($s2)
@@ -1686,7 +1686,7 @@ glabel DFlog_func_E8C
 /* 170C */ or     $a0, $s5, $zero
 /* 1710 */ lw     $t4, 0x0($t8)
 /* 1714 */ or     $a1, $s1, $zero
-/* 1718 */ lw     $t9, 0x14($t4)  # D_8008C9F0[4]
+/* 1718 */ lw     $t9, 0x14($t4)  # gDLL_objcollide[4]
 /* 171C */ jalr   $t9
 /* 1720 */ nop
 /* 1724 */ lw     $t5, 0x0($s2)
@@ -1695,7 +1695,7 @@ glabel DFlog_func_E8C
 /* 1730 */ lw     $t6, 0x0($t5)
 /* 1734 */ lw     $t3, GOT_D_8008C958($gp)
 /* 1738 */ or     $a1, $s1, $zero
-/* 173C */ lw     $t9, 0x18($t6)  # D_8008C9F0[5]
+/* 173C */ lw     $t9, 0x18($t6)  # gDLL_objcollide[5]
 /* 1740 */ lw     $a2, 0x0($t3)
 /* 1744 */ jalr   $t9
 /* 1748 */ nop
@@ -1888,7 +1888,7 @@ glabel DFlog_func_E8C
 /* 19FC */ slti   $at, $t6, 0xB
 /* 1A00 */ bnel   $at, $zero, .L1A44
 /* 1A04 */ lbu    $t8, 0x4EC($s4)
-/* 1A08 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 1A08 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 1A0C */ sw     $zero, 0x10($sp)
 /* 1A10 */ sw     $zero, 0x14($sp)
 /* 1A14 */ lw     $t9, 0x0($t9)
@@ -1897,7 +1897,7 @@ glabel DFlog_func_E8C
 /* 1A20 */ lw     $t7, 0x0($t9)
 /* 1A24 */ addiu  $a1, $zero, 0x76D
 /* 1A28 */ or     $a2, $t6, $zero
-/* 1A2C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1A2C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1A30 */ or     $a3, $zero, $zero
 /* 1A34 */ jalr   $t9
 /* 1A38 */ nop
@@ -1947,7 +1947,7 @@ glabel DFlog_func_E8C
 /* 1AE4 */ lbu    $t8, 0x4ED($s4)
 /* 1AE8 */ bnel   $t8, $zero, .L1B3C
 /* 1AEC */ lwc1   $f4, 0xA0($sp)
-/* 1AF0 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 1AF0 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1AF4 */ sw     $zero, 0x10($sp)
 /* 1AF8 */ sw     $zero, 0x14($sp)
 /* 1AFC */ lw     $t4, 0x0($t4)
@@ -1956,7 +1956,7 @@ glabel DFlog_func_E8C
 /* 1B08 */ lw     $t5, 0x0($t4)
 /* 1B0C */ or     $a0, $s5, $zero
 /* 1B10 */ addiu  $a1, $zero, 0x8F
-/* 1B14 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 1B14 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1B18 */ addiu  $a2, $zero, 0x7F
 /* 1B1C */ or     $a3, $zero, $zero
 /* 1B20 */ jalr   $t9
@@ -2013,7 +2013,7 @@ glabel DFlog_func_E8C
 .L1BE4:
 /* 1BE4 */ swc1   $f12, 0xE8($sp)
 .L1BE8:
-/* 1BE8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1BE8 */ lw     $t9, GOT_arctan2f($gp)
 /* 1BEC */ lwc1   $f4, 0x240($s4)
 /* 1BF0 */ lwc1   $f8, 0x24C($s4)
 /* 1BF4 */ lwc1   $f10, 0x248($s4)
@@ -2030,7 +2030,7 @@ glabel DFlog_func_E8C
 /* 1C20 */ lw     $gp, 0x50($sp)
 /* 1C24 */ sub.s  $f10, $f4, $f8
 /* 1C28 */ addiu  $t5, $zero, -0x1
-/* 1C2C */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 1C2C */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 1C30 */ or     $a0, $s5, $zero
 /* 1C34 */ swc1   $f10, 0xEC($sp)
 /* 1C38 */ lwc1   $f4, 0x10($s5)
@@ -2047,13 +2047,13 @@ glabel DFlog_func_E8C
 /* 1C64 */ sub.s  $f4, $f10, $f6
 /* 1C68 */ swc1   $f4, 0xF4($sp)
 /* 1C6C */ lw     $t6, 0x0($t9)
-/* 1C70 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 1C70 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 1C74 */ jalr   $t9
 /* 1C78 */ nop
 /* 1C7C */ lw     $gp, 0x50($sp)
 /* 1C80 */ addiu  $t7, $zero, -0x1
 /* 1C84 */ sw     $t7, 0x10($sp)
-/* 1C88 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 1C88 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 1C8C */ sw     $zero, 0x14($sp)
 /* 1C90 */ or     $a0, $s5, $zero
 /* 1C94 */ lw     $t8, 0x0($t8)
@@ -2061,7 +2061,7 @@ glabel DFlog_func_E8C
 /* 1C9C */ addiu  $a2, $sp, 0xE0
 /* 1CA0 */ lw     $t4, 0x0($t8)
 /* 1CA4 */ or     $a3, $zero, $zero
-/* 1CA8 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 1CA8 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 1CAC */ jalr   $t9
 /* 1CB0 */ nop
 /* 1CB4 */ b      .L1CCC
@@ -2107,7 +2107,7 @@ glabel DFlog_func_E8C
 /* 1D40 */ bc1f   .L1D48
 /* 1D44 */ nop
 .L1D48:
-/* 1D48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1D48 */ lw     $t9, GOT_mathRnd($gp)
 /* 1D4C */ or     $a0, $zero, $zero
 /* 1D50 */ addiu  $a1, $zero, 0x5
 /* 1D54 */ jalr   $t9
@@ -2137,7 +2137,7 @@ glabel DFlog_func_E8C
 /* 1DB4 */ bc1fl  .L1E58
 /* 1DB8 */ lui    $at, 0x3F80
 /* 1DBC */ lwc1   $f4, 0x10($s5)
-/* 1DC0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1DC0 */ lw     $t9, GOT_arctan2f($gp)
 /* 1DC4 */ swc1   $f4, 0xF0($sp)
 /* 1DC8 */ lwc1   $f8, 0x248($s0)
 /* 1DCC */ swc1   $f8, 0xF4($sp)
@@ -2153,7 +2153,7 @@ glabel DFlog_func_E8C
 /* 1DF4 */ lw     $gp, 0x50($sp)
 /* 1DF8 */ sub.s  $f4, $f10, $f6
 /* 1DFC */ addiu  $t8, $zero, -0x1
-/* 1E00 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 1E00 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 1E04 */ or     $a0, $s5, $zero
 /* 1E08 */ swc1   $f4, 0xEC($sp)
 /* 1E0C */ lwc1   $f10, 0x10($s5)
@@ -2170,7 +2170,7 @@ glabel DFlog_func_E8C
 /* 1E38 */ sub.s  $f10, $f4, $f8
 /* 1E3C */ swc1   $f10, 0xF4($sp)
 /* 1E40 */ lw     $t9, 0x0($t4)
-/* 1E44 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 1E44 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 1E48 */ jalr   $t9
 /* 1E4C */ nop
 /* 1E50 */ lw     $gp, 0x50($sp)

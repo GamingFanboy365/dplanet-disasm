@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
 got_import func_80060B20, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import func_80014670, 0x24
 got_import func_80025F40, 0x28
@@ -130,13 +130,13 @@ glabel GP_ShrinePillar_control
 /* 0148 */ lbu    $t0, 0x0($t8)
 /* 014C */ beqz   $t0, .L188
 /* 0150 */ nop
-/* 0154 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0154 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0158 */ lbu    $a2, 0x20($v0)
 /* 015C */ lw     $a0, 0x30($sp)
 /* 0160 */ lw     $t1, 0x0($t1)
 /* 0164 */ sw     $a2, 0x24($sp)
 /* 0168 */ lw     $t2, 0x0($t1)
-/* 016C */ lw     $t9, 0x54($t2)  # D_8008C97C[20]
+/* 016C */ lw     $t9, 0x54($t2)  # gDLL_animseq[20]
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x18($sp)
@@ -148,11 +148,11 @@ glabel GP_ShrinePillar_control
 /* 018C */ addiu  $at, $zero, -0x1
 /* 0190 */ beql   $a0, $at, .L1BC
 /* 0194 */ lw     $t5, 0x2C($sp)
-/* 0198 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0198 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 019C */ lw     $a1, 0x30($sp)
 /* 01A0 */ lw     $t3, 0x0($t3)
 /* 01A4 */ lw     $t4, 0x0($t3)
-/* 01A8 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 01A8 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ lw     $gp, 0x18($sp)

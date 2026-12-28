@@ -15,14 +15,14 @@ dll_export barrel_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA14, 0x10
+got_import gDLL_dll54, 0x10
 got_import func_80025F40, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80026940, 0x1C
 got_import func_80026128, 0x20
 got_import func_800233F4, 0x24
 got_import func_800213EC, 0x28
-got_import D_8008C9C4, 0x2C
+got_import gDLL_partfx, 0x2C
 got_import func_80026160, 0x30
 got_import func_800267A4, 0x34
 got_import D_8008C958, 0x38
@@ -62,7 +62,7 @@ glabel barrel_setup
 /* 0038 */ or     $a3, $a0, $zero
 /* 003C */ lw     $t6, 0x24($sp)
 /* 0040 */ lhu    $t9, 0xB0($a3)
-/* 0044 */ lw     $t1, GOT_D_8008CA14($gp)
+/* 0044 */ lw     $t1, GOT_gDLL_dll54($gp)
 /* 0048 */ lbu    $t7, 0x1A($t6)
 /* 004C */ ori    $t0, $t9, 0x2000
 /* 0050 */ sh     $t0, 0xB0($a3)
@@ -74,17 +74,17 @@ glabel barrel_setup
 /* 0068 */ lw     $t2, 0x0($t1)
 /* 006C */ or     $a0, $a3, $zero
 /* 0070 */ addiu  $a2, $zero, 0x21
-/* 0074 */ lw     $t9, 0x4($t2)  # D_8008CA14[0]
+/* 0074 */ lw     $t9, 0x4($t2)  # gDLL_dll54[0]
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)
 /* 0084 */ lw     $a3, 0x20($sp)
 /* 0088 */ addiu  $a1, $zero, 0x1
-/* 008C */ lw     $t3, GOT_D_8008CA14($gp)
+/* 008C */ lw     $t3, GOT_gDLL_dll54($gp)
 /* 0090 */ lw     $a0, 0xB8($a3)
 /* 0094 */ lw     $t3, 0x0($t3)
 /* 0098 */ lw     $t4, 0x0($t3)
-/* 009C */ lw     $t9, 0x2C($t4)  # D_8008CA14[10]
+/* 009C */ lw     $t9, 0x2C($t4)  # gDLL_dll54[10]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x18($sp)
@@ -117,12 +117,12 @@ glabel barrel_control
 /* 0108 */ b      .L398
 /* 010C */ lw     $ra, 0x34($sp)
 .L110:
-/* 0110 */ lw     $t6, GOT_D_8008CA14($gp)
+/* 0110 */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 0114 */ or     $a0, $s0, $zero
 /* 0118 */ or     $a1, $s1, $zero
 /* 011C */ lw     $t6, 0x0($t6)
 /* 0120 */ lw     $t7, 0x0($t6)
-/* 0124 */ lw     $t9, 0x8($t7)  # D_8008CA14[1]
+/* 0124 */ lw     $t9, 0x8($t7)  # gDLL_dll54[1]
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x30($sp)
@@ -135,18 +135,18 @@ glabel barrel_control
 /* 014C */ nop
 /* 0150 */ beqz   $v0, .L394
 /* 0154 */ lw     $gp, 0x30($sp)
-/* 0158 */ lw     $t8, GOT_D_8008CA14($gp)
+/* 0158 */ lw     $t8, GOT_gDLL_dll54($gp)
 /* 015C */ or     $a0, $s0, $zero
 /* 0160 */ or     $a1, $s1, $zero
 /* 0164 */ lw     $t8, 0x0($t8)
 /* 0168 */ lw     $t0, 0x0($t8)
-/* 016C */ lw     $t9, 0x30($t0)  # D_8008CA14[11]
+/* 016C */ lw     $t9, 0x30($t0)  # gDLL_dll54[11]
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x30($sp)
 /* 017C */ sw     $zero, 0x10($sp)
 /* 0180 */ sw     $zero, 0x14($sp)
-/* 0184 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0184 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0188 */ sw     $zero, 0x18($sp)
 /* 018C */ or     $a0, $s0, $zero
 /* 0190 */ lw     $t1, 0x0($t1)
@@ -154,7 +154,7 @@ glabel barrel_control
 /* 0198 */ addiu  $a2, $zero, 0x7F
 /* 019C */ lw     $t2, 0x0($t1)
 /* 01A0 */ or     $a3, $zero, $zero
-/* 01A4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 01A4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x30($sp)
@@ -195,7 +195,7 @@ glabel barrel_control
 /* 023C */ lw     $gp, 0x30($sp)
 /* 0240 */ addiu  $t4, $zero, -0x1
 /* 0244 */ sw     $t4, 0x10($sp)
-/* 0248 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0248 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 024C */ sw     $zero, 0x14($sp)
 /* 0250 */ or     $a0, $s0, $zero
 /* 0254 */ lw     $t5, 0x0($t5)
@@ -203,13 +203,13 @@ glabel barrel_control
 /* 025C */ or     $a2, $zero, $zero
 /* 0260 */ lw     $t6, 0x0($t5)
 /* 0264 */ or     $a3, $zero, $zero
-/* 0268 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0268 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x30($sp)
 /* 0278 */ addiu  $t7, $zero, -0x1
 /* 027C */ sw     $t7, 0x10($sp)
-/* 0280 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0280 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0284 */ sw     $zero, 0x14($sp)
 /* 0288 */ or     $a0, $s0, $zero
 /* 028C */ lw     $t8, 0x0($t8)
@@ -217,7 +217,7 @@ glabel barrel_control
 /* 0294 */ or     $a2, $zero, $zero
 /* 0298 */ lw     $t0, 0x0($t8)
 /* 029C */ or     $a3, $zero, $zero
-/* 02A0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 02A0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x30($sp)
@@ -309,12 +309,12 @@ glabel barrel_print
 /* 03DC */ lbu    $t6, 0xA($v0)
 /* 03E0 */ bnel   $t6, $zero, .L444
 /* 03E4 */ lw     $ra, 0x24($sp)
-/* 03E8 */ lw     $t7, GOT_D_8008CA14($gp)
+/* 03E8 */ lw     $t7, GOT_gDLL_dll54($gp)
 /* 03EC */ sw     $a0, 0x28($sp)
 /* 03F0 */ lb     $a1, 0x3F($sp)
 /* 03F4 */ lw     $t7, 0x0($t7)
 /* 03F8 */ lw     $t8, 0x0($t7)
-/* 03FC */ lw     $t9, 0xC($t8)  # D_8008CA14[2]
+/* 03FC */ lw     $t9, 0xC($t8)  # gDLL_dll54[2]
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lw     $gp, 0x20($sp)
@@ -347,10 +347,10 @@ glabel barrel_free
 /* 0460 */ sw     $ra, 0x1C($sp)
 /* 0464 */ sw     $gp, 0x18($sp)
 /* 0468 */ sw     $a1, 0x24($sp)
-/* 046C */ lw     $t6, GOT_D_8008CA14($gp)
+/* 046C */ lw     $t6, GOT_gDLL_dll54($gp)
 /* 0470 */ lw     $t6, 0x0($t6)
 /* 0474 */ lw     $t7, 0x0($t6)
-/* 0478 */ lw     $t9, 0x10($t7)  # D_8008CA14[3]
+/* 0478 */ lw     $t9, 0x10($t7)  # gDLL_dll54[3]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x18($sp)

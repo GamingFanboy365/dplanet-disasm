@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80035000, 0x14
-got_import D_8008C9B4, 0x18
+got_import gDLL_expgfx, 0x18
 got_import func_80041328, 0x1C
 got_import func_80041210, 0x20
 got_import func_80041040, 0x24
@@ -161,10 +161,10 @@ glabel WM_TransTop_free
 /* 0194 */ sw     $ra, 0x1C($sp)
 /* 0198 */ sw     $gp, 0x18($sp)
 /* 019C */ sw     $a1, 0x24($sp)
-/* 01A0 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 01A0 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 01A4 */ lw     $t6, 0x0($t6)
 /* 01A8 */ lw     $t7, 0x0($t6)
-/* 01AC */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 01AC */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x18($sp)

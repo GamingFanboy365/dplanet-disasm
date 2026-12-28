@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import func_80031620, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80025F40, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import func_80014670, 0x24
 got_import func_80035000, 0x28
-got_import D_8008C9B4, 0x2C
-got_import func_800155C4, 0x30
+got_import gDLL_expgfx, 0x2C
+got_import mathRnd, 0x30
 dll_gp_relocs
     .word CFColumnKnocker_setup
     .word CFColumnKnocker_control
@@ -113,7 +113,7 @@ glabel CFColumnKnocker_control
 /* 0104 */ jr     $t6
 /* 0108 */ nop
 .L10C:
-/* 010C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 010C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0110 */ addiu  $t7, $zero, 0x3
 /* 0114 */ sh     $t7, 0x2($v0)
 /* 0118 */ lw     $t8, 0x0($t8)
@@ -121,30 +121,30 @@ glabel CFColumnKnocker_control
 /* 0120 */ or     $a1, $a3, $zero
 /* 0124 */ lw     $t9, 0x0($t8)
 /* 0128 */ addiu  $a2, $zero, -0x1
-/* 012C */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 012C */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ b      .L1DC
 /* 013C */ lw     $gp, 0x18($sp)
 .L140:
-/* 0140 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0140 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0144 */ sw     $v0, 0x24($sp)
 /* 0148 */ sw     $a3, 0x28($sp)
 /* 014C */ lw     $t0, 0x0($t0)
 /* 0150 */ or     $a0, $a3, $zero
 /* 0154 */ addiu  $a1, $zero, 0xA0
 /* 0158 */ lw     $t1, 0x0($t0)
-/* 015C */ lw     $t9, 0x54($t1)  # D_8008C97C[20]
+/* 015C */ lw     $t9, 0x54($t1)  # gDLL_animseq[20]
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x18($sp)
 /* 016C */ lw     $a1, 0x28($sp)
 /* 0170 */ or     $a0, $zero, $zero
-/* 0174 */ lw     $t2, GOT_D_8008C97C($gp)
+/* 0174 */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0178 */ addiu  $a2, $zero, -0x1
 /* 017C */ lw     $t2, 0x0($t2)
 /* 0180 */ lw     $t3, 0x0($t2)
-/* 0184 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0184 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lw     $v0, 0x24($sp)
@@ -153,14 +153,14 @@ glabel CFColumnKnocker_control
 /* 019C */ b      .L1DC
 /* 01A0 */ sh     $t4, 0x2($v0)
 .L1A4:
-/* 01A4 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 01A4 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 01A8 */ sw     $v0, 0x24($sp)
 /* 01AC */ addiu  $a0, $zero, 0x1
 /* 01B0 */ lw     $t5, 0x0($t5)
 /* 01B4 */ or     $a1, $a3, $zero
 /* 01B8 */ addiu  $a2, $zero, -0x1
 /* 01BC */ lw     $t6, 0x0($t5)
-/* 01C0 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 01C0 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $v0, 0x24($sp)
@@ -206,7 +206,7 @@ glabel CFColumnKnocker_update
 /* 0258 */ lui    $at, 0x4248
 /* 025C */ mtc1   $at, $f6
 /* 0260 */ lwc1   $f4, 0x10($s0)
-/* 0264 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0264 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0268 */ addiu  $t9, $zero, -0x1
 /* 026C */ sub.s  $f8, $f4, $f6
 /* 0270 */ or     $a0, $s0, $zero
@@ -218,13 +218,13 @@ glabel CFColumnKnocker_update
 /* 0288 */ sw     $t9, 0x10($sp)
 /* 028C */ lw     $t1, 0x0($t0)
 /* 0290 */ or     $a3, $zero, $zero
-/* 0294 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0294 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x28($sp)
 /* 02A4 */ addiu  $t2, $zero, -0x1
 /* 02A8 */ sw     $t2, 0x10($sp)
-/* 02AC */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 02AC */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 02B0 */ sw     $zero, 0x14($sp)
 /* 02B4 */ or     $a0, $s0, $zero
 /* 02B8 */ lw     $t3, 0x0($t3)
@@ -232,13 +232,13 @@ glabel CFColumnKnocker_update
 /* 02C0 */ or     $a2, $zero, $zero
 /* 02C4 */ lw     $t4, 0x0($t3)
 /* 02C8 */ or     $a3, $zero, $zero
-/* 02CC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 02CC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x28($sp)
 /* 02DC */ addiu  $t5, $zero, -0x1
 /* 02E0 */ sw     $t5, 0x10($sp)
-/* 02E4 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 02E4 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 02E8 */ sw     $zero, 0x14($sp)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ lw     $t6, 0x0($t6)
@@ -246,7 +246,7 @@ glabel CFColumnKnocker_update
 /* 02F8 */ or     $a2, $zero, $zero
 /* 02FC */ lw     $t7, 0x0($t6)
 /* 0300 */ or     $a3, $zero, $zero
-/* 0304 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0304 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lui    $at, 0x4248
@@ -266,7 +266,7 @@ glabel CFColumnKnocker_update
 /* 0344 */ lh     $a0, 0x1E($t0)
 /* 0348 */ bnez   $v0, .L3B0
 /* 034C */ lw     $gp, 0x28($sp)
-/* 0350 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0350 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0354 */ addiu  $t1, $zero, 0x7D0
 /* 0358 */ sh     $t1, 0x4($s1)
 /* 035C */ lw     $t3, 0x0($t3)
@@ -276,7 +276,7 @@ glabel CFColumnKnocker_update
 /* 036C */ lw     $t4, 0x0($t3)
 /* 0370 */ or     $a0, $s0, $zero
 /* 0374 */ addiu  $a1, $zero, 0x359
-/* 0378 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0378 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 037C */ or     $a2, $zero, $zero
 /* 0380 */ or     $a3, $zero, $zero
 /* 0384 */ jalr   $t9
@@ -332,10 +332,10 @@ glabel CFColumnKnocker_free
 /* 0428 */ sw     $ra, 0x1C($sp)
 /* 042C */ sw     $gp, 0x18($sp)
 /* 0430 */ sw     $a1, 0x24($sp)
-/* 0434 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0434 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0438 */ lw     $t6, 0x0($t6)
 /* 043C */ lw     $t7, 0x0($t6)
-/* 0440 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0440 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lw     $gp, 0x18($sp)
@@ -375,7 +375,7 @@ glabel CFColumnKnocker_func_484
 /* 04B4 */ slti   $at, $t7, 0x65
 /* 04B8 */ bnel   $at, $zero, .L524
 /* 04BC */ lh     $v0, 0x4($v1)
-/* 04C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 04C4 */ or     $a0, $zero, $zero
 /* 04C8 */ addiu  $a1, $zero, 0xA
 /* 04CC */ jalr   $t9
@@ -383,7 +383,7 @@ glabel CFColumnKnocker_func_484
 /* 04D4 */ lw     $gp, 0x20($sp)
 /* 04D8 */ bnez   $v0, .L520
 /* 04DC */ lw     $v1, 0x2C($sp)
-/* 04E0 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 04E0 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 04E4 */ addiu  $t8, $zero, -0x1
 /* 04E8 */ sw     $t8, 0x10($sp)
 /* 04EC */ lw     $t9, 0x0($t9)
@@ -392,7 +392,7 @@ glabel CFColumnKnocker_func_484
 /* 04F8 */ lw     $t0, 0x0($t9)
 /* 04FC */ lw     $a0, 0x30($sp)
 /* 0500 */ addiu  $a1, $zero, 0x359
-/* 0504 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0504 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0508 */ or     $a2, $zero, $zero
 /* 050C */ or     $a3, $zero, $zero
 /* 0510 */ jalr   $t9

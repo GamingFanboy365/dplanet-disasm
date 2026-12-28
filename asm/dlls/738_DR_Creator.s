@@ -15,16 +15,16 @@ dll_export DR_Creator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9C4, 0x14
+got_import mathRnd, 0x10
+got_import gDLL_partfx, 0x14
 got_import D_8008C950, 0x18
 got_import func_800147EC, 0x1C
 got_import func_80060B20, 0x20
 got_import func_800311E4, 0x24
-got_import D_8008C9A4, 0x28
+got_import gDLL_amsfx, 0x28
 got_import func_800233F4, 0x2C
 got_import func_800213EC, 0x30
-got_import D_8008C9A8, 0x34
+got_import gDLL_newlfx, 0x34
 dll_gp_relocs
     .word DR_Creator_setup
     .word DR_Creator_control
@@ -64,7 +64,7 @@ glabel DR_Creator_setup
 /* 0058 */ sh     $t8, 0x4($v1)
 /* 005C */ lh     $t9, 0x1C($a2)
 /* 0060 */ sh     $t9, 0x6($v1)
-/* 0064 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0064 */ lw     $t9, GOT_mathRnd($gp)
 /* 0068 */ lh     $a1, 0x6($v1)
 /* 006C */ sw     $a2, 0x2C($sp)
 /* 0070 */ jalr   $t9
@@ -108,7 +108,7 @@ glabel DR_Creator_control
 .LFC:
 /* 00FC */ beqz   $t6, .L160
 /* 0100 */ nop
-/* 0104 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0104 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0108 */ lw     $a0, 0x14($s0)
 /* 010C */ addiu  $t7, $zero, -0x1
 /* 0110 */ lw     $t8, 0x0($t8)
@@ -117,7 +117,7 @@ glabel DR_Creator_control
 /* 011C */ lw     $t9, 0x0($t8)
 /* 0120 */ addiu  $a1, $zero, 0x681
 /* 0124 */ or     $a2, $zero, $zero
-/* 0128 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0128 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 012C */ addiu  $a3, $zero, 0x2
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
@@ -168,7 +168,7 @@ glabel DR_Creator_control
 /* 01E0 */ slti   $at, $t9, 0x15
 /* 01E4 */ beql   $at, $zero, .L73C
 /* 01E8 */ lw     $ra, 0x34($sp)
-/* 01EC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 01EC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 01F0 */ sw     $zero, 0x10($sp)
 /* 01F4 */ sw     $zero, 0x14($sp)
 /* 01F8 */ lw     $t0, 0x0($t0)
@@ -177,7 +177,7 @@ glabel DR_Creator_control
 /* 0204 */ lw     $t1, 0x0($t0)
 /* 0208 */ addiu  $a1, $zero, 0x985
 /* 020C */ addiu  $a2, $zero, 0x7F
-/* 0210 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0210 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0214 */ or     $a3, $zero, $zero
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -190,7 +190,7 @@ glabel DR_Creator_control
 /* 0238 */ lw     $gp, 0x30($sp)
 /* 023C */ sw     $v0, 0x4C($sp)
 /* 0240 */ addiu  $a0, $zero, -0x7F
-/* 0244 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0244 */ lw     $t9, GOT_mathRnd($gp)
 /* 0248 */ addiu  $a1, $zero, 0x7E
 /* 024C */ jalr   $t9
 /* 0250 */ nop
@@ -198,7 +198,7 @@ glabel DR_Creator_control
 /* 0258 */ lw     $gp, 0x30($sp)
 /* 025C */ addiu  $a0, $zero, -0x1E
 /* 0260 */ sb     $v0, 0x18($t2)
-/* 0264 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0264 */ lw     $t9, GOT_mathRnd($gp)
 /* 0268 */ addiu  $a1, $zero, 0x1E
 /* 026C */ jalr   $t9
 /* 0270 */ nop
@@ -213,7 +213,7 @@ glabel DR_Creator_control
 /* 0294 */ swc1   $f10, 0x8($v1)
 /* 0298 */ lwc1   $f16, 0x10($s1)
 /* 029C */ swc1   $f16, 0xC($v1)
-/* 02A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ mtc1   $v0, $f18
@@ -254,7 +254,7 @@ glabel DR_Creator_control
 /* 0334 */ lw     $gp, 0x30($sp)
 /* 0338 */ or     $s1, $v0, $zero
 /* 033C */ or     $a0, $zero, $zero
-/* 0340 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0340 */ lw     $t9, GOT_mathRnd($gp)
 /* 0344 */ lh     $a1, 0xA($s0)
 /* 0348 */ jalr   $t9
 /* 034C */ nop
@@ -330,14 +330,14 @@ glabel DR_Creator_control
 /* 0454 */ beqz   $at, .L738
 /* 0458 */ sw     $v0, 0x40($sp)
 /* 045C */ lw     $t9, 0x0($s0)
-/* 0460 */ lw     $t3, GOT_D_8008C9A8($gp)
+/* 0460 */ lw     $t3, GOT_gDLL_newlfx($gp)
 /* 0464 */ addiu  $a0, $s1, 0xC
 /* 0468 */ sll    $t2, $t9, 4
 /* 046C */ mtc1   $t2, $f10
 /* 0470 */ lw     $t3, 0x0($t3)
 /* 0474 */ cvt.s.w $f10, $f10
 /* 0478 */ lw     $t4, 0x0($t3)
-/* 047C */ lw     $t9, 0x14($t4)  # D_8008C9A8[4]
+/* 047C */ lw     $t9, 0x14($t4)  # gDLL_newlfx[4]
 /* 0480 */ mfc1   $a1, $f10
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
@@ -355,7 +355,7 @@ glabel DR_Creator_control
 /* 04B8 */ lw     $gp, 0x30($sp)
 /* 04BC */ sw     $v0, 0x48($sp)
 /* 04C0 */ addiu  $a0, $zero, -0x7F
-/* 04C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 04C8 */ addiu  $a1, $zero, 0x7E
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
@@ -363,7 +363,7 @@ glabel DR_Creator_control
 /* 04D8 */ lw     $gp, 0x30($sp)
 /* 04DC */ addiu  $a0, $zero, -0x1E
 /* 04E0 */ sb     $v0, 0x2A($t5)
-/* 04E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 04E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 04E8 */ addiu  $a1, $zero, 0x1E
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -378,7 +378,7 @@ glabel DR_Creator_control
 /* 0514 */ swc1   $f8, 0x8($v1)
 /* 0518 */ lwc1   $f10, 0x10($s1)
 /* 051C */ swc1   $f10, 0xC($v1)
-/* 0520 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0520 */ lw     $t9, GOT_mathRnd($gp)
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ mtc1   $v0, $f16
@@ -403,7 +403,7 @@ glabel DR_Creator_control
 /* 0578 */ addiu  $t8, $t7, 0x1
 /* 057C */ sw     $t8, %lo(data_10)($at)
 .L580:
-/* 0580 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0580 */ lw     $t9, GOT_mathRnd($gp)
 /* 0584 */ or     $a0, $zero, $zero
 /* 0588 */ lh     $a1, 0xA($s0)
 /* 058C */ jalr   $t9
@@ -457,14 +457,14 @@ glabel DR_Creator_control
 /* 0648 */ sh     $v1, 0x20($v0)
 /* 064C */ sh     $v1, 0x1E($v0)
 /* 0650 */ swc1   $f16, 0x10($v0)
-/* 0654 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0654 */ lw     $t9, GOT_mathRnd($gp)
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $t7, 0x4C($sp)
 /* 0664 */ lw     $gp, 0x30($sp)
 /* 0668 */ addiu  $a0, $zero, 0x320
 /* 066C */ sb     $v0, 0x18($t7)
-/* 0670 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0670 */ lw     $t9, GOT_mathRnd($gp)
 /* 0674 */ addiu  $a1, $zero, 0x3E8
 /* 0678 */ jalr   $t9
 /* 067C */ nop
@@ -481,7 +481,7 @@ glabel DR_Creator_control
 /* 06A8 */ lw     $gp, 0x30($sp)
 /* 06AC */ sw     $v0, 0x44($sp)
 /* 06B0 */ addiu  $a0, $zero, -0x32
-/* 06B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06B8 */ addiu  $a1, $zero, 0x32
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
@@ -495,7 +495,7 @@ glabel DR_Creator_control
 /* 06E0 */ addiu  $a1, $zero, 0x32
 /* 06E4 */ mul.s  $f8, $f4, $f6
 /* 06E8 */ swc1   $f8, 0x24($s1)
-/* 06EC */ lw     $t9, GOT_func_800155C4($gp)
+/* 06EC */ lw     $t9, GOT_mathRnd($gp)
 /* 06F0 */ jalr   $t9
 /* 06F4 */ nop
 /* 06F8 */ lw     $gp, 0x30($sp)
@@ -506,7 +506,7 @@ glabel DR_Creator_control
 /* 070C */ lwc1   $f18, %lo(ro_7C)($at)
 /* 0710 */ mul.s  $f4, $f16, $f18
 /* 0714 */ swc1   $f4, 0x2C($s1)
-/* 0718 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0718 */ lw     $t9, GOT_mathRnd($gp)
 /* 071C */ lh     $a1, 0xA($s0)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop

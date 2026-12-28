@@ -22,15 +22,15 @@ got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import D_8008C958, 0x18
 got_import func_80057F1C, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import func_80026184, 0x24
 got_import func_8004B984, 0x28
 got_import sqrtf, 0x2C
-got_import func_800155C4, 0x30
-got_import D_8008C9A4, 0x34
+got_import mathRnd, 0x30
+got_import gDLL_amsfx, 0x34
 got_import func_80035000, 0x38
 got_import func_80031080, 0x3C
-got_import func_800160E0, 0x40
+got_import arctan2f, 0x40
 got_import func_80031F6C, 0x44
 dll_gp_relocs
     .word DR_Rock_setup
@@ -236,7 +236,7 @@ glabel DR_Rock_control
 /* 02B4 */ srl    $t7, $t6, 31
 /* 02B8 */ bnel   $t7, $zero, .L308
 /* 02BC */ lbu    $t3, 0x14($t1)
-/* 02C0 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 02C0 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 02C4 */ sw     $t8, 0x10($sp)
 /* 02C8 */ sw     $zero, 0x14($sp)
 /* 02CC */ lw     $t9, 0x0($t9)
@@ -245,7 +245,7 @@ glabel DR_Rock_control
 /* 02D8 */ lw     $t2, 0x0($t9)
 /* 02DC */ or     $a0, $s0, $zero
 /* 02E0 */ addiu  $a1, $zero, 0x675
-/* 02E4 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02E4 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02E8 */ or     $a2, $zero, $zero
 /* 02EC */ or     $a3, $zero, $zero
 /* 02F0 */ jalr   $t9
@@ -337,13 +337,13 @@ glabel DR_Rock_control
 .L434:
 /* 0434 */ or     $a1, $v0, $zero
 .L438:
-/* 0438 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0438 */ lw     $t9, GOT_mathRnd($gp)
 /* 043C */ or     $a0, $zero, $zero
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
 /* 0448 */ bnez   $v0, .L4A8
 /* 044C */ lw     $gp, 0x28($sp)
-/* 0450 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0450 */ lw     $t9, GOT_mathRnd($gp)
 /* 0454 */ or     $a0, $zero, $zero
 /* 0458 */ addiu  $a1, $zero, 0x1
 /* 045C */ jalr   $t9
@@ -351,7 +351,7 @@ glabel DR_Rock_control
 /* 0464 */ lw     $gp, 0x28($sp)
 /* 0468 */ sw     $zero, 0x10($sp)
 /* 046C */ sw     $zero, 0x14($sp)
-/* 0470 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0470 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0474 */ sw     $zero, 0x18($sp)
 /* 0478 */ addiu  $a1, $v0, 0x8D8
 /* 047C */ lw     $t8, 0x0($t8)
@@ -360,7 +360,7 @@ glabel DR_Rock_control
 /* 0488 */ lw     $t2, 0x0($t8)
 /* 048C */ or     $a0, $s0, $zero
 /* 0490 */ addiu  $a2, $zero, 0x7F
-/* 0494 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0494 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0498 */ or     $a3, $zero, $zero
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
@@ -540,7 +540,7 @@ glabel DR_Rock_func_594
 .L6FC:
 /* 06FC */ lwc1   $f4, 0x30($v0)
 /* 0700 */ lwc1   $f16, 0x34($sp)
-/* 0704 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0704 */ lw     $t9, GOT_arctan2f($gp)
 /* 0708 */ sub.s  $f8, $f4, $f6
 /* 070C */ lwc1   $f6, 0x38($sp)
 /* 0710 */ swc1   $f8, 0x30($sp)
@@ -570,7 +570,7 @@ glabel DR_Rock_func_594
 /* 0770 */ lw     $gp, 0x20($sp)
 /* 0774 */ mov.s  $f12, $f0
 /* 0778 */ lwc1   $f14, 0x34($sp)
-/* 077C */ lw     $t9, GOT_func_800160E0($gp)
+/* 077C */ lw     $t9, GOT_arctan2f($gp)
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lh     $t7, 0x2($s0)

@@ -28,7 +28,7 @@ got_import func_80057F1C, 0x20
 got_import func_8002681C, 0x24
 got_import func_80010D50, 0x28
 got_import func_8001125C, 0x2C
-got_import D_8008C9A4, 0x30
+got_import gDLL_amsfx, 0x30
 got_import func_8004B984, 0x34
 got_import func_8003168C, 0x38
 got_import func_80031080, 0x3C
@@ -381,7 +381,7 @@ glabel dll54_func_64
 /* 04C8 */ bnez   $v0, .L50C
 /* 04CC */ lw     $gp, 0x30($sp)
 .L4D0:
-/* 04D0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 04D0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 04D4 */ sw     $zero, 0x10($sp)
 /* 04D8 */ sw     $zero, 0x14($sp)
 /* 04DC */ lw     $t3, 0x0($t3)
@@ -390,7 +390,7 @@ glabel dll54_func_64
 /* 04E8 */ lw     $t4, 0x0($t3)
 /* 04EC */ addiu  $a1, $zero, 0x912
 /* 04F0 */ addiu  $a2, $zero, 0x7F
-/* 04F4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 04F4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 04F8 */ or     $a3, $zero, $zero
 /* 04FC */ jalr   $t9
 /* 0500 */ nop

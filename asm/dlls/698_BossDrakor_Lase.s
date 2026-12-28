@@ -16,19 +16,19 @@ dll_export BossDrakor_Lase_func_564  # 7
 dll_header_end
 
 dll_got
-got_import func_800156B8, 0x10
-got_import func_80014ED0, 0x14
+got_import mtxfFromTransform, 0x10
+got_import mtxfTransformPoint, 0x14
 got_import D_8008C958, 0x18
-got_import D_8008C9B8, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_modgfx, 0x1C
+got_import gDLL_amsfx, 0x20
 got_import func_80003800, 0x24
 got_import func_8001621C, 0x28
 got_import func_80016298, 0x2C
-got_import D_8008C9B4, 0x30
+got_import gDLL_expgfx, 0x30
 got_import dllLoad, 0x34
 got_import dllFree, 0x38
 got_import func_80021150, 0x3C
-got_import D_8008C9C4, 0x40
+got_import gDLL_partfx, 0x40
 got_import func_800528AC, 0x44
 got_import func_80056BCC, 0x48
 got_import func_8002635C, 0x4C
@@ -81,7 +81,7 @@ glabel BossDrakor_Lase_control
 /* 006C */ beql   $t7, $zero, .L49C
 /* 0070 */ lw     $ra, 0x2C($sp)
 .L74:
-/* 0074 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0074 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0078 */ addiu  $a0, $sp, 0x4C
 /* 007C */ sw     $a1, 0x90($sp)
 /* 0080 */ jalr   $t9
@@ -92,7 +92,7 @@ glabel BossDrakor_Lase_control
 /* 0094 */ addiu  $t9, $sp, 0x44
 /* 0098 */ mtc1   $at, $f2
 /* 009C */ sw     $t9, 0x14($sp)
-/* 00A0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 00A0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 00A4 */ addiu  $t8, $sp, 0x40
 /* 00A8 */ addiu  $t0, $sp, 0x48
 /* 00AC */ mfc1   $a1, $f12
@@ -126,34 +126,34 @@ glabel BossDrakor_Lase_control
 /* 011C */ lh     $t6, 0x4($s0)
 /* 0120 */ bgtzl  $t6, .L1D0
 /* 0124 */ lh     $v0, 0x2($s0)
-/* 0128 */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 0128 */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 012C */ sh     $zero, 0x4($s0)
 /* 0130 */ lw     $a0, 0x90($sp)
 /* 0134 */ lw     $t7, 0x0($t7)
 /* 0138 */ lw     $t8, 0x0($t7)
-/* 013C */ lw     $t9, 0x2C($t8)  # D_8008C9B8[10]
+/* 013C */ lw     $t9, 0x2C($t8)  # gDLL_modgfx[10]
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x28($sp)
 /* 014C */ lw     $a0, 0x8($s0)
-/* 0150 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0150 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0154 */ lw     $t0, 0x0($t0)
 /* 0158 */ lw     $t1, 0x0($t0)
-/* 015C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 015C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x28($sp)
 /* 016C */ lw     $a0, 0xC($s0)
-/* 0170 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0170 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0174 */ lw     $t2, 0x0($t2)
 /* 0178 */ lw     $t3, 0x0($t2)
-/* 017C */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 017C */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x28($sp)
 /* 018C */ sw     $zero, 0x8($s0)
 /* 0190 */ sw     $zero, 0xC($s0)
-/* 0194 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0194 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0198 */ sw     $zero, 0x18($sp)
 /* 019C */ sw     $zero, 0x14($sp)
 /* 01A0 */ lw     $t4, 0x0($t4)
@@ -162,7 +162,7 @@ glabel BossDrakor_Lase_control
 /* 01AC */ lw     $t5, 0x0($t4)
 /* 01B0 */ addiu  $a1, $zero, 0x9A1
 /* 01B4 */ addiu  $a2, $zero, 0x7F
-/* 01B8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 01B8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 01BC */ or     $a3, $zero, $zero
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
@@ -182,13 +182,13 @@ glabel BossDrakor_Lase_control
 /* 01F8 */ bgtzl  $t2, .L230
 /* 01FC */ lw     $t6, 0x8($s0)
 /* 0200 */ lh     $t3, 0x0($s0)
-/* 0204 */ lw     $t4, GOT_D_8008C9B8($gp)
+/* 0204 */ lw     $t4, GOT_gDLL_modgfx($gp)
 /* 0208 */ sh     $zero, 0x2($s0)
 /* 020C */ sh     $t3, 0x4($s0)
 /* 0210 */ lw     $t4, 0x0($t4)
 /* 0214 */ lw     $a0, 0x90($sp)
 /* 0218 */ lw     $t5, 0x0($t4)
-/* 021C */ lw     $t9, 0x2C($t5)  # D_8008C9B8[10]
+/* 021C */ lw     $t9, 0x2C($t5)  # gDLL_modgfx[10]
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lw     $gp, 0x28($sp)
@@ -216,7 +216,7 @@ glabel BossDrakor_Lase_control
 /* 0278 */ lw     $gp, 0x28($sp)
 /* 027C */ lwc1   $f12, 0x40($sp)
 /* 0280 */ lwc1   $f14, 0x44($sp)
-/* 0284 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0284 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0288 */ mfc1   $a3, $f0
 /* 028C */ addiu  $t8, $sp, 0x40
 /* 0290 */ addiu  $t0, $sp, 0x44
@@ -268,12 +268,12 @@ glabel BossDrakor_Lase_control
 /* 0344 */ sh     $t5, 0x10($s0)
 /* 0348 */ lh     $v0, 0x10($s0)
 .L34C:
-/* 034C */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 034C */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 0350 */ lw     $a0, 0x8($s0)
 /* 0354 */ andi   $a1, $v0, 0xFF
 /* 0358 */ lw     $t9, 0x0($t9)
 /* 035C */ lw     $t6, 0x0($t9)
-/* 0360 */ lw     $t9, 0x14($t6)  # D_8008C9A4[4]
+/* 0360 */ lw     $t9, 0x14($t6)  # gDLL_amsfx[4]
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lh     $t7, 0x10($s0)
@@ -281,7 +281,7 @@ glabel BossDrakor_Lase_control
 /* 0374 */ lw     $gp, 0x28($sp)
 /* 0378 */ mtc1   $t7, $f6
 /* 037C */ mtc1   $at, $f8
-/* 0380 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0380 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0384 */ cvt.s.w $f4, $f6
 /* 0388 */ lui    $at, 0x3F88
 /* 038C */ lw     $t8, 0x0($t8)
@@ -289,7 +289,7 @@ glabel BossDrakor_Lase_control
 /* 0394 */ lw     $a0, 0x8($s0)
 /* 0398 */ lw     $t0, 0x0($t8)
 /* 039C */ mul.s  $f10, $f4, $f8
-/* 03A0 */ lw     $t9, 0x18($t0)  # D_8008C9A4[5]
+/* 03A0 */ lw     $t9, 0x18($t0)  # gDLL_amsfx[5]
 /* 03A4 */ sub.s  $f18, $f16, $f10
 /* 03A8 */ mfc1   $a1, $f18
 /* 03AC */ jalr   $t9
@@ -325,14 +325,14 @@ glabel BossDrakor_Lase_control
 /* 041C */ sh     $t4, 0x12($s0)
 /* 0420 */ lh     $v0, 0x12($s0)
 .L424:
-/* 0424 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0424 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0428 */ sra    $a1, $v0, 1
 /* 042C */ andi   $t5, $a1, 0xFF
 /* 0430 */ lw     $t6, 0x0($t6)
 /* 0434 */ or     $a1, $t5, $zero
 /* 0438 */ lw     $a0, 0xC($s0)
 /* 043C */ lw     $t7, 0x0($t6)
-/* 0440 */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 0440 */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lh     $t8, 0x12($s0)
@@ -340,7 +340,7 @@ glabel BossDrakor_Lase_control
 /* 0454 */ lw     $gp, 0x28($sp)
 /* 0458 */ mtc1   $t8, $f16
 /* 045C */ mtc1   $at, $f10
-/* 0460 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0460 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0464 */ cvt.s.w $f8, $f16
 /* 0468 */ lw     $at, GOT_ro($gp)
 /* 046C */ lw     $t0, 0x0($t0)
@@ -348,7 +348,7 @@ glabel BossDrakor_Lase_control
 /* 0474 */ lwc1   $f6, %lo(ro_0)($at)
 /* 0478 */ lw     $t1, 0x0($t0)
 /* 047C */ mul.s  $f18, $f8, $f10
-/* 0480 */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 0480 */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 0484 */ add.s  $f4, $f18, $f6
 /* 0488 */ mfc1   $a1, $f4
 /* 048C */ jalr   $t9
@@ -386,19 +386,19 @@ glabel BossDrakor_Lase_free
 /* 04E4 */ sw     $gp, 0x18($sp)
 /* 04E8 */ sw     $a0, 0x20($sp)
 /* 04EC */ sw     $a1, 0x24($sp)
-/* 04F0 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 04F0 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 04F4 */ lw     $a0, 0x20($sp)
 /* 04F8 */ lw     $t6, 0x0($t6)
 /* 04FC */ lw     $t7, 0x0($t6)
-/* 0500 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0500 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0504 */ jalr   $t9
 /* 0508 */ nop
 /* 050C */ lw     $gp, 0x18($sp)
 /* 0510 */ lw     $a0, 0x20($sp)
-/* 0514 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 0514 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 0518 */ lw     $t8, 0x0($t8)
 /* 051C */ lw     $t0, 0x0($t8)
-/* 0520 */ lw     $t9, 0x14($t0)  # D_8008C9B8[4]
+/* 0520 */ lw     $t9, 0x14($t0)  # gDLL_modgfx[4]
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ lw     $gp, 0x18($sp)
@@ -472,7 +472,7 @@ glabel BossDrakor_Lase_func_564
 /* 0610 */ lw     $gp, 0x28($sp)
 /* 0614 */ addiu  $v1, $zero, 0x1
 /* 0618 */ sh     $v1, 0x10($s0)
-/* 061C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 061C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0620 */ sh     $v1, 0x12($s0)
 /* 0624 */ lbu    $a2, 0x11($s0)
 /* 0628 */ lw     $t0, 0x0($t0)
@@ -482,14 +482,14 @@ glabel BossDrakor_Lase_func_564
 /* 0638 */ lw     $t1, 0x0($t0)
 /* 063C */ or     $a0, $zero, $zero
 /* 0640 */ addiu  $a1, $zero, 0x98F
-/* 0644 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0644 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0648 */ or     $a3, $zero, $zero
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $gp, 0x28($sp)
 /* 0658 */ sw     $v0, 0x8($s0)
 /* 065C */ lbu    $a2, 0x13($s0)
-/* 0660 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0660 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0664 */ sw     $zero, 0x18($sp)
 /* 0668 */ sw     $zero, 0x14($sp)
 /* 066C */ lw     $t2, 0x0($t2)
@@ -498,13 +498,13 @@ glabel BossDrakor_Lase_func_564
 /* 0678 */ lw     $t3, 0x0($t2)
 /* 067C */ addiu  $a1, $zero, 0x990
 /* 0680 */ or     $a3, $zero, $zero
-/* 0684 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 0684 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 0688 */ jalr   $t9
 /* 068C */ nop
 /* 0690 */ lw     $gp, 0x28($sp)
 /* 0694 */ sw     $v0, 0xC($s0)
 /* 0698 */ sw     $zero, 0x18($sp)
-/* 069C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 069C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 06A0 */ sw     $zero, 0x14($sp)
 /* 06A4 */ sw     $zero, 0x10($sp)
 /* 06A8 */ lw     $t4, 0x0($t4)
@@ -513,7 +513,7 @@ glabel BossDrakor_Lase_func_564
 /* 06B4 */ lw     $t5, 0x0($t4)
 /* 06B8 */ addiu  $a2, $zero, 0x7F
 /* 06BC */ or     $a3, $zero, $zero
-/* 06C0 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 06C0 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 06C4 */ jalr   $t9
 /* 06C8 */ nop
 /* 06CC */ lw     $gp, 0x28($sp)
@@ -571,7 +571,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 0790 */ mtc1   $zero, $f20
 /* 0794 */ ori    $s3, $s3, 0x1
 /* 0798 */ addiu  $s5, $zero, 0xA
-/* 079C */ lw     $s4, GOT_D_8008C9C4($gp)
+/* 079C */ lw     $s4, GOT_gDLL_partfx($gp)
 /* 07A0 */ addiu  $s2, $sp, 0x84
 .L7A4:
 /* 07A4 */ lw     $t8, 0xDC($sp)
@@ -644,7 +644,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 08A8 */ lw     $t7, 0x0($t6)
 /* 08AC */ or     $a0, $s1, $zero
 /* 08B0 */ addiu  $a1, $zero, 0x6DB
-/* 08B4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 08B4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 08B8 */ or     $a2, $s2, $zero
 /* 08BC */ or     $a3, $s3, $zero
 /* 08C0 */ jalr   $t9
@@ -659,7 +659,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 08E4 */ lw     $t1, 0x0($t0)
 /* 08E8 */ or     $a0, $s1, $zero
 /* 08EC */ addiu  $a1, $zero, 0x6DB
-/* 08F0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 08F0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 08F4 */ or     $a2, $s2, $zero
 /* 08F8 */ or     $a3, $s3, $zero
 /* 08FC */ jalr   $t9
@@ -671,7 +671,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 0914 */ lw     $t4, 0x0($t3)
 /* 0918 */ lw     $gp, 0x64($sp)
 /* 091C */ or     $a0, $s1, $zero
-/* 0920 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0920 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0924 */ addiu  $a1, $zero, 0x6DC
 /* 0928 */ or     $a2, $s2, $zero
 /* 092C */ jalr   $t9

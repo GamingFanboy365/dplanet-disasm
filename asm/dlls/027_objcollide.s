@@ -19,7 +19,7 @@ dll_header_end
 dll_got
 got_import bzero, 0x10
 got_import func_80004500, 0x14
-got_import func_80014ED0, 0x18
+got_import mtxfTransformPoint, 0x18
 got_import sqrtf, 0x1C
 got_import func_80053750, 0x20
 got_func   objcollide_func_FB8, 0x24
@@ -27,11 +27,11 @@ got_import bcopy, 0x28
 got_import func_80004588, 0x2C
 got_import func_80057F1C, 0x30
 got_func   objcollide_func_C7C, 0x34
-got_import func_800156B8, 0x38
+got_import mtxfFromTransform, 0x38
 got_import func_80059C40, 0x3C
 got_import func_8005509C, 0x40
-got_import func_800158FC, 0x44
-got_import func_800160E0, 0x48
+got_import mtxfFromInverseTransform, 0x44
+got_import arctan2f, 0x48
 got_import D_8008C950, 0x4C
 got_import func_80026184, 0x50
 dll_gp_relocs
@@ -262,7 +262,7 @@ glabel objcollide_func_1E8
 /* 02D0 */ or     $s3, $s7, $zero
 .L2D4:
 /* 02D4 */ lw     $t1, 0x4($s7)
-/* 02D8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 02D8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 02DC */ addiu  $a0, $sp, 0x110
 /* 02E0 */ addu   $v0, $t1, $s0
 /* 02E4 */ lw     $a1, 0x0($v0)
@@ -828,7 +828,7 @@ glabel objcollide_func_A74
 /* 0AE8 */ addiu  $s4, $s5, 0xE8
 .LAEC:
 /* 0AEC */ lw     $t8, 0xD8($s5)
-/* 0AF0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0AF0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0AF4 */ or     $a0, $s6, $zero
 /* 0AF8 */ addu   $v0, $t8, $s1
 /* 0AFC */ lw     $a1, 0x0($v0)
@@ -897,7 +897,7 @@ glabel objcollide_func_B68
 /* 0BEC */ addiu  $fp, $zero, -0x1
 .LBF0:
 /* 0BF0 */ lw     $t8, 0x4($s6)
-/* 0BF4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0BF4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0BF8 */ or     $a0, $s7, $zero
 /* 0BFC */ addu   $v0, $t8, $s1
 /* 0C00 */ lw     $a1, 0x0($v0)
@@ -1297,7 +1297,7 @@ glabel objcollide_func_1148
 .L11A0:
 /* 11A0 */ swc1   $f4, 0x28($sp)
 /* 11A4 */ lwc1   $f6, 0x18($a3)
-/* 11A8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 11A8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 11AC */ or     $a0, $a2, $zero
 /* 11B0 */ swc1   $f6, 0x2C($sp)
 /* 11B4 */ lwc1   $f8, 0x1C($a3)
@@ -1339,7 +1339,7 @@ glabel objcollide_func_11E0
 .L1238:
 /* 1238 */ swc1   $f4, 0x28($sp)
 /* 123C */ lwc1   $f6, 0xC($a3)
-/* 1240 */ lw     $t9, GOT_func_800156B8($gp)
+/* 1240 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1244 */ or     $a0, $a2, $zero
 /* 1248 */ swc1   $f6, 0x2C($sp)
 /* 124C */ lwc1   $f8, 0x10($a3)
@@ -1507,7 +1507,7 @@ glabel objcollide_func_1278
 /* 14A4 */ swc1   $f16, 0x110($s0)
 /* 14A8 */ swc1   $f18, 0x118($s0)
 /* 14AC */ lw     $t0, 0xD8($s3)
-/* 14B0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 14B0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 14B4 */ addu   $v0, $t0, $s1
 /* 14B8 */ lw     $a1, 0x0($v0)
 /* 14BC */ lw     $a2, 0x4($v0)
@@ -2014,7 +2014,7 @@ glabel objcollide_func_1BA8
 /* 1BEC */ mtc1   $at, $f4
 /* 1BF0 */ negu   $t9, $t8
 /* 1BF4 */ sh     $t9, 0x7C($sp)
-/* 1BF8 */ lw     $t9, GOT_func_800158FC($gp)
+/* 1BF8 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 1BFC */ sh     $zero, 0x7E($sp)
 /* 1C00 */ sh     $zero, 0x80($sp)
 /* 1C04 */ swc1   $f0, 0x88($sp)
@@ -2025,7 +2025,7 @@ glabel objcollide_func_1BA8
 /* 1C18 */ lw     $gp, 0x28($sp)
 /* 1C1C */ lw     $a1, 0x19C($s0)
 /* 1C20 */ lw     $a2, 0x1A0($s0)
-/* 1C24 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1C24 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1C28 */ lw     $a3, 0x1A4($s0)
 /* 1C2C */ addiu  $t0, $sp, 0x38
 /* 1C30 */ addiu  $t1, $sp, 0x34
@@ -2038,7 +2038,7 @@ glabel objcollide_func_1BA8
 /* 1C4C */ lw     $gp, 0x28($sp)
 /* 1C50 */ lwc1   $f12, 0x34($sp)
 /* 1C54 */ lwc1   $f14, 0x30($sp)
-/* 1C58 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1C58 */ lw     $t9, GOT_arctan2f($gp)
 /* 1C5C */ jalr   $t9
 /* 1C60 */ nop
 /* 1C64 */ lw     $gp, 0x28($sp)
@@ -2056,7 +2056,7 @@ glabel objcollide_func_1BA8
 /* 1C94 */ sra    $t9, $t8, 4
 /* 1C98 */ addu   $t0, $a0, $t9
 /* 1C9C */ sh     $t0, 0x194($s0)
-/* 1CA0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1CA0 */ lw     $t9, GOT_arctan2f($gp)
 /* 1CA4 */ lwc1   $f14, 0x38($sp)
 /* 1CA8 */ lwc1   $f12, 0x34($sp)
 /* 1CAC */ jalr   $t9
@@ -2209,7 +2209,7 @@ glabel objcollide_func_1D60
 /* 1ED4 */ negu   $t2, $t1
 /* 1ED8 */ sh     $t2, 0xDC($sp)
 /* 1EDC */ lh     $t3, 0x2($s5)
-/* 1EE0 */ lw     $t9, GOT_func_800158FC($gp)
+/* 1EE0 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 1EE4 */ addiu  $s6, $sp, 0x68
 /* 1EE8 */ negu   $t4, $t3
 /* 1EEC */ sh     $t4, 0xDE($sp)
@@ -2237,7 +2237,7 @@ glabel objcollide_func_1D60
 /* 1F44 */ addiu  $s2, $sp, 0xB8
 /* 1F48 */ addiu  $s3, $sp, 0xA8
 .L1F4C:
-/* 1F4C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1F4C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1F50 */ lw     $a1, 0x38($s0)
 /* 1F54 */ lw     $a2, 0x3C($s0)
 /* 1F58 */ lw     $a3, 0x40($s0)
@@ -2288,7 +2288,7 @@ glabel objcollide_func_1D60
 /* 2004 */ lwc1   $f10, 0x0($t2)
 /* 2008 */ lwc1   $f8, 0x0($t3)
 /* 200C */ add.s  $f16, $f4, $f6
-/* 2010 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2010 */ lw     $t9, GOT_arctan2f($gp)
 /* 2014 */ add.s  $f18, $f10, $f8
 /* 2018 */ sub.s  $f12, $f0, $f16
 /* 201C */ jalr   $t9
@@ -2310,7 +2310,7 @@ glabel objcollide_func_1D60
 /* 2058 */ addiu  $s3, $sp, 0xC8
 /* 205C */ sll    $a0, $s0, 2
 /* 2060 */ addiu  $t3, $sp, 0xB8
-/* 2064 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2064 */ lw     $t9, GOT_arctan2f($gp)
 /* 2068 */ addu   $t2, $s2, $a0
 /* 206C */ addu   $t5, $a0, $t3
 /* 2070 */ lwc1   $f4, 0x0($t2)
@@ -2336,7 +2336,7 @@ glabel objcollide_func_1D60
 /* 20BC */ beqz   $t0, .L211C
 /* 20C0 */ lwc1   $f6, 0xC8($sp)
 /* 20C4 */ addiu  $t2, $sp, 0xB8
-/* 20C8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 20C8 */ lw     $t9, GOT_arctan2f($gp)
 /* 20CC */ addu   $t3, $v0, $t2
 /* 20D0 */ lwc1   $f4, 0x0($t1)
 /* 20D4 */ lwc1   $f10, 0x0($t3)
@@ -2718,7 +2718,7 @@ glabel objcollide_func_2394
 .L2654:
 /* 2654 */ lwc1   $f4, 0xBC($sp)
 /* 2658 */ lwc1   $f8, 0xB0($sp)
-/* 265C */ lw     $t9, GOT_func_800160E0($gp)
+/* 265C */ lw     $t9, GOT_arctan2f($gp)
 /* 2660 */ swc1   $f4, 0x9C($sp)
 /* 2664 */ lw     $t3, 0x4($s5)
 /* 2668 */ sub.s  $f12, $f4, $f8
@@ -2742,7 +2742,7 @@ glabel objcollide_func_2394
 /* 26B0 */ bnez   $at, .L26B8
 /* 26B4 */ lw     $gp, 0x48($sp)
 .L26B8:
-/* 26B8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 26B8 */ lw     $t9, GOT_arctan2f($gp)
 /* 26BC */ lwc1   $f12, 0x9C($sp)
 /* 26C0 */ lwc1   $f14, 0x94($sp)
 /* 26C4 */ jalr   $t9
@@ -2758,7 +2758,7 @@ glabel objcollide_func_2394
 /* 26EC */ swc1   $f6, 0x9C($sp)
 /* 26F0 */ lw     $t2, 0x4($s5)
 /* 26F4 */ lwc1   $f8, 0xB0($sp)
-/* 26F8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 26F8 */ lw     $t9, GOT_arctan2f($gp)
 /* 26FC */ lwc1   $f4, 0xC($t2)
 /* 2700 */ swc1   $f8, 0xA0($sp)
 /* 2704 */ sub.s  $f12, $f6, $f8

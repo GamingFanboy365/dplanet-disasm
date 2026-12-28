@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80025F40, 0x18
 got_import func_8001125C, 0x1C
 got_import func_80035000, 0x20
@@ -121,24 +121,24 @@ glabel CFWindSwitch_control
 /* 0134 */ nop
 /* 0138 */ beqz   $v0, .L168
 /* 013C */ lw     $gp, 0x20($sp)
-/* 0140 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0140 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0144 */ lw     $t0, 0x30($sp)
 /* 0148 */ or     $a0, $s1, $zero
 /* 014C */ lw     $t1, 0x0($t1)
 /* 0150 */ lh     $a1, 0x1A($t0)
 /* 0154 */ lw     $t2, 0x0($t1)
-/* 0158 */ lw     $t9, 0x54($t2)  # D_8008C97C[20]
+/* 0158 */ lw     $t9, 0x54($t2)  # gDLL_animseq[20]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x20($sp)
 .L168:
-/* 0168 */ lw     $t3, GOT_D_8008C97C($gp)
+/* 0168 */ lw     $t3, GOT_gDLL_animseq($gp)
 /* 016C */ lbu    $a0, 0x1($s0)
 /* 0170 */ or     $a1, $s1, $zero
 /* 0174 */ lw     $t3, 0x0($t3)
 /* 0178 */ addiu  $a2, $zero, 0x1
 /* 017C */ lw     $t4, 0x0($t3)
-/* 0180 */ lw     $t9, 0x48($t4)  # D_8008C97C[17]
+/* 0180 */ lw     $t9, 0x48($t4)  # gDLL_animseq[17]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lbu    $t5, 0x0($s0)
@@ -173,25 +173,25 @@ glabel CFWindSwitch_control
 /* 01F4 */ xori   $t9, $t4, 0x1
 /* 01F8 */ beqz   $v1, .L22C
 /* 01FC */ sb     $t9, 0x1($s0)
-/* 0200 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0200 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0204 */ andi   $a0, $t9, 0xFF
 /* 0208 */ or     $a1, $s1, $zero
 /* 020C */ lw     $t5, 0x0($t5)
 /* 0210 */ addiu  $a2, $zero, 0x1
 /* 0214 */ lw     $t6, 0x0($t5)
-/* 0218 */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 0218 */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ b      .L254
 /* 0228 */ lw     $gp, 0x20($sp)
 .L22C:
-/* 022C */ lw     $t7, GOT_D_8008C97C($gp)
+/* 022C */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0230 */ lbu    $a0, 0x1($s0)
 /* 0234 */ or     $a1, $s1, $zero
 /* 0238 */ lw     $t7, 0x0($t7)
 /* 023C */ addiu  $a2, $zero, -0x1
 /* 0240 */ lw     $t8, 0x0($t7)
-/* 0244 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0244 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x20($sp)
@@ -210,23 +210,23 @@ glabel CFWindSwitch_control
 /* 027C */ andi   $t3, $t2, 0x2
 /* 0280 */ beql   $t3, $zero, .L2E8
 /* 0284 */ lw     $ra, 0x24($sp)
-/* 0288 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0288 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 028C */ lw     $t4, 0x30($sp)
 /* 0290 */ or     $a0, $s1, $zero
 /* 0294 */ lw     $t5, 0x0($t5)
 /* 0298 */ lh     $a1, 0x1A($t4)
 /* 029C */ lw     $t6, 0x0($t5)
-/* 02A0 */ lw     $t9, 0x54($t6)  # D_8008C97C[20]
+/* 02A0 */ lw     $t9, 0x54($t6)  # gDLL_animseq[20]
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x20($sp)
 /* 02B0 */ lbu    $a0, 0x1($s0)
 /* 02B4 */ or     $a1, $s1, $zero
-/* 02B8 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 02B8 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 02BC */ addiu  $a2, $zero, 0x1
 /* 02C0 */ lw     $t7, 0x0($t7)
 /* 02C4 */ lw     $t8, 0x0($t7)
-/* 02C8 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 02C8 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lbu    $t0, 0x0($s0)

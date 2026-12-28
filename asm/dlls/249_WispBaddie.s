@@ -17,20 +17,20 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
-got_import D_8008C9E4, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_curves, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import func_8002601C, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_partfx, 0x24
 got_import func_800267A4, 0x28
 got_import func_80026128, 0x2C
 got_import func_8002674C, 0x30
 got_import func_80023914, 0x34
 got_import sqrtf, 0x38
 got_import D_8008C958, 0x3C
-got_import func_800155C4, 0x40
+got_import mathRnd, 0x40
 got_import func_80031080, 0x44
 got_import mmFree, 0x48
-got_import func_80016110, 0x4C
+got_import sinCosF_A, 0x4C
 got_import func_800053B0, 0x50
 got_import func_800239C0, 0x54
 dll_gp_relocs
@@ -99,7 +99,7 @@ glabel WispBaddie_setup
 /* 00BC */ nop
 /* 00C0 */ lw     $gp, 0x30($sp)
 .LC4:
-/* 00C4 */ lw     $t0, GOT_D_8008C9E4($gp)
+/* 00C4 */ lw     $t0, GOT_gDLL_curves($gp)
 /* 00C8 */ lw     $a0, 0x0($s0)
 /* 00CC */ lw     $a2, 0x18($s0)
 /* 00D0 */ lw     $t0, 0x0($t0)
@@ -108,7 +108,7 @@ glabel WispBaddie_setup
 /* 00DC */ lw     $t1, 0x0($t0)
 /* 00E0 */ lw     $a3, GOT_data($gp)
 /* 00E4 */ or     $a1, $s1, $zero
-/* 00E8 */ lw     $t9, 0x8C($t1)  # D_8008C9E4[34]
+/* 00E8 */ lw     $t9, 0x8C($t1)  # gDLL_curves[34]
 /* 00EC */ addiu  $a3, $a3, %lo(data_0)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -118,7 +118,7 @@ glabel WispBaddie_setup
 /* 0104 */ ori    $t3, $t2, 0x1
 /* 0108 */ sb     $t3, 0x30($s0)
 .L10C:
-/* 010C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 010C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0110 */ sw     $zero, 0x10($sp)
 /* 0114 */ sw     $zero, 0x14($sp)
 /* 0118 */ lw     $t4, 0x0($t4)
@@ -127,14 +127,14 @@ glabel WispBaddie_setup
 /* 0124 */ lw     $t5, 0x0($t4)
 /* 0128 */ addiu  $a1, $zero, 0xB91
 /* 012C */ addiu  $a2, $zero, 0x7F
-/* 0130 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0130 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0134 */ or     $a3, $zero, $zero
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x30($sp)
 /* 0144 */ sw     $v0, 0x20($s0)
 /* 0148 */ sw     $zero, 0x18($sp)
-/* 014C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 014C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0150 */ sw     $zero, 0x14($sp)
 /* 0154 */ sw     $zero, 0x10($sp)
 /* 0158 */ lw     $t6, 0x0($t6)
@@ -143,18 +143,18 @@ glabel WispBaddie_setup
 /* 0164 */ lw     $t7, 0x0($t6)
 /* 0168 */ addiu  $a2, $zero, 0x64
 /* 016C */ or     $a3, $zero, $zero
-/* 0170 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0170 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x30($sp)
 /* 0180 */ sw     $v0, 0x24($s0)
 /* 0184 */ lui    $a1, 0x3F8C
-/* 0188 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0188 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 018C */ ori    $a1, $a1, 0xCCCD
 /* 0190 */ or     $a0, $v0, $zero
 /* 0194 */ lw     $t8, 0x0($t8)
 /* 0198 */ lw     $t0, 0x0($t8)
-/* 019C */ lw     $t9, 0x18($t0)  # D_8008C9A4[5]
+/* 019C */ lw     $t9, 0x18($t0)  # gDLL_amsfx[5]
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x30($sp)
@@ -207,7 +207,7 @@ glabel WispBaddie_control
 /* 0254 */ ori    $t3, $t2, 0x4
 /* 0258 */ sb     $t3, 0x30($s0)
 .L25C:
-/* 025C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 025C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0260 */ sw     $zero, 0x10($sp)
 /* 0264 */ sw     $zero, 0x14($sp)
 /* 0268 */ lw     $t4, 0x0($t4)
@@ -216,13 +216,13 @@ glabel WispBaddie_control
 /* 0274 */ lw     $t5, 0x0($t4)
 /* 0278 */ addiu  $a1, $zero, 0xB92
 /* 027C */ addiu  $a2, $zero, 0x7F
-/* 0280 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0280 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0284 */ or     $a3, $zero, $zero
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x30($sp)
 .L294:
-/* 0294 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 0294 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 0298 */ addiu  $t6, $zero, 0x4
 /* 029C */ sw     $t6, 0x44($sp)
 /* 02A0 */ lw     $t0, 0x0($t0)
@@ -234,14 +234,14 @@ glabel WispBaddie_control
 /* 02B8 */ lw     $t1, 0x0($t0)
 /* 02BC */ or     $a0, $s1, $zero
 /* 02C0 */ or     $a2, $zero, $zero
-/* 02C4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 02C4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 02C8 */ addiu  $a3, $zero, 0x1
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x30($sp)
 /* 02D8 */ addiu  $t2, $zero, 0x3
 /* 02DC */ sw     $t2, 0x44($sp)
-/* 02E0 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 02E0 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 02E4 */ lw     $a1, 0x2C($s0)
 /* 02E8 */ addiu  $t3, $zero, -0x1
 /* 02EC */ lw     $t5, 0x0($t5)
@@ -251,7 +251,7 @@ glabel WispBaddie_control
 /* 02FC */ lw     $t6, 0x0($t5)
 /* 0300 */ or     $a0, $s1, $zero
 /* 0304 */ or     $a2, $zero, $zero
-/* 0308 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0308 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 030C */ addiu  $a3, $zero, 0x2
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
@@ -275,7 +275,7 @@ glabel WispBaddie_control
 /* 035C */ b      .L414
 /* 0360 */ lw     $gp, 0x30($sp)
 .L364:
-/* 0364 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0364 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0368 */ swc1   $f2, 0x8($s0)
 /* 036C */ sw     $t7, 0x44($sp)
 /* 0370 */ lw     $t1, 0x0($t1)
@@ -285,14 +285,14 @@ glabel WispBaddie_control
 /* 0380 */ lw     $t2, 0x0($t1)
 /* 0384 */ or     $a0, $s1, $zero
 /* 0388 */ or     $a2, $zero, $zero
-/* 038C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 038C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0390 */ addiu  $a3, $zero, 0x2
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x30($sp)
 /* 03A0 */ sw     $zero, 0x44($sp)
 /* 03A4 */ lw     $a1, 0x2C($s0)
-/* 03A8 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 03A8 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 03AC */ addiu  $t3, $zero, -0x1
 /* 03B0 */ addiu  $t4, $sp, 0x44
 /* 03B4 */ lw     $t5, 0x0($t5)
@@ -301,7 +301,7 @@ glabel WispBaddie_control
 /* 03C0 */ lw     $t6, 0x0($t5)
 /* 03C4 */ or     $a0, $s1, $zero
 /* 03C8 */ or     $a2, $zero, $zero
-/* 03CC */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 03CC */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 03D0 */ addiu  $a3, $zero, 0x2
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
@@ -320,7 +320,7 @@ glabel WispBaddie_control
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x30($sp)
 .L414:
-/* 0414 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0414 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0418 */ addiu  $t7, $zero, 0x1
 /* 041C */ sw     $t7, 0x44($sp)
 /* 0420 */ lw     $t1, 0x0($t1)
@@ -332,7 +332,7 @@ glabel WispBaddie_control
 /* 0438 */ lw     $t2, 0x0($t1)
 /* 043C */ or     $a0, $s1, $zero
 /* 0440 */ or     $a2, $zero, $zero
-/* 0444 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0444 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0448 */ addiu  $a3, $zero, 0x2
 /* 044C */ jalr   $t9
 /* 0450 */ nop
@@ -425,7 +425,7 @@ glabel WispBaddie_control
 /* 05A0 */ nop
 /* 05A4 */ bc1fl  .L678
 /* 05A8 */ addiu  $t5, $zero, 0x338
-/* 05AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05AC */ lw     $t9, GOT_mathRnd($gp)
 /* 05B0 */ addiu  $a0, $zero, 0xB93
 /* 05B4 */ addiu  $a1, $zero, 0xB94
 /* 05B8 */ jalr   $t9
@@ -433,7 +433,7 @@ glabel WispBaddie_control
 /* 05C0 */ lw     $gp, 0x30($sp)
 /* 05C4 */ sw     $zero, 0x10($sp)
 /* 05C8 */ sw     $zero, 0x14($sp)
-/* 05CC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 05CC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 05D0 */ sw     $zero, 0x18($sp)
 /* 05D4 */ or     $a0, $s1, $zero
 /* 05D8 */ lw     $t1, 0x0($t1)
@@ -441,13 +441,13 @@ glabel WispBaddie_control
 /* 05E0 */ addiu  $a2, $zero, 0x7F
 /* 05E4 */ lw     $t2, 0x0($t1)
 /* 05E8 */ or     $a3, $zero, $zero
-/* 05EC */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 05EC */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ lw     $gp, 0x30($sp)
 /* 05FC */ sw     $v0, 0x28($s0)
 /* 0600 */ addiu  $a0, $zero, 0x50
-/* 0604 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0604 */ lw     $t9, GOT_mathRnd($gp)
 /* 0608 */ addiu  $a1, $zero, 0x78
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -457,18 +457,18 @@ glabel WispBaddie_control
 /* 0620 */ cvt.s.w $f8, $f4
 /* 0624 */ lw     $gp, 0x30($sp)
 /* 0628 */ lw     $a0, 0x28($s0)
-/* 062C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 062C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0630 */ div.s  $f18, $f8, $f10
 /* 0634 */ lw     $t3, 0x0($t3)
 /* 0638 */ lw     $t4, 0x0($t3)
-/* 063C */ lw     $t9, 0x18($t4)  # D_8008C9A4[5]
+/* 063C */ lw     $t9, 0x18($t4)  # gDLL_amsfx[5]
 /* 0640 */ mfc1   $a1, $f18
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $gp, 0x30($sp)
 /* 0650 */ addiu  $a0, $zero, 0x3C
 /* 0654 */ addiu  $a1, $zero, 0x78
-/* 0658 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0658 */ lw     $t9, GOT_mathRnd($gp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ mtc1   $v0, $f6
@@ -576,12 +576,12 @@ glabel WispBaddie_free
 .L7C4:
 /* 07C4 */ beql   $v1, $zero, .L7F8
 /* 07C8 */ lw     $v1, 0x24($v0)
-/* 07CC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 07CC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 07D0 */ sw     $v0, 0x24($sp)
 /* 07D4 */ or     $a0, $v1, $zero
 /* 07D8 */ lw     $t6, 0x0($t6)
 /* 07DC */ lw     $t7, 0x0($t6)
-/* 07E0 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 07E0 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ lw     $gp, 0x18($sp)
@@ -590,11 +590,11 @@ glabel WispBaddie_free
 .L7F8:
 /* 07F8 */ beql   $v1, $zero, .L824
 /* 07FC */ lw     $ra, 0x1C($sp)
-/* 0800 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0800 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0804 */ or     $a0, $v1, $zero
 /* 0808 */ lw     $t8, 0x0($t8)
 /* 080C */ lw     $t0, 0x0($t8)
-/* 0810 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0810 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0814 */ jalr   $t9
 /* 0818 */ nop
 /* 081C */ lw     $gp, 0x18($sp)
@@ -654,7 +654,7 @@ glabel WispBaddie_func_854
 /* 08D0 */ nop
 /* 08D4 */ addu   $t7, $t6, $t5
 /* 08D8 */ sh     $t7, 0x34($s1)
-/* 08DC */ lw     $t9, GOT_func_80016110($gp)
+/* 08DC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
 /* 08E8 */ lui    $at, 0x3F80
@@ -676,16 +676,16 @@ glabel WispBaddie_func_854
 /* 0928 */ beql   $t8, $t0, .L9A0
 /* 092C */ lw     $t7, 0x10($s2)
 .L930:
-/* 0930 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 0930 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 0934 */ or     $a0, $s2, $zero
 /* 0938 */ lw     $t9, 0x0($t9)
 /* 093C */ lw     $t1, 0x0($t9)
-/* 0940 */ lw     $t9, 0x90($t1)  # D_8008C9E4[35]
+/* 0940 */ lw     $t9, 0x90($t1)  # gDLL_curves[35]
 /* 0944 */ jalr   $t9
 /* 0948 */ nop
 /* 094C */ beqz   $v0, .L99C
 /* 0950 */ lw     $gp, 0x28($sp)
-/* 0954 */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 0954 */ lw     $t3, GOT_gDLL_curves($gp)
 /* 0958 */ lw     $a0, 0x0($s1)
 /* 095C */ addiu  $t2, $zero, -0x1
 /* 0960 */ lw     $t3, 0x0($t3)
@@ -694,7 +694,7 @@ glabel WispBaddie_func_854
 /* 096C */ lw     $t4, 0x0($t3)
 /* 0970 */ or     $a1, $s0, $zero
 /* 0974 */ lui    $a2, 0x43C8
-/* 0978 */ lw     $t9, 0x8C($t4)  # D_8008C9E4[34]
+/* 0978 */ lw     $t9, 0x8C($t4)  # gDLL_curves[34]
 /* 097C */ addiu  $a3, $a3, %lo(data_0)
 /* 0980 */ jalr   $t9
 /* 0984 */ nop
@@ -722,7 +722,7 @@ glabel WispBaddie_func_854
 /* 09D4 */ mul.s  $f16, $f10, $f8
 /* 09D8 */ add.s  $f4, $f18, $f16
 /* 09DC */ swc1   $f4, 0x24($s0)
-/* 09E0 */ lw     $t9, GOT_func_80016110($gp)
+/* 09E0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 09E4 */ lh     $a0, 0x34($s1)
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
@@ -763,7 +763,7 @@ glabel WispBaddie_func_854
 /* 0A74 */ mul.s  $f18, $f10, $f2
 /* 0A78 */ add.s  $f16, $f8, $f18
 /* 0A7C */ swc1   $f16, 0x24($s0)
-/* 0A80 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A80 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A84 */ lh     $a0, 0x34($s1)
 /* 0A88 */ jalr   $t9
 /* 0A8C */ nop

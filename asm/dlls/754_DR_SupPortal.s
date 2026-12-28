@@ -18,9 +18,9 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80023914, 0x14
 got_import func_80014670, 0x18
-got_import D_8008C9F4, 0x1C
+got_import gDLL_gameplay, 0x1C
 got_import func_8004D1D4, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word DR_SupPortal_setup
     .word DR_SupPortal_control
@@ -132,21 +132,21 @@ glabel DR_SupPortal_control
 /* 0164 */ lw     $gp, 0x20($sp)
 /* 0168 */ addiu  $a0, $zero, 0x34
 /* 016C */ addiu  $a1, $zero, 0x4
-/* 0170 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 0170 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0174 */ addiu  $a2, $zero, 0x1
 /* 0178 */ lw     $t7, 0x0($t7)
 /* 017C */ lw     $t8, 0x0($t7)
-/* 0180 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 0180 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x20($sp)
 /* 0190 */ lb     $a0, 0xAC($s1)
 /* 0194 */ addiu  $a1, $zero, 0x6
-/* 0198 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 0198 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 019C */ or     $a2, $zero, $zero
 /* 01A0 */ lw     $t0, 0x0($t0)
 /* 01A4 */ lw     $t1, 0x0($t0)
-/* 01A8 */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 01A8 */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ lw     $gp, 0x20($sp)
@@ -169,13 +169,13 @@ glabel DR_SupPortal_control
 /* 01F4 */ andi   $t0, $t8, 0x1000
 /* 01F8 */ bnel   $t0, $zero, .L238
 /* 01FC */ lbu    $t5, 0xAF($s1)
-/* 0200 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0200 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0204 */ or     $a0, $zero, $zero
 /* 0208 */ or     $a1, $s1, $zero
 /* 020C */ lw     $t1, 0x0($t1)
 /* 0210 */ addiu  $a2, $zero, -0x1
 /* 0214 */ lw     $t9, 0x0($t1)
-/* 0218 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0218 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lbu    $t3, 0x4($s0)
@@ -219,13 +219,13 @@ glabel DR_SupPortal_control
 /* 02B0 */ addiu  $at, $zero, 0x5BD
 /* 02B4 */ bne    $v0, $at, .L340
 /* 02B8 */ lw     $gp, 0x20($sp)
-/* 02BC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 02BC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 02C0 */ or     $a0, $zero, $zero
 /* 02C4 */ or     $a1, $s1, $zero
 /* 02C8 */ lw     $t0, 0x0($t0)
 /* 02CC */ addiu  $a2, $zero, -0x1
 /* 02D0 */ lw     $t1, 0x0($t0)
-/* 02D4 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 02D4 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lbu    $t3, 0x4($s0)
@@ -352,11 +352,11 @@ glabel DR_SupPortal_func_3AC
 /* 0468 */ lw     $gp, 0x28($sp)
 /* 046C */ addiu  $a0, $zero, 0x34
 /* 0470 */ addiu  $a1, $zero, 0x4
-/* 0474 */ lw     $s0, GOT_D_8008C9F4($gp)
+/* 0474 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0478 */ addiu  $a2, $zero, 0x1
 /* 047C */ lw     $t8, 0x0($s0)
 /* 0480 */ lw     $t9, 0x0($t8)
-/* 0484 */ lw     $t9, 0x50($t9)  # D_8008C9F4[19]
+/* 0484 */ lw     $t9, 0x50($t9)  # gDLL_gameplay[19]
 /* 0488 */ jalr   $t9
 /* 048C */ nop
 /* 0490 */ lw     $t1, 0x0($s0)
@@ -365,7 +365,7 @@ glabel DR_SupPortal_func_3AC
 /* 049C */ lw     $t2, 0x0($t1)
 /* 04A0 */ addiu  $a1, $zero, 0x6
 /* 04A4 */ or     $a2, $zero, $zero
-/* 04A8 */ lw     $t9, 0x50($t2)  # D_8008C9F4[19]
+/* 04A8 */ lw     $t9, 0x50($t2)  # gDLL_gameplay[19]
 /* 04AC */ lb     $a0, 0xAC($t0)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop

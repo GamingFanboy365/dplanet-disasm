@@ -25,18 +25,18 @@ dll_export foodbagGeneral_func_A74  # 16
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import dllLoad, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
-got_import D_8008C994, 0x20
+got_import gDLL_hud, 0x20
 got_func   foodbagGeneral_func_83C, 0x24
 got_func   foodbagGeneral_func_650, 0x28
 got_func   foodbagGeneral_func_7E0, 0x2C
 got_func   foodbagGeneral_func_708, 0x30
 got_import dllFree, 0x34
 got_import func_80023914, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 dll_gp_relocs
     .word foodbagGeneral_setup
     .word foodbagGeneral_control
@@ -75,11 +75,11 @@ glabel foodbagGeneral_setup
 /* 0030 */ sw     $s0, 0x14($sp)
 /* 0034 */ sw     $a1, 0x34($sp)
 /* 0038 */ sw     $a2, 0x38($sp)
-/* 003C */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 003C */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 0040 */ lw     $s0, 0xB8($a0)
 /* 0044 */ lw     $t6, 0x0($t6)
 /* 0048 */ lw     $t7, 0x0($t6)
-/* 004C */ lw     $t9, 0x74($t7)  # D_8008C9F4[28]
+/* 004C */ lw     $t9, 0x74($t7)  # gDLL_gameplay[28]
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -131,11 +131,11 @@ glabel foodbagGeneral_setup
 /* 0108 */ sh     $t3, 0x6($s0)
 /* 010C */ sh     $t4, 0x8($s0)
 .L110:
-/* 0110 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0110 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 0114 */ sh     $zero, 0xA($s0)
 /* 0118 */ lw     $t5, 0x0($t5)
 /* 011C */ lw     $t6, 0x0($t5)
-/* 0120 */ lw     $t9, 0xA4($t6)  # D_8008C9F4[40]
+/* 0120 */ lw     $t9, 0xA4($t6)  # gDLL_gameplay[40]
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
 /* 012C */ lw     $gp, 0x18($sp)
@@ -152,10 +152,10 @@ glabel foodbagGeneral_setup
 .L158:
 /* 0158 */ sb     $zero, 0x18($s0)
 .L15C:
-/* 015C */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 015C */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0160 */ lw     $t8, 0x0($t8)
 /* 0164 */ lw     $t0, 0x0($t8)
-/* 0168 */ lw     $t9, 0x8C($t0)  # D_8008C9F4[34]
+/* 0168 */ lw     $t9, 0x8C($t0)  # gDLL_gameplay[34]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
@@ -213,7 +213,7 @@ glabel foodbagGeneral_control
 /* 0234 */ nop
 /* 0238 */ addiu  $sp, $sp, -0x40
 /* 023C */ sw     $s0, 0x18($sp)
-/* 0240 */ lw     $s0, GOT_D_8008C994($gp)
+/* 0240 */ lw     $s0, GOT_gDLL_hud($gp)
 /* 0244 */ sw     $ra, 0x2C($sp)
 /* 0248 */ sw     $gp, 0x28($sp)
 /* 024C */ sw     $s3, 0x24($sp)
@@ -225,7 +225,7 @@ glabel foodbagGeneral_control
 /* 0264 */ or     $a0, $zero, $zero
 /* 0268 */ lw     $t8, 0x0($t7)
 /* 026C */ lw     $s2, 0xB8($t6)
-/* 0270 */ lw     $t9, 0x30($t8)  # D_8008C994[11]
+/* 0270 */ lw     $t9, 0x30($t8)  # gDLL_hud[11]
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $t0, 0x0($s0)
@@ -233,7 +233,7 @@ glabel foodbagGeneral_control
 /* 0284 */ addiu  $a1, $zero, 0xD
 /* 0288 */ lw     $t1, 0x0($t0)
 /* 028C */ lw     $a0, GOT_data($gp)
-/* 0290 */ lw     $t9, 0x24($t1)  # D_8008C994[8]
+/* 0290 */ lw     $t9, 0x24($t1)  # gDLL_hud[8]
 /* 0294 */ addiu  $a0, $a0, %lo(data_A4)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
@@ -241,7 +241,7 @@ glabel foodbagGeneral_control
 /* 02A4 */ lw     $gp, 0x28($sp)
 /* 02A8 */ or     $s1, $v0, $zero
 /* 02AC */ lw     $t3, 0x0($t2)
-/* 02B0 */ lw     $t9, 0x2C($t3)  # D_8008C994[10]
+/* 02B0 */ lw     $t9, 0x2C($t3)  # gDLL_hud[10]
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $t4, 0x0($s0)
@@ -249,7 +249,7 @@ glabel foodbagGeneral_control
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ lw     $t5, 0x0($t4)
 /* 02CC */ addiu  $a0, $zero, 0x1
-/* 02D0 */ lw     $t9, 0x30($t5)  # D_8008C994[11]
+/* 02D0 */ lw     $t9, 0x30($t5)  # gDLL_hud[11]
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
 /* 02DC */ lw     $gp, 0x28($sp)
@@ -712,7 +712,7 @@ glabel foodbagGeneral_func_890
 /* 0928 */ lw     $gp, 0x28($sp)
 /* 092C */ sw     $zero, 0x10($sp)
 /* 0930 */ sw     $zero, 0x14($sp)
-/* 0934 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0934 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0938 */ sw     $zero, 0x18($sp)
 /* 093C */ or     $a0, $v0, $zero
 /* 0940 */ lw     $t3, 0x0($t3)
@@ -720,7 +720,7 @@ glabel foodbagGeneral_func_890
 /* 0948 */ addiu  $a2, $zero, 0x7F
 /* 094C */ lw     $t4, 0x0($t3)
 /* 0950 */ or     $a3, $zero, $zero
-/* 0954 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0954 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0958 */ jalr   $t9
 /* 095C */ nop
 /* 0960 */ lw     $t5, 0x14($s0)
@@ -750,7 +750,7 @@ glabel foodbagGeneral_func_890
 /* 09B4 */ lw     $gp, 0x28($sp)
 /* 09B8 */ sw     $zero, 0x10($sp)
 /* 09BC */ sw     $zero, 0x14($sp)
-/* 09C0 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 09C0 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 09C4 */ sw     $zero, 0x18($sp)
 /* 09C8 */ or     $a0, $v0, $zero
 /* 09CC */ lw     $t1, 0x0($t1)
@@ -758,7 +758,7 @@ glabel foodbagGeneral_func_890
 /* 09D4 */ addiu  $a2, $zero, 0x7F
 /* 09D8 */ lw     $t2, 0x0($t1)
 /* 09DC */ or     $a3, $zero, $zero
-/* 09E0 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 09E0 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
 /* 09EC */ lw     $gp, 0x28($sp)

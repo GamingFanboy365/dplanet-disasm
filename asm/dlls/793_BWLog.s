@@ -29,33 +29,33 @@ dll_export BWLog_func_E9C  # 20
 dll_header_end
 
 dll_got
-got_import D_8008C9F0, 0x10
+got_import gDLL_objcollide, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80031238, 0x18
 got_import func_8001621C, 0x1C
-got_import func_800156B8, 0x20
-got_import func_800158FC, 0x24
-got_import func_80014ED0, 0x28
+got_import mtxfFromTransform, 0x20
+got_import mtxfFromInverseTransform, 0x24
+got_import mtxfTransformPoint, 0x28
 got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
-got_import func_800160E0, 0x34
+got_import arctan2f, 0x34
 got_import func_80035000, 0x38
 got_import func_80031080, 0x3C
-got_import D_8008C9A4, 0x40
+got_import gDLL_amsfx, 0x40
 got_import func_80023914, 0x44
 got_import func_80010D50, 0x48
 got_import func_80023984, 0x4C
-got_import D_8008C978, 0x50
+got_import gDLL_camcontrol, 0x50
 got_import func_80023994, 0x54
 got_import func_80060B20, 0x58
-got_import func_80016110, 0x5C
+got_import sinCosF_A, 0x5C
 got_import D_8008C950, 0x60
-got_import func_80010F78, 0x64
-got_import func_8001107C, 0x68
+got_import joyClampStickX, 0x64
+got_import joyClampStickY, 0x68
 got_import func_80004C5C, 0x6C
 got_import func_800311E4, 0x70
-got_import func_80016144, 0x74
-got_import D_8008C9C4, 0x78
+got_import sinCosF_B, 0x74
+got_import gDLL_partfx, 0x78
 dll_gp_relocs
     .word BWLog_setup
     .word BWLog_control
@@ -103,7 +103,7 @@ glabel BWLog_setup
 /* 0038 */ sw     $s1, 0x24($sp)
 /* 003C */ sw     $a1, 0x34($sp)
 /* 0040 */ sw     $a2, 0x38($sp)
-/* 0044 */ lw     $t6, GOT_D_8008C9F0($gp)
+/* 0044 */ lw     $t6, GOT_gDLL_objcollide($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ lui    $a2, 0x804
 /* 0050 */ lw     $t6, 0x0($t6)
@@ -112,13 +112,13 @@ glabel BWLog_setup
 /* 005C */ lw     $t7, 0x0($t6)
 /* 0060 */ addiu  $a3, $zero, 0x1
 /* 0064 */ or     $a0, $s1, $zero
-/* 0068 */ lw     $t9, 0x4($t7)  # D_8008C9F0[0]
+/* 0068 */ lw     $t9, 0x4($t7)  # gDLL_objcollide[0]
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x28($sp)
 /* 0078 */ or     $a0, $s1, $zero
 /* 007C */ addiu  $a1, $zero, 0x2
-/* 0080 */ lw     $t0, GOT_D_8008C9F0($gp)
+/* 0080 */ lw     $t0, GOT_gDLL_objcollide($gp)
 /* 0084 */ lw     $t8, GOT_data($gp)
 /* 0088 */ lw     $a2, GOT_data($gp)
 /* 008C */ lw     $t0, 0x0($t0)
@@ -127,7 +127,7 @@ glabel BWLog_setup
 /* 0098 */ lw     $t1, 0x0($t0)
 /* 009C */ lw     $a3, GOT_data($gp)
 /* 00A0 */ addiu  $a2, $a2, %lo(data_0)
-/* 00A4 */ lw     $t9, 0xC($t1)  # D_8008C9F0[2]
+/* 00A4 */ lw     $t9, 0xC($t1)  # gDLL_objcollide[2]
 /* 00A8 */ addiu  $a3, $a3, %lo(data_18)
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
@@ -364,7 +364,7 @@ glabel BWLog_control
 /* 0410 */ sh     $t9, 0x162($sp)
 /* 0414 */ lh     $t1, 0x4($v0)
 /* 0418 */ swc1   $f8, 0x168($sp)
-/* 041C */ lw     $t9, GOT_func_800156B8($gp)
+/* 041C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0420 */ sh     $t1, 0x164($sp)
 /* 0424 */ lwc1   $f4, 0xC($v0)
 /* 0428 */ swc1   $f4, 0x16C($sp)
@@ -376,7 +376,7 @@ glabel BWLog_control
 /* 0440 */ lw     $gp, 0x54($sp)
 /* 0444 */ mtc1   $zero, $f0
 /* 0448 */ sh     $zero, 0x164($sp)
-/* 044C */ lw     $t9, GOT_func_800156B8($gp)
+/* 044C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0450 */ addiu  $a0, $sp, 0xE0
 /* 0454 */ or     $a1, $s0, $zero
 /* 0458 */ swc1   $f0, 0x16C($sp)
@@ -386,7 +386,7 @@ glabel BWLog_control
 /* 0468 */ lw     $gp, 0x54($sp)
 /* 046C */ lh     $t2, 0x160($sp)
 /* 0470 */ lh     $t4, 0x162($sp)
-/* 0474 */ lw     $t9, GOT_func_800158FC($gp)
+/* 0474 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 0478 */ negu   $t3, $t2
 /* 047C */ negu   $t5, $t4
 /* 0480 */ sh     $t3, 0x160($sp)
@@ -409,7 +409,7 @@ glabel BWLog_control
 /* 04C4 */ addiu  $s3, $s3, %lo(data_0)
 /* 04C8 */ lwc1   $f22, %lo(ro_2C)($at)
 .L4CC:
-/* 04CC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 04CC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 04D0 */ addiu  $a0, $sp, 0x120
 /* 04D4 */ lw     $a1, 0x0($s3)
 /* 04D8 */ lw     $a2, 0x4($s3)
@@ -429,7 +429,7 @@ glabel BWLog_control
 /* 0510 */ lw     $gp, 0x54($sp)
 /* 0514 */ lw     $a1, 0x2D0($s1)
 /* 0518 */ lw     $a3, 0x2E0($s1)
-/* 051C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 051C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0520 */ mfc1   $a2, $f20
 /* 0524 */ addiu  $t7, $sp, 0x184
 /* 0528 */ addiu  $t6, $sp, 0x188
@@ -490,7 +490,7 @@ glabel BWLog_control
 /* 0600 */ lwc1   $f16, 0x290($s1)
 /* 0604 */ lw     $a1, 0x298($s1)
 /* 0608 */ sw     $t9, 0x14($sp)
-/* 060C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 060C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0610 */ neg.s  $f6, $f16
 /* 0614 */ sw     $fp, 0x18($sp)
 /* 0618 */ mfc1   $a3, $f6
@@ -575,20 +575,20 @@ glabel BWLog_control
 /* 0754 */ lw     $gp, 0x54($sp)
 /* 0758 */ lwc1   $f12, 0x17C($sp)
 /* 075C */ mov.s  $f14, $f0
-/* 0760 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0760 */ lw     $t9, GOT_arctan2f($gp)
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ lw     $gp, 0x54($sp)
 /* 0770 */ lw     $a0, 0x198($sp)
 /* 0774 */ negu   $t3, $v0
-/* 0778 */ lw     $s0, GOT_D_8008C9F0($gp)
+/* 0778 */ lw     $s0, GOT_gDLL_objcollide($gp)
 /* 077C */ sh     $t3, 0x2($a0)
 /* 0780 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0784 */ lw     $t5, 0x0($s0)
 /* 0788 */ lw     $a1, 0x194($sp)
 /* 078C */ lw     $a2, 0x0($a2)
 /* 0790 */ lw     $t7, 0x0($t5)
-/* 0794 */ lw     $t9, 0x10($t7)  # D_8008C9F0[3]
+/* 0794 */ lw     $t9, 0x10($t7)  # gDLL_objcollide[3]
 /* 0798 */ jalr   $t9
 /* 079C */ nop
 /* 07A0 */ lw     $t6, 0x0($s0)
@@ -596,7 +596,7 @@ glabel BWLog_control
 /* 07A8 */ lw     $a0, 0x198($sp)
 /* 07AC */ lw     $t8, 0x0($t6)
 /* 07B0 */ lw     $a1, 0x194($sp)
-/* 07B4 */ lw     $t9, 0x14($t8)  # D_8008C9F0[4]
+/* 07B4 */ lw     $t9, 0x14($t8)  # gDLL_objcollide[4]
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $t0, 0x0($s0)
@@ -605,7 +605,7 @@ glabel BWLog_control
 /* 07CC */ lw     $t2, 0x0($t0)
 /* 07D0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 07D4 */ lw     $a1, 0x194($sp)
-/* 07D8 */ lw     $t9, 0x18($t2)  # D_8008C9F0[5]
+/* 07D8 */ lw     $t9, 0x18($t2)  # gDLL_objcollide[5]
 /* 07DC */ lw     $a2, 0x0($a2)
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
@@ -689,10 +689,10 @@ glabel BWLog_free
 /* 08F4 */ lw     $a0, 0x314($t7)
 /* 08F8 */ beql   $a0, $zero, .L920
 /* 08FC */ lw     $ra, 0x1C($sp)
-/* 0900 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0900 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0904 */ lw     $t8, 0x0($t8)
 /* 0908 */ lw     $t9, 0x0($t8)
-/* 090C */ lw     $t9, 0x1C($t9)  # D_8008C9A4[6]
+/* 090C */ lw     $t9, 0x1C($t9)  # gDLL_amsfx[6]
 /* 0910 */ jalr   $t9
 /* 0914 */ nop
 /* 0918 */ lw     $gp, 0x18($sp)
@@ -786,7 +786,7 @@ glabel BWLog_func_9E0
 /* 0A3C */ sw     $v0, 0x30($sp)
 /* 0A40 */ addiu  $a1, $sp, 0x88
 /* 0A44 */ sh     $t9, 0x8C($sp)
-/* 0A48 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0A48 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0A4C */ swc1   $f0, 0x94($sp)
 /* 0A50 */ swc1   $f0, 0x98($sp)
 /* 0A54 */ swc1   $f0, 0x9C($sp)
@@ -795,7 +795,7 @@ glabel BWLog_func_9E0
 /* 0A60 */ lw     $gp, 0x28($sp)
 /* 0A64 */ mtc1   $zero, $f0
 /* 0A68 */ addiu  $t0, $sp, 0x44
-/* 0A6C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0A6C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0A70 */ addiu  $t1, $sp, 0x40
 /* 0A74 */ addiu  $t2, $sp, 0x3C
 /* 0A78 */ mfc1   $a1, $f0
@@ -952,7 +952,7 @@ glabel BWLog_func_C4C
 /* 0C8C */ sh     $t7, 0x30($sp)
 /* 0C90 */ swc1   $f4, 0x38($sp)
 /* 0C94 */ lwc1   $f6, 0xC($t6)
-/* 0C98 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0C98 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0C9C */ addiu  $a0, $sp, 0x48
 /* 0CA0 */ swc1   $f6, 0x3C($sp)
 /* 0CA4 */ lwc1   $f8, 0x10($t6)
@@ -965,7 +965,7 @@ glabel BWLog_func_C4C
 /* 0CC0 */ lw     $gp, 0x28($sp)
 /* 0CC4 */ mtc1   $zero, $f0
 /* 0CC8 */ sw     $t9, 0x14($sp)
-/* 0CCC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0CCC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0CD0 */ lw     $t8, 0x8C($sp)
 /* 0CD4 */ lw     $t0, 0x94($sp)
 /* 0CD8 */ mfc1   $a1, $f0
@@ -1023,10 +1023,10 @@ glabel BWLog_func_D18
 /* 0D90 */ lw     $gp, 0x18($sp)
 /* 0D94 */ or     $a0, $zero, $zero
 /* 0D98 */ addiu  $a1, $zero, 0x2B
-/* 0D9C */ lw     $t0, GOT_D_8008C978($gp)
+/* 0D9C */ lw     $t0, GOT_gDLL_camcontrol($gp)
 /* 0DA0 */ lw     $t0, 0x0($t0)
 /* 0DA4 */ lw     $t1, 0x0($t0)
-/* 0DA8 */ lw     $t9, 0x24($t1)  # D_8008C978[8]
+/* 0DA8 */ lw     $t9, 0x24($t1)  # gDLL_camcontrol[8]
 /* 0DAC */ jalr   $t9
 /* 0DB0 */ nop
 /* 0DB4 */ b      .LE14
@@ -1047,10 +1047,10 @@ glabel BWLog_func_D18
 /* 0DEC */ lw     $gp, 0x18($sp)
 /* 0DF0 */ or     $a0, $zero, $zero
 /* 0DF4 */ addiu  $a1, $zero, 0x1
-/* 0DF8 */ lw     $t4, GOT_D_8008C978($gp)
+/* 0DF8 */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 0DFC */ lw     $t4, 0x0($t4)
 /* 0E00 */ lw     $t5, 0x0($t4)
-/* 0E04 */ lw     $t9, 0x24($t5)  # D_8008C978[8]
+/* 0E04 */ lw     $t9, 0x24($t5)  # gDLL_camcontrol[8]
 /* 0E08 */ jalr   $t9
 /* 0E0C */ nop
 /* 0E10 */ lw     $gp, 0x18($sp)
@@ -1155,7 +1155,7 @@ glabel BWLog_func_EB0
 /* 0F48 */ lw     $t9, 0x78($sp)
 .LF4C:
 /* 0F4C */ sll    $t2, $t9, 1
-/* 0F50 */ lw     $t9, GOT_func_80016110($gp)
+/* 0F50 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0F54 */ addu   $v0, $s0, $t2
 /* 0F58 */ lh     $a0, 0x31C($v0)
 /* 0F5C */ sw     $t1, 0x3C($sp)
@@ -1294,7 +1294,7 @@ glabel BWLog_func_EB0
 /* 1150 */ bltz   $a2, .L1140
 /* 1154 */ nop
 .L1158:
-/* 1158 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1158 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 115C */ sw     $zero, 0x10($sp)
 /* 1160 */ sw     $zero, 0x14($sp)
 /* 1164 */ lw     $t8, 0x0($t8)
@@ -1304,7 +1304,7 @@ glabel BWLog_func_EB0
 /* 1174 */ lw     $t9, 0x0($t8)
 /* 1178 */ ctc1   $t7, $31
 /* 117C */ andi   $t6, $a2, 0xFF
-/* 1180 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 1180 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 1184 */ or     $a2, $t6, $zero
 /* 1188 */ or     $a3, $zero, $zero
 /* 118C */ jalr   $t9
@@ -1383,7 +1383,7 @@ glabel BWLog_func_EB0
 /* 129C */ bltz   $a2, .L128C
 /* 12A0 */ nop
 .L12A4:
-/* 12A4 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 12A4 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 12A8 */ sw     $zero, 0x10($sp)
 /* 12AC */ sw     $zero, 0x14($sp)
 /* 12B0 */ lw     $t4, 0x0($t4)
@@ -1393,7 +1393,7 @@ glabel BWLog_func_EB0
 /* 12C0 */ lw     $t5, 0x0($t4)
 /* 12C4 */ ctc1   $t2, $31
 /* 12C8 */ andi   $t3, $a2, 0xFF
-/* 12CC */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 12CC */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 12D0 */ or     $a2, $t3, $zero
 /* 12D4 */ or     $a3, $zero, $zero
 /* 12D8 */ jalr   $t9
@@ -1631,13 +1631,13 @@ glabel BWLog_func_1600
 /* 1634 */ lw     $gp, 0x18($sp)
 /* 1638 */ sh     $v0, 0x320($s0)
 /* 163C */ or     $a0, $zero, $zero
-/* 1640 */ lw     $t9, GOT_func_80010F78($gp)
+/* 1640 */ lw     $t9, GOT_joyClampStickX($gp)
 /* 1644 */ jalr   $t9
 /* 1648 */ nop
 /* 164C */ lw     $gp, 0x18($sp)
 /* 1650 */ sh     $v0, 0x322($s0)
 /* 1654 */ or     $a0, $zero, $zero
-/* 1658 */ lw     $t9, GOT_func_8001107C($gp)
+/* 1658 */ lw     $t9, GOT_joyClampStickY($gp)
 /* 165C */ jalr   $t9
 /* 1660 */ nop
 /* 1664 */ lw     $gp, 0x18($sp)
@@ -2144,7 +2144,7 @@ glabel BWLog_func_1C18
 /* 1DA0 */ addiu  $t9, $sp, 0x120
 /* 1DA4 */ div.s  $f20, $f18, $f2
 /* 1DA8 */ addu   $s3, $v0, $t9
-/* 1DAC */ lw     $t9, GOT_func_80016110($gp)
+/* 1DAC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1DB0 */ addu   $s0, $s6, $v0
 /* 1DB4 */ mul.s  $f6, $f4, $f28
 /* 1DB8 */ lh     $a0, 0x0($s1)
@@ -2156,7 +2156,7 @@ glabel BWLog_func_1C18
 /* 1DD0 */ lw     $gp, 0x74($sp)
 /* 1DD4 */ add.s  $f10, $f8, $f16
 /* 1DD8 */ swc1   $f10, 0x2D0($s0)
-/* 1DDC */ lw     $t9, GOT_func_80016144($gp)
+/* 1DDC */ lw     $t9, GOT_sinCosF_B($gp)
 /* 1DE0 */ lh     $a0, 0x0($s1)
 /* 1DE4 */ jalr   $t9
 /* 1DE8 */ nop
@@ -2218,7 +2218,7 @@ glabel BWLog_func_1C18
 /* 1EB8 */ addiu  $s5, $sp, 0xE0
 /* 1EBC */ addiu  $s1, $sp, 0xA0
 .L1EC0:
-/* 1EC0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1EC0 */ lw     $t9, GOT_arctan2f($gp)
 /* 1EC4 */ lwc1   $f12, 0x2D0($s0)
 /* 1EC8 */ lwc1   $f14, 0x2E0($s0)
 /* 1ECC */ jalr   $t9
@@ -2226,7 +2226,7 @@ glabel BWLog_func_1C18
 /* 1ED4 */ lw     $gp, 0x74($sp)
 /* 1ED8 */ sh     $v0, 0xE0($sp)
 /* 1EDC */ sh     $zero, 0xE2($sp)
-/* 1EE0 */ lw     $t9, GOT_func_800158FC($gp)
+/* 1EE0 */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 1EE4 */ sh     $zero, 0xE4($sp)
 /* 1EE8 */ swc1   $f22, 0xE8($sp)
 /* 1EEC */ swc1   $f20, 0xEC($sp)
@@ -2238,7 +2238,7 @@ glabel BWLog_func_1C18
 /* 1F04 */ lw     $gp, 0x74($sp)
 /* 1F08 */ lw     $a1, 0x20C($s0)
 /* 1F0C */ lw     $a2, 0x21C($s0)
-/* 1F10 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1F10 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1F14 */ lw     $a3, 0x22C($s0)
 /* 1F18 */ addiu  $t4, $sp, 0xFC
 /* 1F1C */ addiu  $t5, $sp, 0xF8
@@ -2250,14 +2250,14 @@ glabel BWLog_func_1C18
 /* 1F34 */ lw     $gp, 0x74($sp)
 /* 1F38 */ sh     $zero, 0xE0($sp)
 /* 1F3C */ lwc1   $f12, 0xFC($sp)
-/* 1F40 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1F40 */ lw     $t9, GOT_arctan2f($gp)
 /* 1F44 */ lwc1   $f14, 0xF8($sp)
 /* 1F48 */ jalr   $t9
 /* 1F4C */ nop
 /* 1F50 */ lw     $gp, 0x74($sp)
 /* 1F54 */ subu   $t6, $s6, $v0
 /* 1F58 */ sh     $t6, 0xE2($sp)
-/* 1F5C */ lw     $t9, GOT_func_800160E0($gp)
+/* 1F5C */ lw     $t9, GOT_arctan2f($gp)
 /* 1F60 */ lwc1   $f12, 0xFC($sp)
 /* 1F64 */ lwc1   $f14, 0x100($sp)
 /* 1F68 */ jalr   $t9
@@ -2265,7 +2265,7 @@ glabel BWLog_func_1C18
 /* 1F70 */ lw     $gp, 0x74($sp)
 /* 1F74 */ subu   $t7, $s6, $v0
 /* 1F78 */ negu   $t8, $t7
-/* 1F7C */ lw     $t9, GOT_func_800158FC($gp)
+/* 1F7C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 1F80 */ sh     $t8, 0xE4($sp)
 /* 1F84 */ or     $a0, $s1, $zero
 /* 1F88 */ jalr   $t9
@@ -2273,7 +2273,7 @@ glabel BWLog_func_1C18
 /* 1F90 */ lw     $gp, 0x74($sp)
 /* 1F94 */ lw     $a1, 0x2D0($s0)
 /* 1F98 */ lw     $a3, 0x2E0($s0)
-/* 1F9C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 1F9C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 1FA0 */ mfc1   $a2, $f30
 /* 1FA4 */ sw     $s4, 0x18($sp)
 /* 1FA8 */ sw     $s3, 0x14($sp)
@@ -2321,7 +2321,7 @@ glabel BWLog_func_2020
 /* 2048 */ lui    $at, 0x42FE
 /* 204C */ bnel   $t6, $zero, .L2094
 /* 2050 */ lwc1   $f4, 0x310($s0)
-/* 2054 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 2054 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 2058 */ sw     $zero, 0x10($sp)
 /* 205C */ sw     $zero, 0x14($sp)
 /* 2060 */ lw     $t7, 0x0($t7)
@@ -2330,7 +2330,7 @@ glabel BWLog_func_2020
 /* 206C */ lw     $t8, 0x0($t7)
 /* 2070 */ addiu  $a1, $zero, 0xA77
 /* 2074 */ addiu  $a2, $zero, 0x7F
-/* 2078 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 2078 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 207C */ addiu  $a3, $s0, 0x314
 /* 2080 */ jalr   $t9
 /* 2084 */ nop
@@ -2342,7 +2342,7 @@ glabel BWLog_func_2020
 /* 2098 */ lh     $a0, 0x328($s0)
 /* 209C */ mul.s  $f8, $f4, $f6
 /* 20A0 */ swc1   $f8, 0x30C($s0)
-/* 20A4 */ lw     $t9, GOT_func_80016110($gp)
+/* 20A4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 20A8 */ jalr   $t9
 /* 20AC */ nop
 /* 20B0 */ lui    $at, 0x41F0
@@ -2409,13 +2409,13 @@ glabel BWLog_func_2020
 /* 2190 */ bltz   $a1, .L2180
 /* 2194 */ nop
 .L2198:
-/* 2198 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 2198 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 219C */ ctc1   $t0, $31
 /* 21A0 */ andi   $t1, $a1, 0xFF
 /* 21A4 */ lw     $t2, 0x0($t2)
 /* 21A8 */ or     $a1, $t1, $zero
 /* 21AC */ lw     $t3, 0x0($t2)
-/* 21B0 */ lw     $t9, 0x14($t3)  # D_8008C9A4[4]
+/* 21B0 */ lw     $t9, 0x14($t3)  # gDLL_amsfx[4]
 /* 21B4 */ jalr   $t9
 /* 21B8 */ nop
 /* 21BC */ lwc1   $f10, 0x304($s0)
@@ -2448,14 +2448,14 @@ glabel BWLog_func_2020
 /* 2224 */ mul.s  $f6, $f4, $f0
 /* 2228 */ add.s  $f8, $f6, $f0
 /* 222C */ swc1   $f8, 0x308($s0)
-/* 2230 */ lw     $t9, GOT_func_80016110($gp)
+/* 2230 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 2234 */ jalr   $t9
 /* 2238 */ nop
 /* 223C */ lw     $gp, 0x28($sp)
 /* 2240 */ lwc1   $f10, 0x308($s0)
 /* 2244 */ lw     $a0, 0x314($s0)
 /* 2248 */ lw     $at, GOT_ro($gp)
-/* 224C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 224C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 2250 */ lwc1   $f16, %lo(ro_88)($at)
 /* 2254 */ mul.s  $f18, $f0, $f16
 /* 2258 */ add.s  $f4, $f10, $f18
@@ -2463,7 +2463,7 @@ glabel BWLog_func_2020
 /* 2260 */ lw     $t4, 0x0($t4)
 /* 2264 */ lw     $a1, 0x308($s0)
 /* 2268 */ lw     $t5, 0x0($t4)
-/* 226C */ lw     $t9, 0x18($t5)  # D_8008C9A4[5]
+/* 226C */ lw     $t9, 0x18($t5)  # gDLL_amsfx[5]
 /* 2270 */ jalr   $t9
 /* 2274 */ nop
 /* 2278 */ lw     $gp, 0x28($sp)
@@ -2566,7 +2566,7 @@ glabel BWLog_func_2020
 /* 23EC */ nop
 /* 23F0 */ addiu  $v1, $zero, 0x7F
 .L23F4:
-/* 23F4 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 23F4 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 23F8 */ sw     $zero, 0x10($sp)
 /* 23FC */ sw     $zero, 0x14($sp)
 /* 2400 */ lw     $t5, 0x0($t5)
@@ -2575,7 +2575,7 @@ glabel BWLog_func_2020
 /* 240C */ lw     $t9, 0x0($t5)
 /* 2410 */ addiu  $a1, $zero, 0x76D
 /* 2414 */ andi   $a2, $v1, 0xFF
-/* 2418 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 2418 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 241C */ or     $a3, $zero, $zero
 /* 2420 */ jalr   $t9
 /* 2424 */ nop
@@ -2634,7 +2634,7 @@ glabel BWLog_func_2444
 /* 24EC */ div.s  $f20, $f20, $f0
 /* 24F0 */ div.s  $f22, $f22, $f0
 .L24F4:
-/* 24F4 */ lw     $t9, GOT_func_80016110($gp)
+/* 24F4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 24F8 */ lh     $a0, 0x0($s5)
 /* 24FC */ swc1   $f2, 0xEC($sp)
 /* 2500 */ jalr   $t9
@@ -2642,13 +2642,13 @@ glabel BWLog_func_2444
 /* 2508 */ lw     $gp, 0x58($sp)
 /* 250C */ swc1   $f0, 0xF4($sp)
 /* 2510 */ lh     $a0, 0x0($s5)
-/* 2514 */ lw     $t9, GOT_func_80016144($gp)
+/* 2514 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2518 */ jalr   $t9
 /* 251C */ nop
 /* 2520 */ lw     $gp, 0x58($sp)
 /* 2524 */ lui    $at, 0xC3C8
 /* 2528 */ mtc1   $at, $f16
-/* 252C */ lw     $t9, GOT_func_800160E0($gp)
+/* 252C */ lw     $t9, GOT_arctan2f($gp)
 /* 2530 */ lui    $at, 0x43C8
 /* 2534 */ lwc1   $f10, 0xF4($sp)
 /* 2538 */ mtc1   $at, $f18
@@ -2676,7 +2676,7 @@ glabel BWLog_func_2444
 /* 2590 */ lw     $gp, 0x58($sp)
 /* 2594 */ addiu  $s1, $sp, 0x68
 /* 2598 */ add.s  $f10, $f6, $f8
-/* 259C */ lw     $t9, GOT_func_800158FC($gp)
+/* 259C */ lw     $t9, GOT_mtxfFromInverseTransform($gp)
 /* 25A0 */ addiu  $s4, $sp, 0xA8
 /* 25A4 */ or     $a1, $s4, $zero
 /* 25A8 */ mul.s  $f16, $f10, $f0
@@ -2691,7 +2691,7 @@ glabel BWLog_func_2444
 /* 25CC */ lw     $gp, 0x58($sp)
 /* 25D0 */ addiu  $t6, $sp, 0xF4
 /* 25D4 */ addiu  $t7, $sp, 0xD0
-/* 25D8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 25D8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 25DC */ addiu  $t8, $sp, 0xE8
 /* 25E0 */ sw     $t8, 0x18($sp)
 /* 25E4 */ sw     $t7, 0x14($sp)
@@ -2735,7 +2735,7 @@ glabel BWLog_func_2444
 /* 2678 */ nop
 /* 267C */ blez   $v0, .L271C
 /* 2680 */ or     $s0, $zero, $zero
-/* 2684 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 2684 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 2688 */ addiu  $s1, $sp, 0xD4
 .L268C:
 /* 268C */ lw     $t1, 0x0($s2)
@@ -2745,7 +2745,7 @@ glabel BWLog_func_2444
 /* 269C */ lw     $t2, 0x0($t1)
 /* 26A0 */ or     $a0, $s5, $zero
 /* 26A4 */ addiu  $a1, $zero, 0x76C
-/* 26A8 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 26A8 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 26AC */ or     $a2, $s4, $zero
 /* 26B0 */ addiu  $a3, $zero, 0x4
 /* 26B4 */ jalr   $t9
@@ -2758,7 +2758,7 @@ glabel BWLog_func_2444
 .L26D0:
 /* 26D0 */ blez   $v0, .L271C
 /* 26D4 */ or     $s0, $zero, $zero
-/* 26D8 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 26D8 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 26DC */ addiu  $s1, $sp, 0xD4
 .L26E0:
 /* 26E0 */ lw     $t4, 0x0($s2)
@@ -2768,7 +2768,7 @@ glabel BWLog_func_2444
 /* 26F0 */ lw     $t5, 0x0($t4)
 /* 26F4 */ or     $a0, $s5, $zero
 /* 26F8 */ addiu  $a1, $zero, 0x76C
-/* 26FC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 26FC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 2700 */ or     $a2, $s4, $zero
 /* 2704 */ addiu  $a3, $zero, 0x4
 /* 2708 */ jalr   $t9

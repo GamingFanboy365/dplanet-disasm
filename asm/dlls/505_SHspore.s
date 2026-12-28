@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import func_800155C4, 0x14
-got_import D_8008C9F0, 0x18
-got_import D_8008C9C4, 0x1C
+got_import mathRnd, 0x14
+got_import gDLL_objcollide, 0x18
+got_import gDLL_partfx, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
 got_import func_80022338, 0x28
@@ -27,10 +27,10 @@ got_import func_800239C0, 0x30
 got_import func_80026128, 0x34
 got_import func_80023914, 0x38
 got_import func_80014930, 0x3C
-got_import D_8008C9A4, 0x40
-got_import D_8008C9B4, 0x44
-got_import func_80016110, 0x48
-got_import func_80016144, 0x4C
+got_import gDLL_amsfx, 0x40
+got_import gDLL_expgfx, 0x44
+got_import sinCosF_A, 0x48
+got_import sinCosF_B, 0x4C
 dll_gp_relocs
     .word SHspore_setup
     .word SHspore_control
@@ -84,13 +84,13 @@ glabel SHspore_setup
 /* 0084 */ lw     $gp, 0x28($sp)
 /* 0088 */ or     $a0, $zero, $zero
 /* 008C */ ori    $a1, $zero, 0xFFFF
-/* 0090 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0090 */ lw     $t9, GOT_mathRnd($gp)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x28($sp)
 /* 00A0 */ sh     $v0, 0x298($s0)
 /* 00A4 */ or     $a0, $zero, $zero
-/* 00A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00AC */ addiu  $a1, $zero, 0x3E8
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
@@ -101,7 +101,7 @@ glabel SHspore_setup
 /* 00C8 */ lw     $gp, 0x28($sp)
 /* 00CC */ lui    $a2, 0x4
 /* 00D0 */ ori    $a2, $a2, 0x2
-/* 00D4 */ lw     $t9, GOT_D_8008C9F0($gp)
+/* 00D4 */ lw     $t9, GOT_gDLL_objcollide($gp)
 /* 00D8 */ or     $a0, $s0, $zero
 /* 00DC */ div.s  $f18, $f10, $f16
 /* 00E0 */ or     $a1, $zero, $zero
@@ -109,13 +109,13 @@ glabel SHspore_setup
 /* 00E8 */ swc1   $f18, 0x26C($s0)
 /* 00EC */ lw     $t9, 0x0($t9)
 /* 00F0 */ lw     $t0, 0x0($t9)
-/* 00F4 */ lw     $t9, 0x4($t0)  # D_8008C9F0[0]
+/* 00F4 */ lw     $t9, 0x4($t0)  # gDLL_objcollide[0]
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ addiu  $t1, $sp, 0x37
 /* 0108 */ sw     $t1, 0x10($sp)
-/* 010C */ lw     $t2, GOT_D_8008C9F0($gp)
+/* 010C */ lw     $t2, GOT_gDLL_objcollide($gp)
 /* 0110 */ lw     $a2, GOT_data($gp)
 /* 0114 */ lw     $a3, GOT_data($gp)
 /* 0118 */ lw     $t2, 0x0($t2)
@@ -124,13 +124,13 @@ glabel SHspore_setup
 /* 0124 */ lw     $t3, 0x0($t2)
 /* 0128 */ addiu  $a2, $a2, %lo(data_0)
 /* 012C */ addiu  $a3, $a3, %lo(data_C)
-/* 0130 */ lw     $t9, 0xC($t3)  # D_8008C9F0[2]
+/* 0130 */ lw     $t9, 0xC($t3)  # gDLL_objcollide[2]
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x28($sp)
 /* 0140 */ addiu  $t4, $zero, -0x1
 /* 0144 */ sw     $t4, 0x10($sp)
-/* 0148 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0148 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 014C */ sw     $zero, 0x14($sp)
 /* 0150 */ or     $a0, $s1, $zero
 /* 0154 */ lw     $t5, 0x0($t5)
@@ -138,7 +138,7 @@ glabel SHspore_setup
 /* 015C */ or     $a2, $zero, $zero
 /* 0160 */ lw     $t6, 0x0($t5)
 /* 0164 */ addiu  $a3, $zero, 0x4
-/* 0168 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0168 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x28($sp)
@@ -260,7 +260,7 @@ glabel SHspore_control
 /* 0320 */ lw     $gp, 0x38($sp)
 /* 0324 */ or     $a0, $zero, $zero
 /* 0328 */ addiu  $a1, $zero, 0x64
-/* 032C */ lw     $t9, GOT_func_800155C4($gp)
+/* 032C */ lw     $t9, GOT_mathRnd($gp)
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ mtc1   $zero, $f12
@@ -347,11 +347,11 @@ glabel SHspore_control
 /* 046C */ lw     $gp, 0x38($sp)
 /* 0470 */ or     $a0, $s2, $zero
 /* 0474 */ or     $a1, $s3, $zero
-/* 0478 */ lw     $s0, GOT_D_8008C9F0($gp)
+/* 0478 */ lw     $s0, GOT_gDLL_objcollide($gp)
 /* 047C */ lw     $a2, 0x0($s1)
 /* 0480 */ lw     $t0, 0x0($s0)
 /* 0484 */ lw     $t1, 0x0($t0)
-/* 0488 */ lw     $t9, 0x10($t1)  # D_8008C9F0[3]
+/* 0488 */ lw     $t9, 0x10($t1)  # gDLL_objcollide[3]
 /* 048C */ jalr   $t9
 /* 0490 */ nop
 /* 0494 */ lw     $t2, 0x0($s0)
@@ -359,7 +359,7 @@ glabel SHspore_control
 /* 049C */ or     $a0, $s2, $zero
 /* 04A0 */ lw     $t3, 0x0($t2)
 /* 04A4 */ or     $a1, $s3, $zero
-/* 04A8 */ lw     $t9, 0x14($t3)  # D_8008C9F0[4]
+/* 04A8 */ lw     $t9, 0x14($t3)  # gDLL_objcollide[4]
 /* 04AC */ jalr   $t9
 /* 04B0 */ nop
 /* 04B4 */ lw     $t4, 0x0($s0)
@@ -368,7 +368,7 @@ glabel SHspore_control
 /* 04C0 */ lw     $t5, 0x0($t4)
 /* 04C4 */ or     $a1, $s3, $zero
 /* 04C8 */ lw     $a2, 0x0($s1)
-/* 04CC */ lw     $t9, 0x18($t5)  # D_8008C9F0[5]
+/* 04CC */ lw     $t9, 0x18($t5)  # gDLL_objcollide[5]
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ lw     $gp, 0x38($sp)
@@ -403,7 +403,7 @@ glabel SHspore_control
 /* 0548 */ addiu  $at, $zero, 0x36D
 /* 054C */ beql   $t8, $at, .L738
 /* 0550 */ lw     $ra, 0x3C($sp)
-/* 0554 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0554 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0558 */ sw     $zero, 0x10($sp)
 /* 055C */ sw     $zero, 0x14($sp)
 /* 0560 */ lw     $t0, 0x0($t0)
@@ -412,16 +412,16 @@ glabel SHspore_control
 /* 056C */ lw     $t1, 0x0($t0)
 /* 0570 */ addiu  $a1, $zero, 0xB31
 /* 0574 */ addiu  $a2, $zero, 0x7F
-/* 0578 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0578 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 057C */ or     $a3, $zero, $zero
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x38($sp)
 /* 058C */ or     $a0, $s2, $zero
-/* 0590 */ lw     $t2, GOT_D_8008C9B4($gp)
+/* 0590 */ lw     $t2, GOT_gDLL_expgfx($gp)
 /* 0594 */ lw     $t2, 0x0($t2)
 /* 0598 */ lw     $t3, 0x0($t2)
-/* 059C */ lw     $t9, 0x14($t3)  # D_8008C9B4[4]
+/* 059C */ lw     $t9, 0x14($t3)  # gDLL_expgfx[4]
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $t4, 0x44($sp)
@@ -429,7 +429,7 @@ glabel SHspore_control
 /* 05B0 */ or     $s0, $zero, $zero
 /* 05B4 */ blezl  $t4, .L608
 /* 05B8 */ lui    $at, 0x4348
-/* 05BC */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 05BC */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 05C0 */ lw     $t7, 0x0($s1)
 .L5C4:
 /* 05C4 */ addiu  $t5, $zero, -0x1
@@ -438,7 +438,7 @@ glabel SHspore_control
 /* 05D0 */ lw     $t6, 0x0($t7)
 /* 05D4 */ or     $a0, $s2, $zero
 /* 05D8 */ addiu  $a1, $zero, 0x3F3
-/* 05DC */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 05DC */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 05E0 */ or     $a2, $zero, $zero
 /* 05E4 */ addiu  $a3, $zero, 0x4
 /* 05E8 */ jalr   $t9
@@ -476,7 +476,7 @@ glabel SHspore_control
 /* 0660 */ beql   $t3, $zero, .L738
 /* 0664 */ lw     $ra, 0x3C($sp)
 .L668:
-/* 0668 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0668 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 066C */ sw     $zero, 0x10($sp)
 /* 0670 */ sw     $zero, 0x14($sp)
 /* 0674 */ lw     $t4, 0x0($t4)
@@ -485,21 +485,21 @@ glabel SHspore_control
 /* 0680 */ lw     $t5, 0x0($t4)
 /* 0684 */ addiu  $a1, $zero, 0x8A2
 /* 0688 */ addiu  $a2, $zero, 0x7F
-/* 068C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 068C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0690 */ or     $a3, $zero, $zero
 /* 0694 */ jalr   $t9
 /* 0698 */ nop
 /* 069C */ lw     $gp, 0x38($sp)
 /* 06A0 */ or     $a0, $s2, $zero
-/* 06A4 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 06A4 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 06A8 */ lw     $t7, 0x0($t7)
 /* 06AC */ lw     $t6, 0x0($t7)
-/* 06B0 */ lw     $t9, 0x14($t6)  # D_8008C9B4[4]
+/* 06B0 */ lw     $t9, 0x14($t6)  # gDLL_expgfx[4]
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x38($sp)
 /* 06C0 */ or     $s0, $zero, $zero
-/* 06C4 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 06C4 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L6C8:
 /* 06C8 */ lw     $t0, 0x0($s1)
 /* 06CC */ addiu  $t8, $zero, -0x1
@@ -508,7 +508,7 @@ glabel SHspore_control
 /* 06D8 */ lw     $t1, 0x0($t0)
 /* 06DC */ or     $a0, $s2, $zero
 /* 06E0 */ addiu  $a1, $zero, 0x3F3
-/* 06E4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 06E4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 06E8 */ or     $a2, $zero, $zero
 /* 06EC */ addiu  $a3, $zero, 0x4
 /* 06F0 */ jalr   $t9
@@ -549,7 +549,7 @@ glabel SHspore_func_750
 /* 076C */ sw     $gp, 0x18($sp)
 /* 0770 */ or     $a2, $a0, $zero
 /* 0774 */ lw     $v0, 0x4C($a2)
-/* 0778 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0778 */ lw     $t9, GOT_mathRnd($gp)
 /* 077C */ or     $a0, $zero, $zero
 /* 0780 */ lh     $t6, 0x1C($v0)
 /* 0784 */ addiu  $a1, $zero, 0x64
@@ -565,7 +565,7 @@ glabel SHspore_func_750
 /* 07AC */ nop
 /* 07B0 */ bc1f   .L884
 /* 07B4 */ nop
-/* 07B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07BC */ addiu  $a0, $zero, 0x7D0
 /* 07C0 */ addiu  $a1, $zero, 0xFA0
 /* 07C4 */ jalr   $t9
@@ -573,7 +573,7 @@ glabel SHspore_func_750
 /* 07CC */ lw     $gp, 0x18($sp)
 /* 07D0 */ sh     $v0, 0x298($s0)
 /* 07D4 */ or     $a0, $zero, $zero
-/* 07D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 07D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 07DC */ addiu  $a1, $zero, 0x1
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
@@ -622,7 +622,7 @@ glabel SHspore_func_750
 /* 087C */ nop
 /* 0880 */ swc1   $f8, 0x28C($s0)
 .L884:
-/* 0884 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0884 */ lw     $t9, GOT_mathRnd($gp)
 /* 0888 */ or     $a0, $zero, $zero
 /* 088C */ addiu  $a1, $zero, 0x64
 /* 0890 */ jalr   $t9
@@ -636,7 +636,7 @@ glabel SHspore_func_750
 /* 08B0 */ nop
 /* 08B4 */ bc1fl  .L934
 /* 08B8 */ lh     $v1, 0x294($s0)
-/* 08BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 08BC */ lw     $t9, GOT_mathRnd($gp)
 /* 08C0 */ addiu  $a0, $zero, -0xC8
 /* 08C4 */ addiu  $a1, $zero, 0xC8
 /* 08C8 */ jalr   $t9
@@ -703,7 +703,7 @@ glabel SHspore_func_750
 /* 09A8 */ mul.s  $f8, $f4, $f6
 /* 09AC */ add.s  $f10, $f2, $f8
 /* 09B0 */ swc1   $f10, 0x264($s0)
-/* 09B4 */ lw     $t9, GOT_func_80016110($gp)
+/* 09B4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 09B8 */ jalr   $t9
 /* 09BC */ nop
 /* 09C0 */ lwc1   $f16, 0x264($s0)
@@ -711,7 +711,7 @@ glabel SHspore_func_750
 /* 09C8 */ lh     $a0, 0x294($s0)
 /* 09CC */ mul.s  $f18, $f0, $f16
 /* 09D0 */ swc1   $f18, 0x274($s0)
-/* 09D4 */ lw     $t9, GOT_func_80016144($gp)
+/* 09D4 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lwc1   $f4, 0x264($s0)
@@ -734,7 +734,7 @@ glabel SHspore_func_A00
 /* 0A1C */ sw     $gp, 0x18($sp)
 /* 0A20 */ or     $a2, $a0, $zero
 /* 0A24 */ lw     $v0, 0x4C($a2)
-/* 0A28 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A28 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A2C */ addiu  $a0, $zero, 0x1E
 /* 0A30 */ lh     $t6, 0x1C($v0)
 /* 0A34 */ addiu  $a1, $zero, 0x2D
@@ -747,7 +747,7 @@ glabel SHspore_func_A00
 /* 0A50 */ cvt.s.w $f6, $f4
 /* 0A54 */ addiu  $a1, $zero, 0xB4
 /* 0A58 */ swc1   $f6, 0x284($s0)
-/* 0A5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A5C */ lw     $t9, GOT_mathRnd($gp)
 /* 0A60 */ jalr   $t9
 /* 0A64 */ nop
 /* 0A68 */ mtc1   $v0, $f8
@@ -758,7 +758,7 @@ glabel SHspore_func_A00
 /* 0A7C */ addiu  $a1, $zero, 0x7D0
 /* 0A80 */ add.s  $f18, $f10, $f16
 /* 0A84 */ swc1   $f18, 0x270($s0)
-/* 0A88 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A88 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A8C */ jalr   $t9
 /* 0A90 */ nop
 /* 0A94 */ lh     $t7, 0x294($s0)
@@ -795,7 +795,7 @@ glabel SHspore_func_A00
 /* 0B04 */ subu   $t3, $a0, $v0
 /* 0B08 */ sh     $t3, 0x296($s0)
 .LB0C:
-/* 0B0C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B0C */ lw     $t9, GOT_mathRnd($gp)
 /* 0B10 */ addiu  $a0, $zero, 0x384
 /* 0B14 */ addiu  $a1, $zero, 0x514
 /* 0B18 */ jalr   $t9
@@ -810,13 +810,13 @@ glabel SHspore_func_A00
 /* 0B3C */ swc1   $f16, 0x268($s0)
 /* 0B40 */ div.s  $f10, $f6, $f8
 /* 0B44 */ swc1   $f10, 0x288($s0)
-/* 0B48 */ lw     $t9, GOT_func_80016110($gp)
+/* 0B48 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B4C */ jalr   $t9
 /* 0B50 */ nop
 /* 0B54 */ lw     $gp, 0x18($sp)
 /* 0B58 */ swc1   $f0, 0x27C($s0)
 /* 0B5C */ lh     $a0, 0x296($s0)
-/* 0B60 */ lw     $t9, GOT_func_80016144($gp)
+/* 0B60 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ lw     $gp, 0x18($sp)
@@ -851,10 +851,10 @@ glabel SHspore_free
 /* 0BBC */ sw     $ra, 0x1C($sp)
 /* 0BC0 */ sw     $gp, 0x18($sp)
 /* 0BC4 */ sw     $a1, 0x24($sp)
-/* 0BC8 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 0BC8 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 0BCC */ lw     $t6, 0x0($t6)
 /* 0BD0 */ lw     $t7, 0x0($t6)
-/* 0BD4 */ lw     $t9, 0x14($t7)  # D_8008C9B4[4]
+/* 0BD4 */ lw     $t9, 0x14($t7)  # gDLL_expgfx[4]
 /* 0BD8 */ jalr   $t9
 /* 0BDC */ nop
 /* 0BE0 */ lw     $gp, 0x18($sp)

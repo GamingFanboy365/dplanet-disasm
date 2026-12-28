@@ -18,27 +18,27 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_800267A4, 0x14
 got_import dllLoadActual, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C980, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_newday, 0x20
 got_import func_80023914, 0x24
-got_import D_8008C9F4, 0x28
+got_import gDLL_gameplay, 0x28
 got_import D_8008C958, 0x2C
 got_import func_8002674C, 0x30
 got_import D_8008C950, 0x34
 got_import func_8002601C, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 got_import D_80092A70, 0x40
 got_import D_80092A74, 0x44
 got_import func_8001625C, 0x48
 got_import func_80036FBC, 0x4C
 got_import func_80035000, 0x50
-got_import D_8008C9B8, 0x54
+got_import gDLL_modgfx, 0x54
 got_import dllFree, 0x58
 got_import func_800233F4, 0x5C
 got_import func_800213EC, 0x60
 got_import sqrtf, 0x64
-got_import func_80015DAC, 0x68
-got_import func_800160E0, 0x6C
+got_import vec3fRotate, 0x68
+got_import arctan2f, 0x6C
 got_import func_80014670, 0x70
 dll_gp_relocs
     .word MediumBasket_setup
@@ -151,7 +151,7 @@ glabel MediumBasket_setup
 /* 015C */ lw     $at, GOT_data($gp)
 /* 0160 */ sw     $v0, %lo(data_4)($at)
 /* 0164 */ sw     $zero, 0x8($s0)
-/* 0168 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0168 */ lw     $t9, GOT_mathRnd($gp)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x20($sp)
@@ -248,14 +248,14 @@ glabel MediumBasket_control
 /* 02C8 */ sw     $at, 0x0($t2)
 /* 02CC */ lw     $at, 0x8($t3)
 /* 02D0 */ lw     $t9, 0xC($t3)
-/* 02D4 */ lw     $t8, GOT_D_8008C980($gp)
+/* 02D4 */ lw     $t8, GOT_gDLL_newday($gp)
 /* 02D8 */ sw     $at, 0x8($t2)
 /* 02DC */ sw     $t9, 0xC($t2)
 /* 02E0 */ lw     $t8, 0x0($t8)
 /* 02E4 */ sw     $v1, 0x94($sp)
 /* 02E8 */ addiu  $a0, $sp, 0x70
 /* 02EC */ lw     $t6, 0x0($t8)
-/* 02F0 */ lw     $t9, 0x18($t6)  # D_8008C980[5]
+/* 02F0 */ lw     $t9, 0x18($t6)  # gDLL_newday[5]
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x30($sp)
@@ -266,11 +266,11 @@ glabel MediumBasket_control
 /* 0310 */ lw     $gp, 0x30($sp)
 /* 0314 */ sw     $v0, 0x98($sp)
 /* 0318 */ lw     $v1, 0x94($sp)
-/* 031C */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 031C */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0320 */ lw     $a0, 0x14($v1)
 /* 0324 */ lw     $t7, 0x0($t7)
 /* 0328 */ lw     $t0, 0x0($t7)
-/* 032C */ lw     $t9, 0x68($t0)  # D_8008C9F4[25]
+/* 032C */ lw     $t9, 0x68($t0)  # gDLL_gameplay[25]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x30($sp)
@@ -327,7 +327,7 @@ glabel MediumBasket_control
 /* 0400 */ mtc1   $at, $f10
 /* 0404 */ lui    $at, 0x3F80
 /* 0408 */ mtc1   $at, $f6
-/* 040C */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 040C */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0410 */ mtc1   $v0, $f8
 /* 0414 */ swc1   $f6, 0x4($s0)
 /* 0418 */ lw     $t8, 0x0($t8)
@@ -335,7 +335,7 @@ glabel MediumBasket_control
 /* 0420 */ cvt.s.w $f8, $f8
 /* 0424 */ sw     $v1, 0x94($sp)
 /* 0428 */ lw     $t6, 0x0($t8)
-/* 042C */ lw     $t9, 0x64($t6)  # D_8008C9F4[24]
+/* 042C */ lw     $t9, 0x64($t6)  # gDLL_gameplay[24]
 /* 0430 */ mfc1   $a1, $f8
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
@@ -416,7 +416,7 @@ glabel MediumBasket_control
 /* 0550 */ slti   $at, $t7, 0x2
 /* 0554 */ beqz   $at, .L664
 /* 0558 */ sb     $t9, 0x17($s0)
-/* 055C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 055C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0560 */ lhu    $a1, 0x18($s0)
 /* 0564 */ sw     $zero, 0x18($sp)
 /* 0568 */ lw     $t0, 0x0($t0)
@@ -425,7 +425,7 @@ glabel MediumBasket_control
 /* 0574 */ lw     $t1, 0x0($t0)
 /* 0578 */ or     $a0, $s1, $zero
 /* 057C */ addiu  $a2, $zero, 0x7F
-/* 0580 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0580 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0584 */ or     $a3, $zero, $zero
 /* 0588 */ jalr   $t9
 /* 058C */ nop
@@ -440,7 +440,7 @@ glabel MediumBasket_control
 /* 05B0 */ addiu  $at, $zero, 0x3DE
 /* 05B4 */ bnel   $t5, $at, .L5DC
 /* 05B8 */ lw     $t4, 0x80($sp)
-/* 05BC */ lw     $t9, GOT_func_800155C4($gp)
+/* 05BC */ lw     $t9, GOT_mathRnd($gp)
 /* 05C0 */ addiu  $a0, $zero, 0x258
 /* 05C4 */ addiu  $a1, $zero, 0x320
 /* 05C8 */ jalr   $t9
@@ -487,10 +487,10 @@ glabel MediumBasket_control
 /* 0664 */ lw     $a0, 0x8($s0)
 /* 0668 */ beqz   $a0, .L690
 /* 066C */ nop
-/* 0670 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0670 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0674 */ lw     $t7, 0x0($t7)
 /* 0678 */ lw     $t0, 0x0($t7)
-/* 067C */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 067C */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
 /* 0688 */ lw     $gp, 0x30($sp)
@@ -512,7 +512,7 @@ glabel MediumBasket_control
 /* 06C4 */ lw     $gp, 0x30($sp)
 /* 06C8 */ lhu    $a1, 0x1A($s0)
 /* 06CC */ sw     $zero, 0x18($sp)
-/* 06D0 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 06D0 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 06D4 */ sw     $zero, 0x14($sp)
 /* 06D8 */ sw     $zero, 0x10($sp)
 /* 06DC */ lw     $t2, 0x0($t2)
@@ -520,7 +520,7 @@ glabel MediumBasket_control
 /* 06E4 */ addiu  $a2, $zero, 0x7F
 /* 06E8 */ lw     $t3, 0x0($t2)
 /* 06EC */ or     $a3, $zero, $zero
-/* 06F0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 06F0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ lw     $gp, 0x30($sp)
@@ -557,7 +557,7 @@ glabel MediumBasket_control
 /* 0774 */ lh     $t4, 0xE($s0)
 /* 0778 */ bgtzl  $t4, .L868
 /* 077C */ lbu    $v0, 0x15($s0)
-/* 0780 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0780 */ lw     $t9, GOT_mathRnd($gp)
 /* 0784 */ or     $a0, $zero, $zero
 /* 0788 */ addiu  $a1, $zero, 0x64
 /* 078C */ jalr   $t9
@@ -583,7 +583,7 @@ glabel MediumBasket_control
 /* 07DC */ bne    $v0, $at, .L820
 /* 07E0 */ nop
 .L7E4:
-/* 07E4 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 07E4 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 07E8 */ sw     $zero, 0x10($sp)
 /* 07EC */ sw     $zero, 0x14($sp)
 /* 07F0 */ lw     $t3, 0x0($t3)
@@ -592,7 +592,7 @@ glabel MediumBasket_control
 /* 07FC */ lw     $t9, 0x0($t3)
 /* 0800 */ addiu  $a1, $zero, 0x64D
 /* 0804 */ addiu  $a2, $zero, 0x39
-/* 0808 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0808 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 080C */ or     $a3, $zero, $zero
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
@@ -601,7 +601,7 @@ glabel MediumBasket_control
 .L820:
 /* 0820 */ bnel   $v0, $zero, .L928
 /* 0824 */ lwc1   $f0, 0x20($s0)
-/* 0828 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0828 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 082C */ sw     $zero, 0x10($sp)
 /* 0830 */ sw     $zero, 0x14($sp)
 /* 0834 */ lw     $t8, 0x0($t8)
@@ -610,7 +610,7 @@ glabel MediumBasket_control
 /* 0840 */ lw     $t6, 0x0($t8)
 /* 0844 */ addiu  $a1, $zero, 0x6B7
 /* 0848 */ addiu  $a2, $zero, 0x39
-/* 084C */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 084C */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 0850 */ or     $a3, $zero, $zero
 /* 0854 */ jalr   $t9
 /* 0858 */ nop
@@ -637,7 +637,7 @@ glabel MediumBasket_control
 /* 08A4 */ nop
 /* 08A8 */ bc1fl  .L928
 /* 08AC */ lwc1   $f0, 0x20($s0)
-/* 08B0 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 08B0 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 08B4 */ sw     $zero, 0x10($sp)
 /* 08B8 */ sw     $zero, 0x14($sp)
 /* 08BC */ lw     $t7, 0x0($t7)
@@ -646,7 +646,7 @@ glabel MediumBasket_control
 /* 08C8 */ lw     $t0, 0x0($t7)
 /* 08CC */ addiu  $a1, $zero, 0x64C
 /* 08D0 */ addiu  $a2, $zero, 0x39
-/* 08D4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 08D4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 08D8 */ addiu  $a3, $s0, 0x8
 /* 08DC */ jalr   $t9
 /* 08E0 */ nop
@@ -659,10 +659,10 @@ glabel MediumBasket_control
 /* 08F8 */ nop
 /* 08FC */ bc1fl  .L928
 /* 0900 */ lwc1   $f0, 0x20($s0)
-/* 0904 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0904 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0908 */ lw     $t1, 0x0($t1)
 /* 090C */ lw     $t5, 0x0($t1)
-/* 0910 */ lw     $t9, 0x1C($t5)  # D_8008C9A4[6]
+/* 0910 */ lw     $t9, 0x1C($t5)  # gDLL_amsfx[6]
 /* 0914 */ jalr   $t9
 /* 0918 */ nop
 /* 091C */ lw     $gp, 0x30($sp)
@@ -731,14 +731,14 @@ glabel MediumBasket_print
 /* 09EC */ sw     $a2, 0x38($sp)
 /* 09F0 */ sw     $a3, 0x3C($sp)
 /* 09F4 */ lw     $t6, 0x30($sp)
-/* 09F8 */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 09F8 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 09FC */ lw     $v0, 0x4C($t6)
 /* 0A00 */ lw     $v1, 0xB8($t6)
 /* 0A04 */ lw     $t7, 0x0($t7)
 /* 0A08 */ lw     $a0, 0x14($v0)
 /* 0A0C */ sw     $v1, 0x2C($sp)
 /* 0A10 */ lw     $t8, 0x0($t7)
-/* 0A14 */ lw     $t9, 0x68($t8)  # D_8008C9F4[25]
+/* 0A14 */ lw     $t9, 0x68($t8)  # gDLL_gameplay[25]
 /* 0A18 */ jalr   $t9
 /* 0A1C */ nop
 /* 0A20 */ lw     $gp, 0x20($sp)
@@ -848,12 +848,12 @@ glabel MediumBasket_free
 /* 0B90 */ sw     $ra, 0x1C($sp)
 /* 0B94 */ sw     $gp, 0x18($sp)
 /* 0B98 */ sw     $a1, 0x2C($sp)
-/* 0B9C */ lw     $t7, GOT_D_8008C9B8($gp)
+/* 0B9C */ lw     $t7, GOT_gDLL_modgfx($gp)
 /* 0BA0 */ lw     $t6, 0xB8($a0)
 /* 0BA4 */ lw     $t7, 0x0($t7)
 /* 0BA8 */ sw     $t6, 0x24($sp)
 /* 0BAC */ lw     $t8, 0x0($t7)
-/* 0BB0 */ lw     $t9, 0x18($t8)  # D_8008C9B8[5]
+/* 0BB0 */ lw     $t9, 0x18($t8)  # gDLL_modgfx[5]
 /* 0BB4 */ jalr   $t9
 /* 0BB8 */ nop
 /* 0BBC */ lw     $gp, 0x18($sp)
@@ -871,10 +871,10 @@ glabel MediumBasket_free
 /* 0BEC */ lw     $a0, 0x8($t0)
 /* 0BF0 */ beql   $a0, $zero, .LC20
 /* 0BF4 */ lw     $ra, 0x1C($sp)
-/* 0BF8 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0BF8 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0BFC */ lw     $t1, 0x0($t1)
 /* 0C00 */ lw     $t2, 0x0($t1)
-/* 0C04 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0C04 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ lw     $t3, 0x24($sp)
@@ -966,14 +966,14 @@ glabel MediumBasket_func_C50
 /* 0D3C */ lw     $gp, 0x64($sp)
 /* 0D40 */ or     $s0, $v0, $zero
 /* 0D44 */ addiu  $a0, $zero, -0x7F
-/* 0D48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D48 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D4C */ addiu  $a1, $zero, 0x7E
 /* 0D50 */ jalr   $t9
 /* 0D54 */ nop
 /* 0D58 */ lw     $gp, 0x64($sp)
 /* 0D5C */ sb     $v0, 0x18($s0)
 /* 0D60 */ addiu  $a0, $zero, -0xA
-/* 0D64 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D64 */ lw     $t9, GOT_mathRnd($gp)
 /* 0D68 */ addiu  $a1, $zero, 0xA
 /* 0D6C */ jalr   $t9
 /* 0D70 */ nop
@@ -987,7 +987,7 @@ glabel MediumBasket_func_C50
 /* 0D90 */ swc1   $f10, 0x8($s0)
 /* 0D94 */ lwc1   $f16, 0x10($s1)
 /* 0D98 */ swc1   $f16, 0xC($s0)
-/* 0D9C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D9C */ lw     $t9, GOT_mathRnd($gp)
 /* 0DA0 */ jalr   $t9
 /* 0DA4 */ nop
 /* 0DA8 */ mtc1   $v0, $f18
@@ -1063,7 +1063,7 @@ glabel MediumBasket_func_C50
 /* 0EBC */ swc1   $f10, 0x24($s0)
 /* 0EC0 */ swc1   $f18, 0x2C($s0)
 .LEC4:
-/* 0EC4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0EC4 */ lw     $t9, GOT_mathRnd($gp)
 /* 0EC8 */ or     $a0, $zero, $zero
 /* 0ECC */ addiu  $a1, $zero, 0x19
 /* 0ED0 */ jalr   $t9
@@ -1078,7 +1078,7 @@ glabel MediumBasket_func_C50
 /* 0EF4 */ sub.s  $f16, $f20, $f10
 /* 0EF8 */ mul.s  $f18, $f4, $f16
 /* 0EFC */ swc1   $f18, 0x24($s0)
-/* 0F00 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F00 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F04 */ jalr   $t9
 /* 0F08 */ nop
 /* 0F0C */ mtc1   $v0, $f8
@@ -1092,7 +1092,7 @@ glabel MediumBasket_func_C50
 /* 0F2C */ sub.s  $f16, $f20, $f4
 /* 0F30 */ mul.s  $f18, $f6, $f16
 /* 0F34 */ swc1   $f18, 0x2C($s0)
-/* 0F38 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F38 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F3C */ swc1   $f22, 0x9C($sp)
 /* 0F40 */ swc1   $f22, 0xA0($sp)
 /* 0F44 */ swc1   $f22, 0xA4($sp)
@@ -1103,14 +1103,14 @@ glabel MediumBasket_func_C50
 /* 0F58 */ lw     $gp, 0x64($sp)
 /* 0F5C */ sh     $v0, 0x90($sp)
 /* 0F60 */ or     $a0, $s3, $zero
-/* 0F64 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0F64 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0F68 */ addiu  $a1, $s0, 0x24
 /* 0F6C */ jalr   $t9
 /* 0F70 */ nop
 /* 0F74 */ lw     $gp, 0x64($sp)
 /* 0F78 */ lwc1   $f14, 0x2C($s0)
 /* 0F7C */ lwc1   $f12, 0x24($s0)
-/* 0F80 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0F80 */ lw     $t9, GOT_arctan2f($gp)
 /* 0F84 */ neg.s  $f14, $f14
 /* 0F88 */ jalr   $t9
 /* 0F8C */ nop
@@ -1139,7 +1139,7 @@ glabel MediumBasket_func_C50
 /* 0FDC */ lw     $gp, 0x64($sp)
 /* 0FE0 */ or     $s0, $v0, $zero
 /* 0FE4 */ addiu  $a0, $zero, -0x7F
-/* 0FE8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0FE8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0FEC */ addiu  $a1, $zero, 0x7E
 /* 0FF0 */ jalr   $t9
 /* 0FF4 */ nop
@@ -1192,7 +1192,7 @@ glabel MediumBasket_func_C50
 /* 10B0 */ swc1   $f8, 0x24($s0)
 /* 10B4 */ swc1   $f4, 0x2C($s0)
 .L10B8:
-/* 10B8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10B8 */ lw     $t9, GOT_mathRnd($gp)
 /* 10BC */ or     $a0, $zero, $zero
 /* 10C0 */ addiu  $a1, $zero, 0x19
 /* 10C4 */ jalr   $t9
@@ -1207,7 +1207,7 @@ glabel MediumBasket_func_C50
 /* 10E8 */ sub.s  $f10, $f20, $f8
 /* 10EC */ mul.s  $f4, $f6, $f10
 /* 10F0 */ swc1   $f4, 0x24($s0)
-/* 10F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 10F8 */ jalr   $t9
 /* 10FC */ nop
 /* 1100 */ mtc1   $v0, $f18
@@ -1221,7 +1221,7 @@ glabel MediumBasket_func_C50
 /* 1120 */ sub.s  $f10, $f20, $f6
 /* 1124 */ mul.s  $f4, $f16, $f10
 /* 1128 */ swc1   $f4, 0x2C($s0)
-/* 112C */ lw     $t9, GOT_func_800155C4($gp)
+/* 112C */ lw     $t9, GOT_mathRnd($gp)
 /* 1130 */ swc1   $f22, 0x9C($sp)
 /* 1134 */ swc1   $f22, 0xA0($sp)
 /* 1138 */ swc1   $f22, 0xA4($sp)
@@ -1232,14 +1232,14 @@ glabel MediumBasket_func_C50
 /* 114C */ lw     $gp, 0x64($sp)
 /* 1150 */ sh     $v0, 0x90($sp)
 /* 1154 */ or     $a0, $s3, $zero
-/* 1158 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1158 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 115C */ addiu  $a1, $s0, 0x24
 /* 1160 */ jalr   $t9
 /* 1164 */ nop
 /* 1168 */ lw     $gp, 0x64($sp)
 /* 116C */ lwc1   $f14, 0x2C($s0)
 /* 1170 */ lwc1   $f12, 0x24($s0)
-/* 1174 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1174 */ lw     $t9, GOT_arctan2f($gp)
 /* 1178 */ neg.s  $f14, $f14
 /* 117C */ jalr   $t9
 /* 1180 */ nop
@@ -1268,7 +1268,7 @@ glabel MediumBasket_func_C50
 /* 11D0 */ lw     $gp, 0x64($sp)
 /* 11D4 */ or     $s0, $v0, $zero
 /* 11D8 */ addiu  $a0, $zero, -0x7F
-/* 11DC */ lw     $t9, GOT_func_800155C4($gp)
+/* 11DC */ lw     $t9, GOT_mathRnd($gp)
 /* 11E0 */ addiu  $a1, $zero, 0x7E
 /* 11E4 */ jalr   $t9
 /* 11E8 */ nop
@@ -1320,7 +1320,7 @@ glabel MediumBasket_func_C50
 /* 12A0 */ swc1   $f18, 0x24($s0)
 /* 12A4 */ swc1   $f6, 0x2C($s0)
 .L12A8:
-/* 12A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 12A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 12AC */ or     $a0, $zero, $zero
 /* 12B0 */ addiu  $a1, $zero, 0x19
 /* 12B4 */ jalr   $t9
@@ -1335,7 +1335,7 @@ glabel MediumBasket_func_C50
 /* 12D8 */ sub.s  $f8, $f20, $f18
 /* 12DC */ mul.s  $f6, $f16, $f8
 /* 12E0 */ swc1   $f6, 0x24($s0)
-/* 12E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 12E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 12E8 */ jalr   $t9
 /* 12EC */ nop
 /* 12F0 */ mtc1   $v0, $f4
@@ -1349,7 +1349,7 @@ glabel MediumBasket_func_C50
 /* 1310 */ sub.s  $f8, $f20, $f16
 /* 1314 */ mul.s  $f6, $f10, $f8
 /* 1318 */ swc1   $f6, 0x2C($s0)
-/* 131C */ lw     $t9, GOT_func_800155C4($gp)
+/* 131C */ lw     $t9, GOT_mathRnd($gp)
 /* 1320 */ swc1   $f22, 0x9C($sp)
 /* 1324 */ swc1   $f22, 0xA0($sp)
 /* 1328 */ swc1   $f22, 0xA4($sp)
@@ -1360,14 +1360,14 @@ glabel MediumBasket_func_C50
 /* 133C */ lw     $gp, 0x64($sp)
 /* 1340 */ sh     $v0, 0x90($sp)
 /* 1344 */ or     $a0, $s3, $zero
-/* 1348 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1348 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 134C */ addiu  $a1, $s0, 0x24
 /* 1350 */ jalr   $t9
 /* 1354 */ nop
 /* 1358 */ lw     $gp, 0x64($sp)
 /* 135C */ lwc1   $f14, 0x2C($s0)
 /* 1360 */ lwc1   $f12, 0x24($s0)
-/* 1364 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1364 */ lw     $t9, GOT_arctan2f($gp)
 /* 1368 */ neg.s  $f14, $f14
 /* 136C */ jalr   $t9
 /* 1370 */ nop
@@ -1396,7 +1396,7 @@ glabel MediumBasket_func_C50
 /* 13C0 */ lw     $gp, 0x64($sp)
 /* 13C4 */ or     $s0, $v0, $zero
 /* 13C8 */ addiu  $a0, $zero, -0x7F
-/* 13CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 13CC */ lw     $t9, GOT_mathRnd($gp)
 /* 13D0 */ addiu  $a1, $zero, 0x7E
 /* 13D4 */ jalr   $t9
 /* 13D8 */ nop
@@ -1448,7 +1448,7 @@ glabel MediumBasket_func_C50
 /* 1490 */ swc1   $f4, 0x24($s0)
 /* 1494 */ swc1   $f16, 0x2C($s0)
 .L1498:
-/* 1498 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1498 */ lw     $t9, GOT_mathRnd($gp)
 /* 149C */ or     $a0, $zero, $zero
 /* 14A0 */ addiu  $a1, $zero, 0x19
 /* 14A4 */ jalr   $t9
@@ -1463,7 +1463,7 @@ glabel MediumBasket_func_C50
 /* 14C8 */ sub.s  $f18, $f20, $f4
 /* 14CC */ mul.s  $f16, $f10, $f18
 /* 14D0 */ swc1   $f16, 0x24($s0)
-/* 14D4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 14D4 */ lw     $t9, GOT_mathRnd($gp)
 /* 14D8 */ jalr   $t9
 /* 14DC */ nop
 /* 14E0 */ mtc1   $v0, $f6
@@ -1477,7 +1477,7 @@ glabel MediumBasket_func_C50
 /* 1500 */ sub.s  $f18, $f20, $f10
 /* 1504 */ mul.s  $f16, $f8, $f18
 /* 1508 */ swc1   $f16, 0x2C($s0)
-/* 150C */ lw     $t9, GOT_func_800155C4($gp)
+/* 150C */ lw     $t9, GOT_mathRnd($gp)
 /* 1510 */ swc1   $f22, 0x9C($sp)
 /* 1514 */ swc1   $f22, 0xA0($sp)
 /* 1518 */ swc1   $f22, 0xA4($sp)
@@ -1488,14 +1488,14 @@ glabel MediumBasket_func_C50
 /* 152C */ lw     $gp, 0x64($sp)
 /* 1530 */ sh     $v0, 0x90($sp)
 /* 1534 */ or     $a0, $s3, $zero
-/* 1538 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1538 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 153C */ addiu  $a1, $s0, 0x24
 /* 1540 */ jalr   $t9
 /* 1544 */ nop
 /* 1548 */ lw     $gp, 0x64($sp)
 /* 154C */ lwc1   $f14, 0x2C($s0)
 /* 1550 */ lwc1   $f12, 0x24($s0)
-/* 1554 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1554 */ lw     $t9, GOT_arctan2f($gp)
 /* 1558 */ neg.s  $f14, $f14
 /* 155C */ jalr   $t9
 /* 1560 */ nop

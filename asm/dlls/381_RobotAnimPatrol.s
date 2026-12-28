@@ -22,15 +22,15 @@ got_import func_8003CD7C, 0x1C
 got_import func_800233F4, 0x20
 got_import func_800213EC, 0x24
 got_import func_80004464, 0x28
-got_import func_800155C4, 0x2C
+got_import mathRnd, 0x2C
 got_import func_80023D30, 0x30
-got_import D_8008C9F0, 0x34
+got_import gDLL_objcollide, 0x34
 got_import func_80030EF0, 0x38
 got_import func_8002674C, 0x3C
 got_import func_80060B20, 0x40
 got_import D_8008C950, 0x44
 got_import func_80025F40, 0x48
-got_import D_8008C9A4, 0x4C
+got_import gDLL_amsfx, 0x4C
 got_import func_80023914, 0x50
 got_import func_80035000, 0x54
 got_import func_8001943C, 0x58
@@ -38,17 +38,17 @@ got_import func_80019730, 0x5C
 got_import D_80092A70, 0x60
 got_import D_80092A74, 0x64
 got_import func_800456AC, 0x68
-got_import func_80015DAC, 0x6C
+got_import vec3fRotate, 0x6C
 got_import func_80022338, 0x70
 got_import func_80031080, 0x74
 got_import func_800323C4, 0x78
-got_import func_800160E0, 0x7C
-got_import func_80016110, 0x80
+got_import arctan2f, 0x7C
+got_import sinCosF_A, 0x80
 got_import D_8008C958, 0x84
 got_import sqrtf, 0x88
-got_import func_80015E64, 0x8C
+got_import vec3fRotateYpr, 0x8C
 got_import dllLoad, 0x90
-got_import D_8008C9C4, 0x94
+got_import gDLL_partfx, 0x94
 got_import dllFree, 0x98
 got_import func_80024108, 0x9C
 got_import func_80034804, 0xA0
@@ -61,7 +61,7 @@ got_import func_80041328, 0xB8
 got_import func_800032C4, 0xBC
 got_import bcopy, 0xC0
 got_import func_800418E8, 0xC4
-got_import func_80016144, 0xC8
+got_import sinCosF_B, 0xC8
 got_import func_8002AD3C, 0xCC
 got_import func_80031980, 0xD0
 got_import func_80014670, 0xD4
@@ -308,7 +308,7 @@ glabel RobotAnimPatrol_setup
 /* 030C */ sh     $zero, 0x3C($s0)
 /* 0310 */ sb     $zero, 0x52($s0)
 /* 0314 */ swc1   $f8, 0x24($s0)
-/* 0318 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0318 */ lw     $t9, GOT_mathRnd($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x28($sp)
@@ -345,20 +345,20 @@ glabel RobotAnimPatrol_setup
 /* 03A0 */ lw     $gp, 0x28($sp)
 /* 03A4 */ addiu  $a0, $s0, 0xBC
 /* 03A8 */ sw     $a0, 0x34($sp)
-/* 03AC */ lw     $t4, GOT_D_8008C9F0($gp)
+/* 03AC */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 03B0 */ lui    $a2, 0x4
 /* 03B4 */ ori    $a2, $a2, 0x83
 /* 03B8 */ lw     $t4, 0x0($t4)
 /* 03BC */ or     $a1, $zero, $zero
 /* 03C0 */ addiu  $a3, $zero, 0x1
 /* 03C4 */ lw     $t5, 0x0($t4)
-/* 03C8 */ lw     $t9, 0x4($t5)  # D_8008C9F0[0]
+/* 03C8 */ lw     $t9, 0x4($t5)  # gDLL_objcollide[0]
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x28($sp)
 /* 03D8 */ addiu  $t6, $sp, 0x3B
 /* 03DC */ sw     $t6, 0x10($sp)
-/* 03E0 */ lw     $t7, GOT_D_8008C9F0($gp)
+/* 03E0 */ lw     $t7, GOT_gDLL_objcollide($gp)
 /* 03E4 */ lw     $a2, GOT_data($gp)
 /* 03E8 */ lw     $a3, GOT_data($gp)
 /* 03EC */ lw     $t7, 0x0($t7)
@@ -367,7 +367,7 @@ glabel RobotAnimPatrol_setup
 /* 03F8 */ lw     $t8, 0x0($t7)
 /* 03FC */ addiu  $a2, $a2, %lo(data_20)
 /* 0400 */ addiu  $a3, $a3, %lo(data_2C)
-/* 0404 */ lw     $t9, 0xC($t8)  # D_8008C9F0[2]
+/* 0404 */ lw     $t9, 0xC($t8)  # gDLL_objcollide[2]
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x28($sp)
@@ -520,15 +520,15 @@ glabel RobotAnimPatrol_update
 /* 062C */ lw     $gp, 0x30($sp)
 /* 0630 */ beqz   $a0, .L654
 /* 0634 */ nop
-/* 0638 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 0638 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 063C */ lw     $t9, 0x0($t9)
 /* 0640 */ lw     $t0, 0x0($t9)
-/* 0644 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0644 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x30($sp)
 .L654:
-/* 0654 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0654 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0658 */ sw     $zero, 0x10($sp)
 /* 065C */ sw     $zero, 0x14($sp)
 /* 0660 */ lw     $t1, 0x0($t1)
@@ -537,7 +537,7 @@ glabel RobotAnimPatrol_update
 /* 066C */ lw     $t2, 0x0($t1)
 /* 0670 */ addiu  $a1, $zero, 0xB16
 /* 0674 */ addiu  $a2, $zero, 0x7F
-/* 0678 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0678 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 067C */ addiu  $a3, $s0, 0x4C
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
@@ -732,7 +732,7 @@ glabel RobotAnimPatrol_print
 /* 0944 */ swc1   $f0, 0x0($a1)
 /* 0948 */ swc1   $f0, 0x8($a1)
 /* 094C */ swc1   $f18, 0x4($a1)
-/* 0950 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0950 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0954 */ sw     $a1, 0x34($sp)
 /* 0958 */ sw     $a0, 0x40($sp)
 /* 095C */ jalr   $t9
@@ -855,11 +855,11 @@ glabel RobotAnimPatrol_free
 .LB0C:
 /* 0B0C */ beql   $a0, $zero, .LB3C
 /* 0B10 */ lw     $a0, 0x44($v0)
-/* 0B14 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0B14 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0B18 */ sw     $v0, 0x24($sp)
 /* 0B1C */ lw     $t7, 0x0($t7)
 /* 0B20 */ lw     $t8, 0x0($t7)
-/* 0B24 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0B24 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0B28 */ jalr   $t9
 /* 0B2C */ nop
 /* 0B30 */ lw     $gp, 0x18($sp)
@@ -868,10 +868,10 @@ glabel RobotAnimPatrol_free
 .LB3C:
 /* 0B3C */ beqz   $a0, .LB60
 /* 0B40 */ nop
-/* 0B44 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0B44 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0B48 */ lw     $t0, 0x0($t0)
 /* 0B4C */ lw     $t1, 0x0($t0)
-/* 0B50 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0B50 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
 /* 0B5C */ lw     $gp, 0x18($sp)
@@ -1153,10 +1153,10 @@ glabel RobotAnimPatrol_func_BC4
 /* 0F44 */ lw     $a0, 0x4C($s2)
 /* 0F48 */ beql   $a0, $zero, .LF74
 /* 0F4C */ lh     $t2, 0x320($s2)
-/* 0F50 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0F50 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0F54 */ lw     $t0, 0x0($s0)
 /* 0F58 */ lw     $t1, 0x0($t0)
-/* 0F5C */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 0F5C */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 0F60 */ jalr   $t9
 /* 0F64 */ nop
 /* 0F68 */ lw     $gp, 0x38($sp)
@@ -1164,7 +1164,7 @@ glabel RobotAnimPatrol_func_BC4
 .LF70:
 /* 0F70 */ lh     $t2, 0x320($s2)
 .LF74:
-/* 0F74 */ lw     $s0, GOT_D_8008C9A4($gp)
+/* 0F74 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0F78 */ slti   $at, $t2, 0x29
 /* 0F7C */ bnel   $at, $zero, .LF90
 /* 0F80 */ lbu    $t3, 0xAB($s2)
@@ -1193,7 +1193,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 0FD0 */ lw     $t8, 0x0($t7)
 /* 0FD4 */ or     $a0, $s3, $zero
 /* 0FD8 */ addiu  $a1, $zero, 0x130
-/* 0FDC */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0FDC */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0FE0 */ addiu  $a2, $zero, 0x7F
 /* 0FE4 */ addiu  $a3, $s2, 0x44
 /* 0FE8 */ jalr   $t9
@@ -1208,7 +1208,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 1008 */ lh     $t3, 0x40($s2)
 /* 100C */ bgezl  $t3, .L1084
 /* 1010 */ lw     $a0, 0x48($s2)
-/* 1014 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1014 */ lw     $t9, GOT_mathRnd($gp)
 /* 1018 */ addiu  $a0, $zero, 0xF0
 /* 101C */ addiu  $a1, $zero, 0x258
 /* 1020 */ jalr   $t9
@@ -1216,7 +1216,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 1028 */ lw     $gp, 0x38($sp)
 /* 102C */ sh     $v0, 0x40($s2)
 /* 1030 */ or     $a0, $zero, $zero
-/* 1034 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1034 */ lw     $t9, GOT_mathRnd($gp)
 /* 1038 */ addiu  $a1, $zero, 0x1
 /* 103C */ jalr   $t9
 /* 1040 */ nop
@@ -1227,7 +1227,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 1054 */ lw     $t6, 0x0($t5)
 /* 1058 */ addiu  $a1, $v0, 0x131
 /* 105C */ andi   $t4, $a1, 0xFFFF
-/* 1060 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 1060 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 1064 */ or     $a1, $t4, $zero
 /* 1068 */ lw     $gp, 0x38($sp)
 /* 106C */ or     $a0, $s3, $zero
@@ -1241,7 +1241,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 1088 */ lb     $t2, 0x12($s2)
 /* 108C */ lw     $t7, 0x0($s0)
 /* 1090 */ lw     $t8, 0x0($t7)
-/* 1094 */ lw     $t9, 0x24($t8)  # D_8008C9A4[8]
+/* 1094 */ lw     $t9, 0x24($t8)  # gDLL_amsfx[8]
 /* 1098 */ jalr   $t9
 /* 109C */ nop
 /* 10A0 */ bnez   $v0, .L10C8
@@ -1249,7 +1249,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 10A8 */ lw     $t0, 0x0($s0)
 /* 10AC */ lw     $a0, 0x48($s2)
 /* 10B0 */ lw     $t1, 0x0($t0)
-/* 10B4 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 10B4 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 10B8 */ jalr   $t9
 /* 10BC */ nop
 /* 10C0 */ lw     $gp, 0x38($sp)
@@ -1269,7 +1269,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 10F0 */ lwc1   $f16, 0x14($v0)
 /* 10F4 */ lwc1   $f18, 0x14($s3)
 /* 10F8 */ sub.s  $f0, $f8, $f10
-/* 10FC */ lw     $t9, GOT_func_800160E0($gp)
+/* 10FC */ lw     $t9, GOT_arctan2f($gp)
 /* 1100 */ sub.s  $f2, $f16, $f18
 /* 1104 */ neg.s  $f12, $f0
 /* 1108 */ jalr   $t9
@@ -1325,7 +1325,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 11C4 */ nop
 /* 11C8 */ bc1f   .L1258
 /* 11CC */ nop
-/* 11D0 */ lw     $t9, GOT_func_80016110($gp)
+/* 11D0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 11D4 */ lh     $a0, 0xA4($s2)
 /* 11D8 */ jalr   $t9
 /* 11DC */ nop
@@ -1344,7 +1344,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 1210 */ slt    $at, $s0, $at
 /* 1214 */ bnel   $at, $zero, .L1250
 /* 1218 */ lui    $a1, 0xFFFF
-/* 121C */ lw     $t9, GOT_func_800155C4($gp)
+/* 121C */ lw     $t9, GOT_mathRnd($gp)
 /* 1220 */ addiu  $a0, $zero, 0xF
 /* 1224 */ addiu  $a1, $zero, 0x23
 /* 1228 */ jalr   $t9
@@ -1762,7 +1762,7 @@ glabel RobotAnimPatrol_func_16FC
 /* 183C */ mov.s  $f14, $f0
 /* 1840 */ lw     $t9, 0x0($v0)
 /* 1844 */ lh     $t0, 0x0($t9)
-/* 1848 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1848 */ lw     $t9, GOT_arctan2f($gp)
 /* 184C */ negu   $t1, $t0
 /* 1850 */ sh     $t1, 0x28($sp)
 /* 1854 */ jalr   $t9
@@ -1770,7 +1770,7 @@ glabel RobotAnimPatrol_func_16FC
 /* 185C */ lw     $gp, 0x18($sp)
 /* 1860 */ sh     $v0, 0x2A($sp)
 /* 1864 */ sh     $zero, 0x2C($sp)
-/* 1868 */ lw     $t9, GOT_func_80015E64($gp)
+/* 1868 */ lw     $t9, GOT_vec3fRotateYpr($gp)
 /* 186C */ addiu  $a0, $sp, 0x28
 /* 1870 */ addiu  $a1, $sp, 0x5C
 /* 1874 */ jalr   $t9
@@ -1833,7 +1833,7 @@ glabel RobotAnimPatrol_func_1928
 /* 1940 */ sw     $ra, 0x2C($sp)
 /* 1944 */ sw     $gp, 0x28($sp)
 /* 1948 */ sw     $a0, 0x70($sp)
-/* 194C */ lw     $t9, GOT_func_800155C4($gp)
+/* 194C */ lw     $t9, GOT_mathRnd($gp)
 /* 1950 */ or     $a0, $zero, $zero
 /* 1954 */ addiu  $a1, $zero, 0xC8
 /* 1958 */ jalr   $t9
@@ -1846,7 +1846,7 @@ glabel RobotAnimPatrol_func_1928
 /* 1974 */ lw     $gp, 0x28($sp)
 /* 1978 */ sw     $zero, 0x10($sp)
 /* 197C */ sw     $zero, 0x14($sp)
-/* 1980 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 1980 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 1984 */ sw     $zero, 0x18($sp)
 /* 1988 */ div.s  $f10, $f6, $f8
 /* 198C */ lw     $t7, 0x0($t7)
@@ -1856,20 +1856,20 @@ glabel RobotAnimPatrol_func_1928
 /* 199C */ or     $a3, $zero, $zero
 /* 19A0 */ swc1   $f10, 0x6C($sp)
 /* 19A4 */ lw     $t8, 0x0($t7)
-/* 19A8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 19A8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 19AC */ jalr   $t9
 /* 19B0 */ nop
 /* 19B4 */ lw     $gp, 0x28($sp)
 /* 19B8 */ lui    $at, 0x3F80
 /* 19BC */ mtc1   $at, $f16
-/* 19C0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 19C0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 19C4 */ lwc1   $f18, 0x6C($sp)
 /* 19C8 */ or     $a0, $zero, $zero
 /* 19CC */ lw     $t0, 0x0($t0)
 /* 19D0 */ add.s  $f4, $f16, $f18
 /* 19D4 */ lw     $t1, 0x0($t0)
 /* 19D8 */ mfc1   $a1, $f4
-/* 19DC */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 19DC */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 19E0 */ jalr   $t9
 /* 19E4 */ nop
 /* 19E8 */ lwc1   $f6, 0x90($s0)
@@ -1921,7 +1921,7 @@ glabel RobotAnimPatrol_func_1928
 /* 1AA0 */ lw     $gp, 0x28($sp)
 /* 1AA4 */ addiu  $t6, $zero, -0x1
 /* 1AA8 */ sw     $t6, 0x10($sp)
-/* 1AAC */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 1AAC */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 1AB0 */ sw     $zero, 0x14($sp)
 /* 1AB4 */ lw     $a0, 0x70($sp)
 /* 1AB8 */ lw     $t7, 0x0($t7)
@@ -1929,7 +1929,7 @@ glabel RobotAnimPatrol_func_1928
 /* 1AC0 */ addiu  $a2, $sp, 0x54
 /* 1AC4 */ lw     $t8, 0x0($t7)
 /* 1AC8 */ addiu  $a3, $zero, 0x1
-/* 1ACC */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1ACC */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1AD0 */ jalr   $t9
 /* 1AD4 */ nop
 /* 1AD8 */ beqz   $s0, .L1AF4
@@ -2061,7 +2061,7 @@ glabel RobotAnimPatrol_func_1BD4
 /* 1CB0 */ lw     $gp, 0x18($sp)
 /* 1CB4 */ lwc1   $f12, 0x34($sp)
 /* 1CB8 */ mov.s  $f14, $f0
-/* 1CBC */ lw     $t9, GOT_func_800160E0($gp)
+/* 1CBC */ lw     $t9, GOT_arctan2f($gp)
 /* 1CC0 */ jalr   $t9
 /* 1CC4 */ nop
 /* 1CC8 */ lw     $a2, 0x44($sp)
@@ -2405,14 +2405,14 @@ glabel RobotAnimPatrol_func_1F60
 /* 21E8 */ lw     $gp, 0x30($sp)
 /* 21EC */ swc1   $f0, 0x7C($sp)
 /* 21F0 */ lwc1   $f14, 0x74($s0)
-/* 21F4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 21F4 */ lw     $t9, GOT_arctan2f($gp)
 /* 21F8 */ lwc1   $f12, 0x6C($s0)
 /* 21FC */ jalr   $t9
 /* 2200 */ nop
 /* 2204 */ lw     $gp, 0x30($sp)
 /* 2208 */ sh     $v0, 0x84($sp)
 /* 220C */ lwc1   $f12, 0x70($s0)
-/* 2210 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2210 */ lw     $t9, GOT_arctan2f($gp)
 /* 2214 */ lwc1   $f14, 0x7C($sp)
 /* 2218 */ jalr   $t9
 /* 221C */ nop
@@ -2479,7 +2479,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 2310 */ lw     $gp, 0x30($sp)
 /* 2314 */ swc1   $f0, 0x7C($sp)
 /* 2318 */ lh     $a0, 0x86($sp)
-/* 231C */ lw     $t9, GOT_func_80016144($gp)
+/* 231C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 2320 */ jalr   $t9
 /* 2324 */ nop
 /* 2328 */ lwc1   $f18, 0x7C($sp)
@@ -2860,7 +2860,7 @@ glabel RobotAnimPatrol_func_2890
 /* 28B8 */ addiu  $at, $zero, 0x1
 /* 28BC */ bne    $a2, $at, .L29C4
 /* 28C0 */ addiu  $t6, $zero, 0x2
-/* 28C4 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 28C4 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 28C8 */ sb     $t6, 0xAB($s0)
 /* 28CC */ addiu  $t7, $zero, -0x1
 /* 28D0 */ lw     $t8, 0x0($t8)
@@ -2869,7 +2869,7 @@ glabel RobotAnimPatrol_func_2890
 /* 28DC */ lw     $t9, 0x0($t8)
 /* 28E0 */ or     $a0, $s1, $zero
 /* 28E4 */ addiu  $a1, $zero, 0x355
-/* 28E8 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 28E8 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 28EC */ or     $a2, $zero, $zero
 /* 28F0 */ or     $a3, $zero, $zero
 /* 28F4 */ jalr   $t9
@@ -2879,7 +2879,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2904 */ lw     $gp, 0x30($sp)
 /* 2908 */ or     $a0, $zero, $zero
 /* 290C */ swc1   $f4, 0x28($s1)
-/* 2910 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2910 */ lw     $t9, GOT_mathRnd($gp)
 /* 2914 */ addiu  $a1, $zero, 0x46
 /* 2918 */ jalr   $t9
 /* 291C */ nop
@@ -2892,7 +2892,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2938 */ addiu  $a1, $zero, 0x46
 /* 293C */ sub.s  $f16, $f8, $f10
 /* 2940 */ swc1   $f16, 0xAC($s0)
-/* 2944 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2944 */ lw     $t9, GOT_mathRnd($gp)
 /* 2948 */ jalr   $t9
 /* 294C */ nop
 /* 2950 */ lw     $gp, 0x30($sp)
@@ -2931,7 +2931,7 @@ glabel RobotAnimPatrol_func_2890
 /* 29D0 */ addiu  $t0, $v0, 0x1
 /* 29D4 */ bnez   $v1, .L2AD0
 /* 29D8 */ sb     $t0, 0xAB($s0)
-/* 29DC */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 29DC */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 29E0 */ addiu  $t1, $zero, -0x1
 /* 29E4 */ sw     $t1, 0x10($sp)
 /* 29E8 */ lw     $t2, 0x0($t2)
@@ -2940,14 +2940,14 @@ glabel RobotAnimPatrol_func_2890
 /* 29F4 */ lw     $t3, 0x0($t2)
 /* 29F8 */ addiu  $a1, $zero, 0x355
 /* 29FC */ or     $a2, $zero, $zero
-/* 2A00 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 2A00 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 2A04 */ or     $a3, $zero, $zero
 /* 2A08 */ jalr   $t9
 /* 2A0C */ nop
 /* 2A10 */ lw     $gp, 0x30($sp)
 /* 2A14 */ addiu  $t4, $zero, -0x1
 /* 2A18 */ sw     $t4, 0x10($sp)
-/* 2A1C */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 2A1C */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 2A20 */ sw     $zero, 0x14($sp)
 /* 2A24 */ or     $a0, $s1, $zero
 /* 2A28 */ lw     $t5, 0x0($t5)
@@ -2955,7 +2955,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2A30 */ or     $a2, $zero, $zero
 /* 2A34 */ lw     $t6, 0x0($t5)
 /* 2A38 */ or     $a3, $zero, $zero
-/* 2A3C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 2A3C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 2A40 */ jalr   $t9
 /* 2A44 */ nop
 /* 2A48 */ lw     $v1, 0x4C($s1)
@@ -2977,7 +2977,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2A84 */ lw     $gp, 0x30($sp)
 /* 2A88 */ lbu    $t7, 0x358($s0)
 /* 2A8C */ or     $a0, $s1, $zero
-/* 2A90 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 2A90 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 2A94 */ ori    $t8, $t7, 0x1
 /* 2A98 */ sb     $t8, 0x358($s0)
 /* 2A9C */ lw     $t0, 0x0($t0)
@@ -2987,7 +2987,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2AAC */ lw     $t1, 0x0($t0)
 /* 2AB0 */ addiu  $a1, $zero, 0xB19
 /* 2AB4 */ addiu  $a2, $zero, 0x7F
-/* 2AB8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 2AB8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 2ABC */ or     $a3, $zero, $zero
 /* 2AC0 */ jalr   $t9
 /* 2AC4 */ nop
@@ -3068,7 +3068,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2BE4 */ lwc1   $f4, 0xB8($s0)
 /* 2BE8 */ add.s  $f6, $f18, $f4
 /* 2BEC */ swc1   $f6, 0x14($s1)
-/* 2BF0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2BF0 */ lw     $t9, GOT_mathRnd($gp)
 /* 2BF4 */ jalr   $t9
 /* 2BF8 */ nop
 /* 2BFC */ mtc1   $v0, $f8
@@ -3085,7 +3085,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2C28 */ mul.s  $f6, $f18, $f4
 /* 2C2C */ add.s  $f10, $f8, $f6
 /* 2C30 */ swc1   $f10, 0xAC($s0)
-/* 2C34 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2C34 */ lw     $t9, GOT_mathRnd($gp)
 /* 2C38 */ jalr   $t9
 /* 2C3C */ nop
 /* 2C40 */ mtc1   $v0, $f16
@@ -3095,7 +3095,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2C50 */ mtc1   $at, $f4
 /* 2C54 */ lw     $at, GOT_ro($gp)
 /* 2C58 */ lwc1   $f16, 0xB0($s0)
-/* 2C5C */ lw     $t9, GOT_D_8008C9F0($gp)
+/* 2C5C */ lw     $t9, GOT_gDLL_objcollide($gp)
 /* 2C60 */ lwc1   $f6, %lo(ro_B8)($at)
 /* 2C64 */ sub.s  $f8, $f18, $f4
 /* 2C68 */ addiu  $a1, $s0, 0xBC
@@ -3108,43 +3108,43 @@ glabel RobotAnimPatrol_func_2890
 /* 2C84 */ sw     $a1, 0x38($sp)
 /* 2C88 */ lw     $a2, 0x0($a2)
 /* 2C8C */ lw     $t2, 0x0($t9)
-/* 2C90 */ lw     $t9, 0x10($t2)  # D_8008C9F0[3]
+/* 2C90 */ lw     $t9, 0x10($t2)  # gDLL_objcollide[3]
 /* 2C94 */ jalr   $t9
 /* 2C98 */ nop
 /* 2C9C */ lw     $gp, 0x30($sp)
 /* 2CA0 */ or     $a0, $s1, $zero
 /* 2CA4 */ lw     $a1, 0x38($sp)
-/* 2CA8 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 2CA8 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 2CAC */ lw     $t3, 0x0($t3)
 /* 2CB0 */ lw     $t4, 0x0($t3)
-/* 2CB4 */ lw     $t9, 0x14($t4)  # D_8008C9F0[4]
+/* 2CB4 */ lw     $t9, 0x14($t4)  # gDLL_objcollide[4]
 /* 2CB8 */ jalr   $t9
 /* 2CBC */ nop
 /* 2CC0 */ lw     $gp, 0x30($sp)
 /* 2CC4 */ or     $a0, $s1, $zero
 /* 2CC8 */ lw     $a1, 0x38($sp)
-/* 2CCC */ lw     $t5, GOT_D_8008C9F0($gp)
+/* 2CCC */ lw     $t5, GOT_gDLL_objcollide($gp)
 /* 2CD0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2CD4 */ lw     $t5, 0x0($t5)
 /* 2CD8 */ lw     $a2, 0x0($a2)
 /* 2CDC */ lw     $t6, 0x0($t5)
-/* 2CE0 */ lw     $t9, 0x18($t6)  # D_8008C9F0[5]
+/* 2CE0 */ lw     $t9, 0x18($t6)  # gDLL_objcollide[5]
 /* 2CE4 */ jalr   $t9
 /* 2CE8 */ nop
 /* 2CEC */ lb     $t7, 0x318($s0)
 /* 2CF0 */ lw     $gp, 0x30($sp)
 /* 2CF4 */ beqz   $t7, .L2DC4
 /* 2CF8 */ nop
-/* 2CFC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 2CFC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 2D00 */ lw     $a0, 0x48($s0)
 /* 2D04 */ lw     $t8, 0x0($t8)
 /* 2D08 */ lw     $t0, 0x0($t8)
-/* 2D0C */ lw     $t9, 0x24($t0)  # D_8008C9A4[8]
+/* 2D0C */ lw     $t9, 0x24($t0)  # gDLL_amsfx[8]
 /* 2D10 */ jalr   $t9
 /* 2D14 */ nop
 /* 2D18 */ bnez   $v0, .L2D80
 /* 2D1C */ lw     $gp, 0x30($sp)
-/* 2D20 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2D20 */ lw     $t9, GOT_mathRnd($gp)
 /* 2D24 */ or     $a0, $zero, $zero
 /* 2D28 */ addiu  $a1, $zero, 0x1
 /* 2D2C */ jalr   $t9
@@ -3156,7 +3156,7 @@ glabel RobotAnimPatrol_func_2890
 .L2D44:
 /* 2D44 */ addiu  $v1, $zero, 0xB18
 .L2D48:
-/* 2D48 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 2D48 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 2D4C */ sw     $zero, 0x10($sp)
 /* 2D50 */ sw     $zero, 0x14($sp)
 /* 2D54 */ lw     $t1, 0x0($t1)
@@ -3165,13 +3165,13 @@ glabel RobotAnimPatrol_func_2890
 /* 2D60 */ lw     $t2, 0x0($t1)
 /* 2D64 */ andi   $a1, $v1, 0xFFFF
 /* 2D68 */ addiu  $a2, $zero, 0x7F
-/* 2D6C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 2D6C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 2D70 */ addiu  $a3, $s0, 0x48
 /* 2D74 */ jalr   $t9
 /* 2D78 */ nop
 /* 2D7C */ lw     $gp, 0x30($sp)
 .L2D80:
-/* 2D80 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 2D80 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 2D84 */ addiu  $t3, $zero, -0x1
 /* 2D88 */ sw     $t3, 0x10($sp)
 /* 2D8C */ lw     $t4, 0x0($t4)
@@ -3180,7 +3180,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2D98 */ lw     $t5, 0x0($t4)
 /* 2D9C */ addiu  $a1, $zero, 0x355
 /* 2DA0 */ or     $a2, $zero, $zero
-/* 2DA4 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 2DA4 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 2DA8 */ or     $a3, $zero, $zero
 /* 2DAC */ jalr   $t9
 /* 2DB0 */ nop
@@ -3189,14 +3189,14 @@ glabel RobotAnimPatrol_func_2890
 /* 2DBC */ addiu  $t7, $t6, 0x4
 /* 2DC0 */ sb     $t7, 0xAB($s0)
 .L2DC4:
-/* 2DC4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2DC4 */ lw     $t9, GOT_mathRnd($gp)
 /* 2DC8 */ or     $a0, $zero, $zero
 /* 2DCC */ addiu  $a1, $zero, 0x4
 /* 2DD0 */ jalr   $t9
 /* 2DD4 */ nop
 /* 2DD8 */ bnez   $v0, .L2E18
 /* 2DDC */ lw     $gp, 0x30($sp)
-/* 2DE0 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 2DE0 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 2DE4 */ addiu  $t8, $zero, -0x1
 /* 2DE8 */ sw     $t8, 0x10($sp)
 /* 2DEC */ lw     $t0, 0x0($t0)
@@ -3205,13 +3205,13 @@ glabel RobotAnimPatrol_func_2890
 /* 2DF8 */ lw     $t1, 0x0($t0)
 /* 2DFC */ addiu  $a1, $zero, 0x354
 /* 2E00 */ or     $a2, $zero, $zero
-/* 2E04 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 2E04 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 2E08 */ or     $a3, $zero, $zero
 /* 2E0C */ jalr   $t9
 /* 2E10 */ nop
 /* 2E14 */ lw     $gp, 0x30($sp)
 .L2E18:
-/* 2E18 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 2E18 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 2E1C */ addiu  $t2, $zero, -0x1
 /* 2E20 */ sw     $t2, 0x10($sp)
 /* 2E24 */ lw     $t3, 0x0($t3)
@@ -3220,14 +3220,14 @@ glabel RobotAnimPatrol_func_2890
 /* 2E30 */ lw     $t4, 0x0($t3)
 /* 2E34 */ addiu  $a1, $zero, 0x356
 /* 2E38 */ or     $a2, $zero, $zero
-/* 2E3C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 2E3C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 2E40 */ or     $a3, $zero, $zero
 /* 2E44 */ jalr   $t9
 /* 2E48 */ nop
 /* 2E4C */ lw     $gp, 0x30($sp)
 /* 2E50 */ addiu  $t5, $zero, -0x1
 /* 2E54 */ sw     $t5, 0x10($sp)
-/* 2E58 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 2E58 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 2E5C */ sw     $zero, 0x14($sp)
 /* 2E60 */ or     $a0, $s1, $zero
 /* 2E64 */ lw     $t6, 0x0($t6)
@@ -3235,7 +3235,7 @@ glabel RobotAnimPatrol_func_2890
 /* 2E6C */ or     $a2, $zero, $zero
 /* 2E70 */ lw     $t7, 0x0($t6)
 /* 2E74 */ or     $a3, $zero, $zero
-/* 2E78 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 2E78 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 2E7C */ jalr   $t9
 /* 2E80 */ nop
 /* 2E84 */ lw     $gp, 0x30($sp)
@@ -3287,7 +3287,7 @@ glabel RobotAnimPatrol_func_2EAC
 /* 2F24 */ addiu  $a2, $sp, 0x58
 /* 2F28 */ lw     $gp, 0x20($sp)
 .L2F2C:
-/* 2F2C */ lw     $t9, GOT_func_800155C4($gp)
+/* 2F2C */ lw     $t9, GOT_mathRnd($gp)
 /* 2F30 */ addiu  $a0, $zero, 0x8
 /* 2F34 */ addiu  $a1, $zero, 0xC
 /* 2F38 */ jalr   $t9
@@ -3334,7 +3334,7 @@ glabel RobotAnimPatrol_func_2EAC
 /* 2FD4 */ lwc1   $f18, 0x54($sp)
 /* 2FD8 */ lwc1   $f6, 0x58($sp)
 /* 2FDC */ mul.s  $f16, $f10, $f0
-/* 2FE0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 2FE0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 2FE4 */ addiu  $t5, $zero, -0x1
 /* 2FE8 */ mul.s  $f4, $f18, $f0
 /* 2FEC */ lw     $t6, 0x0($t6)
@@ -3349,7 +3349,7 @@ glabel RobotAnimPatrol_func_2EAC
 /* 3010 */ swc1   $f8, 0x40($sp)
 /* 3014 */ lw     $t7, 0x0($t6)
 /* 3018 */ or     $a3, $zero, $zero
-/* 301C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 301C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 3020 */ jalr   $t9
 /* 3024 */ nop
 /* 3028 */ lw     $gp, 0x20($sp)
@@ -3421,7 +3421,7 @@ glabel RobotAnimPatrol_func_3040
 /* 3110 */ lui    $at, 0x44E0
 /* 3114 */ mtc1   $at, $f22
 /* 3118 */ lh     $v1, 0x36($s4)
-/* 311C */ lw     $s7, GOT_D_8008C9C4($gp)
+/* 311C */ lw     $s7, GOT_gDLL_partfx($gp)
 .L3120:
 /* 3120 */ blez   $v1, .L32E0
 /* 3124 */ or     $s1, $zero, $zero
@@ -3442,7 +3442,7 @@ glabel RobotAnimPatrol_func_3040
 /* 315C */ lw     $t3, 0x0($t2)
 /* 3160 */ lw     $gp, 0x54($sp)
 /* 3164 */ lw     $a0, 0x98($sp)
-/* 3168 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 3168 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 316C */ bgez   $s1, .L3180
 /* 3170 */ andi   $a1, $s1, 0x1
 /* 3174 */ beqz   $a1, .L3180
@@ -3458,7 +3458,7 @@ glabel RobotAnimPatrol_func_3040
 /* 3198 */ lw     $gp, 0x54($sp)
 /* 319C */ div    $zero, $fp, $t4
 /* 31A0 */ mflo   $t5
-/* 31A4 */ lw     $t9, GOT_func_80016110($gp)
+/* 31A4 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 31A8 */ bnez   $t4, .L31B4
 /* 31AC */ nop
 /* 31B0 */ break  7
@@ -3483,7 +3483,7 @@ glabel RobotAnimPatrol_func_3040
 /* 31F4 */ lw     $gp, 0x54($sp)
 /* 31F8 */ mov.s  $f20, $f0
 /* 31FC */ or     $a0, $zero, $zero
-/* 3200 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3200 */ lw     $t9, GOT_mathRnd($gp)
 /* 3204 */ addiu  $a1, $zero, 0x600
 /* 3208 */ jalr   $t9
 /* 320C */ nop
@@ -3501,13 +3501,13 @@ glabel RobotAnimPatrol_func_3040
 /* 323C */ nop
 /* 3240 */ sll    $t9, $s3, 16
 /* 3244 */ sra    $s3, $t9, 16
-/* 3248 */ lw     $t9, GOT_func_80016144($gp)
+/* 3248 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 324C */ jalr   $t9
 /* 3250 */ nop
 /* 3254 */ lw     $gp, 0x54($sp)
 /* 3258 */ mov.s  $f20, $f0
 /* 325C */ or     $a0, $zero, $zero
-/* 3260 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3260 */ lw     $t9, GOT_mathRnd($gp)
 /* 3264 */ addiu  $a1, $zero, 0x600
 /* 3268 */ jalr   $t9
 /* 326C */ nop
@@ -3592,14 +3592,14 @@ glabel RobotAnimPatrol_func_334C
 /* 3394 */ lw     $gp, 0x18($sp)
 /* 3398 */ swc1   $f0, 0x24($sp)
 /* 339C */ lwc1   $f12, 0x30($sp)
-/* 33A0 */ lw     $t9, GOT_func_800160E0($gp)
+/* 33A0 */ lw     $t9, GOT_arctan2f($gp)
 /* 33A4 */ lwc1   $f14, 0x28($sp)
 /* 33A8 */ jalr   $t9
 /* 33AC */ nop
 /* 33B0 */ lw     $t6, 0x34($sp)
 /* 33B4 */ lw     $gp, 0x18($sp)
 /* 33B8 */ sh     $v0, 0x0($t6)
-/* 33BC */ lw     $t9, GOT_func_800160E0($gp)
+/* 33BC */ lw     $t9, GOT_arctan2f($gp)
 /* 33C0 */ lwc1   $f14, 0x2C($sp)
 /* 33C4 */ lwc1   $f12, 0x24($sp)
 /* 33C8 */ jalr   $t9
@@ -3622,14 +3622,14 @@ glabel RobotAnimPatrol_func_33E8
 /* 3404 */ sw     $a1, 0x2C($sp)
 /* 3408 */ sw     $a2, 0x30($sp)
 /* 340C */ sw     $a3, 0x34($sp)
-/* 3410 */ lw     $t9, GOT_func_80016110($gp)
+/* 3410 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 3414 */ lh     $a0, 0x2E($sp)
 /* 3418 */ jalr   $t9
 /* 341C */ nop
 /* 3420 */ lw     $gp, 0x18($sp)
 /* 3424 */ swc1   $f0, 0x24($sp)
 /* 3428 */ lh     $a0, 0x2A($sp)
-/* 342C */ lw     $t9, GOT_func_80016144($gp)
+/* 342C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 3430 */ jalr   $t9
 /* 3434 */ nop
 /* 3438 */ lwc1   $f4, 0x24($sp)
@@ -3639,7 +3639,7 @@ glabel RobotAnimPatrol_func_33E8
 /* 3448 */ lw     $gp, 0x18($sp)
 /* 344C */ mul.s  $f10, $f6, $f8
 /* 3450 */ swc1   $f10, 0x0($t6)
-/* 3454 */ lw     $t9, GOT_func_80016144($gp)
+/* 3454 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 3458 */ lh     $a0, 0x2E($sp)
 /* 345C */ jalr   $t9
 /* 3460 */ nop
@@ -3651,14 +3651,14 @@ glabel RobotAnimPatrol_func_33E8
 /* 3478 */ lw     $gp, 0x18($sp)
 /* 347C */ add.s  $f6, $f18, $f4
 /* 3480 */ swc1   $f6, 0x4($t7)
-/* 3484 */ lw     $t9, GOT_func_80016110($gp)
+/* 3484 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 3488 */ lh     $a0, 0x2E($sp)
 /* 348C */ jalr   $t9
 /* 3490 */ nop
 /* 3494 */ lw     $gp, 0x18($sp)
 /* 3498 */ swc1   $f0, 0x24($sp)
 /* 349C */ lh     $a0, 0x2A($sp)
-/* 34A0 */ lw     $t9, GOT_func_80016110($gp)
+/* 34A0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 34A4 */ jalr   $t9
 /* 34A8 */ nop
 /* 34AC */ lwc1   $f8, 0x24($sp)

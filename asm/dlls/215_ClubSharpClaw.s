@@ -17,16 +17,16 @@ dll_export ClubSharpClaw_func_A40  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import func_80030EF0, 0x14
 got_import func_8000F44C, 0x18
-got_import D_8008C9F4, 0x1C
-got_import D_8008C97C, 0x20
+got_import gDLL_gameplay, 0x1C
+got_import gDLL_animseq, 0x20
 got_import func_8002674C, 0x24
-got_import D_8008C9C8, 0x28
+got_import gDLL_objfsa, 0x28
 got_import func_80036FBC, 0x2C
 got_import func_80035000, 0x30
-got_import D_8008CA08, 0x34
+got_import gDLL_scaledump, 0x34
 got_import func_80031080, 0x38
 got_import func_80022338, 0x3C
 got_import func_8002394C, 0x40
@@ -38,21 +38,21 @@ got_import func_80028D2C, 0x54
 got_import func_80026160, 0x58
 got_import D_8008C958, 0x5C
 got_import func_80032C0C, 0x60
-got_import D_8008C9E4, 0x64
+got_import gDLL_curves, 0x64
 got_import sqrtf, 0x68
 got_import func_800053B0, 0x6C
 got_import D_8008C950, 0x70
-got_import func_800160E0, 0x74
-got_import D_8008C9A4, 0x78
-got_import func_800155C4, 0x7C
-got_import D_8008C9C4, 0x80
+got_import arctan2f, 0x74
+got_import gDLL_amsfx, 0x78
+got_import mathRnd, 0x7C
+got_import gDLL_partfx, 0x80
 got_import dllLoad, 0x84
 got_import dllFree, 0x88
 got_import func_80021150, 0x8C
 got_import func_80023D30, 0x90
 got_import func_8002493C, 0x94
 got_import func_80026128, 0x98
-got_import D_8008C978, 0x9C
+got_import gDLL_camcontrol, 0x9C
 got_import func_8003168C, 0xA0
 got_import func_80014670, 0xA4
 got_import bcopy, 0xA8
@@ -290,7 +290,7 @@ glabel ClubSharpClaw_setup
 /* 0288 */ ori    $t8, $v0, 0x8
 /* 028C */ andi   $v0, $t8, 0xFF
 .L290:
-/* 0290 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0290 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0294 */ mtc1   $at, $f4
 /* 0298 */ sw     $t0, 0x10($sp)
 /* 029C */ lw     $t2, 0x0($t2)
@@ -302,7 +302,7 @@ glabel ClubSharpClaw_setup
 /* 02B4 */ lw     $t3, 0x0($t2)
 /* 02B8 */ or     $a2, $s0, $zero
 /* 02BC */ addiu  $a3, $zero, 0x19
-/* 02C0 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 02C0 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x28($sp)
@@ -353,18 +353,18 @@ glabel ClubSharpClaw_control
 /* 0374 */ lw     $t7, 0xDC($s1)
 /* 0378 */ beql   $t7, $zero, .L41C
 /* 037C */ lbu    $v0, 0x3B0($s0)
-/* 0380 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0380 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0384 */ lw     $t8, 0x40($sp)
 /* 0388 */ lw     $t9, 0x0($t9)
 /* 038C */ lw     $a0, 0x14($t8)
 /* 0390 */ lw     $t0, 0x0($t9)
-/* 0394 */ lw     $t9, 0x68($t0)  # D_8008C9F4[25]
+/* 0394 */ lw     $t9, 0x68($t0)  # gDLL_gameplay[25]
 /* 0398 */ jalr   $t9
 /* 039C */ nop
 /* 03A0 */ lw     $gp, 0x38($sp)
 /* 03A4 */ beqz   $v0, .L5CC
 /* 03A8 */ lw     $t1, 0x40($sp)
-/* 03AC */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 03AC */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 03B0 */ lui    $at, 0x41A0
 /* 03B4 */ mtc1   $at, $f4
 /* 03B8 */ lw     $t5, 0x0($t5)
@@ -378,7 +378,7 @@ glabel ClubSharpClaw_control
 /* 03D8 */ lw     $t6, 0x0($t5)
 /* 03DC */ or     $a0, $s1, $zero
 /* 03E0 */ or     $a1, $t1, $zero
-/* 03E4 */ lw     $t9, 0x58($t6)  # D_8008CA0C[21]
+/* 03E4 */ lw     $t9, 0x58($t6)  # gDLL_baddiecontrol[21]
 /* 03E8 */ or     $a2, $s0, $zero
 /* 03EC */ addiu  $a3, $zero, 0x19
 /* 03F0 */ jalr   $t9
@@ -410,13 +410,13 @@ glabel ClubSharpClaw_control
 /* 0454 */ lwc1   $f10, 0x10($a3)
 /* 0458 */ swc1   $f10, 0x14($s1)
 .L45C:
-/* 045C */ lw     $t1, GOT_D_8008C97C($gp)
+/* 045C */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0460 */ lb     $a0, 0x2E($a3)
 /* 0464 */ or     $a1, $s1, $zero
 /* 0468 */ lw     $t1, 0x0($t1)
 /* 046C */ addiu  $a2, $zero, -0x1
 /* 0470 */ lw     $t2, 0x0($t1)
-/* 0474 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 0474 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 0478 */ jalr   $t9
 /* 047C */ nop
 /* 0480 */ lw     $gp, 0x38($sp)
@@ -430,7 +430,7 @@ glabel ClubSharpClaw_control
 /* 049C */ nop
 /* 04A0 */ bnez   $v1, .L508
 /* 04A4 */ addiu  $t4, $s0, 0x3B4
-/* 04A8 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 04A8 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 04AC */ lh     $a3, 0x39E($s0)
 /* 04B0 */ addiu  $t5, $zero, 0x1
 /* 04B4 */ lw     $t6, 0x0($t6)
@@ -442,7 +442,7 @@ glabel ClubSharpClaw_control
 /* 04CC */ lw     $t7, 0x0($t6)
 /* 04D0 */ or     $a0, $s1, $zero
 /* 04D4 */ or     $a1, $s0, $zero
-/* 04D8 */ lw     $t9, 0x28($t7)  # D_8008CA0C[9]
+/* 04D8 */ lw     $t9, 0x28($t7)  # gDLL_baddiecontrol[9]
 /* 04DC */ addiu  $a2, $s0, 0x34C
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
@@ -469,13 +469,13 @@ glabel ClubSharpClaw_control
 /* 0530 */ nop
 /* 0534 */ lw     $gp, 0x38($sp)
 .L538:
-/* 0538 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0538 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 053C */ or     $a0, $s1, $zero
 /* 0540 */ or     $a1, $s0, $zero
 /* 0544 */ lw     $t5, 0x0($t5)
 /* 0548 */ addiu  $a2, $zero, 0x1
 /* 054C */ lw     $t6, 0x0($t5)
-/* 0550 */ lw     $t9, 0x30($t6)  # D_8008CA0C[11]
+/* 0550 */ lw     $t9, 0x30($t6)  # gDLL_baddiecontrol[11]
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ beqz   $v0, .L5CC
@@ -522,7 +522,7 @@ glabel ClubSharpClaw_update
 /* 05EC */ addiu  $sp, $sp, -0x28
 /* 05F0 */ sw     $ra, 0x1C($sp)
 /* 05F4 */ sw     $gp, 0x18($sp)
-/* 05F8 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 05F8 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 05FC */ lw     $a1, 0xB8($a0)
 /* 0600 */ sw     $a0, 0x28($sp)
 /* 0604 */ lw     $t6, 0x0($t6)
@@ -530,7 +530,7 @@ glabel ClubSharpClaw_update
 /* 060C */ lw     $a2, GOT_bss($gp)
 /* 0610 */ lw     $t7, 0x0($t6)
 /* 0614 */ addiu  $a2, $a2, %lo(bss_20)
-/* 0618 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0618 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $t8, 0x20($sp)
@@ -670,13 +670,13 @@ glabel ClubSharpClaw_print
 /* 080C */ nop
 /* 0810 */ bc1fl  .L844
 /* 0814 */ lhu    $v0, 0x3B2($s0)
-/* 0818 */ lw     $t4, GOT_D_8008CA08($gp)
+/* 0818 */ lw     $t4, GOT_gDLL_scaledump($gp)
 /* 081C */ or     $a0, $s1, $zero
 /* 0820 */ addiu  $a1, $zero, 0x52A
 /* 0824 */ lw     $t4, 0x0($t4)
 /* 0828 */ or     $a2, $zero, $zero
 /* 082C */ lw     $t5, 0x0($t4)
-/* 0830 */ lw     $t9, 0xC($t5)  # D_8008CA08[2]
+/* 0830 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
 /* 0834 */ jalr   $t9
 /* 0838 */ nop
 /* 083C */ lw     $gp, 0x28($sp)
@@ -687,35 +687,35 @@ glabel ClubSharpClaw_print
 /* 084C */ andi   $t7, $v0, 0x20
 /* 0850 */ beqz   $t7, .L8AC
 /* 0854 */ nop
-/* 0858 */ lw     $t8, GOT_D_8008CA08($gp)
+/* 0858 */ lw     $t8, GOT_gDLL_scaledump($gp)
 /* 085C */ addiu  $a2, $s0, 0x3E8
 /* 0860 */ sw     $a2, 0x34($sp)
 /* 0864 */ lw     $t8, 0x0($t8)
 /* 0868 */ or     $a0, $s1, $zero
 /* 086C */ addiu  $a1, $zero, 0x330
 /* 0870 */ lw     $t0, 0x0($t8)
-/* 0874 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 0874 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $gp, 0x28($sp)
 /* 0884 */ lw     $a2, 0x34($sp)
 /* 0888 */ or     $a0, $s1, $zero
-/* 088C */ lw     $t1, GOT_D_8008CA08($gp)
+/* 088C */ lw     $t1, GOT_gDLL_scaledump($gp)
 /* 0890 */ addiu  $a1, $zero, 0x330
 /* 0894 */ lw     $t1, 0x0($t1)
 /* 0898 */ lw     $t2, 0x0($t1)
-/* 089C */ lw     $t9, 0xC($t2)  # D_8008CA08[2]
+/* 089C */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
 /* 08A0 */ jalr   $t9
 /* 08A4 */ nop
 /* 08A8 */ lw     $gp, 0x28($sp)
 .L8AC:
-/* 08AC */ lw     $t3, GOT_D_8008CA08($gp)
+/* 08AC */ lw     $t3, GOT_gDLL_scaledump($gp)
 /* 08B0 */ or     $a0, $s1, $zero
 /* 08B4 */ addiu  $a1, $zero, 0x32F
 /* 08B8 */ lw     $t3, 0x0($t3)
 /* 08BC */ addiu  $a2, $s0, 0x3E8
 /* 08C0 */ lw     $t4, 0x0($t3)
-/* 08C4 */ lw     $t9, 0xC($t4)  # D_8008CA08[2]
+/* 08C4 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lw     $gp, 0x28($sp)
@@ -724,24 +724,24 @@ glabel ClubSharpClaw_print
 /* 08D8 */ andi   $t5, $v0, 0x100
 /* 08DC */ beql   $t5, $zero, .L948
 /* 08E0 */ lw     $ra, 0x2C($sp)
-/* 08E4 */ lw     $t6, GOT_D_8008CA08($gp)
+/* 08E4 */ lw     $t6, GOT_gDLL_scaledump($gp)
 /* 08E8 */ addiu  $a2, $s0, 0x3E8
 /* 08EC */ sw     $a2, 0x34($sp)
 /* 08F0 */ lw     $t6, 0x0($t6)
 /* 08F4 */ or     $a0, $s1, $zero
 /* 08F8 */ addiu  $a1, $zero, 0x333
 /* 08FC */ lw     $t7, 0x0($t6)
-/* 0900 */ lw     $t9, 0xC($t7)  # D_8008CA08[2]
+/* 0900 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $gp, 0x28($sp)
 /* 0910 */ lw     $a2, 0x34($sp)
 /* 0914 */ or     $a0, $s1, $zero
-/* 0918 */ lw     $t8, GOT_D_8008CA08($gp)
+/* 0918 */ lw     $t8, GOT_gDLL_scaledump($gp)
 /* 091C */ addiu  $a1, $zero, 0x334
 /* 0920 */ lw     $t8, 0x0($t8)
 /* 0924 */ lw     $t0, 0x0($t8)
-/* 0928 */ lw     $t9, 0xC($t0)  # D_8008CA08[2]
+/* 0928 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
 /* 092C */ jalr   $t9
 /* 0930 */ nop
 /* 0934 */ lhu    $t1, 0x3B2($s0)
@@ -789,13 +789,13 @@ glabel ClubSharpClaw_free
 /* 09C8 */ lw     $gp, 0x18($sp)
 /* 09CC */ sw     $zero, 0xC8($s0)
 .L9D0:
-/* 09D0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 09D0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 09D4 */ or     $a0, $s0, $zero
 /* 09D8 */ lw     $a1, 0x24($sp)
 /* 09DC */ lw     $t7, 0x0($t7)
 /* 09E0 */ addiu  $a2, $zero, 0x20
 /* 09E4 */ lw     $t8, 0x0($t7)
-/* 09E8 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 09E8 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 09EC */ jalr   $t9
 /* 09F0 */ nop
 /* 09F4 */ lw     $gp, 0x18($sp)
@@ -929,14 +929,14 @@ glabel ClubSharpClaw_func_A88
 /* 0BA0 */ b      .LBDC
 /* 0BA4 */ addu   $v0, $v1, $s1
 .LBA8:
-/* 0BA8 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0BA8 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0BAC */ addiu  $a0, $zero, 0x5B
 /* 0BB0 */ addiu  $a1, $zero, 0x4
 /* 0BB4 */ lw     $t4, 0x0($t4)
 /* 0BB8 */ or     $a2, $s4, $zero
 /* 0BBC */ addiu  $a3, $zero, 0x3C
 /* 0BC0 */ lw     $t5, 0x0($t4)
-/* 0BC4 */ lw     $t9, 0x50($t5)  # D_8008C97C[19]
+/* 0BC4 */ lw     $t9, 0x50($t5)  # gDLL_animseq[19]
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ nop
 /* 0BD0 */ lbu    $v1, 0x98($s1)
@@ -952,13 +952,13 @@ glabel ClubSharpClaw_func_A88
 /* 0BF0 */ addiu  $s0, $zero, -0x1
 /* 0BF4 */ beq    $s0, $v0, .LE2C
 /* 0BF8 */ nop
-/* 0BFC */ lw     $s3, GOT_D_8008CA0C($gp)
+/* 0BFC */ lw     $s3, GOT_gDLL_baddiecontrol($gp)
 /* 0C00 */ or     $a0, $s4, $zero
 /* 0C04 */ or     $a1, $s2, $zero
 /* 0C08 */ lw     $t6, 0x0($s3)
 /* 0C0C */ addiu  $a2, $zero, 0x1
 /* 0C10 */ lw     $t7, 0x0($t6)
-/* 0C14 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0C14 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 0C18 */ jalr   $t9
 /* 0C1C */ nop
 /* 0C20 */ bnez   $v0, .LC44
@@ -995,13 +995,13 @@ glabel ClubSharpClaw_func_A88
 /* 0C94 */ nop
 /* 0C98 */ beqz   $v0, .LCCC
 /* 0C9C */ lw     $gp, 0x30($sp)
-/* 0CA0 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 0CA0 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 0CA4 */ lw     $t0, 0x38($sp)
 /* 0CA8 */ or     $a0, $s1, $zero
 /* 0CAC */ lw     $t1, 0x0($t1)
 /* 0CB0 */ lh     $a1, 0x2C($t0)
 /* 0CB4 */ lw     $t2, 0x0($t1)
-/* 0CB8 */ lw     $t9, 0x58($t2)  # D_8008C97C[21]
+/* 0CB8 */ lw     $t9, 0x58($t2)  # gDLL_animseq[21]
 /* 0CBC */ jalr   $t9
 /* 0CC0 */ nop
 /* 0CC4 */ lw     $gp, 0x30($sp)
@@ -1029,7 +1029,7 @@ glabel ClubSharpClaw_func_A88
 /* 0D14 */ lw     $gp, 0x30($sp)
 /* 0D18 */ bne    $t3, $at, .LD70
 /* 0D1C */ addiu  $t4, $zero, 0xB
-/* 0D20 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0D20 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0D24 */ lw     $t5, GOT_bss($gp)
 /* 0D28 */ lw     $t6, GOT_bss($gp)
 /* 0D2C */ sh     $t4, 0x268($s2)
@@ -1041,7 +1041,7 @@ glabel ClubSharpClaw_func_A88
 /* 0D44 */ lw     $t8, 0x0($t7)
 /* 0D48 */ lui    $at, 0x3F80
 /* 0D4C */ mtc1   $at, $f0
-/* 0D50 */ lw     $t9, 0x8($t8)  # D_8008C9C8[1]
+/* 0D50 */ lw     $t9, 0x8($t8)  # gDLL_objfsa[1]
 /* 0D54 */ or     $a0, $s4, $zero
 /* 0D58 */ mfc1   $a2, $f0
 /* 0D5C */ mfc1   $a3, $f0
@@ -1061,7 +1061,7 @@ glabel ClubSharpClaw_func_A88
 /* 0D8C */ lw     $t2, 0x0($t1)
 /* 0D90 */ lw     $a3, GOT_bss($gp)
 /* 0D94 */ or     $a0, $s4, $zero
-/* 0D98 */ lw     $t9, 0x34($t2)  # D_8008CA0C[12]
+/* 0D98 */ lw     $t9, 0x34($t2)  # gDLL_baddiecontrol[12]
 /* 0D9C */ or     $a1, $s1, $zero
 /* 0DA0 */ or     $a2, $s2, $zero
 /* 0DA4 */ jalr   $t9
@@ -1074,7 +1074,7 @@ glabel ClubSharpClaw_func_A88
 /* 0DC0 */ lw     $t4, 0x0($t3)
 /* 0DC4 */ or     $a0, $s4, $zero
 /* 0DC8 */ or     $a1, $s2, $zero
-/* 0DCC */ lw     $t9, 0x2C($t4)  # D_8008CA0C[10]
+/* 0DCC */ lw     $t9, 0x2C($t4)  # gDLL_baddiecontrol[10]
 /* 0DD0 */ addiu  $a3, $zero, 0x1
 /* 0DD4 */ jalr   $t9
 /* 0DD8 */ nop
@@ -1152,7 +1152,7 @@ glabel ClubSharpClaw_func_E88
 /* 0ED8 */ lw     $gp, 0x30($sp)
 /* 0EDC */ lw     $v1, 0x4C($sp)
 /* 0EE0 */ lw     $a0, 0x50($sp)
-/* 0EE4 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 0EE4 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 0EE8 */ addiu  $t8, $v1, 0xE
 /* 0EEC */ addiu  $t9, $v1, 0x10
 /* 0EF0 */ lw     $t0, 0x0($t0)
@@ -1161,7 +1161,7 @@ glabel ClubSharpClaw_func_E88
 /* 0EFC */ lw     $t1, 0x0($t0)
 /* 0F00 */ or     $a1, $v0, $zero
 /* 0F04 */ addiu  $a2, $zero, 0x10
-/* 0F08 */ lw     $t9, 0x14($t1)  # D_8008CA0C[4]
+/* 0F08 */ lw     $t9, 0x14($t1)  # gDLL_baddiecontrol[4]
 /* 0F0C */ addiu  $a3, $v1, 0xC
 /* 0F10 */ jalr   $t9
 /* 0F14 */ nop
@@ -1185,7 +1185,7 @@ glabel ClubSharpClaw_func_E88
 /* 0F58 */ nop
 /* 0F5C */ sw     $t7, 0x10($sp)
 /* 0F60 */ lh     $t8, 0x3A6($s0)
-/* 0F64 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0F64 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0F68 */ lw     $a0, 0x50($sp)
 /* 0F6C */ sw     $t8, 0x14($sp)
 /* 0F70 */ lh     $t0, 0x3A4($s0)
@@ -1195,17 +1195,17 @@ glabel ClubSharpClaw_func_E88
 /* 0F80 */ lw     $t9, 0x0($t1)
 /* 0F84 */ addiu  $a2, $s0, 0x3B2
 /* 0F88 */ addiu  $a3, $zero, 0x9
-/* 0F8C */ lw     $t9, 0x3C($t9)  # D_8008CA0C[14]
+/* 0F8C */ lw     $t9, 0x3C($t9)  # gDLL_baddiecontrol[14]
 /* 0F90 */ jalr   $t9
 /* 0F94 */ nop
 /* 0F98 */ lw     $gp, 0x30($sp)
 .LF9C:
-/* 0F9C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0F9C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0FA0 */ lw     $a0, 0x50($sp)
 /* 0FA4 */ or     $a1, $s0, $zero
 /* 0FA8 */ lw     $t2, 0x0($t2)
 /* 0FAC */ lw     $t3, 0x0($t2)
-/* 0FB0 */ lw     $t9, 0x5C($t3)  # D_8008CA0C[22]
+/* 0FB0 */ lw     $t9, 0x5C($t3)  # gDLL_baddiecontrol[22]
 /* 0FB4 */ jalr   $t9
 /* 0FB8 */ nop
 /* 0FBC */ lw     $gp, 0x30($sp)
@@ -1225,7 +1225,7 @@ glabel ClubSharpClaw_func_E88
 /* 0FF4 */ lw     $gp, 0x30($sp)
 /* 0FF8 */ lh     $a3, 0x39E($s0)
 /* 0FFC */ addiu  $a2, $s0, 0x34C
-/* 1000 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 1000 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 1004 */ addiu  $t5, $s0, 0x3B4
 /* 1008 */ sw     $t5, 0x10($sp)
 /* 100C */ lw     $t6, 0x0($t6)
@@ -1236,7 +1236,7 @@ glabel ClubSharpClaw_func_E88
 /* 1020 */ lw     $t4, 0x0($t6)
 /* 1024 */ lw     $a0, 0x50($sp)
 /* 1028 */ lw     $a1, 0x58($sp)
-/* 102C */ lw     $t9, 0x54($t4)  # D_8008CA0C[20]
+/* 102C */ lw     $t9, 0x54($t4)  # gDLL_baddiecontrol[20]
 /* 1030 */ jalr   $t9
 /* 1034 */ nop
 /* 1038 */ addiu  $at, $zero, 0x1
@@ -1311,7 +1311,7 @@ glabel ClubSharpClaw_func_E88
 /* 1134 */ beqz   $t4, .L11C0
 /* 1138 */ addiu  $t6, $s0, 0x3A8
 .L113C:
-/* 113C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 113C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 1140 */ lh     $a3, 0x39E($s0)
 /* 1144 */ lw     $t9, GOT_data($gp)
 /* 1148 */ lw     $t7, GOT_data($gp)
@@ -1327,7 +1327,7 @@ glabel ClubSharpClaw_func_E88
 /* 1170 */ sw     $t8, 0x18($sp)
 /* 1174 */ lw     $t3, 0x0($t2)
 /* 1178 */ lw     $a0, 0x50($sp)
-/* 117C */ lw     $t9, 0x50($t3)  # D_8008CA0C[19]
+/* 117C */ lw     $t9, 0x50($t3)  # gDLL_baddiecontrol[19]
 /* 1180 */ jalr   $t9
 /* 1184 */ nop
 /* 1188 */ lw     $gp, 0x30($sp)
@@ -1345,7 +1345,7 @@ glabel ClubSharpClaw_func_E88
 /* 11B8 */ b      .L1368
 /* 11BC */ lw     $v1, 0x48($sp)
 .L11C0:
-/* 11C0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 11C0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 11C4 */ lh     $a3, 0x39E($s0)
 /* 11C8 */ lw     $t4, GOT_bss($gp)
 /* 11CC */ lw     $t7, 0x0($t7)
@@ -1357,7 +1357,7 @@ glabel ClubSharpClaw_func_E88
 /* 11E4 */ sw     $zero, 0x10($sp)
 /* 11E8 */ lw     $t8, 0x0($t7)
 /* 11EC */ lw     $a0, 0x50($sp)
-/* 11F0 */ lw     $t9, 0x50($t8)  # D_8008CA0C[19]
+/* 11F0 */ lw     $t9, 0x50($t8)  # gDLL_baddiecontrol[19]
 /* 11F4 */ jalr   $t9
 /* 11F8 */ nop
 /* 11FC */ lw     $gp, 0x30($sp)
@@ -1388,7 +1388,7 @@ glabel ClubSharpClaw_func_E88
 /* 1258 */ andi   $t2, $t1, 0x10
 /* 125C */ bnez   $t2, .L12DC
 /* 1260 */ nop
-/* 1264 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 1264 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 1268 */ lh     $a3, 0x39E($s0)
 /* 126C */ lw     $t6, GOT_bss($gp)
 /* 1270 */ lw     $t4, 0x0($t4)
@@ -1401,7 +1401,7 @@ glabel ClubSharpClaw_func_E88
 /* 128C */ lw     $t7, 0x0($t4)
 /* 1290 */ lw     $a0, 0x50($sp)
 /* 1294 */ lw     $a1, 0x58($sp)
-/* 1298 */ lw     $t9, 0x50($t7)  # D_8008CA0C[19]
+/* 1298 */ lw     $t9, 0x50($t7)  # gDLL_baddiecontrol[19]
 /* 129C */ jalr   $t9
 /* 12A0 */ nop
 /* 12A4 */ lw     $gp, 0x30($sp)
@@ -1419,7 +1419,7 @@ glabel ClubSharpClaw_func_E88
 /* 12D4 */ b      .L1368
 /* 12D8 */ lw     $v1, 0x48($sp)
 .L12DC:
-/* 12DC */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 12DC */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 12E0 */ lh     $a3, 0x39E($s0)
 /* 12E4 */ lw     $t8, GOT_data($gp)
 /* 12E8 */ lw     $t0, GOT_data($gp)
@@ -1438,7 +1438,7 @@ glabel ClubSharpClaw_func_E88
 /* 131C */ lw     $t6, 0x0($t5)
 /* 1320 */ lw     $a0, 0x50($sp)
 /* 1324 */ lw     $a1, 0x58($sp)
-/* 1328 */ lw     $t9, 0x50($t6)  # D_8008CA0C[19]
+/* 1328 */ lw     $t9, 0x50($t6)  # gDLL_baddiecontrol[19]
 /* 132C */ jalr   $t9
 /* 1330 */ nop
 /* 1334 */ lw     $gp, 0x30($sp)
@@ -1594,13 +1594,13 @@ glabel ClubSharpClaw_func_14C0
 /* 1560 */ add.s  $f6, $f6, $f8
 .L1564:
 /* 1564 */ lw     $at, GOT_ro($gp)
-/* 1568 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 1568 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 156C */ sw     $v1, 0x40($sp)
 /* 1570 */ lwc1   $f10, %lo(ro_0)($at)
 /* 1574 */ lw     $t2, 0x0($t2)
 /* 1578 */ mul.s  $f16, $f6, $f10
 /* 157C */ lw     $t3, 0x0($t2)
-/* 1580 */ lw     $t9, 0x44($t3)  # D_8008CA0C[16]
+/* 1580 */ lw     $t9, 0x44($t3)  # gDLL_baddiecontrol[16]
 /* 1584 */ mfc1   $a2, $f16
 /* 1588 */ jalr   $t9
 /* 158C */ nop
@@ -1619,12 +1619,12 @@ glabel ClubSharpClaw_func_14C0
 /* 15C0 */ lw     $t7, 0x4C($sp)
 /* 15C4 */ beql   $t7, $zero, .L1674
 /* 15C8 */ lb     $t0, 0x348($s1)
-/* 15CC */ lw     $t8, GOT_D_8008C97C($gp)
+/* 15CC */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 15D0 */ or     $a0, $t7, $zero
 /* 15D4 */ lh     $a1, 0x24($v1)
 /* 15D8 */ lw     $t8, 0x0($t8)
 /* 15DC */ lw     $t0, 0x0($t8)
-/* 15E0 */ lw     $t9, 0x58($t0)  # D_8008C97C[21]
+/* 15E0 */ lw     $t9, 0x58($t0)  # gDLL_animseq[21]
 /* 15E4 */ jalr   $t9
 /* 15E8 */ nop
 /* 15EC */ b      .L1670
@@ -1640,7 +1640,7 @@ glabel ClubSharpClaw_func_14C0
 /* 1610 */ sb     $zero, 0x3B4($s0)
 /* 1614 */ beql   $a0, $zero, .L1674
 /* 1618 */ lb     $t0, 0x348($s1)
-/* 161C */ lw     $t3, GOT_D_8008C9E4($gp)
+/* 161C */ lw     $t3, GOT_gDLL_curves($gp)
 /* 1620 */ addiu  $t2, $zero, -0x1
 /* 1624 */ sw     $t2, 0x10($sp)
 /* 1628 */ lw     $t3, 0x0($t3)
@@ -1649,7 +1649,7 @@ glabel ClubSharpClaw_func_14C0
 /* 1634 */ lw     $t4, 0x0($t3)
 /* 1638 */ lui    $a2, 0x442F
 /* 163C */ addiu  $a3, $a3, %lo(data_164)
-/* 1640 */ lw     $t9, 0x8C($t4)  # D_8008C9E4[34]
+/* 1640 */ lw     $t9, 0x8C($t4)  # gDLL_curves[34]
 /* 1644 */ jalr   $t9
 /* 1648 */ nop
 /* 164C */ beqz   $v0, .L1664
@@ -1702,7 +1702,7 @@ glabel ClubSharpClaw_func_14C0
 /* 16F0 */ nop
 /* 16F4 */ lw     $gp, 0x28($sp)
 .L16F8:
-/* 16F8 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 16F8 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 16FC */ lui    $a2, 0x3E2E
 /* 1700 */ ori    $a2, $a2, 0x147B
 /* 1704 */ lw     $t8, 0x0($t8)
@@ -1710,13 +1710,13 @@ glabel ClubSharpClaw_func_14C0
 /* 170C */ or     $a1, $s1, $zero
 /* 1710 */ lw     $t0, 0x0($t8)
 /* 1714 */ addiu  $a3, $zero, 0x1
-/* 1718 */ lw     $t9, 0x2C($t0)  # D_8008CA0C[10]
+/* 1718 */ lw     $t9, 0x2C($t0)  # gDLL_baddiecontrol[10]
 /* 171C */ jalr   $t9
 /* 1720 */ nop
 /* 1724 */ lw     $gp, 0x28($sp)
 /* 1728 */ lw     $t1, 0xC0($s2)
 /* 172C */ or     $a0, $s2, $zero
-/* 1730 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1730 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1734 */ lw     $t2, GOT_bss($gp)
 /* 1738 */ lw     $t3, GOT_bss($gp)
 /* 173C */ sw     $t1, 0x3AC($s0)
@@ -1730,7 +1730,7 @@ glabel ClubSharpClaw_func_14C0
 /* 175C */ lw     $t5, 0x0($t4)
 /* 1760 */ lwc1   $f0, 0x0($at)
 /* 1764 */ or     $a1, $s1, $zero
-/* 1768 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 1768 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 176C */ mfc1   $a2, $f0
 /* 1770 */ mfc1   $a3, $f0
 /* 1774 */ jalr   $t9
@@ -1785,18 +1785,18 @@ glabel ClubSharpClaw_func_17A0
 /* 1830 */ nop
 /* 1834 */ add.s  $f4, $f4, $f6
 .L1838:
-/* 1838 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 1838 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 183C */ mfc1   $a2, $f4
 /* 1840 */ ori    $a3, $zero, 0x8000
 /* 1844 */ lw     $t2, 0x0($t2)
 /* 1848 */ lw     $t3, 0x0($t2)
-/* 184C */ lw     $t9, 0x48($t3)  # D_8008CA0C[17]
+/* 184C */ lw     $t9, 0x48($t3)  # gDLL_baddiecontrol[17]
 /* 1850 */ jalr   $t9
 /* 1854 */ nop
 /* 1858 */ beqz   $v0, .L18D8
 /* 185C */ lw     $gp, 0x30($sp)
 /* 1860 */ lh     $a3, 0x39E($s0)
-/* 1864 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 1864 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 1868 */ addiu  $t4, $s0, 0x3B4
 /* 186C */ addiu  $t5, $zero, 0x1
 /* 1870 */ lw     $t6, 0x0($t6)
@@ -1809,7 +1809,7 @@ glabel ClubSharpClaw_func_17A0
 /* 188C */ lw     $t7, 0x0($t6)
 /* 1890 */ lw     $a0, 0x40($sp)
 /* 1894 */ lw     $a1, 0x48($sp)
-/* 1898 */ lw     $t9, 0x28($t7)  # D_8008CA0C[9]
+/* 1898 */ lw     $t9, 0x28($t7)  # gDLL_baddiecontrol[9]
 /* 189C */ addiu  $a2, $s0, 0x34C
 /* 18A0 */ jalr   $t9
 /* 18A4 */ nop
@@ -1856,7 +1856,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1938 */ lw     $gp, 0x38($sp)
 /* 193C */ beql   $t8, $zero, .L1E1C
 /* 1940 */ lw     $ra, 0x3C($sp)
-/* 1944 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 1944 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 1948 */ lui    $a2, 0x3E2E
 /* 194C */ ori    $a2, $a2, 0x147B
 /* 1950 */ lw     $t9, 0x0($t9)
@@ -1864,7 +1864,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1958 */ or     $a1, $s0, $zero
 /* 195C */ lw     $t0, 0x0($t9)
 /* 1960 */ addiu  $a3, $zero, 0x1
-/* 1964 */ lw     $t9, 0x2C($t0)  # D_8008CA0C[10]
+/* 1964 */ lw     $t9, 0x2C($t0)  # gDLL_baddiecontrol[10]
 /* 1968 */ jalr   $t9
 /* 196C */ nop
 /* 1970 */ lhu    $t1, 0x3B2($s1)
@@ -1912,16 +1912,16 @@ glabel ClubSharpClaw_func_18EC
 /* 1A18 */ beql   $t7, $zero, .L1A90
 /* 1A1C */ lw     $v1, 0x48($sp)
 .L1A20:
-/* 1A20 */ lw     $t8, GOT_D_8008C9E4($gp)
+/* 1A20 */ lw     $t8, GOT_gDLL_curves($gp)
 /* 1A24 */ lw     $a0, 0x4C($sp)
 /* 1A28 */ lw     $t8, 0x0($t8)
 /* 1A2C */ lw     $t0, 0x0($t8)
-/* 1A30 */ lw     $t9, 0x90($t0)  # D_8008C9E4[35]
+/* 1A30 */ lw     $t9, 0x90($t0)  # gDLL_curves[35]
 /* 1A34 */ jalr   $t9
 /* 1A38 */ nop
 /* 1A3C */ beqz   $v0, .L1A8C
 /* 1A40 */ lw     $gp, 0x38($sp)
-/* 1A44 */ lw     $t2, GOT_D_8008C9E4($gp)
+/* 1A44 */ lw     $t2, GOT_gDLL_curves($gp)
 /* 1A48 */ lw     $a0, 0x3F8($s1)
 /* 1A4C */ addiu  $t1, $zero, -0x1
 /* 1A50 */ lw     $t2, 0x0($t2)
@@ -1930,7 +1930,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1A5C */ lw     $t3, 0x0($t2)
 /* 1A60 */ lw     $a1, 0x60($sp)
 /* 1A64 */ lui    $a2, 0x442F
-/* 1A68 */ lw     $t9, 0x8C($t3)  # D_8008C9E4[34]
+/* 1A68 */ lw     $t9, 0x8C($t3)  # gDLL_curves[34]
 /* 1A6C */ addiu  $a3, $a3, %lo(data_164)
 /* 1A70 */ jalr   $t9
 /* 1A74 */ nop
@@ -1953,7 +1953,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1AB0 */ addu   $t8, $v0, $t7
 /* 1AB4 */ sb     $t8, 0x2($v1)
 .L1AB8:
-/* 1AB8 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1AB8 */ lw     $t9, GOT_arctan2f($gp)
 /* 1ABC */ lwc1   $f12, 0x74($a0)
 /* 1AC0 */ lwc1   $f14, 0x7C($a0)
 /* 1AC4 */ jalr   $t9
@@ -2025,7 +2025,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1BB8 */ lui    $at, 0x42C8
 /* 1BBC */ mtc1   $at, $f10
 /* 1BC0 */ lwc1   $f16, 0x278($s0)
-/* 1BC4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1BC4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1BC8 */ div.s  $f8, $f4, $f10
 /* 1BCC */ lui    $at, 0x4270
 /* 1BD0 */ mtc1   $at, $f4
@@ -2042,7 +2042,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1BFC */ swc1   $f0, 0x10($sp)
 /* 1C00 */ swc1   $f4, 0x18($sp)
 /* 1C04 */ lw     $t8, 0x0($t7)
-/* 1C08 */ lw     $t9, 0x1C($t8)  # D_8008C9C8[6]
+/* 1C08 */ lw     $t9, 0x1C($t8)  # gDLL_objfsa[6]
 /* 1C0C */ jalr   $t9
 /* 1C10 */ nop
 /* 1C14 */ lb     $v0, 0x272($s0)
@@ -2053,13 +2053,13 @@ glabel ClubSharpClaw_func_18EC
 /* 1C28 */ beqz   $t1, .L1CA4
 /* 1C2C */ nop
 .L1C30:
-/* 1C30 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1C30 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 1C34 */ lw     $a0, 0x60($sp)
 /* 1C38 */ or     $a1, $s0, $zero
 /* 1C3C */ lw     $t0, 0x0($t0)
 /* 1C40 */ addiu  $a2, $zero, 0x1
 /* 1C44 */ lw     $t2, 0x0($t0)
-/* 1C48 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1C48 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
 /* 1C54 */ lw     $gp, 0x38($sp)
@@ -2073,13 +2073,13 @@ glabel ClubSharpClaw_func_18EC
 /* 1C70 */ beqz   $t3, .L1CA4
 /* 1C74 */ nop
 .L1C78:
-/* 1C78 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 1C78 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 1C7C */ lw     $a0, 0x60($sp)
 /* 1C80 */ or     $a1, $s0, $zero
 /* 1C84 */ lw     $t4, 0x0($t4)
 /* 1C88 */ or     $a2, $zero, $zero
 /* 1C8C */ lw     $t5, 0x0($t4)
-/* 1C90 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 1C90 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 1C94 */ jalr   $t9
 /* 1C98 */ nop
 /* 1C9C */ lw     $gp, 0x38($sp)
@@ -2115,18 +2115,18 @@ glabel ClubSharpClaw_func_18EC
 /* 1D0C */ nop
 /* 1D10 */ add.s  $f10, $f10, $f16
 .L1D14:
-/* 1D14 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 1D14 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 1D18 */ mfc1   $a2, $f10
 /* 1D1C */ ori    $a3, $zero, 0x8000
 /* 1D20 */ lw     $t3, 0x0($t3)
 /* 1D24 */ lw     $t4, 0x0($t3)
-/* 1D28 */ lw     $t9, 0x48($t4)  # D_8008CA0C[17]
+/* 1D28 */ lw     $t9, 0x48($t4)  # gDLL_baddiecontrol[17]
 /* 1D2C */ jalr   $t9
 /* 1D30 */ nop
 /* 1D34 */ beqz   $v0, .L1DB0
 /* 1D38 */ lw     $gp, 0x38($sp)
 /* 1D3C */ lh     $a3, 0x39E($s1)
-/* 1D40 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1D40 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1D44 */ addiu  $t5, $s1, 0x3B4
 /* 1D48 */ addiu  $t6, $zero, 0x1
 /* 1D4C */ lw     $t7, 0x0($t7)
@@ -2139,7 +2139,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1D68 */ lw     $t8, 0x0($t7)
 /* 1D6C */ lw     $a0, 0x60($sp)
 /* 1D70 */ or     $a1, $s0, $zero
-/* 1D74 */ lw     $t9, 0x28($t8)  # D_8008CA0C[9]
+/* 1D74 */ lw     $t9, 0x28($t8)  # gDLL_baddiecontrol[9]
 /* 1D78 */ addiu  $a2, $s1, 0x34C
 /* 1D7C */ jalr   $t9
 /* 1D80 */ nop
@@ -2157,7 +2157,7 @@ glabel ClubSharpClaw_func_18EC
 .L1DB0:
 /* 1DB0 */ lw     $t3, 0x60($sp)
 .L1DB4:
-/* 1DB4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 1DB4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 1DB8 */ lw     $t6, GOT_bss($gp)
 /* 1DBC */ lw     $t4, 0xC0($t3)
 /* 1DC0 */ lw     $t7, GOT_bss($gp)
@@ -2173,7 +2173,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1DE8 */ lw     $t9, 0x0($t8)
 /* 1DEC */ lwc1   $f0, 0x0($at)
 /* 1DF0 */ or     $a1, $s0, $zero
-/* 1DF4 */ lw     $t9, 0x8($t9)  # D_8008C9C8[1]
+/* 1DF4 */ lw     $t9, 0x8($t9)  # gDLL_objfsa[1]
 /* 1DF8 */ mfc1   $a2, $f0
 /* 1DFC */ mfc1   $a3, $f0
 /* 1E00 */ jalr   $t9
@@ -2231,7 +2231,7 @@ glabel ClubSharpClaw_func_1E2C
 /* 1EB4 */ andi   $t3, $v1, 0x2
 /* 1EB8 */ lw     $t6, GOT_data($gp)
 /* 1EBC */ sll    $t5, $t0, 2
-/* 1EC0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1EC0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 1EC4 */ addiu  $t6, $t6, %lo(data_B0)
 /* 1EC8 */ addu   $t7, $t5, $t6
 /* 1ECC */ lhu    $a1, 0x0($t7)
@@ -2244,7 +2244,7 @@ glabel ClubSharpClaw_func_1E2C
 /* 1EE8 */ lw     $t9, 0x0($t8)
 /* 1EEC */ lw     $a0, 0x40($sp)
 /* 1EF0 */ addiu  $a2, $zero, 0x7F
-/* 1EF4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 1EF4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 1EF8 */ or     $a3, $zero, $zero
 /* 1EFC */ jalr   $t9
 /* 1F00 */ nop
@@ -2252,7 +2252,7 @@ glabel ClubSharpClaw_func_1E2C
 /* 1F08 */ lw     $v1, 0x3C($sp)
 /* 1F0C */ beqz   $v0, .L1F80
 /* 1F10 */ lw     $t0, 0x38($sp)
-/* 1F14 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1F14 */ lw     $t9, GOT_mathRnd($gp)
 /* 1F18 */ addiu  $a0, $zero, 0x1
 /* 1F1C */ addiu  $a1, $zero, 0xFA
 /* 1F20 */ sw     $v1, 0x3C($sp)
@@ -2264,14 +2264,14 @@ glabel ClubSharpClaw_func_1E2C
 /* 1F38 */ lw     $a0, 0x34($sp)
 /* 1F3C */ lw     $at, GOT_ro($gp)
 /* 1F40 */ cvt.s.w $f6, $f4
-/* 1F44 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 1F44 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 1F48 */ lwc1   $f8, %lo(ro_14)($at)
 /* 1F4C */ lui    $at, 0x3F60
 /* 1F50 */ lw     $t1, 0x0($t1)
 /* 1F54 */ mtc1   $at, $f16
 /* 1F58 */ mul.s  $f10, $f6, $f8
 /* 1F5C */ lw     $t2, 0x0($t1)
-/* 1F60 */ lw     $t9, 0x18($t2)  # D_8008C9A4[5]
+/* 1F60 */ lw     $t9, 0x18($t2)  # gDLL_amsfx[5]
 /* 1F64 */ add.s  $f18, $f10, $f16
 /* 1F68 */ mfc1   $a1, $f18
 /* 1F6C */ jalr   $t9
@@ -2285,7 +2285,7 @@ glabel ClubSharpClaw_func_1E2C
 /* 1F84 */ beql   $t3, $zero, .L2038
 /* 1F88 */ lw     $ra, 0x2C($sp)
 /* 1F8C */ lw     $t6, GOT_data($gp)
-/* 1F90 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 1F90 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 1F94 */ sll    $t5, $t0, 2
 /* 1F98 */ addiu  $t6, $t6, %lo(data_B0)
 /* 1F9C */ addu   $t7, $t5, $t6
@@ -2297,13 +2297,13 @@ glabel ClubSharpClaw_func_1E2C
 /* 1FB4 */ lw     $t1, 0x0($t8)
 /* 1FB8 */ lw     $a0, 0x40($sp)
 /* 1FBC */ addiu  $a2, $zero, 0x7F
-/* 1FC0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1FC0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1FC4 */ or     $a3, $zero, $zero
 /* 1FC8 */ jalr   $t9
 /* 1FCC */ nop
 /* 1FD0 */ beqz   $v0, .L2034
 /* 1FD4 */ lw     $gp, 0x28($sp)
-/* 1FD8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1FD8 */ lw     $t9, GOT_mathRnd($gp)
 /* 1FDC */ addiu  $a0, $zero, 0x1
 /* 1FE0 */ addiu  $a1, $zero, 0xFA
 /* 1FE4 */ jalr   $t9
@@ -2313,14 +2313,14 @@ glabel ClubSharpClaw_func_1E2C
 /* 1FF4 */ lw     $a0, 0x34($sp)
 /* 1FF8 */ lw     $at, GOT_ro($gp)
 /* 1FFC */ cvt.s.w $f6, $f4
-/* 2000 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 2000 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 2004 */ lwc1   $f8, %lo(ro_18)($at)
 /* 2008 */ lui    $at, 0x3F60
 /* 200C */ lw     $t2, 0x0($t2)
 /* 2010 */ mtc1   $at, $f16
 /* 2014 */ mul.s  $f10, $f6, $f8
 /* 2018 */ lw     $t3, 0x0($t2)
-/* 201C */ lw     $t9, 0x18($t3)  # D_8008C9A4[5]
+/* 201C */ lw     $t9, 0x18($t3)  # gDLL_amsfx[5]
 /* 2020 */ add.s  $f18, $f10, $f16
 /* 2024 */ mfc1   $a1, $f18
 /* 2028 */ jalr   $t9
@@ -2380,7 +2380,7 @@ glabel ClubSharpClaw_func_2044
 /* 20F0 */ bnez   $s2, .L2384
 /* 20F4 */ sw     $v0, 0x48($sp)
 /* 20F8 */ lw     $at, GOT_ro($gp)
-/* 20FC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 20FC */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 2100 */ addiu  $s0, $sp, 0x4C
 /* 2104 */ lwc1   $f4, %lo(ro_1C)($at)
 /* 2108 */ lw     $t3, 0x0($s3)
@@ -2391,7 +2391,7 @@ glabel ClubSharpClaw_func_2044
 /* 211C */ lw     $t1, 0x0($t3)
 /* 2120 */ lui    $s2, 0x20
 /* 2124 */ ori    $s2, $s2, 0x1
-/* 2128 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 2128 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 212C */ or     $a3, $s2, $zero
 /* 2130 */ or     $a0, $s4, $zero
 /* 2134 */ addiu  $a1, $zero, 0x325
@@ -2408,7 +2408,7 @@ glabel ClubSharpClaw_func_2044
 /* 2160 */ lw     $t7, 0x0($t5)
 /* 2164 */ or     $a0, $s4, $zero
 /* 2168 */ addiu  $a1, $zero, 0x323
-/* 216C */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 216C */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 2170 */ or     $a2, $s1, $zero
 /* 2174 */ or     $a3, $s2, $zero
 /* 2178 */ jalr   $t9
@@ -2429,7 +2429,7 @@ glabel ClubSharpClaw_func_2044
 /* 21B4 */ sw     $s0, 0x14($sp)
 /* 21B8 */ sw     $t6, 0x10($sp)
 /* 21BC */ lw     $t0, 0x0($t8)
-/* 21C0 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 21C0 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 21C4 */ jalr   $t9
 /* 21C8 */ nop
 /* 21CC */ lwc1   $f16, 0xC($s1)
@@ -2458,7 +2458,7 @@ glabel ClubSharpClaw_func_2044
 /* 2224 */ lw     $t1, 0x0($t3)
 /* 2228 */ or     $a0, $s4, $zero
 /* 222C */ addiu  $a1, $zero, 0x324
-/* 2230 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 2230 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 2234 */ or     $a2, $s1, $zero
 /* 2238 */ addiu  $a3, $zero, 0x2
 /* 223C */ jalr   $t9
@@ -2470,7 +2470,7 @@ glabel ClubSharpClaw_func_2044
 /* 2254 */ lh     $t5, 0x46($t2)
 /* 2258 */ beqz   $t5, .L22C4
 /* 225C */ nop
-/* 2260 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2260 */ lw     $t9, GOT_mathRnd($gp)
 /* 2264 */ or     $a0, $zero, $zero
 /* 2268 */ addiu  $a1, $zero, 0x2
 /* 226C */ jalr   $t9
@@ -2479,7 +2479,7 @@ glabel ClubSharpClaw_func_2044
 /* 2278 */ sll    $t7, $v0, 2
 /* 227C */ or     $a0, $s4, $zero
 /* 2280 */ lw     $t6, GOT_data($gp)
-/* 2284 */ lw     $s2, GOT_D_8008C9A4($gp)
+/* 2284 */ lw     $s2, GOT_gDLL_amsfx($gp)
 /* 2288 */ addiu  $a2, $zero, 0x7F
 /* 228C */ addiu  $t6, $t6, %lo(data_10C)
 /* 2290 */ addu   $t8, $t7, $t6
@@ -2490,13 +2490,13 @@ glabel ClubSharpClaw_func_2044
 /* 22A4 */ sw     $zero, 0x10($sp)
 /* 22A8 */ lw     $t4, 0x0($t0)
 /* 22AC */ or     $a3, $zero, $zero
-/* 22B0 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 22B0 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 22B4 */ jalr   $t9
 /* 22B8 */ nop
 /* 22BC */ b      .L2324
 /* 22C0 */ lw     $gp, 0x38($sp)
 .L22C4:
-/* 22C4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 22C4 */ lw     $t9, GOT_mathRnd($gp)
 /* 22C8 */ or     $a0, $zero, $zero
 /* 22CC */ addiu  $a1, $zero, 0x2
 /* 22D0 */ jalr   $t9
@@ -2505,7 +2505,7 @@ glabel ClubSharpClaw_func_2044
 /* 22DC */ sll    $t3, $v0, 2
 /* 22E0 */ or     $a0, $s4, $zero
 /* 22E4 */ lw     $t1, GOT_data($gp)
-/* 22E8 */ lw     $s2, GOT_D_8008C9A4($gp)
+/* 22E8 */ lw     $s2, GOT_gDLL_amsfx($gp)
 /* 22EC */ addiu  $a2, $zero, 0x7F
 /* 22F0 */ addiu  $t1, $t1, %lo(data_120)
 /* 22F4 */ addu   $t2, $t3, $t1
@@ -2516,12 +2516,12 @@ glabel ClubSharpClaw_func_2044
 /* 2308 */ sw     $zero, 0x10($sp)
 /* 230C */ lw     $t7, 0x0($t5)
 /* 2310 */ or     $a3, $zero, $zero
-/* 2314 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 2314 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 2318 */ jalr   $t9
 /* 231C */ nop
 /* 2320 */ lw     $gp, 0x38($sp)
 .L2324:
-/* 2324 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2324 */ lw     $t9, GOT_mathRnd($gp)
 /* 2328 */ or     $a0, $zero, $zero
 /* 232C */ addiu  $a1, $zero, 0x4
 /* 2330 */ jalr   $t9
@@ -2540,13 +2540,13 @@ glabel ClubSharpClaw_func_2044
 /* 2364 */ sw     $zero, 0x10($sp)
 /* 2368 */ lw     $t3, 0x0($t4)
 /* 236C */ or     $a3, $zero, $zero
-/* 2370 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 2370 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 2374 */ jalr   $t9
 /* 2378 */ nop
 /* 237C */ b      .L2514
 /* 2380 */ lw     $gp, 0x38($sp)
 .L2384:
-/* 2384 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 2384 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 2388 */ addiu  $t1, $zero, -0x1
 /* 238C */ sw     $t1, 0x10($sp)
 /* 2390 */ lw     $t2, 0x0($s3)
@@ -2555,7 +2555,7 @@ glabel ClubSharpClaw_func_2044
 /* 239C */ lw     $t5, 0x0($t2)
 /* 23A0 */ ori    $a3, $s2, 0x1
 /* 23A4 */ or     $a0, $s4, $zero
-/* 23A8 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 23A8 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 23AC */ addiu  $a1, $zero, 0x328
 /* 23B0 */ or     $a2, $s1, $zero
 /* 23B4 */ jalr   $t9
@@ -2575,14 +2575,14 @@ glabel ClubSharpClaw_func_2044
 /* 23EC */ lwc1   $f10, 0x20($s4)
 /* 23F0 */ sub.s  $f16, $f8, $f10
 /* 23F4 */ swc1   $f16, 0x14($s1)
-/* 23F8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 23F8 */ lw     $t9, GOT_mathRnd($gp)
 /* 23FC */ jalr   $t9
 /* 2400 */ nop
 /* 2404 */ lw     $gp, 0x38($sp)
 /* 2408 */ sll    $t7, $v0, 2
 /* 240C */ or     $a0, $s4, $zero
 /* 2410 */ lw     $t6, GOT_data($gp)
-/* 2414 */ lw     $s2, GOT_D_8008C9A4($gp)
+/* 2414 */ lw     $s2, GOT_gDLL_amsfx($gp)
 /* 2418 */ addiu  $a2, $zero, 0x7F
 /* 241C */ addiu  $t6, $t6, %lo(data_10C)
 /* 2420 */ addu   $t8, $t7, $t6
@@ -2593,7 +2593,7 @@ glabel ClubSharpClaw_func_2044
 /* 2434 */ sw     $zero, 0x10($sp)
 /* 2438 */ lw     $t4, 0x0($t0)
 /* 243C */ or     $a3, $zero, $zero
-/* 2440 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 2440 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 2444 */ jalr   $t9
 /* 2448 */ nop
 /* 244C */ lw     $gp, 0x38($sp)
@@ -2605,14 +2605,14 @@ glabel ClubSharpClaw_func_2044
 /* 2464 */ lw     $gp, 0x38($sp)
 /* 2468 */ or     $s0, $v0, $zero
 /* 246C */ or     $a0, $zero, $zero
-/* 2470 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2470 */ lw     $t9, GOT_mathRnd($gp)
 /* 2474 */ addiu  $a1, $zero, 0x9B
 /* 2478 */ jalr   $t9
 /* 247C */ nop
 /* 2480 */ lw     $gp, 0x38($sp)
 /* 2484 */ lw     $t3, 0x64($sp)
 /* 2488 */ or     $a0, $zero, $zero
-/* 248C */ lw     $t9, GOT_func_800155C4($gp)
+/* 248C */ lw     $t9, GOT_mathRnd($gp)
 /* 2490 */ addu   $t1, $t3, $v0
 /* 2494 */ sw     $t1, 0x64($sp)
 /* 2498 */ jalr   $t9
@@ -2857,14 +2857,14 @@ glabel ClubSharpClaw_func_27C4
 /* 2808 */ nop
 /* 280C */ sb     $t8, 0x272($s0)
 .L2810:
-/* 2810 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2810 */ lw     $t9, GOT_mathRnd($gp)
 /* 2814 */ or     $a0, $zero, $zero
 /* 2818 */ addiu  $a1, $zero, 0x2
 /* 281C */ jalr   $t9
 /* 2820 */ nop
 /* 2824 */ bnez   $v0, .L2888
 /* 2828 */ lw     $gp, 0x20($sp)
-/* 282C */ lw     $t9, GOT_func_800155C4($gp)
+/* 282C */ lw     $t9, GOT_mathRnd($gp)
 /* 2830 */ or     $a0, $zero, $zero
 /* 2834 */ addiu  $a1, $zero, 0x3
 /* 2838 */ jalr   $t9
@@ -2942,14 +2942,14 @@ glabel ClubSharpClaw_func_27C4
 /* 2940 */ b      .L2978
 /* 2944 */ addiu  $v0, $zero, -0x1
 .L2948:
-/* 2948 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2948 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 294C */ or     $a0, $s1, $zero
 /* 2950 */ or     $a1, $s0, $zero
 /* 2954 */ lw     $t4, 0x0($t4)
 /* 2958 */ lw     $a2, 0x30($sp)
 /* 295C */ or     $a3, $zero, $zero
 /* 2960 */ lw     $t5, 0x0($t4)
-/* 2964 */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 2964 */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 2968 */ jalr   $t9
 /* 296C */ nop
 /* 2970 */ lw     $gp, 0x20($sp)
@@ -2995,7 +2995,7 @@ glabel ClubSharpClaw_func_298C
 /* 29FC */ nop
 /* 2A00 */ swc1   $f0, 0x290($s0)
 .L2A04:
-/* 2A04 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 2A04 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 2A08 */ mtc1   $at, $f8
 /* 2A0C */ sw     $a0, 0x40($sp)
 /* 2A10 */ lw     $t7, 0x0($t7)
@@ -3004,7 +3004,7 @@ glabel ClubSharpClaw_func_298C
 /* 2A1C */ lw     $t8, 0x0($t7)
 /* 2A20 */ or     $a1, $s0, $zero
 /* 2A24 */ lui    $a3, 0x3F80
-/* 2A28 */ lw     $t9, 0x10($t8)  # D_8008CA0C[3]
+/* 2A28 */ lw     $t9, 0x10($t8)  # gDLL_baddiecontrol[3]
 /* 2A2C */ jalr   $t9
 /* 2A30 */ nop
 /* 2A34 */ lw     $t0, 0x28($sp)
@@ -3119,7 +3119,7 @@ glabel ClubSharpClaw_func_2B54
 /* 2BB4 */ nop
 /* 2BB8 */ bc1fl  .L2C40
 /* 2BBC */ mtc1   $at, $f6
-/* 2BC0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2BC0 */ lw     $t9, GOT_mathRnd($gp)
 /* 2BC4 */ or     $a0, $zero, $zero
 /* 2BC8 */ addiu  $a1, $zero, 0x4
 /* 2BCC */ jalr   $t9
@@ -3200,25 +3200,25 @@ glabel ClubSharpClaw_func_2B54
 /* 2CDC */ swc1   $f0, 0x28($s1)
 /* 2CE0 */ swc1   $f0, 0x2C($s1)
 .L2CE4:
-/* 2CE4 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2CE4 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2CE8 */ or     $a0, $s1, $zero
 /* 2CEC */ or     $a1, $s0, $zero
 /* 2CF0 */ lw     $t1, 0x0($t1)
 /* 2CF4 */ lw     $a2, 0x38($sp)
 /* 2CF8 */ addiu  $a3, $zero, 0x1
 /* 2CFC */ lw     $t2, 0x0($t1)
-/* 2D00 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 2D00 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 2D04 */ jalr   $t9
 /* 2D08 */ nop
 /* 2D0C */ lw     $gp, 0x20($sp)
 /* 2D10 */ or     $a0, $s1, $zero
 /* 2D14 */ or     $a1, $s0, $zero
-/* 2D18 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2D18 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 2D1C */ lw     $a2, 0x38($sp)
 /* 2D20 */ addiu  $a3, $zero, 0x2
 /* 2D24 */ lw     $t3, 0x0($t3)
 /* 2D28 */ lw     $t4, 0x0($t3)
-/* 2D2C */ lw     $t9, 0x30($t4)  # D_8008C9C8[11]
+/* 2D2C */ lw     $t9, 0x30($t4)  # gDLL_objfsa[11]
 /* 2D30 */ jalr   $t9
 /* 2D34 */ nop
 /* 2D38 */ lw     $gp, 0x20($sp)
@@ -3269,7 +3269,7 @@ glabel ClubSharpClaw_func_2D54
 /* 2DE0 */ slti   $at, $t8, 0x1A
 /* 2DE4 */ beqz   $at, .L2E38
 /* 2DE8 */ nop
-/* 2DEC */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 2DEC */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 2DF0 */ lw     $t9, GOT_bss($gp)
 /* 2DF4 */ lw     $t1, GOT_bss($gp)
 /* 2DF8 */ sb     $t0, 0x33A($s0)
@@ -3281,7 +3281,7 @@ glabel ClubSharpClaw_func_2D54
 /* 2E10 */ lw     $t3, 0x0($t2)
 /* 2E14 */ lui    $at, 0x3F80
 /* 2E18 */ mtc1   $at, $f0
-/* 2E1C */ lw     $t9, 0x8($t3)  # D_8008C9C8[1]
+/* 2E1C */ lw     $t9, 0x8($t3)  # gDLL_objfsa[1]
 /* 2E20 */ or     $a0, $s1, $zero
 /* 2E24 */ mfc1   $a2, $f0
 /* 2E28 */ mfc1   $a3, $f0
@@ -3289,25 +3289,25 @@ glabel ClubSharpClaw_func_2D54
 /* 2E30 */ or     $a1, $s0, $zero
 /* 2E34 */ lw     $gp, 0x28($sp)
 .L2E38:
-/* 2E38 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 2E38 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 2E3C */ or     $a0, $s1, $zero
 /* 2E40 */ or     $a1, $s0, $zero
 /* 2E44 */ lw     $t4, 0x0($t4)
 /* 2E48 */ lw     $a2, 0x40($sp)
 /* 2E4C */ addiu  $a3, $zero, 0x4
 /* 2E50 */ lw     $t5, 0x0($t4)
-/* 2E54 */ lw     $t9, 0x30($t5)  # D_8008C9C8[11]
+/* 2E54 */ lw     $t9, 0x30($t5)  # gDLL_objfsa[11]
 /* 2E58 */ jalr   $t9
 /* 2E5C */ nop
 /* 2E60 */ lw     $gp, 0x28($sp)
 /* 2E64 */ or     $a0, $s1, $zero
 /* 2E68 */ or     $a1, $s0, $zero
-/* 2E6C */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 2E6C */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 2E70 */ lw     $a2, 0x40($sp)
 /* 2E74 */ addiu  $a3, $zero, 0x1
 /* 2E78 */ lw     $t6, 0x0($t6)
 /* 2E7C */ lw     $t7, 0x0($t6)
-/* 2E80 */ lw     $t9, 0x20($t7)  # D_8008C9C8[7]
+/* 2E80 */ lw     $t9, 0x20($t7)  # gDLL_objfsa[7]
 /* 2E84 */ jalr   $t9
 /* 2E88 */ nop
 /* 2E8C */ lw     $gp, 0x28($sp)
@@ -3341,7 +3341,7 @@ glabel ClubSharpClaw_func_2EA8
 /* 2EF4 */ lw     $gp, 0x20($sp)
 /* 2EF8 */ sb     $zero, 0x33A($s0)
 .L2EFC:
-/* 2EFC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 2EFC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 2F00 */ lw     $t7, GOT_data($gp)
 /* 2F04 */ lw     $a0, 0x28($sp)
 /* 2F08 */ lw     $t8, 0x0($t8)
@@ -3350,7 +3350,7 @@ glabel ClubSharpClaw_func_2EA8
 /* 2F14 */ lw     $t9, 0x0($t8)
 /* 2F18 */ or     $a1, $s0, $zero
 /* 2F1C */ or     $a2, $zero, $zero
-/* 2F20 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 2F20 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 2F24 */ addiu  $a3, $zero, 0x5
 /* 2F28 */ jalr   $t9
 /* 2F2C */ nop
@@ -3358,7 +3358,7 @@ glabel ClubSharpClaw_func_2EA8
 /* 2F34 */ addiu  $t0, $zero, 0x1
 /* 2F38 */ sb     $t0, 0x341($s0)
 /* 2F3C */ lw     $at, GOT_ro($gp)
-/* 2F40 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 2F40 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 2F44 */ or     $a1, $s0, $zero
 /* 2F48 */ lwc1   $f4, %lo(ro_40)($at)
 /* 2F4C */ lui    $at, 0x3F80
@@ -3370,7 +3370,7 @@ glabel ClubSharpClaw_func_2EA8
 /* 2F64 */ lw     $a2, 0x30($sp)
 /* 2F68 */ lw     $a0, 0x28($sp)
 /* 2F6C */ lw     $t2, 0x0($t1)
-/* 2F70 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 2F70 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 2F74 */ jalr   $t9
 /* 2F78 */ nop
 /* 2F7C */ lw     $gp, 0x20($sp)
@@ -3404,7 +3404,7 @@ glabel ClubSharpClaw_func_2F98
 /* 2FE4 */ lw     $gp, 0x20($sp)
 /* 2FE8 */ sb     $zero, 0x33A($s0)
 .L2FEC:
-/* 2FEC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 2FEC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 2FF0 */ lw     $t7, GOT_data($gp)
 /* 2FF4 */ lw     $a0, 0x28($sp)
 /* 2FF8 */ lw     $t8, 0x0($t8)
@@ -3413,7 +3413,7 @@ glabel ClubSharpClaw_func_2F98
 /* 3004 */ lw     $t9, 0x0($t8)
 /* 3008 */ or     $a1, $s0, $zero
 /* 300C */ or     $a2, $zero, $zero
-/* 3010 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3010 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 3014 */ addiu  $a3, $zero, 0x2
 /* 3018 */ jalr   $t9
 /* 301C */ nop
@@ -3422,7 +3422,7 @@ glabel ClubSharpClaw_func_2F98
 /* 3028 */ sb     $t0, 0x341($s0)
 /* 302C */ lw     $at, GOT_ro($gp)
 /* 3030 */ mtc1   $zero, $f8
-/* 3034 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 3034 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3038 */ lwc1   $f4, %lo(ro_44)($at)
 /* 303C */ lui    $at, 0xBF80
 /* 3040 */ mtc1   $at, $f6
@@ -3435,7 +3435,7 @@ glabel ClubSharpClaw_func_2F98
 /* 305C */ lw     $t2, 0x0($t1)
 /* 3060 */ or     $a1, $s0, $zero
 /* 3064 */ addiu  $a3, $zero, 0x1
-/* 3068 */ lw     $t9, 0x20($t2)  # D_8008C9C8[7]
+/* 3068 */ lw     $t9, 0x20($t2)  # gDLL_objfsa[7]
 /* 306C */ jalr   $t9
 /* 3070 */ nop
 /* 3074 */ lw     $gp, 0x20($sp)
@@ -3475,7 +3475,7 @@ glabel ClubSharpClaw_func_3090
 /* 30F0 */ mtc1   $zero, $f6
 /* 30F4 */ mtc1   $zero, $f8
 /* 30F8 */ lwc1   $f4, %lo(ro_48)($at)
-/* 30FC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 30FC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3100 */ swc1   $f6, 0x278($s0)
 /* 3104 */ swc1   $f4, 0x298($s0)
 /* 3108 */ swc1   $f8, 0x27C($s0)
@@ -3485,18 +3485,18 @@ glabel ClubSharpClaw_func_3090
 /* 3118 */ lw     $t9, 0x0($t8)
 /* 311C */ or     $a1, $s0, $zero
 /* 3120 */ addiu  $a3, $zero, 0x4
-/* 3124 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 3124 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 3128 */ jalr   $t9
 /* 312C */ nop
 /* 3130 */ lw     $gp, 0x18($sp)
 /* 3134 */ lw     $a0, 0x20($sp)
 /* 3138 */ or     $a1, $s0, $zero
-/* 313C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 313C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3140 */ lw     $a2, 0x28($sp)
 /* 3144 */ addiu  $a3, $zero, 0x3
 /* 3148 */ lw     $t0, 0x0($t0)
 /* 314C */ lw     $t1, 0x0($t0)
-/* 3150 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 3150 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 3154 */ jalr   $t9
 /* 3158 */ nop
 /* 315C */ lw     $gp, 0x18($sp)
@@ -3536,7 +3536,7 @@ glabel ClubSharpClaw_func_3178
 /* 31D8 */ mtc1   $zero, $f6
 /* 31DC */ mtc1   $zero, $f8
 /* 31E0 */ lwc1   $f4, %lo(ro_4C)($at)
-/* 31E4 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 31E4 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 31E8 */ swc1   $f6, 0x278($s0)
 /* 31EC */ swc1   $f4, 0x298($s0)
 /* 31F0 */ swc1   $f8, 0x27C($s0)
@@ -3546,18 +3546,18 @@ glabel ClubSharpClaw_func_3178
 /* 3200 */ lw     $t9, 0x0($t8)
 /* 3204 */ or     $a1, $s0, $zero
 /* 3208 */ addiu  $a3, $zero, 0x4
-/* 320C */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 320C */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 3210 */ jalr   $t9
 /* 3214 */ nop
 /* 3218 */ lw     $gp, 0x18($sp)
 /* 321C */ lw     $a0, 0x20($sp)
 /* 3220 */ or     $a1, $s0, $zero
-/* 3224 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 3224 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3228 */ lw     $a2, 0x28($sp)
 /* 322C */ addiu  $a3, $zero, 0x3
 /* 3230 */ lw     $t0, 0x0($t0)
 /* 3234 */ lw     $t1, 0x0($t0)
-/* 3238 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 3238 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 323C */ jalr   $t9
 /* 3240 */ nop
 /* 3244 */ lw     $gp, 0x18($sp)
@@ -3689,7 +3689,7 @@ glabel ClubSharpClaw_func_33B8
 /* 3418 */ mtc1   $zero, $f6
 /* 341C */ mtc1   $zero, $f8
 /* 3420 */ lwc1   $f4, %lo(ro_58)($at)
-/* 3424 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3424 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3428 */ swc1   $f6, 0x278($s0)
 /* 342C */ swc1   $f4, 0x298($s0)
 /* 3430 */ swc1   $f8, 0x27C($s0)
@@ -3699,18 +3699,18 @@ glabel ClubSharpClaw_func_33B8
 /* 3440 */ lw     $t9, 0x0($t8)
 /* 3444 */ or     $a1, $s0, $zero
 /* 3448 */ addiu  $a3, $zero, 0x8
-/* 344C */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 344C */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 3450 */ jalr   $t9
 /* 3454 */ nop
 /* 3458 */ lw     $gp, 0x18($sp)
 /* 345C */ lw     $a0, 0x20($sp)
 /* 3460 */ or     $a1, $s0, $zero
-/* 3464 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 3464 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3468 */ lw     $a2, 0x28($sp)
 /* 346C */ or     $a3, $zero, $zero
 /* 3470 */ lw     $t0, 0x0($t0)
 /* 3474 */ lw     $t1, 0x0($t0)
-/* 3478 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 3478 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 347C */ jalr   $t9
 /* 3480 */ nop
 /* 3484 */ lw     $gp, 0x18($sp)
@@ -3750,7 +3750,7 @@ glabel ClubSharpClaw_func_34A0
 /* 3500 */ mtc1   $zero, $f6
 /* 3504 */ mtc1   $zero, $f8
 /* 3508 */ lwc1   $f4, %lo(ro_5C)($at)
-/* 350C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 350C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3510 */ swc1   $f6, 0x278($s0)
 /* 3514 */ swc1   $f4, 0x298($s0)
 /* 3518 */ swc1   $f8, 0x27C($s0)
@@ -3760,18 +3760,18 @@ glabel ClubSharpClaw_func_34A0
 /* 3528 */ lw     $t9, 0x0($t8)
 /* 352C */ or     $a1, $s0, $zero
 /* 3530 */ addiu  $a3, $zero, 0x8
-/* 3534 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 3534 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 3538 */ jalr   $t9
 /* 353C */ nop
 /* 3540 */ lw     $gp, 0x18($sp)
 /* 3544 */ lw     $a0, 0x20($sp)
 /* 3548 */ or     $a1, $s0, $zero
-/* 354C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 354C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3550 */ lw     $a2, 0x28($sp)
 /* 3554 */ or     $a3, $zero, $zero
 /* 3558 */ lw     $t0, 0x0($t0)
 /* 355C */ lw     $t1, 0x0($t0)
-/* 3560 */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 3560 */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 3564 */ jalr   $t9
 /* 3568 */ nop
 /* 356C */ lw     $gp, 0x18($sp)
@@ -3811,7 +3811,7 @@ glabel ClubSharpClaw_func_3588
 .L35EC:
 /* 35EC */ beql   $v0, $zero, .L3634
 /* 35F0 */ mtc1   $zero, $f4
-/* 35F4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 35F4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 35F8 */ sw     $zero, 0x10($sp)
 /* 35FC */ sw     $zero, 0x14($sp)
 /* 3600 */ lw     $t6, 0x0($t6)
@@ -3820,7 +3820,7 @@ glabel ClubSharpClaw_func_3588
 /* 360C */ lw     $t7, 0x0($t6)
 /* 3610 */ or     $a0, $s1, $zero
 /* 3614 */ addiu  $a2, $zero, 0x7F
-/* 3618 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 3618 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 361C */ addiu  $a3, $v1, 0x3A8
 /* 3620 */ lhu    $a1, %lo(data_C4+2)($a1)
 /* 3624 */ jalr   $t9
@@ -3835,7 +3835,7 @@ glabel ClubSharpClaw_func_3588
 /* 3644 */ swc1   $f4, 0x278($s0)
 /* 3648 */ swc1   $f6, 0x27C($s0)
 /* 364C */ lwc1   $f8, %lo(ro_60)($at)
-/* 3650 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 3650 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3654 */ or     $a0, $s1, $zero
 /* 3658 */ swc1   $f8, 0x298($s0)
 /* 365C */ lw     $t0, 0x0($t0)
@@ -3843,18 +3843,18 @@ glabel ClubSharpClaw_func_3588
 /* 3664 */ or     $a1, $s0, $zero
 /* 3668 */ lw     $t1, 0x0($t0)
 /* 366C */ addiu  $a3, $zero, 0x4
-/* 3670 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 3670 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 3674 */ jalr   $t9
 /* 3678 */ nop
 /* 367C */ lw     $gp, 0x30($sp)
 /* 3680 */ or     $a0, $s1, $zero
 /* 3684 */ or     $a1, $s0, $zero
-/* 3688 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 3688 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 368C */ lw     $a2, 0x48($sp)
 /* 3690 */ or     $a3, $zero, $zero
 /* 3694 */ lw     $t2, 0x0($t2)
 /* 3698 */ lw     $t3, 0x0($t2)
-/* 369C */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 369C */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 36A0 */ jalr   $t9
 /* 36A4 */ nop
 /* 36A8 */ lw     $gp, 0x30($sp)
@@ -3894,7 +3894,7 @@ glabel ClubSharpClaw_func_36C4
 .L3728:
 /* 3728 */ beql   $v0, $zero, .L3770
 /* 372C */ mtc1   $zero, $f4
-/* 3730 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 3730 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 3734 */ sw     $zero, 0x10($sp)
 /* 3738 */ sw     $zero, 0x14($sp)
 /* 373C */ lw     $t6, 0x0($t6)
@@ -3903,7 +3903,7 @@ glabel ClubSharpClaw_func_36C4
 /* 3748 */ lw     $t7, 0x0($t6)
 /* 374C */ or     $a0, $s1, $zero
 /* 3750 */ addiu  $a2, $zero, 0x7F
-/* 3754 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 3754 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 3758 */ addiu  $a3, $v1, 0x3A8
 /* 375C */ lhu    $a1, %lo(data_C8+2)($a1)
 /* 3760 */ jalr   $t9
@@ -3918,7 +3918,7 @@ glabel ClubSharpClaw_func_36C4
 /* 3780 */ swc1   $f4, 0x278($s0)
 /* 3784 */ swc1   $f6, 0x27C($s0)
 /* 3788 */ lwc1   $f8, %lo(ro_64)($at)
-/* 378C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 378C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3790 */ or     $a0, $s1, $zero
 /* 3794 */ swc1   $f8, 0x298($s0)
 /* 3798 */ lw     $t0, 0x0($t0)
@@ -3926,18 +3926,18 @@ glabel ClubSharpClaw_func_36C4
 /* 37A0 */ or     $a1, $s0, $zero
 /* 37A4 */ lw     $t1, 0x0($t0)
 /* 37A8 */ addiu  $a3, $zero, 0x4
-/* 37AC */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 37AC */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 37B0 */ jalr   $t9
 /* 37B4 */ nop
 /* 37B8 */ lw     $gp, 0x30($sp)
 /* 37BC */ or     $a0, $s1, $zero
 /* 37C0 */ or     $a1, $s0, $zero
-/* 37C4 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 37C4 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 37C8 */ lw     $a2, 0x48($sp)
 /* 37CC */ or     $a3, $zero, $zero
 /* 37D0 */ lw     $t2, 0x0($t2)
 /* 37D4 */ lw     $t3, 0x0($t2)
-/* 37D8 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 37D8 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 37DC */ jalr   $t9
 /* 37E0 */ nop
 /* 37E4 */ lw     $gp, 0x30($sp)
@@ -3977,7 +3977,7 @@ glabel ClubSharpClaw_func_3800
 .L3864:
 /* 3864 */ beql   $v0, $zero, .L38AC
 /* 3868 */ mtc1   $zero, $f4
-/* 386C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 386C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 3870 */ sw     $zero, 0x10($sp)
 /* 3874 */ sw     $zero, 0x14($sp)
 /* 3878 */ lw     $t6, 0x0($t6)
@@ -3986,7 +3986,7 @@ glabel ClubSharpClaw_func_3800
 /* 3884 */ lw     $t7, 0x0($t6)
 /* 3888 */ or     $a0, $s1, $zero
 /* 388C */ addiu  $a2, $zero, 0x7F
-/* 3890 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 3890 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 3894 */ addiu  $a3, $v1, 0x3A8
 /* 3898 */ lhu    $a1, %lo(data_CC+2)($a1)
 /* 389C */ jalr   $t9
@@ -4001,7 +4001,7 @@ glabel ClubSharpClaw_func_3800
 /* 38BC */ swc1   $f4, 0x278($s0)
 /* 38C0 */ swc1   $f6, 0x27C($s0)
 /* 38C4 */ lwc1   $f8, %lo(ro_68)($at)
-/* 38C8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 38C8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 38CC */ or     $a0, $s1, $zero
 /* 38D0 */ swc1   $f8, 0x298($s0)
 /* 38D4 */ lw     $t0, 0x0($t0)
@@ -4009,18 +4009,18 @@ glabel ClubSharpClaw_func_3800
 /* 38DC */ or     $a1, $s0, $zero
 /* 38E0 */ lw     $t1, 0x0($t0)
 /* 38E4 */ addiu  $a3, $zero, 0x4
-/* 38E8 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 38E8 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 38EC */ jalr   $t9
 /* 38F0 */ nop
 /* 38F4 */ lw     $gp, 0x30($sp)
 /* 38F8 */ or     $a0, $s1, $zero
 /* 38FC */ or     $a1, $s0, $zero
-/* 3900 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 3900 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 3904 */ lw     $a2, 0x48($sp)
 /* 3908 */ or     $a3, $zero, $zero
 /* 390C */ lw     $t2, 0x0($t2)
 /* 3910 */ lw     $t3, 0x0($t2)
-/* 3914 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 3914 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 3918 */ jalr   $t9
 /* 391C */ nop
 /* 3920 */ lw     $gp, 0x30($sp)
@@ -4062,7 +4062,7 @@ glabel ClubSharpClaw_func_393C
 /* 39A4 */ swc1   $f4, 0x278($s0)
 /* 39A8 */ swc1   $f6, 0x27C($s0)
 /* 39AC */ lwc1   $f8, %lo(ro_6C)($at)
-/* 39B0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 39B0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 39B4 */ or     $a1, $s0, $zero
 /* 39B8 */ swc1   $f8, 0x298($s0)
 /* 39BC */ lw     $t8, 0x0($t8)
@@ -4070,18 +4070,18 @@ glabel ClubSharpClaw_func_393C
 /* 39C4 */ lw     $a0, 0x20($sp)
 /* 39C8 */ lw     $t9, 0x0($t8)
 /* 39CC */ addiu  $a3, $zero, 0x8
-/* 39D0 */ lw     $t9, 0x30($t9)  # D_8008C9C8[11]
+/* 39D0 */ lw     $t9, 0x30($t9)  # gDLL_objfsa[11]
 /* 39D4 */ jalr   $t9
 /* 39D8 */ nop
 /* 39DC */ lw     $gp, 0x18($sp)
 /* 39E0 */ lw     $a0, 0x20($sp)
 /* 39E4 */ or     $a1, $s0, $zero
-/* 39E8 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 39E8 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 39EC */ lw     $a2, 0x28($sp)
 /* 39F0 */ or     $a3, $zero, $zero
 /* 39F4 */ lw     $t0, 0x0($t0)
 /* 39F8 */ lw     $t1, 0x0($t0)
-/* 39FC */ lw     $t9, 0x20($t1)  # D_8008C9C8[7]
+/* 39FC */ lw     $t9, 0x20($t1)  # gDLL_objfsa[7]
 /* 3A00 */ jalr   $t9
 /* 3A04 */ nop
 /* 3A08 */ lw     $gp, 0x18($sp)
@@ -4123,7 +4123,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3A90 */ lw     $gp, 0x28($sp)
 /* 3A94 */ sb     $zero, 0x33A($s0)
 .L3A98:
-/* 3A98 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3A98 */ lw     $t9, GOT_mathRnd($gp)
 /* 3A9C */ or     $a0, $zero, $zero
 /* 3AA0 */ addiu  $a1, $zero, 0x2
 /* 3AA4 */ jalr   $t9
@@ -4131,7 +4131,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3AAC */ lw     $gp, 0x28($sp)
 /* 3AB0 */ or     $a0, $s1, $zero
 /* 3AB4 */ or     $a1, $s0, $zero
-/* 3AB8 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3AB8 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3ABC */ lw     $t7, GOT_data($gp)
 /* 3AC0 */ or     $a2, $zero, $zero
 /* 3AC4 */ lw     $t8, 0x0($t8)
@@ -4139,13 +4139,13 @@ glabel ClubSharpClaw_func_3A24
 /* 3ACC */ sw     $t7, 0x10($sp)
 /* 3AD0 */ lw     $t9, 0x0($t8)
 /* 3AD4 */ or     $a3, $v0, $zero
-/* 3AD8 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3AD8 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 3ADC */ jalr   $t9
 /* 3AE0 */ nop
 /* 3AE4 */ lw     $gp, 0x28($sp)
 /* 3AE8 */ or     $a0, $s1, $zero
 /* 3AEC */ or     $a1, $s0, $zero
-/* 3AF0 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 3AF0 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3AF4 */ lw     $t0, GOT_data($gp)
 /* 3AF8 */ addiu  $a2, $zero, 0x6
 /* 3AFC */ lw     $t1, 0x0($t1)
@@ -4153,7 +4153,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3B04 */ sw     $t0, 0x10($sp)
 /* 3B08 */ lw     $t2, 0x0($t1)
 /* 3B0C */ or     $a3, $zero, $zero
-/* 3B10 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 3B10 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 3B14 */ jalr   $t9
 /* 3B18 */ nop
 /* 3B1C */ lw     $gp, 0x28($sp)
@@ -4164,7 +4164,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3B30 */ swc1   $f0, 0x278($s0)
 /* 3B34 */ swc1   $f0, 0x27C($s0)
 /* 3B38 */ lwc1   $f4, %lo(ro_70)($at)
-/* 3B3C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 3B3C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 3B40 */ or     $a0, $s1, $zero
 /* 3B44 */ swc1   $f4, 0x298($s0)
 /* 3B48 */ lw     $t4, 0x0($t4)
@@ -4172,7 +4172,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3B50 */ or     $a1, $s0, $zero
 /* 3B54 */ lw     $t5, 0x0($t4)
 /* 3B58 */ or     $a3, $zero, $zero
-/* 3B5C */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 3B5C */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 3B60 */ jalr   $t9
 /* 3B64 */ nop
 /* 3B68 */ lw     $gp, 0x28($sp)
@@ -4214,7 +4214,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3BF0 */ lw     $gp, 0x28($sp)
 /* 3BF4 */ sb     $zero, 0x33A($s0)
 .L3BF8:
-/* 3BF8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3BF8 */ lw     $t9, GOT_mathRnd($gp)
 /* 3BFC */ or     $a0, $zero, $zero
 /* 3C00 */ addiu  $a1, $zero, 0x2
 /* 3C04 */ jalr   $t9
@@ -4222,7 +4222,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3C0C */ lw     $gp, 0x28($sp)
 /* 3C10 */ or     $a0, $s1, $zero
 /* 3C14 */ or     $a1, $s0, $zero
-/* 3C18 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3C18 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3C1C */ lw     $t7, GOT_data($gp)
 /* 3C20 */ or     $a2, $zero, $zero
 /* 3C24 */ lw     $t8, 0x0($t8)
@@ -4230,13 +4230,13 @@ glabel ClubSharpClaw_func_3B84
 /* 3C2C */ sw     $t7, 0x10($sp)
 /* 3C30 */ lw     $t9, 0x0($t8)
 /* 3C34 */ or     $a3, $v0, $zero
-/* 3C38 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3C38 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 3C3C */ jalr   $t9
 /* 3C40 */ nop
 /* 3C44 */ lw     $gp, 0x28($sp)
 /* 3C48 */ or     $a0, $s1, $zero
 /* 3C4C */ or     $a1, $s0, $zero
-/* 3C50 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 3C50 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3C54 */ lw     $t0, GOT_data($gp)
 /* 3C58 */ addiu  $a2, $zero, 0x6
 /* 3C5C */ lw     $t1, 0x0($t1)
@@ -4244,7 +4244,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3C64 */ sw     $t0, 0x10($sp)
 /* 3C68 */ lw     $t2, 0x0($t1)
 /* 3C6C */ addiu  $a3, $zero, 0x2
-/* 3C70 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 3C70 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 3C74 */ jalr   $t9
 /* 3C78 */ nop
 /* 3C7C */ lw     $gp, 0x28($sp)
@@ -4256,7 +4256,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3C94 */ swc1   $f4, 0x278($s0)
 /* 3C98 */ swc1   $f6, 0x27C($s0)
 /* 3C9C */ lwc1   $f8, %lo(ro_74)($at)
-/* 3CA0 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 3CA0 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 3CA4 */ or     $a0, $s1, $zero
 /* 3CA8 */ swc1   $f8, 0x298($s0)
 /* 3CAC */ lw     $t4, 0x0($t4)
@@ -4264,7 +4264,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3CB4 */ or     $a1, $s0, $zero
 /* 3CB8 */ lw     $t5, 0x0($t4)
 /* 3CBC */ or     $a3, $zero, $zero
-/* 3CC0 */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 3CC0 */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 3CC4 */ jalr   $t9
 /* 3CC8 */ nop
 /* 3CCC */ lw     $gp, 0x28($sp)
@@ -4306,7 +4306,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3D54 */ lw     $gp, 0x28($sp)
 /* 3D58 */ sb     $zero, 0x33A($s0)
 .L3D5C:
-/* 3D5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 3D5C */ lw     $t9, GOT_mathRnd($gp)
 /* 3D60 */ or     $a0, $zero, $zero
 /* 3D64 */ addiu  $a1, $zero, 0x2
 /* 3D68 */ jalr   $t9
@@ -4314,7 +4314,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3D70 */ lw     $gp, 0x28($sp)
 /* 3D74 */ or     $a0, $s1, $zero
 /* 3D78 */ or     $a1, $s0, $zero
-/* 3D7C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3D7C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3D80 */ lw     $t7, GOT_data($gp)
 /* 3D84 */ or     $a2, $zero, $zero
 /* 3D88 */ lw     $t8, 0x0($t8)
@@ -4322,13 +4322,13 @@ glabel ClubSharpClaw_func_3CE8
 /* 3D90 */ sw     $t7, 0x10($sp)
 /* 3D94 */ lw     $t9, 0x0($t8)
 /* 3D98 */ or     $a3, $v0, $zero
-/* 3D9C */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3D9C */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 3DA0 */ jalr   $t9
 /* 3DA4 */ nop
 /* 3DA8 */ lw     $gp, 0x28($sp)
 /* 3DAC */ or     $a0, $s1, $zero
 /* 3DB0 */ or     $a1, $s0, $zero
-/* 3DB4 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 3DB4 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3DB8 */ lw     $t0, GOT_data($gp)
 /* 3DBC */ addiu  $a2, $zero, 0x6
 /* 3DC0 */ lw     $t1, 0x0($t1)
@@ -4336,7 +4336,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3DC8 */ sw     $t0, 0x10($sp)
 /* 3DCC */ lw     $t2, 0x0($t1)
 /* 3DD0 */ addiu  $a3, $zero, 0x3
-/* 3DD4 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 3DD4 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 3DD8 */ jalr   $t9
 /* 3DDC */ nop
 /* 3DE0 */ lw     $gp, 0x28($sp)
@@ -4348,7 +4348,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3DF8 */ swc1   $f4, 0x278($s0)
 /* 3DFC */ swc1   $f6, 0x27C($s0)
 /* 3E00 */ lwc1   $f8, %lo(ro_78)($at)
-/* 3E04 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 3E04 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 3E08 */ or     $a0, $s1, $zero
 /* 3E0C */ swc1   $f8, 0x298($s0)
 /* 3E10 */ lw     $t4, 0x0($t4)
@@ -4356,7 +4356,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3E18 */ or     $a1, $s0, $zero
 /* 3E1C */ lw     $t5, 0x0($t4)
 /* 3E20 */ or     $a3, $zero, $zero
-/* 3E24 */ lw     $t9, 0x20($t5)  # D_8008C9C8[7]
+/* 3E24 */ lw     $t9, 0x20($t5)  # gDLL_objfsa[7]
 /* 3E28 */ jalr   $t9
 /* 3E2C */ nop
 /* 3E30 */ lw     $gp, 0x28($sp)
@@ -4402,7 +4402,7 @@ glabel ClubSharpClaw_func_3E4C
 /* 3EC4 */ mtc1   $zero, $f6
 /* 3EC8 */ mtc1   $zero, $f8
 /* 3ECC */ lwc1   $f4, %lo(ro_7C)($at)
-/* 3ED0 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 3ED0 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 3ED4 */ swc1   $f6, 0x278($s0)
 /* 3ED8 */ swc1   $f4, 0x298($s0)
 /* 3EDC */ swc1   $f8, 0x27C($s0)
@@ -4411,7 +4411,7 @@ glabel ClubSharpClaw_func_3E4C
 /* 3EE8 */ or     $a1, $s0, $zero
 /* 3EEC */ lw     $t3, 0x0($t2)
 /* 3EF0 */ or     $a3, $zero, $zero
-/* 3EF4 */ lw     $t9, 0x20($t3)  # D_8008C9C8[7]
+/* 3EF4 */ lw     $t9, 0x20($t3)  # gDLL_objfsa[7]
 /* 3EF8 */ jalr   $t9
 /* 3EFC */ nop
 /* 3F00 */ lw     $gp, 0x18($sp)
@@ -4465,7 +4465,7 @@ glabel ClubSharpClaw_func_3F4C
 /* 3FAC */ mtc1   $zero, $f6
 /* 3FB0 */ mtc1   $zero, $f8
 /* 3FB4 */ lwc1   $f4, %lo(ro_80)($at)
-/* 3FB8 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3FB8 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3FBC */ swc1   $f6, 0x278($s0)
 /* 3FC0 */ swc1   $f4, 0x298($s0)
 /* 3FC4 */ swc1   $f8, 0x27C($s0)
@@ -4475,7 +4475,7 @@ glabel ClubSharpClaw_func_3F4C
 /* 3FD4 */ lw     $t9, 0x0($t8)
 /* 3FD8 */ or     $a1, $s0, $zero
 /* 3FDC */ addiu  $a3, $zero, 0x3
-/* 3FE0 */ lw     $t9, 0x20($t9)  # D_8008C9C8[7]
+/* 3FE0 */ lw     $t9, 0x20($t9)  # gDLL_objfsa[7]
 /* 3FE4 */ jalr   $t9
 /* 3FE8 */ nop
 /* 3FEC */ lw     $gp, 0x18($sp)
@@ -4515,7 +4515,7 @@ glabel ClubSharpClaw_func_4008
 /* 4068 */ mtc1   $zero, $f6
 /* 406C */ mtc1   $zero, $f8
 /* 4070 */ lwc1   $f4, %lo(ro_84)($at)
-/* 4074 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 4074 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 4078 */ swc1   $f6, 0x278($s0)
 /* 407C */ swc1   $f4, 0x298($s0)
 /* 4080 */ swc1   $f8, 0x27C($s0)
@@ -4525,7 +4525,7 @@ glabel ClubSharpClaw_func_4008
 /* 4090 */ lw     $t9, 0x0($t8)
 /* 4094 */ or     $a1, $s0, $zero
 /* 4098 */ addiu  $a3, $zero, 0x3
-/* 409C */ lw     $t9, 0x20($t9)  # D_8008C9C8[7]
+/* 409C */ lw     $t9, 0x20($t9)  # gDLL_objfsa[7]
 /* 40A0 */ jalr   $t9
 /* 40A4 */ nop
 /* 40A8 */ lw     $gp, 0x18($sp)
@@ -4571,7 +4571,7 @@ glabel ClubSharpClaw_func_40C4
 /* 413C */ andi   $t8, $v0, 0x1
 /* 4140 */ bnel   $t8, $zero, .L4194
 /* 4144 */ andi   $t3, $v0, 0x2
-/* 4148 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 4148 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 414C */ sw     $zero, 0x10($sp)
 /* 4150 */ sw     $zero, 0x14($sp)
 /* 4154 */ lw     $t9, 0x0($t9)
@@ -4580,7 +4580,7 @@ glabel ClubSharpClaw_func_40C4
 /* 4160 */ lw     $t0, 0x0($t9)
 /* 4164 */ addiu  $a1, $zero, 0xB21
 /* 4168 */ addiu  $a2, $zero, 0x7F
-/* 416C */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 416C */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 4170 */ or     $a3, $zero, $zero
 /* 4174 */ jalr   $t9
 /* 4178 */ nop
@@ -4600,7 +4600,7 @@ glabel ClubSharpClaw_func_40C4
 /* 41AC */ nop
 /* 41B0 */ bc1fl  .L4238
 /* 41B4 */ or     $v0, $zero, $zero
-/* 41B8 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 41B8 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 41BC */ lw     $t4, 0xB8($s1)
 /* 41C0 */ sw     $zero, 0x18($sp)
 /* 41C4 */ lw     $t5, 0x0($t5)
@@ -4610,7 +4610,7 @@ glabel ClubSharpClaw_func_40C4
 /* 41D4 */ lw     $t6, 0x0($t5)
 /* 41D8 */ or     $a0, $s1, $zero
 /* 41DC */ addiu  $a1, $zero, 0xB1F
-/* 41E0 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 41E0 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 41E4 */ addiu  $a2, $zero, 0x7F
 /* 41E8 */ or     $a3, $zero, $zero
 /* 41EC */ jalr   $t9
@@ -4618,7 +4618,7 @@ glabel ClubSharpClaw_func_40C4
 /* 41F4 */ lw     $gp, 0x30($sp)
 /* 41F8 */ lbu    $t7, 0x34A($s0)
 /* 41FC */ or     $a0, $s1, $zero
-/* 4200 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 4200 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 4204 */ ori    $t8, $t7, 0x2
 /* 4208 */ sb     $t8, 0x34A($s0)
 /* 420C */ lw     $t1, 0x0($t1)
@@ -4627,7 +4627,7 @@ glabel ClubSharpClaw_func_40C4
 /* 4218 */ lw     $t2, 0x0($t1)
 /* 421C */ or     $a3, $zero, $zero
 /* 4220 */ lh     $a1, 0x3E0($t0)
-/* 4224 */ lw     $t9, 0x4C($t2)  # D_8008CA0C[18]
+/* 4224 */ lw     $t9, 0x4C($t2)  # gDLL_baddiecontrol[18]
 /* 4228 */ jalr   $t9
 /* 422C */ nop
 /* 4230 */ lw     $gp, 0x30($sp)
@@ -4659,7 +4659,7 @@ glabel ClubSharpClaw_func_424C
 /* 428C */ swc1   $f0, 0x27C($s0)
 /* 4290 */ beqz   $t6, .L4314
 /* 4294 */ swc1   $f4, 0x298($s0)
-/* 4298 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 4298 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 429C */ sw     $zero, 0x10($sp)
 /* 42A0 */ sw     $zero, 0x14($sp)
 /* 42A4 */ lw     $t7, 0x0($t7)
@@ -4669,7 +4669,7 @@ glabel ClubSharpClaw_func_424C
 /* 42B4 */ lw     $t8, 0x0($t7)
 /* 42B8 */ addiu  $a1, $zero, 0xB20
 /* 42BC */ addiu  $a2, $zero, 0x7F
-/* 42C0 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 42C0 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 42C4 */ or     $a3, $zero, $zero
 /* 42C8 */ jalr   $t9
 /* 42CC */ nop
@@ -4730,24 +4730,24 @@ glabel ClubSharpClaw_func_433C
 /* 4398 */ b      .L43F8
 /* 439C */ addiu  $v0, $zero, 0x4
 .L43A0:
-/* 43A0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 43A0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 43A4 */ sw     $a1, 0x24($sp)
 /* 43A8 */ lw     $a0, 0x20($sp)
 /* 43AC */ lw     $t8, 0x0($t8)
 /* 43B0 */ addiu  $a2, $zero, 0x1
 /* 43B4 */ lw     $t9, 0x0($t8)
-/* 43B8 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 43B8 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 43BC */ jalr   $t9
 /* 43C0 */ nop
 /* 43C4 */ lw     $gp, 0x18($sp)
 /* 43C8 */ lw     $a1, 0x24($sp)
 /* 43CC */ lw     $a0, 0x20($sp)
-/* 43D0 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 43D0 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 43D4 */ lw     $a2, 0x28($sp)
 /* 43D8 */ addiu  $a3, $zero, 0x4
 /* 43DC */ lw     $t0, 0x0($t0)
 /* 43E0 */ lw     $t1, 0x0($t0)
-/* 43E4 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 43E4 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 43E8 */ jalr   $t9
 /* 43EC */ nop
 /* 43F0 */ lw     $gp, 0x18($sp)
@@ -4769,12 +4769,12 @@ glabel ClubSharpClaw_func_4408
 /* 4424 */ lb     $t6, 0x273($a1)
 /* 4428 */ beql   $t6, $zero, .L445C
 /* 442C */ lb     $t0, 0x33A($a1)
-/* 4430 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4430 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4434 */ sw     $a1, 0x24($sp)
 /* 4438 */ addiu  $a2, $zero, 0x18
 /* 443C */ lw     $t7, 0x0($t7)
 /* 4440 */ lw     $t8, 0x0($t7)
-/* 4444 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 4444 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 4448 */ jalr   $t9
 /* 444C */ nop
 /* 4450 */ lw     $gp, 0x18($sp)
@@ -4815,12 +4815,12 @@ glabel ClubSharpClaw_func_4494
 /* 44C4 */ andi   $t7, $v1, 0x1
 /* 44C8 */ beqz   $t7, .L44FC
 /* 44CC */ andi   $t0, $v1, 0x2
-/* 44D0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 44D0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 44D4 */ sw     $a1, 0x34($sp)
 /* 44D8 */ addiu  $a2, $zero, 0xC
 /* 44DC */ lw     $t8, 0x0($t8)
 /* 44E0 */ lw     $t9, 0x0($t8)
-/* 44E4 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 44E4 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 44E8 */ jalr   $t9
 /* 44EC */ nop
 /* 44F0 */ lw     $gp, 0x28($sp)
@@ -4829,7 +4829,7 @@ glabel ClubSharpClaw_func_4494
 .L44FC:
 /* 44FC */ beqz   $t0, .L4544
 /* 4500 */ nop
-/* 4504 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 4504 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 4508 */ sw     $zero, 0x10($sp)
 /* 450C */ sw     $zero, 0x14($sp)
 /* 4510 */ lw     $t1, 0x0($t1)
@@ -4838,7 +4838,7 @@ glabel ClubSharpClaw_func_4494
 /* 451C */ lw     $t2, 0x0($t1)
 /* 4520 */ addiu  $a2, $zero, 0x7F
 /* 4524 */ addiu  $a3, $v0, 0x3A8
-/* 4528 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 4528 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 452C */ lhu    $a1, %lo(data_C4+2)($a1)
 /* 4530 */ jalr   $t9
 /* 4534 */ nop
@@ -4912,12 +4912,12 @@ glabel ClubSharpClaw_func_4600
 /* 461C */ sw     $a1, 0x2C($sp)
 /* 4620 */ sw     $a2, 0x30($sp)
 /* 4624 */ lw     $t6, 0x28($sp)
-/* 4628 */ lw     $t7, GOT_D_8008C978($gp)
+/* 4628 */ lw     $t7, GOT_gDLL_camcontrol($gp)
 /* 462C */ lw     $a2, 0xB8($t6)
 /* 4630 */ lw     $t7, 0x0($t7)
 /* 4634 */ sw     $a2, 0x24($sp)
 /* 4638 */ lw     $t8, 0x0($t7)
-/* 463C */ lw     $t9, 0x3C($t8)  # D_8008C978[14]
+/* 463C */ lw     $t9, 0x3C($t8)  # gDLL_camcontrol[14]
 /* 4640 */ jalr   $t9
 /* 4644 */ nop
 /* 4648 */ lw     $a1, 0x2C($sp)
@@ -4935,11 +4935,11 @@ glabel ClubSharpClaw_func_4600
 /* 4678 */ andi   $t3, $t2, 0x1
 /* 467C */ beqz   $t3, .L46A8
 /* 4680 */ nop
-/* 4684 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 4684 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 4688 */ addiu  $a2, $zero, 0xD
 /* 468C */ lw     $t4, 0x0($t4)
 /* 4690 */ lw     $t5, 0x0($t4)
-/* 4694 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 4694 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 4698 */ jalr   $t9
 /* 469C */ nop
 /* 46A0 */ b      .L46B8
@@ -4951,14 +4951,14 @@ glabel ClubSharpClaw_func_4600
 /* 46B0 */ b      .L46E8
 /* 46B4 */ addiu  $v0, $zero, 0xD
 .L46B8:
-/* 46B8 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 46B8 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 46BC */ lw     $a0, 0x28($sp)
 /* 46C0 */ lw     $a1, 0x2C($sp)
 /* 46C4 */ lw     $t6, 0x0($t6)
 /* 46C8 */ lw     $a2, 0x30($sp)
 /* 46CC */ addiu  $a3, $zero, 0x4
 /* 46D0 */ lw     $t7, 0x0($t6)
-/* 46D4 */ lw     $t9, 0x30($t7)  # D_8008C9C8[11]
+/* 46D4 */ lw     $t9, 0x30($t7)  # gDLL_objfsa[11]
 /* 46D8 */ jalr   $t9
 /* 46DC */ nop
 /* 46E0 */ lw     $gp, 0x18($sp)
@@ -5031,18 +5031,18 @@ glabel ClubSharpClaw_func_4710
 /* 47CC */ addiu  $a1, $zero, 0x4
 /* 47D0 */ bne    $t3, $at, .L4800
 /* 47D4 */ nop
-/* 47D8 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 47D8 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 47DC */ or     $a1, $a3, $zero
 /* 47E0 */ addiu  $a2, $zero, 0x16
 /* 47E4 */ lw     $t4, 0x0($t4)
 /* 47E8 */ lw     $t5, 0x0($t4)
-/* 47EC */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 47EC */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 47F0 */ jalr   $t9
 /* 47F4 */ nop
 /* 47F8 */ b      .L4844
 /* 47FC */ lw     $gp, 0x18($sp)
 .L4800:
-/* 4800 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4800 */ lw     $t9, GOT_mathRnd($gp)
 /* 4804 */ addiu  $a0, $zero, 0x2
 /* 4808 */ sw     $v1, 0x20($sp)
 /* 480C */ jalr   $t9
@@ -5079,11 +5079,11 @@ glabel ClubSharpClaw_func_4858
 /* 4874 */ lb     $t6, 0x273($a1)
 /* 4878 */ beql   $t6, $zero, .L48A8
 /* 487C */ lb     $t0, 0x33A($a1)
-/* 4880 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4880 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4884 */ addiu  $a2, $zero, 0x5
 /* 4888 */ lw     $t7, 0x0($t7)
 /* 488C */ lw     $t8, 0x0($t7)
-/* 4890 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 4890 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 4894 */ jalr   $t9
 /* 4898 */ nop
 /* 489C */ b      .L48B8
@@ -5116,14 +5116,14 @@ glabel ClubSharpClaw_func_48CC
 /* 48F4 */ lw     $v0, 0xB8($s0)
 /* 48F8 */ beql   $t6, $zero, .L496C
 /* 48FC */ lbu    $t3, 0x36($s0)
-/* 4900 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4900 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4904 */ sw     $v0, 0x24($sp)
 /* 4908 */ sw     $a1, 0x2C($sp)
 /* 490C */ lw     $t7, 0x0($t7)
 /* 4910 */ or     $a0, $s0, $zero
 /* 4914 */ addiu  $a2, $zero, 0x17
 /* 4918 */ lw     $t8, 0x0($t7)
-/* 491C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 491C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 4920 */ jalr   $t9
 /* 4924 */ nop
 /* 4928 */ lw     $a1, 0x2C($sp)
@@ -5234,13 +5234,13 @@ glabel ClubSharpClaw_func_4A5C
 /* 4AAC */ lb     $t7, 0x273($s1)
 /* 4AB0 */ beql   $t7, $zero, .L4AE4
 /* 4AB4 */ mtc1   $zero, $f0
-/* 4AB8 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 4AB8 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 4ABC */ or     $a0, $s3, $zero
 /* 4AC0 */ or     $a1, $s1, $zero
 /* 4AC4 */ lw     $t8, 0x0($t8)
 /* 4AC8 */ addiu  $a2, $zero, 0x1
 /* 4ACC */ lw     $t9, 0x0($t8)
-/* 4AD0 */ lw     $t9, 0x14($t9)  # D_8008C9C8[4]
+/* 4AD0 */ lw     $t9, 0x14($t9)  # gDLL_objfsa[4]
 /* 4AD4 */ jalr   $t9
 /* 4AD8 */ nop
 /* 4ADC */ lw     $gp, 0x38($sp)
@@ -5301,7 +5301,7 @@ glabel ClubSharpClaw_func_4A5C
 /* 4BAC */ lui    $at, 0x4170
 /* 4BB0 */ bnel   $t4, $zero, .L4C04
 /* 4BB4 */ mtc1   $at, $f10
-/* 4BB8 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 4BB8 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 4BBC */ mtc1   $zero, $f0
 /* 4BC0 */ lui    $at, 0x4270
 /* 4BC4 */ mtc1   $at, $f6
@@ -5314,7 +5314,7 @@ glabel ClubSharpClaw_func_4A5C
 /* 4BE0 */ lw     $t6, 0x0($t5)
 /* 4BE4 */ or     $a0, $s3, $zero
 /* 4BE8 */ or     $a1, $s1, $zero
-/* 4BEC */ lw     $t9, 0x1C($t6)  # D_8008C9C8[6]
+/* 4BEC */ lw     $t9, 0x1C($t6)  # gDLL_objfsa[6]
 /* 4BF0 */ jalr   $t9
 /* 4BF4 */ nop
 /* 4BF8 */ b      .L4C84
@@ -5323,7 +5323,7 @@ glabel ClubSharpClaw_func_4A5C
 .L4C04:
 /* 4C04 */ lui    $at, 0x41F0
 /* 4C08 */ mtc1   $at, $f8
-/* 4C0C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4C0C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4C10 */ lui    $at, 0x4270
 /* 4C14 */ mtc1   $at, $f16
 /* 4C18 */ lw     $a2, 0x18($s0)
@@ -5335,7 +5335,7 @@ glabel ClubSharpClaw_func_4A5C
 /* 4C30 */ lw     $t8, 0x0($t7)
 /* 4C34 */ or     $a0, $s3, $zero
 /* 4C38 */ or     $a1, $s1, $zero
-/* 4C3C */ lw     $t9, 0x1C($t8)  # D_8008C9C8[6]
+/* 4C3C */ lw     $t9, 0x1C($t8)  # gDLL_objfsa[6]
 /* 4C40 */ jalr   $t9
 /* 4C44 */ nop
 /* 4C48 */ b      .L4C84
@@ -5344,13 +5344,13 @@ glabel ClubSharpClaw_func_4A5C
 /* 4C50 */ lb     $t0, 0x273($s1)
 /* 4C54 */ beql   $t0, $zero, .L4C88
 /* 4C58 */ or     $v0, $zero, $zero
-/* 4C5C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 4C5C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 4C60 */ or     $a0, $s3, $zero
 /* 4C64 */ or     $a1, $s1, $zero
 /* 4C68 */ lw     $t1, 0x0($t1)
 /* 4C6C */ or     $a2, $zero, $zero
 /* 4C70 */ lw     $t2, 0x0($t1)
-/* 4C74 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 4C74 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 4C78 */ jalr   $t9
 /* 4C7C */ nop
 /* 4C80 */ lw     $gp, 0x38($sp)
@@ -5400,13 +5400,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 4D18 */ lw     $a1, 0x38($sp)
 /* 4D1C */ bne    $t2, $at, .L4D54
 /* 4D20 */ nop
-/* 4D24 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 4D24 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 4D28 */ lw     $a0, 0x38($sp)
 /* 4D2C */ or     $a1, $a3, $zero
 /* 4D30 */ lw     $t3, 0x0($t3)
 /* 4D34 */ addiu  $a2, $zero, 0x2
 /* 4D38 */ lw     $t4, 0x0($t3)
-/* 4D3C */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 4D3C */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 4D40 */ jalr   $t9
 /* 4D44 */ nop
 /* 4D48 */ lw     $gp, 0x18($sp)
@@ -5420,10 +5420,10 @@ glabel ClubSharpClaw_func_4CA4
 /* 4D64 */ jalr   $t9
 /* 4D68 */ sw     $t0, 0x30($sp)
 /* 4D6C */ lw     $gp, 0x18($sp)
-/* 4D70 */ lw     $t5, GOT_D_8008C978($gp)
+/* 4D70 */ lw     $t5, GOT_gDLL_camcontrol($gp)
 /* 4D74 */ lw     $t5, 0x0($t5)
 /* 4D78 */ lw     $t6, 0x0($t5)
-/* 4D7C */ lw     $t9, 0x3C($t6)  # D_8008C978[14]
+/* 4D7C */ lw     $t9, 0x3C($t6)  # gDLL_camcontrol[14]
 /* 4D80 */ jalr   $t9
 /* 4D84 */ nop
 /* 4D88 */ lw     $a0, 0x38($sp)
@@ -5440,13 +5440,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 4DB4 */ andi   $t2, $t8, 0x1
 /* 4DB8 */ beql   $t2, $zero, .L4DF0
 /* 4DBC */ sb     $zero, 0x0($t0)
-/* 4DC0 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 4DC0 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 4DC4 */ sw     $t0, 0x30($sp)
 /* 4DC8 */ or     $a1, $a3, $zero
 /* 4DCC */ lw     $t3, 0x0($t3)
 /* 4DD0 */ addiu  $a2, $zero, 0xE
 /* 4DD4 */ lw     $t4, 0x0($t3)
-/* 4DD8 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 4DD8 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 4DDC */ jalr   $t9
 /* 4DE0 */ nop
 /* 4DE4 */ lw     $gp, 0x18($sp)
@@ -5460,14 +5460,14 @@ glabel ClubSharpClaw_func_4CA4
 /* 4DFC */ addiu  $t5, $v0, 0x1
 /* 4E00 */ sb     $t5, 0x0($t0)
 .L4E04:
-/* 4E04 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 4E04 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 4E08 */ sw     $a3, 0x3C($sp)
 /* 4E0C */ sw     $t0, 0x30($sp)
 /* 4E10 */ lw     $t6, 0x0($t6)
 /* 4E14 */ or     $a1, $a3, $zero
 /* 4E18 */ lui    $a2, 0x4296
 /* 4E1C */ lw     $t7, 0x0($t6)
-/* 4E20 */ lw     $t9, 0x18($t7)  # D_8008CA0C[5]
+/* 4E20 */ lw     $t9, 0x18($t7)  # gDLL_baddiecontrol[5]
 /* 4E24 */ jalr   $t9
 /* 4E28 */ nop
 /* 4E2C */ lw     $t1, 0x34($sp)
@@ -5496,13 +5496,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 4E80 */ slti   $at, $v0, 0x56
 /* 4E84 */ bnel   $at, $zero, .L4EBC
 /* 4E88 */ slti   $at, $v0, 0x2C
-/* 4E8C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 4E8C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 4E90 */ lw     $a0, 0x38($sp)
 /* 4E94 */ or     $a1, $a3, $zero
 /* 4E98 */ lw     $t3, 0x0($t3)
 /* 4E9C */ addiu  $a2, $zero, 0x4
 /* 4EA0 */ lw     $t4, 0x0($t3)
-/* 4EA4 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 4EA4 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 4EA8 */ jalr   $t9
 /* 4EAC */ nop
 /* 4EB0 */ b      .L5384
@@ -5511,13 +5511,13 @@ glabel ClubSharpClaw_func_4CA4
 .L4EBC:
 /* 4EBC */ bnel   $at, $zero, .L4EF4
 /* 4EC0 */ slti   $at, $v0, 0x1A
-/* 4EC4 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 4EC4 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 4EC8 */ lw     $a0, 0x38($sp)
 /* 4ECC */ or     $a1, $a3, $zero
 /* 4ED0 */ lw     $t5, 0x0($t5)
 /* 4ED4 */ addiu  $a2, $zero, 0x3
 /* 4ED8 */ lw     $t6, 0x0($t5)
-/* 4EDC */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 4EDC */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 4EE0 */ jalr   $t9
 /* 4EE4 */ nop
 /* 4EE8 */ b      .L5384
@@ -5530,13 +5530,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 4F00 */ andi   $t7, $a0, 0x8
 /* 4F04 */ beql   $t7, $zero, .L4F3C
 /* 4F08 */ andi   $t3, $a0, 0x2
-/* 4F0C */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 4F0C */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 4F10 */ lw     $a0, 0x38($sp)
 /* 4F14 */ or     $a1, $a3, $zero
 /* 4F18 */ lw     $t8, 0x0($t8)
 /* 4F1C */ addiu  $a2, $zero, 0x6
 /* 4F20 */ lw     $t2, 0x0($t8)
-/* 4F24 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 4F24 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 4F28 */ jalr   $t9
 /* 4F2C */ nop
 /* 4F30 */ b      .L5384
@@ -5546,13 +5546,13 @@ glabel ClubSharpClaw_func_4CA4
 .L4F3C:
 /* 4F3C */ beqz   $t3, .L4F70
 /* 4F40 */ andi   $t6, $a0, 0x4
-/* 4F44 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 4F44 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 4F48 */ lw     $a0, 0x38($sp)
 /* 4F4C */ or     $a1, $a3, $zero
 /* 4F50 */ lw     $t4, 0x0($t4)
 /* 4F54 */ addiu  $a2, $zero, 0x7
 /* 4F58 */ lw     $t5, 0x0($t4)
-/* 4F5C */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 4F5C */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 4F60 */ jalr   $t9
 /* 4F64 */ nop
 /* 4F68 */ b      .L5384
@@ -5560,25 +5560,25 @@ glabel ClubSharpClaw_func_4CA4
 .L4F70:
 /* 4F70 */ beqz   $t6, .L4FA4
 /* 4F74 */ nop
-/* 4F78 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4F78 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4F7C */ lw     $a0, 0x38($sp)
 /* 4F80 */ or     $a1, $a3, $zero
 /* 4F84 */ lw     $t7, 0x0($t7)
 /* 4F88 */ addiu  $a2, $zero, 0x5
 /* 4F8C */ lw     $t8, 0x0($t7)
-/* 4F90 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 4F90 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 4F94 */ jalr   $t9
 /* 4F98 */ nop
 /* 4F9C */ b      .L5384
 /* 4FA0 */ lw     $gp, 0x18($sp)
 .L4FA4:
-/* 4FA4 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 4FA4 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 4FA8 */ lw     $a0, 0x38($sp)
 /* 4FAC */ or     $a1, $a3, $zero
 /* 4FB0 */ lw     $t2, 0x0($t2)
 /* 4FB4 */ addiu  $a2, $zero, 0x11
 /* 4FB8 */ lw     $t3, 0x0($t2)
-/* 4FBC */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 4FBC */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 4FC0 */ jalr   $t9
 /* 4FC4 */ nop
 /* 4FC8 */ b      .L5384
@@ -5590,7 +5590,7 @@ glabel ClubSharpClaw_func_4CA4
 /* 4FDC */ bne    $v1, $at, .L5004
 /* 4FE0 */ nop
 .L4FE4:
-/* 4FE4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4FE4 */ lw     $t9, GOT_mathRnd($gp)
 /* 4FE8 */ or     $a0, $zero, $zero
 /* 4FEC */ addiu  $a1, $zero, 0x1
 /* 4FF0 */ jalr   $t9
@@ -5599,7 +5599,7 @@ glabel ClubSharpClaw_func_4CA4
 /* 4FFC */ b      .L5020
 /* 5000 */ lw     $a3, 0x3C($sp)
 .L5004:
-/* 5004 */ lw     $t9, GOT_func_800155C4($gp)
+/* 5004 */ lw     $t9, GOT_mathRnd($gp)
 /* 5008 */ or     $a0, $zero, $zero
 /* 500C */ addiu  $a1, $zero, 0x2
 /* 5010 */ jalr   $t9
@@ -5614,37 +5614,37 @@ glabel ClubSharpClaw_func_4CA4
 /* 5030 */ b      .L5090
 /* 5034 */ nop
 .L5038:
-/* 5038 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 5038 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 503C */ lw     $a0, 0x38($sp)
 /* 5040 */ or     $a1, $a3, $zero
 /* 5044 */ lw     $t4, 0x0($t4)
 /* 5048 */ addiu  $a2, $zero, 0x10
 /* 504C */ lw     $t5, 0x0($t4)
-/* 5050 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 5050 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 5054 */ jalr   $t9
 /* 5058 */ nop
 /* 505C */ b      .L50B8
 /* 5060 */ lw     $gp, 0x18($sp)
 .L5064:
-/* 5064 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 5064 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 5068 */ lw     $a0, 0x38($sp)
 /* 506C */ or     $a1, $a3, $zero
 /* 5070 */ lw     $t6, 0x0($t6)
 /* 5074 */ addiu  $a2, $zero, 0x11
 /* 5078 */ lw     $t7, 0x0($t6)
-/* 507C */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 507C */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 5080 */ jalr   $t9
 /* 5084 */ nop
 /* 5088 */ b      .L50B8
 /* 508C */ lw     $gp, 0x18($sp)
 .L5090:
-/* 5090 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 5090 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 5094 */ lw     $a0, 0x38($sp)
 /* 5098 */ or     $a1, $a3, $zero
 /* 509C */ lw     $t8, 0x0($t8)
 /* 50A0 */ addiu  $a2, $zero, 0x12
 /* 50A4 */ lw     $t2, 0x0($t8)
-/* 50A8 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 50A8 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 50AC */ jalr   $t9
 /* 50B0 */ nop
 /* 50B4 */ lw     $gp, 0x18($sp)
@@ -5654,7 +5654,7 @@ glabel ClubSharpClaw_func_4CA4
 /* 50C0 */ b      .L5384
 /* 50C4 */ sh     $t3, 0x3B6($t4)
 .L50C8:
-/* 50C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 50C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 50CC */ or     $a0, $zero, $zero
 /* 50D0 */ sb     $a2, 0x27($sp)
 /* 50D4 */ sw     $a3, 0x3C($sp)
@@ -5673,13 +5673,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 5108 */ nop
 /* 510C */ beqz   $t6, .L5140
 /* 5110 */ nop
-/* 5114 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 5114 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 5118 */ lw     $a0, 0x38($sp)
 /* 511C */ or     $a1, $a3, $zero
 /* 5120 */ lw     $t7, 0x0($t7)
 /* 5124 */ addiu  $a2, $zero, 0x6
 /* 5128 */ lw     $t8, 0x0($t7)
-/* 512C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 512C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 5130 */ jalr   $t9
 /* 5134 */ nop
 /* 5138 */ b      .L5384
@@ -5687,13 +5687,13 @@ glabel ClubSharpClaw_func_4CA4
 .L5140:
 /* 5140 */ beqz   $t2, .L5174
 /* 5144 */ or     $v0, $a2, $zero
-/* 5148 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 5148 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 514C */ lw     $a0, 0x38($sp)
 /* 5150 */ or     $a1, $a3, $zero
 /* 5154 */ lw     $t3, 0x0($t3)
 /* 5158 */ addiu  $a2, $zero, 0x7
 /* 515C */ lw     $t4, 0x0($t3)
-/* 5160 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 5160 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 5164 */ jalr   $t9
 /* 5168 */ nop
 /* 516C */ b      .L5384
@@ -5702,31 +5702,31 @@ glabel ClubSharpClaw_func_4CA4
 /* 5174 */ andi   $t5, $v0, 0x4
 /* 5178 */ beqz   $t5, .L51AC
 /* 517C */ nop
-/* 5180 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 5180 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 5184 */ lw     $a0, 0x38($sp)
 /* 5188 */ or     $a1, $a3, $zero
 /* 518C */ lw     $t6, 0x0($t6)
 /* 5190 */ addiu  $a2, $zero, 0x5
 /* 5194 */ lw     $t7, 0x0($t6)
-/* 5198 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 5198 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 519C */ jalr   $t9
 /* 51A0 */ nop
 /* 51A4 */ b      .L5384
 /* 51A8 */ lw     $gp, 0x18($sp)
 .L51AC:
-/* 51AC */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 51AC */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 51B0 */ lw     $a0, 0x38($sp)
 /* 51B4 */ or     $a1, $a3, $zero
 /* 51B8 */ lw     $t8, 0x0($t8)
 /* 51BC */ addiu  $a2, $zero, 0x11
 /* 51C0 */ lw     $t2, 0x0($t8)
-/* 51C4 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 51C4 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 51C8 */ jalr   $t9
 /* 51CC */ nop
 /* 51D0 */ b      .L5384
 /* 51D4 */ lw     $gp, 0x18($sp)
 .L51D8:
-/* 51D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 51D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 51DC */ or     $a0, $zero, $zero
 /* 51E0 */ addiu  $a1, $zero, 0x2
 /* 51E4 */ jalr   $t9
@@ -5740,37 +5740,37 @@ glabel ClubSharpClaw_func_4CA4
 /* 5204 */ b      .L5264
 /* 5208 */ nop
 .L520C:
-/* 520C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 520C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 5210 */ lw     $a0, 0x38($sp)
 /* 5214 */ or     $a1, $a3, $zero
 /* 5218 */ lw     $t3, 0x0($t3)
 /* 521C */ addiu  $a2, $zero, 0x10
 /* 5220 */ lw     $t4, 0x0($t3)
-/* 5224 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 5224 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 5228 */ jalr   $t9
 /* 522C */ nop
 /* 5230 */ b      .L528C
 /* 5234 */ lw     $gp, 0x18($sp)
 .L5238:
-/* 5238 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 5238 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 523C */ lw     $a0, 0x38($sp)
 /* 5240 */ or     $a1, $a3, $zero
 /* 5244 */ lw     $t5, 0x0($t5)
 /* 5248 */ addiu  $a2, $zero, 0x11
 /* 524C */ lw     $t6, 0x0($t5)
-/* 5250 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 5250 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 5254 */ jalr   $t9
 /* 5258 */ nop
 /* 525C */ b      .L528C
 /* 5260 */ lw     $gp, 0x18($sp)
 .L5264:
-/* 5264 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 5264 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 5268 */ lw     $a0, 0x38($sp)
 /* 526C */ or     $a1, $a3, $zero
 /* 5270 */ lw     $t7, 0x0($t7)
 /* 5274 */ addiu  $a2, $zero, 0x12
 /* 5278 */ lw     $t8, 0x0($t7)
-/* 527C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 527C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 5280 */ jalr   $t9
 /* 5284 */ nop
 /* 5288 */ lw     $gp, 0x18($sp)
@@ -5785,13 +5785,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 52A4 */ slti   $at, $v1, 0x4
 /* 52A8 */ beql   $at, $zero, .L52E0
 /* 52AC */ slti   $at, $v1, 0x4
-/* 52B0 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 52B0 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 52B4 */ lw     $a0, 0x38($sp)
 /* 52B8 */ or     $a1, $a3, $zero
 /* 52BC */ lw     $t4, 0x0($t4)
 /* 52C0 */ addiu  $a2, $zero, 0xA
 /* 52C4 */ lw     $t5, 0x0($t4)
-/* 52C8 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 52C8 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 52CC */ jalr   $t9
 /* 52D0 */ nop
 /* 52D4 */ b      .L5384
@@ -5803,13 +5803,13 @@ glabel ClubSharpClaw_func_4CA4
 /* 52E4 */ slti   $at, $v1, 0x8
 /* 52E8 */ beql   $at, $zero, .L5320
 /* 52EC */ slti   $at, $v1, 0x8
-/* 52F0 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 52F0 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 52F4 */ lw     $a0, 0x38($sp)
 /* 52F8 */ or     $a1, $a3, $zero
 /* 52FC */ lw     $t6, 0x0($t6)
 /* 5300 */ addiu  $a2, $zero, 0x9
 /* 5304 */ lw     $t7, 0x0($t6)
-/* 5308 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 5308 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 530C */ jalr   $t9
 /* 5310 */ nop
 /* 5314 */ b      .L5384
@@ -5821,25 +5821,25 @@ glabel ClubSharpClaw_func_4CA4
 /* 5324 */ slti   $at, $v1, 0xC
 /* 5328 */ beqz   $at, .L535C
 /* 532C */ nop
-/* 5330 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 5330 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 5334 */ lw     $a0, 0x38($sp)
 /* 5338 */ or     $a1, $a3, $zero
 /* 533C */ lw     $t8, 0x0($t8)
 /* 5340 */ addiu  $a2, $zero, 0x8
 /* 5344 */ lw     $t2, 0x0($t8)
-/* 5348 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 5348 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 534C */ jalr   $t9
 /* 5350 */ nop
 /* 5354 */ b      .L5384
 /* 5358 */ lw     $gp, 0x18($sp)
 .L535C:
-/* 535C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 535C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 5360 */ lw     $a0, 0x38($sp)
 /* 5364 */ or     $a1, $a3, $zero
 /* 5368 */ lw     $t3, 0x0($t3)
 /* 536C */ addiu  $a2, $zero, 0xB
 /* 5370 */ lw     $t4, 0x0($t3)
-/* 5374 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 5374 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 5378 */ jalr   $t9
 /* 537C */ nop
 /* 5380 */ lw     $gp, 0x18($sp)
@@ -5893,7 +5893,7 @@ glabel ClubSharpClaw_func_5398
 .L5430:
 /* 5430 */ sw     $s0, 0x2C8($s2)
 /* 5434 */ sb     $zero, 0x33D($s2)
-/* 5438 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 5438 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 543C */ lh     $a3, 0x39E($s1)
 /* 5440 */ addiu  $t0, $s1, 0x3B4
 /* 5444 */ lw     $t2, 0x0($t2)
@@ -5906,7 +5906,7 @@ glabel ClubSharpClaw_func_5398
 /* 5460 */ lw     $t3, 0x0($t2)
 /* 5464 */ or     $a0, $s3, $zero
 /* 5468 */ or     $a1, $s2, $zero
-/* 546C */ lw     $t9, 0x28($t3)  # D_8008CA0C[9]
+/* 546C */ lw     $t9, 0x28($t3)  # gDLL_baddiecontrol[9]
 /* 5470 */ addiu  $a2, $s1, 0x34C
 /* 5474 */ jalr   $t9
 /* 5478 */ nop
@@ -5917,13 +5917,13 @@ glabel ClubSharpClaw_func_5398
 /* 548C */ b      .L55C4
 /* 5490 */ sb     $t5, 0x3B0($s1)
 .L5494:
-/* 5494 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 5494 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 5498 */ or     $a0, $s3, $zero
 /* 549C */ or     $a1, $s2, $zero
 /* 54A0 */ lw     $t6, 0x0($t6)
 /* 54A4 */ addiu  $a2, $zero, 0x1
 /* 54A8 */ lw     $t7, 0x0($t6)
-/* 54AC */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 54AC */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 54B0 */ jalr   $t9
 /* 54B4 */ nop
 /* 54B8 */ mtc1   $zero, $f0
@@ -5955,7 +5955,7 @@ glabel ClubSharpClaw_func_5398
 /* 5520 */ lui    $at, 0x4170
 /* 5524 */ bnel   $t8, $zero, .L5578
 /* 5528 */ mtc1   $at, $f6
-/* 552C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 552C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 5530 */ mtc1   $zero, $f0
 /* 5534 */ lui    $at, 0x4270
 /* 5538 */ mtc1   $at, $f4
@@ -5968,7 +5968,7 @@ glabel ClubSharpClaw_func_5398
 /* 5554 */ lw     $t1, 0x0($t0)
 /* 5558 */ or     $a0, $s3, $zero
 /* 555C */ or     $a1, $s2, $zero
-/* 5560 */ lw     $t9, 0x1C($t1)  # D_8008C9C8[6]
+/* 5560 */ lw     $t9, 0x1C($t1)  # gDLL_objfsa[6]
 /* 5564 */ jalr   $t9
 /* 5568 */ nop
 /* 556C */ b      .L55C0
@@ -5977,7 +5977,7 @@ glabel ClubSharpClaw_func_5398
 .L5578:
 /* 5578 */ lui    $at, 0x41F0
 /* 557C */ mtc1   $at, $f8
-/* 5580 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 5580 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 5584 */ lui    $at, 0x4270
 /* 5588 */ mtc1   $at, $f10
 /* 558C */ lw     $a2, 0x18($s0)
@@ -5989,7 +5989,7 @@ glabel ClubSharpClaw_func_5398
 /* 55A4 */ lw     $t3, 0x0($t2)
 /* 55A8 */ or     $a0, $s3, $zero
 /* 55AC */ or     $a1, $s2, $zero
-/* 55B0 */ lw     $t9, 0x1C($t3)  # D_8008C9C8[6]
+/* 55B0 */ lw     $t9, 0x1C($t3)  # gDLL_objfsa[6]
 /* 55B4 */ jalr   $t9
 /* 55B8 */ nop
 /* 55BC */ lw     $gp, 0x40($sp)

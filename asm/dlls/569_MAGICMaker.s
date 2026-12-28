@@ -20,7 +20,7 @@ got_import func_80014670, 0x14
 got_import func_80023914, 0x18
 got_import func_800311E4, 0x1C
 got_import func_800233F4, 0x20
-got_import func_800155C4, 0x24
+got_import mathRnd, 0x24
 got_import func_800213EC, 0x28
 got_import func_80035000, 0x2C
 dll_gp_relocs
@@ -164,7 +164,7 @@ glabel MAGICMaker_control
 /* 01BC */ sb     $t2, 0x1A($v0)
 /* 01C0 */ sh     $v1, 0x2C($v0)
 /* 01C4 */ sh     $v1, 0x1C($v0)
-/* 01C8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01C8 */ lw     $t9, GOT_mathRnd($gp)
 /* 01CC */ addiu  $a0, $zero, -0x12C
 /* 01D0 */ addiu  $a1, $zero, 0x12C
 /* 01D4 */ jalr   $t9
@@ -181,7 +181,7 @@ glabel MAGICMaker_control
 /* 0200 */ swc1   $f10, 0x8($v1)
 /* 0204 */ lwc1   $f16, 0x10($a2)
 /* 0208 */ swc1   $f16, 0xC($v1)
-/* 020C */ lw     $t9, GOT_func_800155C4($gp)
+/* 020C */ lw     $t9, GOT_mathRnd($gp)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ mtc1   $v0, $f18

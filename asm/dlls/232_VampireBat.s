@@ -15,22 +15,22 @@ dll_export VampireBat_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import sqrtf, 0x30
 got_import func_800588D4, 0x34
-got_import D_8008C9C4, 0x38
-got_import D_8008C9C8, 0x3C
+got_import gDLL_partfx, 0x38
+got_import gDLL_objfsa, 0x3C
 got_import func_80035000, 0x40
 got_import func_80031080, 0x44
 got_import func_80022338, 0x48
-got_import func_800155C4, 0x4C
+got_import mathRnd, 0x4C
 got_import func_80016348, 0x50
 got_import func_800239C0, 0x54
 got_import func_800162F8, 0x58
@@ -138,7 +138,7 @@ glabel VampireBat_setup
 /* 011C */ ori    $t8, $v0, 0x8
 /* 0120 */ andi   $v0, $t8, 0xFF
 .L124:
-/* 0124 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0124 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0128 */ mtc1   $at, $f4
 /* 012C */ sw     $t0, 0x10($sp)
 /* 0130 */ lw     $t2, 0x0($t2)
@@ -148,7 +148,7 @@ glabel VampireBat_setup
 /* 0140 */ lw     $t3, 0x0($t2)
 /* 0144 */ or     $a0, $s3, $zero
 /* 0148 */ or     $a1, $s2, $zero
-/* 014C */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 014C */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0150 */ or     $a2, $s1, $zero
 /* 0154 */ addiu  $a3, $zero, 0x2
 /* 0158 */ jalr   $t9
@@ -247,7 +247,7 @@ glabel VampireBat_control
 /* 02BC */ bnel   $t5, $zero, .L314
 /* 02C0 */ lh     $t7, 0x268($s1)
 /* 02C4 */ lwc1   $f4, 0x8($v1)
-/* 02C8 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 02C8 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 02CC */ or     $a1, $s0, $zero
 /* 02D0 */ swc1   $f4, 0xC($s0)
 /* 02D4 */ lwc1   $f6, 0xC($v1)
@@ -258,7 +258,7 @@ glabel VampireBat_control
 /* 02E8 */ lw     $t9, 0x0($t9)
 /* 02EC */ lb     $a0, 0x2E($v1)
 /* 02F0 */ lw     $t8, 0x0($t9)
-/* 02F4 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 02F4 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x38($sp)
@@ -433,7 +433,7 @@ glabel VampireBat_control
 /* 0578 */ nop
 /* 057C */ sw     $t5, 0x10($sp)
 /* 0580 */ lh     $t8, 0x3A6($s1)
-/* 0584 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0584 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0588 */ or     $a0, $s0, $zero
 /* 058C */ sw     $t8, 0x14($sp)
 /* 0590 */ lh     $t9, 0x3A4($s1)
@@ -443,12 +443,12 @@ glabel VampireBat_control
 /* 05A0 */ lw     $t7, 0x0($t6)
 /* 05A4 */ addiu  $a2, $s1, 0x3B2
 /* 05A8 */ addiu  $a3, $zero, -0x1
-/* 05AC */ lw     $t9, 0x3C($t7)  # D_8008CA0C[14]
+/* 05AC */ lw     $t9, 0x3C($t7)  # gDLL_baddiecontrol[14]
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x38($sp)
 .L5BC:
-/* 05BC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 05BC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 05C0 */ lh     $a3, 0x39E($s1)
 /* 05C4 */ addiu  $a2, $s1, 0x34C
 /* 05C8 */ lw     $t2, 0x0($t2)
@@ -460,7 +460,7 @@ glabel VampireBat_control
 /* 05E0 */ lw     $t3, 0x0($t2)
 /* 05E4 */ or     $a0, $s0, $zero
 /* 05E8 */ or     $a1, $s1, $zero
-/* 05EC */ lw     $t9, 0x54($t3)  # D_8008CA0C[20]
+/* 05EC */ lw     $t9, 0x54($t3)  # gDLL_baddiecontrol[20]
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ lb     $t4, 0x348($s1)
@@ -468,7 +468,7 @@ glabel VampireBat_control
 /* 0600 */ lw     $a2, 0x40($sp)
 /* 0604 */ blez   $t4, .L788
 /* 0608 */ addiu  $t6, $zero, 0x1
-/* 060C */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 060C */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 0610 */ lh     $a3, 0x39E($s1)
 /* 0614 */ lw     $t5, GOT_data($gp)
 /* 0618 */ lw     $t8, GOT_data($gp)
@@ -485,7 +485,7 @@ glabel VampireBat_control
 /* 0644 */ lw     $t9, 0x0($t3)
 /* 0648 */ or     $a0, $s0, $zero
 /* 064C */ or     $a1, $s1, $zero
-/* 0650 */ lw     $t9, 0x50($t9)  # D_8008CA0C[19]
+/* 0650 */ lw     $t9, 0x50($t9)  # gDLL_baddiecontrol[19]
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ beqz   $v0, .L788
@@ -507,7 +507,7 @@ glabel VampireBat_control
 /* 0698 */ addiu  $t7, $sp, 0x90
 /* 069C */ addu   $t1, $t6, $t7
 /* 06A0 */ lh     $t2, 0x0($t1)
-/* 06A4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 06A4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 06A8 */ addiu  $t3, $zero, -0x1
 /* 06AC */ mtc1   $t2, $f8
 /* 06B0 */ lw     $t4, 0x0($t4)
@@ -522,7 +522,7 @@ glabel VampireBat_control
 /* 06D4 */ lw     $t5, 0x0($t4)
 /* 06D8 */ addiu  $a1, $zero, 0x323
 /* 06DC */ addiu  $a2, $sp, 0x54
-/* 06E0 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 06E0 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lwc1   $f16, 0x60($sp)
@@ -546,7 +546,7 @@ glabel VampireBat_control
 /* 0734 */ cvt.s.w $f8, $f4
 /* 0738 */ swc1   $f8, 0x5C($sp)
 .L73C:
-/* 073C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 073C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0740 */ addiu  $t6, $zero, -0x1
 /* 0744 */ sw     $t6, 0x10($sp)
 /* 0748 */ lw     $t7, 0x0($t7)
@@ -555,7 +555,7 @@ glabel VampireBat_control
 /* 0754 */ lw     $t2, 0x0($t7)
 /* 0758 */ or     $a0, $s0, $zero
 /* 075C */ addiu  $a1, $zero, 0x324
-/* 0760 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0760 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0764 */ addiu  $a2, $sp, 0x54
 /* 0768 */ addiu  $a3, $zero, 0x2
 /* 076C */ jalr   $t9
@@ -566,20 +566,20 @@ glabel VampireBat_control
 /* 0780 */ bnez   $t0, .L73C
 /* 0784 */ addiu  $t0, $t0, -0x1
 .L788:
-/* 0788 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 0788 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 078C */ or     $a0, $s0, $zero
 /* 0790 */ or     $a1, $s1, $zero
 /* 0794 */ lw     $t3, 0x0($t3)
 /* 0798 */ addiu  $a2, $zero, 0x0
 /* 079C */ addiu  $a3, $zero, -0x1
 /* 07A0 */ lw     $t4, 0x0($t3)
-/* 07A4 */ lw     $t9, 0x2C($t4)  # D_8008CA0C[10]
+/* 07A4 */ lw     $t9, 0x2C($t4)  # gDLL_baddiecontrol[10]
 /* 07A8 */ jalr   $t9
 /* 07AC */ nop
 /* 07B0 */ lw     $gp, 0x38($sp)
 /* 07B4 */ lw     $t5, 0xC0($s0)
 /* 07B8 */ or     $a0, $s0, $zero
-/* 07BC */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 07BC */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 07C0 */ lw     $t8, GOT_bss($gp)
 /* 07C4 */ lw     $t6, GOT_bss($gp)
 /* 07C8 */ sw     $t5, 0x3AC($s1)
@@ -593,7 +593,7 @@ glabel VampireBat_control
 /* 07E8 */ lw     $t2, 0x0($t7)
 /* 07EC */ lwc1   $f0, 0x0($at)
 /* 07F0 */ or     $a1, $s1, $zero
-/* 07F4 */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 07F4 */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 07F8 */ mfc1   $a2, $f0
 /* 07FC */ mfc1   $a3, $f0
 /* 0800 */ jalr   $t9
@@ -672,13 +672,13 @@ glabel VampireBat_free
 /* 08F8 */ lw     $gp, 0x18($sp)
 /* 08FC */ sw     $zero, 0xC8($a3)
 .L900:
-/* 0900 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0900 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0904 */ or     $a0, $a3, $zero
 /* 0908 */ lw     $a1, 0x24($sp)
 /* 090C */ lw     $t7, 0x0($t7)
 /* 0910 */ addiu  $a2, $zero, 0x20
 /* 0914 */ lw     $t8, 0x0($t7)
-/* 0918 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0918 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $gp, 0x18($sp)
@@ -747,7 +747,7 @@ glabel VampireBat_func_978
 /* 09F8 */ swc1   $f6, 0x24($s0)
 /* 09FC */ swc1   $f16, 0x28($s0)
 /* 0A00 */ swc1   $f4, 0x2C($s0)
-/* 0A04 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A04 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A08 */ addiu  $a1, $zero, 0xFA0
 /* 0A0C */ jalr   $t9
 /* 0A10 */ nop
@@ -755,7 +755,7 @@ glabel VampireBat_func_978
 /* 0A18 */ lw     $gp, 0x18($sp)
 /* 0A1C */ addiu  $a0, $zero, -0xFA0
 /* 0A20 */ sh     $v0, 0x24($t9)
-/* 0A24 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A24 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A28 */ addiu  $a1, $zero, 0xFA0
 /* 0A2C */ jalr   $t9
 /* 0A30 */ nop
@@ -763,7 +763,7 @@ glabel VampireBat_func_978
 /* 0A38 */ lw     $gp, 0x18($sp)
 /* 0A3C */ addiu  $a0, $zero, -0xFA0
 /* 0A40 */ sh     $v0, 0x22($t0)
-/* 0A44 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A44 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A48 */ addiu  $a1, $zero, 0xFA0
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
@@ -964,7 +964,7 @@ glabel VampireBat_func_CF0
 /* 0D10 */ sw     $a1, 0x34($sp)
 /* 0D14 */ sw     $a2, 0x38($sp)
 /* 0D18 */ lw     $t6, 0x30($sp)
-/* 0D1C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0D1C */ lw     $t9, GOT_mathRnd($gp)
 /* 0D20 */ addiu  $a0, $zero, -0x8000
 /* 0D24 */ lw     $v0, 0xB8($t6)
 /* 0D28 */ addiu  $a1, $zero, 0x7FFF
@@ -1000,7 +1000,7 @@ glabel VampireBat_func_CF0
 /* 0D9C */ addiu  $a1, $zero, 0x64
 /* 0DA0 */ add.s  $f6, $f4, $f8
 /* 0DA4 */ swc1   $f6, 0xC($s0)
-/* 0DA8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0DA8 */ lw     $t9, GOT_mathRnd($gp)
 /* 0DAC */ jalr   $t9
 /* 0DB0 */ nop
 /* 0DB4 */ mtc1   $v0, $f10
@@ -1176,7 +1176,7 @@ glabel VampireBat_func_100C
 /* 1034 */ lb     $t7, 0x273($t6)
 /* 1038 */ beql   $t7, $zero, .L10AC
 /* 103C */ or     $v0, $zero, $zero
-/* 1040 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 1040 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 1044 */ lh     $a1, 0x3E0($v0)
 /* 1048 */ sw     $a0, 0x30($sp)
 /* 104C */ lw     $t8, 0x0($t8)
@@ -1184,19 +1184,19 @@ glabel VampireBat_func_100C
 /* 1054 */ addiu  $a2, $zero, -0x1
 /* 1058 */ lw     $t9, 0x0($t8)
 /* 105C */ or     $a3, $zero, $zero
-/* 1060 */ lw     $t9, 0x4C($t9)  # D_8008CA0C[18]
+/* 1060 */ lw     $t9, 0x4C($t9)  # gDLL_baddiecontrol[18]
 /* 1064 */ jalr   $t9
 /* 1068 */ nop
 /* 106C */ lw     $gp, 0x20($sp)
 /* 1070 */ sw     $zero, 0x10($sp)
 /* 1074 */ lw     $a0, 0x30($sp)
-/* 1078 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 1078 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 107C */ lw     $a1, 0x34($sp)
 /* 1080 */ addiu  $a2, $zero, 0x3C
 /* 1084 */ lw     $t0, 0x0($t0)
 /* 1088 */ addiu  $a3, $zero, 0xA
 /* 108C */ lw     $t1, 0x0($t0)
-/* 1090 */ lw     $t9, 0x58($t1)  # D_8008C9C8[21]
+/* 1090 */ lw     $t9, 0x58($t1)  # gDLL_objfsa[21]
 /* 1094 */ jalr   $t9
 /* 1098 */ nop
 /* 109C */ lw     $t2, 0x2C($sp)

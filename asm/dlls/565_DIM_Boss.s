@@ -17,8 +17,8 @@ dll_export DIM_Boss_func_9D4  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import D_8008C9C8, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import gDLL_objfsa, 0x14
 got_import func_800147EC, 0x18
 got_import func_80014670, 0x1C
 got_import menuSet, 0x20
@@ -26,8 +26,8 @@ got_import D_8008CA24, 0x24
 got_import dllLoad, 0x28
 got_import func_80023914, 0x2C
 got_import func_80028D2C, 0x30
-got_import D_8008C97C, 0x34
-got_import D_8008C978, 0x38
+got_import gDLL_animseq, 0x34
+got_import gDLL_camcontrol, 0x38
 got_import func_8002394C, 0x3C
 got_import func_80035000, 0x40
 got_import func_800013D0, 0x44
@@ -35,25 +35,25 @@ got_import func_80031080, 0x48
 got_import func_80022338, 0x4C
 got_import func_80014A80, 0x50
 got_import dllFree, 0x54
-got_import D_8008C9F4, 0x58
-got_import D_8008C9C0, 0x5C
+got_import gDLL_gameplay, 0x58
+got_import gDLL_partfx_old, 0x5C
 got_import func_80000450, 0x60
-got_import D_8008C9A0, 0x64
+got_import gDLL_amseq2, 0x64
 got_import func_800267A4, 0x68
 got_import func_8003168C, 0x6C
 got_import func_8002674C, 0x70
 got_import D_8008C950, 0x74
 got_import D_8008C958, 0x78
 got_import func_80025F40, 0x7C
-got_import func_800155C4, 0x80
-got_import D_8008C9A4, 0x84
+got_import mathRnd, 0x80
+got_import gDLL_amsfx, 0x84
 got_import D_80092A70, 0x88
 got_import D_80092A74, 0x8C
-got_import D_8008C9C4, 0x90
+got_import gDLL_partfx, 0x90
 got_import func_800348A0, 0x94
-got_import func_80016110, 0x98
-got_import D_8008C9A8, 0x9C
-got_import func_80014ED0, 0xA0
+got_import sinCosF_A, 0x98
+got_import gDLL_newlfx, 0x9C
+got_import mtxfTransformPoint, 0xA0
 got_import memcpy, 0xA4
 got_import func_800013BC, 0xA8
 got_import func_80003B70, 0xAC
@@ -231,7 +231,7 @@ glabel DIM_Boss_setup
 /* 01DC */ sb     $t9, 0xD4($s1)
 /* 01E0 */ addiu  $v0, $zero, 0x7
 .L1E4:
-/* 01E4 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 01E4 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 01E8 */ lui    $at, 0x4220
 /* 01EC */ mtc1   $at, $f4
 /* 01F0 */ lw     $t7, 0x0($t7)
@@ -242,7 +242,7 @@ glabel DIM_Boss_setup
 /* 0204 */ lw     $t0, 0x0($t7)
 /* 0208 */ or     $a0, $s1, $zero
 /* 020C */ or     $a2, $s0, $zero
-/* 0210 */ lw     $t9, 0x58($t0)  # D_8008CA0C[21]
+/* 0210 */ lw     $t9, 0x58($t0)  # gDLL_baddiecontrol[21]
 /* 0214 */ addiu  $a3, $zero, 0xC
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -250,14 +250,14 @@ glabel DIM_Boss_setup
 /* 0224 */ or     $a0, $s1, $zero
 /* 0228 */ or     $a1, $s0, $zero
 /* 022C */ lw     $t4, GOT_text($gp)
-/* 0230 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0230 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0234 */ or     $a2, $zero, $zero
 /* 0238 */ addiu  $t4, $t4, %lo(DIM_Boss_func_9E4)
 /* 023C */ sw     $t4, 0xBC($s1)
 /* 0240 */ sh     $zero, 0x3B6($s0)
 /* 0244 */ lw     $t3, 0x0($t3)
 /* 0248 */ lw     $t1, 0x0($t3)
-/* 024C */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 024C */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x30($sp)
@@ -398,7 +398,7 @@ glabel DIM_Boss_control
 /* 0460 */ bnel   $t7, $zero, .L4B8
 /* 0464 */ lhu    $t1, 0x3B2($s1)
 /* 0468 */ lwc1   $f4, 0x8($v1)
-/* 046C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 046C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0470 */ or     $a1, $s0, $zero
 /* 0474 */ swc1   $f4, 0xC($s0)
 /* 0478 */ lwc1   $f6, 0xC($v1)
@@ -409,7 +409,7 @@ glabel DIM_Boss_control
 /* 048C */ lw     $t8, 0x0($t8)
 /* 0490 */ lb     $a0, 0x2E($v1)
 /* 0494 */ lw     $t9, 0x0($t8)
-/* 0498 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0498 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ lw     $gp, 0x38($sp)
@@ -423,7 +423,7 @@ glabel DIM_Boss_control
 /* 04C0 */ andi   $t2, $t1, 0x2
 /* 04C4 */ beql   $t2, $zero, .L5CC
 /* 04C8 */ lh     $v0, 0x3B6($s1)
-/* 04CC */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 04CC */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 04D0 */ lh     $a3, 0x39E($s1)
 /* 04D4 */ sw     $t4, 0x20($sp)
 /* 04D8 */ lw     $t5, 0x0($t5)
@@ -434,7 +434,7 @@ glabel DIM_Boss_control
 /* 04EC */ lw     $t6, 0x0($t5)
 /* 04F0 */ or     $a0, $s0, $zero
 /* 04F4 */ or     $a1, $s1, $zero
-/* 04F8 */ lw     $t9, 0x28($t6)  # D_8008CA0C[9]
+/* 04F8 */ lw     $t9, 0x28($t6)  # gDLL_baddiecontrol[9]
 /* 04FC */ addiu  $a2, $s1, 0x34C
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
@@ -454,10 +454,10 @@ glabel DIM_Boss_control
 /* 053C */ nop
 /* 0540 */ lw     $gp, 0x38($sp)
 /* 0544 */ addiu  $a0, $zero, 0x1
-/* 0548 */ lw     $t4, GOT_D_8008C978($gp)
+/* 0548 */ lw     $t4, GOT_gDLL_camcontrol($gp)
 /* 054C */ lw     $t4, 0x0($t4)
 /* 0550 */ lw     $t5, 0x0($t4)
-/* 0554 */ lw     $t9, 0x44($t5)  # D_8008C978[16]
+/* 0554 */ lw     $t9, 0x44($t5)  # gDLL_camcontrol[16]
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lbu    $t6, 0xAF($s0)
@@ -598,13 +598,13 @@ glabel DIM_Boss_update
 /* 074C */ addiu  $sp, $sp, -0x20
 /* 0750 */ sw     $ra, 0x1C($sp)
 /* 0754 */ sw     $gp, 0x18($sp)
-/* 0758 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 0758 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 075C */ lw     $a2, GOT_bss($gp)
 /* 0760 */ lw     $a1, 0xB8($a0)
 /* 0764 */ lw     $t6, 0x0($t6)
 /* 0768 */ addiu  $a2, $a2, %lo(bss_80)
 /* 076C */ lw     $t7, 0x0($t6)
-/* 0770 */ lw     $t9, 0xC($t7)  # D_8008C9C8[2]
+/* 0770 */ lw     $t9, 0xC($t7)  # gDLL_objfsa[2]
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
 /* 077C */ lw     $gp, 0x18($sp)
@@ -693,10 +693,10 @@ glabel DIM_Boss_free
 /* 08AC */ nop
 /* 08B0 */ lw     $gp, 0x18($sp)
 /* 08B4 */ or     $a0, $zero, $zero
-/* 08B8 */ lw     $t0, GOT_D_8008C978($gp)
+/* 08B8 */ lw     $t0, GOT_gDLL_camcontrol($gp)
 /* 08BC */ lw     $t0, 0x0($t0)
 /* 08C0 */ lw     $t1, 0x0($t0)
-/* 08C4 */ lw     $t9, 0x44($t1)  # D_8008C978[16]
+/* 08C4 */ lw     $t9, 0x44($t1)  # gDLL_camcontrol[16]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lw     $gp, 0x18($sp)
@@ -723,13 +723,13 @@ glabel DIM_Boss_free
 /* 0920 */ lw     $gp, 0x18($sp)
 /* 0924 */ sw     $zero, 0xC8($s0)
 .L928:
-/* 0928 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0928 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 092C */ or     $a0, $s0, $zero
 /* 0930 */ lw     $a1, 0x20($sp)
 /* 0934 */ lw     $t4, 0x0($t4)
 /* 0938 */ addiu  $a2, $zero, 0x20
 /* 093C */ lw     $t5, 0x0($t4)
-/* 0940 */ lw     $t9, 0x40($t5)  # D_8008CA0C[15]
+/* 0940 */ lw     $t9, 0x40($t5)  # gDLL_baddiecontrol[15]
 /* 0944 */ jalr   $t9
 /* 0948 */ nop
 /* 094C */ lw     $gp, 0x18($sp)
@@ -836,7 +836,7 @@ glabel DIM_Boss_func_9E4
 /* 0AA0 */ lh     $t1, 0xB4($s2)
 /* 0AA4 */ lw     $s1, GOT_data($gp)
 /* 0AA8 */ or     $s4, $s0, $zero
-/* 0AAC */ lw     $s6, GOT_D_8008C9F4($gp)
+/* 0AAC */ lw     $s6, GOT_gDLL_gameplay($gp)
 /* 0AB0 */ addiu  $s1, $s1, %lo(data_B0)
 /* 0AB4 */ lbu    $t1, 0x8E($s4)
 .LAB8:
@@ -852,11 +852,11 @@ glabel DIM_Boss_func_9E4
 /* 0ADC */ jr     $t2
 /* 0AE0 */ nop
 .LAE4:
-/* 0AE4 */ lw     $t3, GOT_D_8008C9C0($gp)
+/* 0AE4 */ lw     $t3, GOT_gDLL_partfx_old($gp)
 /* 0AE8 */ or     $a0, $zero, $zero
 /* 0AEC */ lw     $t3, 0x0($t3)
 /* 0AF0 */ lw     $t4, 0x0($t3)
-/* 0AF4 */ lw     $t9, 0xC($t4)  # D_8008C9C0[2]
+/* 0AF4 */ lw     $t9, 0xC($t4)  # gDLL_partfx_old[2]
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
 /* 0B00 */ lw     $gp, 0x38($sp)
@@ -884,10 +884,10 @@ glabel DIM_Boss_func_9E4
 /* 0B54 */ nop
 /* 0B58 */ lw     $gp, 0x38($sp)
 /* 0B5C */ addiu  $a0, $zero, 0x1
-/* 0B60 */ lw     $t1, GOT_D_8008C978($gp)
+/* 0B60 */ lw     $t1, GOT_gDLL_camcontrol($gp)
 /* 0B64 */ lw     $t1, 0x0($t1)
 /* 0B68 */ lw     $t2, 0x0($t1)
-/* 0B6C */ lw     $t9, 0x44($t2)  # D_8008C978[16]
+/* 0B6C */ lw     $t9, 0x44($t2)  # gDLL_camcontrol[16]
 /* 0B70 */ jalr   $t9
 /* 0B74 */ nop
 /* 0B78 */ lbu    $t3, 0xAF($s2)
@@ -899,7 +899,7 @@ glabel DIM_Boss_func_9E4
 /* 0B90 */ or     $a1, $zero, $zero
 /* 0B94 */ or     $a2, $zero, $zero
 /* 0B98 */ lw     $t6, 0x0($t5)
-/* 0B9C */ lw     $t9, 0x50($t6)  # D_8008C9F4[19]
+/* 0B9C */ lw     $t9, 0x50($t6)  # gDLL_gameplay[19]
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lbu    $v1, 0x98($s0)
@@ -912,7 +912,7 @@ glabel DIM_Boss_func_9E4
 /* 0BC0 */ addiu  $a1, $zero, 0x2
 /* 0BC4 */ lw     $t8, 0x0($t7)
 /* 0BC8 */ addiu  $a2, $zero, 0x1
-/* 0BCC */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 0BCC */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 0BD0 */ jalr   $t9
 /* 0BD4 */ nop
 /* 0BD8 */ lbu    $v1, 0x98($s0)
@@ -925,7 +925,7 @@ glabel DIM_Boss_func_9E4
 /* 0BF0 */ addiu  $a1, $zero, 0x2
 /* 0BF4 */ lw     $t1, 0x0($t0)
 /* 0BF8 */ or     $a2, $zero, $zero
-/* 0BFC */ lw     $t9, 0x50($t1)  # D_8008C9F4[19]
+/* 0BFC */ lw     $t9, 0x50($t1)  # gDLL_gameplay[19]
 /* 0C00 */ jalr   $t9
 /* 0C04 */ nop
 /* 0C08 */ lbu    $v1, 0x98($s0)
@@ -969,7 +969,7 @@ glabel DIM_Boss_func_9E4
 /* 0C94 */ sltiu  $at, $v0, 0x3
 /* 0C98 */ bnez   $at, .LCD4
 /* 0C9C */ lw     $gp, 0x38($sp)
-/* 0CA0 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 0CA0 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 0CA4 */ sw     $zero, 0x10($sp)
 /* 0CA8 */ or     $a0, $s2, $zero
 /* 0CAC */ lw     $t6, 0x0($t6)
@@ -977,13 +977,13 @@ glabel DIM_Boss_func_9E4
 /* 0CB4 */ or     $a2, $zero, $zero
 /* 0CB8 */ lw     $t7, 0x0($t6)
 /* 0CBC */ or     $a3, $zero, $zero
-/* 0CC0 */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 0CC0 */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 0CC4 */ jalr   $t9
 /* 0CC8 */ nop
 /* 0CCC */ b      .LD04
 /* 0CD0 */ lw     $gp, 0x38($sp)
 .LCD4:
-/* 0CD4 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 0CD4 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 0CD8 */ sw     $zero, 0x10($sp)
 /* 0CDC */ or     $a0, $s2, $zero
 /* 0CE0 */ lw     $t8, 0x0($t8)
@@ -991,7 +991,7 @@ glabel DIM_Boss_func_9E4
 /* 0CE8 */ or     $a2, $zero, $zero
 /* 0CEC */ lw     $t0, 0x0($t8)
 /* 0CF0 */ or     $a3, $zero, $zero
-/* 0CF4 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 0CF4 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ nop
 /* 0D00 */ lw     $gp, 0x38($sp)
@@ -1083,10 +1083,10 @@ glabel DIM_Boss_func_9E4
 /* 0E30 */ nop
 /* 0E34 */ lw     $gp, 0x38($sp)
 /* 0E38 */ or     $a0, $zero, $zero
-/* 0E3C */ lw     $t3, GOT_D_8008C978($gp)
+/* 0E3C */ lw     $t3, GOT_gDLL_camcontrol($gp)
 /* 0E40 */ lw     $t3, 0x0($t3)
 /* 0E44 */ lw     $t4, 0x0($t3)
-/* 0E48 */ lw     $t9, 0x44($t4)  # D_8008C978[16]
+/* 0E48 */ lw     $t9, 0x44($t4)  # gDLL_camcontrol[16]
 /* 0E4C */ jalr   $t9
 /* 0E50 */ nop
 /* 0E54 */ lbu    $t5, 0xAF($s2)
@@ -1135,14 +1135,14 @@ glabel DIM_Boss_func_9E4
 /* 0EFC */ b      .LF40
 /* 0F00 */ addu   $v0, $v1, $s0
 .LF04:
-/* 0F04 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0F04 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0F08 */ addiu  $a0, $zero, 0x5B
 /* 0F0C */ addiu  $a1, $zero, 0x4
 /* 0F10 */ lw     $t8, 0x0($t8)
 /* 0F14 */ or     $a2, $s2, $zero
 /* 0F18 */ addiu  $a3, $zero, 0x3C
 /* 0F1C */ lw     $t0, 0x0($t8)
-/* 0F20 */ lw     $t9, 0x50($t0)  # D_8008C97C[19]
+/* 0F20 */ lw     $t9, 0x50($t0)  # gDLL_animseq[19]
 /* 0F24 */ jalr   $t9
 /* 0F28 */ nop
 /* 0F2C */ lbu    $v1, 0x98($s0)
@@ -1161,13 +1161,13 @@ glabel DIM_Boss_func_9E4
 /* 0F54 */ addiu  $s4, $zero, -0x1
 /* 0F58 */ beq    $s4, $t1, .L1108
 /* 0F5C */ nop
-/* 0F60 */ lw     $s1, GOT_D_8008CA0C($gp)
+/* 0F60 */ lw     $s1, GOT_gDLL_baddiecontrol($gp)
 /* 0F64 */ or     $a0, $s2, $zero
 /* 0F68 */ or     $a1, $s3, $zero
 /* 0F6C */ lw     $t2, 0x0($s1)
 /* 0F70 */ addiu  $a2, $zero, 0x1
 /* 0F74 */ lw     $t3, 0x0($t2)
-/* 0F78 */ lw     $t9, 0x30($t3)  # D_8008CA0C[11]
+/* 0F78 */ lw     $t9, 0x30($t3)  # gDLL_baddiecontrol[11]
 /* 0F7C */ jalr   $t9
 /* 0F80 */ nop
 /* 0F84 */ bnez   $v0, .LF94
@@ -1190,13 +1190,13 @@ glabel DIM_Boss_func_9E4
 /* 0FC4 */ nop
 /* 0FC8 */ beqz   $v0, .LFFC
 /* 0FCC */ lw     $gp, 0x38($sp)
-/* 0FD0 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0FD0 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0FD4 */ lw     $t4, 0x44($sp)
 /* 0FD8 */ or     $a0, $s0, $zero
 /* 0FDC */ lw     $t5, 0x0($t5)
 /* 0FE0 */ lh     $a1, 0x2C($t4)
 /* 0FE4 */ lw     $t6, 0x0($t5)
-/* 0FE8 */ lw     $t9, 0x58($t6)  # D_8008C97C[21]
+/* 0FE8 */ lw     $t9, 0x58($t6)  # gDLL_animseq[21]
 /* 0FEC */ jalr   $t9
 /* 0FF0 */ nop
 /* 0FF4 */ lw     $gp, 0x38($sp)
@@ -1223,7 +1223,7 @@ glabel DIM_Boss_func_9E4
 /* 1040 */ lw     $gp, 0x38($sp)
 /* 1044 */ bne    $t7, $at, .L1108
 /* 1048 */ nop
-/* 104C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 104C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 1050 */ lw     $t8, GOT_bss($gp)
 /* 1054 */ lw     $t0, GOT_bss($gp)
 /* 1058 */ sh     $zero, 0x268($s3)
@@ -1235,7 +1235,7 @@ glabel DIM_Boss_func_9E4
 /* 1070 */ lw     $t2, 0x0($t1)
 /* 1074 */ lui    $at, 0x3F80
 /* 1078 */ mtc1   $at, $f0
-/* 107C */ lw     $t9, 0x8($t2)  # D_8008C9C8[1]
+/* 107C */ lw     $t9, 0x8($t2)  # gDLL_objfsa[1]
 /* 1080 */ or     $a0, $s2, $zero
 /* 1084 */ mfc1   $a2, $f0
 /* 1088 */ mfc1   $a3, $f0
@@ -1253,7 +1253,7 @@ glabel DIM_Boss_func_9E4
 /* 10B4 */ lw     $t5, 0x0($t4)
 /* 10B8 */ lw     $a3, GOT_bss($gp)
 /* 10BC */ or     $a0, $s2, $zero
-/* 10C0 */ lw     $t9, 0x34($t5)  # D_8008CA0C[12]
+/* 10C0 */ lw     $t9, 0x34($t5)  # gDLL_baddiecontrol[12]
 /* 10C4 */ or     $a1, $s0, $zero
 /* 10C8 */ or     $a2, $s3, $zero
 /* 10CC */ jalr   $t9
@@ -1266,7 +1266,7 @@ glabel DIM_Boss_func_9E4
 /* 10E8 */ lw     $t7, 0x0($t6)
 /* 10EC */ or     $a0, $s2, $zero
 /* 10F0 */ or     $a1, $s3, $zero
-/* 10F4 */ lw     $t9, 0x2C($t7)  # D_8008CA0C[10]
+/* 10F4 */ lw     $t9, 0x2C($t7)  # gDLL_baddiecontrol[10]
 /* 10F8 */ addiu  $a3, $zero, 0x1
 /* 10FC */ jalr   $t9
 /* 1100 */ nop
@@ -1342,7 +1342,7 @@ glabel DIM_Boss_func_119C
 /* 11F8 */ lw     $gp, 0x30($sp)
 /* 11FC */ lw     $a1, 0x5C($sp)
 /* 1200 */ addiu  $t6, $zero, 0x1
-/* 1204 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1204 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1208 */ sb     $t6, 0x25B($a1)
 /* 120C */ lui    $a2, 0x3E2E
 /* 1210 */ lw     $t7, 0x0($t7)
@@ -1350,13 +1350,13 @@ glabel DIM_Boss_func_119C
 /* 1218 */ or     $a0, $s1, $zero
 /* 121C */ lw     $t8, 0x0($t7)
 /* 1220 */ addiu  $a3, $zero, 0x1
-/* 1224 */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 1224 */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 1228 */ jalr   $t9
 /* 122C */ nop
 /* 1230 */ lw     $gp, 0x30($sp)
 /* 1234 */ lh     $a3, 0x39E($s2)
 /* 1238 */ addiu  $t0, $s2, 0x3B4
-/* 123C */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 123C */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 1240 */ sw     $t0, 0x10($sp)
 /* 1244 */ sw     $zero, 0x1C($sp)
 /* 1248 */ lw     $t1, 0x0($t1)
@@ -1365,7 +1365,7 @@ glabel DIM_Boss_func_119C
 /* 1254 */ lw     $t2, 0x0($t1)
 /* 1258 */ or     $a0, $s1, $zero
 /* 125C */ lw     $a1, 0x5C($sp)
-/* 1260 */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 1260 */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 1264 */ addiu  $a2, $s2, 0x34C
 /* 1268 */ jalr   $t9
 /* 126C */ nop
@@ -1482,7 +1482,7 @@ glabel DIM_Boss_func_119C
 /* 1410 */ lw     $gp, 0x30($sp)
 /* 1414 */ addiu  $t6, $sp, 0x4C
 /* 1418 */ addiu  $t7, $sp, 0x4A
-/* 141C */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 141C */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 1420 */ sw     $t7, 0x14($sp)
 /* 1424 */ sw     $t6, 0x10($sp)
 /* 1428 */ lw     $t8, 0x0($t8)
@@ -1491,7 +1491,7 @@ glabel DIM_Boss_func_119C
 /* 1434 */ lw     $t0, 0x0($t8)
 /* 1438 */ addiu  $a2, $zero, 0x8
 /* 143C */ addiu  $a3, $sp, 0x4E
-/* 1440 */ lw     $t9, 0x14($t0)  # D_8008CA0C[4]
+/* 1440 */ lw     $t9, 0x14($t0)  # gDLL_baddiecontrol[4]
 /* 1444 */ jalr   $t9
 /* 1448 */ nop
 /* 144C */ lhu    $v0, 0x4E($sp)
@@ -1513,7 +1513,7 @@ glabel DIM_Boss_func_119C
 /* 1480 */ sb     $t3, 0xD4($s1)
 .L1484:
 /* 1484 */ lw     $t4, 0xC0($s1)
-/* 1488 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1488 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 148C */ lw     $t5, GOT_bss($gp)
 /* 1490 */ lw     $t6, GOT_bss($gp)
 /* 1494 */ sw     $t4, 0x3AC($s2)
@@ -1527,7 +1527,7 @@ glabel DIM_Boss_func_119C
 /* 14B4 */ lw     $t8, 0x0($t7)
 /* 14B8 */ lwc1   $f0, 0x0($at)
 /* 14BC */ lw     $a1, 0x5C($sp)
-/* 14C0 */ lw     $t9, 0x8($t8)  # D_8008C9C8[1]
+/* 14C0 */ lw     $t9, 0x8($t8)  # gDLL_objfsa[1]
 /* 14C4 */ mfc1   $a2, $f0
 /* 14C8 */ mfc1   $a3, $f0
 /* 14CC */ jalr   $t9
@@ -1619,7 +1619,7 @@ glabel DIM_Boss_func_14F8
 .L1614:
 /* 1614 */ beqz   $v1, .L1800
 /* 1618 */ lw     $t7, 0x7C($sp)
-/* 161C */ lw     $t9, GOT_func_800155C4($gp)
+/* 161C */ lw     $t9, GOT_mathRnd($gp)
 /* 1620 */ or     $a0, $zero, $zero
 /* 1624 */ addiu  $a1, $zero, 0x1
 /* 1628 */ jalr   $t9
@@ -1628,7 +1628,7 @@ glabel DIM_Boss_func_14F8
 /* 1634 */ sll    $t3, $v0, 2
 /* 1638 */ or     $a0, $s0, $zero
 /* 163C */ lw     $t4, GOT_data($gp)
-/* 1640 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 1640 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 1644 */ addiu  $a2, $zero, 0x7F
 /* 1648 */ addiu  $t4, $t4, %lo(data_DC)
 /* 164C */ addu   $t5, $t3, $t4
@@ -1639,7 +1639,7 @@ glabel DIM_Boss_func_14F8
 /* 1660 */ sw     $zero, 0x10($sp)
 /* 1664 */ lw     $t2, 0x0($t6)
 /* 1668 */ or     $a3, $zero, $zero
-/* 166C */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 166C */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 1670 */ jalr   $t9
 /* 1674 */ nop
 /* 1678 */ lb     $t8, 0xAD($s0)
@@ -1656,7 +1656,7 @@ glabel DIM_Boss_func_14F8
 /* 16A4 */ addu   $v1, $t1, $t6
 /* 16A8 */ lwc1   $f8, 0x4($v1)
 /* 16AC */ lw     $at, GOT_bss($gp)
-/* 16B0 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 16B0 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 16B4 */ add.s  $f16, $f8, $f10
 /* 16B8 */ addiu  $t2, $zero, -0x1
 /* 16BC */ lw     $t9, 0x0($t9)
@@ -1679,14 +1679,14 @@ glabel DIM_Boss_func_14F8
 /* 1700 */ addiu  $a2, $a2, %lo(bss_0)
 /* 1704 */ swc1   $f8, %lo(bss_14)($at)
 /* 1708 */ lw     $t8, 0x0($t9)
-/* 170C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 170C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1710 */ jalr   $t9
 /* 1714 */ nop
 /* 1718 */ lw     $gp, 0x30($sp)
 /* 171C */ lwc1   $f16, 0x18($s0)
 /* 1720 */ or     $a0, $zero, $zero
 /* 1724 */ lw     $at, GOT_bss($gp)
-/* 1728 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1728 */ lw     $t9, GOT_mathRnd($gp)
 /* 172C */ addiu  $a1, $zero, 0x9B
 /* 1730 */ lwc1   $f10, %lo(bss_C)($at)
 /* 1734 */ sub.s  $f18, $f10, $f16
@@ -1715,7 +1715,7 @@ glabel DIM_Boss_func_14F8
 /* 1790 */ lw     $gp, 0x30($sp)
 /* 1794 */ lw     $t7, 0x44($sp)
 /* 1798 */ or     $a0, $zero, $zero
-/* 179C */ lw     $t9, GOT_func_800155C4($gp)
+/* 179C */ lw     $t9, GOT_mathRnd($gp)
 /* 17A0 */ addu   $t3, $t7, $v0
 /* 17A4 */ sw     $t3, 0x44($sp)
 /* 17A8 */ jalr   $t9
@@ -1759,7 +1759,7 @@ glabel DIM_Boss_func_14F8
 /* 183C */ beqz   $v0, .L18A8
 /* 1840 */ lw     $gp, 0x30($sp)
 /* 1844 */ lw     $t6, 0x74($sp)
-/* 1848 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 1848 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 184C */ addiu  $t2, $zero, 0x2
 /* 1850 */ lh     $a3, 0x39E($t6)
 /* 1854 */ lw     $t4, 0x0($t4)
@@ -1774,7 +1774,7 @@ glabel DIM_Boss_func_14F8
 /* 1878 */ lw     $t5, 0x0($t4)
 /* 187C */ or     $a0, $s0, $zero
 /* 1880 */ lw     $a1, 0x7C($sp)
-/* 1884 */ lw     $t9, 0x28($t5)  # D_8008CA0C[9]
+/* 1884 */ lw     $t9, 0x28($t5)  # gDLL_baddiecontrol[9]
 /* 1888 */ addiu  $a2, $t6, 0x34C
 /* 188C */ jalr   $t9
 /* 1890 */ nop
@@ -1795,7 +1795,7 @@ glabel DIM_Boss_func_14F8
 /* 18C4 */ addiu  $at, $zero, 0x3
 /* 18C8 */ bnel   $v0, $at, .L1908
 /* 18CC */ addiu  $at, $zero, 0x2
-/* 18D0 */ lw     $t3, GOT_D_8008C9A0($gp)
+/* 18D0 */ lw     $t3, GOT_gDLL_amseq2($gp)
 /* 18D4 */ sw     $zero, 0x10($sp)
 /* 18D8 */ or     $a0, $s0, $zero
 /* 18DC */ lw     $t3, 0x0($t3)
@@ -1803,7 +1803,7 @@ glabel DIM_Boss_func_14F8
 /* 18E4 */ or     $a2, $zero, $zero
 /* 18E8 */ lw     $t4, 0x0($t3)
 /* 18EC */ or     $a3, $zero, $zero
-/* 18F0 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 18F0 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 18F4 */ jalr   $t9
 /* 18F8 */ nop
 /* 18FC */ b      .L19D0
@@ -1812,7 +1812,7 @@ glabel DIM_Boss_func_14F8
 .L1908:
 /* 1908 */ bnel   $v0, $at, .L19D4
 /* 190C */ lw     $t5, 0x7C($sp)
-/* 1910 */ lw     $t5, GOT_D_8008C9A0($gp)
+/* 1910 */ lw     $t5, GOT_gDLL_amseq2($gp)
 /* 1914 */ sw     $zero, 0x10($sp)
 /* 1918 */ or     $a0, $s0, $zero
 /* 191C */ lw     $t5, 0x0($t5)
@@ -1820,7 +1820,7 @@ glabel DIM_Boss_func_14F8
 /* 1924 */ or     $a2, $zero, $zero
 /* 1928 */ lw     $t6, 0x0($t5)
 /* 192C */ or     $a3, $zero, $zero
-/* 1930 */ lw     $t9, 0x4($t6)  # D_8008C9A0[0]
+/* 1930 */ lw     $t9, 0x4($t6)  # gDLL_amseq2[0]
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
 /* 193C */ b      .L19D0
@@ -1833,7 +1833,7 @@ glabel DIM_Boss_func_14F8
 /* 1954 */ addiu  $at, $zero, 0x3
 /* 1958 */ bnel   $v0, $at, .L1998
 /* 195C */ addiu  $at, $zero, 0x2
-/* 1960 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 1960 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 1964 */ sw     $zero, 0x10($sp)
 /* 1968 */ or     $a0, $s0, $zero
 /* 196C */ lw     $t8, 0x0($t8)
@@ -1841,7 +1841,7 @@ glabel DIM_Boss_func_14F8
 /* 1974 */ or     $a2, $zero, $zero
 /* 1978 */ lw     $t7, 0x0($t8)
 /* 197C */ or     $a3, $zero, $zero
-/* 1980 */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 1980 */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 1984 */ jalr   $t9
 /* 1988 */ nop
 /* 198C */ b      .L19D0
@@ -1850,7 +1850,7 @@ glabel DIM_Boss_func_14F8
 .L1998:
 /* 1998 */ bnel   $v0, $at, .L19D4
 /* 199C */ lw     $t5, 0x7C($sp)
-/* 19A0 */ lw     $t3, GOT_D_8008C9A0($gp)
+/* 19A0 */ lw     $t3, GOT_gDLL_amseq2($gp)
 /* 19A4 */ sw     $zero, 0x10($sp)
 /* 19A8 */ or     $a0, $s0, $zero
 /* 19AC */ lw     $t3, 0x0($t3)
@@ -1858,7 +1858,7 @@ glabel DIM_Boss_func_14F8
 /* 19B4 */ or     $a2, $zero, $zero
 /* 19B8 */ lw     $t4, 0x0($t3)
 /* 19BC */ or     $a3, $zero, $zero
-/* 19C0 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 19C0 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 19C4 */ jalr   $t9
 /* 19C8 */ nop
 /* 19CC */ lw     $gp, 0x30($sp)
@@ -1872,7 +1872,7 @@ glabel DIM_Boss_func_14F8
 /* 19E4 */ sb     $t8, 0x348($t5)
 /* 19E8 */ bgtz   $t8, .L1AF8
 /* 19EC */ sb     $t6, 0x343($t5)
-/* 19F0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 19F0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 19F4 */ sb     $zero, 0x348($t5)
 /* 19F8 */ sb     $zero, 0x33D($t5)
 /* 19FC */ lw     $t7, 0x0($t7)
@@ -1880,7 +1880,7 @@ glabel DIM_Boss_func_14F8
 /* 1A04 */ or     $a1, $t5, $zero
 /* 1A08 */ lw     $t3, 0x0($t7)
 /* 1A0C */ or     $a2, $zero, $zero
-/* 1A10 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 1A10 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 1A14 */ jalr   $t9
 /* 1A18 */ nop
 /* 1A1C */ lw     $v0, 0x54($s0)
@@ -1900,10 +1900,10 @@ glabel DIM_Boss_func_14F8
 /* 1A54 */ nop
 /* 1A58 */ lw     $gp, 0x30($sp)
 /* 1A5C */ or     $a0, $zero, $zero
-/* 1A60 */ lw     $t3, GOT_D_8008C978($gp)
+/* 1A60 */ lw     $t3, GOT_gDLL_camcontrol($gp)
 /* 1A64 */ lw     $t3, 0x0($t3)
 /* 1A68 */ lw     $t4, 0x0($t3)
-/* 1A6C */ lw     $t9, 0x44($t4)  # D_8008C978[16]
+/* 1A6C */ lw     $t9, 0x44($t4)  # gDLL_camcontrol[16]
 /* 1A70 */ jalr   $t9
 /* 1A74 */ nop
 /* 1A78 */ lbu    $t6, 0xAF($s0)
@@ -1945,25 +1945,25 @@ glabel DIM_Boss_func_14F8
 /* 1B00 */ lh     $t7, 0x3B6($t5)
 /* 1B04 */ bne    $t7, $at, .L1B38
 /* 1B08 */ nop
-/* 1B0C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 1B0C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 1B10 */ or     $a0, $s0, $zero
 /* 1B14 */ lw     $a1, 0x7C($sp)
 /* 1B18 */ lw     $t3, 0x0($t3)
 /* 1B1C */ addiu  $a2, $zero, 0xA
 /* 1B20 */ lw     $t4, 0x0($t3)
-/* 1B24 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 1B24 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 1B28 */ jalr   $t9
 /* 1B2C */ nop
 /* 1B30 */ b      .L1B60
 /* 1B34 */ lw     $gp, 0x30($sp)
 .L1B38:
-/* 1B38 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 1B38 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 1B3C */ or     $a0, $s0, $zero
 /* 1B40 */ lw     $a1, 0x7C($sp)
 /* 1B44 */ lw     $t6, 0x0($t6)
 /* 1B48 */ addiu  $a2, $zero, 0xB
 /* 1B4C */ lw     $t2, 0x0($t6)
-/* 1B50 */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 1B50 */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 1B54 */ jalr   $t9
 /* 1B58 */ nop
 /* 1B5C */ lw     $gp, 0x30($sp)
@@ -1973,10 +1973,10 @@ glabel DIM_Boss_func_14F8
 /* 1B64 */ lw     $a0, 0x3A8($t8)
 /* 1B68 */ beqz   $a0, .L1B94
 /* 1B6C */ nop
-/* 1B70 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1B70 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1B74 */ lw     $t5, 0x0($t5)
 /* 1B78 */ lw     $t7, 0x0($t5)
-/* 1B7C */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 1B7C */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 1B80 */ jalr   $t9
 /* 1B84 */ nop
 /* 1B88 */ lw     $t3, 0x74($sp)
@@ -2019,7 +2019,7 @@ glabel DIM_Boss_func_1BC8
 /* 1C0C */ sw     $t0, 0x308($t6)
 /* 1C10 */ lw     $t1, 0x3C($sp)
 /* 1C14 */ lw     $t3, GOT_data($gp)
-/* 1C18 */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 1C18 */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 1C1C */ sll    $t2, $t1, 2
 /* 1C20 */ addiu  $t3, $t3, %lo(data_A0)
 /* 1C24 */ addu   $t4, $t2, $t3
@@ -2031,7 +2031,7 @@ glabel DIM_Boss_func_1BC8
 /* 1C3C */ lw     $t7, 0x0($t5)
 /* 1C40 */ addiu  $a2, $zero, 0x7F
 /* 1C44 */ or     $a3, $zero, $zero
-/* 1C48 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 1C48 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
 /* 1C54 */ lw     $gp, 0x28($sp)
@@ -2118,7 +2118,7 @@ glabel DIM_Boss_func_1C84
 /* 1D8C */ andi   $t2, $t1, 0x8
 /* 1D90 */ beql   $t2, $zero, .L1E04
 /* 1D94 */ sh     $t0, 0x4($s5)
-/* 1D98 */ lw     $t9, GOT_func_80016110($gp)
+/* 1D98 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 1D9C */ lh     $a0, 0x4($s5)
 /* 1DA0 */ jalr   $t9
 /* 1DA4 */ nop
@@ -2155,7 +2155,7 @@ glabel DIM_Boss_func_1C84
 .L1E1C:
 /* 1E1C */ beqz   $v0, .L1F90
 /* 1E20 */ lui    $s4, 0x20
-/* 1E24 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1E24 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 1E28 */ addiu  $t2, $zero, -0x1
 /* 1E2C */ sw     $t2, 0x10($sp)
 /* 1E30 */ lw     $t3, 0x0($s2)
@@ -2164,7 +2164,7 @@ glabel DIM_Boss_func_1C84
 /* 1E3C */ lw     $t4, 0x0($t3)
 /* 1E40 */ addiu  $s1, $s5, 0x54
 /* 1E44 */ or     $a2, $s1, $zero
-/* 1E48 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 1E48 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 1E4C */ or     $a3, $s4, $zero
 /* 1E50 */ or     $a0, $s3, $zero
 /* 1E54 */ jalr   $t9
@@ -2186,7 +2186,7 @@ glabel DIM_Boss_func_1C84
 /* 1E94 */ lw     $a3, 0x108($v0)
 /* 1E98 */ beqz   $a3, .L1ED4
 /* 1E9C */ nop
-/* 1EA0 */ lw     $t2, GOT_D_8008C9A8($gp)
+/* 1EA0 */ lw     $t2, GOT_gDLL_newlfx($gp)
 /* 1EA4 */ lw     $a2, 0x0($s0)
 /* 1EA8 */ lhu    $a0, 0x10($a3)
 /* 1EAC */ lw     $t2, 0x0($t2)
@@ -2195,7 +2195,7 @@ glabel DIM_Boss_func_1C84
 /* 1EB8 */ lw     $t3, 0x0($t2)
 /* 1EBC */ sra    $a2, $t0, 16
 /* 1EC0 */ or     $a1, $zero, $zero
-/* 1EC4 */ lw     $t9, 0x1C($t3)  # D_8008C9A8[6]
+/* 1EC4 */ lw     $t9, 0x1C($t3)  # gDLL_newlfx[6]
 /* 1EC8 */ jalr   $t9
 /* 1ECC */ nop
 /* 1ED0 */ lw     $gp, 0x40($sp)
@@ -2214,7 +2214,7 @@ glabel DIM_Boss_func_1C84
 /* 1EFC */ lw     $t8, 0x0($t7)
 /* 1F00 */ or     $a0, $s3, $zero
 /* 1F04 */ addiu  $a1, $zero, 0x4B1
-/* 1F08 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 1F08 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 1F0C */ or     $a2, $s1, $zero
 /* 1F10 */ or     $a3, $s4, $zero
 /* 1F14 */ jalr   $t9
@@ -2230,7 +2230,7 @@ glabel DIM_Boss_func_1C84
 /* 1F3C */ lw     $t2, 0x0($t1)
 /* 1F40 */ or     $a0, $s3, $zero
 /* 1F44 */ addiu  $a1, $zero, 0x4B2
-/* 1F48 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1F48 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1F4C */ or     $a2, $s1, $zero
 /* 1F50 */ or     $a3, $s4, $zero
 /* 1F54 */ jalr   $t9
@@ -2242,7 +2242,7 @@ glabel DIM_Boss_func_1C84
 /* 1F6C */ lw     $t5, 0x0($t4)
 /* 1F70 */ lw     $gp, 0x40($sp)
 /* 1F74 */ or     $a0, $s3, $zero
-/* 1F78 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 1F78 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 1F7C */ addiu  $a1, $zero, 0x4B3
 /* 1F80 */ or     $a2, $s1, $zero
 /* 1F84 */ jalr   $t9
@@ -2253,7 +2253,7 @@ glabel DIM_Boss_func_1C84
 /* 1F94 */ lui    $s4, 0x20
 /* 1F98 */ ori    $s4, $s4, 0x1
 /* 1F9C */ lw     $v1, %lo(data_B0)($v1)
-/* 1FA0 */ lw     $s2, GOT_D_8008C9C4($gp)
+/* 1FA0 */ lw     $s2, GOT_gDLL_partfx($gp)
 /* 1FA4 */ lw     $t7, 0x7C($sp)
 /* 1FA8 */ andi   $t6, $v1, 0x8020
 /* 1FAC */ bnez   $t6, .L1FC4
@@ -2275,7 +2275,7 @@ glabel DIM_Boss_func_1C84
 /* 1FE4 */ lw     $t3, 0x0($t2)
 /* 1FE8 */ lw     $a2, 0x54($sp)
 /* 1FEC */ or     $a0, $s3, $zero
-/* 1FF0 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 1FF0 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 1FF4 */ addiu  $a1, $zero, 0x4B4
 /* 1FF8 */ or     $a3, $s4, $zero
 /* 1FFC */ jalr   $t9
@@ -2287,7 +2287,7 @@ glabel DIM_Boss_func_1C84
 /* 2014 */ b      .L2080
 /* 2018 */ nop
 .L201C:
-/* 201C */ lw     $t9, GOT_func_800155C4($gp)
+/* 201C */ lw     $t9, GOT_mathRnd($gp)
 /* 2020 */ lw     $t4, 0x7C($sp)
 /* 2024 */ or     $a0, $zero, $zero
 /* 2028 */ jalr   $t9
@@ -2306,7 +2306,7 @@ glabel DIM_Boss_func_1C84
 /* 205C */ lw     $t0, 0x0($t8)
 /* 2060 */ or     $a0, $s3, $zero
 /* 2064 */ addiu  $a1, $zero, 0x4B4
-/* 2068 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 2068 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 206C */ addiu  $a2, $s5, 0x3C
 /* 2070 */ or     $a3, $s4, $zero
 /* 2074 */ jalr   $t9
@@ -2327,7 +2327,7 @@ glabel DIM_Boss_func_1C84
 /* 20AC */ lw     $t5, 0x0($t4)
 /* 20B0 */ or     $a0, $s3, $zero
 /* 20B4 */ addiu  $a1, $zero, 0x4B2
-/* 20B8 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 20B8 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 20BC */ or     $a3, $s4, $zero
 /* 20C0 */ jalr   $t9
 /* 20C4 */ nop
@@ -2338,7 +2338,7 @@ glabel DIM_Boss_func_1C84
 /* 20D8 */ lw     $t8, 0x0($t7)
 /* 20DC */ lw     $gp, 0x40($sp)
 /* 20E0 */ or     $a0, $s3, $zero
-/* 20E4 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 20E4 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 20E8 */ addiu  $a1, $zero, 0x4B3
 /* 20EC */ lw     $a2, 0x54($sp)
 /* 20F0 */ jalr   $t9
@@ -2360,7 +2360,7 @@ glabel DIM_Boss_func_1C84
 /* 212C */ sw     $t2, 0x54($sp)
 /* 2130 */ addiu  $s1, $sp, 0x64
 .L2134:
-/* 2134 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2134 */ lw     $t9, GOT_mathRnd($gp)
 /* 2138 */ addiu  $a0, $zero, -0x5
 /* 213C */ addiu  $a1, $zero, 0x5
 /* 2140 */ jalr   $t9
@@ -2370,7 +2370,7 @@ glabel DIM_Boss_func_1C84
 /* 2150 */ addiu  $a0, $zero, -0x5
 /* 2154 */ lw     $at, GOT_ro($gp)
 /* 2158 */ cvt.s.w $f18, $f16
-/* 215C */ lw     $t9, GOT_func_800155C4($gp)
+/* 215C */ lw     $t9, GOT_mathRnd($gp)
 /* 2160 */ lwc1   $f4, %lo(ro_54)($at)
 /* 2164 */ addiu  $a1, $zero, 0x5
 /* 2168 */ mul.s  $f2, $f18, $f4
@@ -2381,7 +2381,7 @@ glabel DIM_Boss_func_1C84
 /* 217C */ addiu  $a0, $zero, 0x2
 /* 2180 */ lw     $at, GOT_ro($gp)
 /* 2184 */ cvt.s.w $f8, $f6
-/* 2188 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2188 */ lw     $t9, GOT_mathRnd($gp)
 /* 218C */ lwc1   $f10, %lo(ro_58)($at)
 /* 2190 */ addiu  $a1, $zero, 0x8
 /* 2194 */ mul.s  $f12, $f8, $f10
@@ -2394,7 +2394,7 @@ glabel DIM_Boss_func_1C84
 /* 21B0 */ lw     $gp, 0x40($sp)
 /* 21B4 */ lwc1   $f2, 0x64($sp)
 /* 21B8 */ lwc1   $f12, 0x68($sp)
-/* 21BC */ lw     $t9, GOT_func_80014ED0($gp)
+/* 21BC */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 21C0 */ addiu  $t4, $sp, 0x68
 /* 21C4 */ mul.s  $f0, $f18, $f4
 /* 21C8 */ addiu  $t5, $sp, 0x6C
@@ -2414,7 +2414,7 @@ glabel DIM_Boss_func_1C84
 /* 2200 */ lw     $t8, 0x0($t7)
 /* 2204 */ lw     $gp, 0x40($sp)
 /* 2208 */ or     $a0, $s3, $zero
-/* 220C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 220C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 2210 */ addiu  $a1, $zero, 0x4B5
 /* 2214 */ lw     $a2, 0x50($sp)
 /* 2218 */ jalr   $t9
@@ -2436,7 +2436,7 @@ glabel DIM_Boss_func_1C84
 /* 2254 */ lw     $t3, 0x0($t2)
 /* 2258 */ or     $a0, $s3, $zero
 /* 225C */ addiu  $a1, $zero, 0x4B5
-/* 2260 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 2260 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 2264 */ addiu  $a2, $s5, 0xC
 /* 2268 */ or     $a3, $s4, $zero
 /* 226C */ jalr   $t9
@@ -2449,7 +2449,7 @@ glabel DIM_Boss_func_1C84
 /* 2284 */ beqz   $t4, .L2348
 /* 2288 */ addiu  $a0, $zero, 0x4
 /* 228C */ lw     $at, GOT_ro($gp)
-/* 2290 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2290 */ lw     $t9, GOT_mathRnd($gp)
 /* 2294 */ addiu  $t5, $s5, 0x78
 /* 2298 */ lwc1   $f2, %lo(ro_5C)($at)
 /* 229C */ lw     $at, GOT_ro($gp)
@@ -2467,7 +2467,7 @@ glabel DIM_Boss_func_1C84
 /* 22CC */ cvt.s.w $f8, $f6
 /* 22D0 */ lwc1   $f12, 0x68($sp)
 /* 22D4 */ lwc1   $f10, %lo(ro_64)($at)
-/* 22D8 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 22D8 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 22DC */ addiu  $t6, $sp, 0x68
 /* 22E0 */ addiu  $t7, $sp, 0x6C
 /* 22E4 */ mul.s  $f0, $f8, $f10
@@ -2487,7 +2487,7 @@ glabel DIM_Boss_func_1C84
 /* 231C */ lw     $t1, 0x0($t0)
 /* 2320 */ lw     $gp, 0x40($sp)
 /* 2324 */ or     $a0, $s3, $zero
-/* 2328 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 2328 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 232C */ addiu  $a1, $zero, 0x4B6
 /* 2330 */ or     $a2, $s0, $zero
 /* 2334 */ jalr   $t9
@@ -2501,7 +2501,7 @@ glabel DIM_Boss_func_1C84
 /* 2350 */ lui    $at, 0xC0A0
 /* 2354 */ mtc1   $zero, $f2
 /* 2358 */ mtc1   $at, $f0
-/* 235C */ lw     $t9, GOT_func_80014ED0($gp)
+/* 235C */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2360 */ addiu  $t3, $sp, 0x68
 /* 2364 */ addiu  $t4, $sp, 0x6C
 /* 2368 */ mfc1   $a1, $f2
@@ -2541,7 +2541,7 @@ glabel DIM_Boss_func_1C84
 /* 23E8 */ lw     $t1, 0x0($t0)
 /* 23EC */ or     $a0, $s3, $zero
 /* 23F0 */ addiu  $a1, $zero, 0x4B7
-/* 23F4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 23F4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 23F8 */ or     $a2, $zero, $zero
 /* 23FC */ addiu  $a3, $zero, 0x1
 /* 2400 */ jalr   $t9
@@ -2678,7 +2678,7 @@ glabel DIM_Boss_func_2550
 /* 25EC */ lw     $s3, GOT_bss($gp)
 /* 25F0 */ or     $s1, $zero, $zero
 /* 25F4 */ addiu  $s0, $zero, 0xF
-/* 25F8 */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 25F8 */ lw     $s5, GOT_gDLL_partfx($gp)
 /* 25FC */ addiu  $s3, $s3, %lo(bss_18)
 .L2600:
 /* 2600 */ lw     $t9, 0x0($s5)
@@ -2688,7 +2688,7 @@ glabel DIM_Boss_func_2550
 /* 2610 */ lw     $t0, 0x0($t9)
 /* 2614 */ or     $a0, $s2, $zero
 /* 2618 */ addiu  $a1, $zero, 0x4B7
-/* 261C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 261C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 2620 */ or     $a2, $s3, $zero
 /* 2624 */ or     $a3, $s4, $zero
 /* 2628 */ jalr   $t9
@@ -2705,7 +2705,7 @@ glabel DIM_Boss_func_2550
 /* 2650 */ andi   $t1, $v0, 0x400
 /* 2654 */ ori    $s4, $s4, 0x1
 /* 2658 */ addiu  $s0, $zero, 0xF
-/* 265C */ lw     $s5, GOT_D_8008C9C4($gp)
+/* 265C */ lw     $s5, GOT_gDLL_partfx($gp)
 /* 2660 */ addiu  $s3, $s3, %lo(bss_18)
 /* 2664 */ beqz   $t1, .L26E4
 /* 2668 */ addiu  $fp, $fp, %lo(bss_24)
@@ -2730,7 +2730,7 @@ glabel DIM_Boss_func_2550
 /* 26B0 */ lw     $t5, 0x0($t4)
 /* 26B4 */ or     $a0, $s2, $zero
 /* 26B8 */ addiu  $a1, $zero, 0x4B7
-/* 26BC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 26BC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 26C0 */ or     $a2, $s3, $zero
 /* 26C4 */ or     $a3, $s4, $zero
 /* 26C8 */ jalr   $t9
@@ -2764,7 +2764,7 @@ glabel DIM_Boss_func_2550
 /* 2730 */ lw     $t1, 0x0($t0)
 /* 2734 */ or     $a0, $s2, $zero
 /* 2738 */ addiu  $a1, $zero, 0x4B7
-/* 273C */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 273C */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 2740 */ or     $a2, $s3, $zero
 /* 2744 */ or     $a3, $s4, $zero
 /* 2748 */ jalr   $t9
@@ -2798,7 +2798,7 @@ glabel DIM_Boss_func_2550
 /* 27B0 */ lw     $t6, 0x0($t5)
 /* 27B4 */ or     $a0, $s2, $zero
 /* 27B8 */ addiu  $a1, $zero, 0x4B7
-/* 27BC */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 27BC */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 27C0 */ or     $a2, $s3, $zero
 /* 27C4 */ or     $a3, $s4, $zero
 /* 27C8 */ jalr   $t9
@@ -2840,7 +2840,7 @@ glabel DIM_Boss_func_2550
 /* 2854 */ swc1   $f0, 0x30($s6)
 /* 2858 */ addiu  $s0, $s0, %lo(bss_30)
 .L285C:
-/* 285C */ lw     $t9, GOT_func_800155C4($gp)
+/* 285C */ lw     $t9, GOT_mathRnd($gp)
 /* 2860 */ addiu  $a0, $zero, -0x19
 /* 2864 */ addiu  $a1, $zero, 0x19
 /* 2868 */ jalr   $t9
@@ -2849,7 +2849,7 @@ glabel DIM_Boss_func_2550
 /* 2874 */ lw     $gp, 0x4C($sp)
 /* 2878 */ addiu  $a0, $zero, -0x19
 /* 287C */ cvt.s.w $f16, $f10
-/* 2880 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2880 */ lw     $t9, GOT_mathRnd($gp)
 /* 2884 */ lw     $at, GOT_bss($gp)
 /* 2888 */ addiu  $a1, $zero, 0x19
 /* 288C */ jalr   $t9
@@ -2881,7 +2881,7 @@ glabel DIM_Boss_func_2550
 /* 28F4 */ swc1   $f10, 0x4($s0)
 /* 28F8 */ lw     $a2, 0x4($s0)
 /* 28FC */ swc1   $f8, 0x0($s0)
-/* 2900 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 2900 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 2904 */ lw     $a1, 0x0($s0)
 /* 2908 */ swc1   $f0, %lo(bss_28)($at)
 /* 290C */ jalr   $t9
@@ -2906,7 +2906,7 @@ glabel DIM_Boss_func_2550
 /* 2958 */ lw     $t5, 0x0($t4)
 /* 295C */ lw     $gp, 0x4C($sp)
 /* 2960 */ or     $a0, $s2, $zero
-/* 2964 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 2964 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 2968 */ addiu  $a1, $zero, 0x4B8
 /* 296C */ or     $a2, $s3, $zero
 /* 2970 */ jalr   $t9
@@ -3035,7 +3035,7 @@ glabel DIM_Boss_func_2AE4
 /* 2B50 */ sh     $t8, 0x1E($v0)
 /* 2B54 */ sh     $t9, 0x22($v0)
 /* 2B58 */ swc1   $f8, 0x10($v0)
-/* 2B5C */ lw     $t9, GOT_func_800155C4($gp)
+/* 2B5C */ lw     $t9, GOT_mathRnd($gp)
 /* 2B60 */ addiu  $a0, $zero, -0x1F4
 /* 2B64 */ addiu  $a1, $zero, 0x1F4
 /* 2B68 */ jalr   $t9
@@ -3043,7 +3043,7 @@ glabel DIM_Boss_func_2AE4
 /* 2B70 */ lw     $gp, 0x20($sp)
 /* 2B74 */ addiu  $t0, $v0, 0x5DC
 /* 2B78 */ sh     $t0, 0x18($s0)
-/* 2B7C */ lw     $t9, GOT_func_800155C4($gp)
+/* 2B7C */ lw     $t9, GOT_mathRnd($gp)
 /* 2B80 */ addiu  $a0, $zero, -0x1F4
 /* 2B84 */ addiu  $a1, $zero, 0x1F4
 /* 2B88 */ jalr   $t9
@@ -3203,7 +3203,7 @@ glabel DIM_Boss_func_2D78
 /* 2DC8 */ sb     $zero, 0x33A($s0)
 .L2DCC:
 /* 2DCC */ lw     $at, GOT_ro($gp)
-/* 2DD0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 2DD0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 2DD4 */ or     $a1, $s0, $zero
 /* 2DD8 */ lwc1   $f4, %lo(ro_68)($at)
 /* 2DDC */ addiu  $a3, $zero, 0x1
@@ -3212,18 +3212,18 @@ glabel DIM_Boss_func_2D78
 /* 2DE8 */ lw     $a2, 0x28($sp)
 /* 2DEC */ lw     $a0, 0x20($sp)
 /* 2DF0 */ lw     $t8, 0x0($t7)
-/* 2DF4 */ lw     $t9, 0x20($t8)  # D_8008C9C8[7]
+/* 2DF4 */ lw     $t9, 0x20($t8)  # gDLL_objfsa[7]
 /* 2DF8 */ jalr   $t9
 /* 2DFC */ nop
 /* 2E00 */ lw     $gp, 0x18($sp)
 /* 2E04 */ lw     $a0, 0x20($sp)
 /* 2E08 */ or     $a1, $s0, $zero
-/* 2E0C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 2E0C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 2E10 */ lw     $a2, 0x28($sp)
 /* 2E14 */ addiu  $a3, $zero, 0x4
 /* 2E18 */ lw     $t0, 0x0($t0)
 /* 2E1C */ lw     $t1, 0x0($t0)
-/* 2E20 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 2E20 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 2E24 */ jalr   $t9
 /* 2E28 */ nop
 /* 2E2C */ lw     $gp, 0x18($sp)
@@ -3259,7 +3259,7 @@ glabel DIM_Boss_func_2E48
 /* 2E9C */ bne    $t9, $at, .L2F2C
 /* 2EA0 */ nop
 .L2EA4:
-/* 2EA4 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 2EA4 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 2EA8 */ lw     $a1, 0x2C8($s0)
 /* 2EAC */ addiu  $t1, $sp, 0x2A
 /* 2EB0 */ lw     $t2, 0x0($t2)
@@ -3268,7 +3268,7 @@ glabel DIM_Boss_func_2E48
 /* 2EBC */ lw     $t3, 0x0($t2)
 /* 2EC0 */ lw     $a0, 0x30($sp)
 /* 2EC4 */ addiu  $a2, $zero, 0x10
-/* 2EC8 */ lw     $t9, 0x14($t3)  # D_8008CA0C[4]
+/* 2EC8 */ lw     $t9, 0x14($t3)  # gDLL_baddiecontrol[4]
 /* 2ECC */ addiu  $a3, $sp, 0x2E
 /* 2ED0 */ jalr   $t9
 /* 2ED4 */ nop
@@ -3294,14 +3294,14 @@ glabel DIM_Boss_func_2E48
 /* 2F24 */ sb     $zero, 0x33A($s0)
 /* 2F28 */ swc1   $f6, 0x298($s0)
 .L2F2C:
-/* 2F2C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 2F2C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 2F30 */ lw     $a0, 0x30($sp)
 /* 2F34 */ or     $a1, $s0, $zero
 /* 2F38 */ lw     $t3, 0x0($t3)
 /* 2F3C */ lw     $a2, 0x38($sp)
 /* 2F40 */ addiu  $a3, $zero, 0x8
 /* 2F44 */ lw     $t9, 0x0($t3)
-/* 2F48 */ lw     $t9, 0x20($t9)  # D_8008C9C8[7]
+/* 2F48 */ lw     $t9, 0x20($t9)  # gDLL_objfsa[7]
 /* 2F4C */ jalr   $t9
 /* 2F50 */ nop
 /* 2F54 */ lw     $gp, 0x20($sp)
@@ -3339,7 +3339,7 @@ glabel DIM_Boss_func_2F70
 /* 2FCC */ sh     $t7, 0xA2($s1)
 /* 2FD0 */ swc1   $f0, 0x278($s0)
 /* 2FD4 */ swc1   $f0, 0x27C($s0)
-/* 2FD8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2FD8 */ lw     $t9, GOT_mathRnd($gp)
 /* 2FDC */ or     $a0, $zero, $zero
 /* 2FE0 */ addiu  $a1, $zero, 0x1
 /* 2FE4 */ jalr   $t9
@@ -3394,7 +3394,7 @@ glabel DIM_Boss_func_2F70
 /* 3094 */ ori    $t3, $t2, 0x5
 /* 3098 */ sw     $t3, 0x0($v1)
 .L309C:
-/* 309C */ lw     $t9, GOT_func_800155C4($gp)
+/* 309C */ lw     $t9, GOT_mathRnd($gp)
 /* 30A0 */ or     $a0, $zero, $zero
 /* 30A4 */ addiu  $a1, $zero, 0x1
 /* 30A8 */ jalr   $t9
@@ -3402,7 +3402,7 @@ glabel DIM_Boss_func_2F70
 /* 30B0 */ lw     $gp, 0x28($sp)
 /* 30B4 */ or     $a0, $s1, $zero
 /* 30B8 */ or     $a1, $s0, $zero
-/* 30BC */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 30BC */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 30C0 */ lw     $t4, GOT_data($gp)
 /* 30C4 */ or     $a2, $zero, $zero
 /* 30C8 */ lw     $t5, 0x0($t5)
@@ -3410,18 +3410,18 @@ glabel DIM_Boss_func_2F70
 /* 30D0 */ sw     $t4, 0x10($sp)
 /* 30D4 */ lw     $t6, 0x0($t5)
 /* 30D8 */ or     $a3, $v0, $zero
-/* 30DC */ lw     $t9, 0x34($t6)  # D_8008C9C8[12]
+/* 30DC */ lw     $t9, 0x34($t6)  # gDLL_objfsa[12]
 /* 30E0 */ jalr   $t9
 /* 30E4 */ nop
 /* 30E8 */ lw     $gp, 0x28($sp)
 /* 30EC */ or     $a0, $s1, $zero
 /* 30F0 */ or     $a1, $s0, $zero
-/* 30F4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 30F4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 30F8 */ lw     $a2, 0x38($sp)
 /* 30FC */ addiu  $a3, $zero, 0xF0
 /* 3100 */ lw     $t7, 0x0($t7)
 /* 3104 */ lw     $t8, 0x0($t7)
-/* 3108 */ lw     $t9, 0x30($t8)  # D_8008C9C8[11]
+/* 3108 */ lw     $t9, 0x30($t8)  # gDLL_objfsa[11]
 /* 310C */ jalr   $t9
 /* 3110 */ nop
 /* 3114 */ lw     $gp, 0x28($sp)
@@ -3508,7 +3508,7 @@ glabel DIM_Boss_func_3130
 /* 323C */ and    $t6, $t5, $at
 /* 3240 */ sw     $t6, 0x308($s0)
 .L3244:
-/* 3244 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3244 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3248 */ lw     $t7, GOT_data($gp)
 /* 324C */ sw     $a0, 0x28($sp)
 /* 3250 */ lw     $t8, 0x0($t8)
@@ -3517,19 +3517,19 @@ glabel DIM_Boss_func_3130
 /* 325C */ lw     $t9, 0x0($t8)
 /* 3260 */ or     $a1, $s0, $zero
 /* 3264 */ or     $a2, $zero, $zero
-/* 3268 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3268 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 326C */ addiu  $a3, $zero, 0x3
 /* 3270 */ jalr   $t9
 /* 3274 */ nop
 /* 3278 */ lw     $gp, 0x20($sp)
 /* 327C */ lw     $a0, 0x28($sp)
 /* 3280 */ or     $a1, $s0, $zero
-/* 3284 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 3284 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3288 */ lw     $a2, 0x30($sp)
 /* 328C */ addiu  $a3, $zero, 0xF0
 /* 3290 */ lw     $t0, 0x0($t0)
 /* 3294 */ lw     $t1, 0x0($t0)
-/* 3298 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 3298 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 329C */ jalr   $t9
 /* 32A0 */ nop
 /* 32A4 */ lw     $gp, 0x20($sp)
@@ -3613,7 +3613,7 @@ glabel DIM_Boss_func_32C0
 /* 33C0 */ or     $t4, $t3, $at
 /* 33C4 */ sw     $t4, 0x0($v0)
 .L33C8:
-/* 33C8 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 33C8 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 33CC */ lw     $t5, GOT_data($gp)
 /* 33D0 */ sw     $a0, 0x28($sp)
 /* 33D4 */ lw     $t6, 0x0($t6)
@@ -3622,19 +3622,19 @@ glabel DIM_Boss_func_32C0
 /* 33E0 */ lw     $t7, 0x0($t6)
 /* 33E4 */ or     $a1, $s0, $zero
 /* 33E8 */ or     $a2, $zero, $zero
-/* 33EC */ lw     $t9, 0x34($t7)  # D_8008C9C8[12]
+/* 33EC */ lw     $t9, 0x34($t7)  # gDLL_objfsa[12]
 /* 33F0 */ addiu  $a3, $zero, 0x3
 /* 33F4 */ jalr   $t9
 /* 33F8 */ nop
 /* 33FC */ lw     $gp, 0x20($sp)
 /* 3400 */ lw     $a0, 0x28($sp)
 /* 3404 */ or     $a1, $s0, $zero
-/* 3408 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3408 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 340C */ lw     $a2, 0x30($sp)
 /* 3410 */ addiu  $a3, $zero, 0xF0
 /* 3414 */ lw     $t8, 0x0($t8)
 /* 3418 */ lw     $t0, 0x0($t8)
-/* 341C */ lw     $t9, 0x30($t0)  # D_8008C9C8[11]
+/* 341C */ lw     $t9, 0x30($t0)  # gDLL_objfsa[11]
 /* 3420 */ jalr   $t9
 /* 3424 */ nop
 /* 3428 */ lw     $gp, 0x20($sp)
@@ -3705,7 +3705,7 @@ glabel DIM_Boss_func_3444
 /* 3514 */ ori    $t9, $t8, 0x10
 /* 3518 */ sw     $t9, 0x0($v0)
 .L351C:
-/* 351C */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 351C */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3520 */ lw     $t0, GOT_data($gp)
 /* 3524 */ sw     $a0, 0x28($sp)
 /* 3528 */ lw     $t1, 0x0($t1)
@@ -3714,19 +3714,19 @@ glabel DIM_Boss_func_3444
 /* 3534 */ lw     $t2, 0x0($t1)
 /* 3538 */ or     $a1, $s0, $zero
 /* 353C */ or     $a2, $zero, $zero
-/* 3540 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 3540 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 3544 */ addiu  $a3, $zero, 0x5
 /* 3548 */ jalr   $t9
 /* 354C */ nop
 /* 3550 */ lw     $gp, 0x20($sp)
 /* 3554 */ lw     $a0, 0x28($sp)
 /* 3558 */ or     $a1, $s0, $zero
-/* 355C */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 355C */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 3560 */ lw     $a2, 0x30($sp)
 /* 3564 */ addiu  $a3, $zero, 0xF0
 /* 3568 */ lw     $t3, 0x0($t3)
 /* 356C */ lw     $t4, 0x0($t3)
-/* 3570 */ lw     $t9, 0x30($t4)  # D_8008C9C8[11]
+/* 3570 */ lw     $t9, 0x30($t4)  # gDLL_objfsa[11]
 /* 3574 */ jalr   $t9
 /* 3578 */ nop
 /* 357C */ lw     $gp, 0x20($sp)
@@ -3780,7 +3780,7 @@ glabel DIM_Boss_func_3598
 /* 362C */ swc1   $f6, 0x278($s0)
 /* 3630 */ swc1   $f8, 0x27C($s0)
 .L3634:
-/* 3634 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3634 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3638 */ lw     $t7, GOT_data($gp)
 /* 363C */ or     $a0, $s1, $zero
 /* 3640 */ lw     $t8, 0x0($t8)
@@ -3789,19 +3789,19 @@ glabel DIM_Boss_func_3598
 /* 364C */ lw     $t9, 0x0($t8)
 /* 3650 */ or     $a1, $s0, $zero
 /* 3654 */ or     $a2, $zero, $zero
-/* 3658 */ lw     $t9, 0x34($t9)  # D_8008C9C8[12]
+/* 3658 */ lw     $t9, 0x34($t9)  # gDLL_objfsa[12]
 /* 365C */ addiu  $a3, $zero, 0x1
 /* 3660 */ jalr   $t9
 /* 3664 */ nop
 /* 3668 */ lw     $gp, 0x28($sp)
 /* 366C */ or     $a0, $s1, $zero
 /* 3670 */ or     $a1, $s0, $zero
-/* 3674 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 3674 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 3678 */ lw     $a2, 0x38($sp)
 /* 367C */ addiu  $a3, $zero, 0xF0
 /* 3680 */ lw     $t0, 0x0($t0)
 /* 3684 */ lw     $t1, 0x0($t0)
-/* 3688 */ lw     $t9, 0x30($t1)  # D_8008C9C8[11]
+/* 3688 */ lw     $t9, 0x30($t1)  # gDLL_objfsa[11]
 /* 368C */ jalr   $t9
 /* 3690 */ nop
 /* 3694 */ lw     $gp, 0x28($sp)
@@ -3837,7 +3837,7 @@ glabel DIM_Boss_func_36B0
 /* 3704 */ or     $a0, $zero, $zero
 /* 3708 */ addiu  $a1, $zero, 0x1
 /* 370C */ swc1   $f4, 0x298($s0)
-/* 3710 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3710 */ lw     $t9, GOT_mathRnd($gp)
 /* 3714 */ jalr   $t9
 /* 3718 */ nop
 /* 371C */ mtc1   $zero, $f0
@@ -3868,7 +3868,7 @@ glabel DIM_Boss_func_36B0
 /* 377C */ lw     $gp, 0x28($sp)
 /* 3780 */ sb     $zero, 0x33A($s0)
 .L3784:
-/* 3784 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 3784 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 3788 */ lw     $t0, GOT_data($gp)
 /* 378C */ or     $a0, $s1, $zero
 /* 3790 */ lw     $t1, 0x0($t1)
@@ -3877,14 +3877,14 @@ glabel DIM_Boss_func_36B0
 /* 379C */ lw     $t2, 0x0($t1)
 /* 37A0 */ or     $a1, $s0, $zero
 /* 37A4 */ or     $a2, $zero, $zero
-/* 37A8 */ lw     $t9, 0x34($t2)  # D_8008C9C8[12]
+/* 37A8 */ lw     $t9, 0x34($t2)  # gDLL_objfsa[12]
 /* 37AC */ or     $a3, $zero, $zero
 /* 37B0 */ jalr   $t9
 /* 37B4 */ nop
 /* 37B8 */ lw     $gp, 0x28($sp)
 /* 37BC */ or     $a0, $s1, $zero
 /* 37C0 */ or     $a1, $s0, $zero
-/* 37C4 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 37C4 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 37C8 */ lw     $t3, GOT_data($gp)
 /* 37CC */ addiu  $a2, $zero, 0x7
 /* 37D0 */ lw     $t4, 0x0($t4)
@@ -3892,7 +3892,7 @@ glabel DIM_Boss_func_36B0
 /* 37D8 */ sw     $t3, 0x10($sp)
 /* 37DC */ lw     $t5, 0x0($t4)
 /* 37E0 */ addiu  $a3, $zero, 0x1
-/* 37E4 */ lw     $t9, 0x34($t5)  # D_8008C9C8[12]
+/* 37E4 */ lw     $t9, 0x34($t5)  # gDLL_objfsa[12]
 /* 37E8 */ jalr   $t9
 /* 37EC */ nop
 /* 37F0 */ lw     $gp, 0x28($sp)
@@ -3945,7 +3945,7 @@ glabel DIM_Boss_func_380C
 /* 38A0 */ beql   $t8, $zero, .L3938
 /* 38A4 */ or     $v0, $zero, $zero
 /* 38A8 */ lw     $v0, GOT_data($gp)
-/* 38AC */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 38AC */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 38B0 */ sw     $zero, 0x10($sp)
 /* 38B4 */ addiu  $v0, $v0, %lo(data_B0)
 /* 38B8 */ lw     $t9, 0x0($v0)
@@ -3959,7 +3959,7 @@ glabel DIM_Boss_func_380C
 /* 38D8 */ lw     $t2, 0x0($t1)
 /* 38DC */ addiu  $a2, $zero, 0x7F
 /* 38E0 */ or     $a3, $zero, $zero
-/* 38E4 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 38E4 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 38E8 */ jalr   $t9
 /* 38EC */ nop
 /* 38F0 */ lw     $gp, 0x28($sp)
@@ -4005,7 +4005,7 @@ glabel DIM_Boss_func_394C
 /* 3984 */ beqz   $t7, .L3A68
 /* 3988 */ nop
 /* 398C */ lw     $v0, GOT_data($gp)
-/* 3990 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 3990 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 3994 */ sw     $zero, 0x10($sp)
 /* 3998 */ addiu  $v0, $v0, %lo(data_B0)
 /* 399C */ lw     $t8, 0x0($v0)
@@ -4019,7 +4019,7 @@ glabel DIM_Boss_func_394C
 /* 39BC */ lw     $t1, 0x0($t0)
 /* 39C0 */ addiu  $a2, $zero, 0x7F
 /* 39C4 */ or     $a3, $zero, $zero
-/* 39C8 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 39C8 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 39CC */ jalr   $t9
 /* 39D0 */ nop
 /* 39D4 */ lw     $gp, 0x30($sp)
@@ -4061,7 +4061,7 @@ glabel DIM_Boss_func_394C
 /* 3A60 */ addiu  $t5, $zero, 0x320
 /* 3A64 */ sw     $t5, 0x0($v0)
 .L3A68:
-/* 3A68 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3A68 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 3A6C */ lw     $t6, GOT_data($gp)
 /* 3A70 */ or     $a0, $s1, $zero
 /* 3A74 */ lw     $t7, 0x0($t7)
@@ -4070,7 +4070,7 @@ glabel DIM_Boss_func_394C
 /* 3A80 */ lw     $t8, 0x0($t7)
 /* 3A84 */ or     $a1, $s0, $zero
 /* 3A88 */ or     $a2, $zero, $zero
-/* 3A8C */ lw     $t9, 0x34($t8)  # D_8008C9C8[12]
+/* 3A8C */ lw     $t9, 0x34($t8)  # gDLL_objfsa[12]
 /* 3A90 */ addiu  $a3, $zero, 0x1
 /* 3A94 */ jalr   $t9
 /* 3A98 */ nop
@@ -4113,7 +4113,7 @@ glabel DIM_Boss_func_3AB8
 /* 3B20 */ beqz   $t8, .L3BF0
 /* 3B24 */ addiu  $v0, $v0, %lo(data_B0)
 /* 3B28 */ lw     $t9, 0x0($v0)
-/* 3B2C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 3B2C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 3B30 */ sw     $zero, 0x10($sp)
 /* 3B34 */ ori    $t0, $t9, 0x8020
 /* 3B38 */ sw     $t0, 0x0($v0)
@@ -4123,7 +4123,7 @@ glabel DIM_Boss_func_3AB8
 /* 3B48 */ lw     $t2, 0x0($t1)
 /* 3B4C */ or     $a0, $s1, $zero
 /* 3B50 */ addiu  $a1, $zero, 0x380
-/* 3B54 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 3B54 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 3B58 */ addiu  $a2, $zero, 0x7F
 /* 3B5C */ or     $a3, $zero, $zero
 /* 3B60 */ jalr   $t9
@@ -4163,7 +4163,7 @@ glabel DIM_Boss_func_3AB8
 /* 3BE8 */ lw     $gp, 0x30($sp)
 /* 3BEC */ sb     $zero, 0x33A($s0)
 .L3BF0:
-/* 3BF0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 3BF0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 3BF4 */ lw     $t7, GOT_data($gp)
 /* 3BF8 */ or     $a0, $s1, $zero
 /* 3BFC */ lw     $t8, 0x0($t8)
@@ -4172,7 +4172,7 @@ glabel DIM_Boss_func_3AB8
 /* 3C08 */ lw     $t0, 0x0($t8)
 /* 3C0C */ or     $a1, $s0, $zero
 /* 3C10 */ or     $a2, $zero, $zero
-/* 3C14 */ lw     $t9, 0x34($t0)  # D_8008C9C8[12]
+/* 3C14 */ lw     $t9, 0x34($t0)  # gDLL_objfsa[12]
 /* 3C18 */ or     $a3, $zero, $zero
 /* 3C1C */ jalr   $t9
 /* 3C20 */ nop
@@ -4233,11 +4233,11 @@ glabel DIM_Boss_func_3CB8
 /* 3CD4 */ lb     $t6, 0x33A($a1)
 /* 3CD8 */ beql   $t6, $zero, .L3D04
 /* 3CDC */ or     $v0, $zero, $zero
-/* 3CE0 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 3CE0 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 3CE4 */ or     $a2, $zero, $zero
 /* 3CE8 */ lw     $t7, 0x0($t7)
 /* 3CEC */ lw     $t8, 0x0($t7)
-/* 3CF0 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 3CF0 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 3CF4 */ jalr   $t9
 /* 3CF8 */ nop
 /* 3CFC */ lw     $gp, 0x18($sp)
@@ -4303,10 +4303,10 @@ glabel DIM_Boss_func_3D3C
 /* 3DD4 */ nop
 /* 3DD8 */ lw     $gp, 0x18($sp)
 /* 3DDC */ or     $a0, $zero, $zero
-/* 3DE0 */ lw     $t2, GOT_D_8008C978($gp)
+/* 3DE0 */ lw     $t2, GOT_gDLL_camcontrol($gp)
 /* 3DE4 */ lw     $t2, 0x0($t2)
 /* 3DE8 */ lw     $t3, 0x0($t2)
-/* 3DEC */ lw     $t9, 0x44($t3)  # D_8008C978[16]
+/* 3DEC */ lw     $t9, 0x44($t3)  # gDLL_camcontrol[16]
 /* 3DF0 */ jalr   $t9
 /* 3DF4 */ nop
 /* 3DF8 */ lbu    $t4, 0xAF($s0)
@@ -4377,7 +4377,7 @@ glabel DIM_Boss_func_3EA4
 /* 3EEC */ beql   $t9, $zero, .L412C
 /* 3EF0 */ lh     $v0, 0x26C($s0)
 .L3EF4:
-/* 3EF4 */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 3EF4 */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 3EF8 */ lw     $a1, 0x2C8($s0)
 /* 3EFC */ addiu  $t1, $sp, 0x36
 /* 3F00 */ lw     $t2, 0x0($t2)
@@ -4386,7 +4386,7 @@ glabel DIM_Boss_func_3EA4
 /* 3F0C */ lw     $t3, 0x0($t2)
 /* 3F10 */ lw     $a0, 0x40($sp)
 /* 3F14 */ addiu  $a2, $zero, 0x10
-/* 3F18 */ lw     $t9, 0x14($t3)  # D_8008CA0C[4]
+/* 3F18 */ lw     $t9, 0x14($t3)  # gDLL_baddiecontrol[4]
 /* 3F1C */ addiu  $a3, $sp, 0x3A
 /* 3F20 */ jalr   $t9
 /* 3F24 */ nop
@@ -4408,25 +4408,25 @@ glabel DIM_Boss_func_3EA4
 /* 3F64 */ bne    $v0, $at, .L3F98
 /* 3F68 */ nop
 .L3F6C:
-/* 3F6C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 3F6C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 3F70 */ lw     $a0, 0x40($sp)
 /* 3F74 */ or     $a1, $s0, $zero
 /* 3F78 */ lw     $t4, 0x0($t4)
 /* 3F7C */ addiu  $a2, $zero, 0x2
 /* 3F80 */ lw     $t5, 0x0($t4)
-/* 3F84 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 3F84 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 3F88 */ jalr   $t9
 /* 3F8C */ nop
 /* 3F90 */ b      .L4128
 /* 3F94 */ lw     $gp, 0x20($sp)
 .L3F98:
-/* 3F98 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 3F98 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 3F9C */ lw     $a0, 0x40($sp)
 /* 3FA0 */ or     $a1, $s0, $zero
 /* 3FA4 */ lw     $t6, 0x0($t6)
 /* 3FA8 */ addiu  $a2, $zero, 0x9
 /* 3FAC */ lw     $t7, 0x0($t6)
-/* 3FB0 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 3FB0 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 3FB4 */ jalr   $t9
 /* 3FB8 */ nop
 /* 3FBC */ b      .L4128
@@ -4442,19 +4442,19 @@ glabel DIM_Boss_func_3EA4
 .L3FE0:
 /* 3FE0 */ bnel   $at, $zero, .L4070
 /* 3FE4 */ lw     $t8, 0x3C($sp)
-/* 3FE8 */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 3FE8 */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 3FEC */ lw     $a0, 0x40($sp)
 /* 3FF0 */ or     $a1, $s0, $zero
 /* 3FF4 */ lw     $t0, 0x0($t0)
 /* 3FF8 */ lui    $a2, 0x42C8
 /* 3FFC */ lw     $t1, 0x0($t0)
-/* 4000 */ lw     $t9, 0x18($t1)  # D_8008CA0C[5]
+/* 4000 */ lw     $t9, 0x18($t1)  # gDLL_baddiecontrol[5]
 /* 4004 */ jalr   $t9
 /* 4008 */ nop
 /* 400C */ andi   $t2, $v0, 0x1
 /* 4010 */ beqz   $t2, .L406C
 /* 4014 */ lw     $gp, 0x20($sp)
-/* 4018 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4018 */ lw     $t9, GOT_mathRnd($gp)
 /* 401C */ or     $a0, $zero, $zero
 /* 4020 */ addiu  $a1, $zero, 0x5
 /* 4024 */ jalr   $t9
@@ -4462,7 +4462,7 @@ glabel DIM_Boss_func_3EA4
 /* 402C */ lw     $gp, 0x20($sp)
 /* 4030 */ sll    $t3, $v0, 1
 /* 4034 */ lw     $a0, 0x40($sp)
-/* 4038 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 4038 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 403C */ lw     $t4, GOT_data($gp)
 /* 4040 */ or     $a1, $s0, $zero
 /* 4044 */ lw     $t6, 0x0($t6)
@@ -4470,7 +4470,7 @@ glabel DIM_Boss_func_3EA4
 /* 404C */ addu   $t5, $t3, $t4
 /* 4050 */ lw     $t7, 0x0($t6)
 /* 4054 */ lh     $a2, 0x0($t5)
-/* 4058 */ lw     $t9, 0x14($t7)  # D_8008C9C8[4]
+/* 4058 */ lw     $t9, 0x14($t7)  # gDLL_objfsa[4]
 /* 405C */ jalr   $t9
 /* 4060 */ nop
 /* 4064 */ b      .L4128
@@ -4482,7 +4482,7 @@ glabel DIM_Boss_func_3EA4
 /* 4074 */ andi   $t1, $t0, 0x4
 /* 4078 */ beqz   $t1, .L40D4
 /* 407C */ nop
-/* 4080 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4080 */ lw     $t9, GOT_mathRnd($gp)
 /* 4084 */ or     $a0, $zero, $zero
 /* 4088 */ addiu  $a1, $zero, 0x1
 /* 408C */ jalr   $t9
@@ -4490,7 +4490,7 @@ glabel DIM_Boss_func_3EA4
 /* 4094 */ lw     $gp, 0x20($sp)
 /* 4098 */ sll    $t2, $v0, 1
 /* 409C */ lw     $a0, 0x40($sp)
-/* 40A0 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 40A0 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 40A4 */ lw     $t3, GOT_data($gp)
 /* 40A8 */ or     $a1, $s0, $zero
 /* 40AC */ lw     $t5, 0x0($t5)
@@ -4498,31 +4498,31 @@ glabel DIM_Boss_func_3EA4
 /* 40B4 */ addu   $t4, $t2, $t3
 /* 40B8 */ lw     $t6, 0x0($t5)
 /* 40BC */ lh     $a2, 0x0($t4)
-/* 40C0 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 40C0 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 40C4 */ jalr   $t9
 /* 40C8 */ nop
 /* 40CC */ b      .L4128
 /* 40D0 */ lw     $gp, 0x20($sp)
 .L40D4:
-/* 40D4 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 40D4 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 40D8 */ lw     $a0, 0x40($sp)
 /* 40DC */ or     $a1, $s0, $zero
 /* 40E0 */ lw     $t7, 0x0($t7)
 /* 40E4 */ addiu  $a2, $zero, 0x3
 /* 40E8 */ lw     $t8, 0x0($t7)
-/* 40EC */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 40EC */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 40F0 */ jalr   $t9
 /* 40F4 */ nop
 /* 40F8 */ b      .L4128
 /* 40FC */ lw     $gp, 0x20($sp)
 .L4100:
-/* 4100 */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 4100 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 4104 */ lw     $a0, 0x40($sp)
 /* 4108 */ or     $a1, $s0, $zero
 /* 410C */ lw     $t0, 0x0($t0)
 /* 4110 */ addiu  $a2, $zero, 0x2
 /* 4114 */ lw     $t1, 0x0($t0)
-/* 4118 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 4118 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 411C */ jalr   $t9
 /* 4120 */ nop
 /* 4124 */ lw     $gp, 0x20($sp)
@@ -4582,7 +4582,7 @@ glabel DIM_Boss_func_41A8
 /* 41E4 */ beql   $t7, $zero, .L450C
 /* 41E8 */ lh     $v0, 0x26C($s0)
 .L41EC:
-/* 41EC */ lw     $t0, GOT_D_8008CA0C($gp)
+/* 41EC */ lw     $t0, GOT_gDLL_baddiecontrol($gp)
 /* 41F0 */ lw     $a1, 0x2C8($s0)
 /* 41F4 */ addiu  $t9, $sp, 0x32
 /* 41F8 */ lw     $t0, 0x0($t0)
@@ -4591,7 +4591,7 @@ glabel DIM_Boss_func_41A8
 /* 4204 */ lw     $t1, 0x0($t0)
 /* 4208 */ lw     $a0, 0x38($sp)
 /* 420C */ addiu  $a2, $zero, 0x10
-/* 4210 */ lw     $t9, 0x14($t1)  # D_8008CA0C[4]
+/* 4210 */ lw     $t9, 0x14($t1)  # gDLL_baddiecontrol[4]
 /* 4214 */ addiu  $a3, $sp, 0x36
 /* 4218 */ jalr   $t9
 /* 421C */ nop
@@ -4613,25 +4613,25 @@ glabel DIM_Boss_func_41A8
 /* 425C */ bne    $v0, $at, .L4290
 /* 4260 */ nop
 .L4264:
-/* 4264 */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 4264 */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 4268 */ lw     $a0, 0x38($sp)
 /* 426C */ or     $a1, $s0, $zero
 /* 4270 */ lw     $t2, 0x0($t2)
 /* 4274 */ addiu  $a2, $zero, 0x2
 /* 4278 */ lw     $t3, 0x0($t2)
-/* 427C */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 427C */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 4280 */ jalr   $t9
 /* 4284 */ nop
 /* 4288 */ b      .L4508
 /* 428C */ lw     $gp, 0x20($sp)
 .L4290:
-/* 4290 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 4290 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 4294 */ lw     $a0, 0x38($sp)
 /* 4298 */ or     $a1, $s0, $zero
 /* 429C */ lw     $t4, 0x0($t4)
 /* 42A0 */ addiu  $a2, $zero, 0x9
 /* 42A4 */ lw     $t5, 0x0($t4)
-/* 42A8 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 42A8 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 42AC */ jalr   $t9
 /* 42B0 */ nop
 /* 42B4 */ b      .L4508
@@ -4647,19 +4647,19 @@ glabel DIM_Boss_func_41A8
 .L42D8:
 /* 42D8 */ bnel   $at, $zero, .L4368
 /* 42DC */ lhu    $t6, 0x32($sp)
-/* 42E0 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 42E0 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 42E4 */ lw     $a0, 0x38($sp)
 /* 42E8 */ or     $a1, $s0, $zero
 /* 42EC */ lw     $t7, 0x0($t7)
 /* 42F0 */ lui    $a2, 0x4348
 /* 42F4 */ lw     $t8, 0x0($t7)
-/* 42F8 */ lw     $t9, 0x18($t8)  # D_8008CA0C[5]
+/* 42F8 */ lw     $t9, 0x18($t8)  # gDLL_baddiecontrol[5]
 /* 42FC */ jalr   $t9
 /* 4300 */ nop
 /* 4304 */ andi   $t0, $v0, 0x1
 /* 4308 */ beqz   $t0, .L4364
 /* 430C */ lw     $gp, 0x20($sp)
-/* 4310 */ lw     $t9, GOT_func_800155C4($gp)
+/* 4310 */ lw     $t9, GOT_mathRnd($gp)
 /* 4314 */ or     $a0, $zero, $zero
 /* 4318 */ addiu  $a1, $zero, 0x5
 /* 431C */ jalr   $t9
@@ -4667,7 +4667,7 @@ glabel DIM_Boss_func_41A8
 /* 4324 */ lw     $gp, 0x20($sp)
 /* 4328 */ sll    $t1, $v0, 1
 /* 432C */ lw     $a0, 0x38($sp)
-/* 4330 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 4330 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 4334 */ lw     $t2, GOT_data($gp)
 /* 4338 */ or     $a1, $s0, $zero
 /* 433C */ lw     $t4, 0x0($t4)
@@ -4675,7 +4675,7 @@ glabel DIM_Boss_func_41A8
 /* 4344 */ addu   $t3, $t1, $t2
 /* 4348 */ lw     $t5, 0x0($t4)
 /* 434C */ lh     $a2, 0x0($t3)
-/* 4350 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 4350 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 4354 */ jalr   $t9
 /* 4358 */ nop
 /* 435C */ b      .L4508
@@ -4686,13 +4686,13 @@ glabel DIM_Boss_func_41A8
 /* 4368 */ slti   $at, $t6, 0xFA
 /* 436C */ beqz   $at, .L43A0
 /* 4370 */ nop
-/* 4374 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 4374 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 4378 */ lw     $a0, 0x38($sp)
 /* 437C */ or     $a1, $s0, $zero
 /* 4380 */ lw     $t7, 0x0($t7)
 /* 4384 */ addiu  $a2, $zero, 0x3
 /* 4388 */ lw     $t8, 0x0($t7)
-/* 438C */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 438C */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 4390 */ jalr   $t9
 /* 4394 */ nop
 /* 4398 */ b      .L4508
@@ -4716,7 +4716,7 @@ glabel DIM_Boss_func_41A8
 /* 43D8 */ nop
 /* 43DC */ lbu    $v0, 0x0($v1)
 /* 43E0 */ lw     $t2, GOT_data($gp)
-/* 43E4 */ lw     $t5, GOT_D_8008C9C8($gp)
+/* 43E4 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 43E8 */ sll    $t1, $v0, 1
 /* 43EC */ addiu  $t2, $t2, %lo(data_104)
 /* 43F0 */ addu   $t3, $t1, $t2
@@ -4727,7 +4727,7 @@ glabel DIM_Boss_func_41A8
 /* 4404 */ lw     $a0, 0x38($sp)
 /* 4408 */ or     $a1, $s0, $zero
 /* 440C */ lw     $t6, 0x0($t5)
-/* 4410 */ lw     $t9, 0x14($t6)  # D_8008C9C8[4]
+/* 4410 */ lw     $t9, 0x14($t6)  # gDLL_objfsa[4]
 /* 4414 */ jalr   $t9
 /* 4418 */ nop
 /* 441C */ b      .L4508
@@ -4735,7 +4735,7 @@ glabel DIM_Boss_func_41A8
 .L4424:
 /* 4424 */ lbu    $v0, 0x0($v1)
 /* 4428 */ lw     $t8, GOT_data($gp)
-/* 442C */ lw     $t2, GOT_D_8008C9C8($gp)
+/* 442C */ lw     $t2, GOT_gDLL_objfsa($gp)
 /* 4430 */ sll    $t7, $v0, 1
 /* 4434 */ addiu  $t8, $t8, %lo(data_114)
 /* 4438 */ addu   $t0, $t7, $t8
@@ -4746,7 +4746,7 @@ glabel DIM_Boss_func_41A8
 /* 444C */ lw     $a0, 0x38($sp)
 /* 4450 */ or     $a1, $s0, $zero
 /* 4454 */ lw     $t3, 0x0($t2)
-/* 4458 */ lw     $t9, 0x14($t3)  # D_8008C9C8[4]
+/* 4458 */ lw     $t9, 0x14($t3)  # gDLL_objfsa[4]
 /* 445C */ jalr   $t9
 /* 4460 */ nop
 /* 4464 */ b      .L4508
@@ -4754,7 +4754,7 @@ glabel DIM_Boss_func_41A8
 .L446C:
 /* 446C */ lbu    $v0, 0x0($v1)
 /* 4470 */ lw     $t5, GOT_data($gp)
-/* 4474 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 4474 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 4478 */ sll    $t4, $v0, 1
 /* 447C */ addiu  $t5, $t5, %lo(data_124)
 /* 4480 */ addu   $t6, $t4, $t5
@@ -4765,31 +4765,31 @@ glabel DIM_Boss_func_41A8
 /* 4494 */ lw     $a0, 0x38($sp)
 /* 4498 */ or     $a1, $s0, $zero
 /* 449C */ lw     $t0, 0x0($t8)
-/* 44A0 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 44A0 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 44A4 */ jalr   $t9
 /* 44A8 */ nop
 /* 44AC */ b      .L4508
 /* 44B0 */ lw     $gp, 0x20($sp)
 .L44B4:
-/* 44B4 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 44B4 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 44B8 */ lw     $a0, 0x38($sp)
 /* 44BC */ or     $a1, $s0, $zero
 /* 44C0 */ lw     $t1, 0x0($t1)
 /* 44C4 */ addiu  $a2, $zero, 0x3
 /* 44C8 */ lw     $t2, 0x0($t1)
-/* 44CC */ lw     $t9, 0x14($t2)  # D_8008C9C8[4]
+/* 44CC */ lw     $t9, 0x14($t2)  # gDLL_objfsa[4]
 /* 44D0 */ jalr   $t9
 /* 44D4 */ nop
 /* 44D8 */ b      .L4508
 /* 44DC */ lw     $gp, 0x20($sp)
 .L44E0:
-/* 44E0 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 44E0 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 44E4 */ lw     $a0, 0x38($sp)
 /* 44E8 */ or     $a1, $s0, $zero
 /* 44EC */ lw     $t3, 0x0($t3)
 /* 44F0 */ addiu  $a2, $zero, 0x2
 /* 44F4 */ lw     $t4, 0x0($t3)
-/* 44F8 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 44F8 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 44FC */ jalr   $t9
 /* 4500 */ nop
 /* 4504 */ lw     $gp, 0x20($sp)

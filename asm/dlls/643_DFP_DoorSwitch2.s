@@ -17,16 +17,16 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9F4, 0x18
+got_import gDLL_gameplay, 0x18
 got_import dllFree, 0x1C
-got_import D_8008C9B4, 0x20
-got_import D_8008C9A4, 0x24
+got_import gDLL_expgfx, 0x20
+got_import gDLL_amsfx, 0x24
 got_import func_80023914, 0x28
 got_import func_800348A0, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C994, 0x34
+got_import gDLL_hud, 0x34
 got_import func_8001621C, 0x38
-got_import D_8008C97C, 0x3C
+got_import gDLL_animseq, 0x3C
 got_import func_80014670, 0x40
 dll_gp_relocs
     .word DFP_DoorSwitch2_setup
@@ -126,7 +126,7 @@ glabel DFP_DoorSwitch2_control
 /* 0124 */ sw     $gp, 0x18($sp)
 /* 0128 */ or     $a1, $a0, $zero
 /* 012C */ lw     $t6, 0xB8($a1)
-/* 0130 */ lw     $t9, GOT_D_8008C9F4($gp)
+/* 0130 */ lw     $t9, GOT_gDLL_gameplay($gp)
 /* 0134 */ sw     $t6, 0x24($sp)
 /* 0138 */ lbu    $t7, 0xAF($a1)
 /* 013C */ lb     $a0, 0xAC($a1)
@@ -135,7 +135,7 @@ glabel DFP_DoorSwitch2_control
 /* 0148 */ lw     $t9, 0x0($t9)
 /* 014C */ sw     $a1, 0x28($sp)
 /* 0150 */ lw     $t0, 0x0($t9)
-/* 0154 */ lw     $t9, 0x40($t0)  # D_8008C9F4[15]
+/* 0154 */ lw     $t9, 0x40($t0)  # gDLL_gameplay[15]
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ addiu  $a0, $zero, 0x1
@@ -243,12 +243,12 @@ glabel DFP_DoorSwitch2_free
 /* 02B8 */ lw     $v0, 0x24($sp)
 /* 02BC */ lw     $a2, 0x28($sp)
 .L2C0:
-/* 02C0 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 02C0 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 02C4 */ sw     $v0, 0x24($sp)
 /* 02C8 */ or     $a0, $a2, $zero
 /* 02CC */ lw     $t6, 0x0($t6)
 /* 02D0 */ lw     $t7, 0x0($t6)
-/* 02D4 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 02D4 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $v0, 0x24($sp)
@@ -256,11 +256,11 @@ glabel DFP_DoorSwitch2_free
 /* 02E8 */ lw     $a0, 0x4($v0)
 /* 02EC */ beql   $a0, $zero, .L320
 /* 02F0 */ lw     $a0, 0x8($v0)
-/* 02F4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 02F4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 02F8 */ sw     $v0, 0x24($sp)
 /* 02FC */ lw     $t8, 0x0($t8)
 /* 0300 */ lw     $t0, 0x0($t8)
-/* 0304 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 0304 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $v0, 0x24($sp)
@@ -270,11 +270,11 @@ glabel DFP_DoorSwitch2_free
 .L320:
 /* 0320 */ beql   $a0, $zero, .L354
 /* 0324 */ lw     $ra, 0x1C($sp)
-/* 0328 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0328 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 032C */ sw     $v0, 0x24($sp)
 /* 0330 */ lw     $t1, 0x0($t1)
 /* 0334 */ lw     $t2, 0x0($t1)
-/* 0338 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0338 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ lw     $v0, 0x24($sp)
@@ -346,7 +346,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 0424 */ lw     $t2, 0x4($s0)
 /* 0428 */ bnez   $t2, .L468
 /* 042C */ nop
-/* 0430 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0430 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0434 */ sw     $zero, 0x10($sp)
 /* 0438 */ sw     $zero, 0x14($sp)
 /* 043C */ lw     $t3, 0x0($t3)
@@ -355,7 +355,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 0448 */ lw     $t4, 0x0($t3)
 /* 044C */ addiu  $a1, $zero, 0x99D
 /* 0450 */ addiu  $a2, $zero, 0x7F
-/* 0454 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0454 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0458 */ addiu  $a3, $s0, 0x4
 /* 045C */ jalr   $t9
 /* 0460 */ nop
@@ -400,12 +400,12 @@ glabel DFP_DoorSwitch2_func_384
 .L4F4:
 /* 04F4 */ sw     $v1, 0x0($v0)
 .L4F8:
-/* 04F8 */ lw     $t6, GOT_D_8008C994($gp)
+/* 04F8 */ lw     $t6, GOT_gDLL_hud($gp)
 /* 04FC */ lw     $a0, GOT_data($gp)
 /* 0500 */ lw     $t6, 0x0($t6)
 /* 0504 */ lw     $a0, %lo(data_0)($a0)
 /* 0508 */ lw     $t7, 0x0($t6)
-/* 050C */ lw     $t9, 0x20($t7)  # D_8008C994[7]
+/* 050C */ lw     $t9, 0x20($t7)  # gDLL_hud[7]
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ beqz   $v0, .L584
@@ -422,13 +422,13 @@ glabel DFP_DoorSwitch2_func_384
 /* 0544 */ nop
 /* 0548 */ bc1fl  .L588
 /* 054C */ lbu    $t1, 0x12($s0)
-/* 0550 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0550 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0554 */ or     $a0, $zero, $zero
 /* 0558 */ or     $a1, $s1, $zero
 /* 055C */ lw     $t8, 0x0($t8)
 /* 0560 */ addiu  $a2, $zero, -0x1
 /* 0564 */ lw     $t0, 0x0($t8)
-/* 0568 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0568 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 056C */ jalr   $t9
 /* 0570 */ nop
 /* 0574 */ lw     $gp, 0x30($sp)
@@ -452,7 +452,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 05B4 */ lw     $t2, 0x8($s0)
 /* 05B8 */ bnez   $t2, .L5FC
 /* 05BC */ nop
-/* 05C0 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 05C0 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 05C4 */ sw     $zero, 0x10($sp)
 /* 05C8 */ sw     $zero, 0x14($sp)
 /* 05CC */ lw     $t3, 0x0($t3)
@@ -461,7 +461,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 05D8 */ lw     $t4, 0x0($t3)
 /* 05DC */ addiu  $a1, $zero, 0x99C
 /* 05E0 */ addiu  $a2, $zero, 0x7F
-/* 05E4 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 05E4 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 05E8 */ addiu  $a3, $s0, 0x8
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
@@ -501,10 +501,10 @@ glabel DFP_DoorSwitch2_func_384
 /* 0670 */ lw     $a0, 0x4($s0)
 /* 0674 */ beql   $a0, $zero, .L6A0
 /* 0678 */ lw     $a0, 0x8($s0)
-/* 067C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 067C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0680 */ lw     $t6, 0x0($t6)
 /* 0684 */ lw     $t7, 0x0($t6)
-/* 0688 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0688 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ lw     $gp, 0x30($sp)
@@ -513,10 +513,10 @@ glabel DFP_DoorSwitch2_func_384
 .L6A0:
 /* 06A0 */ beql   $a0, $zero, .L6CC
 /* 06A4 */ lw     $ra, 0x34($sp)
-/* 06A8 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 06A8 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 06AC */ lw     $t8, 0x0($t8)
 /* 06B0 */ lw     $t0, 0x0($t8)
-/* 06B4 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 06B4 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $gp, 0x30($sp)
@@ -554,24 +554,24 @@ glabel DFP_DoorSwitch2_func_6DC
 /* 0730 */ nop
 /* 0734 */ bc1fl  .L7A0
 /* 0738 */ lbu    $t3, 0x12($s0)
-/* 073C */ lw     $t8, GOT_D_8008C994($gp)
+/* 073C */ lw     $t8, GOT_gDLL_hud($gp)
 /* 0740 */ sw     $a1, 0x20($sp)
 /* 0744 */ lw     $a0, GOT_data($gp)
 /* 0748 */ lw     $t8, 0x0($t8)
 /* 074C */ lw     $a0, %lo(data_0)($a0)
 /* 0750 */ lw     $t9, 0x0($t8)
-/* 0754 */ lw     $t9, 0x20($t9)  # D_8008C994[7]
+/* 0754 */ lw     $t9, 0x20($t9)  # gDLL_hud[7]
 /* 0758 */ jalr   $t9
 /* 075C */ nop
 /* 0760 */ lw     $gp, 0x18($sp)
 /* 0764 */ beqz   $v0, .L79C
 /* 0768 */ lw     $a1, 0x20($sp)
-/* 076C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 076C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0770 */ or     $a0, $zero, $zero
 /* 0774 */ addiu  $a2, $zero, -0x1
 /* 0778 */ lw     $t0, 0x0($t0)
 /* 077C */ lw     $t1, 0x0($t0)
-/* 0780 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0780 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ lw     $gp, 0x18($sp)

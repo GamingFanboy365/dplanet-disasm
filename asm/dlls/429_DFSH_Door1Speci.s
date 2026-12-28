@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
-got_import D_8008C97C, 0x18
+got_import gDLL_animseq, 0x18
 got_import func_80035000, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80016144, 0x24
+got_import sinCosF_B, 0x24
 got_import func_80014670, 0x28
 dll_gp_relocs
     .word DFSH_Door1Speci_setup
@@ -175,7 +175,7 @@ glabel DFSH_Door1Speci_control
 /* 01F0 */ lbu    $t7, 0x2($v1)
 /* 01F4 */ beqz   $t7, .L244
 /* 01F8 */ nop
-/* 01FC */ lw     $t8, GOT_D_8008C97C($gp)
+/* 01FC */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0200 */ lbu    $a2, 0x20($v0)
 /* 0204 */ sw     $a3, 0x30($sp)
 /* 0208 */ lw     $t8, 0x0($t8)
@@ -184,7 +184,7 @@ glabel DFSH_Door1Speci_control
 /* 0214 */ sw     $a2, 0x24($sp)
 /* 0218 */ lw     $t9, 0x0($t8)
 /* 021C */ or     $a0, $a3, $zero
-/* 0220 */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 0220 */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x18($sp)
@@ -198,12 +198,12 @@ glabel DFSH_Door1Speci_control
 /* 0248 */ addiu  $at, $zero, -0x1
 /* 024C */ beql   $a0, $at, .L280
 /* 0250 */ sb     $zero, 0x4($v1)
-/* 0254 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 0254 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0258 */ sw     $v1, 0x2C($sp)
 /* 025C */ or     $a1, $a3, $zero
 /* 0260 */ lw     $t0, 0x0($t0)
 /* 0264 */ lw     $t1, 0x0($t0)
-/* 0268 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 0268 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x18($sp)
@@ -350,7 +350,7 @@ glabel DFSH_Door1Speci_func_324
 /* 0444 */ sll    $t3, $t3, 5
 /* 0448 */ addu   $t4, $t1, $t3
 /* 044C */ sh     $t4, 0x0($s2)
-/* 0450 */ lw     $t9, GOT_func_80016144($gp)
+/* 0450 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0454 */ lh     $a0, 0x0($s2)
 /* 0458 */ jalr   $t9
 /* 045C */ nop

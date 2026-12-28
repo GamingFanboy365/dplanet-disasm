@@ -18,13 +18,13 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80014670, 0x14
 got_import func_8000FB1C, 0x18
-got_import D_8008CA0C, 0x1C
+got_import gDLL_baddiecontrol, 0x1C
 got_import func_80023D30, 0x20
 got_import bzero, 0x24
 got_import func_800267A4, 0x28
 got_import func_80031980, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C9C8, 0x34
+got_import gDLL_objfsa, 0x34
 got_import func_80035000, 0x38
 got_import func_80031080, 0x3C
 got_import func_80022338, 0x40
@@ -195,7 +195,7 @@ glabel GP_ChimneySwipe_setup
 /* 01FC */ ori    $t8, $v0, 0x8
 /* 0200 */ andi   $v0, $t8, 0xFF
 .L204:
-/* 0204 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0204 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0208 */ sw     $t0, 0x10($sp)
 /* 020C */ sw     $zero, 0x14($sp)
 /* 0210 */ lw     $t1, 0x0($t1)
@@ -204,7 +204,7 @@ glabel GP_ChimneySwipe_setup
 /* 021C */ lw     $t2, 0x0($t1)
 /* 0220 */ or     $a0, $s1, $zero
 /* 0224 */ or     $a2, $s0, $zero
-/* 0228 */ lw     $t9, 0x58($t2)  # D_8008CA0C[21]
+/* 0228 */ lw     $t9, 0x58($t2)  # gDLL_baddiecontrol[21]
 /* 022C */ addiu  $a3, $zero, 0x1
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
@@ -344,13 +344,13 @@ glabel GP_ChimneySwipe_control
 /* 0428 */ lw     $t7, 0xDC($s1)
 /* 042C */ bnel   $t7, $zero, .L560
 /* 0430 */ lw     $ra, 0x34($sp)
-/* 0434 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0434 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0438 */ or     $a0, $s1, $zero
 /* 043C */ or     $a1, $s0, $zero
 /* 0440 */ lw     $t8, 0x0($t8)
 /* 0444 */ or     $a2, $zero, $zero
 /* 0448 */ lw     $t9, 0x0($t8)
-/* 044C */ lw     $t9, 0x30($t9)  # D_8008CA0C[11]
+/* 044C */ lw     $t9, 0x30($t9)  # gDLL_baddiecontrol[11]
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ beqz   $v0, .L55C
@@ -362,7 +362,7 @@ glabel GP_ChimneySwipe_control
 /* 0470 */ nop
 /* 0474 */ sw     $t2, 0x10($sp)
 /* 0478 */ lh     $t3, 0x3A6($s0)
-/* 047C */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 047C */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0480 */ or     $a0, $s1, $zero
 /* 0484 */ sw     $t3, 0x14($sp)
 /* 0488 */ lh     $t4, 0x3A4($s0)
@@ -372,7 +372,7 @@ glabel GP_ChimneySwipe_control
 /* 0498 */ lw     $t6, 0x0($t5)
 /* 049C */ addiu  $a2, $s0, 0x3B2
 /* 04A0 */ addiu  $a3, $zero, -0x1
-/* 04A4 */ lw     $t9, 0x3C($t6)  # D_8008CA0C[14]
+/* 04A4 */ lw     $t9, 0x3C($t6)  # gDLL_baddiecontrol[14]
 /* 04A8 */ jalr   $t9
 /* 04AC */ nop
 /* 04B0 */ lw     $gp, 0x30($sp)
@@ -386,18 +386,18 @@ glabel GP_ChimneySwipe_control
 /* 04CC */ lw     $gp, 0x30($sp)
 /* 04D0 */ or     $a0, $s1, $zero
 /* 04D4 */ or     $a1, $s0, $zero
-/* 04D8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 04D8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 04DC */ addiu  $a2, $zero, 0x0
 /* 04E0 */ addiu  $a3, $zero, -0x1
 /* 04E4 */ lw     $t7, 0x0($t7)
 /* 04E8 */ lw     $t8, 0x0($t7)
-/* 04EC */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 04EC */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 04F0 */ jalr   $t9
 /* 04F4 */ nop
 /* 04F8 */ lw     $gp, 0x30($sp)
 /* 04FC */ lw     $t0, 0xC0($s1)
 /* 0500 */ or     $a0, $s1, $zero
-/* 0504 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0504 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0508 */ lw     $t1, GOT_bss($gp)
 /* 050C */ lw     $t2, GOT_bss($gp)
 /* 0510 */ sw     $t0, 0x3AC($s0)
@@ -411,7 +411,7 @@ glabel GP_ChimneySwipe_control
 /* 0530 */ lw     $t4, 0x0($t3)
 /* 0534 */ lwc1   $f0, 0x0($at)
 /* 0538 */ or     $a1, $s0, $zero
-/* 053C */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 053C */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 0540 */ mfc1   $a2, $f0
 /* 0544 */ mfc1   $a3, $f0
 /* 0548 */ jalr   $t9
@@ -491,13 +491,13 @@ glabel GP_ChimneySwipe_free
 /* 0640 */ lw     $gp, 0x18($sp)
 /* 0644 */ sw     $zero, 0xC8($a3)
 .L648:
-/* 0648 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0648 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 064C */ or     $a0, $a3, $zero
 /* 0650 */ lw     $a1, 0x24($sp)
 /* 0654 */ lw     $t7, 0x0($t7)
 /* 0658 */ addiu  $a2, $zero, 0x20
 /* 065C */ lw     $t8, 0x0($t7)
-/* 0660 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0660 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0664 */ jalr   $t9
 /* 0668 */ nop
 /* 066C */ lw     $gp, 0x18($sp)

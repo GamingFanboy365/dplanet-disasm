@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
-got_import D_8008C994, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_hud, 0x18
+got_import gDLL_animseq, 0x1C
 got_import func_80014670, 0x20
 got_import func_8001125C, 0x24
 got_import func_80036438, 0x28
@@ -179,11 +179,11 @@ glabel CFPrisonLock_control
 /* 01F4 */ addiu  $at, $zero, -0x1
 /* 01F8 */ beql   $a0, $at, .L22C
 /* 01FC */ lb     $a0, 0x20($v1)
-/* 0200 */ lw     $t2, GOT_D_8008C994($gp)
+/* 0200 */ lw     $t2, GOT_gDLL_hud($gp)
 /* 0204 */ sw     $v1, 0x20($sp)
 /* 0208 */ lw     $t2, 0x0($t2)
 /* 020C */ lw     $t3, 0x0($t2)
-/* 0210 */ lw     $t9, 0x20($t3)  # D_8008C994[7]
+/* 0210 */ lw     $t9, 0x20($t3)  # gDLL_hud[7]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x18($sp)
@@ -194,13 +194,13 @@ glabel CFPrisonLock_control
 /* 022C */ addiu  $at, $zero, -0x1
 /* 0230 */ beql   $a0, $at, .L268
 /* 0234 */ lbu    $v0, 0x1B($v1)
-/* 0238 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0238 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 023C */ sw     $v1, 0x20($sp)
 /* 0240 */ or     $a1, $s0, $zero
 /* 0244 */ lw     $t4, 0x0($t4)
 /* 0248 */ addiu  $a2, $zero, -0x1
 /* 024C */ lw     $t5, 0x0($t4)
-/* 0250 */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 0250 */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x18($sp)
@@ -253,12 +253,12 @@ glabel CFPrisonLock_control
 /* 0304 */ lh     $a1, 0x24($v1)
 /* 0308 */ beql   $a1, $zero, .L394
 /* 030C */ addiu  $t4, $zero, 0x1
-/* 0310 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0310 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0314 */ sw     $v1, 0x20($sp)
 /* 0318 */ or     $a0, $s0, $zero
 /* 031C */ lw     $t4, 0x0($t4)
 /* 0320 */ lw     $t5, 0x0($t4)
-/* 0324 */ lw     $t9, 0x54($t5)  # D_8008C97C[20]
+/* 0324 */ lw     $t9, 0x54($t5)  # gDLL_animseq[20]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $v1, 0x20($sp)
@@ -279,12 +279,12 @@ glabel CFPrisonLock_control
 /* 0364 */ ori    $t1, $a2, 0x8
 /* 0368 */ or     $a2, $t1, $zero
 .L36C:
-/* 036C */ lw     $t2, GOT_D_8008C97C($gp)
+/* 036C */ lw     $t2, GOT_gDLL_animseq($gp)
 /* 0370 */ lb     $a0, 0x20($v1)
 /* 0374 */ or     $a1, $s0, $zero
 /* 0378 */ lw     $t2, 0x0($t2)
 /* 037C */ lw     $t3, 0x0($t2)
-/* 0380 */ lw     $t9, 0x48($t3)  # D_8008C97C[17]
+/* 0380 */ lw     $t9, 0x48($t3)  # gDLL_animseq[17]
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
 /* 038C */ lw     $gp, 0x18($sp)
@@ -428,12 +428,12 @@ glabel CFPrisonLock_func_4C8
 /* 0550 */ lh     $a1, 0x24($v1)
 /* 0554 */ beql   $a1, $zero, .L588
 /* 0558 */ sb     $zero, 0x8D($a2)
-/* 055C */ lw     $t0, GOT_D_8008C97C($gp)
+/* 055C */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 0560 */ sw     $a2, 0x30($sp)
 /* 0564 */ or     $a0, $a2, $zero
 /* 0568 */ lw     $t0, 0x0($t0)
 /* 056C */ lw     $t1, 0x0($t0)
-/* 0570 */ lw     $t9, 0x58($t1)  # D_8008C97C[21]
+/* 0570 */ lw     $t9, 0x58($t1)  # gDLL_animseq[21]
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x18($sp)

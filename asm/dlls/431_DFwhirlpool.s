@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import D_8008C950, 0x18
 got_import func_80035000, 0x1C
 dll_gp_relocs
@@ -69,7 +69,7 @@ glabel DFwhirlpool_setup
 /* 0080 */ b      .LC4
 /* 0084 */ swc1   $f8, 0x10($a0)
 .L88:
-/* 0088 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0088 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 008C */ sw     $zero, 0x10($sp)
 /* 0090 */ sw     $zero, 0x14($sp)
 /* 0094 */ lw     $t0, 0x0($t0)
@@ -78,7 +78,7 @@ glabel DFwhirlpool_setup
 /* 00A0 */ lw     $t1, 0x0($t0)
 /* 00A4 */ addiu  $a2, $zero, 0x7F
 /* 00A8 */ or     $a3, $zero, $zero
-/* 00AC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 00AC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $t2, 0x34($sp)
@@ -127,19 +127,19 @@ glabel DFwhirlpool_control
 /* 0150 */ nop
 /* 0154 */ beqz   $v0, .L2C0
 /* 0158 */ lw     $gp, 0x30($sp)
-/* 015C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 015C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0160 */ addiu  $t0, $zero, 0x1
 /* 0164 */ sb     $t0, 0x0($s0)
 /* 0168 */ lw     $t1, 0x0($t1)
 /* 016C */ lw     $a0, 0x4($s0)
 /* 0170 */ lw     $t2, 0x0($t1)
-/* 0174 */ lw     $t9, 0x1C($t2)  # D_8008C9A4[6]
+/* 0174 */ lw     $t9, 0x1C($t2)  # gDLL_amsfx[6]
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $gp, 0x30($sp)
 /* 0184 */ sw     $zero, 0x10($sp)
 /* 0188 */ sw     $zero, 0x14($sp)
-/* 018C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 018C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0190 */ sw     $zero, 0x18($sp)
 /* 0194 */ or     $a0, $s1, $zero
 /* 0198 */ lw     $t3, 0x0($t3)
@@ -147,7 +147,7 @@ glabel DFwhirlpool_control
 /* 01A0 */ addiu  $a2, $zero, 0x7F
 /* 01A4 */ lw     $t4, 0x0($t3)
 /* 01A8 */ or     $a3, $zero, $zero
-/* 01AC */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 01AC */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x30($sp)
@@ -186,11 +186,11 @@ glabel DFwhirlpool_control
 /* 0234 */ slti   $at, $t5, 0x12D
 /* 0238 */ bnel   $at, $zero, .L2C4
 /* 023C */ lw     $ra, 0x34($sp)
-/* 0240 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0240 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0244 */ lw     $a0, 0x4($s0)
 /* 0248 */ lw     $t7, 0x0($t7)
 /* 024C */ lw     $t6, 0x0($t7)
-/* 0250 */ lw     $t9, 0x1C($t6)  # D_8008C9A4[6]
+/* 0250 */ lw     $t9, 0x1C($t6)  # gDLL_amsfx[6]
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x30($sp)

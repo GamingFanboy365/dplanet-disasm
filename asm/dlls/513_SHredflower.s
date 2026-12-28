@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80023914, 0x10
 got_import func_8001621C, 0x14
-got_import D_8008C9C4, 0x18
+got_import gDLL_partfx, 0x18
 got_import func_80035000, 0x1C
 dll_gp_relocs
     .word SHredflower_setup
@@ -110,7 +110,7 @@ glabel SHredflower_print
 /* 0104 */ nop
 /* 0108 */ lwc1   $f6, 0x8($a0)
 /* 010C */ mtc1   $at, $f8
-/* 0110 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0110 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0114 */ addiu  $t7, $zero, -0x1
 /* 0118 */ mul.s  $f10, $f6, $f8
 /* 011C */ lw     $t8, 0x0($t8)
@@ -121,7 +121,7 @@ glabel SHredflower_print
 /* 0130 */ addiu  $a3, $zero, 0x2
 /* 0134 */ swc1   $f10, 0x38($sp)
 /* 0138 */ lw     $t9, 0x0($t8)
-/* 013C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 013C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x20($sp)

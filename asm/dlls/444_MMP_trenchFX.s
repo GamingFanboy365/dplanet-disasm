@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import D_8008C958, 0x14
-got_import func_800155C4, 0x18
-got_import func_80015DAC, 0x1C
-got_import D_8008C9C4, 0x20
-got_import D_8008C9B4, 0x24
+got_import mathRnd, 0x18
+got_import vec3fRotate, 0x1C
+got_import gDLL_partfx, 0x20
+got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word MMP_trenchFX_setup
     .word MMP_trenchFX_control
@@ -114,7 +114,7 @@ glabel MMP_trenchFX_control
 /* 011C */ mtc1   $at, $f18
 /* 0120 */ lhu    $a1, 0x2($s0)
 /* 0124 */ swc1   $f18, 0x18($s0)
-/* 0128 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0128 */ lw     $t9, GOT_mathRnd($gp)
 /* 012C */ negu   $a0, $a1
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
@@ -124,7 +124,7 @@ glabel MMP_trenchFX_control
 /* 0144 */ cvt.s.w $f6, $f4
 /* 0148 */ negu   $a0, $a1
 /* 014C */ swc1   $f6, 0x1C($s0)
-/* 0150 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0150 */ lw     $t9, GOT_mathRnd($gp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ mtc1   $v0, $f8
@@ -133,7 +133,7 @@ glabel MMP_trenchFX_control
 /* 0168 */ cvt.s.w $f10, $f8
 /* 016C */ negu   $a0, $a1
 /* 0170 */ swc1   $f10, 0x20($s0)
-/* 0174 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0174 */ lw     $t9, GOT_mathRnd($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ mtc1   $v0, $f16
@@ -142,7 +142,7 @@ glabel MMP_trenchFX_control
 /* 018C */ cvt.s.w $f18, $f16
 /* 0190 */ addiu  $a1, $s0, 0x1C
 /* 0194 */ swc1   $f18, 0x24($s0)
-/* 0198 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0198 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lwc1   $f4, 0x1C($s0)
@@ -160,7 +160,7 @@ glabel MMP_trenchFX_control
 /* 01D4 */ lwc1   $f6, 0x14($s1)
 /* 01D8 */ add.s  $f8, $f4, $f6
 /* 01DC */ swc1   $f8, 0x24($s0)
-/* 01E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ mtc1   $v0, $f10
@@ -169,7 +169,7 @@ glabel MMP_trenchFX_control
 /* 01F8 */ cvt.s.w $f16, $f10
 /* 01FC */ addiu  $a1, $zero, 0x64
 /* 0200 */ swc1   $f16, 0x28($s0)
-/* 0204 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0204 */ lw     $t9, GOT_mathRnd($gp)
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ mtc1   $v0, $f18
@@ -190,7 +190,7 @@ glabel MMP_trenchFX_control
 /* 0248 */ nop
 /* 024C */ bc1fl  .L294
 /* 0250 */ lui    $at, 0x3F80
-/* 0254 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0254 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0258 */ addiu  $t7, $zero, -0x1
 /* 025C */ sw     $t7, 0x10($sp)
 /* 0260 */ lw     $t8, 0x0($t8)
@@ -199,7 +199,7 @@ glabel MMP_trenchFX_control
 /* 026C */ lw     $t9, 0x0($t8)
 /* 0270 */ ori    $a3, $a3, 0x1
 /* 0274 */ or     $a0, $s1, $zero
-/* 0278 */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0278 */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 027C */ addiu  $a1, $zero, 0x71F
 /* 0280 */ addiu  $a2, $s0, 0x10
 /* 0284 */ jalr   $t9
@@ -209,7 +209,7 @@ glabel MMP_trenchFX_control
 .L294:
 /* 0294 */ mtc1   $at, $f4
 /* 0298 */ lw     $at, GOT_bss($gp)
-/* 029C */ lw     $t9, GOT_func_800155C4($gp)
+/* 029C */ lw     $t9, GOT_mathRnd($gp)
 /* 02A0 */ swc1   $f4, %lo(bss_8)($at)
 /* 02A4 */ lhu    $a1, 0x2($s0)
 /* 02A8 */ jalr   $t9
@@ -218,7 +218,7 @@ glabel MMP_trenchFX_control
 /* 02B4 */ lw     $gp, 0x28($sp)
 /* 02B8 */ cvt.s.w $f8, $f6
 /* 02BC */ lw     $at, GOT_bss($gp)
-/* 02C0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02C0 */ lw     $t9, GOT_mathRnd($gp)
 /* 02C4 */ swc1   $f8, %lo(bss_C)($at)
 /* 02C8 */ lhu    $a1, 0x6($s0)
 /* 02CC */ jalr   $t9
@@ -227,7 +227,7 @@ glabel MMP_trenchFX_control
 /* 02D8 */ lw     $gp, 0x28($sp)
 /* 02DC */ cvt.s.w $f16, $f10
 /* 02E0 */ lw     $at, GOT_bss($gp)
-/* 02E4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02E4 */ lw     $t9, GOT_mathRnd($gp)
 /* 02E8 */ swc1   $f16, %lo(bss_10)($at)
 /* 02EC */ lhu    $a1, 0x4($s0)
 /* 02F0 */ jalr   $t9
@@ -236,7 +236,7 @@ glabel MMP_trenchFX_control
 /* 02FC */ lw     $gp, 0x28($sp)
 /* 0300 */ lw     $a0, 0x30($sp)
 /* 0304 */ cvt.s.w $f4, $f18
-/* 0308 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0308 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 030C */ lw     $at, GOT_bss($gp)
 /* 0310 */ lw     $a1, GOT_bss($gp)
 /* 0314 */ swc1   $f4, %lo(bss_14)($at)
@@ -246,7 +246,7 @@ glabel MMP_trenchFX_control
 /* 0324 */ lwc1   $f8, 0xC($s1)
 /* 0328 */ addiu  $t0, $zero, -0x1
 /* 032C */ lw     $at, GOT_bss($gp)
-/* 0330 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0330 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0334 */ lw     $a2, GOT_bss($gp)
 /* 0338 */ lwc1   $f6, %lo(bss_C)($at)
 /* 033C */ lw     $t1, 0x0($t1)
@@ -270,7 +270,7 @@ glabel MMP_trenchFX_control
 /* 0384 */ add.s  $f10, $f6, $f8
 /* 0388 */ swc1   $f10, %lo(bss_14)($at)
 /* 038C */ lw     $t2, 0x0($t1)
-/* 0390 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0390 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x28($sp)
@@ -305,10 +305,10 @@ glabel MMP_trenchFX_free
 /* 03E8 */ sw     $ra, 0x1C($sp)
 /* 03EC */ sw     $gp, 0x18($sp)
 /* 03F0 */ sw     $a1, 0x24($sp)
-/* 03F4 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 03F4 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 03F8 */ lw     $t6, 0x0($t6)
 /* 03FC */ lw     $t7, 0x0($t6)
-/* 0400 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 0400 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x18($sp)

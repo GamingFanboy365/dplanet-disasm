@@ -15,7 +15,7 @@ dll_export newlfx_func_BB8  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C9F4, 0x10
+got_import gDLL_gameplay, 0x10
 got_import mmFree, 0x14
 got_import D_80092C3C, 0x18
 got_import D_800B1860, 0x1C
@@ -24,12 +24,12 @@ got_import D_800B1858, 0x24
 got_import D_80090CA0, 0x28
 got_import D_8008C958, 0x2C
 got_import D_80091651, 0x30
-got_import func_800155C4, 0x34
+got_import mathRnd, 0x34
 got_import sqrtf, 0x38
 got_import D_8008C950, 0x3C
 got_import D_800BB198, 0x40
-got_import func_80016178, 0x44
-got_import func_80015DAC, 0x48
+got_import coss, 0x44
+got_import vec3fRotate, 0x48
 got_import D_80092A70, 0x4C
 got_import D_80092A74, 0x50
 got_import func_80060B20, 0x54
@@ -78,12 +78,12 @@ glabel newlfx_func_18
 /* 003C */ sw     $gp, 0x28($sp)
 /* 0040 */ sw     $a1, 0x3C($sp)
 /* 0044 */ sw     $a3, 0x44($sp)
-/* 0048 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 0048 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 004C */ addiu  $v1, $zero, -0x1
 /* 0050 */ sw     $v1, 0x34($sp)
 /* 0054 */ lw     $t6, 0x0($t6)
 /* 0058 */ lw     $t7, 0x0($t6)
-/* 005C */ lw     $t9, 0x98($t7)  # D_8008C9F4[37]
+/* 005C */ lw     $t9, 0x98($t7)  # gDLL_gameplay[37]
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x28($sp)
@@ -448,7 +448,7 @@ glabel newlfx_func_488
 .L59C:
 /* 059C */ beql   $v0, $zero, .L5E0
 /* 05A0 */ lbu    $v1, 0x0($s6)
-/* 05A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 05A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 05A8 */ or     $a0, $zero, $zero
 /* 05AC */ addiu  $a1, $zero, 0xFF
 /* 05B0 */ jalr   $t9
@@ -1199,7 +1199,7 @@ glabel newlfx_func_D44
 /* 1040 */ lbu    $a1, 0x7D($s0)
 /* 1044 */ bnez   $a1, .L1110
 /* 1048 */ nop
-/* 104C */ lw     $t9, GOT_func_800155C4($gp)
+/* 104C */ lw     $t9, GOT_mathRnd($gp)
 /* 1050 */ lbu    $a0, 0x7C($s0)
 /* 1054 */ lbu    $a1, 0x7B($s0)
 /* 1058 */ jalr   $t9
@@ -1252,7 +1252,7 @@ glabel newlfx_func_D44
 /* 1108 */ b      .L1134
 /* 110C */ sb     $t5, 0x7E($s0)
 .L1110:
-/* 1110 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1110 */ lw     $t9, GOT_mathRnd($gp)
 /* 1114 */ lbu    $a0, 0x7C($s0)
 /* 1118 */ jalr   $t9
 /* 111C */ nop
@@ -1269,7 +1269,7 @@ glabel newlfx_func_D44
 .L1144:
 /* 1144 */ bnez   $a1, .L1218
 /* 1148 */ nop
-/* 114C */ lw     $t9, GOT_func_800155C4($gp)
+/* 114C */ lw     $t9, GOT_mathRnd($gp)
 /* 1150 */ lbu    $a0, 0x7C($s0)
 /* 1154 */ lbu    $a1, 0x7B($s0)
 /* 1158 */ jalr   $t9
@@ -1324,7 +1324,7 @@ glabel newlfx_func_D44
 /* 1210 */ b      .L1244
 /* 1214 */ lwc1   $f0, 0x40($t3)
 .L1218:
-/* 1218 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1218 */ lw     $t9, GOT_mathRnd($gp)
 /* 121C */ lbu    $a0, 0x7C($s0)
 /* 1220 */ jalr   $t9
 /* 1224 */ nop
@@ -1337,7 +1337,7 @@ glabel newlfx_func_D44
 /* 1240 */ lwc1   $f0, 0x40($t6)
 .L1244:
 /* 1244 */ lw     $at, GOT_ro($gp)
-/* 1248 */ lw     $t9, GOT_func_80016178($gp)
+/* 1248 */ lw     $t9, GOT_coss($gp)
 /* 124C */ lwc1   $f8, %lo(ro_C0)($at)
 /* 1250 */ mul.s  $f10, $f0, $f8
 /* 1254 */ trunc.w.s $f16, $f10
@@ -1463,7 +1463,7 @@ glabel newlfx_func_D44
 /* 1418 */ addiu  $a1, $sp, 0x7C
 /* 141C */ sh     $t9, 0x88($sp)
 /* 1420 */ lw     $t0, 0x1C($s0)
-/* 1424 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 1424 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 1428 */ lh     $t1, 0x2($t0)
 /* 142C */ sh     $t1, 0x8A($sp)
 /* 1430 */ lw     $t2, 0x1C($s0)
@@ -1888,7 +1888,7 @@ glabel newlfx_func_1890
 /* 1A4C */ lw     $t9, 0x0($v1)
 /* 1A50 */ sw     $a2, 0x1C($t9)
 .L1A54:
-/* 1A54 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A54 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A58 */ or     $a0, $zero, $zero
 /* 1A5C */ addiu  $a1, $zero, 0xB4
 /* 1A60 */ jalr   $t9
@@ -1899,7 +1899,7 @@ glabel newlfx_func_1890
 /* 1A74 */ cvt.s.w $f6, $f4
 /* 1A78 */ lw     $t0, 0x0($v1)
 /* 1A7C */ swc1   $f6, 0x40($t0)
-/* 1A80 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1A80 */ lw     $t9, GOT_mathRnd($gp)
 /* 1A84 */ lbu    $a1, 0x1D($s0)
 /* 1A88 */ lbu    $a0, 0x1E($s0)
 /* 1A8C */ jalr   $t9
@@ -1939,7 +1939,7 @@ glabel newlfx_func_1890
 /* 1B0C */ b      .L1B5C
 /* 1B10 */ swc1   $f10, 0x44($t3)
 .L1B14:
-/* 1B14 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1B14 */ lw     $t9, GOT_mathRnd($gp)
 /* 1B18 */ addiu  $a0, $zero, 0x1
 /* 1B1C */ addiu  $a1, $zero, 0xA
 /* 1B20 */ jalr   $t9

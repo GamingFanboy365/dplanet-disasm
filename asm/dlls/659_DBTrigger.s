@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import func_8002394C, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import func_80023914, 0x1C
 got_import func_800147EC, 0x20
 got_import func_80014670, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 got_import func_80035000, 0x2C
-got_import func_800155C4, 0x30
-got_import D_8008C9C4, 0x34
+got_import mathRnd, 0x30
+got_import gDLL_partfx, 0x34
 dll_gp_relocs
     .word DBTrigger_setup
     .word DBTrigger_control
@@ -108,7 +108,7 @@ glabel DBTrigger_control
 .LF4:
 /* 00F4 */ neg.s  $f12, $f12
 .LF8:
-/* 00F8 */ lw     $t9, GOT_func_80016110($gp)
+/* 00F8 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 00FC */ lh     $a0, 0x0($s0)
 /* 0100 */ swc1   $f12, 0x2C($sp)
 /* 0104 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel DBTrigger_control
 .L140:
 /* 0140 */ neg.s  $f12, $f12
 .L144:
-/* 0144 */ lw     $t9, GOT_func_80016144($gp)
+/* 0144 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0148 */ lh     $a0, 0x0($s0)
 /* 014C */ swc1   $f16, 0x34($sp)
 /* 0150 */ jalr   $t9
@@ -170,7 +170,7 @@ glabel DBTrigger_control
 .L1D8:
 /* 01D8 */ neg.s  $f12, $f12
 .L1DC:
-/* 01DC */ lw     $t9, GOT_func_80016110($gp)
+/* 01DC */ lw     $t9, GOT_sinCosF_A($gp)
 /* 01E0 */ lh     $a0, 0x0($s0)
 /* 01E4 */ swc1   $f12, 0x2C($sp)
 /* 01E8 */ jalr   $t9
@@ -191,7 +191,7 @@ glabel DBTrigger_control
 .L224:
 /* 0224 */ neg.s  $f12, $f12
 .L228:
-/* 0228 */ lw     $t9, GOT_func_80016144($gp)
+/* 0228 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 022C */ lh     $a0, 0x0($s0)
 /* 0230 */ swc1   $f16, 0x34($sp)
 /* 0234 */ jalr   $t9
@@ -241,7 +241,7 @@ glabel DBTrigger_control
 /* 02DC */ lw     $gp, 0x18($sp)
 /* 02E0 */ lw     $v0, 0x48($sp)
 .L2E4:
-/* 02E4 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 02E4 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 02E8 */ lbu    $t5, 0x18($v0)
 /* 02EC */ addiu  $t7, $sp, 0x4C
 /* 02F0 */ lw     $t9, 0x0($t9)
@@ -250,7 +250,7 @@ glabel DBTrigger_control
 /* 02FC */ lw     $t0, 0x0($t9)
 /* 0300 */ lh     $a0, 0x0($t8)
 /* 0304 */ or     $a1, $s0, $zero
-/* 0308 */ lw     $t9, 0x48($t0)  # D_8008C97C[17]
+/* 0308 */ lw     $t9, 0x48($t0)  # gDLL_animseq[17]
 /* 030C */ addiu  $a2, $zero, -0x1
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
@@ -331,7 +331,7 @@ glabel DBTrigger_func_3C4
 /* 03F4 */ lbu    $t7, 0x18($v1)
 /* 03F8 */ beql   $t7, $zero, .L56C
 /* 03FC */ or     $v0, $zero, $zero
-/* 0400 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0400 */ lw     $t9, GOT_mathRnd($gp)
 /* 0404 */ or     $a0, $zero, $zero
 /* 0408 */ addiu  $a1, $zero, 0x2
 /* 040C */ jalr   $t9
@@ -340,7 +340,7 @@ glabel DBTrigger_func_3C4
 /* 0418 */ beqz   $v0, .L568
 /* 041C */ lw     $v1, 0x4C($sp)
 /* 0420 */ lwc1   $f0, 0x0($v1)
-/* 0424 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0424 */ lw     $t9, GOT_mathRnd($gp)
 /* 0428 */ sw     $v1, 0x4C($sp)
 /* 042C */ neg.s  $f4, $f0
 /* 0430 */ trunc.w.s $f8, $f0
@@ -353,7 +353,7 @@ glabel DBTrigger_func_3C4
 /* 044C */ lw     $v1, 0x4C($sp)
 /* 0450 */ lw     $gp, 0x20($sp)
 /* 0454 */ cvt.s.w $f18, $f10
-/* 0458 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0458 */ lw     $t9, GOT_mathRnd($gp)
 /* 045C */ swc1   $f18, 0x40($sp)
 /* 0460 */ lwc1   $f0, 0x8($v1)
 /* 0464 */ neg.s  $f4, $f0
@@ -413,7 +413,7 @@ glabel DBTrigger_func_3C4
 /* 0528 */ neg.s  $f18, $f10
 /* 052C */ swc1   $f18, 0x48($sp)
 .L530:
-/* 0530 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0530 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0534 */ addiu  $t2, $zero, -0x1
 /* 0538 */ sw     $t2, 0x10($sp)
 /* 053C */ lw     $t3, 0x0($t3)
@@ -422,7 +422,7 @@ glabel DBTrigger_func_3C4
 /* 0548 */ lw     $t4, 0x0($t3)
 /* 054C */ addiu  $a1, $zero, 0x3B6
 /* 0550 */ addiu  $a2, $sp, 0x34
-/* 0554 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0554 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0558 */ or     $a3, $zero, $zero
 /* 055C */ jalr   $t9
 /* 0560 */ nop

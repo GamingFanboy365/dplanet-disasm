@@ -24,9 +24,9 @@ got_import func_80023D30, 0x24
 got_import func_80016298, 0x28
 got_import D_8008C950, 0x2C
 got_import func_8002394C, 0x30
-got_import D_8008C97C, 0x34
+got_import gDLL_animseq, 0x34
 got_import func_80031DD8, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 got_import func_80060B20, 0x40
 got_import D_8008C958, 0x44
 got_import func_80024108, 0x48
@@ -41,7 +41,7 @@ got_import func_80031080, 0x68
 got_import func_80023914, 0x6C
 got_import func_80034804, 0x70
 got_import sqrtf, 0x74
-got_import func_800160E0, 0x78
+got_import arctan2f, 0x78
 got_import func_800233F4, 0x7C
 got_import func_800213EC, 0x80
 got_import func_800348A0, 0x84
@@ -250,13 +250,13 @@ glabel DR_LaserCannon_control
 /* 02B0 */ nop
 /* 02B4 */ bc1f   .L2F4
 /* 02B8 */ nop
-/* 02BC */ lw     $t0, GOT_D_8008C97C($gp)
+/* 02BC */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 02C0 */ addiu  $a0, $zero, 0x4
 /* 02C4 */ or     $a1, $s1, $zero
 /* 02C8 */ lw     $t0, 0x0($t0)
 /* 02CC */ addiu  $a2, $zero, -0x1
 /* 02D0 */ lw     $t1, 0x0($t0)
-/* 02D4 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 02D4 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lbu    $t3, 0x7D($s0)
@@ -273,13 +273,13 @@ glabel DR_LaserCannon_control
 /* 0308 */ nop
 /* 030C */ bc1fl  .L350
 /* 0310 */ lw     $t0, 0x7C($s0)
-/* 0314 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0314 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 0318 */ addiu  $a0, $zero, 0x3
 /* 031C */ or     $a1, $s1, $zero
 /* 0320 */ lw     $t5, 0x0($t5)
 /* 0324 */ addiu  $a2, $zero, -0x1
 /* 0328 */ lw     $t6, 0x0($t5)
-/* 032C */ lw     $t9, 0x48($t6)  # D_8008C97C[17]
+/* 032C */ lw     $t9, 0x48($t6)  # gDLL_animseq[17]
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lbu    $t7, 0x7D($s0)
@@ -310,13 +310,13 @@ glabel DR_LaserCannon_control
 /* 0390 */ sll    $t6, $t4, 1
 /* 0394 */ bltzl  $t6, .L3D8
 /* 0398 */ lb     $t3, 0x19($t2)
-/* 039C */ lw     $t9, GOT_D_8008C97C($gp)
+/* 039C */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 03A0 */ addiu  $a0, $zero, 0x1
 /* 03A4 */ or     $a1, $s1, $zero
 /* 03A8 */ lw     $t9, 0x0($t9)
 /* 03AC */ addiu  $a2, $zero, -0x1
 /* 03B0 */ lw     $t7, 0x0($t9)
-/* 03B4 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 03B4 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ lbu    $t0, 0x28($s0)
@@ -376,7 +376,7 @@ glabel DR_LaserCannon_control
 /* 048C */ beqz   $at, .L54C
 /* 0490 */ nop
 .L494:
-/* 0494 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0494 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0498 */ sw     $zero, 0x10($sp)
 /* 049C */ sw     $zero, 0x14($sp)
 /* 04A0 */ lw     $t4, 0x0($t4)
@@ -385,7 +385,7 @@ glabel DR_LaserCannon_control
 /* 04AC */ lw     $t5, 0x0($t4)
 /* 04B0 */ addiu  $a1, $zero, 0x84A
 /* 04B4 */ addiu  $a2, $zero, 0x7F
-/* 04B8 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 04B8 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 04BC */ or     $a3, $zero, $zero
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
@@ -409,7 +409,7 @@ glabel DR_LaserCannon_control
 /* 050C */ lw     $gp, 0x30($sp)
 /* 0510 */ sw     $zero, 0x10($sp)
 /* 0514 */ sw     $zero, 0x14($sp)
-/* 0518 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0518 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 051C */ sw     $zero, 0x18($sp)
 /* 0520 */ or     $a0, $s1, $zero
 /* 0524 */ lw     $t2, 0x0($t2)
@@ -417,7 +417,7 @@ glabel DR_LaserCannon_control
 /* 052C */ addiu  $a2, $zero, 0x7F
 /* 0530 */ lw     $t6, 0x0($t2)
 /* 0534 */ or     $a3, $zero, $zero
-/* 0538 */ lw     $t9, 0xC($t6)  # D_8008C9A4[2]
+/* 0538 */ lw     $t9, 0xC($t6)  # gDLL_amsfx[2]
 /* 053C */ jalr   $t9
 /* 0540 */ nop
 /* 0544 */ lw     $gp, 0x30($sp)
@@ -433,16 +433,16 @@ glabel DR_LaserCannon_control
 /* 0568 */ lh     $a3, 0x1C($t7)
 /* 056C */ beqz   $v0, .L618
 /* 0570 */ lw     $gp, 0x30($sp)
-/* 0574 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0574 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0578 */ lw     $a0, 0x30($s0)
 /* 057C */ lw     $t8, 0x0($t8)
 /* 0580 */ lw     $t0, 0x0($t8)
-/* 0584 */ lw     $t9, 0x24($t0)  # D_8008C9A4[8]
+/* 0584 */ lw     $t9, 0x24($t0)  # gDLL_amsfx[8]
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ bnez   $v0, .L618
 /* 0594 */ lw     $gp, 0x30($sp)
-/* 0598 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0598 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 059C */ sw     $zero, 0x10($sp)
 /* 05A0 */ sw     $zero, 0x14($sp)
 /* 05A4 */ lw     $t1, 0x0($t1)
@@ -451,7 +451,7 @@ glabel DR_LaserCannon_control
 /* 05B0 */ lw     $t3, 0x0($t1)
 /* 05B4 */ addiu  $a1, $zero, 0x850
 /* 05B8 */ addiu  $a2, $zero, 0x64
-/* 05BC */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 05BC */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 05C0 */ addiu  $a3, $s0, 0x30
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
@@ -462,13 +462,13 @@ glabel DR_LaserCannon_control
 /* 05D8 */ sll    $t2, $t4, 1
 /* 05DC */ bgez   $t2, .L618
 /* 05E0 */ nop
-/* 05E4 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 05E4 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 05E8 */ addiu  $a0, $zero, 0x2
 /* 05EC */ or     $a1, $s1, $zero
 /* 05F0 */ lw     $t6, 0x0($t6)
 /* 05F4 */ addiu  $a2, $zero, -0x1
 /* 05F8 */ lw     $t7, 0x0($t6)
-/* 05FC */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 05FC */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
 /* 0608 */ lbu    $t8, 0x28($s0)
@@ -613,11 +613,11 @@ glabel DR_LaserCannon_update
 /* 0818 */ lw     $gp, 0x20($sp)
 /* 081C */ or     $a0, $zero, $zero
 /* 0820 */ lw     $a1, 0x60($sp)
-/* 0824 */ lw     $t7, GOT_D_8008C97C($gp)
+/* 0824 */ lw     $t7, GOT_gDLL_animseq($gp)
 /* 0828 */ addiu  $a2, $zero, -0x1
 /* 082C */ lw     $t7, 0x0($t7)
 /* 0830 */ lw     $t8, 0x0($t7)
-/* 0834 */ lw     $t9, 0x48($t8)  # D_8008C97C[17]
+/* 0834 */ lw     $t9, 0x48($t8)  # gDLL_animseq[17]
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ lw     $gp, 0x20($sp)
@@ -876,7 +876,7 @@ glabel DR_LaserCannon_func_AF0
 /* 0BB8 */ lw     $gp, 0x18($sp)
 /* 0BBC */ lwc1   $f14, 0x48($sp)
 /* 0BC0 */ swc1   $f0, 0x40($sp)
-/* 0BC4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0BC4 */ lw     $t9, GOT_arctan2f($gp)
 /* 0BC8 */ lwc1   $f12, 0x4C($sp)
 /* 0BCC */ jalr   $t9
 /* 0BD0 */ nop
@@ -907,7 +907,7 @@ glabel DR_LaserCannon_func_AF0
 /* 0C30 */ addu   $t9, $v0, $at
 /* 0C34 */ sh     $t9, 0x34($sp)
 .LC38:
-/* 0C38 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0C38 */ lw     $t9, GOT_arctan2f($gp)
 /* 0C3C */ lwc1   $f12, 0x44($sp)
 /* 0C40 */ lwc1   $f14, 0x40($sp)
 /* 0C44 */ sw     $a3, 0x5C($sp)

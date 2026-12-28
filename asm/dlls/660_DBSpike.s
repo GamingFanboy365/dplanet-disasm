@@ -19,7 +19,7 @@ got_import func_8002674C, 0x10
 got_import D_8008C950, 0x14
 got_import func_80023A18, 0x18
 got_import func_800147EC, 0x1C
-got_import D_8008C9A4, 0x20
+got_import gDLL_amsfx, 0x20
 got_import func_80026128, 0x24
 got_import func_80014670, 0x28
 got_import func_80025F40, 0x2C
@@ -153,7 +153,7 @@ glabel DBSpike_control
 /* 01A4 */ lw     $gp, 0x30($sp)
 /* 01A8 */ addiu  $t7, $zero, -0x38
 /* 01AC */ sb     $t7, 0x8($s0)
-/* 01B0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 01B0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 01B4 */ sw     $zero, 0x18($sp)
 /* 01B8 */ sw     $zero, 0x14($sp)
 /* 01BC */ lw     $t8, 0x0($t8)
@@ -162,14 +162,14 @@ glabel DBSpike_control
 /* 01C8 */ lw     $t9, 0x0($t8)
 /* 01CC */ addiu  $a1, $zero, 0xA2A
 /* 01D0 */ addiu  $a2, $zero, 0x7F
-/* 01D4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 01D4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 01D8 */ or     $a3, $zero, $zero
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ b      .L314
 /* 01E8 */ lw     $gp, 0x30($sp)
 .L1EC:
-/* 01EC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 01EC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 01F0 */ sw     $zero, 0x10($sp)
 /* 01F4 */ sw     $zero, 0x14($sp)
 /* 01F8 */ lw     $t0, 0x0($t0)
@@ -178,7 +178,7 @@ glabel DBSpike_control
 /* 0204 */ lw     $t1, 0x0($t0)
 /* 0208 */ addiu  $a1, $zero, 0xA29
 /* 020C */ addiu  $a2, $zero, 0x7F
-/* 0210 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0210 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0214 */ or     $a3, $s0, $zero
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -220,10 +220,10 @@ glabel DBSpike_control
 /* 02A8 */ lw     $a0, 0x0($s0)
 /* 02AC */ beql   $a0, $zero, .L2D8
 /* 02B0 */ lbu    $t4, 0x7($s0)
-/* 02B4 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 02B4 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 02B8 */ lw     $t9, 0x0($t9)
 /* 02BC */ lw     $t3, 0x0($t9)
-/* 02C0 */ lw     $t9, 0x1C($t3)  # D_8008C9A4[6]
+/* 02C0 */ lw     $t9, 0x1C($t3)  # gDLL_amsfx[6]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x30($sp)
@@ -271,7 +271,7 @@ glabel DBSpike_update
 /* 0358 */ or     $a3, $zero, $zero
 /* 035C */ beqz   $v0, .L39C
 /* 0360 */ lw     $gp, 0x28($sp)
-/* 0364 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0364 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0368 */ sw     $zero, 0x10($sp)
 /* 036C */ sw     $zero, 0x14($sp)
 /* 0370 */ lw     $t6, 0x0($t6)
@@ -280,7 +280,7 @@ glabel DBSpike_update
 /* 037C */ lw     $t7, 0x0($t6)
 /* 0380 */ addiu  $a1, $zero, 0xA28
 /* 0384 */ addiu  $a2, $zero, 0x7F
-/* 0388 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0388 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 038C */ or     $a3, $zero, $zero
 /* 0390 */ jalr   $t9
 /* 0394 */ nop

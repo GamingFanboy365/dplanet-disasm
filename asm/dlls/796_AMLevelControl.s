@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80014C50, 0x10
-got_import D_8008C9F4, 0x14
+got_import gDLL_gameplay, 0x14
 got_import func_80014670, 0x18
 got_import func_80014C28, 0x1C
 got_import func_80014BD4, 0x20
@@ -59,12 +59,12 @@ glabel AMLevelControl_setup
 /* 0050 */ lw     $gp, 0x18($sp)
 /* 0054 */ sb     $v0, 0x27($sp)
 /* 0058 */ addiu  $a0, $zero, 0x5
-/* 005C */ lw     $t7, GOT_D_8008C9F4($gp)
+/* 005C */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 0060 */ andi   $a1, $v0, 0xFF
 /* 0064 */ addiu  $a2, $zero, 0x1
 /* 0068 */ lw     $t7, 0x0($t7)
 /* 006C */ lw     $t8, 0x0($t7)
-/* 0070 */ lw     $t9, 0x50($t8)  # D_8008C9F4[19]
+/* 0070 */ lw     $t9, 0x50($t8)  # gDLL_gameplay[19]
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
 /* 007C */ lw     $gp, 0x18($sp)

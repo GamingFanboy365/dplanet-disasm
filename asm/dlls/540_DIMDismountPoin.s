@@ -18,12 +18,12 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import func_80016110, 0x14
-got_import func_80016144, 0x18
+got_import sinCosF_A, 0x14
+got_import sinCosF_B, 0x18
 got_import func_80035000, 0x1C
 got_import func_80031080, 0x20
 got_import func_80023914, 0x24
-got_import D_8008C97C, 0x28
+got_import gDLL_animseq, 0x28
 dll_gp_relocs
     .word DIMDismountPoin_setup
     .word DIMDismountPoin_print
@@ -68,7 +68,7 @@ glabel DIMDismountPoin_setup
 /* 0060 */ lb     $t7, 0x18($t6)
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($s0)
-/* 006C */ lw     $t9, GOT_func_80016110($gp)
+/* 006C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0070 */ lh     $a0, 0x0($s0)
 /* 0074 */ sw     $v0, 0x24($sp)
 /* 0078 */ jalr   $t9
@@ -78,7 +78,7 @@ glabel DIMDismountPoin_setup
 /* 0088 */ mtc1   $zero, $f4
 /* 008C */ swc1   $f0, 0x0($v0)
 /* 0090 */ swc1   $f4, 0x4($v0)
-/* 0094 */ lw     $t9, GOT_func_80016144($gp)
+/* 0094 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0098 */ lh     $a0, 0x0($s0)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -213,12 +213,12 @@ glabel DIMDismountPoin_func_1CC
 /* 024C */ b      .L254
 /* 0250 */ or     $a0, $zero, $zero
 .L254:
-/* 0254 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 0254 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0258 */ sw     $a0, 0x24($sp)
 /* 025C */ addiu  $a2, $zero, -0x1
 /* 0260 */ lw     $t6, 0x0($t6)
 /* 0264 */ lw     $t7, 0x0($t6)
-/* 0268 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0268 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x18($sp)
@@ -239,13 +239,13 @@ glabel DIMDismountPoin_func_28C
 /* 02A4 */ sw     $ra, 0x1C($sp)
 /* 02A8 */ sw     $gp, 0x18($sp)
 /* 02AC */ sw     $a0, 0x20($sp)
-/* 02B0 */ lw     $t6, GOT_D_8008C97C($gp)
+/* 02B0 */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 02B4 */ xori   $a0, $a3, 0x1
 /* 02B8 */ addiu  $a0, $a0, 0x2
 /* 02BC */ lw     $t6, 0x0($t6)
 /* 02C0 */ addiu  $a2, $zero, -0x1
 /* 02C4 */ lw     $t7, 0x0($t6)
-/* 02C8 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 02C8 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x18($sp)

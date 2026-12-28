@@ -4274,7 +4274,7 @@ glabel func_8000AB84
     /* B7CC 8000ABCC AFA50054 */  sw         $a1, 0x54($sp)
     /* B7D0 8000ABD0 46000307 */  neg.s      $f12, $f0
     /* B7D4 8000ABD4 46001387 */  neg.s      $f14, $f2
-    /* B7D8 8000ABD8 0C005838 */  jal        func_800160E0
+    /* B7D8 8000ABD8 0C005838 */  jal        arctan2f
     /* B7DC 8000ABDC E7A20034 */   swc1      $f2, 0x34($sp)
     /* B7E0 8000ABE0 860E0000 */  lh         $t6, 0x0($s0)
     /* B7E4 8000ABE4 304FFFFF */  andi       $t7, $v0, 0xFFFF

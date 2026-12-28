@@ -17,7 +17,7 @@ dll_export BassaltWeavel_func_1FEC  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
@@ -25,15 +25,15 @@ got_import D_80092A74, 0x20
 got_import D_80092A70, 0x24
 got_import func_80057F1C, 0x28
 got_import func_80023914, 0x2C
-got_import D_8008C97C, 0x30
+got_import gDLL_animseq, 0x30
 got_import D_8008C958, 0x34
 got_import sqrtf, 0x38
-got_import D_8008C9C4, 0x3C
-got_import D_8008C9C8, 0x40
+got_import gDLL_partfx, 0x3C
+got_import gDLL_objfsa, 0x40
 got_import func_800162F8, 0x44
 got_import func_800162F4, 0x48
-got_import func_800160E0, 0x4C
-got_import func_800156B8, 0x50
+got_import arctan2f, 0x4C
+got_import mtxfFromTransform, 0x50
 got_import func_80003C88, 0x54
 got_import func_8001A8EC, 0x58
 got_import func_80035000, 0x5C
@@ -41,8 +41,8 @@ got_import func_80031080, 0x60
 got_import func_80022338, 0x64
 got_import func_8002674C, 0x68
 got_import func_80026128, 0x6C
-got_import D_8008C9F0, 0x70
-got_import func_800155C4, 0x74
+got_import gDLL_objcollide, 0x70
+got_import mathRnd, 0x74
 got_import func_80059C40, 0x78
 got_import bcopy, 0x7C
 got_import func_80009024, 0x80
@@ -181,7 +181,7 @@ glabel BassaltWeavel_setup
 /* 0154 */ ori    $t8, $v0, 0x8
 /* 0158 */ andi   $v0, $t8, 0xFF
 .L15C:
-/* 015C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 015C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0160 */ mtc1   $at, $f4
 /* 0164 */ sw     $t0, 0x10($sp)
 /* 0168 */ lw     $t2, 0x0($t2)
@@ -191,7 +191,7 @@ glabel BassaltWeavel_setup
 /* 0178 */ lw     $t3, 0x0($t2)
 /* 017C */ or     $a0, $s1, $zero
 /* 0180 */ or     $a2, $s2, $zero
-/* 0184 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0184 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0188 */ addiu  $a3, $zero, 0x1
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -387,7 +387,7 @@ glabel BassaltWeavel_control
 /* 045C */ bnez   $t4, .L4B0
 /* 0460 */ nop
 /* 0464 */ lwc1   $f4, 0x8($a3)
-/* 0468 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 0468 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 046C */ or     $a1, $s1, $zero
 /* 0470 */ swc1   $f4, 0xC($s1)
 /* 0474 */ lwc1   $f6, 0xC($a3)
@@ -398,7 +398,7 @@ glabel BassaltWeavel_control
 /* 0488 */ lw     $t5, 0x0($t5)
 /* 048C */ lb     $a0, 0x2E($a3)
 /* 0490 */ lw     $t9, 0x0($t5)
-/* 0494 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0494 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ lw     $gp, 0x38($sp)
@@ -406,14 +406,14 @@ glabel BassaltWeavel_control
 /* 04A8 */ b      .L9BC
 /* 04AC */ sw     $t8, 0xE0($s1)
 .L4B0:
-/* 04B0 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 04B0 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 04B4 */ sw     $v1, 0x68($sp)
 /* 04B8 */ or     $a0, $s1, $zero
 /* 04BC */ lw     $t6, 0x0($t6)
 /* 04C0 */ or     $a1, $s0, $zero
 /* 04C4 */ or     $a2, $zero, $zero
 /* 04C8 */ lw     $t7, 0x0($t6)
-/* 04CC */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 04CC */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ lw     $gp, 0x38($sp)
@@ -473,18 +473,18 @@ glabel BassaltWeavel_control
 /* 05A0 */ nop
 /* 05A4 */ add.s  $f6, $f6, $f10
 .L5A8:
-/* 05A8 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 05A8 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 05AC */ mfc1   $a2, $f6
 /* 05B0 */ ori    $a3, $zero, 0x8000
 /* 05B4 */ lw     $t6, 0x0($t6)
 /* 05B8 */ lw     $t7, 0x0($t6)
-/* 05BC */ lw     $t9, 0x48($t7)  # D_8008CA0C[17]
+/* 05BC */ lw     $t9, 0x48($t7)  # gDLL_baddiecontrol[17]
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop
 /* 05C8 */ beqz   $v0, .L634
 /* 05CC */ lw     $gp, 0x38($sp)
 /* 05D0 */ lh     $a3, 0x39E($s0)
-/* 05D4 */ lw     $t3, GOT_D_8008CA0C($gp)
+/* 05D4 */ lw     $t3, GOT_gDLL_baddiecontrol($gp)
 /* 05D8 */ addiu  $t2, $zero, -0x1
 /* 05DC */ sw     $t2, 0x20($sp)
 /* 05E0 */ lw     $t3, 0x0($t3)
@@ -496,7 +496,7 @@ glabel BassaltWeavel_control
 /* 05F8 */ lw     $t4, 0x0($t3)
 /* 05FC */ or     $a0, $s1, $zero
 /* 0600 */ or     $a1, $s0, $zero
-/* 0604 */ lw     $t9, 0x28($t4)  # D_8008CA0C[9]
+/* 0604 */ lw     $t9, 0x28($t4)  # gDLL_baddiecontrol[9]
 /* 0608 */ addiu  $a2, $s0, 0x34C
 /* 060C */ jalr   $t9
 /* 0610 */ nop
@@ -572,7 +572,7 @@ glabel BassaltWeavel_control
 /* 0718 */ nop
 /* 071C */ sw     $t7, 0x10($sp)
 /* 0720 */ lh     $t2, 0x3A6($s0)
-/* 0724 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 0724 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 0728 */ or     $a0, $s1, $zero
 /* 072C */ sw     $t2, 0x14($sp)
 /* 0730 */ lh     $t3, 0x3A4($s0)
@@ -582,12 +582,12 @@ glabel BassaltWeavel_control
 /* 0740 */ lw     $t9, 0x0($t4)
 /* 0744 */ addiu  $a2, $s0, 0x3B2
 /* 0748 */ addiu  $a3, $zero, -0x1
-/* 074C */ lw     $t9, 0x3C($t9)  # D_8008CA0C[14]
+/* 074C */ lw     $t9, 0x3C($t9)  # gDLL_baddiecontrol[14]
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $gp, 0x38($sp)
 .L75C:
-/* 075C */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 075C */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0760 */ lh     $a3, 0x39E($s0)
 /* 0764 */ sw     $zero, 0x1C($sp)
 /* 0768 */ lw     $t5, 0x0($t5)
@@ -597,7 +597,7 @@ glabel BassaltWeavel_control
 /* 0778 */ lw     $t8, 0x0($t5)
 /* 077C */ or     $a0, $s1, $zero
 /* 0780 */ or     $a1, $s0, $zero
-/* 0784 */ lw     $t9, 0x54($t8)  # D_8008CA0C[20]
+/* 0784 */ lw     $t9, 0x54($t8)  # gDLL_baddiecontrol[20]
 /* 0788 */ lw     $a2, 0x44($sp)
 /* 078C */ jalr   $t9
 /* 0790 */ nop
@@ -606,7 +606,7 @@ glabel BassaltWeavel_control
 /* 079C */ addiu  $t7, $zero, 0x1
 /* 07A0 */ blez   $t6, .L930
 /* 07A4 */ addiu  $t2, $s0, 0x3A8
-/* 07A8 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 07A8 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 07AC */ lh     $a3, 0x39E($s0)
 /* 07B0 */ lw     $t3, GOT_bss($gp)
 /* 07B4 */ lw     $t4, 0x0($t4)
@@ -619,7 +619,7 @@ glabel BassaltWeavel_control
 /* 07D0 */ lw     $t5, 0x0($t4)
 /* 07D4 */ or     $a0, $s1, $zero
 /* 07D8 */ or     $a1, $s0, $zero
-/* 07DC */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 07DC */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 07E0 */ lw     $a2, 0x44($sp)
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
@@ -642,7 +642,7 @@ glabel BassaltWeavel_control
 /* 0828 */ addiu  $t3, $sp, 0x78
 /* 082C */ addu   $t1, $t2, $t3
 /* 0830 */ lh     $t4, 0x0($t1)
-/* 0834 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0834 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0838 */ lw     $at, GOT_bss($gp)
 /* 083C */ mtc1   $t4, $f8
 /* 0840 */ lw     $t8, 0x0($t8)
@@ -657,7 +657,7 @@ glabel BassaltWeavel_control
 /* 0864 */ lw     $t6, 0x0($t8)
 /* 0868 */ ori    $a3, $a3, 0x1
 /* 086C */ or     $a0, $s1, $zero
-/* 0870 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0870 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0874 */ addiu  $a1, $zero, 0x323
 /* 0878 */ addiu  $a2, $a2, %lo(bss_D8)
 /* 087C */ jalr   $t9
@@ -687,7 +687,7 @@ glabel BassaltWeavel_control
 /* 08DC */ cvt.s.w $f8, $f10
 /* 08E0 */ swc1   $f8, %lo(bss_E0)($at)
 .L8E4:
-/* 08E4 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 08E4 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 08E8 */ addiu  $t2, $zero, -0x1
 /* 08EC */ sw     $t2, 0x10($sp)
 /* 08F0 */ lw     $t3, 0x0($t3)
@@ -696,7 +696,7 @@ glabel BassaltWeavel_control
 /* 08FC */ lw     $t4, 0x0($t3)
 /* 0900 */ lw     $a2, GOT_bss($gp)
 /* 0904 */ or     $a0, $s1, $zero
-/* 0908 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0908 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 090C */ addiu  $a1, $zero, 0x324
 /* 0910 */ addiu  $a3, $zero, 0x2
 /* 0914 */ jalr   $t9
@@ -707,20 +707,20 @@ glabel BassaltWeavel_control
 /* 0928 */ bnez   $t0, .L8E4
 /* 092C */ addiu  $t0, $t0, -0x1
 .L930:
-/* 0930 */ lw     $t5, GOT_D_8008CA0C($gp)
+/* 0930 */ lw     $t5, GOT_gDLL_baddiecontrol($gp)
 /* 0934 */ or     $a0, $s1, $zero
 /* 0938 */ or     $a1, $s0, $zero
 /* 093C */ lw     $t5, 0x0($t5)
 /* 0940 */ addiu  $a2, $zero, 0x0
 /* 0944 */ addiu  $a3, $zero, -0x1
 /* 0948 */ lw     $t8, 0x0($t5)
-/* 094C */ lw     $t9, 0x2C($t8)  # D_8008CA0C[10]
+/* 094C */ lw     $t9, 0x2C($t8)  # gDLL_baddiecontrol[10]
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lw     $gp, 0x38($sp)
 /* 095C */ lw     $t6, 0xC0($s1)
 /* 0960 */ or     $a0, $s1, $zero
-/* 0964 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0964 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0968 */ lw     $t7, GOT_bss($gp)
 /* 096C */ lw     $t2, GOT_bss($gp)
 /* 0970 */ sw     $t6, 0x3AC($s0)
@@ -734,7 +734,7 @@ glabel BassaltWeavel_control
 /* 0990 */ lw     $t4, 0x0($t3)
 /* 0994 */ lwc1   $f0, 0x0($at)
 /* 0998 */ or     $a1, $s0, $zero
-/* 099C */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 099C */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 09A0 */ mfc1   $a2, $f0
 /* 09A4 */ mfc1   $a3, $f0
 /* 09A8 */ jalr   $t9
@@ -1908,7 +1908,7 @@ glabel BassaltWeavel_func_1AF0
 /* 1B48 */ lw     $gp, 0x18($sp)
 /* 1B4C */ lwc1   $f12, 0x20($sp)
 /* 1B50 */ mov.s  $f14, $f0
-/* 1B54 */ lw     $t9, GOT_func_800160E0($gp)
+/* 1B54 */ lw     $t9, GOT_arctan2f($gp)
 /* 1B58 */ jalr   $t9
 /* 1B5C */ nop
 /* 1B60 */ lw     $a0, 0x28($sp)
@@ -2063,7 +2063,7 @@ glabel BassaltWeavel_func_1B78
 /* 1D94 */ addiu  $t0, $t0, %lo(bss_30)
 /* 1D98 */ addu   $s0, $t9, $t0
 .L1D9C:
-/* 1D9C */ lw     $t9, GOT_func_800156B8($gp)
+/* 1D9C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 1DA0 */ or     $a0, $s2, $zero
 /* 1DA4 */ or     $a1, $s0, $zero
 /* 1DA8 */ jalr   $t9
@@ -2196,13 +2196,13 @@ glabel BassaltWeavel_free
 /* 1F74 */ lw     $gp, 0x18($sp)
 /* 1F78 */ sw     $zero, 0xC8($a3)
 .L1F7C:
-/* 1F7C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 1F7C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 1F80 */ or     $a0, $a3, $zero
 /* 1F84 */ lw     $a1, 0x24($sp)
 /* 1F88 */ lw     $t7, 0x0($t7)
 /* 1F8C */ addiu  $a2, $zero, 0x20
 /* 1F90 */ lw     $t8, 0x0($t7)
-/* 1F94 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 1F94 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 1F98 */ jalr   $t9
 /* 1F9C */ nop
 /* 1FA0 */ lw     $gp, 0x18($sp)
@@ -2274,7 +2274,7 @@ glabel BassaltWeavel_func_2000
 /* 206C */ lw     $gp, 0x18($sp)
 /* 2070 */ addiu  $t9, $zero, 0xA
 /* 2074 */ lw     $t0, 0x54($a0)
-/* 2078 */ lw     $t3, GOT_D_8008C9F0($gp)
+/* 2078 */ lw     $t3, GOT_gDLL_objcollide($gp)
 /* 207C */ addiu  $t1, $zero, 0x1
 /* 2080 */ sb     $t9, 0x5D($t0)
 /* 2084 */ lw     $t2, 0x54($a0)
@@ -2285,7 +2285,7 @@ glabel BassaltWeavel_func_2000
 /* 2098 */ lw     $a2, 0x0($a2)
 /* 209C */ lw     $t4, 0x0($t3)
 /* 20A0 */ addiu  $a1, $a1, 0x4
-/* 20A4 */ lw     $t9, 0x18($t4)  # D_8008C9F0[5]
+/* 20A4 */ lw     $t9, 0x18($t4)  # gDLL_objcollide[5]
 /* 20A8 */ jalr   $t9
 /* 20AC */ nop
 /* 20B0 */ lw     $gp, 0x18($sp)
@@ -2341,7 +2341,7 @@ glabel BassaltWeavel_func_20F8
 /* 2164 */ b      .L21A8
 /* 2168 */ addiu  $v0, $zero, 0x7
 .L216C:
-/* 216C */ lw     $t9, GOT_func_800155C4($gp)
+/* 216C */ lw     $t9, GOT_mathRnd($gp)
 /* 2170 */ addiu  $a0, $zero, 0x1
 /* 2174 */ addiu  $a1, $zero, 0x64
 /* 2178 */ jalr   $t9
@@ -2388,7 +2388,7 @@ glabel BassaltWeavel_func_21B8
 /* 220C */ swc1   $f6, 0x4($v1)
 /* 2210 */ lh     $t8, 0x0($a2)
 /* 2214 */ sh     $t8, 0x10($v1)
-/* 2218 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2218 */ lw     $t9, GOT_mathRnd($gp)
 /* 221C */ sw     $a2, 0x28($sp)
 /* 2220 */ sw     $v1, 0x20($sp)
 /* 2224 */ jalr   $t9
@@ -2403,7 +2403,7 @@ glabel BassaltWeavel_func_21B8
 /* 2248 */ sh     $zero, 0x16($v1)
 /* 224C */ addu   $t1, $t9, $t0
 /* 2250 */ sh     $t1, 0x12($v1)
-/* 2254 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2254 */ lw     $t9, GOT_mathRnd($gp)
 /* 2258 */ addiu  $a0, $zero, 0x1F4
 /* 225C */ addiu  $a1, $zero, 0x4B0
 /* 2260 */ jalr   $t9
@@ -2473,7 +2473,7 @@ glabel BassaltWeavel_func_22C0
 /* 234C */ addiu  $a1, $zero, 0x3
 /* 2350 */ addu   $t3, $t1, $t2
 /* 2354 */ sh     $t3, 0x12($s0)
-/* 2358 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2358 */ lw     $t9, GOT_mathRnd($gp)
 /* 235C */ jalr   $t9
 /* 2360 */ nop
 /* 2364 */ addiu  $at, $zero, 0x1
@@ -2484,7 +2484,7 @@ glabel BassaltWeavel_func_22C0
 .L2378:
 /* 2378 */ ori    $s1, $zero, 0x8000
 .L237C:
-/* 237C */ lw     $t9, GOT_func_800155C4($gp)
+/* 237C */ lw     $t9, GOT_mathRnd($gp)
 /* 2380 */ addiu  $a0, $zero, -0x8000
 /* 2384 */ addiu  $a1, $zero, 0x7FFF
 /* 2388 */ jalr   $t9
@@ -2504,7 +2504,7 @@ glabel BassaltWeavel_func_22C0
 /* 23C0 */ addiu  $a0, $zero, 0x1F4
 /* 23C4 */ addiu  $a1, $zero, 0x4B0
 /* 23C8 */ swc1   $f16, 0x8($s0)
-/* 23CC */ lw     $t9, GOT_func_800155C4($gp)
+/* 23CC */ lw     $t9, GOT_mathRnd($gp)
 /* 23D0 */ jalr   $t9
 /* 23D4 */ nop
 /* 23D8 */ lw     $gp, 0x20($sp)
@@ -2569,7 +2569,7 @@ glabel BassaltWeavel_func_247C
 /* 24A8 */ addiu  $a0, $zero, -0x1F40
 /* 24AC */ beqz   $t6, .L2574
 /* 24B0 */ lw     $v1, 0x3F4($v0)
-/* 24B4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 24B4 */ lw     $t9, GOT_mathRnd($gp)
 /* 24B8 */ addiu  $a1, $zero, 0x1F40
 /* 24BC */ sw     $v1, 0x20($sp)
 /* 24C0 */ jalr   $t9
@@ -2795,7 +2795,7 @@ glabel BassaltWeavel_func_2640
 /* 27F0 */ bc1fl  .L29D4
 /* 27F4 */ or     $v0, $zero, $zero
 /* 27F8 */ lwc1   $f18, 0xC($v0)
-/* 27FC */ lw     $t9, GOT_func_800160E0($gp)
+/* 27FC */ lw     $t9, GOT_arctan2f($gp)
 /* 2800 */ lwc1   $f16, 0x18($t4)
 /* 2804 */ lwc1   $f10, 0x14($v0)
 /* 2808 */ lwc1   $f8, 0x20($t4)
@@ -2942,7 +2942,7 @@ glabel BassaltWeavel_func_29E4
 /* 2A0C */ sw     $a1, 0x4C($sp)
 /* 2A10 */ sw     $a2, 0x50($sp)
 /* 2A14 */ lw     $s2, 0xB8($s1)
-/* 2A18 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2A18 */ lw     $t9, GOT_arctan2f($gp)
 /* 2A1C */ lwc1   $f18, 0xC($s1)
 /* 2A20 */ lwc1   $f16, 0x364($s2)
 /* 2A24 */ lwc1   $f10, 0x14($s1)
@@ -3155,7 +3155,7 @@ glabel BassaltWeavel_func_2C60
 /* 2D4C */ lw     $gp, 0x20($sp)
 /* 2D50 */ lw     $v1, 0x44($sp)
 /* 2D54 */ lwc1   $f18, 0xC($s0)
-/* 2D58 */ lw     $t9, GOT_func_800160E0($gp)
+/* 2D58 */ lw     $t9, GOT_arctan2f($gp)
 /* 2D5C */ lwc1   $f16, 0x364($v1)
 /* 2D60 */ lwc1   $f10, 0x14($s0)
 /* 2D64 */ lwc1   $f8, 0x36C($v1)

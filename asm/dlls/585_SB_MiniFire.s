@@ -15,18 +15,18 @@ dll_export SB_MiniFire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import dllLoad, 0x14
 got_import dllFree, 0x18
 got_import D_8008C958, 0x1C
-got_import D_8008C9C4, 0x20
+got_import gDLL_partfx, 0x20
 got_import D_8008C950, 0x24
 got_import func_80022338, 0x28
 got_import func_8003E9B4, 0x2C
 got_import func_80035000, 0x30
 got_import func_8003E9D0, 0x34
-got_import D_8008C9B4, 0x38
-got_import D_8008C9B8, 0x3C
+got_import gDLL_expgfx, 0x38
+got_import gDLL_modgfx, 0x3C
 dll_gp_relocs
     .word SB_MiniFire_setup
     .word SB_MiniFire_control
@@ -61,7 +61,7 @@ glabel SB_MiniFire_setup
 /* 003C */ sw     $a2, 0x50($sp)
 /* 0040 */ addiu  $t6, $zero, 0xB4
 /* 0044 */ sw     $t6, 0xDC($s0)
-/* 0048 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0048 */ lw     $t9, GOT_mathRnd($gp)
 /* 004C */ addiu  $a0, $zero, 0x14
 /* 0050 */ addiu  $a1, $zero, 0x28
 /* 0054 */ jalr   $t9
@@ -187,7 +187,7 @@ glabel SB_MiniFire_control
 /* 0224 */ nop
 /* 0228 */ sb     $t0, 0x36($s0)
 .L22C:
-/* 022C */ lw     $t2, GOT_D_8008C9C4($gp)
+/* 022C */ lw     $t2, GOT_gDLL_partfx($gp)
 /* 0230 */ sh     $zero, 0x34($sp)
 /* 0234 */ sh     $zero, 0x32($sp)
 /* 0238 */ lw     $t2, 0x0($t2)
@@ -197,7 +197,7 @@ glabel SB_MiniFire_control
 /* 0248 */ lw     $t3, 0x0($t2)
 /* 024C */ or     $a0, $s0, $zero
 /* 0250 */ addiu  $a1, $zero, 0xA0
-/* 0254 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0254 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0258 */ addiu  $a2, $sp, 0x30
 /* 025C */ addiu  $a3, $zero, 0x1
 /* 0260 */ jalr   $t9
@@ -214,7 +214,7 @@ glabel SB_MiniFire_control
 /* 028C */ lw     $gp, 0x20($sp)
 /* 0290 */ addiu  $t4, $zero, -0x1
 /* 0294 */ sub.s  $f2, $f8, $f16
-/* 0298 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0298 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 029C */ sw     $t4, 0x10($sp)
 /* 02A0 */ sub.s  $f12, $f18, $f10
 /* 02A4 */ lw     $t5, 0x0($t5)
@@ -230,14 +230,14 @@ glabel SB_MiniFire_control
 /* 02CC */ swc1   $f6, 0x40($sp)
 /* 02D0 */ swc1   $f8, 0x44($sp)
 /* 02D4 */ lw     $t6, 0x0($t5)
-/* 02D8 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 02D8 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x20($sp)
 /* 02E8 */ lwc1   $f16, 0x3C($sp)
 /* 02EC */ lwc1   $f10, 0x40($sp)
 /* 02F0 */ lwc1   $f6, 0x44($sp)
-/* 02F4 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 02F4 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 02F8 */ add.s  $f18, $f16, $f16
 /* 02FC */ addiu  $t7, $zero, -0x1
 /* 0300 */ lw     $t8, 0x0($t8)
@@ -252,7 +252,7 @@ glabel SB_MiniFire_control
 /* 0324 */ lw     $t0, 0x0($t8)
 /* 0328 */ addiu  $a1, $zero, 0xA0
 /* 032C */ addiu  $a2, $sp, 0x30
-/* 0330 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 0330 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0334 */ addiu  $a3, $zero, 0x1
 /* 0338 */ jalr   $t9
 /* 033C */ nop
@@ -356,19 +356,19 @@ glabel SB_MiniFire_free
 /* 0498 */ sw     $gp, 0x18($sp)
 /* 049C */ sw     $a0, 0x20($sp)
 /* 04A0 */ sw     $a1, 0x24($sp)
-/* 04A4 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 04A4 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 04A8 */ lw     $a0, 0x20($sp)
 /* 04AC */ lw     $t6, 0x0($t6)
 /* 04B0 */ lw     $t7, 0x0($t6)
-/* 04B4 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 04B4 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $gp, 0x18($sp)
 /* 04C4 */ lw     $a0, 0x20($sp)
-/* 04C8 */ lw     $t8, GOT_D_8008C9B8($gp)
+/* 04C8 */ lw     $t8, GOT_gDLL_modgfx($gp)
 /* 04CC */ lw     $t8, 0x0($t8)
 /* 04D0 */ lw     $t0, 0x0($t8)
-/* 04D4 */ lw     $t9, 0x18($t0)  # D_8008C9B8[5]
+/* 04D4 */ lw     $t9, 0x18($t0)  # gDLL_modgfx[5]
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x18($sp)

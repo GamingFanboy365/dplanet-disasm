@@ -60,7 +60,7 @@ glabel mmInit
     /* 175B8 800169B8 0C005A78 */  jal        func_800169E0
     /* 175BC 800169BC 01E42823 */   subu      $a1, $t7, $a0
   .L800169C0:
-    /* 175C0 800169C0 0C005C95 */  jal        func_80017254
+    /* 175C0 800169C0 0C005C95 */  jal        mmFreeTimer
     /* 175C4 800169C4 24040002 */   addiu     $a0, $zero, 0x2
     /* 175C8 800169C8 3C01800B */  lui        $at, %hi(D_800B1798)
     /* 175CC 800169CC A4201798 */  sh         $zero, %lo(D_800B1798)($at)
@@ -137,7 +137,7 @@ glabel mmAlloc
     /* 176BC 80016ABC 00C03825 */  or         $a3, $a2, $zero
     /* 176C0 80016AC0 16000005 */  bnez       $s0, .L80016AD8
     /* 176C4 80016AC4 2A011194 */   slti      $at, $s0, 0x1194
-    /* 176C8 80016AC8 0C018CA8 */  jal        func_800632A0
+    /* 176C8 80016AC8 0C018CA8 */  jal        getStackPointer
     /* 176CC 80016ACC 00000000 */   nop
     /* 176D0 80016AD0 10000033 */  b          .L80016BA0
     /* 176D4 80016AD4 00001025 */   or        $v0, $zero, $zero
@@ -155,7 +155,7 @@ glabel mmAlloc
     /* 176FC 80016AFC AFA70030 */   sw        $a3, 0x30($sp)
     /* 17700 80016B00 14400021 */  bnez       $v0, .L80016B88
     /* 17704 80016B04 00401825 */   or        $v1, $v0, $zero
-    /* 17708 80016B08 0C018CA8 */  jal        func_800632A0
+    /* 17708 80016B08 0C018CA8 */  jal        getStackPointer
     /* 1770C 80016B0C 00000000 */   nop
     /* 17710 80016B10 24040001 */  addiu      $a0, $zero, 0x1
     /* 17714 80016B14 02002825 */  or         $a1, $s0, $zero
@@ -175,7 +175,7 @@ glabel mmAlloc
     /* 17748 80016B48 AFA70030 */   sw        $a3, 0x30($sp)
     /* 1774C 80016B4C 1440000E */  bnez       $v0, .L80016B88
     /* 17750 80016B50 00401825 */   or        $v1, $v0, $zero
-    /* 17754 80016B54 0C018CA8 */  jal        func_800632A0
+    /* 17754 80016B54 0C018CA8 */  jal        getStackPointer
     /* 17758 80016B58 00000000 */   nop
     /* 1775C 80016B5C 24040002 */  addiu      $a0, $zero, 0x2
     /* 17760 80016B60 02002825 */  or         $a1, $s0, $zero
@@ -192,7 +192,7 @@ glabel mmAlloc
   .L80016B88:
     /* 17788 80016B88 54400005 */  bnel       $v0, $zero, .L80016BA0
     /* 1778C 80016B8C 00601025 */   or        $v0, $v1, $zero
-    /* 17790 80016B90 0C018CA8 */  jal        func_800632A0
+    /* 17790 80016B90 0C018CA8 */  jal        getStackPointer
     /* 17794 80016B94 AFA30024 */   sw        $v1, 0x24($sp)
     /* 17798 80016B98 8FA30024 */  lw         $v1, 0x24($sp)
     /* 1779C 80016B9C 00601025 */  or         $v0, $v1, $zero
@@ -215,7 +215,7 @@ glabel func_80016BB4
     /* 177D0 80016BD0 AFA60070 */  sw         $a2, 0x70($sp)
     /* 177D4 80016BD4 1E200005 */  bgtz       $s1, .L80016BEC
     /* 177D8 80016BD8 322E000F */   andi      $t6, $s1, 0xF
-    /* 177DC 80016BDC 0C018CA8 */  jal        func_800632A0
+    /* 177DC 80016BDC 0C018CA8 */  jal        getStackPointer
     /* 177E0 80016BE0 00000000 */   nop
     /* 177E4 80016BE4 1000009A */  b          .L80016E50
     /* 177E8 80016BE8 00001025 */   or        $v0, $zero, $zero
@@ -444,7 +444,7 @@ glabel func_80016EE0
     /* 17AF4 80016EF4 AFA40050 */  sw         $a0, 0x50($sp)
     /* 17AF8 80016EF8 AFA60058 */  sw         $a2, 0x58($sp)
     /* 17AFC 80016EFC AFA7005C */  sw         $a3, 0x5C($sp)
-    /* 17B00 80016F00 0C00539C */  jal        func_80014E70
+    /* 17B00 80016F00 0C00539C */  jal        interruptsDisable
     /* 17B04 80016F04 AFA00034 */   sw        $zero, 0x34($sp)
     /* 17B08 80016F08 8FAE0050 */  lw         $t6, 0x50($sp)
     /* 17B0C 80016F0C 240A0014 */  addiu      $t2, $zero, 0x14
@@ -467,7 +467,7 @@ glabel func_80016EE0
     /* 17B50 80016F50 25AE0001 */  addiu      $t6, $t5, 0x1
     /* 17B54 80016F54 15CF0005 */  bne        $t6, $t7, .L80016F6C
     /* 17B58 80016F58 AD6C0010 */   sw        $t4, 0x10($t3)
-    /* 17B5C 80016F5C 0C0053A7 */  jal        func_80014E9C
+    /* 17B5C 80016F5C 0C0053A7 */  jal        interruptsEnable
     /* 17B60 80016F60 00402025 */   or        $a0, $v0, $zero
     /* 17B64 80016F64 10000040 */  b          .L80017068
     /* 17B68 80016F68 00001025 */   or        $v0, $zero, $zero
@@ -520,7 +520,7 @@ glabel func_80016EE0
     /* 17C0C 8001700C AFAE0014 */  sw         $t6, 0x14($sp)
     /* 17C10 80017010 0C005DED */  jal        func_800177B4
     /* 17C14 80017014 AFAF0018 */   sw        $t7, 0x18($sp)
-    /* 17C18 80017018 0C0053A7 */  jal        func_80014E9C
+    /* 17C18 80017018 0C0053A7 */  jal        interruptsEnable
     /* 17C1C 8001701C 8FA40038 */   lw        $a0, 0x38($sp)
     /* 17C20 80017020 240A0014 */  addiu      $t2, $zero, 0x14
     /* 17C24 80017024 022A0019 */  multu      $s1, $t2
@@ -559,7 +559,7 @@ glabel func_8001707C
     /* 17C94 80017094 AFB00028 */  sw         $s0, 0x28($sp)
     /* 17C98 80017098 AFA60058 */  sw         $a2, 0x58($sp)
     /* 17C9C 8001709C AFA7005C */  sw         $a3, 0x5C($sp)
-    /* 17CA0 800170A0 0C00539C */  jal        func_80014E70
+    /* 17CA0 800170A0 0C00539C */  jal        interruptsDisable
     /* 17CA4 800170A4 00000000 */   nop
     /* 17CA8 800170A8 AFA20040 */  sw         $v0, 0x40($sp)
     /* 17CAC 800170AC 3C02800B */  lui        $v0, %hi(D_800B09D0)
@@ -570,7 +570,7 @@ glabel func_8001707C
     /* 17CC0 800170C0 25CF0001 */  addiu      $t7, $t6, 0x1
     /* 17CC4 800170C4 15F80005 */  bne        $t7, $t8, .L800170DC
     /* 17CC8 800170C8 00008025 */   or        $s0, $zero, $zero
-    /* 17CCC 800170CC 0C0053A7 */  jal        func_80014E9C
+    /* 17CCC 800170CC 0C0053A7 */  jal        interruptsEnable
     /* 17CD0 800170D0 8FA40040 */   lw        $a0, 0x40($sp)
     /* 17CD4 800170D4 10000059 */  b          .L8001723C
     /* 17CD8 800170D8 00001025 */   or        $v0, $zero, $zero
@@ -615,7 +615,7 @@ glabel func_8001707C
     /* 17D68 80017168 AFB80014 */  sw         $t8, 0x14($sp)
     /* 17D6C 8001716C 0C005DED */  jal        func_800177B4
     /* 17D70 80017170 AFB90018 */   sw        $t9, 0x18($sp)
-    /* 17D74 80017174 0C0053A7 */  jal        func_80014E9C
+    /* 17D74 80017174 0C0053A7 */  jal        interruptsEnable
     /* 17D78 80017178 8FA40040 */   lw        $a0, 0x40($sp)
     /* 17D7C 8001717C 8FA30038 */  lw         $v1, 0x38($sp)
     /* 17D80 80017180 1000002E */  b          .L8001723C
@@ -643,7 +643,7 @@ glabel func_8001707C
     /* 17DD4 800171D4 AFAD0014 */  sw         $t5, 0x14($sp)
     /* 17DD8 800171D8 0C005DED */  jal        func_800177B4
     /* 17DDC 800171DC AFAE0018 */   sw        $t6, 0x18($sp)
-    /* 17DE0 800171E0 0C0053A7 */  jal        func_80014E9C
+    /* 17DE0 800171E0 0C0053A7 */  jal        interruptsEnable
     /* 17DE4 800171E4 8FA40040 */   lw        $a0, 0x40($sp)
     /* 17DE8 800171E8 24080014 */  addiu      $t0, $zero, 0x14
     /* 17DEC 800171EC 02080019 */  multu      $s0, $t0
@@ -665,7 +665,7 @@ glabel func_8001707C
   .L80017228:
     /* 17E28 80017228 1606FFB4 */  bne        $s0, $a2, .L800170FC
     /* 17E2C 8001722C 00000000 */   nop
-    /* 17E30 80017230 0C0053A7 */  jal        func_80014E9C
+    /* 17E30 80017230 0C0053A7 */  jal        interruptsEnable
     /* 17E34 80017234 8FA40040 */   lw        $a0, 0x40($sp)
     /* 17E38 80017238 00001025 */  or         $v0, $zero, $zero
   .L8001723C:
@@ -677,14 +677,15 @@ glabel func_8001707C
     /* 17E50 80017250 27BD0050 */   addiu     $sp, $sp, 0x50
 endlabel func_8001707C
 
-glabel func_80017254
+/* DKR 60% (mempool_free_timer). */
+glabel mmFreeTimer
     /* 17E54 80017254 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 17E58 80017258 AFB00018 */  sw         $s0, 0x18($sp)
     /* 17E5C 8001725C 00808025 */  or         $s0, $a0, $zero
     /* 17E60 80017260 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 17E64 80017264 AFB20020 */  sw         $s2, 0x20($sp)
     /* 17E68 80017268 AFB1001C */  sw         $s1, 0x1C($sp)
-    /* 17E6C 8001726C 0C00539C */  jal        func_80014E70
+    /* 17E6C 8001726C 0C00539C */  jal        interruptsDisable
     /* 17E70 80017270 00000000 */   nop
     /* 17E74 80017274 3C01800B */  lui        $at, %hi(D_800B179C)
     /* 17E78 80017278 AFA2002C */  sw         $v0, 0x2C($sp)
@@ -709,7 +710,7 @@ glabel func_80017254
     /* 17EC0 800172C0 5E00FFF7 */  bgtzl      $s0, .L800172A0
     /* 17EC4 800172C4 2602FFFF */   addiu     $v0, $s0, -0x1
   .L800172C8:
-    /* 17EC8 800172C8 0C0053A7 */  jal        func_80014E9C
+    /* 17EC8 800172C8 0C0053A7 */  jal        interruptsEnable
     /* 17ECC 800172CC 8FA4002C */   lw        $a0, 0x2C($sp)
     /* 17ED0 800172D0 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 17ED4 800172D4 8FB00018 */  lw         $s0, 0x18($sp)
@@ -717,13 +718,13 @@ glabel func_80017254
     /* 17EDC 800172DC 8FB20020 */  lw         $s2, 0x20($sp)
     /* 17EE0 800172E0 03E00008 */  jr         $ra
     /* 17EE4 800172E4 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80017254
+endlabel mmFreeTimer
 
 glabel mmFree
     /* 17EE8 800172E8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 17EEC 800172EC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 17EF0 800172F0 AFA40020 */  sw         $a0, 0x20($sp)
-    /* 17EF4 800172F4 0C00539C */  jal        func_80014E70
+    /* 17EF4 800172F4 0C00539C */  jal        interruptsDisable
     /* 17EF8 800172F8 00000000 */   nop
     /* 17EFC 800172FC 3C0E800B */  lui        $t6, %hi(D_800B179C)
     /* 17F00 80017300 8DCE179C */  lw         $t6, %lo(D_800B179C)($t6)
@@ -736,10 +737,10 @@ glabel mmFree
     /* 17F1C 8001731C 10000003 */  b          .L8001732C
     /* 17F20 80017320 00000000 */   nop
   .L80017324:
-    /* 17F24 80017324 0C005D75 */  jal        func_800175D4
+    /* 17F24 80017324 0C005D75 */  jal        mmFreeQueue
     /* 17F28 80017328 00000000 */   nop
   .L8001732C:
-    /* 17F2C 8001732C 0C0053A7 */  jal        func_80014E9C
+    /* 17F2C 8001732C 0C0053A7 */  jal        interruptsEnable
     /* 17F30 80017330 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 17F34 80017334 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 17F38 80017338 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -753,7 +754,7 @@ glabel func_80017344
     /* 17F4C 8001734C AFB20020 */  sw         $s2, 0x20($sp)
     /* 17F50 80017350 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 17F54 80017354 AFB00018 */  sw         $s0, 0x18($sp)
-    /* 17F58 80017358 0C00539C */  jal        func_80014E70
+    /* 17F58 80017358 0C00539C */  jal        interruptsDisable
     /* 17F5C 8001735C 00000000 */   nop
     /* 17F60 80017360 3C11800B */  lui        $s1, %hi(D_800B1798)
     /* 17F64 80017364 26311798 */  addiu      $s1, $s1, %lo(D_800B1798)
@@ -798,7 +799,7 @@ glabel func_80017344
     /* 17FF4 800173F4 5420FFE4 */  bnel       $at, $zero, .L80017388
     /* 17FF8 800173F8 920E0004 */   lbu       $t6, 0x4($s0)
   .L800173FC:
-    /* 17FFC 800173FC 0C0053A7 */  jal        func_80014E9C
+    /* 17FFC 800173FC 0C0053A7 */  jal        interruptsEnable
     /* 18000 80017400 8FA40028 */   lw        $a0, 0x28($sp)
     /* 18004 80017404 3C0A800B */  lui        $t2, %hi(D_800B09D0)
     /* 18008 80017408 254A09D0 */  addiu      $t2, $t2, %lo(D_800B09D0)
@@ -936,7 +937,8 @@ glabel func_8001753C
     /* 181D0 800175D0 00000000 */   nop
 endlabel func_8001753C
 
-glabel func_800175D4
+/* DKR 79% (mempool_free_queue). */
+glabel mmFreeQueue
     /* 181D4 800175D4 3C05800B */  lui        $a1, %hi(D_800B1798)
     /* 181D8 800175D8 24A51798 */  addiu      $a1, $a1, %lo(D_800B1798)
     /* 181DC 800175DC 84A20000 */  lh         $v0, 0x0($a1)
@@ -952,7 +954,7 @@ glabel func_800175D4
     /* 18204 80017604 A0780004 */  sb         $t8, 0x4($v1)
     /* 18208 80017608 03E00008 */  jr         $ra
     /* 1820C 8001760C 00000000 */   nop
-endlabel func_800175D4
+endlabel mmFreeQueue
 
 glabel func_80017610
     /* 18210 80017610 00803025 */  or         $a2, $a0, $zero
@@ -1258,7 +1260,8 @@ glabel func_80017A04
     /* 18620 80017A20 00000000 */   nop
 endlabel func_80017A04
 
-glabel func_80017A24
+/* Prints " mem %dk/%dk ... slot %d/%d ...". */
+glabel mmPrintStats
     /* 18624 80017A24 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 18628 80017A28 3C02800B */  lui        $v0, %hi(D_800B09D0)
     /* 1862C 80017A2C 244209D0 */  addiu      $v0, $v0, %lo(D_800B09D0)
@@ -1335,9 +1338,10 @@ glabel func_80017A24
     /* 18730 80017B30 016C1021 */  addu       $v0, $t3, $t4
     /* 18734 80017B34 03E00008 */  jr         $ra
     /* 18738 80017B38 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_80017A24
+endlabel mmPrintStats
 
-glabel func_80017B3C
+/* Allocates "mm:audioheap". */
+glabel mmAudioHeapInit
     /* 1873C 80017B3C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 18740 80017B40 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 18744 80017B44 AFA40020 */  sw         $a0, 0x20($sp)
@@ -1365,9 +1369,10 @@ glabel func_80017B3C
     /* 1879C 80017B9C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 187A0 80017BA0 03E00008 */  jr         $ra
     /* 187A4 80017BA4 00000000 */   nop
-endlabel func_80017B3C
+endlabel mmAudioHeapInit
 
-glabel func_80017BA8
+/* Allocates "mm:audioheap". */
+glabel mmAudioHeapReset
     /* 187A8 80017BA8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 187AC 80017BAC AFB00018 */  sw         $s0, 0x18($sp)
     /* 187B0 80017BB0 8FB00038 */  lw         $s0, 0x38($sp)
@@ -1397,5 +1402,5 @@ glabel func_80017BA8
     /* 18810 80017C10 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 18814 80017C14 03E00008 */  jr         $ra
     /* 18818 80017C18 00000000 */   nop
-endlabel func_80017BA8
+endlabel mmAudioHeapReset
     /* 1881C 80017C1C 00000000 */  nop

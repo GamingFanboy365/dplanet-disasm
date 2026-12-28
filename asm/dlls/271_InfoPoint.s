@@ -16,18 +16,18 @@ dll_header_end
 
 dll_got
 got_import func_8000CB00, 0x10
-got_import D_8008C9D0, 0x14
+got_import gDLL_gametext, 0x14
 got_import func_8001125C, 0x18
-got_import D_8008C97C, 0x1C
+got_import gDLL_animseq, 0x1C
 got_import func_80035000, 0x20
 got_import D_8008C950, 0x24
-got_import func_8000DAA4, 0x28
+got_import fontSetWindowCoords, 0x28
 got_import func_8000DB50, 0x2C
 got_import func_8000E7D8, 0x30
-got_import func_8000DC54, 0x34
+got_import fontSetWindowTextColour, 0x34
 got_import func_8000EF18, 0x38
 got_import func_8000E49C, 0x3C
-got_import func_8000CBC8, 0x40
+got_import fontUnload, 0x40
 got_import mmFree, 0x44
 got_import func_800348A0, 0x48
 got_import func_80060B20, 0x4C
@@ -78,7 +78,7 @@ glabel InfoPoint_setup
 /* 006C */ lw     $gp, 0x20($sp)
 /* 0070 */ lw     $t6, GOT_text($gp)
 /* 0074 */ lw     $t7, GOT_data($gp)
-/* 0078 */ lw     $t9, GOT_D_8008C9D0($gp)
+/* 0078 */ lw     $t9, GOT_gDLL_gametext($gp)
 /* 007C */ addiu  $t6, $t6, %lo(InfoPoint_func_4A8)
 /* 0080 */ sw     $t6, 0xBC($s1)
 /* 0084 */ addiu  $t7, $t7, %lo(data_0)
@@ -87,7 +87,7 @@ glabel InfoPoint_setup
 /* 0090 */ lw     $t8, 0x2C($sp)
 /* 0094 */ lw     $t0, 0x0($t9)
 /* 0098 */ lhu    $a0, 0x18($t8)
-/* 009C */ lw     $t9, 0x14($t0)  # D_8008C9D0[4]
+/* 009C */ lw     $t9, 0x14($t0)  # gDLL_gametext[4]
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $t1, 0x8($v0)
@@ -149,11 +149,11 @@ glabel InfoPoint_control
 /* 0174 */ lw     $gp, 0x18($sp)
 /* 0178 */ lw     $a1, 0x20($sp)
 /* 017C */ or     $a0, $zero, $zero
-/* 0180 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0180 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0184 */ addiu  $a2, $zero, -0x1
 /* 0188 */ lw     $t8, 0x0($t8)
 /* 018C */ lw     $t9, 0x0($t8)
-/* 0190 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0190 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x18($sp)
@@ -226,7 +226,7 @@ glabel InfoPoint_print
 /* 028C */ addu   $t1, $v0, $t0
 /* 0290 */ sh     $t1, 0x16($s4)
 .L294:
-/* 0294 */ lw     $t9, GOT_func_8000DAA4($gp)
+/* 0294 */ lw     $t9, GOT_fontSetWindowCoords($gp)
 /* 0298 */ lw     $t2, 0xC($s0)
 /* 029C */ lw     $s3, 0x0($s4)
 /* 02A0 */ lw     $a1, 0x0($s0)
@@ -248,7 +248,7 @@ glabel InfoPoint_print
 /* 02E0 */ lw     $gp, 0x30($sp)
 /* 02E4 */ addiu  $t3, $zero, 0xFF
 /* 02E8 */ sw     $t3, 0x10($sp)
-/* 02EC */ lw     $t9, GOT_func_8000DC54($gp)
+/* 02EC */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 02F0 */ lh     $t4, 0x16($s4)
 /* 02F4 */ addiu  $a0, $zero, 0x6
 /* 02F8 */ or     $a1, $zero, $zero
@@ -291,7 +291,7 @@ glabel InfoPoint_print
 /* 0388 */ lw     $gp, 0x30($sp)
 /* 038C */ addiu  $t0, $zero, 0xFF
 /* 0390 */ sw     $t0, 0x10($sp)
-/* 0394 */ lw     $t9, GOT_func_8000DC54($gp)
+/* 0394 */ lw     $t9, GOT_fontSetWindowTextColour($gp)
 /* 0398 */ lh     $t1, 0x16($s4)
 /* 039C */ addiu  $a0, $zero, 0x6
 /* 03A0 */ addiu  $a1, $zero, 0xFF
@@ -336,14 +336,14 @@ glabel InfoPoint_free
 /* 0424 */ sw     $ra, 0x1C($sp)
 /* 0428 */ sw     $gp, 0x18($sp)
 /* 042C */ sw     $a0, 0x28($sp)
-/* 0430 */ lw     $t9, GOT_func_8000CBC8($gp)
+/* 0430 */ lw     $t9, GOT_fontUnload($gp)
 /* 0434 */ lw     $t6, 0xB8($a1)
 /* 0438 */ addiu  $a0, $zero, 0x1
 /* 043C */ jalr   $t9
 /* 0440 */ sw     $t6, 0x24($sp)
 /* 0444 */ lw     $gp, 0x18($sp)
 /* 0448 */ addiu  $a0, $zero, 0x3
-/* 044C */ lw     $t9, GOT_func_8000CBC8($gp)
+/* 044C */ lw     $t9, GOT_fontUnload($gp)
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x18($sp)

@@ -19,8 +19,8 @@ got_import func_80030EF0, 0x10
 got_import dllLoad, 0x14
 got_import dllFree, 0x18
 got_import func_80035000, 0x1C
-got_import D_8008C9B8, 0x20
-got_import D_8008C9B4, 0x24
+got_import gDLL_modgfx, 0x20
+got_import gDLL_expgfx, 0x24
 got_import func_80031080, 0x28
 dll_gp_relocs
     .word FirePole_setup
@@ -166,19 +166,19 @@ glabel FirePole_free
 /* 01B8 */ sw     $gp, 0x18($sp)
 /* 01BC */ sw     $a0, 0x20($sp)
 /* 01C0 */ sw     $a1, 0x24($sp)
-/* 01C4 */ lw     $t6, GOT_D_8008C9B8($gp)
+/* 01C4 */ lw     $t6, GOT_gDLL_modgfx($gp)
 /* 01C8 */ lw     $a0, 0x20($sp)
 /* 01CC */ lw     $t6, 0x0($t6)
 /* 01D0 */ lw     $t7, 0x0($t6)
-/* 01D4 */ lw     $t9, 0x18($t7)  # D_8008C9B8[5]
+/* 01D4 */ lw     $t9, 0x18($t7)  # gDLL_modgfx[5]
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
 /* 01E4 */ lw     $a0, 0x20($sp)
-/* 01E8 */ lw     $t8, GOT_D_8008C9B4($gp)
+/* 01E8 */ lw     $t8, GOT_gDLL_expgfx($gp)
 /* 01EC */ lw     $t8, 0x0($t8)
 /* 01F0 */ lw     $t0, 0x0($t8)
-/* 01F4 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 01F4 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x18($sp)

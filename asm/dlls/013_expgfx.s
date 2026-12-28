@@ -27,16 +27,16 @@ got_import osGetCount, 0x20
 got_import func_80023914, 0x24
 got_import func_80000824, 0x28
 got_import D_8008C504, 0x2C
-got_import D_8008C9C4, 0x30
+got_import gDLL_partfx, 0x30
 got_func   expgfx_func_ED4, 0x34
 got_import func_8001F81C, 0x38
 got_import func_80003800, 0x3C
 got_import func_800412E4, 0x40
 got_import func_80041480, 0x44
 got_import D_8008C958, 0x48
-got_import func_80015DAC, 0x4C
+got_import vec3fRotate, 0x4C
 got_import func_800049A4, 0x50
-got_import func_800155C4, 0x54
+got_import mathRnd, 0x54
 got_import D_80092A70, 0x58
 got_import D_80092A74, 0x5C
 got_import func_800032C4, 0x60
@@ -943,11 +943,11 @@ glabel expgfx_func_C18
 /* 0CA4 */ or     $v0, $t7, $zero
 /* 0CA8 */ bnez   $t7, .LC98
 /* 0CAC */ sb     $zero, 0x0($t8)
-/* 0CB0 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 0CB0 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 0CB4 */ or     $a0, $zero, $zero
 /* 0CB8 */ lw     $t9, 0x0($t9)
 /* 0CBC */ lw     $t0, 0x0($t9)
-/* 0CC0 */ lw     $t9, 0xC($t0)  # D_8008C9C4[2]
+/* 0CC0 */ lw     $t9, 0xC($t0)  # gDLL_partfx[2]
 /* 0CC4 */ jalr   $t9
 /* 0CC8 */ nop
 /* 0CCC */ lw     $gp, 0x18($sp)
@@ -1665,7 +1665,7 @@ glabel expgfx_func_1080
 /* 16E4 */ sh     $zero, 0x114($sp)
 /* 16E8 */ lh     $t2, 0x44($s0)
 /* 16EC */ lw     $at, GOT_D_8008C958($gp)
-/* 16F0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 16F0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 16F4 */ mtc1   $t2, $f16
 /* 16F8 */ lwc1   $f0, 0x0($at)
 /* 16FC */ or     $a0, $fp, $zero
@@ -1734,7 +1734,7 @@ glabel expgfx_func_1080
 .L17EC:
 /* 17EC */ lwc1   $f16, 0x58($s0)
 .L17F0:
-/* 17F0 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 17F0 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 17F4 */ or     $a0, $fp, $zero
 /* 17F8 */ swc1   $f16, 0xFC($sp)
 /* 17FC */ lwc1   $f6, 0x5C($s0)
@@ -1829,7 +1829,7 @@ glabel expgfx_func_1080
 /* 1948 */ mul.s  $f20, $f18, $f30
 /* 194C */ bgezl  $t9, .L1994
 /* 1950 */ swc1   $f20, 0x118($sp)
-/* 1954 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1954 */ lw     $t9, GOT_mathRnd($gp)
 /* 1958 */ addiu  $a0, $zero, 0x1
 /* 195C */ addiu  $a1, $zero, 0xA
 /* 1960 */ jalr   $t9
@@ -2784,7 +2784,7 @@ glabel expgfx_func_2298
 /* 26E0 */ xor    $t9, $v1, $at
 /* 26E4 */ sw     $t9, 0x7C($s1)
 .L26E8:
-/* 26E8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 26E8 */ lw     $t9, GOT_mathRnd($gp)
 /* 26EC */ or     $a0, $zero, $zero
 /* 26F0 */ addiu  $a1, $zero, 0x28
 /* 26F4 */ jalr   $t9
@@ -2792,7 +2792,7 @@ glabel expgfx_func_2298
 /* 26FC */ lw     $gp, 0x6C($sp)
 /* 2700 */ addiu  $t4, $v0, 0xDC
 /* 2704 */ sh     $t4, 0x6($s1)
-/* 2708 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2708 */ lw     $t9, GOT_mathRnd($gp)
 /* 270C */ or     $a0, $zero, $zero
 /* 2710 */ addiu  $a1, $zero, 0x28
 /* 2714 */ jalr   $t9
@@ -3032,7 +3032,7 @@ glabel expgfx_func_2298
 /* 2A74 */ nop
 /* 2A78 */ bc1fl  .L304C
 /* 2A7C */ lui    $at, 0x1000
-/* 2A80 */ lw     $t9, GOT_func_800155C4($gp)
+/* 2A80 */ lw     $t9, GOT_mathRnd($gp)
 /* 2A84 */ or     $a0, $zero, $zero
 /* 2A88 */ addiu  $a1, $zero, 0x5
 /* 2A8C */ jalr   $t9
@@ -3115,7 +3115,7 @@ glabel expgfx_func_2298
 /* 2BB4 */ swc1   $f16, 0x70($s1)
 /* 2BB8 */ beq    $a1, $at, .L3038
 /* 2BBC */ swc1   $f6, 0x78($s1)
-/* 2BC0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 2BC0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 2BC4 */ addiu  $t5, $zero, -0x1
 /* 2BC8 */ sw     $t5, 0x10($sp)
 /* 2BCC */ lw     $t6, 0x0($t6)
@@ -3124,7 +3124,7 @@ glabel expgfx_func_2298
 /* 2BD8 */ lw     $t7, 0x0($t6)
 /* 2BDC */ ori    $a3, $a3, 0x1
 /* 2BE0 */ or     $a0, $s4, $zero
-/* 2BE4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 2BE4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 2BE8 */ addiu  $a2, $sp, 0x120
 /* 2BEC */ jalr   $t9
 /* 2BF0 */ nop
@@ -3321,7 +3321,7 @@ glabel expgfx_func_2298
 /* 2EB0 */ sh     $t5, 0x84($s1)
 /* 2EB4 */ beq    $a1, $at, .L2EF4
 /* 2EB8 */ sw     $t9, 0x7C($s1)
-/* 2EBC */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 2EBC */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 2EC0 */ addiu  $t8, $zero, -0x1
 /* 2EC4 */ sw     $t8, 0x10($sp)
 /* 2EC8 */ lw     $t0, 0x0($t0)
@@ -3330,7 +3330,7 @@ glabel expgfx_func_2298
 /* 2ED4 */ lw     $t1, 0x0($t0)
 /* 2ED8 */ ori    $a3, $a3, 0x1
 /* 2EDC */ or     $a0, $s4, $zero
-/* 2EE0 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 2EE0 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 2EE4 */ addiu  $a2, $sp, 0x120
 /* 2EE8 */ jalr   $t9
 /* 2EEC */ nop
@@ -3408,7 +3408,7 @@ glabel expgfx_func_2298
 /* 2FF4 */ sh     $t6, 0x84($s1)
 /* 2FF8 */ beq    $a1, $at, .L3038
 /* 2FFC */ sw     $t0, 0x7C($s1)
-/* 3000 */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 3000 */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 3004 */ addiu  $t1, $zero, -0x1
 /* 3008 */ sw     $t1, 0x10($sp)
 /* 300C */ lw     $t9, 0x0($t9)
@@ -3417,7 +3417,7 @@ glabel expgfx_func_2298
 /* 3018 */ lw     $t4, 0x0($t9)
 /* 301C */ ori    $a3, $a3, 0x1
 /* 3020 */ or     $a0, $s4, $zero
-/* 3024 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 3024 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 3028 */ addiu  $a2, $sp, 0x120
 /* 302C */ jalr   $t9
 /* 3030 */ nop
@@ -3483,7 +3483,7 @@ glabel expgfx_func_2298
 /* 3110 */ swc1   $f10, 0x134($sp)
 .L3114:
 /* 3114 */ lw     $at, GOT_data($gp)
-/* 3118 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 3118 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 311C */ addiu  $t7, $zero, -0x1
 /* 3120 */ sb     $t6, %lo(data_60)($at)
 /* 3124 */ lw     $t8, 0x0($t8)
@@ -3493,7 +3493,7 @@ glabel expgfx_func_2298
 /* 3134 */ lw     $t0, 0x0($t8)
 /* 3138 */ lui    $a3, 0x20
 /* 313C */ ori    $a3, $a3, 0x1
-/* 3140 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 3140 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 3144 */ or     $a0, $s4, $zero
 /* 3148 */ addiu  $a2, $sp, 0x120
 /* 314C */ jalr   $t9
@@ -3562,7 +3562,7 @@ glabel expgfx_func_2298
 .L323C:
 /* 323C */ lw     $at, GOT_data($gp)
 /* 3240 */ lw     $t4, GOT_bss($gp)
-/* 3244 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 3244 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 3248 */ sb     $t7, %lo(data_60)($at)
 /* 324C */ lw     $t8, 0x88($s1)
 /* 3250 */ addiu  $t4, $t4, %lo(bss_118)
@@ -3578,7 +3578,7 @@ glabel expgfx_func_2298
 /* 3278 */ lw     $t6, 0x0($t5)
 /* 327C */ lui    $a3, 0x20
 /* 3280 */ ori    $a3, $a3, 0x1
-/* 3284 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 3284 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 3288 */ addiu  $a2, $sp, 0x120
 /* 328C */ jalr   $t9
 /* 3290 */ nop
@@ -3591,7 +3591,7 @@ glabel expgfx_func_2298
 .L32A8:
 /* 32A8 */ bgezl  $t7, .L335C
 /* 32AC */ lw     $t8, 0x80($s1)
-/* 32B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 32B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 32B4 */ or     $a0, $zero, $zero
 /* 32B8 */ addiu  $a1, $zero, 0x4
 /* 32BC */ jalr   $t9
@@ -3599,7 +3599,7 @@ glabel expgfx_func_2298
 /* 32C4 */ addiu  $at, $zero, 0x1
 /* 32C8 */ bne    $v0, $at, .L3358
 /* 32CC */ lw     $gp, 0x6C($sp)
-/* 32D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 32D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 32D4 */ or     $a0, $zero, $zero
 /* 32D8 */ addiu  $a1, $zero, 0x9
 /* 32DC */ jalr   $t9
@@ -3618,7 +3618,7 @@ glabel expgfx_func_2298
 /* 3310 */ sub.s  $f6, $f8, $f16
 /* 3314 */ add.s  $f4, $f18, $f6
 /* 3318 */ swc1   $f4, 0x70($s1)
-/* 331C */ lw     $t9, GOT_func_800155C4($gp)
+/* 331C */ lw     $t9, GOT_mathRnd($gp)
 /* 3320 */ jalr   $t9
 /* 3324 */ nop
 /* 3328 */ mtc1   $v0, $f10
@@ -3639,7 +3639,7 @@ glabel expgfx_func_2298
 /* 335C */ sll    $t0, $t8, 11
 /* 3360 */ bgezl  $t0, .L3454
 /* 3364 */ lw     $v1, 0x7C($s1)
-/* 3368 */ lw     $t9, GOT_func_800155C4($gp)
+/* 3368 */ lw     $t9, GOT_mathRnd($gp)
 /* 336C */ or     $a0, $zero, $zero
 /* 3370 */ addiu  $a1, $zero, 0xA
 /* 3374 */ jalr   $t9
@@ -3652,7 +3652,7 @@ glabel expgfx_func_2298
 /* 3390 */ slt    $at, $t1, $v0
 /* 3394 */ beql   $at, $zero, .L3454
 /* 3398 */ lw     $v1, 0x7C($s1)
-/* 339C */ lw     $t9, GOT_func_800155C4($gp)
+/* 339C */ lw     $t9, GOT_mathRnd($gp)
 /* 33A0 */ addiu  $a0, $zero, -0x320
 /* 33A4 */ addiu  $a1, $zero, 0x320
 /* 33A8 */ jalr   $t9
@@ -3669,7 +3669,7 @@ glabel expgfx_func_2298
 /* 33D4 */ add.s  $f4, $f24, $f10
 /* 33D8 */ add.s  $f6, $f8, $f4
 /* 33DC */ swc1   $f6, 0x70($s1)
-/* 33E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 33E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 33E4 */ jalr   $t9
 /* 33E8 */ nop
 /* 33EC */ lw     $gp, 0x6C($sp)
@@ -3684,7 +3684,7 @@ glabel expgfx_func_2298
 /* 3410 */ add.s  $f4, $f24, $f8
 /* 3414 */ add.s  $f18, $f6, $f4
 /* 3418 */ swc1   $f18, 0x74($s1)
-/* 341C */ lw     $t9, GOT_func_800155C4($gp)
+/* 341C */ lw     $t9, GOT_mathRnd($gp)
 /* 3420 */ jalr   $t9
 /* 3424 */ nop
 /* 3428 */ lw     $gp, 0x6C($sp)
@@ -4285,7 +4285,7 @@ glabel expgfx_func_2298
 /* 3CF8 */ nop
 /* 3CFC */ sh     $t9, 0xE6($sp)
 .L3D00:
-/* 3D00 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3D00 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3D04 */ sh     $zero, 0x124($sp)
 /* 3D08 */ sh     $zero, 0x122($sp)
 /* 3D0C */ lh     $t0, 0x40($s1)
@@ -4295,7 +4295,7 @@ glabel expgfx_func_2298
 /* 3D1C */ lw     $gp, 0x6C($sp)
 /* 3D20 */ lh     $t8, 0x42($s1)
 /* 3D24 */ addiu  $a0, $sp, 0x120
-/* 3D28 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3D28 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3D2C */ sh     $t8, 0x124($sp)
 /* 3D30 */ lh     $t4, 0x44($s1)
 /* 3D34 */ sh     $zero, 0x120($sp)
@@ -4332,7 +4332,7 @@ glabel expgfx_func_2298
 /* 3DAC */ sh     $s6, 0x8($s1)
 /* 3DB0 */ sh     $s4, 0xA($s1)
 /* 3DB4 */ lh     $t3, 0x0($s2)
-/* 3DB8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3DB8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3DBC */ addiu  $s0, $s1, 0x10
 /* 3DC0 */ mtc1   $t3, $f8
 /* 3DC4 */ addiu  $s2, $s2, 0x6
@@ -4363,7 +4363,7 @@ glabel expgfx_func_2298
 /* 3E28 */ sh     $zero, 0x120($sp)
 /* 3E2C */ addiu  $a1, $sp, 0x10C
 /* 3E30 */ sh     $t9, 0x122($sp)
-/* 3E34 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3E34 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3E38 */ jalr   $t9
 /* 3E3C */ nop
 /* 3E40 */ lwc1   $f8, 0x10C($sp)
@@ -4397,7 +4397,7 @@ glabel expgfx_func_2298
 .L3EB0:
 /* 3EB0 */ sh     $s4, 0xA($s0)
 /* 3EB4 */ lh     $t8, 0x0($s2)
-/* 3EB8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3EB8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3EBC */ addiu  $s0, $s0, 0x10
 /* 3EC0 */ mtc1   $t8, $f8
 /* 3EC4 */ addiu  $s2, $s2, 0x6
@@ -4423,7 +4423,7 @@ glabel expgfx_func_2298
 /* 3F14 */ lw     $gp, 0x6C($sp)
 /* 3F18 */ lh     $t2, 0x42($s1)
 /* 3F1C */ addiu  $a0, $sp, 0x120
-/* 3F20 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3F20 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3F24 */ sh     $t2, 0x124($sp)
 /* 3F28 */ lh     $t5, 0x44($s1)
 /* 3F2C */ sh     $zero, 0x120($sp)
@@ -4470,7 +4470,7 @@ glabel expgfx_func_2298
 /* 3FCC */ swc1   $f6, 0x10C($sp)
 /* 3FD0 */ lh     $t9, -0x2($s2)
 /* 3FD4 */ mtc1   $t9, $f10
-/* 3FD8 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 3FD8 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 3FDC */ cvt.s.w $f18, $f10
 /* 3FE0 */ swc1   $f18, 0x110($sp)
 /* 3FE4 */ lh     $t0, 0x0($s2)
@@ -4486,7 +4486,7 @@ glabel expgfx_func_2298
 /* 400C */ lw     $gp, 0x6C($sp)
 /* 4010 */ lh     $t4, 0x42($s1)
 /* 4014 */ addiu  $a0, $sp, 0x120
-/* 4018 */ lw     $t9, GOT_func_80015DAC($gp)
+/* 4018 */ lw     $t9, GOT_vec3fRotate($gp)
 /* 401C */ sh     $t4, 0x124($sp)
 /* 4020 */ lh     $t1, 0x44($s1)
 /* 4024 */ sh     $zero, 0x120($sp)

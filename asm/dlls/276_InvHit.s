@@ -24,10 +24,10 @@ got_import func_8003234C, 0x24
 got_import func_80022338, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
-got_import D_8008C9C4, 0x34
+got_import gDLL_partfx, 0x34
 got_import func_80057F1C, 0x38
 got_import func_80035000, 0x3C
-got_import D_8008C9B4, 0x40
+got_import gDLL_expgfx, 0x40
 dll_gp_relocs
     .word InvHit_setup
     .word InvHit_control
@@ -562,7 +562,7 @@ glabel InvHit_control
 /* 07A0 */ add.s  $f8, $f6, $f14
 /* 07A4 */ swc1   $f8, 0x14($s2)
 .L7A8:
-/* 07A8 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 07A8 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 07AC */ addiu  $t2, $zero, -0x1
 /* 07B0 */ sw     $t2, 0x10($sp)
 /* 07B4 */ lw     $t3, 0x0($s0)
@@ -571,7 +571,7 @@ glabel InvHit_control
 /* 07C0 */ lw     $t4, 0x0($t3)
 /* 07C4 */ addiu  $a1, $zero, 0x25
 /* 07C8 */ or     $a2, $zero, $zero
-/* 07CC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 07CC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 07D0 */ or     $a3, $zero, $zero
 /* 07D4 */ jalr   $t9
 /* 07D8 */ nop
@@ -582,7 +582,7 @@ glabel InvHit_control
 /* 07EC */ lw     $t7, 0x0($t6)
 /* 07F0 */ lw     $gp, 0x38($sp)
 /* 07F4 */ or     $a0, $s2, $zero
-/* 07F8 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 07F8 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 07FC */ addiu  $a1, $zero, 0x56
 /* 0800 */ or     $a2, $zero, $zero
 /* 0804 */ jalr   $t9
@@ -686,10 +686,10 @@ glabel InvHit_free
 /* 0954 */ lbu    $t6, 0x8($v0)
 /* 0958 */ bnel   $t6, $at, .L980
 /* 095C */ lw     $ra, 0x1C($sp)
-/* 0960 */ lw     $t7, GOT_D_8008C9B4($gp)
+/* 0960 */ lw     $t7, GOT_gDLL_expgfx($gp)
 /* 0964 */ lw     $t7, 0x0($t7)
 /* 0968 */ lw     $t8, 0x0($t7)
-/* 096C */ lw     $t9, 0x18($t8)  # D_8008C9B4[5]
+/* 096C */ lw     $t9, 0x18($t8)  # gDLL_expgfx[5]
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x18($sp)

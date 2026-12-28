@@ -18,8 +18,8 @@ dll_got
 got_import func_80031238, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
-got_import func_800155C4, 0x1C
-got_import D_8008C97C, 0x20
+got_import mathRnd, 0x1C
+got_import gDLL_animseq, 0x20
 got_import func_80036438, 0x24
 got_import func_80035000, 0x28
 dll_gp_relocs
@@ -218,7 +218,7 @@ glabel dll288_control
 /* 0298 */ andi   $t6, $t5, 0x4
 /* 029C */ beql   $t6, $zero, .L2D4
 /* 02A0 */ lbu    $t7, 0x1($v1)
-/* 02A4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A4 */ lw     $t9, GOT_mathRnd($gp)
 /* 02A8 */ lbu    $a0, 0x1D($t0)
 /* 02AC */ lbu    $a1, 0x1E($t0)
 /* 02B0 */ sw     $a3, 0x38($sp)
@@ -243,7 +243,7 @@ glabel dll288_control
 .L2F8:
 /* 02F8 */ lbu    $t3, 0xAF($a3)
 .L2FC:
-/* 02FC */ lw     $t6, GOT_D_8008C97C($gp)
+/* 02FC */ lw     $t6, GOT_gDLL_animseq($gp)
 /* 0300 */ addiu  $t5, $zero, 0x1
 /* 0304 */ ori    $t4, $t3, 0x8
 /* 0308 */ sb     $t4, 0xAF($a3)
@@ -253,7 +253,7 @@ glabel dll288_control
 /* 0318 */ or     $a1, $a3, $zero
 /* 031C */ lw     $t7, 0x0($t6)
 /* 0320 */ addiu  $a2, $zero, -0x1
-/* 0324 */ lw     $t9, 0x48($t7)  # D_8008C97C[17]
+/* 0324 */ lw     $t9, 0x48($t7)  # gDLL_animseq[17]
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ b      .L380

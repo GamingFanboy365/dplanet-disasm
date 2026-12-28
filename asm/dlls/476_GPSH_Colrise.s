@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import D_8008C9A4, 0x14
+got_import gDLL_amsfx, 0x14
 got_import func_80035000, 0x18
 dll_gp_relocs
     .word GPSH_Colrise_setup
@@ -174,7 +174,7 @@ glabel GPSH_Colrise_control
 /* 01F4 */ lw     $t3, 0x4($t0)
 /* 01F8 */ bnel   $t3, $zero, .L274
 /* 01FC */ lw     $ra, 0x2C($sp)
-/* 0200 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0200 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0204 */ sw     $zero, 0x10($sp)
 /* 0208 */ sw     $zero, 0x14($sp)
 /* 020C */ lw     $t4, 0x0($t4)
@@ -183,7 +183,7 @@ glabel GPSH_Colrise_control
 /* 0218 */ lw     $t5, 0x0($t4)
 /* 021C */ addiu  $a1, $zero, 0x1E1
 /* 0220 */ addiu  $a2, $zero, 0x7F
-/* 0224 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0224 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 0228 */ addiu  $a3, $t0, 0x4
 /* 022C */ jalr   $t9
 /* 0230 */ nop
@@ -193,11 +193,11 @@ glabel GPSH_Colrise_control
 .L240:
 /* 0240 */ beql   $a0, $zero, .L274
 /* 0244 */ lw     $ra, 0x2C($sp)
-/* 0248 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0248 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 024C */ sw     $t0, 0x30($sp)
 /* 0250 */ lw     $t6, 0x0($t6)
 /* 0254 */ lw     $t7, 0x0($t6)
-/* 0258 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0258 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $t0, 0x30($sp)
@@ -255,11 +255,11 @@ glabel GPSH_Colrise_free
 /* 0304 */ lw     $a1, 0x4($v0)
 /* 0308 */ beql   $a1, $zero, .L334
 /* 030C */ lw     $ra, 0x1C($sp)
-/* 0310 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0310 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0314 */ or     $a0, $a1, $zero
 /* 0318 */ lw     $t6, 0x0($t6)
 /* 031C */ lw     $t7, 0x0($t6)
-/* 0320 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0320 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x18($sp)

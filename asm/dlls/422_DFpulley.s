@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_80030EF0, 0x10
 got_import func_800147EC, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_800211B4, 0x1C
 got_import func_8001621C, 0x20
 got_import D_8008C958, 0x24
@@ -146,7 +146,7 @@ glabel DFpulley_control
 /* 0180 */ bnel   $t8, $at, .L1DC
 /* 0184 */ lhu    $t3, 0xB0($t2)
 /* 0188 */ addiu  $t9, $zero, 0x2
-/* 018C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 018C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0190 */ sb     $t9, 0x6($v1)
 /* 0194 */ sw     $v1, 0x40($sp)
 /* 0198 */ lw     $t0, 0x0($t0)
@@ -156,7 +156,7 @@ glabel DFpulley_control
 /* 01A8 */ lw     $t1, 0x0($t0)
 /* 01AC */ lw     $a0, 0x48($sp)
 /* 01B0 */ addiu  $a1, $zero, 0x76F
-/* 01B4 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 01B4 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 01B8 */ addiu  $a2, $zero, 0x7F
 /* 01BC */ or     $a3, $zero, $zero
 /* 01C0 */ jalr   $t9
@@ -194,7 +194,7 @@ glabel DFpulley_control
 /* 023C */ lw     $a0, 0x0($v1)
 /* 0240 */ bnez   $a0, .L290
 /* 0244 */ nop
-/* 0248 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0248 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 024C */ sw     $zero, 0x10($sp)
 /* 0250 */ sw     $zero, 0x14($sp)
 /* 0254 */ lw     $t6, 0x0($t6)
@@ -203,7 +203,7 @@ glabel DFpulley_control
 /* 0260 */ lw     $t7, 0x0($t6)
 /* 0264 */ lw     $a0, 0x48($sp)
 /* 0268 */ addiu  $a1, $zero, 0x782
-/* 026C */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 026C */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0270 */ addiu  $a2, $zero, 0x7F
 /* 0274 */ or     $a3, $zero, $zero
 /* 0278 */ jalr   $t9
@@ -235,13 +235,13 @@ glabel DFpulley_control
 .L2DC:
 /* 02DC */ mov.s  $f0, $f2
 .L2E0:
-/* 02E0 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 02E0 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 02E4 */ sw     $v1, 0x40($sp)
 /* 02E8 */ swc1   $f0, 0x30($sp)
 /* 02EC */ lw     $t0, 0x0($t0)
 /* 02F0 */ mfc1   $a1, $f0
 /* 02F4 */ lw     $t1, 0x0($t0)
-/* 02F8 */ lw     $t9, 0x18($t1)  # D_8008C9A4[5]
+/* 02F8 */ lw     $t9, 0x18($t1)  # gDLL_amsfx[5]
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lw     $t2, 0x44($sp)
@@ -300,13 +300,13 @@ glabel DFpulley_control
 /* 03CC */ bltz   $a1, .L3BC
 /* 03D0 */ nop
 .L3D4:
-/* 03D4 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 03D4 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 03D8 */ ctc1   $t4, $31
 /* 03DC */ andi   $t5, $a1, 0xFF
 /* 03E0 */ lw     $t6, 0x0($t6)
 /* 03E4 */ or     $a1, $t5, $zero
 /* 03E8 */ lw     $t7, 0x0($t6)
-/* 03EC */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 03EC */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ b      .L4A0
@@ -315,11 +315,11 @@ glabel DFpulley_control
 .L404:
 /* 0404 */ beql   $a0, $zero, .L4A4
 /* 0408 */ lw     $ra, 0x2C($sp)
-/* 040C */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 040C */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0410 */ sw     $v1, 0x40($sp)
 /* 0414 */ lw     $t8, 0x0($t8)
 /* 0418 */ lw     $t0, 0x0($t8)
-/* 041C */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 041C */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $v1, 0x40($sp)
@@ -418,11 +418,11 @@ glabel DFpulley_free
 .L560:
 /* 0560 */ beql   $a0, $zero, .L594
 /* 0564 */ lw     $ra, 0x1C($sp)
-/* 0568 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0568 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 056C */ sw     $v0, 0x24($sp)
 /* 0570 */ lw     $t7, 0x0($t7)
 /* 0574 */ lw     $t8, 0x0($t7)
-/* 0578 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0578 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 057C */ jalr   $t9
 /* 0580 */ nop
 /* 0584 */ lw     $v0, 0x24($sp)

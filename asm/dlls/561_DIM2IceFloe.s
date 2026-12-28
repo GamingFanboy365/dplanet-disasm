@@ -15,7 +15,7 @@ dll_export DIM2IceFloe_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
 got_import func_800211B4, 0x18
 got_import func_80004C5C, 0x1C
@@ -24,7 +24,7 @@ got_import func_80005094, 0x24
 got_import func_800053B0, 0x28
 got_import func_80022338, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80016110, 0x34
+got_import sinCosF_A, 0x34
 got_import func_80035000, 0x38
 dll_gp_relocs
     .word DIM2IceFloe_setup
@@ -72,7 +72,7 @@ glabel DIM2IceFloe_setup
 /* 0070 */ cvt.s.w $f6, $f4
 /* 0074 */ div.s  $f10, $f6, $f8
 /* 0078 */ swc1   $f10, 0xA4($s0)
-/* 007C */ lw     $t9, GOT_func_800155C4($gp)
+/* 007C */ lw     $t9, GOT_mathRnd($gp)
 /* 0080 */ sw     $a2, 0x2C($sp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
@@ -85,7 +85,7 @@ glabel DIM2IceFloe_setup
 /* 00A4 */ lw     $t9, 0x2C($sp)
 /* 00A8 */ sw     $t8, 0x14($t9)
 /* 00AC */ lw     $t0, 0x50($s1)
-/* 00B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00B4 */ lb     $a1, 0x5D($t0)
 /* 00B8 */ jalr   $t9
 /* 00BC */ addiu  $a1, $a1, -0x1
@@ -97,7 +97,7 @@ glabel DIM2IceFloe_setup
 /* 00D4 */ lb     $t2, 0x18($t1)
 /* 00D8 */ sll    $t3, $t2, 8
 /* 00DC */ sh     $t3, 0x0($s1)
-/* 00E0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00E0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lh     $v1, 0x46($s1)
@@ -114,7 +114,7 @@ glabel DIM2IceFloe_setup
 /* 0118 */ b      .L1A0
 /* 011C */ nop
 .L120:
-/* 0120 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0120 */ lw     $t9, GOT_mathRnd($gp)
 /* 0124 */ or     $a0, $zero, $zero
 /* 0128 */ addiu  $a1, $zero, 0x28
 /* 012C */ jalr   $t9
@@ -131,7 +131,7 @@ glabel DIM2IceFloe_setup
 /* 0158 */ b      .L1DC
 /* 015C */ swc1   $f10, 0xAC($s0)
 .L160:
-/* 0160 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0160 */ lw     $t9, GOT_mathRnd($gp)
 /* 0164 */ or     $a0, $zero, $zero
 /* 0168 */ addiu  $a1, $zero, 0x32
 /* 016C */ jalr   $t9
@@ -148,7 +148,7 @@ glabel DIM2IceFloe_setup
 /* 0198 */ b      .L1DC
 /* 019C */ swc1   $f8, 0xAC($s0)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01A4 */ or     $a0, $zero, $zero
 /* 01A8 */ addiu  $a1, $zero, 0x28
 /* 01AC */ jalr   $t9
@@ -319,7 +319,7 @@ glabel DIM2IceFloe_control
 /* 0414 */ nop
 .L418:
 /* 0418 */ sh     $t4, 0xB4($s0)
-/* 041C */ lw     $t9, GOT_func_80016110($gp)
+/* 041C */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0420 */ ctc1   $t3, $31
 /* 0424 */ lh     $a0, 0xB4($s0)
 /* 0428 */ jalr   $t9

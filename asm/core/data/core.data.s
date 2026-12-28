@@ -640,169 +640,210 @@ dlabel D_8008C96C
     /* 8D573 8008C973 */ .byte 0x00
 enddlabel D_8008C96C
 
-dlabel D_8008C974
+/* DLL 28 */
+dlabel gDLL_screenfade
     /* 8D574 8008C974 00000000 */ .word 0x00000000
-enddlabel D_8008C974
+enddlabel gDLL_screenfade
 
-dlabel D_8008C978
+/* DLL 2 */
+dlabel gDLL_camcontrol
     /* 8D578 8008C978 00000000 */ .word 0x00000000
-enddlabel D_8008C978
+enddlabel gDLL_camcontrol
 
-dlabel D_8008C97C
+/* DLL 3 */
+dlabel gDLL_animseq
     /* 8D57C 8008C97C 00000000 */ .word 0x00000000
-enddlabel D_8008C97C
+enddlabel gDLL_animseq
 
-dlabel D_8008C980
+/* DLL 7 */
+dlabel gDLL_newday
     /* 8D580 8008C980 00000000 */ .word 0x00000000
-enddlabel D_8008C980
+enddlabel gDLL_newday
 
-dlabel D_8008C984
+/* DLL 8 */
+dlabel gDLL_newfog
     /* 8D584 8008C984 00000000 */ .word 0x00000000
-enddlabel D_8008C984
+enddlabel gDLL_newfog
 
-dlabel D_8008C988
+/* DLL 9 */
+dlabel gDLL_newclouds
     /* 8D588 8008C988 00000000 */ .word 0x00000000
-enddlabel D_8008C988
+enddlabel gDLL_newclouds
 
-dlabel D_8008C98C
+/* DLL 10 */
+dlabel gDLL_newstars
     /* 8D58C 8008C98C 00000000 */ .word 0x00000000
-enddlabel D_8008C98C
+enddlabel gDLL_newstars
 
-dlabel D_8008C990
+/* DLL 12 */
+dlabel gDLL_minic
     /* 8D590 8008C990 00000000 */ .word 0x00000000
-enddlabel D_8008C990
+enddlabel gDLL_minic
 
-dlabel D_8008C994
+/* DLL 1 */
+dlabel gDLL_hud
     /* 8D594 8008C994 00000000 */ .word 0x00000000
-enddlabel D_8008C994
+enddlabel gDLL_hud
 
-dlabel D_8008C998
+/* DLL 4 */
+dlabel gDLL_race
     /* 8D598 8008C998 00000000 */ .word 0x00000000
-enddlabel D_8008C998
+enddlabel gDLL_race
 
-dlabel D_8008C99C
+/* DLL 5 */
+dlabel gDLL_amseq
     /* 8D59C 8008C99C 00000000 */ .word 0x00000000
-enddlabel D_8008C99C
+enddlabel gDLL_amseq
 
-dlabel D_8008C9A0
+/* Second copy of DLL 5 */
+dlabel gDLL_amseq2
     /* 8D5A0 8008C9A0 00000000 */ .word 0x00000000
-enddlabel D_8008C9A0
+enddlabel gDLL_amseq2
 
-dlabel D_8008C9A4
+/* DLL 6 */
+dlabel gDLL_amsfx
     /* 8D5A4 8008C9A4 00000000 */ .word 0x00000000
-enddlabel D_8008C9A4
+enddlabel gDLL_amsfx
 
-dlabel D_8008C9A8
+/* DLL 11 */
+dlabel gDLL_newlfx
     /* 8D5A8 8008C9A8 00000000 */ .word 0x00000000
-enddlabel D_8008C9A8
+enddlabel gDLL_newlfx
 
-dlabel D_8008C9AC
+/* DLL 57 */
+dlabel gDLL_dll57
     /* 8D5AC 8008C9AC 00000000 */ .word 0x00000000
-enddlabel D_8008C9AC
+enddlabel gDLL_dll57
 
-dlabel D_8008C9B0
+/* DLL 58 */
+dlabel gDLL_dll58
     /* 8D5B0 8008C9B0 00000000 */ .word 0x00000000
-enddlabel D_8008C9B0
+enddlabel gDLL_dll58
 
-dlabel D_8008C9B4
+/* DLL 13 */
+dlabel gDLL_expgfx
     /* 8D5B4 8008C9B4 00000000 */ .word 0x00000000
-enddlabel D_8008C9B4
+enddlabel gDLL_expgfx
 
-dlabel D_8008C9B8
+/* DLL 14 */
+dlabel gDLL_modgfx
     /* 8D5B8 8008C9B8 00000000 */ .word 0x00000000
-enddlabel D_8008C9B8
+enddlabel gDLL_modgfx
 
-dlabel D_8008C9BC
+/* DLL 15 */
+dlabel gDLL_projgfx
     /* 8D5BC 8008C9BC 00000000 */ .word 0x00000000
-enddlabel D_8008C9BC
+enddlabel gDLL_projgfx
 
-dlabel D_8008C9C0
+/* DLL 16 */
+dlabel gDLL_partfx_old
     /* 8D5C0 8008C9C0 00000000 */ .word 0x00000000
-enddlabel D_8008C9C0
+enddlabel gDLL_partfx_old
 
-dlabel D_8008C9C4
+/* DLL 17 */
+dlabel gDLL_partfx
     /* 8D5C4 8008C9C4 00000000 */ .word 0x00000000
-enddlabel D_8008C9C4
+enddlabel gDLL_partfx
 
-dlabel D_8008C9C8
+/* DLL 18 */
+dlabel gDLL_objfsa
     /* 8D5C8 8008C9C8 00000000 */ .word 0x00000000
-enddlabel D_8008C9C8
+enddlabel gDLL_objfsa
 
-dlabel D_8008C9CC
+/* DLL 20 */
+dlabel gDLL_screen
     /* 8D5CC 8008C9CC 00000000 */ .word 0x00000000
-enddlabel D_8008C9CC
+enddlabel gDLL_screen
 
-dlabel D_8008C9D0
+/* DLL 21 */
+dlabel gDLL_gametext
     /* 8D5D0 8008C9D0 00000000 */ .word 0x00000000
-enddlabel D_8008C9D0
+enddlabel gDLL_gametext
 
-dlabel D_8008C9D4
+/* DLL 22 */
+dlabel gDLL_subtitles
     /* 8D5D4 8008C9D4 00000000 */ .word 0x00000000
-enddlabel D_8008C9D4
+enddlabel gDLL_subtitles
 
-dlabel D_8008C9D8
+/* DLL 23 */
+dlabel gDLL_dll23
     /* 8D5D8 8008C9D8 00000000 */ .word 0x00000000
-enddlabel D_8008C9D8
+enddlabel gDLL_dll23
 
-dlabel D_8008C9DC
+/* DLL 24 */
+dlabel gDLL_waterfx
     /* 8D5DC 8008C9DC 00000000 */ .word 0x00000000
-enddlabel D_8008C9DC
+enddlabel gDLL_waterfx
 
-dlabel D_8008C9E0
+/* DLL 25 */
+dlabel gDLL_walkgroups
     /* 8D5E0 8008C9E0 00000000 */ .word 0x00000000
-enddlabel D_8008C9E0
+enddlabel gDLL_walkgroups
 
-dlabel D_8008C9E4
+/* DLL 26 */
+dlabel gDLL_curves
     /* 8D5E4 8008C9E4 00000000 */ .word 0x00000000
-enddlabel D_8008C9E4
+enddlabel gDLL_curves
 
-dlabel D_8008C9E8
+/* DLL 74 */
+dlabel gDLL_picmenu
     /* 8D5E8 8008C9E8 00000000 */ .word 0x00000000
-enddlabel D_8008C9E8
+enddlabel gDLL_picmenu
 
-dlabel D_8008C9EC
+/* DLL 75 */
+dlabel gDLL_cmdmenu
     /* 8D5EC 8008C9EC 00000000 */ .word 0x00000000
-enddlabel D_8008C9EC
+enddlabel gDLL_cmdmenu
 
-dlabel D_8008C9F0
+/* DLL 27 */
+dlabel gDLL_objcollide
     /* 8D5F0 8008C9F0 00000000 */ .word 0x00000000
-enddlabel D_8008C9F0
+enddlabel gDLL_objcollide
 
-dlabel D_8008C9F4
+/* DLL 29 */
+dlabel gDLL_gameplay
     /* 8D5F4 8008C9F4 00000000 */ .word 0x00000000
-enddlabel D_8008C9F4
+enddlabel gDLL_gameplay
 
-dlabel D_8008C9F8
+/* DLL 56 */
+dlabel gDLL_dll56
     /* 8D5F8 8008C9F8 00000000 */ .word 0x00000000
-enddlabel D_8008C9F8
+enddlabel gDLL_dll56
 
-dlabel D_8008C9FC
+/* DLL 30 */
+dlabel gDLL_tasktext
     /* 8D5FC 8008C9FC 00000000 */ .word 0x00000000
-enddlabel D_8008C9FC
+enddlabel gDLL_tasktext
 
-dlabel D_8008CA00
+/* DLL 31 */
+dlabel gDLL_savegame
     /* 8D600 8008CA00 00000000 */ .word 0x00000000
-enddlabel D_8008CA00
+enddlabel gDLL_savegame
 
-dlabel D_8008CA04
+/* DLL 76 */
+dlabel gDLL_dll76
     /* 8D604 8008CA04 00000000 */ .word 0x00000000
-enddlabel D_8008CA04
+enddlabel gDLL_dll76
 
-dlabel D_8008CA08
+/* DLL 32 */
+dlabel gDLL_scaledump
     /* 8D608 8008CA08 00000000 */ .word 0x00000000
-enddlabel D_8008CA08
+enddlabel gDLL_scaledump
 
-dlabel D_8008CA0C
+/* DLL 33 */
+dlabel gDLL_baddiecontrol
     /* 8D60C 8008CA0C 00000000 */ .word 0x00000000
-enddlabel D_8008CA0C
+enddlabel gDLL_baddiecontrol
 
-dlabel D_8008CA10
+/* DLL 59 */
+dlabel gDLL_dll59
     /* 8D610 8008CA10 00000000 */ .word 0x00000000
-enddlabel D_8008CA10
+enddlabel gDLL_dll59
 
-dlabel D_8008CA14
+/* DLL 54 */
+dlabel gDLL_dll54
     /* 8D614 8008CA14 00000000 */ .word 0x00000000
-enddlabel D_8008CA14
+enddlabel gDLL_dll54
 
 dlabel D_8008CA18
     /* 8D618 8008CA18 FFFFFFFF */ .word 0xFFFFFFFF

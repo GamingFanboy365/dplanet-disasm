@@ -18,9 +18,9 @@ dll_got
 got_import func_80023914, 0x10
 got_import func_80016298, 0x14
 got_import D_8008C958, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
-got_import D_8008C9B4, 0x24
+got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word WL_Worm_control
     .word WL_Worm_free
@@ -218,7 +218,7 @@ glabel WL_Worm_control
 /* 029C */ nop
 /* 02A0 */ blez   $v1, .L33C
 /* 02A4 */ or     $s0, $zero, $zero
-/* 02A8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 02A8 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L2AC:
 /* 02AC */ lw     $t1, 0x0($s1)
 /* 02B0 */ lh     $a1, 0x4($s2)
@@ -228,7 +228,7 @@ glabel WL_Worm_control
 /* 02C0 */ lw     $t2, 0x0($t1)
 /* 02C4 */ or     $a0, $s3, $zero
 /* 02C8 */ or     $a2, $zero, $zero
-/* 02CC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 02CC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 02D0 */ addiu  $a3, $zero, 0x4
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
@@ -242,7 +242,7 @@ glabel WL_Worm_control
 /* 02F8 */ b      .L340
 /* 02FC */ negu   $t8, $v1
 .L300:
-/* 0300 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0300 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0304 */ lh     $a1, 0x4($s2)
 /* 0308 */ addiu  $t5, $zero, -0x1
 /* 030C */ lw     $t6, 0x0($s1)
@@ -251,7 +251,7 @@ glabel WL_Worm_control
 /* 0318 */ lw     $t7, 0x0($t6)
 /* 031C */ or     $a0, $s3, $zero
 /* 0320 */ or     $a2, $zero, $zero
-/* 0324 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0324 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0328 */ addiu  $a3, $zero, 0x4
 /* 032C */ jalr   $t9
 /* 0330 */ nop
@@ -306,10 +306,10 @@ glabel WL_Worm_free
 /* 03BC */ sw     $ra, 0x1C($sp)
 /* 03C0 */ sw     $gp, 0x18($sp)
 /* 03C4 */ sw     $a1, 0x24($sp)
-/* 03C8 */ lw     $t6, GOT_D_8008C9B4($gp)
+/* 03C8 */ lw     $t6, GOT_gDLL_expgfx($gp)
 /* 03CC */ lw     $t6, 0x0($t6)
 /* 03D0 */ lw     $t7, 0x0($t6)
-/* 03D4 */ lw     $t9, 0x18($t7)  # D_8008C9B4[5]
+/* 03D4 */ lw     $t9, 0x18($t7)  # gDLL_expgfx[5]
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ lw     $gp, 0x18($sp)

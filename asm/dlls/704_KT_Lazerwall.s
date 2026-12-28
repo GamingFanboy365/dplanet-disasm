@@ -19,10 +19,10 @@ got_import dllLoad, 0x10
 got_import func_800147EC, 0x14
 got_import func_80014670, 0x18
 got_import D_8008C958, 0x1C
-got_import D_8008C9C4, 0x20
-got_import func_800155C4, 0x24
-got_import D_8008C9A4, 0x28
-got_import D_8008C9B8, 0x2C
+got_import gDLL_partfx, 0x20
+got_import mathRnd, 0x24
+got_import gDLL_amsfx, 0x28
+got_import gDLL_modgfx, 0x2C
 got_import dllFree, 0x30
 dll_gp_relocs
     .word KT_Lazerwall_setup
@@ -236,7 +236,7 @@ glabel KT_Lazerwall_control
 /* 02E8 */ addiu  $a3, $zero, 0x4
 /* 02EC */ lw     $gp, 0x38($sp)
 .L2F0:
-/* 02F0 */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 02F0 */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 02F4 */ addiu  $t8, $zero, -0x1
 /* 02F8 */ sw     $t8, 0x10($sp)
 /* 02FC */ lw     $t0, 0x0($s0)
@@ -245,7 +245,7 @@ glabel KT_Lazerwall_control
 /* 0308 */ lw     $t1, 0x0($t0)
 /* 030C */ addiu  $a1, $zero, 0x47E
 /* 0310 */ or     $a2, $zero, $zero
-/* 0314 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 0314 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 0318 */ addiu  $a3, $zero, 0x2
 /* 031C */ jalr   $t9
 /* 0320 */ nop
@@ -263,7 +263,7 @@ glabel KT_Lazerwall_control
 /* 034C */ lw     $t5, 0x0($t4)
 /* 0350 */ or     $a0, $s3, $zero
 /* 0354 */ addiu  $a1, $zero, 0x48C
-/* 0358 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0358 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 035C */ or     $a2, $zero, $zero
 /* 0360 */ addiu  $a3, $zero, 0x2
 /* 0364 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel KT_Lazerwall_control
 /* 0374 */ addiu  $v1, $v1, -0x1
 /* 0378 */ bnel   $v1, $zero, .L334
 /* 037C */ lw     $t4, 0x0($s0)
-/* 0380 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0380 */ lw     $t9, GOT_mathRnd($gp)
 /* 0384 */ addiu  $a0, $zero, 0x1
 /* 0388 */ addiu  $a1, $zero, 0x3C
 /* 038C */ jalr   $t9
@@ -285,7 +285,7 @@ glabel KT_Lazerwall_control
 /* 03A4 */ swc1   $f10, 0x10($s2)
 /* 03A8 */ andi   $t6, $v1, 0x4
 .L3AC:
-/* 03AC */ lw     $s0, GOT_D_8008C9C4($gp)
+/* 03AC */ lw     $s0, GOT_gDLL_partfx($gp)
 /* 03B0 */ beqz   $t6, .L4CC
 /* 03B4 */ addiu  $s1, $sp, 0x44
 /* 03B8 */ lw     $t8, 0x0($s0)
@@ -296,7 +296,7 @@ glabel KT_Lazerwall_control
 /* 03CC */ lw     $t0, 0x0($t8)
 /* 03D0 */ or     $a0, $s3, $zero
 /* 03D4 */ addiu  $a1, $zero, 0x48C
-/* 03D8 */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 03D8 */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 03DC */ or     $a2, $zero, $zero
 /* 03E0 */ addiu  $a3, $zero, 0x2
 /* 03E4 */ jalr   $t9
@@ -310,7 +310,7 @@ glabel KT_Lazerwall_control
 /* 0404 */ lw     $t4, 0x0($t3)
 /* 0408 */ lw     $gp, 0x38($sp)
 /* 040C */ or     $a0, $s3, $zero
-/* 0410 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0410 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0414 */ addiu  $a1, $zero, 0x48C
 /* 0418 */ or     $a2, $zero, $zero
 /* 041C */ jalr   $t9
@@ -320,7 +320,7 @@ glabel KT_Lazerwall_control
 /* 042C */ andi   $t6, $t5, 0x4
 /* 0430 */ bnel   $t6, $zero, .L4D0
 /* 0434 */ lbu    $v1, 0x0($s2)
-/* 0438 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0438 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 043C */ sw     $zero, 0x10($sp)
 /* 0440 */ sw     $zero, 0x14($sp)
 /* 0444 */ lw     $t7, 0x0($t7)
@@ -329,7 +329,7 @@ glabel KT_Lazerwall_control
 /* 0450 */ lw     $t8, 0x0($t7)
 /* 0454 */ addiu  $a1, $zero, 0x694
 /* 0458 */ addiu  $a2, $zero, 0x7F
-/* 045C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 045C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0460 */ or     $a3, $zero, $zero
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
@@ -342,7 +342,7 @@ glabel KT_Lazerwall_control
 /* 0484 */ lui    $at, 0x3F00
 /* 0488 */ mtc1   $at, $f8
 /* 048C */ mtc1   $t1, $f16
-/* 0490 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 0490 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 0494 */ lui    $at, 0x3F80
 /* 0498 */ cvt.s.w $f18, $f16
 /* 049C */ lw     $t2, 0x0($t2)
@@ -350,7 +350,7 @@ glabel KT_Lazerwall_control
 /* 04A4 */ or     $a0, $v0, $zero
 /* 04A8 */ lw     $t3, 0x0($t2)
 /* 04AC */ div.s  $f6, $f18, $f4
-/* 04B0 */ lw     $t9, 0x18($t3)  # D_8008C9A4[5]
+/* 04B0 */ lw     $t9, 0x18($t3)  # gDLL_amsfx[5]
 /* 04B4 */ mul.s  $f10, $f6, $f8
 /* 04B8 */ add.s  $f18, $f10, $f16
 /* 04BC */ mfc1   $a1, $f18
@@ -371,7 +371,7 @@ glabel KT_Lazerwall_control
 /* 04F0 */ lw     $t7, 0x0($t6)
 /* 04F4 */ or     $a0, $s3, $zero
 /* 04F8 */ addiu  $a1, $zero, 0x48C
-/* 04FC */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 04FC */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 0500 */ or     $a2, $zero, $zero
 /* 0504 */ addiu  $a3, $zero, 0x2
 /* 0508 */ jalr   $t9
@@ -385,7 +385,7 @@ glabel KT_Lazerwall_control
 /* 0528 */ lw     $t2, 0x0($t1)
 /* 052C */ lw     $gp, 0x38($sp)
 /* 0530 */ or     $a0, $s3, $zero
-/* 0534 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0534 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0538 */ addiu  $a1, $zero, 0x48C
 /* 053C */ or     $a2, $zero, $zero
 /* 0540 */ jalr   $t9
@@ -401,7 +401,7 @@ glabel KT_Lazerwall_control
 /* 0564 */ andi   $t5, $t4, 0x8
 /* 0568 */ beql   $t5, $zero, .L5B0
 /* 056C */ lwc1   $f0, 0x10($s2)
-/* 0570 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0570 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0574 */ sw     $zero, 0x10($sp)
 /* 0578 */ sw     $zero, 0x14($sp)
 /* 057C */ lw     $t6, 0x0($t6)
@@ -410,7 +410,7 @@ glabel KT_Lazerwall_control
 /* 0588 */ lw     $t7, 0x0($t6)
 /* 058C */ addiu  $a1, $zero, 0x696
 /* 0590 */ addiu  $a2, $zero, 0x7F
-/* 0594 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0594 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0598 */ or     $a3, $zero, $zero
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
@@ -434,7 +434,7 @@ glabel KT_Lazerwall_control
 /* 05E4 */ nop
 /* 05E8 */ bc1fl  .L638
 /* 05EC */ lw     $ra, 0x3C($sp)
-/* 05F0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 05F0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 05F4 */ sw     $zero, 0x10($sp)
 /* 05F8 */ sw     $zero, 0x14($sp)
 /* 05FC */ lw     $t8, 0x0($t8)
@@ -443,7 +443,7 @@ glabel KT_Lazerwall_control
 /* 0608 */ lw     $t0, 0x0($t8)
 /* 060C */ addiu  $a1, $zero, 0x695
 /* 0610 */ addiu  $a2, $zero, 0x7F
-/* 0614 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 0614 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 0618 */ or     $a3, $zero, $zero
 /* 061C */ jalr   $t9
 /* 0620 */ nop
@@ -491,12 +491,12 @@ glabel KT_Lazerwall_free
 /* 069C */ lw     $a1, 0x4($v0)
 /* 06A0 */ beql   $a1, $zero, .L6D4
 /* 06A4 */ lw     $a0, 0x8($v0)
-/* 06A8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 06A8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 06AC */ sw     $v0, 0x24($sp)
 /* 06B0 */ or     $a0, $a1, $zero
 /* 06B4 */ lw     $t7, 0x0($t7)
 /* 06B8 */ lw     $t8, 0x0($t7)
-/* 06BC */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 06BC */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 06C0 */ jalr   $t9
 /* 06C4 */ nop
 /* 06C8 */ lw     $gp, 0x18($sp)
@@ -505,19 +505,19 @@ glabel KT_Lazerwall_free
 .L6D4:
 /* 06D4 */ beqz   $a0, .L6F8
 /* 06D8 */ nop
-/* 06DC */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 06DC */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 06E0 */ lw     $t0, 0x0($t0)
 /* 06E4 */ lw     $t1, 0x0($t0)
-/* 06E8 */ lw     $t9, 0x1C($t1)  # D_8008C9A4[6]
+/* 06E8 */ lw     $t9, 0x1C($t1)  # gDLL_amsfx[6]
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ lw     $gp, 0x18($sp)
 .L6F8:
-/* 06F8 */ lw     $t2, GOT_D_8008C9B8($gp)
+/* 06F8 */ lw     $t2, GOT_gDLL_modgfx($gp)
 /* 06FC */ lw     $a0, 0x28($sp)
 /* 0700 */ lw     $t2, 0x0($t2)
 /* 0704 */ lw     $t3, 0x0($t2)
-/* 0708 */ lw     $t9, 0x18($t3)  # D_8008C9B8[5]
+/* 0708 */ lw     $t9, 0x18($t3)  # gDLL_modgfx[5]
 /* 070C */ jalr   $t9
 /* 0710 */ nop
 /* 0714 */ lw     $gp, 0x18($sp)

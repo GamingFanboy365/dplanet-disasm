@@ -20,11 +20,11 @@ got_import D_8008CA24, 0x14
 got_import func_80023914, 0x18
 got_import func_80016298, 0x1C
 got_import D_8008C958, 0x20
-got_import D_8008C9C8, 0x24
+got_import gDLL_objfsa, 0x24
 got_import func_80032A08, 0x28
 got_import func_80035000, 0x2C
-got_import func_800156B8, 0x30
-got_import func_80014ED0, 0x34
+got_import mtxfFromTransform, 0x30
+got_import mtxfTransformPoint, 0x34
 got_import func_8004D844, 0x38
 got_import func_80023D30, 0x3C
 dll_gp_relocs
@@ -172,7 +172,7 @@ glabel WCQueenEarthWal_control
 /* 01D4 */ lw     $gp, 0x28($sp)
 /* 01D8 */ swc1   $f0, 0x828($s0)
 /* 01DC */ or     $a0, $s1, $zero
-/* 01E0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 01E0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 01E4 */ lw     $t6, GOT_bss($gp)
 /* 01E8 */ lw     $t7, GOT_bss($gp)
 /* 01EC */ lw     $t8, 0x0($t8)
@@ -184,7 +184,7 @@ glabel WCQueenEarthWal_control
 /* 0204 */ lw     $t9, 0x0($t8)
 /* 0208 */ lwc1   $f2, 0x0($at)
 /* 020C */ or     $a1, $s0, $zero
-/* 0210 */ lw     $t9, 0x8($t9)  # D_8008C9C8[1]
+/* 0210 */ lw     $t9, 0x8($t9)  # gDLL_objfsa[1]
 /* 0214 */ mfc1   $a2, $f2
 /* 0218 */ mfc1   $a3, $f2
 /* 021C */ jalr   $t9
@@ -293,7 +293,7 @@ glabel WCQueenEarthWal_func_358
 /* 0370 */ sw     $ra, 0x2C($sp)
 /* 0374 */ sw     $gp, 0x28($sp)
 /* 0378 */ lwc1   $f4, 0xC($s0)
-/* 037C */ lw     $t9, GOT_func_800156B8($gp)
+/* 037C */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0380 */ lui    $at, 0x3F80
 /* 0384 */ swc1   $f4, 0x8C($sp)
 /* 0388 */ lwc1   $f6, 0x10($s0)
@@ -315,7 +315,7 @@ glabel WCQueenEarthWal_func_358
 /* 03C8 */ mtc1   $zero, $f0
 /* 03CC */ addiu  $t9, $sp, 0x3C
 /* 03D0 */ sw     $t9, 0x10($sp)
-/* 03D4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 03D4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 03D8 */ addiu  $t0, $sp, 0x38
 /* 03DC */ addiu  $t1, $sp, 0x34
 /* 03E0 */ mfc1   $a1, $f0
@@ -399,14 +399,14 @@ glabel WCQueenEarthWal_func_4D0
 /* 04F4 */ beql   $t6, $zero, .L534
 /* 04F8 */ lui    $at, 0x42C8
 /* 04FC */ lbu    $t7, 0x7F5($v0)
-/* 0500 */ lw     $t9, GOT_D_8008C9C8($gp)
+/* 0500 */ lw     $t9, GOT_gDLL_objfsa($gp)
 /* 0504 */ addiu  $a2, $zero, 0x1
 /* 0508 */ ori    $t8, $t7, 0x1
 /* 050C */ sb     $t8, 0x7F5($v0)
 /* 0510 */ lw     $t9, 0x0($t9)
 /* 0514 */ sw     $v0, 0x24($sp)
 /* 0518 */ lw     $t0, 0x0($t9)
-/* 051C */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 051C */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $gp, 0x18($sp)

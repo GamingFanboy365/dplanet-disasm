@@ -15,7 +15,7 @@ dll_export CrackAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
+got_import mathRnd, 0x10
 got_import func_80014670, 0x14
 got_import func_8004A528, 0x18
 got_import mmAlloc, 0x1C
@@ -27,15 +27,15 @@ got_import func_80044BB0, 0x30
 got_import func_800147EC, 0x34
 got_import func_80031700, 0x38
 got_import D_8008C958, 0x3C
-got_import D_8008C9C4, 0x40
-got_import D_8008C9A8, 0x44
+got_import gDLL_partfx, 0x40
+got_import gDLL_newlfx, 0x44
 got_import mmFree, 0x48
 got_import D_80092A74, 0x4C
 got_import func_8001647C, 0x50
-got_import func_80016144, 0x54
-got_import func_80016110, 0x58
+got_import sinCosF_B, 0x54
+got_import sinCosF_A, 0x58
 got_import func_80023914, 0x5C
-got_import D_8008C9A4, 0x60
+got_import gDLL_amsfx, 0x60
 got_import func_8003168C, 0x64
 dll_gp_relocs
     .word CrackAnimator_setup
@@ -91,7 +91,7 @@ glabel CrackAnimator_setup
 /* 0088 */ sh     $t0, 0x3C($s0)
 /* 008C */ sh     $t1, 0x3E($s0)
 /* 0090 */ sh     $t9, 0x3A($s0)
-/* 0094 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0094 */ lw     $t9, GOT_mathRnd($gp)
 /* 0098 */ addiu  $a1, $zero, 0x5
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -106,7 +106,7 @@ glabel CrackAnimator_setup
 /* 00C4 */ swc1   $f0, 0x28($s0)
 /* 00C8 */ mul.s  $f16, $f8, $f10
 /* 00CC */ swc1   $f16, 0x24($s0)
-/* 00D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ mtc1   $v0, $f18
@@ -514,9 +514,9 @@ glabel CrackAnimator_control
 /* 06C0 */ blezl  $t6, .L7B8
 /* 06C4 */ lwc1   $f18, 0x1C($s0)
 /* 06C8 */ sh     $t6, 0x74($sp)
-/* 06CC */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 06CC */ lw     $s3, GOT_gDLL_partfx($gp)
 .L6D0:
-/* 06D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 06D4 */ addiu  $a0, $zero, -0x5
 /* 06D8 */ addiu  $a1, $zero, 0x5
 /* 06DC */ jalr   $t9
@@ -525,7 +525,7 @@ glabel CrackAnimator_control
 /* 06E8 */ lw     $gp, 0x38($sp)
 /* 06EC */ or     $a0, $s2, $zero
 /* 06F0 */ cvt.s.w $f6, $f16
-/* 06F4 */ lw     $t9, GOT_func_800155C4($gp)
+/* 06F4 */ lw     $t9, GOT_mathRnd($gp)
 /* 06F8 */ addiu  $a1, $zero, 0xA
 /* 06FC */ jalr   $t9
 /* 0700 */ swc1   $f6, 0x68($sp)
@@ -533,7 +533,7 @@ glabel CrackAnimator_control
 /* 0708 */ lw     $gp, 0x38($sp)
 /* 070C */ or     $a0, $zero, $zero
 /* 0710 */ cvt.s.w $f4, $f18
-/* 0714 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0714 */ lw     $t9, GOT_mathRnd($gp)
 /* 0718 */ swc1   $f4, 0x6C($sp)
 /* 071C */ lwc1   $f8, 0x18($s0)
 /* 0720 */ trunc.w.s $f10, $f8
@@ -553,7 +553,7 @@ glabel CrackAnimator_control
 /* 0758 */ lw     $t6, 0x0($t9)
 /* 075C */ or     $a2, $s4, $zero
 /* 0760 */ or     $a3, $zero, $zero
-/* 0764 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0764 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ lw     $t8, 0x0($s3)
@@ -563,7 +563,7 @@ glabel CrackAnimator_control
 /* 0780 */ lw     $t6, 0x0($t8)
 /* 0784 */ lw     $gp, 0x38($sp)
 /* 0788 */ or     $a0, $s5, $zero
-/* 078C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 078C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0790 */ addiu  $a1, $zero, 0x283
 /* 0794 */ or     $a2, $s4, $zero
 /* 0798 */ jalr   $t9
@@ -584,7 +584,7 @@ glabel CrackAnimator_control
 /* 07CC */ lui    $at, 0x442F
 /* 07D0 */ mtc1   $t8, $f8
 /* 07D4 */ mtc1   $at, $f18
-/* 07D8 */ lw     $s3, GOT_D_8008C9C4($gp)
+/* 07D8 */ lw     $s3, GOT_gDLL_partfx($gp)
 /* 07DC */ cvt.s.w $f10, $f8
 /* 07E0 */ addiu  $s4, $sp, 0x5C
 /* 07E4 */ or     $s1, $zero, $zero
@@ -605,7 +605,7 @@ glabel CrackAnimator_control
 /* 081C */ lw     $t7, 0x0($s0)
 /* 0820 */ sh     $v0, 0x74($sp)
 .L824:
-/* 0824 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0824 */ lw     $t9, GOT_mathRnd($gp)
 /* 0828 */ addiu  $a0, $zero, -0x2
 /* 082C */ addiu  $a1, $zero, 0x2
 /* 0830 */ jalr   $t9
@@ -614,7 +614,7 @@ glabel CrackAnimator_control
 /* 083C */ lw     $gp, 0x38($sp)
 /* 0840 */ or     $a0, $s2, $zero
 /* 0844 */ cvt.s.w $f16, $f10
-/* 0848 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0848 */ lw     $t9, GOT_mathRnd($gp)
 /* 084C */ addiu  $a1, $zero, 0x3
 /* 0850 */ jalr   $t9
 /* 0854 */ swc1   $f16, 0x68($sp)
@@ -622,7 +622,7 @@ glabel CrackAnimator_control
 /* 085C */ lw     $gp, 0x38($sp)
 /* 0860 */ or     $a0, $zero, $zero
 /* 0864 */ cvt.s.w $f18, $f6
-/* 0868 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0868 */ lw     $t9, GOT_mathRnd($gp)
 /* 086C */ swc1   $f18, 0x6C($sp)
 /* 0870 */ lwc1   $f4, 0x18($s0)
 /* 0874 */ trunc.w.s $f8, $f4
@@ -642,13 +642,13 @@ glabel CrackAnimator_control
 /* 08AC */ lw     $t8, 0x0($t7)
 /* 08B0 */ or     $a2, $s4, $zero
 /* 08B4 */ or     $a3, $zero, $zero
-/* 08B8 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 08B8 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 08BC */ jalr   $t9
 /* 08C0 */ nop
 /* 08C4 */ lw     $gp, 0x38($sp)
 /* 08C8 */ or     $a0, $zero, $zero
 /* 08CC */ addiu  $a1, $zero, 0x8
-/* 08D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 08D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
 /* 08DC */ bnez   $v0, .L918
@@ -660,14 +660,14 @@ glabel CrackAnimator_control
 /* 08F4 */ lw     $t8, 0x0($t7)
 /* 08F8 */ or     $a0, $s5, $zero
 /* 08FC */ addiu  $a1, $zero, 0x282
-/* 0900 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0900 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0904 */ or     $a2, $s4, $zero
 /* 0908 */ or     $a3, $zero, $zero
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x38($sp)
 .L918:
-/* 0918 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0918 */ lw     $t9, GOT_mathRnd($gp)
 /* 091C */ or     $a0, $zero, $zero
 /* 0920 */ addiu  $a1, $zero, 0x8
 /* 0924 */ jalr   $t9
@@ -681,7 +681,7 @@ glabel CrackAnimator_control
 /* 0944 */ lw     $t8, 0x0($t7)
 /* 0948 */ or     $a0, $s5, $zero
 /* 094C */ addiu  $a1, $zero, 0x283
-/* 0950 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0950 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0954 */ or     $a2, $s4, $zero
 /* 0958 */ or     $a3, $zero, $zero
 /* 095C */ jalr   $t9
@@ -733,7 +733,7 @@ glabel CrackAnimator_control
 /* 0A04 */ nop
 /* 0A08 */ bc1fl  .LA54
 /* 0A0C */ trunc.w.s $f10, $f2
-/* 0A10 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A10 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A14 */ or     $a0, $s2, $zero
 /* 0A18 */ addiu  $a1, $zero, 0x5
 /* 0A1C */ jalr   $t9
@@ -765,7 +765,7 @@ glabel CrackAnimator_control
 /* 0A7C */ ori    $t9, $t8, 0x1
 /* 0A80 */ sb     $t9, 0x12($s1)
 /* 0A84 */ lw     $s1, 0x0($s0)
-/* 0A88 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 0A88 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 0A8C */ lbu    $t6, 0x13($s1)
 /* 0A90 */ ori    $t7, $t6, 0x8
 /* 0A94 */ sb     $t7, 0x13($s1)
@@ -774,7 +774,7 @@ glabel CrackAnimator_control
 /* 0AA0 */ sw     $s4, 0x14($sp)
 /* 0AA4 */ sw     $zero, 0x10($sp)
 /* 0AA8 */ lw     $t9, 0x0($t8)
-/* 0AAC */ lw     $t9, 0x4($t9)  # D_8008C9A8[0]
+/* 0AAC */ lw     $t9, 0x4($t9)  # gDLL_newlfx[0]
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
 /* 0AB8 */ lw     $s1, 0x0($s0)
@@ -827,7 +827,7 @@ glabel CrackAnimator_control
 /* 0B68 */ nop
 /* 0B6C */ bc1fl  .LBB8
 /* 0B70 */ trunc.w.s $f8, $f2
-/* 0B74 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B74 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B78 */ or     $a0, $s2, $zero
 /* 0B7C */ addiu  $a1, $zero, 0x5
 /* 0B80 */ jalr   $t9
@@ -859,7 +859,7 @@ glabel CrackAnimator_control
 /* 0BE0 */ ori    $t8, $t7, 0x1
 /* 0BE4 */ sb     $t8, 0x12($s1)
 /* 0BE8 */ lw     $s1, 0x4($s0)
-/* 0BEC */ lw     $t7, GOT_D_8008C9A8($gp)
+/* 0BEC */ lw     $t7, GOT_gDLL_newlfx($gp)
 /* 0BF0 */ lbu    $t9, 0x13($s1)
 /* 0BF4 */ ori    $t6, $t9, 0x8
 /* 0BF8 */ sb     $t6, 0x13($s1)
@@ -868,7 +868,7 @@ glabel CrackAnimator_control
 /* 0C04 */ sw     $s4, 0x14($sp)
 /* 0C08 */ sw     $zero, 0x10($sp)
 /* 0C0C */ lw     $t8, 0x0($t7)
-/* 0C10 */ lw     $t9, 0x4($t8)  # D_8008C9A8[0]
+/* 0C10 */ lw     $t9, 0x4($t8)  # gDLL_newlfx[0]
 /* 0C14 */ jalr   $t9
 /* 0C18 */ nop
 /* 0C1C */ lw     $s1, 0x4($s0)
@@ -1111,7 +1111,7 @@ glabel CrackAnimator_free
 /* 0F5C */ lw     $ra, 0x24($sp)
 /* 0F60 */ sb     $t7, 0x12($v0)
 /* 0F64 */ lw     $t8, 0x0($s0)
-/* 0F68 */ lw     $t4, GOT_D_8008C9A8($gp)
+/* 0F68 */ lw     $t4, GOT_gDLL_newlfx($gp)
 /* 0F6C */ or     $a3, $zero, $zero
 /* 0F70 */ sh     $zero, 0xE($t8)
 /* 0F74 */ lw     $t9, 0x0($s0)
@@ -1126,7 +1126,7 @@ glabel CrackAnimator_free
 /* 0F98 */ sw     $zero, 0x10($sp)
 /* 0F9C */ lw     $t5, 0x0($t4)
 /* 0FA0 */ lw     $a1, 0x28($sp)
-/* 0FA4 */ lw     $t9, 0x4($t5)  # D_8008C9A8[0]
+/* 0FA4 */ lw     $t9, 0x4($t5)  # gDLL_newlfx[0]
 /* 0FA8 */ or     $a0, $a1, $zero
 /* 0FAC */ jalr   $t9
 /* 0FB0 */ nop
@@ -1292,7 +1292,7 @@ glabel CrackAnimator_func_11A0
 /* 11EC */ nop
 /* 11F0 */ bc1tl  .L1530
 /* 11F4 */ lw     $ra, 0x2C($sp)
-/* 11F8 */ lw     $t9, GOT_func_80016144($gp)
+/* 11F8 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 11FC */ lh     $a0, 0x0($t6)
 /* 1200 */ swc1   $f16, 0x9C($sp)
 /* 1204 */ jalr   $t9
@@ -1300,7 +1300,7 @@ glabel CrackAnimator_func_11A0
 /* 120C */ lw     $gp, 0x28($sp)
 /* 1210 */ lw     $t7, 0xA0($sp)
 /* 1214 */ swc1   $f0, 0x80($sp)
-/* 1218 */ lw     $t9, GOT_func_80016110($gp)
+/* 1218 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 121C */ lh     $a0, 0x0($t7)
 /* 1220 */ jalr   $t9
 /* 1224 */ nop
@@ -1405,7 +1405,7 @@ glabel CrackAnimator_func_11A0
 /* 13A4 */ nop
 /* 13A8 */ bnez   $v0, .L1514
 /* 13AC */ lw     $gp, 0x28($sp)
-/* 13B0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 13B0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 13B4 */ sw     $zero, 0x10($sp)
 /* 13B8 */ sw     $zero, 0x14($sp)
 /* 13BC */ lw     $t8, 0x0($t8)
@@ -1414,14 +1414,14 @@ glabel CrackAnimator_func_11A0
 /* 13C8 */ lw     $t9, 0x0($t8)
 /* 13CC */ addiu  $a1, $zero, 0x228
 /* 13D0 */ addiu  $a2, $zero, 0x7F
-/* 13D4 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 13D4 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 13D8 */ or     $a3, $zero, $zero
 /* 13DC */ jalr   $t9
 /* 13E0 */ nop
 /* 13E4 */ lw     $gp, 0x28($sp)
 /* 13E8 */ or     $v1, $zero, $zero
 .L13EC:
-/* 13EC */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 13EC */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 13F0 */ addiu  $t0, $zero, -0x1
 /* 13F4 */ sw     $t0, 0x10($sp)
 /* 13F8 */ lw     $t1, 0x0($t1)
@@ -1430,7 +1430,7 @@ glabel CrackAnimator_func_11A0
 /* 1404 */ lw     $t2, 0x0($t1)
 /* 1408 */ or     $a0, $s0, $zero
 /* 140C */ addiu  $a1, $zero, 0x2A9
-/* 1410 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 1410 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 1414 */ or     $a2, $zero, $zero
 /* 1418 */ addiu  $a3, $zero, 0x4
 /* 141C */ jalr   $t9

@@ -15,7 +15,7 @@ dll_export SHLevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008C980, 0x10
+got_import gDLL_newday, 0x10
 dll_gp_relocs
     .word SHLevelControl_setup
     .word SHLevelControl_free
@@ -47,17 +47,17 @@ glabel SHLevelControl_setup
 /* 0038 */ sw     $a0, 0x20($sp)
 /* 003C */ sw     $a2, 0x28($sp)
 /* 0040 */ lhu    $t6, 0xB0($a1)
-/* 0044 */ lw     $t8, GOT_D_8008C980($gp)
+/* 0044 */ lw     $t8, GOT_gDLL_newday($gp)
 /* 0048 */ addiu  $a0, $zero, 0x7
 /* 004C */ ori    $t7, $t6, 0x6000
 /* 0050 */ sh     $t7, 0xB0($a1)
 /* 0054 */ lw     $t8, 0x0($t8)
 /* 0058 */ lw     $t9, 0x0($t8)
-/* 005C */ lw     $t9, 0x44($t9)  # D_8008C980[16]
+/* 005C */ lw     $t9, 0x44($t9)  # gDLL_newday[16]
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)
-/* 006C */ lw     $t0, GOT_D_8008C980($gp)
+/* 006C */ lw     $t0, GOT_gDLL_newday($gp)
 /* 0070 */ lw     $a0, GOT_data($gp)
 /* 0074 */ lw     $a1, GOT_data($gp)
 /* 0078 */ lw     $t0, 0x0($t0)
@@ -66,7 +66,7 @@ glabel SHLevelControl_setup
 /* 0084 */ lw     $t1, 0x0($t0)
 /* 0088 */ addiu  $a0, $a0, %lo(data_38)
 /* 008C */ addiu  $a1, $a1, %lo(data_0)
-/* 0090 */ lw     $t9, 0x4C($t1)  # D_8008C980[18]
+/* 0090 */ lw     $t9, 0x4C($t1)  # gDLL_newday[18]
 /* 0094 */ addiu  $a2, $a2, %lo(data_70)
 /* 0098 */ addiu  $a3, $a3, %lo(data_A8)
 /* 009C */ jalr   $t9
@@ -74,25 +74,25 @@ glabel SHLevelControl_setup
 /* 00A4 */ lw     $gp, 0x18($sp)
 /* 00A8 */ or     $a2, $zero, $zero
 /* 00AC */ or     $a3, $zero, $zero
-/* 00B0 */ lw     $t2, GOT_D_8008C980($gp)
+/* 00B0 */ lw     $t2, GOT_gDLL_newday($gp)
 /* 00B4 */ lw     $a0, GOT_data($gp)
 /* 00B8 */ lw     $a1, GOT_data($gp)
 /* 00BC */ lw     $t2, 0x0($t2)
 /* 00C0 */ addiu  $a0, $a0, %lo(data_E0)
 /* 00C4 */ addiu  $a1, $a1, %lo(data_118)
 /* 00C8 */ lw     $t3, 0x0($t2)
-/* 00CC */ lw     $t9, 0x50($t3)  # D_8008C980[19]
+/* 00CC */ lw     $t9, 0x50($t3)  # gDLL_newday[19]
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)
 /* 00DC */ addiu  $a0, $zero, 0x1
 /* 00E0 */ addiu  $a1, $zero, 0xF4
-/* 00E4 */ lw     $t4, GOT_D_8008C980($gp)
+/* 00E4 */ lw     $t4, GOT_gDLL_newday($gp)
 /* 00E8 */ or     $a2, $zero, $zero
 /* 00EC */ or     $a3, $zero, $zero
 /* 00F0 */ lw     $t4, 0x0($t4)
 /* 00F4 */ lw     $t5, 0x0($t4)
-/* 00F8 */ lw     $t9, 0x54($t5)  # D_8008C980[20]
+/* 00F8 */ lw     $t9, 0x54($t5)  # gDLL_newday[20]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x18($sp)
@@ -132,11 +132,11 @@ glabel SHLevelControl_free
 /* 015C */ sw     $gp, 0x18($sp)
 /* 0160 */ sw     $a0, 0x20($sp)
 /* 0164 */ sw     $a1, 0x24($sp)
-/* 0168 */ lw     $t6, GOT_D_8008C980($gp)
+/* 0168 */ lw     $t6, GOT_gDLL_newday($gp)
 /* 016C */ or     $a0, $zero, $zero
 /* 0170 */ lw     $t6, 0x0($t6)
 /* 0174 */ lw     $t7, 0x0($t6)
-/* 0178 */ lw     $t9, 0x44($t7)  # D_8008C980[16]
+/* 0178 */ lw     $t9, 0x44($t7)  # gDLL_newday[16]
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x18($sp)

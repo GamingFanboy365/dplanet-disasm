@@ -19,7 +19,7 @@ dll_header_end
 
 dll_got
 got_import func_80030EF0, 0x10
-got_import func_800155C4, 0x14
+got_import mathRnd, 0x14
 got_import func_80023914, 0x18
 got_import func_80004A60, 0x1C
 got_import func_8001621C, 0x20
@@ -27,19 +27,19 @@ got_import D_8008C958, 0x24
 got_import func_800233F4, 0x28
 got_import func_800213EC, 0x2C
 got_import sqrtf, 0x30
-got_import D_8008C9A4, 0x34
+got_import gDLL_amsfx, 0x34
 got_import func_80060B20, 0x38
-got_import D_8008C9C4, 0x3C
+got_import gDLL_partfx, 0x3C
 got_import D_8008C950, 0x40
 got_import func_800149AC, 0x44
 got_import func_80022338, 0x48
 got_func   LanternFireFly_func_E54, 0x4C
-got_import func_80016110, 0x50
-got_import D_8008C9A8, 0x54
+got_import sinCosF_A, 0x50
+got_import gDLL_newlfx, 0x54
 got_import func_80035000, 0x58
 got_import func_80031080, 0x5C
-got_import D_8008C9B4, 0x60
-got_import func_80015DAC, 0x64
+got_import gDLL_expgfx, 0x60
+got_import vec3fRotate, 0x64
 got_import func_8005B5B8, 0x68
 got_func   LanternFireFly_func_BE0, 0x6C
 got_import func_80014930, 0x70
@@ -126,13 +126,13 @@ glabel LanternFireFly_setup
 /* 00F4 */ sb     $zero, 0x6F($s0)
 /* 00F8 */ swc1   $f6, 0x48($s0)
 /* 00FC */ swc1   $f8, 0x40($s0)
-/* 0100 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0100 */ lw     $t9, GOT_mathRnd($gp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x18($sp)
 /* 0110 */ sh     $v0, 0x6A($s0)
 /* 0114 */ or     $a0, $zero, $zero
-/* 0118 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0118 */ lw     $t9, GOT_mathRnd($gp)
 /* 011C */ ori    $a1, $zero, 0xFDE8
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
@@ -333,7 +333,7 @@ glabel LanternFireFly_control
 /* 03FC */ swc1   $f16, 0xC($v0)
 /* 0400 */ lwc1   $f18, 0x14($s2)
 /* 0404 */ swc1   $f18, 0x10($v0)
-/* 0408 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0408 */ lw     $t9, GOT_mathRnd($gp)
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ lw     $gp, 0x30($sp)
@@ -448,11 +448,11 @@ glabel LanternFireFly_control
 .L5B8:
 /* 05B8 */ or     $v1, $v0, $zero
 .L5BC:
-/* 05BC */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 05BC */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 05C0 */ andi   $a1, $v1, 0xFF
 /* 05C4 */ lw     $t6, 0x0($t6)
 /* 05C8 */ lw     $t7, 0x0($t6)
-/* 05CC */ lw     $t9, 0x14($t7)  # D_8008C9A4[4]
+/* 05CC */ lw     $t9, 0x14($t7)  # gDLL_amsfx[4]
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x30($sp)
@@ -477,7 +477,7 @@ glabel LanternFireFly_control
 .L620:
 /* 0620 */ blez   $t1, .L740
 /* 0624 */ or     $s0, $zero, $zero
-/* 0628 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 0628 */ lw     $s1, GOT_gDLL_partfx($gp)
 .L62C:
 /* 062C */ lw     $t3, 0x0($s1)
 /* 0630 */ addiu  $t2, $zero, -0x1
@@ -486,7 +486,7 @@ glabel LanternFireFly_control
 /* 063C */ lw     $t4, 0x0($t3)
 /* 0640 */ lui    $a3, 0x20
 /* 0644 */ ori    $a3, $a3, 0x1
-/* 0648 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0648 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 064C */ or     $a0, $s2, $zero
 /* 0650 */ addiu  $a1, $zero, 0x1A0
 /* 0654 */ jalr   $t9
@@ -498,7 +498,7 @@ glabel LanternFireFly_control
 /* 066C */ lw     $t7, 0x0($t6)
 /* 0670 */ lui    $a3, 0x20
 /* 0674 */ lw     $gp, 0x30($sp)
-/* 0678 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 0678 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 067C */ ori    $a3, $a3, 0x1
 /* 0680 */ or     $a0, $s2, $zero
 /* 0684 */ addiu  $a1, $zero, 0x19E
@@ -523,7 +523,7 @@ glabel LanternFireFly_control
 /* 06D0 */ b      .L740
 /* 06D4 */ nop
 .L6D8:
-/* 06D8 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 06D8 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 06DC */ addiu  $t0, $zero, -0x1
 /* 06E0 */ sw     $t0, 0x10($sp)
 /* 06E4 */ lw     $t1, 0x0($s1)
@@ -532,7 +532,7 @@ glabel LanternFireFly_control
 /* 06F0 */ lw     $t2, 0x0($t1)
 /* 06F4 */ addiu  $a1, $zero, 0x1BB
 /* 06F8 */ or     $a2, $zero, $zero
-/* 06FC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 06FC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0700 */ addiu  $a3, $zero, 0x1
 /* 0704 */ jalr   $t9
 /* 0708 */ nop
@@ -543,7 +543,7 @@ glabel LanternFireFly_control
 /* 071C */ lw     $t5, 0x0($t4)
 /* 0720 */ lw     $gp, 0x30($sp)
 /* 0724 */ or     $a0, $s2, $zero
-/* 0728 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0728 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 072C */ addiu  $a1, $zero, 0x1BD
 /* 0730 */ or     $a2, $zero, $zero
 /* 0734 */ jalr   $t9
@@ -587,7 +587,7 @@ glabel LanternFireFly_control
 /* 07C4 */ slti   $at, $v1, 0xB4
 /* 07C8 */ beqz   $at, .L830
 /* 07CC */ or     $a0, $v1, $zero
-/* 07D0 */ lw     $t9, GOT_func_80016110($gp)
+/* 07D0 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 07D4 */ sll    $t2, $a0, 27
 /* 07D8 */ lw     $s0, 0xB8($v0)
 /* 07DC */ jalr   $t9
@@ -596,14 +596,14 @@ glabel LanternFireFly_control
 /* 07E8 */ lw     $gp, 0x30($sp)
 /* 07EC */ lw     $t4, 0x108($s0)
 /* 07F0 */ mtc1   $t5, $f18
-/* 07F4 */ lw     $t8, GOT_D_8008C9A8($gp)
+/* 07F4 */ lw     $t8, GOT_gDLL_newlfx($gp)
 /* 07F8 */ or     $a1, $zero, $zero
 /* 07FC */ cvt.s.w $f16, $f18
 /* 0800 */ lw     $t8, 0x0($t8)
 /* 0804 */ lhu    $a0, 0x10($t4)
 /* 0808 */ lw     $t0, 0x0($t8)
 /* 080C */ mul.s  $f8, $f0, $f16
-/* 0810 */ lw     $t9, 0x1C($t0)  # D_8008C9A8[6]
+/* 0810 */ lw     $t9, 0x1C($t0)  # gDLL_newlfx[6]
 /* 0814 */ trunc.w.s $f4, $f8
 /* 0818 */ mfc1   $a2, $f4
 /* 081C */ nop
@@ -689,10 +689,10 @@ glabel LanternFireFly_free
 /* 0928 */ nop
 /* 092C */ lw     $gp, 0x18($sp)
 /* 0930 */ lw     $a0, 0x28($sp)
-/* 0934 */ lw     $t9, GOT_D_8008C9B4($gp)
+/* 0934 */ lw     $t9, GOT_gDLL_expgfx($gp)
 /* 0938 */ lw     $t9, 0x0($t9)
 /* 093C */ lw     $t0, 0x0($t9)
-/* 0940 */ lw     $t9, 0x18($t0)  # D_8008C9B4[5]
+/* 0940 */ lw     $t9, 0x18($t0)  # gDLL_expgfx[5]
 /* 0944 */ jalr   $t9
 /* 0948 */ nop
 /* 094C */ lw     $gp, 0x18($sp)
@@ -770,7 +770,7 @@ glabel LanternFireFly_func_984
 /* 0A4C */ b      .LA88
 /* 0A50 */ swc1   $f4, 0x44($v1)
 .LA54:
-/* 0A54 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A54 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A58 */ addiu  $a0, $zero, 0x3C
 /* 0A5C */ addiu  $a1, $zero, 0x5A
 /* 0A60 */ jalr   $t9
@@ -807,7 +807,7 @@ glabel LanternFireFly_func_AB0
 /* 0AD0 */ mtc1   $zero, $f4
 /* 0AD4 */ lh     $a1, 0x6C($v1)
 /* 0AD8 */ swc1   $f4, 0x34($v1)
-/* 0ADC */ lw     $t9, GOT_func_800155C4($gp)
+/* 0ADC */ lw     $t9, GOT_mathRnd($gp)
 /* 0AE0 */ sw     $v1, 0x44($sp)
 /* 0AE4 */ negu   $a0, $a1
 /* 0AE8 */ jalr   $t9
@@ -828,7 +828,7 @@ glabel LanternFireFly_func_AB0
 /* 0B24 */ swc1   $f16, 0x3C($v1)
 /* 0B28 */ trunc.w.s $f18, $f0
 .LB2C:
-/* 0B2C */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B2C */ lw     $t9, GOT_mathRnd($gp)
 /* 0B30 */ addiu  $a0, $zero, 0x14
 /* 0B34 */ sw     $v1, 0x44($sp)
 /* 0B38 */ mfc1   $a1, $f18
@@ -844,7 +844,7 @@ glabel LanternFireFly_func_AB0
 /* 0B60 */ sub.s  $f10, $f4, $f8
 /* 0B64 */ swc1   $f10, 0x3C($v1)
 .LB68:
-/* 0B68 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B68 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B6C */ addiu  $a0, $zero, 0xBB8
 /* 0B70 */ addiu  $a1, $zero, 0x1388
 /* 0B74 */ jalr   $t9
@@ -857,7 +857,7 @@ glabel LanternFireFly_func_AB0
 /* 0B90 */ mtc1   $at, $f16
 /* 0B94 */ addu   $t2, $t9, $v0
 /* 0B98 */ sh     $t2, 0x68($v1)
-/* 0B9C */ lw     $t9, GOT_func_80015DAC($gp)
+/* 0B9C */ lw     $t9, GOT_vec3fRotate($gp)
 /* 0BA0 */ sh     $zero, 0x30($sp)
 /* 0BA4 */ sh     $zero, 0x2E($sp)
 /* 0BA8 */ swc1   $f0, 0x38($sp)
@@ -1010,7 +1010,7 @@ glabel LanternFireFly_func_C3C
 /* 0DDC */ ori    $t1, $t0, 0x40
 /* 0DE0 */ bnez   $t2, .LE20
 /* 0DE4 */ sb     $t1, 0x74($s1)
-/* 0DE8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0DE8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0DEC */ sw     $zero, 0x10($sp)
 /* 0DF0 */ sw     $zero, 0x14($sp)
 /* 0DF4 */ lw     $t3, 0x0($t3)
@@ -1019,7 +1019,7 @@ glabel LanternFireFly_func_C3C
 /* 0E00 */ lw     $t4, 0x0($t3)
 /* 0E04 */ addiu  $a1, $zero, 0x7F6
 /* 0E08 */ addiu  $a2, $zero, 0x7F
-/* 0E0C */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0E0C */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0E10 */ addiu  $a3, $s1, 0x64
 /* 0E14 */ jalr   $t9
 /* 0E18 */ nop

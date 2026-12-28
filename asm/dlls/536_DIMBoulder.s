@@ -26,7 +26,7 @@ got_import func_80053438, 0x2C
 got_import func_80053750, 0x30
 got_import func_8005509C, 0x34
 got_import sqrtf, 0x38
-got_import D_8008C9A4, 0x3C
+got_import gDLL_amsfx, 0x3C
 got_import func_8004B984, 0x40
 got_import func_80035000, 0x44
 dll_gp_relocs
@@ -314,7 +314,7 @@ glabel DIMBoulder_control
 /* 0404 */ nop
 /* 0408 */ addiu  $t0, $zero, 0x7F
 .L40C:
-/* 040C */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 040C */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0410 */ sw     $zero, 0x10($sp)
 /* 0414 */ sw     $zero, 0x14($sp)
 /* 0418 */ lw     $t1, 0x0($t1)
@@ -324,7 +324,7 @@ glabel DIMBoulder_control
 /* 0428 */ lw     $t2, 0x0($t1)
 /* 042C */ or     $a0, $s0, $zero
 /* 0430 */ addiu  $a1, $zero, 0x111
-/* 0434 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 0434 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 0438 */ andi   $a2, $t0, 0xFF
 /* 043C */ or     $a3, $zero, $zero
 /* 0440 */ jalr   $t9

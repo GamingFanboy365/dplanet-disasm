@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import dllLoad, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import func_800233F4, 0x24
@@ -126,7 +126,7 @@ glabel WGSH_ObjCreator_control
 /* 0144 */ lw     $gp, 0x30($sp)
 /* 0148 */ sw     $zero, 0x10($sp)
 /* 014C */ sw     $zero, 0x14($sp)
-/* 0150 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 0150 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0154 */ sw     $zero, 0x18($sp)
 /* 0158 */ or     $a0, $zero, $zero
 /* 015C */ lw     $t3, 0x0($t3)
@@ -134,7 +134,7 @@ glabel WGSH_ObjCreator_control
 /* 0164 */ addiu  $a2, $zero, 0x7F
 /* 0168 */ lw     $t4, 0x0($t3)
 /* 016C */ or     $a3, $zero, $zero
-/* 0170 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0170 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x30($sp)

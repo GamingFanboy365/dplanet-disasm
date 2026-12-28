@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
 got_import func_80031700, 0x1C
 dll_gp_relocs
@@ -74,13 +74,13 @@ glabel CFPerch_control
 /* 0080 */ nop
 /* 0084 */ bnez   $v0, .LB4
 /* 0088 */ lw     $gp, 0x18($sp)
-/* 008C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 008C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0090 */ or     $a0, $zero, $zero
 /* 0094 */ lw     $a1, 0x20($sp)
 /* 0098 */ lw     $t8, 0x0($t8)
 /* 009C */ addiu  $a2, $zero, -0x1
 /* 00A0 */ lw     $t9, 0x0($t8)
-/* 00A4 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 00A4 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)

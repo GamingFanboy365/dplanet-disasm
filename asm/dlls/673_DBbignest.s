@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
 got_import func_80014670, 0x1C
 got_import func_800311E4, 0x20
@@ -141,13 +141,13 @@ glabel DBbignest_control
 /* 0170 */ lbu    $t7, 0x0($v1)
 /* 0174 */ beql   $t7, $zero, .L1B4
 /* 0178 */ lb     $a0, 0x1E($v0)
-/* 017C */ lw     $t8, GOT_D_8008C97C($gp)
+/* 017C */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0180 */ sw     $v0, 0x20($sp)
 /* 0184 */ sw     $v1, 0x24($sp)
 /* 0188 */ lw     $t8, 0x0($t8)
 /* 018C */ or     $a0, $s0, $zero
 /* 0190 */ lw     $t9, 0x0($t8)
-/* 0194 */ lw     $t9, 0x54($t9)  # D_8008C97C[20]
+/* 0194 */ lw     $t9, 0x54($t9)  # gDLL_animseq[20]
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x18($sp)
@@ -159,12 +159,12 @@ glabel DBbignest_control
 /* 01B4 */ addiu  $at, $zero, -0x1
 /* 01B8 */ beq    $a0, $at, .L1E8
 /* 01BC */ nop
-/* 01C0 */ lw     $t0, GOT_D_8008C97C($gp)
+/* 01C0 */ lw     $t0, GOT_gDLL_animseq($gp)
 /* 01C4 */ sw     $v1, 0x24($sp)
 /* 01C8 */ or     $a1, $s0, $zero
 /* 01CC */ lw     $t0, 0x0($t0)
 /* 01D0 */ lw     $t1, 0x0($t0)
-/* 01D4 */ lw     $t9, 0x48($t1)  # D_8008C97C[17]
+/* 01D4 */ lw     $t9, 0x48($t1)  # gDLL_animseq[17]
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)

@@ -15,17 +15,17 @@ dll_export WG_Triffid_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import sqrtf, 0x30
-got_import D_8008C9C4, 0x34
-got_import D_8008C9C8, 0x38
+got_import gDLL_partfx, 0x34
+got_import gDLL_objfsa, 0x38
 got_import func_80035000, 0x3C
 got_import func_80031080, 0x40
 got_import func_80022338, 0x44
@@ -123,7 +123,7 @@ glabel WG_Triffid_setup
 /* 00F4 */ ori    $t8, $v0, 0x8
 /* 00F8 */ andi   $v0, $t8, 0xFF
 .LFC:
-/* 00FC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 00FC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0100 */ mtc1   $at, $f4
 /* 0104 */ sw     $t0, 0x10($sp)
 /* 0108 */ lw     $t2, 0x0($t2)
@@ -133,7 +133,7 @@ glabel WG_Triffid_setup
 /* 0118 */ lw     $t3, 0x0($t2)
 /* 011C */ or     $a0, $s1, $zero
 /* 0120 */ or     $a2, $s0, $zero
-/* 0124 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0124 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0128 */ addiu  $a3, $zero, 0x4
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -215,7 +215,7 @@ glabel WG_Triffid_control
 /* 0254 */ bnez   $t3, .L2A8
 /* 0258 */ nop
 /* 025C */ lwc1   $f4, 0x8($s0)
-/* 0260 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0260 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0264 */ or     $a1, $s2, $zero
 /* 0268 */ swc1   $f4, 0xC($s2)
 /* 026C */ lwc1   $f6, 0xC($s0)
@@ -226,7 +226,7 @@ glabel WG_Triffid_control
 /* 0280 */ lw     $t4, 0x0($t4)
 /* 0284 */ lb     $a0, 0x2E($s0)
 /* 0288 */ lw     $t5, 0x0($t4)
-/* 028C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 028C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x40($sp)
@@ -234,13 +234,13 @@ glabel WG_Triffid_control
 /* 02A0 */ b      .L694
 /* 02A4 */ sw     $t8, 0xE0($s2)
 .L2A8:
-/* 02A8 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 02A8 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 02AC */ or     $a0, $s2, $zero
 /* 02B0 */ or     $a1, $s4, $zero
 /* 02B4 */ lw     $t6, 0x0($t6)
 /* 02B8 */ or     $a2, $zero, $zero
 /* 02BC */ lw     $t7, 0x0($t6)
-/* 02C0 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 02C0 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ beqz   $v0, .L694
@@ -310,7 +310,7 @@ glabel WG_Triffid_control
 /* 03C0 */ nop
 /* 03C4 */ sw     $t4, 0x10($sp)
 /* 03C8 */ lh     $t5, 0x3A6($s4)
-/* 03CC */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 03CC */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 03D0 */ or     $a0, $s2, $zero
 /* 03D4 */ sw     $t5, 0x14($sp)
 /* 03D8 */ lh     $t8, 0x3A4($s4)
@@ -320,12 +320,12 @@ glabel WG_Triffid_control
 /* 03E8 */ lw     $t7, 0x0($t6)
 /* 03EC */ addiu  $a2, $s4, 0x3B2
 /* 03F0 */ addiu  $a3, $zero, -0x1
-/* 03F4 */ lw     $t9, 0x3C($t7)  # D_8008CA0C[14]
+/* 03F4 */ lw     $t9, 0x3C($t7)  # gDLL_baddiecontrol[14]
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ lw     $gp, 0x40($sp)
 .L404:
-/* 0404 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0404 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0408 */ lh     $a3, 0x39E($s4)
 /* 040C */ sw     $zero, 0x1C($sp)
 /* 0410 */ lw     $t1, 0x0($t1)
@@ -335,7 +335,7 @@ glabel WG_Triffid_control
 /* 0420 */ lw     $t2, 0x0($t1)
 /* 0424 */ addiu  $s0, $s4, 0x34C
 /* 0428 */ or     $a2, $s0, $zero
-/* 042C */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 042C */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 0430 */ or     $a0, $s2, $zero
 /* 0434 */ or     $a1, $s4, $zero
 /* 0438 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel WG_Triffid_control
 /* 0448 */ addiu  $t5, $s4, 0x3A8
 /* 044C */ blezl  $t3, .L5C4
 /* 0450 */ lh     $v0, 0x26C($s4)
-/* 0454 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0454 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0458 */ lh     $a3, 0x39E($s4)
 /* 045C */ lw     $t4, GOT_data($gp)
 /* 0460 */ lw     $t8, 0x0($t8)
@@ -359,7 +359,7 @@ glabel WG_Triffid_control
 /* 0480 */ lw     $t6, 0x0($t8)
 /* 0484 */ or     $a0, $s2, $zero
 /* 0488 */ or     $a1, $s4, $zero
-/* 048C */ lw     $t9, 0x50($t6)  # D_8008CA0C[19]
+/* 048C */ lw     $t9, 0x50($t6)  # gDLL_baddiecontrol[19]
 /* 0490 */ or     $a2, $s0, $zero
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
@@ -381,7 +381,7 @@ glabel WG_Triffid_control
 /* 04D4 */ addiu  $t3, $sp, 0x98
 /* 04D8 */ addu   $t0, $t2, $t3
 /* 04DC */ lh     $t4, 0x0($t0)
-/* 04E0 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 04E0 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 04E4 */ addiu  $t5, $zero, -0x1
 /* 04E8 */ mtc1   $t4, $f4
 /* 04EC */ lw     $t8, 0x0($s1)
@@ -396,7 +396,7 @@ glabel WG_Triffid_control
 /* 0510 */ lw     $t6, 0x0($t8)
 /* 0514 */ addiu  $a1, $zero, 0x323
 /* 0518 */ or     $a2, $s3, $zero
-/* 051C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 051C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lwc1   $f18, 0x6C($sp)
@@ -427,7 +427,7 @@ glabel WG_Triffid_control
 /* 0588 */ lw     $t3, 0x0($t2)
 /* 058C */ or     $a0, $s2, $zero
 /* 0590 */ addiu  $a1, $zero, 0x324
-/* 0594 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 0594 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 0598 */ or     $a2, $s3, $zero
 /* 059C */ addiu  $a3, $zero, 0x2
 /* 05A0 */ jalr   $t9
@@ -445,33 +445,33 @@ glabel WG_Triffid_control
 /* 05CC */ addiu  $at, $zero, 0x2
 /* 05D0 */ beq    $v0, $at, .L608
 /* 05D4 */ nop
-/* 05D8 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 05D8 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 05DC */ or     $a0, $s2, $zero
 /* 05E0 */ or     $a1, $s4, $zero
 /* 05E4 */ lw     $t4, 0x0($t4)
 /* 05E8 */ addiu  $a2, $zero, 0x2
 /* 05EC */ lw     $t5, 0x0($t4)
-/* 05F0 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 05F0 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 05F4 */ jalr   $t9
 /* 05F8 */ nop
 /* 05FC */ lw     $gp, 0x40($sp)
 /* 0600 */ addiu  $t8, $zero, 0x1
 /* 0604 */ sb     $t8, 0x4($s3)
 .L608:
-/* 0608 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0608 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 060C */ or     $a0, $s2, $zero
 /* 0610 */ or     $a1, $s4, $zero
 /* 0614 */ lw     $t6, 0x0($t6)
 /* 0618 */ addiu  $a2, $zero, 0x0
 /* 061C */ addiu  $a3, $zero, -0x1
 /* 0620 */ lw     $t7, 0x0($t6)
-/* 0624 */ lw     $t9, 0x2C($t7)  # D_8008CA0C[10]
+/* 0624 */ lw     $t9, 0x2C($t7)  # gDLL_baddiecontrol[10]
 /* 0628 */ jalr   $t9
 /* 062C */ nop
 /* 0630 */ lw     $gp, 0x40($sp)
 /* 0634 */ lw     $t1, 0xC0($s2)
 /* 0638 */ or     $a0, $s2, $zero
-/* 063C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 063C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0640 */ lw     $t2, GOT_bss($gp)
 /* 0644 */ lw     $t3, GOT_bss($gp)
 /* 0648 */ sw     $t1, 0x3AC($s4)
@@ -485,7 +485,7 @@ glabel WG_Triffid_control
 /* 0668 */ lw     $t5, 0x0($t4)
 /* 066C */ lwc1   $f0, 0x0($at)
 /* 0670 */ or     $a1, $s4, $zero
-/* 0674 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0674 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0678 */ mfc1   $a2, $f0
 /* 067C */ mfc1   $a3, $f0
 /* 0680 */ jalr   $t9
@@ -568,13 +568,13 @@ glabel WG_Triffid_free
 /* 0784 */ lw     $gp, 0x18($sp)
 /* 0788 */ sw     $zero, 0xC8($a3)
 .L78C:
-/* 078C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 078C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0790 */ or     $a0, $a3, $zero
 /* 0794 */ lw     $a1, 0x24($sp)
 /* 0798 */ lw     $t7, 0x0($t7)
 /* 079C */ addiu  $a2, $zero, 0x20
 /* 07A0 */ lw     $t8, 0x0($t7)
-/* 07A4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 07A4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 07A8 */ jalr   $t9
 /* 07AC */ nop
 /* 07B0 */ lw     $gp, 0x18($sp)
@@ -655,13 +655,13 @@ glabel WG_Triffid_func_7E8
 /* 08B8 */ lw     $t3, 0x2C8($t2)
 /* 08BC */ beql   $t3, $zero, .L8F8
 /* 08C0 */ or     $v0, $zero, $zero
-/* 08C4 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 08C4 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 08C8 */ or     $a0, $s0, $zero
 /* 08CC */ or     $a1, $t2, $zero
 /* 08D0 */ lw     $t4, 0x0($t4)
 /* 08D4 */ addiu  $a2, $zero, 0x1
 /* 08D8 */ lw     $t5, 0x0($t4)
-/* 08DC */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 08DC */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
 /* 08E8 */ lw     $gp, 0x20($sp)
@@ -740,13 +740,13 @@ glabel WG_Triffid_func_90C
 /* 09FC */ nop
 /* 0A00 */ bc1fl  .LA3C
 /* 0A04 */ or     $v0, $zero, $zero
-/* 0A08 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0A08 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0A0C */ or     $a0, $s0, $zero
 /* 0A10 */ lw     $a1, 0x2C($sp)
 /* 0A14 */ lw     $t3, 0x0($t3)
 /* 0A18 */ or     $a2, $zero, $zero
 /* 0A1C */ lw     $t4, 0x0($t3)
-/* 0A20 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 0A20 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
 /* 0A2C */ lw     $gp, 0x20($sp)
@@ -809,13 +809,13 @@ glabel WG_Triffid_func_A50
 /* 0B00 */ nop
 /* 0B04 */ bc1fl  .LB44
 /* 0B08 */ or     $v0, $zero, $zero
-/* 0B0C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0B0C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0B10 */ sw     $v1, 0x20($sp)
 /* 0B14 */ lw     $a1, 0x2C($sp)
 /* 0B18 */ lw     $t0, 0x0($t0)
 /* 0B1C */ addiu  $a2, $zero, 0x3
 /* 0B20 */ lw     $t1, 0x0($t0)
-/* 0B24 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0B24 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0B28 */ jalr   $t9
 /* 0B2C */ nop
 /* 0B30 */ lw     $v1, 0x20($sp)
@@ -859,25 +859,25 @@ glabel WG_Triffid_func_B54
 /* 0BBC */ lw     $gp, 0x20($sp)
 /* 0BC0 */ lw     $t8, 0x2C($sp)
 /* 0BC4 */ or     $a0, $s0, $zero
-/* 0BC8 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 0BC8 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0BCC */ addiu  $a2, $zero, -0x1
 /* 0BD0 */ or     $a3, $zero, $zero
 /* 0BD4 */ lw     $t9, 0x0($t9)
 /* 0BD8 */ lh     $a1, 0x3E0($t8)
 /* 0BDC */ lw     $t0, 0x0($t9)
-/* 0BE0 */ lw     $t9, 0x4C($t0)  # D_8008CA0C[18]
+/* 0BE0 */ lw     $t9, 0x4C($t0)  # gDLL_baddiecontrol[18]
 /* 0BE4 */ jalr   $t9
 /* 0BE8 */ nop
 /* 0BEC */ lw     $gp, 0x20($sp)
 /* 0BF0 */ sw     $zero, 0x10($sp)
 /* 0BF4 */ or     $a0, $s0, $zero
-/* 0BF8 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0BF8 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0BFC */ lw     $a1, 0x34($sp)
 /* 0C00 */ addiu  $a2, $zero, 0x3C
 /* 0C04 */ lw     $t1, 0x0($t1)
 /* 0C08 */ addiu  $a3, $zero, 0xA
 /* 0C0C */ lw     $t2, 0x0($t1)
-/* 0C10 */ lw     $t9, 0x58($t2)  # D_8008C9C8[21]
+/* 0C10 */ lw     $t9, 0x58($t2)  # gDLL_objfsa[21]
 /* 0C14 */ jalr   $t9
 /* 0C18 */ nop
 /* 0C1C */ lw     $t3, 0x2C($sp)

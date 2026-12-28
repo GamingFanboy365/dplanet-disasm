@@ -9,9 +9,9 @@ dll_export projgfx08_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800155C4, 0x10
-got_import D_8008C9BC, 0x14
-got_import D_8008C988, 0x18
+got_import mathRnd, 0x10
+got_import gDLL_projgfx, 0x14
+got_import gDLL_newclouds, 0x18
 dll_gp_relocs
     .word projgfx08_func_18
 dll_data_relocs
@@ -41,7 +41,7 @@ glabel projgfx08_func_18
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x1A4($sp)
 /* 003C */ sw     $a2, 0x1A8($sp)
-/* 0040 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0040 */ lw     $t9, GOT_mathRnd($gp)
 /* 0044 */ lui    $at, 0x8
 /* 0048 */ ori    $at, $at, 0x41
 /* 004C */ or     $t6, $a3, $at
@@ -58,7 +58,7 @@ glabel projgfx08_func_18
 /* 0078 */ lw     $gp, 0x18($sp)
 /* 007C */ lui    $at, 0xC38C
 /* 0080 */ mtc1   $at, $f4
-/* 0084 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0084 */ lw     $t9, GOT_mathRnd($gp)
 /* 0088 */ addiu  $a0, $zero, -0xC8
 /* 008C */ add.s  $f10, $f6, $f8
 /* 0090 */ addiu  $a1, $zero, 0xC8
@@ -69,7 +69,7 @@ glabel projgfx08_func_18
 /* 00A4 */ lw     $gp, 0x18($sp)
 /* 00A8 */ addiu  $a0, $zero, -0x64
 /* 00AC */ cvt.s.w $f16, $f6
-/* 00B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00B4 */ addiu  $a1, $zero, 0x64
 /* 00B8 */ jalr   $t9
 /* 00BC */ swc1   $f16, 0xE0($sp)
@@ -79,7 +79,7 @@ glabel projgfx08_func_18
 /* 00CC */ cvt.s.w $f10, $f8
 /* 00D0 */ mtc1   $at, $f4
 /* 00D4 */ lw     $at, GOT_ro($gp)
-/* 00D8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00D8 */ lw     $t9, GOT_mathRnd($gp)
 /* 00DC */ addiu  $a0, $zero, -0x64
 /* 00E0 */ lwc1   $f14, %lo(ro_0)($at)
 /* 00E4 */ add.s  $f12, $f10, $f4
@@ -91,7 +91,7 @@ glabel projgfx08_func_18
 /* 00FC */ lw     $gp, 0x18($sp)
 /* 0100 */ addiu  $a0, $zero, -0x28
 /* 0104 */ cvt.s.w $f2, $f6
-/* 0108 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0108 */ lw     $t9, GOT_mathRnd($gp)
 /* 010C */ addiu  $a1, $zero, 0x28
 /* 0110 */ jalr   $t9
 /* 0114 */ swc1   $f2, 0xD4($sp)
@@ -106,7 +106,7 @@ glabel projgfx08_func_18
 /* 0138 */ cvt.s.w $f8, $f6
 /* 013C */ lui    $at, 0x41A0
 /* 0140 */ mul.s  $f4, $f10, $f0
-/* 0144 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0144 */ lw     $t9, GOT_mathRnd($gp)
 /* 0148 */ addiu  $a0, $zero, -0x28
 /* 014C */ addiu  $a1, $zero, 0x28
 /* 0150 */ add.s  $f10, $f8, $f12
@@ -132,7 +132,7 @@ glabel projgfx08_func_18
 /* 01A0 */ lwc1   $f12, 0xA4($sp)
 /* 01A4 */ lwc1   $f14, 0xBC($sp)
 /* 01A8 */ mul.s  $f8, $f6, $f10
-/* 01AC */ lw     $t9, GOT_func_800155C4($gp)
+/* 01AC */ lw     $t9, GOT_mathRnd($gp)
 /* 01B0 */ addiu  $a0, $zero, -0x28
 /* 01B4 */ addiu  $a1, $zero, 0x28
 /* 01B8 */ cvt.s.w $f6, $f4
@@ -166,7 +166,7 @@ glabel projgfx08_func_18
 /* 0228 */ cvt.s.w $f10, $f8
 /* 022C */ lui    $at, 0x41A0
 /* 0230 */ mul.s  $f6, $f4, $f2
-/* 0234 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0234 */ lw     $t9, GOT_mathRnd($gp)
 /* 0238 */ addiu  $a0, $zero, -0x28
 /* 023C */ addiu  $a1, $zero, 0x28
 /* 0240 */ add.s  $f4, $f10, $f12
@@ -247,7 +247,7 @@ glabel projgfx08_func_18
 /* 0364 */ addiu  $t0, $zero, 0xFF
 /* 0368 */ lw     $at, GOT_ro($gp)
 /* 036C */ sb     $t0, 0x95($sp)
-/* 0370 */ lw     $t0, GOT_D_8008C9BC($gp)
+/* 0370 */ lw     $t0, GOT_gDLL_projgfx($gp)
 /* 0374 */ sb     $t8, 0x8A($sp)
 /* 0378 */ sb     $t9, 0x87($sp)
 /* 037C */ lwc1   $f8, %lo(ro_14)($at)
@@ -302,18 +302,18 @@ glabel projgfx08_func_18
 /* 0440 */ lw     $t1, 0x0($t0)
 /* 0444 */ addiu  $a0, $sp, 0x24
 /* 0448 */ or     $a1, $s0, $zero
-/* 044C */ lw     $t9, 0x8($t1)  # D_8008C9BC[1]
+/* 044C */ lw     $t9, 0x8($t1)  # gDLL_projgfx[1]
 /* 0450 */ or     $a2, $zero, $zero
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x18($sp)
 /* 0460 */ or     $a0, $zero, $zero
 /* 0464 */ or     $a1, $zero, $zero
-/* 0468 */ lw     $t2, GOT_D_8008C988($gp)
+/* 0468 */ lw     $t2, GOT_gDLL_newclouds($gp)
 /* 046C */ addiu  $a2, $zero, 0x1
 /* 0470 */ lw     $t2, 0x0($t2)
 /* 0474 */ lw     $t3, 0x0($t2)
-/* 0478 */ lw     $t9, 0x1C($t3)  # D_8008C988[6]
+/* 0478 */ lw     $t9, 0x1C($t3)  # gDLL_newclouds[6]
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x18($sp)

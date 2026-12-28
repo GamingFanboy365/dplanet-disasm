@@ -75,7 +75,7 @@ glabel func_8006845C
     /* 690C4 800684C4 93A7004F */  lbu        $a3, 0x4F($sp)
     /* 690C8 800684C8 AFB80010 */  sw         $t8, 0x10($sp)
     /* 690CC 800684CC AFB90014 */  sw         $t9, 0x14($sp)
-    /* 690D0 800684D0 0C01A259 */  jal        func_80068964
+    /* 690D0 800684D0 0C01A259 */  jal        amInitOscillators
     /* 690D4 800684D4 AFA80018 */   sw        $t0, 0x18($sp)
     /* 690D8 800684D8 10000053 */  b          .L80068628
     /* 690DC 800684DC 00000000 */   nop
@@ -403,7 +403,8 @@ glabel func_80068924
     /* 69560 80068960 00000000 */   nop
 endlabel func_80068924
 
-glabel func_80068964
+/* "no free oscstates", "unsupported vibrato/tremolo type". */
+glabel amInitOscillators
     /* 69564 80068964 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 69568 80068968 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6956C 8006896C AFA40020 */  sw         $a0, 0x20($sp)
@@ -737,7 +738,7 @@ glabel func_80068964
     /* 69A24 80068E24 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 69A28 80068E28 03E00008 */  jr         $ra
     /* 69A2C 80068E2C 00000000 */   nop
-endlabel func_80068964
+endlabel amInitOscillators
 
 glabel func_80068E30
     /* 69A30 80068E30 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -1128,7 +1129,7 @@ glabel func_8006939C
     /* 69FB8 800693B8 8DC6000C */  lw         $a2, 0xC($t6)
     /* 69FBC 800693BC AFAF0010 */  sw         $t7, 0x10($sp)
     /* 69FC0 800693C0 00002825 */  or         $a1, $zero, $zero
-    /* 69FC4 800693C4 0C005EEA */  jal        func_80017BA8
+    /* 69FC4 800693C4 0C005EEA */  jal        mmAudioHeapReset
     /* 69FC8 800693C8 8FA7002C */   lw        $a3, 0x2C($sp)
     /* 69FCC 800693CC 3C01800C */  lui        $at, %hi(D_800BFF74)
     /* 69FD0 800693D0 AC22FF74 */  sw         $v0, %lo(D_800BFF74)($at)

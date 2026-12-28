@@ -16,10 +16,10 @@ dll_export DIM2Conveyor_func_254  # 7
 dll_header_end
 
 dll_got
-got_import func_80016110, 0x10
-got_import func_80016144, 0x14
+got_import sinCosF_A, 0x10
+got_import sinCosF_B, 0x14
 got_import func_80030EF0, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import func_80035000, 0x20
 got_import func_80031080, 0x24
 got_import func_800239C0, 0x28
@@ -68,7 +68,7 @@ glabel DIM2Conveyor_setup
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($s0)
 /* 006C */ sw     $t9, 0x20($sp)
-/* 0070 */ lw     $t9, GOT_func_80016110($gp)
+/* 0070 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0074 */ lh     $a0, 0x0($s0)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
@@ -77,7 +77,7 @@ glabel DIM2Conveyor_setup
 /* 0088 */ lw     $gp, 0x18($sp)
 /* 008C */ mul.s  $f18, $f0, $f16
 /* 0090 */ swc1   $f18, 0x0($t0)
-/* 0094 */ lw     $t9, GOT_func_80016144($gp)
+/* 0094 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0098 */ lh     $a0, 0x0($s0)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -112,7 +112,7 @@ glabel DIM2Conveyor_control
 /* 0108 */ lw     $t6, 0x8($v0)
 /* 010C */ bnel   $t6, $zero, .L14C
 /* 0110 */ lw     $ra, 0x2C($sp)
-/* 0114 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0114 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0118 */ sw     $zero, 0x10($sp)
 /* 011C */ sw     $zero, 0x14($sp)
 /* 0120 */ lw     $t7, 0x0($t7)
@@ -121,7 +121,7 @@ glabel DIM2Conveyor_control
 /* 012C */ lw     $t8, 0x0($t7)
 /* 0130 */ addiu  $a2, $zero, 0x7F
 /* 0134 */ addiu  $a3, $v0, 0x8
-/* 0138 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0138 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
@@ -183,10 +183,10 @@ glabel DIM2Conveyor_free
 /* 01F8 */ lw     $a0, 0x8($v0)
 /* 01FC */ beql   $a0, $zero, .L224
 /* 0200 */ lw     $ra, 0x1C($sp)
-/* 0204 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0204 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0208 */ lw     $t7, 0x0($t7)
 /* 020C */ lw     $t8, 0x0($t7)
-/* 0210 */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 0210 */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x18($sp)

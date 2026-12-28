@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
-got_import D_8008C9A4, 0x18
-got_import func_800156B8, 0x1C
-got_import func_80014ED0, 0x20
-got_import D_8008C9C4, 0x24
+got_import gDLL_amsfx, 0x18
+got_import mtxfFromTransform, 0x1C
+got_import mtxfTransformPoint, 0x20
+got_import gDLL_partfx, 0x24
 got_import func_8002683C, 0x28
 got_import func_8002674C, 0x2C
 got_import func_800267A4, 0x30
@@ -30,7 +30,7 @@ got_import func_80023D30, 0x3C
 got_import D_8008C958, 0x40
 got_import func_80024108, 0x44
 got_import func_80014670, 0x48
-got_import func_800155C4, 0x4C
+got_import mathRnd, 0x4C
 got_import func_800233F4, 0x50
 got_import func_800213EC, 0x54
 got_import func_80031238, 0x58
@@ -210,7 +210,7 @@ glabel SHrocketmushroo_control
 /* 0220 */ lw     $t2, 0xA0($sp)
 /* 0224 */ beql   $t2, $zero, .L458
 /* 0228 */ lw     $t5, 0xA8($sp)
-/* 022C */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 022C */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 0230 */ sw     $zero, 0x10($sp)
 /* 0234 */ sw     $zero, 0x14($sp)
 /* 0238 */ lw     $t3, 0x0($t3)
@@ -219,7 +219,7 @@ glabel SHrocketmushroo_control
 /* 0244 */ lw     $t4, 0x0($t3)
 /* 0248 */ addiu  $a1, $zero, 0x744
 /* 024C */ addiu  $a2, $zero, 0x7F
-/* 0250 */ lw     $t9, 0xC($t4)  # D_8008C9A4[2]
+/* 0250 */ lw     $t9, 0xC($t4)  # gDLL_amsfx[2]
 /* 0254 */ or     $a3, $zero, $zero
 /* 0258 */ jalr   $t9
 /* 025C */ nop
@@ -235,7 +235,7 @@ glabel SHrocketmushroo_control
 /* 0284 */ mtc1   $zero, $f0
 /* 0288 */ sh     $t5, 0x84($sp)
 /* 028C */ lh     $t6, 0x2($s0)
-/* 0290 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0290 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0294 */ lui    $at, 0x3F80
 /* 0298 */ sh     $t6, 0x86($sp)
 /* 029C */ lh     $t7, 0x4($s0)
@@ -251,7 +251,7 @@ glabel SHrocketmushroo_control
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ mtc1   $zero, $f0
 /* 02CC */ addiu  $t8, $sp, 0x78
-/* 02D0 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 02D0 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 02D4 */ addiu  $t0, $sp, 0x7C
 /* 02D8 */ addiu  $t1, $sp, 0x80
 /* 02DC */ mfc1   $a1, $f0
@@ -272,7 +272,7 @@ glabel SHrocketmushroo_control
 /* 0318 */ addiu  $t2, $zero, -0x1
 /* 031C */ mul.s  $f8, $f4, $f0
 /* 0320 */ lw     $at, GOT_ro($gp)
-/* 0324 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0324 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0328 */ lui    $a3, 0x20
 /* 032C */ ori    $a3, $a3, 0x1
 /* 0330 */ add.s  $f16, $f6, $f10
@@ -294,7 +294,7 @@ glabel SHrocketmushroo_control
 /* 0370 */ swc1   $f8, 0x8C($sp)
 /* 0374 */ swc1   $f18, 0x98($sp)
 /* 0378 */ lw     $t4, 0x0($t3)
-/* 037C */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 037C */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ lwc1   $f6, 0x90($sp)
@@ -312,7 +312,7 @@ glabel SHrocketmushroo_control
 /* 03B8 */ sub.s  $f10, $f6, $f16
 /* 03BC */ swc1   $f10, 0x98($sp)
 .L3C0:
-/* 03C0 */ lw     $t6, GOT_D_8008C9C4($gp)
+/* 03C0 */ lw     $t6, GOT_gDLL_partfx($gp)
 /* 03C4 */ addiu  $t5, $zero, -0x1
 /* 03C8 */ sw     $t5, 0x10($sp)
 /* 03CC */ lw     $t6, 0x0($t6)
@@ -321,7 +321,7 @@ glabel SHrocketmushroo_control
 /* 03D8 */ lw     $t7, 0x0($t6)
 /* 03DC */ or     $a0, $s0, $zero
 /* 03E0 */ addiu  $a1, $zero, 0x324
-/* 03E4 */ lw     $t9, 0x8($t7)  # D_8008C9C4[1]
+/* 03E4 */ lw     $t9, 0x8($t7)  # gDLL_partfx[1]
 /* 03E8 */ addiu  $a2, $sp, 0x84
 /* 03EC */ addiu  $a3, $zero, 0x2
 /* 03F0 */ jalr   $t9
@@ -558,7 +558,7 @@ glabel SHrocketmushroo_func_70C
 /* 0734 */ andi   $t7, $t6, 0x2
 /* 0738 */ beql   $t7, $zero, .L7A8
 /* 073C */ lwc1   $f4, 0x4($s0)
-/* 0740 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 0740 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 0744 */ sw     $zero, 0x10($sp)
 /* 0748 */ sw     $zero, 0x14($sp)
 /* 074C */ lw     $t8, 0x0($t8)
@@ -567,7 +567,7 @@ glabel SHrocketmushroo_func_70C
 /* 0758 */ lw     $t9, 0x0($t8)
 /* 075C */ addiu  $a1, $zero, 0x8A3
 /* 0760 */ addiu  $a2, $zero, 0x7F
-/* 0764 */ lw     $t9, 0xC($t9)  # D_8008C9A4[2]
+/* 0764 */ lw     $t9, 0xC($t9)  # gDLL_amsfx[2]
 /* 0768 */ or     $a3, $zero, $zero
 /* 076C */ jalr   $t9
 /* 0770 */ nop
@@ -665,7 +665,7 @@ glabel SHrocketmushroo_func_86C
 /* 08C4 */ andi   $t3, $v0, 0x1
 /* 08C8 */ bnel   $t8, $zero, .L938
 /* 08CC */ andi   $t3, $v0, 0x1
-/* 08D0 */ lw     $t9, GOT_D_8008C9A4($gp)
+/* 08D0 */ lw     $t9, GOT_gDLL_amsfx($gp)
 /* 08D4 */ sw     $zero, 0x10($sp)
 /* 08D8 */ sw     $zero, 0x14($sp)
 /* 08DC */ lw     $t9, 0x0($t9)
@@ -674,7 +674,7 @@ glabel SHrocketmushroo_func_86C
 /* 08E8 */ lw     $t0, 0x0($t9)
 /* 08EC */ addiu  $a1, $zero, 0x8A1
 /* 08F0 */ addiu  $a2, $zero, 0x7F
-/* 08F4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 08F4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 08F8 */ or     $a3, $zero, $zero
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
@@ -718,7 +718,7 @@ glabel SHrocketmushroo_func_970
 /* 0988 */ sw     $a1, 0x3C($sp)
 /* 098C */ sw     $a2, 0x40($sp)
 /* 0990 */ lw     $t6, 0x4C($a0)
-/* 0994 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 0994 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0998 */ sw     $a0, 0x38($sp)
 /* 099C */ sw     $zero, 0x18($sp)
 /* 09A0 */ lw     $t7, 0x0($t7)
@@ -728,7 +728,7 @@ glabel SHrocketmushroo_func_970
 /* 09B0 */ lw     $t8, 0x0($t7)
 /* 09B4 */ addiu  $a1, $zero, 0x8A0
 /* 09B8 */ addiu  $a2, $zero, 0x7F
-/* 09BC */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 09BC */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 09C0 */ or     $a3, $zero, $zero
 /* 09C4 */ jalr   $t9
 /* 09C8 */ nop
@@ -778,7 +778,7 @@ glabel SHrocketmushroo_func_A40
 /* 0A6C */ beqz   $t6, .LAB0
 /* 0A70 */ andi   $t7, $v0, 0xFFFD
 /* 0A74 */ sb     $t7, 0x15($a2)
-/* 0A78 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0A78 */ lw     $t9, GOT_mathRnd($gp)
 /* 0A7C */ sw     $a2, 0x30($sp)
 /* 0A80 */ sw     $v1, 0x24($sp)
 /* 0A84 */ jalr   $t9
@@ -891,7 +891,7 @@ glabel SHrocketmushroo_func_B78
 /* 0BDC */ or     $s0, $v0, $zero
 /* 0BE0 */ addiu  $a0, $sp, 0x64
 /* 0BE4 */ sh     $t9, 0x50($sp)
-/* 0BE8 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0BE8 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0BEC */ addiu  $a1, $sp, 0x4C
 /* 0BF0 */ swc1   $f0, 0x58($sp)
 /* 0BF4 */ swc1   $f0, 0x5C($sp)
@@ -901,7 +901,7 @@ glabel SHrocketmushroo_func_B78
 /* 0C04 */ lw     $gp, 0x30($sp)
 /* 0C08 */ mtc1   $zero, $f0
 /* 0C0C */ addiu  $t0, $sp, 0x40
-/* 0C10 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0C10 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0C14 */ addiu  $t1, $sp, 0x44
 /* 0C18 */ addiu  $t2, $sp, 0x48
 /* 0C1C */ mfc1   $a1, $f0
@@ -984,7 +984,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0D48 */ sw     $a1, 0xDC($sp)
 /* 0D4C */ lui    $at, 0x42A0
 /* 0D50 */ mtc1   $at, $f4
-/* 0D54 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0D54 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0D58 */ lui    $at, 0x3F80
 /* 0D5C */ swc1   $f4, 0x8C($sp)
 /* 0D60 */ lh     $t6, 0x0($s1)
@@ -1004,7 +1004,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0D98 */ lw     $gp, 0x4C($sp)
 /* 0D9C */ addiu  $t9, $sp, 0x80
 /* 0DA0 */ sw     $t9, 0x10($sp)
-/* 0DA4 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0DA4 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 0DA8 */ mfc1   $a1, $f20
 /* 0DAC */ mfc1   $a3, $f20
 /* 0DB0 */ addiu  $t0, $sp, 0x84
@@ -1023,7 +1023,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0DE4 */ lw     $gp, 0x4C($sp)
 /* 0DE8 */ addiu  $t2, $zero, -0x1
 /* 0DEC */ mul.s  $f18, $f16, $f0
-/* 0DF0 */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 0DF0 */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0DF4 */ sw     $t2, 0x10($sp)
 /* 0DF8 */ mul.s  $f6, $f4, $f0
 /* 0DFC */ lw     $t3, 0x0($t3)
@@ -1036,7 +1036,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0E18 */ lw     $t4, 0x0($t3)
 /* 0E1C */ or     $a2, $s2, $zero
 /* 0E20 */ addiu  $a3, $zero, 0x2
-/* 0E24 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0E24 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 0E28 */ jalr   $t9
 /* 0E2C */ nop
 /* 0E30 */ lui    $at, 0x4150
@@ -1104,13 +1104,13 @@ glabel SHrocketmushroo_func_CF8
 /* 0F24 */ sh     $t3, 0x1C($v0)
 /* 0F28 */ lh     $t4, 0x4($s1)
 /* 0F2C */ sh     $t4, 0x1E($v0)
-/* 0F30 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F30 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F34 */ jalr   $t9
 /* 0F38 */ nop
 /* 0F3C */ lw     $gp, 0x4C($sp)
 /* 0F40 */ sh     $v0, 0x20($s0)
 /* 0F44 */ sh     $s6, 0x28($s0)
-/* 0F48 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F48 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F4C */ addiu  $a0, $zero, 0x4B0
 /* 0F50 */ addiu  $a1, $zero, 0x7D0
 /* 0F54 */ jalr   $t9
@@ -1118,7 +1118,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0F5C */ lw     $gp, 0x4C($sp)
 /* 0F60 */ sh     $v0, 0x2E($s0)
 /* 0F64 */ addiu  $a0, $zero, 0x4B0
-/* 0F68 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0F68 */ lw     $t9, GOT_mathRnd($gp)
 /* 0F6C */ addiu  $a1, $zero, 0x7D0
 /* 0F70 */ jalr   $t9
 /* 0F74 */ nop
@@ -1189,7 +1189,7 @@ glabel SHrocketmushroo_func_104C
 /* 1068 */ sw     $gp, 0x18($sp)
 /* 106C */ sw     $a2, 0x30($sp)
 /* 1070 */ or     $a3, $a0, $zero
-/* 1074 */ lw     $t9, GOT_func_800155C4($gp)
+/* 1074 */ lw     $t9, GOT_mathRnd($gp)
 /* 1078 */ lw     $v1, 0x4C($a3)
 /* 107C */ sw     $a3, 0x28($sp)
 /* 1080 */ addiu  $a0, $zero, -0x5DC
@@ -1200,7 +1200,7 @@ glabel SHrocketmushroo_func_104C
 /* 1094 */ lw     $gp, 0x18($sp)
 /* 1098 */ addiu  $a0, $zero, -0x5DC
 /* 109C */ sh     $v0, 0x4($a3)
-/* 10A0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 10A0 */ lw     $t9, GOT_mathRnd($gp)
 /* 10A4 */ addiu  $a1, $zero, 0x5DC
 /* 10A8 */ jalr   $t9
 /* 10AC */ nop

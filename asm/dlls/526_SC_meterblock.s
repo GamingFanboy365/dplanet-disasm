@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80014670, 0x14
-got_import D_8008C9A4, 0x18
+got_import gDLL_amsfx, 0x18
 got_import func_80035000, 0x1C
 dll_gp_relocs
     .word SC_meterblock_setup
@@ -149,7 +149,7 @@ glabel SC_meterblock_control
 /* 01B0 */ slt    $at, $t0, $t1
 /* 01B4 */ bnez   $at, .L210
 /* 01B8 */ nop
-/* 01BC */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 01BC */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 01C0 */ sw     $zero, 0x10($sp)
 /* 01C4 */ sw     $zero, 0x14($sp)
 /* 01C8 */ lw     $t2, 0x0($t2)
@@ -158,7 +158,7 @@ glabel SC_meterblock_control
 /* 01D4 */ lw     $t3, 0x0($t2)
 /* 01D8 */ addiu  $a1, $zero, 0x798
 /* 01DC */ addiu  $a2, $zero, 0x7F
-/* 01E0 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 01E0 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 01E4 */ or     $a3, $zero, $zero
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
@@ -239,11 +239,11 @@ glabel SC_meterblock_free
 /* 02E4 */ lw     $a0, 0x10($v1)
 /* 02E8 */ beql   $a0, $zero, .L31C
 /* 02EC */ lw     $ra, 0x1C($sp)
-/* 02F0 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 02F0 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 02F4 */ sw     $v1, 0x20($sp)
 /* 02F8 */ lw     $t6, 0x0($t6)
 /* 02FC */ lw     $t7, 0x0($t6)
-/* 0300 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0300 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $v1, 0x20($sp)

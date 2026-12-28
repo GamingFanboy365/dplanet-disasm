@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80037090
+/* Load the file table (FST) from the ROM. DKR 73% (pi_init). */
+glabel fsInit
     /* 37C90 80037090 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 37C94 80037094 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 37C98 80037098 3C04800B */  lui        $a0, %hi(D_800B2EA8)
@@ -45,13 +46,13 @@ glabel func_80037090
     /* 37D1C 8003711C AC620000 */  sw         $v0, 0x0($v1)
     /* 37D20 80037120 8FA60018 */  lw         $a2, 0x18($sp)
     /* 37D24 80037124 24844970 */  addiu      $a0, $a0, %lo(D_A4970)
-    /* 37D28 80037128 0C00DCD3 */  jal        func_8003734C
+    /* 37D28 80037128 0C00DCD3 */  jal        fsReadRom
     /* 37D2C 8003712C 00402825 */   or        $a1, $v0, $zero
     /* 37D30 80037130 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 37D34 80037134 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 37D38 80037138 03E00008 */  jr         $ra
     /* 37D3C 8003713C 00000000 */   nop
-endlabel func_80037090
+endlabel fsInit
 
 glabel func_80037140
     /* 37D40 80037140 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -88,7 +89,7 @@ glabel func_80037140
     /* 37DB4 800371B4 27394AA0 */  addiu      $t9, $t9, %lo(D_A4AA0)
     /* 37DB8 800371B8 01192021 */  addu       $a0, $t0, $t9
     /* 37DBC 800371BC 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 37DC0 800371C0 0C00DCD3 */  jal        func_8003734C
+    /* 37DC0 800371C0 0C00DCD3 */  jal        fsReadRom
     /* 37DC4 800371C4 AFA50020 */   sw        $a1, 0x20($sp)
     /* 37DC8 800371C8 8FA20020 */  lw         $v0, 0x20($sp)
   .L800371CC:
@@ -119,7 +120,7 @@ glabel func_800371DC
     /* 37E1C 8003721C 27394AA0 */  addiu      $t9, $t9, %lo(D_A4AA0)
     /* 37E20 80037220 00792021 */  addu       $a0, $v1, $t9
     /* 37E24 80037224 03033023 */  subu       $a2, $t8, $v1
-    /* 37E28 80037228 0C00DCD3 */  jal        func_8003734C
+    /* 37E28 80037228 0C00DCD3 */  jal        fsReadRom
     /* 37E2C 8003722C AFA60018 */   sw        $a2, 0x18($sp)
     /* 37E30 80037230 8FA20018 */  lw         $v0, 0x18($sp)
   .L80037234:
@@ -158,7 +159,7 @@ glabel romReadFilePart
     /* 37E9C 8003729C AC302EC4 */  sw         $s0, %lo(D_800B2EC4)($at)
     /* 37EA0 800372A0 03191821 */  addu       $v1, $t8, $t9
     /* 37EA4 800372A4 00692021 */  addu       $a0, $v1, $t1
-    /* 37EA8 800372A8 0C00DCD3 */  jal        func_8003734C
+    /* 37EA8 800372A8 0C00DCD3 */  jal        fsReadRom
     /* 37EAC 800372AC AFA7002C */   sw        $a3, 0x2C($sp)
     /* 37EB0 800372B0 8FA2002C */  lw         $v0, 0x2C($sp)
   .L800372B4:
@@ -210,7 +211,8 @@ glabel func_80037310
     /* 37F48 80037348 00000000 */   nop
 endlabel func_80037310
 
-glabel func_8003734C
+/* PI transfer in 20 KB pieces. DKR 84% (dmacopy_v1). */
+glabel fsReadRom
     /* 37F4C 8003734C 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 37F50 80037350 AFB30034 */  sw         $s3, 0x34($sp)
     /* 37F54 80037354 AFB20030 */  sw         $s2, 0x30($sp)
@@ -265,6 +267,6 @@ glabel func_8003734C
     /* 3800C 8003740C 8FB60040 */  lw         $s6, 0x40($sp)
     /* 38010 80037410 03E00008 */  jr         $ra
     /* 38014 80037414 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_8003734C
+endlabel fsReadRom
     /* 38018 80037418 00000000 */  nop
     /* 3801C 8003741C 00000000 */  nop

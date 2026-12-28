@@ -19,7 +19,7 @@ got_import func_800147EC, 0x10
 got_import func_800348A0, 0x14
 got_import func_80035000, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80016144, 0x20
+got_import sinCosF_B, 0x20
 dll_gp_relocs
     .word DFSH_Door_setup
     .word DFSH_Door_print
@@ -227,7 +227,7 @@ glabel DFSH_Door_func_174
 /* 0284 */ sll    $t3, $t3, 5
 /* 0288 */ addu   $t4, $t1, $t3
 /* 028C */ sh     $t4, 0x0($a3)
-/* 0290 */ lw     $t9, GOT_func_80016144($gp)
+/* 0290 */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0294 */ lh     $a0, 0x0($a3)
 /* 0298 */ sw     $v0, 0x2C($sp)
 /* 029C */ jalr   $t9

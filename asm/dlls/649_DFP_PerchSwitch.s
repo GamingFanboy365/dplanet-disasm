@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import func_800147EC, 0x10
 got_import func_80025F40, 0x14
-got_import D_8008C97C, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_animseq, 0x18
+got_import gDLL_amsfx, 0x1C
 got_import func_80014670, 0x20
 dll_gp_relocs
     .word DFP_PerchSwitch_setup
@@ -119,19 +119,19 @@ glabel DFP_PerchSwitch_control
 /* 0134 */ lh     $a0, 0x1E($t7)
 /* 0138 */ bnez   $v0, .L1D8
 /* 013C */ lw     $gp, 0x28($sp)
-/* 0140 */ lw     $t8, GOT_D_8008C97C($gp)
+/* 0140 */ lw     $t8, GOT_gDLL_animseq($gp)
 /* 0144 */ or     $a0, $zero, $zero
 /* 0148 */ lw     $a1, 0x40($sp)
 /* 014C */ lw     $t8, 0x0($t8)
 /* 0150 */ addiu  $a2, $zero, -0x1
 /* 0154 */ lw     $t9, 0x0($t8)
-/* 0158 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0158 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x28($sp)
 /* 0168 */ sw     $zero, 0x10($sp)
 /* 016C */ sw     $zero, 0x14($sp)
-/* 0170 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 0170 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0174 */ sw     $zero, 0x18($sp)
 /* 0178 */ lw     $a0, 0x40($sp)
 /* 017C */ lw     $t0, 0x0($t0)
@@ -139,7 +139,7 @@ glabel DFP_PerchSwitch_control
 /* 0184 */ addiu  $a2, $zero, 0x7F
 /* 0188 */ lw     $t1, 0x0($t0)
 /* 018C */ or     $a3, $zero, $zero
-/* 0190 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 0190 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x28($sp)

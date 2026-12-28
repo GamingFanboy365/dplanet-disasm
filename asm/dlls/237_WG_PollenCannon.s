@@ -15,23 +15,23 @@ dll_export WG_PollenCannon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import sqrtf, 0x20
-got_import func_800160E0, 0x24
+got_import arctan2f, 0x24
 got_import func_80023914, 0x28
-got_import D_8008C97C, 0x2C
+got_import gDLL_animseq, 0x2C
 got_import D_8008C958, 0x30
 got_import func_80024108, 0x34
 got_import func_80034804, 0x38
 got_import func_8001621C, 0x3C
 got_import func_800162F4, 0x40
 got_import func_800162F8, 0x44
-got_import D_8008C9A4, 0x48
-got_import D_8008C9C4, 0x4C
-got_import D_8008C9C8, 0x50
+got_import gDLL_amsfx, 0x48
+got_import gDLL_partfx, 0x4C
+got_import gDLL_objfsa, 0x50
 got_import func_80035000, 0x54
 got_import func_80031080, 0x58
 got_import func_80022338, 0x5C
@@ -139,7 +139,7 @@ glabel WG_PollenCannon_setup
 /* 0104 */ ori    $t8, $v0, 0x8
 /* 0108 */ andi   $v0, $t8, 0xFF
 .L10C:
-/* 010C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 010C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0110 */ mtc1   $at, $f4
 /* 0114 */ sw     $t0, 0x10($sp)
 /* 0118 */ lw     $t2, 0x0($t2)
@@ -149,7 +149,7 @@ glabel WG_PollenCannon_setup
 /* 0128 */ lw     $t3, 0x0($t2)
 /* 012C */ or     $a0, $s2, $zero
 /* 0130 */ or     $a2, $s0, $zero
-/* 0134 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0134 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0138 */ addiu  $a3, $zero, 0x5
 /* 013C */ jalr   $t9
 /* 0140 */ nop
@@ -302,7 +302,7 @@ glabel WG_PollenCannon_func_1F8
 /* 0378 */ add.s  $f10, $f14, $f14
 .L37C:
 /* 037C */ mul.s  $f6, $f22, $f14
-/* 0380 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0380 */ lw     $t9, GOT_arctan2f($gp)
 /* 0384 */ div.s  $f8, $f20, $f10
 /* 0388 */ jalr   $t9
 /* 038C */ sub.s  $f12, $f6, $f8
@@ -401,7 +401,7 @@ glabel WG_PollenCannon_control
 /* 04D8 */ bnez   $t4, .L52C
 /* 04DC */ nop
 /* 04E0 */ lwc1   $f4, 0x8($v1)
-/* 04E4 */ lw     $t5, GOT_D_8008C97C($gp)
+/* 04E4 */ lw     $t5, GOT_gDLL_animseq($gp)
 /* 04E8 */ or     $a1, $s0, $zero
 /* 04EC */ swc1   $f4, 0xC($s0)
 /* 04F0 */ lwc1   $f6, 0xC($v1)
@@ -412,7 +412,7 @@ glabel WG_PollenCannon_control
 /* 0504 */ lw     $t5, 0x0($t5)
 /* 0508 */ lb     $a0, 0x2E($v1)
 /* 050C */ lw     $t9, 0x0($t5)
-/* 0510 */ lw     $t9, 0x48($t9)  # D_8008C97C[17]
+/* 0510 */ lw     $t9, 0x48($t9)  # gDLL_animseq[17]
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ lw     $gp, 0x38($sp)
@@ -420,13 +420,13 @@ glabel WG_PollenCannon_control
 /* 0524 */ b      .LCE0
 /* 0528 */ sw     $t8, 0xE0($s0)
 .L52C:
-/* 052C */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 052C */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 0530 */ or     $a0, $s0, $zero
 /* 0534 */ or     $a1, $s1, $zero
 /* 0538 */ lw     $t6, 0x0($t6)
 /* 053C */ or     $a2, $zero, $zero
 /* 0540 */ lw     $t7, 0x0($t6)
-/* 0544 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 0544 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ beqz   $v0, .LCE0
@@ -560,7 +560,7 @@ glabel WG_PollenCannon_control
 /* 074C */ nop
 /* 0750 */ mov.s  $f16, $f0
 .L754:
-/* 0754 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0754 */ lw     $t9, GOT_arctan2f($gp)
 /* 0758 */ lwc1   $f12, 0x64($sp)
 /* 075C */ sh     $a0, 0x52($sp)
 /* 0760 */ jalr   $t9
@@ -583,11 +583,11 @@ glabel WG_PollenCannon_control
 /* 07A0 */ lw     $a0, 0x24($t0)
 /* 07A4 */ beqz   $a0, .L7D8
 /* 07A8 */ nop
-/* 07AC */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 07AC */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 07B0 */ swc1   $f16, 0x54($sp)
 /* 07B4 */ lw     $t8, 0x0($t8)
 /* 07B8 */ lw     $t6, 0x0($t8)
-/* 07BC */ lw     $t9, 0x24($t6)  # D_8008C9A4[8]
+/* 07BC */ lw     $t9, 0x24($t6)  # gDLL_amsfx[8]
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
 /* 07C8 */ lw     $gp, 0x38($sp)
@@ -595,7 +595,7 @@ glabel WG_PollenCannon_control
 /* 07D0 */ lwc1   $f16, 0x54($sp)
 /* 07D4 */ lw     $t0, 0xB0($sp)
 .L7D8:
-/* 07D8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 07D8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 07DC */ sw     $zero, 0x10($sp)
 /* 07E0 */ sw     $zero, 0x14($sp)
 /* 07E4 */ lw     $t7, 0x0($t7)
@@ -604,7 +604,7 @@ glabel WG_PollenCannon_control
 /* 07F0 */ lw     $t1, 0x0($t7)
 /* 07F4 */ or     $a0, $s0, $zero
 /* 07F8 */ addiu  $a1, $zero, 0xAFE
-/* 07FC */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 07FC */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 0800 */ addiu  $a2, $zero, 0x7F
 /* 0804 */ addiu  $a3, $t0, 0x24
 /* 0808 */ jalr   $t9
@@ -741,7 +741,7 @@ glabel WG_PollenCannon_control
 /* 09F8 */ nop
 /* 09FC */ sw     $t8, 0x10($sp)
 /* 0A00 */ lh     $t6, 0x3A6($s1)
-/* 0A04 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0A04 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0A08 */ or     $a0, $s0, $zero
 /* 0A0C */ sw     $t6, 0x14($sp)
 /* 0A10 */ lh     $t7, 0x3A4($s1)
@@ -751,12 +751,12 @@ glabel WG_PollenCannon_control
 /* 0A20 */ lw     $t5, 0x0($t1)
 /* 0A24 */ addiu  $a2, $s1, 0x3B2
 /* 0A28 */ addiu  $a3, $zero, -0x1
-/* 0A2C */ lw     $t9, 0x3C($t5)  # D_8008CA0C[14]
+/* 0A2C */ lw     $t9, 0x3C($t5)  # gDLL_baddiecontrol[14]
 /* 0A30 */ jalr   $t9
 /* 0A34 */ nop
 /* 0A38 */ lw     $gp, 0x38($sp)
 .LA3C:
-/* 0A3C */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 0A3C */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0A40 */ lh     $a3, 0x39E($s1)
 /* 0A44 */ addiu  $a2, $s1, 0x34C
 /* 0A48 */ lw     $t2, 0x0($t2)
@@ -768,7 +768,7 @@ glabel WG_PollenCannon_control
 /* 0A60 */ lw     $t3, 0x0($t2)
 /* 0A64 */ or     $a0, $s0, $zero
 /* 0A68 */ or     $a1, $s1, $zero
-/* 0A6C */ lw     $t9, 0x54($t3)  # D_8008CA0C[20]
+/* 0A6C */ lw     $t9, 0x54($t3)  # gDLL_baddiecontrol[20]
 /* 0A70 */ jalr   $t9
 /* 0A74 */ nop
 /* 0A78 */ lb     $t4, 0x348($s1)
@@ -776,7 +776,7 @@ glabel WG_PollenCannon_control
 /* 0A80 */ lw     $a2, 0x44($sp)
 /* 0A84 */ blez   $t4, .LC04
 /* 0A88 */ addiu  $t6, $s1, 0x3A8
-/* 0A8C */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0A8C */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0A90 */ lh     $a3, 0x39E($s1)
 /* 0A94 */ lw     $t8, GOT_data($gp)
 /* 0A98 */ lw     $t1, 0x0($t1)
@@ -790,7 +790,7 @@ glabel WG_PollenCannon_control
 /* 0AB8 */ lw     $t5, 0x0($t1)
 /* 0ABC */ or     $a0, $s0, $zero
 /* 0AC0 */ or     $a1, $s1, $zero
-/* 0AC4 */ lw     $t9, 0x50($t5)  # D_8008CA0C[19]
+/* 0AC4 */ lw     $t9, 0x50($t5)  # gDLL_baddiecontrol[19]
 /* 0AC8 */ jalr   $t9
 /* 0ACC */ nop
 /* 0AD0 */ beqz   $v0, .LC54
@@ -812,7 +812,7 @@ glabel WG_PollenCannon_control
 /* 0B0C */ addiu  $t6, $sp, 0xC0
 /* 0B10 */ addu   $t0, $t8, $t6
 /* 0B14 */ lh     $t7, 0x0($t0)
-/* 0B18 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0B18 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 0B1C */ addiu  $t1, $zero, -0x1
 /* 0B20 */ mtc1   $t7, $f4
 /* 0B24 */ lw     $t5, 0x0($t5)
@@ -827,7 +827,7 @@ glabel WG_PollenCannon_control
 /* 0B48 */ lw     $t2, 0x0($t5)
 /* 0B4C */ addiu  $a1, $zero, 0x323
 /* 0B50 */ addiu  $a2, $sp, 0x88
-/* 0B54 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0B54 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0B58 */ jalr   $t9
 /* 0B5C */ nop
 /* 0B60 */ lwc1   $f10, 0x94($sp)
@@ -851,7 +851,7 @@ glabel WG_PollenCannon_control
 /* 0BA8 */ cvt.s.w $f4, $f6
 /* 0BAC */ swc1   $f4, 0x90($sp)
 .LBB0:
-/* 0BB0 */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0BB0 */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0BB4 */ addiu  $t4, $zero, -0x1
 /* 0BB8 */ sw     $t4, 0x10($sp)
 /* 0BBC */ lw     $t8, 0x0($t8)
@@ -860,7 +860,7 @@ glabel WG_PollenCannon_control
 /* 0BC8 */ lw     $t6, 0x0($t8)
 /* 0BCC */ or     $a0, $s0, $zero
 /* 0BD0 */ addiu  $a1, $zero, 0x324
-/* 0BD4 */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 0BD4 */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0BD8 */ addiu  $a2, $sp, 0x88
 /* 0BDC */ addiu  $a3, $zero, 0x2
 /* 0BE0 */ jalr   $t9
@@ -879,13 +879,13 @@ glabel WG_PollenCannon_control
 /* 0C10 */ addiu  $at, $zero, 0x3
 /* 0C14 */ beq    $v0, $at, .LC54
 /* 0C18 */ nop
-/* 0C1C */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 0C1C */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 0C20 */ or     $a0, $s0, $zero
 /* 0C24 */ or     $a1, $s1, $zero
 /* 0C28 */ lw     $t7, 0x0($t7)
 /* 0C2C */ addiu  $a2, $zero, 0x3
 /* 0C30 */ lw     $t1, 0x0($t7)
-/* 0C34 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0C34 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0C38 */ jalr   $t9
 /* 0C3C */ nop
 /* 0C40 */ lw     $t5, 0xB0($sp)
@@ -894,20 +894,20 @@ glabel WG_PollenCannon_control
 /* 0C4C */ ori    $t4, $t3, 0x10
 /* 0C50 */ sb     $t4, 0x6($t5)
 .LC54:
-/* 0C54 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0C54 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0C58 */ or     $a0, $s0, $zero
 /* 0C5C */ or     $a1, $s1, $zero
 /* 0C60 */ lw     $t8, 0x0($t8)
 /* 0C64 */ addiu  $a2, $zero, 0x0
 /* 0C68 */ addiu  $a3, $zero, -0x1
 /* 0C6C */ lw     $t6, 0x0($t8)
-/* 0C70 */ lw     $t9, 0x2C($t6)  # D_8008CA0C[10]
+/* 0C70 */ lw     $t9, 0x2C($t6)  # gDLL_baddiecontrol[10]
 /* 0C74 */ jalr   $t9
 /* 0C78 */ nop
 /* 0C7C */ lw     $gp, 0x38($sp)
 /* 0C80 */ lw     $t7, 0xC0($s0)
 /* 0C84 */ or     $a0, $s0, $zero
-/* 0C88 */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 0C88 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0C8C */ lw     $t1, GOT_bss($gp)
 /* 0C90 */ lw     $t2, GOT_bss($gp)
 /* 0C94 */ sw     $t7, 0x3AC($s1)
@@ -921,7 +921,7 @@ glabel WG_PollenCannon_control
 /* 0CB4 */ lw     $t4, 0x0($t3)
 /* 0CB8 */ lwc1   $f0, 0x0($at)
 /* 0CBC */ or     $a1, $s1, $zero
-/* 0CC0 */ lw     $t9, 0x8($t4)  # D_8008C9C8[1]
+/* 0CC0 */ lw     $t9, 0x8($t4)  # gDLL_objfsa[1]
 /* 0CC4 */ mfc1   $a2, $f0
 /* 0CC8 */ mfc1   $a3, $f0
 /* 0CCC */ jalr   $t9
@@ -1001,13 +1001,13 @@ glabel WG_PollenCannon_free
 /* 0DC4 */ lw     $gp, 0x18($sp)
 /* 0DC8 */ sw     $zero, 0xC8($a3)
 .LDCC:
-/* 0DCC */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 0DCC */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 0DD0 */ or     $a0, $a3, $zero
 /* 0DD4 */ lw     $a1, 0x24($sp)
 /* 0DD8 */ lw     $t7, 0x0($t7)
 /* 0DDC */ addiu  $a2, $zero, 0x20
 /* 0DE0 */ lw     $t8, 0x0($t7)
-/* 0DE4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 0DE4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 0DE8 */ jalr   $t9
 /* 0DEC */ nop
 /* 0DF0 */ lw     $gp, 0x18($sp)
@@ -1262,13 +1262,13 @@ glabel WG_PollenCannon_func_10B4
 /* 11A0 */ srl    $t9, $t8, 13
 /* 11A4 */ bnel   $t9, $zero, .L11E4
 /* 11A8 */ or     $v0, $zero, $zero
-/* 11AC */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 11AC */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 11B0 */ or     $a0, $s0, $zero
 /* 11B4 */ or     $a1, $t6, $zero
 /* 11B8 */ lw     $t0, 0x0($t0)
 /* 11BC */ addiu  $a2, $zero, 0x1
 /* 11C0 */ lw     $t1, 0x0($t0)
-/* 11C4 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 11C4 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 11C8 */ jalr   $t9
 /* 11CC */ nop
 /* 11D0 */ lbu    $t3, 0x6($s1)
@@ -1328,7 +1328,7 @@ glabel WG_PollenCannon_func_11F8
 /* 129C */ lw     $gp, 0x30($sp)
 /* 12A0 */ sw     $zero, 0x10($sp)
 /* 12A4 */ sw     $zero, 0x14($sp)
-/* 12A8 */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 12A8 */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 12AC */ sw     $zero, 0x18($sp)
 /* 12B0 */ or     $a0, $s0, $zero
 /* 12B4 */ lw     $t7, 0x0($t7)
@@ -1336,7 +1336,7 @@ glabel WG_PollenCannon_func_11F8
 /* 12BC */ addiu  $a2, $zero, 0x7F
 /* 12C0 */ lw     $t8, 0x0($t7)
 /* 12C4 */ or     $a3, $zero, $zero
-/* 12C8 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 12C8 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 12CC */ jalr   $t9
 /* 12D0 */ nop
 /* 12D4 */ lw     $gp, 0x30($sp)
@@ -1377,7 +1377,7 @@ glabel WG_PollenCannon_func_11F8
 /* 135C */ bltzl  $t6, .L13C8
 /* 1360 */ lh     $t2, 0xA0($s0)
 /* 1364 */ lbu    $t8, 0x6($s1)
-/* 1368 */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 1368 */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 136C */ or     $a0, $s0, $zero
 /* 1370 */ ori    $t9, $t8, 0x8
 /* 1374 */ sb     $t9, 0x6($s1)
@@ -1388,7 +1388,7 @@ glabel WG_PollenCannon_func_11F8
 /* 1388 */ lw     $t1, 0x0($t0)
 /* 138C */ addiu  $a1, $zero, 0xAFC
 /* 1390 */ addiu  $a2, $zero, 0x7F
-/* 1394 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 1394 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 1398 */ or     $a3, $zero, $zero
 /* 139C */ jalr   $t9
 /* 13A0 */ nop
@@ -1411,13 +1411,13 @@ glabel WG_PollenCannon_func_11F8
 /* 13E0 */ nop
 /* 13E4 */ bc1fl  .L1424
 /* 13E8 */ or     $v0, $zero, $zero
-/* 13EC */ lw     $t3, GOT_D_8008C9C8($gp)
+/* 13EC */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 13F0 */ or     $a0, $s0, $zero
 /* 13F4 */ lw     $a1, 0x44($sp)
 /* 13F8 */ lw     $t3, 0x0($t3)
 /* 13FC */ addiu  $a2, $zero, 0x2
 /* 1400 */ lw     $t4, 0x0($t3)
-/* 1404 */ lw     $t9, 0x14($t4)  # D_8008C9C8[4]
+/* 1404 */ lw     $t9, 0x14($t4)  # gDLL_objfsa[4]
 /* 1408 */ jalr   $t9
 /* 140C */ nop
 /* 1410 */ lbu    $t6, 0x6($s1)
@@ -1496,13 +1496,13 @@ glabel WG_PollenCannon_func_1438
 /* 1524 */ slt    $at, $v0, $v1
 /* 1528 */ bnez   $at, .L1568
 /* 152C */ subu   $t3, $v1, $v0
-/* 1530 */ lw     $t7, GOT_D_8008C9C8($gp)
+/* 1530 */ lw     $t7, GOT_gDLL_objfsa($gp)
 /* 1534 */ or     $a0, $s0, $zero
 /* 1538 */ lw     $a1, 0x2C($sp)
 /* 153C */ lw     $t7, 0x0($t7)
 /* 1540 */ or     $a2, $zero, $zero
 /* 1544 */ lw     $t8, 0x0($t7)
-/* 1548 */ lw     $t9, 0x14($t8)  # D_8008C9C8[4]
+/* 1548 */ lw     $t9, 0x14($t8)  # gDLL_objfsa[4]
 /* 154C */ jalr   $t9
 /* 1550 */ nop
 /* 1554 */ lbu    $t1, 0x6($s1)
@@ -1557,7 +1557,7 @@ glabel WG_PollenCannon_func_1584
 /* 1608 */ lw     $gp, 0x30($sp)
 /* 160C */ sw     $zero, 0x10($sp)
 /* 1610 */ sw     $zero, 0x14($sp)
-/* 1614 */ lw     $t2, GOT_D_8008C9A4($gp)
+/* 1614 */ lw     $t2, GOT_gDLL_amsfx($gp)
 /* 1618 */ sw     $zero, 0x18($sp)
 /* 161C */ or     $a0, $s0, $zero
 /* 1620 */ lw     $t2, 0x0($t2)
@@ -1565,13 +1565,13 @@ glabel WG_PollenCannon_func_1584
 /* 1628 */ addiu  $a2, $zero, 0x7F
 /* 162C */ lw     $t3, 0x0($t2)
 /* 1630 */ or     $a3, $zero, $zero
-/* 1634 */ lw     $t9, 0xC($t3)  # D_8008C9A4[2]
+/* 1634 */ lw     $t9, 0xC($t3)  # gDLL_amsfx[2]
 /* 1638 */ jalr   $t9
 /* 163C */ nop
 /* 1640 */ lw     $gp, 0x30($sp)
 /* 1644 */ sw     $zero, 0x10($sp)
 /* 1648 */ sw     $zero, 0x14($sp)
-/* 164C */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 164C */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 1650 */ sw     $zero, 0x18($sp)
 /* 1654 */ or     $a0, $s0, $zero
 /* 1658 */ lw     $t4, 0x0($t4)
@@ -1579,7 +1579,7 @@ glabel WG_PollenCannon_func_1584
 /* 1660 */ addiu  $a2, $zero, 0x7F
 /* 1664 */ lw     $t5, 0x0($t4)
 /* 1668 */ or     $a3, $zero, $zero
-/* 166C */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 166C */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 1670 */ jalr   $t9
 /* 1674 */ nop
 /* 1678 */ lw     $gp, 0x30($sp)
@@ -1601,13 +1601,13 @@ glabel WG_PollenCannon_func_1584
 /* 16B4 */ nop
 /* 16B8 */ bc1fl  .L16F8
 /* 16BC */ or     $v0, $zero, $zero
-/* 16C0 */ lw     $t8, GOT_D_8008C9C8($gp)
+/* 16C0 */ lw     $t8, GOT_gDLL_objfsa($gp)
 /* 16C4 */ or     $a0, $s0, $zero
 /* 16C8 */ lw     $a1, 0x3C($sp)
 /* 16CC */ lw     $t8, 0x0($t8)
 /* 16D0 */ addiu  $a2, $zero, 0x4
 /* 16D4 */ lw     $t0, 0x0($t8)
-/* 16D8 */ lw     $t9, 0x14($t0)  # D_8008C9C8[4]
+/* 16D8 */ lw     $t9, 0x14($t0)  # gDLL_objfsa[4]
 /* 16DC */ jalr   $t9
 /* 16E0 */ nop
 /* 16E4 */ lbu    $t2, 0x6($s1)
@@ -1657,25 +1657,25 @@ glabel WG_PollenCannon_func_170C
 /* 1788 */ lw     $gp, 0x20($sp)
 /* 178C */ lw     $t3, 0x34($sp)
 /* 1790 */ or     $a0, $s0, $zero
-/* 1794 */ lw     $t4, GOT_D_8008CA0C($gp)
+/* 1794 */ lw     $t4, GOT_gDLL_baddiecontrol($gp)
 /* 1798 */ addiu  $a2, $zero, -0x1
 /* 179C */ or     $a3, $zero, $zero
 /* 17A0 */ lw     $t4, 0x0($t4)
 /* 17A4 */ lh     $a1, 0x3E0($t3)
 /* 17A8 */ lw     $t5, 0x0($t4)
-/* 17AC */ lw     $t9, 0x4C($t5)  # D_8008CA0C[18]
+/* 17AC */ lw     $t9, 0x4C($t5)  # gDLL_baddiecontrol[18]
 /* 17B0 */ jalr   $t9
 /* 17B4 */ nop
 /* 17B8 */ lw     $gp, 0x20($sp)
 /* 17BC */ sw     $zero, 0x10($sp)
 /* 17C0 */ or     $a0, $s0, $zero
-/* 17C4 */ lw     $t6, GOT_D_8008C9C8($gp)
+/* 17C4 */ lw     $t6, GOT_gDLL_objfsa($gp)
 /* 17C8 */ lw     $a1, 0x3C($sp)
 /* 17CC */ addiu  $a2, $zero, 0x3C
 /* 17D0 */ lw     $t6, 0x0($t6)
 /* 17D4 */ addiu  $a3, $zero, 0xA
 /* 17D8 */ lw     $t7, 0x0($t6)
-/* 17DC */ lw     $t9, 0x58($t7)  # D_8008C9C8[21]
+/* 17DC */ lw     $t9, 0x58($t7)  # gDLL_objfsa[21]
 /* 17E0 */ jalr   $t9
 /* 17E4 */ nop
 /* 17E8 */ lw     $t8, 0x34($sp)

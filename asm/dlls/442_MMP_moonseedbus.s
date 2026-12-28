@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import func_800147EC, 0x10
-got_import D_8008C97C, 0x14
+got_import gDLL_animseq, 0x14
 got_import func_80035000, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_partfx, 0x1C
 got_import func_80014670, 0x20
 dll_gp_relocs
     .word MMP_moonseedbus_setup
@@ -132,7 +132,7 @@ glabel MMP_moonseedbus_control
 /* 015C */ lbu    $t8, 0x0($v1)
 /* 0160 */ beqz   $t8, .L1B0
 /* 0164 */ nop
-/* 0168 */ lw     $t9, GOT_D_8008C97C($gp)
+/* 0168 */ lw     $t9, GOT_gDLL_animseq($gp)
 /* 016C */ lbu    $a2, 0x20($v0)
 /* 0170 */ sw     $a3, 0x30($sp)
 /* 0174 */ lw     $t9, 0x0($t9)
@@ -141,7 +141,7 @@ glabel MMP_moonseedbus_control
 /* 0180 */ sw     $a2, 0x24($sp)
 /* 0184 */ lw     $t0, 0x0($t9)
 /* 0188 */ or     $a0, $a3, $zero
-/* 018C */ lw     $t9, 0x54($t0)  # D_8008C97C[20]
+/* 018C */ lw     $t9, 0x54($t0)  # gDLL_animseq[20]
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x18($sp)
@@ -155,12 +155,12 @@ glabel MMP_moonseedbus_control
 /* 01B4 */ addiu  $at, $zero, -0x1
 /* 01B8 */ beql   $a0, $at, .L1EC
 /* 01BC */ lbu    $t3, 0x1($v1)
-/* 01C0 */ lw     $t1, GOT_D_8008C97C($gp)
+/* 01C0 */ lw     $t1, GOT_gDLL_animseq($gp)
 /* 01C4 */ sw     $v1, 0x2C($sp)
 /* 01C8 */ or     $a1, $a3, $zero
 /* 01CC */ lw     $t1, 0x0($t1)
 /* 01D0 */ lw     $t2, 0x0($t1)
-/* 01D4 */ lw     $t9, 0x48($t2)  # D_8008C97C[17]
+/* 01D4 */ lw     $t9, 0x48($t2)  # gDLL_animseq[17]
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
@@ -268,7 +268,7 @@ glabel MMP_moonseedbus_func_298
 /* 0320 */ addiu  $fp, $zero, 0x1
 /* 0324 */ blez   $v1, .L414
 /* 0328 */ addiu  $s2, $zero, 0x28
-/* 032C */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 032C */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 0330 */ lbu    $v0, 0x8E($s5)
 .L334:
 /* 0334 */ addiu  $at, $zero, 0x2
@@ -302,7 +302,7 @@ glabel MMP_moonseedbus_func_298
 /* 0398 */ lw     $t1, 0x0($t0)
 /* 039C */ or     $a0, $s3, $zero
 /* 03A0 */ addiu  $a1, $zero, 0x70B
-/* 03A4 */ lw     $t9, 0x8($t1)  # D_8008C9C4[1]
+/* 03A4 */ lw     $t9, 0x8($t1)  # gDLL_partfx[1]
 /* 03A8 */ or     $a2, $zero, $zero
 /* 03AC */ addiu  $a3, $zero, 0x2
 /* 03B0 */ jalr   $t9
@@ -317,7 +317,7 @@ glabel MMP_moonseedbus_func_298
 /* 03D0 */ lw     $t4, 0x0($t3)
 /* 03D4 */ or     $a0, $s3, $zero
 /* 03D8 */ addiu  $a1, $zero, 0x70C
-/* 03DC */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 03DC */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 03E0 */ or     $a2, $zero, $zero
 /* 03E4 */ addiu  $a3, $zero, 0x2
 /* 03E8 */ jalr   $t9

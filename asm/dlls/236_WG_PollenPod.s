@@ -15,17 +15,17 @@ dll_export WG_PollenPod_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
+got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import func_80023D30, 0x18
 got_import func_800267A4, 0x1C
 got_import func_80023914, 0x20
-got_import D_8008C97C, 0x24
+got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
 got_import func_80024108, 0x2C
 got_import sqrtf, 0x30
-got_import D_8008C9C4, 0x34
-got_import D_8008C9C8, 0x38
+got_import gDLL_partfx, 0x34
+got_import gDLL_objfsa, 0x38
 got_import func_80035000, 0x3C
 got_import func_80031080, 0x40
 got_import func_80022338, 0x44
@@ -33,7 +33,7 @@ got_import func_800233F4, 0x48
 got_import func_800162F8, 0x4C
 got_import func_800162F4, 0x50
 got_import func_800213EC, 0x54
-got_import func_800155C4, 0x58
+got_import mathRnd, 0x58
 got_import func_8002674C, 0x5C
 got_import func_80026128, 0x60
 got_import func_80028D2C, 0x64
@@ -129,7 +129,7 @@ glabel WG_PollenPod_setup
 /* 00F4 */ ori    $t8, $v0, 0x8
 /* 00F8 */ andi   $v0, $t8, 0xFF
 .LFC:
-/* 00FC */ lw     $t2, GOT_D_8008CA0C($gp)
+/* 00FC */ lw     $t2, GOT_gDLL_baddiecontrol($gp)
 /* 0100 */ mtc1   $at, $f4
 /* 0104 */ sw     $t0, 0x10($sp)
 /* 0108 */ lw     $t2, 0x0($t2)
@@ -139,7 +139,7 @@ glabel WG_PollenPod_setup
 /* 0118 */ lw     $t3, 0x0($t2)
 /* 011C */ or     $a0, $s1, $zero
 /* 0120 */ or     $a2, $s0, $zero
-/* 0124 */ lw     $t9, 0x58($t3)  # D_8008CA0C[21]
+/* 0124 */ lw     $t9, 0x58($t3)  # gDLL_baddiecontrol[21]
 /* 0128 */ addiu  $a3, $zero, 0x4
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -225,7 +225,7 @@ glabel WG_PollenPod_control
 /* 0264 */ bnez   $t3, .L2B8
 /* 0268 */ nop
 /* 026C */ lwc1   $f4, 0x8($s0)
-/* 0270 */ lw     $t4, GOT_D_8008C97C($gp)
+/* 0270 */ lw     $t4, GOT_gDLL_animseq($gp)
 /* 0274 */ or     $a1, $s2, $zero
 /* 0278 */ swc1   $f4, 0xC($s2)
 /* 027C */ lwc1   $f6, 0xC($s0)
@@ -236,7 +236,7 @@ glabel WG_PollenPod_control
 /* 0290 */ lw     $t4, 0x0($t4)
 /* 0294 */ lb     $a0, 0x2E($s0)
 /* 0298 */ lw     $t5, 0x0($t4)
-/* 029C */ lw     $t9, 0x48($t5)  # D_8008C97C[17]
+/* 029C */ lw     $t9, 0x48($t5)  # gDLL_animseq[17]
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x40($sp)
@@ -244,13 +244,13 @@ glabel WG_PollenPod_control
 /* 02B0 */ b      .L6A4
 /* 02B4 */ sw     $t8, 0xE0($s2)
 .L2B8:
-/* 02B8 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 02B8 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 02BC */ or     $a0, $s2, $zero
 /* 02C0 */ or     $a1, $s4, $zero
 /* 02C4 */ lw     $t6, 0x0($t6)
 /* 02C8 */ or     $a2, $zero, $zero
 /* 02CC */ lw     $t7, 0x0($t6)
-/* 02D0 */ lw     $t9, 0x30($t7)  # D_8008CA0C[11]
+/* 02D0 */ lw     $t9, 0x30($t7)  # gDLL_baddiecontrol[11]
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
 /* 02DC */ beqz   $v0, .L6A4
@@ -320,7 +320,7 @@ glabel WG_PollenPod_control
 /* 03D0 */ nop
 /* 03D4 */ sw     $t4, 0x10($sp)
 /* 03D8 */ lh     $t5, 0x3A6($s4)
-/* 03DC */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 03DC */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 03E0 */ or     $a0, $s2, $zero
 /* 03E4 */ sw     $t5, 0x14($sp)
 /* 03E8 */ lh     $t8, 0x3A4($s4)
@@ -330,12 +330,12 @@ glabel WG_PollenPod_control
 /* 03F8 */ lw     $t7, 0x0($t6)
 /* 03FC */ addiu  $a2, $s4, 0x3B2
 /* 0400 */ addiu  $a3, $zero, -0x1
-/* 0404 */ lw     $t9, 0x3C($t7)  # D_8008CA0C[14]
+/* 0404 */ lw     $t9, 0x3C($t7)  # gDLL_baddiecontrol[14]
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x40($sp)
 .L414:
-/* 0414 */ lw     $t1, GOT_D_8008CA0C($gp)
+/* 0414 */ lw     $t1, GOT_gDLL_baddiecontrol($gp)
 /* 0418 */ lh     $a3, 0x39E($s4)
 /* 041C */ sw     $zero, 0x1C($sp)
 /* 0420 */ lw     $t1, 0x0($t1)
@@ -345,7 +345,7 @@ glabel WG_PollenPod_control
 /* 0430 */ lw     $t2, 0x0($t1)
 /* 0434 */ addiu  $s0, $s4, 0x34C
 /* 0438 */ or     $a2, $s0, $zero
-/* 043C */ lw     $t9, 0x54($t2)  # D_8008CA0C[20]
+/* 043C */ lw     $t9, 0x54($t2)  # gDLL_baddiecontrol[20]
 /* 0440 */ or     $a0, $s2, $zero
 /* 0444 */ or     $a1, $s4, $zero
 /* 0448 */ jalr   $t9
@@ -355,7 +355,7 @@ glabel WG_PollenPod_control
 /* 0458 */ addiu  $t5, $s4, 0x3A8
 /* 045C */ blezl  $t3, .L5D4
 /* 0460 */ lh     $v0, 0x26C($s4)
-/* 0464 */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 0464 */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0468 */ lh     $a3, 0x39E($s4)
 /* 046C */ lw     $t4, GOT_data($gp)
 /* 0470 */ lw     $t8, 0x0($t8)
@@ -369,7 +369,7 @@ glabel WG_PollenPod_control
 /* 0490 */ lw     $t6, 0x0($t8)
 /* 0494 */ or     $a0, $s2, $zero
 /* 0498 */ or     $a1, $s4, $zero
-/* 049C */ lw     $t9, 0x50($t6)  # D_8008CA0C[19]
+/* 049C */ lw     $t9, 0x50($t6)  # gDLL_baddiecontrol[19]
 /* 04A0 */ or     $a2, $s0, $zero
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
@@ -391,7 +391,7 @@ glabel WG_PollenPod_control
 /* 04E4 */ addiu  $t3, $sp, 0x98
 /* 04E8 */ addu   $t0, $t2, $t3
 /* 04EC */ lh     $t4, 0x0($t0)
-/* 04F0 */ lw     $s1, GOT_D_8008C9C4($gp)
+/* 04F0 */ lw     $s1, GOT_gDLL_partfx($gp)
 /* 04F4 */ addiu  $t5, $zero, -0x1
 /* 04F8 */ mtc1   $t4, $f4
 /* 04FC */ lw     $t8, 0x0($s1)
@@ -406,7 +406,7 @@ glabel WG_PollenPod_control
 /* 0520 */ lw     $t6, 0x0($t8)
 /* 0524 */ addiu  $a1, $zero, 0x323
 /* 0528 */ or     $a2, $s3, $zero
-/* 052C */ lw     $t9, 0x8($t6)  # D_8008C9C4[1]
+/* 052C */ lw     $t9, 0x8($t6)  # gDLL_partfx[1]
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ lwc1   $f18, 0x6C($sp)
@@ -437,7 +437,7 @@ glabel WG_PollenPod_control
 /* 0598 */ lw     $t3, 0x0($t2)
 /* 059C */ or     $a0, $s2, $zero
 /* 05A0 */ addiu  $a1, $zero, 0x324
-/* 05A4 */ lw     $t9, 0x8($t3)  # D_8008C9C4[1]
+/* 05A4 */ lw     $t9, 0x8($t3)  # gDLL_partfx[1]
 /* 05A8 */ or     $a2, $s3, $zero
 /* 05AC */ addiu  $a3, $zero, 0x2
 /* 05B0 */ jalr   $t9
@@ -455,33 +455,33 @@ glabel WG_PollenPod_control
 /* 05DC */ addiu  $at, $zero, 0x2
 /* 05E0 */ beq    $v0, $at, .L618
 /* 05E4 */ nop
-/* 05E8 */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 05E8 */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 05EC */ or     $a0, $s2, $zero
 /* 05F0 */ or     $a1, $s4, $zero
 /* 05F4 */ lw     $t4, 0x0($t4)
 /* 05F8 */ addiu  $a2, $zero, 0x2
 /* 05FC */ lw     $t5, 0x0($t4)
-/* 0600 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 0600 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 0604 */ jalr   $t9
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x40($sp)
 /* 0610 */ addiu  $t8, $zero, 0x1
 /* 0614 */ sb     $t8, 0x5($s3)
 .L618:
-/* 0618 */ lw     $t6, GOT_D_8008CA0C($gp)
+/* 0618 */ lw     $t6, GOT_gDLL_baddiecontrol($gp)
 /* 061C */ or     $a0, $s2, $zero
 /* 0620 */ or     $a1, $s4, $zero
 /* 0624 */ lw     $t6, 0x0($t6)
 /* 0628 */ addiu  $a2, $zero, 0x0
 /* 062C */ addiu  $a3, $zero, -0x1
 /* 0630 */ lw     $t7, 0x0($t6)
-/* 0634 */ lw     $t9, 0x2C($t7)  # D_8008CA0C[10]
+/* 0634 */ lw     $t9, 0x2C($t7)  # gDLL_baddiecontrol[10]
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $gp, 0x40($sp)
 /* 0644 */ lw     $t1, 0xC0($s2)
 /* 0648 */ or     $a0, $s2, $zero
-/* 064C */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 064C */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0650 */ lw     $t2, GOT_bss($gp)
 /* 0654 */ lw     $t3, GOT_bss($gp)
 /* 0658 */ sw     $t1, 0x3AC($s4)
@@ -495,7 +495,7 @@ glabel WG_PollenPod_control
 /* 0678 */ lw     $t5, 0x0($t4)
 /* 067C */ lwc1   $f0, 0x0($at)
 /* 0680 */ or     $a1, $s4, $zero
-/* 0684 */ lw     $t9, 0x8($t5)  # D_8008C9C8[1]
+/* 0684 */ lw     $t9, 0x8($t5)  # gDLL_objfsa[1]
 /* 0688 */ mfc1   $a2, $f0
 /* 068C */ mfc1   $a3, $f0
 /* 0690 */ jalr   $t9
@@ -578,13 +578,13 @@ glabel WG_PollenPod_free
 /* 0794 */ lw     $gp, 0x18($sp)
 /* 0798 */ sw     $zero, 0xC8($a3)
 .L79C:
-/* 079C */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 079C */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 07A0 */ or     $a0, $a3, $zero
 /* 07A4 */ lw     $a1, 0x24($sp)
 /* 07A8 */ lw     $t7, 0x0($t7)
 /* 07AC */ addiu  $a2, $zero, 0x20
 /* 07B0 */ lw     $t8, 0x0($t7)
-/* 07B4 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 07B4 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x18($sp)
@@ -677,7 +677,7 @@ glabel WG_PollenPod_func_7F8
 /* 08F8 */ lw     $gp, 0x50($sp)
 /* 08FC */ beqz   $v0, .L9E0
 /* 0900 */ or     $s0, $v0, $zero
-/* 0904 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0904 */ lw     $t9, GOT_mathRnd($gp)
 /* 0908 */ addiu  $a0, $zero, -0x7D0
 /* 090C */ addiu  $a1, $zero, 0x7D0
 /* 0910 */ jalr   $t9
@@ -685,7 +685,7 @@ glabel WG_PollenPod_func_7F8
 /* 0918 */ lw     $gp, 0x50($sp)
 /* 091C */ lh     $t6, 0x0($s2)
 /* 0920 */ addiu  $a0, $zero, -0x7D0
-/* 0924 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0924 */ lw     $t9, GOT_mathRnd($gp)
 /* 0928 */ addu   $s3, $v0, $t6
 /* 092C */ sll    $t7, $s3, 16
 /* 0930 */ sra    $s3, $t7, 16
@@ -807,13 +807,13 @@ glabel WG_PollenPod_func_A20
 /* 0AF0 */ lw     $t3, 0x2C8($t2)
 /* 0AF4 */ beql   $t3, $zero, .LB30
 /* 0AF8 */ or     $v0, $zero, $zero
-/* 0AFC */ lw     $t4, GOT_D_8008C9C8($gp)
+/* 0AFC */ lw     $t4, GOT_gDLL_objfsa($gp)
 /* 0B00 */ or     $a0, $s0, $zero
 /* 0B04 */ or     $a1, $t2, $zero
 /* 0B08 */ lw     $t4, 0x0($t4)
 /* 0B0C */ addiu  $a2, $zero, 0x1
 /* 0B10 */ lw     $t5, 0x0($t4)
-/* 0B14 */ lw     $t9, 0x14($t5)  # D_8008C9C8[4]
+/* 0B14 */ lw     $t9, 0x14($t5)  # gDLL_objfsa[4]
 /* 0B18 */ jalr   $t9
 /* 0B1C */ nop
 /* 0B20 */ lw     $gp, 0x20($sp)
@@ -951,13 +951,13 @@ glabel WG_PollenPod_func_C60
 /* 0D10 */ nop
 /* 0D14 */ bc1fl  .LD54
 /* 0D18 */ or     $v0, $zero, $zero
-/* 0D1C */ lw     $t0, GOT_D_8008C9C8($gp)
+/* 0D1C */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 0D20 */ sw     $v1, 0x20($sp)
 /* 0D24 */ lw     $a1, 0x2C($sp)
 /* 0D28 */ lw     $t0, 0x0($t0)
 /* 0D2C */ addiu  $a2, $zero, 0x3
 /* 0D30 */ lw     $t1, 0x0($t0)
-/* 0D34 */ lw     $t9, 0x14($t1)  # D_8008C9C8[4]
+/* 0D34 */ lw     $t9, 0x14($t1)  # gDLL_objfsa[4]
 /* 0D38 */ jalr   $t9
 /* 0D3C */ nop
 /* 0D40 */ lw     $v1, 0x20($sp)
@@ -1001,25 +1001,25 @@ glabel WG_PollenPod_func_D64
 /* 0DCC */ lw     $gp, 0x20($sp)
 /* 0DD0 */ lw     $t8, 0x2C($sp)
 /* 0DD4 */ or     $a0, $s0, $zero
-/* 0DD8 */ lw     $t9, GOT_D_8008CA0C($gp)
+/* 0DD8 */ lw     $t9, GOT_gDLL_baddiecontrol($gp)
 /* 0DDC */ addiu  $a2, $zero, -0x1
 /* 0DE0 */ or     $a3, $zero, $zero
 /* 0DE4 */ lw     $t9, 0x0($t9)
 /* 0DE8 */ lh     $a1, 0x3E0($t8)
 /* 0DEC */ lw     $t0, 0x0($t9)
-/* 0DF0 */ lw     $t9, 0x4C($t0)  # D_8008CA0C[18]
+/* 0DF0 */ lw     $t9, 0x4C($t0)  # gDLL_baddiecontrol[18]
 /* 0DF4 */ jalr   $t9
 /* 0DF8 */ nop
 /* 0DFC */ lw     $gp, 0x20($sp)
 /* 0E00 */ sw     $zero, 0x10($sp)
 /* 0E04 */ or     $a0, $s0, $zero
-/* 0E08 */ lw     $t1, GOT_D_8008C9C8($gp)
+/* 0E08 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0E0C */ lw     $a1, 0x34($sp)
 /* 0E10 */ addiu  $a2, $zero, 0x3C
 /* 0E14 */ lw     $t1, 0x0($t1)
 /* 0E18 */ addiu  $a3, $zero, 0xA
 /* 0E1C */ lw     $t2, 0x0($t1)
-/* 0E20 */ lw     $t9, 0x58($t2)  # D_8008C9C8[21]
+/* 0E20 */ lw     $t9, 0x58($t2)  # gDLL_objfsa[21]
 /* 0E24 */ jalr   $t9
 /* 0E28 */ nop
 /* 0E2C */ lw     $t3, 0x2C($sp)

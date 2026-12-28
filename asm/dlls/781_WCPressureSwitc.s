@@ -18,7 +18,7 @@ dll_got
 got_import func_800147EC, 0x10
 got_import func_80030EF0, 0x14
 got_import func_80060B20, 0x18
-got_import D_8008C9A4, 0x1C
+got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
 got_import func_80014670, 0x24
 got_import func_800348A0, 0x28
@@ -255,7 +255,7 @@ glabel WCPressureSwitc_control
 /* 0308 */ nop
 /* 030C */ bc1f   .L454
 /* 0310 */ nop
-/* 0314 */ lw     $t4, GOT_D_8008C9A4($gp)
+/* 0314 */ lw     $t4, GOT_gDLL_amsfx($gp)
 /* 0318 */ sw     $zero, 0x10($sp)
 /* 031C */ sw     $zero, 0x14($sp)
 /* 0320 */ lw     $t4, 0x0($t4)
@@ -264,7 +264,7 @@ glabel WCPressureSwitc_control
 /* 032C */ lw     $t5, 0x0($t4)
 /* 0330 */ addiu  $a1, $zero, 0x99A
 /* 0334 */ addiu  $a2, $zero, 0x7F
-/* 0338 */ lw     $t9, 0xC($t5)  # D_8008C9A4[2]
+/* 0338 */ lw     $t9, 0xC($t5)  # gDLL_amsfx[2]
 /* 033C */ or     $a3, $zero, $zero
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
@@ -304,7 +304,7 @@ glabel WCPressureSwitc_control
 /* 03C4 */ nop
 /* 03C8 */ bnez   $v0, .L454
 /* 03CC */ lw     $gp, 0x30($sp)
-/* 03D0 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 03D0 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 03D4 */ sw     $zero, 0x10($sp)
 /* 03D8 */ sw     $zero, 0x14($sp)
 /* 03DC */ lw     $t8, 0x0($t8)
@@ -313,7 +313,7 @@ glabel WCPressureSwitc_control
 /* 03E8 */ lw     $t0, 0x0($t8)
 /* 03EC */ addiu  $a1, $zero, 0x99A
 /* 03F0 */ addiu  $a2, $zero, 0x7F
-/* 03F4 */ lw     $t9, 0xC($t0)  # D_8008C9A4[2]
+/* 03F4 */ lw     $t9, 0xC($t0)  # gDLL_amsfx[2]
 /* 03F8 */ or     $a3, $zero, $zero
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -411,12 +411,12 @@ glabel WCPressureSwitc_free
 /* 0538 */ lw     $a1, 0x0($v0)
 /* 053C */ beqz   $a1, .L56C
 /* 0540 */ nop
-/* 0544 */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 0544 */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0548 */ sw     $a2, 0x20($sp)
 /* 054C */ or     $a0, $a1, $zero
 /* 0550 */ lw     $t6, 0x0($t6)
 /* 0554 */ lw     $t7, 0x0($t6)
-/* 0558 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 0558 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 055C */ jalr   $t9
 /* 0560 */ nop
 /* 0564 */ lw     $gp, 0x18($sp)

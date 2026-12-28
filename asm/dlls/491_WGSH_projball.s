@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import func_80026128, 0x10
 got_import func_80000450, 0x14
-got_import D_8008C9A4, 0x18
-got_import D_8008C9C4, 0x1C
+got_import gDLL_amsfx, 0x18
+got_import gDLL_partfx, 0x1C
 got_import func_80026160, 0x20
 got_import func_80022338, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
-got_import D_8008C9B4, 0x30
+got_import gDLL_expgfx, 0x30
 dll_gp_relocs
     .word WGSH_projball_setup
     .word WGSH_projball_control
@@ -149,7 +149,7 @@ glabel WGSH_projball_control
 /* 0188 */ lb     $t0, 0x9D($t9)
 /* 018C */ beql   $t0, $zero, .L284
 /* 0190 */ lh     $t4, 0x32($s1)
-/* 0194 */ lw     $t1, GOT_D_8008C9A4($gp)
+/* 0194 */ lw     $t1, GOT_gDLL_amsfx($gp)
 /* 0198 */ sw     $zero, 0x10($sp)
 /* 019C */ sw     $zero, 0x14($sp)
 /* 01A0 */ lw     $t1, 0x0($t1)
@@ -158,14 +158,14 @@ glabel WGSH_projball_control
 /* 01AC */ lw     $t2, 0x0($t1)
 /* 01B0 */ addiu  $a1, $zero, 0x6C3
 /* 01B4 */ addiu  $a2, $zero, 0x7F
-/* 01B8 */ lw     $t9, 0xC($t2)  # D_8008C9A4[2]
+/* 01B8 */ lw     $t9, 0xC($t2)  # gDLL_amsfx[2]
 /* 01BC */ or     $a3, $zero, $zero
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x30($sp)
 /* 01CC */ addiu  $t3, $zero, -0x1
 /* 01D0 */ sw     $t3, 0x10($sp)
-/* 01D4 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 01D4 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 01D8 */ sw     $zero, 0x14($sp)
 /* 01DC */ or     $a0, $s0, $zero
 /* 01E0 */ lw     $t4, 0x0($t4)
@@ -173,13 +173,13 @@ glabel WGSH_projball_control
 /* 01E8 */ addiu  $a2, $sp, 0x40
 /* 01EC */ lw     $t5, 0x0($t4)
 /* 01F0 */ addiu  $a3, $zero, 0x1
-/* 01F4 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 01F4 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ lw     $gp, 0x30($sp)
 /* 0204 */ addiu  $t6, $zero, -0x1
 /* 0208 */ sw     $t6, 0x10($sp)
-/* 020C */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 020C */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0210 */ sw     $zero, 0x14($sp)
 /* 0214 */ or     $a0, $s0, $zero
 /* 0218 */ lw     $t7, 0x0($t7)
@@ -187,13 +187,13 @@ glabel WGSH_projball_control
 /* 0220 */ addiu  $a2, $sp, 0x40
 /* 0224 */ lw     $t8, 0x0($t7)
 /* 0228 */ addiu  $a3, $zero, 0x1
-/* 022C */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 022C */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x30($sp)
 /* 023C */ addiu  $t0, $zero, -0x1
 /* 0240 */ sw     $t0, 0x10($sp)
-/* 0244 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 0244 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0248 */ sw     $zero, 0x14($sp)
 /* 024C */ or     $a0, $s0, $zero
 /* 0250 */ lw     $t1, 0x0($t1)
@@ -201,7 +201,7 @@ glabel WGSH_projball_control
 /* 0258 */ addiu  $a2, $sp, 0x40
 /* 025C */ lw     $t2, 0x0($t1)
 /* 0260 */ addiu  $a3, $zero, 0x1
-/* 0264 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 0264 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lw     $gp, 0x30($sp)
@@ -262,7 +262,7 @@ glabel WGSH_projball_control
 /* 0340 */ lh     $t5, 0x0($s0)
 /* 0344 */ lh     $t1, 0x4($s0)
 /* 0348 */ multu  $t9, $t3
-/* 034C */ lw     $t3, GOT_D_8008C9C4($gp)
+/* 034C */ lw     $t3, GOT_gDLL_partfx($gp)
 /* 0350 */ addiu  $t9, $zero, -0x1
 /* 0354 */ or     $a0, $s0, $zero
 /* 0358 */ addiu  $a1, $zero, 0x29D
@@ -281,7 +281,7 @@ glabel WGSH_projball_control
 /* 038C */ sw     $zero, 0x14($sp)
 /* 0390 */ sw     $t9, 0x10($sp)
 /* 0394 */ lw     $t5, 0x0($t3)
-/* 0398 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0398 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lw     $gp, 0x30($sp)
@@ -293,7 +293,7 @@ glabel WGSH_projball_control
 /* 03BC */ lh     $t8, 0x30($s1)
 /* 03C0 */ bgtz   $t8, .L47C
 /* 03C4 */ nop
-/* 03C8 */ lw     $t0, GOT_D_8008C9C4($gp)
+/* 03C8 */ lw     $t0, GOT_gDLL_partfx($gp)
 /* 03CC */ addiu  $t1, $zero, -0x1
 /* 03D0 */ sw     $t1, 0x10($sp)
 /* 03D4 */ lw     $t0, 0x0($t0)
@@ -302,14 +302,14 @@ glabel WGSH_projball_control
 /* 03E0 */ lw     $t2, 0x0($t0)
 /* 03E4 */ addiu  $a1, $zero, 0x29E
 /* 03E8 */ addiu  $a2, $sp, 0x40
-/* 03EC */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 03EC */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 03F0 */ addiu  $a3, $zero, 0x4
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x30($sp)
 /* 0400 */ addiu  $t3, $zero, -0x1
 /* 0404 */ sw     $t3, 0x10($sp)
-/* 0408 */ lw     $t5, GOT_D_8008C9C4($gp)
+/* 0408 */ lw     $t5, GOT_gDLL_partfx($gp)
 /* 040C */ sw     $zero, 0x14($sp)
 /* 0410 */ or     $a0, $s0, $zero
 /* 0414 */ lw     $t5, 0x0($t5)
@@ -317,13 +317,13 @@ glabel WGSH_projball_control
 /* 041C */ addiu  $a2, $sp, 0x40
 /* 0420 */ lw     $t4, 0x0($t5)
 /* 0424 */ addiu  $a3, $zero, 0x4
-/* 0428 */ lw     $t9, 0x8($t4)  # D_8008C9C4[1]
+/* 0428 */ lw     $t9, 0x8($t4)  # gDLL_partfx[1]
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ lw     $gp, 0x30($sp)
 /* 0438 */ addiu  $t6, $zero, -0x1
 /* 043C */ sw     $t6, 0x10($sp)
-/* 0440 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0440 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 0444 */ sw     $zero, 0x14($sp)
 /* 0448 */ or     $a0, $s0, $zero
 /* 044C */ lw     $t7, 0x0($t7)
@@ -331,7 +331,7 @@ glabel WGSH_projball_control
 /* 0454 */ addiu  $a2, $sp, 0x40
 /* 0458 */ lw     $t8, 0x0($t7)
 /* 045C */ addiu  $a3, $zero, 0x4
-/* 0460 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0460 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $gp, 0x30($sp)
@@ -421,7 +421,7 @@ glabel WGSH_projball_update
 /* 05A4 */ addiu  $at, $zero, 0x248
 /* 05A8 */ beql   $t9, $at, .L668
 /* 05AC */ lw     $ra, 0x24($sp)
-/* 05B0 */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 05B0 */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 05B4 */ addiu  $t0, $zero, -0x1
 /* 05B8 */ sw     $t0, 0x10($sp)
 /* 05BC */ lw     $t1, 0x0($t1)
@@ -430,14 +430,14 @@ glabel WGSH_projball_update
 /* 05C8 */ lw     $t2, 0x0($t1)
 /* 05CC */ addiu  $a1, $zero, 0x2A0
 /* 05D0 */ addiu  $a2, $sp, 0x34
-/* 05D4 */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 05D4 */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 05D8 */ addiu  $a3, $zero, 0x1
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop
 /* 05E4 */ lw     $gp, 0x20($sp)
 /* 05E8 */ addiu  $t3, $zero, -0x1
 /* 05EC */ sw     $t3, 0x10($sp)
-/* 05F0 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 05F0 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 05F4 */ sw     $zero, 0x14($sp)
 /* 05F8 */ lw     $a0, 0x50($sp)
 /* 05FC */ lw     $t4, 0x0($t4)
@@ -445,13 +445,13 @@ glabel WGSH_projball_update
 /* 0604 */ addiu  $a2, $sp, 0x34
 /* 0608 */ lw     $t5, 0x0($t4)
 /* 060C */ addiu  $a3, $zero, 0x1
-/* 0610 */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 0610 */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x20($sp)
 /* 0620 */ addiu  $t6, $zero, -0x1
 /* 0624 */ sw     $t6, 0x10($sp)
-/* 0628 */ lw     $t7, GOT_D_8008C9C4($gp)
+/* 0628 */ lw     $t7, GOT_gDLL_partfx($gp)
 /* 062C */ sw     $zero, 0x14($sp)
 /* 0630 */ lw     $a0, 0x50($sp)
 /* 0634 */ lw     $t7, 0x0($t7)
@@ -459,7 +459,7 @@ glabel WGSH_projball_update
 /* 063C */ addiu  $a2, $sp, 0x34
 /* 0640 */ lw     $t8, 0x0($t7)
 /* 0644 */ addiu  $a3, $zero, 0x1
-/* 0648 */ lw     $t9, 0x8($t8)  # D_8008C9C4[1]
+/* 0648 */ lw     $t9, 0x8($t8)  # gDLL_partfx[1]
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $t1, 0x4C($sp)
@@ -511,10 +511,10 @@ glabel WGSH_projball_free
 /* 06F0 */ ori    $t9, $t8, 0x2
 /* 06F4 */ sb     $t9, 0x36($v0)
 .L6F8:
-/* 06F8 */ lw     $t0, GOT_D_8008C9B4($gp)
+/* 06F8 */ lw     $t0, GOT_gDLL_expgfx($gp)
 /* 06FC */ lw     $t0, 0x0($t0)
 /* 0700 */ lw     $t1, 0x0($t0)
-/* 0704 */ lw     $t9, 0x18($t1)  # D_8008C9B4[5]
+/* 0704 */ lw     $t9, 0x18($t1)  # gDLL_expgfx[5]
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x20($sp)

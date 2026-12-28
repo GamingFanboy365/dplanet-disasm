@@ -21,9 +21,9 @@ got_import func_800147EC, 0x10
 got_import func_80023D30, 0x14
 got_import func_80030EF0, 0x18
 got_import func_80023914, 0x1C
-got_import func_800155C4, 0x20
-got_import D_8008C9A4, 0x24
-got_import D_8008C9C4, 0x28
+got_import mathRnd, 0x20
+got_import gDLL_amsfx, 0x24
+got_import gDLL_partfx, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
 got_import func_80024108, 0x34
@@ -36,8 +36,8 @@ got_import func_80022338, 0x4C
 got_import func_80014670, 0x50
 got_import func_80035000, 0x54
 got_import func_80031080, 0x58
-got_import func_80016144, 0x5C
-got_import func_80016110, 0x60
+got_import sinCosF_B, 0x5C
+got_import sinCosF_A, 0x60
 got_import func_800233F4, 0x64
 got_import func_800213EC, 0x68
 got_import func_800348A0, 0x6C
@@ -189,14 +189,14 @@ glabel DBshooterball_control
 /* 01C8 */ b      .L3F8
 /* 01CC */ lbu    $v0, 0x26($s2)
 .L1D0:
-/* 01D0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 01D0 */ lw     $t9, GOT_mathRnd($gp)
 /* 01D4 */ or     $a0, $zero, $zero
 /* 01D8 */ addiu  $a1, $zero, 0x40
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ bnez   $v0, .L224
 /* 01E8 */ lw     $gp, 0x38($sp)
-/* 01EC */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 01EC */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 01F0 */ sw     $zero, 0x10($sp)
 /* 01F4 */ sw     $zero, 0x14($sp)
 /* 01F8 */ lw     $t7, 0x0($t7)
@@ -205,7 +205,7 @@ glabel DBshooterball_control
 /* 0204 */ lw     $t8, 0x0($t7)
 /* 0208 */ addiu  $a1, $zero, 0xA33
 /* 020C */ addiu  $a2, $zero, 0x7F
-/* 0210 */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 0210 */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0214 */ or     $a3, $zero, $zero
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -250,7 +250,7 @@ glabel DBshooterball_control
 /* 02AC */ lw     $a2, 0x14($s2)
 /* 02B0 */ beqz   $v0, .L34C
 /* 02B4 */ lw     $gp, 0x38($sp)
-/* 02B8 */ lw     $t4, GOT_D_8008C9C4($gp)
+/* 02B8 */ lw     $t4, GOT_gDLL_partfx($gp)
 /* 02BC */ addiu  $t3, $zero, -0x1
 /* 02C0 */ sw     $t3, 0x10($sp)
 /* 02C4 */ lw     $t4, 0x0($t4)
@@ -259,7 +259,7 @@ glabel DBshooterball_control
 /* 02D0 */ lw     $t5, 0x0($t4)
 /* 02D4 */ addiu  $a1, $zero, 0x3C7
 /* 02D8 */ or     $a2, $zero, $zero
-/* 02DC */ lw     $t9, 0x8($t5)  # D_8008C9C4[1]
+/* 02DC */ lw     $t9, 0x8($t5)  # gDLL_partfx[1]
 /* 02E0 */ addiu  $a3, $zero, 0x2
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
@@ -275,7 +275,7 @@ glabel DBshooterball_control
 /* 0310 */ lw     $gp, 0x38($sp)
 /* 0314 */ sw     $zero, 0x10($sp)
 /* 0318 */ sw     $zero, 0x14($sp)
-/* 031C */ lw     $t7, GOT_D_8008C9A4($gp)
+/* 031C */ lw     $t7, GOT_gDLL_amsfx($gp)
 /* 0320 */ sw     $zero, 0x18($sp)
 /* 0324 */ or     $a0, $s3, $zero
 /* 0328 */ lw     $t7, 0x0($t7)
@@ -283,7 +283,7 @@ glabel DBshooterball_control
 /* 0330 */ addiu  $a2, $zero, 0x7F
 /* 0334 */ lw     $t8, 0x0($t7)
 /* 0338 */ or     $a3, $zero, $zero
-/* 033C */ lw     $t9, 0xC($t8)  # D_8008C9A4[2]
+/* 033C */ lw     $t9, 0xC($t8)  # gDLL_amsfx[2]
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x38($sp)
@@ -465,25 +465,25 @@ glabel DBshooterball_update
 /* 05CC */ addiu  $at, $zero, 0xF
 /* 05D0 */ bnel   $v1, $at, .L7D8
 /* 05D4 */ lw     $ra, 0x34($sp)
-/* 05D8 */ lw     $t3, GOT_D_8008C9A4($gp)
+/* 05D8 */ lw     $t3, GOT_gDLL_amsfx($gp)
 /* 05DC */ lw     $a0, 0x20($s0)
 /* 05E0 */ lw     $t3, 0x0($t3)
 /* 05E4 */ lw     $t4, 0x0($t3)
-/* 05E8 */ lw     $t9, 0x24($t4)  # D_8008C9A4[8]
+/* 05E8 */ lw     $t9, 0x24($t4)  # gDLL_amsfx[8]
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
 /* 05F4 */ beqz   $v0, .L61C
 /* 05F8 */ lw     $gp, 0x30($sp)
-/* 05FC */ lw     $t5, GOT_D_8008C9A4($gp)
+/* 05FC */ lw     $t5, GOT_gDLL_amsfx($gp)
 /* 0600 */ lw     $a0, 0x20($s0)
 /* 0604 */ lw     $t5, 0x0($t5)
 /* 0608 */ lw     $t8, 0x0($t5)
-/* 060C */ lw     $t9, 0x1C($t8)  # D_8008C9A4[6]
+/* 060C */ lw     $t9, 0x1C($t8)  # gDLL_amsfx[6]
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x30($sp)
 .L61C:
-/* 061C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 061C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 0620 */ sw     $zero, 0x10($sp)
 /* 0624 */ sw     $zero, 0x14($sp)
 /* 0628 */ lw     $t6, 0x0($t6)
@@ -492,14 +492,14 @@ glabel DBshooterball_update
 /* 0634 */ lw     $t7, 0x0($t6)
 /* 0638 */ addiu  $a1, $zero, 0xA30
 /* 063C */ addiu  $a2, $zero, 0x7F
-/* 0640 */ lw     $t9, 0xC($t7)  # D_8008C9A4[2]
+/* 0640 */ lw     $t9, 0xC($t7)  # gDLL_amsfx[2]
 /* 0644 */ or     $a3, $zero, $zero
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x30($sp)
 /* 0654 */ addiu  $t0, $zero, -0x1
 /* 0658 */ sw     $t0, 0x10($sp)
-/* 065C */ lw     $t1, GOT_D_8008C9C4($gp)
+/* 065C */ lw     $t1, GOT_gDLL_partfx($gp)
 /* 0660 */ sw     $zero, 0x14($sp)
 /* 0664 */ or     $a0, $s1, $zero
 /* 0668 */ lw     $t1, 0x0($t1)
@@ -507,7 +507,7 @@ glabel DBshooterball_update
 /* 0670 */ or     $a2, $zero, $zero
 /* 0674 */ lw     $t2, 0x0($t1)
 /* 0678 */ addiu  $a3, $zero, 0x2
-/* 067C */ lw     $t9, 0x8($t2)  # D_8008C9C4[1]
+/* 067C */ lw     $t9, 0x8($t2)  # gDLL_partfx[1]
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
 /* 0688 */ lw     $gp, 0x30($sp)
@@ -572,7 +572,7 @@ glabel DBshooterball_update
 /* 0774 */ lw     $gp, 0x30($sp)
 /* 0778 */ sw     $zero, 0x10($s0)
 .L77C:
-/* 077C */ lw     $t0, GOT_D_8008C9A4($gp)
+/* 077C */ lw     $t0, GOT_gDLL_amsfx($gp)
 /* 0780 */ sw     $zero, 0x10($sp)
 /* 0784 */ sw     $zero, 0x14($sp)
 /* 0788 */ lw     $t0, 0x0($t0)
@@ -581,7 +581,7 @@ glabel DBshooterball_update
 /* 0794 */ lw     $t1, 0x0($t0)
 /* 0798 */ addiu  $a1, $zero, 0xA32
 /* 079C */ addiu  $a2, $zero, 0x7F
-/* 07A0 */ lw     $t9, 0xC($t1)  # D_8008C9A4[2]
+/* 07A0 */ lw     $t9, 0xC($t1)  # gDLL_amsfx[2]
 /* 07A4 */ or     $a3, $zero, $zero
 /* 07A8 */ jalr   $t9
 /* 07AC */ nop
@@ -652,10 +652,10 @@ glabel DBshooterball_free
 /* 0890 */ lw     $gp, 0x20($sp)
 /* 0894 */ beql   $a0, $zero, .L8BC
 /* 0898 */ lw     $a0, 0x20($s2)
-/* 089C */ lw     $t6, GOT_D_8008C9A4($gp)
+/* 089C */ lw     $t6, GOT_gDLL_amsfx($gp)
 /* 08A0 */ lw     $t6, 0x0($t6)
 /* 08A4 */ lw     $t7, 0x0($t6)
-/* 08A8 */ lw     $t9, 0x1C($t7)  # D_8008C9A4[6]
+/* 08A8 */ lw     $t9, 0x1C($t7)  # gDLL_amsfx[6]
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop
 /* 08B4 */ lw     $gp, 0x20($sp)
@@ -663,10 +663,10 @@ glabel DBshooterball_free
 .L8BC:
 /* 08BC */ beqz   $a0, .L8E0
 /* 08C0 */ nop
-/* 08C4 */ lw     $t8, GOT_D_8008C9A4($gp)
+/* 08C4 */ lw     $t8, GOT_gDLL_amsfx($gp)
 /* 08C8 */ lw     $t8, 0x0($t8)
 /* 08CC */ lw     $t0, 0x0($t8)
-/* 08D0 */ lw     $t9, 0x1C($t0)  # D_8008C9A4[6]
+/* 08D0 */ lw     $t9, 0x1C($t0)  # gDLL_amsfx[6]
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
 /* 08DC */ lw     $gp, 0x20($sp)
@@ -791,7 +791,7 @@ glabel DBshooterball_func_9C4
 .LA64:
 /* 0A64 */ addu   $t4, $s1, $t3
 /* 0A68 */ lw     $t5, 0x0($t4)
-/* 0A6C */ lw     $t9, GOT_func_80016144($gp)
+/* 0A6C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0A70 */ sw     $t5, 0x60($sp)
 /* 0A74 */ jalr   $t9
 /* 0A78 */ lh     $a0, 0x0($s2)
@@ -801,7 +801,7 @@ glabel DBshooterball_func_9C4
 /* 0A88 */ lw     $gp, 0x20($sp)
 /* 0A8C */ mul.s  $f6, $f0, $f4
 /* 0A90 */ lw     $s0, 0x60($sp)
-/* 0A94 */ lw     $t9, GOT_func_80016110($gp)
+/* 0A94 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0A98 */ add.s  $f10, $f6, $f8
 /* 0A9C */ swc1   $f10, 0x54($sp)
 /* 0AA0 */ lwc1   $f16, 0x10($s2)

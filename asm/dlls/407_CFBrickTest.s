@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import sqrtf, 0x10
-got_import func_800156B8, 0x14
-got_import func_80014ED0, 0x18
+got_import mtxfFromTransform, 0x14
+got_import mtxfTransformPoint, 0x18
 got_import func_80035000, 0x1C
 got_import func_800036A4, 0x20
 got_import func_8007F220, 0x24
@@ -213,7 +213,7 @@ glabel CFBrickTest_print
 /* 0288 */ sw     $a0, 0xC8($sp)
 /* 028C */ sw     $a2, 0xD0($sp)
 /* 0290 */ sw     $a3, 0xD4($sp)
-/* 0294 */ lw     $t9, GOT_func_800156B8($gp)
+/* 0294 */ lw     $t9, GOT_mtxfFromTransform($gp)
 /* 0298 */ lw     $s1, 0xB8($a1)
 /* 029C */ sw     $a1, 0xC8($sp)
 /* 02A0 */ jalr   $t9
@@ -255,7 +255,7 @@ glabel CFBrickTest_print
 /* 032C */ mtc1   $t9, $f6
 /* 0330 */ mtc1   $t0, $f8
 /* 0334 */ cvt.s.w $f4, $f4
-/* 0338 */ lw     $t9, GOT_func_80014ED0($gp)
+/* 0338 */ lw     $t9, GOT_mtxfTransformPoint($gp)
 /* 033C */ sw     $s7, 0x18($sp)
 /* 0340 */ sw     $s6, 0x14($sp)
 /* 0344 */ sw     $s4, 0x10($sp)

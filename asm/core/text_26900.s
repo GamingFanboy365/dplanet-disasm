@@ -1358,11 +1358,11 @@ glabel func_80026DF4
     /* 27B4C 80026F4C 10540091 */  beq        $v0, $s4, .L80027194
     /* 27B50 80026F50 AFA30068 */   sw        $v1, 0x68($sp)
     /* 27B54 80026F54 846E0000 */  lh         $t6, 0x0($v1)
-    /* 27B58 80026F58 3C088009 */  lui        $t0, %hi(D_8008C9A4)
+    /* 27B58 80026F58 3C088009 */  lui        $t0, %hi(gDLL_amsfx)
     /* 27B5C 80026F5C 05C2000E */  bltzl      $t6, .L80026F98
     /* 27B60 80026F60 8FA90068 */   lw        $t1, 0x68($sp)
     /* 27B64 80026F64 94650000 */  lhu        $a1, 0x0($v1)
-    /* 27B68 80026F68 8D08C9A4 */  lw         $t0, %lo(D_8008C9A4)($t0)
+    /* 27B68 80026F68 8D08C9A4 */  lw         $t0, %lo(gDLL_amsfx)($t0)
     /* 27B6C 80026F6C AFA00018 */  sw         $zero, 0x18($sp)
     /* 27B70 80026F70 AFA00014 */  sw         $zero, 0x14($sp)
     /* 27B74 80026F74 AFA00010 */  sw         $zero, 0x10($sp)
@@ -1375,11 +1375,11 @@ glabel func_80026DF4
     /* 27B90 80026F90 00000000 */   nop
     /* 27B94 80026F94 8FA90068 */  lw         $t1, 0x68($sp)
   .L80026F98:
-    /* 27B98 80026F98 3C0B8009 */  lui        $t3, %hi(D_8008C9A4)
+    /* 27B98 80026F98 3C0B8009 */  lui        $t3, %hi(gDLL_amsfx)
     /* 27B9C 80026F9C 85220002 */  lh         $v0, 0x2($t1)
     /* 27BA0 80026FA0 0442000E */  bltzl      $v0, .L80026FDC
     /* 27BA4 80026FA4 8FAD0068 */   lw        $t5, 0x68($sp)
-    /* 27BA8 80026FA8 8D6BC9A4 */  lw         $t3, %lo(D_8008C9A4)($t3)
+    /* 27BA8 80026FA8 8D6BC9A4 */  lw         $t3, %lo(gDLL_amsfx)($t3)
     /* 27BAC 80026FAC AFA00010 */  sw         $zero, 0x10($sp)
     /* 27BB0 80026FB0 AFA00014 */  sw         $zero, 0x14($sp)
     /* 27BB4 80026FB4 AFA00018 */  sw         $zero, 0x18($sp)
@@ -1396,8 +1396,8 @@ glabel func_80026DF4
     /* 27BDC 80026FDC 24010001 */  addiu      $at, $zero, 0x1
     /* 27BE0 80026FE0 3C100020 */  lui        $s0, (0x200001 >> 16)
     /* 27BE4 80026FE4 91B80008 */  lbu        $t8, 0x8($t5)
-    /* 27BE8 80026FE8 3C128009 */  lui        $s2, %hi(D_8008C9C4)
-    /* 27BEC 80026FEC 2652C9C4 */  addiu      $s2, $s2, %lo(D_8008C9C4)
+    /* 27BE8 80026FE8 3C128009 */  lui        $s2, %hi(gDLL_partfx)
+    /* 27BEC 80026FEC 2652C9C4 */  addiu      $s2, $s2, %lo(gDLL_partfx)
     /* 27BF0 80026FF0 17010017 */  bne        $t8, $at, .L80027050
     /* 27BF4 80026FF4 36100001 */   ori       $s0, $s0, (0x200001 & 0xFFFF)
     /* 27BF8 80026FF8 24041002 */  addiu      $a0, $zero, 0x1002
@@ -3250,7 +3250,7 @@ glabel func_800287E4
     /* 29708 80028B08 46000387 */  neg.s      $f14, $f0
     /* 2970C 80028B0C AFA5007C */  sw         $a1, 0x7C($sp)
     /* 29710 80028B10 AFA80064 */  sw         $t0, 0x64($sp)
-    /* 29714 80028B14 0C005838 */  jal        func_800160E0
+    /* 29714 80028B14 0C005838 */  jal        arctan2f
     /* 29718 80028B18 AFA90060 */   sw        $t1, 0x60($sp)
     /* 2971C 80028B1C 860B0000 */  lh         $t3, 0x0($s0)
     /* 29720 80028B20 304CFFFF */  andi       $t4, $v0, 0xFFFF
@@ -3292,7 +3292,7 @@ glabel func_800287E4
     /* 297A0 80028BA0 AFA5007C */  sw         $a1, 0x7C($sp)
     /* 297A4 80028BA4 AFA60058 */  sw         $a2, 0x58($sp)
     /* 297A8 80028BA8 AFA80064 */  sw         $t0, 0x64($sp)
-    /* 297AC 80028BAC 0C005851 */  jal        func_80016144
+    /* 297AC 80028BAC 0C005851 */  jal        sinCosF_B
     /* 297B0 80028BB0 AFA90060 */   sw        $t1, 0x60($sp)
     /* 297B4 80028BB4 8FA80064 */  lw         $t0, 0x64($sp)
     /* 297B8 80028BB8 46000302 */  mul.s      $f12, $f0, $f0
@@ -3324,7 +3324,7 @@ glabel func_800287E4
     /* 29818 80028C18 00045C03 */  sra        $t3, $a0, 16
     /* 2981C 80028C1C 01602025 */  or         $a0, $t3, $zero
     /* 29820 80028C20 46085100 */  add.s      $f4, $f10, $f8
-    /* 29824 80028C24 0C005851 */  jal        func_80016144
+    /* 29824 80028C24 0C005851 */  jal        sinCosF_B
     /* 29828 80028C28 E7A40074 */   swc1      $f4, 0x74($sp)
     /* 2982C 80028C2C 8FA90060 */  lw         $t1, 0x60($sp)
     /* 29830 80028C30 46000302 */  mul.s      $f12, $f0, $f0
@@ -4075,7 +4075,7 @@ glabel func_8002949C
     /* 2A318 80029718 AFA60244 */  sw         $a2, 0x244($sp)
     /* 2A31C 8002971C AFA70258 */  sw         $a3, 0x258($sp)
     /* 2A320 80029720 01CFC021 */  addu       $t8, $t6, $t7
-    /* 2A324 80029724 0C0055AE */  jal        func_800156B8
+    /* 2A324 80029724 0C0055AE */  jal        mtxfFromTransform
     /* 2A328 80029728 AFB80190 */   sw        $t8, 0x190($sp)
     /* 2A32C 8002972C 10000003 */  b          .L8002973C
     /* 2A330 80029730 8FAD0074 */   lw        $t5, 0x74($sp)
@@ -6160,7 +6160,7 @@ glabel func_8002B410
     /* 2C0D4 8002B4D4 AFA60040 */  sw         $a2, 0x40($sp)
     /* 2C0D8 8002B4D8 AFA20024 */  sw         $v0, 0x24($sp)
     /* 2C0DC 8002B4DC 46009107 */  neg.s      $f4, $f18
-    /* 2C0E0 8002B4E0 0C00563F */  jal        func_800158FC
+    /* 2C0E0 8002B4E0 0C00563F */  jal        mtxfFromInverseTransform
     /* 2C0E4 8002B4E4 E7A4003C */   swc1      $f4, 0x3C($sp)
     /* 2C0E8 8002B4E8 8FA60040 */  lw         $a2, 0x40($sp)
     /* 2C0EC 8002B4EC 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -6202,7 +6202,7 @@ glabel func_8002B410
     /* 2C16C 8002B56C AFA20024 */  sw         $v0, 0x24($sp)
     /* 2C170 8002B570 256D0002 */  addiu      $t5, $t3, 0x2
     /* 2C174 8002B574 000D7180 */  sll        $t6, $t5, 6
-    /* 2C178 8002B578 0C0055AE */  jal        func_800156B8
+    /* 2C178 8002B578 0C0055AE */  jal        mtxfFromTransform
     /* 2C17C 8002B57C 004E2021 */   addu      $a0, $v0, $t6
     /* 2C180 8002B580 8FA20024 */  lw         $v0, 0x24($sp)
     /* 2C184 8002B584 9043010D */  lbu        $v1, 0x10D($v0)

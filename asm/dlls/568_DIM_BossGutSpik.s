@@ -17,8 +17,8 @@ dll_export DIM_BossGutSpik_func_614  # 8
 dll_header_end
 
 dll_got
-got_import D_8008CA0C, 0x10
-got_import func_800155C4, 0x14
+got_import gDLL_baddiecontrol, 0x10
+got_import mathRnd, 0x14
 got_import func_80057F1C, 0x18
 got_import func_80023D30, 0x1C
 got_import D_8008C958, 0x20
@@ -27,17 +27,17 @@ got_import func_8004454C, 0x28
 got_import func_80031980, 0x2C
 got_import func_80028D2C, 0x30
 got_import func_80035000, 0x34
-got_import D_8008C9C4, 0x38
+got_import gDLL_partfx, 0x38
 got_import func_80031080, 0x3C
 got_import func_80022338, 0x40
 got_import func_800053B0, 0x44
-got_import D_8008C9E4, 0x48
-got_import func_800160E0, 0x4C
+got_import gDLL_curves, 0x48
+got_import arctan2f, 0x4C
 got_import func_80023914, 0x50
 got_import D_8008C950, 0x54
-got_import func_8001617C, 0x58
-got_import func_80016110, 0x5C
-got_import func_80016144, 0x60
+got_import sins, 0x58
+got_import sinCosF_A, 0x5C
+got_import sinCosF_B, 0x60
 dll_gp_relocs
     .word DIM_BossGutSpik_setup
     .word DIM_BossGutSpik_control
@@ -77,7 +77,7 @@ glabel DIM_BossGutSpik_setup
 /* 0044 */ sw     $t6, 0x64($sp)
 /* 0048 */ addiu  $v0, $zero, 0x17
 .L4C:
-/* 004C */ lw     $t8, GOT_D_8008CA0C($gp)
+/* 004C */ lw     $t8, GOT_gDLL_baddiecontrol($gp)
 /* 0050 */ lui    $at, 0x41A0
 /* 0054 */ mtc1   $at, $f4
 /* 0058 */ lw     $t8, 0x0($t8)
@@ -89,7 +89,7 @@ glabel DIM_BossGutSpik_setup
 /* 0070 */ lw     $t9, 0x0($t8)
 /* 0074 */ or     $a0, $s0, $zero
 /* 0078 */ lw     $a2, 0x64($sp)
-/* 007C */ lw     $t9, 0x58($t9)  # D_8008CA0C[21]
+/* 007C */ lw     $t9, 0x58($t9)  # gDLL_baddiecontrol[21]
 /* 0080 */ or     $a3, $zero, $zero
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
@@ -102,7 +102,7 @@ glabel DIM_BossGutSpik_setup
 /* 00A4 */ addiu  $a1, $zero, 0x7FFF
 /* 00A8 */ swc1   $f0, 0x0($t0)
 /* 00AC */ swc1   $f0, 0x4($t0)
-/* 00B0 */ lw     $t9, GOT_func_800155C4($gp)
+/* 00B0 */ lw     $t9, GOT_mathRnd($gp)
 /* 00B4 */ sw     $t0, 0x60($sp)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
@@ -240,7 +240,7 @@ glabel DIM_BossGutSpik_setup
 /* 029C */ addiu  $a1, $zero, 0x63
 /* 02A0 */ add.s  $f4, $f16, $f18
 /* 02A4 */ swc1   $f4, 0xC($t0)
-/* 02A8 */ lw     $t9, GOT_func_800155C4($gp)
+/* 02A8 */ lw     $t9, GOT_mathRnd($gp)
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ mtc1   $v0, $f6
@@ -403,7 +403,7 @@ glabel DIM_BossGutSpik_print
 /* 04F0 */ lw     $gp, 0x20($sp)
 /* 04F4 */ addiu  $t8, $zero, -0x1
 /* 04F8 */ sw     $t8, 0x10($sp)
-/* 04FC */ lw     $t9, GOT_D_8008C9C4($gp)
+/* 04FC */ lw     $t9, GOT_gDLL_partfx($gp)
 /* 0500 */ sw     $zero, 0x14($sp)
 /* 0504 */ lw     $a0, 0x28($sp)
 /* 0508 */ lw     $t9, 0x0($t9)
@@ -411,7 +411,7 @@ glabel DIM_BossGutSpik_print
 /* 0510 */ or     $a2, $zero, $zero
 /* 0514 */ lw     $t0, 0x0($t9)
 /* 0518 */ addiu  $a3, $zero, 0x2
-/* 051C */ lw     $t9, 0x8($t0)  # D_8008C9C4[1]
+/* 051C */ lw     $t9, 0x8($t0)  # gDLL_partfx[1]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $gp, 0x20($sp)
@@ -451,13 +451,13 @@ glabel DIM_BossGutSpik_free
 /* 05A0 */ lw     $gp, 0x18($sp)
 /* 05A4 */ sw     $zero, 0xC8($a3)
 .L5A8:
-/* 05A8 */ lw     $t7, GOT_D_8008CA0C($gp)
+/* 05A8 */ lw     $t7, GOT_gDLL_baddiecontrol($gp)
 /* 05AC */ or     $a0, $a3, $zero
 /* 05B0 */ lw     $a1, 0x24($sp)
 /* 05B4 */ lw     $t7, 0x0($t7)
 /* 05B8 */ or     $a2, $zero, $zero
 /* 05BC */ lw     $t8, 0x0($t7)
-/* 05C0 */ lw     $t9, 0x40($t8)  # D_8008CA0C[15]
+/* 05C0 */ lw     $t9, 0x40($t8)  # gDLL_baddiecontrol[15]
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
 /* 05CC */ lw     $gp, 0x18($sp)
@@ -525,13 +525,13 @@ glabel DIM_BossGutSpik_func_624
 /* 068C */ beqz   $t8, .L6D4
 /* 0690 */ nop
 .L694:
-/* 0694 */ lw     $t9, GOT_D_8008C9E4($gp)
+/* 0694 */ lw     $t9, GOT_gDLL_curves($gp)
 /* 0698 */ sw     $a2, 0x2C($sp)
 /* 069C */ sw     $a3, 0x34($sp)
 /* 06A0 */ lw     $t9, 0x0($t9)
 /* 06A4 */ or     $a0, $s0, $zero
 /* 06A8 */ lw     $t0, 0x0($t9)
-/* 06AC */ lw     $t9, 0x90($t0)  # D_8008C9E4[35]
+/* 06AC */ lw     $t9, 0x90($t0)  # gDLL_curves[35]
 /* 06B0 */ jalr   $t9
 /* 06B4 */ nop
 /* 06B8 */ lw     $gp, 0x20($sp)
@@ -542,7 +542,7 @@ glabel DIM_BossGutSpik_func_624
 /* 06CC */ andi   $t2, $t1, 0xFFF7
 /* 06D0 */ sh     $t2, 0x3B2($a3)
 .L6D4:
-/* 06D4 */ lw     $t9, GOT_func_800160E0($gp)
+/* 06D4 */ lw     $t9, GOT_arctan2f($gp)
 /* 06D8 */ lwc1   $f12, 0x74($s0)
 /* 06DC */ lwc1   $f14, 0x7C($s0)
 /* 06E0 */ jalr   $t9
@@ -648,7 +648,7 @@ glabel DIM_BossGutSpik_func_624
 /* 0854 */ lwc1   $f18, 0x20($v0)
 /* 0858 */ lwc1   $f6, 0x20($s1)
 /* 085C */ sub.s  $f0, $f10, $f16
-/* 0860 */ lw     $t9, GOT_func_800160E0($gp)
+/* 0860 */ lw     $t9, GOT_arctan2f($gp)
 /* 0864 */ sub.s  $f2, $f18, $f6
 /* 0868 */ neg.s  $f12, $f0
 /* 086C */ jalr   $t9
@@ -702,7 +702,7 @@ glabel DIM_BossGutSpik_func_8EC
 /* 0918 */ addiu  $t7, $t6, 0x400
 /* 091C */ sh     $t7, 0x14($v1)
 /* 0920 */ sub.s  $f0, $f4, $f6
-/* 0924 */ lw     $t9, GOT_func_8001617C($gp)
+/* 0924 */ lw     $t9, GOT_sins($gp)
 /* 0928 */ lh     $a0, 0x14($v1)
 /* 092C */ sw     $a2, 0x28($sp)
 /* 0930 */ swc1   $f0, 0x20($sp)
@@ -843,7 +843,7 @@ glabel DIM_BossGutSpik_func_A9C
 /* 0B34 */ nop
 /* 0B38 */ bc1f   .LC30
 /* 0B3C */ nop
-/* 0B40 */ lw     $t9, GOT_func_800155C4($gp)
+/* 0B40 */ lw     $t9, GOT_mathRnd($gp)
 /* 0B44 */ swc1   $f0, 0x54($sp)
 /* 0B48 */ addiu  $a1, $zero, 0x3C
 /* 0B4C */ jalr   $t9
@@ -856,7 +856,7 @@ glabel DIM_BossGutSpik_func_A9C
 /* 0B68 */ lui    $at, 0x41A0
 /* 0B6C */ mtc1   $at, $f4
 /* 0B70 */ lwc1   $f18, 0x10($s0)
-/* 0B74 */ lw     $t9, GOT_func_80016110($gp)
+/* 0B74 */ lw     $t9, GOT_sinCosF_A($gp)
 /* 0B78 */ mul.s  $f6, $f18, $f4
 /* 0B7C */ swc1   $f6, 0x40($sp)
 /* 0B80 */ lh     $a0, 0x0($s1)
@@ -866,7 +866,7 @@ glabel DIM_BossGutSpik_func_A9C
 /* 0B90 */ lwc1   $f8, 0xC($s1)
 /* 0B94 */ lw     $gp, 0x28($sp)
 /* 0B98 */ mul.s  $f16, $f0, $f10
-/* 0B9C */ lw     $t9, GOT_func_80016144($gp)
+/* 0B9C */ lw     $t9, GOT_sinCosF_B($gp)
 /* 0BA0 */ sub.s  $f18, $f8, $f16
 /* 0BA4 */ swc1   $f18, 0x50($sp)
 /* 0BA8 */ jalr   $t9
@@ -882,7 +882,7 @@ glabel DIM_BossGutSpik_func_A9C
 /* 0BD0 */ lwc1   $f4, 0x14($s1)
 /* 0BD4 */ addiu  $t7, $zero, -0x1
 /* 0BD8 */ lw     $at, GOT_ro($gp)
-/* 0BDC */ lw     $t8, GOT_D_8008C9C4($gp)
+/* 0BDC */ lw     $t8, GOT_gDLL_partfx($gp)
 /* 0BE0 */ div.s  $f6, $f12, $f18
 /* 0BE4 */ sw     $t7, 0x10($sp)
 /* 0BE8 */ lw     $t8, 0x0($t8)
@@ -898,7 +898,7 @@ glabel DIM_BossGutSpik_func_A9C
 /* 0C10 */ mul.s  $f8, $f4, $f10
 /* 0C14 */ swc1   $f8, 0x4C($sp)
 /* 0C18 */ lw     $t9, 0x0($t8)
-/* 0C1C */ lw     $t9, 0x8($t9)  # D_8008C9C4[1]
+/* 0C1C */ lw     $t9, 0x8($t9)  # gDLL_partfx[1]
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
 /* 0C28 */ lw     $gp, 0x28($sp)

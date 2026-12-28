@@ -12,10 +12,10 @@ dll_header_end
 
 dll_got
 got_import func_80014508, 0x10
-got_import D_8008C9CC, 0x14
+got_import gDLL_screen, 0x14
 got_import dllMissingImport_321, 0x18
-got_import D_8008C9A0, 0x1C
-got_import D_8008C9F4, 0x20
+got_import gDLL_amseq2, 0x1C
+got_import gDLL_gameplay, 0x20
 got_import func_8000EF18, 0x24
 got_import func_800141A4, 0x28
 dll_gp_relocs
@@ -66,10 +66,10 @@ glabel menu_levelselect_func_2C
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x28($sp)
 /* 006C */ addiu  $a0, $zero, 0x2
-/* 0070 */ lw     $t6, GOT_D_8008C9CC($gp)
+/* 0070 */ lw     $t6, GOT_gDLL_screen($gp)
 /* 0074 */ lw     $t6, 0x0($t6)
 /* 0078 */ lw     $t7, 0x0($t6)
-/* 007C */ lw     $t9, 0x4($t7)  # D_8008C9CC[0]
+/* 007C */ lw     $t9, 0x4($t7)  # gDLL_screen[0]
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x28($sp)
@@ -273,7 +273,7 @@ glabel menu_levelselect_func_2C
 /* 0360 */ jr     $t2
 /* 0364 */ nop
 .L368:
-/* 0368 */ lw     $t3, GOT_D_8008C9A0($gp)
+/* 0368 */ lw     $t3, GOT_gDLL_amseq2($gp)
 /* 036C */ sw     $zero, 0x10($sp)
 /* 0370 */ or     $a0, $zero, $zero
 /* 0374 */ lw     $t3, 0x0($t3)
@@ -281,22 +281,22 @@ glabel menu_levelselect_func_2C
 /* 037C */ or     $a2, $zero, $zero
 /* 0380 */ lw     $t4, 0x0($t3)
 /* 0384 */ or     $a3, $zero, $zero
-/* 0388 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 0388 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 038C */ jalr   $t9
 /* 0390 */ nop
 /* 0394 */ lw     $gp, 0x28($sp)
 /* 0398 */ or     $a0, $zero, $zero
 /* 039C */ or     $a1, $zero, $zero
-/* 03A0 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 03A0 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 03A4 */ lw     $t5, 0x0($t5)
 /* 03A8 */ lw     $t6, 0x0($t5)
-/* 03AC */ lw     $t9, 0x8($t6)  # D_8008C9F4[1]
+/* 03AC */ lw     $t9, 0x8($t6)  # gDLL_gameplay[1]
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ b      .LB44
 /* 03BC */ lw     $gp, 0x28($sp)
 .L3C0:
-/* 03C0 */ lw     $t7, GOT_D_8008C9A0($gp)
+/* 03C0 */ lw     $t7, GOT_gDLL_amseq2($gp)
 /* 03C4 */ sw     $zero, 0x10($sp)
 /* 03C8 */ or     $a0, $zero, $zero
 /* 03CC */ lw     $t7, 0x0($t7)
@@ -304,16 +304,16 @@ glabel menu_levelselect_func_2C
 /* 03D4 */ or     $a2, $zero, $zero
 /* 03D8 */ lw     $t8, 0x0($t7)
 /* 03DC */ or     $a3, $zero, $zero
-/* 03E0 */ lw     $t9, 0x4($t8)  # D_8008C9A0[0]
+/* 03E0 */ lw     $t9, 0x4($t8)  # gDLL_amseq2[0]
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
 /* 03EC */ lw     $gp, 0x28($sp)
 /* 03F0 */ or     $a0, $zero, $zero
 /* 03F4 */ addiu  $a1, $zero, 0x1
-/* 03F8 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 03F8 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 03FC */ lw     $t0, 0x0($t0)
 /* 0400 */ lw     $t1, 0x0($t0)
-/* 0404 */ lw     $t9, 0xC($t1)  # D_8008C9F4[2]
+/* 0404 */ lw     $t9, 0xC($t1)  # gDLL_gameplay[2]
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ b      .LB44
@@ -606,7 +606,7 @@ glabel menu_levelselect_func_2C
 /* 0800 */ b      .LB44
 /* 0804 */ lw     $gp, 0x28($sp)
 .L808:
-/* 0808 */ lw     $t0, GOT_D_8008C9A0($gp)
+/* 0808 */ lw     $t0, GOT_gDLL_amseq2($gp)
 /* 080C */ sw     $zero, 0x10($sp)
 /* 0810 */ or     $a0, $zero, $zero
 /* 0814 */ lw     $t0, 0x0($t0)
@@ -614,16 +614,16 @@ glabel menu_levelselect_func_2C
 /* 081C */ or     $a2, $zero, $zero
 /* 0820 */ lw     $t1, 0x0($t0)
 /* 0824 */ or     $a3, $zero, $zero
-/* 0828 */ lw     $t9, 0x4($t1)  # D_8008C9A0[0]
+/* 0828 */ lw     $t9, 0x4($t1)  # gDLL_amseq2[0]
 /* 082C */ jalr   $t9
 /* 0830 */ nop
 /* 0834 */ lw     $gp, 0x28($sp)
 /* 0838 */ addiu  $a0, $zero, 0x8
 /* 083C */ addiu  $a1, $zero, 0x1
-/* 0840 */ lw     $t2, GOT_D_8008C9F4($gp)
+/* 0840 */ lw     $t2, GOT_gDLL_gameplay($gp)
 /* 0844 */ lw     $t2, 0x0($t2)
 /* 0848 */ lw     $t3, 0x0($t2)
-/* 084C */ lw     $t9, 0xC($t3)  # D_8008C9F4[2]
+/* 084C */ lw     $t9, 0xC($t3)  # gDLL_gameplay[2]
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ b      .LB44
@@ -638,7 +638,7 @@ glabel menu_levelselect_func_2C
 /* 0878 */ b      .LB44
 /* 087C */ lw     $gp, 0x28($sp)
 .L880:
-/* 0880 */ lw     $t4, GOT_D_8008C9A0($gp)
+/* 0880 */ lw     $t4, GOT_gDLL_amseq2($gp)
 /* 0884 */ sw     $zero, 0x10($sp)
 /* 0888 */ or     $a0, $zero, $zero
 /* 088C */ lw     $t4, 0x0($t4)
@@ -646,22 +646,22 @@ glabel menu_levelselect_func_2C
 /* 0894 */ or     $a2, $zero, $zero
 /* 0898 */ lw     $t5, 0x0($t4)
 /* 089C */ or     $a3, $zero, $zero
-/* 08A0 */ lw     $t9, 0x4($t5)  # D_8008C9A0[0]
+/* 08A0 */ lw     $t9, 0x4($t5)  # gDLL_amseq2[0]
 /* 08A4 */ jalr   $t9
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x28($sp)
 /* 08B0 */ addiu  $a0, $zero, 0xA
 /* 08B4 */ addiu  $a1, $zero, 0x1
-/* 08B8 */ lw     $t6, GOT_D_8008C9F4($gp)
+/* 08B8 */ lw     $t6, GOT_gDLL_gameplay($gp)
 /* 08BC */ lw     $t6, 0x0($t6)
 /* 08C0 */ lw     $t7, 0x0($t6)
-/* 08C4 */ lw     $t9, 0xC($t7)  # D_8008C9F4[2]
+/* 08C4 */ lw     $t9, 0xC($t7)  # gDLL_gameplay[2]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ b      .LB44
 /* 08D4 */ lw     $gp, 0x28($sp)
 .L8D8:
-/* 08D8 */ lw     $t8, GOT_D_8008C9A0($gp)
+/* 08D8 */ lw     $t8, GOT_gDLL_amseq2($gp)
 /* 08DC */ sw     $zero, 0x10($sp)
 /* 08E0 */ or     $a0, $zero, $zero
 /* 08E4 */ lw     $t8, 0x0($t8)
@@ -669,22 +669,22 @@ glabel menu_levelselect_func_2C
 /* 08EC */ or     $a2, $zero, $zero
 /* 08F0 */ lw     $t0, 0x0($t8)
 /* 08F4 */ or     $a3, $zero, $zero
-/* 08F8 */ lw     $t9, 0x4($t0)  # D_8008C9A0[0]
+/* 08F8 */ lw     $t9, 0x4($t0)  # gDLL_amseq2[0]
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
 /* 0904 */ lw     $gp, 0x28($sp)
 /* 0908 */ addiu  $a0, $zero, 0xB
 /* 090C */ addiu  $a1, $zero, 0x1
-/* 0910 */ lw     $t1, GOT_D_8008C9F4($gp)
+/* 0910 */ lw     $t1, GOT_gDLL_gameplay($gp)
 /* 0914 */ lw     $t1, 0x0($t1)
 /* 0918 */ lw     $t2, 0x0($t1)
-/* 091C */ lw     $t9, 0xC($t2)  # D_8008C9F4[2]
+/* 091C */ lw     $t9, 0xC($t2)  # gDLL_gameplay[2]
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ b      .LB44
 /* 092C */ lw     $gp, 0x28($sp)
 .L930:
-/* 0930 */ lw     $t3, GOT_D_8008C9A0($gp)
+/* 0930 */ lw     $t3, GOT_gDLL_amseq2($gp)
 /* 0934 */ sw     $zero, 0x10($sp)
 /* 0938 */ or     $a0, $zero, $zero
 /* 093C */ lw     $t3, 0x0($t3)
@@ -692,22 +692,22 @@ glabel menu_levelselect_func_2C
 /* 0944 */ or     $a2, $zero, $zero
 /* 0948 */ lw     $t4, 0x0($t3)
 /* 094C */ or     $a3, $zero, $zero
-/* 0950 */ lw     $t9, 0x4($t4)  # D_8008C9A0[0]
+/* 0950 */ lw     $t9, 0x4($t4)  # gDLL_amseq2[0]
 /* 0954 */ jalr   $t9
 /* 0958 */ nop
 /* 095C */ lw     $gp, 0x28($sp)
 /* 0960 */ addiu  $a0, $zero, 0xC
 /* 0964 */ addiu  $a1, $zero, 0x1
-/* 0968 */ lw     $t5, GOT_D_8008C9F4($gp)
+/* 0968 */ lw     $t5, GOT_gDLL_gameplay($gp)
 /* 096C */ lw     $t5, 0x0($t5)
 /* 0970 */ lw     $t6, 0x0($t5)
-/* 0974 */ lw     $t9, 0xC($t6)  # D_8008C9F4[2]
+/* 0974 */ lw     $t9, 0xC($t6)  # gDLL_gameplay[2]
 /* 0978 */ jalr   $t9
 /* 097C */ nop
 /* 0980 */ b      .LB44
 /* 0984 */ lw     $gp, 0x28($sp)
 .L988:
-/* 0988 */ lw     $t7, GOT_D_8008C9A0($gp)
+/* 0988 */ lw     $t7, GOT_gDLL_amseq2($gp)
 /* 098C */ sw     $zero, 0x10($sp)
 /* 0990 */ or     $a0, $zero, $zero
 /* 0994 */ lw     $t7, 0x0($t7)
@@ -715,22 +715,22 @@ glabel menu_levelselect_func_2C
 /* 099C */ or     $a2, $zero, $zero
 /* 09A0 */ lw     $t8, 0x0($t7)
 /* 09A4 */ or     $a3, $zero, $zero
-/* 09A8 */ lw     $t9, 0x4($t8)  # D_8008C9A0[0]
+/* 09A8 */ lw     $t9, 0x4($t8)  # gDLL_amseq2[0]
 /* 09AC */ jalr   $t9
 /* 09B0 */ nop
 /* 09B4 */ lw     $gp, 0x28($sp)
 /* 09B8 */ addiu  $a0, $zero, 0xD
 /* 09BC */ addiu  $a1, $zero, 0x1
-/* 09C0 */ lw     $t0, GOT_D_8008C9F4($gp)
+/* 09C0 */ lw     $t0, GOT_gDLL_gameplay($gp)
 /* 09C4 */ lw     $t0, 0x0($t0)
 /* 09C8 */ lw     $t1, 0x0($t0)
-/* 09CC */ lw     $t9, 0xC($t1)  # D_8008C9F4[2]
+/* 09CC */ lw     $t9, 0xC($t1)  # gDLL_gameplay[2]
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ b      .LB44
 /* 09DC */ lw     $gp, 0x28($sp)
 .L9E0:
-/* 09E0 */ lw     $t2, GOT_D_8008C9A0($gp)
+/* 09E0 */ lw     $t2, GOT_gDLL_amseq2($gp)
 /* 09E4 */ sw     $zero, 0x10($sp)
 /* 09E8 */ or     $a0, $zero, $zero
 /* 09EC */ lw     $t2, 0x0($t2)
@@ -738,22 +738,22 @@ glabel menu_levelselect_func_2C
 /* 09F4 */ or     $a2, $zero, $zero
 /* 09F8 */ lw     $t3, 0x0($t2)
 /* 09FC */ or     $a3, $zero, $zero
-/* 0A00 */ lw     $t9, 0x4($t3)  # D_8008C9A0[0]
+/* 0A00 */ lw     $t9, 0x4($t3)  # gDLL_amseq2[0]
 /* 0A04 */ jalr   $t9
 /* 0A08 */ nop
 /* 0A0C */ lw     $gp, 0x28($sp)
 /* 0A10 */ addiu  $a0, $zero, 0xE
 /* 0A14 */ addiu  $a1, $zero, 0x1
-/* 0A18 */ lw     $t4, GOT_D_8008C9F4($gp)
+/* 0A18 */ lw     $t4, GOT_gDLL_gameplay($gp)
 /* 0A1C */ lw     $t4, 0x0($t4)
 /* 0A20 */ lw     $t5, 0x0($t4)
-/* 0A24 */ lw     $t9, 0xC($t5)  # D_8008C9F4[2]
+/* 0A24 */ lw     $t9, 0xC($t5)  # gDLL_gameplay[2]
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
 /* 0A30 */ b      .LB44
 /* 0A34 */ lw     $gp, 0x28($sp)
 .LA38:
-/* 0A38 */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 0A38 */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 0A3C */ sw     $zero, 0x10($sp)
 /* 0A40 */ or     $a0, $zero, $zero
 /* 0A44 */ lw     $t6, 0x0($t6)
@@ -761,16 +761,16 @@ glabel menu_levelselect_func_2C
 /* 0A4C */ or     $a2, $zero, $zero
 /* 0A50 */ lw     $t7, 0x0($t6)
 /* 0A54 */ or     $a3, $zero, $zero
-/* 0A58 */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 0A58 */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
 /* 0A64 */ lw     $gp, 0x28($sp)
 /* 0A68 */ addiu  $a0, $zero, 0xF
 /* 0A6C */ addiu  $a1, $zero, 0x1
-/* 0A70 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0A70 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0A74 */ lw     $t8, 0x0($t8)
 /* 0A78 */ lw     $t0, 0x0($t8)
-/* 0A7C */ lw     $t9, 0xC($t0)  # D_8008C9F4[2]
+/* 0A7C */ lw     $t9, 0xC($t0)  # gDLL_gameplay[2]
 /* 0A80 */ jalr   $t9
 /* 0A84 */ nop
 /* 0A88 */ b      .LB44
@@ -840,7 +840,7 @@ glabel menu_levelselect_func_B58
 /* 0B70 */ sw     $a0, 0x28($sp)
 /* 0B74 */ sw     $a1, 0x2C($sp)
 /* 0B78 */ sw     $a2, 0x30($sp)
-/* 0B7C */ lw     $t6, GOT_D_8008C9A0($gp)
+/* 0B7C */ lw     $t6, GOT_gDLL_amseq2($gp)
 /* 0B80 */ sw     $zero, 0x10($sp)
 /* 0B84 */ or     $a0, $zero, $zero
 /* 0B88 */ lw     $t6, 0x0($t6)
@@ -848,16 +848,16 @@ glabel menu_levelselect_func_B58
 /* 0B90 */ or     $a2, $zero, $zero
 /* 0B94 */ lw     $t7, 0x0($t6)
 /* 0B98 */ or     $a3, $zero, $zero
-/* 0B9C */ lw     $t9, 0x4($t7)  # D_8008C9A0[0]
+/* 0B9C */ lw     $t9, 0x4($t7)  # gDLL_amseq2[0]
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lw     $gp, 0x20($sp)
 /* 0BAC */ or     $a0, $zero, $zero
 /* 0BB0 */ or     $a1, $zero, $zero
-/* 0BB4 */ lw     $t8, GOT_D_8008C9F4($gp)
+/* 0BB4 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 0BB8 */ lw     $t8, 0x0($t8)
 /* 0BBC */ lw     $t0, 0x0($t8)
-/* 0BC0 */ lw     $t9, 0x8($t0)  # D_8008C9F4[1]
+/* 0BC0 */ lw     $t9, 0x8($t0)  # gDLL_gameplay[1]
 /* 0BC4 */ jalr   $t9
 /* 0BC8 */ nop
 /* 0BCC */ lw     $gp, 0x20($sp)
