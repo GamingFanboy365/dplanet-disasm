@@ -12,7 +12,7 @@ dll_export DIMIceWall_print  # 3
 dll_export DIMIceWall_free  # 4
 dll_export DIMIceWall_getModelFlags  # 5
 dll_export DIMIceWall_getStateSize  # 6
-dll_export DIMIceWall_func_278  # 7
+dll_export DIMIceWall_melt  # 7
 dll_header_end
 
 dll_got
@@ -217,8 +217,9 @@ glabel DIMIceWall_getStateSize
 /* 0270 */ jr     $ra
 /* 0274 */ nop
 
+# Takes the amount from its counter; true when it is used up.
 # export 7
-glabel DIMIceWall_func_278
+glabel DIMIceWall_melt
 /* 0278 */ lw     $v0, 0xB8($a0)
 /* 027C */ lb     $t6, 0x2($v0)
 /* 0280 */ subu   $t7, $t6, $a1

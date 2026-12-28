@@ -34,7 +34,7 @@ dll_gp_relocs
     .word SB_ShipShadow_control
     .word SB_ShipShadow_print
     .word SB_ShipShadow_free
-    .word SB_ShipShadow_func_678
+    .word SB_ShipShadow_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -87,7 +87,7 @@ glabel SB_ShipShadow_setup
 /* 0098 */ lw     $t7, GOT_text($gp)
 /* 009C */ or     $a0, $zero, $zero
 /* 00A0 */ or     $a1, $s1, $zero
-/* 00A4 */ addiu  $t7, $t7, %lo(SB_ShipShadow_func_678)
+/* 00A4 */ addiu  $t7, $t7, %lo(SB_ShipShadow_seqCallback)
 /* 00A8 */ sw     $t7, 0xBC($s1)
 /* 00AC */ lb     $t8, 0x18($s2)
 /* 00B0 */ sw     $t0, 0xDC($s1)
@@ -497,7 +497,8 @@ glabel SB_ShipShadow_getStateSize
 /* 0670 */ jr     $ra
 /* 0674 */ nop
 
-glabel SB_ShipShadow_func_678
+# sequence callback; events set the ship's state 10-13, map groups and light effects
+glabel SB_ShipShadow_seqCallback
 /* 0678 */ lui    $gp, 0x0
 /* 067C */ ori    $gp, $gp, 0x0
 /* 0680 */ nop

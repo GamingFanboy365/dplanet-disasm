@@ -40,15 +40,15 @@ got_import vec3fDistanceSquared, 0x64
 dll_gp_relocs
     .word SHrocketmushroo_setup
     .word SHrocketmushroo_control
-    .word SHrocketmushroo_func_5C8
-    .word SHrocketmushroo_func_70C
-    .word SHrocketmushroo_func_86C
-    .word SHrocketmushroo_func_970
-    .word SHrocketmushroo_func_A40
-    .word SHrocketmushroo_func_B78
-    .word SHrocketmushroo_func_CF8
-    .word SHrocketmushroo_func_104C
-    .word SHrocketmushroo_func_114C
+    .word SHrocketmushroo_stateHidden
+    .word SHrocketmushroo_stateGrow
+    .word SHrocketmushroo_stateFire
+    .word SHrocketmushroo_stateBurst
+    .word SHrocketmushroo_stateIdle
+    .word SHrocketmushroo_spawnSpore
+    .word SHrocketmushroo_spawnBits
+    .word SHrocketmushroo_reset
+    .word SHrocketmushroo_isPlayerFar
 dll_data_relocs
 dll_got_end
 
@@ -100,7 +100,7 @@ glabel SHrocketmushroo_setup
 /* 0094 */ lw     $t9, GOT_text($gp)
 /* 0098 */ or     $a0, $a3, $zero
 /* 009C */ or     $a1, $s0, $zero
-/* 00A0 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_104C)
+/* 00A0 */ addiu  $t9, $t9, %lo(SHrocketmushroo_reset)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ addiu  $a2, $zero, 0x1
 /* 00AC */ lw     $gp, 0x18($sp)
@@ -111,7 +111,7 @@ glabel SHrocketmushroo_setup
 /* 00BC */ lw     $t9, GOT_text($gp)
 /* 00C0 */ or     $a0, $a3, $zero
 /* 00C4 */ or     $a1, $s0, $zero
-/* 00C8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_104C)
+/* 00C8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_reset)
 /* 00CC */ jalr   $t9
 /* 00D0 */ or     $a2, $zero, $zero
 /* 00D4 */ lw     $gp, 0x18($sp)
@@ -153,7 +153,7 @@ glabel SHrocketmushroo_control
 /* 0150 */ lw     $t9, GOT_text($gp)
 /* 0154 */ or     $a0, $s0, $zero
 /* 0158 */ sw     $a1, 0xA8($sp)
-/* 015C */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_5C8)
+/* 015C */ addiu  $t9, $t9, %lo(SHrocketmushroo_stateHidden)
 /* 0160 */ jalr   $t9
 /* 0164 */ sw     $a2, 0xAC($sp)
 /* 0168 */ b      .L1EC
@@ -162,7 +162,7 @@ glabel SHrocketmushroo_control
 /* 0170 */ lw     $t9, GOT_text($gp)
 /* 0174 */ or     $a0, $s0, $zero
 /* 0178 */ sw     $a1, 0xA8($sp)
-/* 017C */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_70C)
+/* 017C */ addiu  $t9, $t9, %lo(SHrocketmushroo_stateGrow)
 /* 0180 */ jalr   $t9
 /* 0184 */ sw     $a2, 0xAC($sp)
 /* 0188 */ b      .L1EC
@@ -171,7 +171,7 @@ glabel SHrocketmushroo_control
 /* 0190 */ lw     $t9, GOT_text($gp)
 /* 0194 */ or     $a0, $s0, $zero
 /* 0198 */ sw     $a1, 0xA8($sp)
-/* 019C */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_86C)
+/* 019C */ addiu  $t9, $t9, %lo(SHrocketmushroo_stateFire)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ sw     $a2, 0xAC($sp)
 /* 01A8 */ b      .L1EC
@@ -180,7 +180,7 @@ glabel SHrocketmushroo_control
 /* 01B0 */ lw     $t9, GOT_text($gp)
 /* 01B4 */ or     $a0, $s0, $zero
 /* 01B8 */ sw     $a1, 0xA8($sp)
-/* 01BC */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_970)
+/* 01BC */ addiu  $t9, $t9, %lo(SHrocketmushroo_stateBurst)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ sw     $a2, 0xAC($sp)
 /* 01C8 */ b      .L1EC
@@ -189,7 +189,7 @@ glabel SHrocketmushroo_control
 /* 01D0 */ lw     $t9, GOT_text($gp)
 /* 01D4 */ or     $a0, $s0, $zero
 /* 01D8 */ sw     $a1, 0xA8($sp)
-/* 01DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_A40)
+/* 01DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_stateIdle)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ sw     $a2, 0xAC($sp)
 /* 01E8 */ lw     $gp, 0x28($sp)
@@ -227,7 +227,7 @@ glabel SHrocketmushroo_control
 /* 0264 */ lw     $a0, 0xAC($sp)
 /* 0268 */ addiu  $a1, $zero, 0x4
 /* 026C */ lw     $t9, GOT_text($gp)
-/* 0270 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 0270 */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lh     $t5, 0x0($s0)
@@ -456,7 +456,8 @@ glabel SHrocketmushroo_control
 /* 05C0 */ jr     $ra
 /* 05C4 */ nop
 
-glabel SHrocketmushroo_func_5C8
+# State 1: waits for the timer or bit and for the player to be 80 units away.
+glabel SHrocketmushroo_stateHidden
 /* 05C8 */ lui    $gp, 0x0
 /* 05CC */ ori    $gp, $gp, 0x0
 /* 05D0 */ nop
@@ -493,7 +494,7 @@ glabel SHrocketmushroo_func_5C8
 /* 0648 */ lw     $a1, 0x20($sp)
 /* 064C */ lw     $t9, GOT_text($gp)
 /* 0650 */ or     $a0, $a1, $zero
-/* 0654 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_114C)
+/* 0654 */ addiu  $t9, $t9, %lo(SHrocketmushroo_isPlayerFar)
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ beqz   $v0, .L6F8
@@ -501,7 +502,7 @@ glabel SHrocketmushroo_func_5C8
 /* 0668 */ lw     $t9, GOT_text($gp)
 /* 066C */ or     $a0, $s0, $zero
 /* 0670 */ addiu  $a1, $zero, 0x2
-/* 0674 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 0674 */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 0678 */ jalr   $t9
 /* 067C */ nop
 /* 0680 */ b      .L6F8
@@ -520,7 +521,7 @@ glabel SHrocketmushroo_func_5C8
 /* 06B0 */ lw     $ra, 0x1C($sp)
 /* 06B4 */ lw     $t9, GOT_text($gp)
 /* 06B8 */ or     $a0, $a1, $zero
-/* 06BC */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_114C)
+/* 06BC */ addiu  $t9, $t9, %lo(SHrocketmushroo_isPlayerFar)
 /* 06C0 */ jalr   $t9
 /* 06C4 */ nop
 /* 06C8 */ beqz   $v0, .L6EC
@@ -528,7 +529,7 @@ glabel SHrocketmushroo_func_5C8
 /* 06D0 */ lw     $t9, GOT_text($gp)
 /* 06D4 */ or     $a0, $s0, $zero
 /* 06D8 */ addiu  $a1, $zero, 0x2
-/* 06DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 06DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x18($sp)
@@ -544,7 +545,8 @@ glabel SHrocketmushroo_func_5C8
 /* 0704 */ jr     $ra
 /* 0708 */ nop
 
-glabel SHrocketmushroo_func_70C
+# State 2: grows with sound 0x8A3, then idle.
+glabel SHrocketmushroo_stateGrow
 /* 070C */ lui    $gp, 0x0
 /* 0710 */ ori    $gp, $gp, 0x0
 /* 0714 */ nop
@@ -577,7 +579,7 @@ glabel SHrocketmushroo_func_70C
 /* 0780 */ lw     $t9, GOT_text($gp)
 /* 0784 */ andi   $t1, $t0, 0xFFFD
 /* 0788 */ sb     $t1, 0x15($s0)
-/* 078C */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_104C)
+/* 078C */ addiu  $t9, $t9, %lo(SHrocketmushroo_reset)
 /* 0790 */ or     $a1, $s0, $zero
 /* 0794 */ jalr   $t9
 /* 0798 */ addiu  $a2, $zero, 0x1
@@ -627,7 +629,7 @@ glabel SHrocketmushroo_func_70C
 /* 083C */ lw     $t9, GOT_text($gp)
 /* 0840 */ or     $a0, $s0, $zero
 /* 0844 */ or     $a1, $zero, $zero
-/* 0848 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 0848 */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lw     $gp, 0x28($sp)
@@ -638,7 +640,8 @@ glabel SHrocketmushroo_func_70C
 /* 0864 */ jr     $ra
 /* 0868 */ nop
 
-glabel SHrocketmushroo_func_86C
+# State 3: sends off a spore at half of the animation (sound 0x8A1).
+glabel SHrocketmushroo_stateFire
 /* 086C */ lui    $gp, 0x0
 /* 0870 */ ori    $gp, $gp, 0x0
 /* 0874 */ nop
@@ -682,7 +685,7 @@ glabel SHrocketmushroo_func_86C
 /* 0908 */ lw     $a0, 0x30($sp)
 /* 090C */ or     $a1, $s0, $zero
 /* 0910 */ lw     $t9, GOT_text($gp)
-/* 0914 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B78)
+/* 0914 */ addiu  $t9, $t9, %lo(SHrocketmushroo_spawnSpore)
 /* 0918 */ jalr   $t9
 /* 091C */ nop
 /* 0920 */ lbu    $t1, 0x15($s0)
@@ -697,7 +700,7 @@ glabel SHrocketmushroo_func_86C
 /* 0940 */ lw     $t9, GOT_text($gp)
 /* 0944 */ or     $a0, $s0, $zero
 /* 0948 */ or     $a1, $zero, $zero
-/* 094C */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 094C */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lw     $gp, 0x28($sp)
@@ -708,7 +711,8 @@ glabel SHrocketmushroo_func_86C
 /* 0968 */ jr     $ra
 /* 096C */ nop
 
-glabel SHrocketmushroo_func_970
+# State 4: after a hit; throws bits about, then hidden.
+glabel SHrocketmushroo_stateBurst
 /* 0970 */ lui    $gp, 0x0
 /* 0974 */ ori    $gp, $gp, 0x0
 /* 0978 */ nop
@@ -736,14 +740,14 @@ glabel SHrocketmushroo_func_970
 /* 09D0 */ lw     $a0, 0x38($sp)
 /* 09D4 */ lw     $a1, 0x40($sp)
 /* 09D8 */ lw     $t9, GOT_text($gp)
-/* 09DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_CF8)
+/* 09DC */ addiu  $t9, $t9, %lo(SHrocketmushroo_spawnBits)
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
 /* 09E8 */ lw     $gp, 0x28($sp)
 /* 09EC */ lw     $a0, 0x40($sp)
 /* 09F0 */ addiu  $a1, $zero, 0x1
 /* 09F4 */ lw     $t9, GOT_text($gp)
-/* 09F8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 09F8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 09FC */ jalr   $t9
 /* 0A00 */ nop
 /* 0A04 */ lw     $t0, 0x34($sp)
@@ -763,7 +767,8 @@ glabel SHrocketmushroo_func_970
 /* 0A38 */ jr     $ra
 /* 0A3C */ nop
 
-glabel SHrocketmushroo_func_A40
+# State 0: waits a random time, then fires.
+glabel SHrocketmushroo_stateIdle
 /* 0A40 */ lui    $gp, 0x0
 /* 0A44 */ ori    $gp, $gp, 0x0
 /* 0A48 */ nop
@@ -807,7 +812,7 @@ glabel SHrocketmushroo_func_A40
 /* 0ADC */ lw     $t9, GOT_text($gp)
 /* 0AE0 */ or     $a0, $a2, $zero
 /* 0AE4 */ addiu  $a1, $zero, 0x3
-/* 0AE8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_func_B08)
+/* 0AE8 */ addiu  $t9, $t9, %lo(SHrocketmushroo_setState)
 /* 0AEC */ jalr   $t9
 /* 0AF0 */ nop
 /* 0AF4 */ lw     $gp, 0x18($sp)
@@ -817,7 +822,8 @@ glabel SHrocketmushroo_func_A40
 /* 0B00 */ jr     $ra
 /* 0B04 */ nop
 
-glabel SHrocketmushroo_func_B08
+# Sets the state and marks it as new.
+glabel SHrocketmushroo_setState
 /* 0B08 */ lbu    $t6, 0x15($a0)
 /* 0B0C */ sb     $a1, 0x14($a0)
 /* 0B10 */ ori    $t7, $t6, 0x2
@@ -862,7 +868,8 @@ glabel SHrocketmushroo_getStateSize
 /* 0B70 */ jr     $ra
 /* 0B74 */ nop
 
-glabel SHrocketmushroo_func_B78
+# Creates an SHspore (id 0x198) on top.
+glabel SHrocketmushroo_spawnSpore
 /* 0B78 */ lui    $gp, 0x0
 /* 0B7C */ ori    $gp, $gp, 0x0
 /* 0B80 */ nop
@@ -960,7 +967,8 @@ glabel SHrocketmushroo_func_B78
 /* 0CF0 */ jr     $ra
 /* 0CF4 */ addiu  $sp, $sp, 0xA8
 
-glabel SHrocketmushroo_func_CF8
+# Creates five SHmushroombit objects; sets the bit of an object close by.
+glabel SHrocketmushroo_spawnBits
 /* 0CF8 */ lui    $gp, 0x0
 /* 0CFC */ ori    $gp, $gp, 0x0
 /* 0D00 */ nop
@@ -1178,7 +1186,8 @@ glabel SHrocketmushroo_func_CF8
 /* 1044 */ jr     $ra
 /* 1048 */ addiu  $sp, $sp, 0xD8
 
-glabel SHrocketmushroo_func_104C
+# Back to the placement position with a random turn.
+glabel SHrocketmushroo_reset
 /* 104C */ lui    $gp, 0x0
 /* 1050 */ ori    $gp, $gp, 0x0
 /* 1054 */ nop
@@ -1245,7 +1254,8 @@ glabel SHrocketmushroo_func_104C
 /* 1144 */ jr     $ra
 /* 1148 */ nop
 
-glabel SHrocketmushroo_func_114C
+# Player more than 80 units away.
+glabel SHrocketmushroo_isPlayerFar
 /* 114C */ lui    $gp, 0x0
 /* 1150 */ ori    $gp, $gp, 0x0
 /* 1154 */ nop

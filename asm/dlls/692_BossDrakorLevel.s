@@ -12,7 +12,7 @@ dll_export BossDrakorLevel_print  # 3
 dll_export BossDrakorLevel_free  # 4
 dll_export BossDrakorLevel_getModelFlags  # 5
 dll_export BossDrakorLevel_getStateSize  # 6
-dll_export BossDrakorLevel_func_2F8  # 7
+dll_export BossDrakorLevel_setDiamondFree  # 7
 dll_header_end
 
 dll_got
@@ -36,14 +36,14 @@ dll_gp_relocs
     .word BossDrakorLevel_setup
     .word BossDrakorLevel_control
     .word BossDrakorLevel_print
-    .word BossDrakorLevel_func_2F8
-    .word BossDrakorLevel_func_39C
-    .word BossDrakorLevel_func_4AC
-    .word BossDrakorLevel_func_600
-    .word BossDrakorLevel_func_84C
-    .word BossDrakorLevel_func_A00
-    .word BossDrakorLevel_func_CF4
-    .word BossDrakorLevel_func_E34
+    .word BossDrakorLevel_setDiamondFree
+    .word BossDrakorLevel_seqCallback
+    .word BossDrakorLevel_createNebula
+    .word BossDrakorLevel_createAsteroid
+    .word BossDrakorLevel_findParts
+    .word BossDrakorLevel_createParts
+    .word BossDrakorLevel_showNebulae
+    .word BossDrakorLevel_moveParts
 dll_data_relocs
 dll_got_end
 
@@ -76,7 +76,7 @@ glabel BossDrakorLevel_setup
 /* 0048 */ lw     $t7, GOT_text($gp)
 /* 004C */ sh     $t6, 0x0($v0)
 /* 0050 */ lhu    $t8, 0xB0($a2)
-/* 0054 */ addiu  $t7, $t7, %lo(BossDrakorLevel_func_39C)
+/* 0054 */ addiu  $t7, $t7, %lo(BossDrakorLevel_seqCallback)
 /* 0058 */ sw     $t7, 0xBC($a2)
 /* 005C */ ori    $t9, $t8, 0x6000
 /* 0060 */ sh     $t9, 0xB0($a2)
@@ -141,25 +141,25 @@ glabel BossDrakorLevel_control
 .L140:
 /* 0140 */ lw     $t9, GOT_text($gp)
 /* 0144 */ or     $a0, $s0, $zero
-/* 0148 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_A00)
+/* 0148 */ addiu  $t9, $t9, %lo(BossDrakorLevel_createParts)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x20($sp)
 /* 0158 */ or     $a0, $s0, $zero
 /* 015C */ lw     $t9, GOT_text($gp)
-/* 0160 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_84C)
+/* 0160 */ addiu  $t9, $t9, %lo(BossDrakorLevel_findParts)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x20($sp)
 /* 0170 */ or     $a0, $s0, $zero
 /* 0174 */ lw     $t9, GOT_text($gp)
-/* 0178 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_CF4)
+/* 0178 */ addiu  $t9, $t9, %lo(BossDrakorLevel_showNebulae)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x20($sp)
 /* 0188 */ or     $a0, $s0, $zero
 /* 018C */ lw     $t9, GOT_text($gp)
-/* 0190 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_E34)
+/* 0190 */ addiu  $t9, $t9, %lo(BossDrakorLevel_moveParts)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lh     $t4, 0x0($s1)
@@ -266,8 +266,9 @@ glabel BossDrakorLevel_getStateSize
 /* 02F0 */ jr     $ra
 /* 02F4 */ nop
 
+# export 7; 1: bit 0x7C6, flag 0x20, the BossDrakorDiamo no longer follows Drakor; 0: bit 0x7C5
 # export 7
-glabel BossDrakorLevel_func_2F8
+glabel BossDrakorLevel_setDiamondFree
 /* 02F8 */ lui    $gp, 0x0
 /* 02FC */ ori    $gp, $gp, 0x0
 /* 0300 */ nop
@@ -313,7 +314,8 @@ glabel BossDrakorLevel_func_2F8
 /* 0394 */ jr     $ra
 /* 0398 */ nop
 
-glabel BossDrakorLevel_func_39C
+# sequence callback; events 2 and 3 fade the galaxy in and out with its export 7
+glabel BossDrakorLevel_seqCallback
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop
@@ -389,7 +391,8 @@ glabel BossDrakorLevel_func_39C
 /* 04A4 */ jr     $ra
 /* 04A8 */ addiu  $sp, $sp, 0x30
 
-glabel BossDrakorLevel_func_4AC
+# creates BossDrakorNebul (0x364) at a distance in a direction, with size and model
+glabel BossDrakorLevel_createNebula
 /* 04AC */ lui    $gp, 0x0
 /* 04B0 */ ori    $gp, $gp, 0x0
 /* 04B4 */ nop
@@ -477,7 +480,8 @@ glabel BossDrakorLevel_func_4AC
 /* 05F8 */ jr     $ra
 /* 05FC */ nop
 
-glabel BossDrakorLevel_func_600
+# creates BossDrakorAster (0x4DB) at a distance with a sideways direction of flight and a hit radius
+glabel BossDrakorLevel_createAsteroid
 /* 0600 */ lui    $gp, 0x0
 /* 0604 */ ori    $gp, $gp, 0x0
 /* 0608 */ nop
@@ -628,7 +632,8 @@ glabel BossDrakorLevel_func_600
 /* 0844 */ jr     $ra
 /* 0848 */ addiu  $sp, $sp, 0x70
 
-glabel BossDrakorLevel_func_84C
+# searches the object list for Drakor, galaxy, nebulae, diamond and the flat rock
+glabel BossDrakorLevel_findParts
 /* 084C */ lui    $gp, 0x0
 /* 0850 */ ori    $gp, $gp, 0x0
 /* 0854 */ nop
@@ -751,7 +756,8 @@ glabel BossDrakorLevel_func_84C
 /* 09F8 */ jr     $ra
 /* 09FC */ nop
 
-glabel BossDrakorLevel_func_A00
+# once: sky effects, four nebulae, the asteroids, camera mode 0x66
+glabel BossDrakorLevel_createParts
 /* 0A00 */ lui    $gp, 0x0
 /* 0A04 */ ori    $gp, $gp, 0x0
 /* 0A08 */ nop
@@ -802,7 +808,7 @@ glabel BossDrakorLevel_func_A00
 /* 0AB8 */ addiu  $t0, $zero, 0x1388
 /* 0ABC */ addiu  $t1, $zero, -0x1B58
 /* 0AC0 */ addiu  $t2, $zero, 0x1
-/* 0AC4 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_4AC)
+/* 0AC4 */ addiu  $t9, $t9, %lo(BossDrakorLevel_createNebula)
 /* 0AC8 */ sw     $t2, 0x18($sp)
 /* 0ACC */ sw     $t1, 0x14($sp)
 /* 0AD0 */ sw     $t0, 0x10($sp)
@@ -816,7 +822,7 @@ glabel BossDrakorLevel_func_A00
 /* 0AF0 */ lw     $t9, GOT_text($gp)
 /* 0AF4 */ sw     $t4, 0x14($sp)
 /* 0AF8 */ sw     $t3, 0x10($sp)
-/* 0AFC */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_4AC)
+/* 0AFC */ addiu  $t9, $t9, %lo(BossDrakorLevel_createNebula)
 /* 0B00 */ or     $a0, $s5, $zero
 /* 0B04 */ lui    $a1, 0x41A0
 /* 0B08 */ lui    $a2, 0x45FA
@@ -829,7 +835,7 @@ glabel BossDrakorLevel_func_A00
 /* 0B24 */ lw     $t9, GOT_text($gp)
 /* 0B28 */ sw     $t6, 0x14($sp)
 /* 0B2C */ sw     $t5, 0x10($sp)
-/* 0B30 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_4AC)
+/* 0B30 */ addiu  $t9, $t9, %lo(BossDrakorLevel_createNebula)
 /* 0B34 */ or     $a0, $s5, $zero
 /* 0B38 */ lui    $a1, 0x4150
 /* 0B3C */ lui    $a2, 0x45FA
@@ -842,7 +848,7 @@ glabel BossDrakorLevel_func_A00
 /* 0B58 */ lw     $t9, GOT_text($gp)
 /* 0B5C */ sw     $t8, 0x18($sp)
 /* 0B60 */ sw     $t7, 0x10($sp)
-/* 0B64 */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_4AC)
+/* 0B64 */ addiu  $t9, $t9, %lo(BossDrakorLevel_createNebula)
 /* 0B68 */ or     $a0, $s5, $zero
 /* 0B6C */ lui    $a1, 0x41C0
 /* 0B70 */ lui    $a2, 0x45FA
@@ -898,7 +904,7 @@ glabel BossDrakorLevel_func_A00
 /* 0C30 */ sra    $t3, $a3, 16
 /* 0C34 */ sra    $t2, $a2, 16
 /* 0C38 */ mfc1   $a1, $f4
-/* 0C3C */ addiu  $t9, $t9, %lo(BossDrakorLevel_func_600)
+/* 0C3C */ addiu  $t9, $t9, %lo(BossDrakorLevel_createAsteroid)
 /* 0C40 */ or     $a2, $t2, $zero
 /* 0C44 */ or     $a3, $t3, $zero
 /* 0C48 */ or     $a0, $s5, $zero
@@ -948,7 +954,8 @@ glabel BossDrakorLevel_func_A00
 /* 0CEC */ jr     $ra
 /* 0CF0 */ addiu  $sp, $sp, 0x48
 
-glabel BossDrakorLevel_func_CF4
+# hides the four nebulae while the galaxy is shown, else shows them
+glabel BossDrakorLevel_showNebulae
 /* 0CF4 */ lui    $gp, 0x0
 /* 0CF8 */ ori    $gp, $gp, 0x0
 /* 0CFC */ nop
@@ -1042,7 +1049,8 @@ glabel BossDrakorLevel_func_CF4
 /* 0E2C */ jr     $ra
 /* 0E30 */ nop
 
-glabel BossDrakorLevel_func_E34
+# puts the parts on their places; player within 50 of the free diamond sets bit 0x7AE
+glabel BossDrakorLevel_moveParts
 /* 0E34 */ lui    $gp, 0x0
 /* 0E38 */ ori    $gp, $gp, 0x0
 /* 0E3C */ nop

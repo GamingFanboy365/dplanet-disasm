@@ -39,8 +39,8 @@ dll_gp_relocs
     .word WL_deaddino_setup
     .word WL_deaddino_control
     .word WL_deaddino_print
-    .word WL_deaddino_func_7F0
-    .word WL_deaddino_func_8EC
+    .word WL_deaddino_seqCallback
+    .word WL_deaddino_createMagic
 dll_data_relocs
 dll_got_end
 
@@ -80,7 +80,7 @@ glabel WL_deaddino_setup
 /* 0064 */ lw     $v0, 0x2C($sp)
 /* 0068 */ lw     $t7, GOT_text($gp)
 /* 006C */ addiu  $a0, $zero, 0xBD
-/* 0070 */ addiu  $t7, $t7, %lo(WL_deaddino_func_7F0)
+/* 0070 */ addiu  $t7, $t7, %lo(WL_deaddino_seqCallback)
 /* 0074 */ sw     $t7, 0xBC($a2)
 /* 0078 */ lb     $t8, 0x18($v0)
 /* 007C */ sll    $t9, $t8, 8
@@ -575,7 +575,7 @@ glabel WL_deaddino_print
 /* 078C */ lw     $t9, GOT_text($gp)
 /* 0790 */ sb     $t5, 0x11($s0)
 /* 0794 */ or     $a0, $s1, $zero
-/* 0798 */ addiu  $t9, $t9, %lo(WL_deaddino_func_8EC)
+/* 0798 */ addiu  $t9, $t9, %lo(WL_deaddino_createMagic)
 /* 079C */ jalr   $t9
 /* 07A0 */ swc1   $f16, 0x8($s0)
 /* 07A4 */ lw     $gp, 0x30($sp)
@@ -608,7 +608,8 @@ glabel WL_deaddino_getStateSize
 /* 07E8 */ jr     $ra
 /* 07EC */ nop
 
-glabel WL_deaddino_func_7F0
+# sequence callback; event 1 sets bit 0xBD, after which it dissolves
+glabel WL_deaddino_seqCallback
 /* 07F0 */ lui    $gp, 0x0
 /* 07F4 */ ori    $gp, $gp, 0x0
 /* 07F8 */ nop
@@ -675,11 +676,13 @@ glabel WL_deaddino_func_7F0
 /* 08DC */ jr     $ra
 /* 08E0 */ addiu  $sp, $sp, 0x38
 
-glabel WL_deaddino_func_8E4
+# does nothing, no caller
+glabel WL_deaddino_emptyFunction
 /* 08E4 */ jr     $ra
 /* 08E8 */ nop
 
-glabel WL_deaddino_func_8EC
+# creates a MagicDustMid (0x2CD) above it when it has dissolved
+glabel WL_deaddino_createMagic
 /* 08EC */ lui    $gp, 0x0
 /* 08F0 */ ori    $gp, $gp, 0x0
 /* 08F4 */ nop

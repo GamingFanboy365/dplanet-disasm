@@ -40,8 +40,8 @@ dll_gp_relocs
     .word MMSH_Shrine_control
     .word MMSH_Shrine_print
     .word MMSH_Shrine_free
-    .word MMSH_Shrine_func_C50
-    .word MMSH_Shrine_func_1140
+    .word MMSH_Shrine_seqCallback
+    .word MMSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -82,7 +82,7 @@ glabel MMSH_Shrine_setup
 /* 0064 */ sb     $zero, 0xF($s0)
 /* 0068 */ sb     $zero, 0x10($s0)
 /* 006C */ sh     $zero, 0x2($s0)
-/* 0070 */ addiu  $t8, $t8, %lo(MMSH_Shrine_func_C50)
+/* 0070 */ addiu  $t8, $t8, %lo(MMSH_Shrine_seqCallback)
 /* 0074 */ sw     $t8, 0xBC($s1)
 /* 0078 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 007C */ or     $a0, $s1, $zero
@@ -219,7 +219,7 @@ glabel MMSH_Shrine_control
 .L27C:
 /* 027C */ lw     $t9, GOT_text($gp)
 /* 0280 */ lw     $a0, 0x50($sp)
-/* 0284 */ addiu  $t9, $t9, %lo(MMSH_Shrine_func_1140)
+/* 0284 */ addiu  $t9, $t9, %lo(MMSH_Shrine_handleMessages)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lh     $v1, 0x6($s0)
@@ -890,7 +890,8 @@ glabel MMSH_Shrine_getStateSize
 /* 0C48 */ jr     $ra
 /* 0C4C */ nop
 
-glabel MMSH_Shrine_func_C50
+# Sequence events: sky, music, bits and the next state; state 8 ends on any button or movement.
+glabel MMSH_Shrine_seqCallback
 /* 0C50 */ lui    $gp, 0x0
 /* 0C54 */ ori    $gp, $gp, 0x0
 /* 0C58 */ nop
@@ -1237,7 +1238,8 @@ glabel MMSH_Shrine_func_C50
 /* 1138 */ jr     $ra
 /* 113C */ addiu  $sp, $sp, 0x50
 
-glabel MMSH_Shrine_func_1140
+# Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel MMSH_Shrine_handleMessages
 /* 1140 */ lui    $gp, 0x0
 /* 1144 */ ori    $gp, $gp, 0x0
 /* 1148 */ nop

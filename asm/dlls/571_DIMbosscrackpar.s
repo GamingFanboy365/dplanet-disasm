@@ -22,7 +22,7 @@ dll_gp_relocs
     .word DIMbosscrackpar_setup
     .word DIMbosscrackpar_control
     .word DIMbosscrackpar_free
-    .word DIMbosscrackpar_func_1C4
+    .word DIMbosscrackpar_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -48,7 +48,7 @@ glabel DIMbosscrackpar_setup
 /* 002C */ lw     $t6, GOT_text($gp)
 /* 0030 */ sh     $zero, 0x0($a0)
 /* 0034 */ lwc1   $f4, %lo(ro_0)($at)
-/* 0038 */ addiu  $t6, $t6, %lo(DIMbosscrackpar_func_1C4)
+/* 0038 */ addiu  $t6, $t6, %lo(DIMbosscrackpar_seqCallback)
 /* 003C */ sw     $t6, 0xBC($a0)
 /* 0040 */ swc1   $f4, 0x8($a0)
 /* 0044 */ lb     $t7, 0x24($a1)
@@ -167,7 +167,8 @@ glabel DIMbosscrackpar_getStateSize
 /* 01BC */ jr     $ra
 /* 01C0 */ nop
 
-glabel DIMbosscrackpar_func_1C4
+# sequence callback; two particle effects while its bit is set
+glabel DIMbosscrackpar_seqCallback
 /* 01C4 */ lui    $gp, 0x0
 /* 01C8 */ ori    $gp, $gp, 0x0
 /* 01CC */ nop

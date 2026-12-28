@@ -12,8 +12,8 @@ dll_export DIMLavaBallGene_print  # 3
 dll_export DIMLavaBallGene_free  # 4
 dll_export DIMLavaBallGene_getModelFlags  # 5
 dll_export DIMLavaBallGene_getStateSize  # 6
-dll_export DIMLavaBallGene_func_4FC  # 7
-dll_export DIMLavaBallGene_func_59C  # 8
+dll_export DIMLavaBallGene_startLight  # 7
+dll_export DIMLavaBallGene_endLight  # 8
 dll_header_end
 
 dll_got
@@ -32,8 +32,8 @@ dll_gp_relocs
     .word DIMLavaBallGene_control
     .word DIMLavaBallGene_print
     .word DIMLavaBallGene_free
-    .word DIMLavaBallGene_func_4FC
-    .word DIMLavaBallGene_func_59C
+    .word DIMLavaBallGene_startLight
+    .word DIMLavaBallGene_endLight
 dll_data_relocs
 dll_got_end
 
@@ -400,8 +400,9 @@ glabel DIMLavaBallGene_getStateSize
 /* 04F4 */ jr     $ra
 /* 04F8 */ nop
 
+# Starts the first light action for a ball; true if it did.
 # export 7
-glabel DIMLavaBallGene_func_4FC
+glabel DIMLavaBallGene_startLight
 /* 04FC */ lui    $gp, 0x0
 /* 0500 */ ori    $gp, $gp, 0x0
 /* 0504 */ nop
@@ -445,8 +446,9 @@ glabel DIMLavaBallGene_func_4FC
 /* 0594 */ jr     $ra
 /* 0598 */ nop
 
+# Starts the second light action for a ball that comes down.
 # export 8
-glabel DIMLavaBallGene_func_59C
+glabel DIMLavaBallGene_endLight
 /* 059C */ lui    $gp, 0x0
 /* 05A0 */ ori    $gp, $gp, 0x0
 /* 05A4 */ nop

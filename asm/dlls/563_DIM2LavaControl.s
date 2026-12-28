@@ -12,7 +12,7 @@ dll_export DIM2LavaControl_print  # 3
 dll_export DIM2LavaControl_free  # 4
 dll_export DIM2LavaControl_getModelFlags  # 5
 dll_export DIM2LavaControl_getStateSize  # 6
-dll_export DIM2LavaControl_func_190  # 7
+dll_export DIM2LavaControl_cool  # 7
 dll_header_end
 
 dll_got
@@ -25,8 +25,8 @@ got_import envLightFxStart, 0x24
 dll_gp_relocs
     .word DIM2LavaControl_setup
     .word DIM2LavaControl_print
-    .word DIM2LavaControl_func_190
-    .word DIM2LavaControl_func_244
+    .word DIM2LavaControl_cool
+    .word DIM2LavaControl_applyLevel
 dll_data_relocs
 dll_got_end
 
@@ -81,7 +81,7 @@ glabel DIM2LavaControl_setup
 /* 0098 */ lw     $t9, GOT_text($gp)
 /* 009C */ or     $a0, $s0, $zero
 /* 00A0 */ or     $a1, $a3, $zero
-/* 00A4 */ addiu  $t9, $t9, %lo(DIM2LavaControl_func_244)
+/* 00A4 */ addiu  $t9, $t9, %lo(DIM2LavaControl_applyLevel)
 /* 00A8 */ jalr   $t9
 /* 00AC */ or     $a2, $zero, $zero
 /* 00B0 */ b      .LD4
@@ -90,7 +90,7 @@ glabel DIM2LavaControl_setup
 /* 00B8 */ lw     $t9, GOT_text($gp)
 /* 00BC */ or     $a0, $s0, $zero
 /* 00C0 */ or     $a1, $a3, $zero
-/* 00C4 */ addiu  $t9, $t9, %lo(DIM2LavaControl_func_244)
+/* 00C4 */ addiu  $t9, $t9, %lo(DIM2LavaControl_applyLevel)
 /* 00C8 */ jalr   $t9
 /* 00CC */ addiu  $a2, $zero, 0x3
 /* 00D0 */ lw     $gp, 0x18($sp)
@@ -162,8 +162,9 @@ glabel DIM2LavaControl_getStateSize
 /* 0188 */ jr     $ra
 /* 018C */ nop
 
+# export 7, called when a snowball falls into the lava; counts down and sets the bit at 0
 # export 7
-glabel DIM2LavaControl_func_190
+glabel DIM2LavaControl_cool
 /* 0190 */ lui    $gp, 0x0
 /* 0194 */ ori    $gp, $gp, 0x0
 /* 0198 */ nop
@@ -202,7 +203,7 @@ glabel DIM2LavaControl_func_190
 /* 0218 */ lw     $t9, GOT_text($gp)
 /* 021C */ lw     $a0, 0x28($sp)
 /* 0220 */ or     $a1, $a3, $zero
-/* 0224 */ addiu  $t9, $t9, %lo(DIM2LavaControl_func_244)
+/* 0224 */ addiu  $t9, $t9, %lo(DIM2LavaControl_applyLevel)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x18($sp)
@@ -212,7 +213,8 @@ glabel DIM2LavaControl_func_190
 /* 023C */ jr     $ra
 /* 0240 */ nop
 
-glabel DIM2LavaControl_func_244
+# passes count/total to the nearest object of group 0x1D and sets one of four light effects
+glabel DIM2LavaControl_applyLevel
 /* 0244 */ lui    $gp, 0x0
 /* 0248 */ ori    $gp, $gp, 0x0
 /* 024C */ nop

@@ -12,9 +12,9 @@ dll_export IMAnimSpaceCraf_print  # 3
 dll_export IMAnimSpaceCraf_free  # 4
 dll_export IMAnimSpaceCraf_getModelFlags  # 5
 dll_export IMAnimSpaceCraf_getStateSize  # 6
-dll_export IMAnimSpaceCraf_func_470  # 7
-dll_export IMAnimSpaceCraf_func_4A4  # 8
-dll_export IMAnimSpaceCraf_func_4BC  # 9
+dll_export IMAnimSpaceCraf_isThrusterOn  # 7
+dll_export IMAnimSpaceCraf_getFlag4  # 8
+dll_export IMAnimSpaceCraf_setThrusterBrightness  # 9
 dll_header_end
 
 dll_got
@@ -28,8 +28,8 @@ dll_gp_relocs
     .word IMAnimSpaceCraf_setup
     .word IMAnimSpaceCraf_print
     .word IMAnimSpaceCraf_free
-    .word IMAnimSpaceCraf_func_1AC
-    .word IMAnimSpaceCraf_func_4BC
+    .word IMAnimSpaceCraf_seqCallback
+    .word IMAnimSpaceCraf_setThrusterBrightness
 dll_data_relocs
 dll_got_end
 
@@ -66,7 +66,7 @@ glabel IMAnimSpaceCraf_setup
 /* 0058 */ lw     $t6, GOT_text($gp)
 /* 005C */ addiu  $s0, $zero, 0x2
 /* 0060 */ addiu  $s3, $zero, 0x7
-/* 0064 */ addiu  $t6, $t6, %lo(IMAnimSpaceCraf_func_1AC)
+/* 0064 */ addiu  $t6, $t6, %lo(IMAnimSpaceCraf_seqCallback)
 /* 0068 */ sw     $t6, 0xBC($s2)
 /* 006C */ swc1   $f0, 0xC($v0)
 /* 0070 */ swc1   $f0, 0x10($v0)
@@ -170,7 +170,8 @@ glabel IMAnimSpaceCraf_getStateSize
 /* 01A4 */ jr     $ra
 /* 01A8 */ nop
 
-glabel IMAnimSpaceCraf_func_1AC
+# Events 1 to 7 toggle the thrusters and the two flags; blinking light.
+glabel IMAnimSpaceCraf_seqCallback
 /* 01AC */ lui    $gp, 0x0
 /* 01B0 */ ori    $gp, $gp, 0x0
 /* 01B4 */ nop
@@ -360,8 +361,9 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 0468 */ jr     $ra
 /* 046C */ addiu  $sp, $sp, 0x40
 
+# Tests bit n of the thruster bits.
 # export 7
-glabel IMAnimSpaceCraf_func_470
+glabel IMAnimSpaceCraf_isThrusterOn
 /* 0470 */ lw     $v0, 0xB8($a0)
 /* 0474 */ addiu  $t7, $zero, 0x1
 /* 0478 */ sllv   $t8, $t7, $a1
@@ -377,8 +379,9 @@ glabel IMAnimSpaceCraf_func_470
 /* 049C */ jr     $ra
 /* 04A0 */ nop
 
+# Flag 4 of the state; toggled by a sequence event.
 # export 8
-glabel IMAnimSpaceCraf_func_4A4
+glabel IMAnimSpaceCraf_getFlag4
 /* 04A4 */ lw     $v1, 0xB8($a0)
 /* 04A8 */ lbu    $v0, 0x3($v1)
 /* 04AC */ andi   $t6, $v0, 0x4
@@ -386,8 +389,9 @@ glabel IMAnimSpaceCraf_func_4A4
 /* 04B4 */ jr     $ra
 /* 04B8 */ nop
 
+# Sets the grey colour of texture n + 2 from a number 0 to 1 (at least 1).
 # export 9
-glabel IMAnimSpaceCraf_func_4BC
+glabel IMAnimSpaceCraf_setThrusterBrightness
 /* 04BC */ lui    $gp, 0x0
 /* 04C0 */ ori    $gp, $gp, 0x0
 /* 04C4 */ nop

@@ -23,7 +23,7 @@ got_import sinCosF_B, 0x20
 dll_gp_relocs
     .word DFSH_Door_setup
     .word DFSH_Door_print
-    .word DFSH_Door_func_174
+    .word DFSH_Door_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -51,7 +51,7 @@ glabel DFSH_Door_setup
 /* 0034 */ or     $a3, $a0, $zero
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ lw     $v1, 0xB8($a3)
-/* 0040 */ addiu  $t6, $t6, %lo(DFSH_Door_func_174)
+/* 0040 */ addiu  $t6, $t6, %lo(DFSH_Door_seqCallback)
 /* 0044 */ sw     $t6, 0xBC($a3)
 /* 0048 */ lw     $t9, GOT_bitTableGet($gp)
 /* 004C */ lh     $a0, 0x22($a1)
@@ -151,7 +151,8 @@ glabel DFSH_Door_getStateSize
 /* 016C */ jr     $ra
 /* 0170 */ nop
 
-glabel DFSH_Door_func_174
+# Fades the symbol in when the bit is set, then lets it pulse.
+glabel DFSH_Door_seqCallback
 /* 0174 */ lui    $gp, 0x0
 /* 0178 */ ori    $gp, $gp, 0x0
 /* 017C */ nop

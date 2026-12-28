@@ -12,11 +12,11 @@ dll_export SB_Galleon_print  # 3
 dll_export SB_Galleon_free  # 4
 dll_export SB_Galleon_getModelFlags  # 5
 dll_export SB_Galleon_getStateSize  # 6
-dll_export SB_Galleon_func_5C8  # 7
-dll_export SB_Galleon_func_68C  # 8
-dll_export SB_Galleon_func_69C  # 9
-dll_export SB_Galleon_func_700  # 10
-dll_export SB_Galleon_func_710  # 11
+dll_export SB_Galleon_addDamage  # 7
+dll_export SB_Galleon_getDamage  # 8
+dll_export SB_Galleon_getPhase  # 9
+dll_export SB_Galleon_getSeqMode  # 10
+dll_export SB_Galleon_getAttackDelay  # 11
 dll_header_end
 
 dll_got
@@ -57,10 +57,10 @@ dll_gp_relocs
     .word SB_Galleon_control
     .word SB_Galleon_print
     .word SB_Galleon_free
-    .word SB_Galleon_func_5C8
-    .word SB_Galleon_func_770
-    .word SB_Galleon_func_B88
-    .word SB_Galleon_func_EAC
+    .word SB_Galleon_addDamage
+    .word SB_Galleon_seqCallback
+    .word SB_Galleon_rockAtAnchor
+    .word SB_Galleon_updateBattle
 dll_data_relocs
 dll_got_end
 
@@ -106,7 +106,7 @@ glabel SB_Galleon_setup
 /* 007C */ lw     $t6, GOT_text($gp)
 /* 0080 */ addiu  $t7, $zero, 0x1
 /* 0084 */ addiu  $t8, $zero, 0xC8
-/* 0088 */ addiu  $t6, $t6, %lo(SB_Galleon_func_770)
+/* 0088 */ addiu  $t6, $t6, %lo(SB_Galleon_seqCallback)
 /* 008C */ sw     $t6, 0xBC($s0)
 /* 0090 */ swc1   $f4, 0x2C($s1)
 /* 0094 */ lwc1   $f6, 0x10($s0)
@@ -254,7 +254,7 @@ glabel SB_Galleon_control
 .L2B0:
 /* 02B0 */ lw     $t9, GOT_text($gp)
 /* 02B4 */ or     $a0, $s0, $zero
-/* 02B8 */ addiu  $t9, $t9, %lo(SB_Galleon_func_EAC)
+/* 02B8 */ addiu  $t9, $t9, %lo(SB_Galleon_updateBattle)
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ b      .L418
@@ -286,7 +286,7 @@ glabel SB_Galleon_control
 .L328:
 /* 0328 */ lw     $t9, GOT_text($gp)
 /* 032C */ or     $a0, $s0, $zero
-/* 0330 */ addiu  $t9, $t9, %lo(SB_Galleon_func_B88)
+/* 0330 */ addiu  $t9, $t9, %lo(SB_Galleon_rockAtAnchor)
 /* 0334 */ jalr   $t9
 /* 0338 */ nop
 /* 033C */ b      .L418
@@ -478,8 +478,9 @@ glabel SB_Galleon_getStateSize
 /* 05C0 */ jr     $ra
 /* 05C4 */ nop
 
+# export 7, called when a propeller, a gun or the head is hit; counts up
 # export 7
-glabel SB_Galleon_func_5C8
+glabel SB_Galleon_addDamage
 /* 05C8 */ lui    $gp, 0x0
 /* 05CC */ ori    $gp, $gp, 0x0
 /* 05D0 */ nop
@@ -534,15 +535,17 @@ glabel SB_Galleon_func_5C8
 /* 0684 */ jr     $ra
 /* 0688 */ nop
 
+# export 8; returns the number of hits that counted
 # export 8
-glabel SB_Galleon_func_68C
+glabel SB_Galleon_getDamage
 /* 068C */ lw     $v1, 0xB8($a0)
 /* 0690 */ lb     $v0, 0x2B($v1)
 /* 0694 */ jr     $ra
 /* 0698 */ nop
 
+# export 9; phase 0x29, or -2/-1 while the guns have to stay in
 # export 9
-glabel SB_Galleon_func_69C
+glabel SB_Galleon_getPhase
 /* 069C */ lw     $v0, 0xB8($a0)
 /* 06A0 */ addiu  $at, $zero, 0x1
 /* 06A4 */ lb     $v1, 0x29($v0)
@@ -572,15 +575,17 @@ glabel SB_Galleon_func_69C
 /* 06F8 */ jr     $ra
 /* 06FC */ nop
 
+# export 10; returns 0x80, which sequence events and the last three hits set; the head reads it
 # export 10
-glabel SB_Galleon_func_700
+glabel SB_Galleon_getSeqMode
 /* 0700 */ lw     $v1, 0xB8($a0)
 /* 0704 */ lbu    $v0, 0x80($v1)
 /* 0708 */ jr     $ra
 /* 070C */ nop
 
+# export 11; 540 minus 90 per hit in phase 1, else 1600
 # export 11
-glabel SB_Galleon_func_710
+glabel SB_Galleon_getAttackDelay
 /* 0710 */ lw     $v0, 0xB8($a0)
 /* 0714 */ addiu  $at, $zero, 0x1
 /* 0718 */ lb     $t6, 0x29($v0)
@@ -608,7 +613,8 @@ glabel SB_Galleon_func_710
 /* 0768 */ jr     $ra
 /* 076C */ nop
 
-glabel SB_Galleon_func_770
+# sequence callback; events set mode, sounds and an effect on the ship's head
+glabel SB_Galleon_seqCallback
 /* 0770 */ lui    $gp, 0x0
 /* 0774 */ ori    $gp, $gp, 0x0
 /* 0778 */ nop
@@ -641,7 +647,7 @@ glabel SB_Galleon_func_770
 /* 07E4 */ swc1   $f8, 0x3C($s1)
 /* 07E8 */ swc1   $f10, 0x40($s1)
 /* 07EC */ lbu    $v1, 0x98($s3)
-/* 07F0 */ addiu  $t8, $t8, %lo(SB_Galleon_func_B5C)
+/* 07F0 */ addiu  $t8, $t8, %lo(SB_Galleon_seqMoveCallback)
 /* 07F4 */ sw     $t8, 0xF4($s3)
 /* 07F8 */ blez   $v1, .LA34
 /* 07FC */ or     $s0, $zero, $zero
@@ -885,7 +891,8 @@ glabel SB_Galleon_func_770
 /* 0B54 */ jr     $ra
 /* 0B58 */ addiu  $sp, $sp, 0x70
 
-glabel SB_Galleon_func_B5C
+# set as 0xF4 of the sequence; copies the position to 0x2C-0x34
+glabel SB_Galleon_seqMoveCallback
 /* 0B5C */ sw     $a1, 0x4($sp)
 /* 0B60 */ sw     $a2, 0x8($sp)
 /* 0B64 */ lw     $v0, 0xB8($a0)
@@ -898,7 +905,8 @@ glabel SB_Galleon_func_B5C
 /* 0B80 */ jr     $ra
 /* 0B84 */ nop
 
-glabel SB_Galleon_func_B88
+# rolls the ship with creaking sounds, starts sequence 1 on bit 0x9F
+glabel SB_Galleon_rockAtAnchor
 /* 0B88 */ lui    $gp, 0x0
 /* 0B8C */ ori    $gp, $gp, 0x0
 /* 0B90 */ nop
@@ -1108,7 +1116,8 @@ glabel SB_Galleon_func_B88
 /* 0EA4 */ jr     $ra
 /* 0EA8 */ addiu  $sp, $sp, 0x48
 
-glabel SB_Galleon_func_EAC
+# the whole flying fight: phases 0-8, movement around the Cloudrunner, taunts, end
+glabel SB_Galleon_updateBattle
 /* 0EAC */ lui    $gp, 0x0
 /* 0EB0 */ ori    $gp, $gp, 0x0
 /* 0EB4 */ nop

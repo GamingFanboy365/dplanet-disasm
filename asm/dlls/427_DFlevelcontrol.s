@@ -28,8 +28,8 @@ dll_gp_relocs
     .word DFlevelcontrol_setup
     .word DFlevelcontrol_control
     .word DFlevelcontrol_print
-    .word DFlevelcontrol_func_388
-    .word DFlevelcontrol_func_420
+    .word DFlevelcontrol_updateAct1
+    .word DFlevelcontrol_startWeather
 dll_data_relocs
 dll_got_end
 
@@ -129,7 +129,7 @@ glabel DFlevelcontrol_control
 /* 0140 */ lw     $gp, 0x18($sp)
 /* 0144 */ lw     $t9, GOT_text($gp)
 /* 0148 */ lw     $a0, 0x28($sp)
-/* 014C */ addiu  $t9, $t9, %lo(DFlevelcontrol_func_388)
+/* 014C */ addiu  $t9, $t9, %lo(DFlevelcontrol_updateAct1)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x18($sp)
@@ -296,7 +296,8 @@ glabel DFlevelcontrol_getStateSize
 /* 0380 */ jr     $ra
 /* 0384 */ nop
 
-glabel DFlevelcontrol_func_388
+# Sets the weather; sets bit 0x8B5 when the player's export 38 says so.
+glabel DFlevelcontrol_updateAct1
 /* 0388 */ lui    $gp, 0x0
 /* 038C */ ori    $gp, $gp, 0x0
 /* 0390 */ nop
@@ -312,7 +313,7 @@ glabel DFlevelcontrol_func_388
 /* 03B8 */ addiu  $a1, $zero, 0x1
 /* 03BC */ lw     $t9, GOT_text($gp)
 /* 03C0 */ sw     $v0, 0x24($sp)
-/* 03C4 */ addiu  $t9, $t9, %lo(DFlevelcontrol_func_420)
+/* 03C4 */ addiu  $t9, $t9, %lo(DFlevelcontrol_startWeather)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lw     $a0, 0x24($sp)
@@ -337,7 +338,8 @@ glabel DFlevelcontrol_func_388
 /* 0418 */ jr     $ra
 /* 041C */ nop
 
-glabel DFlevelcontrol_func_420
+# Environment effects 0x35, 0x36, 0x37 and light 0x24 at the player.
+glabel DFlevelcontrol_startWeather
 /* 0420 */ lui    $gp, 0x0
 /* 0424 */ ori    $gp, $gp, 0x0
 /* 0428 */ nop

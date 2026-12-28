@@ -39,18 +39,18 @@ dll_gp_relocs
     .word CFLevelControl_control
     .word CFLevelControl_print
     .word CFLevelControl_free
-    .word CFLevelControl_func_39C
-    .word CFLevelControl_func_3F0
-    .word CFLevelControl_func_67C
-    .word CFLevelControl_func_82C
-    .word CFLevelControl_func_914
-    .word CFLevelControl_func_9EC
-    .word CFLevelControl_func_AE8
-    .word CFLevelControl_func_BB8
-    .word CFLevelControl_func_DC0
-    .word CFLevelControl_func_EC8
-    .word CFLevelControl_func_1000
-    .word CFLevelControl_func_10BC
+    .word CFLevelControl_getBit
+    .word CFLevelControl_updateGroups
+    .word CFLevelControl_initGroups
+    .word CFLevelControl_setWhenAllSet
+    .word CFLevelControl_updateBits41And43
+    .word CFLevelControl_unloadFinishedGroups
+    .word CFLevelControl_loadRequestedGroups
+    .word CFLevelControl_updateGroupsByDistance
+    .word CFLevelControl_savePositions
+    .word CFLevelControl_findSavedPosition
+    .word CFLevelControl_unloadTreasureGroup
+    .word CFLevelControl_updateExplosions
 dll_data_relocs
     .word data_D4
     .word data_DC
@@ -99,7 +99,7 @@ glabel CFLevelControl_setup
 /* 0068 */ lw     $at, GOT_data($gp)
 /* 006C */ lw     $a1, GOT_data($gp)
 /* 0070 */ lw     $a2, GOT_data($gp)
-/* 0074 */ addiu  $t9, $t9, %lo(CFLevelControl_func_67C)
+/* 0074 */ addiu  $t9, $t9, %lo(CFLevelControl_initGroups)
 /* 0078 */ sw     $v0, %lo(data_0)($at)
 /* 007C */ addiu  $a1, $a1, %lo(data_D0)
 /* 0080 */ jalr   $t9
@@ -140,7 +140,7 @@ glabel CFLevelControl_control
 /* 0100 */ lw     $t9, GOT_text($gp)
 /* 0104 */ lw     $a0, GOT_data($gp)
 /* 0108 */ addiu  $a1, $zero, 0x5
-/* 010C */ addiu  $t9, $t9, %lo(CFLevelControl_func_DC0)
+/* 010C */ addiu  $t9, $t9, %lo(CFLevelControl_savePositions)
 /* 0110 */ sw     $v0, 0x24($sp)
 /* 0114 */ jalr   $t9
 /* 0118 */ addiu  $a0, $a0, %lo(data_6C)
@@ -153,7 +153,7 @@ glabel CFLevelControl_control
 /* 0130 */ lw     $t9, GOT_text($gp)
 /* 0134 */ lw     $a1, GOT_data($gp)
 /* 0138 */ lw     $a2, GOT_data($gp)
-/* 013C */ addiu  $t9, $t9, %lo(CFLevelControl_func_3F0)
+/* 013C */ addiu  $t9, $t9, %lo(CFLevelControl_updateGroups)
 /* 0140 */ lw     $a0, 0x28($sp)
 /* 0144 */ addiu  $a1, $a1, %lo(data_D0)
 /* 0148 */ jalr   $t9
@@ -163,7 +163,7 @@ glabel CFLevelControl_control
 /* 0158 */ addiu  $a2, $zero, 0x4
 /* 015C */ lw     $t9, GOT_text($gp)
 /* 0160 */ lw     $a1, GOT_data($gp)
-/* 0164 */ addiu  $t9, $t9, %lo(CFLevelControl_func_82C)
+/* 0164 */ addiu  $t9, $t9, %lo(CFLevelControl_setWhenAllSet)
 /* 0168 */ jalr   $t9
 /* 016C */ addiu  $a1, $a1, %lo(data_20)
 /* 0170 */ beqz   $v0, .L190
@@ -178,7 +178,7 @@ glabel CFLevelControl_control
 /* 0190 */ lw     $t9, GOT_text($gp)
 /* 0194 */ lw     $a1, GOT_data($gp)
 /* 0198 */ addiu  $a0, $zero, 0x4BE
-/* 019C */ addiu  $t9, $t9, %lo(CFLevelControl_func_82C)
+/* 019C */ addiu  $t9, $t9, %lo(CFLevelControl_setWhenAllSet)
 /* 01A0 */ addiu  $a2, $zero, 0x2
 /* 01A4 */ jalr   $t9
 /* 01A8 */ addiu  $a1, $a1, %lo(data_34)
@@ -187,26 +187,26 @@ glabel CFLevelControl_control
 /* 01B4 */ addiu  $a2, $zero, 0x2
 /* 01B8 */ lw     $t9, GOT_text($gp)
 /* 01BC */ lw     $a1, GOT_data($gp)
-/* 01C0 */ addiu  $t9, $t9, %lo(CFLevelControl_func_82C)
+/* 01C0 */ addiu  $t9, $t9, %lo(CFLevelControl_setWhenAllSet)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ addiu  $a1, $a1, %lo(data_2C)
 /* 01CC */ lw     $gp, 0x18($sp)
 /* 01D0 */ lw     $t9, GOT_text($gp)
-/* 01D4 */ addiu  $t9, $t9, %lo(CFLevelControl_func_914)
+/* 01D4 */ addiu  $t9, $t9, %lo(CFLevelControl_updateBits41And43)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
 /* 01E4 */ addiu  $a1, $zero, 0x3
 /* 01E8 */ lw     $t9, GOT_text($gp)
 /* 01EC */ lw     $a0, GOT_data($gp)
-/* 01F0 */ addiu  $t9, $t9, %lo(CFLevelControl_func_9EC)
+/* 01F0 */ addiu  $t9, $t9, %lo(CFLevelControl_unloadFinishedGroups)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ addiu  $a0, $a0, %lo(data_54)
 /* 01FC */ lw     $gp, 0x18($sp)
 /* 0200 */ addiu  $a1, $zero, 0x5
 /* 0204 */ lw     $t9, GOT_text($gp)
 /* 0208 */ lw     $a0, GOT_data($gp)
-/* 020C */ addiu  $t9, $t9, %lo(CFLevelControl_func_BB8)
+/* 020C */ addiu  $t9, $t9, %lo(CFLevelControl_updateGroupsByDistance)
 /* 0210 */ jalr   $t9
 /* 0214 */ addiu  $a0, $a0, %lo(data_6C)
 /* 0218 */ lw     $gp, 0x18($sp)
@@ -219,19 +219,19 @@ glabel CFLevelControl_control
 /* 0234 */ lw     $t9, GOT_text($gp)
 /* 0238 */ lw     $a0, GOT_data($gp)
 /* 023C */ addiu  $a1, $zero, 0x1
-/* 0240 */ addiu  $t9, $t9, %lo(CFLevelControl_func_AE8)
+/* 0240 */ addiu  $t9, $t9, %lo(CFLevelControl_loadRequestedGroups)
 /* 0244 */ jalr   $t9
 /* 0248 */ addiu  $a0, $a0, %lo(data_114)
 /* 024C */ lw     $gp, 0x18($sp)
 .L250:
 /* 0250 */ lw     $t9, GOT_text($gp)
 /* 0254 */ lw     $a0, 0x28($sp)
-/* 0258 */ addiu  $t9, $t9, %lo(CFLevelControl_func_10BC)
+/* 0258 */ addiu  $t9, $t9, %lo(CFLevelControl_updateExplosions)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x18($sp)
 /* 0268 */ lw     $t9, GOT_text($gp)
-/* 026C */ addiu  $t9, $t9, %lo(CFLevelControl_func_1000)
+/* 026C */ addiu  $t9, $t9, %lo(CFLevelControl_unloadTreasureGroup)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x18($sp)
@@ -325,7 +325,8 @@ glabel CFLevelControl_getStateSize
 /* 0394 */ jr     $ra
 /* 0398 */ nop
 
-glabel CFLevelControl_func_39C
+# One bit of a bit table value.
+glabel CFLevelControl_getBit
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop
@@ -348,7 +349,8 @@ glabel CFLevelControl_func_39C
 /* 03E8 */ jr     $ra
 /* 03EC */ addiu  $sp, $sp, 0x20
 
-glabel CFLevelControl_func_3F0
+# When a bit of a list gets set, switches the object group of that list; group 5 turns the others off and on again.
+glabel CFLevelControl_updateGroups
 /* 03F0 */ lui    $gp, 0x0
 /* 03F4 */ ori    $gp, $gp, 0x0
 /* 03F8 */ nop
@@ -415,7 +417,7 @@ glabel CFLevelControl_func_3F0
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ addiu  $a0, $zero, 0x458
 /* 04DC */ lbu    $a1, 0x2($s5)
-/* 04E0 */ addiu  $t9, $t9, %lo(CFLevelControl_func_39C)
+/* 04E0 */ addiu  $t9, $t9, %lo(CFLevelControl_getBit)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lbu    $a2, 0x0($s5)
@@ -452,7 +454,7 @@ glabel CFLevelControl_func_3F0
 /* 0560 */ lw     $t9, GOT_text($gp)
 /* 0564 */ addiu  $a0, $zero, 0x458
 /* 0568 */ or     $a1, $s0, $zero
-/* 056C */ addiu  $t9, $t9, %lo(CFLevelControl_func_39C)
+/* 056C */ addiu  $t9, $t9, %lo(CFLevelControl_getBit)
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
 /* 0578 */ beqz   $v0, .L5B8
@@ -528,7 +530,8 @@ glabel CFLevelControl_func_3F0
 /* 0674 */ jr     $ra
 /* 0678 */ addiu  $sp, $sp, 0x58
 
-glabel CFLevelControl_func_67C
+# Same lists at the start: compares the bits for on and off and loads the groups that should be on.
+glabel CFLevelControl_initGroups
 /* 067C */ lui    $gp, 0x0
 /* 0680 */ ori    $gp, $gp, 0x0
 /* 0684 */ nop
@@ -651,7 +654,8 @@ glabel CFLevelControl_func_67C
 /* 0824 */ jr     $ra
 /* 0828 */ addiu  $sp, $sp, 0x40
 
-glabel CFLevelControl_func_82C
+# Sets a bit once all bits of a list are set; true if it is set.
+glabel CFLevelControl_setWhenAllSet
 /* 082C */ lui    $gp, 0x0
 /* 0830 */ ori    $gp, $gp, 0x0
 /* 0834 */ nop
@@ -716,7 +720,8 @@ glabel CFLevelControl_func_82C
 /* 090C */ jr     $ra
 /* 0910 */ addiu  $sp, $sp, 0x30
 
-glabel CFLevelControl_func_914
+# Bit 0x41 without 0x43: 0x46E becomes 0x11 and 0x454 is set, else 0x454 is cleared.
+glabel CFLevelControl_updateBits41And43
 /* 0914 */ lui    $gp, 0x0
 /* 0918 */ ori    $gp, $gp, 0x0
 /* 091C */ nop
@@ -774,7 +779,8 @@ glabel CFLevelControl_func_914
 /* 09E4 */ jr     $ra
 /* 09E8 */ nop
 
-glabel CFLevelControl_func_9EC
+# Bit set and the object says it is done (export 7): its group is turned off and the bit cleared.
+glabel CFLevelControl_unloadFinishedGroups
 /* 09EC */ lui    $gp, 0x0
 /* 09F0 */ ori    $gp, $gp, 0x0
 /* 09F4 */ nop
@@ -842,7 +848,8 @@ glabel CFLevelControl_func_9EC
 /* 0AE0 */ jr     $ra
 /* 0AE4 */ addiu  $sp, $sp, 0x30
 
-glabel CFLevelControl_func_AE8
+# Turns on groups of map 0xC whose request bit is set and whose blocking bit is not.
+glabel CFLevelControl_loadRequestedGroups
 /* 0AE8 */ lui    $gp, 0x0
 /* 0AEC */ ori    $gp, $gp, 0x0
 /* 0AF0 */ nop
@@ -899,7 +906,8 @@ glabel CFLevelControl_func_AE8
 /* 0BB0 */ jr     $ra
 /* 0BB4 */ addiu  $sp, $sp, 0x28
 
-glabel CFLevelControl_func_BB8
+# Groups on and off by the distance of a placement to the camera or the nearest object of group 0x35.
+glabel CFLevelControl_updateGroupsByDistance
 /* 0BB8 */ lui    $gp, 0x0
 /* 0BBC */ ori    $gp, $gp, 0x0
 /* 0BC0 */ nop
@@ -934,7 +942,7 @@ glabel CFLevelControl_func_BB8
 .LC30:
 /* 0C30 */ lw     $t9, GOT_text($gp)
 /* 0C34 */ lw     $a0, 0x0($s1)
-/* 0C38 */ addiu  $t9, $t9, %lo(CFLevelControl_func_EC8)
+/* 0C38 */ addiu  $t9, $t9, %lo(CFLevelControl_findSavedPosition)
 /* 0C3C */ jalr   $t9
 /* 0C40 */ nop
 /* 0C44 */ lw     $gp, 0x30($sp)
@@ -1039,7 +1047,8 @@ glabel CFLevelControl_func_BB8
 /* 0DB8 */ jr     $ra
 /* 0DBC */ addiu  $sp, $sp, 0x50
 
-glabel CFLevelControl_func_DC0
+# Once: stores the start positions of five placements in the saved position list.
+glabel CFLevelControl_savePositions
 /* 0DC0 */ lui    $gp, 0x0
 /* 0DC4 */ ori    $gp, $gp, 0x0
 /* 0DC8 */ nop
@@ -1111,7 +1120,8 @@ glabel CFLevelControl_func_DC0
 /* 0EC0 */ jr     $ra
 /* 0EC4 */ addiu  $sp, $sp, 0x60
 
-glabel CFLevelControl_func_EC8
+# Looks up a placement in the saved position list, returns its coordinates.
+glabel CFLevelControl_findSavedPosition
 /* 0EC8 */ lui    $gp, 0x0
 /* 0ECC */ ori    $gp, $gp, 0x0
 /* 0ED0 */ nop
@@ -1201,7 +1211,8 @@ glabel CFLevelControl_func_EC8
 /* 0FF8 */ jr     $ra
 /* 0FFC */ nop
 
-glabel CFLevelControl_func_1000
+# Turns off group 0x17 when bit 0x337 (treasure returned) is set; also prints bit 0x526.
+glabel CFLevelControl_unloadTreasureGroup
 /* 1000 */ lui    $gp, 0x0
 /* 1004 */ ori    $gp, $gp, 0x0
 /* 1008 */ nop
@@ -1251,7 +1262,8 @@ glabel CFLevelControl_func_1000
 /* 10B4 */ jr     $ra
 /* 10B8 */ nop
 
-glabel CFLevelControl_func_10BC
+# Screen flash, effect and sound 0x73 when bit 0x575 changes, or at random while 0x577 is set.
+glabel CFLevelControl_updateExplosions
 /* 10BC */ lui    $gp, 0x0
 /* 10C0 */ ori    $gp, $gp, 0x0
 /* 10C4 */ nop

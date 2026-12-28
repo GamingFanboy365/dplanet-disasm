@@ -37,12 +37,12 @@ got_import vec3fDistanceSquaredXZ, 0x58
 dll_gp_relocs
     .word CCgrubBlue_setup
     .word CCgrubBlue_control
-    .word CCgrubBlue_func_AB0
+    .word CCgrubBlue_startCrawl
     .word CCgrubBlue_print
-    .word CCgrubBlue_func_BE8
-    .word CCgrubBlue_func_CEC
-    .word CCgrubBlue_func_DC4
-    .word CCgrubBlue_func_104C
+    .word CCgrubBlue_keepCurveAhead
+    .word CCgrubBlue_moveTowards
+    .word CCgrubBlue_stateCrawl
+    .word CCgrubBlue_crawlTimed
 dll_data_relocs
 dll_got_end
 
@@ -153,7 +153,7 @@ glabel CCgrubBlue_setup
 /* 017C */ lw     $t9, GOT_text($gp)
 /* 0180 */ or     $a0, $s0, $zero
 /* 0184 */ lw     $a1, 0x3C($sp)
-/* 0188 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_AB0)
+/* 0188 */ addiu  $t9, $t9, %lo(CCgrubBlue_startCrawl)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x28($sp)
@@ -374,7 +374,7 @@ glabel CCgrubBlue_control
 /* 04B0 */ lw     $t9, GOT_text($gp)
 /* 04B4 */ or     $a0, $s1, $zero
 /* 04B8 */ or     $a1, $s0, $zero
-/* 04BC */ addiu  $t9, $t9, %lo(CCgrubBlue_func_DC4)
+/* 04BC */ addiu  $t9, $t9, %lo(CCgrubBlue_stateCrawl)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ b      .L998
@@ -444,7 +444,7 @@ glabel CCgrubBlue_control
 /* 05BC */ mtc1   $at, $f6
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ div.s  $f8, $f18, $f6
-/* 05C8 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_AB0)
+/* 05C8 */ addiu  $t9, $t9, %lo(CCgrubBlue_startCrawl)
 /* 05CC */ mfc1   $a2, $f8
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
@@ -452,7 +452,7 @@ glabel CCgrubBlue_control
 /* 05DC */ or     $a0, $s1, $zero
 /* 05E0 */ or     $a1, $s0, $zero
 /* 05E4 */ lw     $t9, GOT_text($gp)
-/* 05E8 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_DC4)
+/* 05E8 */ addiu  $t9, $t9, %lo(CCgrubBlue_stateCrawl)
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
 /* 05F4 */ b      .L998
@@ -656,14 +656,14 @@ glabel CCgrubBlue_control
 /* 08CC */ lw     $t9, GOT_text($gp)
 /* 08D0 */ or     $a0, $s1, $zero
 /* 08D4 */ or     $a1, $s0, $zero
-/* 08D8 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_AB0)
+/* 08D8 */ addiu  $t9, $t9, %lo(CCgrubBlue_startCrawl)
 /* 08DC */ jalr   $t9
 /* 08E0 */ lw     $a2, 0x10C($s0)
 /* 08E4 */ lw     $gp, 0x20($sp)
 /* 08E8 */ or     $a0, $s1, $zero
 /* 08EC */ or     $a1, $s0, $zero
 /* 08F0 */ lw     $t9, GOT_text($gp)
-/* 08F4 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_DC4)
+/* 08F4 */ addiu  $t9, $t9, %lo(CCgrubBlue_stateCrawl)
 /* 08F8 */ jalr   $t9
 /* 08FC */ nop
 /* 0900 */ b      .L998
@@ -692,7 +692,7 @@ glabel CCgrubBlue_control
 /* 0954 */ lw     $t9, GOT_text($gp)
 /* 0958 */ mtc1   $at, $f16
 /* 095C */ mtc1   $zero, $f4
-/* 0960 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_104C)
+/* 0960 */ addiu  $t9, $t9, %lo(CCgrubBlue_crawlTimed)
 /* 0964 */ sb     $t7, 0x109($s0)
 /* 0968 */ swc1   $f16, 0x10C($s0)
 /* 096C */ jalr   $t9
@@ -703,7 +703,7 @@ glabel CCgrubBlue_control
 /* 097C */ lw     $t9, GOT_text($gp)
 /* 0980 */ or     $a0, $s1, $zero
 /* 0984 */ or     $a1, $s0, $zero
-/* 0988 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_104C)
+/* 0988 */ addiu  $t9, $t9, %lo(CCgrubBlue_crawlTimed)
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x20($sp)
@@ -729,7 +729,7 @@ glabel CCgrubBlue_control
 /* 09E0 */ lw     $t9, GOT_text($gp)
 /* 09E4 */ or     $a1, $s0, $zero
 /* 09E8 */ lw     $a2, 0x10C($s0)
-/* 09EC */ addiu  $t9, $t9, %lo(CCgrubBlue_func_BE8)
+/* 09EC */ addiu  $t9, $t9, %lo(CCgrubBlue_keepCurveAhead)
 /* 09F0 */ jalr   $t9
 /* 09F4 */ lui    $a3, 0x3F80
 /* 09F8 */ lw     $gp, 0x20($sp)
@@ -738,7 +738,7 @@ glabel CCgrubBlue_control
 /* 0A04 */ lw     $t9, GOT_text($gp)
 /* 0A08 */ lw     $a2, 0x128($s0)
 /* 0A0C */ addiu  $a3, $s0, 0x114
-/* 0A10 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_CEC)
+/* 0A10 */ addiu  $t9, $t9, %lo(CCgrubBlue_moveTowards)
 /* 0A14 */ jalr   $t9
 /* 0A18 */ nop
 /* 0A1C */ lw     $gp, 0x20($sp)
@@ -782,7 +782,8 @@ glabel CCgrubBlue_control
 /* 0AA8 */ jr     $ra
 /* 0AAC */ addiu  $sp, $sp, 0x70
 
-glabel CCgrubBlue_func_AB0
+# Animation 1 or 2 by speed, state 1.
+glabel CCgrubBlue_startCrawl
 /* 0AB0 */ lui    $gp, 0x0
 /* 0AB4 */ ori    $gp, $gp, 0x0
 /* 0AB8 */ nop
@@ -880,7 +881,8 @@ glabel CCgrubBlue_getStateSize
 /* 0BE0 */ jr     $ra
 /* 0BE4 */ nop
 
-glabel CCgrubBlue_func_BE8
+# Advances the curve point up to five times while the grub is close to it.
+glabel CCgrubBlue_keepCurveAhead
 /* 0BE8 */ lui    $gp, 0x0
 /* 0BEC */ ori    $gp, $gp, 0x0
 /* 0BF0 */ nop
@@ -949,7 +951,8 @@ glabel CCgrubBlue_func_BE8
 /* 0CE4 */ jr     $ra
 /* 0CE8 */ addiu  $sp, $sp, 0x40
 
-glabel CCgrubBlue_func_CEC
+# Moves a step towards a point, returns the direction.
+glabel CCgrubBlue_moveTowards
 /* 0CEC */ lui    $gp, 0x0
 /* 0CF0 */ ori    $gp, $gp, 0x0
 /* 0CF4 */ nop
@@ -1006,7 +1009,8 @@ glabel CCgrubBlue_func_CEC
 /* 0DBC */ jr     $ra
 /* 0DC0 */ nop
 
-glabel CCgrubBlue_func_DC4
+# State 1: crawls; after 300 ticks looks around or hides, by the distance of the player.
+glabel CCgrubBlue_stateCrawl
 /* 0DC4 */ lui    $gp, 0x0
 /* 0DC8 */ ori    $gp, $gp, 0x0
 /* 0DCC */ nop
@@ -1178,7 +1182,8 @@ glabel CCgrubBlue_func_DC4
 /* 1044 */ jr     $ra
 /* 1048 */ addiu  $sp, $sp, 0x30
 
-glabel CCgrubBlue_func_104C
+# Crawls along the curve for 300 ticks, then starts a new crawl at random speed.
+glabel CCgrubBlue_crawlTimed
 /* 104C */ lui    $gp, 0x0
 /* 1050 */ ori    $gp, $gp, 0x0
 /* 1054 */ nop
@@ -1220,7 +1225,7 @@ glabel CCgrubBlue_func_104C
 /* 10E4 */ or     $a1, $s0, $zero
 /* 10E8 */ lw     $t9, GOT_text($gp)
 /* 10EC */ div.s  $f8, $f4, $f6
-/* 10F0 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_AB0)
+/* 10F0 */ addiu  $t9, $t9, %lo(CCgrubBlue_startCrawl)
 /* 10F4 */ mfc1   $a2, $f8
 /* 10F8 */ jalr   $t9
 /* 10FC */ nop
@@ -1228,7 +1233,7 @@ glabel CCgrubBlue_func_104C
 /* 1104 */ or     $a0, $s1, $zero
 /* 1108 */ or     $a1, $s0, $zero
 /* 110C */ lw     $t9, GOT_text($gp)
-/* 1110 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_DC4)
+/* 1110 */ addiu  $t9, $t9, %lo(CCgrubBlue_stateCrawl)
 /* 1114 */ jalr   $t9
 /* 1118 */ nop
 /* 111C */ b      .L118C
@@ -1237,7 +1242,7 @@ glabel CCgrubBlue_func_104C
 /* 1124 */ lw     $t9, GOT_text($gp)
 /* 1128 */ or     $a1, $s0, $zero
 /* 112C */ lw     $a2, 0x10C($s0)
-/* 1130 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_BE8)
+/* 1130 */ addiu  $t9, $t9, %lo(CCgrubBlue_keepCurveAhead)
 /* 1134 */ jalr   $t9
 /* 1138 */ lui    $a3, 0x3F80
 /* 113C */ lw     $gp, 0x20($sp)
@@ -1246,7 +1251,7 @@ glabel CCgrubBlue_func_104C
 /* 1148 */ lw     $t9, GOT_text($gp)
 /* 114C */ lw     $a2, 0x10C($s0)
 /* 1150 */ addiu  $a3, $s0, 0x114
-/* 1154 */ addiu  $t9, $t9, %lo(CCgrubBlue_func_CEC)
+/* 1154 */ addiu  $t9, $t9, %lo(CCgrubBlue_moveTowards)
 /* 1158 */ jalr   $t9
 /* 115C */ nop
 /* 1160 */ lwc1   $f10, 0x6C($s0)

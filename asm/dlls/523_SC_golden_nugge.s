@@ -12,8 +12,8 @@ dll_export SC_golden_nugge_print  # 3
 dll_export SC_golden_nugge_free  # 4
 dll_export SC_golden_nugge_getModelFlags  # 5
 dll_export SC_golden_nugge_getStateSize  # 6
-dll_export SC_golden_nugge_func_AF8  # 7
-dll_export SC_golden_nugge_func_B10  # 8
+dll_export SC_golden_nugge_startFall  # 7
+dll_export SC_golden_nugge_setPosition  # 8
 dll_header_end
 
 dll_got
@@ -41,8 +41,8 @@ dll_gp_relocs
     .word SC_golden_nugge_control
     .word SC_golden_nugge_print
     .word SC_golden_nugge_free
-    .word SC_golden_nugge_func_6E8
-    .word SC_golden_nugge_func_A2C
+    .word SC_golden_nugge_updateFall
+    .word SC_golden_nugge_collect
 dll_data_relocs
 dll_got_end
 
@@ -127,7 +127,7 @@ glabel SC_golden_nugge_setup
 /* 0114 */ lw     $t9, GOT_text($gp)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ addiu  $a1, $zero, 0x1
-/* 0120 */ addiu  $t9, $t9, %lo(SC_golden_nugge_func_6E8)
+/* 0120 */ addiu  $t9, $t9, %lo(SC_golden_nugge_updateFall)
 /* 0124 */ jalr   $t9
 /* 0128 */ sw     $a2, 0x2C($sp)
 /* 012C */ lw     $gp, 0x20($sp)
@@ -137,7 +137,7 @@ glabel SC_golden_nugge_setup
 /* 0138 */ lw     $t9, GOT_text($gp)
 /* 013C */ or     $a0, $s0, $zero
 /* 0140 */ addiu  $a1, $zero, 0x1
-/* 0144 */ addiu  $t9, $t9, %lo(SC_golden_nugge_func_6E8)
+/* 0144 */ addiu  $t9, $t9, %lo(SC_golden_nugge_updateFall)
 /* 0148 */ jalr   $t9
 /* 014C */ sw     $a2, 0x2C($sp)
 /* 0150 */ lw     $gp, 0x20($sp)
@@ -255,7 +255,7 @@ glabel SC_golden_nugge_control
 /* 02E0 */ nop
 /* 02E4 */ lw     $t9, GOT_text($gp)
 /* 02E8 */ or     $a0, $s0, $zero
-/* 02EC */ addiu  $t9, $t9, %lo(SC_golden_nugge_func_A2C)
+/* 02EC */ addiu  $t9, $t9, %lo(SC_golden_nugge_collect)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x30($sp)
@@ -317,7 +317,7 @@ glabel SC_golden_nugge_control
 /* 03C0 */ lw     $t9, GOT_text($gp)
 /* 03C4 */ or     $a0, $s0, $zero
 /* 03C8 */ or     $a1, $zero, $zero
-/* 03CC */ addiu  $t9, $t9, %lo(SC_golden_nugge_func_6E8)
+/* 03CC */ addiu  $t9, $t9, %lo(SC_golden_nugge_updateFall)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lw     $gp, 0x30($sp)
@@ -540,7 +540,8 @@ glabel SC_golden_nugge_getStateSize
 /* 06E0 */ jr     $ra
 /* 06E4 */ nop
 
-glabel SC_golden_nugge_func_6E8
+# Falls and bounces on the ground with a sound; can be put down at once.
+glabel SC_golden_nugge_updateFall
 /* 06E8 */ lui    $gp, 0x0
 /* 06EC */ ori    $gp, $gp, 0x0
 /* 06F0 */ nop
@@ -763,7 +764,8 @@ glabel SC_golden_nugge_func_6E8
 /* 0A24 */ jr     $ra
 /* 0A28 */ nop
 
-glabel SC_golden_nugge_func_A2C
+# Sets its bit, counts up a second one and hides.
+glabel SC_golden_nugge_collect
 /* 0A2C */ lui    $gp, 0x0
 /* 0A30 */ ori    $gp, $gp, 0x0
 /* 0A34 */ nop
@@ -819,8 +821,9 @@ glabel SC_golden_nugge_func_A2C
 /* 0AF0 */ jr     $ra
 /* 0AF4 */ nop
 
+# Sets the flag that lets it fall.
 # export 7
-glabel SC_golden_nugge_func_AF8
+glabel SC_golden_nugge_startFall
 /* 0AF8 */ lw     $v0, 0xB8($a0)
 /* 0AFC */ lbu    $t6, 0xE($v0)
 /* 0B00 */ ori    $t7, $t6, 0x1
@@ -828,8 +831,9 @@ glabel SC_golden_nugge_func_AF8
 /* 0B08 */ jr     $ra
 /* 0B0C */ nop
 
+# Copies the position of another object.
 # export 8
-glabel SC_golden_nugge_func_B10
+glabel SC_golden_nugge_setPosition
 /* 0B10 */ lwc1   $f4, 0xC($a1)
 /* 0B14 */ swc1   $f4, 0xC($a0)
 /* 0B18 */ lwc1   $f6, 0x10($a1)

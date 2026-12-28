@@ -12,16 +12,16 @@ dll_export DFropenode_print  # 3
 dll_export DFropenode_free  # 4
 dll_export DFropenode_getModelFlags  # 5
 dll_export DFropenode_getStateSize  # 6
-dll_export DFropenode_func_DFC  # 7
-dll_export DFropenode_func_E28  # 8
-dll_export DFropenode_func_F04  # 9
-dll_export DFropenode_func_FDC  # 10
-dll_export DFropenode_func_1098  # 11
-dll_export DFropenode_func_149C  # 12
-dll_export DFropenode_func_14AC  # 13
-dll_export DFropenode_func_14F0  # 14
-dll_export DFropenode_func_1514  # 15
-dll_export DFropenode_func_148C  # 16
+dll_export DFropenode_getPlane  # 7
+dll_export DFropenode_getPointAt  # 8
+dll_export DFropenode_moveAlong  # 9
+dll_export DFropenode_pullDown  # 10
+dll_export DFropenode_findNearest  # 11
+dll_export DFropenode_getAngle  # 12
+dll_export DFropenode_setEnabled  # 13
+dll_export DFropenode_isEnabled  # 14
+dll_export DFropenode_setMinHeight  # 15
+dll_export DFropenode_unlink  # 16
 dll_header_end
 
 dll_got
@@ -49,17 +49,17 @@ dll_gp_relocs
     .word DFropenode_control
     .word DFropenode_print
     .word DFropenode_free
-    .word DFropenode_func_AD8
-    .word DFropenode_func_F04
-    .word DFropenode_func_FDC
-    .word DFropenode_func_1098
-    .word DFropenode_func_135C
-    .word DFropenode_func_152C
-    .word DFropenode_func_18BC
-    .word DFropenode_func_1994
-    .word DFropenode_func_1A8C
-    .word DFropenode_func_1C48
-    .word DFropenode_func_1EF0
+    .word DFropenode_seqCallback
+    .word DFropenode_moveAlong
+    .word DFropenode_pullDown
+    .word DFropenode_findNearest
+    .word DFropenode_nearestOnSegment
+    .word DFropenode_createRope
+    .word DFropenode_freeRope
+    .word DFropenode_simulate
+    .word DFropenode_calcSpringForces
+    .word DFropenode_moveNodes
+    .word DFropenode_updateSway
 dll_data_relocs
 dll_got_end
 
@@ -110,7 +110,7 @@ glabel DFropenode_setup
 /* 008C */ lw     $gp, 0x18($sp)
 /* 0090 */ lw     $t8, 0x20($sp)
 /* 0094 */ lw     $t7, GOT_text($gp)
-/* 0098 */ addiu  $t7, $t7, %lo(DFropenode_func_AD8)
+/* 0098 */ addiu  $t7, $t7, %lo(DFropenode_seqCallback)
 /* 009C */ sw     $t7, 0xBC($t8)
 /* 00A0 */ lw     $ra, 0x1C($sp)
 /* 00A4 */ jr     $ra
@@ -240,7 +240,7 @@ glabel DFropenode_control
 /* 0274 */ lw     $t9, GOT_text($gp)
 /* 0278 */ lwc1   $f8, 0xA0($sp)
 /* 027C */ lwc1   $f4, %lo(ro_118)($at)
-/* 0280 */ addiu  $t9, $t9, %lo(DFropenode_func_152C)
+/* 0280 */ addiu  $t9, $t9, %lo(DFropenode_createRope)
 /* 0284 */ mfc1   $a2, $f12
 /* 0288 */ sw     $t0, 0xB4($sp)
 /* 028C */ sw     $v1, 0xBC($sp)
@@ -425,7 +425,7 @@ glabel DFropenode_control
 .L54C:
 /* 054C */ lw     $t9, GOT_text($gp)
 /* 0550 */ lw     $a0, 0x2C($v1)
-/* 0554 */ addiu  $t9, $t9, %lo(DFropenode_func_1994)
+/* 0554 */ addiu  $t9, $t9, %lo(DFropenode_simulate)
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lw     $gp, 0x30($sp)
@@ -747,7 +747,7 @@ glabel DFropenode_free
 /* 0A0C */ lw     $s1, 0x0($s2)
 /* 0A10 */ lw     $t9, GOT_text($gp)
 /* 0A14 */ lw     $a0, 0x2C($s2)
-/* 0A18 */ addiu  $t9, $t9, %lo(DFropenode_func_18BC)
+/* 0A18 */ addiu  $t9, $t9, %lo(DFropenode_freeRope)
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
 /* 0A24 */ lw     $gp, 0x20($sp)
@@ -807,7 +807,8 @@ glabel DFropenode_getStateSize
 /* 0AD0 */ jr     $ra
 /* 0AD4 */ nop
 
-glabel DFropenode_func_AD8
+# Recalculates length, angle and bounding box of the rope while its ends are moved.
+glabel DFropenode_seqCallback
 /* 0AD8 */ lui    $gp, 0x0
 /* 0ADC */ ori    $gp, $gp, 0x0
 /* 0AE0 */ nop
@@ -1022,8 +1023,9 @@ glabel DFropenode_func_AD8
 /* 0DF4 */ jr     $ra
 /* 0DF8 */ nop
 
+# Export: the vertical plane of the rope (0x1C to 0x28).
 # export 7
-glabel DFropenode_func_DFC
+glabel DFropenode_getPlane
 /* 0DFC */ lw     $v0, 0xB8($a0)
 /* 0E00 */ lwc1   $f4, 0x1C($v0)
 /* 0E04 */ swc1   $f4, 0x0($a1)
@@ -1036,8 +1038,9 @@ glabel DFropenode_func_DFC
 /* 0E20 */ jr     $ra
 /* 0E24 */ nop
 
+# Export: position on the rope at a value of node + fraction.
 # export 8
-glabel DFropenode_func_E28
+glabel DFropenode_getPointAt
 /* 0E28 */ mtc1   $a1, $f12
 /* 0E2C */ nop
 /* 0E30 */ trunc.w.s $f4, $f12
@@ -1094,8 +1097,9 @@ glabel DFropenode_func_E28
 /* 0EFC */ jr     $ra
 /* 0F00 */ nop
 
+# Export: advances such a value by a distance.
 # export 9
-glabel DFropenode_func_F04
+glabel DFropenode_moveAlong
 /* 0F04 */ lui    $gp, 0x0
 /* 0F08 */ ori    $gp, $gp, 0x0
 /* 0F0C */ nop
@@ -1151,8 +1155,9 @@ glabel DFropenode_func_F04
 /* 0FD4 */ jr     $ra
 /* 0FD8 */ addiu  $sp, $sp, 0x38
 
+# Export: adds a load to the two nodes around a point (climber's weight).
 # export 10
-glabel DFropenode_func_FDC
+glabel DFropenode_pullDown
 /* 0FDC */ lui    $gp, 0x0
 /* 0FE0 */ ori    $gp, $gp, 0x0
 /* 0FE4 */ nop
@@ -1201,8 +1206,9 @@ glabel DFropenode_func_FDC
 /* 1090 */ jr     $ra
 /* 1094 */ nop
 
+# Export: distance and place of the nearest point of the rope, if inside its box.
 # export 11
-glabel DFropenode_func_1098
+glabel DFropenode_findNearest
 /* 1098 */ lui    $gp, 0x0
 /* 109C */ ori    $gp, $gp, 0x0
 /* 10A0 */ nop
@@ -1298,7 +1304,7 @@ glabel DFropenode_func_1098
 /* 11F4 */ lw     $t9, GOT_text($gp)
 /* 11F8 */ or     $a0, $s5, $zero
 /* 11FC */ lw     $t2, 0x0($t1)
-/* 1200 */ addiu  $t9, $t9, %lo(DFropenode_func_135C)
+/* 1200 */ addiu  $t9, $t9, %lo(DFropenode_nearestOnSegment)
 /* 1204 */ or     $a1, $s6, $zero
 /* 1208 */ addu   $v0, $t2, $s1
 /* 120C */ lwc1   $f8, 0x4($v0)
@@ -1391,7 +1397,8 @@ glabel DFropenode_func_1098
 /* 1354 */ jr     $ra
 /* 1358 */ addiu  $sp, $sp, 0xC0
 
-glabel DFropenode_func_135C
+# Nearest point on a line segment, returns the fraction.
+glabel DFropenode_nearestOnSegment
 /* 135C */ lui    $gp, 0x0
 /* 1360 */ ori    $gp, $gp, 0x0
 /* 1364 */ nop
@@ -1475,22 +1482,25 @@ glabel DFropenode_func_135C
 /* 1484 */ jr     $ra
 /* 1488 */ nop
 
+# Export: forgets the other end.
 # export 16
-glabel DFropenode_func_148C
+glabel DFropenode_unlink
 /* 148C */ lw     $v0, 0xB8($a0)
 /* 1490 */ sw     $zero, 0x0($v0)
 /* 1494 */ jr     $ra
 /* 1498 */ nop
 
+# Export: direction of the rope (0x18).
 # export 12
-glabel DFropenode_func_149C
+glabel DFropenode_getAngle
 /* 149C */ lw     $v1, 0xB8($a0)
 /* 14A0 */ lh     $v0, 0x18($v1)
 /* 14A4 */ jr     $ra
 /* 14A8 */ nop
 
+# Export: clears or sets flag 7 of 0x30 at both ends.
 # export 13
-glabel DFropenode_func_14AC
+glabel DFropenode_setEnabled
 /* 14AC */ lw     $v0, 0xB8($a0)
 /* 14B0 */ sltiu  $v1, $a1, 0x1
 /* 14B4 */ sll    $t7, $v1, 7
@@ -1510,8 +1520,9 @@ glabel DFropenode_func_14AC
 /* 14E8 */ jr     $ra
 /* 14EC */ nop
 
+# Export: true if flag 7 of 0x30 is not set.
 # export 14
-glabel DFropenode_func_14F0
+glabel DFropenode_isEnabled
 /* 14F0 */ lw     $v1, 0xB8($a0)
 /* 14F4 */ lw     $a1, 0x30($v1)
 /* 14F8 */ srl    $t6, $a1, 31
@@ -1522,8 +1533,9 @@ glabel DFropenode_func_14F0
 /* 150C */ jr     $ra
 /* 1510 */ nop
 
+# Export: height that the rope nodes may not go below (0x14).
 # export 15
-glabel DFropenode_func_1514
+glabel DFropenode_setMinHeight
 /* 1514 */ mtc1   $a1, $f12
 /* 1518 */ nop
 /* 151C */ lw     $v0, 0xB8($a0)
@@ -1531,7 +1543,8 @@ glabel DFropenode_func_1514
 /* 1524 */ jr     $ra
 /* 1528 */ nop
 
-glabel DFropenode_func_152C
+# Allocates the rope: nodes in a line, springs between them, gravity -9.81.
+glabel DFropenode_createRope
 /* 152C */ lui    $gp, 0x0
 /* 1530 */ ori    $gp, $gp, 0x0
 /* 1534 */ nop
@@ -1736,7 +1749,7 @@ glabel DFropenode_func_152C
 /* 1828 */ lw     $t9, GOT_text($gp)
 /* 182C */ swc1   $f22, 0x10($s0)
 /* 1830 */ div.s  $f4, $f10, $f26
-/* 1834 */ addiu  $t9, $t9, %lo(DFropenode_func_18FC)
+/* 1834 */ addiu  $t9, $t9, %lo(DFropenode_connectNodes)
 /* 1838 */ swc1   $f20, 0x18($s0)
 /* 183C */ swc1   $f20, 0x1C($s0)
 /* 1840 */ swc1   $f20, 0x20($s0)
@@ -1772,7 +1785,8 @@ glabel DFropenode_func_152C
 /* 18B4 */ jr     $ra
 /* 18B8 */ addiu  $sp, $sp, 0x80
 
-glabel DFropenode_func_18BC
+# mmFree if there is a rope.
+glabel DFropenode_freeRope
 /* 18BC */ lui    $gp, 0x0
 /* 18C0 */ ori    $gp, $gp, 0x0
 /* 18C4 */ nop
@@ -1791,7 +1805,8 @@ glabel DFropenode_func_18BC
 /* 18F4 */ jr     $ra
 /* 18F8 */ nop
 
-glabel DFropenode_func_18FC
+# Puts a spring between two nodes if both have a free slot.
+glabel DFropenode_connectNodes
 /* 18FC */ or     $a3, $a0, $zero
 /* 1900 */ lw     $t6, 0x28($a1)
 /* 1904 */ or     $v0, $zero, $zero
@@ -1836,7 +1851,8 @@ glabel DFropenode_func_18FC
 /* 198C */ jr     $ra
 /* 1990 */ nop
 
-glabel DFropenode_func_1994
+# Wind, then the steps for spring forces and node movement; clears the loads at the end.
+glabel DFropenode_simulate
 /* 1994 */ lui    $gp, 0x0
 /* 1998 */ ori    $gp, $gp, 0x0
 /* 199C */ nop
@@ -1850,7 +1866,7 @@ glabel DFropenode_func_1994
 /* 19BC */ lw     $t9, GOT_text($gp)
 /* 19C0 */ lw     $s2, 0x0($s1)
 /* 19C4 */ or     $a0, $s1, $zero
-/* 19C8 */ addiu  $t9, $t9, %lo(DFropenode_func_1EF0)
+/* 19C8 */ addiu  $t9, $t9, %lo(DFropenode_updateSway)
 /* 19CC */ jalr   $t9
 /* 19D0 */ nop
 /* 19D4 */ lw     $t6, 0x28($s1)
@@ -1861,13 +1877,13 @@ glabel DFropenode_func_1994
 .L19E8:
 /* 19E8 */ lw     $t9, GOT_text($gp)
 /* 19EC */ or     $a0, $s1, $zero
-/* 19F0 */ addiu  $t9, $t9, %lo(DFropenode_func_1A8C)
+/* 19F0 */ addiu  $t9, $t9, %lo(DFropenode_calcSpringForces)
 /* 19F4 */ jalr   $t9
 /* 19F8 */ nop
 /* 19FC */ lw     $gp, 0x20($sp)
 /* 1A00 */ or     $a0, $s1, $zero
 /* 1A04 */ lw     $t9, GOT_text($gp)
-/* 1A08 */ addiu  $t9, $t9, %lo(DFropenode_func_1C48)
+/* 1A08 */ addiu  $t9, $t9, %lo(DFropenode_moveNodes)
 /* 1A0C */ jalr   $t9
 /* 1A10 */ nop
 /* 1A14 */ lw     $t7, 0x28($s1)
@@ -1905,7 +1921,8 @@ glabel DFropenode_func_1994
 /* 1A84 */ jr     $ra
 /* 1A88 */ addiu  $sp, $sp, 0x28
 
-glabel DFropenode_func_1A8C
+# Force of each spring from its stretch; the rest length becomes 0 when overstretched.
+glabel DFropenode_calcSpringForces
 /* 1A8C */ lui    $gp, 0x0
 /* 1A90 */ ori    $gp, $gp, 0x0
 /* 1A94 */ nop
@@ -2023,7 +2040,8 @@ glabel DFropenode_func_1A8C
 /* 1C40 */ jr     $ra
 /* 1C44 */ addiu  $sp, $sp, 0x50
 
-glabel DFropenode_func_1C48
+# Sums spring forces, load and gravity of each free node, limits them, damps and moves.
+glabel DFropenode_moveNodes
 /* 1C48 */ lui    $gp, 0x0
 /* 1C4C */ ori    $gp, $gp, 0x0
 /* 1C50 */ nop
@@ -2208,7 +2226,8 @@ glabel DFropenode_func_1C48
 /* 1EE8 */ jr     $ra
 /* 1EEC */ addiu  $sp, $sp, 0x78
 
-glabel DFropenode_func_1EF0
+# Counter between -50 and 50 as a sideways push on the inner nodes.
+glabel DFropenode_updateSway
 /* 1EF0 */ lui    $gp, 0x0
 /* 1EF4 */ ori    $gp, $gp, 0x0
 /* 1EF8 */ nop

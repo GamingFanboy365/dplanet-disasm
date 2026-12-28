@@ -36,7 +36,7 @@ dll_gp_relocs
     .word WGSH_flybaddie_control
     .word WGSH_flybaddie_print
     .word WGSH_flybaddie_func_700
-    .word WGSH_flybaddie_func_8A4
+    .word WGSH_flybaddie_shoot
 dll_data_relocs
 dll_got_end
 
@@ -300,7 +300,7 @@ glabel WGSH_flybaddie_control
 /* 03A8 */ lui    $at, 0x3F80
 /* 03AC */ lw     $t9, GOT_text($gp)
 /* 03B0 */ or     $a0, $s0, $zero
-/* 03B4 */ addiu  $t9, $t9, %lo(WGSH_flybaddie_func_8A4)
+/* 03B4 */ addiu  $t9, $t9, %lo(WGSH_flybaddie_shoot)
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x30($sp)
@@ -644,7 +644,8 @@ glabel WGSH_flybaddie_func_700
 /* 089C */ jr     $ra
 /* 08A0 */ addiu  $sp, $sp, 0x58
 
-glabel WGSH_flybaddie_func_8A4
+# Creates a WGSH_projball that flies to 20 above the player's position.
+glabel WGSH_flybaddie_shoot
 /* 08A4 */ lui    $gp, 0x0
 /* 08A8 */ ori    $gp, $gp, 0x0
 /* 08AC */ nop

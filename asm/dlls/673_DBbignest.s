@@ -25,8 +25,8 @@ dll_gp_relocs
     .word DBbignest_setup
     .word DBbignest_control
     .word DBbignest_print
-    .word DBbignest_func_2CC
-    .word DBbignest_func_49C
+    .word DBbignest_seqCallback
+    .word DBbignest_countEggs
 dll_data_relocs
 dll_got_end
 
@@ -56,7 +56,7 @@ glabel DBbignest_setup
 /* 003C */ lw     $t9, GOT_text($gp)
 /* 0040 */ sb     $t6, 0x1($v1)
 /* 0044 */ lbu    $t7, 0x1F($a1)
-/* 0048 */ addiu  $t9, $t9, %lo(DBbignest_func_2CC)
+/* 0048 */ addiu  $t9, $t9, %lo(DBbignest_seqCallback)
 /* 004C */ sw     $t9, 0xBC($a0)
 /* 0050 */ sll    $t8, $t7, 8
 /* 0054 */ sh     $t8, 0x0($a0)
@@ -181,7 +181,7 @@ glabel DBbignest_control
 /* 0208 */ lw     $t9, GOT_text($gp)
 /* 020C */ or     $a0, $s0, $zero
 /* 0210 */ addiu  $a1, $v1, 0x2
-/* 0214 */ addiu  $t9, $t9, %lo(DBbignest_func_49C)
+/* 0214 */ addiu  $t9, $t9, %lo(DBbignest_countEggs)
 /* 0218 */ jalr   $t9
 /* 021C */ addiu  $a2, $zero, 0x2
 /* 0220 */ lw     $gp, 0x18($sp)
@@ -245,7 +245,8 @@ glabel DBbignest_getStateSize
 /* 02C4 */ jr     $ra
 /* 02C8 */ nop
 
-glabel DBbignest_func_2CC
+# sequence callback; opens or closes by its bits, watches the eggs until bit 0x425 is set
+glabel DBbignest_seqCallback
 /* 02CC */ lui    $gp, 0x0
 /* 02D0 */ ori    $gp, $gp, 0x0
 /* 02D4 */ nop
@@ -351,7 +352,7 @@ glabel DBbignest_func_2CC
 /* 044C */ lw     $t9, GOT_text($gp)
 /* 0450 */ lw     $a0, 0x28($sp)
 /* 0454 */ addiu  $a1, $s0, 0x2
-/* 0458 */ addiu  $t9, $t9, %lo(DBbignest_func_49C)
+/* 0458 */ addiu  $t9, $t9, %lo(DBbignest_countEggs)
 /* 045C */ jalr   $t9
 /* 0460 */ addiu  $a2, $zero, 0x2
 /* 0464 */ lw     $gp, 0x18($sp)
@@ -371,7 +372,8 @@ glabel DBbignest_func_2CC
 /* 0494 */ jr     $ra
 /* 0498 */ addiu  $sp, $sp, 0x28
 
-glabel DBbignest_func_49C
+# counts the eggs (group 0x26) inside, pulls near ones in, sets bits 0x424 and 0x425
+glabel DBbignest_countEggs
 /* 049C */ lui    $gp, 0x0
 /* 04A0 */ ori    $gp, $gp, 0x0
 /* 04A4 */ nop

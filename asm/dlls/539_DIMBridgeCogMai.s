@@ -26,7 +26,7 @@ dll_gp_relocs
     .word DIMBridgeCogMai_control
     .word DIMBridgeCogMai_print
     .word DIMBridgeCogMai_free
-    .word DIMBridgeCogMai_func_368
+    .word DIMBridgeCogMai_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -58,7 +58,7 @@ glabel DIMBridgeCogMai_setup
 /* 0044 */ lw     $t9, GOT_text($gp)
 /* 0048 */ or     $a0, $a2, $zero
 /* 004C */ lbu    $t7, 0x1C($t6)
-/* 0050 */ addiu  $t9, $t9, %lo(DIMBridgeCogMai_func_368)
+/* 0050 */ addiu  $t9, $t9, %lo(DIMBridgeCogMai_seqCallback)
 /* 0054 */ sw     $t9, 0xBC($a2)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ sh     $t8, 0x0($a2)
@@ -285,7 +285,8 @@ glabel DIMBridgeCogMai_getStateSize
 /* 0360 */ jr     $ra
 /* 0364 */ nop
 
-glabel DIMBridgeCogMai_func_368
+# Event 1 sets the bit from the placement.
+glabel DIMBridgeCogMai_seqCallback
 /* 0368 */ lui    $gp, 0x0
 /* 036C */ ori    $gp, $gp, 0x0
 /* 0370 */ nop

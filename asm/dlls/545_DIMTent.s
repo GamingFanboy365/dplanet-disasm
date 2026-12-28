@@ -37,7 +37,7 @@ dll_gp_relocs
     .word DIMTent_control
     .word DIMTent_print
     .word DIMTent_free
-    .word DIMTent_func_4A4
+    .word DIMTent_drawBurning
 dll_data_relocs
 dll_got_end
 
@@ -314,7 +314,7 @@ glabel DIMTent_print
 /* 03D0 */ lw     $t9, GOT_text($gp)
 /* 03D4 */ lw     $t8, 0x38($sp)
 /* 03D8 */ lw     $a3, 0x34($sp)
-/* 03DC */ addiu  $t9, $t9, %lo(DIMTent_func_4A4)
+/* 03DC */ addiu  $t9, $t9, %lo(DIMTent_drawBurning)
 /* 03E0 */ sw     $a0, 0x28($sp)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ sw     $t8, 0x10($sp)
@@ -377,7 +377,8 @@ glabel DIMTent_getStateSize
 /* 049C */ jr     $ra
 /* 04A0 */ nop
 
-glabel DIMTent_func_4A4
+# Draws the burn line that moves up the tent, with fire particles; fades it out.
+glabel DIMTent_drawBurning
 /* 04A4 */ lui    $gp, 0x0
 /* 04A8 */ ori    $gp, $gp, 0x0
 /* 04AC */ nop

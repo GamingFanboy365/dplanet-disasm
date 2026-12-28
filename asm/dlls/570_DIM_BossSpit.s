@@ -35,9 +35,9 @@ dll_gp_relocs
     .word DIM_BossSpit_control
     .word DIM_BossSpit_print
     .word DIM_BossSpit_free
-    .word DIM_BossSpit_func_2AC
-    .word DIM_BossSpit_func_360
-    .word DIM_BossSpit_func_53C
+    .word DIM_BossSpit_createLight
+    .word DIM_BossSpit_fly
+    .word DIM_BossSpit_explode
 dll_data_relocs
 dll_got_end
 
@@ -68,7 +68,7 @@ glabel DIM_BossSpit_setup
 /* 0040 */ lw     $t9, GOT_text($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
-/* 004C */ addiu  $t9, $t9, %lo(DIM_BossSpit_func_2AC)
+/* 004C */ addiu  $t9, $t9, %lo(DIM_BossSpit_createLight)
 /* 0050 */ jalr   $t9
 /* 0054 */ sw     $t6, 0x24($sp)
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -128,7 +128,7 @@ glabel DIM_BossSpit_control
 /* 0120 */ lw     $t9, GOT_text($gp)
 /* 0124 */ sw     $v1, 0x24($sp)
 /* 0128 */ sw     $a0, 0x28($sp)
-/* 012C */ addiu  $t9, $t9, %lo(DIM_BossSpit_func_360)
+/* 012C */ addiu  $t9, $t9, %lo(DIM_BossSpit_fly)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $a0, 0x28($sp)
@@ -152,7 +152,7 @@ glabel DIM_BossSpit_control
 /* 0180 */ sh     $t2, 0x0($v1)
 .L184:
 /* 0184 */ lw     $t9, GOT_text($gp)
-/* 0188 */ addiu  $t9, $t9, %lo(DIM_BossSpit_func_53C)
+/* 0188 */ addiu  $t9, $t9, %lo(DIM_BossSpit_explode)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x18($sp)
@@ -245,7 +245,8 @@ glabel DIM_BossSpit_getStateSize
 /* 02A4 */ jr     $ra
 /* 02A8 */ nop
 
-glabel DIM_BossSpit_func_2AC
+# creates an LFXEmitter (0x263) with number 0x145 that follows it
+glabel DIM_BossSpit_createLight
 /* 02AC */ lui    $gp, 0x0
 /* 02B0 */ ori    $gp, $gp, 0x0
 /* 02B4 */ nop
@@ -292,7 +293,8 @@ glabel DIM_BossSpit_func_2AC
 /* 0358 */ jr     $ra
 /* 035C */ addiu  $sp, $sp, 0x30
 
-glabel DIM_BossSpit_func_360
+# falls and spins, moves its light, trail particles
+glabel DIM_BossSpit_fly
 /* 0360 */ lui    $gp, 0x0
 /* 0364 */ ori    $gp, $gp, 0x0
 /* 0368 */ nop
@@ -415,7 +417,8 @@ glabel DIM_BossSpit_func_360
 /* 0534 */ jr     $ra
 /* 0538 */ addiu  $sp, $sp, 0x38
 
-glabel DIM_BossSpit_func_53C
+# after the impact: burst, shake, growing hit radius, fades and deletes itself
+glabel DIM_BossSpit_explode
 /* 053C */ lui    $gp, 0x0
 /* 0540 */ ori    $gp, $gp, 0x0
 /* 0544 */ nop

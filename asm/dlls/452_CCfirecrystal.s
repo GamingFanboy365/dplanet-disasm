@@ -38,8 +38,8 @@ dll_gp_relocs
     .word CCfirecrystal_control
     .word CCfirecrystal_print
     .word CCfirecrystal_free
-    .word CCfirecrystal_func_53C
-    .word CCfirecrystal_func_614
+    .word CCfirecrystal_createInner
+    .word CCfirecrystal_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel CCfirecrystal_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ addiu  $at, $zero, -0x1
 /* 0048 */ lw     $s0, 0xB8($s1)
-/* 004C */ addiu  $t6, $t6, %lo(CCfirecrystal_func_614)
+/* 004C */ addiu  $t6, $t6, %lo(CCfirecrystal_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($s1)
 /* 0054 */ lh     $a2, 0x18($a1)
 /* 0058 */ addiu  $t7, $zero, 0x2
@@ -140,7 +140,7 @@ glabel CCfirecrystal_setup
 /* 014C */ lw     $t9, GOT_text($gp)
 /* 0150 */ or     $a2, $zero, $zero
 /* 0154 */ addiu  $a3, $zero, 0x18
-/* 0158 */ addiu  $t9, $t9, %lo(CCfirecrystal_func_53C)
+/* 0158 */ addiu  $t9, $t9, %lo(CCfirecrystal_createInner)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x28($sp)
@@ -149,7 +149,7 @@ glabel CCfirecrystal_setup
 /* 0170 */ lw     $t9, GOT_text($gp)
 /* 0174 */ addiu  $a1, $zero, 0x40
 /* 0178 */ addiu  $a2, $zero, 0x40
-/* 017C */ addiu  $t9, $t9, %lo(CCfirecrystal_func_53C)
+/* 017C */ addiu  $t9, $t9, %lo(CCfirecrystal_createInner)
 /* 0180 */ jalr   $t9
 /* 0184 */ addiu  $a3, $zero, 0x18
 /* 0188 */ lw     $gp, 0x28($sp)
@@ -158,7 +158,7 @@ glabel CCfirecrystal_setup
 /* 0194 */ lw     $t9, GOT_text($gp)
 /* 0198 */ addiu  $a1, $zero, -0x38
 /* 019C */ or     $a2, $zero, $zero
-/* 01A0 */ addiu  $t9, $t9, %lo(CCfirecrystal_func_53C)
+/* 01A0 */ addiu  $t9, $t9, %lo(CCfirecrystal_createInner)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ addiu  $a3, $zero, 0x18
 /* 01AC */ lw     $gp, 0x28($sp)
@@ -167,7 +167,7 @@ glabel CCfirecrystal_setup
 /* 01B8 */ lw     $t9, GOT_text($gp)
 /* 01BC */ addiu  $a1, $zero, -0x38
 /* 01C0 */ addiu  $a2, $zero, 0x40
-/* 01C4 */ addiu  $t9, $t9, %lo(CCfirecrystal_func_53C)
+/* 01C4 */ addiu  $t9, $t9, %lo(CCfirecrystal_createInner)
 /* 01C8 */ jalr   $t9
 /* 01CC */ addiu  $a3, $zero, 0x18
 /* 01D0 */ lw     $gp, 0x28($sp)
@@ -419,7 +419,8 @@ glabel CCfirecrystal_getStateSize
 /* 0534 */ jr     $ra
 /* 0538 */ nop
 
-glabel CCfirecrystal_func_53C
+# Creates a CCfirecrystalin at its place with three bytes of settings.
+glabel CCfirecrystal_createInner
 /* 053C */ lui    $gp, 0x0
 /* 0540 */ ori    $gp, $gp, 0x0
 /* 0544 */ nop
@@ -475,7 +476,8 @@ glabel CCfirecrystal_func_53C
 /* 060C */ jr     $ra
 /* 0610 */ nop
 
-glabel CCfirecrystal_func_614
+# Random opacity 100 to 156 each frame.
+glabel CCfirecrystal_seqCallback
 /* 0614 */ lui    $gp, 0x0
 /* 0618 */ ori    $gp, $gp, 0x0
 /* 061C */ nop

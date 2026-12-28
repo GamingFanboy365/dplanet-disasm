@@ -41,7 +41,7 @@ dll_gp_relocs
     .word GPSH_Shrine_control
     .word GPSH_Shrine_print
     .word GPSH_Shrine_free
-    .word GPSH_Shrine_func_1024
+    .word GPSH_Shrine_seqCallback
     .word GPSH_Shrine_func_13E0
 dll_data_relocs
 dll_got_end
@@ -83,7 +83,7 @@ glabel GPSH_Shrine_setup
 /* 0064 */ sb     $zero, 0x15($s0)
 /* 0068 */ sb     $zero, 0x16($s0)
 /* 006C */ sh     $zero, 0x2($s0)
-/* 0070 */ addiu  $t8, $t8, %lo(GPSH_Shrine_func_1024)
+/* 0070 */ addiu  $t8, $t8, %lo(GPSH_Shrine_seqCallback)
 /* 0074 */ sw     $t8, 0xBC($s1)
 /* 0078 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 007C */ or     $a0, $s1, $zero
@@ -1148,7 +1148,8 @@ glabel GPSH_Shrine_getStateSize
 /* 101C */ jr     $ra
 /* 1020 */ nop
 
-glabel GPSH_Shrine_func_1024
+# Sequence events; stops the sequence of state 3 when the player walks away.
+glabel GPSH_Shrine_seqCallback
 /* 1024 */ lui    $gp, 0x0
 /* 1028 */ ori    $gp, $gp, 0x0
 /* 102C */ nop

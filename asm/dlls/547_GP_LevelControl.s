@@ -32,8 +32,8 @@ dll_gp_relocs
     .word GP_LevelControl_setup
     .word GP_LevelControl_control
     .word GP_LevelControl_print
-    .word GP_LevelControl_func_4C8
-    .word GP_LevelControl_func_58C
+    .word GP_LevelControl_enterMap
+    .word GP_LevelControl_initSky
 dll_data_relocs
 dll_got_end
 
@@ -141,7 +141,7 @@ glabel GP_LevelControl_control
 /* 015C */ lw     $gp, 0x18($sp)
 /* 0160 */ lw     $t9, GOT_text($gp)
 /* 0164 */ lw     $a0, 0x40($sp)
-/* 0168 */ addiu  $t9, $t9, %lo(GP_LevelControl_func_4C8)
+/* 0168 */ addiu  $t9, $t9, %lo(GP_LevelControl_enterMap)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
@@ -383,7 +383,8 @@ glabel GP_LevelControl_getStateSize
 /* 04C0 */ jr     $ra
 /* 04C4 */ nop
 
-glabel GP_LevelControl_func_4C8
+# Starts music 0xEE and the sky; bit 0x773 in act 3.
+glabel GP_LevelControl_enterMap
 /* 04C8 */ lui    $gp, 0x0
 /* 04CC */ ori    $gp, $gp, 0x0
 /* 04D0 */ nop
@@ -415,7 +416,7 @@ glabel GP_LevelControl_func_4C8
 /* 0538 */ lw     $a0, 0x30($sp)
 /* 053C */ addiu  $a1, $zero, 0x1
 /* 0540 */ lw     $t9, GOT_text($gp)
-/* 0544 */ addiu  $t9, $t9, %lo(GP_LevelControl_func_58C)
+/* 0544 */ addiu  $t9, $t9, %lo(GP_LevelControl_initSky)
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $t1, 0x2C($sp)
@@ -435,7 +436,8 @@ glabel GP_LevelControl_func_4C8
 /* 0584 */ jr     $ra
 /* 0588 */ nop
 
-glabel GP_LevelControl_func_58C
+# Starts three sky effects.
+glabel GP_LevelControl_initSky
 /* 058C */ lui    $gp, 0x0
 /* 0590 */ ori    $gp, $gp, 0x0
 /* 0594 */ nop

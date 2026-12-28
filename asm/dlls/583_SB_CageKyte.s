@@ -50,7 +50,7 @@ glabel SB_CageKyte_setup
 /* 0024 */ sw     $a1, 0x4($sp)
 /* 0028 */ sw     $a2, 0x8($sp)
 /* 002C */ lw     $t6, GOT_text($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(SB_CageKyte_func_38C)
+/* 0030 */ addiu  $t6, $t6, %lo(SB_CageKyte_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ jr     $ra
 /* 003C */ nop
@@ -294,7 +294,8 @@ glabel SB_CageKyte_getStateSize
 /* 0384 */ jr     $ra
 /* 0388 */ nop
 
-glabel SB_CageKyte_func_38C
+# sequence callback; counts a timer down, cannot be activated
+glabel SB_CageKyte_seqCallback
 /* 038C */ sw     $a1, 0x4($sp)
 /* 0390 */ sw     $a3, 0xC($sp)
 /* 0394 */ lw     $v0, 0xDC($a0)

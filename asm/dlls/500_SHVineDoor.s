@@ -27,7 +27,7 @@ got_import bitTableSet, 0x30
 dll_gp_relocs
     .word SHVineDoor_setup
     .word SHVineDoor_control
-    .word SHVineDoor_func_2C0
+    .word SHVineDoor_toggleSideBit
 dll_data_relocs
 dll_got_end
 
@@ -141,7 +141,7 @@ glabel SHVineDoor_control
 /* 017C */ lw     $t9, GOT_text($gp)
 /* 0180 */ or     $a1, $a3, $zero
 /* 0184 */ lwc1   $f6, %lo(ro_4)($at)
-/* 0188 */ addiu  $t9, $t9, %lo(SHVineDoor_func_2C0)
+/* 0188 */ addiu  $t9, $t9, %lo(SHVineDoor_toggleSideBit)
 /* 018C */ sb     $t8, 0x11($s0)
 /* 0190 */ jalr   $t9
 /* 0194 */ swc1   $f6, 0x0($s0)
@@ -156,7 +156,7 @@ glabel SHVineDoor_control
 /* 01B4 */ lw     $t9, GOT_text($gp)
 /* 01B8 */ mtc1   $zero, $f8
 /* 01BC */ sb     $zero, 0x11($s0)
-/* 01C0 */ addiu  $t9, $t9, %lo(SHVineDoor_func_2C0)
+/* 01C0 */ addiu  $t9, $t9, %lo(SHVineDoor_toggleSideBit)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ swc1   $f8, 0x0($s0)
 /* 01CC */ b      .L230
@@ -239,7 +239,8 @@ glabel SHVineDoor_getStateSize
 /* 02B8 */ jr     $ra
 /* 02BC */ nop
 
-glabel SHVineDoor_func_2C0
+# On opening and when shut: toggles the bit for the side of the door the camera is on.
+glabel SHVineDoor_toggleSideBit
 /* 02C0 */ lui    $gp, 0x0
 /* 02C4 */ ori    $gp, $gp, 0x0
 /* 02C8 */ nop

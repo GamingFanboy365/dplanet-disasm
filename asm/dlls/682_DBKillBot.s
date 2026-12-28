@@ -37,9 +37,9 @@ dll_gp_relocs
     .word DBKillBot_control
     .word DBKillBot_update
     .word DBKillBot_free
-    .word DBKillBot_func_9B8
-    .word DBKillBot_func_B5C
-    .word DBKillBot_func_BD0
+    .word DBKillBot_placeShields
+    .word DBKillBot_collectBoulders
+    .word DBKillBot_throwFreeBoulder
 dll_data_relocs
 dll_got_end
 
@@ -159,7 +159,7 @@ glabel DBKillBot_control
 /* 018C */ lbu    $t7, 0x1D4($s2)
 /* 0190 */ lw     $t9, GOT_text($gp)
 /* 0194 */ or     $a0, $s5, $zero
-/* 0198 */ addiu  $t9, $t9, %lo(DBKillBot_func_9B8)
+/* 0198 */ addiu  $t9, $t9, %lo(DBKillBot_placeShields)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x48($sp)
@@ -493,7 +493,7 @@ glabel DBKillBot_control
 /* 0668 */ lw     $t9, GOT_text($gp)
 /* 066C */ lui    $at, 0x3F80
 /* 0670 */ mtc1   $at, $f8
-/* 0674 */ addiu  $t9, $t9, %lo(DBKillBot_func_B5C)
+/* 0674 */ addiu  $t9, $t9, %lo(DBKillBot_collectBoulders)
 /* 0678 */ or     $a0, $s5, $zero
 /* 067C */ addiu  $a1, $s2, 0x14
 /* 0680 */ addiu  $a2, $s2, 0x1B8
@@ -528,7 +528,7 @@ glabel DBKillBot_control
 /* 06EC */ lw     $t9, GOT_text($gp)
 /* 06F0 */ or     $a0, $s5, $zero
 /* 06F4 */ addiu  $a1, $s2, 0x14
-/* 06F8 */ addiu  $t9, $t9, %lo(DBKillBot_func_BD0)
+/* 06F8 */ addiu  $t9, $t9, %lo(DBKillBot_throwFreeBoulder)
 /* 06FC */ jalr   $t9
 /* 0700 */ lw     $a2, 0x1B8($s2)
 /* 0704 */ lb     $t0, 0x1D2($s2)
@@ -730,7 +730,8 @@ glabel DBKillBot_getStateSize
 /* 09B0 */ jr     $ra
 /* 09B4 */ nop
 
-glabel DBKillBot_func_9B8
+# spreads the objects of group 0x2B (DBshooterball) evenly on a circle and stores their angles
+glabel DBKillBot_placeShields
 /* 09B8 */ lui    $gp, 0x0
 /* 09BC */ ori    $gp, $gp, 0x0
 /* 09C0 */ nop
@@ -841,7 +842,8 @@ glabel DBKillBot_func_9B8
 /* 0B54 */ jr     $ra
 /* 0B58 */ addiu  $sp, $sp, 0x50
 
-glabel DBKillBot_func_B5C
+# copies the list of group 0x2D (DBkillboulder) into its state
+glabel DBKillBot_collectBoulders
 /* 0B5C */ lui    $gp, 0x0
 /* 0B60 */ ori    $gp, $gp, 0x0
 /* 0B64 */ nop
@@ -872,7 +874,8 @@ glabel DBKillBot_func_B5C
 /* 0BC8 */ jr     $ra
 /* 0BCC */ addiu  $sp, $sp, 0x28
 
-glabel DBKillBot_func_BD0
+# first boulder whose export 7 gives 0 is started with export 8; 0 when none is free
+glabel DBKillBot_throwFreeBoulder
 /* 0BD0 */ lui    $gp, 0x0
 /* 0BD4 */ ori    $gp, $gp, 0x0
 /* 0BD8 */ nop

@@ -29,7 +29,7 @@ dll_gp_relocs
     .word WM_TransTop_setup
     .word WM_TransTop_print
     .word WM_TransTop_free
-    .word WM_TransTop_func_1F0
+    .word WM_TransTop_drawBeam
 dll_data_relocs
 dll_got_end
 
@@ -127,7 +127,7 @@ glabel WM_TransTop_print
 /* 0120 */ lw     $t9, GOT_text($gp)
 /* 0124 */ lw     $a2, 0x38($sp)
 /* 0128 */ lw     $a3, 0x3C($sp)
-/* 012C */ addiu  $t9, $t9, %lo(WM_TransTop_func_1F0)
+/* 012C */ addiu  $t9, $t9, %lo(WM_TransTop_drawBeam)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x20($sp)
@@ -188,7 +188,8 @@ glabel WM_TransTop_getStateSize
 /* 01E8 */ jr     $ra
 /* 01EC */ nop
 
-glabel WM_TransTop_func_1F0
+# draws a cone of light with the height in its state, which keeps growing to 200
+glabel WM_TransTop_drawBeam
 /* 01F0 */ lui    $gp, 0x0
 /* 01F4 */ ori    $gp, $gp, 0x0
 /* 01F8 */ nop

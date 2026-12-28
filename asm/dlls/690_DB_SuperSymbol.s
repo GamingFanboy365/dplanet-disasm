@@ -38,9 +38,9 @@ dll_gp_relocs
     .word DB_SuperSymbol_update
     .word DB_SuperSymbol_print
     .word DB_SuperSymbol_free
-    .word DB_SuperSymbol_func_628
-    .word DB_SuperSymbol_func_884
-    .word DB_SuperSymbol_func_934
+    .word DB_SuperSymbol_seqCallback
+    .word DB_SuperSymbol_scrollTexture
+    .word DB_SuperSymbol_createDiamond
 dll_data_relocs
 dll_got_end
 
@@ -78,7 +78,7 @@ glabel DB_SuperSymbol_setup
 /* 005C */ sll    $t7, $t6, 8
 /* 0060 */ sh     $t7, 0x0($s2)
 /* 0064 */ lbu    $t8, 0x19($s4)
-/* 0068 */ addiu  $t2, $t2, %lo(DB_SuperSymbol_func_628)
+/* 0068 */ addiu  $t2, $t2, %lo(DB_SuperSymbol_seqCallback)
 /* 006C */ sll    $t9, $t8, 8
 /* 0070 */ sh     $t9, 0x2($s2)
 /* 0074 */ lbu    $t0, 0x1A($s4)
@@ -119,7 +119,7 @@ glabel DB_SuperSymbol_setup
 .LFC:
 /* 00FC */ lw     $t9, GOT_text($gp)
 /* 0100 */ or     $a0, $s2, $zero
-/* 0104 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_func_934)
+/* 0104 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_createDiamond)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x28($sp)
@@ -193,7 +193,7 @@ glabel DB_SuperSymbol_control
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s1, $zero
 /* 0214 */ sw     $v1, 0x2C($sp)
-/* 0218 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_func_934)
+/* 0218 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_createDiamond)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $v1, 0x2C($sp)
@@ -241,7 +241,7 @@ glabel DB_SuperSymbol_control
 .L2BC:
 /* 02BC */ lw     $t9, GOT_text($gp)
 /* 02C0 */ or     $a0, $s1, $zero
-/* 02C4 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_func_884)
+/* 02C4 */ addiu  $t9, $t9, %lo(DB_SuperSymbol_scrollTexture)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x20($sp)
@@ -486,7 +486,8 @@ glabel DB_SuperSymbol_getStateSize
 /* 0620 */ jr     $ra
 /* 0624 */ nop
 
-glabel DB_SuperSymbol_func_628
+# set by setup; takes the item on A, commands 1 and 3 set flags, turns the placed diamonds along
+glabel DB_SuperSymbol_seqCallback
 /* 0628 */ lui    $gp, 0x0
 /* 062C */ ori    $gp, $gp, 0x0
 /* 0630 */ nop
@@ -508,7 +509,7 @@ glabel DB_SuperSymbol_func_628
 /* 0670 */ lw     $t9, GOT_text($gp)
 /* 0674 */ lw     $s0, 0x4C($s4)
 /* 0678 */ lw     $s6, 0xB8($s4)
-/* 067C */ addiu  $t9, $t9, %lo(DB_SuperSymbol_func_884)
+/* 067C */ addiu  $t9, $t9, %lo(DB_SuperSymbol_scrollTexture)
 /* 0680 */ jalr   $t9
 /* 0684 */ or     $a0, $s4, $zero
 /* 0688 */ lw     $t6, 0xC($s6)
@@ -647,7 +648,8 @@ glabel DB_SuperSymbol_func_628
 /* 087C */ jr     $ra
 /* 0880 */ addiu  $sp, $sp, 0xB0
 
-glabel DB_SuperSymbol_func_884
+# moves the texture in both directions, modulo 2048
+glabel DB_SuperSymbol_scrollTexture
 /* 0884 */ lui    $gp, 0x0
 /* 0888 */ ori    $gp, $gp, 0x0
 /* 088C */ nop
@@ -697,7 +699,8 @@ glabel DB_SuperSymbol_func_884
 /* 092C */ jr     $ra
 /* 0930 */ nop
 
-glabel DB_SuperSymbol_func_934
+# creates a DBStaticDiamond (0x545) at its own place, one per count in bit 0x83F
+glabel DB_SuperSymbol_createDiamond
 /* 0934 */ lui    $gp, 0x0
 /* 0938 */ ori    $gp, $gp, 0x0
 /* 093C */ nop

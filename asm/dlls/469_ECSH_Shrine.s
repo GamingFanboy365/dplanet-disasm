@@ -12,11 +12,11 @@ dll_export ECSH_Shrine_print  # 3
 dll_export ECSH_Shrine_free  # 4
 dll_export ECSH_Shrine_getModelFlags  # 5
 dll_export ECSH_Shrine_getStateSize  # 6
-dll_export ECSH_Shrine_func_1454  # 7
-dll_export ECSH_Shrine_func_1484  # 8
-dll_export ECSH_Shrine_func_14F4  # 9
-dll_export ECSH_Shrine_func_152C  # 10
-dll_export ECSH_Shrine_func_1590  # 11
+dll_export ECSH_Shrine_getStage  # 7
+dll_export ECSH_Shrine_getCupPos  # 8
+dll_export ECSH_Shrine_getCupState  # 9
+dll_export ECSH_Shrine_setCupPos  # 10
+dll_export ECSH_Shrine_chooseCup  # 11
 dll_header_end
 
 dll_got
@@ -47,13 +47,13 @@ dll_gp_relocs
     .word ECSH_Shrine_control
     .word ECSH_Shrine_print
     .word ECSH_Shrine_free
-    .word ECSH_Shrine_func_1454
-    .word ECSH_Shrine_func_1484
-    .word ECSH_Shrine_func_14F4
-    .word ECSH_Shrine_func_152C
-    .word ECSH_Shrine_func_1590
-    .word ECSH_Shrine_func_15E0
-    .word ECSH_Shrine_func_193C
+    .word ECSH_Shrine_getStage
+    .word ECSH_Shrine_getCupPos
+    .word ECSH_Shrine_getCupState
+    .word ECSH_Shrine_setCupPos
+    .word ECSH_Shrine_chooseCup
+    .word ECSH_Shrine_seqCallback
+    .word ECSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -101,7 +101,7 @@ glabel ECSH_Shrine_setup
 /* 0080 */ sh     $zero, 0x16($s0)
 /* 0084 */ sh     $t8, 0x18($s0)
 /* 0088 */ sb     $zero, 0x1A($s0)
-/* 008C */ addiu  $t9, $t9, %lo(ECSH_Shrine_func_15E0)
+/* 008C */ addiu  $t9, $t9, %lo(ECSH_Shrine_seqCallback)
 /* 0090 */ sw     $t9, 0xBC($s1)
 /* 0094 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0098 */ or     $a0, $s1, $zero
@@ -219,7 +219,7 @@ glabel ECSH_Shrine_control
 /* 024C */ addiu  $t8, $t8, %lo(data_44)
 /* 0250 */ lw     $at, 0x0($t8)
 /* 0254 */ lw     $t1, 0x4($t8)
-/* 0258 */ addiu  $t9, $t9, %lo(ECSH_Shrine_func_193C)
+/* 0258 */ addiu  $t9, $t9, %lo(ECSH_Shrine_handleMessages)
 /* 025C */ sw     $at, 0x0($t7)
 /* 0260 */ lui    $at, 0x447A
 /* 0264 */ mtc1   $at, $f4
@@ -1447,8 +1447,9 @@ glabel ECSH_Shrine_getStateSize
 /* 144C */ jr     $ra
 /* 1450 */ nop
 
+# Export for the cups: field 0x10 of the running shrine.
 # export 7
-glabel ECSH_Shrine_func_1454
+glabel ECSH_Shrine_getStage
 /* 1454 */ lui    $gp, 0x0
 /* 1458 */ ori    $gp, $gp, 0x0
 /* 145C */ nop
@@ -1463,8 +1464,9 @@ glabel ECSH_Shrine_func_1454
 /* 147C */ jr     $ra
 /* 1480 */ nop
 
+# Export: target position of a cup after the shuffling so far.
 # export 8
-glabel ECSH_Shrine_func_1484
+glabel ECSH_Shrine_getCupPos
 /* 1484 */ lui    $gp, 0x0
 /* 1488 */ ori    $gp, $gp, 0x0
 /* 148C */ nop
@@ -1495,8 +1497,9 @@ glabel ECSH_Shrine_func_1484
 /* 14EC */ jr     $ra
 /* 14F0 */ nop
 
+# Export: state 0x16 and the number of the cup with the prize (0x1A).
 # export 9
-glabel ECSH_Shrine_func_14F4
+glabel ECSH_Shrine_getCupState
 /* 14F4 */ lui    $gp, 0x0
 /* 14F8 */ ori    $gp, $gp, 0x0
 /* 14FC */ nop
@@ -1513,8 +1516,9 @@ glabel ECSH_Shrine_func_14F4
 /* 1524 */ jr     $ra
 /* 1528 */ nop
 
+# Export: a cup writes its position back.
 # export 10
-glabel ECSH_Shrine_func_152C
+glabel ECSH_Shrine_setCupPos
 /* 152C */ lui    $gp, 0x0
 /* 1530 */ ori    $gp, $gp, 0x0
 /* 1534 */ nop
@@ -1542,8 +1546,9 @@ glabel ECSH_Shrine_func_152C
 /* 1588 */ jr     $ra
 /* 158C */ nop
 
+# Export: notes if the chosen cup is the right one.
 # export 11
-glabel ECSH_Shrine_func_1590
+glabel ECSH_Shrine_chooseCup
 /* 1590 */ lui    $gp, 0x0
 /* 1594 */ ori    $gp, $gp, 0x0
 /* 1598 */ nop
@@ -1566,7 +1571,8 @@ glabel ECSH_Shrine_func_1590
 /* 15D8 */ jr     $ra
 /* 15DC */ nop
 
-glabel ECSH_Shrine_func_15E0
+# Sequence events: sky, music, camera, bits and the next state.
+glabel ECSH_Shrine_seqCallback
 /* 15E0 */ lui    $gp, 0x0
 /* 15E4 */ ori    $gp, $gp, 0x0
 /* 15E8 */ nop
@@ -1803,7 +1809,8 @@ glabel ECSH_Shrine_func_15E0
 /* 1934 */ jr     $ra
 /* 1938 */ addiu  $sp, $sp, 0x40
 
-glabel ECSH_Shrine_func_193C
+# Messages 0x30005 and 0x30006 set field 0x08 to -3 or 16.
+glabel ECSH_Shrine_handleMessages
 /* 193C */ lui    $gp, 0x0
 /* 1940 */ ori    $gp, $gp, 0x0
 /* 1944 */ nop

@@ -24,7 +24,7 @@ dll_gp_relocs
     .word MMP_moonseedbus_setup
     .word MMP_moonseedbus_control
     .word MMP_moonseedbus_print
-    .word MMP_moonseedbus_func_298
+    .word MMP_moonseedbus_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -55,7 +55,7 @@ glabel MMP_moonseedbus_setup
 /* 0040 */ sb     $t6, 0x1($v1)
 /* 0044 */ lbu    $t7, 0x1F($a1)
 /* 0048 */ lhu    $t0, 0xB0($a0)
-/* 004C */ addiu  $t9, $t9, %lo(MMP_moonseedbus_func_298)
+/* 004C */ addiu  $t9, $t9, %lo(MMP_moonseedbus_seqCallback)
 /* 0050 */ sll    $t8, $t7, 8
 /* 0054 */ ori    $t1, $t0, 0x2000
 /* 0058 */ sh     $t8, 0x0($a0)
@@ -228,7 +228,8 @@ glabel MMP_moonseedbus_getStateSize
 /* 0290 */ jr     $ra
 /* 0294 */ nop
 
-glabel MMP_moonseedbus_func_298
+# Event 1 sets the done bit, event 2 bursts with 40 particles.
+glabel MMP_moonseedbus_seqCallback
 /* 0298 */ lui    $gp, 0x0
 /* 029C */ ori    $gp, $gp, 0x0
 /* 02A0 */ nop

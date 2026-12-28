@@ -32,7 +32,7 @@ dll_gp_relocs
     .word CClightfoot_control
     .word CClightfoot_print
     .word CClightfoot_free
-    .word CClightfoot_func_2B8
+    .word CClightfoot_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -64,7 +64,7 @@ glabel CClightfoot_setup
 /* 0044 */ lw     $t7, GOT_text($gp)
 /* 0048 */ addiu  $a0, $zero, 0x3B0
 /* 004C */ sw     $t6, 0x24($sp)
-/* 0050 */ addiu  $t7, $t7, %lo(CClightfoot_func_2B8)
+/* 0050 */ addiu  $t7, $t7, %lo(CClightfoot_seqCallback)
 /* 0054 */ sw     $t7, 0xBC($a2)
 /* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ sw     $a2, 0x28($sp)
@@ -241,7 +241,8 @@ glabel CClightfoot_getStateSize
 /* 02B0 */ jr     $ra
 /* 02B4 */ nop
 
-glabel CClightfoot_func_2B8
+# When spoken to, stops the sequence and sets bits 0x3B0 and 0x1D7.
+glabel CClightfoot_seqCallback
 /* 02B8 */ lui    $gp, 0x0
 /* 02BC */ ori    $gp, $gp, 0x0
 /* 02C0 */ nop

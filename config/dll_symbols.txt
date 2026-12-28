@@ -1218,3 +1218,804 @@
 793:text:2444 BWLog_waterFx # particles 0x76C, more of them the more the current outruns the log
 794:text:178 BWAlphaAnim_flickerAlpha # lets the opacity of the tagged points swing between 180 and 255
 796:text:1E8 AMLevelControl_seqCallback # sequence callback: only sets field 0xDC
+388:text:AD4 CFbarrel_updateFall # Four height probes around the barrel; gravity while in the air, stops and snaps to the floor on contact.
+388:text:1214 CFbarrel_checkHits # Counts hits; the third one, or hit type 5 or 15, blows the barrel up.
+388:text:14A0 CFbarrel_steerToAttractor # While falling, pulls the barrel to the nearest object of group 0x20 (CFAttractor) and turns it upright.
+388:text:17F4 CFbarrel_addVelocity # Export: adds a vector to the velocity unless the barrel is being carried; starts the falling code.
+388:text:1848 CFbarrel_handleMessages # Reads the object messages: 15 = held, 16 = let go.
+388:text:1948 CFbarrel_setHeld # Held: hit type 1 and no interaction; let go: values of the definition back and falling starts.
+389:text:490 CFBlastedRoof_hideBlockShapes # Hides the shapes of the map block whose number is given (flags 0x800 and 0x200000).
+390:text:3E8 CFExplodeWall_initPiece # Position, speed away from the blast point, random spin and lifetime of one wall piece.
+390:text:884 CFExplodeWall_createPieces # Looks up the debris object for this wall and makes one for each model piece at its centre.
+390:text:C60 CFExplodeWall_spawnPiece # Puts a piece's speed and spin into a placement and creates the debris object (CFWallPieaces).
+391:text:55C CFForceField_calcWidth # sqrt(1.001 - x*x): width of the ring at its height, for the round shape of the field.
+391:text:5A4 CFForceField_randomiseGlow # New random time, brightness limits and start brightness.
+391:text:66C CFForceField_getHeightAboveGround # Distance to the nearest ground below; 10,000-like default if there is none.
+392:text:544 CFForceFieldCon_spawnField # Creates a CFForceField at its own position with its own height; control does it every 20 frames.
+392:text:628 CFForceFieldCon_resetBolt # Clears the bolt timer (0x04) and phase (0x2C).
+392:text:638 CFForceFieldCon_startBolt # On contact: 3 to 9 branches in the direction of the visitor for 50 ticks, with particle 0x35B.
+392:text:7D4 CFForceFieldCon_drawBolt # Moves the branches around and emits particle 0x35A along them until the timer is up.
+392:text:B90 CFForceFieldCon_anglesToVector # Yaw, pitch and length to a vector; height always positive.
+392:text:AF4 CFForceFieldCon_vectorToAngles # Direction vector to yaw and pitch with arctan2f.
+392:text:CF0 CFForceFieldCon_spawnFlash # Creates a light flash (LFXEmitter) 100 units along the direction of the contact.
+393:text:268 CFSlideDoor1_seqCallback # Opens when its bits are set and the player or sidekick is within 130 units, closes when both left.
+395:text:190 CFAttractor_getPullTurn # Export: placement value 0x1A, or 0 if the attractor's kind is 0.
+395:text:1B4 CFAttractor_getTarget # Export: returns itself as target (kind 1), or itself turned to the player (kind 2).
+396:text:424 CFSupTreasureCh_seqCallback # Holds the treasure in place; using item 0x336 sets bit 0x337 and ends the sequence.
+396:text:700 CFSupTreasureCh_canBeStolen # Export: true while the "carried" flag 4 is not set.
+396:text:718 CFSupTreasureCh_carriedBy # Export: called each frame by CFTreasRobo, marks it carried and follows the carrier.
+396:text:7B8 CFSupTreasureCh_drop # Export: carrier lets go; picks the nearer curve point and falls to the given height.
+396:text:9B8 CFSupTreasureCh_followCarrier # Shrinks to 60 %, glides and bobs below the carrier, scrolls its texture.
+396:text:BD8 CFSupTreasureCh_placeAtTag # Reads position and angle of the curve point with a tag.
+396:text:C80 CFSupTreasureCh_distanceToTag # Distance to the curve point with a tag, -1 if there is none.
+397:text:FAC CFTreasRobo_vectorToAngles # Vector to yaw and pitch; aims the beam from robot to treasure.
+397:text:1168 CFTreasRobo_grabTreasure # Flies to 70 above the nearest object of group 0x21 and takes it as cargo on arrival.
+397:text:1214 CFTreasRobo_flyTo # Moves 2 units a tick towards a point, true when closer than 5.
+397:text:13DC CFTreasRobo_findCurvePoint # Position of the nearest curve point of a kind.
+397:text:14A4 CFTreasRobo_emptyUnused # Does nothing and has no caller.
+397:text:14AC CFTreasRobo_getCurvePointAction # Byte 0x31 of the nearest curve point of kind 0; 2 and 3 set bits 0x8CA and 0x8C9.
+397:text:15D0 CFTreasRobo_followCurve # Advances on the curve, flies 70 above it, true at the end.
+397:text:168C CFTreasRobo_returnNoAttachment # Returns 0 where control wants the object 0x147 it would carry along; so there never is one.
+397:text:16A0 CFTreasRobo_resetBolt # Clears the bolt timer (0x04) and the counter 0x38.
+397:text:1BEC CFTreasRobo_anglesToVector # Yaw, pitch and length to a vector, 3 units higher.
+398:text:384 CFMagicWall_setBlockAlpha # Writes an alpha value to all vertices of the block's shapes with a given number.
+399:text:4E0 CFTreasureChest_drawAtJoint # Places another object at attach point 2 of the chest and draws it.
+400:text:39C CFLevelControl_getBit # One bit of a bit table value.
+400:text:3F0 CFLevelControl_updateGroups # When a bit of a list gets set, switches the object group of that list; group 5 turns the others off and on again.
+400:text:67C CFLevelControl_initGroups # Same lists at the start: compares the bits for on and off and loads the groups that should be on.
+400:text:82C CFLevelControl_setWhenAllSet # Sets a bit once all bits of a list are set; true if it is set.
+400:text:914 CFLevelControl_updateBits41And43 # Bit 0x41 without 0x43: 0x46E becomes 0x11 and 0x454 is set, else 0x454 is cleared.
+400:text:9EC CFLevelControl_unloadFinishedGroups # Bit set and the object says it is done (export 7): its group is turned off and the bit cleared.
+400:text:AE8 CFLevelControl_loadRequestedGroups # Turns on groups of map 0xC whose request bit is set and whose blocking bit is not.
+400:text:BB8 CFLevelControl_updateGroupsByDistance # Groups on and off by the distance of a placement to the camera or the nearest object of group 0x35.
+400:text:DC0 CFLevelControl_savePositions # Once: stores the start positions of five placements in the saved position list.
+400:text:EC8 CFLevelControl_findSavedPosition # Looks up a placement in the saved position list, returns its coordinates.
+400:text:1000 CFLevelControl_unloadTreasureGroup # Turns off group 0x17 when bit 0x337 (treasure returned) is set; also prints bit 0x526.
+400:text:10BC CFLevelControl_updateExplosions # Screen flash, effect and sound 0x73 when bit 0x575 changes, or at random while 0x577 is set.
+401:text:81C CFRemovalSharpy_checkPlayerNear # Returns 4 if the player is within range and the done bit is not set, else flag 7 of 0x13D.
+401:text:8E4 CFRemovalSharpy_walkToBarrel # Walks to the nearest object of group 0x24, or gives up and goes for the curve.
+401:text:9E8 CFRemovalSharpy_throwBarrel # Circles the object until the player is behind it, picks it up and throws it with message 0x11.
+401:text:1040 CFRemovalSharpy_startCurve # curvesMoveStart for its kind of curve point.
+401:text:118C CFRemovalSharpy_walkToObject # Moves and turns towards an object, true when they touch.
+401:text:1338 CFRemovalSharpy_walkToPoint # Moves towards a point, true when closer than 5 units squared.
+401:text:1460 CFRemovalSharpy_findCurvePoint # Position of the nearest curve point of its path.
+401:text:1530 CFRemovalSharpy_patrol # Goes to the first point, then follows the curve; turns and animates by the movement.
+402:text:9A0 CFChuckObj1_destroy # Hits off, leaves group 0x24, notes its placement id in a list; with break sound and effect if asked.
+404:text:16C CFWallPieaces_updateFade # Lifetime: fades during the last 255 ticks, then hides the piece.
+404:text:1E0 CFWallPieaces_updateMotion # Flight, spin and bounce with half the speed; true when it lies still.
+404:text:554 CFWallPieaces_getState # Export: state byte 0x69 (1 = flying, 2 = gone).
+404:text:564 CFWallPieaces_initMotion # Reads position, speed, spin, floor and lifetime from the placement.
+404:text:804 CFWallPieaces_init # Moves the vertices of the model so that its centre is the origin, then initMotion.
+405:text:FC CF_Lamp_seqCallback # Flicker, light on and off by the distance of group 0x38 objects, particles if visible by the depth buffer.
+407:text:494 CFBrickTest_calcParallax # Texture shift of one vertex from the view direction, limited to 128.
+407:text:6D8 CFBrickTest_crossNormalized # Cross product of two vectors, normalised.
+407:text:7C0 CFBrickTest_calcBounds # Largest and smallest coordinates of the model's vertices, scaled.
+407:text:984 CFBrickTest_findBatch # First and last vertex of the batch with flag 0x100000.
+407:text:9F0 CFBrickTest_getVertex # Address of a vertex in the vertex buffer in use.
+408:text:4D8 IMIceMountain_seqCallback # Event 1 of the sequence starts snowfall and lights.
+408:text:694 IMIceMountain_updateAct1 # Act 1: state machine from the arrival to the end of the race, by bits 0x6E, 0x70, 0x72 and 0x3A2.
+408:text:AB4 IMIceMountain_updateRace # Waits for the end of the race (bit 0x3A3), asks the bike and goes to won (4) or lost (5).
+408:text:C60 IMIceMountain_emptyAct2 # Does nothing in act 2.
+408:text:C6C IMIceMountain_emptyAct3 # Does nothing in act 3.
+408:text:C78 IMIceMountain_emptyAct4 # Does nothing in act 4.
+409:text:83C IMIcicle_findFloor # Height of the next ground more than 20 units below, sets flag 0x0E.
+409:text:940 IMIcicle_isUnder # True if an object is within the trigger radius and at most 100 units below.
+410:text:5E4 DIMMagicLight_seqCallback # Turns the light on and off by the player's distance, also during sequences.
+411:text:648 GPSharpClaw_seqCallback # Sequence commands: 2 = sit on the bike, 1 = get off, 3 = drop the held object.
+411:text:7F8 GPSharpClaw_sitOnBike # Copies the bike's seat position and angles; also draws the bike if asked.
+411:text:960 GPSharpClaw_animateRide # Leaning left and right and animation speed from the bike.
+411:text:AD0 GPSharpClaw_updateHeldObject # Replaces the attached object when its number changes.
+413:text:1AC IMAnimSpaceCraf_seqCallback # Events 1 to 7 toggle the thrusters and the two flags; blinking light.
+417:text:3B8 DFlog_seqCallback # Turns the hits off during a sequence.
+417:text:400 DFlog_canMount # Export: free, close to the bank and the player within 50 units.
+417:text:490 DFlog_getMountSide # Export: 1 or 2, on which side of the log the player stands.
+417:text:5D8 DFlog_getSeatPos # Export: own position for the rider.
+417:text:5F8 DFlog_wantsDismount # Export: B pressed near the bank while the log is slow.
+417:text:75C DFlog_getDismountSide # Export: always 0.
+417:text:76C DFlog_getFocusPos # Export: point 30 above the log for the camera.
+417:text:85C DFlog_getRideState # Export: byte 0x4EC (0 = free, 2 = ridden).
+417:text:86C DFlog_setRideState # Export: sets 0x4EC, tells the player and chooses camera action 0x2B or 1.
+417:text:944 DFlog_getLean # Export: sine of the pitch and its sign for the rider's blend animation.
+417:text:9D8 DFlog_getAnimSpeed # Export: paddle speed 0x288 as animation speed.
+417:text:A64 DFlog_returnZeroExport17 # Always 0; bikes give the result of the race here.
+417:text:A74 DFlog_emptyExport18 # Does nothing.
+417:text:A80 DFlog_emptyExport19 # Does nothing.
+417:text:21E4 DFlog_emptyExport20 # Does nothing.
+417:text:A90 DFlog_updateEnds # World position of the two ends of the log.
+417:text:BC8 DFlog_sampleCurrents # Adds up the currents of group 0x16 (DFriverflow) near both ends and averages them.
+417:text:E8C DFlog_updateMotion # Paddling, steering, current, floating of both ends, collision with bump sound 0x76D.
+417:text:1E9C DFlog_findWaterHeight # Nearest water surface (kind 14), or the ground if that is higher.
+420:text:AD8 DFropenode_seqCallback # Recalculates length, angle and bounding box of the rope while its ends are moved.
+420:text:DFC DFropenode_getPlane # Export: the vertical plane of the rope (0x1C to 0x28).
+420:text:E28 DFropenode_getPointAt # Export: position on the rope at a value of node + fraction.
+420:text:F04 DFropenode_moveAlong # Export: advances such a value by a distance.
+420:text:FDC DFropenode_pullDown # Export: adds a load to the two nodes around a point (climber's weight).
+420:text:1098 DFropenode_findNearest # Export: distance and place of the nearest point of the rope, if inside its box.
+420:text:135C DFropenode_nearestOnSegment # Nearest point on a line segment, returns the fraction.
+420:text:148C DFropenode_unlink # Export: forgets the other end.
+420:text:149C DFropenode_getAngle # Export: direction of the rope (0x18).
+420:text:14AC DFropenode_setEnabled # Export: clears or sets flag 7 of 0x30 at both ends.
+420:text:14F0 DFropenode_isEnabled # Export: true if flag 7 of 0x30 is not set.
+420:text:1514 DFropenode_setMinHeight # Export: height that the rope nodes may not go below (0x14).
+420:text:152C DFropenode_createRope # Allocates the rope: nodes in a line, springs between them, gravity -9.81.
+420:text:18BC DFropenode_freeRope # mmFree if there is a rope.
+420:text:18FC DFropenode_connectNodes # Puts a spring between two nodes if both have a free slot.
+420:text:1994 DFropenode_simulate # Wind, then the steps for spring forces and node movement; clears the loads at the end.
+420:text:1A8C DFropenode_calcSpringForces # Force of each spring from its stretch; the rest length becomes 0 when overstretched.
+420:text:1C48 DFropenode_moveNodes # Sums spring forces, load and gravity of each free node, limits them, damps and moves.
+420:text:1EF0 DFropenode_updateSway # Counter between -50 and 50 as a sideways push on the inner nodes.
+421:text:99C DFcradle_getZone # 0, 1 or 2: on which side of two lines across the river a position is; margin of 80 for the player.
+423:text:304 DFbarrel_updateFloating # Drifts with the DFriverflow currents, floats on water and is stopped by hit lines.
+423:text:960 DFbarrel_checkHits # Any hit blows it up; sets the bit of an object of group 0x23 or 0x1C within 110 units.
+427:text:388 DFlevelcontrol_updateAct1 # Sets the weather; sets bit 0x8B5 when the player's export 38 says so.
+427:text:420 DFlevelcontrol_startWeather # Environment effects 0x35, 0x36, 0x37 and light 0x24 at the player.
+428:text:0 DFmole_initStates # Fills the tables of nine animation states and six logic states.
+428:text:468 DFmole_updateTarget # Messages; when after the player or food, aims at food near by from the player's food bag.
+428:text:644 DFmole_checkTargetLost # Forgets the player when he is out of range.
+428:text:7A0 DFmole_stateWatch # State 0: watches the player for 61 frames, then goes for a plant within 300 units or digs in.
+428:text:97C DFmole_stateHidden # State 1: under ground, counts its timer down.
+428:text:A0C DFmole_stateComeUp # State 2: animation 1, then the chasing logic.
+428:text:A9C DFmole_stateDigIn # State 3: animation 0, moves to the nearest curve point of kind 0x25, then hidden for 80 frames.
+428:text:BC4 DFmole_stateStartEating # State 4: animation 5 with sound 0x77C, then state 5.
+428:text:D1C DFmole_stateEat # State 5: hits and shrinks the food; deletes a magic plant or takes the food out of the food bag.
+428:text:F8C DFmole_stateFinishEating # State 6: walks on along its path if the bit at the path is not set yet, else back to watching.
+428:text:10BC DFmole_stateSetPathBit # State 7: animation 2 at the end of the path, its event sets the bit that belongs to the path.
+428:text:1264 DFmole_stateWalk # State 8: walking; digs in if it does not move for 13 frames.
+428:text:1408 DFmole_logicStart # Logic 0: goes to logic 5 at once.
+428:text:1420 DFmole_logicNone # Logic 1: does nothing.
+428:text:1438 DFmole_logicFollowPath # Logic 2: walks along the curve, at the end animation state 7.
+428:text:1698 DFmole_logicTargetGone # Logic 3: without food as target it digs in.
+428:text:1728 DFmole_logicChase # Logic 4: path finding to the target, eats food when close, stops 50 units from the player.
+428:text:19DC DFmole_logicWaitForTarget # Logic 5: comes up when hidden, timer over and there is a target.
+429:text:324 DFSH_Door1Speci_seqCallback # Lights up the door by bit 0x22 of its placement, opens and closes it by another bit.
+430:text:174 DFSH_Door_seqCallback # Fades the symbol in when the bit is set, then lets it pulse.
+433:text:F18 DFSH_Shrine_seqCallback # Sequence events: sky, music, bits and the next state of the test; fades the music.
+433:text:12AC DFSH_Shrine_handleMessages # Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+437:text:CC0 EWTrobotpatrol_updateBehaviour # On patrol follows its path; when alarmed aims the laser, searches, and fires every 150 frames.
+437:text:1164 EWTrobotpatrol_lookForPlayer # Alarm if the player is within 150 units and in the cone of the search light.
+437:text:1414 EWTrobotpatrol_updateVelocity # Force to acceleration and speed; the drag that it calculates is set to 0 again.
+437:text:1674 EWTrobotpatrol_brake # Pushes against its own movement until it is slower than 0.1.
+437:text:1920 EWTrobotpatrol_steerTo # Accelerates to a point and brakes in time, true on arrival.
+437:text:1C74 EWTrobotpatrol_updateThrusters # Jet particles and glow of the four thrusters that work against the force.
+437:text:231C EWTrobotpatrol_drawLaser # Display list of the red laser beam from two joints, ends where it hits.
+437:text:31E4 EWTrobotpatrol_aimLaser # Stores mode and target of the laser.
+437:text:31F4 EWTrobotpatrol_createSearchlight # Creates the RobotBeam object with its spot light and a light effect.
+437:text:380C EWTrobotpatrol_freeSearchlight # Ends the light effect and deletes the beam.
+437:text:39AC EWTrobotpatrol_followPath # Steers to its curve point and turns towards it.
+437:text:3AE4 EWTrobotpatrol_setOwner # Export: object and function to be told about arrivals and alarms.
+437:text:3AF8 EWTrobotpatrol_setCurvePoint # Export: next curve point; the one before is kept.
+437:text:3B60 EWTrobotpatrol_resetSparks # Clears the timer of the electric sparks.
+437:text:3D04 EWTrobotpatrol_updateSparks # Particles 0x35C and 0x35D wandering around the robot while the timer runs.
+437:text:40A0 EWTrobotpatrol_anglesToVector # Yaw, pitch and length to a vector, 3 units higher.
+439:text:1D0 EWTrobotpatrolB_spawnRobot # Creates an EWTrobotpatrol at a curve point and registers for its reports. No caller.
+439:text:30C EWTrobotpatrolB_robotCallback # A robot arrived: next point at random, or towards the player during an alarm; 1 = alarm.
+439:text:3A4 EWTrobotpatrolB_sendToRandom # Sends a robot to one of the neighbours of its curve point.
+439:text:470 EWTrobotpatrolB_sendToPlayer # Compares the ways over the four neighbours and sends the robot the shortest one.
+439:text:60C EWTrobotpatrolB_findRouteCost # Recursive search over at most five more points for the point nearest to the player.
+439:text:88C EWTrobotpatrolB_loadNetwork # Collects up to 24 connected curve points and sorts them by id. No caller.
+439:text:A60 EWTrobotpatrolB_addPoint # Adds a curve point and its neighbours to the list, recursive.
+439:text:BA0 EWTrobotpatrolB_findTwoNearest # The two curve points nearest to an object.
+439:text:D10 EWTrobotpatrolB_getDistance # Distance between a curve point and an object.
+439:text:D7C EWTrobotpatrolB_findPoint # Binary search for a curve point by its id.
+440:text:940 MMP_barrel_explode # Sound, explosion (smaller from the fourth barrel at a time), light effect and a large hit radius.
+441:text:2B4 MMP_levelcontro_seqCallback # Events 1 and 2 change weather and light; runs the normal control as well.
+442:text:298 MMP_moonseedbus_seqCallback # Event 1 sets the done bit, event 2 bursts with 40 particles.
+443:text:9C8 MMP_asteroid_re_seqCallback # Events 0 to 4: stars, light, model and bit 0x87B of the asteroid's fall.
+445:text:628 MMP_moonrock_setOnGeyser # Rock put on or taken off a MMP_gyservent: bits of the vent, floating and the counts 0x88C and 0x894.
+445:text:A8C MMP_moonrock_checkOtherRock # Sets a flag of carryable while another moon rock is within 40 units.
+448:text:938 CCcage_placeContent # Moves one of the two objects in the cage with the swinging cage.
+448:text:A34 CCcage_hitGround # Straightens the cage 50 below its place and emits nine dust particles.
+448:text:B5C CCcage_push # Tilts the cage by the player's side and makes the swing 20 times stronger.
+449:text:2B8 CClightfoot_seqCallback # When spoken to, stops the sequence and sets bits 0x3B0 and 0x1D7.
+450:text:160 CCspellpage_seqCallback # Event 1 sets bit 0x1D7 and shows hud item 0x1D for 100 ticks.
+451:text:234 CCbeacon_seqCallback # Event 1 sets the beacon's bit and takes one item off count 0x3D5.
+451:text:308 CCbeacon_scrollTexture # Scrolls the texture at the beacon's speed.
+452:text:53C CCfirecrystal_createInner # Creates a CCfirecrystalin at its place with three bytes of settings.
+452:text:614 CCfirecrystal_seqCallback # Random opacity 100 to 156 each frame.
+454:text:AB0 CCgrubBlue_startCrawl # Animation 1 or 2 by speed, state 1.
+454:text:BE8 CCgrubBlue_keepCurveAhead # Advances the curve point up to five times while the grub is close to it.
+454:text:CEC CCgrubBlue_moveTowards # Moves a step towards a point, returns the direction.
+454:text:DC4 CCgrubBlue_stateCrawl # State 1: crawls; after 300 ticks looks around or hides, by the distance of the player.
+454:text:104C CCgrubBlue_crawlTimed # Crawls along the curve for 300 ticks, then starts a new crawl at random speed.
+455:text:6BC CChightop_seqCallback # Runs the normal control during sequences.
+457:text:298 CCkrazoabright_allDark # All six symbols to brightness 0.
+457:text:2F8 CCkrazoabright_restore # Plays sequence 0 at its end and takes the six symbols from their bits.
+457:text:420 CCkrazoabright_updatePuzzle1 # Four switches toggle groups of the six symbols; all lit plays sequence 0 and goes to state 2.
+457:text:728 CCkrazoabright_waitForBits # State 2: with bits 0x41E and 0x604 set starts sequence 1 and goes to state 3.
+457:text:808 CCkrazoabright_updateFade # State 3: fades symbols to their bits; all dark starts sequence 3 and state 4.
+457:text:AAC CCkrazoabright_updatePuzzle2 # State 4: same switches with other groups; all lit plays sequence 5.
+457:text:E3C CCkrazoabright_seqCallback # Events 1 and 2 fade all symbols in or out within 60 ticks.
+457:text:12AC CCkrazoabright_setBrightness # Writes six values to the textures of the block shapes with the symbol numbers.
+457:text:140C CCkrazoabright_updateFinalGlow # From bit 0x3AC on fades in the block shapes with number 11.
+459:text:214 CCkrazoaTablet_seqCallback # Event 1: tablet placed, bit set and one item less; event 2: taken out again.
+459:text:3F8 CCkrazoaTablet_areAllPlaced # True once when bits 0x238 to 0x23A are all set.
+459:text:48C CCkrazoaTablet_updateGlow # Pulsing texture while placed, fades out otherwise.
+461:text:330 CCsandwormBoss_updateIntro # Finds its partners; bits 0x1EB and 0x1EC switch groups and start the fight with sequence 4.
+461:text:564 CCsandwormBoss_startFight # State 4, visible, can be hit and does damage.
+461:text:5E0 CCsandwormBoss_updateFight # States 4 to 15: watches, attacks the player, hunts Kyte, eats barrels, dies.
+461:text:1030 CCsandwormBoss_startIdle # State 4 with animation 5.
+461:text:1090 CCsandwormBoss_startAttack # Attack animation: 0x100 within 90 units, else one of three; one of four sounds.
+461:text:1250 CCsandwormBoss_startHunt # State 9 with animation 15: goes after the sidekick.
+461:text:12B0 CCsandwormBoss_turnTo # Turns by at most 0x1000 a frame towards an object.
+461:text:1384 CCsandwormBoss_moveTo # Moves at a speed towards a point and stops on it.
+461:text:14B0 CCsandwormBoss_checkExplosion # Hit by an explosion (type 15): sequence 0 and the death state 14.
+461:text:1540 CCsandwormBoss_throwSand # Two particles 0x3DE around it while flag 2 is 0.
+461:text:1AE4 CCsandwormBoss_seqCallback # Events 1 to 3: sand on, value 3, turn to the player.
+466:text:C50 MMSH_Shrine_seqCallback # Sequence events: sky, music, bits and the next state; state 8 ends on any button or movement.
+466:text:1140 MMSH_Shrine_handleMessages # Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+469:text:1454 ECSH_Shrine_getStage # Export for the cups: field 0x10 of the running shrine.
+469:text:1484 ECSH_Shrine_getCupPos # Export: target position of a cup after the shuffling so far.
+469:text:14F4 ECSH_Shrine_getCupState # Export: state 0x16 and the number of the cup with the prize (0x1A).
+469:text:152C ECSH_Shrine_setCupPos # Export: a cup writes its position back.
+469:text:1590 ECSH_Shrine_chooseCup # Export: notes if the chosen cup is the right one.
+469:text:15E0 ECSH_Shrine_seqCallback # Sequence events: sky, music, camera, bits and the next state.
+469:text:193C ECSH_Shrine_handleMessages # Messages 0x30005 and 0x30006 set field 0x08 to -3 or 16.
+472:text:1024 GPSH_Shrine_seqCallback # Sequence events; stops the sequence of state 3 when the player walks away.
+475:text:654 GPSH_flybaddie_nextCurvePoint # Shifts the four spline points and adds a new one at a random angle around its centre.
+475:text:7F8 GPSH_flybaddie_shoot # Creates a projectile that flies to 20 above the player's position.
+476:text:364 GPSH_Colrise_seqCallback # Only sets two fields of the sequence.
+477:text:D1C DBSH_Shrine_seqCallback # Sequence events: sky, music, camera, bits and the next state.
+477:text:10A0 DBSH_Shrine_handleMessages # Messages 0x30005 and 0x30006 within 200 units set field 0x06 to -3 or 16.
+478:text:6B0 DBSH_Symbol_seqCallback # Test of strength: hammering A pushes the symbol forward against Krystal's double, against a timer.
+481:text:C10 NWSH_Shrine_seqCallback # Sequence events; in state 3 shakes the camera at random and checks bits 0x5BE and 0x1CB.
+481:text:1084 NWSH_Shrine_handleMessages # Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+486:text:D90 CCSH_Shrine_seqCallback # Sequence events; in state 7 A goes on to state 8, B stays in 7.
+488:text:C90 WGSH_Shrine_seqCallback # Sequence events: sky, music, bits and the next state.
+490:text:8A4 WGSH_flybaddie_shoot # Creates a WGSH_projball that flies to 20 above the player's position.
+494:text:2CC NWtree_seqCallback # Events 1 to 3 emit snow and splinter particles, by kind of tree.
+495:text:158 NWgeyser_seqCallback # Scrolls the water textures; bit 0x0A asks for the sequence to go on.
+413:text:470 IMAnimSpaceCraf_isThrusterOn # Tests bit n of the thruster bits.
+413:text:4A4 IMAnimSpaceCraf_getFlag4 # Flag 4 of the state; toggled by a sequence event.
+413:text:4BC IMAnimSpaceCraf_setThrusterBrightness # Sets the grey colour of texture n + 2 from a number 0 to 1 (at least 1).
+496:text:84C NWmammothhelp_seqCallback # Event 3 sets bit 0x5A0; keeps the animation running.
+496:text:980 NWmammothhelp_updateSleep # At night: lies down, sleeps and wakes (animations 4 to 6), with sounds.
+496:text:CC4 NWmammothhelp_lookAtPlayer # Looks at the player when he is within 200 units.
+496:text:D5C NWmammothhelp_setupItemQuest # Kind 0: stage 0, looks at the player.
+496:text:D80 NWmammothhelp_updateItemQuest # Kind 0: talks by stage; wants item 0x576 twice (bit 0x578); sleeps at night.
+496:text:11C4 NWmammothhelp_setupTurning # Kind 2: only sets the flags to look at the player.
+496:text:11E0 NWmammothhelp_updateTurning # Kind 2: now and then plays animation 1 towards where the player is going.
+496:text:174C NWmammothhelp_setupWalker # Kinds 1 and 3: finds the path; sequence list by bits 0x22B, 0x123, 0x9E.
+496:text:1980 NWmammothhelp_updateWalker # Kinds 1 and 3: walks along the path, stops when the player is near, sleeps at night.
+496:text:1CA0 NWmammothhelp_setupWeedEater # Kind 4: stage from bit 0x115, count of weeds from 0x48B.
+496:text:1D68 NWmammothhelp_updateWeedEater # Kind 4: collects 12 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102.
+496:text:22E4 NWmammothhelp_setupKind5 # Kind 5: only sets the animation list and speeds.
+496:text:2318 NWmammothhelp_emptyUpdateKind5 # Kind 5 has no logic of its own.
+497:text:610 NWtricky_seqCallback # Lesson for the sidekick: turns on its commands and waits until C button and A are pressed.
+500:text:2C0 SHVineDoor_toggleSideBit # On opening and when shut: toggles the bit for the side of the door the camera is on.
+502:text:910 SHbluemushroom_findFleeAngle # Angle away from the player; tries steps of 20 degrees when a wall is in the way.
+502:text:C70 SHbluemushroom_getCurveAngle # Keeps the path point ahead and returns the angle to it.
+502:text:D74 SHbluemushroom_updateState # Watch, sneak off, flee, stunned (240-300 ticks), collected.
+503:text:DE4 SHkillermushroo_reset # Back to the placement with a random tilt; small, for growing again.
+504:text:5C8 SHrocketmushroo_stateHidden # State 1: waits for the timer or bit and for the player to be 80 units away.
+504:text:70C SHrocketmushroo_stateGrow # State 2: grows with sound 0x8A3, then idle.
+504:text:86C SHrocketmushroo_stateFire # State 3: sends off a spore at half of the animation (sound 0x8A1).
+504:text:970 SHrocketmushroo_stateBurst # State 4: after a hit; throws bits about, then hidden.
+504:text:A40 SHrocketmushroo_stateIdle # State 0: waits a random time, then fires.
+504:text:B08 SHrocketmushroo_setState # Sets the state and marks it as new.
+504:text:B78 SHrocketmushroo_spawnSpore # Creates an SHspore (id 0x198) on top.
+504:text:CF8 SHrocketmushroo_spawnBits # Creates five SHmushroombit objects; sets the bit of an object close by.
+504:text:104C SHrocketmushroo_reset # Back to the placement position with a random turn.
+504:text:114C SHrocketmushroo_isPlayerFar # Player more than 80 units away.
+505:text:750 SHspore_updateDrift # Random heading inside the allowed angle and speed 0.5 to 1.0, reached slowly.
+505:text:A00 SHspore_startGust # Random time, heading and strength (0.9 to 1.3) of a gust.
+507:text:4F8 SHqueenearthwal_seqCallback # Events 3 and 4: next stage, bits 0x486/0x487, act 0xB of map 4, warp 0x51.
+508:text:584 SHthorntail_updateShadowPos # Puts the position from the object's matrix into its shadow data.
+508:text:608 SHthorntail_findCurvePoint # Nearest path point of kind 0x1D with a given number.
+508:text:8CC SHthorntail_seqCallback # Sequence callback: keeps the current animation going; no events of its own.
+508:text:9B8 SHthorntail_setupKind1 # Kind 1: uses bit 0xBF, then the common start.
+508:text:A04 SHthorntail_initWander # Start point by the bit, random times to graze and sleep.
+508:text:B40 SHthorntail_updateKind1 # Calls the function for the act; only act 1 does something.
+508:text:BEC SHthorntail_updateWander # Walks between path points, grazes, sleeps; talks when activated.
+508:text:19E0 SHthorntail_emptyKind1Act2 # Empty.
+508:text:19F4 SHthorntail_emptyKind1Act3 # Empty.
+508:text:1A08 SHthorntail_emptyKind1Act4 # Empty.
+508:text:1A1C SHthorntail_setupKind2 # Kind 2: calls initWanderKind2.
+508:text:1A58 SHthorntail_initWanderKind2 # As initWander, with bit 0x14 and other sequences.
+508:text:1C48 SHthorntail_updateKind2Act1 # Wanders; in state 0xA offers the sidekick a job and sets the bit once it is done.
+508:text:1D70 SHthorntail_emptyKind2Act2 # Empty.
+508:text:1D84 SHthorntail_emptyKind2Act3 # Empty.
+508:text:1D98 SHthorntail_emptyKind2Act4 # Empty.
+508:text:1DAC SHthorntail_setupKind3 # Kind 3: uses bit 0x8D4.
+508:text:1DF8 SHthorntail_initWanderKind3 # initWander with its own sequence.
+508:text:1E4C SHthorntail_updateKind3 # As kind 1, then its own function for the act (all empty).
+508:text:1F28 SHthorntail_emptyKind3Act1 # Empty.
+508:text:1F3C SHthorntail_emptyKind3Act2 # Empty.
+508:text:1F50 SHthorntail_emptyKind3Act3 # Empty.
+515:text:448 SHswapstone_seqCallback # Events: change player, return to warps, warp 0x56, options menu 0x10.
+515:text:A8C SHswapstone_endCallback # Asks for menu 1.
+515:text:AD4 SHswapstone_checkChoice # Conditions 20 to 24 of the sequence: stick left, right or up, by the option flags.
+515:text:C04 SHswapstone_getSpirit # Which of the four spirit bits the player has; other bits for Sabre and Krystal.
+515:text:D0C SHswapstone_hasItem # Bit 0x2E8 or 0x123 is set.
+516:text:0 SC_lightfoot_initStates # Fills the tables of six animation and three logic states.
+516:text:538 SC_lightfoot_seqCallback # Holds the sequence while a field of the baddie state (0x3B4) is not 0.
+516:text:570 SC_lightfoot_updateFsm # Finds angle and distance to the player and runs the state machine.
+516:text:704 SC_lightfoot_playEventSounds # Sounds 0x78F to 0x792 and 0x243 by animation events; event 0x800 hits the player.
+516:text:A74 SC_lightfoot_throwObject # Creates one of two objects and throws it to where the player is.
+516:text:C08 SC_lightfoot_stateIdle # Plays one of seven random animations and looks at the player.
+516:text:DA0 SC_lightfoot_stateTurn # Turns to the player (animations 0x10 and 0x11).
+516:text:F6C SC_lightfoot_stateFlee # Runs from the player and turns away from walls; removes itself after a time if told.
+516:text:13A4 SC_lightfoot_stateAnimList # Plays 13 animations in order at its place, sets its bit, then state 4.
+516:text:154C SC_lightfoot_stateIdleAtHome # Back at its placement; one of four random animations.
+516:text:16A0 SC_lightfoot_stateRunAbout # Cries out, turns about 195 degrees left or right and runs.
+516:text:1888 SC_lightfoot_logicAvoidPlayer # Idle, turn or flee by the distance; bit 0x61C leads to logicTalk.
+516:text:19EC SC_lightfoot_logicTalk # Turns to the player; when activated plays sequences 0 to 2 in turn.
+516:text:1B8C SC_lightfoot_logicWork # Runs its animation list by a bit; at another bit runs about six times and vanishes.
+517:text:0 SC_babylightfoo_initStates # Fills the tables of two animation states and one logic state.
+517:text:2FC SC_babylightfoo_seqCallback # Holds the sequence while a field of the baddie state (0x3B4) is not 0.
+517:text:334 SC_babylightfoo_updateFsm # Finds angle and distance to the player and runs the state machine.
+517:text:4AC SC_babylightfoo_stateIdle # Plays one of seven random animations and looks at the player.
+517:text:628 SC_babylightfoo_stateTurn # Turns to the player (animations 0xD and 0xE).
+517:text:7C4 SC_babylightfoo_logicTalk # Turns to the player; when activated plays sequences 0 and 1 in turn.
+518:text:0 SC_chieflightfo_initStates # Fills the tables of three animation and two logic states.
+518:text:424 SC_chieflightfo_seqCallback # Event 1 sets a flag; in act 9 the A button ends it and sets bit 0x60E.
+518:text:5D0 SC_chieflightfo_updateFsm # Starts its sequence once, then runs the state machine.
+518:text:7B0 SC_chieflightfo_playEventSounds # Sounds 0x78F to 0x792 by animation events.
+518:text:92C SC_chieflightfo_setLevelState # Finds SC_levelcontrol and passes the state to its export 7.
+518:text:9F4 SC_chieflightfo_stateIdle # Plays one of seven random animations and looks at the player.
+518:text:B7C SC_chieflightfo_stateTurn # Turns to the player (animations 0x10 and 0x11).
+518:text:D1C SC_chieflightfo_stateFlee # Runs from the player and turns away from walls.
+518:text:F94 SC_chieflightfo_logicAvoidPlayer # Idle, turn or flee by the distance; bit 0x61C leads to logicTalk.
+518:text:1100 SC_chieflightfo_logicTalk # When activated plays sequence 1, or 2 once bit 0x7CF is set.
+519:text:660 SC_levelcontrol_setState # 1, 5: start a timer and music; 3: back to day or night music.
+519:text:8A4 SC_levelcontrol_getState # Returns the state set by setState.
+519:text:8B4 SC_levelcontrol_enterMap # On entering the map: moves the act on by bits and spirits, sets sky and music.
+519:text:BBC SC_levelcontrol_updateSky # Day or night music and light; one of 28 sets of sky effects, a new one each day.
+519:text:11FC SC_levelcontrol_checkWarp # Bit 0x2B5 set for the first time: warp 0x50.
+519:text:12D8 SC_levelcontrol_seqCallback # Event 1 sets state 6; keeps the control function running.
+520:text:914 SHBirchTree_dropLeaves # Lets a number of leaves fall, of the kinds allowed by a mask.
+520:text:BAC SHBirchTree_playNote # SC_MusicTree: each tree has its own sound and sets bit 0x7A or 0x7D to 0x7F.
+520:text:EA4 SHBirchTree_updateFruit # Keeps three fruits in place; replaces those that have gone.
+520:text:FB4 SHBirchTree_spawnFruit # Creates a fruit (id 0x210) at place n of the tree.
+521:text:4C8 SC_totempole_findLevelControl # Finds the SC_levelcontrol object.
+523:text:6E8 SC_golden_nugge_updateFall # Falls and bounces on the ground with a sound; can be put down at once.
+523:text:A2C SC_golden_nugge_collect # Sets its bit, counts up a second one and hides.
+523:text:AF8 SC_golden_nugge_startFall # Sets the flag that lets it fall.
+523:text:B10 SC_golden_nugge_setPosition # Copies the position of another object.
+525:text:684 SC_totempuzzle_isSolved # Counts the pieces that are set right; true at five.
+525:text:81C SC_totempuzzle_seqCallback # Holds the sequence until bit 0x639 (solved) is set.
+527:text:3A4 SC_totembond_seqCallback # Event 1 starts the game with camera 0x56; 2 and 3 set the level state.
+527:text:510 SC_totembond_spawnTargets # Four SC_lightfootSpe and four flames in a circle around the pole.
+527:text:7F8 SC_totembond_startGame # Hides the pole, creates the targets, sets the restart point.
+527:text:960 SC_totembond_endGame # Normal camera back; bit 0x2BC if the game was won.
+527:text:A70 SC_totembond_chooseTarget # Random one of the targets that are left; true if none is.
+527:text:B80 SC_totembond_setLevelState # Finds SC_levelcontrol and passes the state to its export 7.
+528:text:46C SC_totemstrengt_seqCallback # Pushing match with the muscle lightfoot: A button against its growing strength.
+528:text:F44 SC_totemstrengt_setLevelState # Finds SC_levelcontrol and passes the state to its export 7.
+529:text:6A0 DIMLavaBall_isAtRest # Flag 0x10: down in the lava and free to be launched again.
+529:text:6B8 DIMLavaBall_launch # Back to the generator; new speeds up and forward from the arguments.
+529:text:7F8 DIMLavaBall_spawnDebris # Creates six DIMLavaDebris objects.
+529:text:8D0 DIMLavaBall_initDebris # DIMLavaDebris: random direction, smaller size, 75 ticks of life.
+529:text:9AC DIMLavaBall_updateDebris # DIMLavaDebris: flies, spins and falls with particles until its time is up.
+530:text:4FC DIMLavaBallGene_startLight # Starts the first light action for a ball; true if it did.
+530:text:59C DIMLavaBallGene_endLight # Starts the second light action for a ball that comes down.
+531:text:5D8 DIMLogFire_melt # Takes the amount from its counter; true when it is used up.
+531:text:608 DIMLogFire_seqCallback # Event 1 toggles the smoke and sound, 2 sets bit 0x2E, 3 ends the fire.
+531:text:7E4 DIMLogFire_updateSound # Fire sound 0x1D3 within 150 units of the player.
+531:text:8E8 DIMLogFire_emptyUnused # Empty; no callers.
+535:text:278 DIMIceWall_melt # Takes the amount from its counter; true when it is used up.
+537:text:A94 DIMCannon_seqCallback # The player works the cannon: stick turns, hold A to raise, let go to fire, Z ends.
+537:text:DAC DIMCannon_aimAt # Works out the angle for the target's distance and turns the gun; fires when in line.
+537:text:1150 DIMCannon_fire # Creates a DIMCannonBall at the muzzle and starts the wait for the next one.
+537:text:1314 DIMCannon_setupBall # DIMCannonBall: speeds from the placement.
+537:text:1430 DIMCannon_updateBall # DIMCannonBall: flies until it hits something or 1200 ticks are over.
+537:text:1640 DIMCannon_freeBall # DIMCannonBall: frees its effects.
+537:text:16AC DIMCannon_explode # Creates a DIMExplosion where the ball is.
+538:text:238 DIMLavaSmash_seqCallback # Holds the sequence until a DIMLavaBall hits it while its bit is set.
+538:text:39C DIMLavaSmash_showBroken # Hides the whole polygon group of the map block and shows the next one.
+539:text:368 DIMBridgeCogMai_seqCallback # Event 1 sets the bit from the placement.
+540:text:1CC DIMDismountPoin_playSide # Plays sequence 0 or 1 by the side of the plane the player is on; returns it.
+540:text:28C DIMDismountPoin_playOtherSide # Plays sequence 2 or 3 for the opposite side.
+543:text:4DC DIMMagicBridge_seqCallback # Makes the parts of the bridge appear one after the other.
+543:text:648 DIMMagicBridge_scrollTextures # Scrolls 20 textures and moves on the wave.
+543:text:7A8 DIMMagicBridge_updateVertices # Waves the vertices sideways and sets their visibility by part.
+545:text:4A4 DIMTent_drawBurning # Draws the burn line that moves up the tent, with fire particles; fades it out.
+547:text:4C8 GP_LevelControl_enterMap # Starts music 0xEE and the sky; bit 0x773 in act 3.
+547:text:58C GP_LevelControl_initSky # Starts three sky effects.
+548:text:41C GPBoneHead_seqCallback # Events: 2 create bone dust, 3 end when it is all taken, 4 give what was drawn.
+548:text:6E8 GPBoneHead_updateAwake # Eyes glow and it wakes or sleeps by day and time; draws a random gift when activated.
+548:text:F18 GPBoneHead_spawnBoneDust # Creates six BoneDust objects around it.
+548:text:1110 GPBoneHead_updateBoneDust # Turns the bone dust around it; particles on the player when one is taken.
+548:text:13AC GPBoneHead_isAllTaken # True when no object of the list is left.
+548:text:1460 GPBoneHead_playAnimEvents # Plays the sounds of the animation events; returns the last step event.
+549:text:264 GP_ShrinePillar_seqCallback # set as the object's sequence callback; steps the pillar's state on game bits, sequence events and hits
+551:text:294 WGsunDialVane_seqCallback # sequence callback; waits for the A button near the player (dist < 0xBB8) before the sequence goes on
+552:text:258 WGboulder_rollAlongCurve # pulls the boulder to the curve point, spins it by its speed and bounces it off the ground
+554:text:254 DIM2Conveyor_moveObject # export 7; moves a given object by the belt's direction and speed
+555:text:B20 DIM2FlameBurst_updateLight # sets the range of its light and starts it again with the change flags on
+556:text:844 DIM2SnowBall_findLavaControl # walks the object list for id 0xD6, DIM2LavaControl
+557:text:4D0 DIM2PathGenerat_getPath # export 7; gives pointers to the spline arrays (x, y, z, attributes) and returns the point count
+558:text:294 DIM2PrisonMammo_updateFocusPoint # puts the point (0, -30, -20) of the object into field 0x20 of its 0x64 record (shadow)
+558:text:3E4 DIM2PrisonMammo_seqCallback # sequence callback; sets state 2 and keeps the point up to date
+558:text:4A0 DIM2PrisonMammo_logicChoose # first entry of the logic table; picks the state from the placement and bits 0x224 and 0x2C3
+558:text:544 DIM2PrisonMammo_stateTalkable # animation 5; sets bit 0x223 when the player presses A at it
+558:text:654 DIM2PrisonMammo_stateIdle # animation 0, cannot be activated (flag 8 in 0xAF)
+558:text:728 DIM2PrisonMammo_stateRandomAnim # plays one of two animations from a table, -1 (state before) when it is over
+558:text:808 DIM2PrisonMammo_emptyState # returns 0
+563:text:190 DIM2LavaControl_cool # export 7, called when a snowball falls into the lava; counts down and sets the bit at 0
+563:text:244 DIM2LavaControl_applyLevel # passes count/total to the nearest object of group 0x1D and sets one of four light effects
+565:text:0 DIM_Boss_initStates # fills the tables of 12 movement and 6 logic states
+565:text:9C4 DIM_Boss_getState # export 7; returns the movement state number
+565:text:9D4 DIM_Boss_emptyExport8 # does nothing
+565:text:9E4 DIM_Boss_seqCallback # sequence callback; events switch groups, music, effects and end the fight
+565:text:1178 DIM_Boss_updateHeldObject # copies its parent field 0x30 to the object it holds (0xC8)
+565:text:119C DIM_Boss_fight # per frame during the fight: weak-spot light timer, target messages, both state machines
+565:text:14F8 DIM_Boss_handleHit # checks if the hit counts in this phase, else sparks; takes a life, music by lives left, states 10/11
+565:text:1BC8 DIM_Boss_stepSound # on an animation event plays a sound of a table and sets the flags for dust and shaking
+565:text:1C84 DIM_Boss_updateEffects # glow, particles and camera shaking for the flags in data_B0
+565:text:2550 DIM_Boss_updateAttachPoints # from print: foot dust, breath particles and reads the attach points for the other effects
+565:text:2AE4 DIM_Boss_createLight # creates an LFXEmitter (0x263) with number 0x141 at a position and keeps it
+565:text:2C20 DIM_Boss_spit # creates a DIM_BossSpit (0x290) at a point with a given speed
+565:text:2CE8 DIM_Boss_stateIdle # movement state 0: animation 1, no speed
+565:text:2D78 DIM_Boss_stateWalk # movement state 1: animation 2, moves with it and turns to the player
+565:text:2E48 DIM_Boss_stateTurn # movement state 2: turn animation picked by the angle to the target
+565:text:2F70 DIM_Boss_stateStomp # movement state 3: one of two attack animations, the event shakes the camera
+565:text:3130 DIM_Boss_stateSpit # movement state 4: animation 0x11; its event makes the boss spit
+565:text:32C0 DIM_Boss_stateSpitFast # movement state 5: same animation as state 4 but five times as fast
+565:text:3444 DIM_Boss_stateBreath # movement state 6: animation 0x12 with breath particles from the mouth, then state 7
+565:text:3598 DIM_Boss_stateAfterBreath # movement state 7: animation 0x13, comes after the breath
+565:text:36B0 DIM_Boss_stateRoar # movement state 8: one of two standing animations with roar sounds, chosen from afar
+565:text:380C DIM_Boss_stateSlam # movement state 9: attack against a near player; strong shake, sets bit 0x26B
+565:text:394C DIM_Boss_stateHitPhase1 # movement state 10: set by a counted hit in the first fight, starts the light timer
+565:text:3AB8 DIM_Boss_stateHitPhase2 # movement state 11: set by a counted hit in the second fight, speed by lives left
+565:text:3C40 DIM_Boss_logicChoosePhase # logic state 0: goes to the logic state for the phase in 0x3B6
+565:text:3CB8 DIM_Boss_logicEndAnim # logic state 1: movement state 0 when the animation is over
+565:text:3D14 DIM_Boss_logicWaitAnim # logic state 2: goes to state 0 when the animation is over
+565:text:3D3C DIM_Boss_logicEnd # logic state 3: clears target, frees the player's camera lock and sets the end bits
+565:text:3EA4 DIM_Boss_logicFightPhase1 # logic state 4: picks attacks by angle and distance for the fight outside
+565:text:41A8 DIM_Boss_logicFightPhase2 # logic state 5: picks attacks from three fixed lists of seven, one per life left
+567:text:0 DIM_BossTonsil_initStates # fills the tables of 2 movement and 2 logic states
+567:text:6CC DIM_BossTonsil_getState # export 7; returns the movement state number
+567:text:6DC DIM_BossTonsil_emptyExport8 # does nothing
+567:text:6EC DIM_BossTonsil_seqCallback # sequence callback; events set light effects and group 0x1C/1, beats the heart sound
+567:text:AE4 DIM_BossTonsil_fight # per frame: timers, beat sound, hits, and both state machines
+567:text:EC8 DIM_BossTonsil_handleHit # counts hits by the player's weapon in bit 0x20C; hits 3 and 7 end a round
+567:text:11FC DIM_BossTonsil_stateIdle # movement state 0: animation 0
+567:text:126C DIM_BossTonsil_stateHit # movement state 1: swing animation by the side of the player, sound and shake
+567:text:14C8 DIM_BossTonsil_logicIdle # logic state 0: sets movement state 0
+567:text:1524 DIM_BossTonsil_logicHit # logic state 1: sets movement state 1 and ends with its animation
+568:text:604 DIM_BossGutSpik_returnZeroExport7 # returns 0
+568:text:614 DIM_BossGutSpik_emptyExport8 # does nothing
+568:text:624 DIM_BossGutSpik_moveOnCurve # swims along its curve, slower in bends; without the curve it turns to the player
+568:text:8EC DIM_BossGutSpik_bob # springs its height back to the rest height with a sine, and its roll to 0
+568:text:A9C DIM_BossGutSpik_makeRipple # particle 0x32B behind it when it moves slowly near its rest height
+570:text:2AC DIM_BossSpit_createLight # creates an LFXEmitter (0x263) with number 0x145 that follows it
+570:text:360 DIM_BossSpit_fly # falls and spins, moves its light, trail particles
+570:text:53C DIM_BossSpit_explode # after the impact: burst, shake, growing hit radius, fades and deletes itself
+571:text:1C4 DIMbosscrackpar_seqCallback # sequence callback; two particle effects while its bit is set
+572:text:5C8 SB_Galleon_addDamage # export 7, called when a propeller, a gun or the head is hit; counts up
+572:text:68C SB_Galleon_getDamage # export 8; returns the number of hits that counted
+572:text:69C SB_Galleon_getPhase # export 9; phase 0x29, or -2/-1 while the guns have to stay in
+572:text:700 SB_Galleon_getSeqMode # export 10; returns 0x80, which sequence events and the last three hits set; the head reads it
+572:text:710 SB_Galleon_getAttackDelay # export 11; 540 minus 90 per hit in phase 1, else 1600
+572:text:770 SB_Galleon_seqCallback # sequence callback; events set mode, sounds and an effect on the ship's head
+572:text:B5C SB_Galleon_seqMoveCallback # set as 0xF4 of the sequence; copies the position to 0x2C-0x34
+572:text:B88 SB_Galleon_rockAtAnchor # rolls the ship with creaking sounds, starts sequence 1 on bit 0x9F
+572:text:EAC SB_Galleon_updateBattle # the whole flying fight: phases 0-8, movement around the Cloudrunner, taunts, end
+573:text:1224 SB_Cloudrunner_seatRider # makes itself the rider's parent, clears the rider's place and calls the player's export for the pose
+573:text:12CC SB_Cloudrunner_seqCallback # sequence callback; event 1 moves the player over to the ship, event 2 starts the wind
+573:text:14BC SB_Cloudrunner_seqMoveCallback # set as 0xF4 of the sequence; takes over position and turn for flying on
+573:text:14FC SB_Cloudrunner_getFlightPosition # export 7; gives the position 0x38-0x40, which the Galleon follows
+573:text:1520 SB_Cloudrunner_getBallEffect # export 8; returns the effect DLL 0x1021, which the CloudBall starts
+573:text:1530 SB_Cloudrunner_getField56 # export 9; returns 0x56 (0x7FFF at the start), an angle that the CloudBall compares
+573:text:1540 SB_Cloudrunner_getSpeed # export 10; gives 0x5C and 0x60, by which the balls are shifted
+573:text:155C SB_Cloudrunner_callShipExport8 # export 11; calls export 8 of the Galleon (number of hits) and drops the result
+578:text:408 SB_FireBall_trail # starts one particle 0x9D and three 0xA1 each frame
+581:text:87C SB_KyteCage_seqCallback # sequence callback; events 1 and 2 set the state in field 4
+582:text:FC SB_SeqDoor_seqCallback # sequence callback; leaves bit 0 of the flags to itself, does nothing else
+583:text:38C SB_CageKyte_seqCallback # sequence callback; counts a timer down, cannot be activated
+586:text:130 SB_Lamp_seqCallback # sequence callback; light by the player's distance, glow drawn if the depth buffer shows it is not hidden
+587:text:548 generalscales_handleSeqCommand # reads the command 0-4 of the sequence record (0x8D): starts, opens or closes the light with sounds
+587:text:75C generalscales_drawBeam # draws two mirrored cones of light whose length bss_0 grows or shrinks, and particles at the ends
+590:text:678 SB_ShipShadow_seqCallback # sequence callback; events set the ship's state 10-13, map groups and light effects
+592:text:328 WLseqobject_seqCallback # sequence callback; event 1 flips a byte
+593:text:7F0 WL_deaddino_seqCallback # sequence callback; event 1 sets bit 0xBD, after which it dissolves
+593:text:8E4 WL_deaddino_emptyFunction # does nothing, no caller
+593:text:8EC WL_deaddino_createMagic # creates a MagicDustMid (0x2CD) above it when it has dissolved
+596:text:678 WL_PressureSwit_seqCallback # sequence callback; only sets the flags
+597:text:428 dll597_checkPickup # A pressed at it and not carried: sets the carry values 0 and 0x28 and returns 1
+598:text:364 WM_Wizard_seqCallback # sequence callback; hands on to one function per act of the map
+598:text:470 WM_Wizard_seqCallbackAct1 # act 1: events set bit 0xD0 or give the player 5 of something
+598:text:62C WM_Wizard_seqCallbackAct4 # act 4: only switches activation off
+598:text:650 WM_Wizard_seqCallbackAct6 # act 6: event 1 sets bit 0x314 once two items were given
+598:text:72C WM_Wizard_controlAct1 # act 1: stands, speaks at random times, starts sequence 1 or 2 when A is pressed
+598:text:A20 WM_Wizard_controlAct2 # act 2: walks between table places with animations, or takes the item used on him if bit 0x1FC is set
+598:text:1124 WM_Wizard_controlAct4 # act 4: only plays animation 2
+598:text:11C8 WM_Wizard_controlAct6 # act 6: animation by bit 0x2FB; takes the items used on him
+599:text:48C WL_colrise_seqCallback # sequence callback; only sets the flags
+600:text:348 WL_podiumgem_seqCallback # sequence callback; only clears a flag
+601:text:3CC WL_podium_seqCallback # sequence callback; event 1 sets its game bit
+607:text:460 WL_LevelControl_checkShipGone # sets bit 0xD1 and map group 1 when neither Galleon object is in group 7 any more
+607:text:648 WL_LevelControl_checkShipArea # switches map group 1 off when bit 0xD1 is cleared; bit 0x355 only sets a flag
+607:text:7A4 WL_LevelControl_controlAct1 # act 1: sound when all of bits 0xB1-0xB3 are set, ship checks
+607:text:940 WL_LevelControl_controlAct2 # act 2: start bits, sky effects; bit 0x164 adds ten units to the player's object 0xF
+607:text:C50 WL_LevelControl_controlAct3 # act 3: start bits and sky and light effects, once
+607:text:E34 WL_LevelControl_controlAct4 # act 4: sky and light follow the number of bits set in 0x2AA-0x2AF
+607:text:1118 WL_LevelControl_controlAct5 # act 5: deletes objects on bits, sends the player to warp 0x39 on bit 0x2EE
+607:text:14FC WL_LevelControl_controlAct6 # act 6: fills the player's object 0xF once, start bits
+607:text:1788 WL_LevelControl_controlAct7 # act 7: start bits, countdown with bit 0x36D that beats faster, bit 0xA7 flickers
+608:text:158 WM_GeneralScale_seqCallback # sequence callback; events 1-4 open, close or stop the light beam with sounds
+608:text:3B4 WM_GeneralScale_drawBeam # draws two mirrored cones of light whose length grows or shrinks, and particles at the ends
+609:text:8C8 WLFireFly_shiftCurve # moves the four curve points on by one, adds the new point and picks a random time for the piece
+609:text:98C WLFireFly_pickPoint # random next point around its home at 0x54-0x5C
+609:text:ADC WLFireFly_setTarget # export 7; takes a given point as the next curve point instead of a random one
+611:text:4B4 WL_seqpoint_seqCallback # sequence callback; by the point's number events set bits and call the player's export 0xA0
+612:text:17B8 WMinroom_updateSunGlow # glow of the sun: grows when the camera looks at it, tints the screen when near
+615:text:19FC WM_WallCrawler_alignToSurface # tilts the object to the normal at 4-0xC of its state
+615:text:1AC8 WM_WallCrawler_seqCallback # sequence callback; sets state 1
+615:text:1AE8 WM_WallCrawler_remove # deletes it if created by code, else takes it out of the lists and hides it
+618:text:1F0 WM_TransTop_drawBeam # draws a cone of light with the height in its state, which keeps growing to 200
+619:text:8EC VFP_LevelContro_controlAct1 # act 1: start bits once; sets bit 0x8F5 when 0x522 is set and 0x51F and 0x520 are not
+619:text:A08 VFP_LevelContro_controlAct2 # act 2: start bits, once
+625:text:28C VFP_Ladders2_controlSequences # for object 0x548: starts sequence 0 or 1 when one of its two bits is set without the other
+625:text:3C4 VFP_Ladders2_seqCallback # sequence callback; only prints the two bits with diPrintf
+626:text:B7C VFP_stepstone_controlLift1 # VFPLift1: needs bits 0x507-0x50A, then rides 310 up or down by sequences where the player is
+626:text:11AC VFP_stepstone_controlLift2 # VFPLift2 and 3: needs its own bit, then rides 370 or 310 up or down where the player is
+626:text:172C VFP_stepstone_controlObject3C7 # for the object 0x3C7 (VFP_stepstone): starts sequence 0 when the player is near, height limited
+628:text:7F4 VFPLavaBlock_controlSlide # moves 120 to and fro along z while its bit is set, else back to its place
+629:text:23C VFP_DoorSwitch_controlSwitch # turns; when its bit is set: sound, 39 particles and an effect of DLL 0x1003
+629:text:3D4 VFP_DoorSwitch_controlLiftIndicator # VFP_LiftIndicat (0x3E7): second model when its bit is set
+630:text:4B4 VFP_seqpoint_seqCallback # sequence callback; clears the events, does nothing else
+631:text:2C4 VFPDragBreath_controlHead # type 0: heads shoot in turn (six) every 400 frames until bit 0x522 is set
+631:text:5E4 VFPDragBreath_controlHitSwitch # type 1: flames while its bit is set, a hit flips the bit
+631:text:754 VFPDragBreath_controlShot # VFPDragBreath (0x3C5): the shot flies for 120 frames, then goes
+631:text:80C VFPDragBreath_controlHeadPattern # type 2: four heads shoot in a rhythm (0, 600, 0, 1900) until its bit is set
+633:text:1B8 VFP_PodiumPoint_checkItem # starts sequence 0 and sets its bit when the item for the act is used within 100
+633:text:324 VFP_PodiumPoint_seqCallback # sequence callback; event 1 sets bit 0x514, 0x515 or 0x516 by the act
+634:text:280 VFP_flamepoint_takeDamage # export 7; takes an amount from its strength, returns 1 when used up
+635:text:224 VFP_lavapool_updateBubble # swells and shrinks with a sine, new random size and speed each time, scrolls the textures
+637:text:204 VFP_SpellPlace_checkItemAct1 # act 1: item 0x123 used here sets its bit
+637:text:2E0 VFP_SpellPlace_checkItemAct2 # act 2: item 0x83B used here sets its bit
+638:text:5E4 DFP_LevelContro_getCode # export 7; copies the nine random numbers (1-4) of the code
+638:text:62C DFP_LevelContro_seqCallback # sequence callback; counts a timer down and tells the player's export 0x124 with bit 0x51E
+638:text:6C4 DFP_LevelContro_controlAct1 # act 1: new random code of three when bit 0x635 is set, map groups 4 and 6
+638:text:B2C DFP_LevelContro_controlAct2 # act 2: as act 1 with a code of six
+638:text:ECC DFP_LevelContro_controlAct3 # act 3: as act 1 with a code of nine
+642:text:4B4 DFP_seqpoint_seqCallback # sequence callback; event 1 of point type 1 switches map groups 5, 6 and 7 off
+643:text:384 DFP_DoorSwitch2_controlPulsing # object 0x42D: pulses and hums, sinks 33.5 and sets its bit after the item was used
+643:text:6DC DFP_DoorSwitch2_controlItem # object 0x491: sinks 33.5 and sets its bit after the item was used
+643:text:84C DFP_DoorSwitch2_controlBit # object 0x491, type 1: as above, but started by a bit instead of an item
+646:text:1B8 DFP_ForceAway_pushPlayer # type 0: player in the box gets message 0x60004 (pushed away), effect and sound
+646:text:548 DFP_ForceAway_shakePlayer # type 1: player in the box gets small random pushes by export 0x128
+646:text:7A8 DFP_ForceAway_pushUnlessSpell # type 2: pushes the player away unless his current spell is 0x1D7
+646:text:BB4 DFP_ForceAway_hurtUnlessSpell # type 3: hurts the player in the box every 200 frames unless his current spell is 0x1D7
+647:text:7A0 DFP_RotatePuzzl_createEmitter # creates one of the four FXEmit objects (0xD4) that turn with it
+647:text:8A0 DFP_RotatePuzzl_checkBeam # for one of four sides: deletes the emitter that is turned there and counts it
+648:text:170 DFP_Statue1_updateSequences # starts sequence 0 on its bit; after all four are done, sequence 1 brings them back
+648:text:2C0 DFP_Statue1_seqCallback # sequence callback; events set or clear its bit + 5 and count finished statues up to 4
+649:text:240 DFP_PerchSwitch_seqCallback # sequence callback; returns 0
+650:text:EAC DFP_TargetBlock_checkWalls # tests each of its corner points against the hit lines and stops the block there
+652:text:254 DFP_SpellPlace_checkItemAct1 # act 1: item 0x2E8 used here starts sequence 0 and sets its bit
+652:text:364 DFP_SpellPlace_checkItemAct2 # act 2: item 0x123 used here starts sequence 1; does not set the bit
+654:text:1D0 KP_textblock_fi_checkItem # pulses; item 0x7BF used here starts its sequence and sets its bit
+654:text:3A0 KP_textblock_fi_seqCallback # sequence callback; event 1 shows its text, event 2 takes it away
+658:text:61C DBPointMum_seqCallback # sequence callback; ends or goes on by the bit or the function of the current step
+658:text:720 DBPointMum_updateSteps # runs the step list: bit, function and sequences of the current step, A button and item 0x86D
+658:text:ACC DBPointMum_isAnyoneNear # set as a callback; flag 4 if player, sidekick or object of group 4 is within 200, else 8
+658:text:C08 DBPointMum_stepLieDown # step function: animations 0xB-0x10, changes pose when the player comes within 250 or leaves
+658:text:F30 DBPointMum_stepWaitForEggs # step function: ends when bits 0x424 and 0x425 are set or 0x428 has counted 4
+658:text:1064 DBPointMum_stepWalkToNest # step function: walks a curve to the nearest DBbignest (0x339), then sets bit 0x41F
+658:text:1308 DBPointMum_stepRestart # step function: B pressed in the sequence sets bit 0x42A, which clears the egg bits and starts again
+658:text:1618 DBPointMum_walkOnPath # moves along the curve, keeps on the ground, turns and bends the joints 9 and 10 into the turn
+658:text:19FC DBPointMum_moveOnCurve # with a target sets up a Hermite curve to it, else goes on along it; 1 at the end
+658:text:1E14 DBPointMum_getHeightOffset # distance to the nearest water surface (type 0xE) or else to the nearest ground
+658:text:2178 DBPointMum_playAnimSounds # sounds for animation events; returns one bit for each foot
+658:text:23CC DBPointMum_bendJoint # turns a joint half the way to an angle, limited to 0x1555
+659:text:3C4 DBTrigger_seqCallback # sequence callback; particle 0x3B6 at a random place on the edge of its area
+661:text:430 DBPlaceHolder_seqCallback # sequence callback; sets its bit when the sequence record's command is 2
+662:text:FA8 DB_egg_addCurrents # adds the push of all objects of group 0x16 near the egg to its speed, limited to 1.85
+662:text:1240 DB_egg_getHeightOffset # distance to the nearest surface at an offset, water (0xE) or ground preferred by a flag
+662:text:1670 DB_egg_collect # state 3: sets bit 0x3C4 and its own, sends message 0x7000A to the player
+662:text:1744 DB_egg_reset # puts the egg back to its placement and picks the state from its bits
+662:text:1954 DB_egg_handleMessages # message 0x11: thrown (0x11), dropped (0x10) or state 0xB (0x12)
+665:text:6A4 DBFireBall_initTrail # sets the colours and the first point of the trail
+665:text:748 DBFireBall_updateTrail # adds a point every n frames, up to seven, else blends between the points
+665:text:974 DBFireBall_drawTrail # calls the drawing with the texture and the number of points
+665:text:9BC DBFireBall_addTrailPoint # adds a point; with seven the oldest is dropped; writes the vertices again
+665:text:B7C DBFireBall_blendTrail # vertices between the points by a part of 0-1
+665:text:FF0 DBFireBall_setTrailPair # writes the upper and lower vertex of one point
+665:text:10B4 DBFireBall_drawRibbon # draws the vertex pairs as a textured ribbon
+665:text:122C DBFireBall_setTrailColours # colours, alpha and width of the seven points from start and end values
+666:text:618 DBmap_isFlag8Set # export 7; returns bit 8 of the flags at 0x2A
+666:text:630 DBmap_getCameraValues # export 8; gives two parts of 0-1, from the map's turn and from its timer (/600)
+666:text:724 DBmap_setDrawPosition # export 9; sets the place for drawing so that a map of its size fits a given width
+666:text:7F0 DBmap_drawMap # export 10; draws the map with icons for the objects of group 0x27; C buttons of pad 3 change its size
+666:text:D14 DBmap_seqCallback # sequence callback; in mode 4 starts camera 0x5F on the map
+666:text:DC8 DBmap_seqEndCamera # set as 0xF4 of the sequence; leaves camera 0x5F
+666:text:E44 DBmap_getModelBounds # largest and smallest x, y, z of the model's vertices
+666:text:FFC DBmap_drawIcon # draws one icon, dark and half transparent as a shadow or opaque
+667:text:780 DBMagicBridge_updateVertices # waves the bridge's vertices sideways and sets the alpha of each part
+669:text:56C DBExpWall_movePiece # moves and turns one piece, bounces it on the floor, fades it at the end of its time
+669:text:C70 DBExpWall_initPiece # place, speed away from the blast, spin and life of one piece
+669:text:110C DBExpWall_initPieces # centres the vertices of each piece's model and starts all pieces
+669:text:13F4 DBExpWall_growCrack # grows a crack along the model's vertices that are marked by the colour (0x69, 0x78, 0x9E)
+669:text:17D4 DBExpWall_drawCrack # draws the triangles of the crack
+669:text:18EC DBExpWall_collectPieces # reads the model numbers of the objects of group 0x29
+671:text:540 dll671_growCrack # grows a crack along the model's vertices that have a given colour
+671:text:93C dll671_drawCrack # draws the triangles of the crack with a given alpha
+672:text:844 DBwaterhole_scrollTexture # scrolls its texture forward or back
+672:text:924 DBwaterhole_updateSpout # bends and fades the vertices of the water jet by its progress and gives the point at its tip
+673:text:2CC DBbignest_seqCallback # sequence callback; opens or closes by its bits, watches the eggs until bit 0x425 is set
+673:text:49C DBbignest_countEggs # counts the eggs (group 0x26) inside, pulls near ones in, sets bits 0x424 and 0x425
+675:text:7F4 DBWaterCurve_updateJet # bends and fades the vertices of the water jet by its progress and gives the point at its tip
+677:text:8B4 DBlgtbeam_setState # export 7; sets state 0 or 4 to a new one, returns 1 if taken
+677:text:964 DBlgtbeam_isOn # export 8; is it in state 3 or 4?
+677:text:98C DBlgtbeam_hasNumber # export 9; is this the beam with the given number?
+677:text:9A4 DBlgtbeam_scrollTexture # scrolls its texture both ways
+677:text:A2C DBlgtbeam_stretch # moves the vertices of two marked colours along the beam by its progress
+677:text:DA0 DBlgtbeam_resetVertices # copies the model's original vertices to both buffers
+677:text:E34 DBlgtbeam_initAlpha # alpha of the vertices falls off along the beam
+677:text:1164 DBlgtbeam_isPlayerInBeam # is the player inside the beam's width and within 15 in height?
+677:text:12C4 DBlgtbeam_scrollTextureFrames # scrolls its texture and runs through its frames
+678:text:2B8 DBbridgeanim_startBeam # sets the light beam (group 0x2A) with its number to state 5
+678:text:38C DBbridgeanim_stopBeam # sets the light beam (group 0x2A) with its number to state 6
+679:text:97C DBshooterball_activate # export 7; sets flag 1, returns 1 if it is in state 2
+679:text:9AC DBshooterball_isReady # export 8; is it in state 2?
+679:text:9C4 DBshooterball_shoot # takes a free one of its four bullets and fires it at the target
+679:text:B38 DBshooterball_createShield # creates an object 0x34D 80 above itself
+679:text:BE4 DBshooterball_playFrames # runs the texture frames from one number to another and repeats
+679:text:C64 DBshooterball_setFrame # sets the texture frame
+679:text:CB4 DBshooterball_playFramesTo # runs the frames forward or back, turns at a given frame and reports it
+679:text:DB0 DBshooterball_createLight # creates an LFXEmitter (0x263) with a given number and field 0x20
+680:text:3C8 DBbullet_isFree # export 7; true in state 0, the shooter ball then uses this bullet
+680:text:3E0 DBbullet_fire # export 8; sets position, speed to the target and life time, creates the light, state 2
+680:text:720 DBbullet_release # export 9; sets flag 1 and deletes the bullet at once if it is free
+680:text:770 DBbullet_startExplosion # export 10; state 2 (flying) to 1 (exploding)
+680:text:794 DBbullet_explode # state 1: grows, burst particles, fades the light; 1 when over after 128 frames
+680:text:954 DBbullet_createLight # creates an LFXEmitter (0x263)
+680:text:9FC DBbullet_playFrames # steps through the texture frames between two numbers
+684:text:774 DBDustGeezer_startBurst # export 7; plays animation 1 at size 1.5 with a sound
+684:text:854 DBDustGeezer_isState1 # export 8; true in state 1 (closed, waits before it blows again)
+684:text:870 DBDustGeezer_returnZeroExport9 # returns 0
+684:text:880 DBDustGeezer_throwDust # first free one of its eight DBbonedust is thrown in a random direction, plus particles
+684:text:C40 DBDustGeezer_scrollTexture # moves the texture along
+685:text:52C DBbonedust_isFree # export 7; true when not flying
+685:text:544 DBbonedust_throw # export 8; starts flying from the geyser with the given speed
+686:text:9BC DBkillboulder_getPhase # export 7; 0 at rest, 2 going up, 1 falling, 3 broken on the floor (from state 0-7)
+686:text:A24 DBkillboulder_start # export 8; takes the place of the caller (kill bot) and goes to state 1
+686:text:A50 DBkillboulder_setDeleteFlag # export 9; flag 1: deletes itself when it reaches the floor
+686:text:A68 DBkillboulder_breakNow # export 10; if flag 2 goes to state 5, where it breaks on the floor
+686:text:A8C DBkillboulder_getPushPoint # export 11; if the object is near, gives a point at radius + 200 away from the boulder
+687:text:3A4 DBScaleTile_scaleVertices # scales the model's vertices
+682:text:9B8 DBKillBot_placeShields # spreads the objects of group 0x2B (DBshooterball) evenly on a circle and stores their angles
+682:text:B5C DBKillBot_collectBoulders # copies the list of group 0x2D (DBkillboulder) into its state
+682:text:BD0 DBKillBot_throwFreeBoulder # first boulder whose export 7 gives 0 is started with export 8; 0 when none is free
+684:text:B8C DBDustGeezer_createDust # called eight times by setup; creates one DBbonedust 30 below itself
+688:text:6DC DBstealerworm_getState # export 7; movement state (0x26C)
+688:text:6F0 DBstealerworm_receiveOrder # export 8; command 0x81 clears flag 4 of 0x3B0, without which it does not appear
+688:text:72C DBstealerworm_handleHit # distance to the target, messages, hits, particles 0x323/0x324 coloured by the weapon
+688:text:A74 DBstealerworm_updateActive # when out of the ground: effects, turns to the target, runs objfsaUpdate
+688:text:BA0 DBstealerworm_updateBuried # in the ground: player or egg (group 0x26, < 100) wakes it; respawn timer; sounds if player < 400
+688:text:F20 DBstealerworm_updateEffects # bits of 0x10: 1 shoots, 2 particle 0x345, 4 ten particles 0x343
+688:text:11C0 DBstealerworm_bendBody # sets the same two angles for the eight joints of the body
+688:text:1284 DBstealerworm_moveToTarget # 1 when near enough, else sets the forward speed, less when it has to turn
+688:text:13B0 DBstealerworm_avoidObjects # pushes the speed away from the nearest object of each group; prints " Avoid Scale %f"
+688:text:169C DBstealerworm_findNearestInGroups # nearest object, tried over a list of groups
+688:text:1734 DBstealerworm_stateAppear # movement 0, animation 0xB: comes out of the ground, bit 0x39E set, hits on, next step
+688:text:19B0 DBstealerworm_stateDigIn # movement 1, animation 0xE: goes back into the ground, clears bit and target, next step
+688:text:1B50 DBstealerworm_stateAttack # movement 2, animation 6 or 7: attack type 0xA, chosen when the target is nearer than 50
+688:text:1DA4 DBstealerworm_stateAttackAnim5 # movement 3, animation 5 with attack type 0xA
+688:text:1E8C DBstealerworm_stateShoot # movement 4, animation 0xA; its event shoots the ice ball
+688:text:2010 DBstealerworm_stateHit # movement 5, animation 0: drops the egg (message 0x11/0x10), hit sounds, step 1 again
+688:text:2278 DBstealerworm_stateDie # movement 6, animation 1: hits off, fades out, then sets bits 0x39E off and 0x39C on
+688:text:25BC DBstealerworm_stateCrawl # movement 7, animation 0xF or 0x11 with an egg: to the target, avoiding others
+688:text:2924 DBstealerworm_statePickUpEgg # movement 8, animation 0x10: message 0x12 to the egg, takes it out of group 0x26
+688:text:2A30 DBstealerworm_stateThrowEgg # movement 9, animation 0x12: message 0x11 to the egg, egg back in group 0x26
+688:text:2B38 DBstealerworm_logicStart # logic 0: with a target goes to logic 5
+688:text:2B98 DBstealerworm_logicHit # logic 1: dies (2) without lives, else back to 5 when the animation is over; raises 0x1C by 170
+688:text:2BF8 DBstealerworm_logicDie # logic 2: movement 6, then tells all it is dead; deletes itself without placement
+688:text:2CE0 DBstealerworm_logicDead # logic 3: drops its item
+688:text:2D48 DBstealerworm_logicDigIn # logic 4: movement 1, resets the timers
+688:text:2DC4 DBstealerworm_logicStealEgg # logic 5: steps appear, crawl to egg, pick up, crawl to group 0x20, throw, dig in; or attacks
+711:text:14D4 IMSnow_tryMount # export 7; side 1 or 2 on which the player stands, 0 for a rival's bike (flag 0x20)
+711:text:1500 IMSnow_getMountSide # export 8; field 0x3DB
+711:text:1510 IMSnow_getSeatPos # export 9; saved point 0x384
+711:text:1534 IMSnow_checkDismount # export 10; 2 when B is pressed and flag 8 (race) is off
+711:text:15A4 IMSnow_getDismountSide # export 11; always 2
+711:text:15B4 IMSnow_getCameraFocus # export 12; saved point 0x3A8, as in CRSnow (732)
+711:text:15D8 IMSnow_getRideState # export 13; field 0x3DE
+711:text:15E8 IMSnow_setRideState # export 14; stores the state, 2 (riding) also sets bit 0x42D
+711:text:1638 IMSnow_getSteerLean # export 15; steering angle / 2500 limited to +-1, and its side
+711:text:16C4 IMSnow_getRiderAnimSpeed # export 16; speed * 0.2 up to 1, and the constant 5
+711:text:1750 IMSnow_getRacePlace # export 17; field 0x3DF, set from raceGetPosition
+711:text:1760 IMSnow_placeOnTrackStart # export 18; puts the bike on the track record 0xCB3 or 0xCA3 for its kind and resets it
+711:text:1860 IMSnow_emptyExport19 # does nothing
+711:text:1870 IMSnow_driveFx # called by print: snow particles by speed, wall scraping sound 0x292 with effect
+711:text:1ED0 IMSnow_initDriveValues # sets mass 90, gravity -11, friction and drag values used by the movement step
+711:text:1F54 IMSnow_movePlayerBike # player bike, one step: acceleration, gravity, friction, drag, collision, slope angles
+711:text:2BA0 IMSnow_moveRivalBike # rival's bike (flag 0x20): shorter version of the same step without the wall test
+711:text:33B4 IMSnow_readStick # stick x and y of the given sub-frame into 0xE/0xF
+711:text:3430 IMSnow_buildMatrix # matrix from own angles and position, optional pitch, roll and steering
+711:text:34E4 IMSnow_checkHits # hits 13 and 15 slow the bike down for 20 or 12 steps
+711:text:3598 IMSnow_seqCallback # sequence callback; when ridden keeps speed and engine sound going
+711:text:3780 IMSnow_collideWalls # tests the corner points against walls (hitLinesMove) and pushes the bike back
+711:text:3A34 IMSnow_steerAlongTrack # rival driver: angle to the next track point gives the stick values
+711:text:3C30 IMSnow_resetCollision # takes the corner points anew after a jump to another place
+711:text:3D4C IMSnow_updateSounds # engine, skid and wind sounds by speed (bits 1, 2, 4), snow spray effects
+711:text:4780 IMSnow_emptyExport20 # does nothing
+689:text:468 DB_FlameSwitch_animateTexture # steps the texture frame by 6 per tick between two values; turns the direction and gives 1 at the end
+690:text:628 DB_SuperSymbol_seqCallback # set by setup; takes the item on A, commands 1 and 3 set flags, turns the placed diamonds along
+690:text:884 DB_SuperSymbol_scrollTexture # moves the texture in both directions, modulo 2048
+690:text:934 DB_SuperSymbol_createDiamond # creates a DBStaticDiamond (0x545) at its own place, one per count in bit 0x83F
+692:text:2F8 BossDrakorLevel_setDiamondFree # export 7; 1: bit 0x7C6, flag 0x20, the BossDrakorDiamo no longer follows Drakor; 0: bit 0x7C5
+692:text:39C BossDrakorLevel_seqCallback # sequence callback; events 2 and 3 fade the galaxy in and out with its export 7
+692:text:4AC BossDrakorLevel_createNebula # creates BossDrakorNebul (0x364) at a distance in a direction, with size and model
+692:text:600 BossDrakorLevel_createAsteroid # creates BossDrakorAster (0x4DB) at a distance with a sideways direction of flight and a hit radius
+692:text:84C BossDrakorLevel_findParts # searches the object list for Drakor, galaxy, nebulae, diamond and the flat rock
+692:text:A00 BossDrakorLevel_createParts # once: sky effects, four nebulae, the asteroids, camera mode 0x66
+692:text:CF4 BossDrakorLevel_showNebulae # hides the four nebulae while the galaxy is shown, else shows them
+692:text:E34 BossDrakorLevel_moveParts # puts the parts on their places; player within 50 of the free diamond sets bit 0x7AE
+693:text:3CC BossDrakorNebul_fade # export 7; 4 fades in (only when hidden), 1 fades out (only when shown)
+693:text:438 BossDrakorNebul_getState # export 8; flags 1 hidden, 2 fading in, 4 shown, 8 fading out
+693:text:448 BossDrakorNebul_updateSparks # every 24 ticks starts three particles 0x6D7/0x6D8 between random points
+693:text:580 BossDrakorNebul_sparkOnArm # two particles between neighbouring points of a table, more scattered near the start
+694:text:47C BossDrakorGalax_fade # export 7; 4 fades in (only when hidden), 1 fades out (only when shown)
+694:text:4E8 BossDrakorGalax_getState # export 8; flags 1 hidden, 2 fading in, 4 shown, 8 fading out
+694:text:4F8 BossDrakorGalax_seqCallback # sequence callback; events 1 hide, 2 show at once, 3 fade out, 4 fade in
+695:text:1C8 BossDrakorDiamo_seqCallback # sequence callback; events 1 and 2 set and clear flag 1 of data_4
+696:text:364 BossDrakorFlatR_seqCallback # sequence callback; event 1 back to the saved place, 2 and 3 set and clear flag 1
+697:text:454 BossDrakor_createLaser # creates BossDrakor_Lase (0x4ED) at its own place
+697:text:50C BossDrakor_seqCallback # sequence callback; sets flag 2, goes over the events without using them
+697:text:55C BossDrakor_updateFight # start sequence, target = player, objfsaUpdate, then the laser event
+697:text:768 BossDrakor_checkFireLaser # animation event 0x40 calls the laser's export 7 with 0x78 and 0xF0
+697:text:838 BossDrakor_checkHit # a hit by anything but asteroid or flat rock: logic 1 and frees the diamond
+697:text:8E0 BossDrakor_setDiamondFree # finds BossDrakorLevel (0x366) and calls its export 7
+697:text:99C BossDrakor_stateAttack # movement 0: animations of the 8-step list data_50, turns the head to the player
+697:text:ABC BossDrakor_stateHurt # movement 1: animations of the 13-step list data_0 (7, 7, 8, 7, 8 ...)
+697:text:BC8 BossDrakor_logicAttack # logic 0: next of the 8 steps when an animation is over
+697:text:C54 BossDrakor_logicHurt # logic 1: 13 animation steps, then ties the diamond again and goes back to logic 0
+698:text:564 BossDrakor_Lase_fire # export 7; durations of the two parts, starts effect 0x1049 and sounds; 0 switches it off
+698:text:6E4 BossDrakor_Lase_hitObjects # line against all objects: hit type 0xA, sparks where it meets the flat rock
+699:text:C08 BossDrakorAster_createFragment # called by control; creates another asteroid that flies the opposite way
+702:text:0 KT_Rex_initStates # called by ctor: tables of 9 movement and 12 logic states
+702:text:B60 KT_Rex_getState # export 7; movement state (0x26C)
+702:text:B88 KT_Rex_emptyExport8 # does nothing
+702:text:B98 KT_Rex_getPlayerSide # four bits from 0x566-0x569: on which side of the course the player is
+702:text:C2C KT_Rex_getSideBit # bit of the side on which it walks itself (table data_E8), compared with the player's
+702:text:C74 KT_Rex_getProgress # how far an object is along the current side, 0-1
+702:text:D5C KT_Rex_getActiveTraps # of its own side: game bits 0x560-0x563 that are set
+702:text:E24 KT_Rex_pushState # puts a logic state on the stack of states to come
+702:text:E88 KT_Rex_popState # takes the next logic state from the stack
+702:text:EF0 KT_Rex_isInTrap # true within 150 of the middle of a side whose bit 0x560-0x563 is set
+702:text:FE4 KT_Rex_moveAlongSide # moves on along the side; 1 when at the corner, then the next side is current
+702:text:119C KT_Rex_seqCallback # sequence callback; events 1-5 start steps, breath on, breath off and a camera shake
+702:text:12DC KT_Rex_updateEffects # bits of 0x104: sounds, camera shake by distance, foot dust, breath particle 0x487
+702:text:1E9C KT_Rex_takeAnimEvent # if animation event n came, clears it and sets the given effect bit
+702:text:1EF0 KT_Rex_checkHits # only counts when stunned and hit sphere 2 or 3 is struck, else sparks and a clank
+702:text:23EC KT_Rex_stateStand # movement 0, animation 0
+702:text:2454 KT_Rex_stateWalk # movement 1, animation 1, 2 or 3 by gait; follows the point on the side
+702:text:2644 KT_Rex_stateCorner # movement 2: turns by 90 degrees at a corner, animation by gait and direction
+702:text:28BC KT_Rex_stateTurnBack # movement 3, animation 0xF: turns by 180 degrees
+702:text:29D0 KT_Rex_stateRoar # movement 4, animation 4 or 6: roar sounds, events 9 and 10 switch the breath particle
+702:text:2AF0 KT_Rex_stateEndRun # movement 5, animation 9 or 0x12 by gait with sound 0x68D; comes after running
+702:text:2BA4 KT_Rex_stateFall # movement 6, animation 0xB: falls when caught in a trap, camera shake
+702:text:2C54 KT_Rex_stateLie # movement 7, animation 0xC: lies stunned
+702:text:2CF8 KT_Rex_stateGetUp # movement 8, animation 0xD
+702:text:2D80 KT_Rex_logicNone # logic 0: does nothing
+702:text:2D98 KT_Rex_logicDead # logic 1: fades the screen out and goes back to the title screen
+702:text:2E64 KT_Rex_logicWalk # logic 2: walks round; by chance or when it sees the player roars, runs or turns back
+702:text:3160 KT_Rex_logicCorner # logic 3: movement 2, then the next state from the stack
+702:text:3208 KT_Rex_logicRoar # logic 4: movement 4 for the time in the placement (0x44), then the next from the stack
+702:text:3330 KT_Rex_logicRun # logic 5: runs one or two sides; falls when it runs into an active trap
+702:text:3490 KT_Rex_logicEndRun # logic 6: movement 5, then the next state from the stack
+702:text:3518 KT_Rex_logicFall # logic 7: movement 6, then 8
+702:text:35A0 KT_Rex_logicLie # logic 8: can be hit (2 lives) for a time; the fourth such fall ends the fight
+702:text:3720 KT_Rex_logicGetUp # logic 9: after a hit raises the phase (bit 0x572), then logic 10
+702:text:3828 KT_Rex_logicCharge # logic 10: gait 2, runs at least 300 ticks and once more to the side where it fell
+702:text:3AA0 KT_Rex_logicTurnBack # logic 11: movement 3, then walks the other way round
+703:text:A7C KT_RexFloorSwit_moveToCurve # moves to the nearest curve point of a type
+705:text:40C KT_Lazerlight_createLight # replaces its LFXEmitter (0x263) by one with the given number and a random range
+707:text:B8 KamerianBoss_createEmitter # creates an FXEmit (0xD4) for the given particle number
+707:text:1B4 KamerianBoss_shoot # creates a projectile with direction, pitch and speed
+707:text:7C0 KamerianBoss_attackFlame # animation 9 every 270-372 ticks, shoots KamerianFlame (0x4E3) at the player's path
+707:text:A0C KamerianBoss_attackAcid # side 0 or 1 shoots KamerianAcid (0x4DF) every 90-270 ticks, beside it if the player is > 500 away
+707:text:CBC KamerianBoss_updateTextures # five texture layers of each side light up and fade after that side is destroyed
+707:text:E94 KamerianBoss_moveEmitter # puts a death effect emitter on a random point between two neighbouring joints
+708:text:0 Nurse_initStates # called by ctor: three movement states and one logic state
+708:text:1FC Nurse_touchPlayer # contact callback: message 0x60004 with 1 (as SandGrabber and Tentacle send) and a sound
+708:text:ABC Nurse_stateFly # movement 0: flies round the player, now and then right at him, turned to him
+708:text:FDC Nurse_fall # falls to the start height, slows down and fades out
+708:text:10B4 Nurse_stateDie # movement 1: animation 0, particles, falls, drops its item, then movement 2
+708:text:12DC Nurse_stateDead # movement 2: tells all it is dead; control brings it back after 1500 ticks
+708:text:1388 Nurse_logicNone # the only logic state, does nothing
+707:text:18 KamerianBoss_enableHitSphere # sets the size of hit sphere 0-2 in the model (0x18, 0x18, 0x2C) at the end of an opening animation
+707:text:84 KamerianBoss_disableHitSphere # sets the size of hit sphere n in the model to 0

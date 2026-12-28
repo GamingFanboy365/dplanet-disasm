@@ -27,8 +27,8 @@ dll_gp_relocs
     .word DIMLavaSmash_setup
     .word DIMLavaSmash_control
     .word DIMLavaSmash_print
-    .word DIMLavaSmash_func_238
-    .word DIMLavaSmash_func_39C
+    .word DIMLavaSmash_seqCallback
+    .word DIMLavaSmash_showBroken
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel DIMLavaSmash_setup
 /* 0048 */ lw     $t8, GOT_text($gp)
 /* 004C */ lw     $a3, 0xB8($a2)
 /* 0050 */ sll    $t7, $t6, 8
-/* 0054 */ addiu  $t8, $t8, %lo(DIMLavaSmash_func_238)
+/* 0054 */ addiu  $t8, $t8, %lo(DIMLavaSmash_seqCallback)
 /* 0058 */ sh     $t7, 0x0($a2)
 /* 005C */ sw     $t8, 0xBC($a2)
 /* 0060 */ lh     $t9, 0x1A($s0)
@@ -83,7 +83,7 @@ glabel DIMLavaSmash_setup
 /* 00A0 */ lw     $t9, GOT_text($gp)
 /* 00A4 */ or     $a0, $a2, $zero
 /* 00A8 */ or     $a1, $a3, $zero
-/* 00AC */ addiu  $t9, $t9, %lo(DIMLavaSmash_func_39C)
+/* 00AC */ addiu  $t9, $t9, %lo(DIMLavaSmash_showBroken)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ sw     $a2, 0x28($sp)
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -208,7 +208,8 @@ glabel DIMLavaSmash_getStateSize
 /* 0230 */ jr     $ra
 /* 0234 */ nop
 
-glabel DIMLavaSmash_func_238
+# Holds the sequence until a DIMLavaBall hits it while its bit is set.
+glabel DIMLavaSmash_seqCallback
 /* 0238 */ lui    $gp, 0x0
 /* 023C */ ori    $gp, $gp, 0x0
 /* 0240 */ nop
@@ -269,7 +270,7 @@ glabel DIMLavaSmash_func_238
 /* 031C */ or     $a0, $s0, $zero
 /* 0320 */ or     $a1, $s1, $zero
 /* 0324 */ lw     $t9, GOT_text($gp)
-/* 0328 */ addiu  $t9, $t9, %lo(DIMLavaSmash_func_39C)
+/* 0328 */ addiu  $t9, $t9, %lo(DIMLavaSmash_showBroken)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x30($sp)
@@ -304,7 +305,8 @@ glabel DIMLavaSmash_func_238
 /* 0394 */ jr     $ra
 /* 0398 */ addiu  $sp, $sp, 0x48
 
-glabel DIMLavaSmash_func_39C
+# Hides the whole polygon group of the map block and shows the next one.
+glabel DIMLavaSmash_showBroken
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop

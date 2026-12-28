@@ -39,12 +39,12 @@ dll_gp_relocs
     .word SC_totembond_control
     .word SC_totembond_print
     .word SC_totembond_free
-    .word SC_totembond_func_3A4
-    .word SC_totembond_func_510
-    .word SC_totembond_func_7F8
-    .word SC_totembond_func_960
-    .word SC_totembond_func_A70
-    .word SC_totembond_func_B80
+    .word SC_totembond_seqCallback
+    .word SC_totembond_spawnTargets
+    .word SC_totembond_startGame
+    .word SC_totembond_endGame
+    .word SC_totembond_chooseTarget
+    .word SC_totembond_setLevelState
 dll_data_relocs
 dll_got_end
 
@@ -77,7 +77,7 @@ glabel SC_totembond_setup
 .L48:
 /* 0048 */ sh     $t7, 0x2($v0)
 /* 004C */ lhu    $t9, 0xB0($a0)
-/* 0050 */ addiu  $t8, $t8, %lo(SC_totembond_func_3A4)
+/* 0050 */ addiu  $t8, $t8, %lo(SC_totembond_seqCallback)
 /* 0054 */ sw     $t8, 0xBC($a0)
 /* 0058 */ ori    $t0, $t9, 0x6000
 /* 005C */ sh     $t0, 0xB0($a0)
@@ -113,7 +113,7 @@ glabel SC_totembond_control
 /* 00C8 */ lw     $t9, GOT_text($gp)
 /* 00CC */ or     $a0, $s1, $zero
 /* 00D0 */ or     $a1, $s0, $zero
-/* 00D4 */ addiu  $t9, $t9, %lo(SC_totembond_func_7F8)
+/* 00D4 */ addiu  $t9, $t9, %lo(SC_totembond_startGame)
 /* 00D8 */ jalr   $t9
 /* 00DC */ sw     $v0, 0x3C($sp)
 /* 00E0 */ lw     $gp, 0x30($sp)
@@ -159,7 +159,7 @@ glabel SC_totembond_control
 /* 0178 */ or     $a0, $s1, $zero
 /* 017C */ or     $a1, $s0, $zero
 /* 0180 */ lw     $t9, GOT_text($gp)
-/* 0184 */ addiu  $t9, $t9, %lo(SC_totembond_func_A70)
+/* 0184 */ addiu  $t9, $t9, %lo(SC_totembond_chooseTarget)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ beqz   $v0, .L1A4
@@ -233,7 +233,7 @@ glabel SC_totembond_control
 /* 0288 */ lw     $t9, GOT_text($gp)
 /* 028C */ or     $a0, $s1, $zero
 /* 0290 */ or     $a1, $s0, $zero
-/* 0294 */ addiu  $t9, $t9, %lo(SC_totembond_func_960)
+/* 0294 */ addiu  $t9, $t9, %lo(SC_totembond_endGame)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x30($sp)
@@ -320,7 +320,8 @@ glabel SC_totembond_getStateSize
 /* 039C */ jr     $ra
 /* 03A0 */ nop
 
-glabel SC_totembond_func_3A4
+# Event 1 starts the game with camera 0x56; 2 and 3 set the level state.
+glabel SC_totembond_seqCallback
 /* 03A4 */ lui    $gp, 0x0
 /* 03A8 */ ori    $gp, $gp, 0x0
 /* 03AC */ nop
@@ -382,7 +383,7 @@ glabel SC_totembond_func_3A4
 /* 0480 */ lw     $t9, GOT_text($gp)
 /* 0484 */ or     $a0, $s2, $zero
 /* 0488 */ addiu  $a1, $zero, 0x3
-/* 048C */ addiu  $t9, $t9, %lo(SC_totembond_func_B80)
+/* 048C */ addiu  $t9, $t9, %lo(SC_totembond_setLevelState)
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
 /* 0498 */ lbu    $v1, 0x98($s0)
@@ -393,7 +394,7 @@ glabel SC_totembond_func_3A4
 /* 04A8 */ lw     $t9, GOT_text($gp)
 /* 04AC */ or     $a0, $s2, $zero
 /* 04B0 */ addiu  $a1, $zero, 0x2
-/* 04B4 */ addiu  $t9, $t9, %lo(SC_totembond_func_B80)
+/* 04B4 */ addiu  $t9, $t9, %lo(SC_totembond_setLevelState)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lbu    $v1, 0x98($s0)
@@ -419,7 +420,8 @@ glabel SC_totembond_func_3A4
 /* 0508 */ jr     $ra
 /* 050C */ addiu  $sp, $sp, 0x40
 
-glabel SC_totembond_func_510
+# Four SC_lightfootSpe and four flames in a circle around the pole.
+glabel SC_totembond_spawnTargets
 /* 0510 */ lui    $gp, 0x0
 /* 0514 */ ori    $gp, $gp, 0x0
 /* 0518 */ nop
@@ -609,7 +611,8 @@ glabel SC_totembond_func_510
 /* 07F0 */ jr     $ra
 /* 07F4 */ addiu  $sp, $sp, 0x50
 
-glabel SC_totembond_func_7F8
+# Hides the pole, creates the targets, sets the restart point.
+glabel SC_totembond_startGame
 /* 07F8 */ lui    $gp, 0x0
 /* 07FC */ ori    $gp, $gp, 0x0
 /* 0800 */ nop
@@ -651,7 +654,7 @@ glabel SC_totembond_func_7F8
 /* 0888 */ or     $a1, $s0, $zero
 /* 088C */ lw     $t9, GOT_text($gp)
 /* 0890 */ lui    $a2, 0xC28C
-/* 0894 */ addiu  $t9, $t9, %lo(SC_totembond_func_510)
+/* 0894 */ addiu  $t9, $t9, %lo(SC_totembond_spawnTargets)
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x18($sp)
@@ -703,7 +706,8 @@ glabel SC_totembond_func_7F8
 /* 0958 */ jr     $ra
 /* 095C */ nop
 
-glabel SC_totembond_func_960
+# Normal camera back; bit 0x2BC if the game was won.
+glabel SC_totembond_endGame
 /* 0960 */ lui    $gp, 0x0
 /* 0964 */ ori    $gp, $gp, 0x0
 /* 0968 */ nop
@@ -774,7 +778,8 @@ glabel SC_totembond_func_960
 /* 0A68 */ jr     $ra
 /* 0A6C */ addiu  $sp, $sp, 0x38
 
-glabel SC_totembond_func_A70
+# Random one of the targets that are left; true if none is.
+glabel SC_totembond_chooseTarget
 /* 0A70 */ lui    $gp, 0x0
 /* 0A74 */ ori    $gp, $gp, 0x0
 /* 0A78 */ nop
@@ -849,7 +854,8 @@ glabel SC_totembond_func_A70
 /* 0B78 */ jr     $ra
 /* 0B7C */ addiu  $sp, $sp, 0x48
 
-glabel SC_totembond_func_B80
+# Finds SC_levelcontrol and passes the state to its export 7.
+glabel SC_totembond_setLevelState
 /* 0B80 */ lui    $gp, 0x0
 /* 0B84 */ ori    $gp, $gp, 0x0
 /* 0B88 */ nop

@@ -12,8 +12,8 @@ dll_export DIMLavaBall_print  # 3
 dll_export DIMLavaBall_free  # 4
 dll_export DIMLavaBall_getModelFlags  # 5
 dll_export DIMLavaBall_getStateSize  # 6
-dll_export DIMLavaBall_func_6B8  # 7
-dll_export DIMLavaBall_func_6A0  # 8
+dll_export DIMLavaBall_launch  # 7
+dll_export DIMLavaBall_isAtRest  # 8
 dll_header_end
 
 dll_got
@@ -39,10 +39,10 @@ dll_gp_relocs
     .word DIMLavaBall_control
     .word DIMLavaBall_print
     .word DIMLavaBall_free
-    .word DIMLavaBall_func_6B8
-    .word DIMLavaBall_func_7F8
-    .word DIMLavaBall_func_8D0
-    .word DIMLavaBall_func_9AC
+    .word DIMLavaBall_launch
+    .word DIMLavaBall_spawnDebris
+    .word DIMLavaBall_initDebris
+    .word DIMLavaBall_updateDebris
 dll_data_relocs
 dll_got_end
 
@@ -76,7 +76,7 @@ glabel DIMLavaBall_setup
 /* 004C */ nop
 /* 0050 */ lw     $t9, GOT_text($gp)
 /* 0054 */ or     $a0, $s0, $zero
-/* 0058 */ addiu  $t9, $t9, %lo(DIMLavaBall_func_8D0)
+/* 0058 */ addiu  $t9, $t9, %lo(DIMLavaBall_initDebris)
 /* 005C */ jalr   $t9
 /* 0060 */ nop
 /* 0064 */ b      .L184
@@ -177,7 +177,7 @@ glabel DIMLavaBall_control
 /* 01C4 */ lw     $t0, 0xB8($s0)
 /* 01C8 */ lw     $t9, GOT_text($gp)
 /* 01CC */ or     $a0, $s0, $zero
-/* 01D0 */ addiu  $t9, $t9, %lo(DIMLavaBall_func_9AC)
+/* 01D0 */ addiu  $t9, $t9, %lo(DIMLavaBall_updateDebris)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ b      .L4A8
@@ -250,7 +250,7 @@ glabel DIMLavaBall_control
 /* 02E0 */ lw     $t9, GOT_text($gp)
 /* 02E4 */ sb     $t1, 0xC($t0)
 /* 02E8 */ sw     $t0, 0x30($sp)
-/* 02EC */ addiu  $t9, $t9, %lo(DIMLavaBall_func_7F8)
+/* 02EC */ addiu  $t9, $t9, %lo(DIMLavaBall_spawnDebris)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x28($sp)
@@ -520,8 +520,9 @@ glabel DIMLavaBall_getStateSize
 /* 0698 */ jr     $ra
 /* 069C */ nop
 
+# Flag 0x10: down in the lava and free to be launched again.
 # export 8
-glabel DIMLavaBall_func_6A0
+glabel DIMLavaBall_isAtRest
 /* 06A0 */ lw     $v1, 0xB8($a0)
 /* 06A4 */ lbu    $v0, 0xC($v1)
 /* 06A8 */ andi   $t6, $v0, 0x10
@@ -529,8 +530,9 @@ glabel DIMLavaBall_func_6A0
 /* 06B0 */ jr     $ra
 /* 06B4 */ nop
 
+# Back to the generator; new speeds up and forward from the arguments.
 # export 7
-glabel DIMLavaBall_func_6B8
+glabel DIMLavaBall_launch
 /* 06B8 */ lui    $gp, 0x0
 /* 06BC */ ori    $gp, $gp, 0x0
 /* 06C0 */ nop
@@ -612,7 +614,8 @@ glabel DIMLavaBall_func_6B8
 /* 07F0 */ jr     $ra
 /* 07F4 */ addiu  $sp, $sp, 0x30
 
-glabel DIMLavaBall_func_7F8
+# Creates six DIMLavaDebris objects.
+glabel DIMLavaBall_spawnDebris
 /* 07F8 */ lui    $gp, 0x0
 /* 07FC */ ori    $gp, $gp, 0x0
 /* 0800 */ nop
@@ -669,7 +672,8 @@ glabel DIMLavaBall_func_7F8
 /* 08C8 */ jr     $ra
 /* 08CC */ addiu  $sp, $sp, 0x40
 
-glabel DIMLavaBall_func_8D0
+# DIMLavaDebris: random direction, smaller size, 75 ticks of life.
+glabel DIMLavaBall_initDebris
 /* 08D0 */ lui    $gp, 0x0
 /* 08D4 */ ori    $gp, $gp, 0x0
 /* 08D8 */ nop
@@ -726,7 +730,8 @@ glabel DIMLavaBall_func_8D0
 /* 09A4 */ jr     $ra
 /* 09A8 */ addiu  $sp, $sp, 0x48
 
-glabel DIMLavaBall_func_9AC
+# DIMLavaDebris: flies, spins and falls with particles until its time is up.
+glabel DIMLavaBall_updateDebris
 /* 09AC */ lui    $gp, 0x0
 /* 09B0 */ ori    $gp, $gp, 0x0
 /* 09B4 */ nop

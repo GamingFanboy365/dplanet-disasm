@@ -24,8 +24,8 @@ got_import guNormalize, 0x24
 dll_gp_relocs
     .word CFBrickTest_setup
     .word CFBrickTest_print
-    .word CFBrickTest_func_494
-    .word CFBrickTest_func_6D8
+    .word CFBrickTest_calcParallax
+    .word CFBrickTest_crossNormalized
 dll_data_relocs
 dll_got_end
 
@@ -60,7 +60,7 @@ glabel CFBrickTest_setup
 /* 0050 */ lw     $t9, GOT_text($gp)
 /* 0054 */ cvt.s.w $f6, $f4
 /* 0058 */ addiu  $a1, $sp, 0x48
-/* 005C */ addiu  $t9, $t9, %lo(CFBrickTest_func_7C0)
+/* 005C */ addiu  $t9, $t9, %lo(CFBrickTest_calcBounds)
 /* 0060 */ addiu  $a2, $sp, 0x3C
 /* 0064 */ div.s  $f10, $f6, $f8
 /* 0068 */ swc1   $f10, 0x28($s0)
@@ -122,7 +122,7 @@ glabel CFBrickTest_setup
 /* 0148 */ addiu  $a1, $sp, 0x34
 /* 014C */ lw     $t9, GOT_text($gp)
 /* 0150 */ addiu  $a2, $sp, 0x30
-/* 0154 */ addiu  $t9, $t9, %lo(CFBrickTest_func_984)
+/* 0154 */ addiu  $t9, $t9, %lo(CFBrickTest_findBatch)
 /* 0158 */ div.s  $f2, $f14, $f10
 /* 015C */ lwc1   $f10, 0x8($s0)
 /* 0160 */ mul.s  $f4, $f18, $f2
@@ -147,7 +147,7 @@ glabel CFBrickTest_setup
 /* 01AC */ lw     $a0, 0x58($sp)
 /* 01B0 */ or     $a1, $zero, $zero
 /* 01B4 */ lw     $t9, GOT_text($gp)
-/* 01B8 */ addiu  $t9, $t9, %lo(CFBrickTest_func_9F0)
+/* 01B8 */ addiu  $t9, $t9, %lo(CFBrickTest_getVertex)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $v1, 0x34($sp)
@@ -223,14 +223,14 @@ glabel CFBrickTest_print
 /* 02B0 */ addiu  $a1, $sp, 0x68
 /* 02B4 */ lw     $t9, GOT_text($gp)
 /* 02B8 */ addiu  $a2, $sp, 0x64
-/* 02BC */ addiu  $t9, $t9, %lo(CFBrickTest_func_984)
+/* 02BC */ addiu  $t9, $t9, %lo(CFBrickTest_findBatch)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x4C($sp)
 /* 02CC */ lw     $a1, 0x68($sp)
 /* 02D0 */ lw     $a0, 0xC8($sp)
 /* 02D4 */ lw     $t9, GOT_text($gp)
-/* 02D8 */ addiu  $t9, $t9, %lo(CFBrickTest_func_9F0)
+/* 02D8 */ addiu  $t9, $t9, %lo(CFBrickTest_getVertex)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $s2, 0x68($sp)
@@ -276,7 +276,7 @@ glabel CFBrickTest_print
 /* 0380 */ or     $a1, $s4, $zero
 /* 0384 */ swc1   $f16, 0x14($sp)
 /* 0388 */ lwc1   $f18, 0x28($s1)
-/* 038C */ addiu  $t9, $t9, %lo(CFBrickTest_func_494)
+/* 038C */ addiu  $t9, $t9, %lo(CFBrickTest_calcParallax)
 /* 0390 */ or     $a2, $s1, $zero
 /* 0394 */ swc1   $f18, 0x18($sp)
 /* 0398 */ lwc1   $f4, 0x18($s1)
@@ -354,7 +354,8 @@ glabel CFBrickTest_getStateSize
 /* 048C */ jr     $ra
 /* 0490 */ nop
 
-glabel CFBrickTest_func_494
+# Texture shift of one vertex from the view direction, limited to 128.
+glabel CFBrickTest_calcParallax
 /* 0494 */ lui    $gp, 0x0
 /* 0498 */ ori    $gp, $gp, 0x0
 /* 049C */ nop
@@ -382,7 +383,7 @@ glabel CFBrickTest_func_494
 /* 04F4 */ lw     $t9, GOT_text($gp)
 /* 04F8 */ sw     $at, 0x0($sp)
 /* 04FC */ lw     $a1, 0x4($v0)
-/* 0500 */ addiu  $t9, $t9, %lo(CFBrickTest_func_6D8)
+/* 0500 */ addiu  $t9, $t9, %lo(CFBrickTest_crossNormalized)
 /* 0504 */ lw     $a0, 0x0($sp)
 /* 0508 */ sw     $a1, 0x4($sp)
 /* 050C */ lw     $at, 0x8($v0)
@@ -508,7 +509,8 @@ glabel CFBrickTest_func_494
 /* 06D0 */ jr     $ra
 /* 06D4 */ addiu  $sp, $sp, 0x58
 
-glabel CFBrickTest_func_6D8
+# Cross product of two vectors, normalised.
+glabel CFBrickTest_crossNormalized
 /* 06D8 */ lui    $gp, 0x0
 /* 06DC */ ori    $gp, $gp, 0x0
 /* 06E0 */ nop
@@ -570,7 +572,8 @@ glabel CFBrickTest_func_6D8
 /* 07B8 */ jr     $ra
 /* 07BC */ nop
 
-glabel CFBrickTest_func_7C0
+# Largest and smallest coordinates of the model's vertices, scaled.
+glabel CFBrickTest_calcBounds
 /* 07C0 */ addiu  $sp, $sp, -0x8
 /* 07C4 */ sw     $s0, 0x4($sp)
 /* 07C8 */ lw     $t6, 0x7C($a0)
@@ -694,7 +697,8 @@ glabel CFBrickTest_func_7C0
 /* 097C */ jr     $ra
 /* 0980 */ addiu  $sp, $sp, 0x8
 
-glabel CFBrickTest_func_984
+# First and last vertex of the batch with flag 0x100000.
+glabel CFBrickTest_findBatch
 /* 0984 */ lb     $t7, 0xAD($a0)
 /* 0988 */ lw     $t6, 0x7C($a0)
 /* 098C */ or     $t0, $zero, $zero
@@ -726,7 +730,8 @@ glabel CFBrickTest_func_984
 /* 09E8 */ jr     $ra
 /* 09EC */ nop
 
-glabel CFBrickTest_func_9F0
+# Address of a vertex in the vertex buffer in use.
+glabel CFBrickTest_getVertex
 /* 09F0 */ lb     $t7, 0xAD($a0)
 /* 09F4 */ lw     $t6, 0x7C($a0)
 /* 09F8 */ sll    $t8, $t7, 2

@@ -29,8 +29,8 @@ dll_gp_relocs
     .word KP_textblock_fi_setup
     .word KP_textblock_fi_control
     .word KP_textblock_fi_free
-    .word KP_textblock_fi_func_1D0
-    .word KP_textblock_fi_func_3A0
+    .word KP_textblock_fi_checkItem
+    .word KP_textblock_fi_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -63,7 +63,7 @@ glabel KP_textblock_fi_setup
 /* 0048 */ lw     $v0, 0xB8($a3)
 /* 004C */ lwc1   $f4, 0x10($a3)
 /* 0050 */ sll    $t7, $t6, 8
-/* 0054 */ addiu  $t8, $t8, %lo(KP_textblock_fi_func_3A0)
+/* 0054 */ addiu  $t8, $t8, %lo(KP_textblock_fi_seqCallback)
 /* 0058 */ sh     $t7, 0x0($a3)
 /* 005C */ sw     $t8, 0xBC($a3)
 /* 0060 */ swc1   $f4, 0x0($v0)
@@ -106,7 +106,7 @@ glabel KP_textblock_fi_control
 /* 00E8 */ lbu    $t6, 0xAF($a0)
 /* 00EC */ lw     $t9, GOT_text($gp)
 /* 00F0 */ ori    $t7, $t6, 0x8
-/* 00F4 */ addiu  $t9, $t9, %lo(KP_textblock_fi_func_1D0)
+/* 00F4 */ addiu  $t9, $t9, %lo(KP_textblock_fi_checkItem)
 /* 00F8 */ jalr   $t9
 /* 00FC */ sb     $t7, 0xAF($a0)
 /* 0100 */ lw     $gp, 0x18($sp)
@@ -178,7 +178,8 @@ glabel KP_textblock_fi_getStateSize
 /* 01C8 */ jr     $ra
 /* 01CC */ nop
 
-glabel KP_textblock_fi_func_1D0
+# pulses; item 0x7BF used here starts its sequence and sets its bit
+glabel KP_textblock_fi_checkItem
 /* 01D0 */ lui    $gp, 0x0
 /* 01D4 */ ori    $gp, $gp, 0x0
 /* 01D8 */ nop
@@ -303,7 +304,8 @@ glabel KP_textblock_fi_func_1D0
 /* 0398 */ jr     $ra
 /* 039C */ nop
 
-glabel KP_textblock_fi_func_3A0
+# sequence callback; event 1 shows its text, event 2 takes it away
+glabel KP_textblock_fi_seqCallback
 /* 03A0 */ lui    $gp, 0x0
 /* 03A4 */ ori    $gp, $gp, 0x0
 /* 03A8 */ nop

@@ -12,9 +12,9 @@ dll_export DBDustGeezer_print  # 3
 dll_export DBDustGeezer_free  # 4
 dll_export DBDustGeezer_getModelFlags  # 5
 dll_export DBDustGeezer_getStateSize  # 6
-dll_export DBDustGeezer_func_774  # 7
-dll_export DBDustGeezer_func_854  # 8
-dll_export DBDustGeezer_func_870  # 9
+dll_export DBDustGeezer_startBurst  # 7
+dll_export DBDustGeezer_isState1  # 8
+dll_export DBDustGeezer_returnZeroExport9  # 9
 dll_header_end
 
 dll_got
@@ -42,10 +42,10 @@ dll_gp_relocs
     .word DBDustGeezer_control
     .word DBDustGeezer_print
     .word DBDustGeezer_free
-    .word DBDustGeezer_func_774
-    .word DBDustGeezer_func_880
-    .word DBDustGeezer_func_B8C
-    .word DBDustGeezer_func_C40
+    .word DBDustGeezer_startBurst
+    .word DBDustGeezer_throwDust
+    .word DBDustGeezer_createDust
+    .word DBDustGeezer_scrollTexture
 dll_data_relocs
 dll_got_end
 
@@ -98,7 +98,7 @@ glabel DBDustGeezer_setup
 /* 008C */ lw     $t9, GOT_text($gp)
 /* 0090 */ or     $a0, $s3, $zero
 /* 0094 */ addiu  $a1, $zero, 0x353
-/* 0098 */ addiu  $t9, $t9, %lo(DBDustGeezer_func_B8C)
+/* 0098 */ addiu  $t9, $t9, %lo(DBDustGeezer_createDust)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ addiu  $s0, $s0, 0x1
@@ -186,7 +186,7 @@ glabel DBDustGeezer_control
 /* 01D8 */ lw     $t9, GOT_text($gp)
 /* 01DC */ or     $a0, $s0, $zero
 /* 01E0 */ sw     $v1, 0x60($sp)
-/* 01E4 */ addiu  $t9, $t9, %lo(DBDustGeezer_func_880)
+/* 01E4 */ addiu  $t9, $t9, %lo(DBDustGeezer_throwDust)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lw     $gp, 0x28($sp)
@@ -444,7 +444,7 @@ glabel DBDustGeezer_control
 .L5C0:
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ or     $a0, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(DBDustGeezer_func_C40)
+/* 05C8 */ addiu  $t9, $t9, %lo(DBDustGeezer_scrollTexture)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ lw     $gp, 0x28($sp)
@@ -572,8 +572,9 @@ glabel DBDustGeezer_getStateSize
 /* 076C */ jr     $ra
 /* 0770 */ nop
 
+# export 7; plays animation 1 at size 1.5 with a sound
 # export 7
-glabel DBDustGeezer_func_774
+glabel DBDustGeezer_startBurst
 /* 0774 */ lui    $gp, 0x0
 /* 0778 */ ori    $gp, $gp, 0x0
 /* 077C */ nop
@@ -632,8 +633,9 @@ glabel DBDustGeezer_func_774
 /* 084C */ jr     $ra
 /* 0850 */ addiu  $sp, $sp, 0x38
 
+# export 8; true in state 1 (closed, waits before it blows again)
 # export 8
-glabel DBDustGeezer_func_854
+glabel DBDustGeezer_isState1
 /* 0854 */ lw     $v1, 0xB8($a0)
 /* 0858 */ lbu    $v0, 0x34($v1)
 /* 085C */ xori   $t6, $v0, 0x1
@@ -642,14 +644,16 @@ glabel DBDustGeezer_func_854
 /* 0868 */ jr     $ra
 /* 086C */ nop
 
+# returns 0
 # export 9
-glabel DBDustGeezer_func_870
+glabel DBDustGeezer_returnZeroExport9
 /* 0870 */ sw     $a0, 0x0($sp)
 /* 0874 */ or     $v0, $zero, $zero
 /* 0878 */ jr     $ra
 /* 087C */ nop
 
-glabel DBDustGeezer_func_880
+# first free one of its eight DBbonedust is thrown in a random direction, plus particles
+glabel DBDustGeezer_throwDust
 /* 0880 */ lui    $gp, 0x0
 /* 0884 */ ori    $gp, $gp, 0x0
 /* 0888 */ nop
@@ -850,7 +854,8 @@ glabel DBDustGeezer_func_880
 /* 0B84 */ jr     $ra
 /* 0B88 */ addiu  $sp, $sp, 0x78
 
-glabel DBDustGeezer_func_B8C
+# called eight times by setup; creates one DBbonedust 30 below itself
+glabel DBDustGeezer_createDust
 /* 0B8C */ lui    $gp, 0x0
 /* 0B90 */ ori    $gp, $gp, 0x0
 /* 0B94 */ nop
@@ -897,7 +902,8 @@ glabel DBDustGeezer_func_B8C
 /* 0C38 */ jr     $ra
 /* 0C3C */ nop
 
-glabel DBDustGeezer_func_C40
+# moves the texture along
+glabel DBDustGeezer_scrollTexture
 /* 0C40 */ lui    $gp, 0x0
 /* 0C44 */ ori    $gp, $gp, 0x0
 /* 0C48 */ nop

@@ -29,7 +29,7 @@ dll_gp_relocs
     .word WGsunDialVane_setup
     .word WGsunDialVane_control
     .word WGsunDialVane_print
-    .word WGsunDialVane_func_294
+    .word WGsunDialVane_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -85,7 +85,7 @@ glabel WGsunDialVane_setup
 /* 0098 */ lw     $t2, GOT_text($gp)
 /* 009C */ or     $a0, $a3, $zero
 /* 00A0 */ lbu    $t0, 0x1F($t9)
-/* 00A4 */ addiu  $t2, $t2, %lo(WGsunDialVane_func_294)
+/* 00A4 */ addiu  $t2, $t2, %lo(WGsunDialVane_seqCallback)
 /* 00A8 */ sw     $t2, 0xBC($a3)
 /* 00AC */ sll    $t1, $t0, 8
 /* 00B0 */ sh     $t1, 0x0($a3)
@@ -235,7 +235,8 @@ glabel WGsunDialVane_getStateSize
 /* 028C */ jr     $ra
 /* 0290 */ nop
 
-glabel WGsunDialVane_func_294
+# sequence callback; waits for the A button near the player (dist < 0xBB8) before the sequence goes on
+glabel WGsunDialVane_seqCallback
 /* 0294 */ lui    $gp, 0x0
 /* 0298 */ ori    $gp, $gp, 0x0
 /* 029C */ nop

@@ -31,7 +31,7 @@ dll_gp_relocs
     .word NWtricky_setup
     .word NWtricky_control
     .word NWtricky_free
-    .word NWtricky_func_610
+    .word NWtricky_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -117,7 +117,7 @@ glabel NWtricky_setup
 .L114:
 /* 0114 */ lw     $t3, GOT_text($gp)
 /* 0118 */ lw     $t4, 0x20($sp)
-/* 011C */ addiu  $t3, $t3, %lo(NWtricky_func_610)
+/* 011C */ addiu  $t3, $t3, %lo(NWtricky_seqCallback)
 /* 0120 */ sw     $t3, 0xBC($t4)
 /* 0124 */ lw     $ra, 0x1C($sp)
 /* 0128 */ lw     $s0, 0x14($sp)
@@ -463,7 +463,8 @@ glabel NWtricky_getStateSize
 /* 0608 */ jr     $ra
 /* 060C */ nop
 
-glabel NWtricky_func_610
+# Lesson for the sidekick: turns on its commands and waits until C button and A are pressed.
+glabel NWtricky_seqCallback
 /* 0610 */ lui    $gp, 0x0
 /* 0614 */ ori    $gp, $gp, 0x0
 /* 0618 */ nop

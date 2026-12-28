@@ -38,13 +38,13 @@ dll_gp_relocs
     .word WM_Wizard_setup
     .word WM_Wizard_control
     .word WM_Wizard_print
-    .word WM_Wizard_func_364
-    .word WM_Wizard_func_470
-    .word WM_Wizard_func_650
-    .word WM_Wizard_func_72C
-    .word WM_Wizard_func_A20
-    .word WM_Wizard_func_1124
-    .word WM_Wizard_func_11C8
+    .word WM_Wizard_seqCallback
+    .word WM_Wizard_seqCallbackAct1
+    .word WM_Wizard_seqCallbackAct6
+    .word WM_Wizard_controlAct1
+    .word WM_Wizard_controlAct2
+    .word WM_Wizard_controlAct4
+    .word WM_Wizard_controlAct6
 dll_data_relocs
 dll_got_end
 
@@ -76,7 +76,7 @@ glabel WM_Wizard_setup
 /* 0044 */ lw     $t8, GOT_text($gp)
 /* 0048 */ lw     $v1, 0xB8($a2)
 /* 004C */ sll    $t7, $t6, 8
-/* 0050 */ addiu  $t8, $t8, %lo(WM_Wizard_func_364)
+/* 0050 */ addiu  $t8, $t8, %lo(WM_Wizard_seqCallback)
 /* 0054 */ sh     $t7, 0x0($a2)
 /* 0058 */ sw     $t8, 0xBC($a2)
 /* 005C */ lh     $t9, 0x0($a1)
@@ -174,7 +174,7 @@ glabel WM_Wizard_control
 .L1B8:
 /* 01B8 */ lw     $t9, GOT_text($gp)
 /* 01BC */ or     $a0, $s0, $zero
-/* 01C0 */ addiu  $t9, $t9, %lo(WM_Wizard_func_72C)
+/* 01C0 */ addiu  $t9, $t9, %lo(WM_Wizard_controlAct1)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ b      .L224
@@ -182,7 +182,7 @@ glabel WM_Wizard_control
 .L1D4:
 /* 01D4 */ lw     $t9, GOT_text($gp)
 /* 01D8 */ or     $a0, $s0, $zero
-/* 01DC */ addiu  $t9, $t9, %lo(WM_Wizard_func_A20)
+/* 01DC */ addiu  $t9, $t9, %lo(WM_Wizard_controlAct2)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ b      .L224
@@ -190,7 +190,7 @@ glabel WM_Wizard_control
 .L1F0:
 /* 01F0 */ lw     $t9, GOT_text($gp)
 /* 01F4 */ or     $a0, $s0, $zero
-/* 01F8 */ addiu  $t9, $t9, %lo(WM_Wizard_func_1124)
+/* 01F8 */ addiu  $t9, $t9, %lo(WM_Wizard_controlAct4)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ b      .L224
@@ -198,7 +198,7 @@ glabel WM_Wizard_control
 .L20C:
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s0, $zero
-/* 0214 */ addiu  $t9, $t9, %lo(WM_Wizard_func_11C8)
+/* 0214 */ addiu  $t9, $t9, %lo(WM_Wizard_controlAct6)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x20($sp)
@@ -302,7 +302,8 @@ glabel WM_Wizard_getStateSize
 /* 035C */ jr     $ra
 /* 0360 */ nop
 
-glabel WM_Wizard_func_364
+# sequence callback; hands on to one function per act of the map
+glabel WM_Wizard_seqCallback
 /* 0364 */ lui    $gp, 0x0
 /* 0368 */ ori    $gp, $gp, 0x0
 /* 036C */ nop
@@ -340,7 +341,7 @@ glabel WM_Wizard_func_364
 .L3EC:
 /* 03EC */ lw     $t9, GOT_text($gp)
 /* 03F0 */ or     $a0, $s0, $zero
-/* 03F4 */ addiu  $t9, $t9, %lo(WM_Wizard_func_470)
+/* 03F4 */ addiu  $t9, $t9, %lo(WM_Wizard_seqCallbackAct1)
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ b      .L458
@@ -356,7 +357,7 @@ glabel WM_Wizard_func_364
 .L424:
 /* 0424 */ lw     $t9, GOT_text($gp)
 /* 0428 */ or     $a0, $s0, $zero
-/* 042C */ addiu  $t9, $t9, %lo(WM_Wizard_func_62C)
+/* 042C */ addiu  $t9, $t9, %lo(WM_Wizard_seqCallbackAct4)
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
 /* 0438 */ b      .L458
@@ -364,7 +365,7 @@ glabel WM_Wizard_func_364
 .L440:
 /* 0440 */ lw     $t9, GOT_text($gp)
 /* 0444 */ or     $a0, $s0, $zero
-/* 0448 */ addiu  $t9, $t9, %lo(WM_Wizard_func_650)
+/* 0448 */ addiu  $t9, $t9, %lo(WM_Wizard_seqCallbackAct6)
 /* 044C */ jalr   $t9
 /* 0450 */ nop
 /* 0454 */ lw     $gp, 0x18($sp)
@@ -376,7 +377,8 @@ glabel WM_Wizard_func_364
 /* 0468 */ jr     $ra
 /* 046C */ nop
 
-glabel WM_Wizard_func_470
+# act 1: events set bit 0xD0 or give the player 5 of something
+glabel WM_Wizard_seqCallbackAct1
 /* 0470 */ lui    $gp, 0x0
 /* 0474 */ ori    $gp, $gp, 0x0
 /* 0478 */ nop
@@ -497,7 +499,8 @@ glabel WM_Wizard_func_610
 /* 0624 */ jr     $ra
 /* 0628 */ nop
 
-glabel WM_Wizard_func_62C
+# act 4: only switches activation off
+glabel WM_Wizard_seqCallbackAct4
 /* 062C */ sw     $a1, 0x4($sp)
 /* 0630 */ sw     $a2, 0x8($sp)
 /* 0634 */ sw     $a3, 0xC($sp)
@@ -508,7 +511,8 @@ glabel WM_Wizard_func_62C
 /* 0648 */ jr     $ra
 /* 064C */ nop
 
-glabel WM_Wizard_func_650
+# act 6: event 1 sets bit 0x314 once two items were given
+glabel WM_Wizard_seqCallbackAct6
 /* 0650 */ lui    $gp, 0x0
 /* 0654 */ ori    $gp, $gp, 0x0
 /* 0658 */ nop
@@ -570,7 +574,8 @@ glabel WM_Wizard_func_650
 /* 0724 */ jr     $ra
 /* 0728 */ addiu  $sp, $sp, 0x30
 
-glabel WM_Wizard_func_72C
+# act 1: stands, speaks at random times, starts sequence 1 or 2 when A is pressed
+glabel WM_Wizard_controlAct1
 /* 072C */ lui    $gp, 0x0
 /* 0730 */ ori    $gp, $gp, 0x0
 /* 0734 */ nop
@@ -769,7 +774,8 @@ glabel WM_Wizard_func_72C
 /* 0A18 */ jr     $ra
 /* 0A1C */ addiu  $sp, $sp, 0x38
 
-glabel WM_Wizard_func_A20
+# act 2: walks between table places with animations, or takes the item used on him if bit 0x1FC is set
+glabel WM_Wizard_controlAct2
 /* 0A20 */ lui    $gp, 0x0
 /* 0A24 */ ori    $gp, $gp, 0x0
 /* 0A28 */ nop
@@ -1242,7 +1248,8 @@ glabel WM_Wizard_func_A20
 /* 111C */ jr     $ra
 /* 1120 */ addiu  $sp, $sp, 0x78
 
-glabel WM_Wizard_func_1124
+# act 4: only plays animation 2
+glabel WM_Wizard_controlAct4
 /* 1124 */ lui    $gp, 0x0
 /* 1128 */ ori    $gp, $gp, 0x0
 /* 112C */ nop
@@ -1287,7 +1294,8 @@ glabel WM_Wizard_func_1124
 /* 11C0 */ jr     $ra
 /* 11C4 */ nop
 
-glabel WM_Wizard_func_11C8
+# act 6: animation by bit 0x2FB; takes the items used on him
+glabel WM_Wizard_controlAct6
 /* 11C8 */ lui    $gp, 0x0
 /* 11CC */ ori    $gp, $gp, 0x0
 /* 11D0 */ nop

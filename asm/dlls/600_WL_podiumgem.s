@@ -63,7 +63,7 @@ glabel WL_podiumgem_setup
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ lw     $v1, 0x2C($sp)
 /* 0060 */ lw     $t6, GOT_text($gp)
-/* 0064 */ addiu  $t6, $t6, %lo(WL_podiumgem_func_348)
+/* 0064 */ addiu  $t6, $t6, %lo(WL_podiumgem_seqCallback)
 /* 0068 */ sw     $t6, 0xBC($s0)
 /* 006C */ lb     $t7, 0x18($v1)
 /* 0070 */ sll    $t8, $t7, 8
@@ -276,7 +276,8 @@ glabel WL_podiumgem_getStateSize
 /* 0340 */ jr     $ra
 /* 0344 */ nop
 
-glabel WL_podiumgem_func_348
+# sequence callback; only clears a flag
+glabel WL_podiumgem_seqCallback
 /* 0348 */ sw     $a0, 0x0($sp)
 /* 034C */ sw     $a1, 0x4($sp)
 /* 0350 */ sw     $a3, 0xC($sp)

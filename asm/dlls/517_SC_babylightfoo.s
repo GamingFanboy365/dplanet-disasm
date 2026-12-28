@@ -28,22 +28,23 @@ got_import objSetAnim, 0x34
 got_import joyMaskButtons, 0x38
 got_import gDLL_animseq, 0x3C
 dll_gp_relocs
-    .word SC_babylightfoo_func_0
+    .word SC_babylightfoo_initStates
     .word SC_babylightfoo_ctor
     .word SC_babylightfoo_setup
     .word SC_babylightfoo_control
     .word SC_babylightfoo_print
     .word SC_babylightfoo_free
-    .word SC_babylightfoo_func_334
-    .word SC_babylightfoo_func_4AC
-    .word SC_babylightfoo_func_628
-    .word SC_babylightfoo_func_7C4
+    .word SC_babylightfoo_updateFsm
+    .word SC_babylightfoo_stateIdle
+    .word SC_babylightfoo_stateTurn
+    .word SC_babylightfoo_logicTalk
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SC_babylightfoo_func_0
+# Fills the tables of two animation states and one logic state.
+glabel SC_babylightfoo_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -53,11 +54,11 @@ glabel SC_babylightfoo_func_0
 /* 0018 */ lw     $t7, GOT_text($gp)
 /* 001C */ lw     $t8, GOT_text($gp)
 /* 0020 */ lw     $at, GOT_bss($gp)
-/* 0024 */ addiu  $t6, $t6, %lo(SC_babylightfoo_func_4AC)
-/* 0028 */ addiu  $t7, $t7, %lo(SC_babylightfoo_func_628)
+/* 0024 */ addiu  $t6, $t6, %lo(SC_babylightfoo_stateIdle)
+/* 0028 */ addiu  $t7, $t7, %lo(SC_babylightfoo_stateTurn)
 /* 002C */ sw     $t6, 0x0($v0)
 /* 0030 */ sw     $t7, 0x4($v0)
-/* 0034 */ addiu  $t8, $t8, %lo(SC_babylightfoo_func_7C4)
+/* 0034 */ addiu  $t8, $t8, %lo(SC_babylightfoo_logicTalk)
 /* 0038 */ sw     $t8, %lo(bss_8)($at)
 /* 003C */ jr     $ra
 /* 0040 */ nop
@@ -71,7 +72,7 @@ glabel SC_babylightfoo_ctor
 /* 0058 */ sw     $gp, 0x18($sp)
 /* 005C */ sw     $a0, 0x20($sp)
 /* 0060 */ lw     $t9, GOT_text($gp)
-/* 0064 */ addiu  $t9, $t9, %lo(SC_babylightfoo_func_0)
+/* 0064 */ addiu  $t9, $t9, %lo(SC_babylightfoo_initStates)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x18($sp)
@@ -122,7 +123,7 @@ glabel SC_babylightfoo_setup
 /* 010C */ or     $a0, $zero, $zero
 /* 0110 */ addiu  $a1, $zero, 0x1
 /* 0114 */ lw     $t0, GOT_text($gp)
-/* 0118 */ addiu  $t0, $t0, %lo(SC_babylightfoo_func_2FC)
+/* 0118 */ addiu  $t0, $t0, %lo(SC_babylightfoo_seqCallback)
 /* 011C */ sw     $t0, 0xBC($s1)
 /* 0120 */ sh     $zero, 0x26C($s0)
 /* 0124 */ sh     $zero, 0x268($s0)
@@ -175,7 +176,7 @@ glabel SC_babylightfoo_control
 /* 01D0 */ lw     $a1, 0x24($sp)
 /* 01D4 */ lw     $t9, GOT_text($gp)
 /* 01D8 */ or     $a2, $a1, $zero
-/* 01DC */ addiu  $t9, $t9, %lo(SC_babylightfoo_func_334)
+/* 01DC */ addiu  $t9, $t9, %lo(SC_babylightfoo_updateFsm)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x18($sp)
@@ -266,7 +267,8 @@ glabel SC_babylightfoo_getStateSize
 /* 02F4 */ jr     $ra
 /* 02F8 */ nop
 
-glabel SC_babylightfoo_func_2FC
+# Holds the sequence while a field of the baddie state (0x3B4) is not 0.
+glabel SC_babylightfoo_seqCallback
 /* 02FC */ sw     $a1, 0x4($sp)
 /* 0300 */ sw     $a2, 0x8($sp)
 /* 0304 */ sw     $a3, 0xC($sp)
@@ -283,7 +285,8 @@ glabel SC_babylightfoo_func_2FC
 /* 032C */ jr     $ra
 /* 0330 */ nop
 
-glabel SC_babylightfoo_func_334
+# Finds angle and distance to the player and runs the state machine.
+glabel SC_babylightfoo_updateFsm
 /* 0334 */ lui    $gp, 0x0
 /* 0338 */ ori    $gp, $gp, 0x0
 /* 033C */ nop
@@ -380,7 +383,8 @@ glabel SC_babylightfoo_func_334
 /* 04A4 */ jr     $ra
 /* 04A8 */ addiu  $sp, $sp, 0x30
 
-glabel SC_babylightfoo_func_4AC
+# Plays one of seven random animations and looks at the player.
+glabel SC_babylightfoo_stateIdle
 /* 04AC */ lui    $gp, 0x0
 /* 04B0 */ ori    $gp, $gp, 0x0
 /* 04B4 */ nop
@@ -482,7 +486,8 @@ glabel SC_babylightfoo_func_4AC
 /* 0620 */ jr     $ra
 /* 0624 */ nop
 
-glabel SC_babylightfoo_func_628
+# Turns to the player (animations 0xD and 0xE).
+glabel SC_babylightfoo_stateTurn
 /* 0628 */ lui    $gp, 0x0
 /* 062C */ ori    $gp, $gp, 0x0
 /* 0630 */ nop
@@ -593,7 +598,8 @@ glabel SC_babylightfoo_func_628
 /* 07BC */ jr     $ra
 /* 07C0 */ addiu  $sp, $sp, 0x40
 
-glabel SC_babylightfoo_func_7C4
+# Turns to the player; when activated plays sequences 0 and 1 in turn.
+glabel SC_babylightfoo_logicTalk
 /* 07C4 */ lui    $gp, 0x0
 /* 07C8 */ ori    $gp, $gp, 0x0
 /* 07CC */ nop

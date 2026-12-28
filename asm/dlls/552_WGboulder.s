@@ -27,7 +27,7 @@ got_import hitTrackGetHeights, 0x30
 dll_gp_relocs
     .word WGboulder_control
     .word WGboulder_print
-    .word WGboulder_func_258
+    .word WGboulder_rollAlongCurve
 dll_data_relocs
 dll_got_end
 
@@ -151,7 +151,7 @@ glabel WGboulder_control
 .L198:
 /* 0198 */ lw     $t9, GOT_text($gp)
 /* 019C */ or     $a0, $s1, $zero
-/* 01A0 */ addiu  $t9, $t9, %lo(WGboulder_func_258)
+/* 01A0 */ addiu  $t9, $t9, %lo(WGboulder_rollAlongCurve)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x28($sp)
@@ -216,7 +216,8 @@ glabel WGboulder_getStateSize
 /* 0250 */ jr     $ra
 /* 0254 */ nop
 
-glabel WGboulder_func_258
+# pulls the boulder to the curve point, spins it by its speed and bounces it off the ground
+glabel WGboulder_rollAlongCurve
 /* 0258 */ lui    $gp, 0x0
 /* 025C */ ori    $gp, $gp, 0x0
 /* 0260 */ nop

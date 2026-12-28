@@ -56,13 +56,13 @@ dll_gp_relocs
     .word DIMCannon_control
     .word DIMCannon_print
     .word DIMCannon_free
-    .word DIMCannon_func_A94
-    .word DIMCannon_func_DAC
-    .word DIMCannon_func_1150
-    .word DIMCannon_func_1314
-    .word DIMCannon_func_1430
-    .word DIMCannon_func_1640
-    .word DIMCannon_func_16AC
+    .word DIMCannon_seqCallback
+    .word DIMCannon_aimAt
+    .word DIMCannon_fire
+    .word DIMCannon_setupBall
+    .word DIMCannon_updateBall
+    .word DIMCannon_freeBall
+    .word DIMCannon_explode
 dll_data_relocs
 dll_got_end
 
@@ -103,7 +103,7 @@ glabel DIMCannon_setup
 /* 0068 */ lw     $t9, GOT_text($gp)
 /* 006C */ or     $a0, $s0, $zero
 /* 0070 */ lw     $a1, 0x2C($sp)
-/* 0074 */ addiu  $t9, $t9, %lo(DIMCannon_func_1314)
+/* 0074 */ addiu  $t9, $t9, %lo(DIMCannon_setupBall)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ b      .L144
@@ -122,7 +122,7 @@ glabel DIMCannon_setup
 /* 00B0 */ lw     $t0, GOT_text($gp)
 /* 00B4 */ addiu  $a1, $zero, 0x1
 /* 00B8 */ ori    $t9, $t8, 0x8
-/* 00BC */ addiu  $t0, $t0, %lo(DIMCannon_func_A94)
+/* 00BC */ addiu  $t0, $t0, %lo(DIMCannon_seqCallback)
 /* 00C0 */ sb     $t9, 0xAF($s0)
 /* 00C4 */ sw     $t0, 0xBC($s0)
 /* 00C8 */ lw     $t1, 0x2C($sp)
@@ -197,7 +197,7 @@ glabel DIMCannon_control
 /* 01C8 */ lbu    $t1, 0xAF($t0)
 /* 01CC */ lw     $t9, GOT_text($gp)
 /* 01D0 */ or     $a0, $t8, $zero
-/* 01D4 */ addiu  $t9, $t9, %lo(DIMCannon_func_1430)
+/* 01D4 */ addiu  $t9, $t9, %lo(DIMCannon_updateBall)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ b      .L8DC
@@ -393,7 +393,7 @@ glabel DIMCannon_control
 /* 049C */ lw     $a1, 0x4($s0)
 /* 04A0 */ lw     $a2, 0x8($s0)
 /* 04A4 */ lw     $a3, 0xC($s0)
-/* 04A8 */ addiu  $t9, $t9, %lo(DIMCannon_func_DAC)
+/* 04A8 */ addiu  $t9, $t9, %lo(DIMCannon_aimAt)
 /* 04AC */ lw     $a0, 0x58($sp)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ swc1   $f8, 0x10($sp)
@@ -546,13 +546,13 @@ glabel DIMCannon_control
 /* 06D8 */ lw     $a1, 0x4($s0)
 /* 06DC */ lw     $a2, 0x8($s0)
 /* 06E0 */ lw     $a3, 0xC($s0)
-/* 06E4 */ addiu  $t9, $t9, %lo(DIMCannon_func_DAC)
+/* 06E4 */ addiu  $t9, $t9, %lo(DIMCannon_aimAt)
 /* 06E8 */ jalr   $t9
 /* 06EC */ swc1   $f8, 0x10($sp)
 /* 06F0 */ lw     $gp, 0x28($sp)
 /* 06F4 */ lw     $a0, 0x58($sp)
 /* 06F8 */ lw     $t9, GOT_text($gp)
-/* 06FC */ addiu  $t9, $t9, %lo(DIMCannon_func_1150)
+/* 06FC */ addiu  $t9, $t9, %lo(DIMCannon_fire)
 /* 0700 */ jalr   $t9
 /* 0704 */ nop
 /* 0708 */ lw     $t4, 0x50($sp)
@@ -764,7 +764,7 @@ glabel DIMCannon_free
 /* 09EC */ nop
 /* 09F0 */ lw     $t9, GOT_text($gp)
 /* 09F4 */ or     $a0, $t6, $zero
-/* 09F8 */ addiu  $t9, $t9, %lo(DIMCannon_func_1640)
+/* 09F8 */ addiu  $t9, $t9, %lo(DIMCannon_freeBall)
 /* 09FC */ jalr   $t9
 /* 0A00 */ nop
 /* 0A04 */ b      .LA20
@@ -814,7 +814,8 @@ glabel DIMCannon_getStateSize
 /* 0A8C */ jr     $ra
 /* 0A90 */ nop
 
-glabel DIMCannon_func_A94
+# The player works the cannon: stick turns, hold A to raise, let go to fire, Z ends.
+glabel DIMCannon_seqCallback
 /* 0A94 */ lui    $gp, 0x0
 /* 0A98 */ ori    $gp, $gp, 0x0
 /* 0A9C */ nop
@@ -928,7 +929,7 @@ glabel DIMCannon_func_A94
 /* 0C2C */ lw     $t9, GOT_text($gp)
 /* 0C30 */ lw     $a0, 0x48($sp)
 /* 0C34 */ sw     $v1, 0x34($sp)
-/* 0C38 */ addiu  $t9, $t9, %lo(DIMCannon_func_1150)
+/* 0C38 */ addiu  $t9, $t9, %lo(DIMCannon_fire)
 /* 0C3C */ jalr   $t9
 /* 0C40 */ sw     $t0, 0x44($sp)
 /* 0C44 */ lw     $gp, 0x28($sp)
@@ -1029,7 +1030,8 @@ glabel DIMCannon_func_A94
 /* 0DA4 */ jr     $ra
 /* 0DA8 */ nop
 
-glabel DIMCannon_func_DAC
+# Works out the angle for the target's distance and turns the gun; fires when in line.
+glabel DIMCannon_aimAt
 /* 0DAC */ lui    $gp, 0x0
 /* 0DB0 */ ori    $gp, $gp, 0x0
 /* 0DB4 */ nop
@@ -1283,7 +1285,8 @@ glabel DIMCannon_func_DAC
 /* 1148 */ jr     $ra
 /* 114C */ addiu  $sp, $sp, 0x98
 
-glabel DIMCannon_func_1150
+# Creates a DIMCannonBall at the muzzle and starts the wait for the next one.
+glabel DIMCannon_fire
 /* 1150 */ lui    $gp, 0x0
 /* 1154 */ ori    $gp, $gp, 0x0
 /* 1158 */ nop
@@ -1401,7 +1404,8 @@ glabel DIMCannon_func_1150
 /* 130C */ jr     $ra
 /* 1310 */ addiu  $sp, $sp, 0x40
 
-glabel DIMCannon_func_1314
+# DIMCannonBall: speeds from the placement.
+glabel DIMCannon_setupBall
 /* 1314 */ lui    $gp, 0x0
 /* 1318 */ ori    $gp, $gp, 0x0
 /* 131C */ nop
@@ -1476,7 +1480,8 @@ glabel DIMCannon_func_1314
 /* 1428 */ jr     $ra
 /* 142C */ addiu  $sp, $sp, 0x28
 
-glabel DIMCannon_func_1430
+# DIMCannonBall: flies until it hits something or 1200 ticks are over.
+glabel DIMCannon_updateBall
 /* 1430 */ lui    $gp, 0x0
 /* 1434 */ ori    $gp, $gp, 0x0
 /* 1438 */ nop
@@ -1529,7 +1534,7 @@ glabel DIMCannon_func_1430
 /* 14F4 */ lw     $t7, 0x54($s0)
 /* 14F8 */ lw     $t9, GOT_text($gp)
 /* 14FC */ or     $a0, $s0, $zero
-/* 1500 */ addiu  $t9, $t9, %lo(DIMCannon_func_16AC)
+/* 1500 */ addiu  $t9, $t9, %lo(DIMCannon_explode)
 /* 1504 */ jalr   $t9
 /* 1508 */ nop
 /* 150C */ lw     $gp, 0x20($sp)
@@ -1546,7 +1551,7 @@ glabel DIMCannon_func_1430
 /* 1530 */ nop
 /* 1534 */ lw     $t9, GOT_text($gp)
 /* 1538 */ or     $a0, $s0, $zero
-/* 153C */ addiu  $t9, $t9, %lo(DIMCannon_func_16AC)
+/* 153C */ addiu  $t9, $t9, %lo(DIMCannon_explode)
 /* 1540 */ jalr   $t9
 /* 1544 */ nop
 /* 1548 */ lw     $gp, 0x20($sp)
@@ -1615,7 +1620,8 @@ glabel DIMCannon_func_1430
 /* 1638 */ jr     $ra
 /* 163C */ nop
 
-glabel DIMCannon_func_1640
+# DIMCannonBall: frees its effects.
+glabel DIMCannon_freeBall
 /* 1640 */ lui    $gp, 0x0
 /* 1644 */ ori    $gp, $gp, 0x0
 /* 1648 */ nop
@@ -1644,7 +1650,8 @@ glabel DIMCannon_func_1640
 /* 16A4 */ jr     $ra
 /* 16A8 */ nop
 
-glabel DIMCannon_func_16AC
+# Creates a DIMExplosion where the ball is.
+glabel DIMCannon_explode
 /* 16AC */ lui    $gp, 0x0
 /* 16B0 */ ori    $gp, $gp, 0x0
 /* 16B4 */ nop

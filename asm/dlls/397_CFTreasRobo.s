@@ -51,18 +51,18 @@ dll_gp_relocs
     .word CFTreasRobo_control
     .word CFTreasRobo_update
     .word CFTreasRobo_print
-    .word CFTreasRobo_func_FAC
+    .word CFTreasRobo_vectorToAngles
     .word CFTreasRobo_free
-    .word CFTreasRobo_func_1168
-    .word CFTreasRobo_func_1214
-    .word CFTreasRobo_func_13DC
-    .word CFTreasRobo_func_14AC
+    .word CFTreasRobo_grabTreasure
+    .word CFTreasRobo_flyTo
+    .word CFTreasRobo_findCurvePoint
+    .word CFTreasRobo_getCurvePointAction
     .word CFTreasRobo_func_1544
-    .word CFTreasRobo_func_15D0
+    .word CFTreasRobo_followCurve
     .word CFTreasRobo_func_16B0
     .word CFTreasRobo_func_1844
     .word CFTreasRobo_func_1B50
-    .word CFTreasRobo_func_1BEC
+    .word CFTreasRobo_anglesToVector
 dll_data_relocs
 dll_got_end
 
@@ -120,7 +120,7 @@ glabel CFTreasRobo_setup
 /* 00A8 */ lw     $t9, GOT_text($gp)
 /* 00AC */ addiu  $a0, $v0, 0x15C
 /* 00B0 */ sw     $v0, 0x2C($sp)
-/* 00B4 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_16A0)
+/* 00B4 */ addiu  $t9, $t9, %lo(CFTreasRobo_resetBolt)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ lw     $v0, 0x2C($sp)
@@ -190,7 +190,7 @@ glabel CFTreasRobo_control
 /* 01B4 */ lw     $t9, GOT_text($gp)
 /* 01B8 */ or     $a0, $s1, $zero
 /* 01BC */ addiu  $a1, $zero, 0x147
-/* 01C0 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_168C)
+/* 01C0 */ addiu  $t9, $t9, %lo(CFTreasRobo_returnNoAttachment)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x28($sp)
@@ -253,7 +253,7 @@ glabel CFTreasRobo_control
 .L2A4:
 /* 02A4 */ lw     $t9, GOT_text($gp)
 /* 02A8 */ or     $a0, $s1, $zero
-/* 02AC */ addiu  $t9, $t9, %lo(CFTreasRobo_func_14AC)
+/* 02AC */ addiu  $t9, $t9, %lo(CFTreasRobo_getCurvePointAction)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ addiu  $at, $zero, 0x3
@@ -268,7 +268,7 @@ glabel CFTreasRobo_control
 .L2DC:
 /* 02DC */ lw     $t9, GOT_text($gp)
 /* 02E0 */ or     $a0, $s1, $zero
-/* 02E4 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_14AC)
+/* 02E4 */ addiu  $t9, $t9, %lo(CFTreasRobo_getCurvePointAction)
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ addiu  $at, $zero, 0x2
@@ -323,7 +323,7 @@ glabel CFTreasRobo_control
 /* 03A4 */ lw     $t9, GOT_text($gp)
 /* 03A8 */ or     $a0, $s1, $zero
 /* 03AC */ or     $a1, $s0, $zero
-/* 03B0 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_15D0)
+/* 03B0 */ addiu  $t9, $t9, %lo(CFTreasRobo_followCurve)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ beqz   $v0, .L3E0
@@ -374,7 +374,7 @@ glabel CFTreasRobo_control
 .L464:
 /* 0464 */ lw     $t9, GOT_text($gp)
 /* 0468 */ or     $a0, $s1, $zero
-/* 046C */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1168)
+/* 046C */ addiu  $t9, $t9, %lo(CFTreasRobo_grabTreasure)
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ beqz   $v0, .L4D0
@@ -387,7 +387,7 @@ glabel CFTreasRobo_control
 /* 0494 */ lw     $t9, GOT_text($gp)
 /* 0498 */ lw     $a1, 0x4($t6)
 /* 049C */ addiu  $a2, $s0, 0x140
-/* 04A0 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_13DC)
+/* 04A0 */ addiu  $t9, $t9, %lo(CFTreasRobo_findCurvePoint)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ or     $a3, $zero, $zero
 /* 04AC */ lbu    $t0, 0x1A4($s0)
@@ -409,7 +409,7 @@ glabel CFTreasRobo_control
 /* 04E4 */ lw     $t9, GOT_text($gp)
 /* 04E8 */ or     $a0, $s1, $zero
 /* 04EC */ add.s  $f10, $f6, $f8
-/* 04F0 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1214)
+/* 04F0 */ addiu  $t9, $t9, %lo(CFTreasRobo_flyTo)
 /* 04F4 */ lw     $a1, 0x140($s0)
 /* 04F8 */ lw     $a3, 0x148($s0)
 /* 04FC */ mfc1   $a2, $f10
@@ -497,7 +497,7 @@ glabel CFTreasRobo_control
 /* 062C */ addiu  $t8, $sp, 0x68
 /* 0630 */ sll    $t5, $t2, 2
 /* 0634 */ addu   $t6, $t5, $t8
-/* 0638 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_13DC)
+/* 0638 */ addiu  $t9, $t9, %lo(CFTreasRobo_findCurvePoint)
 /* 063C */ lw     $a1, 0x0($t6)
 /* 0640 */ or     $a0, $s1, $zero
 /* 0644 */ addiu  $a2, $s0, 0x140
@@ -519,7 +519,7 @@ glabel CFTreasRobo_control
 /* 0680 */ lw     $t9, GOT_text($gp)
 /* 0684 */ or     $a0, $s1, $zero
 /* 0688 */ add.s  $f16, $f8, $f10
-/* 068C */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1214)
+/* 068C */ addiu  $t9, $t9, %lo(CFTreasRobo_flyTo)
 /* 0690 */ lw     $a1, 0x140($s0)
 /* 0694 */ lw     $a3, 0x148($s0)
 /* 0698 */ mfc1   $a2, $f16
@@ -556,7 +556,7 @@ glabel CFTreasRobo_control
 /* 070C */ lw     $t9, GOT_text($gp)
 /* 0710 */ or     $a0, $s1, $zero
 /* 0714 */ add.s  $f8, $f4, $f6
-/* 0718 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1214)
+/* 0718 */ addiu  $t9, $t9, %lo(CFTreasRobo_flyTo)
 /* 071C */ lw     $a1, 0x140($s0)
 /* 0720 */ lw     $a3, 0x148($s0)
 /* 0724 */ mfc1   $a2, $f8
@@ -1060,7 +1060,7 @@ glabel CFTreasRobo_print
 /* 0E70 */ lw     $t9, GOT_text($gp)
 /* 0E74 */ addiu  $a0, $sp, 0x54
 /* 0E78 */ sub.s  $f4, $f16, $f18
-/* 0E7C */ addiu  $t9, $t9, %lo(CFTreasRobo_func_FAC)
+/* 0E7C */ addiu  $t9, $t9, %lo(CFTreasRobo_vectorToAngles)
 /* 0E80 */ or     $a1, $s2, $zero
 /* 0E84 */ addiu  $a2, $s2, 0x2
 /* 0E88 */ swc1   $f4, 0x54($sp)
@@ -1142,7 +1142,8 @@ glabel CFTreasRobo_print
 /* 0FA4 */ jr     $ra
 /* 0FA8 */ addiu  $sp, $sp, 0x68
 
-glabel CFTreasRobo_func_FAC
+# Vector to yaw and pitch; aims the beam from robot to treasure.
+glabel CFTreasRobo_vectorToAngles
 /* 0FAC */ lui    $gp, 0x0
 /* 0FB0 */ ori    $gp, $gp, 0x0
 /* 0FB4 */ nop
@@ -1267,7 +1268,8 @@ glabel CFTreasRobo_getStateSize
 /* 1160 */ jr     $ra
 /* 1164 */ nop
 
-glabel CFTreasRobo_func_1168
+# Flies to 70 above the nearest object of group 0x21 and takes it as cargo on arrival.
+glabel CFTreasRobo_grabTreasure
 /* 1168 */ lui    $gp, 0x0
 /* 116C */ ori    $gp, $gp, 0x0
 /* 1170 */ nop
@@ -1294,7 +1296,7 @@ glabel CFTreasRobo_func_1168
 /* 11C4 */ lw     $a1, 0xC($v0)
 /* 11C8 */ add.s  $f10, $f6, $f8
 /* 11CC */ lw     $a3, 0x14($v0)
-/* 11D0 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1214)
+/* 11D0 */ addiu  $t9, $t9, %lo(CFTreasRobo_flyTo)
 /* 11D4 */ sw     $v0, 0x28($sp)
 /* 11D8 */ mfc1   $a2, $f10
 /* 11DC */ jalr   $t9
@@ -1314,7 +1316,8 @@ glabel CFTreasRobo_func_1168
 /* 120C */ jr     $ra
 /* 1210 */ nop
 
-glabel CFTreasRobo_func_1214
+# Moves 2 units a tick towards a point, true when closer than 5.
+glabel CFTreasRobo_flyTo
 /* 1214 */ lui    $gp, 0x0
 /* 1218 */ ori    $gp, $gp, 0x0
 /* 121C */ nop
@@ -1435,7 +1438,8 @@ glabel CFTreasRobo_func_1214
 /* 13D4 */ jr     $ra
 /* 13D8 */ nop
 
-glabel CFTreasRobo_func_13DC
+# Position of the nearest curve point of a kind.
+glabel CFTreasRobo_findCurvePoint
 /* 13DC */ lui    $gp, 0x0
 /* 13E0 */ ori    $gp, $gp, 0x0
 /* 13E4 */ nop
@@ -1490,11 +1494,13 @@ glabel CFTreasRobo_func_13DC
 /* 149C */ jr     $ra
 /* 14A0 */ nop
 
-glabel CFTreasRobo_func_14A4
+# Does nothing and has no caller.
+glabel CFTreasRobo_emptyUnused
 /* 14A4 */ jr     $ra
 /* 14A8 */ nop
 
-glabel CFTreasRobo_func_14AC
+# Byte 0x31 of the nearest curve point of kind 0; 2 and 3 set bits 0x8CA and 0x8C9.
+glabel CFTreasRobo_getCurvePointAction
 /* 14AC */ lui    $gp, 0x0
 /* 14B0 */ ori    $gp, $gp, 0x0
 /* 14B4 */ nop
@@ -1575,7 +1581,8 @@ glabel CFTreasRobo_func_1544
 /* 15C8 */ jr     $ra
 /* 15CC */ nop
 
-glabel CFTreasRobo_func_15D0
+# Advances on the curve, flies 70 above it, true at the end.
+glabel CFTreasRobo_followCurve
 /* 15D0 */ lui    $gp, 0x0
 /* 15D4 */ ori    $gp, $gp, 0x0
 /* 15D8 */ nop
@@ -1626,14 +1633,16 @@ glabel CFTreasRobo_func_15D0
 /* 1684 */ jr     $ra
 /* 1688 */ addiu  $sp, $sp, 0x28
 
-glabel CFTreasRobo_func_168C
+# Returns 0 where control wants the object 0x147 it would carry along; so there never is one.
+glabel CFTreasRobo_returnNoAttachment
 /* 168C */ sw     $a0, 0x0($sp)
 /* 1690 */ sw     $a1, 0x4($sp)
 /* 1694 */ or     $v0, $zero, $zero
 /* 1698 */ jr     $ra
 /* 169C */ nop
 
-glabel CFTreasRobo_func_16A0
+# Clears the bolt timer (0x04) and the counter 0x38.
+glabel CFTreasRobo_resetBolt
 /* 16A0 */ sh     $zero, 0x4($a0)
 /* 16A4 */ sh     $zero, 0x38($a0)
 /* 16A8 */ jr     $ra
@@ -1818,7 +1827,7 @@ glabel CFTreasRobo_func_1844
 /* 1934 */ lw     $t9, GOT_text($gp)
 /* 1938 */ lh     $a0, 0x6($s0)
 /* 193C */ lh     $a1, 0x1E($s0)
-/* 1940 */ addiu  $t9, $t9, %lo(CFTreasRobo_func_1BEC)
+/* 1940 */ addiu  $t9, $t9, %lo(CFTreasRobo_anglesToVector)
 /* 1944 */ or     $a2, $s5, $zero
 /* 1948 */ jalr   $t9
 /* 194C */ lw     $a3, 0x0($s4)
@@ -1998,7 +2007,8 @@ glabel CFTreasRobo_func_1B50
 /* 1BE4 */ jr     $ra
 /* 1BE8 */ addiu  $sp, $sp, 0x28
 
-glabel CFTreasRobo_func_1BEC
+# Yaw, pitch and length to a vector, 3 units higher.
+glabel CFTreasRobo_anglesToVector
 /* 1BEC */ lui    $gp, 0x0
 /* 1BF0 */ ori    $gp, $gp, 0x0
 /* 1BF4 */ nop

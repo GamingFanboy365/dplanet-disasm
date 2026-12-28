@@ -12,11 +12,11 @@ dll_export DBkillboulder_print  # 3
 dll_export DBkillboulder_free  # 4
 dll_export DBkillboulder_getModelFlags  # 5
 dll_export DBkillboulder_getStateSize  # 6
-dll_export DBkillboulder_func_9BC  # 7
-dll_export DBkillboulder_func_A24  # 8
-dll_export DBkillboulder_func_A50  # 9
-dll_export DBkillboulder_func_A68  # 10
-dll_export DBkillboulder_func_A8C  # 11
+dll_export DBkillboulder_getPhase  # 7
+dll_export DBkillboulder_start  # 8
+dll_export DBkillboulder_setDeleteFlag  # 9
+dll_export DBkillboulder_breakNow  # 10
+dll_export DBkillboulder_getPushPoint  # 11
 dll_header_end
 
 dll_got
@@ -40,8 +40,8 @@ dll_gp_relocs
     .word DBkillboulder_control
     .word DBkillboulder_print
     .word DBkillboulder_free
-    .word DBkillboulder_func_9BC
-    .word DBkillboulder_func_A8C
+    .word DBkillboulder_getPhase
+    .word DBkillboulder_getPushPoint
 dll_data_relocs
 dll_got_end
 
@@ -726,8 +726,9 @@ glabel DBkillboulder_getStateSize
 /* 09B4 */ jr     $ra
 /* 09B8 */ nop
 
+# export 7; 0 at rest, 2 going up, 1 falling, 3 broken on the floor (from state 0-7)
 # export 7
-glabel DBkillboulder_func_9BC
+glabel DBkillboulder_getPhase
 /* 09BC */ lui    $gp, 0x0
 /* 09C0 */ ori    $gp, $gp, 0x0
 /* 09C4 */ nop
@@ -760,8 +761,9 @@ glabel DBkillboulder_func_9BC
 /* 0A1C */ jr     $ra
 /* 0A20 */ nop
 
+# export 8; takes the place of the caller (kill bot) and goes to state 1
 # export 8
-glabel DBkillboulder_func_A24
+glabel DBkillboulder_start
 /* 0A24 */ lwc1   $f4, 0xC($a1)
 /* 0A28 */ lw     $v0, 0xB8($a0)
 /* 0A2C */ addiu  $t6, $zero, 0x1
@@ -774,8 +776,9 @@ glabel DBkillboulder_func_A24
 /* 0A48 */ jr     $ra
 /* 0A4C */ nop
 
+# export 9; flag 1: deletes itself when it reaches the floor
 # export 9
-glabel DBkillboulder_func_A50
+glabel DBkillboulder_setDeleteFlag
 /* 0A50 */ lw     $v0, 0xB8($a0)
 /* 0A54 */ lbu    $t6, 0x15($v0)
 /* 0A58 */ ori    $t7, $t6, 0x1
@@ -783,8 +786,9 @@ glabel DBkillboulder_func_A50
 /* 0A60 */ jr     $ra
 /* 0A64 */ nop
 
+# export 10; if flag 2 goes to state 5, where it breaks on the floor
 # export 10
-glabel DBkillboulder_func_A68
+glabel DBkillboulder_breakNow
 /* 0A68 */ lw     $v0, 0xB8($a0)
 /* 0A6C */ addiu  $t8, $zero, 0x5
 /* 0A70 */ lbu    $t6, 0x15($v0)
@@ -796,8 +800,9 @@ glabel DBkillboulder_func_A68
 /* 0A84 */ jr     $ra
 /* 0A88 */ nop
 
+# export 11; if the object is near, gives a point at radius + 200 away from the boulder
 # export 11
-glabel DBkillboulder_func_A8C
+glabel DBkillboulder_getPushPoint
 /* 0A8C */ lui    $gp, 0x0
 /* 0A90 */ ori    $gp, $gp, 0x0
 /* 0A94 */ nop

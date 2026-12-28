@@ -12,7 +12,7 @@ dll_export DIM2Conveyor_print  # 3
 dll_export DIM2Conveyor_free  # 4
 dll_export DIM2Conveyor_getModelFlags  # 5
 dll_export DIM2Conveyor_getStateSize  # 6
-dll_export DIM2Conveyor_func_254  # 7
+dll_export DIM2Conveyor_moveObject  # 7
 dll_header_end
 
 dll_got
@@ -28,7 +28,7 @@ dll_gp_relocs
     .word DIM2Conveyor_control
     .word DIM2Conveyor_print
     .word DIM2Conveyor_free
-    .word DIM2Conveyor_func_254
+    .word DIM2Conveyor_moveObject
 dll_data_relocs
 dll_got_end
 
@@ -211,8 +211,9 @@ glabel DIM2Conveyor_getStateSize
 /* 024C */ jr     $ra
 /* 0250 */ nop
 
+# export 7; moves a given object by the belt's direction and speed
 # export 7
-glabel DIM2Conveyor_func_254
+glabel DIM2Conveyor_moveObject
 /* 0254 */ lui    $gp, 0x0
 /* 0258 */ ori    $gp, $gp, 0x0
 /* 025C */ nop

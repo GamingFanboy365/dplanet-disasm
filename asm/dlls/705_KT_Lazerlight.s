@@ -24,7 +24,7 @@ got_import objCreate, 0x24
 dll_gp_relocs
     .word KT_Lazerlight_control
     .word KT_Lazerlight_free
-    .word KT_Lazerlight_func_40C
+    .word KT_Lazerlight_createLight
 dll_data_relocs
 dll_got_end
 
@@ -105,7 +105,7 @@ glabel KT_Lazerlight_control
 /* 00F4 */ lw     $t9, GOT_text($gp)
 /* 00F8 */ or     $a0, $a3, $zero
 /* 00FC */ addiu  $a1, $zero, 0x20C
-/* 0100 */ addiu  $t9, $t9, %lo(KT_Lazerlight_func_40C)
+/* 0100 */ addiu  $t9, $t9, %lo(KT_Lazerlight_createLight)
 /* 0104 */ jalr   $t9
 /* 0108 */ sw     $v1, 0x28($sp)
 /* 010C */ lw     $gp, 0x18($sp)
@@ -130,7 +130,7 @@ glabel KT_Lazerlight_control
 /* 0150 */ lw     $t9, GOT_text($gp)
 /* 0154 */ or     $a0, $a3, $zero
 /* 0158 */ addiu  $a1, $zero, 0x20B
-/* 015C */ addiu  $t9, $t9, %lo(KT_Lazerlight_func_40C)
+/* 015C */ addiu  $t9, $t9, %lo(KT_Lazerlight_createLight)
 /* 0160 */ jalr   $t9
 /* 0164 */ sw     $v1, 0x28($sp)
 /* 0168 */ lw     $gp, 0x18($sp)
@@ -155,7 +155,7 @@ glabel KT_Lazerlight_control
 /* 01AC */ lw     $t9, GOT_text($gp)
 /* 01B0 */ or     $a0, $a3, $zero
 /* 01B4 */ addiu  $a1, $zero, 0x20A
-/* 01B8 */ addiu  $t9, $t9, %lo(KT_Lazerlight_func_40C)
+/* 01B8 */ addiu  $t9, $t9, %lo(KT_Lazerlight_createLight)
 /* 01BC */ jalr   $t9
 /* 01C0 */ sw     $v1, 0x28($sp)
 /* 01C4 */ lw     $gp, 0x18($sp)
@@ -180,7 +180,7 @@ glabel KT_Lazerlight_control
 /* 0208 */ lw     $t9, GOT_text($gp)
 /* 020C */ or     $a0, $a3, $zero
 /* 0210 */ addiu  $a1, $zero, 0x209
-/* 0214 */ addiu  $t9, $t9, %lo(KT_Lazerlight_func_40C)
+/* 0214 */ addiu  $t9, $t9, %lo(KT_Lazerlight_createLight)
 /* 0218 */ jalr   $t9
 /* 021C */ sw     $v1, 0x28($sp)
 /* 0220 */ lw     $gp, 0x18($sp)
@@ -204,7 +204,7 @@ glabel KT_Lazerlight_control
 /* 0260 */ lw     $t9, GOT_text($gp)
 /* 0264 */ or     $a0, $a3, $zero
 /* 0268 */ addiu  $a1, $zero, 0x208
-/* 026C */ addiu  $t9, $t9, %lo(KT_Lazerlight_func_40C)
+/* 026C */ addiu  $t9, $t9, %lo(KT_Lazerlight_createLight)
 /* 0270 */ jalr   $t9
 /* 0274 */ sw     $v1, 0x28($sp)
 /* 0278 */ lw     $gp, 0x18($sp)
@@ -330,7 +330,8 @@ glabel KT_Lazerlight_getStateSize
 /* 0404 */ jr     $ra
 /* 0408 */ nop
 
-glabel KT_Lazerlight_func_40C
+# replaces its LFXEmitter (0x263) by one with the given number and a random range
+glabel KT_Lazerlight_createLight
 /* 040C */ lui    $gp, 0x0
 /* 0410 */ ori    $gp, $gp, 0x0
 /* 0414 */ nop

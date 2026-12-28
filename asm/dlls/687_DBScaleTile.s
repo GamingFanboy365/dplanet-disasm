@@ -92,7 +92,7 @@ glabel DBScaleTile_setup
 /* 00E4 */ lw     $t9, GOT_text($gp)
 /* 00E8 */ lw     $a0, 0x40($sp)
 /* 00EC */ lui    $a2, 0x3F80
-/* 00F0 */ addiu  $t9, $t9, %lo(DBScaleTile_func_3A4)
+/* 00F0 */ addiu  $t9, $t9, %lo(DBScaleTile_scaleVertices)
 /* 00F4 */ div.s  $f10, $f2, $f6
 /* 00F8 */ mfc1   $a1, $f8
 /* 00FC */ mfc1   $a3, $f10
@@ -298,7 +298,8 @@ glabel DBScaleTile_func_1E0
 /* 039C */ jr     $ra
 /* 03A0 */ addiu  $sp, $sp, 0x8
 
-glabel DBScaleTile_func_3A4
+# scales the model's vertices
+glabel DBScaleTile_scaleVertices
 /* 03A4 */ addiu  $sp, $sp, -0x10
 /* 03A8 */ sdc1   $f20, 0x8($sp)
 /* 03AC */ mtc1   $a3, $f20

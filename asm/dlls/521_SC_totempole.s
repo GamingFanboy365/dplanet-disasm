@@ -28,7 +28,7 @@ dll_gp_relocs
     .word SC_totempole_control
     .word SC_totempole_print
     .word SC_totempole_free
-    .word SC_totempole_func_4C8
+    .word SC_totempole_findLevelControl
 dll_data_relocs
 dll_got_end
 
@@ -99,7 +99,7 @@ glabel SC_totempole_control
 /* 00CC */ nop
 /* 00D0 */ lw     $t9, GOT_text($gp)
 /* 00D4 */ or     $a0, $s1, $zero
-/* 00D8 */ addiu  $t9, $t9, %lo(SC_totempole_func_4C8)
+/* 00D8 */ addiu  $t9, $t9, %lo(SC_totempole_findLevelControl)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x30($sp)
@@ -381,7 +381,8 @@ glabel SC_totempole_getStateSize
 /* 04C0 */ jr     $ra
 /* 04C4 */ nop
 
-glabel SC_totempole_func_4C8
+# Finds the SC_levelcontrol object.
+glabel SC_totempole_findLevelControl
 /* 04C8 */ lui    $gp, 0x0
 /* 04CC */ ori    $gp, $gp, 0x0
 /* 04D0 */ nop

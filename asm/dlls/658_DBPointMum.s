@@ -59,22 +59,22 @@ dll_gp_relocs
     .word DBPointMum_control
     .word DBPointMum_print
     .word DBPointMum_free
-    .word DBPointMum_func_61C
-    .word DBPointMum_func_720
-    .word DBPointMum_func_ACC
-    .word DBPointMum_func_C08
-    .word DBPointMum_func_F30
-    .word DBPointMum_func_1064
-    .word DBPointMum_func_1308
+    .word DBPointMum_seqCallback
+    .word DBPointMum_updateSteps
+    .word DBPointMum_isAnyoneNear
+    .word DBPointMum_stepLieDown
+    .word DBPointMum_stepWaitForEggs
+    .word DBPointMum_stepWalkToNest
+    .word DBPointMum_stepRestart
     .word DBPointMum_func_153C
-    .word DBPointMum_func_1618
+    .word DBPointMum_walkOnPath
     .word DBPointMum_func_18B8
     .word DBPointMum_func_1944
-    .word DBPointMum_func_19FC
+    .word DBPointMum_moveOnCurve
     .word DBPointMum_func_1C24
-    .word DBPointMum_func_1E14
-    .word DBPointMum_func_2178
-    .word DBPointMum_func_23CC
+    .word DBPointMum_getHeightOffset
+    .word DBPointMum_playAnimSounds
+    .word DBPointMum_bendJoint
 dll_data_relocs
 dll_got_end
 
@@ -142,19 +142,19 @@ glabel DBPointMum_setup
 /* 00D4 */ addiu  $s1, $s1, %lo(bss_0)
 /* 00D8 */ addiu  $t2, $t2, %lo(data_C4)
 /* 00DC */ sw     $t2, 0x0($s1)
-/* 00E0 */ addiu  $v0, $v0, %lo(DBPointMum_func_C08)
+/* 00E0 */ addiu  $v0, $v0, %lo(DBPointMum_stepLieDown)
 /* 00E4 */ lw     $t4, GOT_text($gp)
 /* 00E8 */ sw     $v0, 0xC($t2)
 /* 00EC */ lw     $t5, 0x0($s1)
-/* 00F0 */ addiu  $t4, $t4, %lo(DBPointMum_func_1064)
+/* 00F0 */ addiu  $t4, $t4, %lo(DBPointMum_stepWalkToNest)
 /* 00F4 */ lw     $t6, GOT_text($gp)
 /* 00F8 */ sw     $t4, 0x1C($t5)
 /* 00FC */ lw     $t0, 0x0($s1)
-/* 0100 */ addiu  $t6, $t6, %lo(DBPointMum_func_F30)
+/* 0100 */ addiu  $t6, $t6, %lo(DBPointMum_stepWaitForEggs)
 /* 0104 */ lw     $t9, GOT_text($gp)
 /* 0108 */ sw     $t6, 0x2C($t0)
 /* 010C */ lw     $t7, 0x0($s1)
-/* 0110 */ addiu  $t9, $t9, %lo(DBPointMum_func_1308)
+/* 0110 */ addiu  $t9, $t9, %lo(DBPointMum_stepRestart)
 /* 0114 */ addiu  $s4, $zero, 0x5
 /* 0118 */ sw     $t9, 0x3C($t7)
 /* 011C */ lw     $t8, 0x0($s1)
@@ -167,7 +167,7 @@ glabel DBPointMum_setup
 /* 0134 */ addiu  $s1, $s1, %lo(bss_0)
 /* 0138 */ addiu  $t1, $t1, %lo(data_114)
 /* 013C */ sw     $t1, 0x0($s1)
-/* 0140 */ addiu  $v0, $v0, %lo(DBPointMum_func_C08)
+/* 0140 */ addiu  $v0, $v0, %lo(DBPointMum_stepLieDown)
 /* 0144 */ sw     $v0, 0xC($t1)
 /* 0148 */ lw     $t3, 0x0($s1)
 /* 014C */ addiu  $s4, $zero, 0x3
@@ -182,11 +182,11 @@ glabel DBPointMum_setup
 /* 016C */ addiu  $s1, $s1, %lo(bss_0)
 /* 0170 */ addiu  $t5, $t5, %lo(data_84)
 /* 0174 */ sw     $t5, 0x0($s1)
-/* 0178 */ addiu  $t6, $t6, %lo(DBPointMum_func_ACC)
+/* 0178 */ addiu  $t6, $t6, %lo(DBPointMum_isAnyoneNear)
 /* 017C */ lw     $v0, GOT_text($gp)
 /* 0180 */ sw     $t6, 0xC($t5)
 /* 0184 */ lw     $t9, 0x0($s1)
-/* 0188 */ addiu  $v0, $v0, %lo(DBPointMum_func_C08)
+/* 0188 */ addiu  $v0, $v0, %lo(DBPointMum_stepLieDown)
 /* 018C */ addiu  $s4, $zero, 0x4
 /* 0190 */ sw     $v0, 0x1C($t9)
 /* 0194 */ lw     $t7, 0x0($s1)
@@ -197,7 +197,7 @@ glabel DBPointMum_setup
 /* 01A4 */ lw     $t1, GOT_text($gp)
 /* 01A8 */ lw     $v0, 0x60($sp)
 /* 01AC */ addiu  $a0, $zero, 0x35
-/* 01B0 */ addiu  $t1, $t1, %lo(DBPointMum_func_61C)
+/* 01B0 */ addiu  $t1, $t1, %lo(DBPointMum_seqCallback)
 /* 01B4 */ sw     $t1, 0xBC($v0)
 /* 01B8 */ lb     $t2, 0x18($s0)
 /* 01BC */ sll    $t3, $t2, 8
@@ -319,7 +319,7 @@ glabel DBPointMum_control
 /* 0378 */ lw     $t9, GOT_text($gp)
 /* 037C */ lw     $t6, 0xB8($s0)
 /* 0380 */ or     $a0, $s0, $zero
-/* 0384 */ addiu  $t9, $t9, %lo(DBPointMum_func_720)
+/* 0384 */ addiu  $t9, $t9, %lo(DBPointMum_updateSteps)
 /* 0388 */ or     $a1, $zero, $zero
 /* 038C */ jalr   $t9
 /* 0390 */ sw     $t6, 0x24($sp)
@@ -504,7 +504,8 @@ glabel DBPointMum_getStateSize
 /* 0614 */ jr     $ra
 /* 0618 */ nop
 
-glabel DBPointMum_func_61C
+# sequence callback; ends or goes on by the bit or the function of the current step
+glabel DBPointMum_seqCallback
 /* 061C */ lui    $gp, 0x0
 /* 0620 */ ori    $gp, $gp, 0x0
 /* 0624 */ nop
@@ -577,7 +578,8 @@ glabel DBPointMum_func_61C
 /* 0718 */ jr     $ra
 /* 071C */ nop
 
-glabel DBPointMum_func_720
+# runs the step list: bit, function and sequences of the current step, A button and item 0x86D
+glabel DBPointMum_updateSteps
 /* 0720 */ lui    $gp, 0x0
 /* 0724 */ ori    $gp, $gp, 0x0
 /* 0728 */ nop
@@ -798,7 +800,7 @@ glabel DBPointMum_func_720
 /* 0A44 */ lw     $a0, 0x38($sp)
 /* 0A48 */ addiu  $a1, $s1, 0x500
 /* 0A4C */ lw     $t9, GOT_text($gp)
-/* 0A50 */ addiu  $t9, $t9, %lo(DBPointMum_func_2178)
+/* 0A50 */ addiu  $t9, $t9, %lo(DBPointMum_playAnimSounds)
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
 /* 0A5C */ lw     $gp, 0x20($sp)
@@ -833,7 +835,8 @@ glabel DBPointMum_func_720
 /* 0AC4 */ jr     $ra
 /* 0AC8 */ addiu  $sp, $sp, 0x38
 
-glabel DBPointMum_func_ACC
+# set as a callback; flag 4 if player, sidekick or object of group 4 is within 200, else 8
+glabel DBPointMum_isAnyoneNear
 /* 0ACC */ lui    $gp, 0x0
 /* 0AD0 */ ori    $gp, $gp, 0x0
 /* 0AD4 */ nop
@@ -919,7 +922,8 @@ glabel DBPointMum_func_ACC
 /* 0C00 */ jr     $ra
 /* 0C04 */ addiu  $sp, $sp, 0x60
 
-glabel DBPointMum_func_C08
+# step function: animations 0xB-0x10, changes pose when the player comes within 250 or leaves
+glabel DBPointMum_stepLieDown
 /* 0C08 */ lui    $gp, 0x0
 /* 0C0C */ ori    $gp, $gp, 0x0
 /* 0C10 */ nop
@@ -1119,7 +1123,7 @@ glabel DBPointMum_func_C08
 /* 0EEC */ or     $a0, $s1, $zero
 /* 0EF0 */ lw     $t9, GOT_text($gp)
 /* 0EF4 */ addiu  $a1, $sp, 0x44
-/* 0EF8 */ addiu  $t9, $t9, %lo(DBPointMum_func_1E14)
+/* 0EF8 */ addiu  $t9, $t9, %lo(DBPointMum_getHeightOffset)
 /* 0EFC */ jalr   $t9
 /* 0F00 */ nop
 /* 0F04 */ lwc1   $f4, 0x10($s1)
@@ -1135,7 +1139,8 @@ glabel DBPointMum_func_C08
 /* 0F28 */ jr     $ra
 /* 0F2C */ addiu  $sp, $sp, 0x48
 
-glabel DBPointMum_func_F30
+# step function: ends when bits 0x424 and 0x425 are set or 0x428 has counted 4
+glabel DBPointMum_stepWaitForEggs
 /* 0F30 */ lui    $gp, 0x0
 /* 0F34 */ ori    $gp, $gp, 0x0
 /* 0F38 */ nop
@@ -1219,7 +1224,8 @@ glabel DBPointMum_func_F30
 /* 105C */ jr     $ra
 /* 1060 */ nop
 
-glabel DBPointMum_func_1064
+# step function: walks a curve to the nearest DBbignest (0x339), then sets bit 0x41F
+glabel DBPointMum_stepWalkToNest
 /* 1064 */ lui    $gp, 0x0
 /* 1068 */ ori    $gp, $gp, 0x0
 /* 106C */ nop
@@ -1271,7 +1277,7 @@ glabel DBPointMum_func_1064
 /* 1118 */ lw     $t9, GOT_text($gp)
 /* 111C */ addiu  $t6, $v1, 0x67C
 /* 1120 */ addiu  $t7, $sp, 0x44
-/* 1124 */ addiu  $t9, $t9, %lo(DBPointMum_func_1618)
+/* 1124 */ addiu  $t9, $t9, %lo(DBPointMum_walkOnPath)
 /* 1128 */ sw     $t7, 0x18($sp)
 /* 112C */ sw     $t6, 0x14($sp)
 /* 1130 */ ori    $a3, $a3, 0x999A
@@ -1346,7 +1352,7 @@ glabel DBPointMum_func_1064
 /* 1238 */ lw     $t9, GOT_text($gp)
 /* 123C */ lw     $a2, 0x30($sp)
 /* 1240 */ or     $a0, $s0, $zero
-/* 1244 */ addiu  $t9, $t9, %lo(DBPointMum_func_19FC)
+/* 1244 */ addiu  $t9, $t9, %lo(DBPointMum_moveOnCurve)
 /* 1248 */ or     $a1, $v0, $zero
 /* 124C */ swc1   $f10, 0x10($sp)
 /* 1250 */ jalr   $t9
@@ -1399,7 +1405,8 @@ glabel DBPointMum_func_1064
 /* 1300 */ jr     $ra
 /* 1304 */ nop
 
-glabel DBPointMum_func_1308
+# step function: B pressed in the sequence sets bit 0x42A, which clears the egg bits and starts again
+glabel DBPointMum_stepRestart
 /* 1308 */ lui    $gp, 0x0
 /* 130C */ ori    $gp, $gp, 0x0
 /* 1310 */ nop
@@ -1608,7 +1615,8 @@ glabel DBPointMum_func_153C
 /* 1610 */ jr     $ra
 /* 1614 */ nop
 
-glabel DBPointMum_func_1618
+# moves along the curve, keeps on the ground, turns and bends the joints 9 and 10 into the turn
+glabel DBPointMum_walkOnPath
 /* 1618 */ lui    $gp, 0x0
 /* 161C */ ori    $gp, $gp, 0x0
 /* 1620 */ nop
@@ -1634,7 +1642,7 @@ glabel DBPointMum_func_1618
 /* 166C */ lw     $t9, GOT_text($gp)
 /* 1670 */ or     $a0, $s0, $zero
 /* 1674 */ or     $a1, $zero, $zero
-/* 1678 */ addiu  $t9, $t9, %lo(DBPointMum_func_19FC)
+/* 1678 */ addiu  $t9, $t9, %lo(DBPointMum_moveOnCurve)
 /* 167C */ addiu  $a3, $a2, 0x30
 /* 1680 */ jalr   $t9
 /* 1684 */ swc1   $f12, 0x10($sp)
@@ -1703,7 +1711,7 @@ glabel DBPointMum_func_1618
 /* 1770 */ lw     $t9, GOT_text($gp)
 /* 1774 */ or     $a0, $s0, $zero
 /* 1778 */ addiu  $a1, $sp, 0x30
-/* 177C */ addiu  $t9, $t9, %lo(DBPointMum_func_1E14)
+/* 177C */ addiu  $t9, $t9, %lo(DBPointMum_getHeightOffset)
 /* 1780 */ jalr   $t9
 /* 1784 */ nop
 /* 1788 */ lwc1   $f10, 0x10($s0)
@@ -1756,7 +1764,7 @@ glabel DBPointMum_func_1618
 .L183C:
 /* 183C */ sll    $t1, $a2, 16
 /* 1840 */ sra    $a2, $t1, 16
-/* 1844 */ addiu  $t9, $t9, %lo(DBPointMum_func_23CC)
+/* 1844 */ addiu  $t9, $t9, %lo(DBPointMum_bendJoint)
 /* 1848 */ sw     $a2, 0x2C($sp)
 /* 184C */ or     $a3, $zero, $zero
 /* 1850 */ jalr   $t9
@@ -1767,7 +1775,7 @@ glabel DBPointMum_func_1618
 /* 1864 */ lw     $t9, GOT_text($gp)
 /* 1868 */ addiu  $a1, $zero, 0xA
 /* 186C */ or     $a3, $zero, $zero
-/* 1870 */ addiu  $t9, $t9, %lo(DBPointMum_func_23CC)
+/* 1870 */ addiu  $t9, $t9, %lo(DBPointMum_bendJoint)
 /* 1874 */ jalr   $t9
 /* 1878 */ nop
 /* 187C */ lh     $v1, 0x3E($sp)
@@ -1877,7 +1885,8 @@ glabel DBPointMum_func_1944
 /* 19F4 */ jr     $ra
 /* 19F8 */ addiu  $sp, $sp, 0x28
 
-glabel DBPointMum_func_19FC
+# with a target sets up a Hermite curve to it, else goes on along it; 1 at the end
+glabel DBPointMum_moveOnCurve
 /* 19FC */ lui    $gp, 0x0
 /* 1A00 */ ori    $gp, $gp, 0x0
 /* 1A04 */ nop
@@ -2149,7 +2158,8 @@ glabel DBPointMum_func_1C24
 /* 1E0C */ jr     $ra
 /* 1E10 */ addiu  $sp, $sp, 0xB8
 
-glabel DBPointMum_func_1E14
+# distance to the nearest water surface (type 0xE) or else to the nearest ground
+glabel DBPointMum_getHeightOffset
 /* 1E14 */ lui    $gp, 0x0
 /* 1E18 */ ori    $gp, $gp, 0x0
 /* 1E1C */ nop
@@ -2396,7 +2406,8 @@ glabel DBPointMum_func_1E14
 /* 2170 */ jr     $ra
 /* 2174 */ addiu  $sp, $sp, 0x78
 
-glabel DBPointMum_func_2178
+# sounds for animation events; returns one bit for each foot
+glabel DBPointMum_playAnimSounds
 /* 2178 */ lui    $gp, 0x0
 /* 217C */ ori    $gp, $gp, 0x0
 /* 2180 */ nop
@@ -2560,7 +2571,8 @@ glabel DBPointMum_func_2178
 /* 23C4 */ jr     $ra
 /* 23C8 */ addiu  $sp, $sp, 0x50
 
-glabel DBPointMum_func_23CC
+# turns a joint half the way to an angle, limited to 0x1555
+glabel DBPointMum_bendJoint
 /* 23CC */ lui    $gp, 0x0
 /* 23D0 */ ori    $gp, $gp, 0x0
 /* 23D4 */ nop

@@ -12,8 +12,8 @@ dll_export CFAttractor_print  # 3
 dll_export CFAttractor_free  # 4
 dll_export CFAttractor_getModelFlags  # 5
 dll_export CFAttractor_getStateSize  # 6
-dll_export CFAttractor_func_190  # 7
-dll_export CFAttractor_func_1B4  # 8
+dll_export CFAttractor_getPullTurn  # 7
+dll_export CFAttractor_getTarget  # 8
 dll_header_end
 
 dll_got
@@ -28,7 +28,7 @@ dll_gp_relocs
     .word CFAttractor_control
     .word CFAttractor_print
     .word CFAttractor_free
-    .word CFAttractor_func_1B4
+    .word CFAttractor_getTarget
 dll_data_relocs
 dll_got_end
 
@@ -160,8 +160,9 @@ glabel CFAttractor_getStateSize
 /* 0188 */ jr     $ra
 /* 018C */ nop
 
+# Export: placement value 0x1A, or 0 if the attractor's kind is 0.
 # export 7
-glabel CFAttractor_func_190
+glabel CFAttractor_getPullTurn
 /* 0190 */ lw     $v1, 0x4C($a0)
 /* 0194 */ lb     $t6, 0x19($v1)
 /* 0198 */ bnel   $t6, $zero, .L1AC
@@ -173,8 +174,9 @@ glabel CFAttractor_func_190
 /* 01AC */ jr     $ra
 /* 01B0 */ nop
 
+# Export: returns itself as target (kind 1), or itself turned to the player (kind 2).
 # export 8
-glabel CFAttractor_func_1B4
+glabel CFAttractor_getTarget
 /* 01B4 */ lui    $gp, 0x0
 /* 01B8 */ ori    $gp, $gp, 0x0
 /* 01BC */ nop

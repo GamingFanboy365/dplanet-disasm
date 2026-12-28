@@ -25,8 +25,8 @@ got_import objGetGroup, 0x28
 dll_gp_relocs
     .word DBbridgeanim_control
     .word DBbridgeanim_print
-    .word DBbridgeanim_func_2B8
-    .word DBbridgeanim_func_38C
+    .word DBbridgeanim_startBeam
+    .word DBbridgeanim_stopBeam
 dll_data_relocs
 dll_got_end
 
@@ -98,7 +98,7 @@ glabel DBbridgeanim_control
 /* 00D0 */ lw     $t9, GOT_text($gp)
 /* 00D4 */ addiu  $t0, $zero, 0x1
 /* 00D8 */ sb     $t0, 0x0($s0)
-/* 00DC */ addiu  $t9, $t9, %lo(DBbridgeanim_func_2B8)
+/* 00DC */ addiu  $t9, $t9, %lo(DBbridgeanim_startBeam)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ addiu  $a0, $zero, 0x1
 /* 00E8 */ lw     $gp, 0x18($sp)
@@ -131,7 +131,7 @@ glabel DBbridgeanim_control
 /* 0150 */ lw     $t9, GOT_text($gp)
 /* 0154 */ addiu  $a2, $v0, 0x1
 /* 0158 */ or     $a0, $a2, $zero
-/* 015C */ addiu  $t9, $t9, %lo(DBbridgeanim_func_2B8)
+/* 015C */ addiu  $t9, $t9, %lo(DBbridgeanim_startBeam)
 /* 0160 */ jalr   $t9
 /* 0164 */ sw     $a2, 0x24($sp)
 /* 0168 */ lw     $gp, 0x18($sp)
@@ -168,7 +168,7 @@ glabel DBbridgeanim_control
 /* 01E0 */ lw     $t9, GOT_text($gp)
 /* 01E4 */ addiu  $t2, $a0, -0x1
 /* 01E8 */ sb     $t2, 0x8($s0)
-/* 01EC */ addiu  $t9, $t9, %lo(DBbridgeanim_func_38C)
+/* 01EC */ addiu  $t9, $t9, %lo(DBbridgeanim_stopBeam)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lb     $t3, 0x8($s0)
@@ -238,7 +238,8 @@ glabel DBbridgeanim_getStateSize
 /* 02B0 */ jr     $ra
 /* 02B4 */ nop
 
-glabel DBbridgeanim_func_2B8
+# sets the light beam (group 0x2A) with its number to state 5
+glabel DBbridgeanim_startBeam
 /* 02B8 */ lui    $gp, 0x0
 /* 02BC */ ori    $gp, $gp, 0x0
 /* 02C0 */ nop
@@ -296,7 +297,8 @@ glabel DBbridgeanim_func_2B8
 /* 0384 */ jr     $ra
 /* 0388 */ addiu  $sp, $sp, 0x40
 
-glabel DBbridgeanim_func_38C
+# sets the light beam (group 0x2A) with its number to state 6
+glabel DBbridgeanim_stopBeam
 /* 038C */ lui    $gp, 0x0
 /* 0390 */ ori    $gp, $gp, 0x0
 /* 0394 */ nop

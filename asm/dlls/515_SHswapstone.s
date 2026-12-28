@@ -36,11 +36,11 @@ dll_gp_relocs
     .word SHswapstone_control
     .word SHswapstone_print
     .word SHswapstone_getModelFlags
-    .word SHswapstone_func_448
-    .word SHswapstone_func_A8C
-    .word SHswapstone_func_AD4
-    .word SHswapstone_func_C04
-    .word SHswapstone_func_D0C
+    .word SHswapstone_seqCallback
+    .word SHswapstone_endCallback
+    .word SHswapstone_checkChoice
+    .word SHswapstone_getSpirit
+    .word SHswapstone_hasItem
 dll_data_relocs
 dll_got_end
 
@@ -69,7 +69,7 @@ glabel SHswapstone_setup
 /* 0038 */ lw     $t8, GOT_text($gp)
 /* 003C */ lw     $v1, 0xB8($a0)
 /* 0040 */ sll    $t7, $t6, 8
-/* 0044 */ addiu  $t8, $t8, %lo(SHswapstone_func_448)
+/* 0044 */ addiu  $t8, $t8, %lo(SHswapstone_seqCallback)
 /* 0048 */ sh     $t7, 0x0($a0)
 /* 004C */ sw     $t8, 0xBC($a0)
 /* 0050 */ lw     $t9, GOT_trackGetMapAt($gp)
@@ -356,7 +356,8 @@ glabel SHswapstone_getStateSize
 /* 0440 */ jr     $ra
 /* 0444 */ nop
 
-glabel SHswapstone_func_448
+# Events: change player, return to warps, warp 0x56, options menu 0x10.
+glabel SHswapstone_seqCallback
 /* 0448 */ lui    $gp, 0x0
 /* 044C */ ori    $gp, $gp, 0x0
 /* 0450 */ nop
@@ -387,8 +388,8 @@ glabel SHswapstone_func_448
 /* 04B0 */ lw     $t6, GOT_text($gp)
 /* 04B4 */ lw     $t7, GOT_text($gp)
 /* 04B8 */ lb     $t8, 0x62($s1)
-/* 04BC */ addiu  $t6, $t6, %lo(SHswapstone_func_AD4)
-/* 04C0 */ addiu  $t7, $t7, %lo(SHswapstone_func_A8C)
+/* 04BC */ addiu  $t6, $t6, %lo(SHswapstone_checkChoice)
+/* 04C0 */ addiu  $t7, $t7, %lo(SHswapstone_endCallback)
 /* 04C4 */ sw     $t6, 0xF8($s1)
 /* 04C8 */ beqz   $t8, .L54C
 /* 04CC */ sw     $t7, 0xF4($s1)
@@ -396,7 +397,7 @@ glabel SHswapstone_func_448
 /* 04D4 */ andi   $t0, $t9, 0xFFFC
 /* 04D8 */ lw     $t9, GOT_text($gp)
 /* 04DC */ sb     $t0, 0x2($s2)
-/* 04E0 */ addiu  $t9, $t9, %lo(SHswapstone_func_C04)
+/* 04E0 */ addiu  $t9, $t9, %lo(SHswapstone_getSpirit)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ beqz   $v0, .L500
@@ -406,7 +407,7 @@ glabel SHswapstone_func_448
 /* 04FC */ sb     $t2, 0x2($s2)
 .L500:
 /* 0500 */ lw     $t9, GOT_text($gp)
-/* 0504 */ addiu  $t9, $t9, %lo(SHswapstone_func_D0C)
+/* 0504 */ addiu  $t9, $t9, %lo(SHswapstone_hasItem)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ beqz   $v0, .L524
@@ -574,7 +575,7 @@ glabel SHswapstone_func_448
 /* 0770 */ lw     $gp, 0x28($sp)
 /* 0774 */ or     $s3, $v0, $zero
 /* 0778 */ lw     $t9, GOT_text($gp)
-/* 077C */ addiu  $t9, $t9, %lo(SHswapstone_func_C04)
+/* 077C */ addiu  $t9, $t9, %lo(SHswapstone_getSpirit)
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ slti   $at, $v0, 0x41
@@ -787,7 +788,8 @@ glabel SHswapstone_func_448
 /* 0A84 */ jr     $ra
 /* 0A88 */ addiu  $sp, $sp, 0x30
 
-glabel SHswapstone_func_A8C
+# Asks for menu 1.
+glabel SHswapstone_endCallback
 /* 0A8C */ lui    $gp, 0x0
 /* 0A90 */ ori    $gp, $gp, 0x0
 /* 0A94 */ nop
@@ -807,7 +809,8 @@ glabel SHswapstone_func_A8C
 /* 0ACC */ jr     $ra
 /* 0AD0 */ nop
 
-glabel SHswapstone_func_AD4
+# Conditions 20 to 24 of the sequence: stick left, right or up, by the option flags.
+glabel SHswapstone_checkChoice
 /* 0AD4 */ lui    $gp, 0x0
 /* 0AD8 */ ori    $gp, $gp, 0x0
 /* 0ADC */ nop
@@ -891,7 +894,8 @@ glabel SHswapstone_func_AD4
 /* 0BFC */ jr     $ra
 /* 0C00 */ nop
 
-glabel SHswapstone_func_C04
+# Which of the four spirit bits the player has; other bits for Sabre and Krystal.
+glabel SHswapstone_getSpirit
 /* 0C04 */ lui    $gp, 0x0
 /* 0C08 */ ori    $gp, $gp, 0x0
 /* 0C0C */ nop
@@ -967,7 +971,8 @@ glabel SHswapstone_func_C04
 /* 0D04 */ jr     $ra
 /* 0D08 */ addiu  $sp, $sp, 0x28
 
-glabel SHswapstone_func_D0C
+# Bit 0x2E8 or 0x123 is set.
+glabel SHswapstone_hasItem
 /* 0D0C */ lui    $gp, 0x0
 /* 0D10 */ ori    $gp, $gp, 0x0
 /* 0D14 */ nop

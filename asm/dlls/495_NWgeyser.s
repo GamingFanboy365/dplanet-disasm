@@ -23,7 +23,7 @@ got_import objFindTexture, 0x20
 dll_gp_relocs
     .word NWgeyser_setup
     .word NWgeyser_control
-    .word NWgeyser_func_158
+    .word NWgeyser_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -49,7 +49,7 @@ glabel NWgeyser_setup
 /* 002C */ lhu    $t6, 0xB0($a0)
 /* 0030 */ lw     $t8, GOT_text($gp)
 /* 0034 */ ori    $t7, $t6, 0x6000
-/* 0038 */ addiu  $t8, $t8, %lo(NWgeyser_func_158)
+/* 0038 */ addiu  $t8, $t8, %lo(NWgeyser_seqCallback)
 /* 003C */ sh     $t7, 0xB0($a0)
 /* 0040 */ sw     $t8, 0xBC($a0)
 /* 0044 */ jr     $ra
@@ -142,7 +142,8 @@ glabel NWgeyser_getStateSize
 /* 0150 */ jr     $ra
 /* 0154 */ nop
 
-glabel NWgeyser_func_158
+# Scrolls the water textures; bit 0x0A asks for the sequence to go on.
+glabel NWgeyser_seqCallback
 /* 0158 */ lui    $gp, 0x0
 /* 015C */ ori    $gp, $gp, 0x0
 /* 0160 */ nop

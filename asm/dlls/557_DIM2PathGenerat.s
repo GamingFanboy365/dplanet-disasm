@@ -12,7 +12,7 @@ dll_export DIM2PathGenerat_print  # 3
 dll_export DIM2PathGenerat_free  # 4
 dll_export DIM2PathGenerat_getModelFlags  # 5
 dll_export DIM2PathGenerat_getStateSize  # 6
-dll_export DIM2PathGenerat_func_4D0  # 7
+dll_export DIM2PathGenerat_getPath  # 7
 dll_header_end
 
 dll_got
@@ -376,8 +376,9 @@ glabel DIM2PathGenerat_getStateSize
 /* 04C8 */ jr     $ra
 /* 04CC */ nop
 
+# export 7; gives pointers to the spline arrays (x, y, z, attributes) and returns the point count
 # export 7
-glabel DIM2PathGenerat_func_4D0
+glabel DIM2PathGenerat_getPath
 /* 04D0 */ lw     $v1, 0xB8($a0)
 /* 04D4 */ addiu  $t6, $v1, 0xC
 /* 04D8 */ sw     $t6, 0x0($a1)

@@ -44,7 +44,7 @@ dll_gp_relocs
     .word WMinroom_control
     .word WMinroom_print
     .word WMinroom_free
-    .word WMinroom_func_17B8
+    .word WMinroom_updateSunGlow
 dll_data_relocs
 dll_got_end
 
@@ -822,7 +822,7 @@ glabel WMinroom_control
 .LB2C:
 /* 0B2C */ lw     $t9, GOT_text($gp)
 /* 0B30 */ or     $a0, $s1, $zero
-/* 0B34 */ addiu  $t9, $t9, %lo(WMinroom_func_17B8)
+/* 0B34 */ addiu  $t9, $t9, %lo(WMinroom_updateSunGlow)
 /* 0B38 */ jalr   $t9
 /* 0B3C */ nop
 /* 0B40 */ b      .L15F0
@@ -1681,7 +1681,8 @@ glabel WMinroom_getStateSize
 /* 17B0 */ jr     $ra
 /* 17B4 */ nop
 
-glabel WMinroom_func_17B8
+# glow of the sun: grows when the camera looks at it, tints the screen when near
+glabel WMinroom_updateSunGlow
 /* 17B8 */ lui    $gp, 0x0
 /* 17BC */ ori    $gp, $gp, 0x0
 /* 17C0 */ nop

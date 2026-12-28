@@ -12,8 +12,8 @@ dll_export DBstealerworm_print  # 3
 dll_export DBstealerworm_free  # 4
 dll_export DBstealerworm_getModelFlags  # 5
 dll_export DBstealerworm_getStateSize  # 6
-dll_export DBstealerworm_func_6DC  # 7
-dll_export DBstealerworm_func_6F0  # 8
+dll_export DBstealerworm_getState  # 7
+dll_export DBstealerworm_receiveOrder  # 8
 dll_header_end
 
 dll_got
@@ -64,31 +64,31 @@ dll_gp_relocs
     .word DBstealerworm_update
     .word DBstealerworm_print
     .word DBstealerworm_free
-    .word DBstealerworm_func_72C
-    .word DBstealerworm_func_A74
-    .word DBstealerworm_func_BA0
-    .word DBstealerworm_func_F20
+    .word DBstealerworm_handleHit
+    .word DBstealerworm_updateActive
+    .word DBstealerworm_updateBuried
+    .word DBstealerworm_updateEffects
     .word DBstealerworm_func_1048
-    .word DBstealerworm_func_11C0
-    .word DBstealerworm_func_1284
-    .word DBstealerworm_func_13B0
-    .word DBstealerworm_func_169C
-    .word DBstealerworm_func_1734
-    .word DBstealerworm_func_19B0
-    .word DBstealerworm_func_1B50
-    .word DBstealerworm_func_1DA4
-    .word DBstealerworm_func_1E8C
-    .word DBstealerworm_func_2010
-    .word DBstealerworm_func_2278
-    .word DBstealerworm_func_25BC
-    .word DBstealerworm_func_2924
-    .word DBstealerworm_func_2A30
-    .word DBstealerworm_func_2B38
-    .word DBstealerworm_func_2B98
-    .word DBstealerworm_func_2BF8
-    .word DBstealerworm_func_2CE0
-    .word DBstealerworm_func_2D48
-    .word DBstealerworm_func_2DC4
+    .word DBstealerworm_bendBody
+    .word DBstealerworm_moveToTarget
+    .word DBstealerworm_avoidObjects
+    .word DBstealerworm_findNearestInGroups
+    .word DBstealerworm_stateAppear
+    .word DBstealerworm_stateDigIn
+    .word DBstealerworm_stateAttack
+    .word DBstealerworm_stateAttackAnim5
+    .word DBstealerworm_stateShoot
+    .word DBstealerworm_stateHit
+    .word DBstealerworm_stateDie
+    .word DBstealerworm_stateCrawl
+    .word DBstealerworm_statePickUpEgg
+    .word DBstealerworm_stateThrowEgg
+    .word DBstealerworm_logicStart
+    .word DBstealerworm_logicHit
+    .word DBstealerworm_logicDie
+    .word DBstealerworm_logicDead
+    .word DBstealerworm_logicDigIn
+    .word DBstealerworm_logicStealEgg
 dll_data_relocs
 dll_got_end
 
@@ -108,12 +108,12 @@ glabel DBstealerworm_func_0
 /* 0028 */ lw     $t9, GOT_text($gp)
 /* 002C */ lw     $t0, GOT_text($gp)
 /* 0030 */ lw     $t1, GOT_text($gp)
-/* 0034 */ addiu  $t6, $t6, %lo(DBstealerworm_func_1734)
-/* 0038 */ addiu  $t7, $t7, %lo(DBstealerworm_func_19B0)
-/* 003C */ addiu  $t8, $t8, %lo(DBstealerworm_func_1B50)
-/* 0040 */ addiu  $t9, $t9, %lo(DBstealerworm_func_1DA4)
-/* 0044 */ addiu  $t0, $t0, %lo(DBstealerworm_func_1E8C)
-/* 0048 */ addiu  $t1, $t1, %lo(DBstealerworm_func_2010)
+/* 0034 */ addiu  $t6, $t6, %lo(DBstealerworm_stateAppear)
+/* 0038 */ addiu  $t7, $t7, %lo(DBstealerworm_stateDigIn)
+/* 003C */ addiu  $t8, $t8, %lo(DBstealerworm_stateAttack)
+/* 0040 */ addiu  $t9, $t9, %lo(DBstealerworm_stateAttackAnim5)
+/* 0044 */ addiu  $t0, $t0, %lo(DBstealerworm_stateShoot)
+/* 0048 */ addiu  $t1, $t1, %lo(DBstealerworm_stateHit)
 /* 004C */ sw     $t6, 0x0($v0)
 /* 0050 */ sw     $t7, 0x4($v0)
 /* 0054 */ sw     $t8, 0x8($v0)
@@ -130,16 +130,16 @@ glabel DBstealerworm_func_0
 /* 0080 */ lw     $t9, GOT_text($gp)
 /* 0084 */ lw     $t0, GOT_text($gp)
 /* 0088 */ lw     $t1, GOT_text($gp)
-/* 008C */ addiu  $t2, $t2, %lo(DBstealerworm_func_2278)
-/* 0090 */ addiu  $t3, $t3, %lo(DBstealerworm_func_25BC)
-/* 0094 */ addiu  $t4, $t4, %lo(DBstealerworm_func_2924)
-/* 0098 */ addiu  $t5, $t5, %lo(DBstealerworm_func_2A30)
-/* 009C */ addiu  $t6, $t6, %lo(DBstealerworm_func_2B38)
-/* 00A0 */ addiu  $t7, $t7, %lo(DBstealerworm_func_2B98)
-/* 00A4 */ addiu  $t8, $t8, %lo(DBstealerworm_func_2BF8)
-/* 00A8 */ addiu  $t9, $t9, %lo(DBstealerworm_func_2CE0)
-/* 00AC */ addiu  $t0, $t0, %lo(DBstealerworm_func_2D48)
-/* 00B0 */ addiu  $t1, $t1, %lo(DBstealerworm_func_2DC4)
+/* 008C */ addiu  $t2, $t2, %lo(DBstealerworm_stateDie)
+/* 0090 */ addiu  $t3, $t3, %lo(DBstealerworm_stateCrawl)
+/* 0094 */ addiu  $t4, $t4, %lo(DBstealerworm_statePickUpEgg)
+/* 0098 */ addiu  $t5, $t5, %lo(DBstealerworm_stateThrowEgg)
+/* 009C */ addiu  $t6, $t6, %lo(DBstealerworm_logicStart)
+/* 00A0 */ addiu  $t7, $t7, %lo(DBstealerworm_logicHit)
+/* 00A4 */ addiu  $t8, $t8, %lo(DBstealerworm_logicDie)
+/* 00A8 */ addiu  $t9, $t9, %lo(DBstealerworm_logicDead)
+/* 00AC */ addiu  $t0, $t0, %lo(DBstealerworm_logicDigIn)
+/* 00B0 */ addiu  $t1, $t1, %lo(DBstealerworm_logicStealEgg)
 /* 00B4 */ sw     $t2, 0x18($v0)
 /* 00B8 */ sw     $t3, 0x1C($v0)
 /* 00BC */ sw     $t4, 0x20($v0)
@@ -367,7 +367,7 @@ glabel DBstealerworm_control
 /* 03F8 */ lw     $t9, GOT_text($gp)
 /* 03FC */ or     $a0, $s0, $zero
 /* 0400 */ or     $a2, $a1, $zero
-/* 0404 */ addiu  $t9, $t9, %lo(DBstealerworm_func_72C)
+/* 0404 */ addiu  $t9, $t9, %lo(DBstealerworm_handleHit)
 /* 0408 */ jalr   $t9
 /* 040C */ sw     $a1, 0x2C($sp)
 /* 0410 */ lw     $a1, 0x2C($sp)
@@ -378,7 +378,7 @@ glabel DBstealerworm_control
 /* 0424 */ lw     $t9, GOT_text($gp)
 /* 0428 */ or     $a0, $s0, $zero
 /* 042C */ or     $a2, $a1, $zero
-/* 0430 */ addiu  $t9, $t9, %lo(DBstealerworm_func_BA0)
+/* 0430 */ addiu  $t9, $t9, %lo(DBstealerworm_updateBuried)
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
 /* 043C */ b      .L460
@@ -387,7 +387,7 @@ glabel DBstealerworm_control
 /* 0444 */ lw     $t9, GOT_text($gp)
 /* 0448 */ or     $a0, $s0, $zero
 /* 044C */ or     $a2, $a1, $zero
-/* 0450 */ addiu  $t9, $t9, %lo(DBstealerworm_func_A74)
+/* 0450 */ addiu  $t9, $t9, %lo(DBstealerworm_updateActive)
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x18($sp)
@@ -571,16 +571,18 @@ glabel DBstealerworm_getStateSize
 /* 06D4 */ jr     $ra
 /* 06D8 */ nop
 
+# export 7; movement state (0x26C)
 # export 7
-glabel DBstealerworm_func_6DC
+glabel DBstealerworm_getState
 /* 06DC */ sw     $a1, 0x4($sp)
 /* 06E0 */ lw     $v1, 0xB8($a0)
 /* 06E4 */ lh     $v0, 0x26C($v1)
 /* 06E8 */ jr     $ra
 /* 06EC */ nop
 
+# export 8; command 0x81 clears flag 4 of 0x3B0, without which it does not appear
 # export 8
-glabel DBstealerworm_func_6F0
+glabel DBstealerworm_receiveOrder
 /* 06F0 */ sw     $a1, 0x4($sp)
 /* 06F4 */ andi   $t6, $a1, 0xFF
 /* 06F8 */ or     $a1, $t6, $zero
@@ -598,7 +600,8 @@ glabel DBstealerworm_func_6F0
 /* 0724 */ jr     $ra
 /* 0728 */ nop
 
-glabel DBstealerworm_func_72C
+# distance to the target, messages, hits, particles 0x323/0x324 coloured by the weapon
+glabel DBstealerworm_handleHit
 /* 072C */ lui    $gp, 0x0
 /* 0730 */ ori    $gp, $gp, 0x0
 /* 0734 */ nop
@@ -815,7 +818,8 @@ glabel DBstealerworm_func_72C
 /* 0A6C */ jr     $ra
 /* 0A70 */ addiu  $sp, $sp, 0x78
 
-glabel DBstealerworm_func_A74
+# when out of the ground: effects, turns to the target, runs objfsaUpdate
+glabel DBstealerworm_updateActive
 /* 0A74 */ lui    $gp, 0x0
 /* 0A78 */ ori    $gp, $gp, 0x0
 /* 0A7C */ nop
@@ -828,7 +832,7 @@ glabel DBstealerworm_func_A74
 /* 0A98 */ lw     $t9, GOT_text($gp)
 /* 0A9C */ lw     $t6, 0x3F4($a1)
 /* 0AA0 */ sw     $a1, 0x34($sp)
-/* 0AA4 */ addiu  $t9, $t9, %lo(DBstealerworm_func_F20)
+/* 0AA4 */ addiu  $t9, $t9, %lo(DBstealerworm_updateEffects)
 /* 0AA8 */ or     $a0, $s0, $zero
 /* 0AAC */ jalr   $t9
 /* 0AB0 */ sw     $t6, 0x2C($sp)
@@ -893,7 +897,8 @@ glabel DBstealerworm_func_A74
 /* 0B98 */ jr     $ra
 /* 0B9C */ addiu  $sp, $sp, 0x30
 
-glabel DBstealerworm_func_BA0
+# in the ground: player or egg (group 0x26, < 100) wakes it; respawn timer; sounds if player < 400
+glabel DBstealerworm_updateBuried
 /* 0BA0 */ lui    $gp, 0x0
 /* 0BA4 */ ori    $gp, $gp, 0x0
 /* 0BA8 */ nop
@@ -1130,7 +1135,8 @@ glabel DBstealerworm_func_BA0
 /* 0F18 */ jr     $ra
 /* 0F1C */ addiu  $sp, $sp, 0x70
 
-glabel DBstealerworm_func_F20
+# bits of 0x10: 1 shoots, 2 particle 0x345, 4 ten particles 0x343
+glabel DBstealerworm_updateEffects
 /* 0F20 */ lui    $gp, 0x0
 /* 0F24 */ ori    $gp, $gp, 0x0
 /* 0F28 */ nop
@@ -1310,7 +1316,8 @@ glabel DBstealerworm_func_1048
 /* 11B8 */ jr     $ra
 /* 11BC */ addiu  $sp, $sp, 0x30
 
-glabel DBstealerworm_func_11C0
+# sets the same two angles for the eight joints of the body
+glabel DBstealerworm_bendBody
 /* 11C0 */ lui    $gp, 0x0
 /* 11C4 */ ori    $gp, $gp, 0x0
 /* 11C8 */ nop
@@ -1363,7 +1370,8 @@ glabel DBstealerworm_func_11C0
 /* 127C */ jr     $ra
 /* 1280 */ addiu  $sp, $sp, 0x38
 
-glabel DBstealerworm_func_1284
+# 1 when near enough, else sets the forward speed, less when it has to turn
+glabel DBstealerworm_moveToTarget
 /* 1284 */ lui    $gp, 0x0
 /* 1288 */ ori    $gp, $gp, 0x0
 /* 128C */ nop
@@ -1445,7 +1453,8 @@ glabel DBstealerworm_func_1284
 /* 13A8 */ jr     $ra
 /* 13AC */ nop
 
-glabel DBstealerworm_func_13B0
+# pushes the speed away from the nearest object of each group; prints " Avoid Scale %f"
+glabel DBstealerworm_avoidObjects
 /* 13B0 */ lui    $gp, 0x0
 /* 13B4 */ ori    $gp, $gp, 0x0
 /* 13B8 */ nop
@@ -1645,7 +1654,8 @@ glabel DBstealerworm_func_13B0
 /* 1694 */ jr     $ra
 /* 1698 */ addiu  $sp, $sp, 0xB8
 
-glabel DBstealerworm_func_169C
+# nearest object, tried over a list of groups
+glabel DBstealerworm_findNearestInGroups
 /* 169C */ lui    $gp, 0x0
 /* 16A0 */ ori    $gp, $gp, 0x0
 /* 16A4 */ nop
@@ -1688,7 +1698,8 @@ glabel DBstealerworm_func_169C
 /* 172C */ jr     $ra
 /* 1730 */ addiu  $sp, $sp, 0x30
 
-glabel DBstealerworm_func_1734
+# movement 0, animation 0xB: comes out of the ground, bit 0x39E set, hits on, next step
+glabel DBstealerworm_stateAppear
 /* 1734 */ lui    $gp, 0x0
 /* 1738 */ ori    $gp, $gp, 0x0
 /* 173C */ nop
@@ -1856,7 +1867,8 @@ glabel DBstealerworm_func_1734
 /* 19A8 */ jr     $ra
 /* 19AC */ addiu  $sp, $sp, 0x40
 
-glabel DBstealerworm_func_19B0
+# movement 1, animation 0xE: goes back into the ground, clears bit and target, next step
+glabel DBstealerworm_stateDigIn
 /* 19B0 */ lui    $gp, 0x0
 /* 19B4 */ ori    $gp, $gp, 0x0
 /* 19B8 */ nop
@@ -1966,7 +1978,8 @@ glabel DBstealerworm_func_19B0
 /* 1B48 */ jr     $ra
 /* 1B4C */ addiu  $sp, $sp, 0x38
 
-glabel DBstealerworm_func_1B50
+# movement 2, animation 6 or 7: attack type 0xA, chosen when the target is nearer than 50
+glabel DBstealerworm_stateAttack
 /* 1B50 */ lui    $gp, 0x0
 /* 1B54 */ ori    $gp, $gp, 0x0
 /* 1B58 */ nop
@@ -2124,7 +2137,8 @@ glabel DBstealerworm_func_1B50
 /* 1D9C */ jr     $ra
 /* 1DA0 */ addiu  $sp, $sp, 0x38
 
-glabel DBstealerworm_func_1DA4
+# movement 3, animation 5 with attack type 0xA
+glabel DBstealerworm_stateAttackAnim5
 /* 1DA4 */ lui    $gp, 0x0
 /* 1DA8 */ ori    $gp, $gp, 0x0
 /* 1DAC */ nop
@@ -2186,7 +2200,8 @@ glabel DBstealerworm_func_1DA4
 /* 1E84 */ jr     $ra
 /* 1E88 */ addiu  $sp, $sp, 0x28
 
-glabel DBstealerworm_func_1E8C
+# movement 4, animation 0xA; its event shoots the ice ball
+glabel DBstealerworm_stateShoot
 /* 1E8C */ lui    $gp, 0x0
 /* 1E90 */ ori    $gp, $gp, 0x0
 /* 1E94 */ nop
@@ -2289,7 +2304,8 @@ glabel DBstealerworm_func_1E8C
 /* 2008 */ jr     $ra
 /* 200C */ addiu  $sp, $sp, 0x48
 
-glabel DBstealerworm_func_2010
+# movement 5, animation 0: drops the egg (message 0x11/0x10), hit sounds, step 1 again
+glabel DBstealerworm_stateHit
 /* 2010 */ lui    $gp, 0x0
 /* 2014 */ ori    $gp, $gp, 0x0
 /* 2018 */ nop
@@ -2451,7 +2467,8 @@ glabel DBstealerworm_func_2010
 /* 2270 */ jr     $ra
 /* 2274 */ nop
 
-glabel DBstealerworm_func_2278
+# movement 6, animation 1: hits off, fades out, then sets bits 0x39E off and 0x39C on
+glabel DBstealerworm_stateDie
 /* 2278 */ lui    $gp, 0x0
 /* 227C */ ori    $gp, $gp, 0x0
 /* 2280 */ nop
@@ -2670,7 +2687,8 @@ glabel DBstealerworm_func_2278
 /* 25B4 */ jr     $ra
 /* 25B8 */ addiu  $sp, $sp, 0x40
 
-glabel DBstealerworm_func_25BC
+# movement 7, animation 0xF or 0x11 with an egg: to the target, avoiding others
+glabel DBstealerworm_stateCrawl
 /* 25BC */ lui    $gp, 0x0
 /* 25C0 */ ori    $gp, $gp, 0x0
 /* 25C4 */ nop
@@ -2773,7 +2791,7 @@ glabel DBstealerworm_func_25BC
 /* 2730 */ div.s  $f0, $f10, $f18
 /* 2734 */ lwc1   $f4, %lo(ro_300)($at)
 /* 2738 */ lw     $a1, 0x2C8($s0)
-/* 273C */ addiu  $t9, $t9, %lo(DBstealerworm_func_1284)
+/* 273C */ addiu  $t9, $t9, %lo(DBstealerworm_moveToTarget)
 /* 2740 */ sw     $v1, 0x30($sp)
 /* 2744 */ lw     $a0, 0x38($sp)
 /* 2748 */ lui    $a2, 0x40E0
@@ -2812,7 +2830,7 @@ glabel DBstealerworm_func_25BC
 /* 27C4 */ lw     $a1, GOT_data($gp)
 /* 27C8 */ lw     $a2, GOT_data($gp)
 /* 27CC */ lwc1   $f6, 0x2C($sp)
-/* 27D0 */ addiu  $t9, $t9, %lo(DBstealerworm_func_13B0)
+/* 27D0 */ addiu  $t9, $t9, %lo(DBstealerworm_avoidObjects)
 /* 27D4 */ lw     $a0, 0x38($sp)
 /* 27D8 */ addiu  $a3, $zero, 0x3
 /* 27DC */ sw     $v1, 0x30($sp)
@@ -2829,7 +2847,7 @@ glabel DBstealerworm_func_25BC
 /* 2808 */ lw     $t9, GOT_text($gp)
 /* 280C */ lw     $a0, 0x38($sp)
 /* 2810 */ or     $a1, $zero, $zero
-/* 2814 */ addiu  $t9, $t9, %lo(DBstealerworm_func_11C0)
+/* 2814 */ addiu  $t9, $t9, %lo(DBstealerworm_bendBody)
 /* 2818 */ jalr   $t9
 /* 281C */ or     $a2, $zero, $zero
 /* 2820 */ b      .L28F4
@@ -2888,7 +2906,7 @@ glabel DBstealerworm_func_25BC
 .L28DC:
 /* 28DC */ lw     $t9, GOT_text($gp)
 /* 28E0 */ lw     $a0, 0x38($sp)
-/* 28E4 */ addiu  $t9, $t9, %lo(DBstealerworm_func_11C0)
+/* 28E4 */ addiu  $t9, $t9, %lo(DBstealerworm_bendBody)
 /* 28E8 */ jalr   $t9
 /* 28EC */ nop
 /* 28F0 */ lw     $gp, 0x20($sp)
@@ -2906,7 +2924,8 @@ glabel DBstealerworm_func_25BC
 /* 291C */ jr     $ra
 /* 2920 */ nop
 
-glabel DBstealerworm_func_2924
+# movement 8, animation 0x10: message 0x12 to the egg, takes it out of group 0x26
+glabel DBstealerworm_statePickUpEgg
 /* 2924 */ lui    $gp, 0x0
 /* 2928 */ ori    $gp, $gp, 0x0
 /* 292C */ nop
@@ -2978,7 +2997,8 @@ glabel DBstealerworm_func_2924
 /* 2A28 */ jr     $ra
 /* 2A2C */ addiu  $sp, $sp, 0x28
 
-glabel DBstealerworm_func_2A30
+# movement 9, animation 0x12: message 0x11 to the egg, egg back in group 0x26
+glabel DBstealerworm_stateThrowEgg
 /* 2A30 */ lui    $gp, 0x0
 /* 2A34 */ ori    $gp, $gp, 0x0
 /* 2A38 */ nop
@@ -3049,7 +3069,8 @@ glabel DBstealerworm_func_2A30
 /* 2B30 */ jr     $ra
 /* 2B34 */ addiu  $sp, $sp, 0x28
 
-glabel DBstealerworm_func_2B38
+# logic 0: with a target goes to logic 5
+glabel DBstealerworm_logicStart
 /* 2B38 */ lui    $gp, 0x0
 /* 2B3C */ ori    $gp, $gp, 0x0
 /* 2B40 */ nop
@@ -3077,7 +3098,8 @@ glabel DBstealerworm_func_2B38
 /* 2B90 */ jr     $ra
 /* 2B94 */ nop
 
-glabel DBstealerworm_func_2B98
+# logic 1: dies (2) without lives, else back to 5 when the animation is over; raises 0x1C by 170
+glabel DBstealerworm_logicHit
 /* 2B98 */ lui    $gp, 0x0
 /* 2B9C */ ori    $gp, $gp, 0x0
 /* 2BA0 */ nop
@@ -3105,7 +3127,8 @@ glabel DBstealerworm_func_2B98
 /* 2BF0 */ jr     $ra
 /* 2BF4 */ nop
 
-glabel DBstealerworm_func_2BF8
+# logic 2: movement 6, then tells all it is dead; deletes itself without placement
+glabel DBstealerworm_logicDie
 /* 2BF8 */ lui    $gp, 0x0
 /* 2BFC */ ori    $gp, $gp, 0x0
 /* 2C00 */ nop
@@ -3169,7 +3192,8 @@ glabel DBstealerworm_func_2BF8
 /* 2CD8 */ jr     $ra
 /* 2CDC */ nop
 
-glabel DBstealerworm_func_2CE0
+# logic 3: drops its item
+glabel DBstealerworm_logicDead
 /* 2CE0 */ lui    $gp, 0x0
 /* 2CE4 */ ori    $gp, $gp, 0x0
 /* 2CE8 */ nop
@@ -3198,7 +3222,8 @@ glabel DBstealerworm_func_2CE0
 /* 2D40 */ jr     $ra
 /* 2D44 */ nop
 
-glabel DBstealerworm_func_2D48
+# logic 4: movement 1, resets the timers
+glabel DBstealerworm_logicDigIn
 /* 2D48 */ lui    $gp, 0x0
 /* 2D4C */ ori    $gp, $gp, 0x0
 /* 2D50 */ nop
@@ -3232,7 +3257,8 @@ glabel DBstealerworm_func_2D48
 /* 2DBC */ jr     $ra
 /* 2DC0 */ nop
 
-glabel DBstealerworm_func_2DC4
+# logic 5: steps appear, crawl to egg, pick up, crawl to group 0x20, throw, dig in; or attacks
+glabel DBstealerworm_logicStealEgg
 /* 2DC4 */ lui    $gp, 0x0
 /* 2DC8 */ ori    $gp, $gp, 0x0
 /* 2DCC */ nop
@@ -3339,7 +3365,7 @@ glabel DBstealerworm_func_2DC4
 /* 2F4C */ mtc1   $at, $f18
 /* 2F50 */ lw     $a1, GOT_data($gp)
 /* 2F54 */ swc1   $f16, 0x1C($v1)
-/* 2F58 */ addiu  $t9, $t9, %lo(DBstealerworm_func_169C)
+/* 2F58 */ addiu  $t9, $t9, %lo(DBstealerworm_findNearestInGroups)
 /* 2F5C */ swc1   $f18, 0x38($sp)
 /* 2F60 */ jalr   $t9
 /* 2F64 */ addiu  $a1, $a1, %lo(data_B4)

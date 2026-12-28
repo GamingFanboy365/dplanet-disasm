@@ -37,7 +37,7 @@ got_import objCreate, 0x58
 dll_gp_relocs
     .word BossDrakorAster_setup
     .word BossDrakorAster_control
-    .word BossDrakorAster_func_C08
+    .word BossDrakorAster_createFragment
 dll_data_relocs
 dll_got_end
 
@@ -432,7 +432,7 @@ glabel BossDrakorAster_control
 /* 05BC */ lw     $t9, GOT_text($gp)
 /* 05C0 */ sb     $t0, 0xAD($s0)
 /* 05C4 */ or     $a0, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(BossDrakorAster_func_C08)
+/* 05C8 */ addiu  $t9, $t9, %lo(BossDrakorAster_createFragment)
 /* 05CC */ jalr   $t9
 /* 05D0 */ andi   $a1, $t0, 0xFF
 /* 05D4 */ lw     $gp, 0x38($sp)
@@ -869,7 +869,8 @@ glabel BossDrakorAster_getStateSize
 /* 0C00 */ jr     $ra
 /* 0C04 */ nop
 
-glabel BossDrakorAster_func_C08
+# called by control; creates another asteroid that flies the opposite way
+glabel BossDrakorAster_createFragment
 /* 0C08 */ lui    $gp, 0x0
 /* 0C0C */ ori    $gp, $gp, 0x0
 /* 0C10 */ nop

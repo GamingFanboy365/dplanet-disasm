@@ -34,8 +34,8 @@ dll_gp_relocs
     .word SC_totemstrengt_control
     .word SC_totemstrengt_print
     .word SC_totemstrengt_free
-    .word SC_totemstrengt_func_46C
-    .word SC_totemstrengt_func_F44
+    .word SC_totemstrengt_seqCallback
+    .word SC_totemstrengt_setLevelState
 dll_data_relocs
 dll_got_end
 
@@ -67,7 +67,7 @@ glabel SC_totemstrengt_setup
 /* 0044 */ lw     $t6, GOT_text($gp)
 /* 0048 */ lhu    $t7, 0xB0($a2)
 /* 004C */ lw     $v0, 0xB8($a2)
-/* 0050 */ addiu  $t6, $t6, %lo(SC_totemstrengt_func_46C)
+/* 0050 */ addiu  $t6, $t6, %lo(SC_totemstrengt_seqCallback)
 /* 0054 */ ori    $t8, $t7, 0x6000
 /* 0058 */ sw     $t6, 0xBC($a2)
 /* 005C */ sh     $t8, 0xB0($a2)
@@ -356,7 +356,8 @@ glabel SC_totemstrengt_getStateSize
 /* 0464 */ jr     $ra
 /* 0468 */ nop
 
-glabel SC_totemstrengt_func_46C
+# Pushing match with the muscle lightfoot: A button against its growing strength.
+glabel SC_totemstrengt_seqCallback
 /* 046C */ lui    $gp, 0x0
 /* 0470 */ ori    $gp, $gp, 0x0
 /* 0474 */ nop
@@ -489,7 +490,7 @@ glabel SC_totemstrengt_func_46C
 /* 0654 */ lw     $t9, GOT_text($gp)
 /* 0658 */ lw     $a0, 0x98($sp)
 /* 065C */ addiu  $a1, $zero, 0x3
-/* 0660 */ addiu  $t9, $t9, %lo(SC_totemstrengt_func_F44)
+/* 0660 */ addiu  $t9, $t9, %lo(SC_totemstrengt_setLevelState)
 /* 0664 */ jalr   $t9
 /* 0668 */ nop
 /* 066C */ lbu    $v0, 0x98($s0)
@@ -500,7 +501,7 @@ glabel SC_totemstrengt_func_46C
 /* 067C */ lw     $t9, GOT_text($gp)
 /* 0680 */ lw     $a0, 0x98($sp)
 /* 0684 */ addiu  $a1, $zero, 0x4
-/* 0688 */ addiu  $t9, $t9, %lo(SC_totemstrengt_func_F44)
+/* 0688 */ addiu  $t9, $t9, %lo(SC_totemstrengt_setLevelState)
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ lbu    $v0, 0x98($s0)
@@ -1093,7 +1094,8 @@ glabel SC_totemstrengt_func_46C
 /* 0F3C */ jr     $ra
 /* 0F40 */ addiu  $sp, $sp, 0x98
 
-glabel SC_totemstrengt_func_F44
+# Finds SC_levelcontrol and passes the state to its export 7.
+glabel SC_totemstrengt_setLevelState
 /* 0F44 */ lui    $gp, 0x0
 /* 0F48 */ ori    $gp, $gp, 0x0
 /* 0F4C */ nop

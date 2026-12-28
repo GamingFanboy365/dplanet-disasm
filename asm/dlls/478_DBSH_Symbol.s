@@ -37,7 +37,7 @@ dll_gp_relocs
     .word DBSH_Symbol_control
     .word DBSH_Symbol_print
     .word DBSH_Symbol_free
-    .word DBSH_Symbol_func_6B0
+    .word DBSH_Symbol_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -74,7 +74,7 @@ glabel DBSH_Symbol_setup
 /* 0058 */ lwc1   $f6, 0x10($a0)
 /* 005C */ lw     $t6, GOT_text($gp)
 /* 0060 */ sub.s  $f10, $f6, $f8
-/* 0064 */ addiu  $t6, $t6, %lo(DBSH_Symbol_func_6B0)
+/* 0064 */ addiu  $t6, $t6, %lo(DBSH_Symbol_seqCallback)
 /* 0068 */ swc1   $f10, 0x10($a0)
 /* 006C */ sh     $zero, 0x1C($v0)
 /* 0070 */ sh     $zero, 0x1A($v0)
@@ -510,7 +510,8 @@ glabel DBSH_Symbol_getStateSize
 /* 06A8 */ jr     $ra
 /* 06AC */ nop
 
-glabel DBSH_Symbol_func_6B0
+# Test of strength: hammering A pushes the symbol forward against Krystal's double, against a timer.
+glabel DBSH_Symbol_seqCallback
 /* 06B0 */ lui    $gp, 0x0
 /* 06B4 */ ori    $gp, $gp, 0x0
 /* 06B8 */ nop

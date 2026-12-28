@@ -29,8 +29,8 @@ dll_gp_relocs
     .word VFP_DoorSwitch_control
     .word VFP_DoorSwitch_print
     .word VFP_DoorSwitch_free
-    .word VFP_DoorSwitch_func_23C
-    .word VFP_DoorSwitch_func_3D4
+    .word VFP_DoorSwitch_controlSwitch
+    .word VFP_DoorSwitch_controlLiftIndicator
 dll_data_relocs
 dll_got_end
 
@@ -113,14 +113,14 @@ glabel VFP_DoorSwitch_control
 /* 00FC */ beq    $t6, $at, .L11C
 /* 0100 */ nop
 /* 0104 */ lw     $t9, GOT_text($gp)
-/* 0108 */ addiu  $t9, $t9, %lo(VFP_DoorSwitch_func_23C)
+/* 0108 */ addiu  $t9, $t9, %lo(VFP_DoorSwitch_controlSwitch)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ b      .L130
 /* 0118 */ lw     $gp, 0x18($sp)
 .L11C:
 /* 011C */ lw     $t9, GOT_text($gp)
-/* 0120 */ addiu  $t9, $t9, %lo(VFP_DoorSwitch_func_3D4)
+/* 0120 */ addiu  $t9, $t9, %lo(VFP_DoorSwitch_controlLiftIndicator)
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
 /* 012C */ lw     $gp, 0x18($sp)
@@ -211,7 +211,8 @@ glabel VFP_DoorSwitch_getStateSize
 /* 0234 */ jr     $ra
 /* 0238 */ nop
 
-glabel VFP_DoorSwitch_func_23C
+# turns; when its bit is set: sound, 39 particles and an effect of DLL 0x1003
+glabel VFP_DoorSwitch_controlSwitch
 /* 023C */ lui    $gp, 0x0
 /* 0240 */ ori    $gp, $gp, 0x0
 /* 0244 */ nop
@@ -319,7 +320,8 @@ glabel VFP_DoorSwitch_func_23C
 /* 03CC */ jr     $ra
 /* 03D0 */ addiu  $sp, $sp, 0x40
 
-glabel VFP_DoorSwitch_func_3D4
+# VFP_LiftIndicat (0x3E7): second model when its bit is set
+glabel VFP_DoorSwitch_controlLiftIndicator
 /* 03D4 */ lui    $gp, 0x0
 /* 03D8 */ ori    $gp, $gp, 0x0
 /* 03DC */ nop

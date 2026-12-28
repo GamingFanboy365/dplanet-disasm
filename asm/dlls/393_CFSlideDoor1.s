@@ -26,7 +26,7 @@ dll_gp_relocs
     .word CFSlideDoor1_setup
     .word CFSlideDoor1_control
     .word CFSlideDoor1_print
-    .word CFSlideDoor1_func_268
+    .word CFSlideDoor1_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -58,7 +58,7 @@ glabel CFSlideDoor1_setup
 /* 0044 */ lw     $t8, GOT_text($gp)
 /* 0048 */ lui    $at, 0x4F80
 /* 004C */ sll    $t7, $t6, 8
-/* 0050 */ addiu  $t8, $t8, %lo(CFSlideDoor1_func_268)
+/* 0050 */ addiu  $t8, $t8, %lo(CFSlideDoor1_seqCallback)
 /* 0054 */ sh     $t7, 0x0($a2)
 /* 0058 */ sw     $t8, 0xBC($a2)
 /* 005C */ lbu    $t9, 0x21($a1)
@@ -217,7 +217,8 @@ glabel CFSlideDoor1_getStateSize
 /* 0260 */ jr     $ra
 /* 0264 */ nop
 
-glabel CFSlideDoor1_func_268
+# Opens when its bits are set and the player or sidekick is within 130 units, closes when both left.
+glabel CFSlideDoor1_seqCallback
 /* 0268 */ lui    $gp, 0x0
 /* 026C */ ori    $gp, $gp, 0x0
 /* 0270 */ nop

@@ -40,12 +40,12 @@ dll_gp_relocs
     .word CFForceFieldCon_control
     .word CFForceFieldCon_update
     .word CFForceFieldCon_free
-    .word CFForceFieldCon_func_544
-    .word CFForceFieldCon_func_638
-    .word CFForceFieldCon_func_7D4
-    .word CFForceFieldCon_func_AF4
-    .word CFForceFieldCon_func_B90
-    .word CFForceFieldCon_func_CF0
+    .word CFForceFieldCon_spawnField
+    .word CFForceFieldCon_startBolt
+    .word CFForceFieldCon_drawBolt
+    .word CFForceFieldCon_vectorToAngles
+    .word CFForceFieldCon_anglesToVector
+    .word CFForceFieldCon_spawnFlash
 dll_data_relocs
 dll_got_end
 
@@ -141,7 +141,7 @@ glabel CFForceFieldCon_setup
 /* 013C */ lw     $gp, 0x20($sp)
 /* 0140 */ or     $a0, $s1, $zero
 /* 0144 */ lw     $t9, GOT_text($gp)
-/* 0148 */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_628)
+/* 0148 */ addiu  $t9, $t9, %lo(CFForceFieldCon_resetBolt)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x20($sp)
@@ -216,7 +216,7 @@ glabel CFForceFieldCon_control
 /* 0258 */ addiu  $t2, $v0, -0x1
 /* 025C */ lw     $t9, GOT_text($gp)
 /* 0260 */ or     $a0, $s1, $zero
-/* 0264 */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_544)
+/* 0264 */ addiu  $t9, $t9, %lo(CFForceFieldCon_spawnField)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lw     $gp, 0x30($sp)
@@ -259,7 +259,7 @@ glabel CFForceFieldCon_control
 /* 02F4 */ or     $a0, $s1, $zero
 /* 02F8 */ or     $a1, $s0, $zero
 /* 02FC */ lw     $t9, GOT_text($gp)
-/* 0300 */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_7D4)
+/* 0300 */ addiu  $t9, $t9, %lo(CFForceFieldCon_drawBolt)
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x30($sp)
@@ -319,7 +319,7 @@ glabel CFForceFieldCon_update
 /* 03D0 */ div.s  $f16, $f10, $f0
 /* 03D4 */ lw     $t9, GOT_text($gp)
 /* 03D8 */ or     $a0, $s0, $zero
-/* 03DC */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_CF0)
+/* 03DC */ addiu  $t9, $t9, %lo(CFForceFieldCon_spawnFlash)
 /* 03E0 */ div.s  $f4, $f18, $f0
 /* 03E4 */ mfc1   $a1, $f16
 /* 03E8 */ div.s  $f8, $f6, $f0
@@ -348,7 +348,7 @@ glabel CFForceFieldCon_update
 /* 0440 */ lw     $t9, GOT_text($gp)
 /* 0444 */ lwc1   $f10, 0x34($sp)
 /* 0448 */ or     $a0, $s0, $zero
-/* 044C */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_638)
+/* 044C */ addiu  $t9, $t9, %lo(CFForceFieldCon_startBolt)
 /* 0450 */ lw     $a1, 0x44($sp)
 /* 0454 */ lw     $a2, 0x3C($sp)
 /* 0458 */ lw     $a3, 0x38($sp)
@@ -425,7 +425,8 @@ glabel CFForceFieldCon_getStateSize
 /* 053C */ jr     $ra
 /* 0540 */ nop
 
-glabel CFForceFieldCon_func_544
+# Creates a CFForceField at its own position with its own height; control does it every 20 frames.
+glabel CFForceFieldCon_spawnField
 /* 0544 */ lui    $gp, 0x0
 /* 0548 */ ori    $gp, $gp, 0x0
 /* 054C */ nop
@@ -484,13 +485,15 @@ glabel CFForceFieldCon_func_544
 /* 0620 */ jr     $ra
 /* 0624 */ nop
 
-glabel CFForceFieldCon_func_628
+# Clears the bolt timer (0x04) and phase (0x2C).
+glabel CFForceFieldCon_resetBolt
 /* 0628 */ sh     $zero, 0x4($a0)
 /* 062C */ sh     $zero, 0x2C($a0)
 /* 0630 */ jr     $ra
 /* 0634 */ nop
 
-glabel CFForceFieldCon_func_638
+# On contact: 3 to 9 branches in the direction of the visitor for 50 ticks, with particle 0x35B.
+glabel CFForceFieldCon_startBolt
 /* 0638 */ lui    $gp, 0x0
 /* 063C */ ori    $gp, $gp, 0x0
 /* 0640 */ nop
@@ -539,7 +542,7 @@ glabel CFForceFieldCon_func_638
 /* 06E4 */ lw     $t9, GOT_text($gp)
 /* 06E8 */ sw     $t7, 0x10($sp)
 /* 06EC */ lw     $a2, 0x58($sp)
-/* 06F0 */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_AF4)
+/* 06F0 */ addiu  $t9, $t9, %lo(CFForceFieldCon_vectorToAngles)
 /* 06F4 */ lwc1   $f14, 0x54($sp)
 /* 06F8 */ lwc1   $f12, 0x50($sp)
 /* 06FC */ jalr   $t9
@@ -600,7 +603,8 @@ glabel CFForceFieldCon_func_638
 /* 07CC */ jr     $ra
 /* 07D0 */ nop
 
-glabel CFForceFieldCon_func_7D4
+# Moves the branches around and emits particle 0x35A along them until the timer is up.
+glabel CFForceFieldCon_drawBolt
 /* 07D4 */ lui    $gp, 0x0
 /* 07D8 */ ori    $gp, $gp, 0x0
 /* 07DC */ nop
@@ -664,7 +668,7 @@ glabel CFForceFieldCon_func_7D4
 /* 08B4 */ lw     $t9, GOT_text($gp)
 /* 08B8 */ lh     $a0, 0x6($s0)
 /* 08BC */ lh     $a1, 0x18($s0)
-/* 08C0 */ addiu  $t9, $t9, %lo(CFForceFieldCon_func_B90)
+/* 08C0 */ addiu  $t9, $t9, %lo(CFForceFieldCon_anglesToVector)
 /* 08C4 */ or     $a2, $s6, $zero
 /* 08C8 */ jalr   $t9
 /* 08CC */ lw     $a3, 0x0($s4)
@@ -811,7 +815,8 @@ glabel CFForceFieldCon_func_7D4
 /* 0AEC */ jr     $ra
 /* 0AF0 */ addiu  $sp, $sp, 0x98
 
-glabel CFForceFieldCon_func_AF4
+# Direction vector to yaw and pitch with arctan2f.
+glabel CFForceFieldCon_vectorToAngles
 /* 0AF4 */ lui    $gp, 0x0
 /* 0AF8 */ ori    $gp, $gp, 0x0
 /* 0AFC */ nop
@@ -852,7 +857,8 @@ glabel CFForceFieldCon_func_AF4
 /* 0B88 */ jr     $ra
 /* 0B8C */ addiu  $sp, $sp, 0x28
 
-glabel CFForceFieldCon_func_B90
+# Yaw, pitch and length to a vector; height always positive.
+glabel CFForceFieldCon_anglesToVector
 /* 0B90 */ lui    $gp, 0x0
 /* 0B94 */ ori    $gp, $gp, 0x0
 /* 0B98 */ nop
@@ -944,7 +950,8 @@ glabel CFForceFieldCon_func_B90
 /* 0CE8 */ jr     $ra
 /* 0CEC */ addiu  $sp, $sp, 0x30
 
-glabel CFForceFieldCon_func_CF0
+# Creates a light flash (LFXEmitter) 100 units along the direction of the contact.
+glabel CFForceFieldCon_spawnFlash
 /* 0CF0 */ lui    $gp, 0x0
 /* 0CF4 */ ori    $gp, $gp, 0x0
 /* 0CF8 */ nop

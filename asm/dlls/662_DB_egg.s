@@ -50,11 +50,11 @@ dll_gp_relocs
     .word DB_egg_update
     .word DB_egg_print
     .word DB_egg_free
-    .word DB_egg_func_FA8
-    .word DB_egg_func_1240
-    .word DB_egg_func_1670
-    .word DB_egg_func_1744
-    .word DB_egg_func_1954
+    .word DB_egg_addCurrents
+    .word DB_egg_getHeightOffset
+    .word DB_egg_collect
+    .word DB_egg_reset
+    .word DB_egg_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -83,7 +83,7 @@ glabel DB_egg_setup
 /* 0038 */ lw     $t9, GOT_text($gp)
 /* 003C */ lw     $a1, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x20($sp)
-/* 0044 */ addiu  $t9, $t9, %lo(DB_egg_func_1744)
+/* 0044 */ addiu  $t9, $t9, %lo(DB_egg_reset)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -135,7 +135,7 @@ glabel DB_egg_control
 /* 00FC */ lw     $t9, GOT_text($gp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ sw     $v1, 0x6C($sp)
-/* 0108 */ addiu  $t9, $t9, %lo(DB_egg_func_1954)
+/* 0108 */ addiu  $t9, $t9, %lo(DB_egg_handleMessages)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $v0, 0x54($s0)
@@ -172,7 +172,7 @@ glabel DB_egg_control
 /* 0188 */ mfc1   $a2, $f0
 /* 018C */ mfc1   $a3, $f0
 /* 0190 */ addiu  $t3, $zero, 0x1
-/* 0194 */ addiu  $t9, $t9, %lo(DB_egg_func_1240)
+/* 0194 */ addiu  $t9, $t9, %lo(DB_egg_getHeightOffset)
 /* 0198 */ jalr   $t9
 /* 019C */ sw     $t3, 0x10($sp)
 /* 01A0 */ bnez   $v0, .L1B8
@@ -288,7 +288,7 @@ glabel DB_egg_control
 /* 0338 */ lw     $t9, GOT_text($gp)
 /* 033C */ lh     $t7, 0x58($v0)
 /* 0340 */ or     $a0, $s0, $zero
-/* 0344 */ addiu  $t9, $t9, %lo(DB_egg_func_FA8)
+/* 0344 */ addiu  $t9, $t9, %lo(DB_egg_addCurrents)
 /* 0348 */ ori    $t8, $t7, 0x400
 /* 034C */ sh     $t8, 0x58($v0)
 /* 0350 */ addiu  $a1, $sp, 0x50
@@ -307,7 +307,7 @@ glabel DB_egg_control
 /* 0384 */ swc1   $f6, 0x24($s0)
 /* 0388 */ lwc1   $f8, 0x54($sp)
 /* 038C */ addiu  $t3, $zero, 0x1
-/* 0390 */ addiu  $t9, $t9, %lo(DB_egg_func_1240)
+/* 0390 */ addiu  $t9, $t9, %lo(DB_egg_getHeightOffset)
 /* 0394 */ add.s  $f16, $f10, $f8
 /* 0398 */ lwc1   $f10, 0x24($s0)
 /* 039C */ or     $a0, $s0, $zero
@@ -336,7 +336,7 @@ glabel DB_egg_control
 /* 03F8 */ lw     $t9, GOT_text($gp)
 /* 03FC */ mul.s  $f6, $f4, $f2
 /* 0400 */ addiu  $t4, $zero, 0x1
-/* 0404 */ addiu  $t9, $t9, %lo(DB_egg_func_1240)
+/* 0404 */ addiu  $t9, $t9, %lo(DB_egg_getHeightOffset)
 /* 0408 */ mul.s  $f8, $f10, $f2
 /* 040C */ or     $a0, $s0, $zero
 /* 0410 */ addiu  $a1, $sp, 0x5C
@@ -584,7 +584,7 @@ glabel DB_egg_control
 /* 07AC */ nop
 /* 07B0 */ lw     $t9, GOT_text($gp)
 /* 07B4 */ or     $a0, $s0, $zero
-/* 07B8 */ addiu  $t9, $t9, %lo(DB_egg_func_1670)
+/* 07B8 */ addiu  $t9, $t9, %lo(DB_egg_collect)
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x20($sp)
@@ -639,7 +639,7 @@ glabel DB_egg_control
 /* 0878 */ lw     $t9, GOT_text($gp)
 /* 087C */ or     $a0, $s0, $zero
 /* 0880 */ mfc1   $a2, $f0
-/* 0884 */ addiu  $t9, $t9, %lo(DB_egg_func_1240)
+/* 0884 */ addiu  $t9, $t9, %lo(DB_egg_getHeightOffset)
 /* 0888 */ mfc1   $a3, $f0
 /* 088C */ addiu  $a1, $sp, 0x5C
 /* 0890 */ jalr   $t9
@@ -704,7 +704,7 @@ glabel DB_egg_control
 /* 096C */ lw     $t9, GOT_text($gp)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ lw     $a1, 0x60($sp)
-/* 0978 */ addiu  $t9, $t9, %lo(DB_egg_func_1744)
+/* 0978 */ addiu  $t9, $t9, %lo(DB_egg_reset)
 /* 097C */ jalr   $t9
 /* 0980 */ nop
 /* 0984 */ b      .LC24
@@ -919,7 +919,7 @@ glabel DB_egg_control
 /* 0C94 */ lwc1   $f2, 0x10($s0)
 /* 0C98 */ lw     $t9, GOT_text($gp)
 /* 0C9C */ or     $a0, $s0, $zero
-/* 0CA0 */ addiu  $t9, $t9, %lo(DB_egg_func_1670)
+/* 0CA0 */ addiu  $t9, $t9, %lo(DB_egg_collect)
 /* 0CA4 */ jalr   $t9
 /* 0CA8 */ nop
 /* 0CAC */ b      .LD14
@@ -1139,7 +1139,8 @@ glabel DB_egg_getStateSize
 /* 0FA0 */ jr     $ra
 /* 0FA4 */ nop
 
-glabel DB_egg_func_FA8
+# adds the push of all objects of group 0x16 near the egg to its speed, limited to 1.85
+glabel DB_egg_addCurrents
 /* 0FA8 */ lui    $gp, 0x0
 /* 0FAC */ ori    $gp, $gp, 0x0
 /* 0FB0 */ nop
@@ -1312,7 +1313,8 @@ glabel DB_egg_func_FA8
 /* 1238 */ jr     $ra
 /* 123C */ addiu  $sp, $sp, 0x98
 
-glabel DB_egg_func_1240
+# distance to the nearest surface at an offset, water (0xE) or ground preferred by a flag
+glabel DB_egg_getHeightOffset
 /* 1240 */ lui    $gp, 0x0
 /* 1244 */ ori    $gp, $gp, 0x0
 /* 1248 */ nop
@@ -1616,7 +1618,8 @@ glabel DB_egg_func_1240
 /* 1668 */ jr     $ra
 /* 166C */ addiu  $sp, $sp, 0x78
 
-glabel DB_egg_func_1670
+# state 3: sets bit 0x3C4 and its own, sends message 0x7000A to the player
+glabel DB_egg_collect
 /* 1670 */ lui    $gp, 0x0
 /* 1674 */ ori    $gp, $gp, 0x0
 /* 1678 */ nop
@@ -1671,7 +1674,8 @@ glabel DB_egg_func_1670
 /* 173C */ jr     $ra
 /* 1740 */ nop
 
-glabel DB_egg_func_1744
+# puts the egg back to its placement and picks the state from its bits
+glabel DB_egg_reset
 /* 1744 */ lui    $gp, 0x0
 /* 1748 */ ori    $gp, $gp, 0x0
 /* 174C */ nop
@@ -1741,7 +1745,7 @@ glabel DB_egg_func_1744
 /* 1840 */ lw     $t9, GOT_text($gp)
 /* 1844 */ addiu  $t7, $zero, 0x1
 /* 1848 */ mfc1   $a2, $f0
-/* 184C */ addiu  $t9, $t9, %lo(DB_egg_func_1240)
+/* 184C */ addiu  $t9, $t9, %lo(DB_egg_getHeightOffset)
 /* 1850 */ mfc1   $a3, $f0
 /* 1854 */ sw     $t7, 0x10($sp)
 /* 1858 */ jalr   $t9
@@ -1814,7 +1818,8 @@ glabel DB_egg_func_1744
 /* 194C */ jr     $ra
 /* 1950 */ addiu  $sp, $sp, 0x40
 
-glabel DB_egg_func_1954
+# message 0x11: thrown (0x11), dropped (0x10) or state 0xB (0x12)
+glabel DB_egg_handleMessages
 /* 1954 */ lui    $gp, 0x0
 /* 1958 */ ori    $gp, $gp, 0x0
 /* 195C */ nop

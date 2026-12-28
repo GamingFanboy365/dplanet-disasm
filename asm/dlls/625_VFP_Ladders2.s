@@ -25,8 +25,8 @@ dll_gp_relocs
     .word VFP_Ladders2_setup
     .word VFP_Ladders2_control
     .word VFP_Ladders2_free
-    .word VFP_Ladders2_func_28C
-    .word VFP_Ladders2_func_3C4
+    .word VFP_Ladders2_controlSequences
+    .word VFP_Ladders2_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel VFP_Ladders2_setup
 /* 0034 */ sll    $t7, $t6, 8
 /* 0038 */ sh     $t7, 0x0($a0)
 /* 003C */ lh     $t8, 0x20($a1)
-/* 0040 */ addiu  $t2, $t2, %lo(VFP_Ladders2_func_3C4)
+/* 0040 */ addiu  $t2, $t2, %lo(VFP_Ladders2_seqCallback)
 /* 0044 */ sh     $t8, 0x2($v0)
 /* 0048 */ lh     $t9, 0x1E($a1)
 /* 004C */ sh     $t9, 0x0($v0)
@@ -82,7 +82,7 @@ glabel VFP_Ladders2_control
 /* 0098 */ lw     $v1, 0xB8($s0)
 /* 009C */ lw     $t9, GOT_text($gp)
 /* 00A0 */ or     $a0, $s0, $zero
-/* 00A4 */ addiu  $t9, $t9, %lo(VFP_Ladders2_func_28C)
+/* 00A4 */ addiu  $t9, $t9, %lo(VFP_Ladders2_controlSequences)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ b      .L1E8
@@ -226,7 +226,8 @@ glabel VFP_Ladders2_getStateSize
 /* 0284 */ jr     $ra
 /* 0288 */ nop
 
-glabel VFP_Ladders2_func_28C
+# for object 0x548: starts sequence 0 or 1 when one of its two bits is set without the other
+glabel VFP_Ladders2_controlSequences
 /* 028C */ lui    $gp, 0x0
 /* 0290 */ ori    $gp, $gp, 0x0
 /* 0294 */ nop
@@ -308,7 +309,8 @@ glabel VFP_Ladders2_func_28C
 /* 03BC */ jr     $ra
 /* 03C0 */ nop
 
-glabel VFP_Ladders2_func_3C4
+# sequence callback; only prints the two bits with diPrintf
+glabel VFP_Ladders2_seqCallback
 /* 03C4 */ lui    $gp, 0x0
 /* 03C8 */ ori    $gp, $gp, 0x0
 /* 03CC */ nop

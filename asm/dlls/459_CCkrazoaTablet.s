@@ -27,9 +27,9 @@ got_import objFindTexture, 0x30
 dll_gp_relocs
     .word CCkrazoaTablet_setup
     .word CCkrazoaTablet_control
-    .word CCkrazoaTablet_func_214
-    .word CCkrazoaTablet_func_3F8
-    .word CCkrazoaTablet_func_48C
+    .word CCkrazoaTablet_seqCallback
+    .word CCkrazoaTablet_areAllPlaced
+    .word CCkrazoaTablet_updateGlow
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel CCkrazoaTablet_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lhu    $t7, 0xB0($a2)
 /* 0044 */ lw     $v1, 0xB8($a2)
-/* 0048 */ addiu  $t6, $t6, %lo(CCkrazoaTablet_func_214)
+/* 0048 */ addiu  $t6, $t6, %lo(CCkrazoaTablet_seqCallback)
 /* 004C */ ori    $t8, $t7, 0x6000
 /* 0050 */ sw     $t6, 0xBC($a2)
 /* 0054 */ sh     $t8, 0xB0($a2)
@@ -104,7 +104,7 @@ glabel CCkrazoaTablet_control
 /* 00DC */ or     $a0, $s0, $zero
 /* 00E0 */ sw     $t6, 0x24($sp)
 /* 00E4 */ lw     $a1, 0xB8($s0)
-/* 00E8 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_func_48C)
+/* 00E8 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_updateGlow)
 /* 00EC */ jalr   $t9
 /* 00F0 */ sw     $a1, 0x20($sp)
 /* 00F4 */ lw     $a1, 0x20($sp)
@@ -198,7 +198,8 @@ glabel CCkrazoaTablet_getStateSize
 /* 020C */ jr     $ra
 /* 0210 */ nop
 
-glabel CCkrazoaTablet_func_214
+# Event 1: tablet placed, bit set and one item less; event 2: taken out again.
+glabel CCkrazoaTablet_seqCallback
 /* 0214 */ lui    $gp, 0x0
 /* 0218 */ ori    $gp, $gp, 0x0
 /* 021C */ nop
@@ -223,7 +224,7 @@ glabel CCkrazoaTablet_func_214
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ lw     $s1, 0xB8($s2)
 /* 0270 */ lw     $s4, 0x4C($s2)
-/* 0274 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_func_48C)
+/* 0274 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_updateGlow)
 /* 0278 */ or     $a0, $s2, $zero
 /* 027C */ jalr   $t9
 /* 0280 */ or     $a1, $s1, $zero
@@ -266,7 +267,7 @@ glabel CCkrazoaTablet_func_214
 /* 030C */ ori    $t9, $t8, 0x1
 /* 0310 */ sb     $t9, 0x0($s1)
 /* 0314 */ lw     $t9, GOT_text($gp)
-/* 0318 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_func_3F8)
+/* 0318 */ addiu  $t9, $t9, %lo(CCkrazoaTablet_areAllPlaced)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ beqz   $v0, .L350
@@ -327,7 +328,8 @@ glabel CCkrazoaTablet_func_214
 /* 03F0 */ jr     $ra
 /* 03F4 */ addiu  $sp, $sp, 0x50
 
-glabel CCkrazoaTablet_func_3F8
+# True once when bits 0x238 to 0x23A are all set.
+glabel CCkrazoaTablet_areAllPlaced
 /* 03F8 */ lui    $gp, 0x0
 /* 03FC */ ori    $gp, $gp, 0x0
 /* 0400 */ nop
@@ -368,7 +370,8 @@ glabel CCkrazoaTablet_func_3F8
 /* 0484 */ jr     $ra
 /* 0488 */ nop
 
-glabel CCkrazoaTablet_func_48C
+# Pulsing texture while placed, fades out otherwise.
+glabel CCkrazoaTablet_updateGlow
 /* 048C */ lui    $gp, 0x0
 /* 0490 */ ori    $gp, $gp, 0x0
 /* 0494 */ nop

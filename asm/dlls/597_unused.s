@@ -28,7 +28,7 @@ got_import objDrawModel, 0x34
 dll_gp_relocs
     .word dll597_control
     .word dll597_print
-    .word dll597_func_428
+    .word dll597_checkPickup
 dll_data_relocs
 dll_got_end
 
@@ -78,7 +78,7 @@ glabel dll597_control
 /* 0080 */ lw     $t9, GOT_text($gp)
 /* 0084 */ or     $a0, $s0, $zero
 /* 0088 */ or     $a2, $s1, $zero
-/* 008C */ addiu  $t9, $t9, %lo(dll597_func_428)
+/* 008C */ addiu  $t9, $t9, %lo(dll597_checkPickup)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $gp, 0x30($sp)
@@ -344,7 +344,8 @@ glabel dll597_getStateSize
 /* 0420 */ jr     $ra
 /* 0424 */ nop
 
-glabel dll597_func_428
+# A pressed at it and not carried: sets the carry values 0 and 0x28 and returns 1
+glabel dll597_checkPickup
 /* 0428 */ lui    $gp, 0x0
 /* 042C */ ori    $gp, $gp, 0x0
 /* 0430 */ nop

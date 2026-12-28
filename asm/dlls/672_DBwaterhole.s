@@ -30,8 +30,8 @@ dll_gp_relocs
     .word DBwaterhole_control
     .word DBwaterhole_print
     .word DBwaterhole_free
-    .word DBwaterhole_func_844
-    .word DBwaterhole_func_924
+    .word DBwaterhole_scrollTexture
+    .word DBwaterhole_updateSpout
 dll_data_relocs
 dll_got_end
 
@@ -200,7 +200,7 @@ glabel DBwaterhole_control
 /* 023C */ lw     $t9, GOT_text($gp)
 /* 0240 */ lh     $a2, 0x1A($t0)
 /* 0244 */ sw     $t0, 0x6C($sp)
-/* 0248 */ addiu  $t9, $t9, %lo(DBwaterhole_func_844)
+/* 0248 */ addiu  $t9, $t9, %lo(DBwaterhole_scrollTexture)
 /* 024C */ sw     $v1, 0x44($sp)
 /* 0250 */ jalr   $t9
 /* 0254 */ lw     $a0, 0x70($sp)
@@ -267,7 +267,7 @@ glabel DBwaterhole_control
 /* 0344 */ swc1   $f4, 0x14($sp)
 /* 0348 */ div.s  $f16, $f6, $f10
 /* 034C */ lwc1   $f8, 0x4($v1)
-/* 0350 */ addiu  $t9, $t9, %lo(DBwaterhole_func_924)
+/* 0350 */ addiu  $t9, $t9, %lo(DBwaterhole_updateSpout)
 /* 0354 */ lw     $a0, 0x70($sp)
 /* 0358 */ swc1   $f8, 0x18($sp)
 /* 035C */ lwc1   $f6, 0x8($v1)
@@ -319,7 +319,7 @@ glabel DBwaterhole_control
 /* 040C */ swc1   $f6, 0x14($sp)
 /* 0410 */ lwc1   $f10, 0x4($v1)
 /* 0414 */ div.s  $f0, $f16, $f4
-/* 0418 */ addiu  $t9, $t9, %lo(DBwaterhole_func_924)
+/* 0418 */ addiu  $t9, $t9, %lo(DBwaterhole_updateSpout)
 /* 041C */ swc1   $f10, 0x18($sp)
 /* 0420 */ lwc1   $f18, 0x8($v1)
 /* 0424 */ sw     $t0, 0x6C($sp)
@@ -375,7 +375,7 @@ glabel DBwaterhole_control
 /* 04E8 */ lw     $a0, 0x70($sp)
 /* 04EC */ div.s  $f0, $f4, $f6
 /* 04F0 */ lw     $t9, GOT_text($gp)
-/* 04F4 */ addiu  $t9, $t9, %lo(DBwaterhole_func_924)
+/* 04F4 */ addiu  $t9, $t9, %lo(DBwaterhole_updateSpout)
 /* 04F8 */ mul.s  $f16, $f0, $f2
 /* 04FC */ mfc1   $a1, $f0
 /* 0500 */ add.s  $f8, $f16, $f2
@@ -416,7 +416,7 @@ glabel DBwaterhole_control
 /* 0588 */ lw     $t9, GOT_text($gp)
 /* 058C */ addiu  $t6, $sp, 0x48
 /* 0590 */ div.s  $f4, $f8, $f0
-/* 0594 */ addiu  $t9, $t9, %lo(DBwaterhole_func_924)
+/* 0594 */ addiu  $t9, $t9, %lo(DBwaterhole_updateSpout)
 /* 0598 */ lw     $a0, 0x70($sp)
 /* 059C */ mul.s  $f18, $f10, $f16
 /* 05A0 */ swc1   $f18, 0x14($sp)
@@ -616,7 +616,8 @@ glabel DBwaterhole_getStateSize
 /* 083C */ jr     $ra
 /* 0840 */ nop
 
-glabel DBwaterhole_func_844
+# scrolls its texture forward or back
+glabel DBwaterhole_scrollTexture
 /* 0844 */ lui    $gp, 0x0
 /* 0848 */ ori    $gp, $gp, 0x0
 /* 084C */ nop
@@ -678,7 +679,8 @@ glabel DBwaterhole_func_844
 /* 091C */ jr     $ra
 /* 0920 */ nop
 
-glabel DBwaterhole_func_924
+# bends and fades the vertices of the water jet by its progress and gives the point at its tip
+glabel DBwaterhole_updateSpout
 /* 0924 */ lui    $gp, 0x0
 /* 0928 */ ori    $gp, $gp, 0x0
 /* 092C */ nop

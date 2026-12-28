@@ -32,9 +32,9 @@ dll_gp_relocs
     .word DFP_DoorSwitch2_setup
     .word DFP_DoorSwitch2_control
     .word DFP_DoorSwitch2_free
-    .word DFP_DoorSwitch2_func_384
-    .word DFP_DoorSwitch2_func_6DC
-    .word DFP_DoorSwitch2_func_84C
+    .word DFP_DoorSwitch2_controlPulsing
+    .word DFP_DoorSwitch2_controlItem
+    .word DFP_DoorSwitch2_controlBit
 dll_data_relocs
 dll_got_end
 
@@ -172,7 +172,7 @@ glabel DFP_DoorSwitch2_control
 /* 01CC */ addiu  $at, $zero, 0x491
 /* 01D0 */ lw     $t9, GOT_text($gp)
 /* 01D4 */ or     $a0, $a1, $zero
-/* 01D8 */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_func_384)
+/* 01D8 */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_controlPulsing)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ b      .L238
@@ -186,7 +186,7 @@ glabel DFP_DoorSwitch2_control
 /* 0200 */ nop
 /* 0204 */ lw     $t9, GOT_text($gp)
 /* 0208 */ or     $a0, $a1, $zero
-/* 020C */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_func_84C)
+/* 020C */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_controlBit)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ b      .L238
@@ -194,7 +194,7 @@ glabel DFP_DoorSwitch2_control
 .L220:
 /* 0220 */ lw     $t9, GOT_text($gp)
 /* 0224 */ or     $a0, $a1, $zero
-/* 0228 */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_func_6DC)
+/* 0228 */ addiu  $t9, $t9, %lo(DFP_DoorSwitch2_controlItem)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x18($sp)
@@ -301,7 +301,8 @@ glabel DFP_DoorSwitch2_getStateSize
 /* 037C */ jr     $ra
 /* 0380 */ nop
 
-glabel DFP_DoorSwitch2_func_384
+# object 0x42D: pulses and hums, sinks 33.5 and sets its bit after the item was used
+glabel DFP_DoorSwitch2_controlPulsing
 /* 0384 */ lui    $gp, 0x0
 /* 0388 */ ori    $gp, $gp, 0x0
 /* 038C */ nop
@@ -529,7 +530,8 @@ glabel DFP_DoorSwitch2_func_384
 /* 06D4 */ jr     $ra
 /* 06D8 */ addiu  $sp, $sp, 0x48
 
-glabel DFP_DoorSwitch2_func_6DC
+# object 0x491: sinks 33.5 and sets its bit after the item was used
+glabel DFP_DoorSwitch2_controlItem
 /* 06DC */ lui    $gp, 0x0
 /* 06E0 */ ori    $gp, $gp, 0x0
 /* 06E4 */ nop
@@ -627,7 +629,8 @@ glabel DFP_DoorSwitch2_func_6DC
 /* 0844 */ jr     $ra
 /* 0848 */ nop
 
-glabel DFP_DoorSwitch2_func_84C
+# object 0x491, type 1: as above, but started by a bit instead of an item
+glabel DFP_DoorSwitch2_controlBit
 /* 084C */ lui    $gp, 0x0
 /* 0850 */ ori    $gp, $gp, 0x0
 /* 0854 */ nop

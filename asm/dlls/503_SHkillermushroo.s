@@ -43,7 +43,7 @@ dll_gp_relocs
     .word SHkillermushroo_control
     .word SHkillermushroo_print
     .word SHkillermushroo_free
-    .word SHkillermushroo_func_DE4
+    .word SHkillermushroo_reset
 dll_data_relocs
 dll_got_end
 
@@ -98,7 +98,7 @@ glabel SHkillermushroo_setup
 /* 0098 */ lw     $t9, GOT_text($gp)
 /* 009C */ or     $a1, $a3, $zero
 /* 00A0 */ or     $a2, $zero, $zero
-/* 00A4 */ addiu  $t9, $t9, %lo(SHkillermushroo_func_DE4)
+/* 00A4 */ addiu  $t9, $t9, %lo(SHkillermushroo_reset)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -313,7 +313,7 @@ glabel SHkillermushroo_control
 /* 03BC */ lw     $t9, GOT_text($gp)
 /* 03C0 */ or     $a0, $s1, $zero
 /* 03C4 */ or     $a1, $s0, $zero
-/* 03C8 */ addiu  $t9, $t9, %lo(SHkillermushroo_func_DE4)
+/* 03C8 */ addiu  $t9, $t9, %lo(SHkillermushroo_reset)
 /* 03CC */ jalr   $t9
 /* 03D0 */ addiu  $a2, $zero, 0x1
 /* 03D4 */ lw     $gp, 0x30($sp)
@@ -716,7 +716,7 @@ glabel SHkillermushroo_control
 /* 09B4 */ lw     $t9, GOT_text($gp)
 /* 09B8 */ or     $a0, $s1, $zero
 /* 09BC */ or     $a1, $s0, $zero
-/* 09C0 */ addiu  $t9, $t9, %lo(SHkillermushroo_func_DE4)
+/* 09C0 */ addiu  $t9, $t9, %lo(SHkillermushroo_reset)
 /* 09C4 */ jalr   $t9
 /* 09C8 */ addiu  $a2, $zero, 0x1
 /* 09CC */ lw     $gp, 0x30($sp)
@@ -1009,7 +1009,8 @@ glabel SHkillermushroo_getStateSize
 /* 0DDC */ jr     $ra
 /* 0DE0 */ nop
 
-glabel SHkillermushroo_func_DE4
+# Back to the placement with a random tilt; small, for growing again.
+glabel SHkillermushroo_reset
 /* 0DE4 */ lui    $gp, 0x0
 /* 0DE8 */ ori    $gp, $gp, 0x0
 /* 0DEC */ nop

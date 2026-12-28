@@ -30,7 +30,7 @@ dll_gp_relocs
     .word DBWaterCurve_control
     .word DBWaterCurve_print
     .word DBWaterCurve_func_714
-    .word DBWaterCurve_func_7F4
+    .word DBWaterCurve_updateJet
 dll_data_relocs
 dll_got_end
 
@@ -250,7 +250,7 @@ glabel DBWaterCurve_control
 /* 0304 */ div.s  $f16, $f6, $f10
 /* 0308 */ swc1   $f4, 0x14($sp)
 /* 030C */ lwc1   $f8, 0x4($v1)
-/* 0310 */ addiu  $t9, $t9, %lo(DBWaterCurve_func_7F4)
+/* 0310 */ addiu  $t9, $t9, %lo(DBWaterCurve_updateJet)
 /* 0314 */ or     $a0, $s1, $zero
 /* 0318 */ swc1   $f8, 0x18($sp)
 /* 031C */ lwc1   $f6, 0x8($v1)
@@ -297,7 +297,7 @@ glabel DBWaterCurve_control
 /* 03B8 */ swc1   $f10, 0x14($sp)
 /* 03BC */ lwc1   $f18, 0x4($v1)
 /* 03C0 */ div.s  $f8, $f16, $f4
-/* 03C4 */ addiu  $t9, $t9, %lo(DBWaterCurve_func_7F4)
+/* 03C4 */ addiu  $t9, $t9, %lo(DBWaterCurve_updateJet)
 /* 03C8 */ swc1   $f18, 0x18($sp)
 /* 03CC */ lwc1   $f16, 0x8($v1)
 /* 03D0 */ or     $a0, $s1, $zero
@@ -349,7 +349,7 @@ glabel DBWaterCurve_control
 /* 0484 */ cvt.s.w $f8, $f4
 /* 0488 */ lwc1   $f4, 0x0($v1)
 /* 048C */ addiu  $t5, $sp, 0x4C
-/* 0490 */ addiu  $t9, $t9, %lo(DBWaterCurve_func_7F4)
+/* 0490 */ addiu  $t9, $t9, %lo(DBWaterCurve_updateJet)
 /* 0494 */ swc1   $f4, 0x14($sp)
 /* 0498 */ lwc1   $f6, 0x4($v1)
 /* 049C */ div.s  $f18, $f8, $f10
@@ -432,7 +432,7 @@ glabel DBWaterCurve_control
 /* 05CC */ swc1   $f10, 0x14($sp)
 /* 05D0 */ lwc1   $f16, 0x4($v1)
 /* 05D4 */ div.s  $f6, $f18, $f4
-/* 05D8 */ addiu  $t9, $t9, %lo(DBWaterCurve_func_7F4)
+/* 05D8 */ addiu  $t9, $t9, %lo(DBWaterCurve_updateJet)
 /* 05DC */ swc1   $f16, 0x18($sp)
 /* 05E0 */ lwc1   $f18, 0x8($v1)
 /* 05E4 */ or     $a0, $s1, $zero
@@ -593,7 +593,8 @@ glabel DBWaterCurve_func_714
 /* 07EC */ jr     $ra
 /* 07F0 */ nop
 
-glabel DBWaterCurve_func_7F4
+# bends and fades the vertices of the water jet by its progress and gives the point at its tip
+glabel DBWaterCurve_updateJet
 /* 07F4 */ lui    $gp, 0x0
 /* 07F8 */ ori    $gp, $gp, 0x0
 /* 07FC */ nop

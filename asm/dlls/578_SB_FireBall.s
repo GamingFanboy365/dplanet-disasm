@@ -31,7 +31,7 @@ dll_gp_relocs
     .word SB_FireBall_control
     .word SB_FireBall_print
     .word SB_FireBall_free
-    .word SB_FireBall_func_408
+    .word SB_FireBall_trail
 dll_data_relocs
 dll_got_end
 
@@ -170,7 +170,7 @@ glabel SB_FireBall_control
 /* 01D8 */ lwc1   $f4, 0x0($v0)
 /* 01DC */ lw     $t9, GOT_text($gp)
 /* 01E0 */ or     $a0, $s0, $zero
-/* 01E4 */ addiu  $t9, $t9, %lo(SB_FireBall_func_408)
+/* 01E4 */ addiu  $t9, $t9, %lo(SB_FireBall_trail)
 /* 01E8 */ mul.s  $f6, $f18, $f4
 /* 01EC */ sub.s  $f10, $f8, $f6
 /* 01F0 */ lwc1   $f8, 0xC($s0)
@@ -327,7 +327,8 @@ glabel SB_FireBall_getStateSize
 /* 0400 */ jr     $ra
 /* 0404 */ nop
 
-glabel SB_FireBall_func_408
+# starts one particle 0x9D and three 0xA1 each frame
+glabel SB_FireBall_trail
 /* 0408 */ lui    $gp, 0x0
 /* 040C */ ori    $gp, $gp, 0x0
 /* 0410 */ nop

@@ -35,27 +35,28 @@ got_import mathRnd, 0x50
 got_import objSetAnim, 0x54
 got_import timerIsFinished, 0x58
 dll_gp_relocs
-    .word SC_chieflightfo_func_0
+    .word SC_chieflightfo_initStates
     .word SC_chieflightfo_ctor
     .word SC_chieflightfo_setup
     .word SC_chieflightfo_control
     .word SC_chieflightfo_print
     .word SC_chieflightfo_free
-    .word SC_chieflightfo_func_424
-    .word SC_chieflightfo_func_5D0
-    .word SC_chieflightfo_func_7B0
-    .word SC_chieflightfo_func_92C
-    .word SC_chieflightfo_func_9F4
-    .word SC_chieflightfo_func_B7C
-    .word SC_chieflightfo_func_D1C
-    .word SC_chieflightfo_func_F94
-    .word SC_chieflightfo_func_1100
+    .word SC_chieflightfo_seqCallback
+    .word SC_chieflightfo_updateFsm
+    .word SC_chieflightfo_playEventSounds
+    .word SC_chieflightfo_setLevelState
+    .word SC_chieflightfo_stateIdle
+    .word SC_chieflightfo_stateTurn
+    .word SC_chieflightfo_stateFlee
+    .word SC_chieflightfo_logicAvoidPlayer
+    .word SC_chieflightfo_logicTalk
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SC_chieflightfo_func_0
+# Fills the tables of three animation and two logic states.
+glabel SC_chieflightfo_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -68,11 +69,11 @@ glabel SC_chieflightfo_func_0
 /* 0024 */ lw     $t8, GOT_text($gp)
 /* 0028 */ lw     $t9, GOT_text($gp)
 /* 002C */ lw     $t0, GOT_text($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(SC_chieflightfo_func_9F4)
-/* 0034 */ addiu  $t7, $t7, %lo(SC_chieflightfo_func_B7C)
-/* 0038 */ addiu  $t8, $t8, %lo(SC_chieflightfo_func_D1C)
-/* 003C */ addiu  $t9, $t9, %lo(SC_chieflightfo_func_F94)
-/* 0040 */ addiu  $t0, $t0, %lo(SC_chieflightfo_func_1100)
+/* 0030 */ addiu  $t6, $t6, %lo(SC_chieflightfo_stateIdle)
+/* 0034 */ addiu  $t7, $t7, %lo(SC_chieflightfo_stateTurn)
+/* 0038 */ addiu  $t8, $t8, %lo(SC_chieflightfo_stateFlee)
+/* 003C */ addiu  $t9, $t9, %lo(SC_chieflightfo_logicAvoidPlayer)
+/* 0040 */ addiu  $t0, $t0, %lo(SC_chieflightfo_logicTalk)
 /* 0044 */ sw     $t6, 0x0($v0)
 /* 0048 */ sw     $t7, 0x4($v0)
 /* 004C */ sw     $t8, 0x8($v0)
@@ -90,7 +91,7 @@ glabel SC_chieflightfo_ctor
 /* 0074 */ sw     $gp, 0x18($sp)
 /* 0078 */ sw     $a0, 0x20($sp)
 /* 007C */ lw     $t9, GOT_text($gp)
-/* 0080 */ addiu  $t9, $t9, %lo(SC_chieflightfo_func_0)
+/* 0080 */ addiu  $t9, $t9, %lo(SC_chieflightfo_initStates)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $gp, 0x18($sp)
@@ -140,7 +141,7 @@ glabel SC_chieflightfo_setup
 /* 0124 */ lw     $gp, 0x30($sp)
 /* 0128 */ addiu  $a0, $zero, 0x61C
 /* 012C */ lw     $t0, GOT_text($gp)
-/* 0130 */ addiu  $t0, $t0, %lo(SC_chieflightfo_func_424)
+/* 0130 */ addiu  $t0, $t0, %lo(SC_chieflightfo_seqCallback)
 /* 0134 */ sw     $t0, 0xBC($s0)
 /* 0138 */ sh     $zero, 0x26C($s1)
 /* 013C */ lw     $t9, GOT_bitTableGet($gp)
@@ -233,7 +234,7 @@ glabel SC_chieflightfo_control
 /* 0274 */ lw     $t9, GOT_text($gp)
 /* 0278 */ sb     $t2, 0x3B0($s0)
 /* 027C */ or     $a0, $s1, $zero
-/* 0280 */ addiu  $t9, $t9, %lo(SC_chieflightfo_func_92C)
+/* 0280 */ addiu  $t9, $t9, %lo(SC_chieflightfo_setLevelState)
 /* 0284 */ jalr   $t9
 /* 0288 */ addiu  $a1, $zero, 0x5
 /* 028C */ lw     $gp, 0x20($sp)
@@ -268,7 +269,7 @@ glabel SC_chieflightfo_control
 /* 02F4 */ lw     $t9, GOT_text($gp)
 /* 02F8 */ or     $a0, $s1, $zero
 /* 02FC */ or     $a1, $s0, $zero
-/* 0300 */ addiu  $t9, $t9, %lo(SC_chieflightfo_func_5D0)
+/* 0300 */ addiu  $t9, $t9, %lo(SC_chieflightfo_updateFsm)
 /* 0304 */ jalr   $t9
 /* 0308 */ or     $a2, $s0, $zero
 /* 030C */ lw     $gp, 0x20($sp)
@@ -360,7 +361,8 @@ glabel SC_chieflightfo_getStateSize
 /* 041C */ jr     $ra
 /* 0420 */ nop
 
-glabel SC_chieflightfo_func_424
+# Event 1 sets a flag; in act 9 the A button ends it and sets bit 0x60E.
+glabel SC_chieflightfo_seqCallback
 /* 0424 */ lui    $gp, 0x0
 /* 0428 */ ori    $gp, $gp, 0x0
 /* 042C */ nop
@@ -477,7 +479,8 @@ glabel SC_chieflightfo_func_424
 /* 05C8 */ jr     $ra
 /* 05CC */ nop
 
-glabel SC_chieflightfo_func_5D0
+# Starts its sequence once, then runs the state machine.
+glabel SC_chieflightfo_updateFsm
 /* 05D0 */ lui    $gp, 0x0
 /* 05D4 */ ori    $gp, $gp, 0x0
 /* 05D8 */ nop
@@ -591,7 +594,7 @@ glabel SC_chieflightfo_func_5D0
 /* 0780 */ lw     $t9, GOT_text($gp)
 /* 0784 */ or     $a1, $s1, $zero
 /* 0788 */ sw     $t6, 0xC0($s0)
-/* 078C */ addiu  $t9, $t9, %lo(SC_chieflightfo_func_7B0)
+/* 078C */ addiu  $t9, $t9, %lo(SC_chieflightfo_playEventSounds)
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
 /* 0798 */ lw     $gp, 0x28($sp)
@@ -602,7 +605,8 @@ glabel SC_chieflightfo_func_5D0
 /* 07A8 */ jr     $ra
 /* 07AC */ addiu  $sp, $sp, 0x38
 
-glabel SC_chieflightfo_func_7B0
+# Sounds 0x78F to 0x792 by animation events.
+glabel SC_chieflightfo_playEventSounds
 /* 07B0 */ lui    $gp, 0x0
 /* 07B4 */ ori    $gp, $gp, 0x0
 /* 07B8 */ nop
@@ -703,7 +707,8 @@ glabel SC_chieflightfo_func_7B0
 /* 0924 */ jr     $ra
 /* 0928 */ addiu  $sp, $sp, 0x38
 
-glabel SC_chieflightfo_func_92C
+# Finds SC_levelcontrol and passes the state to its export 7.
+glabel SC_chieflightfo_setLevelState
 /* 092C */ lui    $gp, 0x0
 /* 0930 */ ori    $gp, $gp, 0x0
 /* 0934 */ nop
@@ -759,7 +764,8 @@ glabel SC_chieflightfo_func_92C
 /* 09EC */ jr     $ra
 /* 09F0 */ nop
 
-glabel SC_chieflightfo_func_9F4
+# Plays one of seven random animations and looks at the player.
+glabel SC_chieflightfo_stateIdle
 /* 09F4 */ lui    $gp, 0x0
 /* 09F8 */ ori    $gp, $gp, 0x0
 /* 09FC */ nop
@@ -864,7 +870,8 @@ glabel SC_chieflightfo_func_9F4
 /* 0B74 */ jr     $ra
 /* 0B78 */ nop
 
-glabel SC_chieflightfo_func_B7C
+# Turns to the player (animations 0x10 and 0x11).
+glabel SC_chieflightfo_stateTurn
 /* 0B7C */ lui    $gp, 0x0
 /* 0B80 */ ori    $gp, $gp, 0x0
 /* 0B84 */ nop
@@ -977,7 +984,8 @@ glabel SC_chieflightfo_func_B7C
 /* 0D14 */ jr     $ra
 /* 0D18 */ addiu  $sp, $sp, 0x40
 
-glabel SC_chieflightfo_func_D1C
+# Runs from the player and turns away from walls.
+glabel SC_chieflightfo_stateFlee
 /* 0D1C */ lui    $gp, 0x0
 /* 0D20 */ ori    $gp, $gp, 0x0
 /* 0D24 */ nop
@@ -1149,7 +1157,8 @@ glabel SC_chieflightfo_func_D1C
 /* 0F8C */ jr     $ra
 /* 0F90 */ nop
 
-glabel SC_chieflightfo_func_F94
+# Idle, turn or flee by the distance; bit 0x61C leads to logicTalk.
+glabel SC_chieflightfo_logicAvoidPlayer
 /* 0F94 */ lui    $gp, 0x0
 /* 0F98 */ ori    $gp, $gp, 0x0
 /* 0F9C */ nop
@@ -1249,7 +1258,8 @@ glabel SC_chieflightfo_func_F94
 /* 10F8 */ jr     $ra
 /* 10FC */ nop
 
-glabel SC_chieflightfo_func_1100
+# When activated plays sequence 1, or 2 once bit 0x7CF is set.
+glabel SC_chieflightfo_logicTalk
 /* 1100 */ lui    $gp, 0x0
 /* 1104 */ ori    $gp, $gp, 0x0
 /* 1108 */ nop

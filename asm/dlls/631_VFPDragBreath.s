@@ -35,10 +35,10 @@ dll_gp_relocs
     .word VFPDragBreath_setup
     .word VFPDragBreath_control
     .word VFPDragBreath_free
-    .word VFPDragBreath_func_2C4
-    .word VFPDragBreath_func_5E4
-    .word VFPDragBreath_func_754
-    .word VFPDragBreath_func_80C
+    .word VFPDragBreath_controlHead
+    .word VFPDragBreath_controlHitSwitch
+    .word VFPDragBreath_controlShot
+    .word VFPDragBreath_controlHeadPattern
 dll_data_relocs
 dll_got_end
 
@@ -145,7 +145,7 @@ glabel VFPDragBreath_control
 /* 0158 */ bnel   $v1, $at, .L17C
 /* 015C */ lh     $t6, 0x46($a0)
 /* 0160 */ lw     $t9, GOT_text($gp)
-/* 0164 */ addiu  $t9, $t9, %lo(VFPDragBreath_func_80C)
+/* 0164 */ addiu  $t9, $t9, %lo(VFPDragBreath_controlHeadPattern)
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ b      .L1DC
@@ -156,7 +156,7 @@ glabel VFPDragBreath_control
 /* 0180 */ bne    $t6, $at, .L1A0
 /* 0184 */ nop
 /* 0188 */ lw     $t9, GOT_text($gp)
-/* 018C */ addiu  $t9, $t9, %lo(VFPDragBreath_func_754)
+/* 018C */ addiu  $t9, $t9, %lo(VFPDragBreath_controlShot)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ b      .L1DC
@@ -165,7 +165,7 @@ glabel VFPDragBreath_control
 /* 01A0 */ bnez   $v1, .L1C0
 /* 01A4 */ addiu  $at, $zero, 0x1
 /* 01A8 */ lw     $t9, GOT_text($gp)
-/* 01AC */ addiu  $t9, $t9, %lo(VFPDragBreath_func_2C4)
+/* 01AC */ addiu  $t9, $t9, %lo(VFPDragBreath_controlHead)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ b      .L1DC
@@ -174,7 +174,7 @@ glabel VFPDragBreath_control
 /* 01C0 */ bnel   $v1, $at, .L1E0
 /* 01C4 */ lw     $ra, 0x1C($sp)
 /* 01C8 */ lw     $t9, GOT_text($gp)
-/* 01CC */ addiu  $t9, $t9, %lo(VFPDragBreath_func_5E4)
+/* 01CC */ addiu  $t9, $t9, %lo(VFPDragBreath_controlHitSwitch)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x18($sp)
@@ -255,7 +255,8 @@ glabel VFPDragBreath_getStateSize
 /* 02BC */ jr     $ra
 /* 02C0 */ nop
 
-glabel VFPDragBreath_func_2C4
+# type 0: heads shoot in turn (six) every 400 frames until bit 0x522 is set
+glabel VFPDragBreath_controlHead
 /* 02C4 */ lui    $gp, 0x0
 /* 02C8 */ ori    $gp, $gp, 0x0
 /* 02CC */ nop
@@ -461,7 +462,8 @@ glabel VFPDragBreath_func_2C4
 /* 05DC */ jr     $ra
 /* 05E0 */ nop
 
-glabel VFPDragBreath_func_5E4
+# type 1: flames while its bit is set, a hit flips the bit
+glabel VFPDragBreath_controlHitSwitch
 /* 05E4 */ lui    $gp, 0x0
 /* 05E8 */ ori    $gp, $gp, 0x0
 /* 05EC */ nop
@@ -557,7 +559,8 @@ glabel VFPDragBreath_func_5E4
 /* 074C */ jr     $ra
 /* 0750 */ nop
 
-glabel VFPDragBreath_func_754
+# VFPDragBreath (0x3C5): the shot flies for 120 frames, then goes
+glabel VFPDragBreath_controlShot
 /* 0754 */ lui    $gp, 0x0
 /* 0758 */ ori    $gp, $gp, 0x0
 /* 075C */ nop
@@ -606,7 +609,8 @@ glabel VFPDragBreath_func_754
 /* 0804 */ jr     $ra
 /* 0808 */ nop
 
-glabel VFPDragBreath_func_80C
+# type 2: four heads shoot in a rhythm (0, 600, 0, 1900) until its bit is set
+glabel VFPDragBreath_controlHeadPattern
 /* 080C */ lui    $gp, 0x0
 /* 0810 */ ori    $gp, $gp, 0x0
 /* 0814 */ nop

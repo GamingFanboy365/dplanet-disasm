@@ -50,19 +50,19 @@ got_import objRemoveFromGroup, 0x8C
 dll_gp_relocs
     .word CCsandwormBoss_setup
     .word CCsandwormBoss_control
-    .word CCsandwormBoss_func_330
-    .word CCsandwormBoss_func_564
-    .word CCsandwormBoss_func_5E0
-    .word CCsandwormBoss_func_1030
-    .word CCsandwormBoss_func_1090
-    .word CCsandwormBoss_func_1250
-    .word CCsandwormBoss_func_12B0
-    .word CCsandwormBoss_func_1384
-    .word CCsandwormBoss_func_14B0
-    .word CCsandwormBoss_func_1540
+    .word CCsandwormBoss_updateIntro
+    .word CCsandwormBoss_startFight
+    .word CCsandwormBoss_updateFight
+    .word CCsandwormBoss_startIdle
+    .word CCsandwormBoss_startAttack
+    .word CCsandwormBoss_startHunt
+    .word CCsandwormBoss_turnTo
+    .word CCsandwormBoss_moveTo
+    .word CCsandwormBoss_checkExplosion
+    .word CCsandwormBoss_throwSand
     .word CCsandwormBoss_print
     .word CCsandwormBoss_free
-    .word CCsandwormBoss_func_1AE4
+    .word CCsandwormBoss_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -106,7 +106,7 @@ glabel CCsandwormBoss_setup
 /* 0074 */ or     $a0, $s0, $zero
 /* 0078 */ addiu  $a1, $zero, 0x4
 /* 007C */ lw     $t1, GOT_text($gp)
-/* 0080 */ addiu  $t1, $t1, %lo(CCsandwormBoss_func_1AE4)
+/* 0080 */ addiu  $t1, $t1, %lo(CCsandwormBoss_seqCallback)
 /* 0084 */ sw     $t1, 0xBC($s0)
 /* 0088 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 008C */ jalr   $t9
@@ -274,14 +274,14 @@ glabel CCsandwormBoss_control
 /* 02EC */ beqz   $at, .L30C
 /* 02F0 */ nop
 /* 02F4 */ lw     $t9, GOT_text($gp)
-/* 02F8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_330)
+/* 02F8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_updateIntro)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ b      .L320
 /* 0308 */ lw     $gp, 0x18($sp)
 .L30C:
 /* 030C */ lw     $t9, GOT_text($gp)
-/* 0310 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_5E0)
+/* 0310 */ addiu  $t9, $t9, %lo(CCsandwormBoss_updateFight)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x18($sp)
@@ -291,7 +291,8 @@ glabel CCsandwormBoss_control
 /* 0328 */ jr     $ra
 /* 032C */ nop
 
-glabel CCsandwormBoss_func_330
+# Finds its partners; bits 0x1EB and 0x1EC switch groups and start the fight with sequence 4.
+glabel CCsandwormBoss_updateIntro
 /* 0330 */ lui    $gp, 0x0
 /* 0334 */ ori    $gp, $gp, 0x0
 /* 0338 */ nop
@@ -401,7 +402,7 @@ glabel CCsandwormBoss_func_330
 /* 04C4 */ lw     $a0, 0x20($sp)
 /* 04C8 */ or     $a1, $s0, $zero
 /* 04CC */ lw     $t9, GOT_text($gp)
-/* 04D0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_564)
+/* 04D0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startFight)
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)
@@ -420,7 +421,7 @@ glabel CCsandwormBoss_func_330
 /* 050C */ lw     $t9, GOT_text($gp)
 /* 0510 */ lw     $a0, 0x20($sp)
 /* 0514 */ or     $a1, $s0, $zero
-/* 0518 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_564)
+/* 0518 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startFight)
 /* 051C */ jalr   $t9
 /* 0520 */ nop
 /* 0524 */ lw     $gp, 0x18($sp)
@@ -442,7 +443,8 @@ glabel CCsandwormBoss_func_330
 /* 055C */ jr     $ra
 /* 0560 */ nop
 
-glabel CCsandwormBoss_func_564
+# State 4, visible, can be hit and does damage.
+glabel CCsandwormBoss_startFight
 /* 0564 */ lui    $gp, 0x0
 /* 0568 */ ori    $gp, $gp, 0x0
 /* 056C */ nop
@@ -475,7 +477,8 @@ glabel CCsandwormBoss_func_564
 /* 05D8 */ jr     $ra
 /* 05DC */ nop
 
-glabel CCsandwormBoss_func_5E0
+# States 4 to 15: watches, attacks the player, hunts Kyte, eats barrels, dies.
+glabel CCsandwormBoss_updateFight
 /* 05E0 */ lui    $gp, 0x0
 /* 05E4 */ ori    $gp, $gp, 0x0
 /* 05E8 */ nop
@@ -536,7 +539,7 @@ glabel CCsandwormBoss_func_5E0
 /* 06C0 */ lw     $t9, GOT_text($gp)
 /* 06C4 */ or     $a0, $s1, $zero
 /* 06C8 */ lw     $a1, 0x4($s0)
-/* 06CC */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 06CC */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lw     $gp, 0x30($sp)
@@ -557,7 +560,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0714 */ lw     $t9, GOT_text($gp)
 /* 0718 */ lw     $a1, 0x4($s0)
 /* 071C */ or     $a2, $s0, $zero
-/* 0720 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1090)
+/* 0720 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startAttack)
 /* 0724 */ jalr   $t9
 /* 0728 */ addiu  $a3, $zero, 0x5
 /* 072C */ b      .LFE0
@@ -600,7 +603,7 @@ glabel CCsandwormBoss_func_5E0
 /* 07BC */ lw     $t9, GOT_text($gp)
 /* 07C0 */ or     $a0, $s1, $zero
 /* 07C4 */ or     $a1, $s0, $zero
-/* 07C8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1250)
+/* 07C8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startHunt)
 /* 07CC */ jalr   $t9
 /* 07D0 */ nop
 /* 07D4 */ mtc1   $zero, $f16
@@ -611,7 +614,7 @@ glabel CCsandwormBoss_func_5E0
 /* 07E4 */ lw     $t9, GOT_text($gp)
 /* 07E8 */ or     $a0, $s1, $zero
 /* 07EC */ lw     $a1, 0x4($s0)
-/* 07F0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 07F0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 07F4 */ jalr   $t9
 /* 07F8 */ nop
 /* 07FC */ lw     $gp, 0x30($sp)
@@ -625,7 +628,7 @@ glabel CCsandwormBoss_func_5E0
 /* 081C */ lw     $t9, GOT_text($gp)
 /* 0820 */ or     $a0, $s1, $zero
 /* 0824 */ or     $a1, $s0, $zero
-/* 0828 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1030)
+/* 0828 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startIdle)
 /* 082C */ jalr   $t9
 /* 0830 */ nop
 /* 0834 */ b      .LFE0
@@ -634,7 +637,7 @@ glabel CCsandwormBoss_func_5E0
 /* 083C */ lw     $t9, GOT_text($gp)
 /* 0840 */ or     $a0, $s1, $zero
 /* 0844 */ lw     $a1, 0x4($s0)
-/* 0848 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 0848 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ lw     $gp, 0x30($sp)
@@ -648,7 +651,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0874 */ lw     $t9, GOT_text($gp)
 /* 0878 */ or     $a0, $s1, $zero
 /* 087C */ or     $a1, $s0, $zero
-/* 0880 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1250)
+/* 0880 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startHunt)
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ b      .LFE0
@@ -657,7 +660,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0894 */ lw     $t9, GOT_text($gp)
 /* 0898 */ or     $a0, $s1, $zero
 /* 089C */ lw     $a1, 0x8($s0)
-/* 08A0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 08A0 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 08A4 */ jalr   $t9
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x30($sp)
@@ -671,7 +674,7 @@ glabel CCsandwormBoss_func_5E0
 /* 08CC */ lw     $t9, GOT_text($gp)
 /* 08D0 */ or     $a0, $s1, $zero
 /* 08D4 */ or     $a1, $s0, $zero
-/* 08D8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1250)
+/* 08D8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startHunt)
 /* 08DC */ jalr   $t9
 /* 08E0 */ nop
 /* 08E4 */ b      .LFE0
@@ -680,7 +683,7 @@ glabel CCsandwormBoss_func_5E0
 /* 08EC */ lw     $t9, GOT_text($gp)
 /* 08F0 */ or     $a0, $s1, $zero
 /* 08F4 */ lw     $a1, 0x4($s0)
-/* 08F8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 08F8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 08FC */ jalr   $t9
 /* 0900 */ nop
 /* 0904 */ lw     $gp, 0x30($sp)
@@ -708,7 +711,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0958 */ lw     $t9, GOT_text($gp)
 /* 095C */ or     $a0, $s1, $zero
 /* 0960 */ or     $a1, $s0, $zero
-/* 0964 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_14B0)
+/* 0964 */ addiu  $t9, $t9, %lo(CCsandwormBoss_checkExplosion)
 /* 0968 */ jalr   $t9
 /* 096C */ nop
 /* 0970 */ b      .LFE0
@@ -717,7 +720,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0978 */ lw     $t9, GOT_text($gp)
 /* 097C */ or     $a0, $s1, $zero
 /* 0980 */ lw     $a1, 0x8($s0)
-/* 0984 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 0984 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 0988 */ jalr   $t9
 /* 098C */ nop
 /* 0990 */ lui    $at, 0x4396
@@ -759,7 +762,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0A18 */ lw     $t9, GOT_text($gp)
 /* 0A1C */ lw     $a1, 0x4($s0)
 /* 0A20 */ or     $a2, $s0, $zero
-/* 0A24 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1090)
+/* 0A24 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startAttack)
 /* 0A28 */ jalr   $t9
 /* 0A2C */ addiu  $a3, $zero, 0x6
 /* 0A30 */ b      .LFE0
@@ -781,7 +784,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0A6C */ lw     $t9, GOT_text($gp)
 /* 0A70 */ lw     $a1, 0x8($s0)
 /* 0A74 */ or     $a2, $s0, $zero
-/* 0A78 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1090)
+/* 0A78 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startAttack)
 /* 0A7C */ jalr   $t9
 /* 0A80 */ addiu  $a3, $zero, 0x7
 /* 0A84 */ b      .LFE0
@@ -819,7 +822,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0AFC */ lw     $t9, GOT_text($gp)
 /* 0B00 */ lui    $a2, 0x3FC0
 /* 0B04 */ addiu  $a1, $a1, 0xC
-/* 0B08 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1384)
+/* 0B08 */ addiu  $t9, $t9, %lo(CCsandwormBoss_moveTo)
 /* 0B0C */ jalr   $t9
 /* 0B10 */ nop
 /* 0B14 */ b      .LFE0
@@ -840,7 +843,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0B4C */ lw     $t9, GOT_text($gp)
 /* 0B50 */ or     $a0, $s1, $zero
 /* 0B54 */ or     $a1, $s0, $zero
-/* 0B58 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1030)
+/* 0B58 */ addiu  $t9, $t9, %lo(CCsandwormBoss_startIdle)
 /* 0B5C */ jalr   $t9
 /* 0B60 */ nop
 /* 0B64 */ b      .LFE0
@@ -1024,7 +1027,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0E10 */ lw     $t9, GOT_text($gp)
 /* 0E14 */ addiu  $a1, $v0, 0x8
 /* 0E18 */ sw     $a1, 0x38($sp)
-/* 0E1C */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1384)
+/* 0E1C */ addiu  $t9, $t9, %lo(CCsandwormBoss_moveTo)
 /* 0E20 */ jalr   $t9
 /* 0E24 */ lui    $a2, 0x4040
 /* 0E28 */ lw     $gp, 0x30($sp)
@@ -1047,7 +1050,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0E68 */ lw     $t9, GOT_text($gp)
 /* 0E6C */ or     $a0, $s1, $zero
 /* 0E70 */ lw     $a1, 0x4($s0)
-/* 0E74 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 0E74 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 0E78 */ jalr   $t9
 /* 0E7C */ nop
 /* 0E80 */ lw     $gp, 0x30($sp)
@@ -1061,7 +1064,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0EA0 */ lw     $t9, GOT_text($gp)
 /* 0EA4 */ or     $a0, $s1, $zero
 /* 0EA8 */ or     $a1, $s0, $zero
-/* 0EAC */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1030)
+/* 0EAC */ addiu  $t9, $t9, %lo(CCsandwormBoss_startIdle)
 /* 0EB0 */ jalr   $t9
 /* 0EB4 */ nop
 /* 0EB8 */ b      .LFE0
@@ -1108,7 +1111,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0F50 */ lw     $t9, GOT_text($gp)
 /* 0F54 */ lw     $a1, 0x4($s0)
 /* 0F58 */ or     $a2, $s0, $zero
-/* 0F5C */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1090)
+/* 0F5C */ addiu  $t9, $t9, %lo(CCsandwormBoss_startAttack)
 /* 0F60 */ jalr   $t9
 /* 0F64 */ addiu  $a3, $zero, 0x8
 /* 0F68 */ lw     $gp, 0x30($sp)
@@ -1116,7 +1119,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0F6C */ lw     $t9, GOT_text($gp)
 /* 0F70 */ or     $a0, $s1, $zero
 /* 0F74 */ or     $a1, $s0, $zero
-/* 0F78 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_14B0)
+/* 0F78 */ addiu  $t9, $t9, %lo(CCsandwormBoss_checkExplosion)
 /* 0F7C */ jalr   $t9
 /* 0F80 */ nop
 /* 0F84 */ b      .LFE0
@@ -1155,7 +1158,7 @@ glabel CCsandwormBoss_func_5E0
 /* 1000 */ or     $a0, $s1, $zero
 /* 1004 */ or     $a1, $s0, $zero
 /* 1008 */ lw     $t9, GOT_text($gp)
-/* 100C */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1540)
+/* 100C */ addiu  $t9, $t9, %lo(CCsandwormBoss_throwSand)
 /* 1010 */ jalr   $t9
 /* 1014 */ nop
 /* 1018 */ lw     $gp, 0x30($sp)
@@ -1166,7 +1169,8 @@ glabel CCsandwormBoss_func_5E0
 /* 1028 */ jr     $ra
 /* 102C */ addiu  $sp, $sp, 0x50
 
-glabel CCsandwormBoss_func_1030
+# State 4 with animation 5.
+glabel CCsandwormBoss_startIdle
 /* 1030 */ lui    $gp, 0x0
 /* 1034 */ ori    $gp, $gp, 0x0
 /* 1038 */ nop
@@ -1192,7 +1196,8 @@ glabel CCsandwormBoss_func_1030
 /* 1088 */ jr     $ra
 /* 108C */ nop
 
-glabel CCsandwormBoss_func_1090
+# Attack animation: 0x100 within 90 units, else one of three; one of four sounds.
+glabel CCsandwormBoss_startAttack
 /* 1090 */ lui    $gp, 0x0
 /* 1094 */ ori    $gp, $gp, 0x0
 /* 1098 */ nop
@@ -1308,7 +1313,8 @@ glabel CCsandwormBoss_func_1090
 /* 1248 */ jr     $ra
 /* 124C */ nop
 
-glabel CCsandwormBoss_func_1250
+# State 9 with animation 15: goes after the sidekick.
+glabel CCsandwormBoss_startHunt
 /* 1250 */ lui    $gp, 0x0
 /* 1254 */ ori    $gp, $gp, 0x0
 /* 1258 */ nop
@@ -1334,7 +1340,8 @@ glabel CCsandwormBoss_func_1250
 /* 12A8 */ jr     $ra
 /* 12AC */ nop
 
-glabel CCsandwormBoss_func_12B0
+# Turns by at most 0x1000 a frame towards an object.
+glabel CCsandwormBoss_turnTo
 /* 12B0 */ lui    $gp, 0x0
 /* 12B4 */ ori    $gp, $gp, 0x0
 /* 12B8 */ nop
@@ -1393,7 +1400,8 @@ glabel CCsandwormBoss_func_12B0
 /* 137C */ jr     $ra
 /* 1380 */ nop
 
-glabel CCsandwormBoss_func_1384
+# Moves at a speed towards a point and stops on it.
+glabel CCsandwormBoss_moveTo
 /* 1384 */ lui    $gp, 0x0
 /* 1388 */ ori    $gp, $gp, 0x0
 /* 138C */ nop
@@ -1471,7 +1479,8 @@ glabel CCsandwormBoss_func_1384
 /* 14A8 */ jr     $ra
 /* 14AC */ addiu  $sp, $sp, 0x40
 
-glabel CCsandwormBoss_func_14B0
+# Hit by an explosion (type 15): sequence 0 and the death state 14.
+glabel CCsandwormBoss_checkExplosion
 /* 14B0 */ lui    $gp, 0x0
 /* 14B4 */ ori    $gp, $gp, 0x0
 /* 14B8 */ nop
@@ -1510,7 +1519,8 @@ glabel CCsandwormBoss_func_14B0
 /* 1538 */ jr     $ra
 /* 153C */ nop
 
-glabel CCsandwormBoss_func_1540
+# Two particles 0x3DE around it while flag 2 is 0.
+glabel CCsandwormBoss_throwSand
 /* 1540 */ lui    $gp, 0x0
 /* 1544 */ ori    $gp, $gp, 0x0
 /* 1548 */ nop
@@ -1899,7 +1909,8 @@ glabel CCsandwormBoss_getStateSize
 /* 1ADC */ jr     $ra
 /* 1AE0 */ nop
 
-glabel CCsandwormBoss_func_1AE4
+# Events 1 to 3: sand on, value 3, turn to the player.
+glabel CCsandwormBoss_seqCallback
 /* 1AE4 */ lui    $gp, 0x0
 /* 1AE8 */ ori    $gp, $gp, 0x0
 /* 1AEC */ nop
@@ -1952,7 +1963,7 @@ glabel CCsandwormBoss_func_1AE4
 /* 1B90 */ lw     $t9, GOT_text($gp)
 /* 1B94 */ lw     $a0, 0x28($sp)
 /* 1B98 */ sw     $a3, 0x24($sp)
-/* 1B9C */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_1540)
+/* 1B9C */ addiu  $t9, $t9, %lo(CCsandwormBoss_throwSand)
 /* 1BA0 */ jalr   $t9
 /* 1BA4 */ nop
 /* 1BA8 */ lw     $a3, 0x24($sp)
@@ -1963,7 +1974,7 @@ glabel CCsandwormBoss_func_1AE4
 /* 1BBC */ lw     $t9, GOT_text($gp)
 /* 1BC0 */ lw     $a0, 0x28($sp)
 /* 1BC4 */ lw     $a1, 0x4($a3)
-/* 1BC8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_func_12B0)
+/* 1BC8 */ addiu  $t9, $t9, %lo(CCsandwormBoss_turnTo)
 /* 1BCC */ jalr   $t9
 /* 1BD0 */ nop
 /* 1BD4 */ lw     $gp, 0x18($sp)

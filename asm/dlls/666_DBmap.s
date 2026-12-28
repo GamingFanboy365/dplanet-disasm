@@ -12,10 +12,10 @@ dll_export DBmap_print  # 3
 dll_export DBmap_free  # 4
 dll_export DBmap_getModelFlags  # 5
 dll_export DBmap_getStateSize  # 6
-dll_export DBmap_func_618  # 7
-dll_export DBmap_func_630  # 8
-dll_export DBmap_func_724  # 9
-dll_export DBmap_func_7F0  # 10
+dll_export DBmap_isFlag8Set  # 7
+dll_export DBmap_getCameraValues  # 8
+dll_export DBmap_setDrawPosition  # 9
+dll_export DBmap_drawMap  # 10
 dll_header_end
 
 dll_got
@@ -47,12 +47,12 @@ dll_gp_relocs
     .word DBmap_control
     .word DBmap_print
     .word DBmap_free
-    .word DBmap_func_630
-    .word DBmap_func_724
-    .word DBmap_func_7F0
-    .word DBmap_func_D14
-    .word DBmap_func_DC8
-    .word DBmap_func_FFC
+    .word DBmap_getCameraValues
+    .word DBmap_setDrawPosition
+    .word DBmap_drawMap
+    .word DBmap_seqCallback
+    .word DBmap_seqEndCamera
+    .word DBmap_drawIcon
 dll_data_relocs
     .word data_FC
     .word data_104
@@ -89,7 +89,7 @@ glabel DBmap_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ lw     $v0, 0xB8($a0)
 /* 0048 */ lui    $at, 0x4F80
-/* 004C */ addiu  $t6, $t6, %lo(DBmap_func_D14)
+/* 004C */ addiu  $t6, $t6, %lo(DBmap_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($a0)
 /* 0054 */ lbu    $t7, 0x1B($a1)
 /* 0058 */ sll    $t8, $t7, 8
@@ -132,7 +132,7 @@ glabel DBmap_setup
 /* 00E4 */ lw     $t9, GOT_text($gp)
 /* 00E8 */ sh     $zero, 0x2C($v0)
 /* 00EC */ addiu  $a1, $v0, 0x4
-/* 00F0 */ addiu  $t9, $t9, %lo(DBmap_func_E44)
+/* 00F0 */ addiu  $t9, $t9, %lo(DBmap_getModelBounds)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ addiu  $a2, $v0, 0x10
 /* 00FC */ lw     $gp, 0x20($sp)
@@ -499,8 +499,9 @@ glabel DBmap_getStateSize
 /* 0610 */ jr     $ra
 /* 0614 */ nop
 
+# export 7; returns bit 8 of the flags at 0x2A
 # export 7
-glabel DBmap_func_618
+glabel DBmap_isFlag8Set
 /* 0618 */ lw     $v1, 0xB8($a0)
 /* 061C */ lbu    $v0, 0x2A($v1)
 /* 0620 */ andi   $t6, $v0, 0x8
@@ -508,8 +509,9 @@ glabel DBmap_func_618
 /* 0628 */ jr     $ra
 /* 062C */ nop
 
+# export 8; gives two parts of 0-1, from the map's turn and from its timer (/600)
 # export 8
-glabel DBmap_func_630
+glabel DBmap_getCameraValues
 /* 0630 */ lui    $gp, 0x0
 /* 0634 */ ori    $gp, $gp, 0x0
 /* 0638 */ nop
@@ -573,8 +575,9 @@ glabel DBmap_func_630
 /* 071C */ jr     $ra
 /* 0720 */ addiu  $sp, $sp, 0x30
 
+# export 9; sets the place for drawing so that a map of its size fits a given width
 # export 9
-glabel DBmap_func_724
+glabel DBmap_setDrawPosition
 /* 0724 */ lui    $gp, 0x0
 /* 0728 */ ori    $gp, $gp, 0x0
 /* 072C */ nop
@@ -629,8 +632,9 @@ glabel DBmap_func_724
 /* 07E8 */ jr     $ra
 /* 07EC */ addiu  $sp, $sp, 0x30
 
+# export 10; draws the map with icons for the objects of group 0x27; C buttons of pad 3 change its size
 # export 10
-glabel DBmap_func_7F0
+glabel DBmap_drawMap
 /* 07F0 */ lui    $gp, 0x0
 /* 07F4 */ ori    $gp, $gp, 0x0
 /* 07F8 */ nop
@@ -841,7 +845,7 @@ glabel DBmap_func_7F0
 /* 0B0C */ lw     $a0, 0x104($sp)
 /* 0B10 */ sw     $t3, 0x14($sp)
 /* 0B14 */ lw     $t4, 0x20($s0)
-/* 0B18 */ addiu  $t9, $t9, %lo(DBmap_func_FFC)
+/* 0B18 */ addiu  $t9, $t9, %lo(DBmap_drawIcon)
 /* 0B1C */ lw     $a1, 0x108($sp)
 /* 0B20 */ sw     $t4, 0x18($sp)
 /* 0B24 */ lw     $t5, 0x14($s0)
@@ -932,7 +936,7 @@ glabel DBmap_func_7F0
 /* 0C64 */ lw     $t9, GOT_text($gp)
 /* 0C68 */ add.s  $f18, $f10, $f16
 /* 0C6C */ lwc1   $f4, %lo(ro_68)($at)
-/* 0C70 */ addiu  $t9, $t9, %lo(DBmap_func_FFC)
+/* 0C70 */ addiu  $t9, $t9, %lo(DBmap_drawIcon)
 /* 0C74 */ lw     $a0, 0x104($sp)
 /* 0C78 */ swc1   $f18, 0x9C($sp)
 /* 0C7C */ swc1   $f4, 0x94($sp)
@@ -977,7 +981,8 @@ glabel DBmap_func_7F0
 /* 0D0C */ jr     $ra
 /* 0D10 */ addiu  $sp, $sp, 0x100
 
-glabel DBmap_func_D14
+# sequence callback; in mode 4 starts camera 0x5F on the map
+glabel DBmap_seqCallback
 /* 0D14 */ lui    $gp, 0x0
 /* 0D18 */ ori    $gp, $gp, 0x0
 /* 0D1C */ nop
@@ -998,7 +1003,7 @@ glabel DBmap_func_D14
 /* 0D58 */ lw     $t8, GOT_text($gp)
 /* 0D5C */ lw     $t3, GOT_gDLL_camcontrol($gp)
 /* 0D60 */ addiu  $t2, $zero, 0xFF
-/* 0D64 */ addiu  $t8, $t8, %lo(DBmap_func_DC8)
+/* 0D64 */ addiu  $t8, $t8, %lo(DBmap_seqEndCamera)
 /* 0D68 */ sw     $t8, 0xF4($t6)
 /* 0D6C */ lw     $t9, 0x30($sp)
 /* 0D70 */ lw     $t3, 0x0($t3)
@@ -1025,7 +1030,8 @@ glabel DBmap_func_D14
 /* 0DC0 */ jr     $ra
 /* 0DC4 */ nop
 
-glabel DBmap_func_DC8
+# set as 0xF4 of the sequence; leaves camera 0x5F
+glabel DBmap_seqEndCamera
 /* 0DC8 */ lui    $gp, 0x0
 /* 0DCC */ ori    $gp, $gp, 0x0
 /* 0DD0 */ nop
@@ -1059,7 +1065,8 @@ glabel DBmap_func_DC8
 /* 0E3C */ jr     $ra
 /* 0E40 */ nop
 
-glabel DBmap_func_E44
+# largest and smallest x, y, z of the model's vertices
+glabel DBmap_getModelBounds
 /* 0E44 */ lw     $t6, 0x7C($a0)
 /* 0E48 */ addiu  $t0, $zero, 0x1
 /* 0E4C */ lw     $v0, 0x0($t6)
@@ -1179,7 +1186,8 @@ glabel DBmap_func_E44
 /* 0FF4 */ jr     $ra
 /* 0FF8 */ nop
 
-glabel DBmap_func_FFC
+# draws one icon, dark and half transparent as a shadow or opaque
+glabel DBmap_drawIcon
 /* 0FFC */ lui    $gp, 0x0
 /* 1000 */ ori    $gp, $gp, 0x0
 /* 1004 */ nop

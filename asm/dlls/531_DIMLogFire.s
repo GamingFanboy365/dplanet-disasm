@@ -12,7 +12,7 @@ dll_export DIMLogFire_print  # 3
 dll_export DIMLogFire_free  # 4
 dll_export DIMLogFire_getModelFlags  # 5
 dll_export DIMLogFire_getStateSize  # 6
-dll_export DIMLogFire_func_5D8  # 7
+dll_export DIMLogFire_melt  # 7
 dll_header_end
 
 dll_got
@@ -38,8 +38,8 @@ dll_gp_relocs
     .word DIMLogFire_control
     .word DIMLogFire_print
     .word DIMLogFire_free
-    .word DIMLogFire_func_608
-    .word DIMLogFire_func_7E4
+    .word DIMLogFire_seqCallback
+    .word DIMLogFire_updateSound
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel DIMLogFire_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ or     $a0, $a2, $zero
 /* 0048 */ addiu  $a1, $zero, 0x33
-/* 004C */ addiu  $t6, $t6, %lo(DIMLogFire_func_608)
+/* 004C */ addiu  $t6, $t6, %lo(DIMLogFire_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($a2)
 /* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0058 */ sw     $a3, 0x2C($sp)
@@ -137,7 +137,7 @@ glabel DIMLogFire_control
 /* 0138 */ lw     $t9, GOT_text($gp)
 /* 013C */ lw     $a0, 0x38($sp)
 /* 0140 */ or     $a1, $s0, $zero
-/* 0144 */ addiu  $t9, $t9, %lo(DIMLogFire_func_7E4)
+/* 0144 */ addiu  $t9, $t9, %lo(DIMLogFire_updateSound)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ b      .L24C
@@ -457,8 +457,9 @@ glabel DIMLogFire_getStateSize
 /* 05D0 */ jr     $ra
 /* 05D4 */ nop
 
+# Takes the amount from its counter; true when it is used up.
 # export 7
-glabel DIMLogFire_func_5D8
+glabel DIMLogFire_melt
 /* 05D8 */ lw     $v0, 0xB8($a0)
 /* 05DC */ lb     $t6, 0x18($v0)
 /* 05E0 */ subu   $t7, $t6, $a1
@@ -473,7 +474,8 @@ glabel DIMLogFire_func_5D8
 /* 0600 */ jr     $ra
 /* 0604 */ nop
 
-glabel DIMLogFire_func_608
+# Event 1 toggles the smoke and sound, 2 sets bit 0x2E, 3 ends the fire.
+glabel DIMLogFire_seqCallback
 /* 0608 */ lui    $gp, 0x0
 /* 060C */ ori    $gp, $gp, 0x0
 /* 0610 */ nop
@@ -494,7 +496,7 @@ glabel DIMLogFire_func_608
 /* 064C */ lw     $t9, GOT_text($gp)
 /* 0650 */ or     $a0, $t6, $zero
 /* 0654 */ or     $a1, $s0, $zero
-/* 0658 */ addiu  $t9, $t9, %lo(DIMLogFire_func_7E4)
+/* 0658 */ addiu  $t9, $t9, %lo(DIMLogFire_updateSound)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ b      .L694
@@ -605,7 +607,8 @@ glabel DIMLogFire_func_608
 /* 07DC */ jr     $ra
 /* 07E0 */ addiu  $sp, $sp, 0x30
 
-glabel DIMLogFire_func_7E4
+# Fire sound 0x1D3 within 150 units of the player.
+glabel DIMLogFire_updateSound
 /* 07E4 */ lui    $gp, 0x0
 /* 07E8 */ ori    $gp, $gp, 0x0
 /* 07EC */ nop
@@ -675,7 +678,8 @@ glabel DIMLogFire_func_7E4
 /* 08E0 */ jr     $ra
 /* 08E4 */ nop
 
-glabel DIMLogFire_func_8E8
+# Empty; no callers.
+glabel DIMLogFire_emptyUnused
 /* 08E8 */ jr     $ra
 /* 08EC */ nop
 

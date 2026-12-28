@@ -44,7 +44,7 @@ dll_gp_relocs
     .word MMP_barrel_control
     .word MMP_barrel_print
     .word MMP_barrel_free
-    .word MMP_barrel_func_940
+    .word MMP_barrel_explode
 dll_data_relocs
 dll_got_end
 
@@ -400,7 +400,7 @@ glabel MMP_barrel_control
 /* 0520 */ lw     $t9, GOT_text($gp)
 /* 0524 */ or     $a0, $s1, $zero
 /* 0528 */ addiu  $a1, $zero, 0x3
-/* 052C */ addiu  $t9, $t9, %lo(MMP_barrel_func_940)
+/* 052C */ addiu  $t9, $t9, %lo(MMP_barrel_explode)
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ b      .L760
@@ -415,7 +415,7 @@ glabel MMP_barrel_control
 /* 0558 */ or     $a0, $s1, $zero
 /* 055C */ or     $a1, $v0, $zero
 /* 0560 */ lw     $t9, GOT_text($gp)
-/* 0564 */ addiu  $t9, $t9, %lo(MMP_barrel_func_940)
+/* 0564 */ addiu  $t9, $t9, %lo(MMP_barrel_explode)
 /* 0568 */ jalr   $t9
 /* 056C */ nop
 /* 0570 */ b      .L760
@@ -430,7 +430,7 @@ glabel MMP_barrel_control
 /* 0590 */ or     $a0, $s1, $zero
 /* 0594 */ or     $a1, $v0, $zero
 /* 0598 */ lw     $t9, GOT_text($gp)
-/* 059C */ addiu  $t9, $t9, %lo(MMP_barrel_func_940)
+/* 059C */ addiu  $t9, $t9, %lo(MMP_barrel_explode)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ b      .L760
@@ -689,7 +689,8 @@ glabel MMP_barrel_getStateSize
 /* 0938 */ jr     $ra
 /* 093C */ nop
 
-glabel MMP_barrel_func_940
+# Sound, explosion (smaller from the fourth barrel at a time), light effect and a large hit radius.
+glabel MMP_barrel_explode
 /* 0940 */ lui    $gp, 0x0
 /* 0944 */ ori    $gp, $gp, 0x0
 /* 0948 */ nop

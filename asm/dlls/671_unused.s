@@ -31,8 +31,8 @@ dll_gp_relocs
     .word dll671_control
     .word dll671_print
     .word dll671_free
-    .word dll671_func_540
-    .word dll671_func_93C
+    .word dll671_growCrack
+    .word dll671_drawCrack
 dll_data_relocs
 dll_got_end
 
@@ -226,7 +226,7 @@ glabel dll671_control
 /* 0294 */ sll    $t1, $t1, 2
 /* 0298 */ addu   $t1, $t1, $v0
 /* 029C */ sll    $t1, $t1, 3
-/* 02A0 */ addiu  $t9, $t9, %lo(dll671_func_540)
+/* 02A0 */ addiu  $t9, $t9, %lo(dll671_growCrack)
 /* 02A4 */ addu   $a1, $v1, $t1
 /* 02A8 */ sw     $v1, 0x3C($sp)
 /* 02AC */ or     $a3, $v0, $zero
@@ -345,7 +345,7 @@ glabel dll671_print
 /* 0438 */ lw     $t9, GOT_text($gp)
 /* 043C */ lbu    $t0, 0x36($s2)
 /* 0440 */ or     $a0, $s2, $zero
-/* 0444 */ addiu  $t9, $t9, %lo(dll671_func_93C)
+/* 0444 */ addiu  $t9, $t9, %lo(dll671_drawCrack)
 /* 0448 */ or     $a1, $s4, $zero
 /* 044C */ or     $a2, $s5, $zero
 /* 0450 */ or     $a3, $s1, $zero
@@ -421,7 +421,8 @@ glabel dll671_getStateSize
 /* 0538 */ jr     $ra
 /* 053C */ nop
 
-glabel dll671_func_540
+# grows a crack along the model's vertices that have a given colour
+glabel dll671_growCrack
 /* 0540 */ lui    $gp, 0x0
 /* 0544 */ ori    $gp, $gp, 0x0
 /* 0548 */ nop
@@ -692,7 +693,8 @@ glabel dll671_func_540
 /* 0934 */ jr     $ra
 /* 0938 */ addiu  $sp, $sp, 0x8
 
-glabel dll671_func_93C
+# draws the triangles of the crack with a given alpha
+glabel dll671_drawCrack
 /* 093C */ lui    $gp, 0x0
 /* 0940 */ ori    $gp, $gp, 0x0
 /* 0944 */ nop

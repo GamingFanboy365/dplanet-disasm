@@ -54,7 +54,7 @@ glabel WL_colrise_setup
 /* 0034 */ lw     $t6, GOT_text($gp)
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ lw     $t0, GOT_data($gp)
-/* 0040 */ addiu  $t6, $t6, %lo(WL_colrise_func_48C)
+/* 0040 */ addiu  $t6, $t6, %lo(WL_colrise_seqCallback)
 /* 0044 */ sw     $t6, 0xBC($a0)
 /* 0048 */ lb     $t7, 0x18($a1)
 /* 004C */ sll    $t8, $t7, 8
@@ -367,7 +367,8 @@ glabel WL_colrise_getStateSize
 /* 0484 */ jr     $ra
 /* 0488 */ nop
 
-glabel WL_colrise_func_48C
+# sequence callback; only sets the flags
+glabel WL_colrise_seqCallback
 /* 048C */ sw     $a0, 0x0($sp)
 /* 0490 */ sw     $a1, 0x4($sp)
 /* 0494 */ sw     $a3, 0xC($sp)

@@ -55,8 +55,8 @@ dll_gp_relocs
     .word WM_WallCrawler_update
     .word WM_WallCrawler_print
     .word WM_WallCrawler_free
-    .word WM_WallCrawler_func_19FC
-    .word WM_WallCrawler_func_1AE8
+    .word WM_WallCrawler_alignToSurface
+    .word WM_WallCrawler_remove
 dll_data_relocs
 dll_got_end
 
@@ -218,7 +218,7 @@ glabel WM_WallCrawler_setup
 .L23C:
 /* 023C */ lw     $t8, GOT_text($gp)
 /* 0240 */ or     $a0, $s1, $zero
-/* 0244 */ addiu  $t8, $t8, %lo(WM_WallCrawler_func_1AC8)
+/* 0244 */ addiu  $t8, $t8, %lo(WM_WallCrawler_seqCallback)
 /* 0248 */ sw     $t8, 0xBC($s1)
 /* 024C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0250 */ jalr   $t9
@@ -390,7 +390,7 @@ glabel WM_WallCrawler_control
 .L4C4:
 /* 04C4 */ lw     $t9, GOT_text($gp)
 /* 04C8 */ or     $a0, $s0, $zero
-/* 04CC */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_1AE8)
+/* 04CC */ addiu  $t9, $t9, %lo(WM_WallCrawler_remove)
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ b      .L179C
@@ -456,7 +456,7 @@ glabel WM_WallCrawler_control
 /* 05BC */ lw     $t9, GOT_text($gp)
 /* 05C0 */ sh     $zero, 0x288($s1)
 /* 05C4 */ or     $a0, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_1AE8)
+/* 05C8 */ addiu  $t9, $t9, %lo(WM_WallCrawler_remove)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ b      .L179C
@@ -480,7 +480,7 @@ glabel WM_WallCrawler_control
 .L618:
 /* 0618 */ lw     $t9, GOT_text($gp)
 /* 061C */ or     $a0, $s0, $zero
-/* 0620 */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_1AE8)
+/* 0620 */ addiu  $t9, $t9, %lo(WM_WallCrawler_remove)
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ b      .L179C
@@ -507,7 +507,7 @@ glabel WM_WallCrawler_control
 /* 0678 */ or     $a0, $s0, $zero
 /* 067C */ lw     $t9, GOT_text($gp)
 /* 0680 */ or     $a0, $s0, $zero
-/* 0684 */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_1AE8)
+/* 0684 */ addiu  $t9, $t9, %lo(WM_WallCrawler_remove)
 /* 0688 */ jalr   $t9
 /* 068C */ nop
 /* 0690 */ b      .L179C
@@ -639,7 +639,7 @@ glabel WM_WallCrawler_control
 .L870:
 /* 0870 */ lw     $t9, GOT_text($gp)
 /* 0874 */ or     $a0, $s0, $zero
-/* 0878 */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_1AE8)
+/* 0878 */ addiu  $t9, $t9, %lo(WM_WallCrawler_remove)
 /* 087C */ jalr   $t9
 /* 0880 */ nop
 /* 0884 */ b      .L179C
@@ -883,7 +883,7 @@ glabel WM_WallCrawler_control
 /* 0C08 */ lw     $t9, GOT_text($gp)
 /* 0C0C */ or     $a0, $s0, $zero
 /* 0C10 */ lwc1   $f4, 0x0($t7)
-/* 0C14 */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_19FC)
+/* 0C14 */ addiu  $t9, $t9, %lo(WM_WallCrawler_alignToSurface)
 /* 0C18 */ swc1   $f4, 0x10($s0)
 /* 0C1C */ lw     $t8, 0x54($sp)
 /* 0C20 */ addu   $t1, $t8, $t5
@@ -1159,7 +1159,7 @@ glabel WM_WallCrawler_control
 /* 1010 */ addu   $t9, $t7, $t4
 /* 1014 */ lw     $a1, 0x0($t9)
 /* 1018 */ lw     $t9, GOT_text($gp)
-/* 101C */ addiu  $t9, $t9, %lo(WM_WallCrawler_func_19FC)
+/* 101C */ addiu  $t9, $t9, %lo(WM_WallCrawler_alignToSurface)
 /* 1020 */ jalr   $t9
 /* 1024 */ nop
 /* 1028 */ b      .L1044
@@ -1845,7 +1845,8 @@ glabel WM_WallCrawler_getStateSize
 /* 19F4 */ jr     $ra
 /* 19F8 */ nop
 
-glabel WM_WallCrawler_func_19FC
+# tilts the object to the normal at 4-0xC of its state
+glabel WM_WallCrawler_alignToSurface
 /* 19FC */ lui    $gp, 0x0
 /* 1A00 */ ori    $gp, $gp, 0x0
 /* 1A04 */ nop
@@ -1898,7 +1899,8 @@ glabel WM_WallCrawler_func_19FC
 /* 1AC0 */ jr     $ra
 /* 1AC4 */ addiu  $sp, $sp, 0x50
 
-glabel WM_WallCrawler_func_1AC8
+# sequence callback; sets state 1
+glabel WM_WallCrawler_seqCallback
 /* 1AC8 */ sw     $a1, 0x4($sp)
 /* 1ACC */ sw     $a2, 0x8($sp)
 /* 1AD0 */ lw     $v1, 0xB8($a0)
@@ -1908,7 +1910,8 @@ glabel WM_WallCrawler_func_1AC8
 /* 1AE0 */ jr     $ra
 /* 1AE4 */ nop
 
-glabel WM_WallCrawler_func_1AE8
+# deletes it if created by code, else takes it out of the lists and hides it
+glabel WM_WallCrawler_remove
 /* 1AE8 */ lui    $gp, 0x0
 /* 1AEC */ ori    $gp, $gp, 0x0
 /* 1AF0 */ nop

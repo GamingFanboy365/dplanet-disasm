@@ -12,7 +12,7 @@ dll_export CFbarrel_print  # 3
 dll_export CFbarrel_free  # 4
 dll_export CFbarrel_getModelFlags  # 5
 dll_export CFbarrel_getStateSize  # 6
-dll_export CFbarrel_func_17F4  # 7
+dll_export CFbarrel_addVelocity  # 7
 dll_header_end
 
 dll_got
@@ -57,11 +57,11 @@ dll_gp_relocs
     .word CFbarrel_update
     .word CFbarrel_print
     .word CFbarrel_free
-    .word CFbarrel_func_AD4
-    .word CFbarrel_func_1214
-    .word CFbarrel_func_14A0
-    .word CFbarrel_func_1848
-    .word CFbarrel_func_1948
+    .word CFbarrel_updateFall
+    .word CFbarrel_checkHits
+    .word CFbarrel_steerToAttractor
+    .word CFbarrel_handleMessages
+    .word CFbarrel_setHeld
 dll_data_relocs
 dll_got_end
 
@@ -447,14 +447,14 @@ glabel CFbarrel_control
 /* 059C */ nop
 /* 05A0 */ lw     $t9, GOT_text($gp)
 /* 05A4 */ or     $a0, $s0, $zero
-/* 05A8 */ addiu  $t9, $t9, %lo(CFbarrel_func_AD4)
+/* 05A8 */ addiu  $t9, $t9, %lo(CFbarrel_updateFall)
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x28($sp)
 .L5B8:
 /* 05B8 */ lw     $t9, GOT_text($gp)
 /* 05BC */ or     $a0, $s0, $zero
-/* 05C0 */ addiu  $t9, $t9, %lo(CFbarrel_func_1214)
+/* 05C0 */ addiu  $t9, $t9, %lo(CFbarrel_checkHits)
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
 /* 05CC */ b      .L5F4
@@ -471,7 +471,7 @@ glabel CFbarrel_control
 .L5F4:
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ or     $a0, $s0, $zero
-/* 05FC */ addiu  $t9, $t9, %lo(CFbarrel_func_1848)
+/* 05FC */ addiu  $t9, $t9, %lo(CFbarrel_handleMessages)
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
 /* 0608 */ lhu    $t9, 0x3E($s1)
@@ -651,7 +651,7 @@ glabel CFbarrel_update
 /* 08A0 */ lw     $t9, GOT_text($gp)
 /* 08A4 */ or     $a0, $s0, $zero
 /* 08A8 */ or     $a1, $zero, $zero
-/* 08AC */ addiu  $t9, $t9, %lo(CFbarrel_func_1948)
+/* 08AC */ addiu  $t9, $t9, %lo(CFbarrel_setHeld)
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ b      .L900
@@ -809,7 +809,8 @@ glabel CFbarrel_getStateSize
 /* 0ACC */ jr     $ra
 /* 0AD0 */ nop
 
-glabel CFbarrel_func_AD4
+# Four height probes around the barrel; gravity while in the air, stops and snaps to the floor on contact.
+glabel CFbarrel_updateFall
 /* 0AD4 */ lui    $gp, 0x0
 /* 0AD8 */ ori    $gp, $gp, 0x0
 /* 0ADC */ nop
@@ -1244,7 +1245,7 @@ glabel CFbarrel_func_AD4
 /* 1110 */ lw     $t9, GOT_text($gp)
 /* 1114 */ or     $a0, $s1, $zero
 /* 1118 */ lh     $a1, 0x38($s5)
-/* 111C */ addiu  $t9, $t9, %lo(CFbarrel_func_14A0)
+/* 111C */ addiu  $t9, $t9, %lo(CFbarrel_steerToAttractor)
 /* 1120 */ jalr   $t9
 /* 1124 */ lh     $a2, 0x3A($s5)
 /* 1128 */ lw     $gp, 0x68($sp)
@@ -1285,7 +1286,7 @@ glabel CFbarrel_func_AD4
 /* 11A4 */ lw     $t9, GOT_text($gp)
 /* 11A8 */ or     $a0, $s1, $zero
 /* 11AC */ or     $a1, $zero, $zero
-/* 11B0 */ addiu  $t9, $t9, %lo(CFbarrel_func_1948)
+/* 11B0 */ addiu  $t9, $t9, %lo(CFbarrel_setHeld)
 /* 11B4 */ jalr   $t9
 /* 11B8 */ nop
 /* 11BC */ lw     $gp, 0x68($sp)
@@ -1313,7 +1314,8 @@ glabel CFbarrel_func_AD4
 /* 120C */ jr     $ra
 /* 1210 */ addiu  $sp, $sp, 0xF0
 
-glabel CFbarrel_func_1214
+# Counts hits; the third one, or hit type 5 or 15, blows the barrel up.
+glabel CFbarrel_checkHits
 /* 1214 */ lui    $gp, 0x0
 /* 1218 */ ori    $gp, $gp, 0x0
 /* 121C */ nop
@@ -1485,7 +1487,8 @@ glabel CFbarrel_func_1214
 /* 1498 */ jr     $ra
 /* 149C */ nop
 
-glabel CFbarrel_func_14A0
+# While falling, pulls the barrel to the nearest object of group 0x20 (CFAttractor) and turns it upright.
+glabel CFbarrel_steerToAttractor
 /* 14A0 */ lui    $gp, 0x0
 /* 14A4 */ ori    $gp, $gp, 0x0
 /* 14A8 */ nop
@@ -1716,8 +1719,9 @@ glabel CFbarrel_func_14A0
 /* 17EC */ jr     $ra
 /* 17F0 */ nop
 
+# Export: adds a vector to the velocity unless the barrel is being carried; starts the falling code.
 # export 7
-glabel CFbarrel_func_17F4
+glabel CFbarrel_addVelocity
 /* 17F4 */ lw     $v0, 0xB8($a0)
 /* 17F8 */ lbu    $t6, 0x11($v0)
 /* 17FC */ bnez   $t6, .L1840
@@ -1741,7 +1745,8 @@ glabel CFbarrel_func_17F4
 /* 1840 */ jr     $ra
 /* 1844 */ nop
 
-glabel CFbarrel_func_1848
+# Reads the object messages: 15 = held, 16 = let go.
+glabel CFbarrel_handleMessages
 /* 1848 */ lui    $gp, 0x0
 /* 184C */ ori    $gp, $gp, 0x0
 /* 1850 */ nop
@@ -1780,7 +1785,7 @@ glabel CFbarrel_func_1848
 /* 18CC */ lw     $t9, GOT_text($gp)
 /* 18D0 */ or     $a0, $s0, $zero
 /* 18D4 */ addiu  $a1, $zero, 0x1
-/* 18D8 */ addiu  $t9, $t9, %lo(CFbarrel_func_1948)
+/* 18D8 */ addiu  $t9, $t9, %lo(CFbarrel_setHeld)
 /* 18DC */ jalr   $t9
 /* 18E0 */ nop
 /* 18E4 */ b      .L1908
@@ -1789,7 +1794,7 @@ glabel CFbarrel_func_1848
 /* 18EC */ lw     $t9, GOT_text($gp)
 /* 18F0 */ or     $a0, $s0, $zero
 /* 18F4 */ or     $a1, $zero, $zero
-/* 18F8 */ addiu  $t9, $t9, %lo(CFbarrel_func_1948)
+/* 18F8 */ addiu  $t9, $t9, %lo(CFbarrel_setHeld)
 /* 18FC */ jalr   $t9
 /* 1900 */ nop
 /* 1904 */ lw     $gp, 0x28($sp)
@@ -1812,7 +1817,8 @@ glabel CFbarrel_func_1848
 /* 1940 */ jr     $ra
 /* 1944 */ addiu  $sp, $sp, 0x40
 
-glabel CFbarrel_func_1948
+# Held: hit type 1 and no interaction; let go: values of the definition back and falling starts.
+glabel CFbarrel_setHeld
 /* 1948 */ lui    $gp, 0x0
 /* 194C */ ori    $gp, $gp, 0x0
 /* 1950 */ nop

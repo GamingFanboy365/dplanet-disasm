@@ -15,15 +15,15 @@ No game data is stored here: you need your own dump.
 ## Progress
 
 <!-- progress -->
-**Overall: 84.32%** `█████████████████████░░░░`
+**Overall: 88.54%** `██████████████████████░░░`
 
 | Part | Progress | | Done |
 |---|---|---:|---:|
 | Code disassembled | `█████████████████████████` | 100.00% | 3,214,540 / 3,214,540 bytes |
-| Functions named | `██████████████████░░░░░░░` | 75.44% | 8,282 / 10,978 functions |
-| Functions named (by size) | `████████████████░░░░░░░░░` | 65.36% | 2,100,968 / 3,214,540 bytes |
+| Functions named | `████████████████████░░░░░` | 82.74% | 9,083 / 10,978 functions |
+| Functions named (by size) | `██████████████████░░░░░░░` | 75.91% | 2,440,220 / 3,214,540 bytes |
 | Core functions named | `███████████████████░░░░░░` | 79.36% | 1,361 / 1,715 functions |
-| DLL functions named | `██████████████████░░░░░░░` | 74.72% | 6,921 / 9,263 functions |
+| DLL functions named | `████████████████████░░░░░` | 83.36% | 7,722 / 9,263 functions |
 | DLLs identified | `███████████████████████░░` | 95.98% | 764 / 796 DLLs |
 | Asset files documented | `██████████████████████░░░` | 91.89% | 68 / 74 files |
 
@@ -93,7 +93,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game
 * [Wiki](wiki/README.md)
-* [Roadmap](docs/roadmap.md): what is next, and a GameCube port as a later project
+* [Roadmap](docs/roadmap.md): what is next, with a fixed N64 version and a GameCube port as later projects
 
 ## Legal
 

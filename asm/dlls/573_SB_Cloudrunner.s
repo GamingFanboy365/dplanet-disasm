@@ -12,11 +12,11 @@ dll_export SB_Cloudrunner_print  # 3
 dll_export SB_Cloudrunner_free  # 4
 dll_export SB_Cloudrunner_getModelFlags  # 5
 dll_export SB_Cloudrunner_getStateSize  # 6
-dll_export SB_Cloudrunner_func_14FC  # 7
-dll_export SB_Cloudrunner_func_1520  # 8
-dll_export SB_Cloudrunner_func_1530  # 9
-dll_export SB_Cloudrunner_func_1540  # 10
-dll_export SB_Cloudrunner_func_155C  # 11
+dll_export SB_Cloudrunner_getFlightPosition  # 7
+dll_export SB_Cloudrunner_getBallEffect  # 8
+dll_export SB_Cloudrunner_getField56  # 9
+dll_export SB_Cloudrunner_getSpeed  # 10
+dll_export SB_Cloudrunner_callShipExport8  # 11
 dll_header_end
 
 dll_got
@@ -61,9 +61,9 @@ dll_gp_relocs
     .word SB_Cloudrunner_update
     .word SB_Cloudrunner_print
     .word SB_Cloudrunner_free
-    .word SB_Cloudrunner_func_1224
-    .word SB_Cloudrunner_func_12CC
-    .word SB_Cloudrunner_func_155C
+    .word SB_Cloudrunner_seatRider
+    .word SB_Cloudrunner_seqCallback
+    .word SB_Cloudrunner_callShipExport8
 dll_data_relocs
 dll_got_end
 
@@ -101,7 +101,7 @@ glabel SB_Cloudrunner_setup
 /* 005C */ lw     $t6, GOT_text($gp)
 /* 0060 */ lwc1   $f4, 0xC($a0)
 /* 0064 */ lw     $at, GOT_ro($gp)
-/* 0068 */ addiu  $t6, $t6, %lo(SB_Cloudrunner_func_12CC)
+/* 0068 */ addiu  $t6, $t6, %lo(SB_Cloudrunner_seqCallback)
 /* 006C */ sw     $t6, 0xBC($a0)
 /* 0070 */ swc1   $f4, 0x38($s0)
 /* 0074 */ lwc1   $f6, 0x10($a0)
@@ -1164,7 +1164,7 @@ glabel SB_Cloudrunner_update
 /* 1028 */ lw     $t9, GOT_text($gp)
 /* 102C */ lw     $a0, 0x30($sp)
 /* 1030 */ sw     $t0, 0x2C($sp)
-/* 1034 */ addiu  $t9, $t9, %lo(SB_Cloudrunner_func_1224)
+/* 1034 */ addiu  $t9, $t9, %lo(SB_Cloudrunner_seatRider)
 /* 1038 */ jalr   $t9
 /* 103C */ nop
 /* 1040 */ lw     $gp, 0x20($sp)
@@ -1307,7 +1307,8 @@ glabel SB_Cloudrunner_getStateSize
 /* 121C */ jr     $ra
 /* 1220 */ nop
 
-glabel SB_Cloudrunner_func_1224
+# makes itself the rider's parent, clears the rider's place and calls the player's export for the pose
+glabel SB_Cloudrunner_seatRider
 /* 1224 */ lui    $gp, 0x0
 /* 1228 */ ori    $gp, $gp, 0x0
 /* 122C */ nop
@@ -1352,7 +1353,8 @@ glabel SB_Cloudrunner_func_1224
 /* 12C4 */ jr     $ra
 /* 12C8 */ nop
 
-glabel SB_Cloudrunner_func_12CC
+# sequence callback; event 1 moves the player over to the ship, event 2 starts the wind
+glabel SB_Cloudrunner_seqCallback
 /* 12CC */ lui    $gp, 0x0
 /* 12D0 */ ori    $gp, $gp, 0x0
 /* 12D4 */ nop
@@ -1384,7 +1386,7 @@ glabel SB_Cloudrunner_func_12CC
 /* 133C */ lw     $t6, GOT_text($gp)
 /* 1340 */ lui    $at, 0x4140
 /* 1344 */ addiu  $fp, $zero, 0x2
-/* 1348 */ addiu  $t6, $t6, %lo(SB_Cloudrunner_func_14BC)
+/* 1348 */ addiu  $t6, $t6, %lo(SB_Cloudrunner_seqMoveCallback)
 /* 134C */ sw     $t6, 0xF4($s6)
 /* 1350 */ lwc1   $f4, 0xC($s3)
 /* 1354 */ addiu  $s4, $zero, 0x1
@@ -1483,7 +1485,8 @@ glabel SB_Cloudrunner_func_12CC
 /* 14B4 */ jr     $ra
 /* 14B8 */ addiu  $sp, $sp, 0x50
 
-glabel SB_Cloudrunner_func_14BC
+# set as 0xF4 of the sequence; takes over position and turn for flying on
+glabel SB_Cloudrunner_seqMoveCallback
 /* 14BC */ sw     $a1, 0x4($sp)
 /* 14C0 */ sw     $a2, 0x8($sp)
 /* 14C4 */ lw     $v0, 0xB8($a0)
@@ -1501,8 +1504,9 @@ glabel SB_Cloudrunner_func_14BC
 /* 14F4 */ jr     $ra
 /* 14F8 */ nop
 
+# export 7; gives the position 0x38-0x40, which the Galleon follows
 # export 7
-glabel SB_Cloudrunner_func_14FC
+glabel SB_Cloudrunner_getFlightPosition
 /* 14FC */ lw     $v0, 0xB8($a0)
 /* 1500 */ lwc1   $f4, 0x38($v0)
 /* 1504 */ swc1   $f4, 0x0($a1)
@@ -1513,22 +1517,25 @@ glabel SB_Cloudrunner_func_14FC
 /* 1518 */ jr     $ra
 /* 151C */ nop
 
+# export 8; returns the effect DLL 0x1021, which the CloudBall starts
 # export 8
-glabel SB_Cloudrunner_func_1520
+glabel SB_Cloudrunner_getBallEffect
 /* 1520 */ lw     $v1, 0xB8($a0)
 /* 1524 */ lw     $v0, 0x8($v1)
 /* 1528 */ jr     $ra
 /* 152C */ nop
 
+# export 9; returns 0x56 (0x7FFF at the start), an angle that the CloudBall compares
 # export 9
-glabel SB_Cloudrunner_func_1530
+glabel SB_Cloudrunner_getField56
 /* 1530 */ lw     $v1, 0xB8($a0)
 /* 1534 */ lh     $v0, 0x56($v1)
 /* 1538 */ jr     $ra
 /* 153C */ nop
 
+# export 10; gives 0x5C and 0x60, by which the balls are shifted
 # export 10
-glabel SB_Cloudrunner_func_1540
+glabel SB_Cloudrunner_getSpeed
 /* 1540 */ lw     $v0, 0xB8($a0)
 /* 1544 */ lwc1   $f4, 0x5C($v0)
 /* 1548 */ swc1   $f4, 0x0($a1)
@@ -1537,8 +1544,9 @@ glabel SB_Cloudrunner_func_1540
 /* 1554 */ jr     $ra
 /* 1558 */ nop
 
+# export 11; calls export 8 of the Galleon (number of hits) and drops the result
 # export 11
-glabel SB_Cloudrunner_func_155C
+glabel SB_Cloudrunner_callShipExport8
 /* 155C */ lui    $gp, 0x0
 /* 1560 */ ori    $gp, $gp, 0x0
 /* 1564 */ nop

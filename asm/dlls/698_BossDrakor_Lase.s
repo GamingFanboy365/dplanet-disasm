@@ -12,7 +12,7 @@ dll_export BossDrakor_Lase_print  # 3
 dll_export BossDrakor_Lase_free  # 4
 dll_export BossDrakor_Lase_getModelFlags  # 5
 dll_export BossDrakor_Lase_getStateSize  # 6
-dll_export BossDrakor_Lase_func_564  # 7
+dll_export BossDrakor_Lase_fire  # 7
 dll_header_end
 
 dll_got
@@ -35,8 +35,8 @@ got_import objAddHit, 0x4C
 dll_gp_relocs
     .word BossDrakor_Lase_control
     .word BossDrakor_Lase_free
-    .word BossDrakor_Lase_func_564
-    .word BossDrakor_Lase_func_6E4
+    .word BossDrakor_Lase_fire
+    .word BossDrakor_Lase_hitObjects
 dll_data_relocs
 dll_got_end
 
@@ -109,7 +109,7 @@ glabel BossDrakor_Lase_control
 /* 00D8 */ lw     $a0, 0x90($sp)
 /* 00DC */ addiu  $a1, $sp, 0x40
 /* 00E0 */ lw     $t9, GOT_text($gp)
-/* 00E4 */ addiu  $t9, $t9, %lo(BossDrakor_Lase_func_6E4)
+/* 00E4 */ addiu  $t9, $t9, %lo(BossDrakor_Lase_hitObjects)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ lh     $v0, 0x4($s0)
@@ -422,8 +422,9 @@ glabel BossDrakor_Lase_getStateSize
 /* 055C */ jr     $ra
 /* 0560 */ nop
 
+# export 7; durations of the two parts, starts effect 0x1049 and sounds; 0 switches it off
 # export 7
-glabel BossDrakor_Lase_func_564
+glabel BossDrakor_Lase_fire
 /* 0564 */ lui    $gp, 0x0
 /* 0568 */ ori    $gp, $gp, 0x0
 /* 056C */ nop
@@ -524,7 +525,8 @@ glabel BossDrakor_Lase_func_564
 /* 06DC */ jr     $ra
 /* 06E0 */ nop
 
-glabel BossDrakor_Lase_func_6E4
+# line against all objects: hit type 0xA, sparks where it meets the flat rock
+glabel BossDrakor_Lase_hitObjects
 /* 06E4 */ lui    $gp, 0x0
 /* 06E8 */ ori    $gp, $gp, 0x0
 /* 06EC */ nop

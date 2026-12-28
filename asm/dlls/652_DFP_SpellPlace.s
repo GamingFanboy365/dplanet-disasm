@@ -27,8 +27,8 @@ dll_gp_relocs
     .word DFP_SpellPlace_setup
     .word DFP_SpellPlace_control
     .word DFP_SpellPlace_free
-    .word DFP_SpellPlace_func_254
-    .word DFP_SpellPlace_func_364
+    .word DFP_SpellPlace_checkItemAct1
+    .word DFP_SpellPlace_checkItemAct2
 dll_data_relocs
 dll_got_end
 
@@ -144,7 +144,7 @@ glabel DFP_SpellPlace_control
 .L180:
 /* 0180 */ lw     $t9, GOT_text($gp)
 /* 0184 */ lw     $a0, 0x20($sp)
-/* 0188 */ addiu  $t9, $t9, %lo(DFP_SpellPlace_func_254)
+/* 0188 */ addiu  $t9, $t9, %lo(DFP_SpellPlace_checkItemAct1)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ b      .L1B4
@@ -152,7 +152,7 @@ glabel DFP_SpellPlace_control
 .L19C:
 /* 019C */ lw     $t9, GOT_text($gp)
 /* 01A0 */ lw     $a0, 0x20($sp)
-/* 01A4 */ addiu  $t9, $t9, %lo(DFP_SpellPlace_func_364)
+/* 01A4 */ addiu  $t9, $t9, %lo(DFP_SpellPlace_checkItemAct2)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x18($sp)
@@ -214,7 +214,8 @@ glabel DFP_SpellPlace_getStateSize
 /* 024C */ jr     $ra
 /* 0250 */ nop
 
-glabel DFP_SpellPlace_func_254
+# act 1: item 0x2E8 used here starts sequence 0 and sets its bit
+glabel DFP_SpellPlace_checkItemAct1
 /* 0254 */ lui    $gp, 0x0
 /* 0258 */ ori    $gp, $gp, 0x0
 /* 025C */ nop
@@ -286,7 +287,8 @@ glabel DFP_SpellPlace_func_254
 /* 035C */ jr     $ra
 /* 0360 */ addiu  $sp, $sp, 0x30
 
-glabel DFP_SpellPlace_func_364
+# act 2: item 0x123 used here starts sequence 1; does not set the bit
+glabel DFP_SpellPlace_checkItemAct2
 /* 0364 */ lui    $gp, 0x0
 /* 0368 */ ori    $gp, $gp, 0x0
 /* 036C */ nop

@@ -31,7 +31,7 @@ dll_gp_relocs
     .word SHqueenearthwal_setup
     .word SHqueenearthwal_control
     .word SHqueenearthwal_print
-    .word SHqueenearthwal_func_4F8
+    .word SHqueenearthwal_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -63,7 +63,7 @@ glabel SHqueenearthwal_setup
 /* 0044 */ addiu  $a0, $zero, 0xC2
 /* 0048 */ sw     $t6, 0x24($sp)
 /* 004C */ lb     $t7, 0x18($a1)
-/* 0050 */ addiu  $t9, $t9, %lo(SHqueenearthwal_func_4F8)
+/* 0050 */ addiu  $t9, $t9, %lo(SHqueenearthwal_seqCallback)
 /* 0054 */ sw     $t9, 0xBC($a2)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ sh     $t8, 0x0($a2)
@@ -398,7 +398,8 @@ glabel SHqueenearthwal_getStateSize
 /* 04F0 */ jr     $ra
 /* 04F4 */ nop
 
-glabel SHqueenearthwal_func_4F8
+# Events 3 and 4: next stage, bits 0x486/0x487, act 0xB of map 4, warp 0x51.
+glabel SHqueenearthwal_seqCallback
 /* 04F8 */ lui    $gp, 0x0
 /* 04FC */ ori    $gp, $gp, 0x0
 /* 0500 */ nop

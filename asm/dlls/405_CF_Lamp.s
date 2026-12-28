@@ -35,7 +35,7 @@ got_import objDelete, 0x50
 dll_gp_relocs
     .word CF_Lamp_setup
     .word CF_Lamp_control
-    .word CF_Lamp_func_FC
+    .word CF_Lamp_seqCallback
     .word CF_Lamp_print
     .word CF_Lamp_free
 dll_data_relocs
@@ -78,7 +78,7 @@ glabel CF_Lamp_setup
 /* 0068 */ sw     $zero, 0x4($v0)
 /* 006C */ swc1   $f4, 0x24($v0)
 /* 0070 */ swc1   $f6, 0x1C($v0)
-/* 0074 */ addiu  $t7, $t7, %lo(CF_Lamp_func_FC)
+/* 0074 */ addiu  $t7, $t7, %lo(CF_Lamp_seqCallback)
 /* 0078 */ sw     $t7, 0xBC($a0)
 /* 007C */ jr     $ra
 /* 0080 */ nop
@@ -120,7 +120,8 @@ glabel CF_Lamp_update
 /* 00F4 */ jr     $ra
 /* 00F8 */ nop
 
-glabel CF_Lamp_func_FC
+# Flicker, light on and off by the distance of group 0x38 objects, particles if visible by the depth buffer.
+glabel CF_Lamp_seqCallback
 /* 00FC */ lui    $gp, 0x0
 /* 0100 */ ori    $gp, $gp, 0x0
 /* 0104 */ nop

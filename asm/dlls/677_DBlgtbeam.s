@@ -12,9 +12,9 @@ dll_export DBlgtbeam_print  # 3
 dll_export DBlgtbeam_free  # 4
 dll_export DBlgtbeam_getModelFlags  # 5
 dll_export DBlgtbeam_getStateSize  # 6
-dll_export DBlgtbeam_func_8B4  # 7
-dll_export DBlgtbeam_func_964  # 8
-dll_export DBlgtbeam_func_98C  # 9
+dll_export DBlgtbeam_setState  # 7
+dll_export DBlgtbeam_isOn  # 8
+dll_export DBlgtbeam_hasNumber  # 9
 dll_header_end
 
 dll_got
@@ -39,13 +39,13 @@ dll_gp_relocs
     .word DBlgtbeam_control
     .word DBlgtbeam_print
     .word DBlgtbeam_free
-    .word DBlgtbeam_func_8B4
-    .word DBlgtbeam_func_9A4
-    .word DBlgtbeam_func_A2C
-    .word DBlgtbeam_func_DA0
-    .word DBlgtbeam_func_E34
-    .word DBlgtbeam_func_1164
-    .word DBlgtbeam_func_12C4
+    .word DBlgtbeam_setState
+    .word DBlgtbeam_scrollTexture
+    .word DBlgtbeam_stretch
+    .word DBlgtbeam_resetVertices
+    .word DBlgtbeam_initAlpha
+    .word DBlgtbeam_isPlayerInBeam
+    .word DBlgtbeam_scrollTextureFrames
 dll_data_relocs
 dll_got_end
 
@@ -170,7 +170,7 @@ glabel DBlgtbeam_setup
 /* 01A8 */ lw     $t9, GOT_text($gp)
 /* 01AC */ or     $a0, $s0, $zero
 /* 01B0 */ lw     $a1, 0xC($v0)
-/* 01B4 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_E34)
+/* 01B4 */ addiu  $t9, $t9, %lo(DBlgtbeam_initAlpha)
 /* 01B8 */ jalr   $t9
 /* 01BC */ lw     $a2, 0x8($v0)
 /* 01C0 */ lw     $gp, 0x18($sp)
@@ -246,7 +246,7 @@ glabel DBlgtbeam_control
 /* 02C0 */ lw     $t9, GOT_text($gp)
 /* 02C4 */ or     $a0, $s3, $zero
 /* 02C8 */ or     $a1, $s0, $zero
-/* 02CC */ addiu  $t9, $t9, %lo(DBlgtbeam_func_9A4)
+/* 02CC */ addiu  $t9, $t9, %lo(DBlgtbeam_scrollTexture)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lbu    $t9, 0x0($s0)
@@ -267,7 +267,7 @@ glabel DBlgtbeam_control
 .L310:
 /* 0310 */ lw     $t9, GOT_text($gp)
 /* 0314 */ or     $a0, $s3, $zero
-/* 0318 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_DA0)
+/* 0318 */ addiu  $t9, $t9, %lo(DBlgtbeam_resetVertices)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lbu    $t7, 0x19($s1)
@@ -310,7 +310,7 @@ glabel DBlgtbeam_control
 /* 03B8 */ sw     $t5, 0x14($sp)
 /* 03BC */ sw     $s2, 0x10($sp)
 /* 03C0 */ lwc1   $f18, 0x10($s0)
-/* 03C4 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_A2C)
+/* 03C4 */ addiu  $t9, $t9, %lo(DBlgtbeam_stretch)
 /* 03C8 */ or     $a0, $s3, $zero
 /* 03CC */ div.s  $f16, $f6, $f10
 /* 03D0 */ swc1   $f18, 0x18($sp)
@@ -335,7 +335,7 @@ glabel DBlgtbeam_control
 /* 0418 */ sw     $s2, 0x10($sp)
 /* 041C */ cvt.s.w $f8, $f4
 /* 0420 */ lwc1   $f16, 0x10($s0)
-/* 0424 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_A2C)
+/* 0424 */ addiu  $t9, $t9, %lo(DBlgtbeam_stretch)
 /* 0428 */ or     $a0, $s3, $zero
 /* 042C */ swc1   $f16, 0x18($sp)
 /* 0430 */ div.s  $f0, $f8, $f10
@@ -358,7 +358,7 @@ glabel DBlgtbeam_control
 /* 0470 */ sw     $zero, 0x14($sp)
 /* 0474 */ cvt.s.w $f8, $f6
 /* 0478 */ lwc1   $f16, 0x10($s0)
-/* 047C */ addiu  $t9, $t9, %lo(DBlgtbeam_func_A2C)
+/* 047C */ addiu  $t9, $t9, %lo(DBlgtbeam_stretch)
 /* 0480 */ or     $a0, $s3, $zero
 /* 0484 */ swc1   $f16, 0x18($sp)
 /* 0488 */ div.s  $f10, $f4, $f8
@@ -412,7 +412,7 @@ glabel DBlgtbeam_control
 /* 0540 */ lw     $t9, GOT_text($gp)
 /* 0544 */ sh     $zero, 0x2($s3)
 /* 0548 */ or     $a0, $s3, $zero
-/* 054C */ addiu  $t9, $t9, %lo(DBlgtbeam_func_1164)
+/* 054C */ addiu  $t9, $t9, %lo(DBlgtbeam_isPlayerInBeam)
 /* 0550 */ jalr   $t9
 /* 0554 */ addiu  $a1, $sp, 0x64
 /* 0558 */ beqz   $v0, .L5C0
@@ -472,7 +472,7 @@ glabel DBlgtbeam_control
 .L628:
 /* 0628 */ lw     $t9, GOT_text($gp)
 /* 062C */ or     $a0, $s3, $zero
-/* 0630 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_12C4)
+/* 0630 */ addiu  $t9, $t9, %lo(DBlgtbeam_scrollTextureFrames)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ b      .L7C4
@@ -574,7 +574,7 @@ glabel DBlgtbeam_control
 .L7AC:
 /* 07AC */ lw     $t9, GOT_text($gp)
 /* 07B0 */ or     $a0, $s3, $zero
-/* 07B4 */ addiu  $t9, $t9, %lo(DBlgtbeam_func_12C4)
+/* 07B4 */ addiu  $t9, $t9, %lo(DBlgtbeam_scrollTextureFrames)
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x38($sp)
@@ -657,8 +657,9 @@ glabel DBlgtbeam_getStateSize
 /* 08AC */ jr     $ra
 /* 08B0 */ nop
 
+# export 7; sets state 0 or 4 to a new one, returns 1 if taken
 # export 7
-glabel DBlgtbeam_func_8B4
+glabel DBlgtbeam_setState
 /* 08B4 */ lui    $gp, 0x0
 /* 08B8 */ ori    $gp, $gp, 0x0
 /* 08BC */ nop
@@ -710,8 +711,9 @@ glabel DBlgtbeam_func_8B4
 /* 095C */ jr     $ra
 /* 0960 */ nop
 
+# export 8; is it in state 3 or 4?
 # export 8
-glabel DBlgtbeam_func_964
+glabel DBlgtbeam_isOn
 /* 0964 */ lw     $v1, 0xB8($a0)
 /* 0968 */ lbu    $a1, 0x0($v1)
 /* 096C */ xori   $v0, $a1, 0x4
@@ -724,8 +726,9 @@ glabel DBlgtbeam_func_964
 /* 0984 */ jr     $ra
 /* 0988 */ nop
 
+# export 9; is this the beam with the given number?
 # export 9
-glabel DBlgtbeam_func_98C
+glabel DBlgtbeam_hasNumber
 /* 098C */ lw     $v1, 0x4C($a0)
 /* 0990 */ lbu    $t6, 0x18($v1)
 /* 0994 */ xor    $v0, $a1, $t6
@@ -733,7 +736,8 @@ glabel DBlgtbeam_func_98C
 /* 099C */ jr     $ra
 /* 09A0 */ nop
 
-glabel DBlgtbeam_func_9A4
+# scrolls its texture both ways
+glabel DBlgtbeam_scrollTexture
 /* 09A4 */ lui    $gp, 0x0
 /* 09A8 */ ori    $gp, $gp, 0x0
 /* 09AC */ nop
@@ -771,7 +775,8 @@ glabel DBlgtbeam_func_9A4
 /* 0A24 */ jr     $ra
 /* 0A28 */ nop
 
-glabel DBlgtbeam_func_A2C
+# moves the vertices of two marked colours along the beam by its progress
+glabel DBlgtbeam_stretch
 /* 0A2C */ lui    $gp, 0x0
 /* 0A30 */ ori    $gp, $gp, 0x0
 /* 0A34 */ nop
@@ -1007,7 +1012,8 @@ glabel DBlgtbeam_func_A2C
 /* 0D98 */ jr     $ra
 /* 0D9C */ addiu  $sp, $sp, 0x68
 
-glabel DBlgtbeam_func_DA0
+# copies the model's original vertices to both buffers
+glabel DBlgtbeam_resetVertices
 /* 0DA0 */ lui    $gp, 0x0
 /* 0DA4 */ ori    $gp, $gp, 0x0
 /* 0DA8 */ nop
@@ -1046,7 +1052,8 @@ glabel DBlgtbeam_func_DA0
 /* 0E2C */ jr     $ra
 /* 0E30 */ nop
 
-glabel DBlgtbeam_func_E34
+# alpha of the vertices falls off along the beam
+glabel DBlgtbeam_initAlpha
 /* 0E34 */ lui    $gp, 0x0
 /* 0E38 */ ori    $gp, $gp, 0x0
 /* 0E3C */ nop
@@ -1270,7 +1277,8 @@ glabel DBlgtbeam_func_FA0
 /* 115C */ jr     $ra
 /* 1160 */ addiu  $sp, $sp, 0x8
 
-glabel DBlgtbeam_func_1164
+# is the player inside the beam's width and within 15 in height?
+glabel DBlgtbeam_isPlayerInBeam
 /* 1164 */ lui    $gp, 0x0
 /* 1168 */ ori    $gp, $gp, 0x0
 /* 116C */ nop
@@ -1367,7 +1375,8 @@ glabel DBlgtbeam_func_1164
 /* 12BC */ jr     $ra
 /* 12C0 */ addiu  $sp, $sp, 0x38
 
-glabel DBlgtbeam_func_12C4
+# scrolls its texture and runs through its frames
+glabel DBlgtbeam_scrollTextureFrames
 /* 12C4 */ lui    $gp, 0x0
 /* 12C8 */ ori    $gp, $gp, 0x0
 /* 12CC */ nop

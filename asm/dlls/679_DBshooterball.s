@@ -12,8 +12,8 @@ dll_export DBshooterball_print  # 3
 dll_export DBshooterball_free  # 4
 dll_export DBshooterball_getModelFlags  # 5
 dll_export DBshooterball_getStateSize  # 6
-dll_export DBshooterball_func_97C  # 7
-dll_export DBshooterball_func_9AC  # 8
+dll_export DBshooterball_activate  # 7
+dll_export DBshooterball_isReady  # 8
 dll_header_end
 
 dll_got
@@ -47,12 +47,12 @@ dll_gp_relocs
     .word DBshooterball_update
     .word DBshooterball_print
     .word DBshooterball_free
-    .word DBshooterball_func_9C4
-    .word DBshooterball_func_B38
-    .word DBshooterball_func_BE4
-    .word DBshooterball_func_C64
-    .word DBshooterball_func_CB4
-    .word DBshooterball_func_DB0
+    .word DBshooterball_shoot
+    .word DBshooterball_createShield
+    .word DBshooterball_playFrames
+    .word DBshooterball_setFrame
+    .word DBshooterball_playFramesTo
+    .word DBshooterball_createLight
 dll_data_relocs
 dll_got_end
 
@@ -119,7 +119,7 @@ glabel DBshooterball_setup
 .LC4:
 /* 00C4 */ lw     $t9, GOT_text($gp)
 /* 00C8 */ or     $a0, $s3, $zero
-/* 00CC */ addiu  $t9, $t9, %lo(DBshooterball_func_B38)
+/* 00CC */ addiu  $t9, $t9, %lo(DBshooterball_createShield)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
 /* 00D8 */ addiu  $s0, $s0, 0x1
@@ -230,7 +230,7 @@ glabel DBshooterball_control
 /* 0260 */ lw     $t9, GOT_text($gp)
 /* 0264 */ addiu  $s0, $s1, 0x1
 /* 0268 */ or     $a1, $s0, $zero
-/* 026C */ addiu  $t9, $t9, %lo(DBshooterball_func_C64)
+/* 026C */ addiu  $t9, $t9, %lo(DBshooterball_setFrame)
 /* 0270 */ or     $a0, $s3, $zero
 /* 0274 */ jalr   $t9
 /* 0278 */ addiu  $a2, $zero, 0x6
@@ -245,7 +245,7 @@ glabel DBshooterball_control
 /* 0298 */ lw     $t9, GOT_text($gp)
 /* 029C */ or     $a0, $s3, $zero
 /* 02A0 */ lw     $a1, 0x5C($sp)
-/* 02A4 */ addiu  $t9, $t9, %lo(DBshooterball_func_9C4)
+/* 02A4 */ addiu  $t9, $t9, %lo(DBshooterball_shoot)
 /* 02A8 */ jalr   $t9
 /* 02AC */ lw     $a2, 0x14($s2)
 /* 02B0 */ beqz   $v0, .L34C
@@ -269,7 +269,7 @@ glabel DBshooterball_control
 /* 02F8 */ lw     $t9, GOT_text($gp)
 /* 02FC */ addiu  $a1, $zero, 0x25D
 /* 0300 */ lh     $a2, 0x1A($t6)
-/* 0304 */ addiu  $t9, $t9, %lo(DBshooterball_func_DB0)
+/* 0304 */ addiu  $t9, $t9, %lo(DBshooterball_createLight)
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $gp, 0x38($sp)
@@ -320,7 +320,7 @@ glabel DBshooterball_control
 /* 03B4 */ lw     $t9, GOT_text($gp)
 /* 03B8 */ addiu  $s0, $s1, 0x1
 /* 03BC */ or     $a1, $s0, $zero
-/* 03C0 */ addiu  $t9, $t9, %lo(DBshooterball_func_C64)
+/* 03C0 */ addiu  $t9, $t9, %lo(DBshooterball_setFrame)
 /* 03C4 */ or     $a0, $s3, $zero
 /* 03C8 */ jalr   $t9
 /* 03CC */ addiu  $a2, $zero, 0x8
@@ -341,7 +341,7 @@ glabel DBshooterball_control
 /* 0400 */ lw     $t9, GOT_text($gp)
 /* 0404 */ or     $a1, $zero, $zero
 /* 0408 */ addiu  $a2, $zero, 0x3
-/* 040C */ addiu  $t9, $t9, %lo(DBshooterball_func_BE4)
+/* 040C */ addiu  $t9, $t9, %lo(DBshooterball_playFrames)
 /* 0410 */ jalr   $t9
 /* 0414 */ or     $a3, $zero, $zero
 /* 0418 */ lw     $v0, 0x28($s2)
@@ -360,7 +360,7 @@ glabel DBshooterball_control
 /* 0448 */ lw     $t9, GOT_text($gp)
 /* 044C */ lw     $v0, 0x44($sp)
 /* 0450 */ addiu  $s0, $s1, 0x1
-/* 0454 */ addiu  $t9, $t9, %lo(DBshooterball_func_CB4)
+/* 0454 */ addiu  $t9, $t9, %lo(DBshooterball_playFramesTo)
 /* 0458 */ or     $a1, $s0, $zero
 /* 045C */ or     $a0, $s3, $zero
 /* 0460 */ addiu  $a2, $zero, 0x8
@@ -393,7 +393,7 @@ glabel DBshooterball_control
 /* 04C0 */ lw     $t9, GOT_text($gp)
 /* 04C4 */ addiu  $s0, $s1, 0x1
 /* 04C8 */ or     $a1, $s0, $zero
-/* 04CC */ addiu  $t9, $t9, %lo(DBshooterball_func_BE4)
+/* 04CC */ addiu  $t9, $t9, %lo(DBshooterball_playFrames)
 /* 04D0 */ or     $a0, $s3, $zero
 /* 04D4 */ addiu  $a2, $zero, 0x5
 /* 04D8 */ jalr   $t9
@@ -516,7 +516,7 @@ glabel DBshooterball_update
 /* 0694 */ lw     $t9, GOT_text($gp)
 /* 0698 */ addiu  $t4, $t3, -0x1
 /* 069C */ sb     $t4, 0x26($s0)
-/* 06A0 */ addiu  $t9, $t9, %lo(DBshooterball_func_C64)
+/* 06A0 */ addiu  $t9, $t9, %lo(DBshooterball_setFrame)
 /* 06A4 */ andi   $a1, $t4, 0xFF
 /* 06A8 */ jalr   $t9
 /* 06AC */ or     $a2, $zero, $zero
@@ -559,7 +559,7 @@ glabel DBshooterball_update
 /* 0740 */ addiu  $a1, $zero, 0x25E
 /* 0744 */ lw     $t9, GOT_text($gp)
 /* 0748 */ addiu  $a2, $zero, 0xC8
-/* 074C */ addiu  $t9, $t9, %lo(DBshooterball_func_DB0)
+/* 074C */ addiu  $t9, $t9, %lo(DBshooterball_createLight)
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $a0, 0x10($s0)
@@ -720,8 +720,9 @@ glabel DBshooterball_getStateSize
 /* 0974 */ jr     $ra
 /* 0978 */ nop
 
+# export 7; sets flag 1, returns 1 if it is in state 2
 # export 7
-glabel DBshooterball_func_97C
+glabel DBshooterball_activate
 /* 097C */ lw     $v0, 0xB8($a0)
 /* 0980 */ addiu  $at, $zero, 0x2
 /* 0984 */ lbu    $t6, 0x25($v0)
@@ -736,8 +737,9 @@ glabel DBshooterball_func_97C
 /* 09A4 */ jr     $ra
 /* 09A8 */ nop
 
+# export 8; is it in state 2?
 # export 8
-glabel DBshooterball_func_9AC
+glabel DBshooterball_isReady
 /* 09AC */ lw     $v1, 0xB8($a0)
 /* 09B0 */ lbu    $v0, 0x24($v1)
 /* 09B4 */ xori   $t6, $v0, 0x2
@@ -745,7 +747,8 @@ glabel DBshooterball_func_9AC
 /* 09BC */ jr     $ra
 /* 09C0 */ nop
 
-glabel DBshooterball_func_9C4
+# takes a free one of its four bullets and fires it at the target
+glabel DBshooterball_shoot
 /* 09C4 */ lui    $gp, 0x0
 /* 09C8 */ ori    $gp, $gp, 0x0
 /* 09CC */ nop
@@ -844,7 +847,8 @@ glabel DBshooterball_func_9C4
 /* 0B30 */ jr     $ra
 /* 0B34 */ addiu  $sp, $sp, 0x68
 
-glabel DBshooterball_func_B38
+# creates an object 0x34D 80 above itself
+glabel DBshooterball_createShield
 /* 0B38 */ lui    $gp, 0x0
 /* 0B3C */ ori    $gp, $gp, 0x0
 /* 0B40 */ nop
@@ -889,7 +893,8 @@ glabel DBshooterball_func_B38
 /* 0BDC */ jr     $ra
 /* 0BE0 */ nop
 
-glabel DBshooterball_func_BE4
+# runs the texture frames from one number to another and repeats
+glabel DBshooterball_playFrames
 /* 0BE4 */ lui    $gp, 0x0
 /* 0BE8 */ ori    $gp, $gp, 0x0
 /* 0BEC */ nop
@@ -924,7 +929,8 @@ glabel DBshooterball_func_BE4
 /* 0C5C */ jr     $ra
 /* 0C60 */ nop
 
-glabel DBshooterball_func_C64
+# sets the texture frame
+glabel DBshooterball_setFrame
 /* 0C64 */ lui    $gp, 0x0
 /* 0C68 */ ori    $gp, $gp, 0x0
 /* 0C6C */ nop
@@ -947,7 +953,8 @@ glabel DBshooterball_func_C64
 /* 0CAC */ jr     $ra
 /* 0CB0 */ nop
 
-glabel DBshooterball_func_CB4
+# runs the frames forward or back, turns at a given frame and reports it
+glabel DBshooterball_playFramesTo
 /* 0CB4 */ lui    $gp, 0x0
 /* 0CB8 */ ori    $gp, $gp, 0x0
 /* 0CBC */ nop
@@ -1018,7 +1025,8 @@ glabel DBshooterball_func_CB4
 /* 0DA8 */ jr     $ra
 /* 0DAC */ nop
 
-glabel DBshooterball_func_DB0
+# creates an LFXEmitter (0x263) with a given number and field 0x20
+glabel DBshooterball_createLight
 /* 0DB0 */ lui    $gp, 0x0
 /* 0DB4 */ ori    $gp, $gp, 0x0
 /* 0DB8 */ nop

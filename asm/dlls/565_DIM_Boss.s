@@ -12,8 +12,8 @@ dll_export DIM_Boss_print  # 3
 dll_export DIM_Boss_free  # 4
 dll_export DIM_Boss_getModelFlags  # 5
 dll_export DIM_Boss_getStateSize  # 6
-dll_export DIM_Boss_func_9C4  # 7
-dll_export DIM_Boss_func_9D4  # 8
+dll_export DIM_Boss_getState  # 7
+dll_export DIM_Boss_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -64,44 +64,45 @@ got_import objCreate, 0xBC
 got_import objSetAnim, 0xC0
 got_import objSetAttack, 0xC4
 dll_gp_relocs
-    .word DIM_Boss_func_0
+    .word DIM_Boss_initStates
     .word DIM_Boss_ctor
     .word DIM_Boss_setup
     .word DIM_Boss_control
     .word DIM_Boss_update
     .word DIM_Boss_print
     .word DIM_Boss_free
-    .word DIM_Boss_func_9E4
-    .word DIM_Boss_func_119C
-    .word DIM_Boss_func_14F8
-    .word DIM_Boss_func_1BC8
-    .word DIM_Boss_func_1C84
-    .word DIM_Boss_func_2550
-    .word DIM_Boss_func_2AE4
-    .word DIM_Boss_func_2C20
-    .word DIM_Boss_func_2CE8
-    .word DIM_Boss_func_2D78
-    .word DIM_Boss_func_2E48
-    .word DIM_Boss_func_2F70
-    .word DIM_Boss_func_3130
-    .word DIM_Boss_func_32C0
-    .word DIM_Boss_func_3444
-    .word DIM_Boss_func_3598
-    .word DIM_Boss_func_36B0
-    .word DIM_Boss_func_380C
-    .word DIM_Boss_func_394C
-    .word DIM_Boss_func_3AB8
-    .word DIM_Boss_func_3C40
-    .word DIM_Boss_func_3CB8
-    .word DIM_Boss_func_3D3C
-    .word DIM_Boss_func_3EA4
-    .word DIM_Boss_func_41A8
+    .word DIM_Boss_seqCallback
+    .word DIM_Boss_fight
+    .word DIM_Boss_handleHit
+    .word DIM_Boss_stepSound
+    .word DIM_Boss_updateEffects
+    .word DIM_Boss_updateAttachPoints
+    .word DIM_Boss_createLight
+    .word DIM_Boss_spit
+    .word DIM_Boss_stateIdle
+    .word DIM_Boss_stateWalk
+    .word DIM_Boss_stateTurn
+    .word DIM_Boss_stateStomp
+    .word DIM_Boss_stateSpit
+    .word DIM_Boss_stateSpitFast
+    .word DIM_Boss_stateBreath
+    .word DIM_Boss_stateAfterBreath
+    .word DIM_Boss_stateRoar
+    .word DIM_Boss_stateSlam
+    .word DIM_Boss_stateHitPhase1
+    .word DIM_Boss_stateHitPhase2
+    .word DIM_Boss_logicChoosePhase
+    .word DIM_Boss_logicEndAnim
+    .word DIM_Boss_logicEnd
+    .word DIM_Boss_logicFightPhase1
+    .word DIM_Boss_logicFightPhase2
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DIM_Boss_func_0
+# fills the tables of 12 movement and 6 logic states
+glabel DIM_Boss_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -117,14 +118,14 @@ glabel DIM_Boss_func_0
 /* 0030 */ lw     $t1, GOT_text($gp)
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
-/* 003C */ addiu  $t6, $t6, %lo(DIM_Boss_func_2CE8)
-/* 0040 */ addiu  $t7, $t7, %lo(DIM_Boss_func_2D78)
-/* 0044 */ addiu  $t8, $t8, %lo(DIM_Boss_func_2E48)
-/* 0048 */ addiu  $t9, $t9, %lo(DIM_Boss_func_2F70)
-/* 004C */ addiu  $t0, $t0, %lo(DIM_Boss_func_3130)
-/* 0050 */ addiu  $t1, $t1, %lo(DIM_Boss_func_32C0)
-/* 0054 */ addiu  $t2, $t2, %lo(DIM_Boss_func_3444)
-/* 0058 */ addiu  $t3, $t3, %lo(DIM_Boss_func_3598)
+/* 003C */ addiu  $t6, $t6, %lo(DIM_Boss_stateIdle)
+/* 0040 */ addiu  $t7, $t7, %lo(DIM_Boss_stateWalk)
+/* 0044 */ addiu  $t8, $t8, %lo(DIM_Boss_stateTurn)
+/* 0048 */ addiu  $t9, $t9, %lo(DIM_Boss_stateStomp)
+/* 004C */ addiu  $t0, $t0, %lo(DIM_Boss_stateSpit)
+/* 0050 */ addiu  $t1, $t1, %lo(DIM_Boss_stateSpitFast)
+/* 0054 */ addiu  $t2, $t2, %lo(DIM_Boss_stateBreath)
+/* 0058 */ addiu  $t3, $t3, %lo(DIM_Boss_stateAfterBreath)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -143,16 +144,16 @@ glabel DIM_Boss_func_0
 /* 0098 */ lw     $t1, GOT_text($gp)
 /* 009C */ lw     $t2, GOT_text($gp)
 /* 00A0 */ lw     $t3, GOT_text($gp)
-/* 00A4 */ addiu  $t4, $t4, %lo(DIM_Boss_func_36B0)
-/* 00A8 */ addiu  $t5, $t5, %lo(DIM_Boss_func_380C)
-/* 00AC */ addiu  $t6, $t6, %lo(DIM_Boss_func_394C)
-/* 00B0 */ addiu  $t7, $t7, %lo(DIM_Boss_func_3AB8)
-/* 00B4 */ addiu  $t8, $t8, %lo(DIM_Boss_func_3C40)
-/* 00B8 */ addiu  $t9, $t9, %lo(DIM_Boss_func_3CB8)
-/* 00BC */ addiu  $t0, $t0, %lo(DIM_Boss_func_3D14)
-/* 00C0 */ addiu  $t1, $t1, %lo(DIM_Boss_func_3D3C)
-/* 00C4 */ addiu  $t2, $t2, %lo(DIM_Boss_func_3EA4)
-/* 00C8 */ addiu  $t3, $t3, %lo(DIM_Boss_func_41A8)
+/* 00A4 */ addiu  $t4, $t4, %lo(DIM_Boss_stateRoar)
+/* 00A8 */ addiu  $t5, $t5, %lo(DIM_Boss_stateSlam)
+/* 00AC */ addiu  $t6, $t6, %lo(DIM_Boss_stateHitPhase1)
+/* 00B0 */ addiu  $t7, $t7, %lo(DIM_Boss_stateHitPhase2)
+/* 00B4 */ addiu  $t8, $t8, %lo(DIM_Boss_logicChoosePhase)
+/* 00B8 */ addiu  $t9, $t9, %lo(DIM_Boss_logicEndAnim)
+/* 00BC */ addiu  $t0, $t0, %lo(DIM_Boss_logicWaitAnim)
+/* 00C0 */ addiu  $t1, $t1, %lo(DIM_Boss_logicEnd)
+/* 00C4 */ addiu  $t2, $t2, %lo(DIM_Boss_logicFightPhase1)
+/* 00C8 */ addiu  $t3, $t3, %lo(DIM_Boss_logicFightPhase2)
 /* 00CC */ sw     $t4, 0x20($v0)
 /* 00D0 */ sw     $t5, 0x24($v0)
 /* 00D4 */ sw     $t6, 0x28($v0)
@@ -175,7 +176,7 @@ glabel DIM_Boss_ctor
 /* 0110 */ sw     $gp, 0x18($sp)
 /* 0114 */ sw     $a0, 0x20($sp)
 /* 0118 */ lw     $t9, GOT_text($gp)
-/* 011C */ addiu  $t9, $t9, %lo(DIM_Boss_func_0)
+/* 011C */ addiu  $t9, $t9, %lo(DIM_Boss_initStates)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -252,7 +253,7 @@ glabel DIM_Boss_setup
 /* 022C */ lw     $t4, GOT_text($gp)
 /* 0230 */ lw     $t3, GOT_gDLL_objfsa($gp)
 /* 0234 */ or     $a2, $zero, $zero
-/* 0238 */ addiu  $t4, $t4, %lo(DIM_Boss_func_9E4)
+/* 0238 */ addiu  $t4, $t4, %lo(DIM_Boss_seqCallback)
 /* 023C */ sw     $t4, 0xBC($s1)
 /* 0240 */ sh     $zero, 0x3B6($s0)
 /* 0244 */ lw     $t3, 0x0($t3)
@@ -542,7 +543,7 @@ glabel DIM_Boss_control
 /* 0680 */ lw     $t9, GOT_text($gp)
 /* 0684 */ or     $a0, $s0, $zero
 /* 0688 */ or     $a1, $s1, $zero
-/* 068C */ addiu  $t9, $t9, %lo(DIM_Boss_func_1178)
+/* 068C */ addiu  $t9, $t9, %lo(DIM_Boss_updateHeldObject)
 /* 0690 */ jalr   $t9
 /* 0694 */ or     $a2, $s1, $zero
 /* 0698 */ lw     $gp, 0x38($sp)
@@ -551,7 +552,7 @@ glabel DIM_Boss_control
 /* 06A4 */ lw     $t9, GOT_text($gp)
 /* 06A8 */ or     $a2, $s1, $zero
 /* 06AC */ or     $a3, $s1, $zero
-/* 06B0 */ addiu  $t9, $t9, %lo(DIM_Boss_func_119C)
+/* 06B0 */ addiu  $t9, $t9, %lo(DIM_Boss_fight)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x38($sp)
@@ -578,7 +579,7 @@ glabel DIM_Boss_control
 /* 0710 */ or     $a0, $s0, $zero
 /* 0714 */ or     $a1, $s1, $zero
 /* 0718 */ lw     $t9, GOT_text($gp)
-/* 071C */ addiu  $t9, $t9, %lo(DIM_Boss_func_1C84)
+/* 071C */ addiu  $t9, $t9, %lo(DIM_Boss_updateEffects)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
 /* 0728 */ lw     $gp, 0x38($sp)
@@ -645,7 +646,7 @@ glabel DIM_Boss_print
 /* 07FC */ lw     $a0, 0x30($sp)
 /* 0800 */ lw     $a1, 0x2C($sp)
 /* 0804 */ lw     $t9, GOT_text($gp)
-/* 0808 */ addiu  $t9, $t9, %lo(DIM_Boss_func_2550)
+/* 0808 */ addiu  $t9, $t9, %lo(DIM_Boss_updateAttachPoints)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x20($sp)
@@ -770,21 +771,24 @@ glabel DIM_Boss_getStateSize
 /* 09BC */ jr     $ra
 /* 09C0 */ nop
 
+# export 7; returns the movement state number
 # export 7
-glabel DIM_Boss_func_9C4
+glabel DIM_Boss_getState
 /* 09C4 */ lw     $v1, 0xB8($a0)
 /* 09C8 */ lh     $v0, 0x26C($v1)
 /* 09CC */ jr     $ra
 /* 09D0 */ nop
 
+# does nothing
 # export 8
-glabel DIM_Boss_func_9D4
+glabel DIM_Boss_emptyExport8
 /* 09D4 */ sw     $a0, 0x0($sp)
 /* 09D8 */ sw     $a1, 0x4($sp)
 /* 09DC */ jr     $ra
 /* 09E0 */ nop
 
-glabel DIM_Boss_func_9E4
+# sequence callback; events switch groups, music, effects and end the fight
+glabel DIM_Boss_seqCallback
 /* 09E4 */ lui    $gp, 0x0
 /* 09E8 */ ori    $gp, $gp, 0x0
 /* 09EC */ nop
@@ -1178,7 +1182,7 @@ glabel DIM_Boss_func_9E4
 /* 0F94 */ lw     $t9, GOT_text($gp)
 /* 0F98 */ or     $a0, $s2, $zero
 /* 0F9C */ or     $a1, $s3, $zero
-/* 0FA0 */ addiu  $t9, $t9, %lo(DIM_Boss_func_1178)
+/* 0FA0 */ addiu  $t9, $t9, %lo(DIM_Boss_updateHeldObject)
 /* 0FA4 */ jalr   $t9
 /* 0FA8 */ or     $a2, $s3, $zero
 /* 0FAC */ lh     $a0, 0x3A0($s3)
@@ -1214,7 +1218,7 @@ glabel DIM_Boss_func_9E4
 /* 101C */ lw     $t9, GOT_text($gp)
 /* 1020 */ sh     $zero, 0x7A($s0)
 /* 1024 */ or     $a1, $s0, $zero
-/* 1028 */ addiu  $t9, $t9, %lo(DIM_Boss_func_119C)
+/* 1028 */ addiu  $t9, $t9, %lo(DIM_Boss_fight)
 /* 102C */ or     $a2, $s3, $zero
 /* 1030 */ jalr   $t9
 /* 1034 */ or     $a3, $s3, $zero
@@ -1275,7 +1279,7 @@ glabel DIM_Boss_func_9E4
 /* 1108 */ lw     $t9, GOT_text($gp)
 /* 110C */ or     $a0, $s2, $zero
 /* 1110 */ or     $a1, $s3, $zero
-/* 1114 */ addiu  $t9, $t9, %lo(DIM_Boss_func_1C84)
+/* 1114 */ addiu  $t9, $t9, %lo(DIM_Boss_updateEffects)
 /* 1118 */ jalr   $t9
 /* 111C */ nop
 /* 1120 */ lh     $t8, 0xB4($s2)
@@ -1303,7 +1307,8 @@ glabel DIM_Boss_func_9E4
 /* 1170 */ jr     $ra
 /* 1174 */ addiu  $sp, $sp, 0x50
 
-glabel DIM_Boss_func_1178
+# copies its parent field 0x30 to the object it holds (0xC8)
+glabel DIM_Boss_updateHeldObject
 /* 1178 */ sw     $a1, 0x4($sp)
 /* 117C */ sw     $a2, 0x8($sp)
 /* 1180 */ lw     $v0, 0xC8($a0)
@@ -1315,7 +1320,8 @@ glabel DIM_Boss_func_1178
 /* 1194 */ jr     $ra
 /* 1198 */ nop
 
-glabel DIM_Boss_func_119C
+# per frame during the fight: weak-spot light timer, target messages, both state machines
+glabel DIM_Boss_fight
 /* 119C */ lui    $gp, 0x0
 /* 11A0 */ ori    $gp, $gp, 0x0
 /* 11A4 */ nop
@@ -1415,7 +1421,7 @@ glabel DIM_Boss_func_119C
 /* 1318 */ ori    $t5, $t4, 0x4
 /* 131C */ sh     $t5, 0x3B2($s2)
 /* 1320 */ sw     $t6, 0x0($s0)
-/* 1324 */ addiu  $t9, $t9, %lo(DIM_Boss_func_2AE4)
+/* 1324 */ addiu  $t9, $t9, %lo(DIM_Boss_createLight)
 /* 1328 */ lw     $a3, 0x14($s1)
 /* 132C */ lw     $a2, 0x10($s1)
 /* 1330 */ lw     $a1, 0xC($s1)
@@ -1435,7 +1441,7 @@ glabel DIM_Boss_func_119C
 /* 1364 */ lw     $t9, GOT_text($gp)
 /* 1368 */ sw     $t8, 0x0($v1)
 /* 136C */ lw     $s0, 0x3F4($s2)
-/* 1370 */ addiu  $t9, $t9, %lo(DIM_Boss_func_2C20)
+/* 1370 */ addiu  $t9, $t9, %lo(DIM_Boss_spit)
 /* 1374 */ addiu  $a0, $s0, 0xC
 /* 1378 */ jalr   $t9
 /* 137C */ addiu  $a1, $s0, 0x6C
@@ -1542,7 +1548,8 @@ glabel DIM_Boss_func_119C
 /* 14F0 */ jr     $ra
 /* 14F4 */ addiu  $sp, $sp, 0x50
 
-glabel DIM_Boss_func_14F8
+# checks if the hit counts in this phase, else sparks; takes a life, music by lives left, states 10/11
+glabel DIM_Boss_handleHit
 /* 14F8 */ lui    $gp, 0x0
 /* 14FC */ ori    $gp, $gp, 0x0
 /* 1500 */ nop
@@ -1998,7 +2005,8 @@ glabel DIM_Boss_func_14F8
 /* 1BC0 */ jr     $ra
 /* 1BC4 */ nop
 
-glabel DIM_Boss_func_1BC8
+# on an animation event plays a sound of a table and sets the flags for dust and shaking
+glabel DIM_Boss_stepSound
 /* 1BC8 */ lui    $gp, 0x0
 /* 1BCC */ ori    $gp, $gp, 0x0
 /* 1BD0 */ nop
@@ -2048,7 +2056,8 @@ glabel DIM_Boss_func_1BC8
 /* 1C7C */ jr     $ra
 /* 1C80 */ nop
 
-glabel DIM_Boss_func_1C84
+# glow, particles and camera shaking for the flags in data_B0
+glabel DIM_Boss_updateEffects
 /* 1C84 */ lui    $gp, 0x0
 /* 1C88 */ ori    $gp, $gp, 0x0
 /* 1C8C */ nop
@@ -2076,7 +2085,7 @@ glabel DIM_Boss_func_1C84
 /* 1CE4 */ lw     $t9, GOT_text($gp)
 /* 1CE8 */ sw     $t7, 0x10($sp)
 /* 1CEC */ or     $a0, $s3, $zero
-/* 1CF0 */ addiu  $t9, $t9, %lo(DIM_Boss_func_1BC8)
+/* 1CF0 */ addiu  $t9, $t9, %lo(DIM_Boss_stepSound)
 /* 1CF4 */ lw     $a1, 0x7C($sp)
 /* 1CF8 */ addiu  $a2, $zero, 0x2
 /* 1CFC */ jalr   $t9
@@ -2087,7 +2096,7 @@ glabel DIM_Boss_func_1C84
 /* 1D10 */ lw     $t9, GOT_text($gp)
 /* 1D14 */ or     $a0, $s3, $zero
 /* 1D18 */ lw     $a1, 0x7C($sp)
-/* 1D1C */ addiu  $t9, $t9, %lo(DIM_Boss_func_1BC8)
+/* 1D1C */ addiu  $t9, $t9, %lo(DIM_Boss_stepSound)
 /* 1D20 */ addiu  $a2, $zero, 0x1
 /* 1D24 */ jalr   $t9
 /* 1D28 */ addiu  $a3, $zero, 0x1
@@ -2097,7 +2106,7 @@ glabel DIM_Boss_func_1C84
 /* 1D38 */ lw     $t9, GOT_text($gp)
 /* 1D3C */ or     $a0, $s3, $zero
 /* 1D40 */ lw     $a1, 0x7C($sp)
-/* 1D44 */ addiu  $t9, $t9, %lo(DIM_Boss_func_1BC8)
+/* 1D44 */ addiu  $t9, $t9, %lo(DIM_Boss_stepSound)
 /* 1D48 */ addiu  $a2, $zero, 0x4
 /* 1D4C */ jalr   $t9
 /* 1D50 */ addiu  $a3, $zero, 0x2
@@ -2107,7 +2116,7 @@ glabel DIM_Boss_func_1C84
 /* 1D60 */ lw     $t9, GOT_text($gp)
 /* 1D64 */ or     $a0, $s3, $zero
 /* 1D68 */ lw     $a1, 0x7C($sp)
-/* 1D6C */ addiu  $t9, $t9, %lo(DIM_Boss_func_1BC8)
+/* 1D6C */ addiu  $t9, $t9, %lo(DIM_Boss_stepSound)
 /* 1D70 */ addiu  $a2, $zero, 0x3
 /* 1D74 */ jalr   $t9
 /* 1D78 */ addiu  $a3, $zero, 0x3
@@ -2635,7 +2644,8 @@ glabel DIM_Boss_func_1C84
 /* 2548 */ jr     $ra
 /* 254C */ addiu  $sp, $sp, 0x78
 
-glabel DIM_Boss_func_2550
+# from print: foot dust, breath particles and reads the attach points for the other effects
+glabel DIM_Boss_updateAttachPoints
 /* 2550 */ lui    $gp, 0x0
 /* 2554 */ ori    $gp, $gp, 0x0
 /* 2558 */ nop
@@ -3004,7 +3014,8 @@ glabel DIM_Boss_func_2550
 /* 2ADC */ jr     $ra
 /* 2AE0 */ addiu  $sp, $sp, 0x58
 
-glabel DIM_Boss_func_2AE4
+# creates an LFXEmitter (0x263) with number 0x141 at a position and keeps it
+glabel DIM_Boss_createLight
 /* 2AE4 */ lui    $gp, 0x0
 /* 2AE8 */ ori    $gp, $gp, 0x0
 /* 2AEC */ nop
@@ -3086,7 +3097,8 @@ glabel DIM_Boss_func_2AE4
 /* 2C18 */ jr     $ra
 /* 2C1C */ addiu  $sp, $sp, 0x30
 
-glabel DIM_Boss_func_2C20
+# creates a DIM_BossSpit (0x290) at a point with a given speed
+glabel DIM_Boss_spit
 /* 2C20 */ lui    $gp, 0x0
 /* 2C24 */ ori    $gp, $gp, 0x0
 /* 2C28 */ nop
@@ -3139,7 +3151,8 @@ glabel DIM_Boss_func_2C20
 /* 2CE0 */ jr     $ra
 /* 2CE4 */ nop
 
-glabel DIM_Boss_func_2CE8
+# movement state 0: animation 1, no speed
+glabel DIM_Boss_stateIdle
 /* 2CE8 */ lui    $gp, 0x0
 /* 2CEC */ ori    $gp, $gp, 0x0
 /* 2CF0 */ nop
@@ -3179,7 +3192,8 @@ glabel DIM_Boss_func_2CE8
 /* 2D70 */ jr     $ra
 /* 2D74 */ nop
 
-glabel DIM_Boss_func_2D78
+# movement state 1: animation 2, moves with it and turns to the player
+glabel DIM_Boss_stateWalk
 /* 2D78 */ lui    $gp, 0x0
 /* 2D7C */ ori    $gp, $gp, 0x0
 /* 2D80 */ nop
@@ -3234,7 +3248,8 @@ glabel DIM_Boss_func_2D78
 /* 2E40 */ jr     $ra
 /* 2E44 */ nop
 
-glabel DIM_Boss_func_2E48
+# movement state 2: turn animation picked by the angle to the target
+glabel DIM_Boss_stateTurn
 /* 2E48 */ lui    $gp, 0x0
 /* 2E4C */ ori    $gp, $gp, 0x0
 /* 2E50 */ nop
@@ -3312,7 +3327,8 @@ glabel DIM_Boss_func_2E48
 /* 2F68 */ jr     $ra
 /* 2F6C */ nop
 
-glabel DIM_Boss_func_2F70
+# movement state 3: one of two attack animations, the event shakes the camera
+glabel DIM_Boss_stateStomp
 /* 2F70 */ lui    $gp, 0x0
 /* 2F74 */ ori    $gp, $gp, 0x0
 /* 2F78 */ nop
@@ -3432,7 +3448,8 @@ glabel DIM_Boss_func_2F70
 /* 3128 */ jr     $ra
 /* 312C */ addiu  $sp, $sp, 0x30
 
-glabel DIM_Boss_func_3130
+# movement state 4: animation 0x11; its event makes the boss spit
+glabel DIM_Boss_stateSpit
 /* 3130 */ lui    $gp, 0x0
 /* 3134 */ ori    $gp, $gp, 0x0
 /* 3138 */ nop
@@ -3540,7 +3557,8 @@ glabel DIM_Boss_func_3130
 /* 32B8 */ jr     $ra
 /* 32BC */ nop
 
-glabel DIM_Boss_func_32C0
+# movement state 5: same animation as state 4 but five times as fast
+glabel DIM_Boss_stateSpitFast
 /* 32C0 */ lui    $gp, 0x0
 /* 32C4 */ ori    $gp, $gp, 0x0
 /* 32C8 */ nop
@@ -3645,7 +3663,8 @@ glabel DIM_Boss_func_32C0
 /* 343C */ jr     $ra
 /* 3440 */ nop
 
-glabel DIM_Boss_func_3444
+# movement state 6: animation 0x12 with breath particles from the mouth, then state 7
+glabel DIM_Boss_stateBreath
 /* 3444 */ lui    $gp, 0x0
 /* 3448 */ ori    $gp, $gp, 0x0
 /* 344C */ nop
@@ -3738,7 +3757,8 @@ glabel DIM_Boss_func_3444
 /* 3590 */ jr     $ra
 /* 3594 */ nop
 
-glabel DIM_Boss_func_3598
+# movement state 7: animation 0x13, comes after the breath
+glabel DIM_Boss_stateAfterBreath
 /* 3598 */ lui    $gp, 0x0
 /* 359C */ ori    $gp, $gp, 0x0
 /* 35A0 */ nop
@@ -3812,7 +3832,8 @@ glabel DIM_Boss_func_3598
 /* 36A8 */ jr     $ra
 /* 36AC */ addiu  $sp, $sp, 0x30
 
-glabel DIM_Boss_func_36B0
+# movement state 8: one of two standing animations with roar sounds, chosen from afar
+glabel DIM_Boss_stateRoar
 /* 36B0 */ lui    $gp, 0x0
 /* 36B4 */ ori    $gp, $gp, 0x0
 /* 36B8 */ nop
@@ -3903,7 +3924,8 @@ glabel DIM_Boss_func_36B0
 /* 3804 */ jr     $ra
 /* 3808 */ addiu  $sp, $sp, 0x30
 
-glabel DIM_Boss_func_380C
+# movement state 9: attack against a near player; strong shake, sets bit 0x26B
+glabel DIM_Boss_stateSlam
 /* 380C */ lui    $gp, 0x0
 /* 3810 */ ori    $gp, $gp, 0x0
 /* 3814 */ nop
@@ -3987,7 +4009,8 @@ glabel DIM_Boss_func_380C
 /* 3944 */ jr     $ra
 /* 3948 */ nop
 
-glabel DIM_Boss_func_394C
+# movement state 10: set by a counted hit in the first fight, starts the light timer
+glabel DIM_Boss_stateHitPhase1
 /* 394C */ lui    $gp, 0x0
 /* 3950 */ ori    $gp, $gp, 0x0
 /* 3954 */ nop
@@ -4082,7 +4105,8 @@ glabel DIM_Boss_func_394C
 /* 3AB0 */ jr     $ra
 /* 3AB4 */ addiu  $sp, $sp, 0x40
 
-glabel DIM_Boss_func_3AB8
+# movement state 11: set by a counted hit in the second fight, speed by lives left
+glabel DIM_Boss_stateHitPhase2
 /* 3AB8 */ lui    $gp, 0x0
 /* 3ABC */ ori    $gp, $gp, 0x0
 /* 3AC0 */ nop
@@ -4184,7 +4208,8 @@ glabel DIM_Boss_func_3AB8
 /* 3C38 */ jr     $ra
 /* 3C3C */ addiu  $sp, $sp, 0x38
 
-glabel DIM_Boss_func_3C40
+# logic state 0: goes to the logic state for the phase in 0x3B6
+glabel DIM_Boss_logicChoosePhase
 /* 3C40 */ lui    $gp, 0x0
 /* 3C44 */ ori    $gp, $gp, 0x0
 /* 3C48 */ nop
@@ -4222,7 +4247,8 @@ glabel DIM_Boss_func_3C40
 /* 3CB0 */ jr     $ra
 /* 3CB4 */ nop
 
-glabel DIM_Boss_func_3CB8
+# logic state 1: movement state 0 when the animation is over
+glabel DIM_Boss_logicEndAnim
 /* 3CB8 */ lui    $gp, 0x0
 /* 3CBC */ ori    $gp, $gp, 0x0
 /* 3CC0 */ nop
@@ -4248,7 +4274,8 @@ glabel DIM_Boss_func_3CB8
 /* 3D0C */ jr     $ra
 /* 3D10 */ nop
 
-glabel DIM_Boss_func_3D14
+# logic state 2: goes to state 0 when the animation is over
+glabel DIM_Boss_logicWaitAnim
 /* 3D14 */ sw     $a0, 0x0($sp)
 /* 3D18 */ sw     $a2, 0x8($sp)
 /* 3D1C */ lb     $t6, 0x33A($a1)
@@ -4261,7 +4288,8 @@ glabel DIM_Boss_func_3D14
 /* 3D34 */ jr     $ra
 /* 3D38 */ nop
 
-glabel DIM_Boss_func_3D3C
+# logic state 3: clears target, frees the player's camera lock and sets the end bits
+glabel DIM_Boss_logicEnd
 /* 3D3C */ lui    $gp, 0x0
 /* 3D40 */ ori    $gp, $gp, 0x0
 /* 3D44 */ nop
@@ -4355,7 +4383,8 @@ glabel DIM_Boss_func_3D3C
 /* 3E9C */ jr     $ra
 /* 3EA0 */ nop
 
-glabel DIM_Boss_func_3EA4
+# logic state 4: picks attacks by angle and distance for the fight outside
+glabel DIM_Boss_logicFightPhase1
 /* 3EA4 */ lui    $gp, 0x0
 /* 3EA8 */ ori    $gp, $gp, 0x0
 /* 3EAC */ nop
@@ -4552,7 +4581,7 @@ glabel DIM_Boss_func_3EA4
 /* 4174 */ lw     $t9, GOT_text($gp)
 /* 4178 */ lw     $a0, 0x40($sp)
 /* 417C */ or     $a1, $s0, $zero
-/* 4180 */ addiu  $t9, $t9, %lo(DIM_Boss_func_14F8)
+/* 4180 */ addiu  $t9, $t9, %lo(DIM_Boss_handleHit)
 /* 4184 */ jalr   $t9
 /* 4188 */ nop
 /* 418C */ lw     $gp, 0x20($sp)
@@ -4563,7 +4592,8 @@ glabel DIM_Boss_func_3EA4
 /* 41A0 */ jr     $ra
 /* 41A4 */ nop
 
-glabel DIM_Boss_func_41A8
+# logic state 5: picks attacks from three fixed lists of seven, one per life left
+glabel DIM_Boss_logicFightPhase2
 /* 41A8 */ lui    $gp, 0x0
 /* 41AC */ ori    $gp, $gp, 0x0
 /* 41B0 */ nop
@@ -4818,7 +4848,7 @@ glabel DIM_Boss_func_41A8
 /* 454C */ lw     $t9, GOT_text($gp)
 /* 4550 */ lw     $a0, 0x38($sp)
 /* 4554 */ or     $a1, $s0, $zero
-/* 4558 */ addiu  $t9, $t9, %lo(DIM_Boss_func_14F8)
+/* 4558 */ addiu  $t9, $t9, %lo(DIM_Boss_handleHit)
 /* 455C */ jalr   $t9
 /* 4560 */ nop
 /* 4564 */ lw     $gp, 0x20($sp)

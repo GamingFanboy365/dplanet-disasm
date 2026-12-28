@@ -12,8 +12,8 @@ dll_export KT_Rex_print  # 3
 dll_export KT_Rex_free  # 4
 dll_export KT_Rex_getModelFlags  # 5
 dll_export KT_Rex_getStateSize  # 6
-dll_export KT_Rex_func_B60  # 7
-dll_export KT_Rex_func_B88  # 8
+dll_export KT_Rex_getState  # 7
+dll_export KT_Rex_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -61,51 +61,52 @@ got_import mtxfFromTransform, 0xB0
 got_import gDLL_screenfade, 0xB4
 got_import mainReturnToTitle, 0xB8
 dll_gp_relocs
-    .word KT_Rex_func_0
+    .word KT_Rex_initStates
     .word KT_Rex_ctor
     .word KT_Rex_setup
     .word KT_Rex_control
     .word KT_Rex_print
     .word KT_Rex_free
-    .word KT_Rex_func_B60
-    .word KT_Rex_func_B98
-    .word KT_Rex_func_C2C
-    .word KT_Rex_func_C74
-    .word KT_Rex_func_D5C
-    .word KT_Rex_func_E24
-    .word KT_Rex_func_E88
-    .word KT_Rex_func_EF0
-    .word KT_Rex_func_FE4
-    .word KT_Rex_func_119C
-    .word KT_Rex_func_12DC
-    .word KT_Rex_func_1E9C
-    .word KT_Rex_func_1EF0
-    .word KT_Rex_func_23EC
-    .word KT_Rex_func_2454
-    .word KT_Rex_func_2644
-    .word KT_Rex_func_28BC
-    .word KT_Rex_func_29D0
-    .word KT_Rex_func_2AF0
-    .word KT_Rex_func_2BA4
-    .word KT_Rex_func_2C54
-    .word KT_Rex_func_2CF8
-    .word KT_Rex_func_2D98
-    .word KT_Rex_func_2E64
-    .word KT_Rex_func_3160
-    .word KT_Rex_func_3208
-    .word KT_Rex_func_3330
-    .word KT_Rex_func_3490
-    .word KT_Rex_func_3518
-    .word KT_Rex_func_35A0
-    .word KT_Rex_func_3720
-    .word KT_Rex_func_3828
-    .word KT_Rex_func_3AA0
+    .word KT_Rex_getState
+    .word KT_Rex_getPlayerSide
+    .word KT_Rex_getSideBit
+    .word KT_Rex_getProgress
+    .word KT_Rex_getActiveTraps
+    .word KT_Rex_pushState
+    .word KT_Rex_popState
+    .word KT_Rex_isInTrap
+    .word KT_Rex_moveAlongSide
+    .word KT_Rex_seqCallback
+    .word KT_Rex_updateEffects
+    .word KT_Rex_takeAnimEvent
+    .word KT_Rex_checkHits
+    .word KT_Rex_stateStand
+    .word KT_Rex_stateWalk
+    .word KT_Rex_stateCorner
+    .word KT_Rex_stateTurnBack
+    .word KT_Rex_stateRoar
+    .word KT_Rex_stateEndRun
+    .word KT_Rex_stateFall
+    .word KT_Rex_stateLie
+    .word KT_Rex_stateGetUp
+    .word KT_Rex_logicDead
+    .word KT_Rex_logicWalk
+    .word KT_Rex_logicCorner
+    .word KT_Rex_logicRoar
+    .word KT_Rex_logicRun
+    .word KT_Rex_logicEndRun
+    .word KT_Rex_logicFall
+    .word KT_Rex_logicLie
+    .word KT_Rex_logicGetUp
+    .word KT_Rex_logicCharge
+    .word KT_Rex_logicTurnBack
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel KT_Rex_func_0
+# called by ctor: tables of 9 movement and 12 logic states
+glabel KT_Rex_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -116,7 +117,7 @@ glabel KT_Rex_func_0
 /* 001C */ lw     $t6, GOT_text($gp)
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(KT_Rex_func_23EC)
+/* 0028 */ addiu  $t6, $t6, %lo(KT_Rex_stateStand)
 /* 002C */ sw     $t6, 0x0($v1)
 /* 0030 */ lw     $t9, GOT_text($gp)
 /* 0034 */ lw     $t0, GOT_text($gp)
@@ -126,16 +127,16 @@ glabel KT_Rex_func_0
 /* 0044 */ lw     $t4, GOT_text($gp)
 /* 0048 */ lw     $t5, GOT_text($gp)
 /* 004C */ lw     $t6, GOT_text($gp)
-/* 0050 */ addiu  $t7, $t7, %lo(KT_Rex_func_2454)
-/* 0054 */ addiu  $t8, $t8, %lo(KT_Rex_func_2644)
-/* 0058 */ addiu  $t9, $t9, %lo(KT_Rex_func_28BC)
-/* 005C */ addiu  $t0, $t0, %lo(KT_Rex_func_29D0)
-/* 0060 */ addiu  $t1, $t1, %lo(KT_Rex_func_2AF0)
-/* 0064 */ addiu  $t2, $t2, %lo(KT_Rex_func_2BA4)
-/* 0068 */ addiu  $t3, $t3, %lo(KT_Rex_func_2C54)
-/* 006C */ addiu  $t4, $t4, %lo(KT_Rex_func_2CF8)
-/* 0070 */ addiu  $t5, $t5, %lo(KT_Rex_func_2D80)
-/* 0074 */ addiu  $t6, $t6, %lo(KT_Rex_func_2D98)
+/* 0050 */ addiu  $t7, $t7, %lo(KT_Rex_stateWalk)
+/* 0054 */ addiu  $t8, $t8, %lo(KT_Rex_stateCorner)
+/* 0058 */ addiu  $t9, $t9, %lo(KT_Rex_stateTurnBack)
+/* 005C */ addiu  $t0, $t0, %lo(KT_Rex_stateRoar)
+/* 0060 */ addiu  $t1, $t1, %lo(KT_Rex_stateEndRun)
+/* 0064 */ addiu  $t2, $t2, %lo(KT_Rex_stateFall)
+/* 0068 */ addiu  $t3, $t3, %lo(KT_Rex_stateLie)
+/* 006C */ addiu  $t4, $t4, %lo(KT_Rex_stateGetUp)
+/* 0070 */ addiu  $t5, $t5, %lo(KT_Rex_logicNone)
+/* 0074 */ addiu  $t6, $t6, %lo(KT_Rex_logicDead)
 /* 0078 */ sw     $t7, 0x4($v1)
 /* 007C */ sw     $t8, 0x8($v1)
 /* 0080 */ sw     $t9, 0xC($v1)
@@ -156,16 +157,16 @@ glabel KT_Rex_func_0
 /* 00BC */ lw     $t4, GOT_text($gp)
 /* 00C0 */ lw     $t5, GOT_text($gp)
 /* 00C4 */ lw     $t6, GOT_text($gp)
-/* 00C8 */ addiu  $t7, $t7, %lo(KT_Rex_func_2E64)
-/* 00CC */ addiu  $t8, $t8, %lo(KT_Rex_func_3160)
-/* 00D0 */ addiu  $t9, $t9, %lo(KT_Rex_func_3208)
-/* 00D4 */ addiu  $t0, $t0, %lo(KT_Rex_func_3330)
-/* 00D8 */ addiu  $t1, $t1, %lo(KT_Rex_func_3490)
-/* 00DC */ addiu  $t2, $t2, %lo(KT_Rex_func_3518)
-/* 00E0 */ addiu  $t3, $t3, %lo(KT_Rex_func_35A0)
-/* 00E4 */ addiu  $t4, $t4, %lo(KT_Rex_func_3720)
-/* 00E8 */ addiu  $t5, $t5, %lo(KT_Rex_func_3828)
-/* 00EC */ addiu  $t6, $t6, %lo(KT_Rex_func_3AA0)
+/* 00C8 */ addiu  $t7, $t7, %lo(KT_Rex_logicWalk)
+/* 00CC */ addiu  $t8, $t8, %lo(KT_Rex_logicCorner)
+/* 00D0 */ addiu  $t9, $t9, %lo(KT_Rex_logicRoar)
+/* 00D4 */ addiu  $t0, $t0, %lo(KT_Rex_logicRun)
+/* 00D8 */ addiu  $t1, $t1, %lo(KT_Rex_logicEndRun)
+/* 00DC */ addiu  $t2, $t2, %lo(KT_Rex_logicFall)
+/* 00E0 */ addiu  $t3, $t3, %lo(KT_Rex_logicLie)
+/* 00E4 */ addiu  $t4, $t4, %lo(KT_Rex_logicGetUp)
+/* 00E8 */ addiu  $t5, $t5, %lo(KT_Rex_logicCharge)
+/* 00EC */ addiu  $t6, $t6, %lo(KT_Rex_logicTurnBack)
 /* 00F0 */ sw     $t7, 0x8($v0)
 /* 00F4 */ sw     $t8, 0xC($v0)
 /* 00F8 */ sw     $t9, 0x10($v0)
@@ -188,7 +189,7 @@ glabel KT_Rex_ctor
 /* 0134 */ sw     $gp, 0x18($sp)
 /* 0138 */ sw     $a0, 0x20($sp)
 /* 013C */ lw     $t9, GOT_text($gp)
-/* 0140 */ addiu  $t9, $t9, %lo(KT_Rex_func_0)
+/* 0140 */ addiu  $t9, $t9, %lo(KT_Rex_initStates)
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x18($sp)
@@ -248,7 +249,7 @@ glabel KT_Rex_setup
 /* 020C */ lw     $t0, GOT_text($gp)
 /* 0210 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 0214 */ or     $a2, $zero, $zero
-/* 0218 */ addiu  $t0, $t0, %lo(KT_Rex_func_119C)
+/* 0218 */ addiu  $t0, $t0, %lo(KT_Rex_seqCallback)
 /* 021C */ sw     $t0, 0xBC($s1)
 /* 0220 */ lw     $t1, 0x0($t1)
 /* 0224 */ lw     $t2, 0x0($t1)
@@ -461,7 +462,7 @@ glabel KT_Rex_control
 /* 0544 */ addiu  $a1, $a1, 0x3BC
 /* 0548 */ lw     $gp, 0x30($sp)
 /* 054C */ lw     $t9, GOT_text($gp)
-/* 0550 */ addiu  $t9, $t9, %lo(KT_Rex_func_B98)
+/* 0550 */ addiu  $t9, $t9, %lo(KT_Rex_getPlayerSide)
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ lw     $gp, 0x30($sp)
@@ -469,7 +470,7 @@ glabel KT_Rex_control
 /* 0564 */ lw     $t9, GOT_text($gp)
 /* 0568 */ sb     $v0, 0xFF($t2)
 /* 056C */ lw     $a1, 0x0($s2)
-/* 0570 */ addiu  $t9, $t9, %lo(KT_Rex_func_C74)
+/* 0570 */ addiu  $t9, $t9, %lo(KT_Rex_getProgress)
 /* 0574 */ jalr   $t9
 /* 0578 */ lw     $a0, 0x2C8($s1)
 /* 057C */ lw     $gp, 0x30($sp)
@@ -477,7 +478,7 @@ glabel KT_Rex_control
 /* 0584 */ lw     $t9, GOT_text($gp)
 /* 0588 */ swc1   $f0, 0xF4($t3)
 /* 058C */ lw     $t4, 0x0($s2)
-/* 0590 */ addiu  $t9, $t9, %lo(KT_Rex_func_C2C)
+/* 0590 */ addiu  $t9, $t9, %lo(KT_Rex_getSideBit)
 /* 0594 */ jalr   $t9
 /* 0598 */ lhu    $a0, 0xFA($t4)
 /* 059C */ lw     $gp, 0x30($sp)
@@ -485,7 +486,7 @@ glabel KT_Rex_control
 /* 05A4 */ lw     $t9, GOT_text($gp)
 /* 05A8 */ sb     $v0, 0xFE($t5)
 /* 05AC */ lw     $t6, 0x0($s2)
-/* 05B0 */ addiu  $t9, $t9, %lo(KT_Rex_func_D5C)
+/* 05B0 */ addiu  $t9, $t9, %lo(KT_Rex_getActiveTraps)
 /* 05B4 */ jalr   $t9
 /* 05B8 */ lbu    $a0, 0xFE($t6)
 /* 05BC */ lw     $gp, 0x30($sp)
@@ -524,13 +525,13 @@ glabel KT_Rex_control
 /* 063C */ lw     $t9, GOT_text($gp)
 /* 0640 */ or     $a0, $s0, $zero
 /* 0644 */ or     $a1, $s1, $zero
-/* 0648 */ addiu  $t9, $t9, %lo(KT_Rex_func_1EF0)
+/* 0648 */ addiu  $t9, $t9, %lo(KT_Rex_checkHits)
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lw     $gp, 0x30($sp)
 /* 0658 */ or     $a0, $s0, $zero
 /* 065C */ lw     $t9, GOT_text($gp)
-/* 0660 */ addiu  $t9, $t9, %lo(KT_Rex_func_12DC)
+/* 0660 */ addiu  $t9, $t9, %lo(KT_Rex_updateEffects)
 /* 0664 */ jalr   $t9
 /* 0668 */ nop
 /* 066C */ lw     $gp, 0x30($sp)
@@ -874,8 +875,9 @@ glabel KT_Rex_getStateSize
 /* 0B58 */ jr     $ra
 /* 0B5C */ nop
 
+# export 7; movement state (0x26C)
 # export 7
-glabel KT_Rex_func_B60
+glabel KT_Rex_getState
 /* 0B60 */ lui    $gp, 0x0
 /* 0B64 */ ori    $gp, $gp, 0x0
 /* 0B68 */ nop
@@ -887,14 +889,16 @@ glabel KT_Rex_func_B60
 /* 0B80 */ jr     $ra
 /* 0B84 */ nop
 
+# does nothing
 # export 8
-glabel KT_Rex_func_B88
+glabel KT_Rex_emptyExport8
 /* 0B88 */ sw     $a0, 0x0($sp)
 /* 0B8C */ sw     $a1, 0x4($sp)
 /* 0B90 */ jr     $ra
 /* 0B94 */ nop
 
-glabel KT_Rex_func_B98
+# four bits from 0x566-0x569: on which side of the course the player is
+glabel KT_Rex_getPlayerSide
 /* 0B98 */ lui    $gp, 0x0
 /* 0B9C */ ori    $gp, $gp, 0x0
 /* 0BA0 */ nop
@@ -935,7 +939,8 @@ glabel KT_Rex_func_B98
 /* 0C24 */ jr     $ra
 /* 0C28 */ addiu  $sp, $sp, 0x30
 
-glabel KT_Rex_func_C2C
+# bit of the side on which it walks itself (table data_E8), compared with the player's
+glabel KT_Rex_getSideBit
 /* 0C2C */ lui    $gp, 0x0
 /* 0C30 */ ori    $gp, $gp, 0x0
 /* 0C34 */ nop
@@ -955,7 +960,8 @@ glabel KT_Rex_func_C2C
 /* 0C6C */ jr     $ra
 /* 0C70 */ addiu  $sp, $sp, 0x8
 
-glabel KT_Rex_func_C74
+# how far an object is along the current side, 0-1
+glabel KT_Rex_getProgress
 /* 0C74 */ lui    $gp, 0x0
 /* 0C78 */ ori    $gp, $gp, 0x0
 /* 0C7C */ nop
@@ -1015,7 +1021,8 @@ glabel KT_Rex_func_C74
 /* 0D54 */ jr     $ra
 /* 0D58 */ addiu  $sp, $sp, 0x38
 
-glabel KT_Rex_func_D5C
+# of its own side: game bits 0x560-0x563 that are set
+glabel KT_Rex_getActiveTraps
 /* 0D5C */ lui    $gp, 0x0
 /* 0D60 */ ori    $gp, $gp, 0x0
 /* 0D64 */ nop
@@ -1070,7 +1077,8 @@ glabel KT_Rex_func_D5C
 /* 0E1C */ jr     $ra
 /* 0E20 */ addiu  $sp, $sp, 0x38
 
-glabel KT_Rex_func_E24
+# puts a logic state on the stack of states to come
+glabel KT_Rex_pushState
 /* 0E24 */ lui    $gp, 0x0
 /* 0E28 */ ori    $gp, $gp, 0x0
 /* 0E2C */ nop
@@ -1098,7 +1106,8 @@ glabel KT_Rex_func_E24
 /* 0E80 */ jr     $ra
 /* 0E84 */ nop
 
-glabel KT_Rex_func_E88
+# takes the next logic state from the stack
+glabel KT_Rex_popState
 /* 0E88 */ lui    $gp, 0x0
 /* 0E8C */ ori    $gp, $gp, 0x0
 /* 0E90 */ nop
@@ -1127,7 +1136,8 @@ glabel KT_Rex_func_E88
 /* 0EE8 */ jr     $ra
 /* 0EEC */ nop
 
-glabel KT_Rex_func_EF0
+# true within 150 of the middle of a side whose bit 0x560-0x563 is set
+glabel KT_Rex_isInTrap
 /* 0EF0 */ lui    $gp, 0x0
 /* 0EF4 */ ori    $gp, $gp, 0x0
 /* 0EF8 */ nop
@@ -1199,7 +1209,8 @@ glabel KT_Rex_func_EF0
 /* 0FDC */ jr     $ra
 /* 0FE0 */ nop
 
-glabel KT_Rex_func_FE4
+# moves on along the side; 1 when at the corner, then the next side is current
+glabel KT_Rex_moveAlongSide
 /* 0FE4 */ lui    $gp, 0x0
 /* 0FE8 */ ori    $gp, $gp, 0x0
 /* 0FEC */ nop
@@ -1320,7 +1331,8 @@ glabel KT_Rex_func_FE4
 /* 1194 */ jr     $ra
 /* 1198 */ nop
 
-glabel KT_Rex_func_119C
+# sequence callback; events 1-5 start steps, breath on, breath off and a camera shake
+glabel KT_Rex_seqCallback
 /* 119C */ lui    $gp, 0x0
 /* 11A0 */ ori    $gp, $gp, 0x0
 /* 11A4 */ nop
@@ -1400,7 +1412,7 @@ glabel KT_Rex_func_119C
 .L12B0:
 /* 12B0 */ lw     $t9, GOT_text($gp)
 /* 12B4 */ lw     $a0, 0x20($sp)
-/* 12B8 */ addiu  $t9, $t9, %lo(KT_Rex_func_12DC)
+/* 12B8 */ addiu  $t9, $t9, %lo(KT_Rex_updateEffects)
 /* 12BC */ jalr   $t9
 /* 12C0 */ nop
 /* 12C4 */ lw     $gp, 0x18($sp)
@@ -1410,7 +1422,8 @@ glabel KT_Rex_func_119C
 /* 12D4 */ jr     $ra
 /* 12D8 */ nop
 
-glabel KT_Rex_func_12DC
+# bits of 0x104: sounds, camera shake by distance, foot dust, breath particle 0x487
+glabel KT_Rex_updateEffects
 /* 12DC */ lui    $gp, 0x0
 /* 12E0 */ ori    $gp, $gp, 0x0
 /* 12E4 */ nop
@@ -2196,7 +2209,8 @@ glabel KT_Rex_func_12DC
 /* 1E94 */ jr     $ra
 /* 1E98 */ addiu  $sp, $sp, 0x50
 
-glabel KT_Rex_func_1E9C
+# if animation event n came, clears it and sets the given effect bit
+glabel KT_Rex_takeAnimEvent
 /* 1E9C */ lui    $gp, 0x0
 /* 1EA0 */ ori    $gp, $gp, 0x0
 /* 1EA4 */ nop
@@ -2220,7 +2234,8 @@ glabel KT_Rex_func_1E9C
 /* 1EE8 */ jr     $ra
 /* 1EEC */ nop
 
-glabel KT_Rex_func_1EF0
+# only counts when stunned and hit sphere 2 or 3 is struck, else sparks and a clank
+glabel KT_Rex_checkHits
 /* 1EF0 */ lui    $gp, 0x0
 /* 1EF4 */ ori    $gp, $gp, 0x0
 /* 1EF8 */ nop
@@ -2548,7 +2563,8 @@ glabel KT_Rex_func_1EF0
 /* 23E4 */ jr     $ra
 /* 23E8 */ nop
 
-glabel KT_Rex_func_23EC
+# movement 0, animation 0
+glabel KT_Rex_stateStand
 /* 23EC */ lui    $gp, 0x0
 /* 23F0 */ ori    $gp, $gp, 0x0
 /* 23F4 */ nop
@@ -2577,7 +2593,8 @@ glabel KT_Rex_func_23EC
 /* 244C */ jr     $ra
 /* 2450 */ addiu  $sp, $sp, 0x20
 
-glabel KT_Rex_func_2454
+# movement 1, animation 1, 2 or 3 by gait; follows the point on the side
+glabel KT_Rex_stateWalk
 /* 2454 */ lui    $gp, 0x0
 /* 2458 */ ori    $gp, $gp, 0x0
 /* 245C */ nop
@@ -2620,7 +2637,7 @@ glabel KT_Rex_func_2454
 /* 24EC */ addiu  $s1, $s1, %lo(bss_5C)
 /* 24F0 */ lw     $t3, 0x0($s1)
 /* 24F4 */ addiu  $t6, $t6, %lo(data_2C)
-/* 24F8 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 24F8 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 24FC */ lbu    $t4, 0xFC($t3)
 /* 2500 */ addiu  $a0, $zero, 0x2
 /* 2504 */ sll    $t5, $t4, 1
@@ -2636,7 +2653,7 @@ glabel KT_Rex_func_2454
 /* 252C */ lw     $t9, GOT_text($gp)
 /* 2530 */ addiu  $t1, $t1, %lo(data_34)
 /* 2534 */ addu   $t2, $t0, $t1
-/* 2538 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2538 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 253C */ jalr   $t9
 /* 2540 */ lhu    $a1, 0x0($t2)
 /* 2544 */ lw     $v0, 0x0($s1)
@@ -2661,7 +2678,7 @@ glabel KT_Rex_func_2454
 .L258C:
 /* 258C */ lw     $t9, GOT_text($gp)
 /* 2590 */ or     $a0, $zero, $zero
-/* 2594 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2594 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2598 */ jalr   $t9
 /* 259C */ nop
 /* 25A0 */ lw     $v0, 0x0($s1)
@@ -2706,7 +2723,8 @@ glabel KT_Rex_func_2454
 /* 263C */ jr     $ra
 /* 2640 */ addiu  $sp, $sp, 0x28
 
-glabel KT_Rex_func_2644
+# movement 2: turns by 90 degrees at a corner, animation by gait and direction
+glabel KT_Rex_stateCorner
 /* 2644 */ lui    $gp, 0x0
 /* 2648 */ ori    $gp, $gp, 0x0
 /* 264C */ nop
@@ -2758,28 +2776,28 @@ glabel KT_Rex_func_2644
 /* 2700 */ lw     $t9, GOT_text($gp)
 /* 2704 */ addiu  $a0, $zero, 0x2
 /* 2708 */ addiu  $a1, $zero, 0x1
-/* 270C */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 270C */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2710 */ jalr   $t9
 /* 2714 */ nop
 /* 2718 */ lw     $gp, 0x30($sp)
 /* 271C */ addiu  $a0, $zero, 0x1
 /* 2720 */ addiu  $a1, $zero, 0x2
 /* 2724 */ lw     $t9, GOT_text($gp)
-/* 2728 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2728 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 272C */ jalr   $t9
 /* 2730 */ nop
 /* 2734 */ lw     $gp, 0x30($sp)
 /* 2738 */ or     $a0, $zero, $zero
 /* 273C */ addiu  $a1, $zero, 0x40
 /* 2740 */ lw     $t9, GOT_text($gp)
-/* 2744 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2744 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2748 */ jalr   $t9
 /* 274C */ nop
 /* 2750 */ lw     $gp, 0x30($sp)
 /* 2754 */ addiu  $a0, $zero, 0x7
 /* 2758 */ lui    $a1, 0x1
 /* 275C */ lw     $t9, GOT_text($gp)
-/* 2760 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2760 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2764 */ jalr   $t9
 /* 2768 */ nop
 /* 276C */ lw     $gp, 0x30($sp)
@@ -2869,7 +2887,8 @@ glabel KT_Rex_func_2644
 /* 28B4 */ jr     $ra
 /* 28B8 */ addiu  $sp, $sp, 0xA0
 
-glabel KT_Rex_func_28BC
+# movement 3, animation 0xF: turns by 180 degrees
+glabel KT_Rex_stateTurnBack
 /* 28BC */ lui    $gp, 0x0
 /* 28C0 */ ori    $gp, $gp, 0x0
 /* 28C4 */ nop
@@ -2943,7 +2962,8 @@ glabel KT_Rex_func_28BC
 /* 29C8 */ jr     $ra
 /* 29CC */ nop
 
-glabel KT_Rex_func_29D0
+# movement 4, animation 4 or 6: roar sounds, events 9 and 10 switch the breath particle
+glabel KT_Rex_stateRoar
 /* 29D0 */ lui    $gp, 0x0
 /* 29D4 */ ori    $gp, $gp, 0x0
 /* 29D8 */ nop
@@ -2994,21 +3014,21 @@ glabel KT_Rex_func_29D0
 /* 2A88 */ lw     $t9, GOT_text($gp)
 /* 2A8C */ addu   $t2, $t0, $t1
 /* 2A90 */ lhu    $a1, 0x0($t2)
-/* 2A94 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2A94 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2A98 */ jalr   $t9
 /* 2A9C */ nop
 /* 2AA0 */ lw     $gp, 0x18($sp)
 /* 2AA4 */ addiu  $a0, $zero, 0x9
 /* 2AA8 */ addiu  $a1, $zero, 0x800
 /* 2AAC */ lw     $t9, GOT_text($gp)
-/* 2AB0 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2AB0 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2AB4 */ jalr   $t9
 /* 2AB8 */ nop
 /* 2ABC */ lw     $gp, 0x18($sp)
 /* 2AC0 */ addiu  $a0, $zero, 0xA
 /* 2AC4 */ addiu  $a1, $zero, 0x1000
 /* 2AC8 */ lw     $t9, GOT_text($gp)
-/* 2ACC */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2ACC */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2AD0 */ jalr   $t9
 /* 2AD4 */ nop
 /* 2AD8 */ lw     $gp, 0x18($sp)
@@ -3018,7 +3038,8 @@ glabel KT_Rex_func_29D0
 /* 2AE8 */ jr     $ra
 /* 2AEC */ nop
 
-glabel KT_Rex_func_2AF0
+# movement 5, animation 9 or 0x12 by gait with sound 0x68D; comes after running
+glabel KT_Rex_stateEndRun
 /* 2AF0 */ lui    $gp, 0x0
 /* 2AF4 */ ori    $gp, $gp, 0x0
 /* 2AF8 */ nop
@@ -3056,7 +3077,7 @@ glabel KT_Rex_func_2AF0
 /* 2B74 */ lw     $t9, GOT_text($gp)
 /* 2B78 */ or     $a0, $zero, $zero
 /* 2B7C */ addiu  $a1, $zero, 0x200
-/* 2B80 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2B80 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2B84 */ jalr   $t9
 /* 2B88 */ nop
 /* 2B8C */ lw     $gp, 0x18($sp)
@@ -3066,7 +3087,8 @@ glabel KT_Rex_func_2AF0
 /* 2B9C */ jr     $ra
 /* 2BA0 */ nop
 
-glabel KT_Rex_func_2BA4
+# movement 6, animation 0xB: falls when caught in a trap, camera shake
+glabel KT_Rex_stateFall
 /* 2BA4 */ lui    $gp, 0x0
 /* 2BA8 */ ori    $gp, $gp, 0x0
 /* 2BAC */ nop
@@ -3096,14 +3118,14 @@ glabel KT_Rex_func_2BA4
 /* 2C08 */ lw     $t9, GOT_text($gp)
 /* 2C0C */ or     $a0, $zero, $zero
 /* 2C10 */ lui    $a1, 0x8
-/* 2C14 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2C14 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2C18 */ jalr   $t9
 /* 2C1C */ nop
 /* 2C20 */ lw     $gp, 0x18($sp)
 /* 2C24 */ addiu  $a0, $zero, 0x7
 /* 2C28 */ lui    $a1, 0x2
 /* 2C2C */ lw     $t9, GOT_text($gp)
-/* 2C30 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2C30 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2C34 */ jalr   $t9
 /* 2C38 */ nop
 /* 2C3C */ lw     $gp, 0x18($sp)
@@ -3113,7 +3135,8 @@ glabel KT_Rex_func_2BA4
 /* 2C4C */ jr     $ra
 /* 2C50 */ nop
 
-glabel KT_Rex_func_2C54
+# movement 7, animation 0xC: lies stunned
+glabel KT_Rex_stateLie
 /* 2C54 */ lui    $gp, 0x0
 /* 2C58 */ ori    $gp, $gp, 0x0
 /* 2C5C */ nop
@@ -3140,14 +3163,14 @@ glabel KT_Rex_func_2C54
 /* 2CAC */ lw     $t9, GOT_text($gp)
 /* 2CB0 */ or     $a0, $zero, $zero
 /* 2CB4 */ addiu  $a1, $zero, 0x2000
-/* 2CB8 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2CB8 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2CBC */ jalr   $t9
 /* 2CC0 */ nop
 /* 2CC4 */ lw     $gp, 0x18($sp)
 /* 2CC8 */ addiu  $a0, $zero, 0x7
 /* 2CCC */ lui    $a1, 0x4
 /* 2CD0 */ lw     $t9, GOT_text($gp)
-/* 2CD4 */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2CD4 */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2CD8 */ jalr   $t9
 /* 2CDC */ nop
 /* 2CE0 */ lw     $gp, 0x18($sp)
@@ -3157,7 +3180,8 @@ glabel KT_Rex_func_2C54
 /* 2CF0 */ jr     $ra
 /* 2CF4 */ nop
 
-glabel KT_Rex_func_2CF8
+# movement 8, animation 0xD
+glabel KT_Rex_stateGetUp
 /* 2CF8 */ lui    $gp, 0x0
 /* 2CFC */ ori    $gp, $gp, 0x0
 /* 2D00 */ nop
@@ -3184,7 +3208,7 @@ glabel KT_Rex_func_2CF8
 /* 2D50 */ lw     $t9, GOT_text($gp)
 /* 2D54 */ or     $a0, $zero, $zero
 /* 2D58 */ addiu  $a1, $zero, 0x2000
-/* 2D5C */ addiu  $t9, $t9, %lo(KT_Rex_func_1E9C)
+/* 2D5C */ addiu  $t9, $t9, %lo(KT_Rex_takeAnimEvent)
 /* 2D60 */ jalr   $t9
 /* 2D64 */ nop
 /* 2D68 */ lw     $gp, 0x18($sp)
@@ -3194,7 +3218,8 @@ glabel KT_Rex_func_2CF8
 /* 2D78 */ jr     $ra
 /* 2D7C */ nop
 
-glabel KT_Rex_func_2D80
+# logic 0: does nothing
+glabel KT_Rex_logicNone
 /* 2D80 */ sw     $a0, 0x0($sp)
 /* 2D84 */ sw     $a1, 0x4($sp)
 /* 2D88 */ sw     $a2, 0x8($sp)
@@ -3202,7 +3227,8 @@ glabel KT_Rex_func_2D80
 /* 2D90 */ jr     $ra
 /* 2D94 */ nop
 
-glabel KT_Rex_func_2D98
+# logic 1: fades the screen out and goes back to the title screen
+glabel KT_Rex_logicDead
 /* 2D98 */ lui    $gp, 0x0
 /* 2D9C */ ori    $gp, $gp, 0x0
 /* 2DA0 */ nop
@@ -3256,7 +3282,8 @@ glabel KT_Rex_func_2D98
 /* 2E5C */ jr     $ra
 /* 2E60 */ nop
 
-glabel KT_Rex_func_2E64
+# logic 2: walks round; by chance or when it sees the player roars, runs or turns back
+glabel KT_Rex_logicWalk
 /* 2E64 */ lui    $gp, 0x0
 /* 2E68 */ ori    $gp, $gp, 0x0
 /* 2E6C */ nop
@@ -3304,7 +3331,7 @@ glabel KT_Rex_func_2E64
 /* 2F10 */ lw     $t9, GOT_text($gp)
 /* 2F14 */ or     $a0, $a3, $zero
 /* 2F18 */ addiu  $t0, $t0, %lo(bss_5C)
-/* 2F1C */ addiu  $t9, $t9, %lo(KT_Rex_func_FE4)
+/* 2F1C */ addiu  $t9, $t9, %lo(KT_Rex_moveAlongSide)
 /* 2F20 */ jalr   $t9
 /* 2F24 */ lw     $a1, 0x0($t0)
 /* 2F28 */ lw     $gp, 0x18($sp)
@@ -3313,7 +3340,7 @@ glabel KT_Rex_func_2E64
 /* 2F34 */ addiu  $t0, $t0, %lo(bss_5C)
 /* 2F38 */ lw     $t9, GOT_text($gp)
 /* 2F3C */ addiu  $a0, $zero, 0x2
-/* 2F40 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 2F40 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 2F44 */ jalr   $t9
 /* 2F48 */ nop
 /* 2F4C */ lw     $gp, 0x18($sp)
@@ -3373,7 +3400,7 @@ glabel KT_Rex_func_2E64
 /* 3018 */ lw     $t9, GOT_text($gp)
 /* 301C */ lw     $t7, 0x0($t0)
 /* 3020 */ addiu  $t4, $zero, 0x2
-/* 3024 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3024 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3028 */ addiu  $a0, $zero, 0x5
 /* 302C */ jalr   $t9
 /* 3030 */ sb     $t4, 0x103($t7)
@@ -3402,7 +3429,7 @@ glabel KT_Rex_func_2E64
 /* 3088 */ lw     $t9, GOT_text($gp)
 /* 308C */ lw     $t2, 0x0($t0)
 /* 3090 */ addiu  $a0, $zero, 0xB
-/* 3094 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3094 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3098 */ jalr   $t9
 /* 309C */ sb     $zero, 0xFD($t2)
 /* 30A0 */ lw     $gp, 0x18($sp)
@@ -3442,7 +3469,7 @@ glabel KT_Rex_func_2E64
 /* 3114 */ lw     $t9, GOT_text($gp)
 /* 3118 */ addiu  $t8, $zero, 0x1
 /* 311C */ sb     $t8, 0x103($v0)
-/* 3120 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3120 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3124 */ jalr   $t9
 /* 3128 */ addiu  $a0, $zero, 0x5
 /* 312C */ lw     $gp, 0x18($sp)
@@ -3460,7 +3487,8 @@ glabel KT_Rex_func_2E64
 /* 3158 */ jr     $ra
 /* 315C */ nop
 
-glabel KT_Rex_func_3160
+# logic 3: movement 2, then the next state from the stack
+glabel KT_Rex_logicCorner
 /* 3160 */ lui    $gp, 0x0
 /* 3164 */ ori    $gp, $gp, 0x0
 /* 3168 */ nop
@@ -3486,14 +3514,14 @@ glabel KT_Rex_func_3160
 /* 31B4 */ or     $v0, $zero, $zero
 /* 31B8 */ lw     $t9, GOT_text($gp)
 /* 31BC */ lw     $a1, GOT_bss($gp)
-/* 31C0 */ addiu  $t9, $t9, %lo(KT_Rex_func_C74)
+/* 31C0 */ addiu  $t9, $t9, %lo(KT_Rex_getProgress)
 /* 31C4 */ jalr   $t9
 /* 31C8 */ lw     $a1, %lo(bss_5C)($a1)
 /* 31CC */ lw     $gp, 0x18($sp)
 /* 31D0 */ lw     $t1, GOT_bss($gp)
 /* 31D4 */ lw     $t9, GOT_text($gp)
 /* 31D8 */ lw     $t1, %lo(bss_5C)($t1)
-/* 31DC */ addiu  $t9, $t9, %lo(KT_Rex_func_E88)
+/* 31DC */ addiu  $t9, $t9, %lo(KT_Rex_popState)
 /* 31E0 */ jalr   $t9
 /* 31E4 */ swc1   $f0, 0x8($t1)
 /* 31E8 */ lw     $gp, 0x18($sp)
@@ -3507,7 +3535,8 @@ glabel KT_Rex_func_3160
 /* 3200 */ jr     $ra
 /* 3204 */ nop
 
-glabel KT_Rex_func_3208
+# logic 4: movement 4 for the time in the placement (0x44), then the next from the stack
+glabel KT_Rex_logicRoar
 /* 3208 */ lui    $gp, 0x0
 /* 320C */ ori    $gp, $gp, 0x0
 /* 3210 */ nop
@@ -3574,7 +3603,7 @@ glabel KT_Rex_func_3208
 /* 32F8 */ bc1fl  .L3320
 /* 32FC */ or     $v0, $zero, $zero
 /* 3300 */ lw     $t9, GOT_text($gp)
-/* 3304 */ addiu  $t9, $t9, %lo(KT_Rex_func_E88)
+/* 3304 */ addiu  $t9, $t9, %lo(KT_Rex_popState)
 /* 3308 */ jalr   $t9
 /* 330C */ nop
 /* 3310 */ lw     $gp, 0x18($sp)
@@ -3588,7 +3617,8 @@ glabel KT_Rex_func_3208
 /* 3328 */ jr     $ra
 /* 332C */ nop
 
-glabel KT_Rex_func_3330
+# logic 5: runs one or two sides; falls when it runs into an active trap
+glabel KT_Rex_logicRun
 /* 3330 */ lui    $gp, 0x0
 /* 3334 */ ori    $gp, $gp, 0x0
 /* 3338 */ nop
@@ -3635,7 +3665,7 @@ glabel KT_Rex_func_3330
 /* 33D8 */ lw     $t9, GOT_text($gp)
 /* 33DC */ or     $a0, $a3, $zero
 /* 33E0 */ addiu  $v1, $v1, %lo(bss_5C)
-/* 33E4 */ addiu  $t9, $t9, %lo(KT_Rex_func_FE4)
+/* 33E4 */ addiu  $t9, $t9, %lo(KT_Rex_moveAlongSide)
 /* 33E8 */ jalr   $t9
 /* 33EC */ lw     $a1, 0x0($v1)
 /* 33F0 */ lw     $gp, 0x18($sp)
@@ -3653,13 +3683,13 @@ glabel KT_Rex_func_3330
 /* 341C */ nop
 /* 3420 */ lw     $t9, GOT_text($gp)
 /* 3424 */ addiu  $a0, $zero, 0x2
-/* 3428 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3428 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 342C */ jalr   $t9
 /* 3430 */ nop
 /* 3434 */ lw     $gp, 0x18($sp)
 /* 3438 */ addiu  $a0, $zero, 0x6
 /* 343C */ lw     $t9, GOT_text($gp)
-/* 3440 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3440 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3444 */ jalr   $t9
 /* 3448 */ nop
 /* 344C */ lw     $gp, 0x18($sp)
@@ -3668,7 +3698,7 @@ glabel KT_Rex_func_3330
 .L3458:
 /* 3458 */ lw     $t9, GOT_text($gp)
 /* 345C */ lw     $a0, 0x28($sp)
-/* 3460 */ addiu  $t9, $t9, %lo(KT_Rex_func_EF0)
+/* 3460 */ addiu  $t9, $t9, %lo(KT_Rex_isInTrap)
 /* 3464 */ jalr   $t9
 /* 3468 */ nop
 /* 346C */ beqz   $v0, .L347C
@@ -3683,7 +3713,8 @@ glabel KT_Rex_func_3330
 /* 3488 */ jr     $ra
 /* 348C */ nop
 
-glabel KT_Rex_func_3490
+# logic 6: movement 5, then the next state from the stack
+glabel KT_Rex_logicEndRun
 /* 3490 */ lui    $gp, 0x0
 /* 3494 */ ori    $gp, $gp, 0x0
 /* 3498 */ nop
@@ -3708,7 +3739,7 @@ glabel KT_Rex_func_3490
 /* 34E0 */ beql   $t0, $zero, .L3508
 /* 34E4 */ or     $v0, $zero, $zero
 /* 34E8 */ lw     $t9, GOT_text($gp)
-/* 34EC */ addiu  $t9, $t9, %lo(KT_Rex_func_E88)
+/* 34EC */ addiu  $t9, $t9, %lo(KT_Rex_popState)
 /* 34F0 */ jalr   $t9
 /* 34F4 */ nop
 /* 34F8 */ lw     $gp, 0x18($sp)
@@ -3722,7 +3753,8 @@ glabel KT_Rex_func_3490
 /* 3510 */ jr     $ra
 /* 3514 */ nop
 
-glabel KT_Rex_func_3518
+# logic 7: movement 6, then 8
+glabel KT_Rex_logicFall
 /* 3518 */ lui    $gp, 0x0
 /* 351C */ ori    $gp, $gp, 0x0
 /* 3520 */ nop
@@ -3761,7 +3793,8 @@ glabel KT_Rex_func_3518
 /* 3598 */ jr     $ra
 /* 359C */ nop
 
-glabel KT_Rex_func_35A0
+# logic 8: can be hit (2 lives) for a time; the fourth such fall ends the fight
+glabel KT_Rex_logicLie
 /* 35A0 */ lui    $gp, 0x0
 /* 35A4 */ ori    $gp, $gp, 0x0
 /* 35A8 */ nop
@@ -3866,7 +3899,8 @@ glabel KT_Rex_func_35A0
 /* 3718 */ jr     $ra
 /* 371C */ nop
 
-glabel KT_Rex_func_3720
+# logic 9: after a hit raises the phase (bit 0x572), then logic 10
+glabel KT_Rex_logicGetUp
 /* 3720 */ lui    $gp, 0x0
 /* 3724 */ ori    $gp, $gp, 0x0
 /* 3728 */ nop
@@ -3938,7 +3972,8 @@ glabel KT_Rex_func_3720
 /* 3820 */ jr     $ra
 /* 3824 */ nop
 
-glabel KT_Rex_func_3828
+# logic 10: gait 2, runs at least 300 ticks and once more to the side where it fell
+glabel KT_Rex_logicCharge
 /* 3828 */ lui    $gp, 0x0
 /* 382C */ ori    $gp, $gp, 0x0
 /* 3830 */ nop
@@ -3992,7 +4027,7 @@ glabel KT_Rex_func_3828
 /* 38EC */ lw     $t9, GOT_text($gp)
 /* 38F0 */ or     $a0, $a3, $zero
 /* 38F4 */ or     $a1, $a2, $zero
-/* 38F8 */ addiu  $t9, $t9, %lo(KT_Rex_func_FE4)
+/* 38F8 */ addiu  $t9, $t9, %lo(KT_Rex_moveAlongSide)
 /* 38FC */ jalr   $t9
 /* 3900 */ sw     $t0, 0x24($sp)
 /* 3904 */ lw     $gp, 0x18($sp)
@@ -4000,7 +4035,7 @@ glabel KT_Rex_func_3828
 /* 390C */ lw     $t0, 0x24($sp)
 /* 3910 */ lw     $t9, GOT_text($gp)
 /* 3914 */ addiu  $a0, $zero, 0xA
-/* 3918 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3918 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 391C */ jalr   $t9
 /* 3920 */ nop
 /* 3924 */ lw     $gp, 0x18($sp)
@@ -4062,13 +4097,13 @@ glabel KT_Rex_func_3828
 /* 39F4 */ addiu  $t4, $t3, 0x1
 /* 39F8 */ sb     $t4, 0x101($a2)
 /* 39FC */ lw     $t5, 0x0($v0)
-/* 3A00 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3A00 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3A04 */ jalr   $t9
 /* 3A08 */ sb     $zero, 0xFD($t5)
 /* 3A0C */ lw     $gp, 0x18($sp)
 /* 3A10 */ addiu  $a0, $zero, 0x4
 /* 3A14 */ lw     $t9, GOT_text($gp)
-/* 3A18 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3A18 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3A1C */ jalr   $t9
 /* 3A20 */ nop
 /* 3A24 */ b      .L3A44
@@ -4076,7 +4111,7 @@ glabel KT_Rex_func_3828
 .L3A2C:
 /* 3A2C */ lw     $t9, GOT_text($gp)
 /* 3A30 */ addiu  $a0, $zero, 0x2
-/* 3A34 */ addiu  $t9, $t9, %lo(KT_Rex_func_E24)
+/* 3A34 */ addiu  $t9, $t9, %lo(KT_Rex_pushState)
 /* 3A38 */ jalr   $t9
 /* 3A3C */ nop
 /* 3A40 */ lw     $gp, 0x18($sp)
@@ -4107,7 +4142,8 @@ glabel KT_Rex_func_3828
 /* 3A98 */ jr     $ra
 /* 3A9C */ nop
 
-glabel KT_Rex_func_3AA0
+# logic 11: movement 3, then walks the other way round
+glabel KT_Rex_logicTurnBack
 /* 3AA0 */ lui    $gp, 0x0
 /* 3AA4 */ ori    $gp, $gp, 0x0
 /* 3AA8 */ nop
@@ -4181,7 +4217,7 @@ glabel KT_Rex_func_3AA0
 .L3BB0:
 /* 3BB0 */ lw     $t9, GOT_text($gp)
 /* 3BB4 */ lw     $a1, 0x0($v1)
-/* 3BB8 */ addiu  $t9, $t9, %lo(KT_Rex_func_C74)
+/* 3BB8 */ addiu  $t9, $t9, %lo(KT_Rex_getProgress)
 /* 3BBC */ jalr   $t9
 /* 3BC0 */ nop
 /* 3BC4 */ lw     $gp, 0x18($sp)

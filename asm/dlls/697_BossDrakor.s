@@ -38,15 +38,15 @@ dll_gp_relocs
     .word BossDrakor_control
     .word BossDrakor_print
     .word BossDrakor_free
-    .word BossDrakor_func_454
-    .word BossDrakor_func_55C
-    .word BossDrakor_func_768
-    .word BossDrakor_func_838
-    .word BossDrakor_func_8E0
-    .word BossDrakor_func_99C
-    .word BossDrakor_func_ABC
-    .word BossDrakor_func_BC8
-    .word BossDrakor_func_C54
+    .word BossDrakor_createLaser
+    .word BossDrakor_updateFight
+    .word BossDrakor_checkFireLaser
+    .word BossDrakor_checkHit
+    .word BossDrakor_setDiamondFree
+    .word BossDrakor_stateAttack
+    .word BossDrakor_stateHurt
+    .word BossDrakor_logicAttack
+    .word BossDrakor_logicHurt
 dll_data_relocs
 dll_got_end
 
@@ -64,10 +64,10 @@ glabel BossDrakor_func_0
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
 /* 0028 */ lw     $t9, GOT_text($gp)
-/* 002C */ addiu  $t6, $t6, %lo(BossDrakor_func_99C)
-/* 0030 */ addiu  $t7, $t7, %lo(BossDrakor_func_ABC)
-/* 0034 */ addiu  $t8, $t8, %lo(BossDrakor_func_BC8)
-/* 0038 */ addiu  $t9, $t9, %lo(BossDrakor_func_C54)
+/* 002C */ addiu  $t6, $t6, %lo(BossDrakor_stateAttack)
+/* 0030 */ addiu  $t7, $t7, %lo(BossDrakor_stateHurt)
+/* 0034 */ addiu  $t8, $t8, %lo(BossDrakor_logicAttack)
+/* 0038 */ addiu  $t9, $t9, %lo(BossDrakor_logicHurt)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x0($v1)
@@ -134,7 +134,7 @@ glabel BossDrakor_setup
 /* 0118 */ lw     $a0, 0x38($sp)
 /* 011C */ lw     $t1, GOT_text($gp)
 /* 0120 */ addiu  $t2, $zero, 0x64
-/* 0124 */ addiu  $t1, $t1, %lo(BossDrakor_func_50C)
+/* 0124 */ addiu  $t1, $t1, %lo(BossDrakor_seqCallback)
 /* 0128 */ sw     $t1, 0xBC($a0)
 /* 012C */ sh     $zero, 0x26C($v1)
 /* 0130 */ sh     $zero, 0x268($v1)
@@ -189,7 +189,7 @@ glabel BossDrakor_control
 /* 01E0 */ nop
 /* 01E4 */ lw     $t9, GOT_text($gp)
 /* 01E8 */ or     $a0, $s1, $zero
-/* 01EC */ addiu  $t9, $t9, %lo(BossDrakor_func_454)
+/* 01EC */ addiu  $t9, $t9, %lo(BossDrakor_createLaser)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x20($sp)
@@ -197,7 +197,7 @@ glabel BossDrakor_control
 /* 01FC */ lw     $t9, GOT_text($gp)
 /* 0200 */ or     $a0, $s1, $zero
 /* 0204 */ or     $a1, $s0, $zero
-/* 0208 */ addiu  $t9, $t9, %lo(BossDrakor_func_838)
+/* 0208 */ addiu  $t9, $t9, %lo(BossDrakor_checkHit)
 /* 020C */ jalr   $t9
 /* 0210 */ or     $a2, $s0, $zero
 /* 0214 */ lw     $gp, 0x20($sp)
@@ -205,7 +205,7 @@ glabel BossDrakor_control
 /* 021C */ or     $a1, $s0, $zero
 /* 0220 */ lw     $t9, GOT_text($gp)
 /* 0224 */ or     $a2, $s0, $zero
-/* 0228 */ addiu  $t9, $t9, %lo(BossDrakor_func_55C)
+/* 0228 */ addiu  $t9, $t9, %lo(BossDrakor_updateFight)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x20($sp)
@@ -363,7 +363,8 @@ glabel BossDrakor_getStateSize
 /* 044C */ jr     $ra
 /* 0450 */ nop
 
-glabel BossDrakor_func_454
+# creates BossDrakor_Lase (0x4ED) at its own place
+glabel BossDrakor_createLaser
 /* 0454 */ lui    $gp, 0x0
 /* 0458 */ ori    $gp, $gp, 0x0
 /* 045C */ nop
@@ -411,7 +412,8 @@ glabel BossDrakor_func_454
 /* 0504 */ jr     $ra
 /* 0508 */ addiu  $sp, $sp, 0x30
 
-glabel BossDrakor_func_50C
+# sequence callback; sets flag 2, goes over the events without using them
+glabel BossDrakor_seqCallback
 /* 050C */ sw     $a1, 0x4($sp)
 /* 0510 */ sw     $a3, 0xC($sp)
 /* 0514 */ lw     $v1, 0xB8($a0)
@@ -435,7 +437,8 @@ glabel BossDrakor_func_50C
 /* 0554 */ jr     $ra
 /* 0558 */ nop
 
-glabel BossDrakor_func_55C
+# start sequence, target = player, objfsaUpdate, then the laser event
+glabel BossDrakor_updateFight
 /* 055C */ lui    $gp, 0x0
 /* 0560 */ ori    $gp, $gp, 0x0
 /* 0564 */ nop
@@ -559,7 +562,7 @@ glabel BossDrakor_func_55C
 /* 072C */ lw     $t9, GOT_text($gp)
 /* 0730 */ lw     $t2, 0x3AC($t1)
 /* 0734 */ or     $a2, $s2, $zero
-/* 0738 */ addiu  $t9, $t9, %lo(BossDrakor_func_768)
+/* 0738 */ addiu  $t9, $t9, %lo(BossDrakor_checkFireLaser)
 /* 073C */ sw     $t2, 0xC0($s0)
 /* 0740 */ lw     $a1, 0x3C($sp)
 /* 0744 */ jalr   $t9
@@ -573,7 +576,8 @@ glabel BossDrakor_func_55C
 /* 0760 */ jr     $ra
 /* 0764 */ addiu  $sp, $sp, 0x38
 
-glabel BossDrakor_func_768
+# animation event 0x40 calls the laser's export 7 with 0x78 and 0xF0
+glabel BossDrakor_checkFireLaser
 /* 0768 */ lui    $gp, 0x0
 /* 076C */ ori    $gp, $gp, 0x0
 /* 0770 */ nop
@@ -630,7 +634,8 @@ glabel BossDrakor_func_768
 /* 0830 */ jr     $ra
 /* 0834 */ nop
 
-glabel BossDrakor_func_838
+# a hit by anything but asteroid or flat rock: logic 1 and frees the diamond
+glabel BossDrakor_checkHit
 /* 0838 */ lui    $gp, 0x0
 /* 083C */ ori    $gp, $gp, 0x0
 /* 0840 */ nop
@@ -665,7 +670,7 @@ glabel BossDrakor_func_838
 /* 08B4 */ lw     $t9, GOT_text($gp)
 /* 08B8 */ sh     $v0, 0x268($v1)
 /* 08BC */ lw     $t0, 0x34($sp)
-/* 08C0 */ addiu  $t9, $t9, %lo(BossDrakor_func_8E0)
+/* 08C0 */ addiu  $t9, $t9, %lo(BossDrakor_setDiamondFree)
 /* 08C4 */ jalr   $t9
 /* 08C8 */ sh     $zero, 0x6($t0)
 /* 08CC */ lw     $gp, 0x18($sp)
@@ -676,7 +681,8 @@ glabel BossDrakor_func_838
 /* 08D8 */ jr     $ra
 /* 08DC */ nop
 
-glabel BossDrakor_func_8E0
+# finds BossDrakorLevel (0x366) and calls its export 7
+glabel BossDrakor_setDiamondFree
 /* 08E0 */ lui    $gp, 0x0
 /* 08E4 */ ori    $gp, $gp, 0x0
 /* 08E8 */ nop
@@ -728,7 +734,8 @@ glabel BossDrakor_func_8E0
 /* 0994 */ jr     $ra
 /* 0998 */ nop
 
-glabel BossDrakor_func_99C
+# movement 0: animations of the 8-step list data_50, turns the head to the player
+glabel BossDrakor_stateAttack
 /* 099C */ lui    $gp, 0x0
 /* 09A0 */ ori    $gp, $gp, 0x0
 /* 09A4 */ nop
@@ -805,7 +812,8 @@ glabel BossDrakor_func_99C
 /* 0AB4 */ jr     $ra
 /* 0AB8 */ nop
 
-glabel BossDrakor_func_ABC
+# movement 1: animations of the 13-step list data_0 (7, 7, 8, 7, 8 ...)
+glabel BossDrakor_stateHurt
 /* 0ABC */ lui    $gp, 0x0
 /* 0AC0 */ ori    $gp, $gp, 0x0
 /* 0AC4 */ nop
@@ -877,7 +885,8 @@ glabel BossDrakor_func_ABC
 /* 0BC0 */ jr     $ra
 /* 0BC4 */ nop
 
-glabel BossDrakor_func_BC8
+# logic 0: next of the 8 steps when an animation is over
+glabel BossDrakor_logicAttack
 /* 0BC8 */ lui    $gp, 0x0
 /* 0BCC */ ori    $gp, $gp, 0x0
 /* 0BD0 */ nop
@@ -917,7 +926,8 @@ glabel BossDrakor_func_BC8
 /* 0C4C */ jr     $ra
 /* 0C50 */ nop
 
-glabel BossDrakor_func_C54
+# logic 1: 13 animation steps, then ties the diamond again and goes back to logic 0
+glabel BossDrakor_logicHurt
 /* 0C54 */ lui    $gp, 0x0
 /* 0C58 */ ori    $gp, $gp, 0x0
 /* 0C5C */ nop
@@ -951,7 +961,7 @@ glabel BossDrakor_func_C54
 /* 0CC8 */ lw     $t9, GOT_text($gp)
 /* 0CCC */ or     $a0, $zero, $zero
 /* 0CD0 */ sw     $v1, 0x20($sp)
-/* 0CD4 */ addiu  $t9, $t9, %lo(BossDrakor_func_8E0)
+/* 0CD4 */ addiu  $t9, $t9, %lo(BossDrakor_setDiamondFree)
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
 /* 0CE0 */ lw     $v1, 0x20($sp)

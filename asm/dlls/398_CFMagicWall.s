@@ -29,7 +29,7 @@ dll_gp_relocs
     .word CFMagicWall_control
     .word CFMagicWall_print
     .word CFMagicWall_free
-    .word CFMagicWall_func_384
+    .word CFMagicWall_setBlockAlpha
 dll_data_relocs
 dll_got_end
 
@@ -220,7 +220,7 @@ glabel CFMagicWall_control
 /* 0290 */ lw     $t9, GOT_text($gp)
 /* 0294 */ lw     $t8, 0x44($sp)
 /* 0298 */ or     $a0, $s0, $zero
-/* 029C */ addiu  $t9, $t9, %lo(CFMagicWall_func_384)
+/* 029C */ addiu  $t9, $t9, %lo(CFMagicWall_setBlockAlpha)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ lbu    $a2, 0x18($t8)
 /* 02A8 */ lw     $gp, 0x18($sp)
@@ -295,7 +295,8 @@ glabel CFMagicWall_getStateSize
 /* 037C */ jr     $ra
 /* 0380 */ nop
 
-glabel CFMagicWall_func_384
+# Writes an alpha value to all vertices of the block's shapes with a given number.
+glabel CFMagicWall_setBlockAlpha
 /* 0384 */ lui    $gp, 0x0
 /* 0388 */ ori    $gp, $gp, 0x0
 /* 038C */ nop

@@ -12,7 +12,7 @@ dll_export CFWallPieaces_print  # 3
 dll_export CFWallPieaces_free  # 4
 dll_export CFWallPieaces_getModelFlags  # 5
 dll_export CFWallPieaces_getStateSize  # 6
-dll_export CFWallPieaces_func_554  # 7
+dll_export CFWallPieaces_getState  # 7
 dll_header_end
 
 dll_got
@@ -24,11 +24,11 @@ got_import mathRnd, 0x20
 dll_gp_relocs
     .word CFWallPieaces_setup
     .word CFWallPieaces_control
-    .word CFWallPieaces_func_16C
-    .word CFWallPieaces_func_1E0
+    .word CFWallPieaces_updateFade
+    .word CFWallPieaces_updateMotion
     .word CFWallPieaces_print
-    .word CFWallPieaces_func_564
-    .word CFWallPieaces_func_804
+    .word CFWallPieaces_initMotion
+    .word CFWallPieaces_init
 dll_data_relocs
 dll_got_end
 
@@ -56,7 +56,7 @@ glabel CFWallPieaces_setup
 /* 0034 */ lw     $t9, GOT_text($gp)
 /* 0038 */ lw     $a3, 0xB8($a0)
 /* 003C */ sb     $t6, 0xAD($a0)
-/* 0040 */ addiu  $t9, $t9, %lo(CFWallPieaces_func_804)
+/* 0040 */ addiu  $t9, $t9, %lo(CFWallPieaces_init)
 /* 0044 */ sw     $a1, 0x2C($sp)
 /* 0048 */ jalr   $t9
 /* 004C */ sw     $a3, 0x24($sp)
@@ -115,7 +115,7 @@ glabel CFWallPieaces_control
 /* 0108 */ lw     $t9, GOT_text($gp)
 /* 010C */ sw     $a0, 0x28($sp)
 /* 0110 */ sw     $a1, 0x24($sp)
-/* 0114 */ addiu  $t9, $t9, %lo(CFWallPieaces_func_1E0)
+/* 0114 */ addiu  $t9, $t9, %lo(CFWallPieaces_updateMotion)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x18($sp)
@@ -126,7 +126,7 @@ glabel CFWallPieaces_control
 .L134:
 /* 0134 */ lw     $t9, GOT_text($gp)
 /* 0138 */ sw     $a1, 0x24($sp)
-/* 013C */ addiu  $t9, $t9, %lo(CFWallPieaces_func_16C)
+/* 013C */ addiu  $t9, $t9, %lo(CFWallPieaces_updateFade)
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x18($sp)
@@ -140,7 +140,8 @@ glabel CFWallPieaces_control
 /* 0164 */ jr     $ra
 /* 0168 */ nop
 
-glabel CFWallPieaces_func_16C
+# Lifetime: fades during the last 255 ticks, then hides the piece.
+glabel CFWallPieaces_updateFade
 /* 016C */ lui    $gp, 0x0
 /* 0170 */ ori    $gp, $gp, 0x0
 /* 0174 */ nop
@@ -173,7 +174,8 @@ glabel CFWallPieaces_func_16C
 /* 01D8 */ jr     $ra
 /* 01DC */ nop
 
-glabel CFWallPieaces_func_1E0
+# Flight, spin and bounce with half the speed; true when it lies still.
+glabel CFWallPieaces_updateMotion
 /* 01E0 */ lui    $gp, 0x0
 /* 01E4 */ ori    $gp, $gp, 0x0
 /* 01E8 */ nop
@@ -420,14 +422,16 @@ glabel CFWallPieaces_getStateSize
 /* 054C */ jr     $ra
 /* 0550 */ nop
 
+# Export: state byte 0x69 (1 = flying, 2 = gone).
 # export 7
-glabel CFWallPieaces_func_554
+glabel CFWallPieaces_getState
 /* 0554 */ lw     $v1, 0xB8($a0)
 /* 0558 */ lbu    $v0, 0x69($v1)
 /* 055C */ jr     $ra
 /* 0560 */ nop
 
-glabel CFWallPieaces_func_564
+# Reads position, speed, spin, floor and lifetime from the placement.
+glabel CFWallPieaces_initMotion
 /* 0564 */ lui    $gp, 0x0
 /* 0568 */ ori    $gp, $gp, 0x0
 /* 056C */ nop
@@ -601,7 +605,8 @@ glabel CFWallPieaces_func_564
 /* 07FC */ jr     $ra
 /* 0800 */ addiu  $sp, $sp, 0x38
 
-glabel CFWallPieaces_func_804
+# Moves the vertices of the model so that its centre is the origin, then initMotion.
+glabel CFWallPieaces_init
 /* 0804 */ lui    $gp, 0x0
 /* 0808 */ ori    $gp, $gp, 0x0
 /* 080C */ nop
@@ -737,7 +742,7 @@ glabel CFWallPieaces_func_804
 /* 09E4 */ swc1   $f4, 0xC($s0)
 /* 09E8 */ swc1   $f6, 0x10($s0)
 /* 09EC */ swc1   $f8, 0x14($s0)
-/* 09F0 */ addiu  $t9, $t9, %lo(CFWallPieaces_func_564)
+/* 09F0 */ addiu  $t9, $t9, %lo(CFWallPieaces_initMotion)
 /* 09F4 */ lw     $a2, 0x24($sp)
 /* 09F8 */ lw     $a0, 0x20($sp)
 /* 09FC */ jalr   $t9

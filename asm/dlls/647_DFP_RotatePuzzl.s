@@ -27,8 +27,8 @@ dll_gp_relocs
     .word DFP_RotatePuzzl_setup
     .word DFP_RotatePuzzl_control
     .word DFP_RotatePuzzl_free
-    .word DFP_RotatePuzzl_func_7A0
-    .word DFP_RotatePuzzl_func_8A0
+    .word DFP_RotatePuzzl_createEmitter
+    .word DFP_RotatePuzzl_checkBeam
 dll_data_relocs
 dll_got_end
 
@@ -96,7 +96,7 @@ glabel DFP_RotatePuzzl_setup
 /* 00CC */ lw     $t9, GOT_text($gp)
 /* 00D0 */ or     $a0, $s1, $zero
 /* 00D4 */ andi   $a1, $s0, 0xFF
-/* 00D8 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_func_7A0)
+/* 00D8 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_createEmitter)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ addiu  $s0, $s0, 0x1
@@ -330,7 +330,7 @@ glabel DFP_RotatePuzzl_control
 /* 0440 */ lw     $t9, GOT_text($gp)
 /* 0444 */ or     $a0, $s3, $zero
 /* 0448 */ or     $a1, $zero, $zero
-/* 044C */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_func_8A0)
+/* 044C */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_checkBeam)
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x38($sp)
@@ -370,7 +370,7 @@ glabel DFP_RotatePuzzl_control
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ or     $a0, $s3, $zero
 /* 04DC */ addiu  $a1, $zero, 0x1
-/* 04E0 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_func_8A0)
+/* 04E0 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_checkBeam)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x38($sp)
@@ -410,7 +410,7 @@ glabel DFP_RotatePuzzl_control
 /* 0568 */ lw     $t9, GOT_text($gp)
 /* 056C */ or     $a0, $s3, $zero
 /* 0570 */ addiu  $a1, $zero, 0x2
-/* 0574 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_func_8A0)
+/* 0574 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_checkBeam)
 /* 0578 */ jalr   $t9
 /* 057C */ nop
 /* 0580 */ lw     $gp, 0x38($sp)
@@ -450,7 +450,7 @@ glabel DFP_RotatePuzzl_control
 /* 05FC */ lw     $t9, GOT_text($gp)
 /* 0600 */ or     $a0, $s3, $zero
 /* 0604 */ addiu  $a1, $zero, 0x3
-/* 0608 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_func_8A0)
+/* 0608 */ addiu  $t9, $t9, %lo(DFP_RotatePuzzl_checkBeam)
 /* 060C */ jalr   $t9
 /* 0610 */ nop
 /* 0614 */ lw     $gp, 0x38($sp)
@@ -576,7 +576,8 @@ glabel DFP_RotatePuzzl_func_784
 /* 0798 */ jr     $ra
 /* 079C */ nop
 
-glabel DFP_RotatePuzzl_func_7A0
+# creates one of the four FXEmit objects (0xD4) that turn with it
+glabel DFP_RotatePuzzl_createEmitter
 /* 07A0 */ lui    $gp, 0x0
 /* 07A4 */ ori    $gp, $gp, 0x0
 /* 07A8 */ nop
@@ -642,7 +643,8 @@ glabel DFP_RotatePuzzl_func_7A0
 /* 0898 */ jr     $ra
 /* 089C */ addiu  $sp, $sp, 0x28
 
-glabel DFP_RotatePuzzl_func_8A0
+# for one of four sides: deletes the emitter that is turned there and counts it
+glabel DFP_RotatePuzzl_checkBeam
 /* 08A0 */ lui    $gp, 0x0
 /* 08A4 */ ori    $gp, $gp, 0x0
 /* 08A8 */ nop

@@ -41,30 +41,31 @@ got_import joyMaskButtons, 0x68
 got_import gDLL_animseq, 0x6C
 got_import func_8002394C, 0x70
 dll_gp_relocs
-    .word SC_lightfoot_func_0
+    .word SC_lightfoot_initStates
     .word SC_lightfoot_ctor
     .word SC_lightfoot_setup
     .word SC_lightfoot_control
     .word SC_lightfoot_print
     .word SC_lightfoot_free
-    .word SC_lightfoot_func_570
-    .word SC_lightfoot_func_704
-    .word SC_lightfoot_func_A74
-    .word SC_lightfoot_func_C08
-    .word SC_lightfoot_func_DA0
-    .word SC_lightfoot_func_F6C
-    .word SC_lightfoot_func_13A4
-    .word SC_lightfoot_func_154C
-    .word SC_lightfoot_func_16A0
-    .word SC_lightfoot_func_1888
-    .word SC_lightfoot_func_19EC
-    .word SC_lightfoot_func_1B8C
+    .word SC_lightfoot_updateFsm
+    .word SC_lightfoot_playEventSounds
+    .word SC_lightfoot_throwObject
+    .word SC_lightfoot_stateIdle
+    .word SC_lightfoot_stateTurn
+    .word SC_lightfoot_stateFlee
+    .word SC_lightfoot_stateAnimList
+    .word SC_lightfoot_stateIdleAtHome
+    .word SC_lightfoot_stateRunAbout
+    .word SC_lightfoot_logicAvoidPlayer
+    .word SC_lightfoot_logicTalk
+    .word SC_lightfoot_logicWork
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SC_lightfoot_func_0
+# Fills the tables of six animation and three logic states.
+glabel SC_lightfoot_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -81,15 +82,15 @@ glabel SC_lightfoot_func_0
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
 /* 003C */ lw     $t4, GOT_text($gp)
-/* 0040 */ addiu  $t6, $t6, %lo(SC_lightfoot_func_C08)
-/* 0044 */ addiu  $t7, $t7, %lo(SC_lightfoot_func_DA0)
-/* 0048 */ addiu  $t8, $t8, %lo(SC_lightfoot_func_F6C)
-/* 004C */ addiu  $t9, $t9, %lo(SC_lightfoot_func_13A4)
-/* 0050 */ addiu  $t0, $t0, %lo(SC_lightfoot_func_154C)
-/* 0054 */ addiu  $t1, $t1, %lo(SC_lightfoot_func_16A0)
-/* 0058 */ addiu  $t2, $t2, %lo(SC_lightfoot_func_1888)
-/* 005C */ addiu  $t3, $t3, %lo(SC_lightfoot_func_19EC)
-/* 0060 */ addiu  $t4, $t4, %lo(SC_lightfoot_func_1B8C)
+/* 0040 */ addiu  $t6, $t6, %lo(SC_lightfoot_stateIdle)
+/* 0044 */ addiu  $t7, $t7, %lo(SC_lightfoot_stateTurn)
+/* 0048 */ addiu  $t8, $t8, %lo(SC_lightfoot_stateFlee)
+/* 004C */ addiu  $t9, $t9, %lo(SC_lightfoot_stateAnimList)
+/* 0050 */ addiu  $t0, $t0, %lo(SC_lightfoot_stateIdleAtHome)
+/* 0054 */ addiu  $t1, $t1, %lo(SC_lightfoot_stateRunAbout)
+/* 0058 */ addiu  $t2, $t2, %lo(SC_lightfoot_logicAvoidPlayer)
+/* 005C */ addiu  $t3, $t3, %lo(SC_lightfoot_logicTalk)
+/* 0060 */ addiu  $t4, $t4, %lo(SC_lightfoot_logicWork)
 /* 0064 */ sw     $t6, 0x0($v0)
 /* 0068 */ sw     $t7, 0x4($v0)
 /* 006C */ sw     $t8, 0x8($v0)
@@ -111,7 +112,7 @@ glabel SC_lightfoot_ctor
 /* 00A4 */ sw     $gp, 0x18($sp)
 /* 00A8 */ sw     $a0, 0x20($sp)
 /* 00AC */ lw     $t9, GOT_text($gp)
-/* 00B0 */ addiu  $t9, $t9, %lo(SC_lightfoot_func_0)
+/* 00B0 */ addiu  $t9, $t9, %lo(SC_lightfoot_initStates)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x18($sp)
@@ -164,7 +165,7 @@ glabel SC_lightfoot_setup
 /* 0160 */ lw     $t0, GOT_text($gp)
 /* 0164 */ addiu  $t2, $zero, 0x4
 /* 0168 */ addiu  $t3, $zero, 0x2
-/* 016C */ addiu  $t0, $t0, %lo(SC_lightfoot_func_538)
+/* 016C */ addiu  $t0, $t0, %lo(SC_lightfoot_seqCallback)
 /* 0170 */ bne    $t1, $at, .L198
 /* 0174 */ sw     $t0, 0xBC($s1)
 /* 0178 */ sh     $t2, 0x26C($s0)
@@ -241,7 +242,7 @@ glabel SC_lightfoot_control
 /* 0278 */ lw     $t9, GOT_text($gp)
 /* 027C */ sw     $a0, 0x28($sp)
 /* 0280 */ sw     $a1, 0x24($sp)
-/* 0284 */ addiu  $t9, $t9, %lo(SC_lightfoot_func_A74)
+/* 0284 */ addiu  $t9, $t9, %lo(SC_lightfoot_throwObject)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $a0, 0x28($sp)
@@ -264,7 +265,7 @@ glabel SC_lightfoot_control
 /* 02D0 */ lw     $a1, 0x24($sp)
 /* 02D4 */ lw     $t9, GOT_text($gp)
 /* 02D8 */ or     $a2, $a1, $zero
-/* 02DC */ addiu  $t9, $t9, %lo(SC_lightfoot_func_570)
+/* 02DC */ addiu  $t9, $t9, %lo(SC_lightfoot_updateFsm)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x18($sp)
@@ -435,7 +436,8 @@ glabel SC_lightfoot_getStateSize
 /* 0530 */ jr     $ra
 /* 0534 */ nop
 
-glabel SC_lightfoot_func_538
+# Holds the sequence while a field of the baddie state (0x3B4) is not 0.
+glabel SC_lightfoot_seqCallback
 /* 0538 */ sw     $a1, 0x4($sp)
 /* 053C */ sw     $a2, 0x8($sp)
 /* 0540 */ sw     $a3, 0xC($sp)
@@ -452,7 +454,8 @@ glabel SC_lightfoot_func_538
 /* 0568 */ jr     $ra
 /* 056C */ nop
 
-glabel SC_lightfoot_func_570
+# Finds angle and distance to the player and runs the state machine.
+glabel SC_lightfoot_updateFsm
 /* 0570 */ lui    $gp, 0x0
 /* 0574 */ ori    $gp, $gp, 0x0
 /* 0578 */ nop
@@ -546,7 +549,7 @@ glabel SC_lightfoot_func_570
 /* 06D4 */ lw     $t9, GOT_text($gp)
 /* 06D8 */ or     $a1, $s1, $zero
 /* 06DC */ sw     $t0, 0xC0($s0)
-/* 06E0 */ addiu  $t9, $t9, %lo(SC_lightfoot_func_704)
+/* 06E0 */ addiu  $t9, $t9, %lo(SC_lightfoot_playEventSounds)
 /* 06E4 */ jalr   $t9
 /* 06E8 */ nop
 /* 06EC */ lw     $gp, 0x28($sp)
@@ -556,7 +559,8 @@ glabel SC_lightfoot_func_570
 /* 06FC */ jr     $ra
 /* 0700 */ addiu  $sp, $sp, 0x38
 
-glabel SC_lightfoot_func_704
+# Sounds 0x78F to 0x792 and 0x243 by animation events; event 0x800 hits the player.
+glabel SC_lightfoot_playEventSounds
 /* 0704 */ lui    $gp, 0x0
 /* 0708 */ ori    $gp, $gp, 0x0
 /* 070C */ nop
@@ -788,7 +792,8 @@ glabel SC_lightfoot_func_704
 /* 0A6C */ jr     $ra
 /* 0A70 */ addiu  $sp, $sp, 0x40
 
-glabel SC_lightfoot_func_A74
+# Creates one of two objects and throws it to where the player is.
+glabel SC_lightfoot_throwObject
 /* 0A74 */ lui    $gp, 0x0
 /* 0A78 */ ori    $gp, $gp, 0x0
 /* 0A7C */ nop
@@ -894,7 +899,8 @@ glabel SC_lightfoot_func_A74
 /* 0C00 */ jr     $ra
 /* 0C04 */ nop
 
-glabel SC_lightfoot_func_C08
+# Plays one of seven random animations and looks at the player.
+glabel SC_lightfoot_stateIdle
 /* 0C08 */ lui    $gp, 0x0
 /* 0C0C */ ori    $gp, $gp, 0x0
 /* 0C10 */ nop
@@ -1003,7 +1009,8 @@ glabel SC_lightfoot_func_C08
 /* 0D98 */ jr     $ra
 /* 0D9C */ nop
 
-glabel SC_lightfoot_func_DA0
+# Turns to the player (animations 0x10 and 0x11).
+glabel SC_lightfoot_stateTurn
 /* 0DA0 */ lui    $gp, 0x0
 /* 0DA4 */ ori    $gp, $gp, 0x0
 /* 0DA8 */ nop
@@ -1126,7 +1133,8 @@ glabel SC_lightfoot_func_DA0
 /* 0F64 */ jr     $ra
 /* 0F68 */ addiu  $sp, $sp, 0x40
 
-glabel SC_lightfoot_func_F6C
+# Runs from the player and turns away from walls; removes itself after a time if told.
+glabel SC_lightfoot_stateFlee
 /* 0F6C */ lui    $gp, 0x0
 /* 0F70 */ ori    $gp, $gp, 0x0
 /* 0F74 */ nop
@@ -1417,7 +1425,8 @@ glabel SC_lightfoot_func_F6C
 /* 139C */ jr     $ra
 /* 13A0 */ nop
 
-glabel SC_lightfoot_func_13A4
+# Plays 13 animations in order at its place, sets its bit, then state 4.
+glabel SC_lightfoot_stateAnimList
 /* 13A4 */ lui    $gp, 0x0
 /* 13A8 */ ori    $gp, $gp, 0x0
 /* 13AC */ nop
@@ -1532,7 +1541,8 @@ glabel SC_lightfoot_func_13A4
 /* 1544 */ jr     $ra
 /* 1548 */ addiu  $sp, $sp, 0x38
 
-glabel SC_lightfoot_func_154C
+# Back at its placement; one of four random animations.
+glabel SC_lightfoot_stateIdleAtHome
 /* 154C */ lui    $gp, 0x0
 /* 1550 */ ori    $gp, $gp, 0x0
 /* 1554 */ nop
@@ -1622,7 +1632,8 @@ glabel SC_lightfoot_func_154C
 /* 1698 */ jr     $ra
 /* 169C */ addiu  $sp, $sp, 0x38
 
-glabel SC_lightfoot_func_16A0
+# Cries out, turns about 195 degrees left or right and runs.
+glabel SC_lightfoot_stateRunAbout
 /* 16A0 */ lui    $gp, 0x0
 /* 16A4 */ ori    $gp, $gp, 0x0
 /* 16A8 */ nop
@@ -1752,7 +1763,8 @@ glabel SC_lightfoot_func_16A0
 /* 1880 */ jr     $ra
 /* 1884 */ nop
 
-glabel SC_lightfoot_func_1888
+# Idle, turn or flee by the distance; bit 0x61C leads to logicTalk.
+glabel SC_lightfoot_logicAvoidPlayer
 /* 1888 */ lui    $gp, 0x0
 /* 188C */ ori    $gp, $gp, 0x0
 /* 1890 */ nop
@@ -1850,7 +1862,8 @@ glabel SC_lightfoot_func_1888
 /* 19E4 */ jr     $ra
 /* 19E8 */ nop
 
-glabel SC_lightfoot_func_19EC
+# Turns to the player; when activated plays sequences 0 to 2 in turn.
+glabel SC_lightfoot_logicTalk
 /* 19EC */ lui    $gp, 0x0
 /* 19F0 */ ori    $gp, $gp, 0x0
 /* 19F4 */ nop
@@ -1964,7 +1977,8 @@ glabel SC_lightfoot_func_19EC
 /* 1B84 */ jr     $ra
 /* 1B88 */ nop
 
-glabel SC_lightfoot_func_1B8C
+# Runs its animation list by a bit; at another bit runs about six times and vanishes.
+glabel SC_lightfoot_logicWork
 /* 1B8C */ lui    $gp, 0x0
 /* 1B90 */ ori    $gp, $gp, 0x0
 /* 1B94 */ nop

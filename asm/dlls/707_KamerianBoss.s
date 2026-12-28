@@ -44,16 +44,16 @@ got_import texDrawRectsScaled, 0x74
 got_import objGetAttachPoint, 0x78
 got_import objRemoveFromGroup, 0x7C
 dll_gp_relocs
-    .word KamerianBoss_func_18
-    .word KamerianBoss_func_84
-    .word KamerianBoss_func_B8
-    .word KamerianBoss_func_1B4
+    .word KamerianBoss_enableHitSphere
+    .word KamerianBoss_disableHitSphere
+    .word KamerianBoss_createEmitter
+    .word KamerianBoss_shoot
     .word KamerianBoss_setup
     .word KamerianBoss_func_558
-    .word KamerianBoss_func_7C0
-    .word KamerianBoss_func_A0C
-    .word KamerianBoss_func_CBC
-    .word KamerianBoss_func_E94
+    .word KamerianBoss_attackFlame
+    .word KamerianBoss_attackAcid
+    .word KamerianBoss_updateTextures
+    .word KamerianBoss_moveEmitter
     .word KamerianBoss_control
     .word KamerianBoss_print
     .word KamerianBoss_free
@@ -72,7 +72,8 @@ glabel KamerianBoss_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
-glabel KamerianBoss_func_18
+# sets the size of hit sphere 0-2 in the model (0x18, 0x18, 0x2C) at the end of an opening animation
+glabel KamerianBoss_enableHitSphere
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -104,7 +105,8 @@ glabel KamerianBoss_func_18
 /* 007C */ jr     $ra
 /* 0080 */ addiu  $sp, $sp, 0x8
 
-glabel KamerianBoss_func_84
+# sets the size of hit sphere n in the model to 0
+glabel KamerianBoss_disableHitSphere
 /* 0084 */ lui    $gp, 0x0
 /* 0088 */ ori    $gp, $gp, 0x0
 /* 008C */ nop
@@ -119,7 +121,8 @@ glabel KamerianBoss_func_84
 /* 00B0 */ jr     $ra
 /* 00B4 */ nop
 
-glabel KamerianBoss_func_B8
+# creates an FXEmit (0xD4) for the given particle number
+glabel KamerianBoss_createEmitter
 /* 00B8 */ lui    $gp, 0x0
 /* 00BC */ ori    $gp, $gp, 0x0
 /* 00C0 */ nop
@@ -185,7 +188,8 @@ glabel KamerianBoss_func_B8
 /* 01AC */ jr     $ra
 /* 01B0 */ nop
 
-glabel KamerianBoss_func_1B4
+# creates a projectile with direction, pitch and speed
+glabel KamerianBoss_shoot
 /* 01B4 */ lui    $gp, 0x0
 /* 01B8 */ ori    $gp, $gp, 0x0
 /* 01BC */ nop
@@ -336,7 +340,7 @@ glabel KamerianBoss_setup
 /* 03F0 */ lw     $at, GOT_data($gp)
 /* 03F4 */ lw     $t9, GOT_text($gp)
 /* 03F8 */ lw     $t5, 0x0($t4)
-/* 03FC */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 03FC */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 0400 */ sw     $t5, %lo(data_8)($at)
 /* 0404 */ lw     $at, GOT_bss($gp)
 /* 0408 */ jalr   $t9
@@ -344,13 +348,13 @@ glabel KamerianBoss_setup
 /* 0410 */ lw     $gp, 0x48($sp)
 /* 0414 */ or     $a0, $zero, $zero
 /* 0418 */ lw     $t9, GOT_text($gp)
-/* 041C */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 041C */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $gp, 0x48($sp)
 /* 042C */ addiu  $a0, $zero, 0x1
 /* 0430 */ lw     $t9, GOT_text($gp)
-/* 0434 */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 0434 */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
 /* 0440 */ lw     $gp, 0x48($sp)
@@ -400,7 +404,7 @@ glabel KamerianBoss_setup
 /* 04E4 */ addiu  $t6, $zero, 0x691
 /* 04E8 */ sw     $t6, 0x10($sp)
 /* 04EC */ add.s  $f18, $f16, $f20
-/* 04F0 */ addiu  $t9, $t9, %lo(KamerianBoss_func_B8)
+/* 04F0 */ addiu  $t9, $t9, %lo(KamerianBoss_createEmitter)
 /* 04F4 */ or     $a0, $s4, $zero
 /* 04F8 */ add.s  $f10, $f6, $f8
 /* 04FC */ mfc1   $a2, $f18
@@ -594,7 +598,8 @@ glabel KamerianBoss_func_558
 /* 07B8 */ jr     $ra
 /* 07BC */ addiu  $sp, $sp, 0xA8
 
-glabel KamerianBoss_func_7C0
+# animation 9 every 270-372 ticks, shoots KamerianFlame (0x4E3) at the player's path
+glabel KamerianBoss_attackFlame
 /* 07C0 */ lui    $gp, 0x0
 /* 07C4 */ ori    $gp, $gp, 0x0
 /* 07C8 */ nop
@@ -687,7 +692,7 @@ glabel KamerianBoss_func_7C0
 /* 0924 */ lh     $t3, 0x42($sp)
 /* 0928 */ lwc1   $f8, %lo(ro_34)($at)
 /* 092C */ addiu  $t4, $zero, 0x4E3
-/* 0930 */ addiu  $t9, $t9, %lo(KamerianBoss_func_1B4)
+/* 0930 */ addiu  $t9, $t9, %lo(KamerianBoss_shoot)
 /* 0934 */ sw     $t4, 0x1C($sp)
 /* 0938 */ lw     $a3, 0x54($sp)
 /* 093C */ sw     $t7, 0x14($sp)
@@ -748,7 +753,8 @@ glabel KamerianBoss_func_7C0
 /* 0A04 */ jr     $ra
 /* 0A08 */ nop
 
-glabel KamerianBoss_func_A0C
+# side 0 or 1 shoots KamerianAcid (0x4DF) every 90-270 ticks, beside it if the player is > 500 away
+glabel KamerianBoss_attackAcid
 /* 0A0C */ lui    $gp, 0x0
 /* 0A10 */ ori    $gp, $gp, 0x0
 /* 0A14 */ nop
@@ -913,7 +919,7 @@ glabel KamerianBoss_func_A0C
 /* 0C74 */ lw     $t9, GOT_text($gp)
 /* 0C78 */ lh     $t4, 0x52($sp)
 /* 0C7C */ addiu  $t5, $zero, 0x4DF
-/* 0C80 */ addiu  $t9, $t9, %lo(KamerianBoss_func_1B4)
+/* 0C80 */ addiu  $t9, $t9, %lo(KamerianBoss_shoot)
 /* 0C84 */ sw     $t5, 0x1C($sp)
 /* 0C88 */ lw     $a0, 0x88($sp)
 /* 0C8C */ lw     $a1, 0x78($sp)
@@ -930,7 +936,8 @@ glabel KamerianBoss_func_A0C
 /* 0CB4 */ jr     $ra
 /* 0CB8 */ nop
 
-glabel KamerianBoss_func_CBC
+# five texture layers of each side light up and fade after that side is destroyed
+glabel KamerianBoss_updateTextures
 /* 0CBC */ lui    $gp, 0x0
 /* 0CC0 */ ori    $gp, $gp, 0x0
 /* 0CC4 */ nop
@@ -1061,7 +1068,8 @@ glabel KamerianBoss_func_CBC
 /* 0E8C */ jr     $ra
 /* 0E90 */ addiu  $sp, $sp, 0x50
 
-glabel KamerianBoss_func_E94
+# puts a death effect emitter on a random point between two neighbouring joints
+glabel KamerianBoss_moveEmitter
 /* 0E94 */ lui    $gp, 0x0
 /* 0E98 */ ori    $gp, $gp, 0x0
 /* 0E9C */ nop
@@ -1221,7 +1229,7 @@ glabel KamerianBoss_control
 /* 10E4 */ lw     $t9, GOT_text($gp)
 /* 10E8 */ or     $a0, $s2, $zero
 /* 10EC */ or     $a1, $s3, $zero
-/* 10F0 */ addiu  $t9, $t9, %lo(KamerianBoss_func_E94)
+/* 10F0 */ addiu  $t9, $t9, %lo(KamerianBoss_moveEmitter)
 /* 10F4 */ jalr   $t9
 /* 10F8 */ nop
 /* 10FC */ b      .L111C
@@ -1288,7 +1296,7 @@ glabel KamerianBoss_control
 /* 11D4 */ lw     $t9, GOT_text($gp)
 /* 11D8 */ or     $a0, $s2, $zero
 /* 11DC */ or     $a1, $s3, $zero
-/* 11E0 */ addiu  $t9, $t9, %lo(KamerianBoss_func_E94)
+/* 11E0 */ addiu  $t9, $t9, %lo(KamerianBoss_moveEmitter)
 /* 11E4 */ jalr   $t9
 /* 11E8 */ nop
 /* 11EC */ b      .L120C
@@ -1322,7 +1330,7 @@ glabel KamerianBoss_control
 /* 1248 */ lw     $t9, GOT_text($gp)
 /* 124C */ lw     $a1, GOT_D_8008C950($gp)
 /* 1250 */ addiu  $s5, $zero, 0x7
-/* 1254 */ addiu  $t9, $t9, %lo(KamerianBoss_func_CBC)
+/* 1254 */ addiu  $t9, $t9, %lo(KamerianBoss_updateTextures)
 /* 1258 */ or     $a0, $s2, $zero
 /* 125C */ jalr   $t9
 /* 1260 */ lbu    $a1, 0x0($a1)
@@ -1427,7 +1435,7 @@ glabel KamerianBoss_control
 .L13D4:
 /* 13D4 */ lw     $t9, GOT_text($gp)
 /* 13D8 */ or     $a0, $zero, $zero
-/* 13DC */ addiu  $t9, $t9, %lo(KamerianBoss_func_18)
+/* 13DC */ addiu  $t9, $t9, %lo(KamerianBoss_enableHitSphere)
 /* 13E0 */ jalr   $t9
 /* 13E4 */ nop
 /* 13E8 */ b      .L154C
@@ -1435,7 +1443,7 @@ glabel KamerianBoss_control
 .L13F0:
 /* 13F0 */ lw     $t9, GOT_text($gp)
 /* 13F4 */ addiu  $a0, $zero, 0x1
-/* 13F8 */ addiu  $t9, $t9, %lo(KamerianBoss_func_18)
+/* 13F8 */ addiu  $t9, $t9, %lo(KamerianBoss_enableHitSphere)
 /* 13FC */ jalr   $t9
 /* 1400 */ nop
 /* 1404 */ b      .L154C
@@ -1640,7 +1648,7 @@ glabel KamerianBoss_control
 /* 16EC */ addiu  $t0, $zero, 0x693
 /* 16F0 */ add.s  $f6, $f18, $f22
 /* 16F4 */ mfc1   $a1, $f4
-/* 16F8 */ addiu  $t9, $t9, %lo(KamerianBoss_func_B8)
+/* 16F8 */ addiu  $t9, $t9, %lo(KamerianBoss_createEmitter)
 /* 16FC */ add.s  $f8, $f10, $f24
 /* 1700 */ mfc1   $a2, $f6
 /* 1704 */ sw     $t0, 0x10($sp)
@@ -1674,13 +1682,13 @@ glabel KamerianBoss_control
 /* 1770 */ or     $a1, $s3, $zero
 /* 1774 */ lw     $t9, GOT_text($gp)
 /* 1778 */ addiu  $a0, $zero, 0xD
-/* 177C */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 177C */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 1780 */ jalr   $t9
 /* 1784 */ nop
 /* 1788 */ lw     $gp, 0x68($sp)
 /* 178C */ addiu  $a0, $zero, 0xE
 /* 1790 */ lw     $t9, GOT_text($gp)
-/* 1794 */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 1794 */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 1798 */ jalr   $t9
 /* 179C */ nop
 /* 17A0 */ lw     $t4, 0x0($s4)
@@ -1741,7 +1749,7 @@ glabel KamerianBoss_control
 /* 1870 */ addiu  $t3, $zero, 0x693
 /* 1874 */ add.s  $f10, $f6, $f22
 /* 1878 */ mfc1   $a1, $f18
-/* 187C */ addiu  $t9, $t9, %lo(KamerianBoss_func_B8)
+/* 187C */ addiu  $t9, $t9, %lo(KamerianBoss_createEmitter)
 /* 1880 */ add.s  $f16, $f8, $f24
 /* 1884 */ mfc1   $a2, $f10
 /* 1888 */ sw     $t3, 0x10($sp)
@@ -1775,13 +1783,13 @@ glabel KamerianBoss_control
 /* 18F4 */ or     $a1, $s3, $zero
 /* 18F8 */ lw     $t9, GOT_text($gp)
 /* 18FC */ addiu  $a0, $zero, 0x8
-/* 1900 */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 1900 */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 1904 */ jalr   $t9
 /* 1908 */ nop
 /* 190C */ lw     $gp, 0x68($sp)
 /* 1910 */ addiu  $a0, $zero, 0x9
 /* 1914 */ lw     $t9, GOT_text($gp)
-/* 1918 */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 1918 */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 191C */ jalr   $t9
 /* 1920 */ nop
 /* 1924 */ lw     $t7, 0x0($s4)
@@ -1838,7 +1846,7 @@ glabel KamerianBoss_control
 /* 19E8 */ lw     $t9, GOT_text($gp)
 /* 19EC */ or     $a0, $zero, $zero
 /* 19F0 */ addiu  $s0, $s4, 0x3C
-/* 19F4 */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 19F4 */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 19F8 */ jalr   $t9
 /* 19FC */ nop
 /* 1A00 */ lw     $t2, 0x0($s4)
@@ -1898,7 +1906,7 @@ glabel KamerianBoss_control
 /* 1AD0 */ lw     $t9, GOT_text($gp)
 /* 1AD4 */ addiu  $a0, $zero, 0x1
 /* 1AD8 */ addiu  $s0, $s4, 0x40
-/* 1ADC */ addiu  $t9, $t9, %lo(KamerianBoss_func_84)
+/* 1ADC */ addiu  $t9, $t9, %lo(KamerianBoss_disableHitSphere)
 /* 1AE0 */ jalr   $t9
 /* 1AE4 */ nop
 /* 1AE8 */ lw     $t3, 0x0($s4)
@@ -1970,7 +1978,7 @@ glabel KamerianBoss_control
 /* 1BD8 */ lw     $t9, GOT_text($gp)
 /* 1BDC */ or     $a0, $s2, $zero
 /* 1BE0 */ or     $a1, $s4, $zero
-/* 1BE4 */ addiu  $t9, $t9, %lo(KamerianBoss_func_7C0)
+/* 1BE4 */ addiu  $t9, $t9, %lo(KamerianBoss_attackFlame)
 /* 1BE8 */ jalr   $t9
 /* 1BEC */ nop
 /* 1BF0 */ lw     $gp, 0x68($sp)
@@ -1984,7 +1992,7 @@ glabel KamerianBoss_control
 /* 1C0C */ lw     $t9, GOT_text($gp)
 /* 1C10 */ or     $a1, $s4, $zero
 /* 1C14 */ or     $a2, $zero, $zero
-/* 1C18 */ addiu  $t9, $t9, %lo(KamerianBoss_func_A0C)
+/* 1C18 */ addiu  $t9, $t9, %lo(KamerianBoss_attackAcid)
 /* 1C1C */ jalr   $t9
 /* 1C20 */ addiu  $a3, $s4, 0x30
 /* 1C24 */ lw     $gp, 0x68($sp)
@@ -1998,7 +2006,7 @@ glabel KamerianBoss_control
 /* 1C40 */ lw     $t9, GOT_text($gp)
 /* 1C44 */ or     $a1, $s4, $zero
 /* 1C48 */ addiu  $a2, $zero, 0x1
-/* 1C4C */ addiu  $t9, $t9, %lo(KamerianBoss_func_A0C)
+/* 1C4C */ addiu  $t9, $t9, %lo(KamerianBoss_attackAcid)
 /* 1C50 */ jalr   $t9
 /* 1C54 */ addiu  $a3, $s4, 0x32
 /* 1C58 */ lw     $gp, 0x68($sp)

@@ -12,20 +12,20 @@ dll_export BossDrakorGalax_print  # 3
 dll_export BossDrakorGalax_free  # 4
 dll_export BossDrakorGalax_getModelFlags  # 5
 dll_export BossDrakorGalax_getStateSize  # 6
-dll_export BossDrakorGalax_func_47C  # 7
-dll_export BossDrakorGalax_func_4E8  # 8
+dll_export BossDrakorGalax_fade  # 7
+dll_export BossDrakorGalax_getState  # 8
 dll_header_end
 
 dll_got
 got_import modelSetMorph, 0x10
 got_import modelSetMorphAmount, 0x14
 got_import D_8008C958, 0x18
-got_func   BossDrakorGalax_func_47C, 0x1C
+got_func   BossDrakorGalax_fade, 0x1C
 got_func   BossDrakorGalax_control, 0x20
 dll_gp_relocs
     .word BossDrakorGalax_setup
     .word BossDrakorGalax_control
-    .word BossDrakorGalax_func_4F8
+    .word BossDrakorGalax_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -137,7 +137,7 @@ glabel BossDrakorGalax_setup
 /* 0178 */ lw     $t5, GOT_text($gp)
 /* 017C */ ctc1   $t1, $31
 /* 0180 */ ori    $t4, $t3, 0x6000
-/* 0184 */ addiu  $t5, $t5, %lo(BossDrakorGalax_func_4F8)
+/* 0184 */ addiu  $t5, $t5, %lo(BossDrakorGalax_seqCallback)
 /* 0188 */ sb     $t2, 0x36($s0)
 /* 018C */ sh     $t4, 0xB0($s0)
 /* 0190 */ sw     $t5, 0xBC($s0)
@@ -356,8 +356,9 @@ glabel BossDrakorGalax_getStateSize
 /* 0474 */ jr     $ra
 /* 0478 */ nop
 
+# export 7; 4 fades in (only when hidden), 1 fades out (only when shown)
 # export 7
-glabel BossDrakorGalax_func_47C
+glabel BossDrakorGalax_fade
 /* 047C */ sw     $a1, 0x4($sp)
 /* 0480 */ andi   $t6, $a1, 0xFF
 /* 0484 */ or     $a1, $t6, $zero
@@ -388,14 +389,16 @@ glabel BossDrakorGalax_func_47C
 /* 04E0 */ jr     $ra
 /* 04E4 */ nop
 
+# export 8; flags 1 hidden, 2 fading in, 4 shown, 8 fading out
 # export 8
-glabel BossDrakorGalax_func_4E8
+glabel BossDrakorGalax_getState
 /* 04E8 */ lw     $v1, 0xB8($a0)
 /* 04EC */ lbu    $v0, 0x18($v1)
 /* 04F0 */ jr     $ra
 /* 04F4 */ nop
 
-glabel BossDrakorGalax_func_4F8
+# sequence callback; events 1 hide, 2 show at once, 3 fade out, 4 fade in
+glabel BossDrakorGalax_seqCallback
 /* 04F8 */ lui    $gp, 0x0
 /* 04FC */ ori    $gp, $gp, 0x0
 /* 0500 */ nop
@@ -498,7 +501,7 @@ glabel BossDrakorGalax_func_4F8
 /* 0678 */ b      .L6BC
 /* 067C */ lbu    $v1, 0x98($s2)
 .L680:
-/* 0680 */ lw     $t9, GOT_BossDrakorGalax_func_47C($gp)
+/* 0680 */ lw     $t9, GOT_BossDrakorGalax_fade($gp)
 /* 0684 */ or     $a0, $s1, $zero
 /* 0688 */ addiu  $a1, $zero, 0x1
 /* 068C */ jalr   $t9
@@ -507,7 +510,7 @@ glabel BossDrakorGalax_func_4F8
 /* 0698 */ b      .L6BC
 /* 069C */ lbu    $v1, 0x98($s2)
 .L6A0:
-/* 06A0 */ lw     $t9, GOT_BossDrakorGalax_func_47C($gp)
+/* 06A0 */ lw     $t9, GOT_BossDrakorGalax_fade($gp)
 /* 06A4 */ or     $a0, $s1, $zero
 /* 06A8 */ addiu  $a1, $zero, 0x4
 /* 06AC */ jalr   $t9

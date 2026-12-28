@@ -12,20 +12,20 @@ dll_export DFlog_print  # 3
 dll_export DFlog_free  # 4
 dll_export DFlog_getModelFlags  # 5
 dll_export DFlog_getStateSize  # 6
-dll_export DFlog_func_400  # 7
-dll_export DFlog_func_490  # 8
-dll_export DFlog_func_5D8  # 9
-dll_export DFlog_func_5F8  # 10
-dll_export DFlog_func_75C  # 11
-dll_export DFlog_func_76C  # 12
-dll_export DFlog_func_85C  # 13
-dll_export DFlog_func_86C  # 14
-dll_export DFlog_func_944  # 15
-dll_export DFlog_func_9D8  # 16
-dll_export DFlog_func_A64  # 17
-dll_export DFlog_func_A74  # 18
-dll_export DFlog_func_A80  # 19
-dll_export DFlog_func_21E4  # 20
+dll_export DFlog_canMount  # 7
+dll_export DFlog_getMountSide  # 8
+dll_export DFlog_getSeatPos  # 9
+dll_export DFlog_wantsDismount  # 10
+dll_export DFlog_getDismountSide  # 11
+dll_export DFlog_getFocusPos  # 12
+dll_export DFlog_getRideState  # 13
+dll_export DFlog_setRideState  # 14
+dll_export DFlog_getLean  # 15
+dll_export DFlog_getAnimSpeed  # 16
+dll_export DFlog_returnZeroExport17  # 17
+dll_export DFlog_emptyExport18  # 18
+dll_export DFlog_emptyExport19  # 19
+dll_export DFlog_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -62,18 +62,18 @@ dll_gp_relocs
     .word DFlog_control
     .word DFlog_print
     .word DFlog_free
-    .word DFlog_func_3B8
-    .word DFlog_func_400
-    .word DFlog_func_490
-    .word DFlog_func_5F8
-    .word DFlog_func_76C
-    .word DFlog_func_86C
-    .word DFlog_func_944
-    .word DFlog_func_9D8
-    .word DFlog_func_A90
-    .word DFlog_func_BC8
-    .word DFlog_func_E8C
-    .word DFlog_func_1E9C
+    .word DFlog_seqCallback
+    .word DFlog_canMount
+    .word DFlog_getMountSide
+    .word DFlog_wantsDismount
+    .word DFlog_getFocusPos
+    .word DFlog_setRideState
+    .word DFlog_getLean
+    .word DFlog_getAnimSpeed
+    .word DFlog_updateEnds
+    .word DFlog_sampleCurrents
+    .word DFlog_updateMotion
+    .word DFlog_findWaterHeight
 dll_data_relocs
 dll_got_end
 
@@ -121,7 +121,7 @@ glabel DFlog_setup
 /* 0084 */ lw     $t6, GOT_text($gp)
 /* 0088 */ lw     $t1, GOT_gDLL_objcollide($gp)
 /* 008C */ ori    $a2, $a2, 0x2
-/* 0090 */ addiu  $t6, $t6, %lo(DFlog_func_3B8)
+/* 0090 */ addiu  $t6, $t6, %lo(DFlog_seqCallback)
 /* 0094 */ sw     $t6, 0xBC($s0)
 /* 0098 */ lw     $t7, 0x34($sp)
 /* 009C */ or     $a0, $s1, $zero
@@ -202,7 +202,7 @@ glabel DFlog_setup
 /* 01C4 */ swc1   $f8, 0x23C($v0)
 /* 01C8 */ lw     $t9, GOT_text($gp)
 /* 01CC */ or     $a0, $s0, $zero
-/* 01D0 */ addiu  $t9, $t9, %lo(DFlog_func_A90)
+/* 01D0 */ addiu  $t9, $t9, %lo(DFlog_updateEnds)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ mtc1   $zero, $f10
@@ -236,19 +236,19 @@ glabel DFlog_control
 /* 0240 */ lw     $gp, 0x20($sp)
 /* 0244 */ or     $a0, $s1, $zero
 /* 0248 */ lw     $t9, GOT_text($gp)
-/* 024C */ addiu  $t9, $t9, %lo(DFlog_func_A90)
+/* 024C */ addiu  $t9, $t9, %lo(DFlog_updateEnds)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x20($sp)
 /* 025C */ or     $a0, $s1, $zero
 /* 0260 */ lw     $t9, GOT_text($gp)
-/* 0264 */ addiu  $t9, $t9, %lo(DFlog_func_BC8)
+/* 0264 */ addiu  $t9, $t9, %lo(DFlog_sampleCurrents)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lw     $gp, 0x20($sp)
 /* 0274 */ or     $a0, $s1, $zero
 /* 0278 */ lw     $t9, GOT_text($gp)
-/* 027C */ addiu  $t9, $t9, %lo(DFlog_func_E8C)
+/* 027C */ addiu  $t9, $t9, %lo(DFlog_updateMotion)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lwc1   $f4, 0x240($s0)
@@ -344,7 +344,8 @@ glabel DFlog_getStateSize
 /* 03B0 */ jr     $ra
 /* 03B4 */ nop
 
-glabel DFlog_func_3B8
+# Turns the hits off during a sequence.
+glabel DFlog_seqCallback
 /* 03B8 */ lui    $gp, 0x0
 /* 03BC */ ori    $gp, $gp, 0x0
 /* 03C0 */ nop
@@ -364,8 +365,9 @@ glabel DFlog_func_3B8
 /* 03F8 */ jr     $ra
 /* 03FC */ nop
 
+# Export: free, close to the bank and the player within 50 units.
 # export 7
-glabel DFlog_func_400
+glabel DFlog_canMount
 /* 0400 */ lui    $gp, 0x0
 /* 0404 */ ori    $gp, $gp, 0x0
 /* 0408 */ nop
@@ -405,8 +407,9 @@ glabel DFlog_func_400
 /* 0488 */ jr     $ra
 /* 048C */ nop
 
+# Export: 1 or 2, on which side of the log the player stands.
 # export 8
-glabel DFlog_func_490
+glabel DFlog_getMountSide
 /* 0490 */ lui    $gp, 0x0
 /* 0494 */ ori    $gp, $gp, 0x0
 /* 0498 */ nop
@@ -492,8 +495,9 @@ glabel DFlog_func_490
 /* 05D0 */ jr     $ra
 /* 05D4 */ nop
 
+# Export: own position for the rider.
 # export 9
-glabel DFlog_func_5D8
+glabel DFlog_getSeatPos
 /* 05D8 */ lwc1   $f4, 0xC($a0)
 /* 05DC */ swc1   $f4, 0x0($a1)
 /* 05E0 */ lwc1   $f6, 0x10($a0)
@@ -503,8 +507,9 @@ glabel DFlog_func_5D8
 /* 05F0 */ jr     $ra
 /* 05F4 */ nop
 
+# Export: B pressed near the bank while the log is slow.
 # export 10
-glabel DFlog_func_5F8
+glabel DFlog_wantsDismount
 /* 05F8 */ lui    $gp, 0x0
 /* 05FC */ ori    $gp, $gp, 0x0
 /* 0600 */ nop
@@ -599,15 +604,17 @@ glabel DFlog_func_5F8
 /* 0754 */ jr     $ra
 /* 0758 */ addiu  $sp, $sp, 0x30
 
+# Export: always 0.
 # export 11
-glabel DFlog_func_75C
+glabel DFlog_getDismountSide
 /* 075C */ sw     $a0, 0x0($sp)
 /* 0760 */ or     $v0, $zero, $zero
 /* 0764 */ jr     $ra
 /* 0768 */ nop
 
+# Export: point 30 above the log for the camera.
 # export 12
-glabel DFlog_func_76C
+glabel DFlog_getFocusPos
 /* 076C */ lui    $gp, 0x0
 /* 0770 */ ori    $gp, $gp, 0x0
 /* 0774 */ nop
@@ -669,15 +676,17 @@ glabel DFlog_func_76C
 /* 0854 */ jr     $ra
 /* 0858 */ addiu  $sp, $sp, 0x88
 
+# Export: byte 0x4EC (0 = free, 2 = ridden).
 # export 13
-glabel DFlog_func_85C
+glabel DFlog_getRideState
 /* 085C */ lw     $v1, 0xB8($a0)
 /* 0860 */ lbu    $v0, 0x4EC($v1)
 /* 0864 */ jr     $ra
 /* 0868 */ nop
 
+# Export: sets 0x4EC, tells the player and chooses camera action 0x2B or 1.
 # export 14
-glabel DFlog_func_86C
+glabel DFlog_setRideState
 /* 086C */ lui    $gp, 0x0
 /* 0870 */ ori    $gp, $gp, 0x0
 /* 0874 */ nop
@@ -735,8 +744,9 @@ glabel DFlog_func_86C
 /* 093C */ jr     $ra
 /* 0940 */ nop
 
+# Export: sine of the pitch and its sign for the rider's blend animation.
 # export 15
-glabel DFlog_func_944
+glabel DFlog_getLean
 /* 0944 */ lui    $gp, 0x0
 /* 0948 */ ori    $gp, $gp, 0x0
 /* 094C */ nop
@@ -779,8 +789,9 @@ glabel DFlog_func_944
 /* 09D0 */ jr     $ra
 /* 09D4 */ nop
 
+# Export: paddle speed 0x288 as animation speed.
 # export 16
-glabel DFlog_func_9D8
+glabel DFlog_getAnimSpeed
 /* 09D8 */ lui    $gp, 0x0
 /* 09DC */ ori    $gp, $gp, 0x0
 /* 09E0 */ nop
@@ -820,27 +831,31 @@ glabel DFlog_func_9D8
 /* 0A5C */ jr     $ra
 /* 0A60 */ nop
 
+# Always 0; bikes give the result of the race here.
 # export 17
-glabel DFlog_func_A64
+glabel DFlog_returnZeroExport17
 /* 0A64 */ sw     $a0, 0x0($sp)
 /* 0A68 */ or     $v0, $zero, $zero
 /* 0A6C */ jr     $ra
 /* 0A70 */ nop
 
+# Does nothing.
 # export 18
-glabel DFlog_func_A74
+glabel DFlog_emptyExport18
 /* 0A74 */ sw     $a0, 0x0($sp)
 /* 0A78 */ jr     $ra
 /* 0A7C */ nop
 
+# Does nothing.
 # export 19
-glabel DFlog_func_A80
+glabel DFlog_emptyExport19
 /* 0A80 */ sw     $a0, 0x0($sp)
 /* 0A84 */ sw     $a1, 0x4($sp)
 /* 0A88 */ jr     $ra
 /* 0A8C */ nop
 
-glabel DFlog_func_A90
+# World position of the two ends of the log.
+glabel DFlog_updateEnds
 /* 0A90 */ lui    $gp, 0x0
 /* 0A94 */ ori    $gp, $gp, 0x0
 /* 0A98 */ nop
@@ -922,7 +937,8 @@ glabel DFlog_func_A90
 /* 0BC0 */ jr     $ra
 /* 0BC4 */ addiu  $sp, $sp, 0xC8
 
-glabel DFlog_func_BC8
+# Adds up the currents of group 0x16 (DFriverflow) near both ends and averages them.
+glabel DFlog_sampleCurrents
 /* 0BC8 */ lui    $gp, 0x0
 /* 0BCC */ ori    $gp, $gp, 0x0
 /* 0BD0 */ nop
@@ -1110,7 +1126,8 @@ glabel DFlog_func_BC8
 /* 0E84 */ jr     $ra
 /* 0E88 */ addiu  $sp, $sp, 0xB0
 
-glabel DFlog_func_E8C
+# Paddling, steering, current, floating of both ends, collision with bump sound 0x76D.
+glabel DFlog_updateMotion
 /* 0E8C */ lui    $gp, 0x0
 /* 0E90 */ ori    $gp, $gp, 0x0
 /* 0E94 */ nop
@@ -1376,7 +1393,7 @@ glabel DFlog_func_E8C
 /* 1260 */ lwc1   $f14, %lo(ro_48)($at)
 /* 1264 */ lw     $t9, GOT_text($gp)
 /* 1268 */ or     $a0, $s5, $zero
-/* 126C */ addiu  $t9, $t9, %lo(DFlog_func_1E9C)
+/* 126C */ addiu  $t9, $t9, %lo(DFlog_findWaterHeight)
 /* 1270 */ add.s  $f6, $f10, $f4
 /* 1274 */ mul.s  $f10, $f2, $f12
 /* 1278 */ swc1   $f6, 0x258($s4)
@@ -1454,7 +1471,7 @@ glabel DFlog_func_E8C
 /* 1390 */ lw     $a1, 0x244($s0)
 /* 1394 */ lw     $a2, 0x240($s0)
 /* 1398 */ lw     $a3, 0x248($s0)
-/* 139C */ addiu  $t9, $t9, %lo(DFlog_func_1E9C)
+/* 139C */ addiu  $t9, $t9, %lo(DFlog_findWaterHeight)
 /* 13A0 */ sw     $t1, 0x74($sp)
 /* 13A4 */ sw     $t0, 0x6C($sp)
 /* 13A8 */ jalr   $t9
@@ -2195,7 +2212,8 @@ glabel DFlog_func_E8C
 /* 1E94 */ jr     $ra
 /* 1E98 */ addiu  $sp, $sp, 0x100
 
-glabel DFlog_func_1E9C
+# Nearest water surface (kind 14), or the ground if that is higher.
+glabel DFlog_findWaterHeight
 /* 1E9C */ lui    $gp, 0x0
 /* 1EA0 */ ori    $gp, $gp, 0x0
 /* 1EA4 */ nop
@@ -2436,8 +2454,9 @@ glabel DFlog_func_1E9C
 /* 21DC */ jr     $ra
 /* 21E0 */ nop
 
+# Does nothing.
 # export 20
-glabel DFlog_func_21E4
+glabel DFlog_emptyExport20
 /* 21E4 */ sw     $a0, 0x0($sp)
 /* 21E8 */ sw     $a1, 0x4($sp)
 /* 21EC */ sw     $a2, 0x8($sp)

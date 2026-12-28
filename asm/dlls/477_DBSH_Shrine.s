@@ -38,8 +38,8 @@ dll_gp_relocs
     .word DBSH_Shrine_control
     .word DBSH_Shrine_print
     .word DBSH_Shrine_free
-    .word DBSH_Shrine_func_D1C
-    .word DBSH_Shrine_func_10A0
+    .word DBSH_Shrine_seqCallback
+    .word DBSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -80,7 +80,7 @@ glabel DBSH_Shrine_setup
 /* 0064 */ sb     $zero, 0xE($s0)
 /* 0068 */ sb     $zero, 0xF($s0)
 /* 006C */ sh     $zero, 0x2($s0)
-/* 0070 */ addiu  $t8, $t8, %lo(DBSH_Shrine_func_D1C)
+/* 0070 */ addiu  $t8, $t8, %lo(DBSH_Shrine_seqCallback)
 /* 0074 */ sw     $t8, 0xBC($s1)
 /* 0078 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 007C */ or     $a0, $s1, $zero
@@ -213,7 +213,7 @@ glabel DBSH_Shrine_control
 /* 0268 */ swc1   $f4, 0x38($sp)
 /* 026C */ lw     $t9, GOT_text($gp)
 /* 0270 */ lw     $a0, 0x50($sp)
-/* 0274 */ addiu  $t9, $t9, %lo(DBSH_Shrine_func_10A0)
+/* 0274 */ addiu  $t9, $t9, %lo(DBSH_Shrine_handleMessages)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x20($sp)
@@ -939,7 +939,8 @@ glabel DBSH_Shrine_getStateSize
 /* 0D14 */ jr     $ra
 /* 0D18 */ nop
 
-glabel DBSH_Shrine_func_D1C
+# Sequence events: sky, music, camera, bits and the next state.
+glabel DBSH_Shrine_seqCallback
 /* 0D1C */ lui    $gp, 0x0
 /* 0D20 */ ori    $gp, $gp, 0x0
 /* 0D24 */ nop
@@ -1187,7 +1188,8 @@ glabel DBSH_Shrine_func_D1C
 /* 1098 */ jr     $ra
 /* 109C */ addiu  $sp, $sp, 0x40
 
-glabel DBSH_Shrine_func_10A0
+# Messages 0x30005 and 0x30006 within 200 units set field 0x06 to -3 or 16.
+glabel DBSH_Shrine_handleMessages
 /* 10A0 */ lui    $gp, 0x0
 /* 10A4 */ ori    $gp, $gp, 0x0
 /* 10A8 */ nop

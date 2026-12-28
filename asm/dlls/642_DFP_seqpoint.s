@@ -26,7 +26,7 @@ dll_gp_relocs
     .word DFP_seqpoint_setup
     .word DFP_seqpoint_control
     .word DFP_seqpoint_print
-    .word DFP_seqpoint_func_4B4
+    .word DFP_seqpoint_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -50,7 +50,7 @@ glabel DFP_seqpoint_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(DFP_seqpoint_func_4B4)
+/* 0030 */ addiu  $t6, $t6, %lo(DFP_seqpoint_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lb     $t7, 0x18($a1)
 /* 003C */ sll    $t8, $t7, 8
@@ -370,7 +370,8 @@ glabel DFP_seqpoint_getStateSize
 /* 04AC */ jr     $ra
 /* 04B0 */ nop
 
-glabel DFP_seqpoint_func_4B4
+# sequence callback; event 1 of point type 1 switches map groups 5, 6 and 7 off
+glabel DFP_seqpoint_seqCallback
 /* 04B4 */ lui    $gp, 0x0
 /* 04B8 */ ori    $gp, $gp, 0x0
 /* 04BC */ nop

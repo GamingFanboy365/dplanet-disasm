@@ -49,15 +49,15 @@ dll_gp_relocs
     .word CFRemovalSharpy_control
     .word CFRemovalSharpy_update
     .word CFRemovalSharpy_print
-    .word CFRemovalSharpy_func_81C
-    .word CFRemovalSharpy_func_8E4
-    .word CFRemovalSharpy_func_9E8
-    .word CFRemovalSharpy_func_1040
+    .word CFRemovalSharpy_checkPlayerNear
+    .word CFRemovalSharpy_walkToBarrel
+    .word CFRemovalSharpy_throwBarrel
+    .word CFRemovalSharpy_startCurve
     .word CFRemovalSharpy_func_10D4
-    .word CFRemovalSharpy_func_118C
-    .word CFRemovalSharpy_func_1338
-    .word CFRemovalSharpy_func_1460
-    .word CFRemovalSharpy_func_1530
+    .word CFRemovalSharpy_walkToObject
+    .word CFRemovalSharpy_walkToPoint
+    .word CFRemovalSharpy_findCurvePoint
+    .word CFRemovalSharpy_patrol
 dll_data_relocs
 dll_got_end
 
@@ -99,7 +99,7 @@ glabel CFRemovalSharpy_setup
 /* 006C */ lw     $t6, GOT_text($gp)
 /* 0070 */ lw     $v1, 0x24($sp)
 /* 0074 */ addiu  $at, $zero, -0x1
-/* 0078 */ addiu  $t6, $t6, %lo(CFRemovalSharpy_func_81C)
+/* 0078 */ addiu  $t6, $t6, %lo(CFRemovalSharpy_checkPlayerNear)
 /* 007C */ sw     $t6, 0xBC($a2)
 /* 0080 */ lh     $a0, 0x1E($a3)
 /* 0084 */ beql   $a0, $at, .LC4
@@ -243,7 +243,7 @@ glabel CFRemovalSharpy_control
 /* 027C */ lw     $t9, GOT_text($gp)
 /* 0280 */ lwc1   $f4, %lo(ro_AC)($at)
 /* 0284 */ or     $a0, $s1, $zero
-/* 0288 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_8E4)
+/* 0288 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_walkToBarrel)
 /* 028C */ mul.s  $f6, $f18, $f4
 /* 0290 */ lui    $a1, 0x43C8
 /* 0294 */ mfc1   $a2, $f6
@@ -259,7 +259,7 @@ glabel CFRemovalSharpy_control
 .L2BC:
 /* 02BC */ lw     $t9, GOT_text($gp)
 /* 02C0 */ or     $a0, $s1, $zero
-/* 02C4 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_9E8)
+/* 02C4 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_throwBarrel)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ beqz   $v0, .L450
@@ -276,7 +276,7 @@ glabel CFRemovalSharpy_control
 /* 02F8 */ addiu  $t7, $s0, 0x18
 /* 02FC */ mul.s  $f16, $f8, $f10
 /* 0300 */ addiu  $t8, $s0, 0x2C
-/* 0304 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_1530)
+/* 0304 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_patrol)
 /* 0308 */ sw     $t8, 0x14($sp)
 /* 030C */ sw     $t7, 0x10($sp)
 /* 0310 */ or     $a0, $s1, $zero
@@ -631,7 +631,8 @@ glabel CFRemovalSharpy_getStateSize
 /* 0814 */ jr     $ra
 /* 0818 */ nop
 
-glabel CFRemovalSharpy_func_81C
+# Returns 4 if the player is within range and the done bit is not set, else flag 7 of 0x13D.
+glabel CFRemovalSharpy_checkPlayerNear
 /* 081C */ lui    $gp, 0x0
 /* 0820 */ ori    $gp, $gp, 0x0
 /* 0824 */ nop
@@ -686,7 +687,8 @@ glabel CFRemovalSharpy_func_81C
 /* 08DC */ jr     $ra
 /* 08E0 */ nop
 
-glabel CFRemovalSharpy_func_8E4
+# Walks to the nearest object of group 0x24, or gives up and goes for the curve.
+glabel CFRemovalSharpy_walkToBarrel
 /* 08E4 */ lui    $gp, 0x0
 /* 08E8 */ ori    $gp, $gp, 0x0
 /* 08EC */ nop
@@ -712,7 +714,7 @@ glabel CFRemovalSharpy_func_8E4
 /* 093C */ lw     $t9, GOT_text($gp)
 /* 0940 */ or     $a0, $s0, $zero
 /* 0944 */ lw     $a2, 0x38($sp)
-/* 0948 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_118C)
+/* 0948 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_walkToObject)
 /* 094C */ jalr   $t9
 /* 0950 */ sw     $v1, 0x28($sp)
 /* 0954 */ sw     $v0, 0x24($sp)
@@ -741,7 +743,7 @@ glabel CFRemovalSharpy_func_8E4
 /* 09A8 */ lw     $t9, GOT_text($gp)
 /* 09AC */ addiu  $t7, $zero, 0x3
 /* 09B0 */ sb     $t7, 0x13A($v1)
-/* 09B4 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_1460)
+/* 09B4 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_findCurvePoint)
 /* 09B8 */ or     $a0, $s0, $zero
 /* 09BC */ lbu    $a1, 0x13C($v1)
 /* 09C0 */ addiu  $a2, $v1, 0x18
@@ -756,7 +758,8 @@ glabel CFRemovalSharpy_func_8E4
 /* 09E0 */ jr     $ra
 /* 09E4 */ nop
 
-glabel CFRemovalSharpy_func_9E8
+# Circles the object until the player is behind it, picks it up and throws it with message 0x11.
+glabel CFRemovalSharpy_throwBarrel
 /* 09E8 */ lui    $gp, 0x0
 /* 09EC */ ori    $gp, $gp, 0x0
 /* 09F0 */ nop
@@ -792,7 +795,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0A68 */ lw     $t9, GOT_text($gp)
 /* 0A6C */ addiu  $t8, $zero, 0x3
 /* 0A70 */ sb     $t8, 0x13A($s0)
-/* 0A74 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_1460)
+/* 0A74 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_findCurvePoint)
 /* 0A78 */ or     $a0, $s1, $zero
 /* 0A7C */ lbu    $a1, 0x13C($s0)
 /* 0A80 */ addiu  $a2, $s0, 0x18
@@ -1193,7 +1196,8 @@ glabel CFRemovalSharpy_func_9E8
 /* 1038 */ jr     $ra
 /* 103C */ addiu  $sp, $sp, 0x60
 
-glabel CFRemovalSharpy_func_1040
+# curvesMoveStart for its kind of curve point.
+glabel CFRemovalSharpy_startCurve
 /* 1040 */ lui    $gp, 0x0
 /* 1044 */ ori    $gp, $gp, 0x0
 /* 1048 */ nop
@@ -1284,7 +1288,8 @@ glabel CFRemovalSharpy_func_10D4
 /* 1184 */ jr     $ra
 /* 1188 */ addiu  $sp, $sp, 0x28
 
-glabel CFRemovalSharpy_func_118C
+# Moves and turns towards an object, true when they touch.
+glabel CFRemovalSharpy_walkToObject
 /* 118C */ lui    $gp, 0x0
 /* 1190 */ ori    $gp, $gp, 0x0
 /* 1194 */ nop
@@ -1397,7 +1402,8 @@ glabel CFRemovalSharpy_func_118C
 /* 1330 */ jr     $ra
 /* 1334 */ nop
 
-glabel CFRemovalSharpy_func_1338
+# Moves towards a point, true when closer than 5 units squared.
+glabel CFRemovalSharpy_walkToPoint
 /* 1338 */ lui    $gp, 0x0
 /* 133C */ ori    $gp, $gp, 0x0
 /* 1340 */ nop
@@ -1475,7 +1481,8 @@ glabel CFRemovalSharpy_func_1338
 /* 1458 */ jr     $ra
 /* 145C */ nop
 
-glabel CFRemovalSharpy_func_1460
+# Position of the nearest curve point of its path.
+glabel CFRemovalSharpy_findCurvePoint
 /* 1460 */ lui    $gp, 0x0
 /* 1464 */ ori    $gp, $gp, 0x0
 /* 1468 */ nop
@@ -1532,7 +1539,8 @@ glabel CFRemovalSharpy_func_1460
 /* 1528 */ jr     $ra
 /* 152C */ nop
 
-glabel CFRemovalSharpy_func_1530
+# Goes to the first point, then follows the curve; turns and animates by the movement.
+glabel CFRemovalSharpy_patrol
 /* 1530 */ lui    $gp, 0x0
 /* 1534 */ ori    $gp, $gp, 0x0
 /* 1538 */ nop
@@ -1560,7 +1568,7 @@ glabel CFRemovalSharpy_func_1530
 /* 158C */ lw     $a1, 0x0($v0)
 /* 1590 */ lw     $a2, 0x4($v0)
 /* 1594 */ lw     $a3, 0x8($v0)
-/* 1598 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_1338)
+/* 1598 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_walkToPoint)
 /* 159C */ jalr   $t9
 /* 15A0 */ swc1   $f4, 0x10($sp)
 /* 15A4 */ beqz   $v0, .L1610
@@ -1568,7 +1576,7 @@ glabel CFRemovalSharpy_func_1530
 /* 15AC */ lw     $t9, GOT_text($gp)
 /* 15B0 */ lui    $at, 0x43C8
 /* 15B4 */ mtc1   $at, $f6
-/* 15B8 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_func_1040)
+/* 15B8 */ addiu  $t9, $t9, %lo(CFRemovalSharpy_startCurve)
 /* 15BC */ or     $a0, $s0, $zero
 /* 15C0 */ lw     $a1, 0x34($sp)
 /* 15C4 */ addiu  $a2, $zero, 0x2

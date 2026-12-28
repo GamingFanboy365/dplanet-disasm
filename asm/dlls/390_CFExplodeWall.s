@@ -31,9 +31,9 @@ dll_gp_relocs
     .word CFExplodeWall_setup
     .word CFExplodeWall_control
     .word CFExplodeWall_free
-    .word CFExplodeWall_func_3E8
-    .word CFExplodeWall_func_884
-    .word CFExplodeWall_func_C60
+    .word CFExplodeWall_initPiece
+    .word CFExplodeWall_createPieces
+    .word CFExplodeWall_spawnPiece
 dll_data_relocs
 dll_got_end
 
@@ -151,7 +151,7 @@ glabel CFExplodeWall_control
 /* 0180 */ lw     $t9, GOT_text($gp)
 /* 0184 */ or     $a0, $s5, $zero
 /* 0188 */ or     $a1, $s4, $zero
-/* 018C */ addiu  $t9, $t9, %lo(CFExplodeWall_func_884)
+/* 018C */ addiu  $t9, $t9, %lo(CFExplodeWall_createPieces)
 /* 0190 */ or     $a2, $zero, $zero
 /* 0194 */ jalr   $t9
 /* 0198 */ or     $a3, $s3, $zero
@@ -329,7 +329,8 @@ glabel CFExplodeWall_getStateSize
 /* 03E0 */ jr     $ra
 /* 03E4 */ nop
 
-glabel CFExplodeWall_func_3E8
+# Position, speed away from the blast point, random spin and lifetime of one wall piece.
+glabel CFExplodeWall_initPiece
 /* 03E8 */ lui    $gp, 0x0
 /* 03EC */ ori    $gp, $gp, 0x0
 /* 03F0 */ nop
@@ -636,7 +637,8 @@ glabel CFExplodeWall_func_3E8
 /* 087C */ jr     $ra
 /* 0880 */ addiu  $sp, $sp, 0x48
 
-glabel CFExplodeWall_func_884
+# Looks up the debris object for this wall and makes one for each model piece at its centre.
+glabel CFExplodeWall_createPieces
 /* 0884 */ lui    $gp, 0x0
 /* 0888 */ ori    $gp, $gp, 0x0
 /* 088C */ nop
@@ -844,7 +846,7 @@ glabel CFExplodeWall_func_884
 /* 0B6C */ swc1   $f4, 0x10($s0)
 /* 0B70 */ swc1   $f6, 0x14($s0)
 /* 0B74 */ swc1   $f8, 0x18($s0)
-/* 0B78 */ addiu  $t9, $t9, %lo(CFExplodeWall_func_3E8)
+/* 0B78 */ addiu  $t9, $t9, %lo(CFExplodeWall_initPiece)
 /* 0B7C */ lw     $a2, 0x4C($sp)
 /* 0B80 */ or     $a0, $s2, $zero
 /* 0B84 */ jalr   $t9
@@ -867,7 +869,7 @@ glabel CFExplodeWall_func_884
 /* 0BC0 */ lw     $t9, GOT_text($gp)
 /* 0BC4 */ or     $a0, $s2, $zero
 /* 0BC8 */ or     $a1, $s6, $zero
-/* 0BCC */ addiu  $t9, $t9, %lo(CFExplodeWall_func_C60)
+/* 0BCC */ addiu  $t9, $t9, %lo(CFExplodeWall_spawnPiece)
 /* 0BD0 */ or     $a2, $s0, $zero
 /* 0BD4 */ jalr   $t9
 /* 0BD8 */ or     $a3, $s1, $zero
@@ -909,7 +911,8 @@ glabel CFExplodeWall_func_884
 /* 0C58 */ jr     $ra
 /* 0C5C */ addiu  $sp, $sp, 0x48
 
-glabel CFExplodeWall_func_C60
+# Puts a piece's speed and spin into a placement and creates the debris object (CFWallPieaces).
+glabel CFExplodeWall_spawnPiece
 /* 0C60 */ lui    $gp, 0x0
 /* 0C64 */ ori    $gp, $gp, 0x0
 /* 0C68 */ nop

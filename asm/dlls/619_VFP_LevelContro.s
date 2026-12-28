@@ -30,8 +30,8 @@ dll_gp_relocs
     .word VFP_LevelContro_setup
     .word VFP_LevelContro_control
     .word VFP_LevelContro_free
-    .word VFP_LevelContro_func_8EC
-    .word VFP_LevelContro_func_A08
+    .word VFP_LevelContro_controlAct1
+    .word VFP_LevelContro_controlAct2
     .word VFP_LevelContro_func_AAC
 dll_data_relocs
 dll_got_end
@@ -352,7 +352,7 @@ glabel VFP_LevelContro_control
 .L4A4:
 /* 04A4 */ lw     $t9, GOT_text($gp)
 /* 04A8 */ or     $a0, $s0, $zero
-/* 04AC */ addiu  $t9, $t9, %lo(VFP_LevelContro_func_8EC)
+/* 04AC */ addiu  $t9, $t9, %lo(VFP_LevelContro_controlAct1)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ b      .L850
@@ -473,7 +473,7 @@ glabel VFP_LevelContro_control
 .L680:
 /* 0680 */ lw     $t9, GOT_text($gp)
 /* 0684 */ or     $a0, $s0, $zero
-/* 0688 */ addiu  $t9, $t9, %lo(VFP_LevelContro_func_A08)
+/* 0688 */ addiu  $t9, $t9, %lo(VFP_LevelContro_controlAct2)
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ b      .L850
@@ -646,7 +646,8 @@ glabel VFP_LevelContro_getStateSize
 /* 08E4 */ jr     $ra
 /* 08E8 */ nop
 
-glabel VFP_LevelContro_func_8EC
+# act 1: start bits once; sets bit 0x8F5 when 0x522 is set and 0x51F and 0x520 are not
+glabel VFP_LevelContro_controlAct1
 /* 08EC */ lui    $gp, 0x0
 /* 08F0 */ ori    $gp, $gp, 0x0
 /* 08F4 */ nop
@@ -721,7 +722,8 @@ glabel VFP_LevelContro_func_8EC
 /* 0A00 */ jr     $ra
 /* 0A04 */ nop
 
-glabel VFP_LevelContro_func_A08
+# act 2: start bits, once
+glabel VFP_LevelContro_controlAct2
 /* 0A08 */ lui    $gp, 0x0
 /* 0A0C */ ori    $gp, $gp, 0x0
 /* 0A10 */ nop

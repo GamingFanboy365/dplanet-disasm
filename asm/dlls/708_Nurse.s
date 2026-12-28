@@ -42,23 +42,24 @@ got_import objMove, 0x6C
 got_import func_800267A4, 0x70
 got_import objSendMessageToAll, 0x74
 dll_gp_relocs
-    .word Nurse_func_0
+    .word Nurse_initStates
     .word Nurse_ctor
     .word Nurse_setup
-    .word Nurse_func_1FC
+    .word Nurse_touchPlayer
     .word Nurse_control
     .word Nurse_print
     .word Nurse_free
-    .word Nurse_func_ABC
-    .word Nurse_func_FDC
-    .word Nurse_func_10B4
-    .word Nurse_func_12DC
+    .word Nurse_stateFly
+    .word Nurse_fall
+    .word Nurse_stateDie
+    .word Nurse_stateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel Nurse_func_0
+# called by ctor: three movement states and one logic state
+glabel Nurse_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -69,13 +70,13 @@ glabel Nurse_func_0
 /* 001C */ lw     $t8, GOT_text($gp)
 /* 0020 */ lw     $t9, GOT_text($gp)
 /* 0024 */ lw     $at, GOT_bss($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(Nurse_func_ABC)
-/* 002C */ addiu  $t7, $t7, %lo(Nurse_func_10B4)
-/* 0030 */ addiu  $t8, $t8, %lo(Nurse_func_12DC)
+/* 0028 */ addiu  $t6, $t6, %lo(Nurse_stateFly)
+/* 002C */ addiu  $t7, $t7, %lo(Nurse_stateDie)
+/* 0030 */ addiu  $t8, $t8, %lo(Nurse_stateDead)
 /* 0034 */ sw     $t6, 0x0($v0)
 /* 0038 */ sw     $t7, 0x4($v0)
 /* 003C */ sw     $t8, 0x8($v0)
-/* 0040 */ addiu  $t9, $t9, %lo(Nurse_func_1388)
+/* 0040 */ addiu  $t9, $t9, %lo(Nurse_logicNone)
 /* 0044 */ sw     $t9, %lo(bss_C)($at)
 /* 0048 */ jr     $ra
 /* 004C */ nop
@@ -89,7 +90,7 @@ glabel Nurse_ctor
 /* 0064 */ sw     $gp, 0x18($sp)
 /* 0068 */ sw     $a0, 0x20($sp)
 /* 006C */ lw     $t9, GOT_text($gp)
-/* 0070 */ addiu  $t9, $t9, %lo(Nurse_func_0)
+/* 0070 */ addiu  $t9, $t9, %lo(Nurse_initStates)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
 /* 007C */ lw     $gp, 0x18($sp)
@@ -196,7 +197,8 @@ glabel Nurse_setup
 /* 01F4 */ jr     $ra
 /* 01F8 */ addiu  $sp, $sp, 0x38
 
-glabel Nurse_func_1FC
+# contact callback: message 0x60004 with 1 (as SandGrabber and Tentacle send) and a sound
+glabel Nurse_touchPlayer
 /* 01FC */ lui    $gp, 0x0
 /* 0200 */ ori    $gp, $gp, 0x0
 /* 0204 */ nop
@@ -424,7 +426,7 @@ glabel Nurse_control
 /* 0550 */ lw     $a2, GOT_text($gp)
 /* 0554 */ lw     $a1, 0x74($sp)
 /* 0558 */ jalr   $t9
-/* 055C */ addiu  $a2, $a2, %lo(Nurse_func_1FC)
+/* 055C */ addiu  $a2, $a2, %lo(Nurse_touchPlayer)
 /* 0560 */ beqz   $v0, .L574
 /* 0564 */ lw     $gp, 0x38($sp)
 /* 0568 */ lbu    $t8, 0x1F($s2)
@@ -796,7 +798,8 @@ glabel Nurse_getStateSize
 /* 0AB4 */ jr     $ra
 /* 0AB8 */ nop
 
-glabel Nurse_func_ABC
+# movement 0: flies round the player, now and then right at him, turned to him
+glabel Nurse_stateFly
 /* 0ABC */ lui    $gp, 0x0
 /* 0AC0 */ ori    $gp, $gp, 0x0
 /* 0AC4 */ nop
@@ -1144,7 +1147,8 @@ glabel Nurse_func_ABC
 /* 0FD4 */ jr     $ra
 /* 0FD8 */ addiu  $sp, $sp, 0x98
 
-glabel Nurse_func_FDC
+# falls to the start height, slows down and fades out
+glabel Nurse_fall
 /* 0FDC */ lui    $gp, 0x0
 /* 0FE0 */ ori    $gp, $gp, 0x0
 /* 0FE4 */ nop
@@ -1203,7 +1207,8 @@ glabel Nurse_func_FDC
 /* 10AC */ jr     $ra
 /* 10B0 */ nop
 
-glabel Nurse_func_10B4
+# movement 1: animation 0, particles, falls, drops its item, then movement 2
+glabel Nurse_stateDie
 /* 10B4 */ lui    $gp, 0x0
 /* 10B8 */ ori    $gp, $gp, 0x0
 /* 10BC */ nop
@@ -1283,7 +1288,7 @@ glabel Nurse_func_10B4
 /* 11DC */ lw     $t9, GOT_text($gp)
 /* 11E0 */ lw     $a2, GOT_D_8008C950($gp)
 /* 11E4 */ or     $a0, $s1, $zero
-/* 11E8 */ addiu  $t9, $t9, %lo(Nurse_func_FDC)
+/* 11E8 */ addiu  $t9, $t9, %lo(Nurse_fall)
 /* 11EC */ or     $a1, $s0, $zero
 /* 11F0 */ jalr   $t9
 /* 11F4 */ lbu    $a2, 0x0($a2)
@@ -1349,7 +1354,8 @@ glabel Nurse_func_10B4
 /* 12D4 */ jr     $ra
 /* 12D8 */ addiu  $sp, $sp, 0x38
 
-glabel Nurse_func_12DC
+# movement 2: tells all it is dead; control brings it back after 1500 ticks
+glabel Nurse_stateDead
 /* 12DC */ lui    $gp, 0x0
 /* 12E0 */ ori    $gp, $gp, 0x0
 /* 12E4 */ nop
@@ -1383,7 +1389,7 @@ glabel Nurse_func_12DC
 /* 1350 */ lw     $t9, GOT_text($gp)
 /* 1354 */ lw     $a2, GOT_D_8008C950($gp)
 /* 1358 */ lw     $a0, 0x28($sp)
-/* 135C */ addiu  $t9, $t9, %lo(Nurse_func_FDC)
+/* 135C */ addiu  $t9, $t9, %lo(Nurse_fall)
 /* 1360 */ or     $a1, $s0, $zero
 /* 1364 */ jalr   $t9
 /* 1368 */ lbu    $a2, 0x0($a2)
@@ -1395,7 +1401,8 @@ glabel Nurse_func_12DC
 /* 1380 */ jr     $ra
 /* 1384 */ nop
 
-glabel Nurse_func_1388
+# the only logic state, does nothing
+glabel Nurse_logicNone
 /* 1388 */ sw     $a0, 0x0($sp)
 /* 138C */ sw     $a1, 0x4($sp)
 /* 1390 */ sw     $a2, 0x8($sp)

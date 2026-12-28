@@ -22,8 +22,8 @@ dll_gp_relocs
     .word DFP_Statue1_setup
     .word DFP_Statue1_control
     .word DFP_Statue1_update
-    .word DFP_Statue1_func_170
-    .word DFP_Statue1_func_2C0
+    .word DFP_Statue1_updateSequences
+    .word DFP_Statue1_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel DFP_Statue1_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(DFP_Statue1_func_2C0)
+/* 004C */ addiu  $t8, $t8, %lo(DFP_Statue1_seqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lb     $t9, 0x19($a1)
@@ -91,7 +91,7 @@ glabel DFP_Statue1_control
 /* 00C4 */ sw     $ra, 0x1C($sp)
 /* 00C8 */ sw     $gp, 0x18($sp)
 /* 00CC */ lw     $t9, GOT_text($gp)
-/* 00D0 */ addiu  $t9, $t9, %lo(DFP_Statue1_func_170)
+/* 00D0 */ addiu  $t9, $t9, %lo(DFP_Statue1_updateSequences)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ lw     $gp, 0x18($sp)
@@ -148,7 +148,8 @@ glabel DFP_Statue1_getStateSize
 /* 0168 */ jr     $ra
 /* 016C */ nop
 
-glabel DFP_Statue1_func_170
+# starts sequence 0 on its bit; after all four are done, sequence 1 brings them back
+glabel DFP_Statue1_updateSequences
 /* 0170 */ lui    $gp, 0x0
 /* 0174 */ ori    $gp, $gp, 0x0
 /* 0178 */ nop
@@ -237,7 +238,8 @@ glabel DFP_Statue1_func_170
 /* 02B8 */ jr     $ra
 /* 02BC */ nop
 
-glabel DFP_Statue1_func_2C0
+# sequence callback; events set or clear its bit + 5 and count finished statues up to 4
+glabel DFP_Statue1_seqCallback
 /* 02C0 */ lui    $gp, 0x0
 /* 02C4 */ ori    $gp, $gp, 0x0
 /* 02C8 */ nop

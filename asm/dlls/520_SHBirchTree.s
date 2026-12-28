@@ -37,10 +37,10 @@ dll_gp_relocs
     .word SHBirchTree_setup
     .word SHBirchTree_control
     .word SHBirchTree_print
-    .word SHBirchTree_func_914
-    .word SHBirchTree_func_BAC
-    .word SHBirchTree_func_EA4
-    .word SHBirchTree_func_FB4
+    .word SHBirchTree_dropLeaves
+    .word SHBirchTree_playNote
+    .word SHBirchTree_updateFruit
+    .word SHBirchTree_spawnFruit
 dll_data_relocs
 dll_got_end
 
@@ -212,7 +212,7 @@ glabel SHBirchTree_control
 /* 025C */ lw     $t9, GOT_text($gp)
 /* 0260 */ or     $a0, $s3, $zero
 /* 0264 */ or     $a1, $s2, $zero
-/* 0268 */ addiu  $t9, $t9, %lo(SHBirchTree_func_EA4)
+/* 0268 */ addiu  $t9, $t9, %lo(SHBirchTree_updateFruit)
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x38($sp)
@@ -235,7 +235,7 @@ glabel SHBirchTree_control
 /* 02B4 */ lw     $t9, GOT_text($gp)
 /* 02B8 */ or     $a0, $s3, $zero
 /* 02BC */ or     $a1, $s2, $zero
-/* 02C0 */ addiu  $t9, $t9, %lo(SHBirchTree_func_BAC)
+/* 02C0 */ addiu  $t9, $t9, %lo(SHBirchTree_playNote)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ lbu    $a2, 0x7C($sp)
 /* 02CC */ b      .L388
@@ -275,7 +275,7 @@ glabel SHBirchTree_control
 /* 0350 */ lw     $t9, GOT_text($gp)
 /* 0354 */ or     $a0, $s3, $zero
 /* 0358 */ or     $a1, $s2, $zero
-/* 035C */ addiu  $t9, $t9, %lo(SHBirchTree_func_914)
+/* 035C */ addiu  $t9, $t9, %lo(SHBirchTree_dropLeaves)
 /* 0360 */ addiu  $a2, $zero, 0x32
 /* 0364 */ lbu    $a3, 0x7C($sp)
 /* 0368 */ trunc.w.s $f10, $f8
@@ -397,7 +397,7 @@ glabel SHBirchTree_control
 /* 0518 */ lw     $t9, GOT_text($gp)
 /* 051C */ addiu  $t3, $zero, 0x1
 /* 0520 */ mul.s  $f16, $f8, $f10
-/* 0524 */ addiu  $t9, $t9, %lo(SHBirchTree_func_914)
+/* 0524 */ addiu  $t9, $t9, %lo(SHBirchTree_dropLeaves)
 /* 0528 */ sw     $t3, 0x14($sp)
 /* 052C */ or     $a0, $s3, $zero
 /* 0530 */ or     $a1, $s2, $zero
@@ -677,7 +677,8 @@ glabel SHBirchTree_getStateSize
 /* 090C */ jr     $ra
 /* 0910 */ nop
 
-glabel SHBirchTree_func_914
+# Lets a number of leaves fall, of the kinds allowed by a mask.
+glabel SHBirchTree_dropLeaves
 /* 0914 */ lui    $gp, 0x0
 /* 0918 */ ori    $gp, $gp, 0x0
 /* 091C */ nop
@@ -854,7 +855,8 @@ glabel SHBirchTree_func_914
 /* 0BA4 */ jr     $ra
 /* 0BA8 */ addiu  $sp, $sp, 0x78
 
-glabel SHBirchTree_func_BAC
+# SC_MusicTree: each tree has its own sound and sets bit 0x7A or 0x7D to 0x7F.
+glabel SHBirchTree_playNote
 /* 0BAC */ lui    $gp, 0x0
 /* 0BB0 */ ori    $gp, $gp, 0x0
 /* 0BB4 */ nop
@@ -1034,7 +1036,7 @@ glabel SHBirchTree_func_BAC
 /* 0E54 */ lw     $t9, GOT_text($gp)
 /* 0E58 */ sw     $zero, 0x14($sp)
 /* 0E5C */ mul.s  $f8, $f4, $f6
-/* 0E60 */ addiu  $t9, $t9, %lo(SHBirchTree_func_914)
+/* 0E60 */ addiu  $t9, $t9, %lo(SHBirchTree_dropLeaves)
 /* 0E64 */ or     $a0, $s0, $zero
 /* 0E68 */ addiu  $a2, $zero, 0x32
 /* 0E6C */ lbu    $a3, 0x3B($sp)
@@ -1052,7 +1054,8 @@ glabel SHBirchTree_func_BAC
 /* 0E9C */ jr     $ra
 /* 0EA0 */ addiu  $sp, $sp, 0x30
 
-glabel SHBirchTree_func_EA4
+# Keeps three fruits in place; replaces those that have gone.
+glabel SHBirchTree_updateFruit
 /* 0EA4 */ lui    $gp, 0x0
 /* 0EA8 */ ori    $gp, $gp, 0x0
 /* 0EAC */ nop
@@ -1084,7 +1087,7 @@ glabel SHBirchTree_func_EA4
 /* 0F10 */ lw     $t9, GOT_text($gp)
 /* 0F14 */ or     $a0, $s6, $zero
 /* 0F18 */ lbu    $a2, 0x0($s3)
-/* 0F1C */ addiu  $t9, $t9, %lo(SHBirchTree_func_FB4)
+/* 0F1C */ addiu  $t9, $t9, %lo(SHBirchTree_spawnFruit)
 /* 0F20 */ jalr   $t9
 /* 0F24 */ or     $a3, $t7, $zero
 /* 0F28 */ b      .LF80
@@ -1127,7 +1130,8 @@ glabel SHBirchTree_func_EA4
 /* 0FAC */ jr     $ra
 /* 0FB0 */ addiu  $sp, $sp, 0x38
 
-glabel SHBirchTree_func_FB4
+# Creates a fruit (id 0x210) at place n of the tree.
+glabel SHBirchTree_spawnFruit
 /* 0FB4 */ lui    $gp, 0x0
 /* 0FB8 */ ori    $gp, $gp, 0x0
 /* 0FBC */ nop

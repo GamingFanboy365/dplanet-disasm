@@ -12,7 +12,7 @@ dll_export VFP_flamepoint_print  # 3
 dll_export VFP_flamepoint_free  # 4
 dll_export VFP_flamepoint_getModelFlags  # 5
 dll_export VFP_flamepoint_getStateSize  # 6
-dll_export VFP_flamepoint_func_280  # 7
+dll_export VFP_flamepoint_takeDamage  # 7
 dll_header_end
 
 dll_got
@@ -222,8 +222,9 @@ glabel VFP_flamepoint_getStateSize
 /* 0278 */ jr     $ra
 /* 027C */ nop
 
+# export 7; takes an amount from its strength, returns 1 when used up
 # export 7
-glabel VFP_flamepoint_func_280
+glabel VFP_flamepoint_takeDamage
 /* 0280 */ lw     $v0, 0xB8($a0)
 /* 0284 */ lb     $t6, 0x2($v0)
 /* 0288 */ subu   $t7, $t6, $a1

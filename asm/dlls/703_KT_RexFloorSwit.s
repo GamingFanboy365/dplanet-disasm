@@ -29,7 +29,7 @@ dll_gp_relocs
     .word KT_RexFloorSwit_control
     .word KT_RexFloorSwit_print
     .word KT_RexFloorSwit_free
-    .word KT_RexFloorSwit_func_A7C
+    .word KT_RexFloorSwit_moveToCurve
 dll_data_relocs
 dll_got_end
 
@@ -75,7 +75,7 @@ glabel KT_RexFloorSwit_setup
 /* 0078 */ lw     $t9, GOT_text($gp)
 /* 007C */ swc1   $f6, 0xC($v0)
 /* 0080 */ or     $a1, $zero, $zero
-/* 0084 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_func_A7C)
+/* 0084 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_moveToCurve)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x18($sp)
@@ -159,7 +159,7 @@ glabel KT_RexFloorSwit_control
 /* 01B4 */ or     $a0, $s1, $zero
 /* 01B8 */ srl    $a1, $v0, 1
 /* 01BC */ lw     $t9, GOT_text($gp)
-/* 01C0 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_func_A7C)
+/* 01C0 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_moveToCurve)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x30($sp)
@@ -205,7 +205,7 @@ glabel KT_RexFloorSwit_control
 /* 025C */ or     $a0, $s1, $zero
 /* 0260 */ srl    $a1, $v0, 1
 /* 0264 */ lw     $t9, GOT_text($gp)
-/* 0268 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_func_A7C)
+/* 0268 */ addiu  $t9, $t9, %lo(KT_RexFloorSwit_moveToCurve)
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x30($sp)
@@ -783,7 +783,8 @@ glabel KT_RexFloorSwit_getStateSize
 /* 0A74 */ jr     $ra
 /* 0A78 */ nop
 
-glabel KT_RexFloorSwit_func_A7C
+# moves to the nearest curve point of a type
+glabel KT_RexFloorSwit_moveToCurve
 /* 0A7C */ lui    $gp, 0x0
 /* 0A80 */ ori    $gp, $gp, 0x0
 /* 0A84 */ nop

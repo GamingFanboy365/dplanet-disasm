@@ -40,7 +40,7 @@ dll_gp_relocs
     .word DIM2SnowBall_setup
     .word DIM2SnowBall_control
     .word DIM2SnowBall_print
-    .word DIM2SnowBall_func_844
+    .word DIM2SnowBall_findLavaControl
 dll_data_relocs
 dll_got_end
 
@@ -218,7 +218,7 @@ glabel DIM2SnowBall_control
 /* 0264 */ lwc1   $f0, %lo(ro_C)($at)
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ mul.s  $f8, $f6, $f0
-/* 0270 */ addiu  $t9, $t9, %lo(DIM2SnowBall_func_844)
+/* 0270 */ addiu  $t9, $t9, %lo(DIM2SnowBall_findLavaControl)
 /* 0274 */ mul.s  $f16, $f10, $f0
 /* 0278 */ swc1   $f8, 0x24($s0)
 /* 027C */ swc1   $f16, 0x2C($s0)
@@ -622,7 +622,8 @@ glabel DIM2SnowBall_getStateSize
 /* 083C */ jr     $ra
 /* 0840 */ nop
 
-glabel DIM2SnowBall_func_844
+# walks the object list for id 0xD6, DIM2LavaControl
+glabel DIM2SnowBall_findLavaControl
 /* 0844 */ lui    $gp, 0x0
 /* 0848 */ ori    $gp, $gp, 0x0
 /* 084C */ nop

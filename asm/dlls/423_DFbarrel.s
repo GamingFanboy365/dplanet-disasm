@@ -44,8 +44,8 @@ dll_gp_relocs
     .word DFbarrel_control
     .word DFbarrel_print
     .word DFbarrel_free
-    .word DFbarrel_func_304
-    .word DFbarrel_func_960
+    .word DFbarrel_updateFloating
+    .word DFbarrel_checkHits
 dll_data_relocs
 dll_got_end
 
@@ -142,13 +142,13 @@ glabel DFbarrel_control
 /* 0138 */ lw     $gp, 0x18($sp)
 /* 013C */ lw     $t9, GOT_text($gp)
 /* 0140 */ or     $a0, $s0, $zero
-/* 0144 */ addiu  $t9, $t9, %lo(DFbarrel_func_304)
+/* 0144 */ addiu  $t9, $t9, %lo(DFbarrel_updateFloating)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ lw     $gp, 0x18($sp)
 /* 0154 */ or     $a0, $s0, $zero
 /* 0158 */ lw     $t9, GOT_text($gp)
-/* 015C */ addiu  $t9, $t9, %lo(DFbarrel_func_960)
+/* 015C */ addiu  $t9, $t9, %lo(DFbarrel_checkHits)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ b      .L1BC
@@ -275,7 +275,8 @@ glabel DFbarrel_getStateSize
 /* 02FC */ jr     $ra
 /* 0300 */ nop
 
-glabel DFbarrel_func_304
+# Drifts with the DFriverflow currents, floats on water and is stopped by hit lines.
+glabel DFbarrel_updateFloating
 /* 0304 */ lui    $gp, 0x0
 /* 0308 */ ori    $gp, $gp, 0x0
 /* 030C */ nop
@@ -712,7 +713,8 @@ glabel DFbarrel_func_304
 /* 0958 */ jr     $ra
 /* 095C */ addiu  $sp, $sp, 0xA8
 
-glabel DFbarrel_func_960
+# Any hit blows it up; sets the bit of an object of group 0x23 or 0x1C within 110 units.
+glabel DFbarrel_checkHits
 /* 0960 */ lui    $gp, 0x0
 /* 0964 */ ori    $gp, $gp, 0x0
 /* 0968 */ nop

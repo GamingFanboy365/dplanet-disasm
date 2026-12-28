@@ -30,8 +30,8 @@ dll_gp_relocs
     .word SC_totempuzzle_control
     .word SC_totempuzzle_print
     .word SC_totempuzzle_free
-    .word SC_totempuzzle_func_684
-    .word SC_totempuzzle_func_81C
+    .word SC_totempuzzle_isSolved
+    .word SC_totempuzzle_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -109,7 +109,7 @@ glabel SC_totempuzzle_setup
 .LF0:
 /* 00F0 */ lw     $t3, GOT_text($gp)
 /* 00F4 */ lhu    $t4, 0xB0($a2)
-/* 00F8 */ addiu  $t3, $t3, %lo(SC_totempuzzle_func_81C)
+/* 00F8 */ addiu  $t3, $t3, %lo(SC_totempuzzle_seqCallback)
 /* 00FC */ ori    $t5, $t4, 0x6000
 /* 0100 */ sw     $t3, 0xBC($a2)
 /* 0104 */ sh     $t5, 0xB0($a2)
@@ -224,7 +224,7 @@ glabel SC_totempuzzle_control
 /* 02A0 */ lw     $t9, GOT_text($gp)
 /* 02A4 */ lw     $a0, 0x50($sp)
 /* 02A8 */ or     $a1, $s0, $zero
-/* 02AC */ addiu  $t9, $t9, %lo(SC_totempuzzle_func_684)
+/* 02AC */ addiu  $t9, $t9, %lo(SC_totempuzzle_isSolved)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x28($sp)
@@ -498,7 +498,8 @@ glabel SC_totempuzzle_getStateSize
 /* 067C */ jr     $ra
 /* 0680 */ nop
 
-glabel SC_totempuzzle_func_684
+# Counts the pieces that are set right; true at five.
+glabel SC_totempuzzle_isSolved
 /* 0684 */ lui    $gp, 0x0
 /* 0688 */ ori    $gp, $gp, 0x0
 /* 068C */ nop
@@ -609,7 +610,8 @@ glabel SC_totempuzzle_func_684
 /* 0814 */ jr     $ra
 /* 0818 */ addiu  $sp, $sp, 0x68
 
-glabel SC_totempuzzle_func_81C
+# Holds the sequence until bit 0x639 (solved) is set.
+glabel SC_totempuzzle_seqCallback
 /* 081C */ lui    $gp, 0x0
 /* 0820 */ ori    $gp, $gp, 0x0
 /* 0824 */ nop

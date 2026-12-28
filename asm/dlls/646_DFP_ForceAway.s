@@ -28,10 +28,10 @@ got_import objAddHit, 0x34
 dll_gp_relocs
     .word DFP_ForceAway_control
     .word DFP_ForceAway_free
-    .word DFP_ForceAway_func_1B8
-    .word DFP_ForceAway_func_548
-    .word DFP_ForceAway_func_7A8
-    .word DFP_ForceAway_func_BB4
+    .word DFP_ForceAway_pushPlayer
+    .word DFP_ForceAway_shakePlayer
+    .word DFP_ForceAway_pushUnlessSpell
+    .word DFP_ForceAway_hurtUnlessSpell
 dll_data_relocs
 dll_got_end
 
@@ -86,7 +86,7 @@ glabel DFP_ForceAway_control
 /* 0094 */ bnez   $v0, .LB4
 /* 0098 */ nop
 /* 009C */ lw     $t9, GOT_text($gp)
-/* 00A0 */ addiu  $t9, $t9, %lo(DFP_ForceAway_func_1B8)
+/* 00A0 */ addiu  $t9, $t9, %lo(DFP_ForceAway_pushPlayer)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ b      .L118
@@ -95,7 +95,7 @@ glabel DFP_ForceAway_control
 /* 00B4 */ bnel   $v0, $at, .LD8
 /* 00B8 */ addiu  $at, $zero, 0x2
 /* 00BC */ lw     $t9, GOT_text($gp)
-/* 00C0 */ addiu  $t9, $t9, %lo(DFP_ForceAway_func_548)
+/* 00C0 */ addiu  $t9, $t9, %lo(DFP_ForceAway_shakePlayer)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ b      .L118
@@ -105,7 +105,7 @@ glabel DFP_ForceAway_control
 /* 00D8 */ bnel   $v0, $at, .LFC
 /* 00DC */ addiu  $at, $zero, 0x3
 /* 00E0 */ lw     $t9, GOT_text($gp)
-/* 00E4 */ addiu  $t9, $t9, %lo(DFP_ForceAway_func_7A8)
+/* 00E4 */ addiu  $t9, $t9, %lo(DFP_ForceAway_pushUnlessSpell)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ b      .L118
@@ -115,7 +115,7 @@ glabel DFP_ForceAway_control
 /* 00FC */ bnel   $v0, $at, .L11C
 /* 0100 */ lw     $ra, 0x1C($sp)
 /* 0104 */ lw     $t9, GOT_text($gp)
-/* 0108 */ addiu  $t9, $t9, %lo(DFP_ForceAway_func_BB4)
+/* 0108 */ addiu  $t9, $t9, %lo(DFP_ForceAway_hurtUnlessSpell)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x18($sp)
@@ -177,7 +177,8 @@ glabel DFP_ForceAway_getStateSize
 /* 01B0 */ jr     $ra
 /* 01B4 */ nop
 
-glabel DFP_ForceAway_func_1B8
+# type 0: player in the box gets message 0x60004 (pushed away), effect and sound
+glabel DFP_ForceAway_pushPlayer
 /* 01B8 */ lui    $gp, 0x0
 /* 01BC */ ori    $gp, $gp, 0x0
 /* 01C0 */ nop
@@ -418,7 +419,8 @@ glabel DFP_ForceAway_func_1B8
 /* 0540 */ jr     $ra
 /* 0544 */ nop
 
-glabel DFP_ForceAway_func_548
+# type 1: player in the box gets small random pushes by export 0x128
+glabel DFP_ForceAway_shakePlayer
 /* 0548 */ lui    $gp, 0x0
 /* 054C */ ori    $gp, $gp, 0x0
 /* 0550 */ nop
@@ -580,7 +582,8 @@ glabel DFP_ForceAway_func_548
 /* 07A0 */ jr     $ra
 /* 07A4 */ nop
 
-glabel DFP_ForceAway_func_7A8
+# type 2: pushes the player away unless his current spell is 0x1D7
+glabel DFP_ForceAway_pushUnlessSpell
 /* 07A8 */ lui    $gp, 0x0
 /* 07AC */ ori    $gp, $gp, 0x0
 /* 07B0 */ nop
@@ -852,7 +855,8 @@ glabel DFP_ForceAway_func_7A8
 /* 0BAC */ jr     $ra
 /* 0BB0 */ nop
 
-glabel DFP_ForceAway_func_BB4
+# type 3: hurts the player in the box every 200 frames unless his current spell is 0x1D7
+glabel DFP_ForceAway_hurtUnlessSpell
 /* 0BB4 */ lui    $gp, 0x0
 /* 0BB8 */ ori    $gp, $gp, 0x0
 /* 0BBC */ nop

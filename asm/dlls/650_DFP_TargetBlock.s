@@ -32,7 +32,7 @@ dll_gp_relocs
     .word DFP_TargetBlock_update
     .word DFP_TargetBlock_print
     .word DFP_TargetBlock_free
-    .word DFP_TargetBlock_func_EAC
+    .word DFP_TargetBlock_checkWalls
 dll_data_relocs
 dll_got_end
 
@@ -701,7 +701,7 @@ glabel DFP_TargetBlock_update
 /* 09A0 */ lw     $t9, GOT_text($gp)
 /* 09A4 */ or     $a0, $s0, $zero
 /* 09A8 */ lw     $a1, 0x58($sp)
-/* 09AC */ addiu  $t9, $t9, %lo(DFP_TargetBlock_func_EAC)
+/* 09AC */ addiu  $t9, $t9, %lo(DFP_TargetBlock_checkWalls)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ sw     $t0, 0x54($sp)
 /* 09B8 */ lw     $t0, 0x54($sp)
@@ -1049,7 +1049,8 @@ glabel DFP_TargetBlock_getStateSize
 /* 0EA4 */ jr     $ra
 /* 0EA8 */ nop
 
-glabel DFP_TargetBlock_func_EAC
+# tests each of its corner points against the hit lines and stops the block there
+glabel DFP_TargetBlock_checkWalls
 /* 0EAC */ lui    $gp, 0x0
 /* 0EB0 */ ori    $gp, $gp, 0x0
 /* 0EB4 */ nop

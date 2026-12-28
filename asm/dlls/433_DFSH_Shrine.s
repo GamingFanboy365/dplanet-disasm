@@ -41,8 +41,8 @@ dll_gp_relocs
     .word DFSH_Shrine_control
     .word DFSH_Shrine_print
     .word DFSH_Shrine_free
-    .word DFSH_Shrine_func_F18
-    .word DFSH_Shrine_func_12AC
+    .word DFSH_Shrine_seqCallback
+    .word DFSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -84,7 +84,7 @@ glabel DFSH_Shrine_setup
 /* 0068 */ sb     $zero, 0x12($s0)
 /* 006C */ sh     $zero, 0x2($s0)
 /* 0070 */ sb     $zero, 0x10($s0)
-/* 0074 */ addiu  $t8, $t8, %lo(DFSH_Shrine_func_F18)
+/* 0074 */ addiu  $t8, $t8, %lo(DFSH_Shrine_seqCallback)
 /* 0078 */ sw     $t8, 0xBC($s1)
 /* 007C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0080 */ or     $a0, $s1, $zero
@@ -235,7 +235,7 @@ glabel DFSH_Shrine_control
 .L2B4:
 /* 02B4 */ lw     $t9, GOT_text($gp)
 /* 02B8 */ lw     $a0, 0x58($sp)
-/* 02BC */ addiu  $t9, $t9, %lo(DFSH_Shrine_func_12AC)
+/* 02BC */ addiu  $t9, $t9, %lo(DFSH_Shrine_handleMessages)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lh     $v1, 0x6($s0)
@@ -1078,7 +1078,8 @@ glabel DFSH_Shrine_getStateSize
 /* 0F10 */ jr     $ra
 /* 0F14 */ nop
 
-glabel DFSH_Shrine_func_F18
+# Sequence events: sky, music, bits and the next state of the test; fades the music.
+glabel DFSH_Shrine_seqCallback
 /* 0F18 */ lui    $gp, 0x0
 /* 0F1C */ ori    $gp, $gp, 0x0
 /* 0F20 */ nop
@@ -1329,7 +1330,8 @@ glabel DFSH_Shrine_func_F18
 /* 12A4 */ jr     $ra
 /* 12A8 */ addiu  $sp, $sp, 0x48
 
-glabel DFSH_Shrine_func_12AC
+# Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel DFSH_Shrine_handleMessages
 /* 12AC */ lui    $gp, 0x0
 /* 12B0 */ ori    $gp, $gp, 0x0
 /* 12B4 */ nop

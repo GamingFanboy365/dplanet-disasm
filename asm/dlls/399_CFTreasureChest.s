@@ -31,7 +31,7 @@ dll_gp_relocs
     .word CFTreasureChest_setup
     .word CFTreasureChest_control
     .word CFTreasureChest_print
-    .word CFTreasureChest_func_4E0
+    .word CFTreasureChest_drawAtJoint
     .word CFTreasureChest_free
 dll_data_relocs
 dll_got_end
@@ -343,7 +343,7 @@ glabel CFTreasureChest_print
 /* 0454 */ lw     $a2, GOT_text($gp)
 /* 0458 */ or     $a1, $s0, $zero
 /* 045C */ lw     $t7, 0x0($t6)
-/* 0460 */ addiu  $a2, $a2, %lo(CFTreasureChest_func_4E0)
+/* 0460 */ addiu  $a2, $a2, %lo(CFTreasureChest_drawAtJoint)
 /* 0464 */ lw     $t9, 0x28($t7)
 /* 0468 */ jalr   $t9
 /* 046C */ nop
@@ -380,7 +380,8 @@ glabel CFTreasureChest_print
 /* 04D8 */ jr     $ra
 /* 04DC */ nop
 
-glabel CFTreasureChest_func_4E0
+# Places another object at attach point 2 of the chest and draws it.
+glabel CFTreasureChest_drawAtJoint
 /* 04E0 */ lui    $gp, 0x0
 /* 04E4 */ ori    $gp, $gp, 0x0
 /* 04E8 */ nop

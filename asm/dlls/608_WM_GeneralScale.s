@@ -29,8 +29,8 @@ got_import D_8008C958, 0x38
 dll_gp_relocs
     .word WM_GeneralScale_setup
     .word WM_GeneralScale_print
-    .word WM_GeneralScale_func_158
-    .word WM_GeneralScale_func_3B4
+    .word WM_GeneralScale_seqCallback
+    .word WM_GeneralScale_drawBeam
 dll_data_relocs
 dll_got_end
 
@@ -56,7 +56,7 @@ glabel WM_GeneralScale_setup
 /* 002C */ lw     $t6, GOT_text($gp)
 /* 0030 */ lw     $v0, 0xB8($a0)
 /* 0034 */ mtc1   $zero, $f4
-/* 0038 */ addiu  $t6, $t6, %lo(WM_GeneralScale_func_158)
+/* 0038 */ addiu  $t6, $t6, %lo(WM_GeneralScale_seqCallback)
 /* 003C */ sw     $t6, 0xBC($a0)
 /* 0040 */ addiu  $t7, $zero, 0x1
 /* 0044 */ sb     $t7, 0x4($v0)
@@ -101,7 +101,7 @@ glabel WM_GeneralScale_print
 /* 00B8 */ lw     $t9, GOT_text($gp)
 /* 00BC */ lw     $t6, 0x38($sp)
 /* 00C0 */ lw     $a2, 0x30($sp)
-/* 00C4 */ addiu  $t9, $t9, %lo(WM_GeneralScale_func_3B4)
+/* 00C4 */ addiu  $t9, $t9, %lo(WM_GeneralScale_drawBeam)
 /* 00C8 */ lw     $a3, 0x34($sp)
 /* 00CC */ sw     $a0, 0x28($sp)
 /* 00D0 */ jalr   $t9
@@ -150,7 +150,8 @@ glabel WM_GeneralScale_getStateSize
 /* 0150 */ jr     $ra
 /* 0154 */ nop
 
-glabel WM_GeneralScale_func_158
+# sequence callback; events 1-4 open, close or stop the light beam with sounds
+glabel WM_GeneralScale_seqCallback
 /* 0158 */ lui    $gp, 0x0
 /* 015C */ ori    $gp, $gp, 0x0
 /* 0160 */ nop
@@ -311,7 +312,8 @@ glabel WM_GeneralScale_func_158
 /* 03AC */ jr     $ra
 /* 03B0 */ addiu  $sp, $sp, 0x70
 
-glabel WM_GeneralScale_func_3B4
+# draws two mirrored cones of light whose length grows or shrinks, and particles at the ends
+glabel WM_GeneralScale_drawBeam
 /* 03B4 */ lui    $gp, 0x0
 /* 03B8 */ ori    $gp, $gp, 0x0
 /* 03BC */ nop

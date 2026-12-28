@@ -34,8 +34,8 @@ dll_gp_relocs
     .word MMP_moonrock_control
     .word MMP_moonrock_print
     .word MMP_moonrock_free
-    .word MMP_moonrock_func_628
-    .word MMP_moonrock_func_A8C
+    .word MMP_moonrock_setOnGeyser
+    .word MMP_moonrock_checkOtherRock
 dll_data_relocs
 dll_got_end
 
@@ -145,7 +145,7 @@ glabel MMP_moonrock_control
 /* 0168 */ lw     $gp, 0x30($sp)
 /* 016C */ lw     $t9, GOT_text($gp)
 /* 0170 */ or     $a0, $s1, $zero
-/* 0174 */ addiu  $t9, $t9, %lo(MMP_moonrock_func_A8C)
+/* 0174 */ addiu  $t9, $t9, %lo(MMP_moonrock_checkOtherRock)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lbu    $v0, 0xA($s0)
@@ -156,7 +156,7 @@ glabel MMP_moonrock_control
 /* 0194 */ lw     $t9, GOT_text($gp)
 /* 0198 */ or     $a0, $s1, $zero
 /* 019C */ or     $a1, $zero, $zero
-/* 01A0 */ addiu  $t9, $t9, %lo(MMP_moonrock_func_628)
+/* 01A0 */ addiu  $t9, $t9, %lo(MMP_moonrock_setOnGeyser)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lbu    $t0, 0xA($s0)
@@ -176,7 +176,7 @@ glabel MMP_moonrock_control
 /* 01DC */ lw     $t9, GOT_text($gp)
 /* 01E0 */ or     $a0, $s1, $zero
 /* 01E4 */ addiu  $a1, $zero, 0x1
-/* 01E8 */ addiu  $t9, $t9, %lo(MMP_moonrock_func_628)
+/* 01E8 */ addiu  $t9, $t9, %lo(MMP_moonrock_setOnGeyser)
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ lbu    $t4, 0xA($s0)
@@ -476,7 +476,8 @@ glabel MMP_moonrock_getStateSize
 /* 0620 */ jr     $ra
 /* 0624 */ nop
 
-glabel MMP_moonrock_func_628
+# Rock put on or taken off a MMP_gyservent: bits of the vent, floating and the counts 0x88C and 0x894.
+glabel MMP_moonrock_setOnGeyser
 /* 0628 */ lui    $gp, 0x0
 /* 062C */ ori    $gp, $gp, 0x0
 /* 0630 */ nop
@@ -778,7 +779,8 @@ glabel MMP_moonrock_func_628
 /* 0A84 */ jr     $ra
 /* 0A88 */ addiu  $sp, $sp, 0x78
 
-glabel MMP_moonrock_func_A8C
+# Sets a flag of carryable while another moon rock is within 40 units.
+glabel MMP_moonrock_checkOtherRock
 /* 0A8C */ lui    $gp, 0x0
 /* 0A90 */ ori    $gp, $gp, 0x0
 /* 0A94 */ nop

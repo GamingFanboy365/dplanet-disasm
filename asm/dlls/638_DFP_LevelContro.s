@@ -12,7 +12,7 @@ dll_export DFP_LevelContro_print  # 3
 dll_export DFP_LevelContro_free  # 4
 dll_export DFP_LevelContro_getModelFlags  # 5
 dll_export DFP_LevelContro_getStateSize  # 6
-dll_export DFP_LevelContro_func_5E4  # 7
+dll_export DFP_LevelContro_getCode  # 7
 dll_header_end
 
 dll_got
@@ -35,11 +35,11 @@ dll_gp_relocs
     .word DFP_LevelContro_setup
     .word DFP_LevelContro_control
     .word DFP_LevelContro_free
-    .word DFP_LevelContro_func_5E4
-    .word DFP_LevelContro_func_62C
-    .word DFP_LevelContro_func_6C4
-    .word DFP_LevelContro_func_B2C
-    .word DFP_LevelContro_func_ECC
+    .word DFP_LevelContro_getCode
+    .word DFP_LevelContro_seqCallback
+    .word DFP_LevelContro_controlAct1
+    .word DFP_LevelContro_controlAct2
+    .word DFP_LevelContro_controlAct3
 dll_data_relocs
 dll_got_end
 
@@ -83,7 +83,7 @@ glabel DFP_LevelContro_setup
 /* 0074 */ lw     $t6, GOT_text($gp)
 /* 0078 */ lw     $t7, GOT_gDLL_gameplay($gp)
 /* 007C */ sw     $v0, %lo(data_0)($at)
-/* 0080 */ addiu  $t6, $t6, %lo(DFP_LevelContro_func_62C)
+/* 0080 */ addiu  $t6, $t6, %lo(DFP_LevelContro_seqCallback)
 /* 0084 */ sw     $t6, 0xBC($s0)
 /* 0088 */ lw     $t7, 0x0($t7)
 /* 008C */ lb     $a0, 0xAC($s0)
@@ -292,7 +292,7 @@ glabel DFP_LevelContro_control
 .L38C:
 /* 038C */ lw     $t9, GOT_text($gp)
 /* 0390 */ or     $a0, $s0, $zero
-/* 0394 */ addiu  $t9, $t9, %lo(DFP_LevelContro_func_6C4)
+/* 0394 */ addiu  $t9, $t9, %lo(DFP_LevelContro_controlAct1)
 /* 0398 */ jalr   $t9
 /* 039C */ nop
 /* 03A0 */ b      .L508
@@ -376,7 +376,7 @@ glabel DFP_LevelContro_control
 .L4D4:
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ or     $a0, $s0, $zero
-/* 04DC */ addiu  $t9, $t9, %lo(DFP_LevelContro_func_B2C)
+/* 04DC */ addiu  $t9, $t9, %lo(DFP_LevelContro_controlAct2)
 /* 04E0 */ jalr   $t9
 /* 04E4 */ nop
 /* 04E8 */ b      .L508
@@ -384,7 +384,7 @@ glabel DFP_LevelContro_control
 .L4F0:
 /* 04F0 */ lw     $t9, GOT_text($gp)
 /* 04F4 */ or     $a0, $s0, $zero
-/* 04F8 */ addiu  $t9, $t9, %lo(DFP_LevelContro_func_ECC)
+/* 04F8 */ addiu  $t9, $t9, %lo(DFP_LevelContro_controlAct3)
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lw     $gp, 0x28($sp)
@@ -461,8 +461,9 @@ glabel DFP_LevelContro_getStateSize
 /* 05DC */ jr     $ra
 /* 05E0 */ nop
 
+# export 7; copies the nine random numbers (1-4) of the code
 # export 7
-glabel DFP_LevelContro_func_5E4
+glabel DFP_LevelContro_getCode
 /* 05E4 */ lui    $gp, 0x0
 /* 05E8 */ ori    $gp, $gp, 0x0
 /* 05EC */ nop
@@ -483,7 +484,8 @@ glabel DFP_LevelContro_func_5E4
 /* 0624 */ jr     $ra
 /* 0628 */ nop
 
-glabel DFP_LevelContro_func_62C
+# sequence callback; counts a timer down and tells the player's export 0x124 with bit 0x51E
+glabel DFP_LevelContro_seqCallback
 /* 062C */ lui    $gp, 0x0
 /* 0630 */ ori    $gp, $gp, 0x0
 /* 0634 */ nop
@@ -524,7 +526,8 @@ glabel DFP_LevelContro_func_62C
 /* 06BC */ jr     $ra
 /* 06C0 */ nop
 
-glabel DFP_LevelContro_func_6C4
+# act 1: new random code of three when bit 0x635 is set, map groups 4 and 6
+glabel DFP_LevelContro_controlAct1
 /* 06C4 */ lui    $gp, 0x0
 /* 06C8 */ ori    $gp, $gp, 0x0
 /* 06CC */ nop
@@ -818,7 +821,8 @@ glabel DFP_LevelContro_func_6C4
 /* 0B24 */ jr     $ra
 /* 0B28 */ addiu  $sp, $sp, 0x48
 
-glabel DFP_LevelContro_func_B2C
+# act 2: as act 1 with a code of six
+glabel DFP_LevelContro_controlAct2
 /* 0B2C */ lui    $gp, 0x0
 /* 0B30 */ ori    $gp, $gp, 0x0
 /* 0B34 */ nop
@@ -1060,7 +1064,8 @@ glabel DFP_LevelContro_func_B2C
 /* 0EC4 */ jr     $ra
 /* 0EC8 */ addiu  $sp, $sp, 0x48
 
-glabel DFP_LevelContro_func_ECC
+# act 3: as act 1 with a code of nine
+glabel DFP_LevelContro_controlAct3
 /* 0ECC */ lui    $gp, 0x0
 /* 0ED0 */ ori    $gp, $gp, 0x0
 /* 0ED4 */ nop

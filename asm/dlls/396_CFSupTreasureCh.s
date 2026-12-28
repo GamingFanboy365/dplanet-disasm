@@ -12,9 +12,9 @@ dll_export CFSupTreasureCh_print  # 3
 dll_export CFSupTreasureCh_free  # 4
 dll_export CFSupTreasureCh_getModelFlags  # 5
 dll_export CFSupTreasureCh_getStateSize  # 6
-dll_export CFSupTreasureCh_func_700  # 7
-dll_export CFSupTreasureCh_func_718  # 8
-dll_export CFSupTreasureCh_func_7B8  # 9
+dll_export CFSupTreasureCh_canBeStolen  # 7
+dll_export CFSupTreasureCh_carriedBy  # 8
+dll_export CFSupTreasureCh_drop  # 9
 dll_header_end
 
 dll_got
@@ -40,12 +40,12 @@ dll_gp_relocs
     .word CFSupTreasureCh_control
     .word CFSupTreasureCh_print
     .word CFSupTreasureCh_free
-    .word CFSupTreasureCh_func_424
-    .word CFSupTreasureCh_func_718
-    .word CFSupTreasureCh_func_7B8
-    .word CFSupTreasureCh_func_9B8
-    .word CFSupTreasureCh_func_BD8
-    .word CFSupTreasureCh_func_C80
+    .word CFSupTreasureCh_seqCallback
+    .word CFSupTreasureCh_carriedBy
+    .word CFSupTreasureCh_drop
+    .word CFSupTreasureCh_followCarrier
+    .word CFSupTreasureCh_placeAtTag
+    .word CFSupTreasureCh_distanceToTag
 dll_data_relocs
 dll_got_end
 
@@ -83,7 +83,7 @@ glabel CFSupTreasureCh_setup
 /* 005C */ lw     $a3, 0x20($sp)
 /* 0060 */ lw     $v0, 0x24($sp)
 /* 0064 */ lw     $t6, GOT_text($gp)
-/* 0068 */ addiu  $t6, $t6, %lo(CFSupTreasureCh_func_424)
+/* 0068 */ addiu  $t6, $t6, %lo(CFSupTreasureCh_seqCallback)
 /* 006C */ sw     $t6, 0xBC($a3)
 /* 0070 */ lbu    $t7, 0x1A($v0)
 /* 0074 */ sll    $t8, $t7, 8
@@ -355,7 +355,8 @@ glabel CFSupTreasureCh_getStateSize
 /* 041C */ jr     $ra
 /* 0420 */ nop
 
-glabel CFSupTreasureCh_func_424
+# Holds the treasure in place; using item 0x336 sets bit 0x337 and ends the sequence.
+glabel CFSupTreasureCh_seqCallback
 /* 0424 */ lui    $gp, 0x0
 /* 0428 */ ori    $gp, $gp, 0x0
 /* 042C */ nop
@@ -550,8 +551,9 @@ glabel CFSupTreasureCh_func_424
 /* 06F8 */ jr     $ra
 /* 06FC */ nop
 
+# Export: true while the "carried" flag 4 is not set.
 # export 7
-glabel CFSupTreasureCh_func_700
+glabel CFSupTreasureCh_canBeStolen
 /* 0700 */ lw     $v1, 0xB8($a0)
 /* 0704 */ lbu    $v0, 0x8($v1)
 /* 0708 */ andi   $t6, $v0, 0x4
@@ -559,8 +561,9 @@ glabel CFSupTreasureCh_func_700
 /* 0710 */ jr     $ra
 /* 0714 */ nop
 
+# Export: called each frame by CFTreasRobo, marks it carried and follows the carrier.
 # export 8
-glabel CFSupTreasureCh_func_718
+glabel CFSupTreasureCh_carriedBy
 /* 0718 */ lui    $gp, 0x0
 /* 071C */ ori    $gp, $gp, 0x0
 /* 0720 */ nop
@@ -592,7 +595,7 @@ glabel CFSupTreasureCh_func_718
 /* 0784 */ lw     $t9, GOT_text($gp)
 /* 0788 */ ori    $t8, $v1, 0xC
 /* 078C */ sb     $t8, 0x8($v0)
-/* 0790 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_9B8)
+/* 0790 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_followCarrier)
 /* 0794 */ lw     $a1, 0x2C($sp)
 /* 0798 */ lw     $a0, 0x28($sp)
 /* 079C */ jalr   $t9
@@ -603,8 +606,9 @@ glabel CFSupTreasureCh_func_718
 /* 07B0 */ jr     $ra
 /* 07B4 */ nop
 
+# Export: carrier lets go; picks the nearer curve point and falls to the given height.
 # export 9
-glabel CFSupTreasureCh_func_7B8
+glabel CFSupTreasureCh_drop
 /* 07B8 */ lui    $gp, 0x0
 /* 07BC */ ori    $gp, $gp, 0x0
 /* 07C0 */ nop
@@ -627,7 +631,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0804 */ lw     $t0, 0x50($s0)
 /* 0808 */ lw     $t9, GOT_text($gp)
 /* 080C */ lwc1   $f4, 0x4($t0)
-/* 0810 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 0810 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 0814 */ jalr   $t9
 /* 0818 */ swc1   $f4, 0x8($s0)
 /* 081C */ lw     $gp, 0x18($sp)
@@ -635,7 +639,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0824 */ or     $a0, $s0, $zero
 /* 0828 */ lw     $t9, GOT_text($gp)
 /* 082C */ addiu  $a1, $zero, 0xC
-/* 0830 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 0830 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 0834 */ jalr   $t9
 /* 0838 */ nop
 /* 083C */ lwc1   $f6, 0x24($sp)
@@ -647,7 +651,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0854 */ lw     $t9, GOT_text($gp)
 /* 0858 */ or     $a0, $s0, $zero
 /* 085C */ addiu  $a1, $zero, 0xA
-/* 0860 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 0860 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 0864 */ jalr   $t9
 /* 0868 */ nop
 /* 086C */ b      .L890
@@ -656,7 +660,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0874 */ lw     $t9, GOT_text($gp)
 /* 0878 */ or     $a0, $s0, $zero
 /* 087C */ addiu  $a1, $zero, 0xC
-/* 0880 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 0880 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x18($sp)
@@ -677,7 +681,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 08C4 */ lw     $t9, GOT_text($gp)
 /* 08C8 */ or     $a0, $s0, $zero
 /* 08CC */ addiu  $a1, $zero, 0xB
-/* 08D0 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 08D0 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
 /* 08DC */ lw     $gp, 0x18($sp)
@@ -685,7 +689,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 08E4 */ or     $a0, $s0, $zero
 /* 08E8 */ lw     $t9, GOT_text($gp)
 /* 08EC */ addiu  $a1, $zero, 0xD
-/* 08F0 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_C80)
+/* 08F0 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_distanceToTag)
 /* 08F4 */ jalr   $t9
 /* 08F8 */ nop
 /* 08FC */ lwc1   $f16, 0x24($sp)
@@ -697,7 +701,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0914 */ lw     $t9, GOT_text($gp)
 /* 0918 */ addiu  $a0, $zero, 0xB
 /* 091C */ addiu  $a1, $sp, 0x28
-/* 0920 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_BD8)
+/* 0920 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_placeAtTag)
 /* 0924 */ jalr   $t9
 /* 0928 */ nop
 /* 092C */ b      .L950
@@ -706,7 +710,7 @@ glabel CFSupTreasureCh_func_7B8
 /* 0934 */ lw     $t9, GOT_text($gp)
 /* 0938 */ addiu  $a0, $zero, 0xD
 /* 093C */ addiu  $a1, $sp, 0x28
-/* 0940 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_func_BD8)
+/* 0940 */ addiu  $t9, $t9, %lo(CFSupTreasureCh_placeAtTag)
 /* 0944 */ jalr   $t9
 /* 0948 */ nop
 /* 094C */ lw     $gp, 0x18($sp)
@@ -739,7 +743,8 @@ glabel CFSupTreasureCh_func_7B8
 /* 09B0 */ jr     $ra
 /* 09B4 */ nop
 
-glabel CFSupTreasureCh_func_9B8
+# Shrinks to 60 %, glides and bobs below the carrier, scrolls its texture.
+glabel CFSupTreasureCh_followCarrier
 /* 09B8 */ lui    $gp, 0x0
 /* 09BC */ ori    $gp, $gp, 0x0
 /* 09C0 */ nop
@@ -884,7 +889,8 @@ glabel CFSupTreasureCh_func_9B8
 /* 0BD0 */ jr     $ra
 /* 0BD4 */ addiu  $sp, $sp, 0x28
 
-glabel CFSupTreasureCh_func_BD8
+# Reads position and angle of the curve point with a tag.
+glabel CFSupTreasureCh_placeAtTag
 /* 0BD8 */ lui    $gp, 0x0
 /* 0BDC */ ori    $gp, $gp, 0x0
 /* 0BE0 */ nop
@@ -930,7 +936,8 @@ glabel CFSupTreasureCh_func_BD8
 /* 0C78 */ jr     $ra
 /* 0C7C */ nop
 
-glabel CFSupTreasureCh_func_C80
+# Distance to the curve point with a tag, -1 if there is none.
+glabel CFSupTreasureCh_distanceToTag
 /* 0C80 */ lui    $gp, 0x0
 /* 0C84 */ ori    $gp, $gp, 0x0
 /* 0C88 */ nop

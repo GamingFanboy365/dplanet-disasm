@@ -12,10 +12,10 @@ dll_export DBbullet_print  # 3
 dll_export DBbullet_free  # 4
 dll_export DBbullet_getModelFlags  # 5
 dll_export DBbullet_getStateSize  # 6
-dll_export DBbullet_func_3C8  # 7
-dll_export DBbullet_func_3E0  # 8
-dll_export DBbullet_func_720  # 9
-dll_export DBbullet_func_770  # 10
+dll_export DBbullet_isFree  # 7
+dll_export DBbullet_fire  # 8
+dll_export DBbullet_release  # 9
+dll_export DBbullet_startExplosion  # 10
 dll_header_end
 
 dll_got
@@ -41,11 +41,11 @@ dll_gp_relocs
     .word DBbullet_control
     .word DBbullet_print
     .word DBbullet_free
-    .word DBbullet_func_3E0
-    .word DBbullet_func_720
-    .word DBbullet_func_794
-    .word DBbullet_func_954
-    .word DBbullet_func_9FC
+    .word DBbullet_fire
+    .word DBbullet_release
+    .word DBbullet_explode
+    .word DBbullet_createLight
+    .word DBbullet_playFrames
 dll_data_relocs
 dll_got_end
 
@@ -226,7 +226,7 @@ glabel DBbullet_control
 /* 0270 */ lw     $gp, 0x28($sp)
 /* 0274 */ or     $a0, $s0, $zero
 /* 0278 */ lw     $t9, GOT_text($gp)
-/* 027C */ addiu  $t9, $t9, %lo(DBbullet_func_794)
+/* 027C */ addiu  $t9, $t9, %lo(DBbullet_explode)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x28($sp)
@@ -244,7 +244,7 @@ glabel DBbullet_control
 /* 02B4 */ lw     $t9, GOT_text($gp)
 /* 02B8 */ or     $a0, $s0, $zero
 /* 02BC */ or     $a1, $zero, $zero
-/* 02C0 */ addiu  $t9, $t9, %lo(DBbullet_func_9FC)
+/* 02C0 */ addiu  $t9, $t9, %lo(DBbullet_playFrames)
 /* 02C4 */ addiu  $a2, $zero, 0x3
 /* 02C8 */ jalr   $t9
 /* 02CC */ or     $a3, $zero, $zero
@@ -329,8 +329,9 @@ glabel DBbullet_getStateSize
 /* 03C0 */ jr     $ra
 /* 03C4 */ nop
 
+# export 7; true in state 0, the shooter ball then uses this bullet
 # export 7
-glabel DBbullet_func_3C8
+glabel DBbullet_isFree
 /* 03C8 */ lw     $v1, 0xB8($a0)
 /* 03CC */ lbu    $v0, 0x8($v1)
 /* 03D0 */ sltiu  $t6, $v0, 0x1
@@ -338,8 +339,9 @@ glabel DBbullet_func_3C8
 /* 03D8 */ jr     $ra
 /* 03DC */ nop
 
+# export 8; sets position, speed to the target and life time, creates the light, state 2
 # export 8
-glabel DBbullet_func_3E0
+glabel DBbullet_fire
 /* 03E0 */ lui    $gp, 0x0
 /* 03E4 */ ori    $gp, $gp, 0x0
 /* 03E8 */ nop
@@ -528,7 +530,7 @@ glabel DBbullet_func_3E0
 /* 06B4 */ lw     $t9, GOT_text($gp)
 /* 06B8 */ or     $a0, $s0, $zero
 /* 06BC */ addiu  $a1, $zero, 0x267
-/* 06C0 */ addiu  $t9, $t9, %lo(DBbullet_func_954)
+/* 06C0 */ addiu  $t9, $t9, %lo(DBbullet_createLight)
 /* 06C4 */ jalr   $t9
 /* 06C8 */ nop
 /* 06CC */ lw     $gp, 0x28($sp)
@@ -554,8 +556,9 @@ glabel DBbullet_func_3E0
 /* 0718 */ jr     $ra
 /* 071C */ addiu  $sp, $sp, 0x88
 
+# export 9; sets flag 1 and deletes the bullet at once if it is free
 # export 9
-glabel DBbullet_func_720
+glabel DBbullet_release
 /* 0720 */ lui    $gp, 0x0
 /* 0724 */ ori    $gp, $gp, 0x0
 /* 0728 */ nop
@@ -578,8 +581,9 @@ glabel DBbullet_func_720
 /* 0768 */ jr     $ra
 /* 076C */ nop
 
+# export 10; state 2 (flying) to 1 (exploding)
 # export 10
-glabel DBbullet_func_770
+glabel DBbullet_startExplosion
 /* 0770 */ lw     $v0, 0xB8($a0)
 /* 0774 */ addiu  $at, $zero, 0x2
 /* 0778 */ addiu  $t7, $zero, 0x1
@@ -591,7 +595,8 @@ glabel DBbullet_func_770
 /* 078C */ jr     $ra
 /* 0790 */ nop
 
-glabel DBbullet_func_794
+# state 1: grows, burst particles, fades the light; 1 when over after 128 frames
+glabel DBbullet_explode
 /* 0794 */ lui    $gp, 0x0
 /* 0798 */ ori    $gp, $gp, 0x0
 /* 079C */ nop
@@ -712,7 +717,8 @@ glabel DBbullet_func_794
 /* 094C */ jr     $ra
 /* 0950 */ addiu  $sp, $sp, 0x38
 
-glabel DBbullet_func_954
+# creates an LFXEmitter (0x263)
+glabel DBbullet_createLight
 /* 0954 */ lui    $gp, 0x0
 /* 0958 */ ori    $gp, $gp, 0x0
 /* 095C */ nop
@@ -756,7 +762,8 @@ glabel DBbullet_func_954
 /* 09F4 */ jr     $ra
 /* 09F8 */ nop
 
-glabel DBbullet_func_9FC
+# steps through the texture frames between two numbers
+glabel DBbullet_playFrames
 /* 09FC */ lui    $gp, 0x0
 /* 0A00 */ ori    $gp, $gp, 0x0
 /* 0A04 */ nop

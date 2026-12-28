@@ -12,8 +12,8 @@ dll_export DBbonedust_print  # 3
 dll_export DBbonedust_free  # 4
 dll_export DBbonedust_getModelFlags  # 5
 dll_export DBbonedust_getStateSize  # 6
-dll_export DBbonedust_func_52C  # 7
-dll_export DBbonedust_func_544  # 8
+dll_export DBbonedust_isFree  # 7
+dll_export DBbonedust_throw  # 8
 dll_header_end
 
 dll_got
@@ -32,7 +32,7 @@ dll_gp_relocs
     .word DBbonedust_setup
     .word DBbonedust_control
     .word DBbonedust_print
-    .word DBbonedust_func_544
+    .word DBbonedust_throw
 dll_data_relocs
 dll_got_end
 
@@ -403,8 +403,9 @@ glabel DBbonedust_getStateSize
 /* 0524 */ jr     $ra
 /* 0528 */ nop
 
+# export 7; true when not flying
 # export 7
-glabel DBbonedust_func_52C
+glabel DBbonedust_isFree
 /* 052C */ lw     $v1, 0xB8($a0)
 /* 0530 */ lbu    $v0, 0x8($v1)
 /* 0534 */ sltiu  $t6, $v0, 0x1
@@ -412,8 +413,9 @@ glabel DBbonedust_func_52C
 /* 053C */ jr     $ra
 /* 0540 */ nop
 
+# export 8; starts flying from the geyser with the given speed
 # export 8
-glabel DBbonedust_func_544
+glabel DBbonedust_throw
 /* 0544 */ lui    $gp, 0x0
 /* 0548 */ ori    $gp, $gp, 0x0
 /* 054C */ nop

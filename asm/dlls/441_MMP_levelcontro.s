@@ -27,7 +27,7 @@ dll_gp_relocs
     .word MMP_levelcontro_control
     .word MMP_levelcontro_print
     .word MMP_levelcontro_free
-    .word MMP_levelcontro_func_2B4
+    .word MMP_levelcontro_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel MMP_levelcontro_setup
 /* 0030 */ lw     $t9, GOT_text($gp)
 /* 0034 */ addiu  $t8, $zero, 0x1
 /* 0038 */ ori    $t7, $t6, 0x6000
-/* 003C */ addiu  $t9, $t9, %lo(MMP_levelcontro_func_2B4)
+/* 003C */ addiu  $t9, $t9, %lo(MMP_levelcontro_seqCallback)
 /* 0040 */ sh     $t7, 0xB0($a0)
 /* 0044 */ sw     $t8, 0xDC($a0)
 /* 0048 */ sw     $t9, 0xBC($a0)
@@ -233,7 +233,8 @@ glabel MMP_levelcontro_getStateSize
 /* 02AC */ jr     $ra
 /* 02B0 */ nop
 
-glabel MMP_levelcontro_func_2B4
+# Events 1 and 2 change weather and light; runs the normal control as well.
+glabel MMP_levelcontro_seqCallback
 /* 02B4 */ lui    $gp, 0x0
 /* 02B8 */ ori    $gp, $gp, 0x0
 /* 02BC */ nop

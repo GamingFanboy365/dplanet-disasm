@@ -29,9 +29,9 @@ dll_gp_relocs
     .word CFForceField_setup
     .word CFForceField_control
     .word CFForceField_print
-    .word CFForceField_func_55C
-    .word CFForceField_func_5A4
-    .word CFForceField_func_66C
+    .word CFForceField_calcWidth
+    .word CFForceField_randomiseGlow
+    .word CFForceField_getHeightAboveGround
 dll_data_relocs
 dll_got_end
 
@@ -74,7 +74,7 @@ glabel CFForceField_setup
 /* 006C */ lw     $t9, GOT_text($gp)
 /* 0070 */ or     $a0, $s0, $zero
 /* 0074 */ sw     $a3, 0x24($sp)
-/* 0078 */ addiu  $t9, $t9, %lo(CFForceField_func_66C)
+/* 0078 */ addiu  $t9, $t9, %lo(CFForceField_getHeightAboveGround)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $v1, 0x2C($sp)
@@ -129,7 +129,7 @@ glabel CFForceField_setup
 /* 0138 */ swc1   $f14, 0x14($a3)
 /* 013C */ swc1   $f4, 0x10($a3)
 /* 0140 */ lwc1   $f6, %lo(ro_0)($at)
-/* 0144 */ addiu  $t9, $t9, %lo(CFForceField_func_5A4)
+/* 0144 */ addiu  $t9, $t9, %lo(CFForceField_randomiseGlow)
 /* 0148 */ jalr   $t9
 /* 014C */ swc1   $f6, 0x18($a3)
 /* 0150 */ lw     $gp, 0x18($sp)
@@ -227,7 +227,7 @@ glabel CFForceField_control
 /* 02A0 */ lw     $t9, GOT_text($gp)
 /* 02A4 */ swc1   $f2, 0x14($a3)
 /* 02A8 */ sw     $a3, 0x24($sp)
-/* 02AC */ addiu  $t9, $t9, %lo(CFForceField_func_5A4)
+/* 02AC */ addiu  $t9, $t9, %lo(CFForceField_randomiseGlow)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ or     $a0, $a3, $zero
 /* 02B8 */ lw     $a3, 0x24($sp)
@@ -359,7 +359,7 @@ glabel CFForceField_print
 /* 0478 */ lw     $t9, GOT_text($gp)
 /* 047C */ lwc1   $f18, 0x0($v0)
 /* 0480 */ lwc1   $f4, 0xC($v0)
-/* 0484 */ addiu  $t9, $t9, %lo(CFForceField_func_55C)
+/* 0484 */ addiu  $t9, $t9, %lo(CFForceField_calcWidth)
 /* 0488 */ swc1   $f2, 0x28($sp)
 /* 048C */ sw     $a0, 0x30($sp)
 /* 0490 */ sw     $v0, 0x2C($sp)
@@ -426,7 +426,8 @@ glabel CFForceField_getStateSize
 /* 0554 */ jr     $ra
 /* 0558 */ nop
 
-glabel CFForceField_func_55C
+# sqrt(1.001 - x*x): width of the ring at its height, for the round shape of the field.
+glabel CFForceField_calcWidth
 /* 055C */ lui    $gp, 0x0
 /* 0560 */ ori    $gp, $gp, 0x0
 /* 0564 */ nop
@@ -446,7 +447,8 @@ glabel CFForceField_func_55C
 /* 059C */ jr     $ra
 /* 05A0 */ nop
 
-glabel CFForceField_func_5A4
+# New random time, brightness limits and start brightness.
+glabel CFForceField_randomiseGlow
 /* 05A4 */ lui    $gp, 0x0
 /* 05A8 */ ori    $gp, $gp, 0x0
 /* 05AC */ nop
@@ -500,7 +502,8 @@ glabel CFForceField_func_5A4
 /* 0664 */ jr     $ra
 /* 0668 */ nop
 
-glabel CFForceField_func_66C
+# Distance to the nearest ground below; 10,000-like default if there is none.
+glabel CFForceField_getHeightAboveGround
 /* 066C */ lui    $gp, 0x0
 /* 0670 */ ori    $gp, $gp, 0x0
 /* 0674 */ nop

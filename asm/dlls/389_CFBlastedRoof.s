@@ -26,7 +26,7 @@ dll_gp_relocs
     .word CFBlastedRoof_setup
     .word CFBlastedRoof_control
     .word CFBlastedRoof_print
-    .word CFBlastedRoof_func_490
+    .word CFBlastedRoof_hideBlockShapes
 dll_data_relocs
 dll_got_end
 
@@ -106,7 +106,7 @@ glabel CFBlastedRoof_setup
 /* 0100 */ lw     $t9, GOT_text($gp)
 /* 0104 */ or     $a0, $s1, $zero
 /* 0108 */ lh     $a1, 0x1C($s2)
-/* 010C */ addiu  $t9, $t9, %lo(CFBlastedRoof_func_490)
+/* 010C */ addiu  $t9, $t9, %lo(CFBlastedRoof_hideBlockShapes)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ lw     $gp, 0x20($sp)
@@ -152,7 +152,7 @@ glabel CFBlastedRoof_control
 /* 01A8 */ lw     $t9, GOT_text($gp)
 /* 01AC */ or     $a0, $s2, $zero
 /* 01B0 */ lh     $a1, 0x1C($s4)
-/* 01B4 */ addiu  $t9, $t9, %lo(CFBlastedRoof_func_490)
+/* 01B4 */ addiu  $t9, $t9, %lo(CFBlastedRoof_hideBlockShapes)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x34($sp)
@@ -255,7 +255,7 @@ glabel CFBlastedRoof_control
 /* 0328 */ or     $a0, $s2, $zero
 /* 032C */ lh     $a1, 0x1C($s4)
 /* 0330 */ lw     $t9, GOT_text($gp)
-/* 0334 */ addiu  $t9, $t9, %lo(CFBlastedRoof_func_490)
+/* 0334 */ addiu  $t9, $t9, %lo(CFBlastedRoof_hideBlockShapes)
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lw     $gp, 0x34($sp)
@@ -364,7 +364,8 @@ glabel CFBlastedRoof_getStateSize
 /* 0488 */ jr     $ra
 /* 048C */ nop
 
-glabel CFBlastedRoof_func_490
+# Hides the shapes of the map block whose number is given (flags 0x800 and 0x200000).
+glabel CFBlastedRoof_hideBlockShapes
 /* 0490 */ lui    $gp, 0x0
 /* 0494 */ ori    $gp, $gp, 0x0
 /* 0498 */ nop

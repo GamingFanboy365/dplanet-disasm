@@ -12,20 +12,20 @@ dll_export IMSnow_print  # 3
 dll_export IMSnow_free  # 4
 dll_export IMSnow_getModelFlags  # 5
 dll_export IMSnow_getStateSize  # 6
-dll_export IMSnow_func_14D4  # 7
-dll_export IMSnow_func_1500  # 8
-dll_export IMSnow_func_1510  # 9
-dll_export IMSnow_func_1534  # 10
-dll_export IMSnow_func_15A4  # 11
-dll_export IMSnow_func_15B4  # 12
-dll_export IMSnow_func_15D8  # 13
-dll_export IMSnow_func_15E8  # 14
-dll_export IMSnow_func_1638  # 15
-dll_export IMSnow_func_16C4  # 16
-dll_export IMSnow_func_1750  # 17
-dll_export IMSnow_func_1760  # 18
-dll_export IMSnow_func_1860  # 19
-dll_export IMSnow_func_4780  # 20
+dll_export IMSnow_tryMount  # 7
+dll_export IMSnow_getMountSide  # 8
+dll_export IMSnow_getSeatPos  # 9
+dll_export IMSnow_checkDismount  # 10
+dll_export IMSnow_getDismountSide  # 11
+dll_export IMSnow_getCameraFocus  # 12
+dll_export IMSnow_getRideState  # 13
+dll_export IMSnow_setRideState  # 14
+dll_export IMSnow_getSteerLean  # 15
+dll_export IMSnow_getRiderAnimSpeed  # 16
+dll_export IMSnow_getRacePlace  # 17
+dll_export IMSnow_placeOnTrackStart  # 18
+dll_export IMSnow_emptyExport19  # 19
+dll_export IMSnow_emptyExport20  # 20
 dll_header_end
 
 dll_got
@@ -42,7 +42,7 @@ got_import vec3fDistance, 0x34
 got_import mtxfTransformPoint, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
-got_func   IMSnow_func_1760, 0x44
+got_func   IMSnow_placeOnTrackStart, 0x44
 got_import gDLL_race, 0x48
 got_import trackFindBlock, 0x4C
 got_import D_8008C958, 0x50
@@ -78,23 +78,23 @@ dll_gp_relocs
     .word IMSnow_update
     .word IMSnow_print
     .word IMSnow_free
-    .word IMSnow_func_1534
-    .word IMSnow_func_15E8
-    .word IMSnow_func_1638
-    .word IMSnow_func_16C4
-    .word IMSnow_func_1760
-    .word IMSnow_func_1870
-    .word IMSnow_func_1ED0
-    .word IMSnow_func_1F54
-    .word IMSnow_func_2BA0
-    .word IMSnow_func_33B4
-    .word IMSnow_func_3430
-    .word IMSnow_func_34E4
-    .word IMSnow_func_3598
-    .word IMSnow_func_3780
-    .word IMSnow_func_3A34
-    .word IMSnow_func_3C30
-    .word IMSnow_func_3D4C
+    .word IMSnow_checkDismount
+    .word IMSnow_setRideState
+    .word IMSnow_getSteerLean
+    .word IMSnow_getRiderAnimSpeed
+    .word IMSnow_placeOnTrackStart
+    .word IMSnow_driveFx
+    .word IMSnow_initDriveValues
+    .word IMSnow_movePlayerBike
+    .word IMSnow_moveRivalBike
+    .word IMSnow_readStick
+    .word IMSnow_buildMatrix
+    .word IMSnow_checkHits
+    .word IMSnow_seqCallback
+    .word IMSnow_collideWalls
+    .word IMSnow_steerAlongTrack
+    .word IMSnow_resetCollision
+    .word IMSnow_updateSounds
 dll_data_relocs
 dll_got_end
 
@@ -153,7 +153,7 @@ glabel IMSnow_setup
 /* 00B0 */ lw     $t4, GOT_gDLL_objcollide($gp)
 /* 00B4 */ sw     $v0, %lo(data_A8)($at)
 /* 00B8 */ lh     $t2, 0x3CC($s0)
-/* 00BC */ addiu  $t3, $t3, %lo(IMSnow_func_3598)
+/* 00BC */ addiu  $t3, $t3, %lo(IMSnow_seqCallback)
 /* 00C0 */ sw     $t3, 0xBC($s1)
 /* 00C4 */ sh     $t2, 0x0($s1)
 /* 00C8 */ lw     $t4, 0x0($t4)
@@ -194,14 +194,14 @@ glabel IMSnow_setup
 /* 014C */ lw     $t9, GOT_text($gp)
 /* 0150 */ or     $a0, $s1, $zero
 /* 0154 */ or     $a1, $s0, $zero
-/* 0158 */ addiu  $t9, $t9, %lo(IMSnow_func_3C30)
+/* 0158 */ addiu  $t9, $t9, %lo(IMSnow_resetCollision)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x28($sp)
 /* 0168 */ or     $a0, $s1, $zero
 /* 016C */ addiu  $a1, $s0, 0x2AC
 /* 0170 */ lw     $t9, GOT_text($gp)
-/* 0174 */ addiu  $t9, $t9, %lo(IMSnow_func_1ED0)
+/* 0174 */ addiu  $t9, $t9, %lo(IMSnow_initDriveValues)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $gp, 0x28($sp)
@@ -383,7 +383,7 @@ glabel IMSnow_control
 /* 0418 */ or     $a0, $s2, $zero
 /* 041C */ sh     $t6, 0x3CC($s1)
 /* 0420 */ lh     $t7, 0x2($s2)
-/* 0424 */ addiu  $t9, $t9, %lo(IMSnow_func_3C30)
+/* 0424 */ addiu  $t9, $t9, %lo(IMSnow_resetCollision)
 /* 0428 */ or     $a1, $s1, $zero
 /* 042C */ sh     $t7, 0x3CE($s1)
 /* 0430 */ lh     $t8, 0x4($s2)
@@ -452,7 +452,7 @@ glabel IMSnow_control
 /* 0518 */ lw     $t9, GOT_text($gp)
 /* 051C */ addiu  $t1, $zero, 0x1
 /* 0520 */ sw     $t1, 0x14($sp)
-/* 0524 */ addiu  $t9, $t9, %lo(IMSnow_func_3430)
+/* 0524 */ addiu  $t9, $t9, %lo(IMSnow_buildMatrix)
 /* 0528 */ jalr   $t9
 /* 052C */ or     $a3, $zero, $zero
 /* 0530 */ lw     $gp, 0x30($sp)
@@ -615,7 +615,7 @@ glabel IMSnow_control
 /* 077C */ andi   $t2, $v1, 0x20
 /* 0780 */ beqz   $t2, .L7A4
 /* 0784 */ nop
-/* 0788 */ lw     $t9, GOT_IMSnow_func_1760($gp)
+/* 0788 */ lw     $t9, GOT_IMSnow_placeOnTrackStart($gp)
 /* 078C */ or     $a0, $s2, $zero
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
@@ -658,7 +658,7 @@ glabel IMSnow_control
 /* 0818 */ lw     $t9, GOT_text($gp)
 /* 081C */ or     $a0, $s2, $zero
 /* 0820 */ or     $a1, $s1, $zero
-/* 0824 */ addiu  $t9, $t9, %lo(IMSnow_func_34E4)
+/* 0824 */ addiu  $t9, $t9, %lo(IMSnow_checkHits)
 /* 0828 */ jalr   $t9
 /* 082C */ nop
 /* 0830 */ lbu    $v1, 0x3DD($s1)
@@ -746,7 +746,7 @@ glabel IMSnow_control
 /* 0978 */ or     $a0, $s2, $zero
 /* 097C */ swc1   $f6, 0x14($s2)
 /* 0980 */ lw     $t4, 0x44($sp)
-/* 0984 */ addiu  $t9, $t9, %lo(IMSnow_func_3C30)
+/* 0984 */ addiu  $t9, $t9, %lo(IMSnow_resetCollision)
 /* 0988 */ or     $a1, $s1, $zero
 /* 098C */ swc1   $f8, 0xC($t4)
 /* 0990 */ swc1   $f10, 0x10($t4)
@@ -786,7 +786,7 @@ glabel IMSnow_control
 /* 0A14 */ lw     $t9, GOT_text($gp)
 /* 0A18 */ or     $a1, $s1, $zero
 /* 0A1C */ or     $a2, $s1, $zero
-/* 0A20 */ addiu  $t9, $t9, %lo(IMSnow_func_3A34)
+/* 0A20 */ addiu  $t9, $t9, %lo(IMSnow_steerAlongTrack)
 /* 0A24 */ jalr   $t9
 /* 0A28 */ addiu  $a3, $s1, 0x2E0
 /* 0A2C */ beqz   $v0, .LB44
@@ -910,7 +910,7 @@ glabel IMSnow_control
 /* 0BF0 */ lw     $t9, GOT_text($gp)
 /* 0BF4 */ lw     $a1, 0x40($sp)
 /* 0BF8 */ or     $a0, $s2, $zero
-/* 0BFC */ addiu  $t9, $t9, %lo(IMSnow_func_33B4)
+/* 0BFC */ addiu  $t9, $t9, %lo(IMSnow_readStick)
 /* 0C00 */ or     $a2, $zero, $zero
 /* 0C04 */ jalr   $t9
 /* 0C08 */ or     $a3, $s0, $zero
@@ -921,7 +921,7 @@ glabel IMSnow_control
 /* 0C1C */ lw     $t9, GOT_text($gp)
 /* 0C20 */ lw     $a3, GOT_D_8008C958($gp)
 /* 0C24 */ lbu    $t8, 0x0($t8)
-/* 0C28 */ addiu  $t9, $t9, %lo(IMSnow_func_1F54)
+/* 0C28 */ addiu  $t9, $t9, %lo(IMSnow_movePlayerBike)
 /* 0C2C */ or     $a1, $s1, $zero
 /* 0C30 */ xor    $t1, $t7, $t8
 /* 0C34 */ sltiu  $t1, $t1, 0x1
@@ -997,7 +997,7 @@ glabel IMSnow_control
 /* 0D40 */ lw     $a3, GOT_D_8008C958($gp)
 /* 0D44 */ xor    $t6, $t5, $t0
 /* 0D48 */ sltiu  $t6, $t6, 0x1
-/* 0D4C */ addiu  $t9, $t9, %lo(IMSnow_func_2BA0)
+/* 0D4C */ addiu  $t9, $t9, %lo(IMSnow_moveRivalBike)
 /* 0D50 */ lw     $a2, 0x44($sp)
 /* 0D54 */ sw     $t6, 0x10($sp)
 /* 0D58 */ or     $a0, $s2, $zero
@@ -1067,7 +1067,7 @@ glabel IMSnow_control
 /* 0E54 */ lw     $t9, GOT_text($gp)
 /* 0E58 */ addiu  $t4, $t2, 0x10
 /* 0E5C */ sw     $t4, 0x10($sp)
-/* 0E60 */ addiu  $t9, $t9, %lo(IMSnow_func_3D4C)
+/* 0E60 */ addiu  $t9, $t9, %lo(IMSnow_updateSounds)
 /* 0E64 */ jalr   $t9
 /* 0E68 */ or     $a1, $s1, $zero
 /* 0E6C */ b      .LF1C
@@ -1209,7 +1209,7 @@ glabel IMSnow_update
 /* 1068 */ lw     $t9, GOT_text($gp)
 /* 106C */ addiu  $a2, $sp, 0x3C
 /* 1070 */ or     $a3, $zero, $zero
-/* 1074 */ addiu  $t9, $t9, %lo(IMSnow_func_3430)
+/* 1074 */ addiu  $t9, $t9, %lo(IMSnow_buildMatrix)
 /* 1078 */ sw     $zero, 0x10($sp)
 /* 107C */ jalr   $t9
 /* 1080 */ sw     $zero, 0x14($sp)
@@ -1288,7 +1288,7 @@ glabel IMSnow_print
 /* 1190 */ lw     $t9, GOT_text($gp)
 /* 1194 */ lw     $t2, 0x4C($sp)
 /* 1198 */ lw     $t3, 0x50($sp)
-/* 119C */ addiu  $t9, $t9, %lo(IMSnow_func_1870)
+/* 119C */ addiu  $t9, $t9, %lo(IMSnow_driveFx)
 /* 11A0 */ lw     $a2, 0x44($sp)
 /* 11A4 */ lw     $a3, 0x48($sp)
 /* 11A8 */ sw     $t2, 0x10($sp)
@@ -1516,8 +1516,9 @@ glabel IMSnow_getStateSize
 /* 14CC */ jr     $ra
 /* 14D0 */ nop
 
+# export 7; side 1 or 2 on which the player stands, 0 for a rival's bike (flag 0x20)
 # export 7
-glabel IMSnow_func_14D4
+glabel IMSnow_tryMount
 /* 14D4 */ sw     $a1, 0x4($sp)
 /* 14D8 */ lw     $v1, 0xB8($a0)
 /* 14DC */ lbu    $t6, 0x3DD($v1)
@@ -1531,15 +1532,17 @@ glabel IMSnow_func_14D4
 /* 14F8 */ jr     $ra
 /* 14FC */ nop
 
+# export 8; field 0x3DB
 # export 8
-glabel IMSnow_func_1500
+glabel IMSnow_getMountSide
 /* 1500 */ lw     $v1, 0xB8($a0)
 /* 1504 */ lbu    $v0, 0x3DB($v1)
 /* 1508 */ jr     $ra
 /* 150C */ nop
 
+# export 9; saved point 0x384
 # export 9
-glabel IMSnow_func_1510
+glabel IMSnow_getSeatPos
 /* 1510 */ lw     $v0, 0xB8($a0)
 /* 1514 */ lwc1   $f4, 0x384($v0)
 /* 1518 */ swc1   $f4, 0x0($a1)
@@ -1550,8 +1553,9 @@ glabel IMSnow_func_1510
 /* 152C */ jr     $ra
 /* 1530 */ nop
 
+# export 10; 2 when B is pressed and flag 8 (race) is off
 # export 10
-glabel IMSnow_func_1534
+glabel IMSnow_checkDismount
 /* 1534 */ lui    $gp, 0x0
 /* 1538 */ ori    $gp, $gp, 0x0
 /* 153C */ nop
@@ -1584,15 +1588,17 @@ glabel IMSnow_func_1534
 /* 159C */ jr     $ra
 /* 15A0 */ nop
 
+# export 11; always 2
 # export 11
-glabel IMSnow_func_15A4
+glabel IMSnow_getDismountSide
 /* 15A4 */ sw     $a0, 0x0($sp)
 /* 15A8 */ addiu  $v0, $zero, 0x2
 /* 15AC */ jr     $ra
 /* 15B0 */ nop
 
+# export 12; saved point 0x3A8, as in CRSnow (732)
 # export 12
-glabel IMSnow_func_15B4
+glabel IMSnow_getCameraFocus
 /* 15B4 */ lw     $v0, 0xB8($a0)
 /* 15B8 */ lwc1   $f4, 0x3A8($v0)
 /* 15BC */ swc1   $f4, 0x0($a1)
@@ -1603,15 +1609,17 @@ glabel IMSnow_func_15B4
 /* 15D0 */ jr     $ra
 /* 15D4 */ nop
 
+# export 13; field 0x3DE
 # export 13
-glabel IMSnow_func_15D8
+glabel IMSnow_getRideState
 /* 15D8 */ lw     $v1, 0xB8($a0)
 /* 15DC */ lb     $v0, 0x3DE($v1)
 /* 15E0 */ jr     $ra
 /* 15E4 */ nop
 
+# export 14; stores the state, 2 (riding) also sets bit 0x42D
 # export 14
-glabel IMSnow_func_15E8
+glabel IMSnow_setRideState
 /* 15E8 */ lui    $gp, 0x0
 /* 15EC */ ori    $gp, $gp, 0x0
 /* 15F0 */ nop
@@ -1634,8 +1642,9 @@ glabel IMSnow_func_15E8
 /* 1630 */ jr     $ra
 /* 1634 */ nop
 
+# export 15; steering angle / 2500 limited to +-1, and its side
 # export 15
-glabel IMSnow_func_1638
+glabel IMSnow_getSteerLean
 /* 1638 */ lui    $gp, 0x0
 /* 163C */ ori    $gp, $gp, 0x0
 /* 1640 */ nop
@@ -1675,8 +1684,9 @@ glabel IMSnow_func_1638
 /* 16BC */ jr     $ra
 /* 16C0 */ nop
 
+# export 16; speed * 0.2 up to 1, and the constant 5
 # export 16
-glabel IMSnow_func_16C4
+glabel IMSnow_getRiderAnimSpeed
 /* 16C4 */ lui    $gp, 0x0
 /* 16C8 */ ori    $gp, $gp, 0x0
 /* 16CC */ nop
@@ -1714,15 +1724,17 @@ glabel IMSnow_func_16C4
 /* 1748 */ jr     $ra
 /* 174C */ addiu  $sp, $sp, 0x20
 
+# export 17; field 0x3DF, set from raceGetPosition
 # export 17
-glabel IMSnow_func_1750
+glabel IMSnow_getRacePlace
 /* 1750 */ lw     $v1, 0xB8($a0)
 /* 1754 */ lb     $v0, 0x3DF($v1)
 /* 1758 */ jr     $ra
 /* 175C */ nop
 
+# export 18; puts the bike on the track record 0xCB3 or 0xCA3 for its kind and resets it
 # export 18
-glabel IMSnow_func_1760
+glabel IMSnow_placeOnTrackStart
 /* 1760 */ lui    $gp, 0x0
 /* 1764 */ ori    $gp, $gp, 0x0
 /* 1768 */ nop
@@ -1756,7 +1768,7 @@ glabel IMSnow_func_1760
 /* 17D0 */ or     $a0, $s0, $zero
 /* 17D4 */ swc1   $f4, 0xC($s0)
 /* 17D8 */ lwc1   $f6, 0xC($v0)
-/* 17DC */ addiu  $t9, $t9, %lo(IMSnow_func_3C30)
+/* 17DC */ addiu  $t9, $t9, %lo(IMSnow_resetCollision)
 /* 17E0 */ or     $a1, $s1, $zero
 /* 17E4 */ swc1   $f6, 0x10($s0)
 /* 17E8 */ lwc1   $f8, 0x10($v0)
@@ -1791,14 +1803,16 @@ glabel IMSnow_func_1760
 /* 1858 */ jr     $ra
 /* 185C */ addiu  $sp, $sp, 0x30
 
+# does nothing
 # export 19
-glabel IMSnow_func_1860
+glabel IMSnow_emptyExport19
 /* 1860 */ sw     $a0, 0x0($sp)
 /* 1864 */ sw     $a1, 0x4($sp)
 /* 1868 */ jr     $ra
 /* 186C */ nop
 
-glabel IMSnow_func_1870
+# called by print: snow particles by speed, wall scraping sound 0x292 with effect
+glabel IMSnow_driveFx
 /* 1870 */ lui    $gp, 0x0
 /* 1874 */ ori    $gp, $gp, 0x0
 /* 1878 */ nop
@@ -2221,7 +2235,8 @@ glabel IMSnow_func_1870
 /* 1EC8 */ jr     $ra
 /* 1ECC */ addiu  $sp, $sp, 0xA8
 
-glabel IMSnow_func_1ED0
+# sets mass 90, gravity -11, friction and drag values used by the movement step
+glabel IMSnow_initDriveValues
 /* 1ED0 */ lui    $gp, 0x0
 /* 1ED4 */ ori    $gp, $gp, 0x0
 /* 1ED8 */ nop
@@ -2256,7 +2271,8 @@ glabel IMSnow_func_1ED0
 /* 1F4C */ jr     $ra
 /* 1F50 */ nop
 
-glabel IMSnow_func_1F54
+# player bike, one step: acceleration, gravity, friction, drag, collision, slope angles
+glabel IMSnow_movePlayerBike
 /* 1F54 */ lui    $gp, 0x0
 /* 1F58 */ ori    $gp, $gp, 0x0
 /* 1F5C */ nop
@@ -2709,7 +2725,7 @@ glabel IMSnow_func_1F54
 /* 25C8 */ lw     $t9, GOT_text($gp)
 /* 25CC */ lw     $a0, 0x180($sp)
 /* 25D0 */ div.s  $f4, $f8, $f10
-/* 25D4 */ addiu  $t9, $t9, %lo(IMSnow_func_3780)
+/* 25D4 */ addiu  $t9, $t9, %lo(IMSnow_collideWalls)
 /* 25D8 */ or     $a1, $s1, $zero
 /* 25DC */ or     $a2, $t6, $zero
 /* 25E0 */ jalr   $t9
@@ -3102,7 +3118,8 @@ glabel IMSnow_func_1F54
 /* 2B98 */ jr     $ra
 /* 2B9C */ addiu  $sp, $sp, 0x180
 
-glabel IMSnow_func_2BA0
+# rival's bike (flag 0x20): shorter version of the same step without the wall test
+glabel IMSnow_moveRivalBike
 /* 2BA0 */ lui    $gp, 0x0
 /* 2BA4 */ ori    $gp, $gp, 0x0
 /* 2BA8 */ nop
@@ -3652,7 +3669,8 @@ glabel IMSnow_func_2BA0
 /* 33AC */ jr     $ra
 /* 33B0 */ addiu  $sp, $sp, 0x160
 
-glabel IMSnow_func_33B4
+# stick x and y of the given sub-frame into 0xE/0xF
+glabel IMSnow_readStick
 /* 33B4 */ lui    $gp, 0x0
 /* 33B8 */ ori    $gp, $gp, 0x0
 /* 33BC */ nop
@@ -3685,7 +3703,8 @@ glabel IMSnow_func_33B4
 /* 3428 */ jr     $ra
 /* 342C */ addiu  $sp, $sp, 0x28
 
-glabel IMSnow_func_3430
+# matrix from own angles and position, optional pitch, roll and steering
+glabel IMSnow_buildMatrix
 /* 3430 */ lui    $gp, 0x0
 /* 3434 */ ori    $gp, $gp, 0x0
 /* 3438 */ nop
@@ -3736,7 +3755,8 @@ glabel IMSnow_func_3430
 /* 34DC */ jr     $ra
 /* 34E0 */ nop
 
-glabel IMSnow_func_34E4
+# hits 13 and 15 slow the bike down for 20 or 12 steps
+glabel IMSnow_checkHits
 /* 34E4 */ lui    $gp, 0x0
 /* 34E8 */ ori    $gp, $gp, 0x0
 /* 34EC */ nop
@@ -3787,7 +3807,8 @@ glabel IMSnow_func_34E4
 /* 3590 */ jr     $ra
 /* 3594 */ nop
 
-glabel IMSnow_func_3598
+# sequence callback; when ridden keeps speed and engine sound going
+glabel IMSnow_seqCallback
 /* 3598 */ lui    $gp, 0x0
 /* 359C */ ori    $gp, $gp, 0x0
 /* 35A0 */ nop
@@ -3890,7 +3911,7 @@ glabel IMSnow_func_3598
 /* 3720 */ lw     $t9, GOT_text($gp)
 /* 3724 */ lw     $a2, 0x14($v1)
 /* 3728 */ sw     $t2, 0x14($sp)
-/* 372C */ addiu  $t9, $t9, %lo(IMSnow_func_3D4C)
+/* 372C */ addiu  $t9, $t9, %lo(IMSnow_updateSounds)
 /* 3730 */ jalr   $t9
 /* 3734 */ sw     $t1, 0x10($sp)
 /* 3738 */ lw     $gp, 0x30($sp)
@@ -3913,7 +3934,8 @@ glabel IMSnow_func_3598
 /* 3778 */ jr     $ra
 /* 377C */ addiu  $sp, $sp, 0xB8
 
-glabel IMSnow_func_3780
+# tests the corner points against walls (hitLinesMove) and pushes the bike back
+glabel IMSnow_collideWalls
 /* 3780 */ lui    $gp, 0x0
 /* 3784 */ ori    $gp, $gp, 0x0
 /* 3788 */ nop
@@ -3969,7 +3991,7 @@ glabel IMSnow_func_3780
 /* 3848 */ lw     $t9, GOT_text($gp)
 /* 384C */ addiu  $t7, $zero, 0x1
 /* 3850 */ lw     $a1, 0x124($sp)
-/* 3854 */ addiu  $t9, $t9, %lo(IMSnow_func_3430)
+/* 3854 */ addiu  $t9, $t9, %lo(IMSnow_buildMatrix)
 /* 3858 */ sw     $t7, 0x10($sp)
 /* 385C */ or     $a0, $s4, $zero
 /* 3860 */ addiu  $a2, $sp, 0xDC
@@ -4095,7 +4117,8 @@ glabel IMSnow_func_3780
 /* 3A2C */ jr     $ra
 /* 3A30 */ addiu  $sp, $sp, 0x120
 
-glabel IMSnow_func_3A34
+# rival driver: angle to the next track point gives the stick values
+glabel IMSnow_steerAlongTrack
 /* 3A34 */ lui    $gp, 0x0
 /* 3A38 */ ori    $gp, $gp, 0x0
 /* 3A3C */ nop
@@ -4233,7 +4256,8 @@ glabel IMSnow_func_3A34
 /* 3C28 */ jr     $ra
 /* 3C2C */ addiu  $sp, $sp, 0x50
 
-glabel IMSnow_func_3C30
+# takes the corner points anew after a jump to another place
+glabel IMSnow_resetCollision
 /* 3C30 */ lui    $gp, 0x0
 /* 3C34 */ ori    $gp, $gp, 0x0
 /* 3C38 */ nop
@@ -4263,7 +4287,7 @@ glabel IMSnow_func_3C30
 /* 3C98 */ lw     $t9, GOT_text($gp)
 /* 3C9C */ or     $a0, $s0, $zero
 /* 3CA0 */ or     $a1, $s6, $zero
-/* 3CA4 */ addiu  $t9, $t9, %lo(IMSnow_func_3430)
+/* 3CA4 */ addiu  $t9, $t9, %lo(IMSnow_buildMatrix)
 /* 3CA8 */ or     $a3, $zero, $zero
 /* 3CAC */ sw     $zero, 0x10($sp)
 /* 3CB0 */ jalr   $t9
@@ -4308,7 +4332,8 @@ glabel IMSnow_func_3C30
 /* 3D44 */ jr     $ra
 /* 3D48 */ addiu  $sp, $sp, 0xA0
 
-glabel IMSnow_func_3D4C
+# engine, skid and wind sounds by speed (bits 1, 2, 4), snow spray effects
+glabel IMSnow_updateSounds
 /* 3D4C */ lui    $gp, 0x0
 /* 3D50 */ ori    $gp, $gp, 0x0
 /* 3D54 */ nop
@@ -5009,8 +5034,9 @@ glabel IMSnow_func_3D4C
 /* 4778 */ jr     $ra
 /* 477C */ addiu  $sp, $sp, 0x58
 
+# does nothing
 # export 20
-glabel IMSnow_func_4780
+glabel IMSnow_emptyExport20
 /* 4780 */ sw     $a0, 0x0($sp)
 /* 4784 */ sw     $a1, 0x4($sp)
 /* 4788 */ sw     $a2, 0x8($sp)

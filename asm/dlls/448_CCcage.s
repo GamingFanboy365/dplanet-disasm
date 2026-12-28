@@ -31,9 +31,9 @@ dll_gp_relocs
     .word CCcage_setup
     .word CCcage_control
     .word CCcage_print
-    .word CCcage_func_938
-    .word CCcage_func_A34
-    .word CCcage_func_B5C
+    .word CCcage_placeContent
+    .word CCcage_hitGround
+    .word CCcage_push
 dll_data_relocs
 dll_got_end
 
@@ -183,7 +183,7 @@ glabel CCcage_control
 .L200:
 /* 0200 */ lw     $t9, GOT_text($gp)
 /* 0204 */ or     $a0, $s1, $zero
-/* 0208 */ addiu  $t9, $t9, %lo(CCcage_func_A34)
+/* 0208 */ addiu  $t9, $t9, %lo(CCcage_hitGround)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lui    $at, 0x3F80
@@ -201,7 +201,7 @@ glabel CCcage_control
 /* 0240 */ lw     $t9, GOT_text($gp)
 /* 0244 */ or     $a0, $s1, $zero
 /* 0248 */ or     $a1, $s0, $zero
-/* 024C */ addiu  $t9, $t9, %lo(CCcage_func_938)
+/* 024C */ addiu  $t9, $t9, %lo(CCcage_placeContent)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ addiu  $s0, $s0, 0x1
@@ -511,7 +511,7 @@ glabel CCcage_control
 /* 06BC */ lw     $t9, GOT_text($gp)
 /* 06C0 */ addiu  $t5, $zero, 0x1
 /* 06C4 */ sb     $t5, 0x0($s2)
-/* 06C8 */ addiu  $t9, $t9, %lo(CCcage_func_B5C)
+/* 06C8 */ addiu  $t9, $t9, %lo(CCcage_push)
 /* 06CC */ jalr   $t9
 /* 06D0 */ or     $a0, $s1, $zero
 /* 06D4 */ lw     $gp, 0x30($sp)
@@ -521,7 +521,7 @@ glabel CCcage_control
 /* 06DC */ lw     $t9, GOT_text($gp)
 /* 06E0 */ or     $a0, $s1, $zero
 /* 06E4 */ or     $a1, $s0, $zero
-/* 06E8 */ addiu  $t9, $t9, %lo(CCcage_func_938)
+/* 06E8 */ addiu  $t9, $t9, %lo(CCcage_placeContent)
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ addiu  $s0, $s0, 0x1
@@ -546,7 +546,7 @@ glabel CCcage_control
 /* 073C */ nop
 /* 0740 */ lw     $t9, GOT_text($gp)
 /* 0744 */ or     $a0, $s1, $zero
-/* 0748 */ addiu  $t9, $t9, %lo(CCcage_func_A34)
+/* 0748 */ addiu  $t9, $t9, %lo(CCcage_hitGround)
 /* 074C */ jalr   $t9
 /* 0750 */ nop
 /* 0754 */ lw     $gp, 0x30($sp)
@@ -555,7 +555,7 @@ glabel CCcage_control
 /* 075C */ lw     $t9, GOT_text($gp)
 /* 0760 */ or     $a0, $s1, $zero
 /* 0764 */ or     $a1, $s0, $zero
-/* 0768 */ addiu  $t9, $t9, %lo(CCcage_func_938)
+/* 0768 */ addiu  $t9, $t9, %lo(CCcage_placeContent)
 /* 076C */ jalr   $t9
 /* 0770 */ nop
 /* 0774 */ addiu  $s0, $s0, 0x1
@@ -613,7 +613,7 @@ glabel CCcage_control
 /* 083C */ lw     $t9, GOT_text($gp)
 /* 0840 */ or     $a0, $s1, $zero
 /* 0844 */ or     $a1, $s0, $zero
-/* 0848 */ addiu  $t9, $t9, %lo(CCcage_func_938)
+/* 0848 */ addiu  $t9, $t9, %lo(CCcage_placeContent)
 /* 084C */ jalr   $t9
 /* 0850 */ nop
 /* 0854 */ addiu  $s0, $s0, 0x1
@@ -692,7 +692,8 @@ glabel CCcage_getStateSize
 /* 0930 */ jr     $ra
 /* 0934 */ nop
 
-glabel CCcage_func_938
+# Moves one of the two objects in the cage with the swinging cage.
+glabel CCcage_placeContent
 /* 0938 */ lui    $gp, 0x0
 /* 093C */ ori    $gp, $gp, 0x0
 /* 0940 */ nop
@@ -757,7 +758,8 @@ glabel CCcage_func_938
 /* 0A2C */ jr     $ra
 /* 0A30 */ addiu  $sp, $sp, 0x40
 
-glabel CCcage_func_A34
+# Straightens the cage 50 below its place and emits nine dust particles.
+glabel CCcage_hitGround
 /* 0A34 */ lui    $gp, 0x0
 /* 0A38 */ ori    $gp, $gp, 0x0
 /* 0A3C */ nop
@@ -835,7 +837,8 @@ glabel CCcage_func_A34
 /* 0B54 */ jr     $ra
 /* 0B58 */ addiu  $sp, $sp, 0x80
 
-glabel CCcage_func_B5C
+# Tilts the cage by the player's side and makes the swing 20 times stronger.
+glabel CCcage_push
 /* 0B5C */ lui    $gp, 0x0
 /* 0B60 */ ori    $gp, $gp, 0x0
 /* 0B64 */ nop

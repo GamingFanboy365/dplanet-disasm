@@ -27,9 +27,9 @@ dll_gp_relocs
     .word DIMMagicBridge_setup
     .word DIMMagicBridge_control
     .word DIMMagicBridge_print
-    .word DIMMagicBridge_func_4DC
-    .word DIMMagicBridge_func_648
-    .word DIMMagicBridge_func_7A8
+    .word DIMMagicBridge_seqCallback
+    .word DIMMagicBridge_scrollTextures
+    .word DIMMagicBridge_updateVertices
 dll_data_relocs
 dll_got_end
 
@@ -64,7 +64,7 @@ glabel DIMMagicBridge_setup
 /* 0050 */ lb     $t6, 0xAD($t8)
 /* 0054 */ lw     $t5, 0x7C($t8)
 /* 0058 */ sh     $t7, 0x0($t8)
-/* 005C */ addiu  $t9, $t9, %lo(DIMMagicBridge_func_4DC)
+/* 005C */ addiu  $t9, $t9, %lo(DIMMagicBridge_seqCallback)
 /* 0060 */ sw     $t9, 0xBC($t8)
 /* 0064 */ sll    $t7, $t6, 2
 /* 0068 */ addu   $t9, $t5, $t7
@@ -259,14 +259,14 @@ glabel DIMMagicBridge_control
 /* 0300 */ or     $s0, $v0, $zero
 /* 0304 */ lw     $t9, GOT_text($gp)
 /* 0308 */ lw     $a1, 0xB8($a0)
-/* 030C */ addiu  $t9, $t9, %lo(DIMMagicBridge_func_648)
+/* 030C */ addiu  $t9, $t9, %lo(DIMMagicBridge_scrollTextures)
 /* 0310 */ jalr   $t9
 /* 0314 */ sw     $a1, 0x2C($sp)
 /* 0318 */ lw     $gp, 0x18($sp)
 /* 031C */ lw     $a0, 0x30($sp)
 /* 0320 */ lw     $a1, 0x2C($sp)
 /* 0324 */ lw     $t9, GOT_text($gp)
-/* 0328 */ addiu  $t9, $t9, %lo(DIMMagicBridge_func_7A8)
+/* 0328 */ addiu  $t9, $t9, %lo(DIMMagicBridge_updateVertices)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $t6, 0x2C($sp)
@@ -397,7 +397,8 @@ glabel DIMMagicBridge_getStateSize
 /* 04D4 */ jr     $ra
 /* 04D8 */ nop
 
-glabel DIMMagicBridge_func_4DC
+# Makes the parts of the bridge appear one after the other.
+glabel DIMMagicBridge_seqCallback
 /* 04DC */ lui    $gp, 0x0
 /* 04E0 */ ori    $gp, $gp, 0x0
 /* 04E4 */ nop
@@ -409,7 +410,7 @@ glabel DIMMagicBridge_func_4DC
 /* 04FC */ lw     $t9, GOT_text($gp)
 /* 0500 */ lw     $a1, 0xB8($a0)
 /* 0504 */ sb     $zero, 0x62($a2)
-/* 0508 */ addiu  $t9, $t9, %lo(DIMMagicBridge_func_648)
+/* 0508 */ addiu  $t9, $t9, %lo(DIMMagicBridge_scrollTextures)
 /* 050C */ sw     $a2, 0x30($sp)
 /* 0510 */ sw     $a0, 0x28($sp)
 /* 0514 */ jalr   $t9
@@ -489,7 +490,7 @@ glabel DIMMagicBridge_func_4DC
 /* 0618 */ lw     $t9, GOT_text($gp)
 /* 061C */ lw     $a0, 0x28($sp)
 /* 0620 */ or     $a1, $a3, $zero
-/* 0624 */ addiu  $t9, $t9, %lo(DIMMagicBridge_func_7A8)
+/* 0624 */ addiu  $t9, $t9, %lo(DIMMagicBridge_updateVertices)
 /* 0628 */ jalr   $t9
 /* 062C */ nop
 /* 0630 */ lw     $gp, 0x18($sp)
@@ -499,7 +500,8 @@ glabel DIMMagicBridge_func_4DC
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel DIMMagicBridge_func_648
+# Scrolls 20 textures and moves on the wave.
+glabel DIMMagicBridge_scrollTextures
 /* 0648 */ lui    $gp, 0x0
 /* 064C */ ori    $gp, $gp, 0x0
 /* 0650 */ nop
@@ -596,7 +598,8 @@ glabel DIMMagicBridge_func_648
 /* 07A0 */ jr     $ra
 /* 07A4 */ addiu  $sp, $sp, 0x28
 
-glabel DIMMagicBridge_func_7A8
+# Waves the vertices sideways and sets their visibility by part.
+glabel DIMMagicBridge_updateVertices
 /* 07A8 */ lui    $gp, 0x0
 /* 07AC */ ori    $gp, $gp, 0x0
 /* 07B0 */ nop

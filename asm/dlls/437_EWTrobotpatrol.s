@@ -12,8 +12,8 @@ dll_export EWTrobotpatrol_print  # 3
 dll_export EWTrobotpatrol_free  # 4
 dll_export EWTrobotpatrol_getModelFlags  # 5
 dll_export EWTrobotpatrol_getStateSize  # 6
-dll_export EWTrobotpatrol_func_3AE4  # 7
-dll_export EWTrobotpatrol_func_3AF8  # 8
+dll_export EWTrobotpatrol_setOwner  # 7
+dll_export EWTrobotpatrol_setCurvePoint  # 8
 dll_header_end
 
 dll_got
@@ -84,31 +84,31 @@ dll_gp_relocs
     .word EWTrobotpatrol_update
     .word EWTrobotpatrol_print
     .word EWTrobotpatrol_free
-    .word EWTrobotpatrol_func_CC0
-    .word EWTrobotpatrol_func_1164
+    .word EWTrobotpatrol_updateBehaviour
+    .word EWTrobotpatrol_lookForPlayer
     .word EWTrobotpatrol_func_139C
-    .word EWTrobotpatrol_func_1414
+    .word EWTrobotpatrol_updateVelocity
     .word EWTrobotpatrol_func_15F8
-    .word EWTrobotpatrol_func_1674
-    .word EWTrobotpatrol_func_1920
+    .word EWTrobotpatrol_brake
+    .word EWTrobotpatrol_steerTo
     .word EWTrobotpatrol_func_1BF0
-    .word EWTrobotpatrol_func_1C74
+    .word EWTrobotpatrol_updateThrusters
     .word EWTrobotpatrol_func_2060
     .word EWTrobotpatrol_func_208C
     .word EWTrobotpatrol_func_2158
-    .word EWTrobotpatrol_func_231C
+    .word EWTrobotpatrol_drawLaser
     .word EWTrobotpatrol_func_2C38
     .word EWTrobotpatrol_func_2ED4
-    .word EWTrobotpatrol_func_31F4
+    .word EWTrobotpatrol_createSearchlight
     .word EWTrobotpatrol_func_3454
-    .word EWTrobotpatrol_func_380C
+    .word EWTrobotpatrol_freeSearchlight
     .word EWTrobotpatrol_func_38C4
-    .word EWTrobotpatrol_func_39AC
-    .word EWTrobotpatrol_func_3AF8
+    .word EWTrobotpatrol_followPath
+    .word EWTrobotpatrol_setCurvePoint
     .word EWTrobotpatrol_func_3B70
-    .word EWTrobotpatrol_func_3D04
+    .word EWTrobotpatrol_updateSparks
     .word EWTrobotpatrol_func_4004
-    .word EWTrobotpatrol_func_40A0
+    .word EWTrobotpatrol_anglesToVector
 dll_data_relocs
 dll_got_end
 
@@ -236,7 +236,7 @@ glabel EWTrobotpatrol_setup
 /* 01B4 */ or     $a1, $s0, $zero
 /* 01B8 */ lw     $t9, GOT_text($gp)
 /* 01BC */ addiu  $a2, $s0, 0x1A8
-/* 01C0 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_31F4)
+/* 01C0 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_createSearchlight)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x20($sp)
@@ -255,7 +255,7 @@ glabel EWTrobotpatrol_setup
 /* 0200 */ lw     $t9, GOT_text($gp)
 /* 0204 */ addiu  $a0, $s0, 0x1D0
 /* 0208 */ lbu    $t1, 0x1A($t0)
-/* 020C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_3B60)
+/* 020C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_resetSparks)
 /* 0210 */ sb     $zero, 0x1E($s0)
 /* 0214 */ sb     $zero, 0x1F($s0)
 /* 0218 */ sb     $zero, 0x20($s0)
@@ -283,7 +283,7 @@ glabel EWTrobotpatrol_control
 /* 0264 */ lw     $t9, GOT_text($gp)
 /* 0268 */ lw     $s2, 0xB8($s0)
 /* 026C */ or     $a0, $s0, $zero
-/* 0270 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_3D04)
+/* 0270 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_updateSparks)
 /* 0274 */ jalr   $t9
 /* 0278 */ addiu  $a1, $s2, 0x1D0
 /* 027C */ lh     $t6, 0x1D4($s2)
@@ -303,7 +303,7 @@ glabel EWTrobotpatrol_control
 /* 02B4 */ lw     $t9, GOT_text($gp)
 /* 02B8 */ or     $a0, $s0, $zero
 /* 02BC */ or     $a1, $s2, $zero
-/* 02C0 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_1414)
+/* 02C0 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_updateVelocity)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x30($sp)
@@ -398,7 +398,7 @@ glabel EWTrobotpatrol_control
 /* 042C */ or     $a1, $s2, $zero
 /* 0430 */ lw     $t9, GOT_text($gp)
 /* 0434 */ addiu  $a2, $s2, 0x120
-/* 0438 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_1C74)
+/* 0438 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_updateThrusters)
 /* 043C */ jalr   $t9
 /* 0440 */ nop
 /* 0444 */ lw     $gp, 0x30($sp)
@@ -908,7 +908,7 @@ glabel EWTrobotpatrol_print
 /* 0BBC */ lw     $t9, GOT_text($gp)
 /* 0BC0 */ or     $a1, $s2, $zero
 /* 0BC4 */ lw     $a2, 0xC4($sp)
-/* 0BC8 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_231C)
+/* 0BC8 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_drawLaser)
 /* 0BCC */ lw     $a3, 0xC8($sp)
 /* 0BD0 */ jalr   $t9
 /* 0BD4 */ sw     $t8, 0x10($sp)
@@ -956,7 +956,7 @@ glabel EWTrobotpatrol_free
 /* 0C70 */ lw     $t9, GOT_text($gp)
 /* 0C74 */ lw     $a3, 0x2C($sp)
 /* 0C78 */ addiu  $a2, $a1, 0x1A8
-/* 0C7C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_380C)
+/* 0C7C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_freeSearchlight)
 /* 0C80 */ jalr   $t9
 /* 0C84 */ nop
 /* 0C88 */ lw     $gp, 0x18($sp)
@@ -980,7 +980,8 @@ glabel EWTrobotpatrol_getStateSize
 /* 0CB8 */ jr     $ra
 /* 0CBC */ nop
 
-glabel EWTrobotpatrol_func_CC0
+# On patrol follows its path; when alarmed aims the laser, searches, and fires every 150 frames.
+glabel EWTrobotpatrol_updateBehaviour
 /* 0CC0 */ lui    $gp, 0x0
 /* 0CC4 */ ori    $gp, $gp, 0x0
 /* 0CC8 */ nop
@@ -1076,7 +1077,7 @@ glabel EWTrobotpatrol_func_CC0
 /* 0E2C */ lw     $t9, GOT_text($gp)
 /* 0E30 */ addiu  $a0, $a0, 0x154
 /* 0E34 */ addiu  $a1, $zero, 0x2
-/* 0E38 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_31E4)
+/* 0E38 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_aimLaser)
 /* 0E3C */ jalr   $t9
 /* 0E40 */ lw     $a2, 0x64($sp)
 /* 0E44 */ lw     $gp, 0x28($sp)
@@ -1213,7 +1214,7 @@ glabel EWTrobotpatrol_func_CC0
 /* 1030 */ lw     $t9, GOT_text($gp)
 /* 1034 */ lw     $a0, 0x68($sp)
 /* 1038 */ or     $a1, $s0, $zero
-/* 103C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_39AC)
+/* 103C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_followPath)
 /* 1040 */ jalr   $t9
 /* 1044 */ lw     $a2, 0x70($sp)
 /* 1048 */ lbu    $v0, 0x1D($s0)
@@ -1245,7 +1246,7 @@ glabel EWTrobotpatrol_func_CC0
 /* 10A8 */ lw     $t9, GOT_text($gp)
 /* 10AC */ lw     $a0, 0x68($sp)
 /* 10B0 */ or     $a1, $s0, $zero
-/* 10B4 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_1164)
+/* 10B4 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_lookForPlayer)
 /* 10B8 */ jalr   $t9
 /* 10BC */ nop
 /* 10C0 */ lbu    $t7, 0x1E($s0)
@@ -1292,7 +1293,8 @@ glabel EWTrobotpatrol_func_CC0
 /* 115C */ jr     $ra
 /* 1160 */ nop
 
-glabel EWTrobotpatrol_func_1164
+# Alarm if the player is within 150 units and in the cone of the search light.
+glabel EWTrobotpatrol_lookForPlayer
 /* 1164 */ lui    $gp, 0x0
 /* 1168 */ ori    $gp, $gp, 0x0
 /* 116C */ nop
@@ -1473,7 +1475,8 @@ glabel EWTrobotpatrol_func_139C
 /* 140C */ jr     $ra
 /* 1410 */ nop
 
-glabel EWTrobotpatrol_func_1414
+# Force to acceleration and speed; the drag that it calculates is set to 0 again.
+glabel EWTrobotpatrol_updateVelocity
 /* 1414 */ lui    $gp, 0x0
 /* 1418 */ ori    $gp, $gp, 0x0
 /* 141C */ nop
@@ -1547,7 +1550,7 @@ glabel EWTrobotpatrol_func_1414
 /* 1520 */ swc1   $f4, 0x18($a2)
 /* 1524 */ swc1   $f6, 0x1C($a2)
 /* 1528 */ swc1   $f8, 0x20($a2)
-/* 152C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_CC0)
+/* 152C */ addiu  $t9, $t9, %lo(EWTrobotpatrol_updateBehaviour)
 /* 1530 */ jalr   $t9
 /* 1534 */ sw     $a2, 0x28($sp)
 /* 1538 */ lw     $a2, 0x28($sp)
@@ -1616,7 +1619,7 @@ glabel EWTrobotpatrol_func_15F8
 .L162C:
 /* 162C */ lw     $t9, GOT_text($gp)
 /* 1630 */ lw     $a2, 0x28($sp)
-/* 1634 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_1674)
+/* 1634 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_brake)
 /* 1638 */ jalr   $t9
 /* 163C */ addiu  $a2, $a2, 0x58
 /* 1640 */ b      .L1664
@@ -1624,7 +1627,7 @@ glabel EWTrobotpatrol_func_15F8
 .L1648:
 /* 1648 */ lw     $t9, GOT_text($gp)
 /* 164C */ lw     $a2, 0x28($sp)
-/* 1650 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_1920)
+/* 1650 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_steerTo)
 /* 1654 */ jalr   $t9
 /* 1658 */ addiu  $a2, $a2, 0x58
 /* 165C */ b      .L1664
@@ -1635,7 +1638,8 @@ glabel EWTrobotpatrol_func_15F8
 /* 166C */ jr     $ra
 /* 1670 */ nop
 
-glabel EWTrobotpatrol_func_1674
+# Pushes against its own movement until it is slower than 0.1.
+glabel EWTrobotpatrol_brake
 /* 1674 */ lui    $gp, 0x0
 /* 1678 */ ori    $gp, $gp, 0x0
 /* 167C */ nop
@@ -1817,7 +1821,8 @@ glabel EWTrobotpatrol_func_1674
 /* 1918 */ jr     $ra
 /* 191C */ nop
 
-glabel EWTrobotpatrol_func_1920
+# Accelerates to a point and brakes in time, true on arrival.
+glabel EWTrobotpatrol_steerTo
 /* 1920 */ lui    $gp, 0x0
 /* 1924 */ ori    $gp, $gp, 0x0
 /* 1928 */ nop
@@ -2046,7 +2051,8 @@ glabel EWTrobotpatrol_func_1BF0
 /* 1C6C */ jr     $ra
 /* 1C70 */ nop
 
-glabel EWTrobotpatrol_func_1C74
+# Jet particles and glow of the four thrusters that work against the force.
+glabel EWTrobotpatrol_updateThrusters
 /* 1C74 */ lui    $gp, 0x0
 /* 1C78 */ ori    $gp, $gp, 0x0
 /* 1C7C */ nop
@@ -2506,7 +2512,8 @@ glabel EWTrobotpatrol_func_2158
 /* 2314 */ jr     $ra
 /* 2318 */ nop
 
-glabel EWTrobotpatrol_func_231C
+# Display list of the red laser beam from two joints, ends where it hits.
+glabel EWTrobotpatrol_drawLaser
 /* 231C */ lui    $gp, 0x0
 /* 2320 */ ori    $gp, $gp, 0x0
 /* 2324 */ nop
@@ -3486,13 +3493,15 @@ glabel EWTrobotpatrol_func_2ED4
 /* 31DC */ jr     $ra
 /* 31E0 */ addiu  $sp, $sp, 0x58
 
-glabel EWTrobotpatrol_func_31E4
+# Stores mode and target of the laser.
+glabel EWTrobotpatrol_aimLaser
 /* 31E4 */ sb     $a1, 0x4F($a0)
 /* 31E8 */ sw     $a2, 0x0($a0)
 /* 31EC */ jr     $ra
 /* 31F0 */ nop
 
-glabel EWTrobotpatrol_func_31F4
+# Creates the RobotBeam object with its spot light and a light effect.
+glabel EWTrobotpatrol_createSearchlight
 /* 31F4 */ lui    $gp, 0x0
 /* 31F8 */ ori    $gp, $gp, 0x0
 /* 31FC */ nop
@@ -3900,7 +3909,8 @@ glabel EWTrobotpatrol_func_3454
 /* 3804 */ jr     $ra
 /* 3808 */ addiu  $sp, $sp, 0x80
 
-glabel EWTrobotpatrol_func_380C
+# Ends the light effect and deletes the beam.
+glabel EWTrobotpatrol_freeSearchlight
 /* 380C */ lui    $gp, 0x0
 /* 3810 */ ori    $gp, $gp, 0x0
 /* 3814 */ nop
@@ -4009,7 +4019,8 @@ glabel EWTrobotpatrol_func_38C4
 /* 39A4 */ jr     $ra
 /* 39A8 */ addiu  $sp, $sp, 0x28
 
-glabel EWTrobotpatrol_func_39AC
+# Steers to its curve point and turns towards it.
+glabel EWTrobotpatrol_followPath
 /* 39AC */ lui    $gp, 0x0
 /* 39B0 */ ori    $gp, $gp, 0x0
 /* 39B4 */ nop
@@ -4092,16 +4103,18 @@ glabel EWTrobotpatrol_func_3AC8
 /* 3ADC */ jr     $ra
 /* 3AE0 */ nop
 
+# Export: object and function to be told about arrivals and alarms.
 # export 7
-glabel EWTrobotpatrol_func_3AE4
+glabel EWTrobotpatrol_setOwner
 /* 3AE4 */ lw     $v0, 0xB8($a0)
 /* 3AE8 */ sw     $a1, 0x74($v0)
 /* 3AEC */ sw     $a2, 0x78($v0)
 /* 3AF0 */ jr     $ra
 /* 3AF4 */ nop
 
+# Export: next curve point; the one before is kept.
 # export 8
-glabel EWTrobotpatrol_func_3AF8
+glabel EWTrobotpatrol_setCurvePoint
 /* 3AF8 */ lui    $gp, 0x0
 /* 3AFC */ ori    $gp, $gp, 0x0
 /* 3B00 */ nop
@@ -4129,7 +4142,8 @@ glabel EWTrobotpatrol_func_3AF8
 /* 3B58 */ jr     $ra
 /* 3B5C */ nop
 
-glabel EWTrobotpatrol_func_3B60
+# Clears the timer of the electric sparks.
+glabel EWTrobotpatrol_resetSparks
 /* 3B60 */ sh     $zero, 0x4($a0)
 /* 3B64 */ sh     $zero, 0x38($a0)
 /* 3B68 */ jr     $ra
@@ -4242,7 +4256,8 @@ glabel EWTrobotpatrol_func_3B70
 /* 3CFC */ jr     $ra
 /* 3D00 */ nop
 
-glabel EWTrobotpatrol_func_3D04
+# Particles 0x35C and 0x35D wandering around the robot while the timer runs.
+glabel EWTrobotpatrol_updateSparks
 /* 3D04 */ lui    $gp, 0x0
 /* 3D08 */ ori    $gp, $gp, 0x0
 /* 3D0C */ nop
@@ -4311,7 +4326,7 @@ glabel EWTrobotpatrol_func_3D04
 /* 3DEC */ lw     $t9, GOT_text($gp)
 /* 3DF0 */ lh     $a0, 0x6($s0)
 /* 3DF4 */ lh     $a1, 0x1E($s0)
-/* 3DF8 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_func_40A0)
+/* 3DF8 */ addiu  $t9, $t9, %lo(EWTrobotpatrol_anglesToVector)
 /* 3DFC */ or     $a2, $s5, $zero
 /* 3E00 */ jalr   $t9
 /* 3E04 */ lw     $a3, 0x0($s4)
@@ -4491,7 +4506,8 @@ glabel EWTrobotpatrol_func_4004
 /* 4098 */ jr     $ra
 /* 409C */ addiu  $sp, $sp, 0x28
 
-glabel EWTrobotpatrol_func_40A0
+# Yaw, pitch and length to a vector, 3 units higher.
+glabel EWTrobotpatrol_anglesToVector
 /* 40A0 */ lui    $gp, 0x0
 /* 40A4 */ ori    $gp, $gp, 0x0
 /* 40A8 */ nop

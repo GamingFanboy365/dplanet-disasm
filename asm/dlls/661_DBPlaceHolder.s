@@ -28,7 +28,7 @@ dll_gp_relocs
     .word DBPlaceHolder_control
     .word DBPlaceHolder_print
     .word DBPlaceHolder_free
-    .word DBPlaceHolder_func_430
+    .word DBPlaceHolder_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -58,7 +58,7 @@ glabel DBPlaceHolder_setup
 /* 003C */ lw     $t8, GOT_text($gp)
 /* 0040 */ lw     $v1, 0xB8($a3)
 /* 0044 */ sll    $t7, $t6, 8
-/* 0048 */ addiu  $t8, $t8, %lo(DBPlaceHolder_func_430)
+/* 0048 */ addiu  $t8, $t8, %lo(DBPlaceHolder_seqCallback)
 /* 004C */ sh     $t7, 0x0($a3)
 /* 0050 */ sw     $t8, 0xBC($a3)
 /* 0054 */ sb     $zero, 0x0($v1)
@@ -341,7 +341,8 @@ glabel DBPlaceHolder_getStateSize
 /* 0428 */ jr     $ra
 /* 042C */ nop
 
-glabel DBPlaceHolder_func_430
+# sequence callback; sets its bit when the sequence record's command is 2
+glabel DBPlaceHolder_seqCallback
 /* 0430 */ lui    $gp, 0x0
 /* 0434 */ ori    $gp, $gp, 0x0
 /* 0438 */ nop

@@ -37,7 +37,7 @@ dll_gp_relocs
     .word DIMMagicLight_control
     .word DIMMagicLight_print
     .word DIMMagicLight_free
-    .word DIMMagicLight_func_5E4
+    .word DIMMagicLight_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -71,7 +71,7 @@ glabel DIMMagicLight_setup
 /* 004C */ lh     $t9, 0x46($a2)
 /* 0050 */ addiu  $at, $zero, 0x172
 /* 0054 */ sll    $t7, $t6, 8
-/* 0058 */ addiu  $t8, $t8, %lo(DIMMagicLight_func_5E4)
+/* 0058 */ addiu  $t8, $t8, %lo(DIMMagicLight_seqCallback)
 /* 005C */ sh     $t7, 0x0($a2)
 /* 0060 */ beq    $t9, $at, .L170
 /* 0064 */ sw     $t8, 0xBC($a2)
@@ -463,7 +463,8 @@ glabel DIMMagicLight_getStateSize
 /* 05DC */ jr     $ra
 /* 05E0 */ nop
 
-glabel DIMMagicLight_func_5E4
+# Turns the light on and off by the player's distance, also during sequences.
+glabel DIMMagicLight_seqCallback
 /* 05E4 */ lui    $gp, 0x0
 /* 05E8 */ ori    $gp, $gp, 0x0
 /* 05EC */ nop

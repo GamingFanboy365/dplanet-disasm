@@ -28,15 +28,15 @@ dll_gp_relocs
     .word EWTrobotpatrolB_update
     .word EWTrobotpatrolB_print
     .word EWTrobotpatrolB_free
-    .word EWTrobotpatrolB_func_1D0
-    .word EWTrobotpatrolB_func_30C
-    .word EWTrobotpatrolB_func_3A4
-    .word EWTrobotpatrolB_func_470
-    .word EWTrobotpatrolB_func_60C
-    .word EWTrobotpatrolB_func_88C
-    .word EWTrobotpatrolB_func_A60
-    .word EWTrobotpatrolB_func_BA0
-    .word EWTrobotpatrolB_func_D10
+    .word EWTrobotpatrolB_spawnRobot
+    .word EWTrobotpatrolB_robotCallback
+    .word EWTrobotpatrolB_sendToRandom
+    .word EWTrobotpatrolB_sendToPlayer
+    .word EWTrobotpatrolB_findRouteCost
+    .word EWTrobotpatrolB_loadNetwork
+    .word EWTrobotpatrolB_addPoint
+    .word EWTrobotpatrolB_findTwoNearest
+    .word EWTrobotpatrolB_getDistance
 dll_data_relocs
 dll_got_end
 
@@ -190,7 +190,8 @@ glabel EWTrobotpatrolB_getStateSize
 /* 01C8 */ jr     $ra
 /* 01CC */ nop
 
-glabel EWTrobotpatrolB_func_1D0
+# Creates an EWTrobotpatrol at a curve point and registers for its reports. No caller.
+glabel EWTrobotpatrolB_spawnRobot
 /* 01D0 */ lui    $gp, 0x0
 /* 01D4 */ ori    $gp, $gp, 0x0
 /* 01D8 */ nop
@@ -253,7 +254,7 @@ glabel EWTrobotpatrolB_func_1D0
 /* 02B4 */ or     $a0, $v0, $zero
 /* 02B8 */ lw     $t6, 0x0($t5)
 /* 02BC */ or     $a1, $s0, $zero
-/* 02C0 */ addiu  $a2, $a2, %lo(EWTrobotpatrolB_func_30C)
+/* 02C0 */ addiu  $a2, $a2, %lo(EWTrobotpatrolB_robotCallback)
 /* 02C4 */ lw     $t9, 0x20($t6)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
@@ -263,7 +264,7 @@ glabel EWTrobotpatrolB_func_1D0
 /* 02DC */ lw     $t9, GOT_text($gp)
 /* 02E0 */ lw     $a1, 0x30($sp)
 /* 02E4 */ lw     $a2, 0x14($t7)
-/* 02E8 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_3A4)
+/* 02E8 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_sendToRandom)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x20($sp)
@@ -273,7 +274,8 @@ glabel EWTrobotpatrolB_func_1D0
 /* 0304 */ jr     $ra
 /* 0308 */ nop
 
-glabel EWTrobotpatrolB_func_30C
+# A robot arrived: next point at random, or towards the player during an alarm; 1 = alarm.
+glabel EWTrobotpatrolB_robotCallback
 /* 030C */ lui    $gp, 0x0
 /* 0310 */ ori    $gp, $gp, 0x0
 /* 0314 */ nop
@@ -291,7 +293,7 @@ glabel EWTrobotpatrolB_func_30C
 .L344:
 /* 0344 */ lw     $t9, GOT_text($gp)
 /* 0348 */ or     $a2, $a3, $zero
-/* 034C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_470)
+/* 034C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_sendToPlayer)
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ b      .L394
@@ -299,7 +301,7 @@ glabel EWTrobotpatrolB_func_30C
 .L360:
 /* 0360 */ lw     $t9, GOT_text($gp)
 /* 0364 */ or     $a2, $a3, $zero
-/* 0368 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_3A4)
+/* 0368 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_sendToRandom)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ b      .L394
@@ -318,7 +320,8 @@ glabel EWTrobotpatrolB_func_30C
 /* 039C */ jr     $ra
 /* 03A0 */ nop
 
-glabel EWTrobotpatrolB_func_3A4
+# Sends a robot to one of the neighbours of its curve point.
+glabel EWTrobotpatrolB_sendToRandom
 /* 03A4 */ lui    $gp, 0x0
 /* 03A8 */ ori    $gp, $gp, 0x0
 /* 03AC */ nop
@@ -329,7 +332,7 @@ glabel EWTrobotpatrolB_func_3A4
 /* 03C0 */ lw     $t9, GOT_text($gp)
 /* 03C4 */ or     $a1, $a2, $zero
 /* 03C8 */ sb     $zero, 0x23($sp)
-/* 03CC */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D7C)
+/* 03CC */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findPoint)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lw     $t6, 0x20($v0)
@@ -373,7 +376,8 @@ glabel EWTrobotpatrolB_func_3A4
 /* 0468 */ jr     $ra
 /* 046C */ nop
 
-glabel EWTrobotpatrolB_func_470
+# Compares the ways over the four neighbours and sends the robot the shortest one.
+glabel EWTrobotpatrolB_sendToPlayer
 /* 0470 */ lui    $gp, 0x0
 /* 0474 */ ori    $gp, $gp, 0x0
 /* 0478 */ nop
@@ -390,7 +394,7 @@ glabel EWTrobotpatrolB_func_470
 /* 04A4 */ lw     $t9, GOT_text($gp)
 /* 04A8 */ lw     $s1, 0xB8($s0)
 /* 04AC */ or     $a0, $s0, $zero
-/* 04B0 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D7C)
+/* 04B0 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findPoint)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ or     $a1, $a2, $zero
 /* 04BC */ lw     $gp, 0x28($sp)
@@ -403,7 +407,7 @@ glabel EWTrobotpatrolB_func_470
 /* 04D8 */ addiu  $a1, $s1, 0x30
 /* 04DC */ lw     $t9, GOT_text($gp)
 /* 04E0 */ or     $a2, $v0, $zero
-/* 04E4 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_BA0)
+/* 04E4 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findTwoNearest)
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lw     $gp, 0x28($sp)
@@ -432,7 +436,7 @@ glabel EWTrobotpatrolB_func_470
 /* 0540 */ lw     $t9, GOT_text($gp)
 /* 0544 */ addiu  $a0, $zero, 0x1
 /* 0548 */ or     $a1, $s4, $zero
-/* 054C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_60C)
+/* 054C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findRouteCost)
 /* 0550 */ jalr   $t9
 /* 0554 */ addiu  $a3, $zero, 0x1
 /* 0558 */ lw     $gp, 0x28($sp)
@@ -485,7 +489,8 @@ glabel EWTrobotpatrolB_func_470
 /* 0604 */ jr     $ra
 /* 0608 */ addiu  $sp, $sp, 0x68
 
-glabel EWTrobotpatrolB_func_60C
+# Recursive search over at most five more points for the point nearest to the player.
+glabel EWTrobotpatrolB_findRouteCost
 /* 060C */ lui    $gp, 0x0
 /* 0610 */ ori    $gp, $gp, 0x0
 /* 0614 */ nop
@@ -506,7 +511,7 @@ glabel EWTrobotpatrolB_func_60C
 /* 0650 */ lw     $t9, GOT_text($gp)
 /* 0654 */ lw     $a0, GOT_bss($gp)
 /* 0658 */ or     $a1, $a2, $zero
-/* 065C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D7C)
+/* 065C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findPoint)
 /* 0660 */ jalr   $t9
 /* 0664 */ lw     $a0, %lo(bss_64)($a0)
 /* 0668 */ lw     $gp, 0x38($sp)
@@ -586,7 +591,7 @@ glabel EWTrobotpatrolB_func_60C
 /* 0770 */ lw     $t9, GOT_text($gp)
 /* 0774 */ or     $a0, $s4, $zero
 /* 0778 */ or     $a1, $s3, $zero
-/* 077C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_60C)
+/* 077C */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_findRouteCost)
 /* 0780 */ jalr   $t9
 /* 0784 */ addiu  $a3, $s6, 0x1
 /* 0788 */ sll    $t7, $s1, 1
@@ -663,7 +668,8 @@ glabel EWTrobotpatrolB_func_60C
 /* 0884 */ jr     $ra
 /* 0888 */ addiu  $sp, $sp, 0x58
 
-glabel EWTrobotpatrolB_func_88C
+# Collects up to 24 connected curve points and sorts them by id. No caller.
+glabel EWTrobotpatrolB_loadNetwork
 /* 088C */ lui    $gp, 0x0
 /* 0890 */ ori    $gp, $gp, 0x0
 /* 0894 */ nop
@@ -731,7 +737,7 @@ glabel EWTrobotpatrolB_func_88C
 /* 0984 */ lw     $t9, GOT_text($gp)
 /* 0988 */ addiu  $t8, $zero, 0x1
 /* 098C */ sw     $t8, 0x10($sp)
-/* 0990 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_A60)
+/* 0990 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_addPoint)
 /* 0994 */ jalr   $t9
 /* 0998 */ or     $a2, $s2, $zero
 /* 099C */ lw     $gp, 0x30($sp)
@@ -790,7 +796,8 @@ glabel EWTrobotpatrolB_func_88C
 /* 0A58 */ jr     $ra
 /* 0A5C */ addiu  $sp, $sp, 0x60
 
-glabel EWTrobotpatrolB_func_A60
+# Adds a curve point and its neighbours to the list, recursive.
+glabel EWTrobotpatrolB_addPoint
 /* 0A60 */ lui    $gp, 0x0
 /* 0A64 */ ori    $gp, $gp, 0x0
 /* 0A68 */ nop
@@ -853,7 +860,7 @@ glabel EWTrobotpatrolB_func_A60
 /* 0B44 */ lw     $t9, GOT_text($gp)
 /* 0B48 */ addiu  $t5, $s4, 0x1
 /* 0B4C */ sw     $t5, 0x10($sp)
-/* 0B50 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_A60)
+/* 0B50 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_addPoint)
 /* 0B54 */ or     $a1, $s5, $zero
 /* 0B58 */ jalr   $t9
 /* 0B5C */ or     $a2, $s7, $zero
@@ -877,7 +884,8 @@ glabel EWTrobotpatrolB_func_A60
 /* 0B98 */ jr     $ra
 /* 0B9C */ addiu  $sp, $sp, 0x48
 
-glabel EWTrobotpatrolB_func_BA0
+# The two curve points nearest to an object.
+glabel EWTrobotpatrolB_findTwoNearest
 /* 0BA0 */ lui    $gp, 0x0
 /* 0BA4 */ ori    $gp, $gp, 0x0
 /* 0BA8 */ nop
@@ -895,7 +903,7 @@ glabel EWTrobotpatrolB_func_BA0
 /* 0BD8 */ lw     $t9, GOT_text($gp)
 /* 0BDC */ lw     $a0, 0x0($s4)
 /* 0BE0 */ or     $a1, $s3, $zero
-/* 0BE4 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D10)
+/* 0BE4 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_getDistance)
 /* 0BE8 */ jalr   $t9
 /* 0BEC */ nop
 /* 0BF0 */ lw     $gp, 0x28($sp)
@@ -903,7 +911,7 @@ glabel EWTrobotpatrolB_func_BA0
 /* 0BF8 */ lw     $a0, 0x4($s4)
 /* 0BFC */ lw     $t9, GOT_text($gp)
 /* 0C00 */ or     $a1, $s3, $zero
-/* 0C04 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D10)
+/* 0C04 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_getDistance)
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ lwc1   $f2, 0x30($sp)
@@ -929,7 +937,7 @@ glabel EWTrobotpatrolB_func_BA0
 /* 0C58 */ addiu  $s0, $s0, 0x1
 /* 0C5C */ lw     $t9, GOT_text($gp)
 /* 0C60 */ or     $a1, $s3, $zero
-/* 0C64 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_func_D10)
+/* 0C64 */ addiu  $t9, $t9, %lo(EWTrobotpatrolB_getDistance)
 /* 0C68 */ jalr   $t9
 /* 0C6C */ nop
 /* 0C70 */ lwc1   $f2, 0x30($sp)
@@ -976,7 +984,8 @@ glabel EWTrobotpatrolB_func_BA0
 /* 0D08 */ jr     $ra
 /* 0D0C */ addiu  $sp, $sp, 0x48
 
-glabel EWTrobotpatrolB_func_D10
+# Distance between a curve point and an object.
+glabel EWTrobotpatrolB_getDistance
 /* 0D10 */ lui    $gp, 0x0
 /* 0D14 */ ori    $gp, $gp, 0x0
 /* 0D18 */ nop
@@ -1005,7 +1014,8 @@ glabel EWTrobotpatrolB_func_D10
 /* 0D74 */ jr     $ra
 /* 0D78 */ nop
 
-glabel EWTrobotpatrolB_func_D7C
+# Binary search for a curve point by its id.
+glabel EWTrobotpatrolB_findPoint
 /* 0D7C */ addiu  $sp, $sp, -0x8
 /* 0D80 */ sw     $s0, 0x4($sp)
 /* 0D84 */ or     $s0, $a1, $zero

@@ -31,9 +31,9 @@ dll_gp_relocs
     .word IMIceMountain_setup
     .word IMIceMountain_control
     .word IMIceMountain_print
-    .word IMIceMountain_func_4D8
-    .word IMIceMountain_func_694
-    .word IMIceMountain_func_AB4
+    .word IMIceMountain_seqCallback
+    .word IMIceMountain_updateAct1
+    .word IMIceMountain_updateRace
 dll_data_relocs
 dll_got_end
 
@@ -65,7 +65,7 @@ glabel IMIceMountain_setup
 /* 0044 */ lw     $t7, GOT_text($gp)
 /* 0048 */ lw     $t8, GOT_gDLL_gameplay($gp)
 /* 004C */ sw     $t6, 0x24($sp)
-/* 0050 */ addiu  $t7, $t7, %lo(IMIceMountain_func_4D8)
+/* 0050 */ addiu  $t7, $t7, %lo(IMIceMountain_seqCallback)
 /* 0054 */ sw     $t7, 0xBC($s0)
 /* 0058 */ lw     $t8, 0x0($t8)
 /* 005C */ lb     $a0, 0xAC($s0)
@@ -298,7 +298,7 @@ glabel IMIceMountain_control
 .L3BC:
 /* 03BC */ lw     $t9, GOT_text($gp)
 /* 03C0 */ or     $a0, $a1, $zero
-/* 03C4 */ addiu  $t9, $t9, %lo(IMIceMountain_func_694)
+/* 03C4 */ addiu  $t9, $t9, %lo(IMIceMountain_updateAct1)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ b      .L428
@@ -306,7 +306,7 @@ glabel IMIceMountain_control
 .L3D8:
 /* 03D8 */ lw     $t9, GOT_text($gp)
 /* 03DC */ or     $a0, $a1, $zero
-/* 03E0 */ addiu  $t9, $t9, %lo(IMIceMountain_func_C60)
+/* 03E0 */ addiu  $t9, $t9, %lo(IMIceMountain_emptyAct2)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
 /* 03EC */ b      .L428
@@ -314,7 +314,7 @@ glabel IMIceMountain_control
 .L3F4:
 /* 03F4 */ lw     $t9, GOT_text($gp)
 /* 03F8 */ or     $a0, $a1, $zero
-/* 03FC */ addiu  $t9, $t9, %lo(IMIceMountain_func_C6C)
+/* 03FC */ addiu  $t9, $t9, %lo(IMIceMountain_emptyAct3)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ b      .L428
@@ -322,7 +322,7 @@ glabel IMIceMountain_control
 .L410:
 /* 0410 */ lw     $t9, GOT_text($gp)
 /* 0414 */ or     $a0, $a1, $zero
-/* 0418 */ addiu  $t9, $t9, %lo(IMIceMountain_func_C78)
+/* 0418 */ addiu  $t9, $t9, %lo(IMIceMountain_emptyAct4)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lw     $gp, 0x18($sp)
@@ -389,7 +389,8 @@ glabel IMIceMountain_getStateSize
 /* 04D0 */ jr     $ra
 /* 04D4 */ nop
 
-glabel IMIceMountain_func_4D8
+# Event 1 of the sequence starts snowfall and lights.
+glabel IMIceMountain_seqCallback
 /* 04D8 */ lui    $gp, 0x0
 /* 04DC */ ori    $gp, $gp, 0x0
 /* 04E0 */ nop
@@ -505,7 +506,8 @@ glabel IMIceMountain_func_4D8
 /* 068C */ jr     $ra
 /* 0690 */ addiu  $sp, $sp, 0x40
 
-glabel IMIceMountain_func_694
+# Act 1: state machine from the arrival to the end of the race, by bits 0x6E, 0x70, 0x72 and 0x3A2.
+glabel IMIceMountain_updateAct1
 /* 0694 */ lui    $gp, 0x0
 /* 0698 */ ori    $gp, $gp, 0x0
 /* 069C */ nop
@@ -690,7 +692,7 @@ glabel IMIceMountain_func_694
 /* 0950 */ lw     $t9, GOT_text($gp)
 /* 0954 */ or     $a0, $s0, $zero
 /* 0958 */ or     $a1, $a3, $zero
-/* 095C */ addiu  $t9, $t9, %lo(IMIceMountain_func_AB4)
+/* 095C */ addiu  $t9, $t9, %lo(IMIceMountain_updateRace)
 /* 0960 */ jalr   $t9
 /* 0964 */ nop
 /* 0968 */ b      .LAA0
@@ -782,7 +784,8 @@ glabel IMIceMountain_func_694
 /* 0AAC */ jr     $ra
 /* 0AB0 */ nop
 
-glabel IMIceMountain_func_AB4
+# Waits for the end of the race (bit 0x3A3), asks the bike and goes to won (4) or lost (5).
+glabel IMIceMountain_updateRace
 /* 0AB4 */ lui    $gp, 0x0
 /* 0AB8 */ ori    $gp, $gp, 0x0
 /* 0ABC */ nop
@@ -895,17 +898,20 @@ glabel IMIceMountain_func_AB4
 /* 0C58 */ jr     $ra
 /* 0C5C */ nop
 
-glabel IMIceMountain_func_C60
+# Does nothing in act 2.
+glabel IMIceMountain_emptyAct2
 /* 0C60 */ sw     $a0, 0x0($sp)
 /* 0C64 */ jr     $ra
 /* 0C68 */ nop
 
-glabel IMIceMountain_func_C6C
+# Does nothing in act 3.
+glabel IMIceMountain_emptyAct3
 /* 0C6C */ sw     $a0, 0x0($sp)
 /* 0C70 */ jr     $ra
 /* 0C74 */ nop
 
-glabel IMIceMountain_func_C78
+# Does nothing in act 4.
+glabel IMIceMountain_emptyAct4
 /* 0C78 */ sw     $a0, 0x0($sp)
 /* 0C7C */ jr     $ra
 /* 0C80 */ nop

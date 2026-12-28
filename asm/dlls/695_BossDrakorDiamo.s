@@ -23,7 +23,7 @@ dll_gp_relocs
     .word BossDrakorDiamo_setup
     .word BossDrakorDiamo_control
     .word BossDrakorDiamo_free
-    .word BossDrakorDiamo_func_1C8
+    .word BossDrakorDiamo_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -64,7 +64,7 @@ glabel BossDrakorDiamo_setup
 /* 0068 */ lw     $v1, GOT_data($gp)
 /* 006C */ sw     $v0, %lo(data_0)($at)
 /* 0070 */ lw     $at, GOT_bss($gp)
-/* 0074 */ addiu  $t8, $t8, %lo(BossDrakorDiamo_func_1C8)
+/* 0074 */ addiu  $t8, $t8, %lo(BossDrakorDiamo_seqCallback)
 /* 0078 */ addiu  $v1, $v1, %lo(data_4)
 /* 007C */ swc1   $f4, %lo(bss_0)($at)
 /* 0080 */ lhu    $t6, 0xB0($a2)
@@ -171,7 +171,8 @@ glabel BossDrakorDiamo_getStateSize
 /* 01C0 */ jr     $ra
 /* 01C4 */ nop
 
-glabel BossDrakorDiamo_func_1C8
+# sequence callback; events 1 and 2 set and clear flag 1 of data_4
+glabel BossDrakorDiamo_seqCallback
 /* 01C8 */ lui    $gp, 0x0
 /* 01CC */ ori    $gp, $gp, 0x0
 /* 01D0 */ nop

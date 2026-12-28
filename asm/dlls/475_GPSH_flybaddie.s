@@ -35,8 +35,8 @@ dll_gp_relocs
     .word GPSH_flybaddie_setup
     .word GPSH_flybaddie_control
     .word GPSH_flybaddie_print
-    .word GPSH_flybaddie_func_654
-    .word GPSH_flybaddie_func_7F8
+    .word GPSH_flybaddie_nextCurvePoint
+    .word GPSH_flybaddie_shoot
 dll_data_relocs
 dll_got_end
 
@@ -258,7 +258,7 @@ glabel GPSH_flybaddie_control
 /* 030C */ lui    $at, 0x3F80
 /* 0310 */ lw     $t9, GOT_text($gp)
 /* 0314 */ or     $a0, $s1, $zero
-/* 0318 */ addiu  $t9, $t9, %lo(GPSH_flybaddie_func_7F8)
+/* 0318 */ addiu  $t9, $t9, %lo(GPSH_flybaddie_shoot)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x38($sp)
@@ -281,7 +281,7 @@ glabel GPSH_flybaddie_control
 /* 0364 */ lw     $t9, GOT_text($gp)
 /* 0368 */ sub.s  $f16, $f0, $f2
 /* 036C */ or     $a0, $s1, $zero
-/* 0370 */ addiu  $t9, $t9, %lo(GPSH_flybaddie_func_654)
+/* 0370 */ addiu  $t9, $t9, %lo(GPSH_flybaddie_nextCurvePoint)
 /* 0374 */ jalr   $t9
 /* 0378 */ swc1   $f16, 0x30($s3)
 /* 037C */ lw     $gp, 0x38($sp)
@@ -488,7 +488,8 @@ glabel GPSH_flybaddie_getStateSize
 /* 064C */ jr     $ra
 /* 0650 */ nop
 
-glabel GPSH_flybaddie_func_654
+# Shifts the four spline points and adds a new one at a random angle around its centre.
+glabel GPSH_flybaddie_nextCurvePoint
 /* 0654 */ lui    $gp, 0x0
 /* 0658 */ ori    $gp, $gp, 0x0
 /* 065C */ nop
@@ -598,7 +599,8 @@ glabel GPSH_flybaddie_func_654
 /* 07F0 */ jr     $ra
 /* 07F4 */ addiu  $sp, $sp, 0x58
 
-glabel GPSH_flybaddie_func_7F8
+# Creates a projectile that flies to 20 above the player's position.
+glabel GPSH_flybaddie_shoot
 /* 07F8 */ lui    $gp, 0x0
 /* 07FC */ ori    $gp, $gp, 0x0
 /* 0800 */ nop

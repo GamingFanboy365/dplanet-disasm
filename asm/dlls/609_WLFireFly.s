@@ -12,7 +12,7 @@ dll_export WLFireFly_print  # 3
 dll_export WLFireFly_free  # 4
 dll_export WLFireFly_getModelFlags  # 5
 dll_export WLFireFly_getStateSize  # 6
-dll_export WLFireFly_func_ADC  # 7
+dll_export WLFireFly_setTarget  # 7
 dll_header_end
 
 dll_got
@@ -37,8 +37,8 @@ dll_gp_relocs
     .word WLFireFly_control
     .word WLFireFly_print
     .word WLFireFly_free
-    .word WLFireFly_func_8C8
-    .word WLFireFly_func_98C
+    .word WLFireFly_shiftCurve
+    .word WLFireFly_pickPoint
 dll_data_relocs
 dll_got_end
 
@@ -200,14 +200,14 @@ glabel WLFireFly_control
 .L240:
 /* 0240 */ lw     $t9, GOT_text($gp)
 /* 0244 */ or     $a0, $s1, $zero
-/* 0248 */ addiu  $t9, $t9, %lo(WLFireFly_func_98C)
+/* 0248 */ addiu  $t9, $t9, %lo(WLFireFly_pickPoint)
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x28($sp)
 .L258:
 /* 0258 */ lw     $t9, GOT_text($gp)
 /* 025C */ or     $a0, $s1, $zero
-/* 0260 */ addiu  $t9, $t9, %lo(WLFireFly_func_8C8)
+/* 0260 */ addiu  $t9, $t9, %lo(WLFireFly_shiftCurve)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x28($sp)
@@ -655,7 +655,8 @@ glabel WLFireFly_getStateSize
 /* 08C0 */ jr     $ra
 /* 08C4 */ nop
 
-glabel WLFireFly_func_8C8
+# moves the four curve points on by one, adds the new point and picks a random time for the piece
+glabel WLFireFly_shiftCurve
 /* 08C8 */ lui    $gp, 0x0
 /* 08CC */ ori    $gp, $gp, 0x0
 /* 08D0 */ nop
@@ -706,7 +707,8 @@ glabel WLFireFly_func_8C8
 /* 0984 */ jr     $ra
 /* 0988 */ addiu  $sp, $sp, 0x28
 
-glabel WLFireFly_func_98C
+# random next point around its home at 0x54-0x5C
+glabel WLFireFly_pickPoint
 /* 098C */ lui    $gp, 0x0
 /* 0990 */ ori    $gp, $gp, 0x0
 /* 0994 */ nop
@@ -794,8 +796,9 @@ glabel WLFireFly_func_98C
 /* 0AD4 */ jr     $ra
 /* 0AD8 */ addiu  $sp, $sp, 0x48
 
+# export 7; takes a given point as the next curve point instead of a random one
 # export 7
-glabel WLFireFly_func_ADC
+glabel WLFireFly_setTarget
 /* 0ADC */ lw     $v0, 0xB8($a0)
 /* 0AE0 */ lwc1   $f4, 0x0($a1)
 /* 0AE4 */ addiu  $t6, $zero, 0x4

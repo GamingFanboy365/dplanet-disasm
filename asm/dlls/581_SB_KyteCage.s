@@ -65,7 +65,7 @@ glabel SB_KyteCage_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $v0, 0xB8($s0)
 /* 0044 */ addiu  $a0, $zero, 0x75
-/* 0048 */ addiu  $t6, $t6, %lo(SB_KyteCage_func_87C)
+/* 0048 */ addiu  $t6, $t6, %lo(SB_KyteCage_seqCallback)
 /* 004C */ sw     $t6, 0xBC($s0)
 /* 0050 */ lb     $t7, 0x18($a1)
 /* 0054 */ sll    $t8, $t7, 8
@@ -628,7 +628,8 @@ glabel SB_KyteCage_getStateSize
 /* 0874 */ jr     $ra
 /* 0878 */ nop
 
-glabel SB_KyteCage_func_87C
+# sequence callback; events 1 and 2 set the state in field 4
+glabel SB_KyteCage_seqCallback
 /* 087C */ sw     $a1, 0x4($sp)
 /* 0880 */ sw     $a3, 0xC($sp)
 /* 0884 */ lbu    $a1, 0x98($a2)

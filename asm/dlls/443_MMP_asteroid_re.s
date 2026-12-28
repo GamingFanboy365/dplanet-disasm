@@ -33,7 +33,7 @@ dll_gp_relocs
     .word MMP_asteroid_re_control
     .word MMP_asteroid_re_print
     .word MMP_asteroid_re_free
-    .word MMP_asteroid_re_func_9C8
+    .word MMP_asteroid_re_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -66,7 +66,7 @@ glabel MMP_asteroid_re_setup
 /* 0048 */ lw     $t8, GOT_text($gp)
 /* 004C */ lw     $s1, 0xB8($s0)
 /* 0050 */ ori    $t7, $t6, 0x6000
-/* 0054 */ addiu  $t8, $t8, %lo(MMP_asteroid_re_func_9C8)
+/* 0054 */ addiu  $t8, $t8, %lo(MMP_asteroid_re_seqCallback)
 /* 0058 */ sh     $t7, 0xB0($s0)
 /* 005C */ sw     $t8, 0xBC($s0)
 /* 0060 */ sb     $zero, 0x0($s1)
@@ -713,7 +713,8 @@ glabel MMP_asteroid_re_getStateSize
 /* 09C0 */ jr     $ra
 /* 09C4 */ nop
 
-glabel MMP_asteroid_re_func_9C8
+# Events 0 to 4: stars, light, model and bit 0x87B of the asteroid's fall.
+glabel MMP_asteroid_re_seqCallback
 /* 09C8 */ lui    $gp, 0x0
 /* 09CC */ ori    $gp, $gp, 0x0
 /* 09D0 */ nop

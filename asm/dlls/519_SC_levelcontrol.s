@@ -12,8 +12,8 @@ dll_export SC_levelcontrol_print  # 3
 dll_export SC_levelcontrol_free  # 4
 dll_export SC_levelcontrol_getModelFlags  # 5
 dll_export SC_levelcontrol_getStateSize  # 6
-dll_export SC_levelcontrol_func_660  # 7
-dll_export SC_levelcontrol_func_8A4  # 8
+dll_export SC_levelcontrol_setState  # 7
+dll_export SC_levelcontrol_getState  # 8
 dll_header_end
 
 dll_got
@@ -33,18 +33,18 @@ got_import mathRnd, 0x40
 got_import gDLL_gameplay, 0x44
 got_import envLightFxStart, 0x48
 got_import mapWarp, 0x4C
-got_func   SC_levelcontrol_func_660, 0x50
+got_func   SC_levelcontrol_setState, 0x50
 got_func   SC_levelcontrol_control, 0x54
 dll_gp_relocs
     .word SC_levelcontrol_setup
     .word SC_levelcontrol_control
     .word SC_levelcontrol_print
     .word SC_levelcontrol_free
-    .word SC_levelcontrol_func_660
-    .word SC_levelcontrol_func_8B4
-    .word SC_levelcontrol_func_BBC
-    .word SC_levelcontrol_func_11FC
-    .word SC_levelcontrol_func_12D8
+    .word SC_levelcontrol_setState
+    .word SC_levelcontrol_enterMap
+    .word SC_levelcontrol_updateSky
+    .word SC_levelcontrol_checkWarp
+    .word SC_levelcontrol_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -87,7 +87,7 @@ glabel SC_levelcontrol_setup
 /* 0070 */ lw     $t8, GOT_text($gp)
 /* 0074 */ sb     $v0, 0xC($v1)
 /* 0078 */ lw     $t9, 0x28($sp)
-/* 007C */ addiu  $t8, $t8, %lo(SC_levelcontrol_func_12D8)
+/* 007C */ addiu  $t8, $t8, %lo(SC_levelcontrol_seqCallback)
 /* 0080 */ sw     $t8, 0xBC($t9)
 /* 0084 */ lw     $ra, 0x1C($sp)
 /* 0088 */ jr     $ra
@@ -143,7 +143,7 @@ glabel SC_levelcontrol_control
 /* 0140 */ lw     $t9, GOT_text($gp)
 /* 0144 */ lw     $a0, 0x38($sp)
 /* 0148 */ sb     $zero, 0x2F($sp)
-/* 014C */ addiu  $t9, $t9, %lo(SC_levelcontrol_func_8B4)
+/* 014C */ addiu  $t9, $t9, %lo(SC_levelcontrol_enterMap)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x20($sp)
@@ -320,13 +320,13 @@ glabel SC_levelcontrol_control
 /* 03D8 */ lw     $t9, GOT_text($gp)
 /* 03DC */ lw     $a0, 0x38($sp)
 /* 03E0 */ lbu    $a1, 0x2F($sp)
-/* 03E4 */ addiu  $t9, $t9, %lo(SC_levelcontrol_func_BBC)
+/* 03E4 */ addiu  $t9, $t9, %lo(SC_levelcontrol_updateSky)
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x20($sp)
 /* 03F4 */ lw     $a0, 0x38($sp)
 /* 03F8 */ lw     $t9, GOT_text($gp)
-/* 03FC */ addiu  $t9, $t9, %lo(SC_levelcontrol_func_11FC)
+/* 03FC */ addiu  $t9, $t9, %lo(SC_levelcontrol_checkWarp)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lw     $gp, 0x20($sp)
@@ -500,8 +500,9 @@ glabel SC_levelcontrol_getStateSize
 /* 0658 */ jr     $ra
 /* 065C */ nop
 
+# 1, 5: start a timer and music; 3: back to day or night music.
 # export 7
-glabel SC_levelcontrol_func_660
+glabel SC_levelcontrol_setState
 /* 0660 */ lui    $gp, 0x0
 /* 0664 */ ori    $gp, $gp, 0x0
 /* 0668 */ nop
@@ -654,14 +655,16 @@ glabel SC_levelcontrol_func_660
 /* 089C */ jr     $ra
 /* 08A0 */ nop
 
+# Returns the state set by setState.
 # export 8
-glabel SC_levelcontrol_func_8A4
+glabel SC_levelcontrol_getState
 /* 08A4 */ lw     $v1, 0xB8($a0)
 /* 08A8 */ lbu    $v0, 0x2($v1)
 /* 08AC */ jr     $ra
 /* 08B0 */ nop
 
-glabel SC_levelcontrol_func_8B4
+# On entering the map: moves the act on by bits and spirits, sets sky and music.
+glabel SC_levelcontrol_enterMap
 /* 08B4 */ lui    $gp, 0x0
 /* 08B8 */ ori    $gp, $gp, 0x0
 /* 08BC */ nop
@@ -819,7 +822,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0B00 */ addiu  $a1, $zero, 0x1
 /* 0B04 */ lw     $t9, GOT_text($gp)
 /* 0B08 */ sw     $v0, 0x28($sp)
-/* 0B0C */ addiu  $t9, $t9, %lo(SC_levelcontrol_func_BBC)
+/* 0B0C */ addiu  $t9, $t9, %lo(SC_levelcontrol_updateSky)
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
 /* 0B18 */ lw     $v1, 0x28($sp)
@@ -868,7 +871,8 @@ glabel SC_levelcontrol_func_8B4
 /* 0BB4 */ jr     $ra
 /* 0BB8 */ nop
 
-glabel SC_levelcontrol_func_BBC
+# Day or night music and light; one of 28 sets of sky effects, a new one each day.
+glabel SC_levelcontrol_updateSky
 /* 0BBC */ lui    $gp, 0x0
 /* 0BC0 */ ori    $gp, $gp, 0x0
 /* 0BC4 */ nop
@@ -1290,7 +1294,8 @@ glabel SC_levelcontrol_func_BBC
 /* 11F4 */ jr     $ra
 /* 11F8 */ addiu  $sp, $sp, 0x48
 
-glabel SC_levelcontrol_func_11FC
+# Bit 0x2B5 set for the first time: warp 0x50.
+glabel SC_levelcontrol_checkWarp
 /* 11FC */ lui    $gp, 0x0
 /* 1200 */ ori    $gp, $gp, 0x0
 /* 1204 */ nop
@@ -1348,7 +1353,8 @@ glabel SC_levelcontrol_func_11FC
 /* 12D0 */ jr     $ra
 /* 12D4 */ nop
 
-glabel SC_levelcontrol_func_12D8
+# Event 1 sets state 6; keeps the control function running.
+glabel SC_levelcontrol_seqCallback
 /* 12D8 */ lui    $gp, 0x0
 /* 12DC */ ori    $gp, $gp, 0x0
 /* 12E0 */ nop
@@ -1373,7 +1379,7 @@ glabel SC_levelcontrol_func_12D8
 /* 1328 */ addu   $v0, $v1, $s1
 /* 132C */ bne    $s2, $t6, .L1358
 /* 1330 */ nop
-/* 1334 */ lw     $t9, GOT_SC_levelcontrol_func_660($gp)
+/* 1334 */ lw     $t9, GOT_SC_levelcontrol_setState($gp)
 /* 1338 */ or     $a0, $s3, $zero
 /* 133C */ addiu  $a1, $zero, 0x6
 /* 1340 */ jalr   $t9

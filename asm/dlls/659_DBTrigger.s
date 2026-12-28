@@ -29,7 +29,7 @@ dll_gp_relocs
     .word DBTrigger_setup
     .word DBTrigger_control
     .word DBTrigger_print
-    .word DBTrigger_func_3C4
+    .word DBTrigger_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel DBTrigger_setup
 /* 0044 */ sb     $zero, 0x18($a1)
 /* 0048 */ sb     $zero, 0x19($a1)
 /* 004C */ lw     $v0, 0x54($a0)
-/* 0050 */ addiu  $t6, $t6, %lo(DBTrigger_func_3C4)
+/* 0050 */ addiu  $t6, $t6, %lo(DBTrigger_seqCallback)
 /* 0054 */ sw     $t6, 0xBC($a0)
 /* 0058 */ lh     $t7, 0x58($v0)
 /* 005C */ addiu  $t9, $t9, %lo(DBTrigger_func_57C)
@@ -315,7 +315,8 @@ glabel DBTrigger_getStateSize
 /* 03BC */ jr     $ra
 /* 03C0 */ nop
 
-glabel DBTrigger_func_3C4
+# sequence callback; particle 0x3B6 at a random place on the edge of its area
+glabel DBTrigger_seqCallback
 /* 03C4 */ lui    $gp, 0x0
 /* 03C8 */ ori    $gp, $gp, 0x0
 /* 03CC */ nop

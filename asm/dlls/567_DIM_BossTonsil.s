@@ -12,8 +12,8 @@ dll_export DIM_BossTonsil_print  # 3
 dll_export DIM_BossTonsil_free  # 4
 dll_export DIM_BossTonsil_getModelFlags  # 5
 dll_export DIM_BossTonsil_getStateSize  # 6
-dll_export DIM_BossTonsil_func_6CC  # 7
-dll_export DIM_BossTonsil_func_6DC  # 8
+dll_export DIM_BossTonsil_getState  # 7
+dll_export DIM_BossTonsil_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -41,26 +41,27 @@ got_import objSendMessage, 0x60
 got_import objSetAnim, 0x64
 got_import camSetShake, 0x68
 dll_gp_relocs
-    .word DIM_BossTonsil_func_0
+    .word DIM_BossTonsil_initStates
     .word DIM_BossTonsil_ctor
     .word DIM_BossTonsil_setup
     .word DIM_BossTonsil_control
     .word DIM_BossTonsil_update
     .word DIM_BossTonsil_print
     .word DIM_BossTonsil_free
-    .word DIM_BossTonsil_func_6EC
-    .word DIM_BossTonsil_func_AE4
-    .word DIM_BossTonsil_func_EC8
-    .word DIM_BossTonsil_func_11FC
-    .word DIM_BossTonsil_func_126C
-    .word DIM_BossTonsil_func_14C8
-    .word DIM_BossTonsil_func_1524
+    .word DIM_BossTonsil_seqCallback
+    .word DIM_BossTonsil_fight
+    .word DIM_BossTonsil_handleHit
+    .word DIM_BossTonsil_stateIdle
+    .word DIM_BossTonsil_stateHit
+    .word DIM_BossTonsil_logicIdle
+    .word DIM_BossTonsil_logicHit
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DIM_BossTonsil_func_0
+# fills the tables of 2 movement and 2 logic states
+glabel DIM_BossTonsil_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -72,10 +73,10 @@ glabel DIM_BossTonsil_func_0
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
 /* 0028 */ lw     $t9, GOT_text($gp)
-/* 002C */ addiu  $t6, $t6, %lo(DIM_BossTonsil_func_11FC)
-/* 0030 */ addiu  $t7, $t7, %lo(DIM_BossTonsil_func_126C)
-/* 0034 */ addiu  $t8, $t8, %lo(DIM_BossTonsil_func_14C8)
-/* 0038 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_func_1524)
+/* 002C */ addiu  $t6, $t6, %lo(DIM_BossTonsil_stateIdle)
+/* 0030 */ addiu  $t7, $t7, %lo(DIM_BossTonsil_stateHit)
+/* 0034 */ addiu  $t8, $t8, %lo(DIM_BossTonsil_logicIdle)
+/* 0038 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_logicHit)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x0($v1)
@@ -92,7 +93,7 @@ glabel DIM_BossTonsil_ctor
 /* 0068 */ sw     $gp, 0x18($sp)
 /* 006C */ sw     $a0, 0x20($sp)
 /* 0070 */ lw     $t9, GOT_text($gp)
-/* 0074 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_func_0)
+/* 0074 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_initStates)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)
@@ -145,7 +146,7 @@ glabel DIM_BossTonsil_setup
 /* 0124 */ lw     $t0, GOT_text($gp)
 /* 0128 */ lw     $t1, GOT_gDLL_objfsa($gp)
 /* 012C */ or     $a2, $zero, $zero
-/* 0130 */ addiu  $t0, $t0, %lo(DIM_BossTonsil_func_6EC)
+/* 0130 */ addiu  $t0, $t0, %lo(DIM_BossTonsil_seqCallback)
 /* 0134 */ sw     $t0, 0xBC($s1)
 /* 0138 */ lw     $t1, 0x0($t1)
 /* 013C */ lw     $t2, 0x0($t1)
@@ -290,7 +291,7 @@ glabel DIM_BossTonsil_control
 /* 034C */ lw     $t9, GOT_text($gp)
 /* 0350 */ or     $a1, $zero, $zero
 /* 0354 */ or     $a2, $s0, $zero
-/* 0358 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_func_AE4)
+/* 0358 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_fight)
 /* 035C */ jalr   $t9
 /* 0360 */ or     $a3, $s0, $zero
 /* 0364 */ lw     $gp, 0x38($sp)
@@ -535,21 +536,24 @@ glabel DIM_BossTonsil_getStateSize
 /* 06C4 */ jr     $ra
 /* 06C8 */ nop
 
+# export 7; returns the movement state number
 # export 7
-glabel DIM_BossTonsil_func_6CC
+glabel DIM_BossTonsil_getState
 /* 06CC */ lw     $v1, 0xB8($a0)
 /* 06D0 */ lh     $v0, 0x26C($v1)
 /* 06D4 */ jr     $ra
 /* 06D8 */ nop
 
+# does nothing
 # export 8
-glabel DIM_BossTonsil_func_6DC
+glabel DIM_BossTonsil_emptyExport8
 /* 06DC */ sw     $a0, 0x0($sp)
 /* 06E0 */ sw     $a1, 0x4($sp)
 /* 06E4 */ jr     $ra
 /* 06E8 */ nop
 
-glabel DIM_BossTonsil_func_6EC
+# sequence callback; events set light effects and group 0x1C/1, beats the heart sound
+glabel DIM_BossTonsil_seqCallback
 /* 06EC */ lui    $gp, 0x0
 /* 06F0 */ ori    $gp, $gp, 0x0
 /* 06F4 */ nop
@@ -736,7 +740,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 099C */ lw     $t9, GOT_text($gp)
 /* 09A0 */ sh     $zero, 0x7A($s1)
 /* 09A4 */ or     $a1, $s1, $zero
-/* 09A8 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_func_AE4)
+/* 09A8 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_fight)
 /* 09AC */ or     $a2, $s4, $zero
 /* 09B0 */ jalr   $t9
 /* 09B4 */ or     $a3, $s4, $zero
@@ -823,7 +827,8 @@ glabel DIM_BossTonsil_func_6EC
 /* 0ADC */ jr     $ra
 /* 0AE0 */ addiu  $sp, $sp, 0x48
 
-glabel DIM_BossTonsil_func_AE4
+# per frame: timers, beat sound, hits, and both state machines
+glabel DIM_BossTonsil_fight
 /* 0AE4 */ lui    $gp, 0x0
 /* 0AE8 */ ori    $gp, $gp, 0x0
 /* 0AEC */ nop
@@ -991,7 +996,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0D5C */ or     $a0, $s0, $zero
 /* 0D60 */ lwc1   $f18, 0x0($at)
 /* 0D64 */ lw     $at, GOT_bss($gp)
-/* 0D68 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_func_EC8)
+/* 0D68 */ addiu  $t9, $t9, %lo(DIM_BossTonsil_handleHit)
 /* 0D6C */ add.s  $f4, $f0, $f18
 /* 0D70 */ lw     $a1, 0x44($sp)
 /* 0D74 */ jalr   $t9
@@ -1083,7 +1088,8 @@ glabel DIM_BossTonsil_func_AE4
 /* 0EC0 */ jr     $ra
 /* 0EC4 */ addiu  $sp, $sp, 0x38
 
-glabel DIM_BossTonsil_func_EC8
+# counts hits by the player's weapon in bit 0x20C; hits 3 and 7 end a round
+glabel DIM_BossTonsil_handleHit
 /* 0EC8 */ lui    $gp, 0x0
 /* 0ECC */ ori    $gp, $gp, 0x0
 /* 0ED0 */ nop
@@ -1298,7 +1304,8 @@ glabel DIM_BossTonsil_func_EC8
 /* 11F4 */ jr     $ra
 /* 11F8 */ addiu  $sp, $sp, 0x60
 
-glabel DIM_BossTonsil_func_11FC
+# movement state 0: animation 0
+glabel DIM_BossTonsil_stateIdle
 /* 11FC */ lui    $gp, 0x0
 /* 1200 */ ori    $gp, $gp, 0x0
 /* 1204 */ nop
@@ -1329,7 +1336,8 @@ glabel DIM_BossTonsil_func_11FC
 /* 1264 */ jr     $ra
 /* 1268 */ addiu  $sp, $sp, 0x20
 
-glabel DIM_BossTonsil_func_126C
+# movement state 1: swing animation by the side of the player, sound and shake
+glabel DIM_BossTonsil_stateHit
 /* 126C */ lui    $gp, 0x0
 /* 1270 */ ori    $gp, $gp, 0x0
 /* 1274 */ nop
@@ -1490,7 +1498,8 @@ glabel DIM_BossTonsil_func_126C
 /* 14C0 */ jr     $ra
 /* 14C4 */ nop
 
-glabel DIM_BossTonsil_func_14C8
+# logic state 0: sets movement state 0
+glabel DIM_BossTonsil_logicIdle
 /* 14C8 */ lui    $gp, 0x0
 /* 14CC */ ori    $gp, $gp, 0x0
 /* 14D0 */ nop
@@ -1516,7 +1525,8 @@ glabel DIM_BossTonsil_func_14C8
 /* 151C */ jr     $ra
 /* 1520 */ nop
 
-glabel DIM_BossTonsil_func_1524
+# logic state 1: sets movement state 1 and ends with its animation
+glabel DIM_BossTonsil_logicHit
 /* 1524 */ lui    $gp, 0x0
 /* 1528 */ ori    $gp, $gp, 0x0
 /* 152C */ nop

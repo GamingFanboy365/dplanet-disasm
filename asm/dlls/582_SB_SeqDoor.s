@@ -41,7 +41,7 @@ glabel SB_SeqDoor_setup
 /* 0020 */ nop
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
-/* 002C */ addiu  $t6, $t6, %lo(SB_SeqDoor_func_FC)
+/* 002C */ addiu  $t6, $t6, %lo(SB_SeqDoor_seqCallback)
 /* 0030 */ sw     $t6, 0xBC($a0)
 /* 0034 */ lb     $t7, 0x18($a1)
 /* 0038 */ sll    $t8, $t7, 8
@@ -113,7 +113,8 @@ glabel SB_SeqDoor_getStateSize
 /* 00F4 */ jr     $ra
 /* 00F8 */ nop
 
-glabel SB_SeqDoor_func_FC
+# sequence callback; leaves bit 0 of the flags to itself, does nothing else
+glabel SB_SeqDoor_seqCallback
 /* 00FC */ sw     $a0, 0x0($sp)
 /* 0100 */ sw     $a1, 0x4($sp)
 /* 0104 */ sw     $a3, 0xC($sp)

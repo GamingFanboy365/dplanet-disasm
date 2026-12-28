@@ -35,10 +35,10 @@ dll_gp_relocs
     .word GPSharpClaw_update
     .word GPSharpClaw_print
     .word GPSharpClaw_free
-    .word GPSharpClaw_func_648
-    .word GPSharpClaw_func_7F8
-    .word GPSharpClaw_func_960
-    .word GPSharpClaw_func_AD0
+    .word GPSharpClaw_seqCallback
+    .word GPSharpClaw_sitOnBike
+    .word GPSharpClaw_animateRide
+    .word GPSharpClaw_updateHeldObject
 dll_data_relocs
 dll_got_end
 
@@ -62,7 +62,7 @@ glabel GPSharpClaw_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0x64($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(GPSharpClaw_func_648)
+/* 0030 */ addiu  $t6, $t6, %lo(GPSharpClaw_seqCallback)
 /* 0034 */ beqz   $v0, .L60
 /* 0038 */ sw     $t6, 0xBC($a0)
 /* 003C */ lw     $t7, 0x30($v0)
@@ -96,7 +96,7 @@ glabel GPSharpClaw_control
 /* 009C */ lw     $t9, GOT_text($gp)
 /* 00A0 */ lw     $s0, 0xB8($a0)
 /* 00A4 */ sw     $a0, 0x48($sp)
-/* 00A8 */ addiu  $t9, $t9, %lo(GPSharpClaw_func_AD0)
+/* 00A8 */ addiu  $t9, $t9, %lo(GPSharpClaw_updateHeldObject)
 /* 00AC */ jalr   $t9
 /* 00B0 */ or     $a1, $s0, $zero
 /* 00B4 */ lw     $t6, 0x0($s0)
@@ -155,7 +155,7 @@ glabel GPSharpClaw_control
 /* 016C */ lw     $t9, GOT_text($gp)
 /* 0170 */ lw     $a0, 0x48($sp)
 /* 0174 */ lw     $a1, 0x0($s0)
-/* 0178 */ addiu  $t9, $t9, %lo(GPSharpClaw_func_960)
+/* 0178 */ addiu  $t9, $t9, %lo(GPSharpClaw_animateRide)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $t5, 0x0($s0)
@@ -295,7 +295,7 @@ glabel GPSharpClaw_update
 /* 036C */ lw     $t9, GOT_text($gp)
 /* 0370 */ lw     $a1, 0x0($v1)
 /* 0374 */ sw     $zero, 0x20($sp)
-/* 0378 */ addiu  $t9, $t9, %lo(GPSharpClaw_func_7F8)
+/* 0378 */ addiu  $t9, $t9, %lo(GPSharpClaw_sitOnBike)
 /* 037C */ sw     $zero, 0x1C($sp)
 /* 0380 */ sw     $zero, 0x18($sp)
 /* 0384 */ sw     $zero, 0x14($sp)
@@ -387,7 +387,7 @@ glabel GPSharpClaw_print
 /* 04C0 */ sw     $t4, 0x14($sp)
 /* 04C4 */ lbu    $t5, 0x20($v1)
 /* 04C8 */ addiu  $t6, $zero, 0x1
-/* 04CC */ addiu  $t9, $t9, %lo(GPSharpClaw_func_7F8)
+/* 04CC */ addiu  $t9, $t9, %lo(GPSharpClaw_sitOnBike)
 /* 04D0 */ lw     $a1, 0x40($sp)
 /* 04D4 */ sw     $t6, 0x20($sp)
 /* 04D8 */ or     $a0, $s0, $zero
@@ -499,7 +499,8 @@ glabel GPSharpClaw_getStateSize
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel GPSharpClaw_func_648
+# Sequence commands: 2 = sit on the bike, 1 = get off, 3 = drop the held object.
+glabel GPSharpClaw_seqCallback
 /* 0648 */ lui    $gp, 0x0
 /* 064C */ ori    $gp, $gp, 0x0
 /* 0650 */ nop
@@ -526,7 +527,7 @@ glabel GPSharpClaw_func_648
 /* 06A0 */ lw     $t9, GOT_text($gp)
 /* 06A4 */ or     $a1, $a3, $zero
 /* 06A8 */ sw     $a0, 0x30($sp)
-/* 06AC */ addiu  $t9, $t9, %lo(GPSharpClaw_func_AD0)
+/* 06AC */ addiu  $t9, $t9, %lo(GPSharpClaw_updateHeldObject)
 /* 06B0 */ jalr   $t9
 /* 06B4 */ sw     $a3, 0x28($sp)
 /* 06B8 */ lh     $t9, 0x7C($s1)
@@ -615,7 +616,8 @@ glabel GPSharpClaw_func_648
 /* 07F0 */ jr     $ra
 /* 07F4 */ addiu  $sp, $sp, 0x30
 
-glabel GPSharpClaw_func_7F8
+# Copies the bike's seat position and angles; also draws the bike if asked.
+glabel GPSharpClaw_sitOnBike
 /* 07F8 */ lui    $gp, 0x0
 /* 07FC */ ori    $gp, $gp, 0x0
 /* 0800 */ nop
@@ -709,7 +711,8 @@ glabel GPSharpClaw_func_7F8
 /* 0958 */ jr     $ra
 /* 095C */ addiu  $sp, $sp, 0x40
 
-glabel GPSharpClaw_func_960
+# Leaning left and right and animation speed from the bike.
+glabel GPSharpClaw_animateRide
 /* 0960 */ lui    $gp, 0x0
 /* 0964 */ ori    $gp, $gp, 0x0
 /* 0968 */ nop
@@ -808,7 +811,8 @@ glabel GPSharpClaw_func_960
 /* 0AC8 */ jr     $ra
 /* 0ACC */ nop
 
-glabel GPSharpClaw_func_AD0
+# Replaces the attached object when its number changes.
+glabel GPSharpClaw_updateHeldObject
 /* 0AD0 */ lui    $gp, 0x0
 /* 0AD4 */ ori    $gp, $gp, 0x0
 /* 0AD8 */ nop

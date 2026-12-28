@@ -53,20 +53,20 @@ dll_gp_relocs
     .word SHthorntail_control
     .word SHthorntail_print
     .word SHthorntail_free
-    .word SHthorntail_func_584
-    .word SHthorntail_func_608
-    .word SHthorntail_func_8CC
-    .word SHthorntail_func_9B8
-    .word SHthorntail_func_A04
-    .word SHthorntail_func_B40
-    .word SHthorntail_func_BEC
-    .word SHthorntail_func_1A1C
-    .word SHthorntail_func_1A58
+    .word SHthorntail_updateShadowPos
+    .word SHthorntail_findCurvePoint
+    .word SHthorntail_seqCallback
+    .word SHthorntail_setupKind1
+    .word SHthorntail_initWander
+    .word SHthorntail_updateKind1
+    .word SHthorntail_updateWander
+    .word SHthorntail_setupKind2
+    .word SHthorntail_initWanderKind2
     .word SHthorntail_func_1B9C
-    .word SHthorntail_func_1C48
-    .word SHthorntail_func_1DAC
-    .word SHthorntail_func_1DF8
-    .word SHthorntail_func_1E4C
+    .word SHthorntail_updateKind2Act1
+    .word SHthorntail_setupKind3
+    .word SHthorntail_initWanderKind3
+    .word SHthorntail_updateKind3
 dll_data_relocs
 dll_got_end
 
@@ -112,7 +112,7 @@ glabel SHthorntail_setup
 /* 0078 */ lw     $t9, GOT_text($gp)
 /* 007C */ or     $a0, $s0, $zero
 /* 0080 */ or     $a1, $s1, $zero
-/* 0084 */ addiu  $t9, $t9, %lo(SHthorntail_func_9B8)
+/* 0084 */ addiu  $t9, $t9, %lo(SHthorntail_setupKind1)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ b      .LD4
@@ -121,7 +121,7 @@ glabel SHthorntail_setup
 /* 0098 */ lw     $t9, GOT_text($gp)
 /* 009C */ or     $a0, $s0, $zero
 /* 00A0 */ or     $a1, $s1, $zero
-/* 00A4 */ addiu  $t9, $t9, %lo(SHthorntail_func_1A1C)
+/* 00A4 */ addiu  $t9, $t9, %lo(SHthorntail_setupKind2)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ b      .LD4
@@ -130,7 +130,7 @@ glabel SHthorntail_setup
 /* 00B8 */ lw     $t9, GOT_text($gp)
 /* 00BC */ or     $a0, $s0, $zero
 /* 00C0 */ or     $a1, $s1, $zero
-/* 00C4 */ addiu  $t9, $t9, %lo(SHthorntail_func_1DAC)
+/* 00C4 */ addiu  $t9, $t9, %lo(SHthorntail_setupKind3)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x28($sp)
@@ -179,7 +179,7 @@ glabel SHthorntail_setup
 /* 0178 */ ori    $t6, $t5, 0xA30
 /* 017C */ sw     $t6, 0x30($v0)
 /* 0180 */ lw     $t8, 0x64($s0)
-/* 0184 */ addiu  $t2, $t2, %lo(SHthorntail_func_8CC)
+/* 0184 */ addiu  $t2, $t2, %lo(SHthorntail_seqCallback)
 /* 0188 */ addiu  $t3, $zero, -0x1
 /* 018C */ sb     $t7, 0x3A($t8)
 /* 0190 */ lw     $t1, 0x64($s0)
@@ -294,7 +294,7 @@ glabel SHthorntail_control
 /* 0334 */ lw     $t9, GOT_text($gp)
 /* 0338 */ or     $a0, $s0, $zero
 /* 033C */ or     $a1, $s1, $zero
-/* 0340 */ addiu  $t9, $t9, %lo(SHthorntail_func_B40)
+/* 0340 */ addiu  $t9, $t9, %lo(SHthorntail_updateKind1)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ b      .L390
@@ -312,14 +312,14 @@ glabel SHthorntail_control
 /* 0374 */ lw     $t9, GOT_text($gp)
 /* 0378 */ or     $a0, $s0, $zero
 /* 037C */ or     $a1, $s1, $zero
-/* 0380 */ addiu  $t9, $t9, %lo(SHthorntail_func_1E4C)
+/* 0380 */ addiu  $t9, $t9, %lo(SHthorntail_updateKind3)
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
 /* 038C */ lw     $gp, 0x28($sp)
 .L390:
 /* 0390 */ lw     $t9, GOT_text($gp)
 /* 0394 */ or     $a0, $s0, $zero
-/* 0398 */ addiu  $t9, $t9, %lo(SHthorntail_func_584)
+/* 0398 */ addiu  $t9, $t9, %lo(SHthorntail_updateShadowPos)
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lw     $gp, 0x28($sp)
@@ -461,7 +461,8 @@ glabel SHthorntail_getStateSize
 /* 057C */ jr     $ra
 /* 0580 */ nop
 
-glabel SHthorntail_func_584
+# Puts the position from the object's matrix into its shadow data.
+glabel SHthorntail_updateShadowPos
 /* 0584 */ lui    $gp, 0x0
 /* 0588 */ ori    $gp, $gp, 0x0
 /* 058C */ nop
@@ -496,7 +497,8 @@ glabel SHthorntail_func_584
 /* 0600 */ jr     $ra
 /* 0604 */ nop
 
-glabel SHthorntail_func_608
+# Nearest path point of kind 0x1D with a given number.
+glabel SHthorntail_findCurvePoint
 /* 0608 */ lui    $gp, 0x0
 /* 060C */ ori    $gp, $gp, 0x0
 /* 0610 */ nop
@@ -685,7 +687,8 @@ glabel SHthorntail_func_608
 /* 08C4 */ jr     $ra
 /* 08C8 */ addiu  $sp, $sp, 0x70
 
-glabel SHthorntail_func_8CC
+# Sequence callback: keeps the current animation going; no events of its own.
+glabel SHthorntail_seqCallback
 /* 08CC */ lui    $gp, 0x0
 /* 08D0 */ ori    $gp, $gp, 0x0
 /* 08D4 */ nop
@@ -749,7 +752,8 @@ glabel SHthorntail_func_8CC
 /* 09B0 */ jr     $ra
 /* 09B4 */ nop
 
-glabel SHthorntail_func_9B8
+# Kind 1: uses bit 0xBF, then the common start.
+glabel SHthorntail_setupKind1
 /* 09B8 */ lui    $gp, 0x0
 /* 09BC */ ori    $gp, $gp, 0x0
 /* 09C0 */ nop
@@ -760,7 +764,7 @@ glabel SHthorntail_func_9B8
 /* 09D4 */ lw     $t9, GOT_text($gp)
 /* 09D8 */ addiu  $t8, $zero, 0xBF
 /* 09DC */ ori    $t7, $t6, 0x40
-/* 09E0 */ addiu  $t9, $t9, %lo(SHthorntail_func_A04)
+/* 09E0 */ addiu  $t9, $t9, %lo(SHthorntail_initWander)
 /* 09E4 */ sb     $t7, 0x4BA($a1)
 /* 09E8 */ jalr   $t9
 /* 09EC */ sh     $t8, 0x4DC($a1)
@@ -770,7 +774,8 @@ glabel SHthorntail_func_9B8
 /* 09FC */ jr     $ra
 /* 0A00 */ nop
 
-glabel SHthorntail_func_A04
+# Start point by the bit, random times to graze and sleep.
+glabel SHthorntail_initWander
 /* 0A04 */ lui    $gp, 0x0
 /* 0A08 */ ori    $gp, $gp, 0x0
 /* 0A0C */ nop
@@ -801,7 +806,7 @@ glabel SHthorntail_func_A04
 /* 0A68 */ lw     $t9, GOT_text($gp)
 /* 0A6C */ lwc1   $f12, 0xC($s1)
 /* 0A70 */ lwc1   $f14, 0x10($s1)
-/* 0A74 */ addiu  $t9, $t9, %lo(SHthorntail_func_608)
+/* 0A74 */ addiu  $t9, $t9, %lo(SHthorntail_findCurvePoint)
 /* 0A78 */ jalr   $t9
 /* 0A7C */ lw     $a2, 0x14($s1)
 /* 0A80 */ lbu    $t9, 0x4BA($s0)
@@ -853,7 +858,8 @@ glabel SHthorntail_func_A04
 /* 0B38 */ jr     $ra
 /* 0B3C */ addiu  $sp, $sp, 0x28
 
-glabel SHthorntail_func_B40
+# Calls the function for the act; only act 1 does something.
+glabel SHthorntail_updateKind1
 /* 0B40 */ lui    $gp, 0x0
 /* 0B44 */ ori    $gp, $gp, 0x0
 /* 0B48 */ nop
@@ -872,28 +878,28 @@ glabel SHthorntail_func_B40
 /* 0B7C */ nop
 .LB80:
 /* 0B80 */ lw     $t9, GOT_text($gp)
-/* 0B84 */ addiu  $t9, $t9, %lo(SHthorntail_func_BEC)
+/* 0B84 */ addiu  $t9, $t9, %lo(SHthorntail_updateWander)
 /* 0B88 */ jalr   $t9
 /* 0B8C */ nop
 /* 0B90 */ b      .LBDC
 /* 0B94 */ lw     $gp, 0x18($sp)
 .LB98:
 /* 0B98 */ lw     $t9, GOT_text($gp)
-/* 0B9C */ addiu  $t9, $t9, %lo(SHthorntail_func_19E0)
+/* 0B9C */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind1Act2)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ b      .LBDC
 /* 0BAC */ lw     $gp, 0x18($sp)
 .LBB0:
 /* 0BB0 */ lw     $t9, GOT_text($gp)
-/* 0BB4 */ addiu  $t9, $t9, %lo(SHthorntail_func_19F4)
+/* 0BB4 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind1Act3)
 /* 0BB8 */ jalr   $t9
 /* 0BBC */ nop
 /* 0BC0 */ b      .LBDC
 /* 0BC4 */ lw     $gp, 0x18($sp)
 .LBC8:
 /* 0BC8 */ lw     $t9, GOT_text($gp)
-/* 0BCC */ addiu  $t9, $t9, %lo(SHthorntail_func_1A08)
+/* 0BCC */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind1Act4)
 /* 0BD0 */ jalr   $t9
 /* 0BD4 */ nop
 /* 0BD8 */ lw     $gp, 0x18($sp)
@@ -903,7 +909,8 @@ glabel SHthorntail_func_B40
 /* 0BE4 */ jr     $ra
 /* 0BE8 */ nop
 
-glabel SHthorntail_func_BEC
+# Walks between path points, grazes, sleeps; talks when activated.
+glabel SHthorntail_updateWander
 /* 0BEC */ lui    $gp, 0x0
 /* 0BF0 */ ori    $gp, $gp, 0x0
 /* 0BF4 */ nop
@@ -1063,7 +1070,7 @@ glabel SHthorntail_func_BEC
 /* 0E34 */ lw     $t9, GOT_text($gp)
 /* 0E38 */ lwc1   $f12, 0xC($t3)
 /* 0E3C */ lwc1   $f14, 0x10($t3)
-/* 0E40 */ addiu  $t9, $t9, %lo(SHthorntail_func_608)
+/* 0E40 */ addiu  $t9, $t9, %lo(SHthorntail_findCurvePoint)
 /* 0E44 */ lw     $a2, 0x14($t3)
 /* 0E48 */ jalr   $t9
 /* 0E4C */ or     $a3, $zero, $zero
@@ -1891,28 +1898,32 @@ glabel SHthorntail_func_BEC
 /* 19D8 */ jr     $ra
 /* 19DC */ nop
 
-glabel SHthorntail_func_19E0
+# Empty.
+glabel SHthorntail_emptyKind1Act2
 /* 19E0 */ sw     $a0, 0x0($sp)
 /* 19E4 */ sw     $a1, 0x4($sp)
 /* 19E8 */ sw     $a2, 0x8($sp)
 /* 19EC */ jr     $ra
 /* 19F0 */ nop
 
-glabel SHthorntail_func_19F4
+# Empty.
+glabel SHthorntail_emptyKind1Act3
 /* 19F4 */ sw     $a0, 0x0($sp)
 /* 19F8 */ sw     $a1, 0x4($sp)
 /* 19FC */ sw     $a2, 0x8($sp)
 /* 1A00 */ jr     $ra
 /* 1A04 */ nop
 
-glabel SHthorntail_func_1A08
+# Empty.
+glabel SHthorntail_emptyKind1Act4
 /* 1A08 */ sw     $a0, 0x0($sp)
 /* 1A0C */ sw     $a1, 0x4($sp)
 /* 1A10 */ sw     $a2, 0x8($sp)
 /* 1A14 */ jr     $ra
 /* 1A18 */ nop
 
-glabel SHthorntail_func_1A1C
+# Kind 2: calls initWanderKind2.
+glabel SHthorntail_setupKind2
 /* 1A1C */ lui    $gp, 0x0
 /* 1A20 */ ori    $gp, $gp, 0x0
 /* 1A24 */ nop
@@ -1920,7 +1931,7 @@ glabel SHthorntail_func_1A1C
 /* 1A2C */ sw     $ra, 0x1C($sp)
 /* 1A30 */ sw     $gp, 0x18($sp)
 /* 1A34 */ lw     $t9, GOT_text($gp)
-/* 1A38 */ addiu  $t9, $t9, %lo(SHthorntail_func_1A58)
+/* 1A38 */ addiu  $t9, $t9, %lo(SHthorntail_initWanderKind2)
 /* 1A3C */ jalr   $t9
 /* 1A40 */ nop
 /* 1A44 */ lw     $gp, 0x18($sp)
@@ -1929,7 +1940,8 @@ glabel SHthorntail_func_1A1C
 /* 1A50 */ jr     $ra
 /* 1A54 */ nop
 
-glabel SHthorntail_func_1A58
+# As initWander, with bit 0x14 and other sequences.
+glabel SHthorntail_initWanderKind2
 /* 1A58 */ lui    $gp, 0x0
 /* 1A5C */ ori    $gp, $gp, 0x0
 /* 1A60 */ nop
@@ -1962,7 +1974,7 @@ glabel SHthorntail_func_1A58
 /* 1AC4 */ lw     $t9, GOT_text($gp)
 /* 1AC8 */ lwc1   $f12, 0xC($s1)
 /* 1ACC */ lwc1   $f14, 0x10($s1)
-/* 1AD0 */ addiu  $t9, $t9, %lo(SHthorntail_func_608)
+/* 1AD0 */ addiu  $t9, $t9, %lo(SHthorntail_findCurvePoint)
 /* 1AD4 */ jalr   $t9
 /* 1AD8 */ lw     $a2, 0x14($s1)
 /* 1ADC */ lbu    $t0, 0x4BA($s0)
@@ -2033,28 +2045,28 @@ glabel SHthorntail_func_1B9C
 /* 1BD8 */ nop
 .L1BDC:
 /* 1BDC */ lw     $t9, GOT_text($gp)
-/* 1BE0 */ addiu  $t9, $t9, %lo(SHthorntail_func_1C48)
+/* 1BE0 */ addiu  $t9, $t9, %lo(SHthorntail_updateKind2Act1)
 /* 1BE4 */ jalr   $t9
 /* 1BE8 */ nop
 /* 1BEC */ b      .L1C38
 /* 1BF0 */ lw     $gp, 0x18($sp)
 .L1BF4:
 /* 1BF4 */ lw     $t9, GOT_text($gp)
-/* 1BF8 */ addiu  $t9, $t9, %lo(SHthorntail_func_1D70)
+/* 1BF8 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind2Act2)
 /* 1BFC */ jalr   $t9
 /* 1C00 */ nop
 /* 1C04 */ b      .L1C38
 /* 1C08 */ lw     $gp, 0x18($sp)
 .L1C0C:
 /* 1C0C */ lw     $t9, GOT_text($gp)
-/* 1C10 */ addiu  $t9, $t9, %lo(SHthorntail_func_1D84)
+/* 1C10 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind2Act3)
 /* 1C14 */ jalr   $t9
 /* 1C18 */ nop
 /* 1C1C */ b      .L1C38
 /* 1C20 */ lw     $gp, 0x18($sp)
 .L1C24:
 /* 1C24 */ lw     $t9, GOT_text($gp)
-/* 1C28 */ addiu  $t9, $t9, %lo(SHthorntail_func_1D98)
+/* 1C28 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind2Act4)
 /* 1C2C */ jalr   $t9
 /* 1C30 */ nop
 /* 1C34 */ lw     $gp, 0x18($sp)
@@ -2064,7 +2076,8 @@ glabel SHthorntail_func_1B9C
 /* 1C40 */ jr     $ra
 /* 1C44 */ nop
 
-glabel SHthorntail_func_1C48
+# Wanders; in state 0xA offers the sidekick a job and sets the bit once it is done.
+glabel SHthorntail_updateKind2Act1
 /* 1C48 */ lui    $gp, 0x0
 /* 1C4C */ ori    $gp, $gp, 0x0
 /* 1C50 */ nop
@@ -2089,7 +2102,7 @@ glabel SHthorntail_func_1C48
 /* 1C9C */ lw     $t9, GOT_text($gp)
 /* 1CA0 */ lw     $a1, 0x2C($sp)
 /* 1CA4 */ lw     $a2, 0x30($sp)
-/* 1CA8 */ addiu  $t9, $t9, %lo(SHthorntail_func_BEC)
+/* 1CA8 */ addiu  $t9, $t9, %lo(SHthorntail_updateWander)
 /* 1CAC */ jalr   $t9
 /* 1CB0 */ nop
 /* 1CB4 */ lw     $t6, 0x2C($sp)
@@ -2143,28 +2156,32 @@ glabel SHthorntail_func_1C48
 /* 1D68 */ jr     $ra
 /* 1D6C */ nop
 
-glabel SHthorntail_func_1D70
+# Empty.
+glabel SHthorntail_emptyKind2Act2
 /* 1D70 */ sw     $a0, 0x0($sp)
 /* 1D74 */ sw     $a1, 0x4($sp)
 /* 1D78 */ sw     $a2, 0x8($sp)
 /* 1D7C */ jr     $ra
 /* 1D80 */ nop
 
-glabel SHthorntail_func_1D84
+# Empty.
+glabel SHthorntail_emptyKind2Act3
 /* 1D84 */ sw     $a0, 0x0($sp)
 /* 1D88 */ sw     $a1, 0x4($sp)
 /* 1D8C */ sw     $a2, 0x8($sp)
 /* 1D90 */ jr     $ra
 /* 1D94 */ nop
 
-glabel SHthorntail_func_1D98
+# Empty.
+glabel SHthorntail_emptyKind2Act4
 /* 1D98 */ sw     $a0, 0x0($sp)
 /* 1D9C */ sw     $a1, 0x4($sp)
 /* 1DA0 */ sw     $a2, 0x8($sp)
 /* 1DA4 */ jr     $ra
 /* 1DA8 */ nop
 
-glabel SHthorntail_func_1DAC
+# Kind 3: uses bit 0x8D4.
+glabel SHthorntail_setupKind3
 /* 1DAC */ lui    $gp, 0x0
 /* 1DB0 */ ori    $gp, $gp, 0x0
 /* 1DB4 */ nop
@@ -2175,7 +2192,7 @@ glabel SHthorntail_func_1DAC
 /* 1DC8 */ lw     $t9, GOT_text($gp)
 /* 1DCC */ addiu  $t8, $zero, 0x8D4
 /* 1DD0 */ ori    $t7, $t6, 0x40
-/* 1DD4 */ addiu  $t9, $t9, %lo(SHthorntail_func_1DF8)
+/* 1DD4 */ addiu  $t9, $t9, %lo(SHthorntail_initWanderKind3)
 /* 1DD8 */ sb     $t7, 0x4BA($a1)
 /* 1DDC */ jalr   $t9
 /* 1DE0 */ sh     $t8, 0x4DC($a1)
@@ -2185,7 +2202,8 @@ glabel SHthorntail_func_1DAC
 /* 1DF0 */ jr     $ra
 /* 1DF4 */ nop
 
-glabel SHthorntail_func_1DF8
+# initWander with its own sequence.
+glabel SHthorntail_initWanderKind3
 /* 1DF8 */ lui    $gp, 0x0
 /* 1DFC */ ori    $gp, $gp, 0x0
 /* 1E00 */ nop
@@ -2194,7 +2212,7 @@ glabel SHthorntail_func_1DF8
 /* 1E0C */ sw     $gp, 0x18($sp)
 /* 1E10 */ lw     $t9, GOT_text($gp)
 /* 1E14 */ sw     $a1, 0x24($sp)
-/* 1E18 */ addiu  $t9, $t9, %lo(SHthorntail_func_A04)
+/* 1E18 */ addiu  $t9, $t9, %lo(SHthorntail_initWander)
 /* 1E1C */ jalr   $t9
 /* 1E20 */ nop
 /* 1E24 */ lw     $gp, 0x18($sp)
@@ -2208,7 +2226,8 @@ glabel SHthorntail_func_1DF8
 /* 1E44 */ jr     $ra
 /* 1E48 */ addiu  $sp, $sp, 0x20
 
-glabel SHthorntail_func_1E4C
+# As kind 1, then its own function for the act (all empty).
+glabel SHthorntail_updateKind3
 /* 1E4C */ lui    $gp, 0x0
 /* 1E50 */ ori    $gp, $gp, 0x0
 /* 1E54 */ nop
@@ -2218,7 +2237,7 @@ glabel SHthorntail_func_1E4C
 /* 1E64 */ lw     $t9, GOT_text($gp)
 /* 1E68 */ sw     $a0, 0x20($sp)
 /* 1E6C */ sw     $a1, 0x24($sp)
-/* 1E70 */ addiu  $t9, $t9, %lo(SHthorntail_func_B40)
+/* 1E70 */ addiu  $t9, $t9, %lo(SHthorntail_updateKind1)
 /* 1E74 */ jalr   $t9
 /* 1E78 */ sw     $a2, 0x28($sp)
 /* 1E7C */ lw     $a1, 0x24($sp)
@@ -2239,21 +2258,21 @@ glabel SHthorntail_func_1E4C
 /* 1EB8 */ lw     $ra, 0x1C($sp)
 .L1EBC:
 /* 1EBC */ lw     $t9, GOT_text($gp)
-/* 1EC0 */ addiu  $t9, $t9, %lo(SHthorntail_func_1F28)
+/* 1EC0 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind3Act1)
 /* 1EC4 */ jalr   $t9
 /* 1EC8 */ nop
 /* 1ECC */ b      .L1F18
 /* 1ED0 */ lw     $gp, 0x18($sp)
 .L1ED4:
 /* 1ED4 */ lw     $t9, GOT_text($gp)
-/* 1ED8 */ addiu  $t9, $t9, %lo(SHthorntail_func_1F3C)
+/* 1ED8 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind3Act2)
 /* 1EDC */ jalr   $t9
 /* 1EE0 */ nop
 /* 1EE4 */ b      .L1F18
 /* 1EE8 */ lw     $gp, 0x18($sp)
 .L1EEC:
 /* 1EEC */ lw     $t9, GOT_text($gp)
-/* 1EF0 */ addiu  $t9, $t9, %lo(SHthorntail_func_1F50)
+/* 1EF0 */ addiu  $t9, $t9, %lo(SHthorntail_emptyKind3Act3)
 /* 1EF4 */ jalr   $t9
 /* 1EF8 */ nop
 /* 1EFC */ b      .L1F18
@@ -2271,21 +2290,24 @@ glabel SHthorntail_func_1E4C
 /* 1F20 */ jr     $ra
 /* 1F24 */ nop
 
-glabel SHthorntail_func_1F28
+# Empty.
+glabel SHthorntail_emptyKind3Act1
 /* 1F28 */ sw     $a0, 0x0($sp)
 /* 1F2C */ sw     $a1, 0x4($sp)
 /* 1F30 */ sw     $a2, 0x8($sp)
 /* 1F34 */ jr     $ra
 /* 1F38 */ nop
 
-glabel SHthorntail_func_1F3C
+# Empty.
+glabel SHthorntail_emptyKind3Act2
 /* 1F3C */ sw     $a0, 0x0($sp)
 /* 1F40 */ sw     $a1, 0x4($sp)
 /* 1F44 */ sw     $a2, 0x8($sp)
 /* 1F48 */ jr     $ra
 /* 1F4C */ nop
 
-glabel SHthorntail_func_1F50
+# Empty.
+glabel SHthorntail_emptyKind3Act3
 /* 1F50 */ sw     $a0, 0x0($sp)
 /* 1F54 */ sw     $a1, 0x4($sp)
 /* 1F58 */ sw     $a2, 0x8($sp)

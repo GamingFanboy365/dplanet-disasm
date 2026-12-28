@@ -12,8 +12,8 @@ dll_export BossDrakorNebul_print  # 3
 dll_export BossDrakorNebul_free  # 4
 dll_export BossDrakorNebul_getModelFlags  # 5
 dll_export BossDrakorNebul_getStateSize  # 6
-dll_export BossDrakorNebul_func_3CC  # 7
-dll_export BossDrakorNebul_func_438  # 8
+dll_export BossDrakorNebul_fade  # 7
+dll_export BossDrakorNebul_getState  # 8
 dll_header_end
 
 dll_got
@@ -26,8 +26,8 @@ dll_gp_relocs
     .word BossDrakorNebul_setup
     .word BossDrakorNebul_control
     .word BossDrakorNebul_print
-    .word BossDrakorNebul_func_448
-    .word BossDrakorNebul_func_580
+    .word BossDrakorNebul_updateSparks
+    .word BossDrakorNebul_sparkOnArm
 dll_data_relocs
 dll_got_end
 
@@ -111,7 +111,7 @@ glabel BossDrakorNebul_control
 /* 00FC */ beqz   $t6, .L11C
 /* 0100 */ andi   $t7, $v1, 0x2
 /* 0104 */ lw     $t9, GOT_text($gp)
-/* 0108 */ addiu  $t9, $t9, %lo(BossDrakorNebul_func_448)
+/* 0108 */ addiu  $t9, $t9, %lo(BossDrakorNebul_updateSparks)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ b      .L248
@@ -155,7 +155,7 @@ glabel BossDrakorNebul_control
 .L1A4:
 /* 01A4 */ lw     $t9, GOT_text($gp)
 /* 01A8 */ mfc1   $t5, $f10
-/* 01AC */ addiu  $t9, $t9, %lo(BossDrakorNebul_func_448)
+/* 01AC */ addiu  $t9, $t9, %lo(BossDrakorNebul_updateSparks)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ sb     $t5, 0x36($a0)
 /* 01B8 */ b      .L248
@@ -314,8 +314,9 @@ glabel BossDrakorNebul_getStateSize
 /* 03C4 */ jr     $ra
 /* 03C8 */ nop
 
+# export 7; 4 fades in (only when hidden), 1 fades out (only when shown)
 # export 7
-glabel BossDrakorNebul_func_3CC
+glabel BossDrakorNebul_fade
 /* 03CC */ sw     $a1, 0x4($sp)
 /* 03D0 */ andi   $t6, $a1, 0xFF
 /* 03D4 */ or     $a1, $t6, $zero
@@ -346,14 +347,16 @@ glabel BossDrakorNebul_func_3CC
 /* 0430 */ jr     $ra
 /* 0434 */ nop
 
+# export 8; flags 1 hidden, 2 fading in, 4 shown, 8 fading out
 # export 8
-glabel BossDrakorNebul_func_438
+glabel BossDrakorNebul_getState
 /* 0438 */ lw     $v1, 0xB8($a0)
 /* 043C */ lbu    $v0, 0x8($v1)
 /* 0440 */ jr     $ra
 /* 0444 */ nop
 
-glabel BossDrakorNebul_func_448
+# every 24 ticks starts three particles 0x6D7/0x6D8 between random points
+glabel BossDrakorNebul_updateSparks
 /* 0448 */ lui    $gp, 0x0
 /* 044C */ ori    $gp, $gp, 0x0
 /* 0450 */ nop
@@ -393,7 +396,7 @@ glabel BossDrakorNebul_func_448
 /* 04D8 */ lw     $t9, GOT_text($gp)
 /* 04DC */ andi   $a2, $v0, 0xFF
 /* 04E0 */ addiu  $a3, $zero, 0x6D7
-/* 04E4 */ addiu  $t9, $t9, %lo(BossDrakorNebul_func_580)
+/* 04E4 */ addiu  $t9, $t9, %lo(BossDrakorNebul_sparkOnArm)
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lw     $gp, 0x18($sp)
@@ -408,7 +411,7 @@ glabel BossDrakorNebul_func_448
 /* 0514 */ lw     $t9, GOT_text($gp)
 /* 0518 */ andi   $a2, $v0, 0xFF
 /* 051C */ addiu  $a3, $zero, 0x6D7
-/* 0520 */ addiu  $t9, $t9, %lo(BossDrakorNebul_func_580)
+/* 0520 */ addiu  $t9, $t9, %lo(BossDrakorNebul_sparkOnArm)
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ lw     $gp, 0x18($sp)
@@ -423,7 +426,7 @@ glabel BossDrakorNebul_func_448
 /* 0550 */ lw     $t9, GOT_text($gp)
 /* 0554 */ andi   $a2, $v0, 0xFF
 /* 0558 */ addiu  $a3, $zero, 0x6D8
-/* 055C */ addiu  $t9, $t9, %lo(BossDrakorNebul_func_580)
+/* 055C */ addiu  $t9, $t9, %lo(BossDrakorNebul_sparkOnArm)
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x18($sp)
@@ -435,7 +438,8 @@ glabel BossDrakorNebul_func_448
 /* 0578 */ jr     $ra
 /* 057C */ nop
 
-glabel BossDrakorNebul_func_580
+# two particles between neighbouring points of a table, more scattered near the start
+glabel BossDrakorNebul_sparkOnArm
 /* 0580 */ lui    $gp, 0x0
 /* 0584 */ ori    $gp, $gp, 0x0
 /* 0588 */ nop

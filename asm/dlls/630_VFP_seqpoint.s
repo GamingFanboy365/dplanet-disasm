@@ -48,7 +48,7 @@ glabel VFP_seqpoint_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(VFP_seqpoint_func_4B4)
+/* 0030 */ addiu  $t6, $t6, %lo(VFP_seqpoint_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lb     $t7, 0x18($a1)
 /* 003C */ sll    $t8, $t7, 8
@@ -368,7 +368,8 @@ glabel VFP_seqpoint_getStateSize
 /* 04AC */ jr     $ra
 /* 04B0 */ nop
 
-glabel VFP_seqpoint_func_4B4
+# sequence callback; clears the events, does nothing else
+glabel VFP_seqpoint_seqCallback
 /* 04B4 */ sw     $a1, 0x4($sp)
 /* 04B8 */ sw     $a3, 0xC($sp)
 /* 04BC */ lbu    $t7, 0x98($a2)

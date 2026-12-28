@@ -36,35 +36,36 @@ got_import arctan2f, 0x54
 got_import bcopy, 0x58
 got_import voxPathUpdate, 0x5C
 dll_gp_relocs
-    .word DFmole_func_0
+    .word DFmole_initStates
     .word DFmole_ctor
     .word DFmole_setup
     .word DFmole_control
     .word DFmole_update
     .word DFmole_print
     .word DFmole_free
-    .word DFmole_func_468
-    .word DFmole_func_644
+    .word DFmole_updateTarget
+    .word DFmole_checkTargetLost
     .word DFmole_func_704
-    .word DFmole_func_7A0
-    .word DFmole_func_97C
-    .word DFmole_func_A0C
-    .word DFmole_func_A9C
-    .word DFmole_func_BC4
-    .word DFmole_func_D1C
-    .word DFmole_func_F8C
-    .word DFmole_func_10BC
-    .word DFmole_func_1264
-    .word DFmole_func_1438
-    .word DFmole_func_1698
-    .word DFmole_func_1728
-    .word DFmole_func_19DC
+    .word DFmole_stateWatch
+    .word DFmole_stateHidden
+    .word DFmole_stateComeUp
+    .word DFmole_stateDigIn
+    .word DFmole_stateStartEating
+    .word DFmole_stateEat
+    .word DFmole_stateFinishEating
+    .word DFmole_stateSetPathBit
+    .word DFmole_stateWalk
+    .word DFmole_logicFollowPath
+    .word DFmole_logicTargetGone
+    .word DFmole_logicChase
+    .word DFmole_logicWaitForTarget
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel DFmole_func_0
+# Fills the tables of nine animation states and six logic states.
+glabel DFmole_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -77,11 +78,11 @@ glabel DFmole_func_0
 /* 0024 */ lw     $t8, GOT_text($gp)
 /* 0028 */ lw     $t9, GOT_text($gp)
 /* 002C */ lw     $t0, GOT_text($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(DFmole_func_7A0)
-/* 0034 */ addiu  $t7, $t7, %lo(DFmole_func_97C)
-/* 0038 */ addiu  $t8, $t8, %lo(DFmole_func_A0C)
-/* 003C */ addiu  $t9, $t9, %lo(DFmole_func_A9C)
-/* 0040 */ addiu  $t0, $t0, %lo(DFmole_func_BC4)
+/* 0030 */ addiu  $t6, $t6, %lo(DFmole_stateWatch)
+/* 0034 */ addiu  $t7, $t7, %lo(DFmole_stateHidden)
+/* 0038 */ addiu  $t8, $t8, %lo(DFmole_stateComeUp)
+/* 003C */ addiu  $t9, $t9, %lo(DFmole_stateDigIn)
+/* 0040 */ addiu  $t0, $t0, %lo(DFmole_stateStartEating)
 /* 0044 */ sw     $t6, 0x0($v0)
 /* 0048 */ sw     $t7, 0x4($v0)
 /* 004C */ sw     $t8, 0x8($v0)
@@ -97,16 +98,16 @@ glabel DFmole_func_0
 /* 0074 */ lw     $t8, GOT_text($gp)
 /* 0078 */ lw     $t9, GOT_text($gp)
 /* 007C */ lw     $t0, GOT_text($gp)
-/* 0080 */ addiu  $t1, $t1, %lo(DFmole_func_D1C)
-/* 0084 */ addiu  $t2, $t2, %lo(DFmole_func_F8C)
-/* 0088 */ addiu  $t3, $t3, %lo(DFmole_func_10BC)
-/* 008C */ addiu  $t4, $t4, %lo(DFmole_func_1264)
-/* 0090 */ addiu  $t5, $t5, %lo(DFmole_func_1408)
-/* 0094 */ addiu  $t6, $t6, %lo(DFmole_func_1420)
-/* 0098 */ addiu  $t7, $t7, %lo(DFmole_func_1438)
-/* 009C */ addiu  $t8, $t8, %lo(DFmole_func_1698)
-/* 00A0 */ addiu  $t9, $t9, %lo(DFmole_func_1728)
-/* 00A4 */ addiu  $t0, $t0, %lo(DFmole_func_19DC)
+/* 0080 */ addiu  $t1, $t1, %lo(DFmole_stateEat)
+/* 0084 */ addiu  $t2, $t2, %lo(DFmole_stateFinishEating)
+/* 0088 */ addiu  $t3, $t3, %lo(DFmole_stateSetPathBit)
+/* 008C */ addiu  $t4, $t4, %lo(DFmole_stateWalk)
+/* 0090 */ addiu  $t5, $t5, %lo(DFmole_logicStart)
+/* 0094 */ addiu  $t6, $t6, %lo(DFmole_logicNone)
+/* 0098 */ addiu  $t7, $t7, %lo(DFmole_logicFollowPath)
+/* 009C */ addiu  $t8, $t8, %lo(DFmole_logicTargetGone)
+/* 00A0 */ addiu  $t9, $t9, %lo(DFmole_logicChase)
+/* 00A4 */ addiu  $t0, $t0, %lo(DFmole_logicWaitForTarget)
 /* 00A8 */ sw     $t1, 0x14($v0)
 /* 00AC */ sw     $t2, 0x18($v0)
 /* 00B0 */ sw     $t3, 0x1C($v0)
@@ -129,7 +130,7 @@ glabel DFmole_ctor
 /* 00EC */ sw     $gp, 0x18($sp)
 /* 00F0 */ sw     $a0, 0x20($sp)
 /* 00F4 */ lw     $t9, GOT_text($gp)
-/* 00F8 */ addiu  $t9, $t9, %lo(DFmole_func_0)
+/* 00F8 */ addiu  $t9, $t9, %lo(DFmole_initStates)
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x18($sp)
@@ -227,7 +228,7 @@ glabel DFmole_control
 /* 024C */ or     $a1, $s0, $zero
 /* 0250 */ lw     $t9, GOT_text($gp)
 /* 0254 */ or     $a2, $s0, $zero
-/* 0258 */ addiu  $t9, $t9, %lo(DFmole_func_468)
+/* 0258 */ addiu  $t9, $t9, %lo(DFmole_updateTarget)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $t0, 0x2C8($s0)
@@ -242,7 +243,7 @@ glabel DFmole_control
 /* 0284 */ lw     $t9, GOT_text($gp)
 /* 0288 */ or     $a1, $zero, $zero
 /* 028C */ or     $a2, $s0, $zero
-/* 0290 */ addiu  $t9, $t9, %lo(DFmole_func_644)
+/* 0290 */ addiu  $t9, $t9, %lo(DFmole_checkTargetLost)
 /* 0294 */ jalr   $t9
 /* 0298 */ or     $a3, $s0, $zero
 /* 029C */ b      .L2C0
@@ -382,7 +383,8 @@ glabel DFmole_func_44C
 /* 0460 */ jr     $ra
 /* 0464 */ nop
 
-glabel DFmole_func_468
+# Messages; when after the player or food, aims at food near by from the player's food bag.
+glabel DFmole_updateTarget
 /* 0468 */ lui    $gp, 0x0
 /* 046C */ ori    $gp, $gp, 0x0
 /* 0470 */ nop
@@ -509,7 +511,8 @@ glabel DFmole_func_468
 /* 063C */ jr     $ra
 /* 0640 */ addiu  $sp, $sp, 0x50
 
-glabel DFmole_func_644
+# Forgets the player when he is out of range.
+glabel DFmole_checkTargetLost
 /* 0644 */ lui    $gp, 0x0
 /* 0648 */ ori    $gp, $gp, 0x0
 /* 064C */ nop
@@ -605,7 +608,8 @@ glabel DFmole_func_704
 /* 0798 */ jr     $ra
 /* 079C */ nop
 
-glabel DFmole_func_7A0
+# State 0: watches the player for 61 frames, then goes for a plant within 300 units or digs in.
+glabel DFmole_stateWatch
 /* 07A0 */ lui    $gp, 0x0
 /* 07A4 */ ori    $gp, $gp, 0x0
 /* 07A8 */ nop
@@ -733,7 +737,8 @@ glabel DFmole_func_7A0
 /* 0974 */ jr     $ra
 /* 0978 */ addiu  $sp, $sp, 0x60
 
-glabel DFmole_func_97C
+# State 1: under ground, counts its timer down.
+glabel DFmole_stateHidden
 /* 097C */ lui    $gp, 0x0
 /* 0980 */ ori    $gp, $gp, 0x0
 /* 0984 */ nop
@@ -773,7 +778,8 @@ glabel DFmole_func_97C
 /* 0A04 */ jr     $ra
 /* 0A08 */ nop
 
-glabel DFmole_func_A0C
+# State 2: animation 1, then the chasing logic.
+glabel DFmole_stateComeUp
 /* 0A0C */ lui    $gp, 0x0
 /* 0A10 */ ori    $gp, $gp, 0x0
 /* 0A14 */ nop
@@ -813,7 +819,8 @@ glabel DFmole_func_A0C
 /* 0A94 */ jr     $ra
 /* 0A98 */ nop
 
-glabel DFmole_func_A9C
+# State 3: animation 0, moves to the nearest curve point of kind 0x25, then hidden for 80 frames.
+glabel DFmole_stateDigIn
 /* 0A9C */ lui    $gp, 0x0
 /* 0AA0 */ ori    $gp, $gp, 0x0
 /* 0AA4 */ nop
@@ -893,7 +900,8 @@ glabel DFmole_func_A9C
 /* 0BBC */ jr     $ra
 /* 0BC0 */ addiu  $sp, $sp, 0x48
 
-glabel DFmole_func_BC4
+# State 4: animation 5 with sound 0x77C, then state 5.
+glabel DFmole_stateStartEating
 /* 0BC4 */ lui    $gp, 0x0
 /* 0BC8 */ ori    $gp, $gp, 0x0
 /* 0BCC */ nop
@@ -984,7 +992,8 @@ glabel DFmole_func_BC4
 /* 0D14 */ jr     $ra
 /* 0D18 */ addiu  $sp, $sp, 0x38
 
-glabel DFmole_func_D1C
+# State 5: hits and shrinks the food; deletes a magic plant or takes the food out of the food bag.
+glabel DFmole_stateEat
 /* 0D1C */ lui    $gp, 0x0
 /* 0D20 */ ori    $gp, $gp, 0x0
 /* 0D24 */ nop
@@ -1151,7 +1160,8 @@ glabel DFmole_func_D1C
 /* 0F84 */ jr     $ra
 /* 0F88 */ addiu  $sp, $sp, 0x50
 
-glabel DFmole_func_F8C
+# State 6: walks on along its path if the bit at the path is not set yet, else back to watching.
+glabel DFmole_stateFinishEating
 /* 0F8C */ lui    $gp, 0x0
 /* 0F90 */ ori    $gp, $gp, 0x0
 /* 0F94 */ nop
@@ -1233,7 +1243,8 @@ glabel DFmole_func_F8C
 /* 10B4 */ jr     $ra
 /* 10B8 */ nop
 
-glabel DFmole_func_10BC
+# State 7: animation 2 at the end of the path, its event sets the bit that belongs to the path.
+glabel DFmole_stateSetPathBit
 /* 10BC */ lui    $gp, 0x0
 /* 10C0 */ ori    $gp, $gp, 0x0
 /* 10C4 */ nop
@@ -1345,7 +1356,8 @@ glabel DFmole_func_10BC
 /* 125C */ jr     $ra
 /* 1260 */ nop
 
-glabel DFmole_func_1264
+# State 8: walking; digs in if it does not move for 13 frames.
+glabel DFmole_stateWalk
 /* 1264 */ lui    $gp, 0x0
 /* 1268 */ ori    $gp, $gp, 0x0
 /* 126C */ nop
@@ -1457,7 +1469,8 @@ glabel DFmole_func_1264
 /* 1400 */ jr     $ra
 /* 1404 */ nop
 
-glabel DFmole_func_1408
+# Logic 0: goes to logic 5 at once.
+glabel DFmole_logicStart
 /* 1408 */ sw     $a0, 0x0($sp)
 /* 140C */ sw     $a1, 0x4($sp)
 /* 1410 */ sw     $a2, 0x8($sp)
@@ -1465,7 +1478,8 @@ glabel DFmole_func_1408
 /* 1418 */ jr     $ra
 /* 141C */ nop
 
-glabel DFmole_func_1420
+# Logic 1: does nothing.
+glabel DFmole_logicNone
 /* 1420 */ sw     $a0, 0x0($sp)
 /* 1424 */ sw     $a1, 0x4($sp)
 /* 1428 */ sw     $a2, 0x8($sp)
@@ -1473,7 +1487,8 @@ glabel DFmole_func_1420
 /* 1430 */ jr     $ra
 /* 1434 */ nop
 
-glabel DFmole_func_1438
+# Logic 2: walks along the curve, at the end animation state 7.
+glabel DFmole_logicFollowPath
 /* 1438 */ lui    $gp, 0x0
 /* 143C */ ori    $gp, $gp, 0x0
 /* 1440 */ nop
@@ -1635,7 +1650,8 @@ glabel DFmole_func_1438
 /* 1690 */ jr     $ra
 /* 1694 */ addiu  $sp, $sp, 0x48
 
-glabel DFmole_func_1698
+# Logic 3: without food as target it digs in.
+glabel DFmole_logicTargetGone
 /* 1698 */ lui    $gp, 0x0
 /* 169C */ ori    $gp, $gp, 0x0
 /* 16A0 */ nop
@@ -1675,7 +1691,8 @@ glabel DFmole_func_1698
 /* 1720 */ jr     $ra
 /* 1724 */ nop
 
-glabel DFmole_func_1728
+# Logic 4: path finding to the target, eats food when close, stops 50 units from the player.
+glabel DFmole_logicChase
 /* 1728 */ lui    $gp, 0x0
 /* 172C */ ori    $gp, $gp, 0x0
 /* 1730 */ nop
@@ -1860,7 +1877,8 @@ glabel DFmole_func_1728
 /* 19D4 */ jr     $ra
 /* 19D8 */ addiu  $sp, $sp, 0x48
 
-glabel DFmole_func_19DC
+# Logic 5: comes up when hidden, timer over and there is a target.
+glabel DFmole_logicWaitForTarget
 /* 19DC */ lui    $gp, 0x0
 /* 19E0 */ ori    $gp, $gp, 0x0
 /* 19E4 */ nop

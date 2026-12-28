@@ -12,8 +12,8 @@ dll_export DIM_BossGutSpik_print  # 3
 dll_export DIM_BossGutSpik_free  # 4
 dll_export DIM_BossGutSpik_getModelFlags  # 5
 dll_export DIM_BossGutSpik_getStateSize  # 6
-dll_export DIM_BossGutSpik_func_604  # 7
-dll_export DIM_BossGutSpik_func_614  # 8
+dll_export DIM_BossGutSpik_returnZeroExport7  # 7
+dll_export DIM_BossGutSpik_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -43,9 +43,9 @@ dll_gp_relocs
     .word DIM_BossGutSpik_control
     .word DIM_BossGutSpik_print
     .word DIM_BossGutSpik_free
-    .word DIM_BossGutSpik_func_624
-    .word DIM_BossGutSpik_func_8EC
-    .word DIM_BossGutSpik_func_A9C
+    .word DIM_BossGutSpik_moveOnCurve
+    .word DIM_BossGutSpik_bob
+    .word DIM_BossGutSpik_makeRipple
 dll_data_relocs
 dll_got_end
 
@@ -326,21 +326,21 @@ glabel DIM_BossGutSpik_control
 /* 03DC */ lw     $t9, GOT_text($gp)
 /* 03E0 */ or     $a0, $s3, $zero
 /* 03E4 */ lw     $a1, 0x3C($sp)
-/* 03E8 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_func_A9C)
+/* 03E8 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_makeRipple)
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop
 /* 03F4 */ lw     $gp, 0x28($sp)
 /* 03F8 */ or     $a0, $s3, $zero
 /* 03FC */ lw     $a1, 0x3C($sp)
 /* 0400 */ lw     $t9, GOT_text($gp)
-/* 0404 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_func_8EC)
+/* 0404 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_bob)
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x28($sp)
 /* 0414 */ or     $a0, $s3, $zero
 /* 0418 */ lw     $a1, 0x3C($sp)
 /* 041C */ lw     $t9, GOT_text($gp)
-/* 0420 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_func_624)
+/* 0420 */ addiu  $t9, $t9, %lo(DIM_BossGutSpik_moveOnCurve)
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x28($sp)
@@ -481,21 +481,24 @@ glabel DIM_BossGutSpik_getStateSize
 /* 05FC */ jr     $ra
 /* 0600 */ nop
 
+# returns 0
 # export 7
-glabel DIM_BossGutSpik_func_604
+glabel DIM_BossGutSpik_returnZeroExport7
 /* 0604 */ sw     $a0, 0x0($sp)
 /* 0608 */ or     $v0, $zero, $zero
 /* 060C */ jr     $ra
 /* 0610 */ nop
 
+# does nothing
 # export 8
-glabel DIM_BossGutSpik_func_614
+glabel DIM_BossGutSpik_emptyExport8
 /* 0614 */ sw     $a0, 0x0($sp)
 /* 0618 */ sw     $a1, 0x4($sp)
 /* 061C */ jr     $ra
 /* 0620 */ nop
 
-glabel DIM_BossGutSpik_func_624
+# swims along its curve, slower in bends; without the curve it turns to the player
+glabel DIM_BossGutSpik_moveOnCurve
 /* 0624 */ lui    $gp, 0x0
 /* 0628 */ ori    $gp, $gp, 0x0
 /* 062C */ nop
@@ -687,7 +690,8 @@ glabel DIM_BossGutSpik_func_624
 /* 08E4 */ jr     $ra
 /* 08E8 */ addiu  $sp, $sp, 0x30
 
-glabel DIM_BossGutSpik_func_8EC
+# springs its height back to the rest height with a sine, and its roll to 0
+glabel DIM_BossGutSpik_bob
 /* 08EC */ lui    $gp, 0x0
 /* 08F0 */ ori    $gp, $gp, 0x0
 /* 08F4 */ nop
@@ -800,7 +804,8 @@ glabel DIM_BossGutSpik_func_8EC
 /* 0A94 */ jr     $ra
 /* 0A98 */ addiu  $sp, $sp, 0x28
 
-glabel DIM_BossGutSpik_func_A9C
+# particle 0x32B behind it when it moves slowly near its rest height
+glabel DIM_BossGutSpik_makeRipple
 /* 0A9C */ lui    $gp, 0x0
 /* 0AA0 */ ori    $gp, $gp, 0x0
 /* 0AA4 */ nop

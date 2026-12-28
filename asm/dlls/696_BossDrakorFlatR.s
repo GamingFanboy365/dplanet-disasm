@@ -56,7 +56,7 @@ glabel BossDrakorFlatR_setup
 /* 004C */ swc1   $f0, 0x20($v0)
 /* 0050 */ lhu    $t8, 0xB0($a0)
 /* 0054 */ lwc1   $f4, 0xC($a0)
-/* 0058 */ addiu  $t3, $t3, %lo(BossDrakorFlatR_func_364)
+/* 0058 */ addiu  $t3, $t3, %lo(BossDrakorFlatR_seqCallback)
 /* 005C */ ori    $t9, $t8, 0x6000
 /* 0060 */ sh     $t9, 0xB0($a0)
 /* 0064 */ swc1   $f4, 0x24($v0)
@@ -274,7 +274,8 @@ glabel BossDrakorFlatR_getStateSize
 /* 035C */ jr     $ra
 /* 0360 */ nop
 
-glabel BossDrakorFlatR_func_364
+# sequence callback; event 1 back to the saved place, 2 and 3 set and clear flag 1
+glabel BossDrakorFlatR_seqCallback
 /* 0364 */ sw     $a1, 0x4($sp)
 /* 0368 */ sw     $a3, 0xC($sp)
 /* 036C */ lbu    $a1, 0x98($a2)

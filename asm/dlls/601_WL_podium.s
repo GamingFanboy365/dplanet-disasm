@@ -28,7 +28,7 @@ dll_gp_relocs
     .word WL_podium_control
     .word WL_podium_print
     .word WL_podium_free
-    .word WL_podium_func_3CC
+    .word WL_podium_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel WL_podium_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ lw     $v0, 0xB8($a2)
 /* 0048 */ addiu  $at, $zero, -0x1
-/* 004C */ addiu  $t6, $t6, %lo(WL_podium_func_3CC)
+/* 004C */ addiu  $t6, $t6, %lo(WL_podium_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($a2)
 /* 0054 */ lb     $t7, 0x18($a3)
 /* 0058 */ sw     $zero, 0xDC($a2)
@@ -314,7 +314,8 @@ glabel WL_podium_getStateSize
 /* 03C4 */ jr     $ra
 /* 03C8 */ nop
 
-glabel WL_podium_func_3CC
+# sequence callback; event 1 sets its game bit
+glabel WL_podium_seqCallback
 /* 03CC */ lui    $gp, 0x0
 /* 03D0 */ ori    $gp, $gp, 0x0
 /* 03D4 */ nop

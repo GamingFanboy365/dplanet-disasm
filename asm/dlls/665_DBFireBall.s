@@ -40,14 +40,14 @@ dll_gp_relocs
     .word DBFireBall_control
     .word DBFireBall_print
     .word DBFireBall_free
-    .word DBFireBall_func_6A4
-    .word DBFireBall_func_748
-    .word DBFireBall_func_974
-    .word DBFireBall_func_9BC
-    .word DBFireBall_func_B7C
-    .word DBFireBall_func_FF0
-    .word DBFireBall_func_10B4
-    .word DBFireBall_func_122C
+    .word DBFireBall_initTrail
+    .word DBFireBall_updateTrail
+    .word DBFireBall_drawTrail
+    .word DBFireBall_addTrailPoint
+    .word DBFireBall_blendTrail
+    .word DBFireBall_setTrailPair
+    .word DBFireBall_drawRibbon
+    .word DBFireBall_setTrailColours
 dll_data_relocs
 dll_got_end
 
@@ -206,7 +206,7 @@ glabel DBFireBall_setup
 /* 023C */ addiu  $t5, $zero, 0xFF
 /* 0240 */ addiu  $t6, $zero, 0xFF
 /* 0244 */ addiu  $t7, $zero, 0xFF
-/* 0248 */ addiu  $t9, $t9, %lo(DBFireBall_func_6A4)
+/* 0248 */ addiu  $t9, $t9, %lo(DBFireBall_initTrail)
 /* 024C */ sb     $t4, 0x3C($sp)
 /* 0250 */ sb     $zero, 0x3E($sp)
 /* 0254 */ sb     $zero, 0x3D($sp)
@@ -405,7 +405,7 @@ glabel DBFireBall_control
 /* 053C */ lw     $t9, GOT_text($gp)
 /* 0540 */ or     $a0, $s1, $zero
 /* 0544 */ addiu  $a1, $sp, 0x4C
-/* 0548 */ addiu  $t9, $t9, %lo(DBFireBall_func_748)
+/* 0548 */ addiu  $t9, $t9, %lo(DBFireBall_updateTrail)
 /* 054C */ jalr   $t9
 /* 0550 */ addiu  $a2, $zero, 0x14
 /* 0554 */ lw     $gp, 0x38($sp)
@@ -449,7 +449,7 @@ glabel DBFireBall_print
 /* 05D0 */ lw     $t9, GOT_text($gp)
 /* 05D4 */ lw     $a0, 0x34($sp)
 /* 05D8 */ lw     $a1, 0x38($sp)
-/* 05DC */ addiu  $t9, $t9, %lo(DBFireBall_func_974)
+/* 05DC */ addiu  $t9, $t9, %lo(DBFireBall_drawTrail)
 /* 05E0 */ jalr   $t9
 /* 05E4 */ lw     $a2, 0x2C($sp)
 /* 05E8 */ lw     $gp, 0x20($sp)
@@ -509,7 +509,8 @@ glabel DBFireBall_getStateSize
 /* 069C */ jr     $ra
 /* 06A0 */ nop
 
-glabel DBFireBall_func_6A4
+# sets the colours and the first point of the trail
+glabel DBFireBall_initTrail
 /* 06A4 */ lui    $gp, 0x0
 /* 06A8 */ ori    $gp, $gp, 0x0
 /* 06AC */ nop
@@ -525,7 +526,7 @@ glabel DBFireBall_func_6A4
 /* 06D4 */ addiu  $a1, $s0, 0x120
 /* 06D8 */ addiu  $t6, $zero, 0xFF
 /* 06DC */ addiu  $v0, $s0, 0x140
-/* 06E0 */ addiu  $t9, $t9, %lo(DBFireBall_func_122C)
+/* 06E0 */ addiu  $t9, $t9, %lo(DBFireBall_setTrailColours)
 /* 06E4 */ sw     $v0, 0x18($sp)
 /* 06E8 */ sw     $v0, 0x30($sp)
 /* 06EC */ sw     $t6, 0x10($sp)
@@ -539,7 +540,7 @@ glabel DBFireBall_func_6A4
 /* 070C */ lw     $t9, GOT_text($gp)
 /* 0710 */ or     $a1, $s0, $zero
 /* 0714 */ lw     $a2, 0x38($sp)
-/* 0718 */ addiu  $t9, $t9, %lo(DBFireBall_func_9BC)
+/* 0718 */ addiu  $t9, $t9, %lo(DBFireBall_addTrailPoint)
 /* 071C */ lw     $a3, 0x34($sp)
 /* 0720 */ jalr   $t9
 /* 0724 */ sw     $v0, 0x10($sp)
@@ -552,7 +553,8 @@ glabel DBFireBall_func_6A4
 /* 0740 */ jr     $ra
 /* 0744 */ nop
 
-glabel DBFireBall_func_748
+# adds a point every n frames, up to seven, else blends between the points
+glabel DBFireBall_updateTrail
 /* 0748 */ lui    $gp, 0x0
 /* 074C */ ori    $gp, $gp, 0x0
 /* 0750 */ nop
@@ -612,7 +614,7 @@ glabel DBFireBall_func_748
 /* 0814 */ lw     $t9, GOT_text($gp)
 /* 0818 */ addiu  $t2, $s0, 0x140
 /* 081C */ sw     $t2, 0x10($sp)
-/* 0820 */ addiu  $t9, $t9, %lo(DBFireBall_func_9BC)
+/* 0820 */ addiu  $t9, $t9, %lo(DBFireBall_addTrailPoint)
 /* 0824 */ jalr   $t9
 /* 0828 */ or     $a0, $s1, $zero
 /* 082C */ lw     $gp, 0x28($sp)
@@ -641,7 +643,7 @@ glabel DBFireBall_func_748
 /* 0884 */ lwc1   $f8, 0x8($s2)
 /* 0888 */ lw     $t9, GOT_text($gp)
 /* 088C */ multu  $t6, $v0
-/* 0890 */ addiu  $t9, $t9, %lo(DBFireBall_func_FF0)
+/* 0890 */ addiu  $t9, $t9, %lo(DBFireBall_setTrailPair)
 /* 0894 */ mflo   $t7
 /* 0898 */ addu   $t0, $s0, $t7
 /* 089C */ swc1   $f8, 0x148($t0)
@@ -670,7 +672,7 @@ glabel DBFireBall_func_748
 /* 08F4 */ mfhi   $t8
 /* 08F8 */ mtc1   $t8, $f4
 /* 08FC */ mtc1   $t5, $f8
-/* 0900 */ addiu  $t9, $t9, %lo(DBFireBall_func_B7C)
+/* 0900 */ addiu  $t9, $t9, %lo(DBFireBall_blendTrail)
 /* 0904 */ cvt.s.w $f6, $f4
 /* 0908 */ addiu  $a2, $s0, 0x140
 /* 090C */ bnez   $t5, .L918
@@ -703,7 +705,8 @@ glabel DBFireBall_func_748
 /* 096C */ jr     $ra
 /* 0970 */ addiu  $sp, $sp, 0x30
 
-glabel DBFireBall_func_974
+# calls the drawing with the texture and the number of points
+glabel DBFireBall_drawTrail
 /* 0974 */ lui    $gp, 0x0
 /* 0978 */ ori    $gp, $gp, 0x0
 /* 097C */ nop
@@ -713,7 +716,7 @@ glabel DBFireBall_func_974
 /* 098C */ lw     $t9, GOT_text($gp)
 /* 0990 */ lw     $a3, GOT_data($gp)
 /* 0994 */ lw     $t6, 0x1A4($a2)
-/* 0998 */ addiu  $t9, $t9, %lo(DBFireBall_func_10B4)
+/* 0998 */ addiu  $t9, $t9, %lo(DBFireBall_drawRibbon)
 /* 099C */ addiu  $a3, $a3, %lo(data_8)
 /* 09A0 */ jalr   $t9
 /* 09A4 */ sw     $t6, 0x10($sp)
@@ -723,7 +726,8 @@ glabel DBFireBall_func_974
 /* 09B4 */ jr     $ra
 /* 09B8 */ nop
 
-glabel DBFireBall_func_9BC
+# adds a point; with seven the oldest is dropped; writes the vertices again
+glabel DBFireBall_addTrailPoint
 /* 09BC */ lui    $gp, 0x0
 /* 09C0 */ ori    $gp, $gp, 0x0
 /* 09C4 */ nop
@@ -817,7 +821,7 @@ glabel DBFireBall_func_9BC
 /* 0B18 */ lw     $t9, GOT_text($gp)
 /* 0B1C */ sll    $t8, $s1, 4
 /* 0B20 */ mul.s  $f6, $f4, $f20
-/* 0B24 */ addiu  $t9, $t9, %lo(DBFireBall_func_FF0)
+/* 0B24 */ addiu  $t9, $t9, %lo(DBFireBall_setTrailPair)
 /* 0B28 */ addu   $a0, $t8, $s5
 /* 0B2C */ or     $a1, $s0, $zero
 /* 0B30 */ mfc1   $a2, $f6
@@ -841,7 +845,8 @@ glabel DBFireBall_func_9BC
 /* 0B74 */ jr     $ra
 /* 0B78 */ addiu  $sp, $sp, 0x40
 
-glabel DBFireBall_func_B7C
+# vertices between the points by a part of 0-1
+glabel DBFireBall_blendTrail
 /* 0B7C */ lui    $gp, 0x0
 /* 0B80 */ ori    $gp, $gp, 0x0
 /* 0B84 */ nop
@@ -1130,7 +1135,8 @@ glabel DBFireBall_func_B7C
 /* 0FE8 */ jr     $ra
 /* 0FEC */ addiu  $sp, $sp, 0x8
 
-glabel DBFireBall_func_FF0
+# writes the upper and lower vertex of one point
+glabel DBFireBall_setTrailPair
 /* 0FF0 */ lui    $gp, 0x0
 /* 0FF4 */ ori    $gp, $gp, 0x0
 /* 0FF8 */ nop
@@ -1181,7 +1187,8 @@ glabel DBFireBall_func_FF0
 /* 10AC */ jr     $ra
 /* 10B0 */ nop
 
-glabel DBFireBall_func_10B4
+# draws the vertex pairs as a textured ribbon
+glabel DBFireBall_drawRibbon
 /* 10B4 */ lui    $gp, 0x0
 /* 10B8 */ ori    $gp, $gp, 0x0
 /* 10BC */ nop
@@ -1279,7 +1286,8 @@ glabel DBFireBall_func_10B4
 /* 1224 */ jr     $ra
 /* 1228 */ nop
 
-glabel DBFireBall_func_122C
+# colours, alpha and width of the seven points from start and end values
+glabel DBFireBall_setTrailColours
 /* 122C */ lui    $gp, 0x0
 /* 1230 */ ori    $gp, $gp, 0x0
 /* 1234 */ nop

@@ -37,7 +37,7 @@ dll_gp_relocs
     .word DIM2FlameBurst_control
     .word DIM2FlameBurst_print
     .word DIM2FlameBurst_free
-    .word DIM2FlameBurst_func_B20
+    .word DIM2FlameBurst_updateLight
 dll_data_relocs
 dll_got_end
 
@@ -678,7 +678,7 @@ glabel DIM2FlameBurst_control
 /* 0958 */ lw     $t9, GOT_text($gp)
 /* 095C */ mfc1   $a2, $f0
 /* 0960 */ or     $a0, $s1, $zero
-/* 0964 */ addiu  $t9, $t9, %lo(DIM2FlameBurst_func_B20)
+/* 0964 */ addiu  $t9, $t9, %lo(DIM2FlameBurst_updateLight)
 /* 0968 */ jalr   $t9
 /* 096C */ lw     $a1, 0x0($s0)
 /* 0970 */ lw     $gp, 0x30($sp)
@@ -811,7 +811,8 @@ glabel DIM2FlameBurst_getStateSize
 /* 0B18 */ jr     $ra
 /* 0B1C */ nop
 
-glabel DIM2FlameBurst_func_B20
+# sets the range of its light and starts it again with the change flags on
+glabel DIM2FlameBurst_updateLight
 /* 0B20 */ lui    $gp, 0x0
 /* 0B24 */ ori    $gp, $gp, 0x0
 /* 0B28 */ nop

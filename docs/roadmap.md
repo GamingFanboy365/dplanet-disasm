@@ -16,10 +16,29 @@ Work goes in this order. A stage starts when the one before it is finished.
 * Articles on the game in `wiki/`.
 * Unused content and what later versions kept.
 
-## 3. Nintendo GameCube port (later)
+## 3. Bugfix patch for the Nintendo 64 (later)
 
-A version of *Dinosaur Planet* that runs on a GameCube. Nothing has been
-started, and it waits until stages 1 and 2 are complete.
+The ROM is an unfinished prototype, with bugs. This stage makes a fixed version
+of it, published as a patch in the BPS format.
+
+* **A list of bugs first.** They are collected while the code is being read. Each
+  entry says where the bug is, what goes wrong and how to see it, and is tried in
+  the [emulator](emulator.md) before and after the fix.
+* **Fixes only.** Crashes, wrong results, dead ends and broken scripts. Unfinished or
+  cut content is not completed or brought back in this patch.
+* **It must start anywhere.** The original wipes its memory without a certain
+  cartridge ([why](emulator.md#the-byte-identical-rom-does-not-boot)); the fixed version does not.
+* **Fixes are source code** in this repository, built with an option of its own. The
+  normal build keeps matching the original ROM byte for byte.
+* **Why BPS:** the file holds checksums of the ROM it expects and of the result
+  ([format](https://gist.github.com/anonymous/bd56fc12003b3fde03f122d681828040)), so it cannot be
+  applied to a wrong ROM unnoticed. Only the patch is published, never a ROM.
+
+## 4. Nintendo GameCube port (later)
+
+A version of *Dinosaur Planet* that runs on a GameCube, **made from the fixed
+version** of stage 3, so that both have the same fixes. Nothing has been started,
+and it waits until the stages before it are complete.
 
 **Why it is plausible**
 
@@ -44,6 +63,7 @@ started, and it waits until stages 1 and 2 are complete.
 
 **Rules**
 
+* Every fix goes into the Nintendo 64 patch and the port alike. Fixes that only the port needs stay there.
 * It becomes a repository of its own; this one stays a byte-matching
   disassembly.
 * No game data is distributed. Users supply their own ROM.

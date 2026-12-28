@@ -26,7 +26,7 @@ dll_gp_relocs
     .word DFSH_Door1Speci_setup
     .word DFSH_Door1Speci_control
     .word DFSH_Door1Speci_print
-    .word DFSH_Door1Speci_func_324
+    .word DFSH_Door1Speci_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -96,7 +96,7 @@ glabel DFSH_Door1Speci_setup
 /* 00D0 */ lw     $t2, GOT_text($gp)
 /* 00D4 */ addiu  $t3, $zero, 0x40
 /* 00D8 */ sll    $t1, $t0, 8
-/* 00DC */ addiu  $t2, $t2, %lo(DFSH_Door1Speci_func_324)
+/* 00DC */ addiu  $t2, $t2, %lo(DFSH_Door1Speci_seqCallback)
 /* 00E0 */ sh     $t1, 0x0($a3)
 /* 00E4 */ sw     $t2, 0xBC($a3)
 /* 00E8 */ lbu    $v0, 0x21($s0)
@@ -269,7 +269,8 @@ glabel DFSH_Door1Speci_getStateSize
 /* 031C */ jr     $ra
 /* 0320 */ nop
 
-glabel DFSH_Door1Speci_func_324
+# Lights up the door by bit 0x22 of its placement, opens and closes it by another bit.
+glabel DFSH_Door1Speci_seqCallback
 /* 0324 */ lui    $gp, 0x0
 /* 0328 */ ori    $gp, $gp, 0x0
 /* 032C */ nop

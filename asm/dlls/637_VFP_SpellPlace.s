@@ -24,8 +24,8 @@ got_import bitTableSet, 0x24
 dll_gp_relocs
     .word VFP_SpellPlace_setup
     .word VFP_SpellPlace_control
-    .word VFP_SpellPlace_func_204
-    .word VFP_SpellPlace_func_2E0
+    .word VFP_SpellPlace_checkItemAct1
+    .word VFP_SpellPlace_checkItemAct2
 dll_data_relocs
 dll_got_end
 
@@ -136,7 +136,7 @@ glabel VFP_SpellPlace_control
 .L168:
 /* 0168 */ lw     $t9, GOT_text($gp)
 /* 016C */ lw     $a0, 0x20($sp)
-/* 0170 */ addiu  $t9, $t9, %lo(VFP_SpellPlace_func_204)
+/* 0170 */ addiu  $t9, $t9, %lo(VFP_SpellPlace_checkItemAct1)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ b      .L19C
@@ -144,7 +144,7 @@ glabel VFP_SpellPlace_control
 .L184:
 /* 0184 */ lw     $t9, GOT_text($gp)
 /* 0188 */ lw     $a0, 0x20($sp)
-/* 018C */ addiu  $t9, $t9, %lo(VFP_SpellPlace_func_2E0)
+/* 018C */ addiu  $t9, $t9, %lo(VFP_SpellPlace_checkItemAct2)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x18($sp)
@@ -192,7 +192,8 @@ glabel VFP_SpellPlace_getStateSize
 /* 01FC */ jr     $ra
 /* 0200 */ nop
 
-glabel VFP_SpellPlace_func_204
+# act 1: item 0x123 used here sets its bit
+glabel VFP_SpellPlace_checkItemAct1
 /* 0204 */ lui    $gp, 0x0
 /* 0208 */ ori    $gp, $gp, 0x0
 /* 020C */ nop
@@ -251,7 +252,8 @@ glabel VFP_SpellPlace_func_204
 /* 02D8 */ jr     $ra
 /* 02DC */ addiu  $sp, $sp, 0x30
 
-glabel VFP_SpellPlace_func_2E0
+# act 2: item 0x83B used here sets its bit
+glabel VFP_SpellPlace_checkItemAct2
 /* 02E0 */ lui    $gp, 0x0
 /* 02E4 */ ori    $gp, $gp, 0x0
 /* 02E8 */ nop

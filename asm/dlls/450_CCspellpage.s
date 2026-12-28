@@ -25,7 +25,7 @@ dll_gp_relocs
     .word CCspellpage_setup
     .word CCspellpage_print
     .word CCspellpage_free
-    .word CCspellpage_func_160
+    .word CCspellpage_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -58,7 +58,7 @@ glabel CCspellpage_setup
 /* 0048 */ sll    $t7, $t6, 8
 /* 004C */ sh     $t7, 0x0($a0)
 /* 0050 */ lbu    $t8, 0x19($a2)
-/* 0054 */ addiu  $t2, $t2, %lo(CCspellpage_func_160)
+/* 0054 */ addiu  $t2, $t2, %lo(CCspellpage_seqCallback)
 /* 0058 */ sll    $t9, $t8, 8
 /* 005C */ sh     $t9, 0x2($a0)
 /* 0060 */ lbu    $t0, 0x18($a2)
@@ -145,7 +145,8 @@ glabel CCspellpage_getStateSize
 /* 0158 */ jr     $ra
 /* 015C */ nop
 
-glabel CCspellpage_func_160
+# Event 1 sets bit 0x1D7 and shows hud item 0x1D for 100 ticks.
+glabel CCspellpage_seqCallback
 /* 0160 */ lui    $gp, 0x0
 /* 0164 */ ori    $gp, $gp, 0x0
 /* 0168 */ nop

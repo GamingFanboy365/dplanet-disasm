@@ -32,14 +32,14 @@ dll_gp_relocs
     .word DIM2PrisonMammo_ctor
     .word DIM2PrisonMammo_setup
     .word DIM2PrisonMammo_control
-    .word DIM2PrisonMammo_func_294
+    .word DIM2PrisonMammo_updateFocusPoint
     .word DIM2PrisonMammo_print
-    .word DIM2PrisonMammo_func_3E4
+    .word DIM2PrisonMammo_seqCallback
     .word DIM2PrisonMammo_func_46C
-    .word DIM2PrisonMammo_func_4A0
-    .word DIM2PrisonMammo_func_544
-    .word DIM2PrisonMammo_func_654
-    .word DIM2PrisonMammo_func_728
+    .word DIM2PrisonMammo_logicChoose
+    .word DIM2PrisonMammo_stateTalkable
+    .word DIM2PrisonMammo_stateIdle
+    .word DIM2PrisonMammo_stateRandomAnim
 dll_data_relocs
 dll_got_end
 
@@ -57,15 +57,15 @@ glabel DIM2PrisonMammo_func_0
 /* 0020 */ lw     $t9, GOT_text($gp)
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $at, GOT_bss($gp)
-/* 002C */ addiu  $t6, $t6, %lo(DIM2PrisonMammo_func_4A0)
-/* 0030 */ addiu  $t7, $t7, %lo(DIM2PrisonMammo_func_544)
-/* 0034 */ addiu  $t8, $t8, %lo(DIM2PrisonMammo_func_654)
-/* 0038 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_728)
+/* 002C */ addiu  $t6, $t6, %lo(DIM2PrisonMammo_logicChoose)
+/* 0030 */ addiu  $t7, $t7, %lo(DIM2PrisonMammo_stateTalkable)
+/* 0034 */ addiu  $t8, $t8, %lo(DIM2PrisonMammo_stateIdle)
+/* 0038 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_stateRandomAnim)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x8($v0)
 /* 0048 */ sw     $t9, 0xC($v0)
-/* 004C */ addiu  $t0, $t0, %lo(DIM2PrisonMammo_func_808)
+/* 004C */ addiu  $t0, $t0, %lo(DIM2PrisonMammo_emptyState)
 /* 0050 */ sw     $t0, %lo(bss_10)($at)
 /* 0054 */ jr     $ra
 /* 0058 */ nop
@@ -106,7 +106,7 @@ glabel DIM2PrisonMammo_setup
 /* 00C8 */ lw     $t8, GOT_text($gp)
 /* 00CC */ lw     $t9, 0xB8($a0)
 /* 00D0 */ sll    $t7, $t6, 8
-/* 00D4 */ addiu  $t8, $t8, %lo(DIM2PrisonMammo_func_3E4)
+/* 00D4 */ addiu  $t8, $t8, %lo(DIM2PrisonMammo_seqCallback)
 /* 00D8 */ sh     $t7, 0x0($a0)
 /* 00DC */ sw     $t8, 0xBC($a0)
 /* 00E0 */ sw     $t9, 0x24($sp)
@@ -171,7 +171,7 @@ glabel DIM2PrisonMammo_control
 /* 01BC */ lw     $gp, 0x28($sp)
 /* 01C0 */ or     $a0, $s1, $zero
 /* 01C4 */ lw     $t9, GOT_text($gp)
-/* 01C8 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_294)
+/* 01C8 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_updateFocusPoint)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x28($sp)
@@ -223,7 +223,8 @@ glabel DIM2PrisonMammo_control
 /* 028C */ jr     $ra
 /* 0290 */ addiu  $sp, $sp, 0x30
 
-glabel DIM2PrisonMammo_func_294
+# puts the point (0, -30, -20) of the object into field 0x20 of its 0x64 record (shadow)
+glabel DIM2PrisonMammo_updateFocusPoint
 /* 0294 */ lui    $gp, 0x0
 /* 0298 */ ori    $gp, $gp, 0x0
 /* 029C */ nop
@@ -325,7 +326,8 @@ glabel DIM2PrisonMammo_getStateSize
 /* 03DC */ jr     $ra
 /* 03E0 */ nop
 
-glabel DIM2PrisonMammo_func_3E4
+# sequence callback; sets state 2 and keeps the point up to date
+glabel DIM2PrisonMammo_seqCallback
 /* 03E4 */ lui    $gp, 0x0
 /* 03E8 */ ori    $gp, $gp, 0x0
 /* 03EC */ nop
@@ -351,7 +353,7 @@ glabel DIM2PrisonMammo_func_3E4
 /* 043C */ lw     $gp, 0x18($sp)
 /* 0440 */ lw     $a0, 0x20($sp)
 /* 0444 */ lw     $t9, GOT_text($gp)
-/* 0448 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_func_294)
+/* 0448 */ addiu  $t9, $t9, %lo(DIM2PrisonMammo_updateFocusPoint)
 /* 044C */ jalr   $t9
 /* 0450 */ nop
 /* 0454 */ lw     $gp, 0x18($sp)
@@ -376,7 +378,8 @@ glabel DIM2PrisonMammo_func_46C
 /* 0498 */ jr     $ra
 /* 049C */ nop
 
-glabel DIM2PrisonMammo_func_4A0
+# first entry of the logic table; picks the state from the placement and bits 0x224 and 0x2C3
+glabel DIM2PrisonMammo_logicChoose
 /* 04A0 */ lui    $gp, 0x0
 /* 04A4 */ ori    $gp, $gp, 0x0
 /* 04A8 */ nop
@@ -424,7 +427,8 @@ glabel DIM2PrisonMammo_func_4A0
 /* 053C */ jr     $ra
 /* 0540 */ nop
 
-glabel DIM2PrisonMammo_func_544
+# animation 5; sets bit 0x223 when the player presses A at it
+glabel DIM2PrisonMammo_stateTalkable
 /* 0544 */ lui    $gp, 0x0
 /* 0548 */ ori    $gp, $gp, 0x0
 /* 054C */ nop
@@ -497,7 +501,8 @@ glabel DIM2PrisonMammo_func_544
 /* 064C */ jr     $ra
 /* 0650 */ nop
 
-glabel DIM2PrisonMammo_func_654
+# animation 0, cannot be activated (flag 8 in 0xAF)
+glabel DIM2PrisonMammo_stateIdle
 /* 0654 */ lui    $gp, 0x0
 /* 0658 */ ori    $gp, $gp, 0x0
 /* 065C */ nop
@@ -554,7 +559,8 @@ glabel DIM2PrisonMammo_func_654
 /* 0720 */ jr     $ra
 /* 0724 */ addiu  $sp, $sp, 0x28
 
-glabel DIM2PrisonMammo_func_728
+# plays one of two animations from a table, -1 (state before) when it is over
+glabel DIM2PrisonMammo_stateRandomAnim
 /* 0728 */ lui    $gp, 0x0
 /* 072C */ ori    $gp, $gp, 0x0
 /* 0730 */ nop
@@ -614,7 +620,8 @@ glabel DIM2PrisonMammo_func_728
 /* 0800 */ jr     $ra
 /* 0804 */ addiu  $sp, $sp, 0x20
 
-glabel DIM2PrisonMammo_func_808
+# returns 0
+glabel DIM2PrisonMammo_emptyState
 /* 0808 */ sw     $a0, 0x0($sp)
 /* 080C */ sw     $a1, 0x4($sp)
 /* 0810 */ sw     $a2, 0x8($sp)

@@ -62,16 +62,16 @@ dll_gp_relocs
     .word NWmammothhelp_control
     .word NWmammothhelp_print
     .word NWmammothhelp_free
-    .word NWmammothhelp_func_84C
-    .word NWmammothhelp_func_980
-    .word NWmammothhelp_func_CC4
-    .word NWmammothhelp_func_D80
-    .word NWmammothhelp_func_11E0
-    .word NWmammothhelp_func_174C
-    .word NWmammothhelp_func_1980
-    .word NWmammothhelp_func_1CA0
-    .word NWmammothhelp_func_1D68
-    .word NWmammothhelp_func_22E4
+    .word NWmammothhelp_seqCallback
+    .word NWmammothhelp_updateSleep
+    .word NWmammothhelp_lookAtPlayer
+    .word NWmammothhelp_updateItemQuest
+    .word NWmammothhelp_updateTurning
+    .word NWmammothhelp_setupWalker
+    .word NWmammothhelp_updateWalker
+    .word NWmammothhelp_setupWeedEater
+    .word NWmammothhelp_updateWeedEater
+    .word NWmammothhelp_setupKind5
 dll_data_relocs
 dll_got_end
 
@@ -103,7 +103,7 @@ glabel NWmammothhelp_setup
 /* 0044 */ lw     $s0, 0xB8($s1)
 /* 0048 */ lw     $t9, GOT_text($gp)
 /* 004C */ lw     $t6, %lo(data_300)($t6)
-/* 0050 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_84C)
+/* 0050 */ addiu  $t9, $t9, %lo(NWmammothhelp_seqCallback)
 /* 0054 */ sw     $t6, 0x34($sp)
 /* 0058 */ lb     $t7, 0x1C($a3)
 /* 005C */ sw     $t9, 0xBC($s1)
@@ -145,7 +145,7 @@ glabel NWmammothhelp_setup
 /* 00E8 */ lw     $t9, GOT_text($gp)
 /* 00EC */ or     $a0, $s1, $zero
 /* 00F0 */ or     $a1, $s0, $zero
-/* 00F4 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_D5C)
+/* 00F4 */ addiu  $t9, $t9, %lo(NWmammothhelp_setupItemQuest)
 /* 00F8 */ jalr   $t9
 /* 00FC */ or     $a2, $a3, $zero
 /* 0100 */ b      .L184
@@ -154,7 +154,7 @@ glabel NWmammothhelp_setup
 /* 0108 */ lw     $t9, GOT_text($gp)
 /* 010C */ or     $a0, $s1, $zero
 /* 0110 */ or     $a1, $s0, $zero
-/* 0114 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_11C4)
+/* 0114 */ addiu  $t9, $t9, %lo(NWmammothhelp_setupTurning)
 /* 0118 */ jalr   $t9
 /* 011C */ or     $a2, $a3, $zero
 /* 0120 */ b      .L184
@@ -163,7 +163,7 @@ glabel NWmammothhelp_setup
 /* 0128 */ lw     $t9, GOT_text($gp)
 /* 012C */ or     $a0, $s1, $zero
 /* 0130 */ or     $a1, $s0, $zero
-/* 0134 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_174C)
+/* 0134 */ addiu  $t9, $t9, %lo(NWmammothhelp_setupWalker)
 /* 0138 */ jalr   $t9
 /* 013C */ or     $a2, $a3, $zero
 /* 0140 */ b      .L184
@@ -172,7 +172,7 @@ glabel NWmammothhelp_setup
 /* 0148 */ lw     $t9, GOT_text($gp)
 /* 014C */ or     $a0, $s1, $zero
 /* 0150 */ or     $a1, $s0, $zero
-/* 0154 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_1CA0)
+/* 0154 */ addiu  $t9, $t9, %lo(NWmammothhelp_setupWeedEater)
 /* 0158 */ jalr   $t9
 /* 015C */ or     $a2, $a3, $zero
 /* 0160 */ b      .L184
@@ -181,7 +181,7 @@ glabel NWmammothhelp_setup
 /* 0168 */ lw     $t9, GOT_text($gp)
 /* 016C */ or     $a0, $s1, $zero
 /* 0170 */ or     $a1, $s0, $zero
-/* 0174 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_22E4)
+/* 0174 */ addiu  $t9, $t9, %lo(NWmammothhelp_setupKind5)
 /* 0178 */ jalr   $t9
 /* 017C */ or     $a2, $a3, $zero
 /* 0180 */ lw     $gp, 0x28($sp)
@@ -297,7 +297,7 @@ glabel NWmammothhelp_control
 /* 0314 */ lw     $t9, GOT_text($gp)
 /* 0318 */ or     $a0, $s1, $zero
 /* 031C */ andi   $a1, $v0, 0x4
-/* 0320 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_CC4)
+/* 0320 */ addiu  $t9, $t9, %lo(NWmammothhelp_lookAtPlayer)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x28($sp)
@@ -367,7 +367,7 @@ glabel NWmammothhelp_control
 /* 041C */ nop
 /* 0420 */ lw     $t9, GOT_text($gp)
 /* 0424 */ or     $a0, $s1, $zero
-/* 0428 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_980)
+/* 0428 */ addiu  $t9, $t9, %lo(NWmammothhelp_updateSleep)
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ bnez   $v0, .L75C
@@ -396,7 +396,7 @@ glabel NWmammothhelp_control
 /* 0488 */ lw     $t9, GOT_text($gp)
 /* 048C */ or     $a0, $s1, $zero
 /* 0490 */ or     $a1, $s0, $zero
-/* 0494 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_D80)
+/* 0494 */ addiu  $t9, $t9, %lo(NWmammothhelp_updateItemQuest)
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ b      .L524
@@ -405,7 +405,7 @@ glabel NWmammothhelp_control
 /* 04A8 */ lw     $t9, GOT_text($gp)
 /* 04AC */ or     $a0, $s1, $zero
 /* 04B0 */ or     $a1, $s0, $zero
-/* 04B4 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_11E0)
+/* 04B4 */ addiu  $t9, $t9, %lo(NWmammothhelp_updateTurning)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ b      .L524
@@ -414,7 +414,7 @@ glabel NWmammothhelp_control
 /* 04C8 */ lw     $t9, GOT_text($gp)
 /* 04CC */ or     $a0, $s1, $zero
 /* 04D0 */ or     $a1, $s0, $zero
-/* 04D4 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_1980)
+/* 04D4 */ addiu  $t9, $t9, %lo(NWmammothhelp_updateWalker)
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ b      .L524
@@ -423,7 +423,7 @@ glabel NWmammothhelp_control
 /* 04E8 */ lw     $t9, GOT_text($gp)
 /* 04EC */ or     $a0, $s1, $zero
 /* 04F0 */ or     $a1, $s0, $zero
-/* 04F4 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_1D68)
+/* 04F4 */ addiu  $t9, $t9, %lo(NWmammothhelp_updateWeedEater)
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
 /* 0500 */ b      .L524
@@ -432,7 +432,7 @@ glabel NWmammothhelp_control
 /* 0508 */ lw     $t9, GOT_text($gp)
 /* 050C */ or     $a0, $s1, $zero
 /* 0510 */ or     $a1, $s0, $zero
-/* 0514 */ addiu  $t9, $t9, %lo(NWmammothhelp_func_2318)
+/* 0514 */ addiu  $t9, $t9, %lo(NWmammothhelp_emptyUpdateKind5)
 /* 0518 */ jalr   $t9
 /* 051C */ nop
 /* 0520 */ lw     $gp, 0x28($sp)
@@ -668,7 +668,8 @@ glabel NWmammothhelp_getStateSize
 /* 0844 */ jr     $ra
 /* 0848 */ nop
 
-glabel NWmammothhelp_func_84C
+# Event 3 sets bit 0x5A0; keeps the animation running.
+glabel NWmammothhelp_seqCallback
 /* 084C */ lui    $gp, 0x0
 /* 0850 */ ori    $gp, $gp, 0x0
 /* 0854 */ nop
@@ -752,7 +753,8 @@ glabel NWmammothhelp_func_84C
 /* 0978 */ jr     $ra
 /* 097C */ addiu  $sp, $sp, 0x30
 
-glabel NWmammothhelp_func_980
+# At night: lies down, sleeps and wakes (animations 4 to 6), with sounds.
+glabel NWmammothhelp_updateSleep
 /* 0980 */ lui    $gp, 0x0
 /* 0984 */ ori    $gp, $gp, 0x0
 /* 0988 */ nop
@@ -977,7 +979,8 @@ glabel NWmammothhelp_func_980
 /* 0CBC */ jr     $ra
 /* 0CC0 */ nop
 
-glabel NWmammothhelp_func_CC4
+# Looks at the player when he is within 200 units.
+glabel NWmammothhelp_lookAtPlayer
 /* 0CC4 */ lui    $gp, 0x0
 /* 0CC8 */ ori    $gp, $gp, 0x0
 /* 0CCC */ nop
@@ -1019,7 +1022,8 @@ glabel NWmammothhelp_func_CC4
 /* 0D54 */ jr     $ra
 /* 0D58 */ nop
 
-glabel NWmammothhelp_func_D5C
+# Kind 0: stage 0, looks at the player.
+glabel NWmammothhelp_setupItemQuest
 /* 0D5C */ sw     $a0, 0x0($sp)
 /* 0D60 */ lbu    $t6, 0x424($a1)
 /* 0D64 */ sh     $zero, 0xC($a1)
@@ -1030,7 +1034,8 @@ glabel NWmammothhelp_func_D5C
 /* 0D78 */ jr     $ra
 /* 0D7C */ nop
 
-glabel NWmammothhelp_func_D80
+# Kind 0: talks by stage; wants item 0x576 twice (bit 0x578); sleeps at night.
+glabel NWmammothhelp_updateItemQuest
 /* 0D80 */ lui    $gp, 0x0
 /* 0D84 */ ori    $gp, $gp, 0x0
 /* 0D88 */ nop
@@ -1325,7 +1330,8 @@ glabel NWmammothhelp_func_D80
 /* 11BC */ jr     $ra
 /* 11C0 */ addiu  $sp, $sp, 0x28
 
-glabel NWmammothhelp_func_11C4
+# Kind 2: only sets the flags to look at the player.
+glabel NWmammothhelp_setupTurning
 /* 11C4 */ sw     $a0, 0x0($sp)
 /* 11C8 */ sw     $a2, 0x8($sp)
 /* 11CC */ lbu    $t6, 0x424($a1)
@@ -1334,7 +1340,8 @@ glabel NWmammothhelp_func_11C4
 /* 11D8 */ jr     $ra
 /* 11DC */ nop
 
-glabel NWmammothhelp_func_11E0
+# Kind 2: now and then plays animation 1 towards where the player is going.
+glabel NWmammothhelp_updateTurning
 /* 11E0 */ lui    $gp, 0x0
 /* 11E4 */ ori    $gp, $gp, 0x0
 /* 11E8 */ nop
@@ -1698,7 +1705,8 @@ glabel NWmammothhelp_func_11E0
 /* 1744 */ jr     $ra
 /* 1748 */ addiu  $sp, $sp, 0x80
 
-glabel NWmammothhelp_func_174C
+# Kinds 1 and 3: finds the path; sequence list by bits 0x22B, 0x123, 0x9E.
+glabel NWmammothhelp_setupWalker
 /* 174C */ lui    $gp, 0x0
 /* 1750 */ ori    $gp, $gp, 0x0
 /* 1754 */ nop
@@ -1851,7 +1859,8 @@ glabel NWmammothhelp_func_174C
 /* 1978 */ jr     $ra
 /* 197C */ nop
 
-glabel NWmammothhelp_func_1980
+# Kinds 1 and 3: walks along the path, stops when the player is near, sleeps at night.
+glabel NWmammothhelp_updateWalker
 /* 1980 */ lui    $gp, 0x0
 /* 1984 */ ori    $gp, $gp, 0x0
 /* 1988 */ nop
@@ -2066,7 +2075,8 @@ glabel NWmammothhelp_func_1980
 /* 1C98 */ jr     $ra
 /* 1C9C */ addiu  $sp, $sp, 0x40
 
-glabel NWmammothhelp_func_1CA0
+# Kind 4: stage from bit 0x115, count of weeds from 0x48B.
+glabel NWmammothhelp_setupWeedEater
 /* 1CA0 */ lui    $gp, 0x0
 /* 1CA4 */ ori    $gp, $gp, 0x0
 /* 1CA8 */ nop
@@ -2119,7 +2129,8 @@ glabel NWmammothhelp_func_1CA0
 /* 1D60 */ jr     $ra
 /* 1D64 */ nop
 
-glabel NWmammothhelp_func_1D68
+# Kind 4: collects 12 tumbleweeds (prints "noweeds=%d"), then sets bit 0x102.
+glabel NWmammothhelp_updateWeedEater
 /* 1D68 */ lui    $gp, 0x0
 /* 1D6C */ ori    $gp, $gp, 0x0
 /* 1D70 */ nop
@@ -2499,7 +2510,8 @@ glabel NWmammothhelp_func_1D68
 /* 22DC */ jr     $ra
 /* 22E0 */ nop
 
-glabel NWmammothhelp_func_22E4
+# Kind 5: only sets the animation list and speeds.
+glabel NWmammothhelp_setupKind5
 /* 22E4 */ lui    $gp, 0x0
 /* 22E8 */ ori    $gp, $gp, 0x0
 /* 22EC */ nop
@@ -2514,7 +2526,8 @@ glabel NWmammothhelp_func_22E4
 /* 2310 */ jr     $ra
 /* 2314 */ nop
 
-glabel NWmammothhelp_func_2318
+# Kind 5 has no logic of its own.
+glabel NWmammothhelp_emptyUpdateKind5
 /* 2318 */ sw     $a0, 0x0($sp)
 /* 231C */ sw     $a1, 0x4($sp)
 /* 2320 */ sw     $a2, 0x8($sp)

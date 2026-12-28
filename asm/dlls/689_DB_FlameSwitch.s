@@ -32,7 +32,7 @@ dll_gp_relocs
     .word DB_FlameSwitch_control
     .word DB_FlameSwitch_print
     .word DB_FlameSwitch_free
-    .word DB_FlameSwitch_func_468
+    .word DB_FlameSwitch_animateTexture
 dll_data_relocs
 dll_got_end
 
@@ -271,7 +271,7 @@ glabel DB_FlameSwitch_control
 /* 034C */ lw     $t9, GOT_text($gp)
 /* 0350 */ or     $a1, $zero, $zero
 /* 0354 */ addiu  $a2, $zero, 0x1
-/* 0358 */ addiu  $t9, $t9, %lo(DB_FlameSwitch_func_468)
+/* 0358 */ addiu  $t9, $t9, %lo(DB_FlameSwitch_animateTexture)
 /* 035C */ jalr   $t9
 /* 0360 */ or     $a3, $zero, $zero
 /* 0364 */ beqz   $v0, .L378
@@ -358,7 +358,8 @@ glabel DB_FlameSwitch_getStateSize
 /* 0460 */ jr     $ra
 /* 0464 */ nop
 
-glabel DB_FlameSwitch_func_468
+# steps the texture frame by 6 per tick between two values; turns the direction and gives 1 at the end
+glabel DB_FlameSwitch_animateTexture
 /* 0468 */ lui    $gp, 0x0
 /* 046C */ ori    $gp, $gp, 0x0
 /* 0470 */ nop

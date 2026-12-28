@@ -51,9 +51,9 @@ dll_gp_relocs
     .word SHbluemushroom_setup
     .word SHbluemushroom_control
     .word SHbluemushroom_free
-    .word SHbluemushroom_func_910
-    .word SHbluemushroom_func_C70
-    .word SHbluemushroom_func_D74
+    .word SHbluemushroom_findFleeAngle
+    .word SHbluemushroom_getCurveAngle
+    .word SHbluemushroom_updateState
 dll_data_relocs
 dll_got_end
 
@@ -547,7 +547,7 @@ glabel SHbluemushroom_control
 /* 070C */ lw     $t9, GOT_text($gp)
 /* 0710 */ or     $a0, $s2, $zero
 /* 0714 */ or     $a1, $s3, $zero
-/* 0718 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_D74)
+/* 0718 */ addiu  $t9, $t9, %lo(SHbluemushroom_updateState)
 /* 071C */ jalr   $t9
 /* 0720 */ nop
 /* 0724 */ lbu    $t6, 0x137($s3)
@@ -695,7 +695,8 @@ glabel SHbluemushroom_getStateSize
 /* 0908 */ jr     $ra
 /* 090C */ nop
 
-glabel SHbluemushroom_func_910
+# Angle away from the player; tries steps of 20 degrees when a wall is in the way.
+glabel SHbluemushroom_findFleeAngle
 /* 0910 */ lui    $gp, 0x0
 /* 0914 */ ori    $gp, $gp, 0x0
 /* 0918 */ nop
@@ -918,7 +919,8 @@ glabel SHbluemushroom_func_910
 /* 0C68 */ jr     $ra
 /* 0C6C */ addiu  $sp, $sp, 0xB8
 
-glabel SHbluemushroom_func_C70
+# Keeps the path point ahead and returns the angle to it.
+glabel SHbluemushroom_getCurveAngle
 /* 0C70 */ lui    $gp, 0x0
 /* 0C74 */ ori    $gp, $gp, 0x0
 /* 0C78 */ nop
@@ -989,7 +991,8 @@ glabel SHbluemushroom_func_C70
 /* 0D6C */ jr     $ra
 /* 0D70 */ addiu  $sp, $sp, 0x30
 
-glabel SHbluemushroom_func_D74
+# Watch, sneak off, flee, stunned (240-300 ticks), collected.
+glabel SHbluemushroom_updateState
 /* 0D74 */ lui    $gp, 0x0
 /* 0D78 */ ori    $gp, $gp, 0x0
 /* 0D7C */ nop
@@ -1063,7 +1066,7 @@ glabel SHbluemushroom_func_D74
 /* 0E7C */ lw     $t9, GOT_text($gp)
 /* 0E80 */ or     $a0, $s1, $zero
 /* 0E84 */ lw     $a1, 0x44($sp)
-/* 0E88 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_C70)
+/* 0E88 */ addiu  $t9, $t9, %lo(SHbluemushroom_getCurveAngle)
 /* 0E8C */ or     $a2, $s0, $zero
 /* 0E90 */ jalr   $t9
 /* 0E94 */ lw     $a3, 0x118($s0)
@@ -1074,7 +1077,7 @@ glabel SHbluemushroom_func_D74
 /* 0EA4 */ lw     $t9, GOT_text($gp)
 /* 0EA8 */ lw     $a1, 0x44($sp)
 /* 0EAC */ or     $a2, $s0, $zero
-/* 0EB0 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_910)
+/* 0EB0 */ addiu  $t9, $t9, %lo(SHbluemushroom_findFleeAngle)
 /* 0EB4 */ jalr   $t9
 /* 0EB8 */ lw     $a3, 0x118($s0)
 /* 0EBC */ lw     $gp, 0x30($sp)
@@ -1225,7 +1228,7 @@ glabel SHbluemushroom_func_D74
 /* 10CC */ lw     $t9, GOT_text($gp)
 /* 10D0 */ or     $a0, $s1, $zero
 /* 10D4 */ or     $a2, $s0, $zero
-/* 10D8 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_C70)
+/* 10D8 */ addiu  $t9, $t9, %lo(SHbluemushroom_getCurveAngle)
 /* 10DC */ jalr   $t9
 /* 10E0 */ lw     $a3, 0x118($s0)
 /* 10E4 */ lw     $gp, 0x30($sp)
@@ -1235,7 +1238,7 @@ glabel SHbluemushroom_func_D74
 /* 10F0 */ lw     $t9, GOT_text($gp)
 /* 10F4 */ lw     $a1, 0x44($sp)
 /* 10F8 */ or     $a2, $s0, $zero
-/* 10FC */ addiu  $t9, $t9, %lo(SHbluemushroom_func_910)
+/* 10FC */ addiu  $t9, $t9, %lo(SHbluemushroom_findFleeAngle)
 /* 1100 */ jalr   $t9
 /* 1104 */ lw     $a3, 0x118($s0)
 /* 1108 */ lw     $gp, 0x30($sp)
@@ -1271,7 +1274,7 @@ glabel SHbluemushroom_func_D74
 /* 1178 */ lw     $t9, GOT_text($gp)
 /* 117C */ or     $a0, $s1, $zero
 /* 1180 */ or     $a2, $s0, $zero
-/* 1184 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_C70)
+/* 1184 */ addiu  $t9, $t9, %lo(SHbluemushroom_getCurveAngle)
 /* 1188 */ jalr   $t9
 /* 118C */ lw     $a3, 0x11C($s0)
 /* 1190 */ lw     $gp, 0x30($sp)
@@ -1281,7 +1284,7 @@ glabel SHbluemushroom_func_D74
 /* 119C */ lw     $t9, GOT_text($gp)
 /* 11A0 */ lw     $a1, 0x44($sp)
 /* 11A4 */ or     $a2, $s0, $zero
-/* 11A8 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_910)
+/* 11A8 */ addiu  $t9, $t9, %lo(SHbluemushroom_findFleeAngle)
 /* 11AC */ jalr   $t9
 /* 11B0 */ lw     $a3, 0x11C($s0)
 /* 11B4 */ lw     $gp, 0x30($sp)
@@ -1359,7 +1362,7 @@ glabel SHbluemushroom_func_D74
 /* 12C0 */ lw     $t9, GOT_text($gp)
 /* 12C4 */ or     $a0, $s1, $zero
 /* 12C8 */ or     $a2, $s0, $zero
-/* 12CC */ addiu  $t9, $t9, %lo(SHbluemushroom_func_C70)
+/* 12CC */ addiu  $t9, $t9, %lo(SHbluemushroom_getCurveAngle)
 /* 12D0 */ jalr   $t9
 /* 12D4 */ lw     $a3, 0x118($s0)
 /* 12D8 */ lw     $gp, 0x30($sp)
@@ -1369,7 +1372,7 @@ glabel SHbluemushroom_func_D74
 /* 12E4 */ lw     $t9, GOT_text($gp)
 /* 12E8 */ lw     $a1, 0x44($sp)
 /* 12EC */ or     $a2, $s0, $zero
-/* 12F0 */ addiu  $t9, $t9, %lo(SHbluemushroom_func_910)
+/* 12F0 */ addiu  $t9, $t9, %lo(SHbluemushroom_findFleeAngle)
 /* 12F4 */ jalr   $t9
 /* 12F8 */ lw     $a3, 0x118($s0)
 /* 12FC */ lw     $gp, 0x30($sp)

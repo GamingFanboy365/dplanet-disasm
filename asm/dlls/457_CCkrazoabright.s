@@ -27,15 +27,15 @@ got_import func_8004A2CC, 0x30
 dll_gp_relocs
     .word CCkrazoabright_setup
     .word CCkrazoabright_control
-    .word CCkrazoabright_func_298
-    .word CCkrazoabright_func_2F8
-    .word CCkrazoabright_func_420
-    .word CCkrazoabright_func_728
-    .word CCkrazoabright_func_808
-    .word CCkrazoabright_func_AAC
-    .word CCkrazoabright_func_E3C
-    .word CCkrazoabright_func_12AC
-    .word CCkrazoabright_func_140C
+    .word CCkrazoabright_allDark
+    .word CCkrazoabright_restore
+    .word CCkrazoabright_updatePuzzle1
+    .word CCkrazoabright_waitForBits
+    .word CCkrazoabright_updateFade
+    .word CCkrazoabright_updatePuzzle2
+    .word CCkrazoabright_seqCallback
+    .word CCkrazoabright_setBrightness
+    .word CCkrazoabright_updateFinalGlow
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel CCkrazoabright_setup
 /* 0050 */ addiu  $a0, $zero, 0x3AC
 /* 0054 */ swc1   $f4, 0x0($v1)
 /* 0058 */ lhu    $t7, 0xB0($a1)
-/* 005C */ addiu  $t6, $t6, %lo(CCkrazoabright_func_E3C)
+/* 005C */ addiu  $t6, $t6, %lo(CCkrazoabright_seqCallback)
 /* 0060 */ sw     $t6, 0xBC($a1)
 /* 0064 */ ori    $t8, $t7, 0x2000
 /* 0068 */ sh     $t8, 0xB0($a1)
@@ -119,7 +119,7 @@ glabel CCkrazoabright_control
 /* 0100 */ lw     $t9, GOT_text($gp)
 /* 0104 */ addiu  $t7, $zero, 0x4
 /* 0108 */ sb     $t7, 0x9($s0)
-/* 010C */ addiu  $t9, $t9, %lo(CCkrazoabright_func_298)
+/* 010C */ addiu  $t9, $t9, %lo(CCkrazoabright_allDark)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ lw     $gp, 0x18($sp)
@@ -135,7 +135,7 @@ glabel CCkrazoabright_control
 /* 013C */ lw     $t9, GOT_text($gp)
 /* 0140 */ addiu  $t8, $zero, 0x3
 /* 0144 */ sb     $t8, 0x9($s0)
-/* 0148 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_2F8)
+/* 0148 */ addiu  $t9, $t9, %lo(CCkrazoabright_restore)
 /* 014C */ jalr   $t9
 /* 0150 */ lw     $a0, 0x20($sp)
 /* 0154 */ lw     $gp, 0x18($sp)
@@ -152,7 +152,7 @@ glabel CCkrazoabright_control
 /* 017C */ sb     $t9, 0x9($s0)
 /* 0180 */ lw     $t9, GOT_text($gp)
 /* 0184 */ lw     $a0, 0x20($sp)
-/* 0188 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_2F8)
+/* 0188 */ addiu  $t9, $t9, %lo(CCkrazoabright_restore)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x18($sp)
@@ -162,7 +162,7 @@ glabel CCkrazoabright_control
 /* 01A0 */ lw     $t9, GOT_text($gp)
 /* 01A4 */ addiu  $t0, $zero, 0x1
 /* 01A8 */ sb     $t0, 0x9($s0)
-/* 01AC */ addiu  $t9, $t9, %lo(CCkrazoabright_func_298)
+/* 01AC */ addiu  $t9, $t9, %lo(CCkrazoabright_allDark)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x18($sp)
@@ -184,7 +184,7 @@ glabel CCkrazoabright_control
 /* 01EC */ lw     $t9, GOT_text($gp)
 /* 01F0 */ lw     $a0, 0x20($sp)
 /* 01F4 */ or     $a1, $s0, $zero
-/* 01F8 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_420)
+/* 01F8 */ addiu  $t9, $t9, %lo(CCkrazoabright_updatePuzzle1)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ b      .L268
@@ -193,7 +193,7 @@ glabel CCkrazoabright_control
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ lw     $a0, 0x20($sp)
 /* 0214 */ or     $a1, $s0, $zero
-/* 0218 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_728)
+/* 0218 */ addiu  $t9, $t9, %lo(CCkrazoabright_waitForBits)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ b      .L268
@@ -202,7 +202,7 @@ glabel CCkrazoabright_control
 /* 022C */ lw     $t9, GOT_text($gp)
 /* 0230 */ lw     $a0, 0x20($sp)
 /* 0234 */ or     $a1, $s0, $zero
-/* 0238 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_808)
+/* 0238 */ addiu  $t9, $t9, %lo(CCkrazoabright_updateFade)
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ b      .L268
@@ -211,7 +211,7 @@ glabel CCkrazoabright_control
 /* 024C */ lw     $t9, GOT_text($gp)
 /* 0250 */ lw     $a0, 0x20($sp)
 /* 0254 */ or     $a1, $s0, $zero
-/* 0258 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_AAC)
+/* 0258 */ addiu  $t9, $t9, %lo(CCkrazoabright_updatePuzzle2)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x18($sp)
@@ -219,7 +219,7 @@ glabel CCkrazoabright_control
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ lw     $a0, 0x20($sp)
 /* 0270 */ or     $a1, $s0, $zero
-/* 0274 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_140C)
+/* 0274 */ addiu  $t9, $t9, %lo(CCkrazoabright_updateFinalGlow)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x18($sp)
@@ -229,7 +229,8 @@ glabel CCkrazoabright_control
 /* 0290 */ jr     $ra
 /* 0294 */ nop
 
-glabel CCkrazoabright_func_298
+# All six symbols to brightness 0.
+glabel CCkrazoabright_allDark
 /* 0298 */ lui    $gp, 0x0
 /* 029C */ ori    $gp, $gp, 0x0
 /* 02A0 */ nop
@@ -247,7 +248,7 @@ glabel CCkrazoabright_func_298
 /* 02CC */ bnez   $at, .L2B8
 /* 02D0 */ sb     $zero, 0x0($t6)
 /* 02D4 */ lw     $t9, GOT_text($gp)
-/* 02D8 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_12AC)
+/* 02D8 */ addiu  $t9, $t9, %lo(CCkrazoabright_setBrightness)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x18($sp)
@@ -256,7 +257,8 @@ glabel CCkrazoabright_func_298
 /* 02F0 */ jr     $ra
 /* 02F4 */ nop
 
-glabel CCkrazoabright_func_2F8
+# Plays sequence 0 at its end and takes the six symbols from their bits.
+glabel CCkrazoabright_restore
 /* 02F8 */ lui    $gp, 0x0
 /* 02FC */ ori    $gp, $gp, 0x0
 /* 0300 */ nop
@@ -321,7 +323,7 @@ glabel CCkrazoabright_func_2F8
 /* 03E0 */ or     $s0, $t7, $zero
 /* 03E4 */ lw     $t9, GOT_text($gp)
 /* 03E8 */ or     $a0, $s1, $zero
-/* 03EC */ addiu  $t9, $t9, %lo(CCkrazoabright_func_12AC)
+/* 03EC */ addiu  $t9, $t9, %lo(CCkrazoabright_setBrightness)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x30($sp)
@@ -335,7 +337,8 @@ glabel CCkrazoabright_func_2F8
 /* 0418 */ jr     $ra
 /* 041C */ addiu  $sp, $sp, 0x48
 
-glabel CCkrazoabright_func_420
+# Four switches toggle groups of the six symbols; all lit plays sequence 0 and goes to state 2.
+glabel CCkrazoabright_updatePuzzle1
 /* 0420 */ lui    $gp, 0x0
 /* 0424 */ ori    $gp, $gp, 0x0
 /* 0428 */ nop
@@ -541,7 +544,8 @@ glabel CCkrazoabright_func_420
 /* 0720 */ jr     $ra
 /* 0724 */ nop
 
-glabel CCkrazoabright_func_728
+# State 2: with bits 0x41E and 0x604 set starts sequence 1 and goes to state 3.
+glabel CCkrazoabright_waitForBits
 /* 0728 */ lui    $gp, 0x0
 /* 072C */ ori    $gp, $gp, 0x0
 /* 0730 */ nop
@@ -600,7 +604,8 @@ glabel CCkrazoabright_func_728
 /* 0800 */ jr     $ra
 /* 0804 */ nop
 
-glabel CCkrazoabright_func_808
+# State 3: fades symbols to their bits; all dark starts sequence 3 and state 4.
+glabel CCkrazoabright_updateFade
 /* 0808 */ lui    $gp, 0x0
 /* 080C */ ori    $gp, $gp, 0x0
 /* 0810 */ nop
@@ -770,7 +775,7 @@ glabel CCkrazoabright_func_808
 .LA68:
 /* 0A68 */ lw     $t9, GOT_text($gp)
 /* 0A6C */ or     $a0, $s3, $zero
-/* 0A70 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_12AC)
+/* 0A70 */ addiu  $t9, $t9, %lo(CCkrazoabright_setBrightness)
 /* 0A74 */ jalr   $t9
 /* 0A78 */ nop
 /* 0A7C */ lw     $gp, 0x38($sp)
@@ -788,7 +793,8 @@ glabel CCkrazoabright_func_808
 /* 0AA4 */ jr     $ra
 /* 0AA8 */ addiu  $sp, $sp, 0x58
 
-glabel CCkrazoabright_func_AAC
+# State 4: same switches with other groups; all lit plays sequence 5.
+glabel CCkrazoabright_updatePuzzle2
 /* 0AAC */ lui    $gp, 0x0
 /* 0AB0 */ ori    $gp, $gp, 0x0
 /* 0AB4 */ nop
@@ -1043,7 +1049,8 @@ glabel CCkrazoabright_getStateSize
 /* 0E34 */ jr     $ra
 /* 0E38 */ nop
 
-glabel CCkrazoabright_func_E3C
+# Events 1 and 2 fade all symbols in or out within 60 ticks.
+glabel CCkrazoabright_seqCallback
 /* 0E3C */ lui    $gp, 0x0
 /* 0E40 */ ori    $gp, $gp, 0x0
 /* 0E44 */ nop
@@ -1344,14 +1351,14 @@ glabel CCkrazoabright_func_E3C
 /* 125C */ lw     $t9, GOT_text($gp)
 /* 1260 */ or     $a0, $s0, $zero
 /* 1264 */ sw     $a3, 0x3C($sp)
-/* 1268 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_12AC)
+/* 1268 */ addiu  $t9, $t9, %lo(CCkrazoabright_setBrightness)
 /* 126C */ jalr   $t9
 /* 1270 */ nop
 /* 1274 */ lw     $gp, 0x18($sp)
 /* 1278 */ lw     $a1, 0x3C($sp)
 /* 127C */ lw     $a0, 0x40($sp)
 /* 1280 */ lw     $t9, GOT_text($gp)
-/* 1284 */ addiu  $t9, $t9, %lo(CCkrazoabright_func_140C)
+/* 1284 */ addiu  $t9, $t9, %lo(CCkrazoabright_updateFinalGlow)
 /* 1288 */ jalr   $t9
 /* 128C */ nop
 /* 1290 */ lw     $gp, 0x18($sp)
@@ -1362,7 +1369,8 @@ glabel CCkrazoabright_func_E3C
 /* 12A4 */ jr     $ra
 /* 12A8 */ nop
 
-glabel CCkrazoabright_func_12AC
+# Writes six values to the textures of the block shapes with the symbol numbers.
+glabel CCkrazoabright_setBrightness
 /* 12AC */ lui    $gp, 0x0
 /* 12B0 */ ori    $gp, $gp, 0x0
 /* 12B4 */ nop
@@ -1458,7 +1466,8 @@ glabel CCkrazoabright_func_12AC
 /* 1404 */ jr     $ra
 /* 1408 */ addiu  $sp, $sp, 0x40
 
-glabel CCkrazoabright_func_140C
+# From bit 0x3AC on fades in the block shapes with number 11.
+glabel CCkrazoabright_updateFinalGlow
 /* 140C */ lui    $gp, 0x0
 /* 1410 */ ori    $gp, $gp, 0x0
 /* 1414 */ nop

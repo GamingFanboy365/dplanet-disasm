@@ -39,7 +39,7 @@ dll_gp_relocs
     .word WGSH_Shrine_control
     .word WGSH_Shrine_print
     .word WGSH_Shrine_free
-    .word WGSH_Shrine_func_C90
+    .word WGSH_Shrine_seqCallback
     .word WGSH_Shrine_func_FEC
 dll_data_relocs
 dll_got_end
@@ -82,7 +82,7 @@ glabel WGSH_Shrine_setup
 /* 0068 */ sb     $zero, 0x14($s0)
 /* 006C */ sh     $zero, 0x2($s0)
 /* 0070 */ sb     $zero, 0x12($s0)
-/* 0074 */ addiu  $t8, $t8, %lo(WGSH_Shrine_func_C90)
+/* 0074 */ addiu  $t8, $t8, %lo(WGSH_Shrine_seqCallback)
 /* 0078 */ sw     $t8, 0xBC($s1)
 /* 007C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0080 */ or     $a0, $s1, $zero
@@ -904,7 +904,8 @@ glabel WGSH_Shrine_getStateSize
 /* 0C88 */ jr     $ra
 /* 0C8C */ nop
 
-glabel WGSH_Shrine_func_C90
+# Sequence events: sky, music, bits and the next state.
+glabel WGSH_Shrine_seqCallback
 /* 0C90 */ lui    $gp, 0x0
 /* 0C94 */ ori    $gp, $gp, 0x0
 /* 0C98 */ nop

@@ -32,9 +32,9 @@ dll_gp_relocs
     .word VFP_stepstone_control
     .word VFP_stepstone_print
     .word VFP_stepstone_free
-    .word VFP_stepstone_func_B7C
-    .word VFP_stepstone_func_11AC
-    .word VFP_stepstone_func_172C
+    .word VFP_stepstone_controlLift1
+    .word VFP_stepstone_controlLift2
+    .word VFP_stepstone_controlObject3C7
 dll_data_relocs
 dll_got_end
 
@@ -145,7 +145,7 @@ glabel VFP_stepstone_control
 /* 0170 */ or     $a3, $v0, $zero
 /* 0174 */ lw     $t9, GOT_text($gp)
 /* 0178 */ or     $a0, $s0, $zero
-/* 017C */ addiu  $t9, $t9, %lo(VFP_stepstone_func_B7C)
+/* 017C */ addiu  $t9, $t9, %lo(VFP_stepstone_controlLift1)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ b      .LA38
@@ -156,7 +156,7 @@ glabel VFP_stepstone_control
 /* 0198 */ addiu  $at, $zero, 0x3C7
 /* 019C */ lw     $t9, GOT_text($gp)
 /* 01A0 */ or     $a0, $s0, $zero
-/* 01A4 */ addiu  $t9, $t9, %lo(VFP_stepstone_func_11AC)
+/* 01A4 */ addiu  $t9, $t9, %lo(VFP_stepstone_controlLift2)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ b      .LA38
@@ -167,7 +167,7 @@ glabel VFP_stepstone_control
 /* 01C0 */ addiu  $at, $zero, 0x53F
 /* 01C4 */ lw     $t9, GOT_text($gp)
 /* 01C8 */ or     $a0, $s0, $zero
-/* 01CC */ addiu  $t9, $t9, %lo(VFP_stepstone_func_172C)
+/* 01CC */ addiu  $t9, $t9, %lo(VFP_stepstone_controlObject3C7)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ b      .LA38
@@ -178,7 +178,7 @@ glabel VFP_stepstone_control
 /* 01E8 */ nop
 /* 01EC */ lw     $t9, GOT_text($gp)
 /* 01F0 */ or     $a0, $s0, $zero
-/* 01F4 */ addiu  $t9, $t9, %lo(VFP_stepstone_func_11AC)
+/* 01F4 */ addiu  $t9, $t9, %lo(VFP_stepstone_controlLift2)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ b      .LA38
@@ -830,7 +830,8 @@ glabel VFP_stepstone_getStateSize
 /* 0B74 */ jr     $ra
 /* 0B78 */ nop
 
-glabel VFP_stepstone_func_B7C
+# VFPLift1: needs bits 0x507-0x50A, then rides 310 up or down by sequences where the player is
+glabel VFP_stepstone_controlLift1
 /* 0B7C */ lui    $gp, 0x0
 /* 0B80 */ ori    $gp, $gp, 0x0
 /* 0B84 */ nop
@@ -1246,7 +1247,8 @@ glabel VFP_stepstone_func_B7C
 /* 11A4 */ jr     $ra
 /* 11A8 */ addiu  $sp, $sp, 0x50
 
-glabel VFP_stepstone_func_11AC
+# VFPLift2 and 3: needs its own bit, then rides 370 or 310 up or down where the player is
+glabel VFP_stepstone_controlLift2
 /* 11AC */ lui    $gp, 0x0
 /* 11B0 */ ori    $gp, $gp, 0x0
 /* 11B4 */ nop
@@ -1618,7 +1620,8 @@ glabel VFP_stepstone_func_11AC
 /* 1724 */ jr     $ra
 /* 1728 */ nop
 
-glabel VFP_stepstone_func_172C
+# for the object 0x3C7 (VFP_stepstone): starts sequence 0 when the player is near, height limited
+glabel VFP_stepstone_controlObject3C7
 /* 172C */ lui    $gp, 0x0
 /* 1730 */ ori    $gp, $gp, 0x0
 /* 1734 */ nop

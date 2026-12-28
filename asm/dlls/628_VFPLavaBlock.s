@@ -26,7 +26,7 @@ dll_gp_relocs
     .word VFPLavaBlock_control
     .word VFPLavaBlock_print
     .word VFPLavaBlock_free
-    .word VFPLavaBlock_func_7F4
+    .word VFPLavaBlock_controlSlide
 dll_data_relocs
 dll_got_end
 
@@ -100,7 +100,7 @@ glabel VFPLavaBlock_control
 /* 00DC */ bnel   $t6, $at, .L100
 /* 00E0 */ lbu    $t7, 0x2($t0)
 /* 00E4 */ lw     $t9, GOT_text($gp)
-/* 00E8 */ addiu  $t9, $t9, %lo(VFPLavaBlock_func_7F4)
+/* 00E8 */ addiu  $t9, $t9, %lo(VFPLavaBlock_controlSlide)
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ b      .L704
@@ -589,7 +589,8 @@ glabel VFPLavaBlock_getStateSize
 /* 07EC */ jr     $ra
 /* 07F0 */ nop
 
-glabel VFPLavaBlock_func_7F4
+# moves 120 to and fro along z while its bit is set, else back to its place
+glabel VFPLavaBlock_controlSlide
 /* 07F4 */ lui    $gp, 0x0
 /* 07F8 */ ori    $gp, $gp, 0x0
 /* 07FC */ nop

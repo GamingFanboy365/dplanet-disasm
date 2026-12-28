@@ -37,15 +37,15 @@ dll_gp_relocs
     .word WL_LevelControl_control
     .word WL_LevelControl_print
     .word WL_LevelControl_free
-    .word WL_LevelControl_func_460
-    .word WL_LevelControl_func_648
-    .word WL_LevelControl_func_7A4
-    .word WL_LevelControl_func_940
-    .word WL_LevelControl_func_C50
-    .word WL_LevelControl_func_E34
-    .word WL_LevelControl_func_1118
-    .word WL_LevelControl_func_14FC
-    .word WL_LevelControl_func_1788
+    .word WL_LevelControl_checkShipGone
+    .word WL_LevelControl_checkShipArea
+    .word WL_LevelControl_controlAct1
+    .word WL_LevelControl_controlAct2
+    .word WL_LevelControl_controlAct3
+    .word WL_LevelControl_controlAct4
+    .word WL_LevelControl_controlAct5
+    .word WL_LevelControl_controlAct6
+    .word WL_LevelControl_controlAct7
 dll_data_relocs
 dll_got_end
 
@@ -246,7 +246,7 @@ glabel WL_LevelControl_control
 .L2C4:
 /* 02C4 */ lw     $t9, GOT_text($gp)
 /* 02C8 */ or     $a0, $a1, $zero
-/* 02CC */ addiu  $t9, $t9, %lo(WL_LevelControl_func_7A4)
+/* 02CC */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct1)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ b      .L384
@@ -254,7 +254,7 @@ glabel WL_LevelControl_control
 .L2E0:
 /* 02E0 */ lw     $t9, GOT_text($gp)
 /* 02E4 */ or     $a0, $a1, $zero
-/* 02E8 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_940)
+/* 02E8 */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct2)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ b      .L384
@@ -262,7 +262,7 @@ glabel WL_LevelControl_control
 .L2FC:
 /* 02FC */ lw     $t9, GOT_text($gp)
 /* 0300 */ or     $a0, $a1, $zero
-/* 0304 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_C50)
+/* 0304 */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct3)
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ b      .L384
@@ -270,7 +270,7 @@ glabel WL_LevelControl_control
 .L318:
 /* 0318 */ lw     $t9, GOT_text($gp)
 /* 031C */ or     $a0, $a1, $zero
-/* 0320 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_E34)
+/* 0320 */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct4)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ b      .L384
@@ -278,7 +278,7 @@ glabel WL_LevelControl_control
 .L334:
 /* 0334 */ lw     $t9, GOT_text($gp)
 /* 0338 */ or     $a0, $a1, $zero
-/* 033C */ addiu  $t9, $t9, %lo(WL_LevelControl_func_1118)
+/* 033C */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct5)
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ b      .L384
@@ -286,7 +286,7 @@ glabel WL_LevelControl_control
 .L350:
 /* 0350 */ lw     $t9, GOT_text($gp)
 /* 0354 */ or     $a0, $a1, $zero
-/* 0358 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_14FC)
+/* 0358 */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct6)
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ b      .L384
@@ -294,7 +294,7 @@ glabel WL_LevelControl_control
 .L36C:
 /* 036C */ lw     $t9, GOT_text($gp)
 /* 0370 */ or     $a0, $a1, $zero
-/* 0374 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_1788)
+/* 0374 */ addiu  $t9, $t9, %lo(WL_LevelControl_controlAct7)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x18($sp)
@@ -371,7 +371,8 @@ glabel WL_LevelControl_getStateSize
 /* 0458 */ jr     $ra
 /* 045C */ nop
 
-glabel WL_LevelControl_func_460
+# sets bit 0xD1 and map group 1 when neither Galleon object is in group 7 any more
+glabel WL_LevelControl_checkShipGone
 /* 0460 */ lui    $gp, 0x0
 /* 0464 */ ori    $gp, $gp, 0x0
 /* 0468 */ nop
@@ -510,7 +511,8 @@ glabel WL_LevelControl_func_460
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel WL_LevelControl_func_648
+# switches map group 1 off when bit 0xD1 is cleared; bit 0x355 only sets a flag
+glabel WL_LevelControl_checkShipArea
 /* 0648 */ lui    $gp, 0x0
 /* 064C */ ori    $gp, $gp, 0x0
 /* 0650 */ nop
@@ -606,7 +608,8 @@ glabel WL_LevelControl_func_648
 /* 079C */ jr     $ra
 /* 07A0 */ nop
 
-glabel WL_LevelControl_func_7A4
+# act 1: sound when all of bits 0xB1-0xB3 are set, ship checks
+glabel WL_LevelControl_controlAct1
 /* 07A4 */ lui    $gp, 0x0
 /* 07A8 */ ori    $gp, $gp, 0x0
 /* 07AC */ nop
@@ -676,7 +679,7 @@ glabel WL_LevelControl_func_7A4
 /* 08A8 */ lw     $t9, GOT_text($gp)
 /* 08AC */ lw     $a0, 0x38($sp)
 /* 08B0 */ or     $a1, $s0, $zero
-/* 08B4 */ addiu  $t9, $t9, %lo(WL_LevelControl_func_648)
+/* 08B4 */ addiu  $t9, $t9, %lo(WL_LevelControl_checkShipArea)
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
 /* 08C0 */ b      .L92C
@@ -704,7 +707,7 @@ glabel WL_LevelControl_func_7A4
 /* 0910 */ lw     $t9, GOT_text($gp)
 /* 0914 */ lw     $a0, 0x38($sp)
 /* 0918 */ or     $a1, $s0, $zero
-/* 091C */ addiu  $t9, $t9, %lo(WL_LevelControl_func_460)
+/* 091C */ addiu  $t9, $t9, %lo(WL_LevelControl_checkShipGone)
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ lw     $gp, 0x28($sp)
@@ -716,7 +719,8 @@ glabel WL_LevelControl_func_7A4
 /* 0938 */ jr     $ra
 /* 093C */ nop
 
-glabel WL_LevelControl_func_940
+# act 2: start bits, sky effects; bit 0x164 adds ten units to the player's object 0xF
+glabel WL_LevelControl_controlAct2
 /* 0940 */ lui    $gp, 0x0
 /* 0944 */ ori    $gp, $gp, 0x0
 /* 0948 */ nop
@@ -916,7 +920,8 @@ glabel WL_LevelControl_func_940
 /* 0C48 */ jr     $ra
 /* 0C4C */ nop
 
-glabel WL_LevelControl_func_C50
+# act 3: start bits and sky and light effects, once
+glabel WL_LevelControl_controlAct3
 /* 0C50 */ lui    $gp, 0x0
 /* 0C54 */ ori    $gp, $gp, 0x0
 /* 0C58 */ nop
@@ -1041,7 +1046,8 @@ glabel WL_LevelControl_func_C50
 /* 0E2C */ jr     $ra
 /* 0E30 */ nop
 
-glabel WL_LevelControl_func_E34
+# act 4: sky and light follow the number of bits set in 0x2AA-0x2AF
+glabel WL_LevelControl_controlAct4
 /* 0E34 */ lui    $gp, 0x0
 /* 0E38 */ ori    $gp, $gp, 0x0
 /* 0E3C */ nop
@@ -1236,7 +1242,8 @@ glabel WL_LevelControl_func_E34
 /* 1110 */ jr     $ra
 /* 1114 */ addiu  $sp, $sp, 0x40
 
-glabel WL_LevelControl_func_1118
+# act 5: deletes objects on bits, sends the player to warp 0x39 on bit 0x2EE
+glabel WL_LevelControl_controlAct5
 /* 1118 */ lui    $gp, 0x0
 /* 111C */ ori    $gp, $gp, 0x0
 /* 1120 */ nop
@@ -1501,7 +1508,8 @@ glabel WL_LevelControl_func_1118
 /* 14F4 */ jr     $ra
 /* 14F8 */ nop
 
-glabel WL_LevelControl_func_14FC
+# act 6: fills the player's object 0xF once, start bits
+glabel WL_LevelControl_controlAct6
 /* 14FC */ lui    $gp, 0x0
 /* 1500 */ ori    $gp, $gp, 0x0
 /* 1504 */ nop
@@ -1668,7 +1676,8 @@ glabel WL_LevelControl_func_14FC
 /* 1780 */ jr     $ra
 /* 1784 */ nop
 
-glabel WL_LevelControl_func_1788
+# act 7: start bits, countdown with bit 0x36D that beats faster, bit 0xA7 flickers
+glabel WL_LevelControl_controlAct7
 /* 1788 */ lui    $gp, 0x0
 /* 178C */ ori    $gp, $gp, 0x0
 /* 1790 */ nop

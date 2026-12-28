@@ -46,7 +46,7 @@ glabel GPSH_Colrise_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(GPSH_Colrise_func_364)
+/* 0030 */ addiu  $t6, $t6, %lo(GPSH_Colrise_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lb     $t7, 0x18($a1)
 /* 003C */ sll    $t8, $t7, 8
@@ -284,7 +284,8 @@ glabel GPSH_Colrise_getStateSize
 /* 035C */ jr     $ra
 /* 0360 */ nop
 
-glabel GPSH_Colrise_func_364
+# Only sets two fields of the sequence.
+glabel GPSH_Colrise_seqCallback
 /* 0364 */ sw     $a0, 0x0($sp)
 /* 0368 */ sw     $a1, 0x4($sp)
 /* 036C */ sw     $a3, 0xC($sp)

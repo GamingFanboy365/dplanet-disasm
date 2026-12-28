@@ -25,8 +25,8 @@ got_import D_8008C958, 0x28
 dll_gp_relocs
     .word CCbeacon_setup
     .word CCbeacon_control
-    .word CCbeacon_func_234
-    .word CCbeacon_func_308
+    .word CCbeacon_seqCallback
+    .word CCbeacon_scrollTexture
 dll_data_relocs
 dll_got_end
 
@@ -57,7 +57,7 @@ glabel CCbeacon_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lhu    $t9, 0xB0($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(CCbeacon_func_234)
+/* 004C */ addiu  $t8, $t8, %lo(CCbeacon_seqCallback)
 /* 0050 */ ori    $t0, $t9, 0x6000
 /* 0054 */ sh     $t7, 0x0($a2)
 /* 0058 */ sw     $t8, 0xBC($a2)
@@ -91,7 +91,7 @@ glabel CCbeacon_control
 /* 00BC */ lw     $t9, GOT_text($gp)
 /* 00C0 */ lw     $t6, 0x4C($s0)
 /* 00C4 */ lw     $s1, 0xB8($s0)
-/* 00C8 */ addiu  $t9, $t9, %lo(CCbeacon_func_308)
+/* 00C8 */ addiu  $t9, $t9, %lo(CCbeacon_scrollTexture)
 /* 00CC */ or     $a0, $s0, $zero
 /* 00D0 */ jalr   $t9
 /* 00D4 */ sw     $t6, 0x28($sp)
@@ -201,7 +201,8 @@ glabel CCbeacon_getStateSize
 /* 022C */ jr     $ra
 /* 0230 */ nop
 
-glabel CCbeacon_func_234
+# Event 1 sets the beacon's bit and takes one item off count 0x3D5.
+glabel CCbeacon_seqCallback
 /* 0234 */ lui    $gp, 0x0
 /* 0238 */ ori    $gp, $gp, 0x0
 /* 023C */ nop
@@ -218,7 +219,7 @@ glabel CCbeacon_func_234
 /* 0268 */ sw     $a3, 0x3C($sp)
 /* 026C */ lw     $t9, GOT_text($gp)
 /* 0270 */ lw     $s3, 0x4C($a0)
-/* 0274 */ addiu  $t9, $t9, %lo(CCbeacon_func_308)
+/* 0274 */ addiu  $t9, $t9, %lo(CCbeacon_scrollTexture)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lbu    $v0, 0x98($s2)
@@ -259,7 +260,8 @@ glabel CCbeacon_func_234
 /* 0300 */ jr     $ra
 /* 0304 */ addiu  $sp, $sp, 0x30
 
-glabel CCbeacon_func_308
+# Scrolls the texture at the beacon's speed.
+glabel CCbeacon_scrollTexture
 /* 0308 */ lui    $gp, 0x0
 /* 030C */ ori    $gp, $gp, 0x0
 /* 0310 */ nop

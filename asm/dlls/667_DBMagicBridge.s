@@ -29,7 +29,7 @@ dll_gp_relocs
     .word DBMagicBridge_print
     .word DBMagicBridge_func_4B4
     .word DBMagicBridge_func_620
-    .word DBMagicBridge_func_780
+    .word DBMagicBridge_updateVertices
 dll_data_relocs
 dll_got_end
 
@@ -263,7 +263,7 @@ glabel DBMagicBridge_control
 /* 0310 */ lw     $a0, 0x38($sp)
 /* 0314 */ lw     $a1, 0x30($sp)
 /* 0318 */ lw     $t9, GOT_text($gp)
-/* 031C */ addiu  $t9, $t9, %lo(DBMagicBridge_func_780)
+/* 031C */ addiu  $t9, $t9, %lo(DBMagicBridge_updateVertices)
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $t8, 0x30($sp)
@@ -479,7 +479,7 @@ glabel DBMagicBridge_func_4B4
 /* 05F0 */ lw     $t9, GOT_text($gp)
 /* 05F4 */ lw     $a0, 0x28($sp)
 /* 05F8 */ or     $a1, $a3, $zero
-/* 05FC */ addiu  $t9, $t9, %lo(DBMagicBridge_func_780)
+/* 05FC */ addiu  $t9, $t9, %lo(DBMagicBridge_updateVertices)
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
 /* 0608 */ lw     $gp, 0x18($sp)
@@ -586,7 +586,8 @@ glabel DBMagicBridge_func_620
 /* 0778 */ jr     $ra
 /* 077C */ addiu  $sp, $sp, 0x28
 
-glabel DBMagicBridge_func_780
+# waves the bridge's vertices sideways and sets the alpha of each part
+glabel DBMagicBridge_updateVertices
 /* 0780 */ lui    $gp, 0x0
 /* 0784 */ ori    $gp, $gp, 0x0
 /* 0788 */ nop

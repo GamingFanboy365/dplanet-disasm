@@ -40,7 +40,7 @@ dll_gp_relocs
     .word CCSH_Shrine_control
     .word CCSH_Shrine_print
     .word CCSH_Shrine_free
-    .word CCSH_Shrine_func_D90
+    .word CCSH_Shrine_seqCallback
     .word CCSH_Shrine_func_1194
 dll_data_relocs
 dll_got_end
@@ -83,7 +83,7 @@ glabel CCSH_Shrine_setup
 /* 0068 */ sb     $zero, 0x10($s0)
 /* 006C */ sh     $zero, 0x2($s0)
 /* 0070 */ sb     $zero, 0xE($s0)
-/* 0074 */ addiu  $t8, $t8, %lo(CCSH_Shrine_func_D90)
+/* 0074 */ addiu  $t8, $t8, %lo(CCSH_Shrine_seqCallback)
 /* 0078 */ sw     $t8, 0xBC($s1)
 /* 007C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0080 */ or     $a0, $s1, $zero
@@ -972,7 +972,8 @@ glabel CCSH_Shrine_getStateSize
 /* 0D88 */ jr     $ra
 /* 0D8C */ nop
 
-glabel CCSH_Shrine_func_D90
+# Sequence events; in state 7 A goes on to state 8, B stays in 7.
+glabel CCSH_Shrine_seqCallback
 /* 0D90 */ lui    $gp, 0x0
 /* 0D94 */ ori    $gp, $gp, 0x0
 /* 0D98 */ nop

@@ -27,7 +27,7 @@ dll_gp_relocs
     .word VFP_lavapool_setup
     .word VFP_lavapool_control
     .word VFP_lavapool_print
-    .word VFP_lavapool_func_224
+    .word VFP_lavapool_updateBubble
 dll_data_relocs
 dll_got_end
 
@@ -114,7 +114,7 @@ glabel VFP_lavapool_control
 /* 0110 */ sw     $ra, 0x1C($sp)
 /* 0114 */ sw     $gp, 0x18($sp)
 /* 0118 */ lw     $t9, GOT_text($gp)
-/* 011C */ addiu  $t9, $t9, %lo(VFP_lavapool_func_224)
+/* 011C */ addiu  $t9, $t9, %lo(VFP_lavapool_updateBubble)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -199,7 +199,8 @@ glabel VFP_lavapool_func_208
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
-glabel VFP_lavapool_func_224
+# swells and shrinks with a sine, new random size and speed each time, scrolls the textures
+glabel VFP_lavapool_updateBubble
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop

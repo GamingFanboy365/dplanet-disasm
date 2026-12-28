@@ -28,7 +28,7 @@ dll_gp_relocs
     .word GP_ShrinePillar_setup
     .word GP_ShrinePillar_control
     .word GP_ShrinePillar_print
-    .word GP_ShrinePillar_func_264
+    .word GP_ShrinePillar_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -81,7 +81,7 @@ glabel GP_ShrinePillar_setup
 /* 0094 */ lw     $t2, GOT_text($gp)
 /* 0098 */ or     $a0, $a3, $zero
 /* 009C */ lbu    $t0, 0x1F($t9)
-/* 00A0 */ addiu  $t2, $t2, %lo(GP_ShrinePillar_func_264)
+/* 00A0 */ addiu  $t2, $t2, %lo(GP_ShrinePillar_seqCallback)
 /* 00A4 */ sw     $t2, 0xBC($a3)
 /* 00A8 */ sll    $t1, $t0, 8
 /* 00AC */ sh     $t1, 0x0($a3)
@@ -218,7 +218,8 @@ glabel GP_ShrinePillar_getStateSize
 /* 025C */ jr     $ra
 /* 0260 */ nop
 
-glabel GP_ShrinePillar_func_264
+# set as the object's sequence callback; steps the pillar's state on game bits, sequence events and hits
+glabel GP_ShrinePillar_seqCallback
 /* 0264 */ lui    $gp, 0x0
 /* 0268 */ ori    $gp, $gp, 0x0
 /* 026C */ nop

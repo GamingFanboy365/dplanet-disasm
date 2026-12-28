@@ -31,7 +31,7 @@ dll_gp_relocs
     .word CChightop_setup
     .word CChightop_control
     .word CChightop_print
-    .word CChightop_func_6BC
+    .word CChightop_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel CChightop_setup
 /* 0034 */ sll    $t7, $t6, 8
 /* 0038 */ sh     $t7, 0x0($a0)
 /* 003C */ lbu    $t8, 0x19($a1)
-/* 0040 */ addiu  $t2, $t2, %lo(CChightop_func_6BC)
+/* 0040 */ addiu  $t2, $t2, %lo(CChightop_seqCallback)
 /* 0044 */ sll    $t9, $t8, 8
 /* 0048 */ sh     $t9, 0x2($a0)
 /* 004C */ lbu    $t0, 0x18($a1)
@@ -514,7 +514,8 @@ glabel CChightop_getStateSize
 /* 06B4 */ jr     $ra
 /* 06B8 */ nop
 
-glabel CChightop_func_6BC
+# Runs the normal control during sequences.
+glabel CChightop_seqCallback
 /* 06BC */ lui    $gp, 0x0
 /* 06C0 */ ori    $gp, $gp, 0x0
 /* 06C4 */ nop

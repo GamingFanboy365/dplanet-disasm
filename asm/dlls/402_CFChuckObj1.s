@@ -39,7 +39,7 @@ dll_gp_relocs
     .word CFChuckObj1_update
     .word CFChuckObj1_print
     .word CFChuckObj1_free
-    .word CFChuckObj1_func_9A0
+    .word CFChuckObj1_destroy
 dll_data_relocs
 dll_got_end
 
@@ -459,7 +459,7 @@ glabel CFChuckObj1_control
 /* 0600 */ lw     $t9, GOT_text($gp)
 /* 0604 */ lw     $t4, 0x7C($sp)
 /* 0608 */ or     $a0, $s0, $zero
-/* 060C */ addiu  $t9, $t9, %lo(CFChuckObj1_func_9A0)
+/* 060C */ addiu  $t9, $t9, %lo(CFChuckObj1_destroy)
 /* 0610 */ or     $a1, $s2, $zero
 /* 0614 */ jalr   $t9
 /* 0618 */ lh     $a2, 0x1A($t4)
@@ -631,7 +631,7 @@ glabel CFChuckObj1_update
 /* 086C */ lw     $t9, GOT_text($gp)
 /* 0870 */ lw     $a1, 0x28($sp)
 /* 0874 */ or     $a2, $zero, $zero
-/* 0878 */ addiu  $t9, $t9, %lo(CFChuckObj1_func_9A0)
+/* 0878 */ addiu  $t9, $t9, %lo(CFChuckObj1_destroy)
 /* 087C */ jalr   $t9
 /* 0880 */ nop
 /* 0884 */ lw     $gp, 0x18($sp)
@@ -720,7 +720,8 @@ glabel CFChuckObj1_getStateSize
 /* 0998 */ jr     $ra
 /* 099C */ nop
 
-glabel CFChuckObj1_func_9A0
+# Hits off, leaves group 0x24, notes its placement id in a list; with break sound and effect if asked.
+glabel CFChuckObj1_destroy
 /* 09A0 */ lui    $gp, 0x0
 /* 09A4 */ ori    $gp, $gp, 0x0
 /* 09A8 */ nop

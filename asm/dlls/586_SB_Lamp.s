@@ -38,7 +38,7 @@ got_import dllFree, 0x5C
 dll_gp_relocs
     .word SB_Lamp_setup
     .word SB_Lamp_control
-    .word SB_Lamp_func_130
+    .word SB_Lamp_seqCallback
     .word SB_Lamp_print
     .word SB_Lamp_free
 dll_data_relocs
@@ -85,7 +85,7 @@ glabel SB_Lamp_setup
 /* 0078 */ sw     $zero, 0x4($v0)
 /* 007C */ swc1   $f4, 0x24($v0)
 /* 0080 */ swc1   $f6, 0x1C($v0)
-/* 0084 */ addiu  $t7, $t7, %lo(SB_Lamp_func_130)
+/* 0084 */ addiu  $t7, $t7, %lo(SB_Lamp_seqCallback)
 /* 0088 */ sw     $t7, 0xBC($a3)
 /* 008C */ lw     $t9, GOT_dllLoadActual($gp)
 /* 0090 */ addiu  $a0, $zero, 0x1003
@@ -136,7 +136,8 @@ glabel SB_Lamp_update
 /* 0128 */ jr     $ra
 /* 012C */ nop
 
-glabel SB_Lamp_func_130
+# sequence callback; light by the player's distance, glow drawn if the depth buffer shows it is not hidden
+glabel SB_Lamp_seqCallback
 /* 0130 */ lui    $gp, 0x0
 /* 0134 */ ori    $gp, $gp, 0x0
 /* 0138 */ nop

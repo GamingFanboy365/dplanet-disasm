@@ -41,8 +41,8 @@ dll_gp_relocs
     .word NWSH_Shrine_control
     .word NWSH_Shrine_print
     .word NWSH_Shrine_free
-    .word NWSH_Shrine_func_C10
-    .word NWSH_Shrine_func_1084
+    .word NWSH_Shrine_seqCallback
+    .word NWSH_Shrine_handleMessages
 dll_data_relocs
 dll_got_end
 
@@ -83,7 +83,7 @@ glabel NWSH_Shrine_setup
 /* 0064 */ sb     $zero, 0x12($s0)
 /* 0068 */ sb     $zero, 0x13($s0)
 /* 006C */ sh     $zero, 0x2($s0)
-/* 0070 */ addiu  $t8, $t8, %lo(NWSH_Shrine_func_C10)
+/* 0070 */ addiu  $t8, $t8, %lo(NWSH_Shrine_seqCallback)
 /* 0074 */ sw     $t8, 0xBC($s1)
 /* 0078 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 007C */ or     $a0, $s1, $zero
@@ -202,7 +202,7 @@ glabel NWSH_Shrine_control
 /* 0234 */ lwc1   $f6, 0xC($a0)
 /* 0238 */ lwc1   $f8, 0x10($a0)
 /* 023C */ lwc1   $f10, 0x14($a0)
-/* 0240 */ addiu  $t9, $t9, %lo(NWSH_Shrine_func_1084)
+/* 0240 */ addiu  $t9, $t9, %lo(NWSH_Shrine_handleMessages)
 /* 0244 */ swc1   $f6, 0x18($a0)
 /* 0248 */ swc1   $f8, 0x1C($a0)
 /* 024C */ jalr   $t9
@@ -878,7 +878,8 @@ glabel NWSH_Shrine_getStateSize
 /* 0C08 */ jr     $ra
 /* 0C0C */ nop
 
-glabel NWSH_Shrine_func_C10
+# Sequence events; in state 3 shakes the camera at random and checks bits 0x5BE and 0x1CB.
+glabel NWSH_Shrine_seqCallback
 /* 0C10 */ lui    $gp, 0x0
 /* 0C14 */ ori    $gp, $gp, 0x0
 /* 0C18 */ nop
@@ -893,7 +894,7 @@ glabel NWSH_Shrine_func_C10
 /* 0C3C */ addiu  $t6, $zero, -0x1
 /* 0C40 */ sh     $t6, 0x7A($a2)
 /* 0C44 */ sb     $zero, 0x62($a2)
-/* 0C48 */ addiu  $t9, $t9, %lo(NWSH_Shrine_func_1084)
+/* 0C48 */ addiu  $t9, $t9, %lo(NWSH_Shrine_handleMessages)
 /* 0C4C */ sw     $a2, 0x30($sp)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ sw     $a0, 0x28($sp)
@@ -1189,7 +1190,8 @@ glabel NWSH_Shrine_func_C10
 /* 107C */ jr     $ra
 /* 1080 */ nop
 
-glabel NWSH_Shrine_func_1084
+# Messages 0x30005 and 0x30006 set field 0x06 to -3 or 16.
+glabel NWSH_Shrine_handleMessages
 /* 1084 */ lui    $gp, 0x0
 /* 1088 */ ori    $gp, $gp, 0x0
 /* 108C */ nop

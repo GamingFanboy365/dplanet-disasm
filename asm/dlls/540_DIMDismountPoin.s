@@ -12,8 +12,8 @@ dll_export DIMDismountPoin_print  # 3
 dll_export DIMDismountPoin_free  # 4
 dll_export DIMDismountPoin_getModelFlags  # 5
 dll_export DIMDismountPoin_getStateSize  # 6
-dll_export DIMDismountPoin_func_1CC  # 7
-dll_export DIMDismountPoin_func_28C  # 8
+dll_export DIMDismountPoin_playSide  # 7
+dll_export DIMDismountPoin_playOtherSide  # 8
 dll_header_end
 
 dll_got
@@ -28,8 +28,8 @@ dll_gp_relocs
     .word DIMDismountPoin_setup
     .word DIMDismountPoin_print
     .word DIMDismountPoin_free
-    .word DIMDismountPoin_func_1CC
-    .word DIMDismountPoin_func_28C
+    .word DIMDismountPoin_playSide
+    .word DIMDismountPoin_playOtherSide
 dll_data_relocs
 dll_got_end
 
@@ -176,8 +176,9 @@ glabel DIMDismountPoin_getStateSize
 /* 01C4 */ jr     $ra
 /* 01C8 */ nop
 
+# Plays sequence 0 or 1 by the side of the plane the player is on; returns it.
 # export 7
-glabel DIMDismountPoin_func_1CC
+glabel DIMDismountPoin_playSide
 /* 01CC */ lui    $gp, 0x0
 /* 01D0 */ ori    $gp, $gp, 0x0
 /* 01D4 */ nop
@@ -228,8 +229,9 @@ glabel DIMDismountPoin_func_1CC
 /* 0284 */ jr     $ra
 /* 0288 */ nop
 
+# Plays sequence 2 or 3 for the opposite side.
 # export 8
-glabel DIMDismountPoin_func_28C
+glabel DIMDismountPoin_playOtherSide
 /* 028C */ lui    $gp, 0x0
 /* 0290 */ ori    $gp, $gp, 0x0
 /* 0294 */ nop

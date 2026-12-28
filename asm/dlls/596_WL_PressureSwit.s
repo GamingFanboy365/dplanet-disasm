@@ -57,7 +57,7 @@ glabel WL_PressureSwit_setup
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $v1, 0xB8($a2)
-/* 0044 */ addiu  $t6, $t6, %lo(WL_PressureSwit_func_678)
+/* 0044 */ addiu  $t6, $t6, %lo(WL_PressureSwit_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a2)
 /* 004C */ lb     $t7, 0x18($a1)
 /* 0050 */ sll    $t8, $t7, 8
@@ -497,7 +497,8 @@ glabel WL_PressureSwit_getStateSize
 /* 0670 */ jr     $ra
 /* 0674 */ nop
 
-glabel WL_PressureSwit_func_678
+# sequence callback; only sets the flags
+glabel WL_PressureSwit_seqCallback
 /* 0678 */ sw     $a0, 0x0($sp)
 /* 067C */ sw     $a1, 0x4($sp)
 /* 0680 */ sw     $a3, 0xC($sp)

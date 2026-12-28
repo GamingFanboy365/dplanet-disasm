@@ -34,8 +34,8 @@ dll_gp_relocs
     .word IMIcicle_control
     .word IMIcicle_print
     .word IMIcicle_free
-    .word IMIcicle_func_83C
-    .word IMIcicle_func_940
+    .word IMIcicle_findFloor
+    .word IMIcicle_isUnder
 dll_data_relocs
 dll_got_end
 
@@ -189,7 +189,7 @@ glabel IMIcicle_control
 /* 020C */ lw     $t9, GOT_text($gp)
 /* 0210 */ or     $a0, $s0, $zero
 /* 0214 */ sw     $v1, 0x50($sp)
-/* 0218 */ addiu  $t9, $t9, %lo(IMIcicle_func_83C)
+/* 0218 */ addiu  $t9, $t9, %lo(IMIcicle_findFloor)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $v1, 0x50($sp)
@@ -359,7 +359,7 @@ glabel IMIcicle_control
 /* 0484 */ or     $a0, $s0, $zero
 /* 0488 */ or     $a1, $v0, $zero
 /* 048C */ lw     $t9, GOT_text($gp)
-/* 0490 */ addiu  $t9, $t9, %lo(IMIcicle_func_940)
+/* 0490 */ addiu  $t9, $t9, %lo(IMIcicle_isUnder)
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
 /* 049C */ lw     $gp, 0x28($sp)
@@ -623,7 +623,8 @@ glabel IMIcicle_getStateSize
 /* 0834 */ jr     $ra
 /* 0838 */ nop
 
-glabel IMIcicle_func_83C
+# Height of the next ground more than 20 units below, sets flag 0x0E.
+glabel IMIcicle_findFloor
 /* 083C */ lui    $gp, 0x0
 /* 0840 */ ori    $gp, $gp, 0x0
 /* 0844 */ nop
@@ -695,7 +696,8 @@ glabel IMIcicle_func_83C
 /* 0938 */ jr     $ra
 /* 093C */ nop
 
-glabel IMIcicle_func_940
+# True if an object is within the trigger radius and at most 100 units below.
+glabel IMIcicle_isUnder
 /* 0940 */ lui    $gp, 0x0
 /* 0944 */ ori    $gp, $gp, 0x0
 /* 0948 */ nop

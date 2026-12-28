@@ -48,11 +48,11 @@ dll_gp_relocs
     .word GPBoneHead_control
     .word GPBoneHead_print
     .word GPBoneHead_free
-    .word GPBoneHead_func_41C
-    .word GPBoneHead_func_6E8
-    .word GPBoneHead_func_F18
-    .word GPBoneHead_func_1110
-    .word GPBoneHead_func_1460
+    .word GPBoneHead_seqCallback
+    .word GPBoneHead_updateAwake
+    .word GPBoneHead_spawnBoneDust
+    .word GPBoneHead_updateBoneDust
+    .word GPBoneHead_playAnimEvents
 dll_data_relocs
 dll_got_end
 
@@ -95,7 +95,7 @@ glabel GPBoneHead_setup
 /* 0070 */ lw     $t1, GOT_text($gp)
 /* 0074 */ sb     $zero, 0x8FC($s0)
 /* 0078 */ lw     $at, GOT_ro($gp)
-/* 007C */ addiu  $t1, $t1, %lo(GPBoneHead_func_41C)
+/* 007C */ addiu  $t1, $t1, %lo(GPBoneHead_seqCallback)
 /* 0080 */ sw     $t1, 0xBC($a2)
 /* 0084 */ lb     $t2, 0x18($a1)
 /* 0088 */ addiu  $t4, $zero, 0x6
@@ -167,7 +167,7 @@ glabel GPBoneHead_control
 /* 0180 */ sw     $ra, 0x1C($sp)
 /* 0184 */ sw     $gp, 0x18($sp)
 /* 0188 */ lw     $t9, GOT_text($gp)
-/* 018C */ addiu  $t9, $t9, %lo(GPBoneHead_func_6E8)
+/* 018C */ addiu  $t9, $t9, %lo(GPBoneHead_updateAwake)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x18($sp)
@@ -354,7 +354,8 @@ glabel GPBoneHead_getStateSize
 /* 0414 */ jr     $ra
 /* 0418 */ nop
 
-glabel GPBoneHead_func_41C
+# Events: 2 create bone dust, 3 end when it is all taken, 4 give what was drawn.
+glabel GPBoneHead_seqCallback
 /* 041C */ lui    $gp, 0x0
 /* 0420 */ ori    $gp, $gp, 0x0
 /* 0424 */ nop
@@ -429,7 +430,7 @@ glabel GPBoneHead_func_41C
 /* 0528 */ lw     $t9, GOT_text($gp)
 /* 052C */ or     $a0, $s5, $zero
 /* 0530 */ addiu  $a1, $s2, 0x50C
-/* 0534 */ addiu  $t9, $t9, %lo(GPBoneHead_func_F18)
+/* 0534 */ addiu  $t9, $t9, %lo(GPBoneHead_spawnBoneDust)
 /* 0538 */ jalr   $t9
 /* 053C */ addiu  $a2, $s2, 0x524
 /* 0540 */ lbu    $t5, 0x9D($s0)
@@ -443,7 +444,7 @@ glabel GPBoneHead_func_41C
 /* 055C */ lw     $t9, GOT_text($gp)
 /* 0560 */ addiu  $a0, $s2, 0x50C
 /* 0564 */ lw     $a1, 0x90C($s2)
-/* 0568 */ addiu  $t9, $t9, %lo(GPBoneHead_func_13AC)
+/* 0568 */ addiu  $t9, $t9, %lo(GPBoneHead_isAllTaken)
 /* 056C */ jalr   $t9
 /* 0570 */ nop
 /* 0574 */ beqz   $v0, .L588
@@ -529,7 +530,7 @@ glabel GPBoneHead_func_41C
 /* 0688 */ lw     $t9, GOT_text($gp)
 /* 068C */ addiu  $t3, $zero, 0x6
 /* 0690 */ sw     $t3, 0x14($sp)
-/* 0694 */ addiu  $t9, $t9, %lo(GPBoneHead_func_1110)
+/* 0694 */ addiu  $t9, $t9, %lo(GPBoneHead_updateBoneDust)
 /* 0698 */ or     $a0, $s5, $zero
 /* 069C */ addiu  $a1, $s2, 0x50C
 /* 06A0 */ addiu  $a2, $zero, 0x500
@@ -552,7 +553,8 @@ glabel GPBoneHead_func_41C
 /* 06E0 */ jr     $ra
 /* 06E4 */ addiu  $sp, $sp, 0x78
 
-glabel GPBoneHead_func_6E8
+# Eyes glow and it wakes or sleeps by day and time; draws a random gift when activated.
+glabel GPBoneHead_updateAwake
 /* 06E8 */ lui    $gp, 0x0
 /* 06EC */ ori    $gp, $gp, 0x0
 /* 06F0 */ nop
@@ -1060,7 +1062,7 @@ glabel GPBoneHead_func_6E8
 /* 0E50 */ lw     $t9, GOT_text($gp)
 /* 0E54 */ lw     $a2, GOT_data($gp)
 /* 0E58 */ or     $a0, $s1, $zero
-/* 0E5C */ addiu  $t9, $t9, %lo(GPBoneHead_func_1460)
+/* 0E5C */ addiu  $t9, $t9, %lo(GPBoneHead_playAnimEvents)
 /* 0E60 */ addiu  $a1, $sp, 0x44
 /* 0E64 */ jalr   $t9
 /* 0E68 */ addiu  $a2, $a2, %lo(data_0)
@@ -1110,7 +1112,8 @@ glabel GPBoneHead_func_6E8
 /* 0F10 */ jr     $ra
 /* 0F14 */ addiu  $sp, $sp, 0x80
 
-glabel GPBoneHead_func_F18
+# Creates six BoneDust objects around it.
+glabel GPBoneHead_spawnBoneDust
 /* 0F18 */ lui    $gp, 0x0
 /* 0F1C */ ori    $gp, $gp, 0x0
 /* 0F20 */ nop
@@ -1240,7 +1243,8 @@ glabel GPBoneHead_func_F18
 /* 1108 */ jr     $ra
 /* 110C */ addiu  $sp, $sp, 0xB8
 
-glabel GPBoneHead_func_1110
+# Turns the bone dust around it; particles on the player when one is taken.
+glabel GPBoneHead_updateBoneDust
 /* 1110 */ lui    $gp, 0x0
 /* 1114 */ ori    $gp, $gp, 0x0
 /* 1118 */ nop
@@ -1416,7 +1420,8 @@ glabel GPBoneHead_func_1110
 /* 13A4 */ jr     $ra
 /* 13A8 */ addiu  $sp, $sp, 0xB8
 
-glabel GPBoneHead_func_13AC
+# True when no object of the list is left.
+glabel GPBoneHead_isAllTaken
 /* 13AC */ addiu  $a1, $a1, -0x1
 /* 13B0 */ beqz   $a1, .L1454
 /* 13B4 */ andi   $a2, $a1, 0x3
@@ -1472,7 +1477,8 @@ glabel GPBoneHead_func_13AC
 /* 1458 */ jr     $ra
 /* 145C */ nop
 
-glabel GPBoneHead_func_1460
+# Plays the sounds of the animation events; returns the last step event.
+glabel GPBoneHead_playAnimEvents
 /* 1460 */ lui    $gp, 0x0
 /* 1464 */ ori    $gp, $gp, 0x0
 /* 1468 */ nop

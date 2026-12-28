@@ -25,7 +25,7 @@ dll_gp_relocs
     .word WLseqobject_setup
     .word WLseqobject_control
     .word WLseqobject_print
-    .word WLseqobject_func_328
+    .word WLseqobject_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -51,7 +51,7 @@ glabel WLseqobject_setup
 /* 002C */ lw     $t8, GOT_text($gp)
 /* 0030 */ addiu  $t9, $zero, 0x14
 /* 0034 */ sll    $t7, $t6, 8
-/* 0038 */ addiu  $t8, $t8, %lo(WLseqobject_func_328)
+/* 0038 */ addiu  $t8, $t8, %lo(WLseqobject_seqCallback)
 /* 003C */ sh     $t7, 0x0($a0)
 /* 0040 */ sw     $t8, 0xBC($a0)
 /* 0044 */ sw     $t9, 0xE0($a0)
@@ -274,7 +274,8 @@ glabel WLseqobject_getStateSize
 /* 0320 */ jr     $ra
 /* 0324 */ nop
 
-glabel WLseqobject_func_328
+# sequence callback; event 1 flips a byte
+glabel WLseqobject_seqCallback
 /* 0328 */ lui    $gp, 0x0
 /* 032C */ ori    $gp, $gp, 0x0
 /* 0330 */ nop

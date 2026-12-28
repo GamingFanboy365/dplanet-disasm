@@ -34,8 +34,8 @@ got_import sinCosF_B, 0x4C
 dll_gp_relocs
     .word SHspore_setup
     .word SHspore_control
-    .word SHspore_func_750
-    .word SHspore_func_A00
+    .word SHspore_updateDrift
+    .word SHspore_startGust
     .word SHspore_free
 dll_data_relocs
 dll_got_end
@@ -254,7 +254,7 @@ glabel SHspore_control
 /* 0308 */ lw     $t9, GOT_text($gp)
 /* 030C */ or     $a0, $s2, $zero
 /* 0310 */ or     $a1, $s3, $zero
-/* 0314 */ addiu  $t9, $t9, %lo(SHspore_func_750)
+/* 0314 */ addiu  $t9, $t9, %lo(SHspore_updateDrift)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x38($sp)
@@ -275,7 +275,7 @@ glabel SHspore_control
 /* 035C */ lw     $t9, GOT_text($gp)
 /* 0360 */ or     $a0, $s2, $zero
 /* 0364 */ or     $a1, $s3, $zero
-/* 0368 */ addiu  $t9, $t9, %lo(SHspore_func_A00)
+/* 0368 */ addiu  $t9, $t9, %lo(SHspore_startGust)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ mtc1   $zero, $f12
@@ -538,7 +538,8 @@ glabel SHspore_control
 /* 0748 */ jr     $ra
 /* 074C */ addiu  $sp, $sp, 0x58
 
-glabel SHspore_func_750
+# Random heading inside the allowed angle and speed 0.5 to 1.0, reached slowly.
+glabel SHspore_updateDrift
 /* 0750 */ lui    $gp, 0x0
 /* 0754 */ ori    $gp, $gp, 0x0
 /* 0758 */ nop
@@ -723,7 +724,8 @@ glabel SHspore_func_750
 /* 09F8 */ jr     $ra
 /* 09FC */ addiu  $sp, $sp, 0x30
 
-glabel SHspore_func_A00
+# Random time, heading and strength (0.9 to 1.3) of a gust.
+glabel SHspore_startGust
 /* 0A00 */ lui    $gp, 0x0
 /* 0A04 */ ori    $gp, $gp, 0x0
 /* 0A08 */ nop

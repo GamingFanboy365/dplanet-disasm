@@ -36,8 +36,8 @@ dll_gp_relocs
     .word generalscales_control
     .word generalscales_print
     .word generalscales_free
-    .word generalscales_func_548
-    .word generalscales_func_75C
+    .word generalscales_handleSeqCommand
+    .word generalscales_drawBeam
 dll_data_relocs
 dll_got_end
 
@@ -184,7 +184,7 @@ glabel generalscales_control
 /* 01F4 */ sw     $v0, 0x4C($sp)
 /* 01F8 */ lw     $a0, 0x50($sp)
 /* 01FC */ lw     $t9, GOT_text($gp)
-/* 0200 */ addiu  $t9, $t9, %lo(generalscales_func_548)
+/* 0200 */ addiu  $t9, $t9, %lo(generalscales_handleSeqCommand)
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ lw     $t3, 0x4C($sp)
@@ -306,7 +306,7 @@ glabel generalscales_print
 /* 03A8 */ lw     $t9, GOT_text($gp)
 /* 03AC */ lw     $t7, 0x38($sp)
 /* 03B0 */ lw     $a1, 0x2C($sp)
-/* 03B4 */ addiu  $t9, $t9, %lo(generalscales_func_75C)
+/* 03B4 */ addiu  $t9, $t9, %lo(generalscales_drawBeam)
 /* 03B8 */ lw     $a2, 0x30($sp)
 /* 03BC */ lw     $a3, 0x34($sp)
 /* 03C0 */ jalr   $t9
@@ -423,7 +423,8 @@ glabel generalscales_getStateSize
 /* 0540 */ jr     $ra
 /* 0544 */ nop
 
-glabel generalscales_func_548
+# reads the command 0-4 of the sequence record (0x8D): starts, opens or closes the light with sounds
+glabel generalscales_handleSeqCommand
 /* 0548 */ lui    $gp, 0x0
 /* 054C */ ori    $gp, $gp, 0x0
 /* 0550 */ nop
@@ -564,7 +565,8 @@ glabel generalscales_func_548
 /* 0754 */ jr     $ra
 /* 0758 */ addiu  $sp, $sp, 0x38
 
-glabel generalscales_func_75C
+# draws two mirrored cones of light whose length bss_0 grows or shrinks, and particles at the ends
+glabel generalscales_drawBeam
 /* 075C */ lui    $gp, 0x0
 /* 0760 */ ori    $gp, $gp, 0x0
 /* 0764 */ nop

@@ -27,8 +27,8 @@ dll_gp_relocs
     .word VFP_PodiumPoint_setup
     .word VFP_PodiumPoint_control
     .word VFP_PodiumPoint_update
-    .word VFP_PodiumPoint_func_1B8
-    .word VFP_PodiumPoint_func_324
+    .word VFP_PodiumPoint_checkItem
+    .word VFP_PodiumPoint_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -54,7 +54,7 @@ glabel VFP_PodiumPoint_setup
 /* 002C */ lw     $t8, GOT_text($gp)
 /* 0030 */ lw     $v0, 0xB8($a0)
 /* 0034 */ sll    $t7, $t6, 8
-/* 0038 */ addiu  $t8, $t8, %lo(VFP_PodiumPoint_func_324)
+/* 0038 */ addiu  $t8, $t8, %lo(VFP_PodiumPoint_seqCallback)
 /* 003C */ sh     $t7, 0x0($a0)
 /* 0040 */ sw     $t8, 0xBC($a0)
 /* 0044 */ lh     $t9, 0x1E($a1)
@@ -113,7 +113,7 @@ glabel VFP_PodiumPoint_control
 .L100:
 /* 0100 */ lw     $t9, GOT_text($gp)
 /* 0104 */ lw     $a0, 0x20($sp)
-/* 0108 */ addiu  $t9, $t9, %lo(VFP_PodiumPoint_func_1B8)
+/* 0108 */ addiu  $t9, $t9, %lo(VFP_PodiumPoint_checkItem)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x18($sp)
@@ -174,7 +174,8 @@ glabel VFP_PodiumPoint_getStateSize
 /* 01B0 */ jr     $ra
 /* 01B4 */ nop
 
-glabel VFP_PodiumPoint_func_1B8
+# starts sequence 0 and sets its bit when the item for the act is used within 100
+glabel VFP_PodiumPoint_checkItem
 /* 01B8 */ lui    $gp, 0x0
 /* 01BC */ ori    $gp, $gp, 0x0
 /* 01C0 */ nop
@@ -270,7 +271,8 @@ glabel VFP_PodiumPoint_func_1B8
 /* 031C */ jr     $ra
 /* 0320 */ addiu  $sp, $sp, 0x38
 
-glabel VFP_PodiumPoint_func_324
+# sequence callback; event 1 sets bit 0x514, 0x515 or 0x516 by the act
+glabel VFP_PodiumPoint_seqCallback
 /* 0324 */ lui    $gp, 0x0
 /* 0328 */ ori    $gp, $gp, 0x0
 /* 032C */ nop

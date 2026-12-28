@@ -26,7 +26,7 @@ dll_gp_relocs
     .word NWtree_setup
     .word NWtree_control
     .word NWtree_print
-    .word NWtree_func_2CC
+    .word NWtree_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -67,7 +67,7 @@ glabel NWtree_setup
 /* 0068 */ lw     $a3, 0x2C($sp)
 /* 006C */ lw     $t6, GOT_text($gp)
 /* 0070 */ lw     $v1, 0x24($sp)
-/* 0074 */ addiu  $t6, $t6, %lo(NWtree_func_2CC)
+/* 0074 */ addiu  $t6, $t6, %lo(NWtree_seqCallback)
 /* 0078 */ sw     $t6, 0xBC($a2)
 /* 007C */ lb     $t7, 0x18($a3)
 /* 0080 */ sll    $t8, $t7, 8
@@ -244,7 +244,8 @@ glabel NWtree_getStateSize
 /* 02C4 */ jr     $ra
 /* 02C8 */ nop
 
-glabel NWtree_func_2CC
+# Events 1 to 3 emit snow and splinter particles, by kind of tree.
+glabel NWtree_seqCallback
 /* 02CC */ lui    $gp, 0x0
 /* 02D0 */ ori    $gp, $gp, 0x0
 /* 02D4 */ nop

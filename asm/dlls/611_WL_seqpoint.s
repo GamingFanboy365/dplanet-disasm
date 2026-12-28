@@ -27,7 +27,7 @@ dll_gp_relocs
     .word WL_seqpoint_setup
     .word WL_seqpoint_control
     .word WL_seqpoint_print
-    .word WL_seqpoint_func_4B4
+    .word WL_seqpoint_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -51,7 +51,7 @@ glabel WL_seqpoint_setup
 /* 0024 */ sw     $a2, 0x8($sp)
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
-/* 0030 */ addiu  $t6, $t6, %lo(WL_seqpoint_func_4B4)
+/* 0030 */ addiu  $t6, $t6, %lo(WL_seqpoint_seqCallback)
 /* 0034 */ sw     $t6, 0xBC($a0)
 /* 0038 */ lb     $t7, 0x18($a1)
 /* 003C */ sll    $t8, $t7, 8
@@ -371,7 +371,8 @@ glabel WL_seqpoint_getStateSize
 /* 04AC */ jr     $ra
 /* 04B0 */ nop
 
-glabel WL_seqpoint_func_4B4
+# sequence callback; by the point's number events set bits and call the player's export 0xA0
+glabel WL_seqpoint_seqCallback
 /* 04B4 */ lui    $gp, 0x0
 /* 04B8 */ ori    $gp, $gp, 0x0
 /* 04BC */ nop

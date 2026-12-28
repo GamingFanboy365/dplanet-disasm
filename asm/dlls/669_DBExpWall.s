@@ -37,14 +37,14 @@ got_import objGetGroup, 0x58
 dll_gp_relocs
     .word DBExpWall_setup
     .word DBExpWall_control
-    .word DBExpWall_func_56C
+    .word DBExpWall_movePiece
     .word DBExpWall_print
     .word DBExpWall_free
-    .word DBExpWall_func_C70
-    .word DBExpWall_func_110C
-    .word DBExpWall_func_13F4
-    .word DBExpWall_func_17D4
-    .word DBExpWall_func_18EC
+    .word DBExpWall_initPiece
+    .word DBExpWall_initPieces
+    .word DBExpWall_growCrack
+    .word DBExpWall_drawCrack
+    .word DBExpWall_collectPieces
 dll_data_relocs
 dll_got_end
 
@@ -313,7 +313,7 @@ glabel DBExpWall_control
 /* 03B4 */ addu   $t8, $t8, $v0
 /* 03B8 */ sll    $t8, $t8, 3
 /* 03BC */ addu   $a1, $s2, $t8
-/* 03C0 */ addiu  $t9, $t9, %lo(DBExpWall_func_13F4)
+/* 03C0 */ addiu  $t9, $t9, %lo(DBExpWall_growCrack)
 /* 03C4 */ addiu  $a1, $a1, 0x690
 /* 03C8 */ lw     $a3, 0x1F7C($s2)
 /* 03CC */ jalr   $t9
@@ -342,7 +342,7 @@ glabel DBExpWall_control
 /* 0424 */ lw     $t9, GOT_text($gp)
 /* 0428 */ addiu  $t3, $v0, -0x1
 /* 042C */ sb     $t2, 0x1F91($s2)
-/* 0430 */ addiu  $t9, $t9, %lo(DBExpWall_func_110C)
+/* 0430 */ addiu  $t9, $t9, %lo(DBExpWall_initPieces)
 /* 0434 */ sb     $t3, 0x1F81($s2)
 /* 0438 */ or     $a0, $s0, $zero
 /* 043C */ or     $a1, $s1, $zero
@@ -386,7 +386,7 @@ glabel DBExpWall_control
 /* 04C8 */ lw     $t9, GOT_text($gp)
 /* 04CC */ sll    $t0, $t0, 4
 /* 04D0 */ addu   $a0, $s2, $t0
-/* 04D4 */ addiu  $t9, $t9, %lo(DBExpWall_func_56C)
+/* 04D4 */ addiu  $t9, $t9, %lo(DBExpWall_movePiece)
 /* 04D8 */ jalr   $t9
 /* 04DC */ addiu  $a1, $s0, 0x1F82
 /* 04E0 */ lbu    $t1, 0x1F82($s0)
@@ -432,7 +432,8 @@ glabel DBExpWall_control
 /* 0564 */ jr     $ra
 /* 0568 */ addiu  $sp, $sp, 0x30
 
-glabel DBExpWall_func_56C
+# moves and turns one piece, bounces it on the floor, fades it at the end of its time
+glabel DBExpWall_movePiece
 /* 056C */ lui    $gp, 0x0
 /* 0570 */ ori    $gp, $gp, 0x0
 /* 0574 */ nop
@@ -671,7 +672,7 @@ glabel DBExpWall_print
 /* 08D8 */ lw     $t9, GOT_text($gp)
 /* 08DC */ sw     $t6, 0x74($sp)
 /* 08E0 */ lw     $s2, 0xB8($s3)
-/* 08E4 */ addiu  $t9, $t9, %lo(DBExpWall_func_18EC)
+/* 08E4 */ addiu  $t9, $t9, %lo(DBExpWall_collectPieces)
 /* 08E8 */ addiu  $a0, $s2, 0x1F6C
 /* 08EC */ jalr   $t9
 /* 08F0 */ addiu  $a1, $s2, 0x1F7B
@@ -756,7 +757,7 @@ glabel DBExpWall_print
 /* 0A18 */ lw     $t9, GOT_text($gp)
 /* 0A1C */ or     $a0, $s3, $zero
 /* 0A20 */ or     $a1, $s6, $zero
-/* 0A24 */ addiu  $t9, $t9, %lo(DBExpWall_func_17D4)
+/* 0A24 */ addiu  $t9, $t9, %lo(DBExpWall_drawCrack)
 /* 0A28 */ or     $a2, $s7, $zero
 /* 0A2C */ jalr   $t9
 /* 0A30 */ or     $a3, $s0, $zero
@@ -855,7 +856,7 @@ glabel DBExpWall_print
 /* 0B8C */ lw     $t9, GOT_text($gp)
 /* 0B90 */ or     $a0, $s3, $zero
 /* 0B94 */ or     $a1, $s6, $zero
-/* 0B98 */ addiu  $t9, $t9, %lo(DBExpWall_func_17D4)
+/* 0B98 */ addiu  $t9, $t9, %lo(DBExpWall_drawCrack)
 /* 0B9C */ or     $a2, $s7, $zero
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ or     $a3, $s0, $zero
@@ -922,7 +923,8 @@ glabel DBExpWall_getStateSize
 /* 0C68 */ jr     $ra
 /* 0C6C */ nop
 
-glabel DBExpWall_func_C70
+# place, speed away from the blast, spin and life of one piece
+glabel DBExpWall_initPiece
 /* 0C70 */ lui    $gp, 0x0
 /* 0C74 */ ori    $gp, $gp, 0x0
 /* 0C78 */ nop
@@ -1229,7 +1231,8 @@ glabel DBExpWall_func_C70
 /* 1104 */ jr     $ra
 /* 1108 */ addiu  $sp, $sp, 0x48
 
-glabel DBExpWall_func_110C
+# centres the vertices of each piece's model and starts all pieces
+glabel DBExpWall_initPieces
 /* 110C */ lui    $gp, 0x0
 /* 1110 */ ori    $gp, $gp, 0x0
 /* 1114 */ nop
@@ -1395,7 +1398,7 @@ glabel DBExpWall_func_110C
 /* 135C */ swc1   $f4, 0x10($s0)
 /* 1360 */ swc1   $f6, 0x14($s0)
 /* 1364 */ swc1   $f8, 0x18($s0)
-/* 1368 */ addiu  $t9, $t9, %lo(DBExpWall_func_C70)
+/* 1368 */ addiu  $t9, $t9, %lo(DBExpWall_initPiece)
 /* 136C */ lw     $a0, 0x48($sp)
 /* 1370 */ or     $a1, $s0, $zero
 /* 1374 */ jalr   $t9
@@ -1434,7 +1437,8 @@ glabel DBExpWall_func_110C
 /* 13EC */ jr     $ra
 /* 13F0 */ addiu  $sp, $sp, 0x48
 
-glabel DBExpWall_func_13F4
+# grows a crack along the model's vertices that are marked by the colour (0x69, 0x78, 0x9E)
+glabel DBExpWall_growCrack
 /* 13F4 */ lui    $gp, 0x0
 /* 13F8 */ ori    $gp, $gp, 0x0
 /* 13FC */ nop
@@ -1696,7 +1700,8 @@ glabel DBExpWall_func_13F4
 /* 17CC */ jr     $ra
 /* 17D0 */ nop
 
-glabel DBExpWall_func_17D4
+# draws the triangles of the crack
+glabel DBExpWall_drawCrack
 /* 17D4 */ lui    $gp, 0x0
 /* 17D8 */ ori    $gp, $gp, 0x0
 /* 17DC */ nop
@@ -1768,7 +1773,8 @@ glabel DBExpWall_func_17D4
 /* 18E4 */ jr     $ra
 /* 18E8 */ nop
 
-glabel DBExpWall_func_18EC
+# reads the model numbers of the objects of group 0x29
+glabel DBExpWall_collectPieces
 /* 18EC */ lui    $gp, 0x0
 /* 18F0 */ ori    $gp, $gp, 0x0
 /* 18F4 */ nop

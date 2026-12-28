@@ -79,7 +79,7 @@ glabel DFP_PerchSwitch_setup
 /* 00A4 */ sb     $v0, 0x0($t2)
 /* 00A8 */ lw     $t3, GOT_text($gp)
 /* 00AC */ lhu    $t4, 0xB0($a2)
-/* 00B0 */ addiu  $t3, $t3, %lo(DFP_PerchSwitch_func_240)
+/* 00B0 */ addiu  $t3, $t3, %lo(DFP_PerchSwitch_seqCallback)
 /* 00B4 */ ori    $t5, $t4, 0x6000
 /* 00B8 */ sw     $t3, 0xBC($a2)
 /* 00BC */ sh     $t5, 0xB0($a2)
@@ -200,7 +200,8 @@ glabel DFP_PerchSwitch_getStateSize
 /* 0238 */ jr     $ra
 /* 023C */ nop
 
-glabel DFP_PerchSwitch_func_240
+# sequence callback; returns 0
+glabel DFP_PerchSwitch_seqCallback
 /* 0240 */ sw     $a0, 0x0($sp)
 /* 0244 */ sw     $a1, 0x4($sp)
 /* 0248 */ sw     $a2, 0x8($sp)

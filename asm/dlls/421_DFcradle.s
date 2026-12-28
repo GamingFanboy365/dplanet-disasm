@@ -36,7 +36,7 @@ dll_gp_relocs
     .word DFcradle_setup
     .word DFcradle_control
     .word DFcradle_print
-    .word DFcradle_func_99C
+    .word DFcradle_getZone
 dll_data_relocs
 dll_got_end
 
@@ -260,7 +260,7 @@ glabel DFcradle_control
 /* 032C */ lw     $t9, GOT_text($gp)
 /* 0330 */ lw     $a0, 0x80($sp)
 /* 0334 */ lw     $a1, 0x18($v0)
-/* 0338 */ addiu  $t9, $t9, %lo(DFcradle_func_99C)
+/* 0338 */ addiu  $t9, $t9, %lo(DFcradle_getZone)
 /* 033C */ lw     $a2, 0x20($v0)
 /* 0340 */ jalr   $t9
 /* 0344 */ addiu  $a3, $zero, 0x1
@@ -270,7 +270,7 @@ glabel DFcradle_control
 /* 0354 */ lw     $t9, GOT_text($gp)
 /* 0358 */ or     $a3, $zero, $zero
 /* 035C */ lw     $a2, 0x20($a0)
-/* 0360 */ addiu  $t9, $t9, %lo(DFcradle_func_99C)
+/* 0360 */ addiu  $t9, $t9, %lo(DFcradle_getZone)
 /* 0364 */ jalr   $t9
 /* 0368 */ lw     $a1, 0x18($a0)
 /* 036C */ lbu    $a1, 0x69($sp)
@@ -718,7 +718,8 @@ glabel DFcradle_getStateSize
 /* 0994 */ jr     $ra
 /* 0998 */ nop
 
-glabel DFcradle_func_99C
+# 0, 1 or 2: on which side of two lines across the river a position is; margin of 80 for the player.
+glabel DFcradle_getZone
 /* 099C */ lui    $gp, 0x0
 /* 09A0 */ ori    $gp, $gp, 0x0
 /* 09A4 */ nop
