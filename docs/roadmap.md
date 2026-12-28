@@ -34,9 +34,8 @@ of it, published as one patch in the BPS format: bugs repaired, Sabre as the her
   a missing call in `Tricky_setup`, is [fixed](fixed_version.md#tricky-starts-where-he-stands) as well. Left to do: the setup of seven other objects has the same gap (DLLs 280
   `SidekickBall`, 358, 369, 381, 505, 615 and 793). The longer list protects them, and no crash with them has been seen.
 * **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
-* **From start to end.** The ROM has unfinished places where the story stops. First comes a list of every step
-  of the story and where it breaks. Then each gap is closed, with unused content of the ROM where there is some. What has to be newly
-  invented is marked as ours.
+* **From start to end.** Done as far as known: the [ten places where the story breaks](story.md) are closed, with Rare's own scenes and levels where the ROM has them. Left to
+  do: a real playthrough, because each step was only tried by itself.
 * One candidate for later: the
   [finished cave of Diamond Bay](kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format) on the demo disc has the ROM's vertex format.
 * **With the newer files of the demo disc (planned).** An option that puts the newer Nintendo 64 files of the *Star Fox Adventures* demo of E3 2002 into the fixed

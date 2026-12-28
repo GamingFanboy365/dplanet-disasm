@@ -73,3 +73,121 @@
     lw         $s0, 0x18($sp)
     jr         $ra
      addiu     $sp, $sp, 0x28
+
+# Fix: The picture fades out before a warp
+# Where: core `mapWarp` 0x8004D1D4, `mapWarpUpdate` 0x8004D3C4
+# Bug: A warp with a fade starts the fade and then waits for its end. The question "is the fade at its end" was
+#   asked in the same frame, when the answer still belonged to the fade before. So the place changed
+#   at once with a hard cut, and only then the screen went black and came back.
+# Now: The question is asked from the next frame on. A warp that is under way is not started again.
+# Seen: game
+@core 8004D1D4-8004D268
+    lui    $a2, %hi(0x800B4A58)
+    lb     $a2, %lo(0x800B4A58)($a2)
+    bnez   $a2, .Lwarp_under_way
+    sll    $a2, $a0, 4
+    addiu  $sp, $sp, -0x20
+    sw     $ra, 0x14($sp)
+    sw     $a0, 0x20($sp)
+    sw     $a1, 0x24($sp)
+    lui    $a0, %hi(0x800B9724)
+    lw     $a0, %lo(0x800B9724)($a0)
+    addiu  $a1, $zero, 0x1E
+    addiu  $a3, $zero, 0x10
+    jal    queueReadFilePart
+    sw     $a0, 0x1C($sp)
+    lw     $a0, 0x1C($sp)
+    lui    $v0, %hi(0x800B4A60)
+    addiu  $v0, $v0, %lo(0x800B4A60)
+    lw     $t4, 0x0($a0)
+    lw     $t5, 0x4($a0)
+    lw     $t6, 0x8($a0)
+    lw     $t7, 0xC($a0)
+    sw     $t4, 0x0($v0)
+    sw     $t5, 0x4($v0)
+    sw     $t6, 0x8($v0)
+    sw     $t7, 0xC($v0)
+    lw     $t8, 0x20($sp)
+    lb     $t1, 0x27($sp)
+    sh     $t8, -0x4($v0)
+    sb     $t1, -0x7($v0)
+    addiu  $t9, $zero, 0x1
+    beqz   $t1, .L8004D288
+    sb     $t9, -0x8($v0)
+    addiu  $t9, $zero, -0x1
+    sb     $t9, -0x8($v0)
+    lui    $t2, %hi(gDLL_screenfade)
+@core 8004D320-8004D324
+.Lwarp_under_way:
+    jr     $ra
+@core 8004D3C4-8004D404
+    lui    $v1, %hi(0x800B4A58)
+    lb     $t7, %lo(0x800B4A58)($v1)
+    subu   $t6, $zero, $t7
+    blezl  $t7, .L8004D460
+    sb     $t6, %lo(0x800B4A58)($v1)
+    lui    $t8, %hi(gDLL_screenfade)
+    lw     $t8, %lo(gDLL_screenfade)($t8)
+    lw     $t0, 0x0($t8)
+    lw     $t9, 0x14($t0)
+    jalr   $t9
+    sw     $a2, 0x1C($sp)
+    bnez   $v0, .L8004D404
+    lw     $a2, 0x1C($sp)
+    lui    $t1, %hi(0x800B4A59)
+    lb     $t1, %lo(0x800B4A59)($t1)
+    bnez   $t1, .L8004D460
+
+# Fix: Memory: one thread at a time
+# Where: core `interruptsDisable` 0x80014E70, `interruptsEnable` 0x80014E9C; `mmAllocFromPool` 0x8001705C
+# Bug: The heap and the loading queue are guarded by a pair of functions that do nothing, because the byte that
+#   switches them on is never set. The loading thread can run in the middle of an allocation of the main
+#   thread and damage the lists. When no block was free, the guard was not even released.
+# Now: The pair raises the priority of the thread that is inside above that of the others that use the heap, and sets
+#   it back. Interrupts and sound go on.
+# Seen: code
+@core 80014E70-80014E9C
+    lui    $a0, %hi(0x80097EE0)
+    lw     $a0, %lo(0x80097EE0)($a0)
+    addiu  $sp, $sp, -0x20
+    sw     $ra, 0x14($sp)
+    lw     $v0, 0x4($a0)
+    addiu  $a1, $zero, 0xD
+    jal    0x8007CE90
+    sw     $v0, 0x18($sp)
+    lw     $ra, 0x14($sp)
+    b      .Llock_end
+    lw     $v0, 0x18($sp)
+@core 80014E9C-80014EC4
+    or     $a1, $a0, $zero
+    j      0x8007CE90
+    or     $a0, $zero, $zero
+.Llock_end:
+    jr     $ra
+    addiu  $sp, $sp, 0x20
+@core 8001705C-80017068
+    jal    0x80014E9C
+    lw     $a0, 0x38($sp)
+    or     $v0, $zero, $zero
+
+# Fix: The list of memory to be freed later can no longer run over
+# Where: core `mmFreeQueue` 0x800175D4
+# Bug: The list has room for 420 blocks and nobody checked it. The next blocks overwrite the counter of the list
+#   and the pointer to the table of loaded models behind it; the game then crashes in `ModFreeModel`.
+# Now: When the list is full the block is freed at once.
+# Seen: code
+@core 800175D4-80017610
+    lui    $a1, %hi(D_800B1798)
+    lh     $v0, %lo(D_800B1798)($a1)
+    lui    $v1, %hi(D_800B0A78)
+    slti   $at, $v0, 420
+    beqz   $at, mmFreeNow
+     sll   $t6, $v0, 3
+    addu   $v1, $v1, $t6
+    sw     $a0, %lo(D_800B0A78)($v1)
+    lui    $t8, %hi(D_800B179C)
+    lw     $t8, %lo(D_800B179C)($t8)
+    addiu  $t9, $v0, 0x1
+    sh     $t9, %lo(D_800B1798)($a1)
+    jr     $ra
+     sb    $t8, %lo(D_800B0A78+4)($v1)

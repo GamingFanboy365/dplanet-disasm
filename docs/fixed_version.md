@@ -1,8 +1,16 @@
 # The fixed version
 
-A patch that repairs bugs of the 1 December 2000 build, starts on any cartridge and brings
-[Sabre](../wiki/github/Sabre.md) back in the place of Fox McCloud. It is **work in progress**: more fixes are being added, and the goal is a game
-that can be completed from start to end. See the [roadmap](roadmap.md).
+A patch that repairs bugs of the 1 December 2000 build, starts on any cartridge, brings [Sabre](../wiki/github/Sabre.md) back in the place of Fox McCloud and
+closes the gaps in the story, so that the game **should be possible to complete**. Nobody has played it through yet. It is **work in progress**, see the [roadmap](roadmap.md).
+
+What a player notices most:
+
+* **The story goes on to the credits.** [Ten breaks](story.md) are closed, from key items that crashed the game to an ending that was never started.
+* **Title screen, options and language.** B on the game select screen leads there; before, nothing did. Settings are saved and loaded.
+* **Crashes are gone** in the Walled City, Moon Mountain Pass, CloudRunner Fortress, Drakor's arena, after a jetbike race, when A is pressed on arrival, and when
+  a saved game with Tricky is loaded in Diamond Bay.
+* **Sabre is the hero again.**
+* **No white landscape** in simple emulators, and a list of dangers for a real console is removed.
 
 ## Applying the patch
 
@@ -22,6 +30,7 @@ make fixed
 
 * **Model.** `Sabre` and `AnimSabre` use models 7 and 8, which show Fox. Both now contain the shape of model 10, Rare's own complete Sabre, which no object
   used. It has the same 36 joints. The number of animations stays as it was, so he has all 589 of them.
+  This older model does not set the light for the sword in his hand, so one of the fixes below does it.
 * **Texts.** Five English texts called the hero Fox. In 143, 202 and 595 only the name is changed. In two others the story of *Star Fox* was written in, and **the new words are
   ours, not Rare's**:
 
@@ -37,7 +46,8 @@ Nothing of this is stored in the repository: `tools/dino/restore.py` takes it fr
 ## Bugs fixed in the code
 
 The fixes are assembly in [`fixes/`](../fixes). "Tested in the code only" means: the fault is plain in the disassembly and the fixed
-ROM runs, but the scene itself was not played.
+ROM runs, but the scene itself was not played. In the fixes for the story "in the game" means that the repaired step was seen, started by
+setting game bits or by a warp; see [the story from start to end](story.md).
 
 <!-- fixes -->
 
@@ -55,6 +65,13 @@ ROM runs, but the scene itself was not played.
 * **Now:** Such hits end there, and at nothing it stops.
 * **Tested:** in the code only
 
+### No crash without a sidekick or before the player is there
+
+* **Where:** DLL 243 `Lunaimar_updateActive` 0xD00 (Moon Mountain Pass); DLL 393 `CFSlideDoor1_setup` 0xB8 (CloudRunner Fortress); DLL 223 `CannonClaw_control` 0x120
+* **Bug:** Lunaimar measures the distance to the sidekick, and the gunner of the cannon in DarkIce Mines tells the sidekick that he was hit, also when there is none. The sliding door measures the distance to the player while the map is loaded, when he is not made yet. Each of them then reads from an address near 0: a crash.
+* **Now:** Lunaimar goes for the player, nobody is told, and the door starts closed.
+* **Tested:** in the game, the gunner in the code only
+
 ### Starts on any cartridge
 
 * **Where:** core `mainCheckDevCart` 0x800145AC; DLL 3 `animseq` 0x645C; DLL 210 `Sabre` 0xA670
@@ -69,11 +86,39 @@ ROM runs, but the scene itself was not played.
 * **Now:** The order is the same, but the heaps that are left are tried too.
 * **Tested:** in the code only
 
+### The picture fades out before a warp
+
+* **Where:** core `mapWarp` 0x8004D1D4, `mapWarpUpdate` 0x8004D3C4
+* **Bug:** A warp with a fade starts the fade and then waits for its end. The question "is the fade at its end" was asked in the same frame, when the answer still belonged to the fade before. So the place changed at once with a hard cut, and only then the screen went black and came back.
+* **Now:** The question is asked from the next frame on. A warp that is under way is not started again.
+* **Tested:** in the game
+
+### Memory: one thread at a time
+
+* **Where:** core `interruptsDisable` 0x80014E70, `interruptsEnable` 0x80014E9C; `mmAllocFromPool` 0x8001705C
+* **Bug:** The heap and the loading queue are guarded by a pair of functions that do nothing, because the byte that switches them on is never set. The loading thread can run in the middle of an allocation of the main thread and damage the lists. When no block was free, the guard was not even released.
+* **Now:** The pair raises the priority of the thread that is inside above that of the others that use the heap, and sets it back. Interrupts and sound go on.
+* **Tested:** in the code only
+
+### The list of memory to be freed later can no longer run over
+
+* **Where:** core `mmFreeQueue` 0x800175D4
+* **Bug:** The list has room for 420 blocks and nobody checked it. The next blocks overwrite the counter of the list and the pointer to the table of loaded models behind it; the game then crashes in `ModFreeModel`.
+* **Now:** When the list is full the block is freed at once.
+* **Tested:** in the code only
+
 ### The mist on two-layer ground is drawn the plain way
 
 * **Where:** core `trackDrawList` 0x800435B0
 * **Bug:** Not a fault on the console. Ground that mixes two textures, such as rock that goes over into grass, gets its mist as a third layer. That layer is plain white, and only the last stage of the graphics chip puts the colour of the fog in its place. Simple video plugins such as `rice` skip that and show large white surfaces.
 * **Now:** The layer has the colour of the fog from the start and is laid over the ground in the usual way.
+* **Tested:** in the game
+
+### The light on what the hero holds
+
+* **Where:** core `objDrawModel` 0x80035558
+* **Bug:** Weapons are drawn in a colour that the model of their holder must set first, and only models with bit 4 of the byte 0x71 do so. Fox's models have it, Sabre's older one does not, so his sword was plain white. The original game does not show this, it comes from the change of the hero.
+* **Now:** The colour is also set by every object that holds something.
 * **Tested:** in the game
 
 ### A lost sound does not stop the game
@@ -125,13 +170,6 @@ ROM runs, but the scene itself was not played.
 * **Now:** Only the player counts then.
 * **Tested:** in an emulator that is as strict as a console (ares)
 
-### The picture after the last boss
-
-* **Where:** DLL 702 `KT_Rex_logicDead` 0x2E00
-* **Bug:** The game goes back to the start map but does not ask for the start menu, as the game over screen does. The picture stays black for ever.
-* **Now:** The logos and the title follow.
-* **Tested:** in an emulator that is as strict as a console (ares), with a jump instead of the fight
-
 ### Two programs share the odd floating point registers
 
 * **Where:** core exception handler 0x80080690 and `__osDispatchThread` 0x80080D9C; the new code lies in `osMotorInit` 0x8007E394, which is never used
@@ -159,6 +197,41 @@ ROM runs, but the scene itself was not played.
 * **Bug:** These two places calculate with 64-bit numbers and put the upper half into an odd register. The game runs with 32 separate registers, so the number becomes 0: the speed of the leap is compared with 0 and not with 0.25, and the lamps do not turn against the camera by 1.5 times its angle.
 * **Now:** 32-bit numbers.
 * **Tested:** in the code only
+
+### B on the game select screen goes to the title screen
+
+* **Where:** DLL 63 `menuGameselectSlotsChosen` 0x1CB4
+* **Bug:** The screen says B-CANCEL, and the way from there to the title screen (START, OPTIONS, language) is complete, but nothing ever set the byte that starts it. The title screen and all settings could not be reached.
+* **Now:** B sets it.
+* **Tested:** in the game
+
+### Settings are loaded when the game starts
+
+* **Where:** DLL 60 `menu_startup_ctor` 0x204; DLL 29 `gameplayLoadOptions` 0x7F8 and `gameplaySaveOptions` 0x90C
+* **Bug:** The options menu saved the settings, but nothing ever loaded them again: the first screen called the function that returns the settings in place of the one that loads them. The settings were then what happened to lie in memory, for example music at 0, and the menu showed and saved that. An empty save chip was not noticed either.
+* **Now:** The first screen loads the settings and sets subtitles, instruments, Z button, speakers, volumes and picture position. A word at the end of the saved settings tells them from an empty chip; without it the values are those with which the game starts (subtitles on, full volume).
+* **Tested:** in the game
+
+### Saving takes a third of the time, and a failed try is repeated
+
+* **Where:** DLL 31 `savegameWrite` 0x2C0
+* **Bug:** Erasing and writing are tried up to three times, but the loop never ended early: every save was written three times, and one bad try of the three made the whole save count as failed.
+* **Now:** It ends after the first good try. A bad try is followed by the next.
+* **Tested:** in the game
+
+### The setting of the Z button is kept, and can be changed back
+
+* **Where:** DLL 2 `camcontrolInit` 0x118 and 0x144, `camcontrolSetTargetButton` 0x15B4
+* **Bug:** The choice (hold or press Z to keep a target) lies in the record of the camera, which every start of a map clears. The new value was also added to the old one bit by bit, so after a change to the second choice the first one did not come back.
+* **Now:** Its two bits live on when the record is cleared, and the old value is cleared before a new one is set.
+* **Tested:** in the game, by the value in memory
+
+### No crash when the snow bike of CloudRunner disappears
+
+* **Where:** DLL 1 `hudBarFree` 0x7570; called by DLL 732 `CRSnow_free` 0x187C (object 908, map 43)
+* **Bug:** When the player's snow bike is removed it always takes the bar of the race away, also when the bar was never shown or is gone already. The game then writes to address 0x14 and crashes.
+* **Now:** Without a bar nothing happens.
+* **Tested:** in the game
 
 ### Pressure plates go back to their place
 
@@ -244,6 +317,20 @@ ROM runs, but the scene itself was not played.
 * **Now:** It goes back.
 * **Tested:** in the code only
 
+### Objects that do not exist are left out
+
+* **Where:** core `objDefLoad` 0x80022AC8, `objFinishCreate` 0x80021A84
+* **Bug:** Object 822 stands in the Walled City and 904 on Warlock Mountain, but the table has no definition for them (-1). The test against the number of definitions let -1 pass, so a definition was read from a wrong place in memory: the Walled City crashed when it was loaded. An object that could not be made was also finished like any other, at address 0.
+* **Now:** Such an object is not made, and `objFinishCreate` does nothing without an object.
+* **Tested:** in the game
+
+### The push blocks of the Walled City
+
+* **Where:** core `hitLinesMove` 0x80059D88; DLL 782 `WCPushBlock_setup` 0x4C
+* **Bug:** A push block has two models and loads only the one it needs, but the collision always asked for the first. For the blocks that use the second one `hitLinesMove` read from address 0 when anything moved near them: the Walled City crashed while it was loaded.
+* **Now:** The block tells the collision which model it uses, and `hitLinesMove` passes over an object without a model, as `hitTrackCollect` does. (The crash was seen; the walls of a block with the second model only read.)
+* **Tested:** in the game
+
 ### No free scarabs on the D-pad
 
 * **Where:** DLL 210 `Sabre_control` 0x9B4
@@ -279,6 +366,76 @@ ROM runs, but the scene itself was not played.
 * **Now:** The call is there, and the old places are where he stands.
 * **Tested:** in an emulator that is as strict as a console (ares)
 
+### No crash when A is pressed at the moment of an arrival
+
+* **Where:** DLL 210 `Sabre_control` 0x9E8
+* **Bug:** The weapon of a new player was made at the end of his first frame, after his actions of that frame. When A started an attack in that very frame, `Sabre_stateAttack` read the weapon from address 0x44: a crash.
+* **Now:** The weapon is made before the first action.
+* **Tested:** in the game
+
+### Sabre no longer falls out of the world after the first boss
+
+* **Where:** DLL 325 `Trigger_updatePlane` 0x25E0
+* **Bug:** In the scene after Galdon the avalanche throws Sabre through a doorway that switches to the layer of the world above. There is no map there, so everything is unloaded and he falls to his death.
+* **Now:** A doorway does nothing when the layer it leads to has no map at that place.
+* **Tested:** in the game
+
+### The first boss gives the first spellstone
+
+* **Where:** DLL 565 `DIM_Boss_seqCallback` 0x0EB0
+* **Bug:** Nothing in the game sets bit 0x123, the first spellstone. The boss here clears a bit whose number is always -1, so the call does nothing. Only a test aid in the Volcano Force Point gives the stone.
+* **Now:** The boss sets bit 0x123.
+* **Tested:** in the game
+
+### The Volcano Force Point knows which visit it is
+
+* **Where:** DLL 619 `VFP_LevelContro_setup` 0x005C
+* **Bug:** The act of the temple is set to 1 on every visit, so the ways for the third and fifth stone (acts 2 and 3) are never there.
+* **Now:** The act is 1, plus one for each stone already placed there (bits 0x877 and 0x878).
+* **Tested:** in the game
+
+### The game goes on after the T. rex
+
+* **Where:** DLL 702 `KT_Rex_logicDead` 0x2DCC
+* **Bug:** When the T. rex is beaten the game goes back to the title screen. The scene in which Sabre takes the third spellstone is in the ROM, but nothing starts it.
+* **Now:** The boss sets bit 0x820, which starts that scene (a change to the data goes with this), and gives the stone, bit 0x83B.
+* **Tested:** in the game
+
+### The second visit to the Walled City
+
+* **Where:** DLL 779 `WCLevelControl_setup` 0x0070
+* **Bug:** Act 2 of the city, with the sun stone and the moon stone, is never set, and nothing sets the bits of the two gates to the temples (0x814 and 0x815).
+* **Now:** When the third spirit is home (bit 0x317) the city is in act 2 and both gates open.
+* **Tested:** in the game
+
+### The Kamerian Dragon can be beaten
+
+* **Where:** DLL 707 `KamerianBoss_control` 0x1BB4, 0x1BC4
+* **Bug:** Each hit takes one from its strength (10 at the start), but nobody asks if it is 0. The next hit makes it 255.
+* **Now:** At 0 the dragon stops its attacks and bit 0x4D7 starts the talk with Drakor, which is in the ROM.
+* **Tested:** in the game
+
+### The end of the game
+
+* **Where:** DLL 692 `BossDrakorLevel_control` 0x0140, DLL 78 `menuCreditsUpdate` 0x0550
+* **Bug:** After Drakor's last words nothing happens. The credits (menu 15) are complete, but nothing shows them, and after the last page they stay for ever.
+* **Now:** Drakor's end scene leads to the credits, with Warlock Mountain behind them, and these to the first screen.
+* **Tested:** in the game
+
+### Picking up a key item does not crash the game
+
+* **Where:** DLL 272 `CFPrisonKey_control` 0x93C
+* **Bug:** The first time an item is picked up a scene shows it. The object to show stands in the item's definition, but only the alpine root, Tricky's ball and the meat have one. For all others it is 0, and object 0 is Sabre himself: the scene tries to make a second player, does not get it and the game crashes. So the keys, gears and roots of the DarkIce Mines, the gold of Cape Claw, the tyrannosaur teeth, sun and moon stone, ... could not be picked up.
+* **Now:** An item without an object for the scene is picked up at once, as the game does with items seen before (bit 0x95 is always set).
+* **Tested:** in the game
+
+### The SwapStone takes the third and fourth spirit to their places
+
+* **Where:** DLL 515 `SHswapstone_seqCallback` 0x082C, 0x0890
+* **Bug:** Whoever comes with a spirit is always sent to act 2 (Krystal) or 3 (Sabre) of Warlock Mountain. There only the places of the first and second spirit are open. The shrine had already set the right act, 4 or 5; after the way through the SwapStone the third or fourth spirit can not be given back any more.
+* **Now:** Spirit 4 goes to act 4, spirit 8 to act 5.
+* **Tested:** in the game
+
 <!-- /fixes -->
 
 ## White surfaces
@@ -290,7 +447,7 @@ version also avoids that step now, so that the white is gone or much weaker ther
 ## Real hardware
 
 It has **not been tried on a console**. It was tested in [ares](https://github.com/ares-emulator/ares), set up to be as strict as a console: maps 2 to 54 were each run for
-10 seconds after a jump to them, without a crash. Maps 7, 35 and 37 were run again after the change to the mist was added. None of this is a complete playthrough. The fixes marked "as strict as a console" were found this way.
+10 seconds after a jump to them, without a crash. After the last change, to the light on the sword, maps 7, 13, 19, 35, 37 and 44 were run again. None of this is a complete playthrough. The fixes marked "as strict as a console" were found this way.
 
 * **Expansion Pak:** needed, as for the original.
 * **Saving:** the game uses Flash RAM of 1 Mbit. The ID of the ROM is still `NDPE`; a flash cartridge that does not know it must be set to *FlashRAM 1 Mbit* by hand.

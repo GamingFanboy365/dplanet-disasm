@@ -63,7 +63,7 @@ The build shows a model of Fox in Sabre's place ([https://en.wikipedia.org/wiki/
 | <code><nowiki>Sabre</nowiki></code>
 |}
 
-All of them have the same 36 joints.
+All of them have the same 36 joints. The [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/fixed_version.md fixed version] uses this to put Sabre back in the place of Fox.
 
 == Sources ==
 

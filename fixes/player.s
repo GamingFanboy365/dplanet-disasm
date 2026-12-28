@@ -56,3 +56,37 @@
     jalr   $t9
     nop
     lw     $gp, 0x38($sp)
+
+# Fix: No crash when A is pressed at the moment of an arrival
+# Where: DLL 210 `Sabre_control` 0x9E8
+# Bug: The weapon of a new player was made at the end of his first frame, after his actions of that frame. When A
+#   started an attack in that very frame, `Sabre_stateAttack` read the weapon from address 0x44: a crash.
+# Now: The weapon is made before the first action.
+# Seen: game
+@dll 210 9E8-9F0
+    lw     $v0, 0xC8($s2)
+    bnez   $v0, .Lplayer_has_weapon
+    nop
+    lbu    $t4, 0x8B4($s1)
+    lw     $t8, GOT_data($gp)
+    lw     $t9, GOT_objNewPlacement($gp)
+    sll    $t3, $t4, 1
+    addiu  $t8, $t8, %lo(data_24)
+    addu   $t6, $t3, $t8
+    addiu  $a0, $zero, 0x18
+    jalr   $t9
+    lh     $a1, 0x0($t6)
+    lw     $gp, 0x30($sp)
+    lw     $t1, 0x30($s2)
+    or     $a0, $v0, $zero
+    lw     $t9, GOT_objSetupObject($gp)
+    addiu  $a1, $zero, 0x4
+    addiu  $a2, $zero, -0x1
+    addiu  $a3, $zero, -0x1
+    jalr   $t9
+    sw     $t1, 0x10($sp)
+    lw     $gp, 0x30($sp)
+    sw     $v0, 0xC8($s2)
+.Lplayer_has_weapon:
+    lui    $at, 0x4080
+    mtc1   $at, $f2

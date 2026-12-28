@@ -102,6 +102,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [Extracting the assets](docs/extracting.md)
 * [Emulator](docs/emulator.md)
 * [Fixed version](docs/fixed_version.md): a patch with bug fixes and Sabre as the hero
+* [The story from start to end](docs/story.md): every step, where the original breaks, and what closes the gaps
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game

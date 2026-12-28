@@ -21,6 +21,11 @@ The language list has English, French, German, Spanish, Italian and Japanese. In
 the data, texts 236 to 239 are translated into the four other European languages,
 and text 501 only into German. Japanese is empty.
 
+The screen with START, OPTIONS and the language cannot be reached in the ROM. The
+game select screen says B-CANCEL and the way back is complete, but nothing ever
+starts it. The settings are also never loaded after a start. The
+[fixed version](../../docs/fixed_version.md) repairs both.
+
 ## Options
 
 Text 239 lists them: DISPLAY, CONTROL, CHEATS, VIDEO, AUDIO, CINEMA, SUBTITLES and

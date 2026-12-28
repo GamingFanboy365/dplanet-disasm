@@ -140,3 +140,75 @@
     addu   $t3, $v0, $t2
 @dll 732 25C0-25C4
     addu   $t6, $v0, $t5
+
+# Fix: Objects that do not exist are left out
+# Where: core `objDefLoad` 0x80022AC8, `objFinishCreate` 0x80021A84
+# Bug: Object 822 stands in the Walled City and 904 on Warlock Mountain, but the table has no definition for them (-1). The test
+#   against the number of definitions let -1 pass, so a definition was read from a wrong place in memory: the
+#   Walled City crashed when it was loaded. An object that could not be made was also finished like any other, at address 0.
+# Now: Such an object is not made, and `objFinishCreate` does nothing without an object.
+# Seen: game
+@core 80022AC8-80022ACC
+    sltu   $at, $t6, $t7
+@core 80021A84-80021AE0
+    beqz   $a0, .Lfinish_none
+     addiu $sp, $sp, -0x30
+    sw     $s0, 0x28($sp)
+    or     $s0, $a0, $zero
+    sw     $ra, 0x2C($sp)
+    sw     $a1, 0x34($sp)
+    lw     $v0, 0x30($s0)
+    beql   $v0, $zero, .L80021AE0
+     lwc1  $f0, 0xC($s0)
+    lwc1   $f12, 0xC($s0)
+    lwc1   $f14, 0x10($s0)
+    lw     $a2, 0x14($s0)
+    addiu  $t6, $s0, 0x1C
+    addiu  $t7, $s0, 0x20
+    sw     $t7, 0x14($sp)
+    sw     $t6, 0x10($sp)
+    sw     $v0, 0x18($sp)
+    jal    carrierToWorld
+     addiu $a3, $s0, 0x18
+    lwc1   $f0, 0xC($s0)
+    lwc1   $f2, 0x10($s0)
+    b      .L80021AF4
+     lwc1  $f12, 0x14($s0)
+@core 80021CB4-80021CB8
+.Lfinish_none:
+    addiu  $sp, $sp, 0x30
+
+# Fix: The push blocks of the Walled City
+# Where: core `hitLinesMove` 0x80059D88; DLL 782 `WCPushBlock_setup` 0x4C
+# Bug: A push block has two models and loads only the one it needs, but the collision always asked for the first.
+#   For the blocks that use the second one `hitLinesMove` read from address 0 when anything moved near them: the Walled City
+#   crashed while it was loaded.
+# Now: The block tells the collision which model it uses, and `hitLinesMove` passes over an object without a model,
+#   as `hitTrackCollect` does. (The crash was seen; the walls of a block with the second model only read.)
+# Seen: game
+@core 80059D88-80059DD0
+    lw     $v0, 0x54($s0)
+    beqz   $v0, .Lhit_first_model
+     or    $t1, $zero, $zero
+    lh     $t8, 0x58($v0)
+    andi   $t9, $t8, 0x1
+    beql   $t9, $zero, .L80059FAC
+     lw    $v0, 0x94($sp)
+    lb     $t1, 0xA0($v0)
+.Lhit_first_model:
+    lw     $t0, 0x7C($s0)
+    sll    $t2, $t1, 2
+    addu   $t3, $t0, $t2
+    lw     $v1, 0x0($t3)
+    beql   $v1, $zero, .L80059FAC
+     lw    $v0, 0x94($sp)
+    lwc1   $f16, 0xC($s0)
+    lwc1   $f4, 0xC0($sp)
+@dll 782 4C-50
+    lw     $t1, 0x54($a0)
+    lb     $t2, 0xAD($a0)
+    beqz   $t1, .Lpush_no_hits
+    nop
+    sb     $t2, 0xA0($t1)
+.Lpush_no_hits:
+    sb     $t0, 0x276($v0)

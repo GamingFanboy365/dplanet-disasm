@@ -40,6 +40,9 @@ with dark stripes, green eyes, a green tunic with a shoulder strap and a white b
 Sabre can be played in [SwapStone Hollow](SwapStone-Hollow.md). Model 9 has 523
 animations against Fox's 589, and model 10 has one.
 
+The [fixed version](../../docs/fixed_version.md) of the game puts model 10 in the
+place of Fox and keeps all 589 animations, so Sabre is the hero again.
+
 ## Sources
 
 * The ROM: texts 3, 27, 44, 58, 61 to 67, 71, 198, 251, 538; object list.

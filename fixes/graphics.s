@@ -39,3 +39,52 @@
     sw         $s2, 0x4($v0)
     jal        dlSetOtherMode
      or        $a0, $s1, $zero
+
+# Fix: The light on what the hero holds
+# Where: core `objDrawModel` 0x80035558
+# Bug: Weapons are drawn in a colour that the model of their holder must set first, and only
+#   models with bit 4 of the byte 0x71 do so. Fox's models have it, Sabre's older one does not, so his sword
+#   was plain white. The original game does not show this, it comes from the change of the hero.
+# Now: The colour is also set by every object that holds something.
+# Seen: game
+@core 80035558-800355F4
+    addiu      $a0, $sp, 0x68
+    lbu        $a1, 0xD7($sp)
+    lbu        $t4, 0x71($t5)
+    lbu        $a2, 0xD6($sp)
+    lw         $t6, 0xC8($s0)
+    andi       $t4, $t4, 0x4
+    or         $t6, $t6, $t4
+    beqz       $t6, .Lheld_done
+     lbu       $a3, 0xD5($sp)
+    lui        $t7, %hi(D_800B2E23)
+    lbu        $t7, %lo(D_800B2E23)($t7)
+    jal        dlSetEnvColour
+     sw        $t7, 0x10($sp)
+.Lheld_done:
+    lbu        $v0, 0xFF($sp)
+    addiu      $a0, $sp, 0x68
+    lbu        $a1, 0xD7($sp)
+    lbu        $a2, 0xD6($sp)
+    lbu        $a3, 0xD5($sp)
+    sw         $v0, 0x10($sp)
+    jal        dlSetPrimColour
+     sw        $v0, 0x48($sp)
+    lh         $t9, 0x6($s0)
+    lw         $t8, 0x68($sp)
+    lui        $t2, 0xDB06
+    andi       $t0, $t9, 0x200
+    bnez       $t0, .L800356B0
+     addiu     $t1, $t8, 0x8
+    sw         $t1, 0x68($sp)
+    ori        $t2, $t2, 0x000C
+    sw         $t2, 0x0($t8)
+    lhu        $t3, 0x34($s1)
+    andi       $t5, $t3, 0x1
+    sll        $t4, $t5, 2
+    addu       $t6, $s1, $t4
+    lw         $t7, 0xC($t6)
+    sw         $t7, 0x4($t8)
+    lw         $t9, 0x68($sp)
+    addiu      $t8, $t2, 0x8
+    addiu      $t0, $t9, 0x8

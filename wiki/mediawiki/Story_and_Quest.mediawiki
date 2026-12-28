@@ -58,6 +58,12 @@ Four of eight spirits and three SpellStones are placed when the list ends. The r
 
 How the game was meant to end is not in the texts. Text 47, in which Kyte is to return and rule as queen, sounds like a scene near the end.
 
+== Can the game be completed? ==
+
+Not the ROM as it is. The story breaks in ten places. The first is the gold nugget in Cape Claw, which crashes the game when it is picked up. The boss of the DarkIce Mines gives no SpellStone, the moon seeds do not exist, no way leads to the arena of the Kamerian Dragon, and nothing starts the credits.
+
+Many of the missing links have their scenes in the ROM: Sabre with the third SpellStone after the T. rex, the talk between the dragon's fall and Drakor, and Drakor's last words. The [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/fixed_version.md fixed version] connects them and fills the rest with inventions of its own, which are marked as such in the [https://github.com/GamingFanboy365/dplanet-disasm/blob/main/docs/story.md list of all steps]. Nobody has played it through yet.
+
 == Sources ==
 
 * The ROM: English texts 21, 47, 71, 245 to 350, 515 to 521, 581, 606 to 609; DLL 70 (level select). The texts do not name their speakers. Names are given here only where the lines make them clear.

@@ -231,21 +231,6 @@
     beqz   $v0, .L160
     lwc1   $f2, 0x28($sp)
 
-# Fix: The picture after the last boss
-# Where: DLL 702 `KT_Rex_logicDead` 0x2E00
-# Bug: The game goes back to the start map but does not ask for the start menu, as the game over screen does. The
-#   picture stays black for ever.
-# Now: The logos and the title follow.
-# Seen: accurate, with a jump instead of the fight
-@dll 702 2E00-2E08
-    lw     $gp, 0x18($sp)
-    lui    $t9, 0x8001                 # menuRequest
-    addiu  $t9, $t9, -0xBFC
-    jalr   $t9
-    addiu  $a0, $zero, 0x2
-    lw     $v0, 0x20($sp)
-    lw     $a2, 0x24($sp)
-
 # Fix: Two programs share the odd floating point registers
 # Where: core exception handler 0x80080690 and `__osDispatchThread` 0x80080D9C; the new code lies in `osMotorInit`
 #   0x8007E394, which is never used

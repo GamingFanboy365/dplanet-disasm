@@ -41,7 +41,9 @@ named after Fox. The player object is still called `Sabre`.
 | 10 | Sabre, complete | No object |
 | 11 | A shadow | `Sabre` |
 
-All of them have the same 36 joints.
+All of them have the same 36 joints. The
+[fixed version](../../docs/fixed_version.md) uses this to put Sabre back in the
+place of Fox.
 
 ## Sources
 
