@@ -14,6 +14,8 @@ from dino.rom import ROOT  # noqa: E402
 BAD_SUFFIX = {".z64", ".n64", ".v64", ".rom", ".7z", ".zip", ".iso", ".gcm", ".dol", ".bin", ".tab", ".html", ".htm",
               ".thp", ".h4m", ".mp3", ".wav"}
 OK_SUFFIX = {".s", ".inc", ".ld", ".py", ".md", ".mediawiki", ".txt", ".yaml", ".json", ".svg", ""}
+# Source code of the GameCube port, only in its own folder. Its translated game code stays in build/.
+PORT_SUFFIX = {".c", ".h", ".sh"}
 # Patches are differences to the user's own ROM. A big one would mean that game data slipped in.
 PATCH_LIMIT = 1 << 20
 # sha1 of lower-cased words that must not appear, so the list does not contain them itself
@@ -35,7 +37,8 @@ def main():
             if p.stat().st_size > PATCH_LIMIT:
                 errors.append(f"{name}: too big for a patch")
             continue
-        if p.suffix.lower() in BAD_SUFFIX or p.suffix.lower() not in OK_SUFFIX:
+        ok = OK_SUFFIX | PORT_SUFFIX if name.startswith("gamecube/") else OK_SUFFIX
+        if p.suffix.lower() in BAD_SUFFIX or p.suffix.lower() not in ok:
             errors.append(f"{name}: file type is not allowed in the repository")
             continue
         data = p.read_bytes()
