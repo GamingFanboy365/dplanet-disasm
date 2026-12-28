@@ -14,6 +14,8 @@ from dino.rom import ROOT  # noqa: E402
 BAD_SUFFIX = {".z64", ".n64", ".v64", ".rom", ".7z", ".zip", ".iso", ".gcm", ".dol", ".bin", ".tab", ".html", ".htm",
               ".thp", ".h4m", ".mp3", ".wav"}
 OK_SUFFIX = {".s", ".inc", ".ld", ".py", ".md", ".mediawiki", ".txt", ".yaml", ".json", ".svg", ""}
+# Patches are differences to the user's own ROM. A big one would mean that game data slipped in.
+PATCH_LIMIT = 1 << 20
 # sha1 of lower-cased words that must not appear, so the list does not contain them itself
 BAD_WORDS = {
     "dd807ebf3b6ebd172bd91eafe7243cff729b3b89",
@@ -28,6 +30,10 @@ def main():
     for name in filter(None, out.decode().split("\0")):
         p = ROOT / name
         if not p.is_file():
+            continue
+        if name.startswith("patches/") and p.suffix == ".bps":
+            if p.stat().st_size > PATCH_LIMIT:
+                errors.append(f"{name}: too big for a patch")
             continue
         if p.suffix.lower() in BAD_SUFFIX or p.suffix.lower() not in OK_SUFFIX:
             errors.append(f"{name}: file type is not allowed in the repository")

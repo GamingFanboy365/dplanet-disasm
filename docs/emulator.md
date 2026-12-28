@@ -129,5 +129,7 @@ Seen with mupen64plus 2.5.9 and software OpenGL (llvmpipe):
 | `glide64mk2`, the default video plugin of mupen64plus | black picture. It may work on a real graphics card |
 | `z64` video plugin | garbage |
 | `arachnoid` video plugin | works, but the player disappears in some maps and coloured boxes cover the corner |
-| `rice` video plugin | best of the four. Some surfaces are plain white, for example in Willow Grove (`arachnoid` shows the same) |
+| `rice` video plugin | best of the four. **Large parts of the landscape can be plain white**, for example in Diamond Bay, SwapStone Hollow and Willow Grove (`arachnoid` shows the same in Willow Grove). In Diamond Bay `softrdp` shows all textures, so the plugin is at fault, not the game |
+| `softrdp` video with the `parallel` RSP plugin, as included in RMG | draws like the console's chip; right in Diamond Bay, but slower than real time on a small machine |
+| Jumping from a menu to a map by hand | the menus run in 640 x 480, where picture and depth buffer share memory, so characters get holes. The game calls `viInit(1)` and `trackSetDepthBuffer(1)` before it starts a map; do the same |
 | No sound device | `make run` took about half a minute to show the first screen; the headless test plays no sound and is not affected |

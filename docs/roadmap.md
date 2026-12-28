@@ -16,30 +16,30 @@ Work goes in this order. A stage starts when the one before it is finished.
 * Articles on the game in `wiki/`.
 * Unused content and what later versions kept.
 
-## 3. Bugfix patch for the Nintendo 64 (later)
+## 3. Fixed version for the Nintendo 64 (started)
 
-The ROM is an unfinished prototype, with bugs. This stage makes a fixed version
-of it, published as a patch in the BPS format.
+The ROM is an unfinished prototype, with bugs. This stage makes a [fixed version](fixed_version.md)
+of it, published as one patch in the BPS format: bugs repaired, Sabre as the hero, and playable from start to end.
 
 * **A list of bugs first.** They are collected while the code is being read. Each
   entry says where the bug is, what goes wrong and how to see it, and is tried in
   the [emulator](emulator.md) before and after the fix.
 * **Fixes.** Crashes, wrong results, dead ends and broken scripts.
-* **Memory.** The game can run out of it even with the Expansion Pak. Example: Diamond Bay
-  (map 35), started as from the level select, crashes while loading. Of the 4,006,080 bytes of
-  the main heap 6,208 were free, in pieces of up to 2,992, when the sword asked for 15,000; `sword_setup`
-  does not check the answer and writes to address 1. The fixed version has to need less memory
-  and to survive a failed request.
-* **Sabre is back.** In this build the second hero looks like Fox McCloud: `Sabre` and
-  `AnimSabre` use models 7 and 8. The complete Sabre models, 9 and 10, are still in the ROM, with the
-  same joints. A test with only the model numbers changed runs in SwapStone Hollow. Still
-  to do: model 9 lacks 61 animations that model 7 has and 10 has almost none, so they need the full
-  list; the texts that name Fox need Sabre's name.
-* Other cut content is not completed or brought back in this patch. One candidate for later: the
+* **Memory.** The game could run out of it even with the Expansion Pak: Diamond Bay
+  (map 35), started as from the level select, crashed while loading. Of the 4,006,080 bytes of
+  the main heap 6,208 were free when the sword asked for 15,000, while the third heap had 103,024 left that nobody
+  asked. Now every heap is tried. Left to do: requests that fail are often not checked.
+* **Sabre is back.** Done: model and texts. Left: recordings that say "Fox".
+* **From start to end.** The ROM has unfinished places where the story stops. First comes a list of every step
+  of the story and where it breaks. Then each gap is closed, with unused content of the ROM where there is some. What has to be newly
+  invented is marked as ours.
+* One candidate for later: the
   [finished cave of Diamond Bay](kiosk_leftovers.md#mod49bin-diamond-bay-in-nintendo-64-format) on the demo disc has the ROM's vertex format.
+* **Real hardware.** The patch has to avoid what only works in emulators. It cannot be tried on a console here, so it is checked by reading and
+  in an emulator that runs the original microcode.
 * **It must start anywhere.** The original wipes its memory without a certain
   cartridge ([why](emulator.md#the-byte-identical-rom-does-not-boot)); the fixed version does not.
-* **Fixes are source code** in this repository, built with an option of its own. The
+* **Fixes are source code** in `fixes/`, built with `make fixed`. The
   normal build keeps matching the original ROM byte for byte.
 * **Why BPS:** the file holds checksums of the ROM it expects and of the result
   ([format](https://gist.github.com/anonymous/bd56fc12003b3fde03f122d681828040)), so it cannot be
@@ -49,7 +49,7 @@ of it, published as a patch in the BPS format.
 
 A version of *Dinosaur Planet* that runs on a GameCube, **made from the fixed
 version** of stage 3, so that both have the same fixes and Sabre as the hero. Nothing has been started,
-and it waits until the stages before it are complete.
+and it waits until the stages before it are complete. It can then be tested on a real GameCube.
 
 **Why it is plausible**
 

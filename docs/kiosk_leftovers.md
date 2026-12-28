@@ -17,7 +17,7 @@ measured on the files of both. The disc has 2,916 files.
 | [`mod49.bin`](#mod49bin-diamond-bay-in-nintendo-64-format) | Diamond Bay, still in Nintendo 64 format, with a finished cave that is an empty shell in the ROM |
 | [Landscapes](#landscapes-in-gamecube-format) | Most maps of the ROM, converted to the GameCube a month later, Willow Grove among them |
 | [`ANIMCURVES.bin`](#a-draft-of-the-cutscenes) | The cutscenes ten days before the ROM: some are still empty |
-| [Voices](#sound) | At least ten recordings of the ROM are heard in the later game, some by Sabre in the place of Fox |
+| [Voices](#sound) | 51 recordings of the ROM are heard in the later game, some by Sabre in the place of Fox |
 | [`STORYBOARD.bin`](#storyboards) | 92 drawings of the CloudRunner Fortress story with Krystal and Kyte |
 | [`INCLUDE.bin`, `LEVELNAMES.bin`](#name-lists-of-1999) | Names of objects, levels, DLLs and game bits from early 1999, when the hero was Timber |
 | [`MAPINFO.bin`, `OBJECTS.bin`, `GAMETEXT.bin`](#maps-objects-and-texts) | What was kept, renamed or cut |
@@ -61,25 +61,29 @@ The DLLs can still be found by their own headers.
 | | ROM | Disc |
 |---|---:|---:|
 | DLLs | 796 | 800 |
-| Import table, addresses | 518 | 586 |
+| Import table, words | 518 | 592 |
 | Highest import address | 0x800BCE30 | 0x80101BE0 |
 
-* 790 DLLs exist in both. 663 of them are the same apart from addresses, 741 are more than 95 % alike, and
+* All 796 DLLs of the ROM exist in both, in the same order. 663 of them are the same apart from addresses, 741 are more than 95 % alike, and
   19 are less than 80 % alike.
 * The high import addresses mean that the core of that build was as large as that of the older debug
   build [behind the last file of the ROM](unused_content.md#an-older-bigger-build-behind-the-last-file).
 * The date above, 3 January 2001, fits a build that is slightly newer than the ROM.
 
-Only in the ROM: DLLs 100, 247 (`PinPonBaddie`), 248 (`PirahnaBaddie`), 250 (`TurtleBaddie`), 549
-(`GP_ShrinePillar`) and 688 (`DBstealerworm`). The three enemies are [placed nowhere in the ROM](unused_content.md#2-not-placed-in-any-map).
+* About 70 of the 133 others changed only because the player got four new exports (40 to 43). They count, test and set a **second set of
+  eight flags** like the spirits, in game bit 2337. Nothing uses them yet.
+* The three enemies that are [placed nowhere in the ROM](unused_content.md#2-not-placed-in-any-map), `PinPonBaddie`, `PirahnaBaddie` and `TurtleBaddie`, are copies of
+  one another there. Here each has code of its own: piranha and turtle swim along a curve, come for the player and go back.
+* The thief worm of Diamond Bay (`DBstealerworm`) grew from 3,072 to 4,980 instructions: it can throw and catch things and walks to a partner.
 
-Only on the disc: ten DLLs. Two can be named:
+Four DLLs are new (counted from 0 in the file):
 
-| Offset | What it is |
-|---|---|
-| 0x27CAA0 | 4,980 instructions, with the text "BADDIE:SnowWorm Unknown message". Probably the rewritten `DBstealerworm` |
-| 0x2839A0 | "Sending Out A Sand Thief": the thieves of Diamond Bay |
-| 0xBDAD0, 0xE0930, 0x1521C0, 0x1535E0, 0x154BF0, 0x214A40, 0x2206D0, 0x220DB0 | Not identified |
+| New | After | What it does |
+|---:|---|---|
+| 185 | `modgfx81` | An effect: a tube of three rings with seven points each |
+| 529 | `SC_totemstrengt` | Sells something for scarabs |
+| 551 | `GP_ShrinePillar` | Shows an effect with a sound while a game bit is set |
+| 694 | `DB_FakeHorizon` | Diamond Bay: counts four eggs on the screen and wakes sand thieves in turn ("Sending Out A Sand Thief") until all are back |
 
 Most rewritten, with the share of code that stayed the same:
 
@@ -274,7 +278,7 @@ them are marked "ZNot Used":
 | 20 | Krazoa Shrine | 47 | DarkIce Mines - Lava |
 | 24 | NewIceMt2 | 49 | MikesLava |
 | 25 | NewIceMt3 | 53 | BOSS Kamerian Dragon |
-| 30 | InsideGalleon | 55 | (new entry) Duster Cave |
+| 30 | InsideGalleon | 55 | dfpodium (now "Duster Cave") |
 | 35 | Diamond Bay | 57 | (new entry) a link named "CloudRunner2Rac..." |
 
 Six of the seven levels that were already [outside the world](unused_content.md#maps-outside-the-world) in the ROM
@@ -364,17 +368,22 @@ The newer texts in the folder `gametext` no longer name Sabre, Kyte or Randorn.
 * **`MPEG.bin`**: the ROM has 1,033 speech clips. Every one of them is on the disc, byte for byte. The disc has four more:
   numbers 669, 670, 748 and 749.
   `out` lists `MPEG.bin` with 0 bytes in August 2000, so all speech was probably put in during the last four months before the ROM.
-* **Old voices in the later game.** Nearly all of the 749 sound streams of the demo are new recordings. At least ten clips of the ROM were found inside them by comparing the sound
-  waves, mixed with music and new lines:
+* **Old voices in the later game.** Most of the 749 sound streams of the demo are new recordings, but **51 clips of the ROM are still used, in 60 streams**
+  (14 streams of the shop exist twice). Clips are counted from 0:
 
-  | Stream | Clips of the ROM | Where the ROM uses them |
+  | Who | Clips of the ROM | Streams |
   |---|---|---|
-  | `IM/iamfox.adp` | 423, 424, 425 | 423 and 424 in sequence 100, by Sabre |
-  | `IM/winrace.adp` | 204, 430 to 433 | Sequence 234, the end of the snow bike race, by Tricky and Sabre |
-  | `SSS/ss02f_sk.adp`, `SK/shop2f.adp` | 779 | Sequence 290, by the shopkeeper |
-  | `SK/shop2b.adp` | 772 | Sequence 290, by the shopkeeper |
+  | ThornTails of SwapStone Hollow | 710 to 721, 723, 724, 732 | `SSH/sh05u_tl`, `sh06a_tl` to `sh06k_tl`, `sh06r_tl`, `sh06t_tl`, `sh06w_tl` |
+  | Shopkeeper of the Swap Store | 746, 747, 749, 751 to 754, 756, 757, 771 to 775, 779 | `SSS/ss01a_sk` to `ss01l_sk`, `ss02a_sk`, `ss02c_sk` to `ss02f_sk`; `SK/shop1a` to `shop2f` |
+  | Sabre | 186, 204, 313, 329, 349 | `DIM/dm05a_sa`, `dm10f_sa`, `DR/dr01c_sa`, `dr03g_sa`, `dr05b_sa` |
+  | CloudRunners | 147, 325, 327, 328, 358 | `CRF/cf07g_cr`, `DR/dr03c_cr`, `dr03e_cr`, `dr03f_cr`, `dr07f_cr` |
+  | Others | 129, 207, 208, 316 | `CRF/cf05f_sc`, `DIM/dm10j_sh`, `dm10k_sh`, `DR/dr01f_tr` |
+  | Sequence 100, Sabre rescues Tricky | 423, 424, 425 | `IM/iamfox`, mixed with music and new lines |
+  | Sequence 234, the end of the snow bike race | 204, 430 to 433 | `IM/winrace`, mixed the same way |
 
-  The four clips of sequence 234 come in the same order as here. Fox probably still speaks with Sabre's recordings there; nobody has listened to them for this check.
+  They were found by comparing the sound waves; nobody has listened to them for this check. Nearly all pairs agree by 0.7 to 0.99, where 1 is identical; the weakest are
+  430 (0.53) and 358 (0.62), and clips that do not return reach 0.49 at most. So Fox probably still speaks with Sabre's recordings in places. The
+  file names run in the order of the ROM's clips (`sh06a` to `sh06k` are 711 to 721), and the last two letters give the speaker, so they can name many of the ROM's clips.
 * The table of streams on the disc still uses the numbers of the ROM's sequences for the same scenes: 99 `IM/landing`, 105 `GB/Intro`, 131 `GB/Meeting`, 234 `IM/winrace`, 626 `SW/mamroot2`.
 * **`MUSIC.bin`, `AMBIENT.bin`**: the same as in the ROM.
 * **`musyxbin/starfox/starfox.h`**, made on 2 January or 1 February 2001 ("2/1/2001"), lists 861 sound names for the GameCube.
@@ -401,18 +410,29 @@ The newer texts in the folder `gametext` no longer name Sabre, Kyte or Randorn.
 The disc has two programs. The game is `_main.dol`. `default.dol` (3,336,256 bytes) is an older one, with library
 dates of 22 and 23 May 2001. It is not needed by the game.
 
+**It was made from the last Nintendo 64 build known so far:** its menu says "Dino Planet Development System" and "Code Version 1.3705  03/01/01 16:09". The ROM is version 1.3623
+of 1 December 2000. If the last digits count builds, that is 82 builds in 33 days.
+
 * It gives "Dino Planet" as its name.
 * It contains the names of some 370 source files. Many belong to DLLs of the ROM, such as `camcontrol.c`, `objfsa.c`,
   `cagekyte.c`, `WMlevcontrol.c` and `sharpClaw.c`. They helped to name DLLs here.
 * Texts of the old story are still in it: "What's happening to you Randorn?", "Sabre Is Just Glad Your Alive",
   "You Followed Later With Sabre", "Krystal! How Is My Son?" and "And Arrived On Dinosaur Planet".
   Level names include "SwapStone Circle" and "Warlock-Mountain".
+* Its level editor names many fields of the ROM's files; they are used in [file formats](file_formats.md).
 * It mixes both games: it also has briefings that mention an "E3 mission".
 
 In an emulator it starts and sets up sound, then looks for the sound files `/audio/starfox.poo`, `.pro`, `.sdi` and `.sam`,
 which are not on the disc. It loads the texts, maps, objects and even the Nintendo 64 DLL tables (`DLLS.tab`, `DLLSIMPO.bin`).
-Then it stops with the error "GXInitTexObj: width too large" before any picture appears. Probably the data files on the disc are newer than
-the program. `DLLSIMPO.bin`, the short-named copy of the import table, contains only zeros.
+Then it stops with the error "GXInitTexObj: width too large" before any picture appears, because the data on the disc is newer than the program:
+
+* It expects textures packed with LZO, and the disc has zlib; so the first texture is never unpacked.
+* The font of its debug text (texture 605) is missing in the common texture file and only present in 24 folders of single levels.
+* It reads `OBJECTS.bin` in the layout of the Nintendo 64 ROM, and the disc has a shorter one.
+* Eight maps are bigger than its buffer, and its DLL numbers are other ones.
+
+With these points repaired in a copy it reached its menu: Play Map, Texture Viewer, Model Viewer, Start Game, Save Game Manager, World Edit and others. No map was seen in it.
+`DLLSIMPO.bin`, the short-named copy of the import table, contains only zeros.
 
 ## Diddy Kong Racing
 

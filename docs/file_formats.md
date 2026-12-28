@@ -78,7 +78,7 @@ them by 1-based index. Loaded by `dllInit`.
 | 0x40 | offset | Unknown (262 objects) |
 | 0x44 | u32 | Flags |
 | 0x58 | u16 | DLL id, 0 = none |
-| 0x5A | s16 | Copied to object + 0x44, probably a kind of object |
+| 0x5A | s16 | Copied to object + 0x44. The control number: says how the settings of a placement record, from 0x18 on, are laid out |
 | 0x5D | u8 | Number of models |
 | 0x5F | char[16] | Name, at most 15 characters |
 | 0x70 | u8 | Number of attachment points |
@@ -197,8 +197,11 @@ Object placement (13,870 in all):
 |---|---|---|
 | 0x00 | u16 | Object id, see `OBJINDEX.bin` |
 | 0x02 | u8 | Length of this record in words |
-| 0x04 | u8 | Flags. 0x10: byte 6 is the number of an object group that can be switched on and off |
-| 0x03, 0x05-0x07 | u8 | Mostly when and at which distance to load; not worked out one by one |
+| 0x03 | u8 | One bit per act, 1 to 8. Set: the object is **not** there in that act |
+| 0x04 | u8 | When it loads. 1 always, 2 never by itself, 4 by the distance to the player, 8 to the camera, 0x10 with an object group (byte 6 is its number), 0x20 with its block |
+| 0x05 | u8 | 0x80, 0x40, 0x20: the same for acts 9, 10 and 11. 1: no fading by distance; 2 and 4: fades by the distance to the player or the camera |
+| 0x06 | u8 | Distance at which it loads, in units of 8 |
+| 0x07 | u8 | Distance at which it can be seen |
 | 0x08 | f32[3] | Position |
 | 0x14 | u32 | Placement number; sequences use it to find the object |
 | 0x18 | | Settings, different for each kind of object |
@@ -300,12 +303,23 @@ each of the 1,102 blocks; 653 blocks have lines. Loaded with the block by
 | 0x04 | s16, s16 | y of both ends |
 | 0x08 | s16, s16 | z of both ends, 0-640 |
 | 0x0C | u8, u8 | Height at both ends (mostly 40) |
-| 0x0E | u8 | Flags, unknown |
-| 0x0F | u8 | Bits 0-5: type, 1-17 in the file. Bit 6: switched off, set by the loader when an end lies outside the block. Bit 7: unknown |
-| 0x10 | s16 | -1 or a number, probably the id of what the line belongs to |
+| 0x0E | u8 | Bits 0-3: ignored for the player, sidekick, enemies, others. Bits 4-6: surface (0 stone, 1 vines, 2 blank). Bit 7: 0x0C is one s16 height. For a wall, bits 1-3: neither, top or bottom, none = both |
+| 0x0F | u8 | Bits 0-5: type, 1-17 in the file. Bit 6: switched off, set by the loader when an end lies outside the block. Bit 7: only reported, does not block |
+| 0x10 | s16 | Identity number, or -1 |
 | 0x12 | s16 | 0 |
 
-An entry is padded to 8 bytes. What the types do is not worked out.
+An entry is padded to 8 bytes. The types, with the number of lines in the ROM:
+
+| Type | Name | Type | Name | Type | Name |
+|---:|---|---:|---|---:|---|
+| 1 | Norm (5,069) | 6 | Ledge (742) | 14 | Crawl (18) |
+| 2 | Drop (1,098) | 8 | Cold Water (4) | 15 | Hop (11) |
+| 3 | Wall (139) | 10 | Ladder (29) | 16 | Water Ledge (105) |
+| 4 | Jump (245) | 12 | Steps (10) | 17 | Drop2 (78) |
+| 5 | Jump Drop (609) | 13 | Boundary (78) | 11, 18 | Push Pull, Push Shove: none |
+
+These names, those of the acts and distances in [placement records](#mapsbin-and-mapstab) and of the commands in sequences come from the level editor
+in [an older program on the demo disc](kiosk_leftovers.md#defaultdol); each was compared with the code of the ROM (`hitLinesTest`, `mapIsInAct`, `mapShouldCreate`, `objCalcOpacity`).
 
 ### `MODLINES.bin` and `MODLINES.tab`
 
@@ -636,11 +650,11 @@ value.
 | 3 | Take over the real object |
 | 4 | Face: morph target (low byte) and its speed |
 | 6 | Sound; low 12 bits number - 1, high 4 bits volume |
-| 7 | Switch, not worked out |
+| 7 | Ground mode: whether the actor is set on the ground |
 | 9 | Marks the time from which a sequence is played through when it is started part-way |
 | 11 | The next *value* words are conditions and jumps (low 6 bits operation) |
 | 13 | Action; high 4 bits kind (0 music, 2 environment, 6 warp, 7 sound, 8, 14 and 15 eye textures, others unknown), low 12 bits number |
-| 14 | Show a text |
+| 14 | Show a text. Rare's name: storyboard |
 | 15 | Sound, with a value from the next command word; not worked out further |
 | 5, 127 | Unknown |
 

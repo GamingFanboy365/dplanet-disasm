@@ -83,6 +83,7 @@ without building anything. See [extracting](docs/extracting.md).
 | `asm/core/` | The main executable: engine, libultra, data |
 | `asm/dlls/` | The 796 overlays ("DLLs"): one file each, relocatable |
 | `config/` | Names and descriptions. **Edit these, not `asm/`** |
+| `fixes/`, `patches/` | Bug fixes as source, and the finished BPS patch |
 | `docs/` | How the engine, the DLLs and the ROM work; unused content |
 | `wiki/` | Articles on the game, as GitHub Markdown and as MediaWiki markup |
 | `tools/` | Splitting, building, progress, documentation |
@@ -100,6 +101,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [File formats](docs/file_formats.md)
 * [Extracting the assets](docs/extracting.md)
 * [Emulator](docs/emulator.md)
+* [Fixed version](docs/fixed_version.md): a patch with bug fixes and Sabre as the hero
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
   kiosk demo still contains of this game

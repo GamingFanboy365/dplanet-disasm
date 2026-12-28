@@ -56,7 +56,7 @@ finished after this ROM.
 * [Sabre](Sabre.md) and [Randorn](Randorn.md) were dropped;
   [Krystal](Krystal.md) stayed
   ([Wikipedia](https://en.wikipedia.org/wiki/Star_Fox_Adventures)).
-* Some voices stayed. At least ten recordings of this ROM are heard in the demo, among them lines that Sabre speaks here at the end of the snow bike race, a scene
+* Some voices stayed. 51 recordings of this ROM are heard in the demo, among them lines that Sabre speaks here at the end of the snow bike race, a scene
   that belongs to Fox there.
 
 ## Sources

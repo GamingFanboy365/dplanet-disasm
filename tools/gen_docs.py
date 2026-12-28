@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from dino import fixes  # noqa: E402
 from dino import dll  # noqa: E402
 from dino.assets import NO_BLOCK, Assets  # noqa: E402
 from dino.rom import ROOT  # noqa: E402
@@ -77,5 +78,20 @@ def main():
           table(["No.", "Name", "Kind", "Size", "Blocks", "Objects", "Missing", "World"], rows))
 
 
+def fixed_version():
+    """The list of fixes in docs/fixed_version.md comes from the headers in fixes/*.s."""
+    page = ROOT / "docs/fixed_version.md"
+    text = page.read_text()
+    start, end = "<!-- fixes -->\n", "<!-- /fixes -->"
+    seen = {"game": "in the game", "code": "in the code only"}
+    out = []
+    for f in fixes.read_all():
+        out.append(f"### {f['Fix']}\n\n* **Where:** {f['Where']}\n* **Bug:** {f['Bug']}\n* **Now:** {f['Now']}\n"
+                   f"* **Tested:** {seen[f['Seen']]}\n")
+    a, b = text.index(start) + len(start), text.index(end)
+    page.write_text(text[:a] + "\n" + "\n".join(out) + "\n" + text[b:])
+
+
 if __name__ == "__main__":
     main()
+    fixed_version()
